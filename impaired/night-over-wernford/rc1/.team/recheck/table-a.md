@@ -1,0 +1,13 @@
+### A. Fixed outright (9)
+
+| ID | Sev | Old problem | New location | New evidence (verbatim, shortened) |
+|---|---|---|---|---|
+| GAP-01 | Major | Ch.1 defines a Held Situation without requiring it to remain live, but ch.10 resolves departures (step 3)… | manual.md:203; manual.md:2430; manual.md:2533; manual2.md:379 | `still live after Aftermath step 3, at or past its printed Hold position` |
+| GAP-02 | Major | Ch.4's generic non-Challenge procedure promises an intervention window and a Reply for every action that is… | manual.md:487 | `declare the target, mode and person; the Troupe may invoke one eligible Reply` |
+| GAP-03 | Major | Step 3 (and ch.1, the cap rule and Glossary) instruct players to apply a printed World-conclusion effect, but… | manual.md:830 (old 817) | “record its World award as Situation income (**minus 1 if its Hold was paid**, minimum 0), then it departs” |
+| EDGE-01 | Major | Beat 6 of 6; the World invokes a Prevent or a surviving Negate and the attempt ends early. There is no… | manual.md:505; manual.md:2442; manual.md:2454; manual.md:2531; manual2.md:681 | `If Prevent or Negate ends the sixth beat's attempt, the endeavour overruns normally` |
+| EDGE-02 | Major | A power applies a suppression at step 4, then its Drive fires and breaks it at step 5, before the attempt's… | manual.md:739, :2340, :2443, Example manual.md:1293 | :739 "remove its ongoing intervention modifiers, restrictions and suppression from any attempt whose outcome has not yet resolved, even if… |
+| EDGE-03 | Major | Work an anchor on a power at Strain 2 whose Drive is 'first committed X contribution'; the Troupe commits the… | manual.md:745–747, :604, appendix :2321, Glossary :2375, tag :1047, Example :129 | :747 "Check the target power's unbroken state when declaring the attempt. Its Drive can still fire during the attempt." |
+| EDGE-04 | Major | Reveals, Drives and breaks can fire outside the listed resolution points: a step-1b Intel reveal fires a… | manual.md:2314; manual.md:563; manual.md:728; manual.md:396; manual2.md:2596 | `resolve every applicable compulsory Drive and resulting break before continuing to the next instruction` |
+| EDGE-10 | Minor | Cap leaves a Hold unpaid while the Situation stays at or past its Hold position. Ch.1 says the Situation 'is… | manual.md:203 (old 204); cf. :2430, :185 | “still live after Aftermath step 3, at or past its printed Hold position, and Hold unpaid” |
+| EDGE-18 | Minor | An Ethereal World grog's Supply payment is reduced to 0 by Standing Arrangements. The World pays 1 response… | Example manual.md:1279; M2 Example manual2.md:1543 | :1279 "the Hob pays no Supply, but still spends its response and is consumed." |

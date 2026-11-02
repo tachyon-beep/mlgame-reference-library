@@ -4,6 +4,8 @@
 **Deliverables:** this report; `chapter-map.md` (chapter-by-chapter decomposition); `.team/register.csv` (machine-readable register); `.team/counts-audit.tsv` (52 count checks); raw analyst files in `.team/`
 **Team:** Lead + four domain analysts (core loop, creature/district economy, lifecycle/reference procedures, card data). All findings merged and re-verified by the Lead.
 
+> **Revision status (3 November 2026):** this document analyses the **pre-revision baseline** (`old/manual.md`, git `HEAD`). The rulebooks have since been revised; the per-finding verdict on the new text is in **`FIX-VERIFICATION.md`** (9 fixed, 14 partial, 43 open, 1 superseded, 1 regressed, plus 10 new issues). The subsequent fix pass is logged in **`FIX-PASS-2.md`** (current status: 27 fixed, 10 partial, 29 open, 1 superseded, 1 regressed).
+
 ---
 
 ## 1. Executive summary

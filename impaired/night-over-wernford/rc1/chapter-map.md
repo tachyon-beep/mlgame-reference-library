@@ -6,6 +6,8 @@
 
 **Chapter unit** = H1/H2 heading block. Both manuals have **41 units**. Manual 1: 8 front-matter units + Setup + 13 rule chapters + 4 worked examples + 11 reference chapters + 4 back-matter units. Manual 2 replaces Manual 1's front matter with 6 teaching units and adds "A first cycle, step by step", and contains the same 13 rule chapters, 4 examples (two expanded), 11 reference chapters and 4 back-matter units.
 
+> **Revision status (3 November 2026):** this document analyses the **pre-revision baseline** (`old/manual.md`, git `HEAD`). The rulebooks have since been revised; the per-finding verdict on the new text is in **`FIX-VERIFICATION.md`** (9 fixed, 14 partial, 43 open, 1 superseded, 1 regressed, plus 10 new issues).
+
 **How to read:** "Defines" = systems whose canonical rule is in this chapter; "Uses" = systems defined elsewhere that this chapter operates; "Interfaces" = the hand-offs that matter for later analysis.
 
 ---

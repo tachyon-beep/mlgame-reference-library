@@ -104,3 +104,5 @@ Status key: ☐ pending · ◐ running · ☑ done · ✖ blocked.
 |---|---|---|
 | v1 | Plan created; corpus facts; WBS; chapter-unit ownership | Lead |
 | v2 | All work packages complete; registers merged to 68 rows; chapter map + systems analysis delivered; verification passed | Lead |
+| v3 | Rulebook revision verified against all 68 findings: 9 fixed, 14 partial, 43 open, 1 superseded, 1 regressed, 10 new issues; see FIX-VERIFICATION.md | Lead |
+| v4 | Pass 2 applied the unambiguous fixes: 19 further rows closed, 9/10 revision issues closed, LF normalised, manuals re-synced; remaining decisions in FIX-PASS-2.md §5 | Lead |

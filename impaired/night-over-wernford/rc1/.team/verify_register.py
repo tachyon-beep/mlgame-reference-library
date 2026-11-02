@@ -2,8 +2,11 @@
 """Verify every evidence quote in .team/register.csv at its cited manual line."""
 import csv, re, pathlib, sys
 
-MAN = pathlib.Path('manual.md').read_text().split('\n')
-MAN2 = pathlib.Path('manual2.md').read_text().split('\n')
+# The register records the ORIGINAL baseline edition; verify against old/ when present.
+BASE1 = pathlib.Path('old/manual.md') if pathlib.Path('old/manual.md').exists() else pathlib.Path('manual.md')
+BASE2 = pathlib.Path('old/manual2.md') if pathlib.Path('old/manual2.md').exists() else pathlib.Path('manual2.md')
+MAN = BASE1.read_text().split('\n')
+MAN2 = BASE2.read_text().split('\n')
 
 def norm(s):
     s = re.sub(r'[`*_~\[\]()]', '', s)

@@ -11,3 +11,6 @@ __pycache__/
 
 # scratch
 *.tmp
+
+# local baseline copy (original edition); committed baseline is in git history
+old/
