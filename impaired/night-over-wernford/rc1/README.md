@@ -1,14 +1,13 @@
-# Night Over Wernford — K3
+# Night Over Wernford — RC1.0
 
 A two-player tabletop game of preparation, pressure and the price of a job done well, set in Mythic Europe (the *Ars Magica* setting). One player runs the Troupe — the crew of Greybank covenant — and the other runs the World: bailiffs, neighbours, fey, restless dead and old debts.
 
-This repository holds the rulebook **as of the analysis snapshot**, the chapter map, and the systems-engineering analysis that was produced from it. **The fixed rules are being added next**; `manual.md` and `manual2.md` here are the revision baseline, not the final text.
+This repository holds the **RC1.0 release-candidate rulebook**, the chapter map, and the systems-engineering analysis behind it. `manual.md` and `manual2.md` are the current RC1.0 text; earlier editions and the analysed baseline are in `old/` and git history.
 
 ## Status
 
-- **Rulebooks:** `manual.md` (2,517 lines, base rulebook) and `manual2.md` (2,798 lines, teaching companion). Manual 2 shares 31 of its 41 chapter units byte-identically with Manual 1; it adds teaching front matter and a first-cycle walkthrough.
-- **Analysis:** complete. 68 findings — 24 gaps, 20 edge cases, 24 duplications (13 Major, 0 Critical); all 68 quotations mechanically verified against the two manuals.
-- **Next:** replace/patch the rule text per the remediation plan, then re-run the acceptance tests.
+- **Rulebooks:** `manual.md` (base rulebook) and `manual2.md` (teaching companion), both at **RC1.0**. Manual 2 shares its rules blocks byte-identically with Manual 1; it adds teaching front matter and a first-cycle walkthrough.
+- **Analysis:** complete — 68 findings (24 gaps, 20 edge cases, 24 duplications), verified. The fix passes closed 66 of 68; one content placement (GAP-14, two orphan holdings) is deferred, and GAP-20 was superseded by the named-profile redesign. See `RC1.0-CHANGELOG.md`.
 
 ## Layout
 

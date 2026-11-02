@@ -1,4 +1,4 @@
-# Systems-engineering analysis — *Night Over Wernford — K3*
+# Systems-engineering analysis — *Night Over Wernford (RC1.0)*
 
 **Analysis of:** `manual.md` (2,517 lines, base rulebook) and `manual2.md` (2,798 lines, teaching companion)
 **Deliverables:** this report; `chapter-map.md` (chapter-by-chapter decomposition); `.team/register.csv` (machine-readable register); `.team/counts-audit.tsv` (52 count checks); raw analyst files in `.team/`

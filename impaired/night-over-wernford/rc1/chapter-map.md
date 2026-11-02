@@ -1,4 +1,4 @@
-# Chapter map — *Night Over Wernford — K3* (both manuals)
+# Chapter map — *Night Over Wernford (RC1.0)* (both manuals)
 
 **Purpose.** A chapter-by-chapter decomposition of the two manuals, giving for every chapter unit its line range, what it does, which game systems it defines or uses, and where it interfaces with other chapters. This is the structural index for the systems-engineering analysis in `systems-analysis.md`.
 
