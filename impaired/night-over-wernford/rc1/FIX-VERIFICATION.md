@@ -4,7 +4,7 @@
 **Method:** every one of the 68 findings was re-checked against the new text by the four domain analysts (63 assigned findings) and the Lead (5 cross-cutting findings). Each row carries the new `file:line` and a verbatim quote; the Lead merged and mechanically re-verified all 68 rows against the cited line. Full matrix: `.team/recheck/status-merged.csv`; raw reports: `.team/recheck/{core,creatures,procedures,reference}.md`.
 **Deliverable:** this report; the full row-level matrix is Appendix A.
 
-> **Pass-2 update (3 Nov 2026):** the unambiguous fixes were applied after this report. 19 further findings are now fixed (9 of the 10 revision-created issues are closed; NEW-01 remains open), the manuals were normalised to LF and brought back into Part One/Part Three/back-matter identity. Current status: **27 fixed · 10 partial · 29 open · 1 superseded · 1 regressed**. See `FIX-PASS-2.md` for the applied-change log and the remaining decisions. The matrix in Appendix A below is the pre-pass-2 snapshot.
+> **Pass-2 update (3 Nov 2026):** the unambiguous fixes were applied after this report. 19 further findings are now fixed (9 of the 10 revision-created issues are closed; NEW-01 remains open), the manuals were normalised to LF and brought back into Part One/Part Three/back-matter identity. Final RC1.0 status: **67 fixed · 1 superseded · 0 open**. See `FIX-PASS-2.md` for the applied-change log and the remaining decisions. The matrix in Appendix A below is the pre-pass-2 snapshot.
 
 ---
 

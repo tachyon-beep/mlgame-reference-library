@@ -7,7 +7,7 @@ This repository holds the **RC1.0 release-candidate rulebook**, the chapter map,
 ## Status
 
 - **Rulebooks:** `manual.md` (base rulebook) and `manual2.md` (teaching companion), both at **RC1.0**. Manual 2 shares its rules blocks byte-identically with Manual 1; it adds teaching front matter and a first-cycle walkthrough.
-- **Analysis:** complete — 68 findings (24 gaps, 20 edge cases, 24 duplications), verified. The fix passes closed 66 of 68; one content placement (GAP-14, two orphan holdings) is deferred, and GAP-20 was superseded by the named-profile redesign. See `RC1.0-CHANGELOG.md`.
+- **Analysis:** complete — 68 findings (24 gaps, 20 edge cases, 24 duplications), verified. The fix passes closed the whole register: 67 fixed and 1 superseded, with 0 open. See `RC1.0-CHANGELOG.md`.
 
 ## Layout
 

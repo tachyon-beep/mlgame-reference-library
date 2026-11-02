@@ -17,19 +17,18 @@
 | 7 | **Forced-choice step 2b** | Added to the Challenge summary and step list: after the intervention's Drives and breaks, resolve any forced public choice before the Reply. The affected card's wording was aligned. |
 | 9 | **Design intent confirmed** | Repeatable Steer and repeating arrivals are confirmed as intended; the named-profile grog model is confirmed. Their text is consistent in both manuals. |
 | 10 | **Product name** | Both manuals are retitled **Night Over Wernford — RC1.0**; Manual 2 identifies itself as the RC1.0 teaching companion; README and repository description updated. |
-| 8 | **Deferred** | The two orphan World holdings (*The Counting House*, *The Commission's Hall*) still need a placement decision (which Situations they arrive from or reward). Not changed. |
+| 8 | **Orphan holdings attached** | *The Counting House* now arrives as the Failing Market's muster point at *The Wool Price Falls* (I), and *The Commission's Hall* as the Commission's muster point at *The Saint's Bones Go Missing* (I). Each replaces the I-position free grog, so the printed-entry budgets stay valid; both are temporary holdings and follow the ordinary arrival/capacity rules. Chapter 11 now also states the invariant: each faction's muster point appears on at least one of its Situations. |
 
-## 2. Status after this pass
+## 2. Status after this pass (closed)
 
 | Status | Count |
 |---|---|
-| **Fixed** | **66 / 68** |
-| Deferred (GAP-14, holding placement) | 1 |
+| **Fixed** | **67 / 68** |
 | Superseded (GAP-20, source-link system removed) | 1 |
-| **Major findings open** | **0** (GAP-14 is Minor) |
+| **Open findings** | **0** |
 | Revision-created issues open | 0 (NEW-01 closed by decision 1) |
 
-Machine-readable: `.team/recheck/status-rc1.csv`.
+Machine-readable: `.team/recheck/status-rc1.csv`. Reachability audit: **28/28 holdings**, **8/8 factions with a muster arrival**, 59 arrival entries within budget, 13 rewards all resolving, decks 40/40 (`python3 .team/audit_reachability.py`).
 
 **Accepted residuals** (documented, not defects): card definitions still repeat template wording by design (DUP-18); Manual 2 remains a teaching copy of the rules with a derivative-not-normative note (DUP-20); the two table diagrams remain, with the Manual 2 one labelled simplified (DUP-19). These are the deliberate asymmetries the lexicon pass left in place.
 
@@ -51,6 +50,10 @@ Machine-readable: `.team/recheck/status-rc1.csv`.
 - Prior verification and pass logs remain in `FIX-VERIFICATION.md`, `FIX-PASS-2.md`, `INVESTIGATION-QUEUE.md`.
 - Commit message for the rules: `RC1.0: hidden entry, unique copies, module, lexicon and rulings`.
 
-## 5. Remaining work
+## 5. Remaining work and extension check
 
-Only **GAP-14**: choose where *The Counting House* and *The Commission's Hall* enter play (suggested: “its muster point” on a Failing Market Situation and a Commission Situation, or as World-concluded rewards), then re-run the count audit. Everything else is either fixed, superseded, or an accepted deliberate asymmetry listed above.
+**None.** Every finding is fixed or superseded; the register is closed.
+
+The reachability audit answers the 'should we extend this?' question: no other content is orphaned. All 28 holdings (13 World, 15 Troupe) have an entry route; all eight factions have at least one muster-point arrival; all 13 printed rewards resolve to existing holdings; all 30 Situations are in the pool; 16 specialists, 13 power profiles (9 deck/seed + 4 token-only), 4 attached permanents and the 40/40 decks are all playable. The new invariant sentence in chapter 11 plus `.team/audit_reachability.py` will catch future orphans.
+
+Extending muster points to additional Situations would require displacing an existing arrival on every candidate card (all faction Situation lines are already at the printed-entry budget), would remove grogs/specialists/powers from those scenarios, and would flatten the deliberate 'some come out swinging, some grind, some build' variation. Recommendation: keep muster coverage at ≥1 per faction and let each Situation keep its own arrival identity.

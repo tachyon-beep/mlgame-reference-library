@@ -1,5 +1,7 @@
 # Investigation & fix queue — after the revision verification
 
+> **Final (RC1.0):** every queue item is closed (67 fixed, 1 superseded, 0 open) — see `RC1.0-CHANGELOG.md`.
+>
 > **Update (pass 2 applied):** the unambiguous fixes from this queue have been applied to both manuals — see `FIX-PASS-2.md`. Remaining items are the decisions in §5 of that file: hidden entry (NEW-01/GAP-04), unique copy (EDGE-16), optional module (GAP-05), Transfer Preparations (GAP-07), the lexicon batch, the eleven EDGE rulings, EDGE-05 step 2b, GAP-14 holding placement, and the design-intent confirmations.
 
 **Status snapshot:** 68 findings = **9 fixed · 14 partial · 43 open · 1 superseded · 1 regressed**, plus **10 new issues** created by the revision (1 Major, 5 Minor, 4 Info).
