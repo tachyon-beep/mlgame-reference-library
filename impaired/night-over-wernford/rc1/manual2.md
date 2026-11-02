@@ -1,8 +1,8 @@
-# Night Over Wernford — K3 · Manual 2
+# Night Over Wernford — RC1.0 · Manual 2
 
 ### A two-player game of preparation, pressure and the price of a job done well
 
-*Manual 2 · 2 November 2026 · A teaching companion to the K3 base game.*
+*Manual 2 · 3 November 2026 · A teaching companion to the RC1.0 base game.*
 
 *The lower archive is taking water. At the bridge, a new levy is becoming an old custom. Beyond the parish bounds, something has accepted an invitation nobody remembers making.*
 
@@ -18,7 +18,7 @@ An ordinary Night gives the Troupe **six beats** to clear **three stages**. The 
 
 The game ends at the first Aftermath where either score reaches **10**, or after the tenth cycle. The higher score wins; equal scores are a draw. Points are awarded together at Aftermath, so reaching a threshold during a Night does not stop that Night.
 
-> **The base game.** This book teaches K3 with its fixed decks and thirty standard Situations.
+> **The base game.** This book teaches RC1.0 with its fixed decks and thirty standard Situations.
 
 ## Wernford and the six from Greybank
 
@@ -59,11 +59,13 @@ The Troupe concentrates on a job; the World spreads pressure across the district
 
 ## Find your way through the book
 
-For your first game, read the table vocabulary below, gather the [components](#components), and follow [Setup](#setup). Then read [A first cycle, step by step](#a-first-cycle-step-by-step) to see a possible opening turn into a complete Night. Read [chapters 1–10](#1-scoring-and-winning) for the main procedure and [chapters 11–13](#11-factions-and-holdings) for the district's additional rules before playing. The opening illustrates the full game; it does not prescribe your deal or replace those chapters.
+This front matter is a teaching derivative of the rules chapters and creates no rules. For your first game, read the table vocabulary below, gather the [components](#components), and follow [Setup](#setup). Then read [A first cycle, step by step](#a-first-cycle-step-by-step) to see a possible opening turn into a complete Night. Read [chapters 1–10](#1-scoring-and-winning) for the main procedure and [chapters 11–13](#11-factions-and-holdings) for the district's additional rules before playing. The opening illustrates the full game; it does not prescribe your deal or replace those chapters.
 
 At the table, use the [Setup + Quick Reference](#setup--quick-reference) and the [Glossary](#glossary). The glossary points from a term to its rule. [Part Three](#part-three-card-reference) gives every base-game card definition, and [Part Two](#part-two-worked-examples) works through more difficult interactions. For timing questions, see [Timing and edge cases](#timing-and-edge-cases).
 
 ## Read the table before you deal
+
+This table is a teaching summary. The Glossary is the index and the rules chapters are normative; where they differ, the chapters control.
 
 | Term | What it means at the table |
 |---|---|
@@ -86,7 +88,7 @@ At the table, use the [Setup + Quick Reference](#setup--quick-reference) and the
 
 ### Table diagram
 
-The five Situation zones form the shared district. Each Situation's zone has spaces for the components shown below.
+This is a simplified teaching layout. The canonical table at a glance is in chapter 2. The five Situation zones form the shared district. Each Situation's zone has spaces for the components shown below.
 
 ```text
                          WORLD PLAYER
@@ -118,7 +120,7 @@ The five Situation zones form the shared district. Each Situation's zone has spa
                          TROUPE PLAYER
 ```
 
-World creatures may enter face down unless a public source names their profile or their identity is already known. For a face-down opening placement, Recruit or hand deployment, the World chooses the identity privately; the action, type, location and payments remain public. See [Hidden World creatures](#hidden-world-creatures) for entry records and reveal timing. Prepared Plans are also face down, but are not permanents. Resources, positions, markers, hand sizes and amounts paid for preparation are public even when an identity is hidden. Keep distinct markers on separate tokens and prepared Plans; their identities and states must remain traceable.
+World creatures may enter face down unless a public entry names their profile or their identity is already known. For a face-down opening placement, Recruit or hand deployment, the World chooses the identity privately; the action, type, location and payments remain public. See [Hidden World creatures](#hidden-world-creatures) for entry records and reveal timing. Prepared Plans are also face down, but are not permanents. Resources, positions, markers, hand sizes and amounts paid for preparation are public even when an identity is hidden. Keep distinct markers on separate tokens and prepared Plans; their identities and states must remain traceable.
 
 # Components
 
@@ -138,7 +140,7 @@ World creatures may enter face down unless a public source names their profile o
 | **Counters** | Supplies, Vis, Intel, effort, Strain, Fatigue (with *new* and *old* sides), Day actions (four per player), responses (three), Drive markers, Hold markers, a **daily Steer marker** for the World, a funding marker, a Stun marker, **seal markers** (up to three per Situation), a position marker for each Situation, a beat track and a score track. Track use by rotating cards or placing markers: see *Table conventions*. Keep one public current grog profile beside each enhanced holding. |
 | **Covenant area** | A space by the Troupe for its holdings (at most four) and the grogs waiting there (at most three). |
 
-The optional [Advanced Situations module](additional-material/advanced-situations.md) is separate from these components and outside the base game. Its Situations and extra rules are not part of the thirty-card base pool.
+The optional Advanced Situations module (not included in this release) is separate from these components and outside the base game. Its Situations and extra rules are not part of the thirty-card base pool.
 
 > **Table conventions (recommended).**
 > - **Rotate used cards.** Instead of placing a used marker on a carried item or World creature, turn the card 90 degrees when its once-per-Night ability is used, and straighten it at Dawn. A rotated card means exactly what a used marker means.
@@ -165,13 +167,13 @@ A player's **crew** comprises their powers, specialists and grogs. The Troupe st
 - Each player has a hand, a deck and a **public discard pile**.
 - Opening hand: five cards, no mulligan. Draw one card at each Dawn. Hand limit: 7, checked at Dusk. Drawing from an empty deck does nothing.
 - Tools are deployed into the Troupe's shared equipment. Up to two are carried each Night, and each is used at most once per Night.
-- Plans may be in hand, **prepared** (bound at a live Situation or unbound), resolving beside the current action, or discarded. Each player may have at most **three prepared Plans at once**, counting bound and unbound ones; a Plan that is currently resolving does not count towards that limit.
+- Plans may be in hand, **prepared** (placed at a live Situation or unbound), resolving beside the current action, or discarded. Each player may have at most **three prepared Plans at once**, counting Plans placed at a Situation and unbound ones; a Plan that is currently resolving does not count towards that limit.
 - Playing or invoking a Plan takes it out of the hand or prepared state while it resolves. Put it beside the current action, then discard it at that action's normal close. While resolving it is not a hand card or a prepared Plan and cannot be chosen as either: a draw-then-discard effect cannot discard itself, and recovery cannot select an invoked Plan. This creates no extra response window.
 - At most three crew members commit to an endeavour.
 
 **Card names and alternate printings.** The top **rules name** identifies the card in deck lists, references and errata. An optional *lore subtitle* below it, different art or a quotation changes neither its identity nor its rules, and adds no restriction or extra deck copy. For example, one printing of **The Last Contingency** might carry *Brother Odo's Unlikely Argument*, and another *The Beef Left by the Bridge*: both count as copies of **The Last Contingency** and have the same effect.
 
-> **Learning K3.** Read chapters 1–10 before you play: they are the heist. Chapters 11–13 add the district around it, and most of their rules only matter once the card that uses them is on the table, so skim them and come back when you need them.
+> **Learning RC1.0.** Read chapters 1–10 before you play: they are the heist. Read chapters 11–13 for the district's additional rules before playing; most of their rules matter once the card that uses them is on the table, so keep them to hand during play.
 
 ---
 
@@ -188,14 +190,14 @@ A player's **crew** comprises their powers, specialists and grogs. The Troupe st
 
 **3. Place the seed power.** Put *Custodian Under Water* face up, at Strain 0 and unused, in the power slot of the **first Situation dealt to II**, before resolving opening arrivals. That slot is now occupied: use the ordinary capacity and summoning rules for arrivals. The opening five are minors, whose escalation lines bring no powers; later arrivals can summon the Custodian normally.
 
-**4. Opening arrivals and specialists.** First resolve the starting five's escalation arrivals for every position up to their starting positions, in deal order, and the Troupe places *Greybank's Gatehouse* at its covenant. Then, before anyone draws a card, the World publicly places **up to three** specialists among the five starting Situations.
+**4. Opening arrivals and specialists.** First resolve the starting five's escalation arrivals for every position up to their starting positions, in deal order, and the Troupe places *Greybank's Gatehouse* at its covenant. Then, before anyone draws a card, the World places **up to three** specialists among the five starting Situations; the placements are public, and each token may be face up or face down.
 - Each placement creates one **World specialist token**, face up or face down, of the World's choice from the sixteen World specialist profiles, with a new marker.
 - The specialist is assigned to that Situation and starts unused.
 - Zone capacity applies (at most four support places per Situation, shared with grogs). Placements you don't use are lost. No later Situation grants opening placements.
 
 **5. Set starting resources.**
 - The six starting Troupe creatures have no Fatigue and 0 effort until Dawn.
-- Scores, pending points and Intel are 0. Hold markers are unused. No route is sealed.
+- Scores, recorded points and Intel are 0. Hold markers are unused. No route is sealed.
 - The reserve, deployed tools, prepared Plans and discard piles are empty.
 - Each player takes **5 Supplies**. The Troupe also takes **2 Vis**.
 
@@ -355,7 +357,7 @@ Before the next Day, check the components:
   waits there, unused. Field Concordance is deployed and unused. Caterina
   and Tomas have old Fatigue and 1 effort each; the other starting Troupe creatures have 2.
 - **Resources and records:** Supplies **8 / 7**, Vis **2**, hands **5 / 5**,
-  scores **2 / 0**, no pending points and no prepared Plans. The two invoked
+  scores **2 / 0**, no recorded points and no prepared Plans. The two invoked
   Plans are in their public discard piles.
 
 The next choice has changed. Open Tables is due, while the Scriptorium and
@@ -370,7 +372,7 @@ its first Day action: there is no fixed second job to follow.
 
 *Nobody in Wernford keeps a ledger of good intentions. They remember what got done, and what was let slide.*
 
-The Troupe scores **points**. The World scores **points**. Points are **recorded** the moment they arise, but they are **awarded together** at Aftermath step 7. Scores cannot be spent.
+The Troupe scores **points**. The World scores **points**. Points are **recorded** the moment they arise, but they are **awarded together** at Aftermath step 7. A point recorded but not yet awarded is a **recorded point**. Scores cannot be spent.
 
 | What happens | Points | When |
 |---|---|---|
@@ -440,7 +442,7 @@ Each Situation on the table (a **live** Situation) has its own **zone**. A zone 
 - at most **one World power**;
 - at most **four World support places**, shared by World specialists and grogs;
 - at most **one World holding**, and any attached permanents on the Situation;
-- any Plans prepared there;
+- any Plans placed there;
 - 0–2 Troupe Intel;
 - its seal markers.
 
@@ -493,7 +495,7 @@ A Situation's position changes only by:
 
 A Situation never moves beyond its final position or below I, and a move is only legal if the position actually changes. Reaching a position scores nothing by itself.
 
-> **The World never pushes a Situation forward.** No World effect moves a Situation forward. A Situation advances only through Dawn drift or through the Troupe *choosing* to accept the bargain on *Shelter on Their Terms*.
+> **The World never pushes a Situation forward** (restated once here as the controlling rule). No World effect moves a Situation forward. A Situation advances only through Dawn drift or through the Troupe *choosing* to accept the bargain on *Shelter on Their Terms*.
 >
 > **Steer is a daily Day choice.** It costs one Day action and a base price of 1 Supply to move one live Situation above I back one position. The World may Steer only once across the whole board each Day. The same Situation may be Steered again on a later Day. Pay any applicable Cheap/Costly modifiers from the state before movement, then move it. Dawn resets the World's daily allowance. Power breaks and other printed movement do not spend it.
 >
@@ -507,7 +509,7 @@ A Situation never moves beyond its final position or below I, and a move is only
 
 A Situation at its final position during Night is **due**. At Aftermath it **concludes** for the World, unless it was the Night's target and was Secured or Salvaged. A Situation moved back below its final position before the Aftermath capture is no longer due.
 
-Because the World never moves a Situation forward, a Situation becomes due only through Dawn drift or through the Troupe accepting *Shelter on Their Terms*.
+For the same reason, a Situation becomes due only through Dawn drift or through the Troupe accepting *Shelter on Their Terms*.
 
 ### Requirements
 
@@ -581,21 +583,21 @@ On your turn, take one action: it uses **one of your Day actions** plus its list
 |---|---|
 | **Gain Supplies** | Gain 2 Supplies (maximum 12). |
 | **Draw** | Draw 1 card. |
-| **Prepare** | Pay the printed cost of a Plan in hand whose window is an intervention or a Reply, and **bind** it face down to a live Situation, with a numbered Plan marker beside it. Plans that say they cannot be prepared and Day-only Plans can't be prepared. You may have at most **three prepared Plans** at once, counting bound and unbound ones, without counting a Plan that is currently resolving. Preparing is not a Cast. A Troupe Plan prepared at a Situation other than the one it eventually targets cannot be invoked there, so preparing is a bet on your own choice at Dusk. |
-| **Recover a Plan** | Return one of your prepared Plans, bound or unbound, to your hand. Its prepaid status ends: later preparation or hand-play requires the normal payment again. There is no refund, and a known identity stays known: a revealed Plan returned to hand stays **face up beside your hand** until it is played or discarded, and it still counts as in hand. |
-| **Play a Day-only Plan** | Declare its targets and check payment/space eligibility before paying its printed cost from hand. Make choices before payment unless the card explicitly places them during resolution, such as choosing a discard after drawing. The resolving card sits beside the action, outside your hand and prepared Plans. Resolve its Day effect completely, then discard it publicly. These Plans cannot be prepared or invoked at Night, use no response or Reply, and create no intervention window. Every Day-only Plan in this pool is non-spell. |
-| **Deploy** | Pay the printed cost of a Tool, deployable Power or Permanent with Attach from your hand. A tool enters your shared equipment; a deployable power enters an empty power slot at a live Situation at Strain 0 and unused. A permanent with Attach enters face up on a legal host, chosen before payment (chapter 12). The six starting Troupe creatures start in play and cannot be redeployed, including after removal. |
+| **Prepare** | Pay the printed cost of a Plan in hand whose window is an intervention or a Reply, and **place it** face down at a live Situation, with a numbered Plan marker beside it. Plans that say they cannot be prepared and Day-only Plans can't be prepared. You may have at most **three prepared Plans** at once, counting Plans placed at a Situation and unbound ones, without counting a Plan that is currently resolving. Preparing is not a Cast. A Troupe Plan prepared at a Situation other than the one it eventually targets cannot be invoked there, so preparing is a bet on your own choice at Dusk. |
+| **Reclaim a Plan** | Return one of your prepared Plans, placed at a Situation or unbound, to your hand. Its prepaid status ends: later preparation or hand-play requires the normal payment again. There is no refund, and a known identity stays known: a revealed Plan returned to hand stays **face up beside your hand** until it is played or discarded, and it still counts as in hand. |
+| **Play a Day-only Plan** | Declare its targets and check payment/space eligibility before paying its printed cost from hand. Make choices before payment unless the card explicitly places them during resolution, such as choosing a discard after drawing. The resolving card sits beside the action, outside your hand and prepared Plans. Resolve its Day effect completely, then discard it publicly. These Plans cannot be prepared or used at Night, use no response or Reply, and create no intervention window. Every Day-only Plan in this pool is non-spell. |
+| **Deploy** | Pay the printed cost of a Tool, deployable Power or Permanent with Attach from your hand. A tool enters your shared equipment; a deployable power enters an empty power slot at a live Situation at Strain 0 and unused, or replaces its own token copy in that slot (see *Unique*, chapter 12). A permanent with Attach enters face up on a legal host, chosen before payment (chapter 12). The six starting Troupe creatures start in play and cannot be redeployed, including after removal. |
 | **Hire** | Pay a holding's hire price and create one grog token from a holding you control (see chapter 11). |
 
 > **Why prepare?** The World pays during Day to avoid its Night hand-play Costly 1 modifier and to have more Plan invocations available than its one hand-play per Night allows; ordinary largest-modifier pricing still applies.
 >
-> The Troupe pays no Night hand-play surcharge and has no once-per-Night hand-play limit. Keeping a Plan in hand preserves location flexibility. Prepare when banking its payment before later Supply losses or price changes, or making room under the Supply or hand cap, is worth a Day action and a fixed location. Compare this with gaining 2 Supplies instead. Paid amounts are public, and *Transfer Preparations* can reveal and move your prepared Plan. The moved Plan stays prepaid at its new Situation; recovering it to hand ends that prepayment. Preparing creates no extra Reply.
+> The Troupe pays no Night hand-play surcharge and has no once-per-Night hand-play limit. Keeping a Plan in hand preserves location flexibility. Prepare when banking its payment before later Supply losses or price changes, or making room under the Supply or hand cap, is worth a Day action and a fixed location. Compare this with gaining 2 Supplies instead. Paid amounts are public, and *Transfer Preparations* can reveal and move your prepared Plan. The moved Plan stays prepaid at its new Situation; reclaiming it to hand ends that prepayment. Preparing creates no extra Reply.
 
 **Troupe actions**
 
 | Action | Cost and effect |
 |---|---|
-| **Reconnoitre** | Spend 1 available effort from any of your creatures with printed effort. At a named live Situation, either gain 1 Intel there (maximum 2), **or** reveal one face-down item there of your choice: a creature or a prepared Plan. |
+| **Reconnoitre** | Spend 1 available effort; at a named live Situation, gain 1 Intel (maximum 2) or reveal one face-down item there. Chapter 9 gives the full procedure and the Night version. |
 | **Distil** | Spend 1 effort from one of your creatures with printed effort and positive Magic, and 2 Supplies. Gain 1 Vis (maximum 3). |
 | **Rest** | Pay 1 Supply. Choose a creature with printed effort, whether or not it is fatigued. Remove any Fatigue and restore 1 effort, up to 2. |
 | **Disperse** | Pay **3 Supplies** and 1 effort from any of your creatures with printed effort. Remove one named specialist, grog or attached permanent from play, wherever it is: a token stops existing, and a card goes to its owner's discard pile. A face-down creature is revealed as it goes. This is not a Challenge or a Cast. |
@@ -605,7 +607,7 @@ On your turn, take one action: it uses **one of your Day actions** plus its list
 | Action | Cost and effect |
 |---|---|
 | **Steer** | Pay a base price of **1 Supply**, applying Cheap/Costly from the state before movement. Move one live Situation above I one position **back**. This creates no arrival. **Once across the whole board per Day**; the same Situation may be Steered again on a later Day. Never forward. |
-| **Introduce a Situation** | Pay **1 Supply**; the queue must not be empty. Choose one of the next two queue cards, as at Dawn. It enters at position I in a new, empty zone. Nothing is sacrificed immediately. Because it enters during Day, it drifts at the next Dawn. |
+| **Introduce a Situation** | Pay **1 Supply**; the queue must not be empty. Choose one of the next two queue cards, as at Dawn. It enters at position I in a new, empty zone. Nothing is sacrificed immediately. Because it enters during Day, it drifts at the next Dawn. If it is later sacrificed, its surviving arrivals follow the ordinary departure rules (powers and specialists to reserve, grogs stop existing). |
 | **Relocate** | Choose a power or specialist with a printed Relocate price and a live-zone or reserve assignment. Move it to a different live zone with room for its type and pay its printed Relocate price (2 for the base powers). It keeps its controller, Strain, broken state, markers, attached permanents and face. Bound grogs cannot Relocate. Visiting Troupe creatures have no such assignment or printed price. Earlier events are not replayed. |
 | **Contain** | Pay 1 Supply. Reduce the Strain of a power in play that has Strain by 2 (minimum 0), even one in reserve. A power below 3 is unbroken again; its markers are not reset. Containing does not reveal a power. |
 | **Demobilise** | Pay 1 Supply. Remove a power in play that has Strain and is at Strain 0, face up or face down, even one in reserve. A face-down power is revealed as it is discarded. There is no refund. |
@@ -614,9 +616,11 @@ On your turn, take one action: it uses **one of your Day actions** plus its list
 
 Apart from Relocate, summoning, recovery and explicit printed card effects, powers and specialists do not move. No rule lets you remove a tool, return a discarded Plan to hand, or take an extra action.
 
+**Removing a piece at a glance.** *Disperse* (Troupe Day action) removes a World specialist, grog or attached permanent. *Demobilise* (World Day action) removes the World's own power at Strain 0. *Work an anchor* (Night action) breaks a power or removes a specialist or grog. *Contain* and *containment* reduce Strain instead of removing. *Sacrifice* removes excess Situations at Aftermath. Each procedure has its own price and target; this list does not create a removal action.
+
 Effort spent during Day (on Reconnoitre, Distil or Disperse) is not restored automatically before Night; only Rest restores it.
 
-A tool's printed **Day passive** works while it is deployed, without being carried. Its contribution still requires carrying and ordinary unused-tool allocation at Night. A discount never refunds the tool's own deployment or any other payment already made.
+A tool's Day passive and contribution follow the tool rules in chapter 5. A discount never refunds the tool's own deployment or any other payment already made.
 
 ### Dusk
 
@@ -630,7 +634,7 @@ A tool's printed **Day passive** works while it is deployed, without being carri
    The other crew stay **home**. The target, party and carried items are fixed for the whole endeavour. If no crew member has effort, or no Situation is live, the Troupe must decline.
 4. **The World receives three responses**, even if the Troupe declined.
 
-If the Troupe declines, Night is skipped: no cost, no Fatigue and no overrun point. Otherwise set the **beat budget** of **6** and begin the Night at Approach. There is one endeavour per cycle.
+If the Troupe declines, Night is skipped: no cost, no Fatigue and no overrun point. Decline skips only the Night: the World still receives its three responses and may spend them at Aftermath step 1. Otherwise set the **beat budget** of **6** and begin the Night at Approach. There is one endeavour per cycle.
 
 ---
 
@@ -647,7 +651,7 @@ Each **beat**, the Troupe chooses **one** legal action. There is no general pass
 | Action | Declaration, cost and result |
 |---|---|
 | **Challenge** | Choose an open route of the current stage at the active Situation's current position, and a committed leader with available effort. Resolve the Challenge (section 5). |
-| **Reconnoitre** | Name one committed **or home** person with available effort, and choose: gain 1 Intel at the active Situation (maximum 2), or reveal one face-down item there. Spend 1 effort. |
+| **Reconnoitre** | Name one committed **or home** person with available effort and spend 1 effort; chapter 9 gives the target and result. |
 | **Regroup** | Name one committed person. Restore 1 effort, up to 2, or up to 1 while fatigued. Never reduce an existing total. |
 | **Work an anchor** | Name a **face-up** creature with an anchor at the active Situation (an unbroken power, a specialist or a grog), its anchor, and a committed leader with available effort. For a World grog, declare two different capabilities at 1 now; that pair stays fixed, and legal requirement modifiers still apply. Resolve it like a Challenge against the anchor's requirements. Only a clean match counts: it breaks a power, or removes a specialist or grog (chapter 12). No stage is cleared, and nothing can be conceded. |
 | **Withdraw** | Choose one committed person, who takes new Fatigue. The endeavour ends. No points and no overrun point. Concessions already recorded remain. |
@@ -682,16 +686,20 @@ Ending an **attempt** does not by itself end the **endeavour**. If Prevent or Ne
 
 A new endeavour never inherits stages cleared in an earlier one.
 
+**Ending hierarchy.** An attempt ends: clear, fail, Prevent or Negate. The stage or endeavour then resolves: Secured, Salvaged, Withdraw or overrun. A Situation then departs: Secured, Salvaged, World-concluded or Sacrificed. Each level is a separate question.
+
 ### One intervention, one Reply
 
 On each Challenge or anchor attempt, the World may decline, or spend **one response** on **one** eligible intervention:
 
 - **Activate the local power.** The active Situation's unbroken power, if it hasn't been used this Night. A face-down power is revealed as it is chosen, before payment. Pay the safe or Overdrive cost (see *Powers*).
-- **Invoke a prepared Plan** bound at the active Situation. It still costs the response, but no Supplies.
+- **Invoke a prepared Plan** placed at the active Situation. It still costs the response, but no Supplies.
 - **Play a Plan from hand.** Its printed price is **Costly 1** (the World's **hand-play surcharge**); combine this with other Cheap/Costly modifiers under chapter 12, then pay once. Bind it to the active Situation for this use. Prepared Plans have already been paid for. **Only once per Night:** every other Plan the World invokes must have been prepared, so most of its threats sit on the board where the Troupe can scout them.
 - **Activate one eligible specialist** at the active Situation (see *Specialists*).
 - **Activate one local World grog**: 1 response and 1 Supply, raise one existing clause by 1 (more if Potent; see chapters 11 and 12).
 - **Complicate.** Pay 2 Supplies to raise one existing requirement of a Challenge or anchor attempt by 1, to a maximum of 3. It must change that requirement, and it cannot add a capability.
+
+**Intervention prices.** Every intervention costs one response. Power activation: safe 2 Supplies, or Overdrive 1 Supply + 1 Strain. Specialist: its printed Supply price. Local World grog: 1 Supply. Complicate: 2 Supplies. Prepared Plan: free. Hand Plan: printed price + Costly 1, once per Night. These are the only price variants; a source's own printed limits still apply.
 
 **Invoking** a Plan means using its Night effect, whether it was prepared or is played from hand. Both of the Plan options above are invocations, and both trigger Drives that watch for a Plan being invoked.
 
@@ -723,6 +731,7 @@ A **Challenge** is one attempt to clear the current stage. **Working an anchor**
 | **1** | **Declare** a route and a leader. |
 | **1b** | The Troupe may spend existing **Intel** to reveal at the active Situation. |
 | **2** | The World may **intervene**. |
+| **2b** | Resolve any forced public choice the intervention requires. |
 | **3** | The Troupe may **Reply**. |
 | **4** | Surviving effects take hold. |
 | **5** | The Troupe **allocates** its sources and pays. |
@@ -743,6 +752,8 @@ A **Challenge** is one attempt to clear the current stage. **Working an anchor**
 - Record a Plan's invocation and, if it is a spell, its Cast; resolve applicable Drives and breaks at once, before any following choice or step. The intervention is pending while these events resolve.
 - The intervention's effect is held **pending**.
 
+**Step 2b. Forced choices.** After the intervention's Drives and breaks resolve, the Troupe resolves any forced public choice it prints (for example *The River Keeps Its Price*), before the Reply.
+
 **Step 3. Troupe Reply.**
 - The Troupe may invoke one eligible Plan. Check its legal choices and affordability, then pay and reveal it together.
 - Record its invocation, its Troupe reveal and, if it is a spell, its Cast, then resolve Drives and breaks, then resolve the Reply.
@@ -760,7 +771,7 @@ A **Challenge** is one attempt to clear the current stage. **Working an anchor**
   - **at most one** external source;
   - **at most one** boost.
 - If a Reply tells you to choose a clause, choose its capability from the current requirements now and freeze that choice with the allocation. The Plan may reserve the external slot without contributing a capability.
-- Pay for the whole package and freeze it. Mark any allocated Ethereal source consumed for cleanup at this attempt's close; merely carrying or naming it earlier is not use.
+- Pay for the whole package and freeze it. Mark any allocated Ethereal piece consumed for cleanup at this attempt's close; merely carrying or naming it earlier is not use.
 - Resolve commitment Drives and breaks.
 - If a **Negate** survives, the attempt ends now: committed costs stay paid, and there is no base Cast and no concession.
 - The World's invoked Plan is revealed at step 2, so the Troupe knows before it allocates whether a Negate has survived. Against a surviving Negate it need allocate nothing beyond the compulsory leader effort. The attempt then costs the beat and the leader's effort.
@@ -778,7 +789,7 @@ A **Challenge** is one attempt to clear the current stage. **Working an anchor**
   - if every clause is met, **clear the stage**;
   - otherwise the Troupe must **concede or fail** (below).
 - For an anchor, it succeeds only on a clean match; otherwise the attempt fails. If the target power already broke during this attempt, finish this check against its declared anchor, but do not break it or move its Situation a second time (chapter 7).
-- Close the attempt: discard invoked Plans and remove its consumed Ethereal sources, then continue the Night. This cleanup also happens whenever an attempt ends early, including Prevent or Negate; see [Ethereal at attempt close](#ethereal-at-attempt-close) for the order.
+- Close the attempt: discard invoked Plans and remove its consumed Ethereal pieces, then continue the Night. This cleanup also happens whenever an attempt ends early, including Prevent or Negate; see [Ethereal at attempt close](#ethereal-at-attempt-close) for the order.
 
 ### Sources and boosts
 
@@ -852,6 +863,8 @@ These effects come from World cards. Each one bites at a different step, which i
 
 ### Stun
 
+**Disable vocabulary.** Four words stop a source in different ways: *suppression* sets a paid contribution to 0 for the attempt; a *restriction* stops a named person filling a role; *Barred* stops a capability, tool or helper at that Situation; *Stun* shuts a crew member or tool down until Dawn. Card text uses the exact term; they do not combine into one rule.
+
 Only one card in the game Stuns: *A Summons You Cannot Ignore*.
 
 - **Legal targets:**
@@ -860,7 +873,7 @@ Only one card in the game Stuns: *A Summons You Cannot Ignore*.
   - Either way, the target must offer a positive capability matching the declared route, including a pending modifier.
   - Name the target when the intervention is invoked. The leader can never be Stunned.
 - **Timing:** Stun applies at step 4 if the intervention survives. Cancelling the intervention prevents it; paid costs remain.
-- **A Stunned crew member** cannot contribute, lead a later action, spend effort or use an ability. They stay in the party and keep their place; nobody substitutes for them.
+- **A Stunned crew member** cannot contribute, lead a later action, spend effort or use an ability. They stay in the party and keep their place; no one substitutes for them, but another party member may still take an unassigned role such as assistant at allocation.
 - **Receiving effort:** a Stunned creature with printed effort may receive it, including from Regroup or *Take My Place at the Winch*. It cannot spend that effort or act until Stun ends. Receiving effort does not end Stun.
 - **A Stunned tool** cannot contribute or supply its ability. It stays carried and keeps its used marker.
 - **What Stun does not do:** remove effort, inflict Fatigue, clear or fail a stage, or reverse an earlier contribution.
@@ -877,6 +890,8 @@ A person has at most one Fatigue marker. While fatigued, they cannot push, and D
 - At the final step of each cycle's Aftermath, if play continues, **old** markers are removed and new ones kept.
 - Rest removes either kind.
 
+**Recovering effort.** Dawn raises available effort on a creature with printed effort to 2, or to 1 while fatigued, if lower, and never reduces it. *Rest* (Troupe Day action, 1 Supply) removes any Fatigue from a creature with printed effort and restores 1 effort, up to 2. *Regroup* (Night beat) restores 1 effort, up to 2, but only up to 1 while fatigued. Rest can therefore bring a fatigued creature back to 2; Regroup cannot.
+
 Fatigue is tiredness, nothing more. Injury and death are not part of this game.
 
 ---
@@ -891,7 +906,7 @@ A **World power** is a card or token assigned to a Situation's World power slot.
 
 ### Activating a power
 
-An unbroken power at the active Situation may intervene **once per Night**, on a stage Challenge or Work an anchor unless its printed window is narrower. Every World power is Unique. Pay 1 response and choose:
+An unbroken power at the active Situation may intervene **once per Night**, on a stage Challenge or Work an anchor unless its printed window is narrower. Every World power is Unique, and a card and a token copy with the same rules name are the same power (chapter 12). Pay 1 response and choose:
 - **Safe:** pay 2 Supplies. No Strain.
 - **Overdrive:** pay 1 Supply and add 1 Strain. Legal only at Strain 0 or 1.
 
@@ -924,8 +939,8 @@ Check the target power's unbroken state **when declaring** the attempt. Its Driv
 
 ### Containment
 
-- During Day, the World may **Contain**.
-- At Aftermath step 1, the World may spend each unused response plus 1 Supply to reduce one power's Strain by 1.
+- During Day, the World may **Contain**: pay 1 Supply to reduce one power's Strain by 2.
+- At Aftermath step 1, the World may **discharge** unused responses: each unused response plus 1 Supply reduces one power's Strain by 1.
 - A power below 3 is unbroken again. Markers are reset only at Dawn.
 
 ---
@@ -950,11 +965,11 @@ A **World specialist** is a token created by opening placement, Recruit or escal
 
 ### Hidden World creatures
 
-Any World power, specialist or grog may **enter play face up or face down**, including opening placement, deployment, recruitment and Hire. This choice does not depend on another creature being present. Hiding changes no payment: pay only the cost required by the entry rule or effect; setup placements and escalation arrivals remain free.
+Any World power, specialist or grog may **enter play face up or face down** when its identity is not already public. Opening placement, Recruit and a power Deployed from hand may be hidden, with the profile or card chosen privately. A **named public entry** — an escalation arrival naming a power or specialist, or Hire from a public holding whose grog profile is known — makes the creature enter face up. Hiding changes no payment: pay only the cost required by the entry rule or effect; setup placements and escalation arrivals remain free.
 
-**Announce the public parts of entry:** the action or effect, any public source, the destination, creature type, payment including price modifiers, and any printed choice other than the hidden identity. For a face-down specialist chosen at opening placement or Recruit, choose its profile privately. For a face-down power Deployed from hand, do not announce which card you chose. A public payment may narrow the possibilities, but it is not itself a reveal.
+**Announce the public parts of entry:** the action or effect, any public entry, the destination, creature type, payment including price modifiers, and any printed choice other than the hidden identity. For a face-down specialist chosen at opening placement or Recruit, choose its profile privately. For a face-down power Deployed from hand, do not announce which card you chose. A public payment may narrow the possibilities, but it is not itself a reveal.
 
-**A public source that names the profile identifies it.** For example, an escalation arrival naming a power or specialist, or Hire from a public holding with a known grog profile, makes that creature enter face up. The seed power is also public. Choosing to enter face down cannot conceal an identity already known to both players.
+**A named public entry identifies the profile.** Escalation arrivals name theirs, and Hire from a public holding with a known grog profile makes that creature enter face up. The seed power is also public. Choosing to enter face down cannot conceal an identity already known to both players.
 
 **Commit a hidden token's identity.** Choose its legal profile when it enters play. Write its rules name on a face-down slip matching the token's number, or use a matching face-down profile proxy. Keep that record with the token through movement and show it when the token is revealed. Its identity stays fixed; do not choose it when revealing. A card played face down already records its identity on the card. Publicly identified entries still reveal immediately; a slip does not make a public choice private.
 
@@ -975,6 +990,10 @@ Its creature type, assignment, markers and attached permanents are public; only 
 - Reconnoitre can reveal directly instead of gaining Intel.
 - Unbound Plans cannot be newly revealed.
 
+**Reconnoitre.** Spend 1 available effort: from one of your creatures with printed effort as a Day action, or from a committed or home person as a Night action. Choose a Situation — any live Situation during Day, the active Situation at Night — and either gain 1 Intel there (maximum 2) or reveal one face-down item there of your choice: a creature or a prepared Plan. This is the only reveal that costs no Intel.
+
+**Reveal channels.** 1 Intel at a Situation (free, in the three spend windows), a Day Reconnoitre or Night Reconnoitre (each a 1-effort action), or a printed card effect such as *Word from Both Banks* or *Names Written Before Nightfall*. Only the Intel spends Intel; the others use their own action or card window.
+
 Intel never reduces a requirement, never pays a cost and never removes or silences a specialist.
 
 **A reveal** shows an item's identity to both players. A revealed World creature is turned face up permanently. A revealed prepared Plan stays face down at its Situation, but its identity stays known through every later legal move, including recovery and becoming unbound. Reveals never expose unrelated cards.
@@ -993,7 +1012,7 @@ Intel never reduces a requirement, never pays a cost and never removes or silenc
 
 Resolve the whole sequence every cycle, even after a decline. Captures use the actual state at that moment. Neither player has an intervention or Reply window during Aftermath.
 
-**1. Containment.** The endeavour has ended. The World may spend each unused response plus 1 Supply to reduce one power's Strain by 1, repeating while it can afford to. Then any remaining responses are lost.
+**1. Containment.** The endeavour has ended. The World may *discharge* unused responses: each unused response plus 1 Supply reduces one power's Strain by 1, repeating while it can afford to. Then any remaining responses are lost.
 
 **2. Capture outcomes.**
 - Capture the target if it was Secured, Salvaged or overrun.
@@ -1004,7 +1023,7 @@ Resolve the whole sequence every cycle, even after a decline. Captures use the a
 - **Secured target:** record its points, then it departs. Its award is its printed Secured award plus 1 for each seal on it. Every World holding in its zone is destroyed. Discard attached permanents on the Situation and its assigned creatures before moving survivors to reserve; attachments on the visiting party are not included, and the Troupe gains any printed Secured reward (chapter 11).
 - **Salvaged target:** it departs with no points and gives no Situation income. Its conceded clauses are already recorded.
 - **Each World-concluded Situation:** record its World award as Situation income (**minus 1 if its Hold was paid**, minimum 0), then it departs. Set aside any printed World-concluded reward to gain after all step-3 departures (chapter 11).
-- **Overrun target:** stays on the table, with no points, unless it was also World-concluded above. Its overrun point is already recorded.
+- **Overrun target:** stays on the table, with no points, unless it was also World-concluded above. Its overrun point is already recorded. A due overrun or withdrawn target is still World-concluded and pays its conclusion award subject to the cap; the overrun/withdraw point is recorded separately and is uncapped.
 - Apply departures (see *Departures and recovery*).
 - After all step-3 departures, the World gains its set-aside reward holdings in the order it chooses. For each reward, choose a surviving live zone with an empty holding slot; if none remains, put it in reserve. A zone still holds at most one holding.
 
@@ -1022,11 +1041,11 @@ Resolve the whole sequence every cycle, even after a decline. Captures use the a
 - If more than five Situations are live, the World chooses exactly the excess and **sacrifices** them, all at once.
 - A sacrifice gives no points.
 - It follows the normal departure rules and makes recovery due.
-- A surviving nonfinal overrun target may be chosen. Sacrifice does not undo captured outcomes, recorded points, Fatigue, carried-grog destruction or a Hold already paid.
+- A surviving nonfinal overrun target may be chosen. Sacrifice does not undo captured outcomes, recorded points, Fatigue, carried-grog destruction or a Hold already paid. A permanent World holding gained as a reward this Aftermath goes to the reserve if its Situation is sacrificed.
 
 **7. Award and end check.**
 - Award all recorded points together: Troupe awards, Situation income, concessions, overrun and any card points.
-- Clear the record of pending points and check whether the game ends (section 1).
+- Clear the recorded points and check whether the game ends (section 1).
 - If it does, stop immediately.
 
 **8. Close the cycle.**
@@ -1042,14 +1061,14 @@ Resolve the whole sequence every cycle, even after a decline. Captures use the a
 
 When a Situation **departs**, it moves permanently to a public resolved pile, with its reason: Secured, Salvaged, World-concluded or Sacrificed. Its zone and Intel cease to exist.
 - World powers and specialists assigned there move to the reserve, keeping their used markers and attached permanents unless Secure removed those attachments first; powers also keep their Strain and broken state. A face-down permanent is revealed as it moves. World grogs there stop existing instead, temporary holdings stop existing, permanent World holdings move to the reserve, and attached permanents on the Situation are discarded. Its seals go with it. After a Secure, every World holding in the zone is destroyed instead (step 3).
-- Its prepared Plans become **unbound** and stay prepaid, keeping their Plan markers and any known identity.
+- Its prepared Plans become **unbound** (prepared but no longer placed at a Situation) and stay prepaid, keeping their Plan markers and any known identity.
 
 Any departure makes **recovery due**. Several departures still give only one recovery. At the next Dawn, after refill:
 1. The World publicly chooses where to send its **reserved** permanents (powers, specialists and permanent World holdings), all at once, at no cost, keeping all their history and face; or it leaves them in the reserve. Material already in a live zone does not move through recovery. Zone capacity applies.
-2. Each player then secretly chooses a destination Situation for each of their unbound Plans, or leaves them unbound.
+2. Each player then secretly chooses a live destination Situation for each of their unbound Plans, or leaves them unbound; if no Situation is live, every Plan stays unbound.
 3. Both reveal the destinations together, without revealing any unknown identity.
-4. Bound Plans cannot move through recovery. Recovery is no longer due.
-5. Note which Plans were rebound through recovery. A rebound Plan has not been prepared at its new Situation, for any card that rewards preparation there (such as *Preparations at the Ford*).
+4. Plans placed at a Situation cannot move through recovery. Recovery is no longer due.
+5. Note which Plans were moved through recovery. A moved Plan counts as prepared at its new Situation for invocation, but it has not been prepared there for cards that reward preparation there (such as *Preparations at the Ford*).
 
 ---
 
@@ -1059,11 +1078,17 @@ Any departure makes **recovery due**. Several departures still give only one rec
 
 ### Creatures and holdings
 
-- **Powers, specialists and grogs** are the three **creature** types. Both players have access to all three. A player's **crew** is their whole team of creatures, including grogs. Crew is a collective noun, not a fourth type.
+- **Powers, specialists and grogs** are the three **creature** types. Both players have access to all three. **Crew** (Components) is the collective noun for a player's creatures, not a fourth type.
+
+| Type | Troupe variant | World variant | Tracks |
+|---|---|---|---|
+| **Power** | Aelia: effort and capabilities | card or token in a power slot; Strain, Drive, intervention, anchor | effort / Strain |
+| **Specialist** | starting five: effort and capabilities | token with assignment; intervention and anchor | effort / used marker |
+| **Grog** | hired: carried external source, Fragile | hired or arrived: Bound, local intervention | profile and source state |
 - **Effort belongs to the profile.** The six starting Troupe creatures have effort; grogs and World creatures do not. A creature without printed effort cannot gain effort, lead, assist or join the party. Rest, Regroup, Dawn restoration and effort effects apply only to in-play creatures with printed effort. A grog joins the endeavour as a carried external source instead.
 - A **holding** is a permanent place that produces creature tokens: you go to it to hire labour. Every holding in this game is a **token**. Some, such as *Well Regarded*, are ties to people rather than places; they follow the same rules.
 
-Here, **grog** is the game's shorthand for a hired support token, broader than the usual Ars Magica role. It may include a visiting magus when its profile prints **Magus**. Printed traits determine permissions; the name or the player's description does not add them.
+Here, **grog** is the game's shorthand for a hired support token, broader than the usual Ars Magica role. It may include a visiting magus when its profile prints **Magus**. Printed keywords determine permissions; the name or the player's description does not add them.
 
 ### Factions
 
@@ -1092,7 +1117,7 @@ A grog's faction is its creator's. For Hire, use the holding's faction, even whe
 - **The World** may have at most **one holding in each zone**. A World **muster point** lets the World hire that faction's grog in its zone.
 - **The Troupe** keeps its holdings at the **covenant**, a public Troupe area that holds at most **four**. The Troupe starts with *Greybank's Gatehouse* there. At most **three** Troupe grogs can wait at the covenant.
 - **Hire** (a Day action for either player): pay the holding's hire price, and create one grog token from a holding you control.
-  - The World's grog goes into that holding's zone, Bound to that Situation, if a support place is free.
+  - The World's grog goes into that holding's zone, Bound to that Situation, if a support place is free. Its grog profile is public, so the grog enters face up.
   - The Troupe's grog goes to the covenant.
   - The grog is the named profile in that holding's row. Record no source: its capabilities come from its printed profile and any applicable active holdings (see *Live grog profiles*).
   - Hire is **illegal** if the token would have no room: no free support place in the zone, or three Troupe grogs already at the covenant. You cannot Hire from a holding in the reserve, because permanents in reserve have no abilities.
@@ -1103,6 +1128,8 @@ A grog's faction is its creator's. For Hire, use the holding's faction, even whe
   - When a Situation is **Secured**, every holding in its zone is destroyed. Attachments follow the [Secure cleanup rule](#attachments-when-pieces-leave).
   - Rewards and the destruction of holdings happen at **Aftermath step 3**, with departures.
   - Troupe holdings never leave play, except by the discard allowed when gaining a holding at a full covenant (below).
+
+**Holding roles.** These are roles, not separate types. A World holding from an escalation line is **temporary**; one gained as a reward or created by a printed card is **permanent**. A **reward holding** is one a Situation prints for an outcome; a **muster point** is one of the eight faction holdings used for default arrival grogs (see *Escalation lines*).
 
 **Gaining a Troupe holding.** A printed reward or card effect may grant the named holding as a token at the covenant. The limit is four holdings. If already at four, the Troupe may first discard one of its holdings; otherwise the new holding is not created. This gain creates no grog: a later Hire takes its own Day action and payment, and requires room under the three-waiting-grog limit. A card that names a choice of holdings grants only one of those choices, not any other holding.
 
@@ -1150,7 +1177,7 @@ Grogs share a zone's **four support places** with specialists. Powers use the po
 
 - **Carrying:** at Dusk, a grog at the covenant may be **carried** in place of a tool. It counts against the limit of two carried items.
 - **Contributing:** at allocation, a carried grog may be the attempt's **one external source**, contributing one capability from its applicable profile at that profile's level.
-- A profile offering a choice of capabilities supplies **one** mode at final allocation, frozen with the package; it never supplies several clauses. The Willing Hand instead fixes its one capability when Hired. A Magic contribution makes the normal base Cast; Magic alone does not confer the Magus trait.
+- A profile offering a choice of capabilities supplies **one** mode at final allocation, frozen with the package; it never supplies several clauses. The Willing Hand instead fixes its one capability when Hired. A Magic contribution makes the normal base Cast; Magic alone does not confer the Magus keyword.
 - **Limits:** it has no effort or anchor, cannot lead or assist, cannot be boosted, and is used at most once per Night.
 - **After the Night:** every Troupe grog is **Fragile**: if the endeavour overruns, every carried grog leaves play. Otherwise carried grogs return to the covenant.
 - **It counts as a carried tool** for every rule, including Stun, the ban on tools at *Court Where Borrowed Wonders Fail*, Casts, and Drives that count contributions. The only exceptions are the two above: an overrun destroys it, and otherwise it returns to the covenant.
@@ -1163,18 +1190,18 @@ Each Situation prints one **escalation line**: which creatures or holdings **arr
 - **When:** an arrival happens **each time** the Situation advances to that position, even if it has been there before. Passing a position counts as reaching it: a Situation entering play at II or III, as the starting five do at setup, resolves the arrivals for every position up to its start, in track order.
 - **Moving back brings nothing.** Steer, a power break or any other backward move creates no arrival, and returning to a position by moving back does not count as advancing to it. A Situation that later advances into a position again resolves that position's arrival again. A Situation that stays at its final position at Dawn does not move and gets no arrival. Arrivals are not panel effects: only the current panel applies.
 - **Order:**
-  - at Dawn, choose **all** refills after drift, then resolve the arrivals of every Situation that advanced or entered, in creation order, **before** recovery; new refill Situations wait for this shared arrival step;
+  - at Dawn, choose **all** refills after drift, then resolve the arrivals of every Situation that advanced or entered, in creation order, **before** recovery; new refill Situations wait for this shared arrival step; if more than one arrival in the same step names the same Unique power, the first in creation order summons it and later arrivals naming it do nothing;
   - outside Dawn, when a Situation enters play, immediately;
   - after the Troupe accepts *Shelter on Their Terms*, at Challenge step 4, when the Situation moves.
 - **What arrives:**
   - *a grog*: a World grog of the Situation's faction, Bound to it. Unless the effect names another grog profile, use the printed base profile from that faction's muster-point row in the [Holdings table](#holdings): the first eight rows, from *The Bailiff's Muster Hall* through *The Commission's Hall*. A Hunt arrival is a Hob with Ethereal; a Failing Market arrival is a Debt Collector with Crime, not an Account-Caller. This creates no holding; the grog has the same named profile as one Hired from that row;
-  - *a specialist token*: that profile, unused, face up or face down under Hidden;
-  - *a power token*: that World power, at Strain 0, face up or face down under Hidden, in the World power slot;
+  - *a specialist token*: that profile, unused, face up (its public entry names it);
+  - *a power token*: that World power, at Strain 0, face up (its public entry names it), in the World power slot;
   - *its muster point*: that faction's World holding, as a **temporary** holding.
 - **Quiet:** a Situation may print no arrivals at all.
-- **World powers are Unique.**
-  - A named power cannot be deployed, Relocated or sent to a zone by recovery while **another** power with the same name is in play, in a zone or in the reserve, face up or face down.
-  - **Summoning.** When an arrival names a power that is already in play, it **summons** that power instead of creating a token. If this Situation's power slot is free, the existing power moves here immediately, keeping its Strain, broken state, used marker, Drive marker and attached permanents, and is revealed if it was face down. If the slot is occupied, nothing arrives. This covers the seed power too: *Conjunction Above the Unfinished Tower* summons *Custodian Under Water* wherever it is.
+- **World powers are Unique, and a card and a token copy with the same rules name are the same power** (see *Unique*, chapter 12).
+  - A named power cannot be deployed, Relocated or sent to a zone by recovery while **another** power with the same name is in play, in a zone or in the reserve, face up or face down. A card and a token copy with the same rules name are the same power: if the named card is in hand while its token copy is in play, the card may be Deployed onto that copy. Replace the copy with the card in the same slot, keeping its Strain, broken state, used and Drive markers, attachments and face.
+  - **Summoning.** When an arrival names a power that is already in play or in the reserve, it **summons** that power instead of creating a token. If this Situation's power slot is free, the existing power moves here immediately, keeping its Strain, broken state, used marker, Drive marker and attached permanents, and is revealed if it was face down. If the slot is occupied, nothing arrives. This covers the seed power too: *Conjunction Above the Unfinished Tower* summons *Custodian Under Water* wherever it is.
   - **Summoning during Night.** Arrivals caused by accepting *Shelter on Their Terms* resolve at step 4, including summoning. A summoned power leaves its old zone immediately; its printed **here** now means the destination. It is absent from the active zone for the rest of this attempt and later beats unless another effect moves it back. Later commitments, Casts and other events at the old zone cannot fire its Drive. Events already resolved keep their Strain and fired markers; earlier events at the destination are not replayed. The current Challenge continues at its original Situation with the chosen intervention and Reply; summoning grants no additional intervention or Reply and does not cancel Shelter's modifier.
 - **Capacity:** an arrival with no free place is not created. If the power slot already holds a power, a power token does not arrive.
 - **Printed entries:** a minor Situation's escalation line prints at most two arrival entries, and never a power. A major's prints at most three, at most one of them a power. An entry can arrive again each time its position is advanced into; capacity and Unique summoning still limit what appears.
@@ -1204,17 +1231,17 @@ For example, Securing *Below the Drowned Scriptorium* gains *Friends at the Arch
 
 *Everybody in Wernford is known for something: the bailiff's men by their badges, the fey by the way they vanish, the moneylender by what he charges. Learn the words and you can read anyone.*
 
-A **tag** is a word printed on a card or a reference card that gives it a rule, or that other cards can name. Every component uses the same tags: crew, tools, Plans, creatures, holdings, Situations and their panels. A component either has a tag or it does not. Duplicate tags do not add together. For simultaneous Potent ratings use the highest N; Cheap/Costly combine by payment as described below.
+A **keyword** (also called a tag) is a word printed on a card or a reference card that gives it a rule, or that other cards can name. Every component uses the same keywords: crew, tools, Plans, creatures, holdings, Situations and their panels. A component either has a keyword or it does not. Duplicate keywords do not add together. For simultaneous Potent ratings use the highest N; Cheap/Costly combine by payment as described below.
 
-### Tags at the table
+### Keywords at the table
 
-| Tag or printed word | Rule |
+| Keyword or printed word | Rule |
 |---|---|
 | **Ethereal** | The first paid intervention or committed contribution consumes it. Remove it at that attempt's close, even if cancelled or suppressed. A reveal, carrying it or a compulsory Drive is not use. |
-| **Bound** | Leaves play when its bound Situation departs. World grogs are Bound by their ordinary rules; temporary holdings and attachments on Situations also use this rule. |
-| **Fragile** | Leaves play if the endeavour it is carried on overruns. Every Troupe grog is Fragile by its ordinary rules. |
-| **Hidden** | Any World creature may enter face down; see chapter 9. This changes no price, capacity or ability. |
-| **Unique** | Only one with this rules name may be in play, counting the reserve. Every World power is Unique. An escalation naming an existing Unique World power summons it instead of making a copy. |
+| **Bound** | Leaves play when its bound Situation departs. World grogs are Bound by their ordinary rules; temporary holdings and attachments on Situations also use this rule. This is the lifetime sense; a Plan is placed, not Bound. |
+| **Fragile** | Reminder of the overrun rule (chapter 4): a carried Troupe grog leaves play if its endeavour overruns. Every Troupe grog has this lifecycle rule. |
+| **Hidden** | A World creature may enter face down unless a public entry names its profile; see chapter 9. This changes no price, capacity or ability. |
+| **Unique** | Only one with this rules name may be in play, counting the reserve; a card and a token copy are the same power. Every World power is Unique. An escalation naming an existing Unique World power summons it instead of making a copy. |
 | **Barred (X)** | X cannot contribute or use abilities here while the printed restriction applies. At Court Where Borrowed Wonders Fail, this bars tools at Securing at III–IV. |
 | **Cheap (payment) N** | Reduce that Supply payment by N. |
 | **Costly (payment) N** | Increase that Supply payment by N. |
@@ -1222,13 +1249,13 @@ A **tag** is a word printed on a card or a reference card that gives it a rule, 
 | **Attach** | This permanent enters on its printed legal host and follows that host. See Attached permanents below. |
 | **Anchor** | A creature's printed weak point. A clean anchor breaks a power with Strain without moving its Situation, or removes a specialist or grog. An earlier Drive break resolves normally; chapter 7 explains continuing that anchor attempt. Only a grog whose profile has an anchor uses the two different capability-1 clauses fixed at declaration. |
 | **Magus, Crime, factions, domains and details** | Printed words other cards may name. They give no unprinted ability. Magic capability alone does not mean Magus. A detail does not imply its parent domain. |
-| **Arcane / Engineering** | The current panel gives this word to its Situation; only cards that name it care. Engineering appears in the optional Advanced Situations module, not the base pool. |
+| **Arcane / Engineering** | The current panel gives this word to its Situation; only cards that name it care. Engineering appears only in the optional Advanced Situations module (not included in this release), not the base pool. |
 | **Spell** | Invoking this Plan records a Cast. Preparing it does not. |
 | **Stunned / Fatigued** | Stun ends at Dawn. Fatigue becomes old at Dawn; old Fatigue clears at cycle close. Rest removes either age. See chapters 5–6. |
 
 **Grog keywords.** A grog profile prints **zero or one keyword**: for example Ethereal, Potent 2, Cheap 1, Crime or Magus. Bound for World grogs and Fragile for Troupe grogs are their ordinary lifecycle rules, not extra printed keywords. An attached permanent can add its printed effect without changing the grog profile's keyword count.
 
-An Ethereal source is consumed when used but stays in play until the attempt ends. See [Ethereal at attempt close](#ethereal-at-attempt-close) for early endings and cleanup order.
+An Ethereal piece is consumed when used but stays in play until the attempt ends. See [Ethereal at attempt close](#ethereal-at-attempt-close) for early endings and cleanup order.
 
 **Payment order.** Start with the declared Supply price, including the chosen safe/Overdrive price for a World power. Apply the largest applicable Cheap and the largest applicable Costly once each, then stop at 0 and pay once. The World's hand-play surcharge is one Costly modifier, not an extra payment afterward. These words change Supplies, never responses, effort or Day actions. They do not change payments already made. A global panel price applies to both players.
 
@@ -1267,7 +1294,7 @@ See *Cheap* and *Costly* in chapter 12. A global panel effect applies to both pl
 
 - **Targets and control.** Choose any target meeting the printed type, location, state and timing requirements, regardless of controller, including your own. Permanent targets are in play unless the effect names another area. Prepared Plans may be targeted on the table without being permanents; a resolving intervention may be targeted in its printed window. Choosing a target changes neither its owner nor controller and gives no permission to use its abilities, cards or resources. Pay costs with your own resources unless the effect says otherwise. A missing effort, Strain or anchor is not a value of 0; the shared creature type does not supply it. Printed requirements that a modifier must change an attempt still apply. Owner means the player whose deck, setup or card effect provided the permanent; controller is the player who controls it. No rule changes either, and 'regardless of controller' changes neither.
 
-- **Results, then fiction.** A card's rules say exactly what changes, when and at what cost. Its flavour is an optional explanation of how that result happens. Talking a troll guard out of a boring duty and leaving it a meal laced with a sleeping potion can describe the same printed effect. Neither story adds an actor, class, method or fictional-appropriateness test. Apply the printed capabilities, traits, costs and permissions; players may describe the result in their own way.
+- **Results, then fiction.** A card's rules say exactly what changes, when and at what cost. Its flavour is an optional explanation of how that result happens. Talking a troll guard out of a boring duty and leaving it a meal laced with a sleeping potion can describe the same printed effect. Neither story adds an actor, class, method or fictional-appropriateness test. Apply the printed capabilities, keywords, costs and permissions; players may describe the result in their own way.
 - **Satisfying versus clearing.** A clause is satisfied by enough matching capability, or by an explicit effect that says it counts as satisfied. Conceding clears an unmet clause without satisfying it.
 - **Different things stay different.** Stopping a person from being allocated is different from suppressing a contribution that was paid for. Cancelling a pending effect is different from removing its source after it has acted. A power break removes its ongoing modifiers, restrictions and suppression on an unresolved attempt, including effects already applied at step 4; an instantaneous Supply gain or loss already resolved at step 4 remains and is neither reversed nor replayed by a later break or requirement reread.
 - **Every effect** names who acts, when, the target, the cost, how long it lasts and what persists. **"Here"** means the card's own Situation, or the active Situation for a Plan played from hand. A target must be legal when it is declared and when the effect resolves, unless the effect says otherwise. A target that disappears gives no new choice and no refund.
@@ -1433,7 +1460,7 @@ are outside this isolated example.
 
 *The charter is safe. The river is past its banks. At the observatory the conjunction has come and gone. One clean job cannot settle every account in the district.*
 
-**The position.** It is cycle **5**, at Aftermath. Before awarding any pending points, the Troupe has **4 points** and the World has **3 points**. Five Situations are live:
+**The position.** It is cycle **5**, at Aftermath. Before awarding any recorded points, the Troupe has **4 points** and the World has **3 points**. Five Situations are live:
 
 | Situation | Position | Relevant state |
 |---|---|---|
@@ -1717,11 +1744,11 @@ Not a spell. Invoking this Plan reserves the external slot for this attempt. At 
 
 **The Route We Prepared** · *Plan, cost 2*
 Window: Reply to a stage Challenge or Work an anchor.
-Contribute Stealth 2 OR Lockwork 2; choose at final allocation. Uses the one external contribution slot. Not a spell.
+Contribute Stealth 2 OR Lockwork 2; choose at final allocation. Uses the one external slot. Not a spell.
 
 **A Working Held in Reserve** · *Plan, cost 2*
 Window: Reply to a stage Challenge or Work an anchor.
-Spell. Contribute Magic 2. Uses the one external contribution slot. Cast on invocation, not again for allocation.
+Spell. Contribute Magic 2. Uses the one external slot. Cast on invocation, not again for allocation.
 
 **The Answer Already Sent** · *Plan, cost 2*
 Window: Reply to an intervention.
@@ -1729,23 +1756,23 @@ Cancel that intervention's effect. Already paid costs and recorded Casts remain.
 
 **Hold the Result Together** · *Plan, cost 2*
 Window: Reply to a stage Challenge or Work an anchor while the endeavour is at Securing.
-Spell. Contribute Magic 2 OR Lore 2; choose at final allocation. Uses the one external contribution slot. Cast on invocation, even when supplying Lore, and not again for allocation.
+Spell. Contribute Magic 2 OR Lore 2; choose at final allocation. Uses the one external slot. Cast on invocation, even when supplying Lore, and not again for allocation.
 
 **The Reserve We Kept** · *Plan, cost 1*
 Window: Reply to an Undertaking or Securing stage Challenge with a surviving pending intervention that will add or raise a requirement.
-Invoke only if the intervention on this attempt is still pending and will add a requirement or increase a requirement's level. Contribute Lore 2 OR Influence 2; choose at final allocation. At least one offered capability must match the current route, including that pending modifier, when invoked. Uses the one external contribution slot. Not a spell. Later loss of the modifier neither refunds this Plan nor permits an unprinted contribution.
+Invoke only if the intervention on this attempt is still pending and will add a requirement or increase a requirement's level. Contribute Lore 2 OR Influence 2; choose at final allocation. At least one offered capability must match the current route, including that pending modifier, when invoked. Uses the one external slot. Not a spell. Later loss of the modifier neither refunds this Plan nor permits an unprinted contribution.
 
 **The Weight We Can Bear** · *Plan, cost 2*
 Window: Reply to a stage Challenge or Work an anchor.
-Contribute Force 2 OR Influence 2; choose at final allocation. Uses the one external contribution slot. Not a spell.
+Contribute Force 2 OR Influence 2; choose at final allocation. Uses the one external slot. Not a spell.
 
 **Measure Twice, Descend Once** · *Plan, cost 1*
 Window: Reply to an Approach stage Challenge or Work an anchor.
-Contribute Lore 2. Uses the one external contribution slot. Not a spell. It cannot be invoked for an Undertaking or Securing stage Challenge.
+Contribute Lore 2. Uses the one external slot. Not a spell. It cannot be invoked for an Undertaking or Securing stage Challenge.
 
 **What the Rubble Revealed** · *Plan, cost 1*
 Window: Reply to a stage Challenge or Work an anchor.
-Invoke only if an earlier stage Challenge in this endeavour ended without clearing a stage; Prevented and Negated stage attempts count, but failed anchor attempts do not. Contribute Lockwork 2 OR Lore 2; choose at final allocation. Uses the one external contribution slot. Not a spell. It does not restore a beat or undo any earlier spending.
+Invoke only if an earlier stage Challenge in this endeavour ended without clearing a stage; Prevented and Negated stage attempts count, but failed anchor attempts do not. Contribute Lockwork 2 OR Lore 2; choose at final allocation. Uses the one external slot. Not a spell. It does not restore a beat or undo any earlier spending.
 
 **Names Written Before Nightfall** · *Plan, cost 1*
 Window: Reply to a Reconnoitre declared to gain Intel.
@@ -1806,7 +1833,7 @@ Enhance: Choose any holding whose current grog profile lists fixed Force or Lore
 
 ## World powers
 
-Each profile gives its intervention effect, Drive event and anchor. Use [Powers](#7-powers) for intervention windows, payment and Strain; [Hidden World creatures](#hidden-world-creatures) for entry; and [Unique](#tags-at-the-table) for duplicate names.
+Each profile gives its intervention effect, Drive event and anchor. Use [Powers](#7-powers) for intervention windows, payment and Strain; [Hidden World creatures](#hidden-world-creatures) for entry; and [Unique](#keywords-at-the-table) for duplicate names.
 
 **The Watching Bell** · *Power, cost 2 · controller: World · Relocate 2 · faction: the New Mills · keyword: none*
 Intervention: add Magic 1 to this attempt, within the clause and level limits.
@@ -1884,7 +1911,7 @@ Window: intervention on a stage Challenge.
 Add Force 1 to this attempt's chosen route. If this physical Plan was actually prepared during a Day at this same Situation, and has stayed prepared there continuously until invocation, add Force 2 instead. Apply the usual clause and level limits; invocation must change a requirement. The addition ends with this attempt. Recovery to hand, or becoming unbound, clears the prepared benefit. Free rebinding does not earn it; Recovering it and then paying for a new Day Prepare may earn it again.
 
 **The Bailiff's New Posting** · *Plan, cost 1*
-Window: Day action from hand only; cannot be prepared or invoked at Night.
+Window: Day action from hand only; cannot be prepared or used at Night.
 Spend one Day action and pay this card's printed cost. Choose one power assigned to a live Situation, and a different live Situation with an empty power slot that can receive that power. Move the power there without changing its owner or controller, then discard this Plan. Strain, broken state, and its used and Drive markers are unchanged; its attached permanents stay attached. Earlier events at the destination do not trigger or use up its Drive after the fact; its next qualifying event can fire only if its Drive marker is unused. The power's printed "here" now means its destination. An occupied destination is illegal. This is an exception to the rule that powers do not move; it grants no extra Day action or response window. This Plan is played as a Day action, not invoked or bound to a Situation. It does not count as the World invoking a Plan and is not a Cast, so it cannot trigger a Drive that needs either. Check all costs and targets before taking the action, pay once, resolve and discard. It cannot retrieve a power from the reserve.
 
 **Shelter on Their Terms** · *Plan, cost 2*
@@ -1933,13 +1960,13 @@ World Day action from hand only. Choose a live zone with an empty holding slot. 
 
 **Transfer Preparations** · *Plan, cost 1*
 Window: Day action from hand only; cannot be prepared or used at Night.
-World Day action from hand only. Choose any prepared Plan bound to a live Situation and a different live Situation. Reveal that Plan, make it unbound, then bind that same physical card face up at the named destination with its existing numbered marker. It keeps its owner, controller, prepaid status and all knowledge of its identity. It still counts against its controller's three-prepared-Plan limit. This does not refund or repay its printed price, invoke it, record a Cast or transfer control of it. It was not prepared at its new destination: any continuous-same-Situation benefit, including *Preparations at the Ford*, is cleared. Discard this Day Plan.
+World Day action from hand only. Choose any prepared Plan bound to a live Situation and a different live Situation. Reveal that Plan, make it unbound, then place that same physical card face down at the named destination with its existing numbered marker; its identity stays known. It keeps its owner, controller, prepaid status and all knowledge of its identity. It still counts against its controller's three-prepared-Plan limit. This does not refund or repay its printed price, invoke it, record a Cast or transfer control of it. It was not prepared at its new destination: any continuous-same-Situation benefit, including *Preparations at the Ford*, is cleared. Discard this Day Plan.
 
 **Guard the Weak Point** · *Plan, cost 1*
 Window: intervention on Work an anchor with at least one current requirement below 3. Name one existing clause below 3 and increase it by 1, capped at 3, for this attempt. It cannot add a capability. It does not change the printed anchor for later attempts. Follow the normal Night Plan rules.
 
 **Everyone Has a Better Offer** · *Plan, cost 1*
-Window: intervention on a Securing stage Challenge with an existing Influence clause below 3, while World will have fewer than 12 Supplies after paying for this invocation. Name that Influence clause. The Troupe chooses before its Reply: World gains 1 Supply, maximum 12; or increase the named Influence clause by 1, capped at 3, for this attempt. Apply only the chosen effect at step 4 if the intervention survives. Follow the normal choice and Night Plan rules.
+Window: intervention on a Securing stage Challenge with an existing Influence clause below 3, while the World has fewer than 12 Supplies before paying for this invocation. Name that Influence clause. After the intervention's Drives and breaks, the Troupe chooses before its Reply: World gains 1 Supply, maximum 12; or increase the named Influence clause by 1, capped at 3, for this attempt. Apply only the chosen effect at step 4 if the intervention survives. Follow the normal choice and Night Plan rules.
 
 ---
 
@@ -1986,7 +2013,7 @@ Pay 1 response and 1 Supply. Increase the existing Lore clause by 1, to a maximu
 **Practical Deputy** · *Specialist, cost 2 · controller: World · Relocate 1 · faction: the Lord's Writ · keyword: none*
 Anchor: Influence 2.
 Window: local intervention on a stage Challenge; once per Night.
-Pay 1 response and 1 Supply. Add Force 1 to this attempt. With the optional Advanced Situations module, if this Situation currently has Engineering, you may instead add Force 1 **and** Stealth 1 as the single intervention. Engineering is absent from the base pool; the ordinary Force option remains available there. Every chosen addition must legally change the requirements within the clause and level limits, or that option is illegal.
+Pay 1 response and 1 Supply. Add Force 1 to this attempt. With the optional Advanced Situations module (not included in this release), if this Situation currently has Engineering, you may instead add Force 1 **and** Stealth 1 as the single intervention. Engineering is absent from the base pool; the ordinary Force option remains available there. Every chosen addition must legally change the requirements within the clause and level limits, or that option is illegal.
 
 **Bound Savant** · *Specialist, cost 2 · controller: World · Relocate 1 · faction: the River · keyword: Magus*
 Anchor: Magic 2.
@@ -2271,7 +2298,7 @@ This Situation pays no Hold income.
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Lore 2<br>B: Influence 2 | ◆ A: Magic 2 AND Lockwork 1<br>B: Lore 2 AND Influence 1 | A: Magic 2<br>◆ B: Force 2 AND Stealth 1 | — |
-| II (tight) | ◆ A: Lore 2<br>~~B: Influence 2~~ | ◆ A: Magic 2 AND Lockwork 1<br>~~B: Lore 2 AND Influence 1~~ | ~~A: Magic 2~~<br>◆ B: Force 2 AND Stealth 1 | This Situation has the trait Arcane. |
+| II (tight) | ◆ A: Lore 2<br>~~B: Influence 2~~ | ◆ A: Magic 2 AND Lockwork 1<br>~~B: Lore 2 AND Influence 1~~ | ~~A: Magic 2~~<br>◆ B: Force 2 AND Stealth 1 | This Situation has the keyword Arcane. |
 | III (tight) | ◆ A: Lore 2<br>~~B: Influence 2~~ | ◆ A: Magic 2 AND Lockwork 1<br>~~B: Lore 2 AND Influence 1~~ | ~~A: Magic 2~~<br>◆ B: Force 2 AND Stealth 1 | Arcane. Open exchange (global): Plans are **Cheap 1** while this applies. Preparation pays the reduced cost once; a later invocation of that prepared Plan stays free. |
 | IV (tight) | ◆ A: Lore 2<br>~~B: Influence 2~~ | ◆ A: Magic 2 AND Lockwork 1<br>~~B: Lore 2 AND Influence 1~~ | ~~A: Magic 2~~<br>◆ B: Force 2 AND Stealth 1 | Arcane is absent. Conflicting commitments (global): newly paid Plans are **Costly 1**. Fully prepaid Plans stay free to invoke; there is no retroactive top-up. |
 | V (final, tight) | ◆ A: Lore 2<br>~~B: Influence 2~~ | ◆ A: Magic 2 AND Lockwork 1<br>~~B: Lore 2 AND Influence 1~~ | ~~A: Magic 2~~<br>◆ B: Force 2 AND Stealth 1 | — |
@@ -2621,17 +2648,17 @@ The particular transformations are:
 | **The Merchant of Unlikely Certainties** | The named source clause must still be level 1 and the chosen destination capability must still be absent. Replace that one clause with the chosen capability at level 2. This is a replacement, not an addition or raise; it never creates a fourth clause. Potent does not affect it. |
 | **The Visitor Who Knows a Better Way** | Both named capability clauses must still exist and have unequal levels. Exchange their **current** levels, without adding or removing a capability. Only the capability names are fixed: never record or reuse their earlier numeric levels. Equal levels or a missing clause make the exchange do nothing. Potent does not affect it. |
 
-All named choices stay fixed throughout the attempt. These rules do not broaden a card's window, targets or permissions. A later power break ends its ongoing modifiers, restrictions and suppression, including effects already applied at step 4; an already-resolved instantaneous Supply gain or loss is neither reversed nor repeated. At the final check, use the current requirements against the **frozen sources**: do not change the declared route, reallocate sources, add a boost or record another Cast.
+An action is legal if its printed conditions are met; an action whose effect would change nothing still resolves. Reconnoitre additionally needs at least one available mode (Intel below 2, or a face-down item to reveal). All named choices stay fixed throughout the attempt. These rules do not broaden a card's window, targets or permissions. A later power break ends its ongoing modifiers, restrictions and suppression, including effects already applied at step 4; an already-resolved instantaneous Supply gain or loss is neither reversed nor repeated. At the final check, use the current requirements against the **frozen sources**: do not change the declared route, reallocate sources, add a boost or record another Cast.
 
 ## Ethereal at attempt close
 
-The first **paid intervention** or **committed contribution** consumes an Ethereal source. Mark it consumed, but keep it in play until the attempt closes, with its state and permissions intact. Reveal, carrying, declaration and a compulsory Drive are not use. A cancelled intervention or suppressed contribution still consumes its source. A consumed source gains no second use; a World power can still break and lose its unresolved obstruction before cleanup.
+The first **paid intervention** or **committed contribution** consumes an Ethereal piece. Mark it consumed, but keep it in play until the attempt closes, with its state and permissions intact. Reveal, carrying, declaration and a compulsory Drive are not use. A cancelled intervention or suppressed contribution still consumes its source. A consumed source gains no second use; a World power can still break and lose its unresolved obstruction before cleanup.
 
 Whenever an attempt ends, including an early ending from **Prevent** or **Negate**:
 
 1. Resolve the attempt's outcome first, including the ordinary consequences if it ends or overruns the endeavour. Paid costs, recorded Casts and frozen contributions remain; cleanup does not undo them.
 2. Discard the invoked Plans normally.
-3. Remove each consumed Ethereal source still in play, and apply the attachment rule below if it was a host. A removed token stops existing; a removed card goes to its owner's discard pile. If a source already left play, do not remove it again.
+3. Remove each consumed Ethereal piece still in play, and apply the attachment rule below if it was a host. A removed token stops existing; a removed card goes to its owner's discard pile. If a source already left play, do not remove it again.
 
 A carried grog already destroyed by an overrun is not removed a second time.
 
@@ -2659,15 +2686,16 @@ Section numbers refer to Part One.
 | **Aftermath** | The scoring phase at the end of each cycle. | 10 |
 | **Anchor** | A creature's printed weak point. Work a revealed anchor here; a power must be unbroken at declaration. An earlier Drive break retreats normally; finish the paid attempt without a second break. No anchor is supplied by a type name. | 4, 7, 12 |
 | **Approach, Undertaking, Securing** | The three stages of an endeavour, cleared in that order. | 4 |
-| **Arcane, Engineering** | Traits a panel gives its Situation while current. *Bound Savant* reads Arcane; *Practical Deputy* reads Engineering, supplied by the optional Advanced Situations module. | 12 |
+| **Arcane, Engineering** | Keywords a panel gives its Situation while current. *Bound Savant* reads Arcane, which is in the base pool; *Practical Deputy* reads Engineering, supplied only by the optional Advanced Situations module (not included in this release). | 12 |
 | **Arrival** | A creature or holding that an escalation line brings, free, each time its Situation advances to (or past) a position. Moving back brings none. | 11 |
 | **Assistant** | The optional second person in a Challenge. Pays 1 effort and must contribute a matching capability. | 5 |
 | **Attach, attached permanent** | A permanent with a legal host. | [Attached permanents](#attached-permanents); [cleanup order](#attachments-when-pieces-leave) |
+| **Attempt** | One Challenge or Work an anchor transaction, ending in clear, fail, Prevent or Negate. | 5 |
 | **Available effort** | Effort above zero that is not reserved for a leader. | 5 |
 | **Barred (X)** | X cannot contribute or use abilities here. Court at III–IV bars tools at Securing. | 12 |
 | **Beat, beat budget** | One Night action uses one beat. Each endeavour has six beats. | 4 |
 | **Boost** | A push or a Vis; at most one per attempt. | 5 |
-| **Bound** | A piece whose lifetime is tied to its Situation. | [Tags](#tags-at-the-table); [World grogs](#world-grogs) |
+| **Bound** | A piece whose lifetime is tied to its Situation. This is the lifetime sense only; a Plan is placed at a Situation, not Bound. | [Keywords](#keywords-at-the-table); [World grogs](#world-grogs) |
 | **Break** | Reaching Strain 3 breaks a power immediately, stops its ongoing obstruction and retreats one position. A break caused by the clean anchor itself omits that retreat. | 7 |
 | **Cap (Situation income)** | At most 4 points from conclusions and Holds per Aftermath. Unpaid conclusions still give printed holding rewards and depart. | 1, 10 |
 | **Capability** | Lockwork, Stealth, Influence, Force, Lore or Magic. | 2 |
@@ -2677,11 +2705,12 @@ Section numbers refer to Part One.
 | **Cheap, Costly** | Cost tags: a payment costs N less or more. Apply the largest of each once, then stop at 0. | 12 |
 | **Clause** | One capability requirement in a route, such as *Lore 2*. | 2 |
 | **Clean** | No clause was conceded; an explicit clause-satisfaction effect is allowed. Describes the result, not moral worth. | 5 |
+| **Clear** | A stage Challenge in which every clause is met at step 7; the next stage follows, or Securing ends the endeavour. | 5 |
 | **Committed** | A member of the declared party. | 3 (Dusk) |
 | **Complicate** | A World intervention: 2 Supplies to raise an existing requirement by 1. | 4 |
 | **Concede** | At a stage's check, pay +1 World point per unmet clause to clear it and become Salvaging, with no extra beat. Last-beat Securing ends Salvage; a last-beat nonfinal stage overruns. | 5 |
 | **Conclude, World-concluded** | A final-position Situation departs at Aftermath unless it is the Secured or Salvaged target. Its World points are subject to the cap; its printed holding reward is still gained. | 2, 10 |
-| **Containment, Contain** | Reducing a power's Strain, during Day or at Aftermath step 1. | 7 |
+| **Containment, Contain** | Reducing a power's Strain. Day: pay 1 Supply for −2. Aftermath step 1: discharge one response plus 1 Supply for −1. | 7 |
 | **Counter** | A physical marker for a resource or state: Supplies, Vis, Intel, effort, Strain, Fatigue and so on. Not a permanent. | Components |
 | **Counter-Magic** | Suppresses every Magic contribution at step 6. | 5 |
 | **Covenant** | The Troupe's public area for its holdings (at most four) and waiting grogs (at most three). | 11 |
@@ -2706,10 +2735,11 @@ Section numbers refer to Part One.
 | **Endeavour** | The Troupe's Night attempt on one Situation. | 4 |
 | **Enhance** | A printed upgrade to one holding's current grog profile. | [Enhancing holdings](#enhancing-holdings) |
 | **Escalation line** | A Situation's printed list of arrivals, by position. | 11 |
-| **Ethereal** | A source consumed by its first use and removed at attempt close. | [Tags](#tags-at-the-table); [Ethereal cleanup](#ethereal-at-attempt-close) |
+| **Ethereal** | A piece consumed by its first use and removed at attempt close. | [Keywords](#keywords-at-the-table); [Ethereal cleanup](#ethereal-at-attempt-close) |
 | **External source** | One carried tool or grog, or a contribution Plan invoked in Reply. An eligible Plan may instead reserve that slot for clause satisfaction without contributing. | 5 |
-| **Face down** | A World creature or prepared Plan conceals its unknown identity. Generic opening/Recruit profiles and hand power choices may be private; entry source, destination, type and costs stay public. A named public source identifies its creature, which enters face up. A known Plan may remain face down. | 9 |
+| **Face down** | A World creature or prepared Plan conceals its unknown identity. Generic opening/Recruit profiles and hand power choices may be private; entry source, destination, type and costs stay public. A named public entry identifies its creature, which enters face up. A known Plan may remain face down. | 9 |
 | **Faction** | Any force with an agenda in the district, at any scale: a person, a haunting, an institution, a coming change or a collapse. In this game: the Lord's Writ, the River, Common Opinion, the Unquiet Dead, the New Mills, the Fae Queen's Hunt, the Failing Market or the Commission. No rules except where a rule or card names it. | 11 |
+| **Fail** | A stage Challenge or anchor attempt that does not meet every clause; the beat is spent and the stage is not cleared. | 5 |
 | **Fatigue** | Tiredness. A fatigued person can't push; Dawn raises effort to 1 if lower, never reduces it. *New* and *old* sides. | 6 |
 | **Final position** | The last position on a Situation's track. | 2 |
 | **Fragile** | A carried piece lost when its endeavour overruns. | [Troupe grogs](#troupe-grogs) |
@@ -2717,20 +2747,20 @@ Section numbers refer to Part One.
 | **Grog profile** | A grog name's printed profile. Each active holding its controller controls that creates that name also applies its current profile: use the highest level for each capability, with alternatives as OR. | [Grog profiles](#grog-profiles) |
 | **Hand** | The private cards a player holds; opening hand five, draw at Dawn, hand limit 7 checked at Dusk. | Components |
 | **Hard route (◆)** | The route that stays open from the tight threshold on. | 2 |
-| **Hidden** | Any World creature may enter face down, without a prerequisite or price change. Revealed creatures stay face up. | 9 |
+| **Hidden** | A World creature may enter face down unless a public entry names its profile; no prerequisite or price change. Revealed creatures stay face up. | 9 |
 | **Hire** | The Day action that creates a grog from a holding. | [Holdings and Hire](#holdings-and-hire) |
-| **Hold, Hold position** | Normally the position before the final one. At Aftermath step 4, a Situation still live after departures, at or past Hold and with Hold unpaid, offers 1 World point. If paid, mark it used and reduce its later conclusion by 1. Hold: none pays no Hold income. | 1, 10 |
+| **Hold, Hold position** | Normally the position before the final one. Hold position and Hold income are unrelated to a holding (chapter 11). At Aftermath step 4, a Situation still live after departures, at or past Hold and with Hold unpaid, offers 1 World point. If paid, mark it used and reduce its later conclusion by 1. Hold: none pays no Hold income. | 1, 10 |
 | **Holding** | A token producer with its own current grog profile. | [Holdings and Hire](#holdings-and-hire); [Grog profiles](#grog-profiles) |
 | **Home** | Starting Troupe creatures not in the party. At Night they can only Reconnoitre. | 4 |
 | **Intel** | Troupe counters at a Situation (0–2). Spend to reveal there. | 9 |
 | **Intervention** | The World's one paid response to a Challenge or anchor attempt. Reconnoitre, Regroup and Withdraw permit none. | 4 |
 | **Introduce** | World Day action, 1 Supply: bring one of the next two queue Situations into play at position I in a new empty zone. | 3 (Day) |
 | **Invoke** | Use a Plan's Night effect, whether it was prepared or is played from hand. Both count for Drives that watch for a Plan being invoked. | 4 |
-| **Keyword** | A printed ability word or label. Each grog profile has zero or one keyword; Bound/Fragile are ordinary side rules. | 12 |
+| **Keyword** | A printed word that gives a rule or can be named by another card (also called a tag). Each grog profile has zero or one keyword; Bound/Fragile are ordinary side rules. | 12 |
 | **Leader** | The compulsory first person in a Challenge. Pays 1 effort; may contribute nothing. | 5 |
 | **Live** | A Situation currently on the table. | 2 |
 | **Local** | At the active Situation. | 4, 8 |
-| **Magus** | A printed keyword: Aelia, Bound Savant and the Obliged Magus. The optional Advanced Situations module uses this keyword; it grants no ability by itself. | 12 |
+| **Magus** | A printed keyword: Aelia, Bound Savant and the Obliged Magus. The optional Advanced Situations module (not included in this release) uses this keyword; it grants no ability by itself. | 12 |
 | **Muster point** | A World holding of one faction, which lets the World Hire that faction's grog in its zone. | 11 |
 | **Negate** | Ends an attempt after allocation and payment. On the last beat, the endeavour still overruns. | 5 |
 | **Obstruction** | A power's ongoing intervention modifier, restriction or suppression. A break ends it even after it took effect, but does not undo an instantaneous Supply gain or loss already resolved. | 7 |
@@ -2744,12 +2774,13 @@ Section numbers refer to Part One.
 | **Position** | A step on a Situation's track (I, II, III…). | 2 |
 | **Potent N** | Use the highest N to replace printed +1 clause effects, capped at 3. | 12 |
 | **Power** | One creature type. Aelia uses effort; World powers use Strain, Drives, interventions and anchors. | 7 |
-| **Prepare, prepared, unbound** | Pay for a Plan during Day and bind it face down to a Situation. If that Situation departs, the Plan becomes unbound. | 3 (Day), 10 |
+| **Prepare, prepared, unbound** | Pay for a Plan during Day and place it face down at a Situation. If that Situation departs, the Plan becomes unbound (prepared but no longer placed at a Situation). | 3 (Day), 10 |
 | **Prevent** | Ends an attempt before allocation. On the last beat, the endeavour still overruns. | 5 |
 | **Push** | A boost: a contributing, unfatigued person takes Fatigue for +1. | 5 |
 | **Queue** | The public, face-up row of Situations waiting to enter, shuffled at setup. | Setup, 3 (Dawn) |
+| **Reclaim a Plan** | Troupe Day action: return one prepared Plan, placed at a Situation or unbound, to your hand; its prepayment ends and a known identity stays known. | 3 (Day), 10 |
 | **Reconnoitre** | Spend 1 available effort to gain 1 Intel at a named live Situation (maximum 2) or reveal one face-down item there. A Day action; also a Night action at the active Situation. | 3 (Day), 4 |
-| **Recover** | Troupe Day action: return one prepared Plan, bound or unbound, to your hand; its prepayment ends and a known identity stays known. | 3 (Day), 10 |
+| **Recorded points** | Points recorded but not yet awarded; all are awarded together at Aftermath step 7. | 1 |
 | **Recovery** | At Dawn after a departure, reserved material and unbound Plans may be sent to live Situations. | 10 |
 | **Recruit** | World Day action: pay 2 to create a chosen World specialist at a live holding, with a free support place. Face up or down. | 3, 8, 11 |
 | **Refill** | The Dawn step that brings queue Situations into play until five are live or the queue is empty. | 3 (Dawn) |
@@ -2778,17 +2809,17 @@ Section numbers refer to Part One.
 | **Steer** | A World Day action, base 1 Supply: move a Situation above I back one position, creating no arrival. Once across the board per Day; the same Situation may be Steered again on a later Day. Price modifiers apply before movement. | 2, 3 (Day) |
 | **Strain** | Load on a World power, 0–3. At 3 it breaks. | 7 |
 | **Stun** | Blocks a crew member's actions, contributions, effort spending and abilities, or a carried tool's use, until Dawn. It does not prevent receiving effort or end when effort is received. | 5 |
-| **Summon** | An arrival naming a power already in play moves that power to the arriving Situation's free power slot (revealing it), instead of creating a token. | 11 |
+| **Summon** | An arrival naming a power already in play or in the reserve moves that power to the arriving Situation's free power slot (revealing it), instead of creating a token. | 11 |
 | **Supernatural** | Any Situation domain except Mundane. | 11 |
 | **Supplies** | The common currency. Start 5, +3 each Dawn, maximum 12. | Components |
 | **Suppressed** | A contribution counts as 0 for this attempt, but its source stays committed and its history stands. | 5 |
 | **Surcharge (hand-play)** | Costly 1 for a World Plan played from hand at Night; combine once with other price modifiers. At most one hand-play per Night. | 4, 12 |
-| **Tag** | A printed word with a stated rule or a name another card can refer to. | 12 |
+| **Tag** | Alias for keyword; see Keyword. | 12 |
 | **Temporary / permanent holding** | World holdings from arrivals are temporary; reward and printed-card creations are permanent. | [Holdings and Hire](#holdings-and-hire) |
 | **Tight threshold** | From this position on, only hard routes are open. Minor Situations: III. Major: II. A seal overrides it for its stage. | 2 |
 | **Token** | A kind of permanent, created from a definition (which gives its type), with unlimited supply. Never in a hand, deck or discard pile; it stops existing when it leaves play, even where a rule says discard or destroy. World specialists, grogs, holdings and power tokens are tokens. | 2, 8, 11 |
 | **Tool** | Deployed Troupe equipment with a printed contribution and possibly a Day passive. | [Tools](#tools) |
-| **Unique** | Only one with its name in play, including reserve. Only escalation arrivals naming powers summon an existing piece. | 11, 12 |
+| **Unique** | Only one with its rules name in play, including the reserve; a card and a token copy are the same power. Only escalation arrivals naming powers summon an existing piece. | 11, 12 |
 | **Used marker** | Shows that a tool, a power's activation or a specialist has been used this Night. Reset at Dawn. | 3 (Dawn), 7, 8 |
 | **Vis** | A scarce magical resource for the Troupe; adds 1 to a person's Magic contribution. Maximum 3. | 5 |
 | **Withdraw** | End the endeavour; one committed person takes Fatigue. No new points; earlier recorded points remain. | 4 |
@@ -2812,7 +2843,7 @@ Full seven-step procedure: [Setup](#setup).
 **DAWN:** after the first Dawn, drift +1, choose all refills towards five from the next two, resolve arrivals of Situations that advanced or entered, in creation order, then recover. Every Dawn: reset uses/Drives and daily Steer, clear Stun; keep seals/Strain/broken state. Fatigue becomes old; raise available effort on profiles that have it to 2 (1 fatigued) if lower; never reduce it. Both gain 3 Supplies, draw one, take four actions. World starts odd cycles, Troupe even.
 
 **[DAY](#day):** one action + its cost. Two consecutive passes end Day. Troupe Intel reveals before its turn.
-- Both: gain 2 Supplies; draw; prepare/recover Plan; play Day Plan; Deploy (printed cost; Attach chooses a host); Hire (creates the holding's named grog).
+- Both: gain 2 Supplies; draw; prepare/reclaim Plan; play Day Plan; Deploy (printed cost; Attach chooses a host); Hire (creates the holding's named grog).
 - Troupe: Reconnoitre (1 effort); Distil (1 effort +2); Rest (1; fatigue not required); Disperse specialist/grog/attachment (3 +1 effort).
 - World: Steer (base 1, back only, once daily; no arrival); [Seal](#seals) (free; unsealed stage, other route open); Introduce (1); Recruit (2, holding required); Relocate (power 2/specialist printed); Contain (1; power with Strain, including reserve, −2); Demobilise (1; power with Strain at 0, including reserve).
 
