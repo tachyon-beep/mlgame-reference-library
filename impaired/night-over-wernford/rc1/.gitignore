@@ -1,0 +1,13 @@
+# OS / editor / tooling noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+*.pyc
+
+# scratch
+*.tmp

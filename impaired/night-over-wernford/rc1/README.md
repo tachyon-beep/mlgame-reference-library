@@ -1,0 +1,47 @@
+# Night Over Wernford — K3
+
+A two-player tabletop game of preparation, pressure and the price of a job done well, set in Mythic Europe (the *Ars Magica* setting). One player runs the Troupe — the crew of Greybank covenant — and the other runs the World: bailiffs, neighbours, fey, restless dead and old debts.
+
+This repository holds the rulebook **as of the analysis snapshot**, the chapter map, and the systems-engineering analysis that was produced from it. **The fixed rules are being added next**; `manual.md` and `manual2.md` here are the revision baseline, not the final text.
+
+## Status
+
+- **Rulebooks:** `manual.md` (2,517 lines, base rulebook) and `manual2.md` (2,798 lines, teaching companion). Manual 2 shares 31 of its 41 chapter units byte-identically with Manual 1; it adds teaching front matter and a first-cycle walkthrough.
+- **Analysis:** complete. 68 findings — 24 gaps, 20 edge cases, 24 duplications (13 Major, 0 Critical); all 68 quotations mechanically verified against the two manuals.
+- **Next:** replace/patch the rule text per the remediation plan, then re-run the acceptance tests.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `manual.md` | Base rulebook (revision baseline) |
+| `manual2.md` | Teaching companion (shares most of its text with `manual.md`) |
+| `chapter-map.md` | Chapter-by-chapter decomposition: 41 units per manual, line ranges, purpose, systems, interfaces, Manual 2 delta |
+| `systems-analysis.md` | Architecture, gap/edge/duplication registers, root-cause model, remediation plan, acceptance tests |
+| `PLAN.md` | The executable plan used to run the analysis (now closed) |
+| `.team/` | Evidence trail: raw analyst registers, term ledgers, per-chapter rows, count audit, register builder and citation verifier |
+
+## Working with the fixed rules
+
+1. **Where to edit.** Chapters 1–10 are the core heist procedure; 11–13 add the district. Fix canonical rules in `manual.md` first.
+2. **Keep Manual 2 in sync.** Manual 2 is a copy of the shared blocks, not an independent ruleset. Edit the shared chapters once, then mirror into `manual2.md` (or regenerate the shared blocks). See `systems-analysis.md` §8.3.
+3. **Use the fix backlog.** `systems-analysis.md` §9.1 gives twelve work packages (WP-01 … WP-12) with covered findings, fix type and acceptance condition. §9.2 is the canonical lexicon for renames, §9.3 the highest-value mechanical edits, §9.4 the table-testable acceptance suite (T1–T15).
+4. **Priorities.** P0 = the 13 Major findings (lifecycle ordering, Night windows, mid-step event sequencing, anchor own-Drive, hidden entry, phantom conclusion effect, Quick Reference legality, optional-module references). Everything is indexed to chapters in `systems-analysis.md` Appendix B.
+5. **Verification.** `python3 .team/verify_register.py` re-checks every evidence quote at its cited line; `python3 .team/build_register.py` rebuilds `register.csv` and the register tables.
+
+## Analysis highlights
+
+- **Accidental duplication is real, and it has a shape.** The same function is re-implemented per phase, per seat or per creature type: Day/Night Reconnoitre; Rest / Regroup / Dawn effort recovery; the World intervention machinery for powers, specialists, grogs and Plans; Contain vs Aftermath containment; Recover a Plan vs Dawn Recovery; Tag vs Keyword vs Trait. The homonyms **Source**, **Bound**, **Recover**, **Hold/holding** and **recorded/pending** are the other half of the word-drift.
+- **Refuted hypotheses:** Disperse and Demobilise are not mirror removals; the exhaustion family is five distinct state machines; the action economies are genuinely distinct; the power/specialist type split is deliberate (only their shared machinery duplicates).
+- **Counts reconcile:** 165 cards = 6 crew + 40 Troupe deck + 40 World deck + 1 seed + 30 Situations + 48 reference cards; 19 minor / 11 major Situations; 52/52 data checks pass.
+- **Sole dataset hole:** two World holding reference cards can never enter play (GAP-14); two external references are dangling (the optional Advanced Situations module and `manual-2.html`).
+
+## Conventions
+
+- Branch `main`; commit messages imperative ("Fix Hold timing…", "Rename source→origin holding…").
+- Canonical chapters are normative; glossary, Quick Reference and Manual 2 summaries are indexes and must not carry rules not present in a chapter.
+- The `.team/` evidence trail is kept for traceability — don't delete it in a rules revision.
+
+## Licence
+
+The game text in the manuals is released under **CC BY-SA 4.0**, as stated in their credits; it derives from *Ars Magica* material licensed by Trident, Inc. d/b/a Atlas Games. The analysis documents are project working notes for the same rules text.
