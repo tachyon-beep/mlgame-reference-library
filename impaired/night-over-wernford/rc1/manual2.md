@@ -2111,7 +2111,7 @@ Use [Holdings and Hire](#holdings-and-hire) for creation and capacity, [Grog pro
 | The Salvage Yard | Troupe | — | 3 | Improvised Crew (Force 1 OR Lockwork 1 OR Lore 1; keyword: none) |
 | A Supper Set for Nobody | Troupe | — | 2 | Uninvited Guest (Magic 3; keyword: Ethereal) |
 
-The Troupe starts with *Greybank's Gatehouse*. The three named investment Plans above create or enhance their matching holdings and are then discarded; the holding remains as a token. Ordinary Situation rewards still grant their printed holdings. *Invitations to Unlikely Suppers* offers exactly the six listed Troupe holdings. The World's eight faction holdings arrive with Situations as temporary holdings, or are won as permanent rewards. *The Moneylenders' Row* is only ever a reward. The four listed World holdings enter through *Establish a Holding*; they are permanent holdings and create no grog unless that effect says so. *The Bishop's Favour* and *The Magus Who Owes Us* are rewards for Securing *The Saint's Bones Go Missing* and *The Working at the Unfinished Tower*.
+The Troupe starts with *Greybank's Gatehouse*. The three named investment Plans above create or enhance their matching holdings and are then discarded; the holding remains as a token. Ordinary Situation rewards still grant their printed holdings. *Invitations to Unlikely Suppers* offers exactly the six listed Troupe holdings. The World's eight faction holdings arrive with Situations as temporary holdings, or are won as permanent rewards. Each faction's muster point appears on at least one of its Situations. *The Moneylenders' Row* is only ever a reward. The four listed World holdings enter through *Establish a Holding*; they are permanent holdings and create no grog unless that effect says so. *The Bishop's Favour* and *The Magus Who Owes Us* are rewards for Securing *The Saint's Bones Go Missing* and *The Working at the Unfinished Tower*.
 
 ### Token-only World powers
 
@@ -2509,7 +2509,7 @@ Twelve Situations written for the district's factions.
 | III (tight) | ◆ A: Stealth 2 AND Lore 2<br>~~B: Influence 2 AND Lockwork 1~~ | ◆ A: Lockwork 3 AND Stealth 1<br>~~B: Lore 2 AND Force 1~~ | ◆ A: Influence 3 AND Lore 1<br>~~B: Stealth 2 AND Magic 1~~ | — |
 | IV (final, tight) | ◆ A: Stealth 3 AND Lore 2<br>~~B: Influence 2 AND Lockwork 1~~ | ◆ A: Lockwork 3 AND Stealth 2<br>~~B: Lore 2 AND Force 1~~ | ◆ A: Influence 3 AND Lore 2<br>~~B: Stealth 2 AND Magic 1~~ | — |
 
-**District.** Faction: **The Commission**. Domain/detail: **Divine — Sanctity**. Escalation: I: a grog of the Commission; II: a grog of the Commission; IV: a power token, *The Commissioner No One Has Met*. Reward: if Secured, the Troupe gains *The Bishop's Favour*.
+**District.** Faction: **The Commission**. Domain/detail: **Divine — Sanctity**. Escalation: I: its muster point, *The Commission's Hall* (temporary holding); II: a grog of the Commission; IV: a power token, *The Commissioner No One Has Met*. Reward: if Secured, the Troupe gains *The Bishop's Favour*.
 
 ### The Midsummer Fair
 
@@ -2599,7 +2599,7 @@ Twelve Situations written for the district's factions.
 | III (tight) | ◆ A: Influence 3 AND Lore 1<br>~~B: Force 2 AND Stealth 1~~ | ◆ A: Lore 2 AND Influence 2<br>~~B: Lockwork 2 AND Force 1~~ | ◆ A: Influence 2 AND Force 2<br>~~B: Stealth 2 AND Lore 1~~ | — |
 | IV (final, tight) | ◆ A: Influence 3 AND Lore 1<br>~~B: Force 2 AND Stealth 1~~ | ◆ A: Lore 2 AND Influence 2<br>~~B: Lockwork 2 AND Force 1~~ | ◆ A: Influence 2 AND Force 2<br>~~B: Stealth 2 AND Lore 1~~ | — |
 
-**District.** Faction: **The Failing Market**. Domain/detail: **Mundane — Trade**. Escalation: I: a grog of the Failing Market; III: a grog of the Failing Market.
+**District.** Faction: **The Failing Market**. Domain/detail: **Mundane — Trade**. Escalation: I: its muster point, *The Counting House* (temporary holding); III: a grog of the Failing Market.
 
 ### The Debts Come Due
 
