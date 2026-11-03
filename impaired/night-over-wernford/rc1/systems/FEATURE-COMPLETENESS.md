@@ -43,7 +43,7 @@
 - Timer countdown is bound and tested; reduced-motion preference honoured; tablet Challenge flow covered.
 - Hot-seat now gates each private view behind a Pass-the-device cover with a manual Hide button; DOM contains no board while covered.
 - Turn/timer countdown, tablet-specific Challenge layout tests, reduced-motion/large-text coverage, fully keyboard-complete Night flow not yet automated.
-- Reconnect now auto-reconnects with backoff and resyncs from the welcome snapshot; full sequence-gap/duplicate-command reconciliation UX is still pending.
+- Reconnect now auto-reconnects with backoff and resyncs from the welcome snapshot; server-side stale-sequence rejection and command-id deduplication are implemented.
 
 ## 4. Server coverage
 

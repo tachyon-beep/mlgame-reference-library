@@ -195,3 +195,27 @@ describe('seat reclaim', () => {
     expect(bad.status).toBe(403);
   });
 });
+
+describe('command integrity', () => {
+  it('deduplicates commandIds and rejects stale expectedSeq', async () => {
+    const created = await post('/api/tables', { name: 'IntegrityHost' });
+    const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'IntegrityWorld' });
+    await post(`/api/tables/${created.body.gameId}/start`, { token: created.body.token });
+    // Finish setup to reach Day using world's token.
+    const ws = new WebSocket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${joined.body.token}`);
+    const welcome = await nextMessage(ws, (m) => m.type === 'welcome');
+    ws.send(JSON.stringify({ type: 'command', commandId: 'cmd-1', expectedSeq: welcome.seq, command: { type: 'FinishOpeningPlacement' } }));
+    const finished = await nextMessage(ws, (m) => m.type === 'events' && m.events.some((e: any) => e.type === 'PhaseChanged'));
+    expect(finished.state.phase.kind).toBe('day');
+    // Duplicate the same commandId: no duplicate effect.
+    ws.send(JSON.stringify({ type: 'command', commandId: 'cmd-1', expectedSeq: finished.seq, command: { type: 'FinishOpeningPlacement' } }));
+    const dup = await nextMessage(ws, (m) => m.type === 'error');
+    expect(dup.code).toBe('DUPLICATE_COMMAND');
+    // Stale sequence is rejected with a resync snapshot.
+    ws.send(JSON.stringify({ type: 'command', commandId: 'cmd-2', expectedSeq: 1, command: { type: 'Pass' } }));
+    const stale = await nextMessage(ws, (m) => m.type === 'error' && m.code === 'STALE_STATE');
+    expect(stale.expectedSeq).toBeGreaterThan(1);
+    expect(stale.state).toBeTruthy();
+    ws.close();
+  });
+});

@@ -28,6 +28,7 @@ export interface TableRecord {
   spectatorTokens?: string[];
   timerSeconds?: number;
   deadlineAt?: string | null;
+  commandIds?: string[];
 }
 
 const tables = new Map<string, TableRecord>();
@@ -425,10 +426,17 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
         if (msg.type !== 'command' || !msg.command || typeof msg.command.type !== 'string') { return send(ws, { type: 'error', code: 'BAD_REQUEST', message: 'expected {type:"command", command:{type}}' }); }
         const current = tableFor(table.id);
         if (!current || !current.state) { return send(ws, { type: 'error', code: 'WRONG_PHASE', message: 'game not started' }); }
+        if (msg.expectedSeq !== undefined && msg.expectedSeq !== current.state.log.seq) {
+          return send(ws, { type: 'error', commandId: msg.commandId, code: 'STALE_STATE', message: 'State advanced; resync required.', expectedSeq: current.state.log.seq, state: project(current.state, seat!), legal: legalFor(db, current.state, seat!) });
+        }
+        if (msg.commandId && (current.commandIds ?? []).includes(msg.commandId)) {
+          return send(ws, { type: 'error', commandId: msg.commandId, code: 'DUPLICATE_COMMAND', message: 'Command already processed.', seq: current.state.log.seq, state: project(current.state, seat!), legal: legalFor(db, current.state, seat!) });
+        }
         const auth = authorize(current, seat!, msg.command as Command);
         if (auth) { return send(ws, { type: 'error', commandId: msg.commandId, ...auth }); }
         const result = reduce(ctx, current.state, msg.command as Command, seat);
         if (!result.ok) { return send(ws, { type: 'error', commandId: msg.commandId, ...result.error }); }
+        if (msg.commandId) { current.commandIds = [...(current.commandIds ?? []), msg.commandId].slice(-200); }
         current.state = result.state;
         current.events = [...current.events, ...result.events];
         save(current);

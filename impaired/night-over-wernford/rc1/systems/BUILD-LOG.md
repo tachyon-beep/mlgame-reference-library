@@ -105,6 +105,7 @@ Done so far:
 - [x] **Hot-seat privacy cover:** initial and per-switch “Pass the device” gate renders no board in the DOM until the current seat reveals; manual Hide board.
 - [x] **Seat reclaim:** per-seat reclaim codes issued at create/join and a `POST /reclaim` endpoint restoring the seat token; persisted tables backfill codes. No expiry yet.
 - [x] **Card-coverage gate:** automated test asserts every card primitive is known, only Situation panels are bespoke, every card has a behaviour mapping, and family contracts are present.
+- [x] **Command integrity:** server deduplicates WebSocket `commandId`s (no double effects) and rejects stale `expectedSeq` with a resync snapshot; the client sends both on every command.
 - [ ] Seat-token expiry, async/multi-device support.
 
 ## M5 — production React client — **STARTED**

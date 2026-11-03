@@ -47,6 +47,7 @@ function useGameSockets(session: Session): SocketsResult {
   const [deadlineAt, setDeadlineAt] = useState<string | null>(null);
   const sockets = useRef<Record<string, WebSocket>>({});
   const openSeats = useRef(new Set<string>());
+  const seqs = useRef<Record<string, number>>({});
 
   useEffect(() => {
     let closed = false;
@@ -75,6 +76,7 @@ function useGameSockets(session: Session): SocketsResult {
       ws.onmessage = (event) => {
         const data = JSON.parse(event.data);
         if (data.type === 'welcome' || data.type === 'events') {
+          if (typeof data.seq === 'number') seqs.current[seat] = data.seq;
           setDeadlineAt(data.deadlineAt ?? null);
           setStates((prev) => ({ ...prev, [seat]: data.state }));
           setLegal((prev) => ({ ...prev, [seat]: data.legal ?? [] }));
@@ -101,7 +103,7 @@ function useGameSockets(session: Session): SocketsResult {
   const sendTo = (seat: string, command: any) => {
     const ws = sockets.current[seat];
     if (!ws || ws.readyState !== 1) { setError('Offline — command not sent. Reconnecting…'); return; }
-    ws.send(JSON.stringify({ type: 'command', command }));
+    ws.send(JSON.stringify({ type: 'command', commandId: crypto.randomUUID(), expectedSeq: seqs.current[seat], command }));
   };
   return { states, legal, events, connected, deadlineAt, error, sendTo, setError };
 }
