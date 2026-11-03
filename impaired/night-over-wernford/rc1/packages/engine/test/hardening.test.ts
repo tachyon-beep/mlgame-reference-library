@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { project, reduce } from '../src/index.ts';
 import { removePiece } from '../src/phases.ts';
 import { requirementList } from '../src/challenge.ts';
+import { advanceAftermath } from '../src/phases.ts';
 import { apply, attempt, card, committed, ctx, db, fresh, openRoute, started, submitNeeded, toDusk } from './vectors/harness.ts';
 import type { GameState, PermanentRef } from '../src/index.ts';
 
@@ -419,5 +420,44 @@ describe('windows, locations and reveals', () => {
     s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
     s = apply(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'wp-reveal' }, 'troupe');
     expect(s.players.world.preparedPlans.find((p) => p.instanceId === 'wp-reveal')!.knownIdentity).toBe(true);
+  });
+});
+
+describe('attachments follow surviving hosts', () => {
+  function targetWithCane(): { state: any; sit: any; power: any; caneId: string } {
+    const s: any = started();
+    const sit = s.situations[0];
+    sit.position = 4;
+    const power = sit.zone.powerSlot ?? (sit.zone.powerSlot = { kind: 'power', id: 'host-power', definitionId: 'custodian-under-water', rulesName: 'Custodian Under Water', controller: 'world', owner: 'world', face: 'up', isToken: false, assignedTo: sit.id, strain: 0, broken: false, used: false, driveFired: false, attached: [] });
+    const caneId = card('Trick Cane').id;
+    const att: PermanentRef = { kind: 'attachedPermanent', id: 'cane-att', definitionId: caneId, rulesName: 'Trick Cane', controller: 'world', owner: 'world', face: 'up', isToken: false, hostId: power.id };
+    power.attached = ['cane-att'];
+    sit.attached.push(att);
+    return { state: s, sit, power, caneId };
+  }
+
+  it('keeps an attachment on a power moved to reserve by a non-Secure departure', () => {
+    const { state, sit, power } = targetWithCane();
+    state.phase = { kind: 'aftermath', stage: 'start' };
+    state.activeSeat = 'world';
+    state.aftermath = { step: 3, phase: 3, declined: true, targetOutcome: null, capturedWorldConcluded: [sit.id], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+    const events: any[] = [];
+    advanceAftermath(ctx, state, events);
+    const reserved = state.reserve.find((r: any) => r.id === power.id)!;
+    expect(reserved.attachmentsHeld?.map((a: any) => a.id)).toEqual(['cane-att']);
+    expect(state.players.world.discard).not.toContain(card('Trick Cane').id);
+    expect(events.some((e: any) => e.type === 'AttachmentFollowedHost')).toBe(true);
+  });
+
+  it('discards an attachment on an assigned creature when the target is Secured', () => {
+    const { state, sit, power } = targetWithCane();
+    state.phase = { kind: 'aftermath', stage: 'start' };
+    state.activeSeat = 'world';
+    state.night = { targetSituationId: sit.id, party: [], carried: [], beatsRemaining: 0, stage: 'approach', stageIndex: 0, outcome: 'secured', started: true, salvaging: false, handPlanPlayed: false };
+    state.aftermath = { step: 3, phase: 3, declined: false, targetOutcome: 'secured', capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+    advanceAftermath(ctx, state, []);
+    expect(state.players.world.discard).toContain(card('Trick Cane').id);
+    const reserved = state.reserve.find((r: any) => r.id === power.id)!;
+    expect(reserved.attachmentsHeld ?? []).toHaveLength(0);
   });
 });

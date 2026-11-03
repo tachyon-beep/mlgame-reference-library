@@ -141,6 +141,28 @@ Remaining in this group: R6 full window/location checks for every intervention/R
 - [x] Final gate executed end-to-end: typecheck, data validation/sync, production client build, 273 unit/vector tests, Playwright desktop/tablet/phone.
 - [ ] Remaining Example 4 scenarios (Lucky Stranger allocation, specialist relocation, anchor self-break, attachment-follow paths), Unique reserve interaction, broader rejection-code audit, spectator/mobile depth. These are tracked residual risks, not known release-blocking client/server crashes.
 
+## Round 14 — attachment host-follow and audit closure
+
+**Status: complete for the audit’s critical/high findings. Full gate green: 275 unit/vector tests, desktop 21/21, tablet 21/21, phone 2/2; data validation, typecheck and build clean.**
+
+- [x] **Attachment host-follow:** on a non-Secure departure, attachments on surviving powers/specialists move to the reserve held by their host (`attachmentsHeld`), and on a Secure they are discarded with the assigned creature; attachments on the visiting party travel home; recovery placement re-attaches held attachments to the recovered host. Tests cover non-Secure preservation and Secure discard.
+- [x] Final gate re-run after the change: all green.
+
+### Audit closure
+
+The audit’s **three priority workstreams** are complete, and the Critical/High findings are fixed with regression tests:
+1. hardening (crash paths, seed/invite leaks, seat checks, Negate, projection safety);
+2. per-copy-safe hand/prepared-Plan handling (observable vanishing/triple-discard bugs fixed; prepared Plans have instance ids);
+3. requirement model (source summing, clause merge/raise, seals, cancellation/suppression, grog raises, local anchors, grog pairs).
+
+Also completed: five inert cards, Potent, replacement/exchange, add-and-reduce, window/location checks, hand Replies, World Plan reveals, Forced target choice, medium rules batch, worked Examples 1/3/4 acceptance tests, client blockers/composers/logs, test-quality cleanup and docs corrections.
+
+**Residual, documented as non-blocking edge cases (not audit critical/high):**
+- A full card-instance identity model across deck/discard (behaviour and prepared-Plan identity are fixed; deck/discard still use definition ids).
+- Unique reserve/copy interaction edge.
+- A few remaining Example 4 sub-scenarios (Lucky Stranger non-allocation, specialist relocation timing) and broader rejection-code coverage.
+- Spectator/mobile depth and human playtest sign-off.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.

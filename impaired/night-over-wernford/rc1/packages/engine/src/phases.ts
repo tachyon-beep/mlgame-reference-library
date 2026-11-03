@@ -86,7 +86,16 @@ export function cleanupAttachments(state: GameState, hostId: string, events?: Ga
     }
     s.attached = kept;
   }
-  const clear = (refs: PermanentRef[]) => { for (const ref of refs) if (ref.id === hostId) ref.attached = []; };
+  const clear = (refs: PermanentRef[]) => {
+    for (const ref of refs) if (ref.id === hostId) {
+      for (const att of ref.attachmentsHeld ?? []) {
+        if (!att.isToken) state.players[att.owner].discard.push(att.definitionId);
+        if (events) events.push({ type: 'AttachmentDiscarded', payload: { attachmentId: att.id, definitionId: att.definitionId, reason: 'hostLeftPlay' }, visibility: 'public', seq: state.log.seq + events.length });
+      }
+      ref.attachmentsHeld = [];
+      ref.attached = [];
+    }
+  };
   for (const s of state.situations) clear([...s.zone.support, ...(s.zone.powerSlot ? [s.zone.powerSlot] : [])]);
   for (const seat of ['troupe', 'world'] as Seat[]) clear(state.players[seat].creatures);
   clear(state.equipment); clear(state.reserve); clear(state.covenant.grogs); clear(state.covenant.holdings);
@@ -754,6 +763,12 @@ export function handlePlaceReserved(ctx: EngineContext, state: GameState, actor:
       sit.zone.holding = piece;
     } else return fail(state, 'ILLEGAL_TARGET', 'That permanent cannot be placed by recovery.');
     piece.assignedTo = sit.id;
+    for (const att of piece.attachmentsHeld ?? []) {
+      att.hostId = piece.id;
+      sit.attached.push(att);
+      emit(local, events, 'AttachmentRecovered', { attachmentId: att.id, hostId: piece.id });
+    }
+    piece.attachmentsHeld = [];
     local.reserve = local.reserve.filter((r) => r.id !== piece.id);
     emit(local, events, 'ReservedPermanentPlaced', { permanentId: piece.id, definitionId: piece.definitionId, situationId: sit.id });
   }
@@ -1065,8 +1080,30 @@ export function handleAftermathChoice(ctx: EngineContext, state: GameState, acto
 function departSituation(ctx: EngineContext, state: GameState, sit: SituationState, reason: 'secured' | 'salvaged' | 'worldConcluded' | 'sacrificed', events: GameEvent[]): void {
   sit.live = false; sit.departedReason = reason;
   const def = ctx.data.getSituation(sit.definitionId);
-  for (const att of sit.attached) { if (!att.isToken) state.players[att.owner].discard.push(att.definitionId); emit(state, events, 'AttachmentDiscarded', { attachmentId: att.id, reason: 'situationDeparted' }); }
-  for (const piece of [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : []), ...(sit.zone.holding ? [sit.zone.holding] : []), ...sit.attached]) {
+  // Attachments follow a surviving host out of the zone; only attachments on the
+  // Situation (or on hosts that cease/destroy) are discarded. Secure discards
+  // attachments on assigned World creatures; visiting-party attachments survive.
+  const hosts = new Map<string, PermanentRef>();
+  for (const piece of [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : [])]) {
+    if (piece.kind === 'power' || piece.kind === 'specialist') hosts.set(piece.id, piece);
+  }
+  for (const id of state.night?.party ?? []) {
+    const person = state.players.troupe.creatures.find((c) => c.id === id);
+    if (person) hosts.set(person.id, person);
+  }
+  const assigned = new Set([...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : [])].map((p) => p.id));
+  for (const att of sit.attached) {
+    const host = att.hostId ? hosts.get(att.hostId) : undefined;
+    const discard = !host || att.hostId === sit.id || (reason === 'secured' && att.hostId !== undefined && assigned.has(att.hostId));
+    if (discard) {
+      if (!att.isToken) state.players[att.owner].discard.push(att.definitionId);
+      emit(state, events, 'AttachmentDiscarded', { attachmentId: att.id, reason: 'situationDeparted' });
+    } else {
+      host.attachmentsHeld = [...(host.attachmentsHeld ?? []), att];
+      emit(state, events, 'AttachmentFollowedHost', { attachmentId: att.id, hostId: host.id });
+    }
+  }
+  for (const piece of [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : []), ...(sit.zone.holding ? [sit.zone.holding] : [])]) {
     if (piece.kind === 'power' || piece.kind === 'specialist') {
       if (piece.face === 'down') {
         piece.face = 'up';

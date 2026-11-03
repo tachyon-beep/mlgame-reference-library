@@ -86,6 +86,8 @@ export interface PermanentRef {
   carried?: boolean;
   fragile?: boolean;
   attached?: string[];
+  /** Attachments held by this host while it is outside a live zone (reserve/home). */
+  attachmentsHeld?: PermanentRef[];
   role?: 'temporary' | 'permanent' | 'reward' | 'musterPoint' | 'starting';
   printedEffort?: number;
   capabilities?: { capability: string; level: number }[];
