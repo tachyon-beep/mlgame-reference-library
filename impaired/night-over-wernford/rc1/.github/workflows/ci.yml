@@ -30,6 +30,6 @@ jobs:
       - run: npm run vectors:coverage -- --check
       - run: npm run build:web
       - run: PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers npx playwright install --with-deps chromium
-      # tablet/phone projects are not run in CI yet (not verified locally in this change); phone.spec.ts vectors
-      # therefore do not count toward client coverage (see scripts/vector-coverage.mjs).
       - run: npm run test:e2e -- --project=desktop
+      - run: npm run test:e2e -- --project=tablet
+      - run: npm run test:e2e -- --project=phone
