@@ -1,0 +1,51 @@
+import { CardDatabase } from '@rc1/data';
+import { createGame, makeContext, reduce, type Command, type CreateGameOptions, type GameState, type Seat } from '../../src/index.ts';
+
+export const db = CardDatabase.load();
+export const ctx = makeContext(db);
+export const OPTS: CreateGameOptions = { gameId: 'vectors', seed: 'vector-seed-01', players: { troupe: 'T', world: 'W' } };
+
+export function fresh(): GameState { return createGame(ctx, OPTS).state; }
+export function apply(state: GameState, command: Command, actor?: Seat): GameState {
+  const r = reduce(ctx, state, command, actor);
+  if (!r.ok) throw new Error(`${command.type}: ${r.error.code} ${r.error.message}`);
+  return r.state;
+}
+export function attempt(state: GameState, command: Command, actor?: Seat) { return reduce(ctx, state, command, actor); }
+export function started(): GameState {
+  let s = fresh();
+  s = apply(s, { type: 'FinishOpeningPlacement' }, 'world');
+  return s;
+}
+export function toDusk(state: GameState): GameState {
+  let s = state;
+  while (s.phase.kind === 'day') s = apply(s, { type: 'Pass' });
+  return s;
+}
+export function submitNeeded(state: GameState): GameState {
+  let s = state;
+  while (s.phase.kind === 'dusk' && s.phase.stage === 'discard') {
+    for (const seat of ['troupe', 'world'] as Seat[]) {
+      const hand = s.players[seat].hand;
+      if (hand.length > 7) s = apply(s, { type: 'SubmitDiscards', cardIds: hand.slice(0, hand.length - 7) }, seat);
+    }
+  }
+  return s;
+}
+export function committed(partyDefs = ['tomas', 'bran', 'caterina']): GameState {
+  let s = submitNeeded(toDusk(started()));
+  const party = s.players.troupe.creatures.filter((c) => partyDefs.includes(c.definitionId)).map((c) => c.id);
+  s = apply(s, { type: 'CommitEndeavour', situationId: s.situations[0]!.id, party, carried: [] }, 'troupe');
+  return s;
+}
+export function card(name: string) { return db.cards.find((c) => c.rulesName === name)!; }
+export function openRoute(state: GameState): { route: 'A'|'B'; requirements: { capability: string; level: number }[] } {
+  const sit = state.situations.find((s) => s.id === state.night!.targetSituationId)!;
+  const def = db.getSituation(sit.definitionId);
+  const panel = def.positions[sit.position - 1]!;
+  const stage = state.night!.stage;
+  const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+  return { route, requirements: panel.routes[stage][route].capabilities };
+}
+
+export type { GameState, Seat } from '../../src/index.ts';
