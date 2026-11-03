@@ -155,14 +155,13 @@ function declaredClauses(ctx: EngineContext, s: GameState): { capability: string
 function daySpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
   const p = s.players[seat];
   const sits = live(s);
-  const firstSit = sits[0]?.id ?? '';
   const hand = uniq(p.hand);
   const specs: Spec[] = [{ commandType: 'Pass', groups: one('pass', [{ type: 'Pass' }]), rule: 'CORE-030' }];
   const d = (kind: DayAction['kind'], groups: Group[], extra: Partial<Spec> = {}) => specs.push({ commandType: `DayAction:${kind}`, groups, ...extra });
   d('GainSupplies', one('gain', [day({ kind: 'GainSupplies' })]));
   d('DrawCard', one('draw', [day({ kind: 'DrawCard' })]));
   const preparable = hand.filter((id) => ['reply', 'intervention'].includes(windowKind(ctx, id)));
-  d('PreparePlan', preparable.map((cardId) => ({ key: cardId, candidates: [day({ kind: 'PreparePlan', cardId, situationId: firstSit })] })), { listOptions: true, input: { situations: sits.map((x) => x.id) }, emptyReason: 'No Plan in hand with a Night window.' });
+  d('PreparePlan', preparable.map((cardId) => ({ key: cardId, candidates: sits.map((x) => day({ kind: 'PreparePlan', cardId, situationId: x.id })) })), { listOptions: true, input: { situations: sits.map((x) => x.id) }, emptyReason: 'No Plan in hand with a Night window.' });
   d('ReclaimPlan', p.preparedPlans.map((pl) => ({ key: planHandle(pl), candidates: [day({ kind: 'ReclaimPlan', planId: planHandle(pl) })] })), { listOptions: true, emptyReason: 'You have no prepared Plan.' });
   const dayPlans = hand.filter((id) => ['dayOnly', 'dayAction'].includes(windowKind(ctx, id)));
   d('PlayDayPlan', dayPlans.map((cardId) => ({ key: cardId, candidates: dayPlanChoices(ctx, s, seat, cardId).map((choices) => day({ kind: 'PlayDayPlan', cardId, choices })) })), { listOptions: true, emptyReason: 'No Day-only Plan in hand.' });
@@ -182,12 +181,12 @@ function daySpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
     const creatures = p.creatures;
     const withEffort = creatures.filter((c) => (c.effort ?? 0) >= 1);
     const scout = withEffort[0];
-    d('Reconnoitre', one('reconnoitre', scout ? sits.flatMap((x) => (['intel', 'reveal'] as const).map((mode) => day({ kind: 'Reconnoitre', creatureId: scout.id, situationId: x.id, mode }))) : []), { emptyReason: 'No creature has available effort.' });
+    d('Reconnoitre', one('reconnoitre', withEffort.flatMap((c) => sits.flatMap((x) => (['intel', 'reveal'] as const).map((mode) => day({ kind: 'Reconnoitre', creatureId: c.id, situationId: x.id, mode }))))), { emptyReason: 'No creature has available effort.' });
     const distillers = withEffort.filter((c) => capsOf(ctx, c).some((x) => x.capability === 'magic'));
     d('Distil', one('distil', distillers.map((c) => day({ kind: 'Distil', creatureId: c.id }))), { emptyReason: 'No creature with Magic has available effort.' });
-    d('Rest', one('rest', creatures.slice(0, 1).map((c) => day({ kind: 'Rest', creatureId: c.id }))));
+    d('Rest', one('rest', creatures.map((c) => day({ kind: 'Rest', creatureId: c.id }))));
     const dispersible = [...s.situations.flatMap((x) => [...x.zone.support, ...x.attached]), ...s.reserve].filter((r) => r.kind === 'specialist' || r.kind === 'grog' || r.kind === 'attachedPermanent');
-    d('Disperse', one('disperse', scout ? dispersible.map((r) => day({ kind: 'Disperse', targetId: r.id, creatureId: scout.id })) : []), { emptyReason: scout ? 'No World specialist, grog or attachment to Disperse.' : 'No creature has available effort.' });
+    d('Disperse', one('disperse', dispersible.flatMap((r) => withEffort.map((c) => day({ kind: 'Disperse', targetId: r.id, creatureId: c.id })))), { emptyReason: scout ? 'No World specialist, grog or attachment to Disperse.' : 'No creature has available effort.' });
   } else {
     d('SteerSituation', one('steer', sits.filter((x) => x.position > 1).map((x) => day({ kind: 'SteerSituation', situationId: x.id }))), { emptyReason: 'No live Situation above I.' });
     d('IntroduceSituation', one('introduce', s.queue.slice(0, 2).map((q) => day({ kind: 'IntroduceSituation', queueCardId: q }))), { emptyReason: 'The queue is empty.' });
@@ -195,8 +194,8 @@ function daySpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
     d('RelocatePiece', movable.map((r) => ({ key: r.id, candidates: sits.map((x) => day({ kind: 'RelocatePiece', pieceId: r.id, destinationSituationId: x.id })) })), { listOptions: true, emptyReason: 'No power or specialist to Relocate.' });
     d('ContainPower', one('contain', worldPowers(s).filter((r) => (r.strain ?? 0) > 0).map((r) => day({ kind: 'ContainPower', powerId: r.id }))), { emptyReason: 'No power has Strain.' });
     d('DemobilisePower', one('demobilise', worldPowers(s).filter((r) => r.strain === 0).map((r) => day({ kind: 'DemobilisePower', powerId: r.id }))), { emptyReason: 'No power at Strain 0.' });
-    const profile = ctx.data.cardsByFamily('specialist').find((c) => c.countsToward !== 'moduleOnly' && !(c as any).moduleOnly);
-    d('RecruitSpecialist', one('recruit', profile ? sits.filter((x) => x.zone.holding?.controller === 'world').map((x) => day({ kind: 'RecruitSpecialist', situationId: x.id, profileId: profile.id, faceDown: false })) : []), { emptyReason: 'No live Situation has a World holding.', input: { profiles: ctx.data.cardsByFamily('specialist').filter((c) => c.countsToward !== 'moduleOnly').map((c) => c.id) } });
+    const profiles = ctx.data.cardsByFamily('specialist').filter((c) => c.countsToward !== 'moduleOnly' && !(c as any).moduleOnly);
+    d('RecruitSpecialist', one('recruit', sits.filter((x) => x.zone.holding?.controller === 'world').flatMap((x) => profiles.map((profile) => day({ kind: 'RecruitSpecialist', situationId: x.id, profileId: profile.id, faceDown: false })))), { emptyReason: 'No live Situation has a World holding.', input: { profiles: ctx.data.cardsByFamily('specialist').filter((c) => c.countsToward !== 'moduleOnly').map((c) => c.id) } });
     d('SealRoute', one('seal', sits.flatMap((x) => STAGES.flatMap((stage) => (['A', 'B'] as const).map((route) => day({ kind: 'SealRoute', situationId: x.id, stage, route }))))), { emptyReason: 'No live Situation.' });
   }
   if (seat === 'troupe') specs.push(spendIntelSpec(s, sits));
@@ -235,7 +234,7 @@ function nightSpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
       { commandType: 'NightAction:Reconnoitre', groups: one('reconnoitre', s.players.troupe.creatures.filter((c) => (c.effort ?? 0) >= 1).flatMap((c) => (['intel', 'reveal'] as const).map((mode) => ({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: c.id, mode } }) as Command))), emptyReason: 'No person has available effort.' },
       { commandType: 'NightAction:Regroup', groups: one('regroup', leaders.map((personId) => ({ type: 'NightAction', action: { kind: 'Regroup', personId } }) as Command)) },
       { commandType: 'NightAction:WorkAnchor', groups: anchorTargets.map((r) => ({ key: r.id, candidates: leaders.map((leaderId) => ({ type: 'NightAction', action: { kind: 'WorkAnchor', targetId: r.id, leaderId, ...(r.kind === 'grog' ? { grogPair: { a: 'lore', b: 'influence' } } : {}) } }) as Command) })), listOptions: true, emptyReason: 'No face-up creature with an anchor here.' },
-      { commandType: 'NightAction:Withdraw', groups: one('withdraw', leaders.slice(0, 1).map((personId) => ({ type: 'NightAction', action: { kind: 'Withdraw', personId } }) as Command)) },
+      { commandType: 'NightAction:Withdraw', groups: one('withdraw', [...leaders.map((personId) => ({ type: 'NightAction', action: { kind: 'Withdraw', personId } }) as Command), { type: 'NightAction', action: { kind: 'Withdraw' } } as Command]) },
     ];
   }
   if (a.step === '1b') return seat === 'troupe' && sit ? [{ commandType: 'FinishStep1bIntel', groups: one('finish', [{ type: 'FinishStep1bIntel' }]) }, spendIntelSpec(s, [sit])] : [];

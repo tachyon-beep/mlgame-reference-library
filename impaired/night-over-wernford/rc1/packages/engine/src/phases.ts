@@ -61,6 +61,15 @@ function findPowerAnywhere(state: GameState, id: string): PermanentRef | undefin
     ?? state.reserve.find((p) => p.id === id);
 }
 
+/** Manual ch. 12 *Unique* (~:1025): another power with this rules name in a zone or the reserve, either face. */
+function sameNamePowerElsewhere(state: GameState, rulesName: string, excludeId?: string): boolean {
+  const powers = state.situations.flatMap((s2) => s2.zone.powerSlot ? [s2.zone.powerSlot] : []).concat(state.reserve.filter((r) => r.kind === 'power'));
+  return powers.some((r) => r.rulesName === rulesName && r.id !== excludeId);
+}
+function removeOne(list: string[], id: string): string[] {
+  const i = list.indexOf(id);
+  return i < 0 ? list : [...list.slice(0, i), ...list.slice(i + 1)];
+}
 function findWorldZonePiece(state: GameState, id: string): { situation: SituationState; piece: PermanentRef } | undefined {
   for (const s of state.situations) {
     if (s.zone.holding?.id === id) return { situation: s, piece: s.zone.holding };
@@ -214,10 +223,14 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       const cost = Math.max(0, Number(card.cost ?? 0) + globalPanelState(ctx, local).planPriceDelta);
       if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Plan.');
       spendAction(local, actor);
+      // A copy whose identity is public (CORE-036) stays known when prepared; a hidden copy is used first.
+      const hiddenCopies = p.hand.filter((c) => c === action.cardId).length - (p.revealedHand ?? []).filter((c) => c === action.cardId).length;
+      const known = hiddenCopies <= 0;
       takeFromHand(p, action.cardId);
-      p.preparedPlans.push({ instanceId: `plan-${++local.tokenCounter}`, cardId: action.cardId, mode: 'placed', situationId: action.situationId, marker: p.preparedPlans.length + 1, prepaid: true, knownIdentity: false, preparedAt: action.situationId });
+      if (known) p.revealedHand = removeOne(p.revealedHand ?? [], action.cardId);
+      p.preparedPlans.push({ instanceId: `plan-${++local.tokenCounter}`, cardId: action.cardId, mode: 'placed', situationId: action.situationId, marker: p.preparedPlans.length + 1, prepaid: true, knownIdentity: known, preparedAt: action.situationId });
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
-      emit(local, events, 'PlanPrepared', { seat: actor, situationId: action.situationId, marker: p.preparedPlans.length, paid: cost });
+      emit(local, events, 'PlanPrepared', { seat: actor, situationId: action.situationId, marker: p.preparedPlans.length, paid: cost, ...(known ? { cardId: action.cardId } : {}) });
       break;
     }
     case 'PlayDayPlan': {
@@ -229,11 +242,12 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this Plan.');
       spendAction(local, actor);
       takeFromHand(p, action.cardId);
+      // CORE-037 order (ENG-17): DayPlanPlayed -> card-effect events -> CardDiscarded.
+      emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
+      emit(local, events, 'DayPlanPlayed', { seat: actor, cardId: action.cardId });
       const effect = executeDayPlan(ctx, local, events, actor, card, action.choices ?? {});
       if (!effect.ok) return fail(state, 'ILLEGAL_COMMAND', effect.error ?? 'Effect failed.');
       p.discard.push(action.cardId);
-      emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
-      emit(local, events, 'DayPlanPlayed', { seat: actor, cardId: action.cardId });
       emit(local, events, 'CardDiscarded', { seat: actor, definitionId: action.cardId });
       break;
     }
@@ -243,8 +257,10 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       spendAction(local, actor);
       p.preparedPlans = p.preparedPlans.filter((x) => x !== plan);
       p.hand.push(plan.cardId);
+      // CORE-036 (ENG-16): a revealed Plan returns face up beside the hand — its identity stays public.
+      if (plan.knownIdentity) p.revealedHand = [...(p.revealedHand ?? []), plan.cardId];
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
-      emit(local, events, 'PlanReclaimed', { seat: actor, marker: plan.marker });
+      emit(local, events, 'PlanReclaimed', { seat: actor, marker: plan.marker, planId: plan.instanceId, ...(plan.knownIdentity ? { definitionId: plan.cardId } : {}) });
       break;
     }
     case 'DeployCard': {
@@ -260,8 +276,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         const occupying = sit.zone.powerSlot;
         const replaceCopy = Boolean(occupying && occupying.isToken && occupying.controller === actor && occupying.rulesName === card.rulesName);
         if (occupying && !replaceCopy) return fail(state, 'ILLEGAL_TARGET', 'Power slot is occupied.');
-        const sameNameElsewhere = local.situations.flatMap((s2) => s2.zone.powerSlot ? [s2.zone.powerSlot] : []).concat(local.reserve.filter((r) => r.kind === 'power')).some((r) => r.rulesName === card.rulesName && r.id !== occupying?.id);
-        if (!occupying && sameNameElsewhere) return fail(state, 'ILLEGAL_COMMAND', 'A power with that name is already in play or reserve.');
+        if (!occupying && sameNamePowerElsewhere(local, card.rulesName)) return fail(state, 'ILLEGAL_COMMAND', 'A power with that name is already in play or reserve.');
         if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this power.');
         spendAction(local, actor);
         takeFromHand(p, action.cardId);
@@ -478,6 +493,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Relocate price.');
       if (piece.kind === 'power') {
         if (destination.zone.powerSlot) return fail(state, 'ILLEGAL_TARGET', 'Destination power slot is occupied.');
+        if (sameNamePowerElsewhere(local, piece.rulesName, piece.id)) return fail(state, 'ILLEGAL_COMMAND', 'Another power with that name is in play or reserve.');
         if (fromSituationId) { const from = local.situations.find((s2) => s2.id === fromSituationId)!; from.zone.powerSlot = null; }
         local.reserve = local.reserve.filter((r) => r.id !== piece!.id);
         piece.assignedTo = destination.id; destination.zone.powerSlot = piece;
@@ -607,6 +623,8 @@ export function handleSpendIntel(ctx: EngineContext, state: GameState, actor: Se
   if (actor !== 'troupe') return fail(state, 'ILLEGAL_COMMAND', 'Only the Troupe spends Intel.');
   const windowOk = (state.phase.kind === 'day' && state.activeSeat === 'troupe') || (state.phase.kind === 'dusk' && state.phase.stage === 'intel') || (state.phase.kind === 'night' && state.pending.attempt?.step === '1b' && state.activeSeat === 'troupe');
   if (!windowOk) return fail(state, 'WRONG_PHASE', 'No Intel window is open.');
+  // NIGHT-012: the step-1b window spends Intel only at the active Situation (ENG-09).
+  if (state.phase.kind === 'night' && situationId !== state.night?.targetSituationId) return fail(state, 'ILLEGAL_TARGET', 'During a Night, Intel is spent only at the active Situation.', 'NIGHT-012');
   const local = clone(state); const events: GameEvent[] = [];
   const sit = liveSituations(local).find((s) => s.id === situationId);
   if (!sit) return fail(state, 'ILLEGAL_TARGET', 'Unknown or departed Situation.');
@@ -806,6 +824,7 @@ export function handlePlaceReserved(ctx: EngineContext, state: GameState, actor:
     if (!sit) return fail(state, 'ILLEGAL_TARGET', 'Destination is not live.');
     if (piece.kind === 'power') {
       if (sit.zone.powerSlot) return fail(state, 'ILLEGAL_TARGET', 'Power slot is occupied.');
+      if (sameNamePowerElsewhere(local, piece.rulesName, piece.id)) return fail(state, 'ILLEGAL_COMMAND', 'Another power with that name is in play or reserve.');
       sit.zone.powerSlot = piece;
     } else if (piece.kind === 'specialist' || piece.kind === 'grog') {
       if (sit.zone.support.length >= 4) return fail(state, 'ILLEGAL_TARGET', 'Support places are full.');

@@ -746,7 +746,8 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   a.intervention = intervention;
   emit(local, events, 'InterventionInvoked', { sourceKind, sourceId, definitionId: cardId, price: { supplies: suppliesCost, responses: 1 }, choices });
   if (forcedOptions.length) {
-    a.step = '2b';
+    // The Troupe owns the forced choice (ENG-13): hand it the turn, as handleForcedChoice expects.
+    a.step = '2b'; local.activeSeat = 'troupe';
     emit(local, events, 'ForcedChoiceOpened', { options: forcedOptions });
   } else {
     a.step = 3; local.activeSeat = 'troupe';

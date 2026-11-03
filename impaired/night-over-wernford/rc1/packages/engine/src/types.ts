@@ -60,6 +60,12 @@ export interface PlayerState {
   resources: Resources;
   deck: string[];          // definitionIds, order server-private
   hand: string[];          // private
+  /**
+   * Public: definitionIds of hand cards whose identity is known to both seats — a revealed Plan reclaimed to hand
+   * stays face up beside the hand until it leaves (CORE-036, manual ch. 3 "Reclaim a Plan"). Always a sub-multiset
+   * of `hand` (reduce trims it after every command).
+   */
+  revealedHand?: string[];
   discard: string[];       // public
   score: number;
   recordedPoints: RecordedPoint[];
@@ -299,7 +305,7 @@ export type Command =
   | { type: 'PlaceReservedPermanents'; assignments: { permanentId: string; situationId: string | null }[] }
   | { type: 'RecoveryPlanDestinations'; assignments: { planId: string; situationId: string | null }[] }
   | { type: 'SubmitDiscards'; cardIds: string[] }
-  | { type: 'CommitEndeavour'; situationId: string; party: string[]; carried: string[] }
+  | { type: 'CommitEndeavour'; situationId: string; party: string[]; carried?: string[] }
   | { type: 'DeclineEndeavour' }
   | { type: 'AftermathChoice'; choice: AftermathChoice }
   | { type: 'NightAction'; action:

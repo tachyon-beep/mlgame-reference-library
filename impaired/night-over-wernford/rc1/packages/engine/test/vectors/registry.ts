@@ -1171,7 +1171,7 @@ export const VECTORS: Vector[] = [
       },
     },
     {
-      id: 'HOLD-V09', title: 'Secure destroys World holdings instead of reserving them',
+      id: 'HOLD-V09', title: 'Temporary holdings cease on departure; Secure destroys World holdings instead of reserving them',
       run() {
         const s = started();
         const target = s.situations[0]!;
@@ -1185,6 +1185,19 @@ export const VECTORS: Vector[] = [
         advanceAftermath(ctx, s, events);
         expect(events.some((e) => e.type === 'HoldingDestroyed')).toBe(true);
         expect(s.reserve.some((r) => r.id === 'secure-me')).toBe(false);
+        // Temporary holdings cease on departure (formerly the non-conforming id HOLD-V09b).
+        {
+          const s = started();
+          const sit = s.situations[0]!;
+          sit.zone.holding = { kind: 'holding', id: 'temp-holding', definitionId: db.cardsByFamily('holding')[0]!.id, rulesName: db.cardsByFamily('holding')[0]!.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'temporary', assignedTo: sit.id };
+          s.phase = { kind: 'aftermath', stage: 'start' };
+          s.activeSeat = 'world';
+          s.aftermath = { step: 3, phase: 3, declined: true, targetOutcome: null, capturedWorldConcluded: [sit.id], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+          const events: any[] = [];
+          advanceAftermath(ctx, s, events);
+          expect(events.some((e) => e.type === 'TokenCeased' && e.payload.pieceId === 'temp-holding')).toBe(true);
+          expect(s.reserve.some((r) => r.id === 'temp-holding')).toBe(false);
+        }
       },
     },
   ];
@@ -1294,21 +1307,6 @@ export const VECTORS: Vector[] = [
         while (situationsFind(s, 'arrival-sit').zone.support.length < 4) situationsFind(s, 'arrival-sit').zone.support.push({ kind: 'grog', id: `fill-${situationsFind(s, 'arrival-sit').zone.support.length}`, definitionId: 'grog', rulesName: 'Filler', controller: 'world', owner: 'world', face: 'up', isToken: true });
         const e3: any[] = []; resolveArrivals(ctx, s, sit, 3, e3);
         expect(e3.some((e) => e.type === 'ArrivalSuppressed' || e.type === 'ArrivalResolved')).toBe(true);
-      },
-    },
-    {
-      id: 'HOLD-V09b', title: 'Temporary holdings cease on departure',
-      run() {
-        let s = started();
-        const sit = s.situations[0]!;
-        sit.zone.holding = { kind: 'holding', id: 'temp-holding', definitionId: db.cardsByFamily('holding')[0]!.id, rulesName: db.cardsByFamily('holding')[0]!.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'temporary', assignedTo: sit.id };
-        s.phase = { kind: 'aftermath', stage: 'start' };
-        s.activeSeat = 'world';
-        s.aftermath = { step: 3, phase: 3, declined: true, targetOutcome: null, capturedWorldConcluded: [sit.id], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
-        const events: any[] = [];
-        advanceAftermath(ctx, s, events);
-        expect(events.some((e) => e.type === 'TokenCeased' && e.payload.pieceId === 'temp-holding')).toBe(true);
-        expect(s.reserve.some((r) => r.id === 'temp-holding')).toBe(false);
       },
     },
   ];
@@ -2358,7 +2356,7 @@ export const VECTORS: Vector[] = [
         advanceAftermath(ctx, s, []);
         expect(s.phase.kind).toBe('dawn');
         const occupied = s.situations.find((x) => x.id !== from.id)!;
-        occupied.zone.powerSlot = { kind: 'power', id: 'occupied-power', definitionId: 'custodian-under-water', rulesName: 'Custodian Under Water', controller: 'world', owner: 'world', face: 'up', isToken: true, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
+        occupied.zone.powerSlot = { kind: 'power', id: 'occupied-power', definitionId: 'the-watching-bell', rulesName: 'The Watching Bell', controller: 'world', owner: 'world', face: 'up', isToken: true, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
         expectRejected(attempt(s, { type: 'PlaceReservedPermanents', assignments: [{ permanentId: power.id, situationId: occupied.id }] }, 'world'), 'ILLEGAL_TARGET', "Power slot is occupied");
         const dest = s.situations.find((x) => !x.zone.powerSlot)!;
         const ok = apply(s, { type: 'PlaceReservedPermanents', assignments: [{ permanentId: power.id, situationId: dest.id }] }, 'world');

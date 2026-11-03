@@ -10,6 +10,7 @@ import {
   handleDeclineReply, handleFinishStep1b, handleForcedChoice, handleInvokeReply,
   handleNightDeclaration,
 } from './challenge.ts';
+import { validateCommandShape } from './validate.ts';
 import type {
   Command, CommandError, EngineContext, GameEvent, GameState,
   PermanentRef, ReduceResult, Seat,
@@ -71,24 +72,58 @@ function finishOpeningPlacement(ctx: EngineContext, state: GameState): ReduceRes
   return { ok: true, state: next, events: emitted };
 }
 
-function actorDefault(state: GameState, command: Command, actor?: Seat): Seat {
+/**
+ * Seat on whose behalf an actor-less call acts (ENG-12). Only commands whose owner is unambiguous from the state are
+ * inferred; seat-ambiguous commands (either seat may issue them in the same window) return null and are refused.
+ * Authoritative callers (the server) always pass the actor explicitly.
+ */
+function actorDefault(state: GameState, command: Command, actor?: Seat): Seat | null {
   if (actor) return actor;
-  if (command.type === 'PlaceOpeningSpecialist') return 'world';
-  if (command.type === 'FinishOpeningPlacement') return 'world';
-  if (command.type === 'CommitEndeavour' || command.type === 'DeclineEndeavour') return 'troupe';
-  if (command.type === 'AftermathChoice') return 'world';
-  if (command.type === 'NightAction') return 'troupe';
-  return state.activeSeat ?? 'troupe';
+  switch (command.type) {
+    case 'PlaceOpeningSpecialist': case 'FinishOpeningPlacement': return 'world';
+    case 'CommitEndeavour': case 'DeclineEndeavour': return 'troupe';
+    case 'NightAction': return 'troupe';
+    case 'AftermathChoice': {
+      if (command.choice.kind === 'discharge' || command.choice.kind === 'endStep1') return 'world';
+      // The open decision names its owner: only the Troupe's reward discard belongs to the Troupe.
+      return state.aftermath?.decision?.kind === 'troupeReward' ? 'troupe' : 'world';
+    }
+    case 'SubmitDiscards': case 'RecoveryPlanDestinations': case 'ConcedeMatch': return null;
+    default: return state.activeSeat ?? 'troupe';
+  }
 }
 
 export function reduce(ctx: EngineContext, state: GameState, command: Command, actor?: Seat): ReduceResult {
-  const seat = actorDefault(state, command, actor);
-  if (state.meta.status === 'ended' && command.type !== 'Ping') return reject(state, { code: 'ILLEGAL_COMMAND', message: 'The game has ended.' });
-  switch (command.type) {
-    case 'Ping': {
-      const emitted: GameEvent[] = [{ type: 'Pong', payload: {}, visibility: 'public', seq: state.log.seq }];
-      return { ok: true, state, events: emitted };
+  const malformed = validateCommandShape(command);
+  if (malformed) return reject(state, malformed);
+  if (actor !== undefined && actor !== 'troupe' && actor !== 'world') return reject(state, { code: 'NOT_YOUR_TURN', message: 'Unknown actor seat.' });
+  if (command.type === 'Ping') return { ok: true, state, events: [] };
+  const resolved = actorDefault(state, command, actor);
+  if (!resolved) return reject(state, { code: 'NOT_YOUR_TURN', message: `${command.type} can be issued by either seat; the acting seat must be given.` });
+  const seat: Seat = resolved;
+  if (state.meta.status === 'ended') return reject(state, { code: 'ILLEGAL_COMMAND', message: 'The game has ended.' });
+  const result = dispatch(ctx, state, command, seat);
+  return result.ok ? trimRevealedHands(result) : result;
+}
+
+/** Keep each seat's public `revealedHand` a sub-multiset of its hand (hidden copies leave first). */
+function trimRevealedHands(result: ReduceResult & { ok: true }): ReduceResult {
+  for (const seat of ['troupe', 'world'] as Seat[]) {
+    const p = result.state.players[seat];
+    if (!p.revealedHand?.length) continue;
+    const left = [...p.hand];
+    const kept: string[] = [];
+    for (const id of p.revealedHand) {
+      const i = left.indexOf(id);
+      if (i >= 0) { kept.push(id); left.splice(i, 1); }
     }
+    if (kept.length !== p.revealedHand.length) p.revealedHand = kept;
+  }
+  return result;
+}
+
+function dispatch(ctx: EngineContext, state: GameState, command: Command, seat: Seat): ReduceResult {
+  switch (command.type) {
     case 'StartGame':
       return reject(state, { code: 'WRONG_PHASE', message: 'A game is already created; use createGame() for the initial state.' });
     case 'PlaceOpeningSpecialist': {
@@ -123,7 +158,7 @@ export function reduce(ctx: EngineContext, state: GameState, command: Command, a
     case 'PlaceReservedPermanents': return handlePlaceReserved(ctx, state, seat, command.assignments);
     case 'RecoveryPlanDestinations': return handleRecoveryPlans(ctx, state, seat, command.assignments);
     case 'SubmitDiscards': return handleSubmitDiscards(ctx, state, seat, command.cardIds);
-    case 'CommitEndeavour': return handleCommit(ctx, state, seat, command.situationId, command.party, command.carried);
+    case 'CommitEndeavour': return handleCommit(ctx, state, seat, command.situationId, command.party, command.carried ?? []);
     case 'DeclineEndeavour': return handleDecline(ctx, state, seat);
     case 'AftermathChoice': return handleAftermathChoice(ctx, state, seat, command.choice);
     case 'NightAction': return handleNightDeclaration(ctx, state, seat, command);
