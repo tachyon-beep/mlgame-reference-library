@@ -352,8 +352,9 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   } else if (sourceKind === 'complicate') {
     suppliesCost = 2;
     eff = { addClauses: [], prevented: false, negates: false, counterMagic: false, stun: false, cancel: false, satisfy: false, forcedOptions: [], forcedEffects: [], forcedOptionMap: {} };
+    if (a.kind === 'anchor') return fail(state, 'ILLEGAL_COMMAND', 'Complicate cannot affect an anchor attempt.');
     const req = attemptRequirementsStatic(ctx, sit, a)[0];
-    if (!req) return fail(state, 'ILLEGAL_COMMAND', 'No requirement to complicate.');
+    if (!req || req.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'Complicate cannot legally change a requirement here.');
     eff.raise = { capability: req.capability, amount: 1 };
   } else return fail(state, 'ILLEGAL_COMMAND', 'Unknown intervention source.');
 

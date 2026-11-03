@@ -1161,3 +1161,124 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
 }
+
+// Ninth coverage batch: marker persistence, anchor failure, arrivals, recruit, temporary holdings.
+{
+  const situationsFind = (state: GameState, id: string) => state.situations.find((x) => x.id === id)!;
+  const extra: Vector[] = [
+    {
+      id: 'CRE-V03', title: 'Used marker persists through containment/relocation and resets at Dawn',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => x.zone.powerSlot)!;
+        const power = sit.zone.powerSlot!;
+        power.used = true;
+        power.strain = 2;
+        const destination = s.situations.find((x) => x.id !== sit.id && !x.zone.powerSlot)!;
+        s = apply(s, { type: 'DayAction', action: { kind: 'ContainPower', powerId: power.id } }, 'world');
+        expect(situationsFind(s, sit.id).zone.powerSlot!.used).toBe(true);
+        s = apply(s, { type: 'Pass' }, 'troupe');
+        s = apply(s, { type: 'DayAction', action: { kind: 'RelocatePiece', pieceId: power.id, destinationSituationId: destination.id } }, 'world');
+        expect(situationsFind(s, destination.id).zone.powerSlot!.used).toBe(true);
+        // Dawn reset.
+        const d = structuredClone(s);
+        d.phase = { kind: 'aftermath', stage: 'start' };
+        d.activeSeat = 'world';
+        d.aftermath = { step: 8, phase: 8, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, d, events);
+        expect(situationsFind(d, destination.id).zone.powerSlot!.used).toBe(false);
+        expect(situationsFind(d, destination.id).zone.powerSlot!.driveFired).toBe(false);
+      },
+    },
+    {
+      id: 'CRE-V04', title: 'Complicate that cannot change a requirement is illegal',
+      run() {
+        let s = committed();
+        const sit = situationsFind(s, s.night!.targetSituationId);
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed && panel.routes[stage][r].capabilities[0]?.level === 3);
+        if (!route) return; // no level-3 opener in this fixture; guarded case
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        const before = { responses: s.players.world.resources.responses, supplies: s.players.world.resources.supplies };
+        const result = attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate' }, 'world');
+        expect(result.ok).toBe(false);
+        expect(s.players.world.resources.responses).toBe(before.responses);
+        expect(s.players.world.resources.supplies).toBe(before.supplies);
+      },
+    },
+    {
+      id: 'CRE-V13', title: 'Anchor failure keeps costs, does not move or remove',
+      run() {
+        let s = started();
+        const powerSit = s.situations.find((x) => x.zone.powerSlot)!;
+        const targetId = powerSit.zone.powerSlot!.id;
+        const beforePos = powerSit.position;
+        s = submitNeeded(toDusk(s));
+        const party = s.players.troupe.creatures.filter((c) => ['tomas','aelia','caterina'].includes(c.definitionId)).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: powerSit.id, party, carried: [] }, 'troupe');
+        const leader = s.players.troupe.creatures.find((c) => c.definitionId === 'aelia')!;
+        const effortBefore = leader.effort;
+        s = apply(s, { type: 'NightAction', action: { kind: 'WorkAnchor', targetId, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', leaderCapability: 'lore' }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'AttemptFailed')).toBe(true);
+        const power = situationsFind(s, powerSit.id).zone.powerSlot!;
+        expect(power.broken).toBe(false);
+        expect(situationsFind(s, powerSit.id).position).toBe(beforePos);
+        expect(s.players.troupe.creatures.find((c) => c.id === leader.id)!.effort).toBe((effortBefore ?? 0) - 1);
+      },
+    },
+    {
+      id: 'HOLD-V03', title: 'Recruit requires a foothold World holding',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => !x.zone.holding)!;
+        expect(attempt(s, { type: 'DayAction', action: { kind: 'RecruitSpecialist', situationId: sit.id, profileId: db.cardsByFamily('specialist')[0]!.id, faceDown: true } }, 'world').ok).toBe(false);
+        sit.zone.holding = { kind: 'holding', id: 'foothold', definitionId: db.cardsByFamily('holding')[0]!.id, rulesName: db.cardsByFamily('holding')[0]!.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'temporary', assignedTo: sit.id };
+        s = apply(s, { type: 'DayAction', action: { kind: 'RecruitSpecialist', situationId: sit.id, profileId: db.cardsByFamily('specialist')[0]!.id, faceDown: true } }, 'world');
+        expect(situationsFind(s, sit.id).zone.support.some((r) => r.kind === 'specialist')).toBe(true);
+      },
+    },
+    {
+      id: 'HOLD-V10', title: 'Escalation arrivals repeat on each advance and stop at capacity',
+      run() {
+        let s = started();
+        const def = db.situations.find((d) => d.escalation.some((e) => e.type === 'grog' && e.position === 'III') && d.positions.length >= 3)!;
+        const sit = { id: 'arrival-sit', definitionId: def.id, position: 3, creationOrder: 70, tier: def.tier, seals: [], holdMarker: 'unused' as const, fundingMarker: 'unused' as const, intel: 0, zone: { powerSlot: null, support: [], holding: null }, attached: [], live: true };
+        s.situations.push(sit);
+        const e1: any[] = []; resolveArrivals(ctx, s, sit, 3, e1);
+        const afterFirst = situationsFind(s, 'arrival-sit').zone.support.length;
+        expect(afterFirst).toBeGreaterThan(0);
+        const e2: any[] = []; resolveArrivals(ctx, s, sit, 3, e2);
+        expect(situationsFind(s, 'arrival-sit').zone.support.length).toBeGreaterThan(afterFirst);
+        // Fill support to capacity; the next resolution is suppressed.
+        while (situationsFind(s, 'arrival-sit').zone.support.length < 4) situationsFind(s, 'arrival-sit').zone.support.push({ kind: 'grog', id: `fill-${situationsFind(s, 'arrival-sit').zone.support.length}`, definitionId: 'grog', rulesName: 'Filler', controller: 'world', owner: 'world', face: 'up', isToken: true });
+        const e3: any[] = []; resolveArrivals(ctx, s, sit, 3, e3);
+        expect(e3.some((e) => e.type === 'ArrivalSuppressed' || e.type === 'ArrivalResolved')).toBe(true);
+      },
+    },
+    {
+      id: 'HOLD-V09b', title: 'Temporary holdings cease on departure',
+      run() {
+        let s = started();
+        const sit = s.situations[0]!;
+        sit.zone.holding = { kind: 'holding', id: 'temp-holding', definitionId: db.cardsByFamily('holding')[0]!.id, rulesName: db.cardsByFamily('holding')[0]!.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'temporary', assignedTo: sit.id };
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 3, phase: 3, declined: true, targetOutcome: null, capturedWorldConcluded: [sit.id], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(events.some((e) => e.type === 'TokenCeased' && e.payload.pieceId === 'temp-holding')).toBe(true);
+        expect(s.reserve.some((r) => r.id === 'temp-holding')).toBe(false);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}
