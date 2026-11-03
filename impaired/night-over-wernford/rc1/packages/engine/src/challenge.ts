@@ -6,7 +6,7 @@ import type {
 import { enterAftermath } from './phases.ts';
 import { runCompulsoryChain } from './compulsory.ts';
 import { resolveArrivals } from './phases.ts';
-import { panelBarredTools, situationKeywords } from './panelEffects.ts';
+import { globalPanelState, panelBarredTools, situationKeywords } from './panelEffects.ts';
 import { findPreparedPlan, takeFromHand } from './cards.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
@@ -382,6 +382,8 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   } else if (sourceKind === 'preparedPlan') {
     const plan = findPreparedPlan(world, sourceId);
     if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
+    if (plan.mode !== 'placed' || plan.situationId !== sit.id) return fail(state, 'ILLEGAL_TARGET', 'That prepared Plan is not at the active Situation.');
+    if (String((cardOf(ctx, plan.cardId)?.window as any)?.kind) !== 'intervention') return fail(state, 'ILLEGAL_COMMAND', 'That Plan has no intervention window.');
     applyEffect(plan.cardId); suppliesCost = 0;
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in this build.');
     world.preparedPlans = world.preparedPlans.filter((p) => p !== plan);
@@ -390,6 +392,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     runCompulsoryChain(ctx, local, events, sit.id, 'worldPlanInvoked');
   } else if (sourceKind === 'handPlan') {
     if (!world.hand.includes(sourceId)) return fail(state, 'ILLEGAL_TARGET', 'No such Plan in hand.');
+    if (String((cardOf(ctx, sourceId)?.window as any)?.kind) !== 'intervention') return fail(state, 'ILLEGAL_COMMAND', 'That Plan has no intervention window.');
     if (local.night?.handPlanPlayed) return fail(state, 'ILLEGAL_COMMAND', 'Only one hand Plan per Night.');
     applyEffect(sourceId); suppliesCost = Number(cardOf(ctx, sourceId)?.cost ?? 0) + 1;
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in this build.');
@@ -542,9 +545,24 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
   const local = clone(state); const events: GameEvent[] = [];
   const a = local.pending.attempt!;
   const troupe = local.players.troupe;
-  const plan = findPreparedPlan(troupe, planId);
-  if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
-  const card = cardOf(ctx, plan.cardId);
+  const preparedPlan = findPreparedPlan(troupe, planId);
+  let replyCardId: string;
+  if (preparedPlan) {
+    if (preparedPlan.mode !== 'placed' || preparedPlan.situationId !== a.situationId) return fail(state, 'ILLEGAL_TARGET', 'That prepared Plan is not at the active Situation.');
+    replyCardId = preparedPlan.cardId;
+  } else {
+    // The Troupe may Reply from hand at the printed cost (no hand-play surcharge).
+    if (!troupe.hand.includes(planId)) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan or hand card.');
+    const handCard = cardOf(ctx, planId);
+    if (String((handCard?.window as any)?.kind) !== 'reply') return fail(state, 'ILLEGAL_COMMAND', 'That Plan has no Reply window.');
+    const cost = Math.max(0, Number(handCard?.cost ?? 0) + globalPanelState(ctx, local).planPriceDelta);
+    if (troupe.resources.supplies < cost) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford that Reply.');
+    troupe.resources.supplies -= cost;
+    if (cost) emit(local, events, 'SuppliesSpent', { seat: 'troupe', amount: cost });
+    takeFromHand(troupe, planId);
+    replyCardId = planId;
+  }
+  const card = cardOf(ctx, replyCardId);
   const prims = (card?.behaviour?.primitives ?? []) as any[];
   const caps: Clause[] = [];
   for (const p of prims) {
@@ -558,32 +576,32 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
   const satisfy = prims.some((p) => p.type === 'satisfyClause');
   if (cancel) {
     if (!a.intervention || a.intervention.cancelled) return fail(state, 'ILLEGAL_COMMAND', 'There is no surviving intervention to cancel.');
-    troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== plan);
-    a.reply = { planId: plan.cardId, invoked: true, mode: 'cancel', capabilities: [] };
+    if (preparedPlan) troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== preparedPlan);
+    a.reply = { planId: replyCardId, invoked: true, mode: 'cancel', capabilities: [] };
     a.intervention.cancelled = true;
-    emit(local, events, 'PlanInvoked', { planId: plan.cardId, external: true });
-    emit(local, events, 'ReplyInvoked', { planId: plan.cardId, mode: 'cancel' });
+    emit(local, events, 'PlanInvoked', { planId: replyCardId, external: true });
+    emit(local, events, 'ReplyInvoked', { planId: replyCardId, mode: 'cancel' });
     emit(local, events, 'InterventionCancelled', { sourceId: a.intervention.sourceId, reason: 'reply' });
     a.step = 4;
     applyStep4(ctx, local, events);
     return commit(local, events);
   }
   if (satisfy) {
-    troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== plan);
-    a.reply = { planId: plan.cardId, invoked: true, mode: 'satisfy', capabilities: [] };
-    emit(local, events, 'PlanInvoked', { planId: plan.cardId, external: true });
-    emit(local, events, 'ReplyInvoked', { planId: plan.cardId, mode: 'satisfy' });
+    if (preparedPlan) troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== preparedPlan);
+    a.reply = { planId: replyCardId, invoked: true, mode: 'satisfy', capabilities: [] };
+    emit(local, events, 'PlanInvoked', { planId: replyCardId, external: true });
+    emit(local, events, 'ReplyInvoked', { planId: replyCardId, mode: 'satisfy' });
     a.step = 4;
     applyStep4(ctx, local, events);
     return commit(local, events);
   }
   if (!caps.length) return fail(state, 'ILLEGAL_COMMAND', 'This Reply has no supported contribution in this build.');
-  troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== plan);
-  a.reply = { planId: plan.cardId, invoked: true, mode: 'contribute', capabilities: caps };
-  emit(local, events, 'PlanInvoked', { planId: plan.cardId, external: true });
-  emit(local, events, 'ReplyInvoked', { planId: plan.cardId, mode: 'contribute' });
+  if (preparedPlan) troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== preparedPlan);
+  a.reply = { planId: replyCardId, invoked: true, mode: 'contribute', capabilities: caps };
+  emit(local, events, 'PlanInvoked', { planId: replyCardId, external: true });
+  emit(local, events, 'ReplyInvoked', { planId: replyCardId, mode: 'contribute' });
   if (sit && (card?.spell || prims.some((p) => p.type === 'contribute' && p.castOnInvocation))) {
-    emit(local, events, 'CastRecorded', { base: false, planId: plan.cardId });
+    emit(local, events, 'CastRecorded', { base: false, planId: replyCardId });
     runCompulsoryChain(ctx, local, events, sit.id, 'troupeCast');
   }
   a.step = 4;

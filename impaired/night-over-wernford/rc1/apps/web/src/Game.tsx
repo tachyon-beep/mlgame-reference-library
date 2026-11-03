@@ -506,7 +506,8 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
           {attempt.step === 3 && (
             <div className="form">
               <button onClick={() => send({ type: 'DeclineReply' })}>Decline Reply</button>
-              <select value={planPick} onChange={(e) => setPlanPick(e.target.value)}><option value="">prepared Plan…</option>{myPlans.map((p: any) => <option key={p.instanceId ?? p.cardId} value={p.instanceId ?? p.cardId}>{cardName(data, p.cardId)}</option>)}</select>
+              <select value={planPick} onChange={(e) => setPlanPick(e.target.value)}><option value="">prepared Plan…</option>{myPlans.map((p: any) => <option key={p.instanceId ?? p.cardId} value={p.instanceId ?? p.cardId}>{cardName(data, p.cardId)}</option>)}
+                {(troupe.hand ?? []).filter((c: string) => (data.byId[c] as any)?.window?.kind === 'reply').map((c: string, i: number) => <option key={`hand-${c}-${i}`} value={c}>hand: {cardName(data, c)} ({Number((data.byId[c] as any)?.cost ?? 0)} Supplies)</option>)}</select>
               <button disabled={!planPick} onClick={() => send({ type: 'InvokeReply', planId: planPick })}>Invoke Reply</button>
             </div>
           )}

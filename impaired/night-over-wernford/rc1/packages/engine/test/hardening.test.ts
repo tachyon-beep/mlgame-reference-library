@@ -331,3 +331,63 @@ describe('requirement model', () => {
     expect(s.log.events.some((e) => e.type === 'CreatureRemoved')).toBe(true);
   });
 });
+
+describe('windows, locations and reveals', () => {
+  it('rejects a prepared intervention that is not at the active Situation', () => {
+    let s = committed();
+    const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+    const other = s.situations.find((x) => x.id !== sit.id)!;
+    const planCard = db.cards.find((c) => c.family === 'worldPlan' && (c.window as any)?.kind === 'intervention')!;
+    s.players.world.preparedPlans.push({ instanceId: 'wp-wrong', cardId: planCard.id, mode: 'placed', situationId: other.id, marker: 1, prepaid: true, knownIdentity: false });
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    const result = attempt(s, { type: 'DeclareIntervention', sourceKind: 'preparedPlan', sourceId: 'wp-wrong' }, 'world');
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error.code).toBe('ILLEGAL_TARGET');
+  });
+
+  it('lets the Troupe Reply from hand at the printed cost', () => {
+    let s = committed();
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    const negate = card('The Apparatus Is Seized');
+    s.players.world.hand.push(negate.id);
+    s.players.world.resources.supplies = 10;
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: negate.id }, 'world');
+    const cancel = card('The Answer Already Sent');
+    s.players.troupe.hand.push(cancel.id);
+    s.players.troupe.resources.supplies = 10;
+    const result = reduce(ctx, s, { type: 'InvokeReply', planId: cancel.id }, 'troupe');
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.state.players.troupe.resources.supplies).toBe(8);
+      expect(result.state.players.troupe.hand).not.toContain(cancel.id);
+      expect(result.state.log.events.some((e) => e.type === 'InterventionCancelled')).toBe(true);
+    }
+  });
+
+  it('rejects a prepared Reply that is not at the active Situation', () => {
+    let s = committed();
+    const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+    const other = s.situations.find((x) => x.id !== sit.id)!;
+    const cancel = card('The Answer Already Sent');
+    s.players.troupe.preparedPlans.push({ instanceId: 'rp-wrong', cardId: cancel.id, mode: 'placed', situationId: other.id, marker: 1, prepaid: true, knownIdentity: false });
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    s = apply(s, { type: 'DeclineIntervention' }, 'world');
+    const result = attempt(s, { type: 'InvokeReply', planId: 'rp-wrong' }, 'troupe');
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error.code).toBe('ILLEGAL_TARGET');
+  });
+
+  it('lets Intel reveal a World prepared Plan', () => {
+    let s = committed();
+    const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+    const planCard = db.cards.find((c) => c.family === 'worldPlan' && (c.window as any)?.kind === 'intervention')!;
+    s.players.world.preparedPlans.push({ instanceId: 'wp-reveal', cardId: planCard.id, mode: 'placed', situationId: sit.id, marker: 1, prepaid: true, knownIdentity: false });
+    s.players.troupe.resources.intelBySituation[sit.id] = 1;
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
+    s = apply(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'wp-reveal' }, 'troupe');
+    expect(s.players.world.preparedPlans.find((p) => p.instanceId === 'wp-reveal')!.knownIdentity).toBe(true);
+  });
+});

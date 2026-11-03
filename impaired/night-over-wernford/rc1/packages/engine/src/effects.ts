@@ -121,8 +121,10 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
           if (item) break;
         }
         const plan = findPreparedPlan(state.players.troupe, targetId);
+        const worldPlan = findPreparedPlan(state.players.world, targetId);
         if (item) { item.face = 'up'; revealed.push(item.id); emit(state, events, 'ItemRevealed', { itemId: item.id, rulesName: item.rulesName }); }
-        else if (plan) { plan.knownIdentity = true; revealed.push(plan.cardId); emit(state, events, 'ItemRevealed', { planId: plan.cardId }); }
+        else if (plan) { plan.knownIdentity = true; revealed.push(plan.cardId); emit(state, events, 'ItemRevealed', { planId: plan.instanceId ?? plan.cardId }); }
+        else if (worldPlan) { worldPlan.knownIdentity = true; revealed.push(worldPlan.cardId); emit(state, events, 'ItemRevealed', { planId: worldPlan.instanceId ?? worldPlan.cardId }); }
         else return { ok: false, error: 'Choose a face-down creature or prepared Plan.' };
       }
       if (revealed.length < Number(p.count ?? 1)) return { ok: false, error: `Choose ${p.count} face-down items.` };

@@ -134,7 +134,8 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 - [x] **P0 hardening round 1** — see `systems/AUDIT-FIX-LOG.md`: WS crash guard, seed/invite leaks, setup authority, Ping, atomic persistence, attachment isolation, Negate purity, duplicate Add-X fallback, Stun/Dispere guards, projection redaction fixes, Withdraw contradiction. Suite 246 green.
 - [x] **Per-copy cards round 1** — hand removal and discards remove one copy; prepared Plans have instance ids; duplicate Deploy/Prepare/Discard tests. Full deck/discard identity and host-stored attachments remain.
 - [x] **Requirement model round 1** — source summing, clause merge/raise, World-grog raise, seal route openness, cancellation/suppression semantics, anchor local target and grog pairs, Complicate choice. Tests in `hardening.test.ts`.
-- [ ] Window/location checks (R6), hand Reply (R7), World Plan reveals (R12); typed effect interpreter; client playability.
+- [x] **Windows/hand Reply/World Plan reveals:** location and window-kind checks for prepared Plans; Troupe hand Reply at printed cost; Intel/reveal effects can expose World prepared Plans.
+- [ ] Full printed-window matching, typed effect interpreter, inert/wrong cards, client playability.
 
 ## Language consolidation audit
 

@@ -558,7 +558,9 @@ export function handleSpendIntel(ctx: EngineContext, state: GameState, actor: Se
   const item = findPieceAt(local, sit, itemId);
   const plan = findPreparedPlan(local.players.troupe, itemId);
   const planAtSit = plan && plan.mode === 'placed' && plan.situationId === sit.id && !plan.knownIdentity ? plan : undefined;
-  if ((!item || item.face !== 'down') && !planAtSit) return fail(state, 'ILLEGAL_TARGET', 'Choose a face-down item there.');
+  const worldPlan = findPreparedPlan(local.players.world, itemId);
+  const worldPlanAtSit = worldPlan && worldPlan.mode === 'placed' && worldPlan.situationId === sit.id && !worldPlan.knownIdentity ? worldPlan : undefined;
+  if ((!item || item.face !== 'down') && !planAtSit && !worldPlanAtSit) return fail(state, 'ILLEGAL_TARGET', 'Choose a face-down item there.');
   local.players.troupe.resources.intelBySituation[sit.id] = count - 1;
   emit(local, events, 'IntelSpent', { situationId: sit.id, remaining: count - 1 });
   if (item && item.face === 'down') {
@@ -567,6 +569,9 @@ export function handleSpendIntel(ctx: EngineContext, state: GameState, actor: Se
   } else if (planAtSit) {
     planAtSit.knownIdentity = true;
     emit(local, events, 'ItemRevealed', { situationId: sit.id, planId: planAtSit.instanceId ?? planAtSit.cardId });
+  } else if (worldPlanAtSit) {
+    worldPlanAtSit.knownIdentity = true;
+    emit(local, events, 'ItemRevealed', { situationId: sit.id, planId: worldPlanAtSit.instanceId ?? worldPlanAtSit.cardId });
   }
   runCompulsoryChain(ctx, local, events, sit.id, 'troupeReveal');
   return commitEvents(local, events);

@@ -33,6 +33,15 @@ Still outstanding for the audit's full card-instance recommendation: deck/discar
 
 Remaining in this group: R6 full window/location checks for every intervention/Reply, R7 Troupe Reply from hand, R12 reveal of World prepared Plans. Client forms for grog/complicate are wired.
 
+## Round 4 — windows, hand Replies, World Plan reveals
+
+**Status: green; suite 260.**
+
+- [x] **R6 partial windows/location:** prepared intervention Plans must be placed at the active Situation and have an intervention window; prepared Reply Plans and hand Replies must be at the active Situation and have a Reply window. Full printed-text window matching (stage/capability prerequisites) is still to do.
+- [x] **R7 hand Reply:** the Troupe can invoke a Reply Plan from hand at its printed cost with no hand-play surcharge; it is removed from hand and discarded at attempt close. Client select list includes hand Reply Plans with their price.
+- [x] **R12 World prepared Plans:** Intel and reveal effects can reveal a World prepared Plan at the active Situation, marking its identity known.
+- [x] Tests for wrong-location intervention/Reply, hand Reply cost/cancellation, and World Plan reveal.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.
