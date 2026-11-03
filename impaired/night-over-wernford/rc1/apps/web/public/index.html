@@ -3,129 +3,217 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Night Over Wernford — RC1.0 dev table</title>
+<title>Night Over Wernford — RC1.0 hot-seat dev table</title>
 <style>
-  :root { color-scheme: dark; --bg:#14161a; --panel:#1e2229; --line:#343a44; --ink:#e7e9ee; --muted:#9aa4b2; --accent:#9ecbff; --good:#7ddc9a; --bad:#ff9a9a; }
+  :root { color-scheme: dark; --bg:#111418; --panel:#1b2028; --line:#303844; --ink:#e8ebf0; --muted:#98a3b2; --accent:#8fc7ff; --good:#7ddc9a; --warn:#ffd479; --bad:#ff9999; }
   * { box-sizing: border-box; }
   body { margin:0; font:14px/1.5 ui-sans-serif, system-ui, sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; }
-  h1 { font-size:16px; margin:0; letter-spacing:.02em; }
+  header { padding:12px 18px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  h1 { font-size:15px; margin:0; letter-spacing:.02em; }
   .tag { color:var(--muted); font-size:12px; }
-  main { display:grid; grid-template-columns: 340px 1fr; gap:16px; padding:16px; }
-  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
-  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 10px; }
-  input, button { font:inherit; }
-  input { width:100%; padding:7px 9px; margin:4px 0; background:#11141a; color:var(--ink); border:1px solid var(--line); border-radius:6px; }
-  button { padding:7px 11px; margin:4px 4px 0 0; background:#26303d; color:var(--ink); border:1px solid #3b4a5e; border-radius:6px; cursor:pointer; }
-  button:hover { background:#2e3c4d; }
-  button.primary { background:#1b3a57; border-color:#2f6a9e; }
+  main { display:grid; grid-template-columns: 360px 1fr 320px; gap:12px; padding:12px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; min-width:0; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 8px; }
+  input, select, textarea, button { font:inherit; }
+  input, select, textarea { width:100%; padding:6px 8px; margin:3px 0; background:#0d1015; color:var(--ink); border:1px solid var(--line); border-radius:6px; }
+  textarea { min-height:86px; font-family:ui-monospace, monospace; font-size:12px; }
+  button { padding:6px 10px; margin:3px 3px 0 0; background:#25303c; color:var(--ink); border:1px solid #3b4a5e; border-radius:6px; cursor:pointer; }
+  button:hover { background:#2d3b4b; }
+  button.primary { background:#1a3a56; border-color:#2f6a9e; }
+  button.warn { background:#4a3a16; border-color:#7a5f1f; }
   button:disabled { opacity:.4; cursor:not-allowed; }
-  pre { background:#11141a; border:1px solid var(--line); border-radius:8px; padding:10px; overflow:auto; max-height:60vh; font-size:12px; white-space:pre-wrap; }
-  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
   .msg { color:var(--muted); font-size:12px; min-height:18px; }
-  .good { color:var(--good); } .bad { color:var(--bad); }
-  .sits { display:grid; gap:8px; margin-top:10px; }
+  .good { color:var(--good); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  .sits { display:grid; gap:8px; }
   .sit { border:1px solid var(--line); border-radius:8px; padding:8px; }
   .sit b { color:var(--accent); }
   .zone { color:var(--muted); font-size:12px; }
-  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .board { display:grid; gap:8px; }
+  .pill { display:inline-block; padding:1px 7px; margin:1px; border:1px solid var(--line); border-radius:999px; font-size:11px; color:var(--muted); }
+  pre { background:#0d1015; border:1px solid var(--line); border-radius:8px; padding:8px; overflow:auto; max-height:42vh; font-size:11px; white-space:pre-wrap; }
+  .log { max-height:30vh; overflow:auto; font-size:12px; }
+  .log div { border-bottom:1px solid #232a34; padding:2px 0; }
+  .stat { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <header>
   <h1>Night Over Wernford — RC1.0</h1>
-  <span class="tag">M1 dev table · setup pipeline</span>
+  <span class="tag" id="phase">not started</span>
+  <span class="tag" id="conn">disconnected</span>
 </header>
 <main>
   <section>
     <h2>Table</h2>
-    <input id="name" placeholder="Your name" value="Player" />
+    <input id="hostName" placeholder="Troupe name" value="Troupe" />
     <button id="create" class="primary">Create table</button>
     <div class="msg" id="lobby"></div>
-    <hr style="border-color:var(--line);margin:14px 0" />
-    <div class="row"><input id="invite" placeholder="Invite code" style="flex:1" /><button id="join">Join as World</button></div>
+    <hr style="border-color:var(--line)" />
+    <div class="row"><input id="invite" placeholder="Invite code" style="flex:1" /><button id="join">Join World</button></div>
     <button id="start" class="primary">Start game</button>
     <div class="msg" id="status"></div>
-    <hr style="border-color:var(--line);margin:14px 0" />
-    <div id="setup" style="display:none">
-      <h2>Opening specialists (World)</h2>
-      <div class="row"><button id="placeDown">Place face down</button><button id="placeUp">Place face up</button><button id="finish" class="primary">Finish placement</button></div>
-    </div>
-    <div class="row" style="margin-top:12px"><button id="pass">Pass</button><button id="refresh">Refresh</button></div>
+    <hr style="border-color:var(--line)" />
+    <h2>Send command</h2>
+    <select id="actor">
+      <option value="troupe">as Troupe</option>
+      <option value="world">as World</option>
+      <option value="auto">as active seat (auto)</option>
+    </select>
+    <select id="preset">
+      <option value="">— quick command —</option>
+      <option value='{"type":"FinishOpeningPlacement"}'>Setup: finish opening placement</option>
+      <option value='{"type":"Pass"}'>Day: pass</option>
+      <option value='{"type":"DayAction","action":{"kind":"GainSupplies"}}'>Day: gain supplies</option>
+      <option value='{"type":"DayAction","action":{"kind":"DrawCard"}}'>Day: draw card</option>
+      <option value='{"type":"SubmitDiscards","cardIds":[]}'>Dusk: submit discards (fill card ids)</option>
+      <option value='{"type":"DeclineEndeavour"}'>Dusk: decline Night</option>
+      <option value='{"type":"CommitEndeavour","situationId":"","party":[],"carried":[]}'>Dusk: commit (fill ids)</option>
+      <option value='{"type":"FinishStep1bIntel"}'>Challenge: finish step 1b Intel</option>
+      <option value='{"type":"DeclineIntervention"}'>Challenge: World declines intervention</option>
+      <option value='{"type":"DeclineReply"}'>Challenge/action: decline reply</option>
+      <option value='{"type":"AllocateSources","leaderCapability":"lore"}'>Challenge: allocate (edit capabilities)</option>
+      <option value='{"type":"ConcedeOrFail","choice":"fail"}'>Challenge: fail</option>
+      <option value='{"type":"ConcedeOrFail","choice":"concede"}'>Challenge: concede</option>
+      <option value='{"type":"NightAction","action":{"kind":"Withdraw"}}'>Night: withdraw</option>
+      <option value='{"type":"AftermathChoice","choice":{"kind":"endStep1"}}'>Aftermath: end step 1</option>
+      <option value='{"type":"PlaceReservedPermanents","assignments":[]}'>Recovery: place reserved (none)</option>
+      <option value='{"type":"RecoveryPlanDestinations","assignments":[]}'>Recovery: plan destinations (none)</option>
+      <option value='{"type":"ConcedeMatch"}'>Concede match</option>
+    </select>
+    <textarea id="cmd">{"type":"Pass"}</textarea>
+    <div class="row"><button id="send" class="primary">Send</button><button id="pass">Pass</button><button id="refresh">Refresh table</button></div>
+    <div class="msg" id="cmdmsg"></div>
+    <hr style="border-color:var(--line)" />
+    <h2>Setup specialists</h2>
+    <select id="specProfile"></select>
+    <select id="specSit"></select>
+    <div class="row"><button id="placeDown">Place down</button><button id="placeUp">Place up</button></div>
+    <div class="msg" id="specmsg"></div>
   </section>
+
   <section>
-    <h2>Table state <span class="tag" id="phase"></span></h2>
+    <h2>Board <span class="tag" id="viewer"></span></h2>
+    <div id="players" class="board"></div>
     <div id="sits" class="sits"></div>
+    <h2 style="margin-top:12px">Legal commands</h2>
+    <div id="legal" class="tag" style="word-break:break-word"></div>
+    <h2 style="margin-top:12px">Raw state</h2>
     <pre id="state"></pre>
+  </section>
+
+  <section>
+    <h2>Event log</h2>
+    <div id="log" class="log"></div>
+    <h2 style="margin-top:12px">Last error</h2>
+    <pre id="error" style="max-height:12vh"></pre>
   </section>
 </main>
 <script type="module">
 const $ = (id) => document.getElementById(id);
-let game = { id: null, invite: null, hostToken: null, worldToken: null, seat: null, ws: null, state: null };
+const game = { id:null, invite:null, troupeToken:null, worldToken:null, sockets:{}, states:{}, legal:{}, events:[], lastSeq:{} };
 
-function msg(el, text, good) { const n = $(el); n.textContent = text; n.className = 'msg ' + (good === true ? 'good' : good === false ? 'bad' : ''); }
-async function call(path, payload) {
-  const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload ?? {}) });
-  const json = await res.json();
-  if (!res.ok) throw new Error(json.error || res.statusText);
-  return json;
+function msg(id, text, tone) { const el = $(id); el.textContent = text; el.className = 'msg ' + (tone || ''); }
+function autoActor(command) {
+  const chosen = $('actor').value;
+  if (chosen !== 'auto') return chosen;
+  const s = game.states[game.viewer];
+  if (!s) return 'troupe';
+  if (command.type === 'PlaceOpeningSpecialist') return 'world';
+  if (command.type === 'FinishOpeningPlacement') return 'world';
+  if (command.type === 'DeclineIntervention' || command.type === 'DeclareIntervention') return 'world';
+  if (command.type === 'ChooseDawnRefill' || command.type === 'PlaceReservedPermanents') return 'world';
+  if (command.type === 'AftermathChoice') return 'world';
+  if (command.type === 'SubmitDiscards' || command.type === 'CommitEndeavour' || command.type === 'DeclineEndeavour') return 'troupe';
+  if (command.type === 'NightAction' || command.type === 'ConcedeOrFail' || command.type === 'InvokeReply' || command.type === 'DeclineReply' || command.type === 'FinishStep1bIntel') return 'troupe';
+  return s.activeSeat || 'troupe';
+}
+async function call(path, body) {
+  const res = await fetch(path, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(body ?? {}) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+function setState(seat, state, legal) {
+  if (state) { game.states[seat] = state; game.viewer = seat; legal && (game.legal[seat] = legal); }
+  render();
 }
 function connect(seat, token) {
-  if (game.ws) game.ws.close();
+  if (!token) return;
   const proto = location.protocol === 'https:' ? 'wss' : 'ws';
   const ws = new WebSocket(`${proto}://${location.host}/api/tables/${game.id}/socket?token=${token}`);
-  game.ws = ws;
-  ws.onmessage = (event) => {
-    const data = JSON.parse(event.data);
-    if (data.type === 'welcome') { game.state = data.state; game.seat = data.seat; render(); msg('lobby', `Connected as ${data.seat}`, true); }
-    if (data.type === 'events') { game.state = data.state; render(); msg('status', data.events.map(e => e.type).join(', '), true); }
-    if (data.type === 'error') { msg('status', `${data.code}: ${data.message}`, false); }
+  game.sockets[seat] = ws;
+  ws.onopen = () => msg('conn', 'connected as ' + seat, 'good');
+  ws.onclose = () => msg('conn', 'disconnected', 'bad');
+  ws.onerror = () => msg('conn', 'socket error', 'bad');
+  ws.onmessage = (ev) => {
+    const data = JSON.parse(ev.data);
+    if (data.type === 'welcome') { game.viewer = game.viewer || data.seat; game.states[data.seat] = data.state; game.legal[data.seat] = data.legal; render(); }
+    if (data.type === 'events') {
+      const known = new Set(game.events.map((e) => e.seq));
+      game.events.push(...(data.events || []).filter((e) => !known.has(e.seq)));
+      game.states[data.seat] = data.state; game.legal[data.seat] = data.legal; render();
+    }
+    if (data.type === 'error') { $('error').textContent = JSON.stringify(data, null, 2); msg('cmdmsg', `${data.code}: ${data.message}`, 'bad'); }
   };
-  ws.onerror = () => msg('lobby', 'socket error', false);
 }
+function sendCommand(command, actor) {
+  const seat = actor || autoActor(command);
+  const ws = game.sockets[seat];
+  if (!ws || ws.readyState !== 1) { msg('cmdmsg', 'no socket for ' + seat, 'bad'); return; }
+  ws.send(JSON.stringify({ type:'command', command }));
+  msg('cmdmsg', `sent as ${seat}: ${command.type}`, 'good');
+}
+function viewerState() { return game.states[game.viewer] || game.states.troupe || game.states.world; }
 function render() {
-  const s = game.state;
-  if (!s) return;
-  $('phase').textContent = `${s.phase.kind} · cycle ${s.meta.cycle} · active: ${s.activeSeat ?? '—'}`;
-  $('setup').style.display = s.phase.kind === 'setup' ? 'block' : 'none';
-  $('pass').disabled = s.phase.kind !== 'day';
-  $('sits').innerHTML = s.situations.map((sit) => `
-    <div class="sit"><b>${sit.id}</b> · position ${sit.position} · ${sit.definitionId}
-      <div class="zone">power: ${sit.zone.powerSlot ? (sit.zone.powerSlot.rulesName) : '—'}
-      · support: ${sit.zone.support.map(r => `${r.rulesName || r.definitionId}${r.face === 'down' ? ' (down)' : ''}`).join(', ') || '—'}
-      · holding: ${sit.zone.holding?.rulesName ?? '—'}</div></div>`).join('');
+  const s = viewerState();
+  if (!s) { $('phase').textContent = 'lobby'; return; }
+  $('phase').textContent = `${s.phase.kind}${s.phase.stage ? ':' + s.phase.stage : ''} · cycle ${s.meta.cycle} · active ${s.activeSeat ?? '—'}`;
+  $('conn').textContent = `${Object.keys(game.sockets).filter(k => game.sockets[k].readyState === 1).join('+') || 'none'} connected`;
+  $('viewer').textContent = `viewer: ${game.viewer}`;
+  $('players').innerHTML = ['troupe','world'].map((seat) => {
+    const p = s.players[seat];
+    return `<div class="stat"><span><b>${seat}</b> ${p.name} · score ${p.score}</span><span>Supply ${p.resources.supplies} · Vis ${p.resources.vis} · Resp ${p.resources.responses} · Hand ${p.handCount ?? p.hand.length} · Deck ${p.deckCount ?? p.deck.length}</span></div>`;
+  }).join('') + `<div class="stat"><span>prepared: ${s.players.troupe.preparedPlans.map(p => `${p.cardId}${p.knownIdentity ? '' : '?'}@${p.situationId ?? 'unbound'}`).join(', ') || '—'}</span><span>equipment: ${s.equipment.map(e => e.rulesName).join(', ') || '—'} · covenant: ${s.covenant.holdings.map(h => h.rulesName).join(', ') || '—'}</span></div>`;
+  $('sits').innerHTML = s.situations.filter(x => x.live !== false).map((sit) => `
+    <div class="sit"><b>${sit.id}</b> · ${sit.definitionId} · pos ${sit.position} · ${sit.tier}
+      <div class="zone">power: ${sit.zone.powerSlot ? `${sit.zone.powerSlot.rulesName}${sit.zone.powerSlot.face === 'down' ? ' (down)' : ''} strain ${sit.zone.powerSlot.strain ?? 0}${sit.zone.powerSlot.broken ? ' broken' : ''}` : '—'}
+      · support: ${sit.zone.support.map(r => `${r.rulesName || r.definitionId}${r.face === 'down' ? '?' : ''}`).join(', ') || '—'}
+      · holding: ${sit.zone.holding?.rulesName ?? '—'} · seals: ${sit.seals.map(x => x.stage + ':' + x.route).join(', ') || '—'} · intel ${sit.intel}
+      · attached: ${sit.attached.map(a => a.rulesName).join(', ') || '—'}</div>
+    </div>`).join('');
+  $('legal').textContent = (game.legal[game.viewer] || []).map(d => d.commandType + (d.enabled === false ? ' (disabled)' : '')).join(' · ') || '—';
   $('state').textContent = JSON.stringify(s, null, 2);
-}
-function cmd(command) {
-  if (!game.ws || game.ws.readyState !== 1) return msg('status', 'not connected', false);
-  game.ws.send(JSON.stringify({ type: 'command', command }));
+  $('log').innerHTML = game.events.slice(-80).reverse().map(e => `<div><b>${e.type}</b> ${e.payload && Object.keys(e.payload).length ? JSON.stringify(e.payload) : ''}</div>`).join('');
+  const specs = (game.legal.world || []).find(d => d.commandType === 'PlaceOpeningSpecialist')?.input;
+  if (specs) {
+    const sp = $('specProfile'); if (sp.options.length === 0) { for (const id of specs.profiles) sp.add(new Option(id, id)); }
+    const ss = $('specSit'); if (ss.options.length === 0) { for (const id of specs.situations) ss.add(new Option(id, id)); }
+  }
 }
 $('create').onclick = async () => {
-  try {
-    const data = await call('/api/tables', { name: $('name').value });
-    game.id = data.gameId; game.invite = data.inviteCode; game.hostToken = data.token;
-    msg('lobby', `Table ${data.gameId} — invite code ${data.inviteCode}`, true);
-  } catch (e) { msg('lobby', e.message, false); }
+  try { const d = await call('/api/tables', { name: $('hostName').value || 'Troupe' }); game.id = d.gameId; game.invite = d.inviteCode; game.troupeToken = d.token; $('invite').value = d.inviteCode;
+    const j = await call(`/api/tables/${game.id}/join`, { inviteCode: d.inviteCode, name: 'World' }); game.worldToken = j.token;
+    msg('lobby', `Table ${game.id} · invite ${d.inviteCode}`, 'good');
+  } catch (e) { msg('lobby', e.message, 'bad'); }
 };
 $('join').onclick = async () => {
-  try {
-    const data = await call(`/api/tables/${game.id}/join`, { inviteCode: $('invite').value || game.invite, name: 'World' });
-    game.worldToken = data.token;
-    msg('lobby', 'Joined as World', true);
-  } catch (e) { msg('lobby', e.message, false); }
+  try { const d = await call(`/api/tables/${game.id}/join`, { inviteCode: $('invite').value || game.invite, name: 'World' }); game.worldToken = d.token; msg('lobby', 'joined as World', 'good'); }
+  catch (e) { msg('lobby', e.message, 'bad'); }
 };
 $('start').onclick = async () => {
-  try {
-    await call(`/api/tables/${game.id}/start`, { token: game.hostToken });
-    msg('status', 'Game started', true);
-    connect('world', game.worldToken);
-  } catch (e) { msg('status', e.message, false); }
+  try { await call(`/api/tables/${game.id}/start`, { token: game.troupeToken }); msg('status', 'game started', 'good'); connect('troupe', game.troupeToken); connect('world', game.worldToken); }
+  catch (e) { msg('status', e.message, 'bad'); }
 };
-$('placeDown').onclick = () => cmd({ type: 'PlaceOpeningSpecialist', situationId: game.state?.situations?.[0]?.id, profileId: 'bound-savant', face: 'down' });
-$('placeUp').onclick = () => cmd({ type: 'PlaceOpeningSpecialist', situationId: game.state?.situations?.[0]?.id, profileId: 'bound-savant', face: 'up' });
-$('finish').onclick = () => cmd({ type: 'FinishOpeningPlacement' });
-$('pass').onclick = () => cmd({ type: 'Pass' });
-$('refresh').onclick = () => { if (game.id) fetch(`/api/tables/${game.id}`).then(r => r.json()).then(t => msg('status', JSON.stringify(t), true)); };
+$('preset').onchange = () => { if ($('preset').value) $('cmd').value = $('preset').value; };
+$('send').onclick = () => {
+  try { const command = JSON.parse($('cmd').value); sendCommand(command); } catch (e) { msg('cmdmsg', 'invalid JSON: ' + e.message, 'bad'); }
+};
+$('pass').onclick = () => sendCommand({ type:'Pass' });
+$('refresh').onclick = () => { if (game.id) fetch(`/api/tables/${game.id}`).then(r => r.json()).then(t => msg('status', JSON.stringify(t), 'good')); };
+$('placeDown').onclick = () => sendCommand({ type:'PlaceOpeningSpecialist', situationId: $('specSit').value, profileId: $('specProfile').value, face:'down' });
+$('placeUp').onclick = () => sendCommand({ type:'PlaceOpeningSpecialist', situationId: $('specSit').value, profileId: $('specProfile').value, face:'up' });
 </script>
 </body>
 </html>

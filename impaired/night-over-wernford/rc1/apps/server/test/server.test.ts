@@ -75,3 +75,16 @@ describe('dev server (M1)', () => {
     ws.close();
   });
 });
+
+describe('dev table page', () => {
+  it('serves the hot-seat table and exposes a health check', async () => {
+    const page = await fetch(`http://127.0.0.1:${port}/`);
+    expect(page.status).toBe(200);
+    const html = await page.text();
+    expect(html).toContain('Night Over Wernford');
+    expect(html).toContain('Send command');
+    const health = await (await fetch(`http://127.0.0.1:${port}/health`)).json();
+    expect(health.ok).toBe(true);
+    expect(health.specVersion).toBe('RC1.0.0');
+  });
+});

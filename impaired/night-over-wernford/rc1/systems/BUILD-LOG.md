@@ -70,7 +70,8 @@ Done so far:
 - [x] **Recovery pipeline** (AFT-240..260/CORE-025): interactive `PlaceReservedPermanents` (World, one batch, capacity-checked) and `RecoveryPlanDestinations` (both seats, secret then revealed), held between Dawn arrivals and resets; moves unbound Plans placed/unbound with public destination reveal.
 - [x] **Unique powers and copy replacement**: summoning a named power from play/reserve into a freeing slot keeps Strain/broken/markers/face; Deploy-onto-own-token-copy replaces the copy while preserving state; duplicate named power elsewhere is rejected.
 - [ ] Attachments lifecycle/cleanup matrix; Reconnoitre/Regroup Reply windows.
-- [ ] Hot-seat dev UI for the full cycle; full 270-vector harness.
+- [x] **Hot-seat dev table** (`apps/web/public/index.html`): create/join/start, dual-seat WebSocket connections, live board (Situations/zones/power/support/holding/seals/attachments), player resources/scores/hands, legal-command list, event log, setup specialist placement, quick-command presets and raw JSON command sender for every engine command.
+- [ ] Full 270-vector executable harness.
 
 ## M3 — card-effect engine — **STARTED**
 
