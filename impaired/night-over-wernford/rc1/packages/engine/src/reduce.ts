@@ -111,6 +111,9 @@ function trimRevealedHands(result: ReduceResult & { ok: true }): ReduceResult {
   for (const seat of ['troupe', 'world'] as Seat[]) {
     const p = result.state.players[seat];
     if (!p.revealedHand?.length) continue;
+    // Dusk discards are already out of the hand but not yet revealed: trimming now would tell the
+    // opponent which revealed card was discarded. The post-reveal list is applied at the reveal.
+    if (result.state.pending.dusk?.revealedAfter?.[seat] !== undefined) continue;
     const left = [...p.hand];
     const kept: string[] = [];
     for (const id of p.revealedHand) {

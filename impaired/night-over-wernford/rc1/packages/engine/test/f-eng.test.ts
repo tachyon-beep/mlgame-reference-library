@@ -309,6 +309,24 @@ describe('DEC-ENGINE-21 public exits take the revealed copy first (manual ch. 3:
     expect(s.pending.dusk?.revealedAfter).toBeUndefined();
   });
 
+  it('Dusk discard of the only revealed copy stays visible until discards are revealed together', () => {
+    let s = troupeTurn(started());
+    const plan = nightPlan();
+    const filler = card('Word from Both Banks').id;
+    s.players.troupe.hand = [plan.id, ...Array(7).fill(filler)];
+    s.players.troupe.revealedHand = [plan.id];
+    s.players.world.hand = [...s.players.world.hand, ...Array(9).fill(s.players.world.hand[0] ?? filler)].slice(0, 9);
+    s = toDusk(s);
+    expect(s.phase).toMatchObject({ kind: 'dusk', stage: 'discard' });
+    s = apply(s, { type: 'SubmitDiscards', cardIds: [plan.id] }, 'troupe');
+    expect(s.pending.dusk?.submitted).toMatchObject({ troupe: true, world: false });
+    expect(project(s, 'world').players.troupe.revealedHand).toEqual([plan.id]);
+    expect(project(s, 'world').pending.dusk?.revealedAfter?.troupe).toBeUndefined();
+    s = submitNeeded(s);
+    expect(s.players.troupe.hand).not.toContain(plan.id);
+    expect(s.players.troupe.revealedHand).toEqual([]);
+  });
+
   it('a Reply played from hand with a revealed and a hidden copy takes the revealed one', () => {
     let s = committed();
     s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
