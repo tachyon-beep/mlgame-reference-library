@@ -3,6 +3,7 @@ import {
   apply, attempt, card, committed, ctx, db, fresh, openRoute, started, submitNeeded, toDusk,
   type GameState, type Seat,
 } from './harness.ts';
+import { advanceAftermath } from '../../src/phases.ts';
 
 export interface Vector { id: string; title: string; run: () => void }
 
@@ -599,4 +600,236 @@ export const VECTORS: Vector[] = [
     },
   ];
   VECTORS.push(...extra);
+}
+
+// Third coverage batch: setup, holdings, Intel and aftermath pipeline.
+{
+  const after = started();
+  const craftAftermath = (state: GameState, phase = 4): GameState => {
+    const s = structuredClone(state);
+    s.phase = { kind: 'aftermath', stage: 'start' };
+    s.activeSeat = 'world';
+    s.aftermath = { step: 1, phase, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+    return s;
+  };
+  const extra: Vector[] = [
+    {
+      id: 'SETUP-VEC-001', title: 'Deterministic deal from a seed',
+      run() { expect(fresh().queue).toEqual(fresh().queue); expect(fresh().situations.map((s) => s.definitionId)).toEqual(fresh().situations.map((s) => s.definitionId)); },
+    },
+    {
+      id: 'SETUP-VEC-002', title: 'Deal invariants',
+      run() {
+        const s = fresh();
+        expect(s.situations).toHaveLength(5);
+        expect(s.queue).toHaveLength(13);
+        expect(s.aside).toHaveLength(12);
+        expect(s.situations.map((x) => x.position)).toEqual([1, 2, 3, 1, 2]);
+        expect(s.players.troupe.hand).toEqual([]);
+      },
+    },
+    {
+      id: 'SETUP-VEC-003', title: 'Seed power at the first Situation dealt to II',
+      run() {
+        const s = fresh();
+        const firstTwo = [...s.situations].filter((x) => x.position === 2).sort((a, b) => a.creationOrder - b.creationOrder)[0]!;
+        expect(firstTwo.zone.powerSlot?.rulesName).toBe('Custodian Under Water');
+      },
+    },
+    {
+      id: 'SETUP-VEC-004', title: 'Opening arrivals resolve before the Gatehouse, specialists and draws',
+      run() {
+        const s = fresh();
+        const arrival = s.log.events.findIndex((e) => e.type === 'ArrivalCreated');
+        const gatehouse = s.log.events.findIndex((e) => e.type === 'GatehousePlaced');
+        expect(arrival).toBeGreaterThanOrEqual(0);
+        expect(gatehouse).toBeGreaterThan(arrival);
+        expect(s.players.troupe.hand).toEqual([]);
+      },
+    },
+    {
+      id: 'SETUP-VEC-006', title: 'Starting resources and first Dawn numbers',
+      run() {
+        const s = started();
+        expect(s.players.troupe.resources.supplies).toBe(8);
+        expect(s.players.troupe.resources.vis).toBe(2);
+        expect(s.players.troupe.hand).toHaveLength(6);
+        expect(s.players.troupe.creatures.every((c) => c.effort === 2)).toBe(true);
+      },
+    },
+    {
+      id: 'AFT-VEC-004', title: 'Reserve power is a legal discharge target',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => x.zone.powerSlot)!;
+        const power = sit.zone.powerSlot!;
+        sit.zone.powerSlot = null;
+        power.strain = 2;
+        s.reserve.push(power);
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.players.world.resources.responses = 1;
+        s.players.world.resources.supplies = 5;
+        s.aftermath = { step: 1, phase: 1, declined: false, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        s = apply(s, { type: 'AftermathChoice', choice: { kind: 'discharge', powerId: power.id } }, 'world');
+        expect(s.reserve.find((r) => r.id === power.id)!.strain).toBe(1);
+      },
+    },
+    {
+      id: 'AFT-VEC-012', title: 'Provisional Hold recorded at step 4',
+      run() {
+        let s = craftAftermath(after, 4);
+        const sit = s.situations.find((x) => db.getSituation(x.definitionId).holdPosition !== null)!;
+        const def = db.getSituation(sit.definitionId);
+        sit.position = Math.max(sit.position, { I: 1, II: 2, III: 3, IV: 4 }[def.holdPosition ?? 'I']!);
+        sit.holdMarker = 'unused';
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(events.some((e) => e.type === 'HoldRecorded' && e.payload.provisional === true)).toBe(true);
+      },
+    },
+    {
+      id: 'AFT-VEC-015', title: 'Provisional Hold becomes paid at the cap step',
+      run() {
+        let s = craftAftermath(after, 4);
+        const sit = s.situations.find((x) => db.getSituation(x.definitionId).holdPosition !== null)!;
+        const def = db.getSituation(sit.definitionId);
+        sit.position = Math.max(sit.position, { I: 1, II: 2, III: 3, IV: 4 }[def.holdPosition ?? 'I']!);
+        sit.holdMarker = 'unused';
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(events.some((e) => e.type === 'HoldPaid')).toBe(true);
+        expect(situationsFind(s, sit.id).holdMarker).toBe('paid');
+      },
+    },
+    {
+      id: 'AFT-VEC-016', title: 'Income ≤4 pays in full',
+      run() {
+        let s = craftAftermath(after, 4);
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        const capped = events.find((e) => e.type === 'SituationIncomeCapped');
+        expect(capped).toBeTruthy();
+        expect(capped.payload.selected).toBe(capped.payload.offered);
+      },
+    },
+    {
+      id: 'AFT-VEC-020', title: 'No excess means no sacrifice',
+      run() {
+        let s = craftAftermath(after, 6);
+        for (const x of s.situations.slice(1)) { x.live = false; }
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(events.some((e) => e.type === 'SituationsSacrificed')).toBe(false);
+      },
+    },
+    {
+      id: 'AFT-VEC-023', title: 'Award together then end check',
+      run() {
+        let s = craftAftermath(after, 7);
+        s.players.world.recordedPoints.push({ id: 'pt-test', source: 'overrun', amount: 2, awarded: false });
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(events.some((e) => e.type === 'PointsAwarded')).toBe(true);
+        expect(s.players.world.score).toBeGreaterThanOrEqual(2);
+      },
+    },
+    {
+      id: 'AFT-VEC-027', title: 'Step 8 closes the cycle and starts Dawn',
+      run() {
+        let s = craftAftermath(after, 8);
+        const cycle = s.meta.cycle;
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(events.some((e) => e.type === 'CycleClosed')).toBe(true);
+        expect(s.meta.cycle).toBe(cycle + 1);
+      },
+    },
+    {
+      id: 'SCORE-VEC-011', title: 'Match concession awards the win immediately',
+      run() {
+        const s = apply(started(), { type: 'ConcedeMatch' }, 'troupe');
+        expect(s.phase.kind).toBe('ended');
+        if (s.phase.kind === 'ended') expect(s.phase.result?.winner).toBe('world');
+      },
+    },
+    {
+      id: 'HOLD-V01', title: 'Hire a World grog: Bound placement at the holding zone',
+      run() {
+        let s = started();
+        const holding = db.cards.find((c) => c.family === 'holding' && c.roles?.includes('musterPoint'))!;
+        const sit = s.situations[0]!;
+        const ref = { kind: 'holding' as const, id: 'muster-1', definitionId: holding.id, rulesName: holding.rulesName, controller: 'world' as const, owner: 'world' as const, face: 'up' as const, isToken: true, assignedTo: sit.id };
+        sit.zone.holding = ref;
+        s.players.world.resources.supplies = 8;
+        s = apply(s, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'muster-1' } }, 'world');
+        const grog = situationsFind(s, sit.id).zone.support.find((r) => r.kind === 'grog');
+        expect(grog).toBeTruthy();
+        expect(grog!.boundTo).toBe(sit.id);
+      },
+    },
+    {
+      id: 'HOLD-V02', title: 'Hire a Troupe grog into the covenant',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const holding = db.cards.find((c) => c.family === 'holding' && c.side === 'troupe' && c.grogProfile)!;
+        s.covenant.holdings.push({ kind: 'holding', id: 'tg-1', definitionId: holding.id, rulesName: holding.rulesName, controller: 'troupe', owner: 'troupe', face: 'up', isToken: true, role: 'starting' });
+        s.players.troupe.resources.supplies = 9;
+        s = apply(s, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'tg-1' } }, 'troupe');
+        expect(s.covenant.grogs).toHaveLength(1);
+        expect(s.covenant.grogs[0]!.controller).toBe('troupe');
+      },
+    },
+    {
+      id: 'INTEL-V01', title: 'Intel gain is capped at two per Situation',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const sit = s.situations[0]!;
+        s.players.troupe.resources.intelBySituation[sit.id] = 2;
+        expect(attempt(s, { type: 'DayAction', action: { kind: 'Reconnoitre', creatureId: s.players.troupe.creatures[0]!.id, situationId: sit.id, mode: 'intel' } }, 'troupe').ok).toBe(false);
+      },
+    },
+    {
+      id: 'INTEL-V03', title: 'Intel spend reveals a creature to everyone',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const sit = s.situations[0]!;
+        sit.zone.support.push({ kind: 'specialist', id: 'hidden-spec', definitionId: 'bound-savant', rulesName: 'Bound Savant', controller: 'world', owner: 'world', face: 'down', isToken: true });
+        s.players.troupe.resources.intelBySituation[sit.id] = 1;
+        s = apply(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'hidden-spec' }, 'troupe');
+        expect(situationsFind(s, sit.id).zone.support.find((r) => r.id === 'hidden-spec')!.face).toBe('up');
+      },
+    },
+    {
+      id: 'INTEL-V05', title: 'Intel spend requires a face-down item',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const sit = s.situations[0]!;
+        s.players.troupe.resources.intelBySituation[sit.id] = 1;
+        expect(attempt(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'missing' }, 'troupe').ok).toBe(false);
+      },
+    },
+    {
+      id: 'CRE-V14', title: 'Contain reduces two Strain; decline grants three responses',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => x.zone.powerSlot)!;
+        sit.zone.powerSlot!.strain = 3;
+        sit.zone.powerSlot!.broken = true;
+        s = apply(s, { type: 'DayAction', action: { kind: 'ContainPower', powerId: sit.zone.powerSlot!.id } }, 'world');
+        expect(situationsFind(s, sit.id).zone.powerSlot!.strain).toBe(1);
+        expect(situationsFind(s, sit.id).zone.powerSlot!.broken).toBe(false);
+        let d = started();
+        d = apply(d, { type: 'Pass' }); d = apply(d, { type: 'Pass' });
+        d = submitNeeded(d);
+        d = apply(d, { type: 'DeclineEndeavour' }, 'troupe');
+        expect(d.log.events.some((e) => e.type === 'ResponsesGranted' && e.payload.count === 3)).toBe(true);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+  function situationsFind(state: GameState, id: string) { return state.situations.find((x) => x.id === id)!; }
 }
