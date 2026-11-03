@@ -93,6 +93,7 @@ export interface PermanentRef {
   hireCost?: number;
   upgrades?: { capability: string; level: number }[];
   stunned?: boolean;
+  etherealConsumed?: boolean;
   hostId?: string;
   [k: string]: unknown;
 }

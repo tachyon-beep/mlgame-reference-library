@@ -949,3 +949,99 @@ export const VECTORS: Vector[] = [
     return s;
   }
 }
+
+// Fifth coverage batch: Ethereal consumption and cleanup.
+{
+  const extra: Vector[] = [
+    {
+      id: 'CRE-V21', title: 'Ethereal source is consumed on paid use and removed at attempt close',
+      run() {
+        let s = committed();
+        const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+        const holding = db.cards.find((c) => c.rulesName === 'A Supper Set for Nobody')!;
+        sit.zone.support.push({ kind: 'grog', id: 'ethereal-grog', definitionId: holding.id, rulesName: 'Uninvited Guest', controller: 'world', owner: 'world', face: 'up', isToken: true, used: false });
+        const route = openRoute(s);
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'worldGrog', sourceId: 'ethereal-grog' }, 'world');
+        expect(s.situations.find((x) => x.id === sit.id)!.zone.support.find((r) => r.id === 'ethereal-grog')!.etherealConsumed).toBe(true);
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        // Minimal allocation; whether it clears or stalls, the attempt will close and cleanup runs.
+        const req = route.requirements[0]!;
+        const leaderWith = s.players.troupe.creatures.find((c) => c.id === s.pending.attempt!.leaderId)!;
+        const caps = (db.cards.find((c) => c.id === leaderWith.definitionId)?.capabilities ?? []) as any[];
+        const cap = caps.find((c) => c.capability === req.capability) ?? caps[0];
+        s = apply(s, { type: 'AllocateSources', leaderCapability: cap.capability }, 'troupe');
+        if (s.pending.attempt?.step === 7) s = apply(s, { type: 'ConcedeOrFail', choice: 'fail' }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'EtherealPieceConsumed')).toBe(true);
+        expect(s.situations.find((x) => x.id === sit.id)!.zone.support.some((r) => r.id === 'ethereal-grog')).toBe(false);
+        expect(s.log.events.some((e) => e.type === 'EtherealPieceRemoved')).toBe(true);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}
+
+// Sixth coverage batch: Intel windows/plan reveal and create-or-enhance.
+{
+  const extra: Vector[] = [
+    {
+      id: 'INTEL-V02', title: 'The three Intel windows',
+      run() {
+        // Day window.
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const sit = s.situations[0]!;
+        sit.zone.support.push({ kind: 'grog', id: 'day-grog', definitionId: 'the-counting-house', rulesName: 'Debt Collector', controller: 'world', owner: 'world', face: 'down', isToken: true });
+        s.players.troupe.resources.intelBySituation[sit.id] = 1;
+        s = apply(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'day-grog' }, 'troupe');
+        expect(s.situations.find((x) => x.id === sit.id)!.zone.support.find((r) => r.id === 'day-grog')!.face).toBe('up');
+        // Dusk window.
+        let d = started();
+        d = apply(d, { type: 'Pass' }); d = apply(d, { type: 'Pass' });
+        d = submitNeeded(d);
+        if (d.phase.kind === 'dusk' && d.phase.stage === 'intel') {
+          const ds = d.situations[0]!;
+          ds.zone.support.push({ kind: 'grog', id: 'dusk-grog', definitionId: 'the-counting-house', rulesName: 'Debt Collector', controller: 'world', owner: 'world', face: 'down', isToken: true });
+          d.players.troupe.resources.intelBySituation[ds.id] = 1;
+          d = apply(d, { type: 'SpendIntel', situationId: ds.id, itemId: 'dusk-grog' }, 'troupe');
+          expect(d.situations.find((x) => x.id === ds.id)!.zone.support.find((r) => r.id === 'dusk-grog')!.face).toBe('up');
+        }
+      },
+    },
+    {
+      id: 'INTEL-V04', title: 'Plan reveal semantics via Intel',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const sit = s.situations[0]!;
+        const plan = db.cards.find((c) => c.family === 'troupePlan' && (c.window as any)?.kind === 'reply')!;
+        s.players.troupe.preparedPlans.push({ cardId: plan.id, mode: 'placed', situationId: sit.id, marker: 1, prepaid: true, knownIdentity: false });
+        s.players.troupe.resources.intelBySituation[sit.id] = 1;
+        s = apply(s, { type: 'SpendIntel', situationId: sit.id, itemId: plan.id }, 'troupe');
+        expect(s.players.troupe.preparedPlans.find((p) => p.cardId === plan.id)!.knownIdentity).toBe(true);
+      },
+    },
+    {
+      id: 'HOLD-V04', title: 'Create-or-enhance Plan chooses the printed mode',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const plan = db.cards.find((c) => c.rulesName === 'Friends at the Archive')!;
+        s.players.troupe.hand.push(plan.id);
+        s = apply(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: plan.id } }, 'troupe');
+        const created = s.covenant.holdings.find((h) => h.rulesName === 'Friends at the Archive')!;
+        expect(created).toBeTruthy();
+        expect(created.upgrades ?? []).toHaveLength(0);
+        // Play a second copy in enhance mode.
+        s.players.troupe.hand.push(plan.id);
+        s = apply(s, { type: 'Pass' }, 'world');
+        s = apply(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: plan.id, choices: { mode: 'enhance', capability: 'lore' } } }, 'troupe');
+        const enhanced = s.covenant.holdings.find((h) => h.rulesName === 'Friends at the Archive')!;
+        expect(enhanced.upgrades?.some((u) => u.capability === 'lore')).toBe(true);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}

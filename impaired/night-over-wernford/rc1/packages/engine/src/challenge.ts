@@ -21,6 +21,16 @@ function fail(state: GameState, code: 'ILLEGAL_COMMAND'|'WRONG_PHASE'|'NOT_YOUR_
   return { ok: false, error: { code, message }, state, events: [] };
 }
 function cardOf(ctx: EngineContext, id: string) { return ctx.data.findCard((c) => c.id === id); }
+function isEthereal(ctx: EngineContext, piece: PermanentRef): boolean {
+  const card = cardOf(ctx, piece.definitionId);
+  const keywords = [...(card?.keywords ?? []), ...(card?.grogProfile?.keywords ?? [])];
+  return keywords.includes('Ethereal');
+}
+function markEtherealConsumed(ctx: EngineContext, state: GameState, events: GameEvent[], piece: PermanentRef | undefined): void {
+  if (!piece || !isEthereal(ctx, piece) || piece.etherealConsumed) return;
+  piece.etherealConsumed = true;
+  emit(state, events, 'EtherealPieceConsumed', { permanentId: piece.id, definitionId: piece.definitionId });
+}
 function attachmentsOn(state: GameState, hostId: string): string[] {
   return state.situations.flatMap((s) => s.attached).filter((a) => a.hostId === hostId).map((a) => a.rulesName);
 }
@@ -291,6 +301,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     } else suppliesCost = 2;
     if (attachmentsOn(local, source.id).includes('Paid in Advance')) suppliesCost = Math.max(0, suppliesCost - 1);
     source.used = true;
+    markEtherealConsumed(ctx, local, events, source);
     if (strainGain) { source.strain = ((source.strain ?? 0) + 1) as 0|1|2|3; emit(local, events, 'StrainChanged', { powerId: source.id, strain: source.strain }); }
   } else if (sourceKind === 'specialist') {
     source = sit.zone.support.find((r) => r.id === sourceId && r.kind === 'specialist');
@@ -301,6 +312,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     suppliesCost = Number(paymentData.effectiveSupplies ?? paymentData.supplies ?? 1);
     if (attachmentsOn(local, source.id).includes('Paid in Advance')) suppliesCost = Math.max(0, suppliesCost - 1);
     source.used = true;
+    markEtherealConsumed(ctx, local, events, source);
   } else if (sourceKind === 'worldGrog') {
     source = sit.zone.support.find((r) => r.id === sourceId && r.kind === 'grog');
     if (!source || source.used) return fail(state, 'ILLEGAL_TARGET', 'Grog is not legal.');
@@ -308,6 +320,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     if (zoneAttachmentNames(local, sit.id).includes('Standing Arrangements')) suppliesCost = Math.max(0, suppliesCost - 1);
     if (attachmentsOn(local, source.id).includes('Paid in Advance')) suppliesCost = Math.max(0, suppliesCost - 1);
     source.used = true;
+    markEtherealConsumed(ctx, local, events, source);
     const holding = cardOf(ctx, source.definitionId);
     const opts = (holding?.grogProfile as any)?.options as Clause[] | undefined;
     eff = { addClauses: opts?.length ? [{ capability: opts[0]!.capability, level: 1 }] : [{ capability: 'lore', level: 1 }], prevented: false, negates: false, counterMagic: false, stun: false, cancel: false, satisfy: false, forcedOptions: [], forcedEffects: [], forcedOptionMap: {} };
@@ -617,6 +630,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
       const chosen = cmd.externalCapability ? caps.find((c) => c.capability === cmd.externalCapability) : caps[0];
       if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Tool cannot contribute that capability.');
       tool.used = true;
+      markEtherealConsumed(ctx, local, events, tool);
       sources.push({ kind: 'external', id: tool.id, capability: chosen.capability, level: chosen.level, label: tool.rulesName });
     } else if (grog) {
       if (!night.carried.includes(grog.id) || grog.used) return fail(state, 'ILLEGAL_TARGET', 'Carried unused grog required.');
@@ -624,6 +638,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
       const chosen = cmd.externalCapability ? caps.find((c) => c.capability === cmd.externalCapability) : caps[0];
       if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Grog cannot contribute that capability.');
       grog.used = true;
+      markEtherealConsumed(ctx, local, events, grog);
       sources.push({ kind: 'external', id: grog.id, capability: chosen.capability, level: chosen.level, label: grog.rulesName });
     } else if (a.reply?.capabilities) {
       if (cmd.externalId !== a.reply.planId) return fail(state, 'ILLEGAL_TARGET', 'External source must be the Reply Plan.');
@@ -793,11 +808,30 @@ export function handleConcedeOrFail(ctx: EngineContext, state: GameState, actor:
   return commit(local, events);
 }
 
+function cleanupEthereal(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
+  const remove = (piece: PermanentRef): void => {
+    for (const s of state.situations) {
+      s.zone.support = s.zone.support.filter((r) => r.id !== piece.id);
+      if (s.zone.powerSlot?.id === piece.id) s.zone.powerSlot = null;
+    }
+    state.equipment = state.equipment.filter((r) => r.id !== piece.id);
+    state.covenant.grogs = state.covenant.grogs.filter((r) => r.id !== piece.id);
+    state.reserve = state.reserve.filter((r) => r.id !== piece.id);
+    if (!piece.isToken) state.players[piece.owner].discard.push(piece.definitionId);
+    emit(state, events, 'EtherealPieceRemoved', { permanentId: piece.id, definitionId: piece.definitionId });
+  };
+  for (const s of state.situations) {
+    for (const r of [...s.zone.support, ...(s.zone.powerSlot ? [s.zone.powerSlot] : [])]) if (r.etherealConsumed) remove(r);
+  }
+  for (const r of [...state.equipment, ...state.covenant.grogs, ...state.reserve]) if (r.etherealConsumed) remove(r);
+}
+
 function finishAttempt(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
   const a = state.pending.attempt!;
   const night = state.night!;
   // Discard invoked Plans.
   if (a.reply?.invoked) state.players.troupe.discard.push(a.reply.planId);
+  cleanupEthereal(ctx, state, events);
   emit(state, events, 'AttemptClosed', { outcome: a.outcome });
   state.pending.attempt = null;
   state.phase = { kind: 'night', beatsLeft: night.beatsRemaining, stage: night.stage };

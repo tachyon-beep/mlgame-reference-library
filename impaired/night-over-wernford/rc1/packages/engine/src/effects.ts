@@ -32,7 +32,19 @@ export interface EffectResult { ok: boolean; error?: string }
 /** Execute a Day-only Plan's printed effect. Payment/action have already been validated by the caller. */
 export function executeDayPlan(ctx: EngineContext, state: GameState, events: GameEvent[], actor: Seat, card: CardDefinition, choices: Record<string, unknown> = {}): EffectResult {
   const prims = (card.behaviour?.primitives ?? []) as any[];
+  const hasCreate = prims.some((p) => p.type === 'createHolding');
+  const hasEnhance = prims.some((p) => p.type === 'enhanceHolding');
+  const existingHolding = (name: string | undefined) => {
+    const pool = actor === 'troupe' ? state.covenant.holdings : state.situations.flatMap((s) => s.zone.holding ? [s.zone.holding] : []);
+    return pool.some((h) => (name ? h.rulesName === name : true) && h.controller === actor);
+  };
+  let mode: 'create' | 'enhance' | undefined;
+  if (hasCreate && hasEnhance) {
+    const createName = prims.find((p) => p.type === 'createHolding')?.holdingName;
+    mode = choices.mode === 'enhance' ? 'enhance' : choices.mode === 'create' ? 'create' : (existingHolding(createName) ? 'enhance' : 'create');
+  }
   for (const p of prims) {
+    if (hasCreate && hasEnhance && ((p.type === 'createHolding' && mode === 'enhance') || (p.type === 'enhanceHolding' && mode === 'create'))) continue;
     if (p.type === 'createHolding') {
       const choiceNames: string[] | undefined = Array.isArray(p.choice) ? p.choice : undefined;
       const name = choiceNames ? String(choices.holdingName ?? choiceNames[0]) : String(p.holdingName);

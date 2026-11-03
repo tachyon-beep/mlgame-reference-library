@@ -549,11 +549,17 @@ export function handleSpendIntel(ctx: EngineContext, state: GameState, actor: Se
   const count = local.players.troupe.resources.intelBySituation[sit.id] ?? 0;
   if (count < 1) return fail(state, 'ILLEGAL_COMMAND', 'No Intel at that Situation.');
   const item = findPieceAt(local, sit, itemId);
-  if (!item || item.face !== 'down') return fail(state, 'ILLEGAL_TARGET', 'Choose a face-down item there.');
+  const plan = local.players.troupe.preparedPlans.find((x) => x.cardId === itemId && x.mode === 'placed' && x.situationId === sit.id && !x.knownIdentity);
+  if ((!item || item.face !== 'down') && !plan) return fail(state, 'ILLEGAL_TARGET', 'Choose a face-down item there.');
   local.players.troupe.resources.intelBySituation[sit.id] = count - 1;
-  item.face = 'up';
   emit(local, events, 'IntelSpent', { situationId: sit.id, remaining: count - 1 });
-  emit(local, events, 'ItemRevealed', { situationId: sit.id, itemId: item.id, rulesName: item.rulesName });
+  if (item && item.face === 'down') {
+    item.face = 'up';
+    emit(local, events, 'ItemRevealed', { situationId: sit.id, itemId: item.id, rulesName: item.rulesName });
+  } else if (plan) {
+    plan.knownIdentity = true;
+    emit(local, events, 'ItemRevealed', { situationId: sit.id, planId: plan.cardId });
+  }
   runCompulsoryChain(ctx, local, events, sit.id, 'troupeReveal');
   return commitEvents(local, events);
 }
