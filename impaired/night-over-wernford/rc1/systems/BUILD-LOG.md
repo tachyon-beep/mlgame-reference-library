@@ -71,7 +71,7 @@ Done so far:
 - [x] **Unique powers and copy replacement**: summoning a named power from play/reserve into a freeing slot keeps Strain/broken/markers/face; Deploy-onto-own-token-copy replaces the copy while preserving state; duplicate named power elsewhere is rejected.
 - [ ] Attachments lifecycle/cleanup matrix; Reconnoitre/Regroup Reply windows.
 - [x] **Hot-seat dev table** (`apps/web/public/index.html`): create/join/start, dual-seat WebSocket connections, live board (Situations/zones/power/support/holding/seals/attachments), player resources/scores/hands, legal-command list, event log, setup specialist placement, quick-command presets and raw JSON command sender for every engine command.
-- [x] **Executable vector harness:** registry now binds **42/270 vectors** (34 core, 4 creature, 4 aftermath) — 16%; `npm run vectors:coverage` regenerates `systems/testing/VECTOR-COVERAGE.md`. Clean-anchor no-retreat bug found and fixed by CRE-V11.
+- [x] **Executable vector harness:** registry + Playwright client suite now bind **54/270 vectors** (34 core, 4 creature, 4 aftermath, 12 client) — 20%; `npm run vectors:coverage` regenerates `systems/testing/VECTOR-COVERAGE.md`. Clean-anchor no-retreat bug found and fixed by CRE-V11.
 
 ## M3 — card-effect engine — **STARTED**
 
@@ -104,7 +104,7 @@ Done so far:
 - [x] Card database endpoint (`/api/data`) and client card/situation name resolution.
 - [x] Richer Day actions in client: play/prepare/deploy hand cards with smart choices, Hire, Recruit, Steer, Introduce, Seal, Reconnoitre/Rest/Distil, contain/demobilise; Work an Anchor at Night.
 - [ ] Visual polish/UX spec fidelity, replay viewer, reconnect/replay UI states, accessibility/tablet pass.
-- [ ] Client-vector Playwright suite (CLIENT-UX-VEC 103 vectors).
+- [x] **Playwright client suite:** desktop + tablet projects run create/join/start, setup specialist, first Day, Gain Supplies, two-pass Dusk, localStorage reconnect, invalid invite and keyboard labelling (12 CLIENT-UX-VEC IDs bound).
 
 ## Next: M2 continued — Night/Challenge
 

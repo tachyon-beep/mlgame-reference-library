@@ -17,3 +17,6 @@ old/
 apps/server/data/
 .npm-cache/
 node_modules/
+.playwright-browsers/
+test-results/
+playwright-report/

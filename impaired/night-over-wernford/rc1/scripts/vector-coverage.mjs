@@ -8,6 +8,10 @@ const suites = [
 ];
 const registry = readFileSync('packages/engine/test/vectors/registry.ts', 'utf8');
 const implemented = new Set([...registry.matchAll(/id: '([^']+)'/g)].map((m) => m[1]));
+try {
+  const e2e = readFileSync('e2e/client.spec.ts', 'utf8');
+  for (const m of e2e.matchAll(/CLIENT-UX-VEC-\d+/g)) implemented.add(m[0]);
+} catch { /* no client e2e suite */ }
 const rows = [];
 let total = 0, covered = 0;
 for (const suite of suites) {
