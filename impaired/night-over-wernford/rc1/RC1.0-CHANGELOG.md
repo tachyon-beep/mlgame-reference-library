@@ -50,6 +50,10 @@ Machine-readable: `.team/recheck/status-rc1.csv`. Reachability audit: **28/28 ho
 - Prior verification and pass logs remain in `FIX-VERIFICATION.md`, `FIX-PASS-2.md`, `INVESTIGATION-QUEUE.md`.
 - Commit message for the rules: `RC1.0: hidden entry, unique copies, module, lexicon and rulings`.
 
+## 4b. Post-freeze editorial cleanup (no rule change)
+
+Three leftover “bound Plan” phrasings from the lexicon pass were corrected in both manuals to “placed at a Situation” (`manual.md` ch.9 Intel wording, ch.11 *Transfer Preparations*, *Transfer Preparations* card text; Manual 2's teaching term table likewise). No behaviour, counts or card data changed. Any spec text still calling a Plan “bound” is documentation drift; the canonical state word is **placed at a Situation**.
+
 ## 5. Remaining work and extension check
 
 **None.** Every finding is fixed or superseded; the register is closed.

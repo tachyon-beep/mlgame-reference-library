@@ -83,7 +83,7 @@ This table is a teaching summary. The Glossary is the index and the rules chapte
 | **Holding; Hire** | A holding is an establishment that can create help. **Hire** spends a Day action and its printed price to create a grog. World grogs enter the holding's zone; Troupe grogs wait at the covenant. A World holding also makes its zone eligible for Recruit. See [Grog profiles](#grog-profiles) for named profiles and holding upgrades. |
 | **Enhance** | Improve a holding's grog profile with a card's printed option. See [Enhancing holdings](#enhancing-holdings). |
 | **Covenant** | The Troupe's home area, holding up to four holdings and up to three waiting grogs. It begins with the holding *Greybank's Gatehouse*. The six starting Troupe creatures and deployed tools sit nearby. |
-| **Plan** | A card with a specific window. Most Night Plans can be paid for during Day and **prepared**, face down at a Situation. That binds them there. At most three prepared Plans per player may be bound or **unbound**. A played or invoked Plan leaves hand/prepared status while resolving and is discarded at its normal close. |
+| **Plan** | A card with a specific window. Most Night Plans can be paid for during Day and **prepared**, face down at a Situation. That places them there. At most three prepared Plans per player may be placed at a Situation or **unbound**. A played or invoked Plan leaves hand/prepared status while resolving and is discarded at its normal close. |
 | **Reserve; resolved pile** | The World reserve holds powers, specialists and permanent World holdings away from live Situations, together with the attachments on its creatures, always face up and without abilities. Departed Situations go to the public resolved pile, with the reason for departure. |
 
 ### Table diagram
@@ -985,7 +985,7 @@ Its creature type, assignment, markers and attached permanents are public; only 
 - at step 1b of a Challenge or anchor attempt, at the active Situation.
 
 **What it does:**
-- 1 Intel at a Situation reveals one face-down item **there**, of the Troupe's choice: a creature or a prepared Plan bound there. Spent Intel is gone.
+- 1 Intel at a Situation reveals one face-down item **there**, of the Troupe's choice: a creature or a prepared Plan placed there. Spent Intel is gone.
 - If nothing face down remains at that Situation, Intel can't be spent there.
 - Reconnoitre can reveal directly instead of gaining Intel.
 - Unbound Plans cannot be newly revealed.
@@ -1912,7 +1912,7 @@ Add Force 1 to this attempt's chosen route. If this physical Plan was actually p
 
 **The Bailiff's New Posting** · *Plan, cost 1*
 Window: Day action from hand only; cannot be prepared or used at Night.
-Spend one Day action and pay this card's printed cost. Choose one power assigned to a live Situation, and a different live Situation with an empty power slot that can receive that power. Move the power there without changing its owner or controller, then discard this Plan. Strain, broken state, and its used and Drive markers are unchanged; its attached permanents stay attached. Earlier events at the destination do not trigger or use up its Drive after the fact; its next qualifying event can fire only if its Drive marker is unused. The power's printed "here" now means its destination. An occupied destination is illegal. This is an exception to the rule that powers do not move; it grants no extra Day action or response window. This Plan is played as a Day action, not invoked or bound to a Situation. It does not count as the World invoking a Plan and is not a Cast, so it cannot trigger a Drive that needs either. Check all costs and targets before taking the action, pay once, resolve and discard. It cannot retrieve a power from the reserve.
+Spend one Day action and pay this card's printed cost. Choose one power assigned to a live Situation, and a different live Situation with an empty power slot that can receive that power. Move the power there without changing its owner or controller, then discard this Plan. Strain, broken state, and its used and Drive markers are unchanged; its attached permanents stay attached. Earlier events at the destination do not trigger or use up its Drive after the fact; its next qualifying event can fire only if its Drive marker is unused. The power's printed "here" now means its destination. An occupied destination is illegal. This is an exception to the rule that powers do not move; it grants no extra Day action or response window. This Plan is played as a Day action, not invoked or placed at a Situation. It does not count as the World invoking a Plan and is not a Cast, so it cannot trigger a Drive that needs either. Check all costs and targets before taking the action, pay once, resolve and discard. It cannot retrieve a power from the reserve.
 
 **Shelter on Their Terms** · *Plan, cost 2*
 Window: intervention on a stage Challenge with a current Influence clause at level 1 or 2; another live Situation must be below its final position.
@@ -1960,7 +1960,7 @@ World Day action from hand only. Choose a live zone with an empty holding slot. 
 
 **Transfer Preparations** · *Plan, cost 1*
 Window: Day action from hand only; cannot be prepared or used at Night.
-World Day action from hand only. Choose any prepared Plan bound to a live Situation and a different live Situation. Reveal that Plan, make it unbound, then place that same physical card face down at the named destination with its existing numbered marker; its identity stays known. It keeps its owner, controller, prepaid status and all knowledge of its identity. It still counts against its controller's three-prepared-Plan limit. This does not refund or repay its printed price, invoke it, record a Cast or transfer control of it. It was not prepared at its new destination: any continuous-same-Situation benefit, including *Preparations at the Ford*, is cleared. Discard this Day Plan.
+World Day action from hand only. Choose any prepared Plan placed at a live Situation and a different live Situation. Reveal that Plan, make it unbound, then place that same physical card face down at the named destination with its existing numbered marker; its identity stays known. It keeps its owner, controller, prepaid status and all knowledge of its identity. It still counts against its controller's three-prepared-Plan limit. This does not refund or repay its printed price, invoke it, record a Cast or transfer control of it. It was not prepared at its new destination: any continuous-same-Situation benefit, including *Preparations at the Ford*, is cleared. Discard this Day Plan.
 
 **Guard the Weak Point** · *Plan, cost 1*
 Window: intervention on Work an anchor with at least one current requirement below 3. Name one existing clause below 3 and increase it by 1, capped at 3, for this attempt. It cannot add a capability. It does not change the printed anchor for later attempts. Follow the normal Night Plan rules.
