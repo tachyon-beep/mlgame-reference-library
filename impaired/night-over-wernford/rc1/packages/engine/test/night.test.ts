@@ -251,18 +251,20 @@ describe('M3 Night effect catalogue', () => {
     return { route, reqs: panel.routes[stage][route].capabilities };
   }
 
-  it('Stuns a named target at step 4 and blocks its contribution', () => {
+  it('Stuns a named assistant at step 4 and blocks its contribution', () => {
     let s = toCommit();
     const route = openRoute(s);
     const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id) && canCover(c.id, route.reqs[0]!))!;
+    const assistant = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id) && c.id !== leader.id)!;
+    const assistantCap = (db.cards.find((c) => c.id === assistant.definitionId)?.capabilities ?? []) as any[];
     const cardId = insertWorldHand(s, 'A Summons You Cannot Ignore');
     s = declare(s, route.route, leader.id);
-    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: cardId, choices: { targetId: leader.id } }, 'world');
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: cardId, choices: { targetId: assistant.id } }, 'world');
     s = apply(s, { type: 'DeclineReply' }, 'troupe');
-    const stunned = s.players.troupe.creatures.find((c) => c.id === leader.id)!;
+    const stunned = s.players.troupe.creatures.find((c) => c.id === assistant.id)!;
     expect(stunned.stunned).toBe(true);
     expect(s.log.events.some((e) => e.type === 'StunApplied')).toBe(true);
-    const result = reduce(ctx, s, { type: 'AllocateSources', leaderCapability: route.reqs[0]!.capability }, 'troupe');
+    const result = reduce(ctx, s, { type: 'AllocateSources', leaderCapability: route.reqs[0]!.capability, assistantId: assistant.id, assistantCapability: assistantCap[0]?.capability }, 'troupe');
     expect(result.ok).toBe(false);
   });
 
