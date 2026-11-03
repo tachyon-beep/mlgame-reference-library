@@ -16,7 +16,7 @@ const clone = <T>(v: T): T => structuredClone(v);
 type Ev = Omit<GameEvent, 'seq'>;
 
 function emit(state: GameState, events: GameEvent[], type: string, payload: Record<string, unknown> = {}, visibility: GameEvent['visibility'] = 'public'): void {
-  events.push({ type, payload, visibility, seq: state.log.seq + events.length });
+  events.push({ type, payload: structuredClone(payload), visibility, seq: state.log.seq + events.length });
 }
 
 function commitEvents(state: GameState, events: GameEvent[]): ReduceResult {
@@ -1006,7 +1006,7 @@ export function handleCommit(ctx: EngineContext, state: GameState, actor: Seat, 
     if (!local.equipment.some((t) => t.id === id) && !local.covenant.grogs.some((g) => g.id === id)) return fail(state, 'ILLEGAL_TARGET', 'Carried items must be deployed tools or covenant grogs.');
   }
   local.players.world.resources.responses = 3;
-  local.night = { targetSituationId: situationId, party, carried, beatsRemaining: 6, stage: 'approach', stageIndex: 0, outcome: null, started: true, salvaging: false, handPlanPlayed: false };
+  local.night = { targetSituationId: situationId, party: [...party], carried: [...carried], beatsRemaining: 6, stage: 'approach', stageIndex: 0, outcome: null, started: true, salvaging: false, handPlanPlayed: false };
   local.phase = { kind: 'night', beatsLeft: 6, stage: 'approach' };
   local.activeSeat = 'troupe';
   local.pending.dusk = undefined;

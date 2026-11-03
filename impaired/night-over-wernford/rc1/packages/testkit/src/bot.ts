@@ -4,7 +4,7 @@
  * try them through `reduce` and keep the first accepted one.
  */
 import { CardDatabase } from '@rc1/data';
-import type { Command, GameState, PermanentRef, Seat } from '../src/index.ts';
+import type { Command, GameState, PermanentRef, Seat } from '@rc1/engine';
 
 const db = CardDatabase.load();
 const SEATS: Seat[] = ['troupe', 'world'];

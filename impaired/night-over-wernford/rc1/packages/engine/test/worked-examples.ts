@@ -9,7 +9,8 @@
  * V-CORE-057 and AFT-VEC-040 (Example 2); Example 4's positions are exercised by `example4*`.
  */
 import { expect } from 'vitest';
-import { apply, attempt, ctx, db, expectRejected, started } from './vectors/harness.ts';
+import { apply, attempt, ctx, db, started } from '@rc1/testkit';
+import { expectRejected } from '@rc1/testkit/vitest';
 import { legalCommands, type Command, type GameEvent, type GameState, type PermanentRef, type Seat, type SituationState } from '../src/index.ts';
 
 // ------------------------------------------------------------------ helpers

@@ -13,7 +13,6 @@ const pairs = [
   ['systems/data/situations.json', 'packages/data/data/situations.json'],
   ['systems/data/schema/card.schema.json', 'packages/data/schema/card.schema.json'],
   ['systems/data/schema/situation.schema.json', 'packages/data/schema/situation.schema.json'],
-  ['systems/data/schema/game-state.schema.json', 'packages/data/schema/game-state.schema.json'],
 ];
 
 let drift = 0;

@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { CardDatabase } from '@rc1/data';
 import { createGame, makeContext, reduce, project, type Command, type CreateGameOptions, type GameState, type Seat } from '../src/index.ts';
 import { removePiece } from '../src/phases.ts';
-import { expectRejected } from './vectors/harness.ts';
+import { expectRejected } from '@rc1/testkit/vitest';
 
 let db: CardDatabase;
 let ctx: ReturnType<typeof makeContext>;

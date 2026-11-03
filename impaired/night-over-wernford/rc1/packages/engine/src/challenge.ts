@@ -14,7 +14,7 @@ const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
 const clone = <T>(v: T): T => structuredClone(v);
 
 function emit(state: GameState, events: GameEvent[], type: string, payload: Record<string, unknown> = {}, visibility: GameEvent['visibility'] = 'public'): void {
-  events.push({ type, payload, visibility, seq: state.log.seq + events.length });
+  events.push({ type, payload: structuredClone(payload), visibility, seq: state.log.seq + events.length });
 }
 function commit(state: GameState, events: GameEvent[]): ReduceResult {
   state.log.seq += events.length; state.log.events.push(...events);
@@ -1286,11 +1286,11 @@ function finishAttempt(ctx: EngineContext, state: GameState, events: GameEvent[]
   emit(state, events, 'NightActionOpened', { beatsRemaining: night.beatsRemaining });
 }
 
-function finishOrContinue(ctx: EngineContext, state: GameState, events: GameEvent[], _attempt: AttemptState | null): ReduceResult {
+/** Close a resolved Night action: overrun when no beats remain, else reopen the Night action window. Callers commit. */
+function finishOrContinue(ctx: EngineContext, state: GameState, events: GameEvent[], _attempt: AttemptState | null): void {
   const night = state.night!;
   if (night.beatsRemaining <= 0) { overrun(ctx, state, events); }
   else { state.activeSeat = 'troupe'; emit(state, events, 'NightActionOpened', { beatsRemaining: night.beatsRemaining }); }
-  return commit(state, events);
 }
 
 export function overrun(ctx: EngineContext, state: GameState, events: GameEvent[]): void {

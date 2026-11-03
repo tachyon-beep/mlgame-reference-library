@@ -3,7 +3,8 @@ import { project, reduce } from '../src/index.ts';
 import { removePiece } from '../src/phases.ts';
 import { requirementList } from '../src/challenge.ts';
 import { advanceAftermath } from '../src/phases.ts';
-import { apply, attempt, card, committed, ctx, db, fresh, openRoute, started, submitNeeded, toDusk, expectRejected } from './vectors/harness.ts';
+import { apply, attempt, card, committed, ctx, db, fresh, openRoute, started, submitNeeded, toDusk } from '@rc1/testkit';
+import { expectRejected } from '@rc1/testkit/vitest';
 import type { GameState, PermanentRef } from '../src/index.ts';
 
 function simplePlan(s: GameState): { route: 'A' | 'B'; leaderId: string; leaderCap: string; assistantId?: string; assistantCap?: string } {

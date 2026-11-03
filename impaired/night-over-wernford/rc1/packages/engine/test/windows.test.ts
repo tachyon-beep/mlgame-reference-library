@@ -5,7 +5,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { reduce, type Command, type GameState, type Seat } from '../src/index.ts';
-import { apply, card, ctx, db, expectRejected } from './vectors/harness.ts';
+import { apply, card, ctx, db } from '@rc1/testkit';
+import { expectRejected } from '@rc1/testkit/vitest';
 import { unknownWindowWording, windowTexts } from '../src/windows.ts';
 import {
   activeSit, carryTool, declare, exactly, nightAt, partyId, placePower, placeSpecialist, type NightSetup,

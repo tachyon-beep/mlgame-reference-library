@@ -15,8 +15,8 @@ import {
   createGame, legalCommands, makeContext, project, reduce,
   type Command, type GameEvent, type GameState, type PermanentRef, type Seat,
 } from '../src/index.ts';
-import { apply, card, committed, started, toDusk, expectRejected } from './vectors/harness.ts';
-import { candidates, rng, type Cand } from './bot.ts';
+import { apply, candidates, card, committed, rng, started, toDusk, type Cand } from '@rc1/testkit';
+import { expectRejected } from '@rc1/testkit/vitest';
 
 const db = CardDatabase.load();
 const ctx = makeContext(db);
@@ -347,7 +347,7 @@ function perturbSecrets(state: GameState, viewer: Viewer): GameState {
   return v;
 }
 
-// ---- seeded bot: see ./bot.ts
+// ---- seeded bot: see @rc1/testkit (bot.ts)
 
 interface RunStats { commands: number; cycles: number; ended: boolean; events: Map<string, number>; windows: Map<string, number> }
 /** Hidden-information windows the sweep must actually visit (not just event types). */

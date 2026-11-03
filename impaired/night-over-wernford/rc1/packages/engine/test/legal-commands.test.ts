@@ -7,8 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { commandTypeKey, createGame, legalCommands, reduce, type GameState, type Seat } from '../src/index.ts';
-import { apply, ctx, started } from './vectors/harness.ts';
-import { candidates, rng } from './bot.ts';
+import { apply, candidates, ctx, rng, started } from '@rc1/testkit';
 
 const SEATS: Seat[] = ['troupe', 'world'];
 const listed = (s: GameState, seat: Seat) => legalCommands(ctx, s, seat);

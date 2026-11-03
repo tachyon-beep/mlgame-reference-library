@@ -1,7 +1,8 @@
 /** Batch C2 (requirement model and cards): each fix played through `reduce`. */
 import { describe, expect, it } from 'vitest';
 import { reduce, type GameState, type PermanentRef } from '../src/index.ts';
-import { apply, attempt, card, ctx, db, started, submitNeeded, toDusk, expectRejected } from './vectors/harness.ts';
+import { apply, attempt, card, ctx, db, started, submitNeeded, toDusk } from '@rc1/testkit';
+import { expectRejected } from '@rc1/testkit/vitest';
 import { activeSit, carryTool, declare, exactly, partyId, placePower, placeSpecialist, placeWorldGrog } from './scenario.ts';
 
 const reqsOf = (s: GameState) => s.pending.attempt!.requirements;

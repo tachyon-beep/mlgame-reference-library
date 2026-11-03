@@ -2,7 +2,8 @@
  * Batch C3 rules fixes, each played through `reduce`.
  */
 import { describe, expect, it } from 'vitest';
-import { apply, attempt, card, ctx, db, expectRejected, resolveDawn, started } from './vectors/harness.ts';
+import { apply, attempt, card, ctx, db, resolveDawn, started } from '@rc1/testkit';
+import { expectRejected } from '@rc1/testkit/vitest';
 import { activeSit, carryTool, declare, exactly, nightAt, partyId, placeWorldGrog } from './scenario.ts';
 import { legalCommands, project, type GameState, type SituationState } from '../src/index.ts';
 

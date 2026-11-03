@@ -4,7 +4,7 @@ import type { Clause, EngineContext, GameEvent, GameState, PermanentRef, Prepare
 
 const clone = <T>(v: T): T => structuredClone(v);
 function emit(state: GameState, events: GameEvent[], type: string, payload: Record<string, unknown> = {}, visibility: GameEvent['visibility'] = 'public'): void {
-  events.push({ type, payload, visibility, seq: state.log.seq + events.length });
+  events.push({ type, payload: structuredClone(payload), visibility, seq: state.log.seq + events.length });
 }
 function holdingCardByName(ctx: EngineContext, name: string): CardDefinition | undefined {
   return ctx.data.findCard((c) => c.family === 'holding' && c.rulesName === name);

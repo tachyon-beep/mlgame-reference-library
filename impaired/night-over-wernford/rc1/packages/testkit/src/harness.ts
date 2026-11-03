@@ -1,6 +1,6 @@
-import { expect } from 'vitest';
+/** Shared scenario helpers for engine tests and `tsx` scripts (vitest-free). */
 import { CardDatabase } from '@rc1/data';
-import { createGame, makeContext, reduce, type Command, type CommandError, type CreateGameOptions, type GameState, type ReduceResult, type Seat } from '../../src/index.ts';
+import { createGame, makeContext, reduce, type Command, type CreateGameOptions, type GameState, type Seat } from '@rc1/engine';
 
 export const db = CardDatabase.load();
 export const ctx = makeContext(db);
@@ -53,7 +53,7 @@ export function openRoute(state: GameState): { route: 'A'|'B'; requirements: { c
   return { route, requirements: panel.routes[stage][route].capabilities };
 }
 
-export type { GameState, Seat } from '../../src/index.ts';
+export type { GameState, Seat } from '@rc1/engine';
 
 export function resolveDawn(state: GameState): GameState {
   let s = state;
@@ -69,20 +69,4 @@ export function resolveDawn(state: GameState): GameState {
     } else break;
   }
   return s;
-}
-
-/**
- * Assert a command was rejected for a specific reason: the machine-readable code is mandatory, and an optional
- * message substring/pattern pins which rule fired (codes alone are coarse — most refusals are ILLEGAL_COMMAND).
- */
-export function expectRejected(
-  result: ReduceResult,
-  code: CommandError['code'],
-  message?: string | RegExp,
-): asserts result is Extract<ReduceResult, { ok: false }> {
-  expect(result.ok ? 'accepted' : result.error.code, result.ok ? 'command was accepted' : result.error.message).toBe(code);
-  if (!result.ok && message !== undefined) {
-    if (typeof message === 'string') expect(result.error.message).toContain(message);
-    else expect(result.error.message).toMatch(message);
-  }
 }

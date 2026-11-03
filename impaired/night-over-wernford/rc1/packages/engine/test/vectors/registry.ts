@@ -1,8 +1,6 @@
 import { expect } from 'vitest';
-import {
-  apply, attempt, card, committed, ctx, db, expectRejected, fresh, openRoute, started, submitNeeded, toDusk,
-  type GameState, type Seat,
-} from './harness.ts';
+import { apply, attempt, card, committed, ctx, db, fresh, openRoute, started, submitNeeded, toDusk, type GameState, type Seat } from '@rc1/testkit';
+import { expectRejected } from '@rc1/testkit/vitest';
 import { advanceAftermath, resolveArrivals } from '../../src/phases.ts';
 import { project } from '../../src/index.ts';
 import { nightAt } from '../scenario.ts';

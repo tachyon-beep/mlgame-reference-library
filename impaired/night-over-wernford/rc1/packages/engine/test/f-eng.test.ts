@@ -6,7 +6,8 @@
 import { describe, expect, it } from 'vitest';
 import { advanceAftermath } from '../src/phases.ts';
 import { legalCommands, project, reduce, replay, type Command, type GameState, type PermanentRef, type Seat } from '../src/index.ts';
-import { OPTS, apply, attempt, card, committed, ctx, db, expectRejected, fresh, started, submitNeeded, toDusk } from './vectors/harness.ts';
+import { OPTS, apply, attempt, card, committed, ctx, db, fresh, started, submitNeeded, toDusk } from '@rc1/testkit';
+import { expectRejected } from '@rc1/testkit/vitest';
 
 // ------------------------------------------------------------------ L-07 fuzz
 

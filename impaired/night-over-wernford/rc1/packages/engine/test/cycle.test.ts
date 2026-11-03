@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { CardDatabase } from '@rc1/data';
-import { expectRejected } from './vectors/harness.ts';
+import { expectRejected } from '@rc1/testkit/vitest';
 import { resolveArrivals } from '../src/phases.ts';
 import {
   createGame, makeContext, reduce, replay, replayHash, project,

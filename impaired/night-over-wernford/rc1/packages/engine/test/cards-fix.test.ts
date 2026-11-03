@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { effectFromCard, requirementList } from '../src/challenge.ts';
-import { apply, card, committed, ctx, db, started } from './vectors/harness.ts';
+import { apply, card, committed, ctx, db, started } from '@rc1/testkit';
 import type { AttemptState, GameState, PermanentRef } from '../src/index.ts';
 
 function attemptWith(state: GameState, fields: Partial<AttemptState['intervention']>): AttemptState {

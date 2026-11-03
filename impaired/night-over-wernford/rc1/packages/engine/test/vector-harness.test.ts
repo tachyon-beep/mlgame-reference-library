@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { VECTORS } from './vectors/registry.ts';
-import { attempt, committed, expectRejected, openRoute } from './vectors/harness.ts';
+import { attempt, committed, openRoute } from '@rc1/testkit';
+import { expectRejected } from '@rc1/testkit/vitest';
 
 describe('executable specification vectors', () => {
   it('registry is non-empty and IDs are unique', () => {

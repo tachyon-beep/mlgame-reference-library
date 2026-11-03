@@ -24,7 +24,7 @@ export function driveTriggerFor(driveText: string | undefined): CompulsoryEvent 
 }
 
 function emit(state: GameState, events: GameEvent[], type: string, payload: Record<string, unknown>): void {
-  events.push({ type, payload, visibility: 'public', seq: state.log.seq + events.length });
+  events.push({ type, payload: structuredClone(payload), visibility: 'public', seq: state.log.seq + events.length });
 }
 
 function powerAtSituation(state: GameState, situationId: string): PermanentRef | undefined {

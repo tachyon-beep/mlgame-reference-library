@@ -2,7 +2,7 @@
  * Scenario builders for Night-window tests: put the committed endeavour on a real panel route
  * with the wanted requirements, place World pieces at the active Situation, and declare.
  */
-import { apply, card, committed, db } from './vectors/harness.ts';
+import { apply, card, committed, db } from '@rc1/testkit';
 import type { Clause, GameState, PermanentRef } from '../src/index.ts';
 
 export type Stage = 'approach' | 'undertaking' | 'securing';
