@@ -28,6 +28,10 @@ This repository holds the **RC1.0 release-candidate rulebook**, the chapter map,
 4. **Priorities.** P0 = the 13 Major findings (lifecycle ordering, Night windows, mid-step event sequencing, anchor own-Drive, hidden entry, phantom conclusion effect, Quick Reference legality, optional-module references). Everything is indexed to chapters in `systems-analysis.md` Appendix B.
 5. **Verification.** `python3 .team/verify_register.py` re-checks every evidence quote at its cited line; `python3 .team/build_register.py` rebuilds `register.csv` and the register tables.
 
+## Implementation specification (RC1.0)
+
+The implementation-facing systems breakdown for a playable web framework is in [`systems/`](systems/): architecture, domain model, command/event protocol, effect DSL, per-domain rules specs, extracted card/Situation JSON, client UX/API spec, 270 acceptance vectors, traceability and build plan. Start at [`systems/README.md`](systems/README.md).
+
 ## Analysis highlights
 
 - **Accidental duplication is real, and it has a shape.** The same function is re-implemented per phase, per seat or per creature type: Day/Night Reconnoitre; Rest / Regroup / Dawn effort recovery; the World intervention machinery for powers, specialists, grogs and Plans; Contain vs Aftermath containment; Recover a Plan vs Dawn Recovery; Tag vs Keyword vs Trait. The homonyms **Source**, **Bound**, **Recover**, **Hold/holding** and **recorded/pending** are the other half of the word-drift.

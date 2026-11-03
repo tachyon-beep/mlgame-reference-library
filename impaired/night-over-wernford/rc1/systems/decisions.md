@@ -1,0 +1,44 @@
+# Build decisions log — RC1.0 web framework
+
+Any decision not fixed by the RC1.0 rulebook is recorded here; defaults are chosen so build can proceed and are reviewed before freezing. IDs are stable and referenced from specs/tests.
+
+| ID | Decision | Default | Rationale / impact | Status |
+|---|---|---|---|---|
+| DEC-STACK-01 | Monorepo layout | `pnpm` workspaces: `packages/engine`, `packages/data`, `apps/server`, `apps/web`, `packages/testkit` | one toolchain, shared types | proposed |
+| DEC-STACK-02 | Language/runtime | TypeScript 5.x, Node 22 LTS | types + web reuse | proposed |
+| DEC-STACK-03 | Client stack | React 18 + Vite + store projected from `ClientState`; CSS modules | fast iteration | proposed |
+| DEC-STACK-04 | Server transport | WS for game channel; REST for lobby/table/replay | simple, testable | proposed |
+| DEC-STACK-05 | Persistence | SQLite (better-sqlite3) — event log + snapshots | zero-ops | proposed |
+| DEC-STACK-06 | RNG | xoshiro128** seeded at game creation; seed recorded | determinism/replay | proposed |
+| DEC-STACK-07 | Auth v1 | invite code + per-seat token; no accounts | playable immediately | proposed |
+| DEC-STACK-08 | Schema validation | JSON Schema for data; Zod at runtime boundaries (server/client) | dual safety | proposed |
+| DEC-STACK-09 | Spec versioning | `RC1.0.0` rules; semver for engine/data/spec; stored per game | replay safety | proposed |
+| DEC-GAME-01 | Play mode v1 | two-player online by invite + local hot-seat dev mode | matches game | proposed |
+| DEC-GAME-02 | Timers | disabled v1; optional server timer emitting default action | casual play | proposed |
+| DEC-GAME-03 | Spectators | off; host opt-in after both seats joined | hidden info | proposed |
+| DEC-GAME-04 | Async/multi-day | out of v1; event log keeps it addable | scope | proposed |
+| DEC-GAME-05 | Client legality | UI disables illegal actions from `legalCommands`, server always re-validates | safety+UX | proposed |
+| DEC-GAME-06 | Hidden-information transport | per-seat projection; observer public-only; fixed error shapes | anti-leak | proposed |
+| DEC-ENGINE-01 | Engine API | pure `reduce(state, command, ctx)`, `legalCommands`, `project` | determinism | proposed |
+| DEC-ENGINE-02 | State representation | plain JSON-serialisable data; no classes in state | snapshots/replay | proposed |
+| DEC-ENGINE-03 | Effect representation | data-driven `EffectProgram` (effect-dsl.md) + explicit custom resolvers | maintainability | proposed |
+| DEC-ENGINE-04 | Ordering | all orderings explicit; creation order for simultaneous events; seat order only where printed | determinism | proposed |
+| DEC-DATA-01 | Card IDs | kebab-case rules name; family prefix in arrays | stable refs | proposed |
+| DEC-DATA-02 | Source of truth | `systems/data/*.json` generated from Part Three; hand-edited only with validation | data-driven | proposed |
+| DEC-DATA-03 | Copy counts | stored in deck definitions, derived for validation | audit | proposed |
+| DEC-DATA-04 | Situations | fully parsed routes/clauses/escalations/rewards; not prose | engine-ready | proposed |
+| DEC-UX-01 | Card rendering | data-rendered cards (name/type/cost/keywords/effect text), no art v1 | scope | proposed |
+| DEC-UX-02 | Table layout | five Situation columns + fixed HUD/queue/reserve rail; responsive stacks on tablet | clarity | proposed |
+| DEC-UX-03 | Log | public event timeline + own private events; replay scrub | learnability | proposed |
+| DEC-TEST-01 | Test gate | engine vectors + schema/data validation + redaction fuzz + Playwright slice | quality | proposed |
+| DEC-TEST-02 | Determinism gate | replay hash equality on all vectors | replay | proposed |
+
+## Open decisions requiring product input before freeze
+
+1. **Hosting model** — single server or self-hostable? (affects auth, storage, deployment).
+2. **Visual scope** — text/data-rendered only, or card art desired in v1?
+3. **Play pacing** — synchronous only, or asynchronous turns in v1?
+4. **Table top fidelity** — strict board layout vs guided step-by-step wizard (spec currently assumes both: board with guidance).
+5. **Timer defaults** — none, or 90s per decision for online play?
+6. **Spectator/replay visibility** — public replays allowed after game end?
+7. **Accessibility target** — WCAG AA assumed; any stronger requirement?
