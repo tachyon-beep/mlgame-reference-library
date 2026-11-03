@@ -64,6 +64,8 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
   const data = useCardData();
   const [table, setTable] = useState<TableInfo | null>(null);
   const [starting, setStarting] = useState(false);
+  const [replay, setReplay] = useState<{ events: any[] } | null>(null);
+  const [replayError, setReplayError] = useState('');
 
   useEffect(() => {
     let stop = false;
@@ -86,9 +88,21 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
         <div><strong>Night Over Wernford</strong> <span className="muted">RC1.0</span></div>
         <div className="muted">{session.seat === 'observer' ? 'Observer' : `Playing ${session.seat}`} · {connected ? 'live' : 'offline'}</div>
         <div className="muted">{state ? `${state.phase.kind}${state.phase.stage ? ':' + state.phase.stage : ''} · cycle ${state.meta.cycle} · active ${state.activeSeat ?? '—'}` : 'not started'}</div>
+        {state && <span className={'pill ' + (state.activeSeat === session.seat ? 'turn' : '')}>{state.activeSeat === session.seat ? 'Your turn' : state.activeSeat ? `Waiting for ${state.activeSeat}` : ''}</span>}
+        {state && <button onClick={async () => { setReplayError(''); try { const r = await api.replay(session.gameId, session.token); setReplay(r); } catch (e) { setReplayError((e as Error).message); } }}>Replay</button>}
         <button onClick={onLeave}>Leave</button>
       </header>
-      {error && <div className="banner error" onClick={() => setError('')}>{error}</div>}
+      {!connected && state && <div className="banner warn">Connection lost — <button onClick={() => location.reload()}>Reconnect</button> actions may fail until reconnected.</div>}
+      {replayError && <div className="banner error">{replayError}</div>}
+      {error && <div className="banner error" role="alert" aria-live="assertive" onClick={() => setError('')}>{error}</div>}
+      {replay && (
+        <div className="modal" role="dialog" aria-modal="true" aria-label="Replay">
+          <div className="modalbox">
+            <div className="row spread"><h2>Replay — {replay.events.length} events</h2><button onClick={() => setReplay(null)}>Close</button></div>
+            <div className="loglist">{replay.events.map((e: any) => <div key={e.seq}><b>#{e.seq} {e.type}</b> <span className="muted">{e.payload && Object.keys(e.payload).length ? JSON.stringify(e.payload) : ''}</span></div>)}</div>
+          </div>
+        </div>
+      )}
       {!state && (
         <section className="card waiting">
           <h2>Waiting for the table</h2>
@@ -209,8 +223,8 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
       {phase.kind === 'setup' && (
         <div className="form">
           <p className="muted">World places up to three opening specialists, then finishes placement.</p>
-          <select value={specProfile || profiles[0] || ''} onChange={(e) => setSpecProfile(e.target.value)}>{profiles.map((p) => <option key={p} value={p}>{p}</option>)}</select>
-          <select value={specSit || setupSits[0] || ''} onChange={(e) => setSpecSit(e.target.value)}>{setupSits.map((p) => <option key={p} value={p}>{p}</option>)}</select>
+          <select aria-label="Opening specialist profile" value={specProfile || profiles[0] || ''} onChange={(e) => setSpecProfile(e.target.value)}>{profiles.map((p) => <option key={p} value={p}>{p}</option>)}</select>
+          <select aria-label="Opening specialist Situation" value={specSit || setupSits[0] || ''} onChange={(e) => setSpecSit(e.target.value)}>{setupSits.map((p) => <option key={p} value={p}>{p}</option>)}</select>
           <div className="row">
             <button onClick={() => send({ type: 'PlaceOpeningSpecialist', situationId: specSit || setupSits[0], profileId: specProfile || profiles[0], face: 'down' })}>Place face down</button>
             <button onClick={() => send({ type: 'PlaceOpeningSpecialist', situationId: specSit || setupSits[0], profileId: specProfile || profiles[0], face: 'up' })}>Place face up</button>
@@ -237,7 +251,7 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
             <button onClick={() => send({ type: 'DayAction', action: { kind: 'GainSupplies' } })}>Gain Supplies</button>
             <button onClick={() => send({ type: 'DayAction', action: { kind: 'DrawCard' } })}>Draw card</button>
           </div>
-          <select value={actionSit || state.situations.find((s: any) => s.live !== false)?.id || ''} onChange={(e) => setActionSit(e.target.value)}>
+          <select aria-label="Target Situation" value={actionSit || state.situations.find((s: any) => s.live !== false)?.id || ''} onChange={(e) => setActionSit(e.target.value)}>
             {state.situations.filter((s: any) => s.live !== false).map((s: any) => <option key={s.id} value={s.id}>{s.id} — {situationName(data, s.definitionId)} @ {s.position}</option>)}
           </select>
           <h3>Your hand</h3>

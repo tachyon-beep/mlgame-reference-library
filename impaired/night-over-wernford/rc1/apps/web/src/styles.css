@@ -47,3 +47,9 @@ code { background:#0c0f13; padding:1px 6px; border-radius:5px; }
 .loglist div { border-bottom:1px solid #232b35; padding:2px 0; }
 .waiting { max-width:560px; margin:8vh auto; }
 @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+.modal { position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50; }
+.modalbox { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; width:min(760px, 96vw); max-height:86vh; overflow:auto; }
+.row.spread { display:flex; justify-content:space-between; align-items:center; }
+.pill.turn { border-color:#2f6a9e; color:var(--accent); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+button[aria-pressed="true"] { background:#1a3a57; }

@@ -98,3 +98,55 @@ test('is keyboard reachable and labels its inputs', async ({ browser }) => {
   await expect(page.getByRole('button', { name: 'Create', exact: true })).toBeVisible();
   await ctx.close();
 });
+
+// CLIENT-UX-VEC-03 — Seat display is server-authoritative
+// CLIENT-UX-VEC-74 — Spectator sees only public information
+// CLIENT-UX-VEC-81 — Replay view
+test('creates a spectator-enabled table and shows the observer a public-only board', async ({ browser }) => {
+  const hostCtx = await browser.newContext();
+  const worldCtx = await browser.newContext();
+  const host = await hostCtx.newPage();
+  const world = await worldCtx.newPage();
+  await host.goto('/');
+  await host.getByLabel('Display name').fill('Host');
+  await host.getByLabel('Allow spectators').check();
+  await host.getByRole('button', { name: 'Create', exact: true }).click();
+  const gameId = (await host.locator('p:has-text("Game id") code').textContent())!.trim();
+  const invite = (await host.locator('p:has-text("Invite code") code').textContent())!.trim();
+  await world.goto('/');
+  await world.getByRole('button', { name: 'Join with invite' }).click();
+  await world.getByLabel('Display name').fill('World');
+  await world.getByLabel('Game id').fill(gameId);
+  await world.getByLabel('Invite code').fill(invite);
+  await world.getByRole('button', { name: 'Join', exact: true }).click();
+  await host.getByRole('button', { name: 'Start game' }).click({ timeout: 20_000 });
+  await expect(world.locator('.situation')).toHaveCount(5, { timeout: 20_000 });
+
+  const specCtx = await browser.newContext();
+  const spec = await specCtx.newPage();
+  await spec.goto('/');
+  await spec.getByRole('button', { name: 'Spectate' }).click();
+  await spec.getByLabel('Game id').fill(gameId);
+  await spec.getByRole('button', { name: 'Watch', exact: true }).click();
+  await expect(spec.locator('.situation')).toHaveCount(5, { timeout: 20_000 });
+  await expect(spec.getByText('Observer', { exact: false }).first()).toBeVisible();
+  await expect(spec.getByRole('button', { name: 'Send' })).toHaveCount(0);
+  await specScreenshot(spec);
+  await hostCtx.close(); await worldCtx.close(); await specCtx.close();
+});
+
+test('opens the replay viewer without hand contents', async ({ browser }) => {
+  const { host, hostCtx, worldCtx } = await createAndStart(browser);
+  await host.getByRole('button', { name: 'Replay', exact: true }).click();
+  const dialog = host.getByRole('dialog', { name: 'Replay' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText(/events/);
+  const text = await dialog.textContent();
+  expect(text).not.toContain('"hand"');
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await hostCtx.close(); await worldCtx.close();
+});
+
+async function specScreenshot(page: Page) {
+  await page.screenshot({ path: 'test-results/spectator-board.png', fullPage: true });
+}

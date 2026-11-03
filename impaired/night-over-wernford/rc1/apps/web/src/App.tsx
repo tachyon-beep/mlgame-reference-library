@@ -12,13 +12,14 @@ export function App() {
   const [gameId, setGameId] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [allowSpectators, setAllowSpectators] = useState(false);
 
   useEffect(() => { saveSession(session); }, [session]);
 
   async function create() {
     setBusy(true); setError('');
     try {
-      const created = await api.create(name || 'Player');
+      const created = await api.create(name || 'Player', allowSpectators);
       setSession({ gameId: created.gameId, inviteCode: created.inviteCode, token: created.token, seat: created.seat, name });
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
@@ -52,11 +53,11 @@ export function App() {
           <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{t === 'create' ? 'Create table' : t === 'join' ? 'Join with invite' : 'Spectate'}</button>
         ))}
       </div>
-      <section className="card">
+      <section className="card" aria-label="Lobby form">
         <label>Display name<input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} /></label>
         {tab !== 'create' && <label>Game id<input value={gameId} onChange={(e) => setGameId(e.target.value)} placeholder="from the host" /></label>}
         {tab !== 'create' && <label>Invite code<input value={invite} onChange={(e) => setInvite(e.target.value.toUpperCase())} placeholder="e.g. A1B2C3" /></label>}
-        {tab === 'create' && <p className="muted">You will be the Troupe. Share the invite code with the World player.</p>}
+        {tab === 'create' && <><p className="muted">You will be the Troupe. Share the invite code with the World player.</p><label className="check"><input type="checkbox" checked={allowSpectators} onChange={(e) => setAllowSpectators(e.target.checked)} /> Allow spectators</label></>}
         {tab === 'join' && <p className="muted">Join as the World. Ask the host for the game id and invite code.</p>}
         {tab === 'spectate' && <p className="muted">Only works if the host enabled spectators.</p>}
         <button className="primary" disabled={busy} onClick={tab === 'create' ? create : tab === 'join' ? join : spectate}>
