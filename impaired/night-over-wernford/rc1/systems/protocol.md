@@ -122,7 +122,7 @@ Queries must be pure and must not mutate state; queries never accept another sea
 ## 6. Timing, reconnects, spectators
 
 - **Reconnect:** client fetches `GET /tables/:id` + opens WS with token; server replies `welcome` with snapshot + legal commands; client may then `ACK_STATE`.
-- **Timers:** optional per-command timer managed by server; on expiry server submits the default legal command (`PASS`, `DECLINE_NIGHT`, or `AFTERMATH_CHOICE` default) — never a hidden choice.
+- **Timers:** optional per-command timer managed by server; on expiry server submits the default legal command (`PASS`, `DECLINE_NIGHT`, or `AFTERMATH_CHOICE` default) — never a hidden choice. The exact default table is `DEC-GAME-07` in `decisions.md`; a window with no non-inventive default (or whose default the engine would refuse, checked by a dry-run `reduce`) gets no deadline (`deadlineAt: null`).
 - **Spectators:** opt-in; `viewer='observer'`; only public projection; no command channel.
 - **Versioning:** server rejects clients with mismatched `specVersion`; event schema version stored per game.
 
@@ -203,7 +203,7 @@ Authoritative event payloads live in the domain specs: `rules/core-loop.md` §12
 | Deadlines | optional `deadlineAt` on welcome/events when timers enabled |
 | Hidden-entry metadata | setup/Recruit/Deploy events carry `{face, identityRef?}`; identityRef omitted when down |
 | Typed event payloads | JSON Schemas generated from the event tables in the domain specs |
-| Challenge-step timers | disabled v1; if enabled, server only auto-submits a legal default for the current actor |
+| Challenge-step timers | enabled only for decline windows (`FinishStep1bIntel`, `DeclineIntervention`, `DeclineReply`); forced choice (2b), allocation (5) and concede-or-fail (7) have no default and no deadline — see `DEC-GAME-07` |
 
 ### 9.4 Redaction additions
 

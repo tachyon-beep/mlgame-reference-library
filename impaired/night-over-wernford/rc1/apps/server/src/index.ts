@@ -1,5 +1,5 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,30 +28,62 @@ export interface TableRecord {
   spectatorTokens?: string[];
   timerSeconds?: number;
   deadlineAt?: string | null;
+  /** Legacy (pre-seat-keyed) dedupe list; no longer consulted. */
   commandIds?: string[];
+  /** Applied commands keyed by seat + commandId, with a fingerprint of the command body. */
+  commandLog?: CommandLogEntry[];
 }
+export interface CommandLogEntry { seat: Seat; commandId: string; hash: string }
 
 const tables = new Map<string, TableRecord>();
 const timers = new Map<string, NodeJS.Timeout>();
+const sockets = new Map<string, Map<Seat, Set<WebSocket>>>();
+/** Seat token each player socket authenticated with (A3: rotated tokens lose their sockets). */
+const socketTokens = new WeakMap<WebSocket, string>();
 
-function loadPersistedTables(): void {
+export function loadPersistedTables(): number {
+  let loaded = 0;
   try {
     mkdirSync(dataRoot, { recursive: true });
     for (const file of readdirSync(dataRoot)) {
       if (!file.endsWith('.json')) continue;
       try {
         const record = JSON.parse(readFileSync(join(dataRoot, file), 'utf8')) as TableRecord;
-        if (record && record.id) {
-          for (const seat of ['troupe', 'world'] as Seat[]) if (record.seats?.[seat] && !record.seats[seat]!.reclaimCode) record.seats[seat]!.reclaimCode = newToken().slice(0, 8).toUpperCase();
-          if ((!record.events || !record.events.length) && record.state?.log?.events) record.events = record.state.log.events;
-          tables.set(record.id, record);
-        }
-      } catch { /* ignore corrupt files */ }
+        if (!record || typeof record !== 'object' || !record.id) throw new Error('record has no id');
+        for (const seat of ['troupe', 'world'] as Seat[]) if (record.seats?.[seat] && !record.seats[seat]!.reclaimCode) record.seats[seat]!.reclaimCode = newToken().slice(0, 8).toUpperCase();
+        if ((!record.events || !record.events.length) && record.state?.log?.events) record.events = record.state.log.events;
+        record.deadlineAt = null;
+        tables.set(record.id, record);
+        loaded += 1;
+      } catch (err) {
+        console.error(`PERSISTENCE ERROR: could not load table file ${join(dataRoot, file)}; it was skipped:`, err);
+      }
     }
-    if (tables.size) console.log(`loaded ${tables.size} persisted table(s)`);
-  } catch { /* directory absent */ }
+    if (loaded) console.log(`loaded ${loaded} persisted table(s)`);
+  } catch (err) { console.error(`PERSISTENCE ERROR: could not read data directory ${dataRoot}:`, err); }
+  // Timers are not persisted; re-arm them for every live table (A4c).
+  for (const table of tables.values()) scheduleTimer(table);
+  return loaded;
 }
-const sockets = new Map<string, Map<Seat, Set<WebSocket>>>();
+
+/** Drop all in-memory tables, timers and socket bookkeeping (tests use this to force a real reload from disk). */
+export function resetServerMemory(): void {
+  for (const id of [...timers.keys()]) clearTimer(id);
+  for (const bySeat of sockets.values()) for (const set of bySeat.values()) for (const ws of set) ws.terminate();
+  tables.clear();
+  sockets.clear();
+  rateBuckets.clear();
+}
+
+function removeSocket(gameId: string, key: Seat, ws: WebSocket): void {
+  const bySeat = sockets.get(gameId);
+  const set = bySeat?.get(key);
+  if (!bySeat || !set) return;
+  set.delete(ws);
+  if (!set.size) bySeat.delete(key);
+  if (!bySeat.size) sockets.delete(gameId);
+}
+const OBSERVER = 'observer' as unknown as Seat;
 
 function getSockets(gameId: string): Map<Seat, Set<WebSocket>> {
   let m = sockets.get(gameId);
@@ -93,8 +125,48 @@ async function body(req: IncomingMessage): Promise<any> {
     chunks.push(chunk as Buffer);
   }
   if (!chunks.length) return {};
-  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return {}; }
+  let parsed: unknown;
+  try { parsed = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { throw new HttpError(400, 'invalid JSON body'); }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new HttpError(400, 'JSON body must be an object');
+  return parsed;
 }
+
+// ---- A6: simple in-memory per-IP token bucket for lobby mutations.
+export interface RateLimitOptions { capacity: number; refillPerSecond: number }
+let rateLimit: RateLimitOptions | null = { capacity: 30, refillPerSecond: 1 };
+const rateBuckets = new Map<string, { tokens: number; at: number }>();
+let lastRateSweep = Date.now();
+/** Concurrently connected observer sockets per table. */
+const MAX_SPECTATORS_PER_TABLE = 20;
+/** Issued spectator tokens retained per table; the oldest unconnected token is evicted beyond this. */
+const MAX_SPECTATOR_TOKENS = 50;
+function clientIp(req: IncomingMessage): string { return req.socket.remoteAddress ?? 'unknown'; }
+function rateLimited(req: IncomingMessage, action: string): boolean {
+  if (!rateLimit) return false;
+  const key = `${clientIp(req)}|${action}`;
+  const now = Date.now();
+  const bucket = rateBuckets.get(key) ?? { tokens: rateLimit.capacity, at: now };
+  bucket.tokens = Math.min(rateLimit.capacity, bucket.tokens + ((now - bucket.at) / 1000) * rateLimit.refillPerSecond);
+  bucket.at = now;
+  if (bucket.tokens < 1) { rateBuckets.set(key, bucket); return true; }
+  bucket.tokens -= 1;
+  rateBuckets.set(key, bucket);
+  // TTL sweep, at most once a minute: a bucket idle long enough to refill fully is indistinguishable from a new one.
+  if (now - lastRateSweep > 60_000) {
+    lastRateSweep = now;
+    const ttl = (rateLimit.capacity / rateLimit.refillPerSecond) * 1000;
+    for (const [k, b] of rateBuckets) if (now - b.at >= ttl) rateBuckets.delete(k);
+  }
+  return false;
+}
+function tooMany(res: ServerResponse): true { json(res, 429, { error: 'too many requests; slow down' }); return true; }
+
+function stableStringify(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+  if (value && typeof value === 'object') return `{${Object.keys(value as object).sort().map((k) => `${JSON.stringify(k)}:${stableStringify((value as any)[k])}`).join(',')}}`;
+  return JSON.stringify(value) ?? 'null';
+}
+function commandHash(command: unknown): string { return createHash('sha256').update(stableStringify(command)).digest('hex'); }
 function safeEqual(a: string, b: string): boolean {
   const ab = Buffer.from(String(a));
   const bb = Buffer.from(String(b));
@@ -102,6 +174,8 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 function tableFor(id: string): TableRecord | undefined { return tables.get(id); }
+/** Test/inspection hook: the in-memory record for a table (do not mutate). */
+export function tableRecordForTests(id: string): TableRecord | undefined { return tables.get(id); }
 
 function seatOf(table: TableRecord, token: string | null | undefined): Seat | null {
   if (!token) return null;
@@ -132,11 +206,30 @@ function send(socket: WebSocket, payload: unknown): void {
   if (socket.readyState === 1) socket.send(JSON.stringify(payload));
 }
 
-function eventsFor(events: GameEvent[], seat: Seat): GameEvent[] {
-  return events.filter((e) => e.visibility === 'public' || (typeof e.visibility === 'object' && e.visibility.seat === seat));
+/**
+ * Per-viewer outbound events. Routed through the engine's own `project()` so
+ * live events get exactly the same visibility filter and payload sanitiser as
+ * the projected log (A2): we project a view of the current state whose log
+ * holds only the new events.
+ */
+export function outboundEvents(state: GameState | null, viewer: Seat | 'observer', events: GameEvent[]): GameEvent[] {
+  if (!state || !events.length) return [];
+  return project({ ...state, log: { ...state.log, events } }, viewer).log.events as GameEvent[];
 }
 
-function defaultCommandFor(table: TableRecord): { seat: Seat | 'spectator'; command: Command } | null {
+/** Deterministic uniform sample of `count` items keyed by `key` (sha256-driven Fisher-Yates). */
+function seededPick<T>(items: readonly T[], count: number, key: string): T[] {
+  const arr = [...items];
+  let counter = 0;
+  const rand = (n: number): number => {
+    const h = createHash('sha256').update(`${key}:${counter++}`).digest();
+    return h.readUInt32BE(0) % n;
+  };
+  for (let i = arr.length - 1; i > 0; i--) { const j = rand(i + 1); [arr[i], arr[j]] = [arr[j]!, arr[i]!]; }
+  return arr.slice(0, Math.max(0, count));
+}
+
+export function defaultCommandFor(table: TableRecord): { seat: Seat | 'spectator'; command: Command } | null {
   const state = table.state;
   if (!state || state.meta.status === 'ended') return null;
   const phase = state.phase;
@@ -144,10 +237,11 @@ function defaultCommandFor(table: TableRecord): { seat: Seat | 'spectator'; comm
   if (phase.kind === 'day' && state.activeSeat) return { seat: state.activeSeat, command: { type: 'Pass' } };
   if (phase.kind === 'dusk') {
     if (phase.stage === 'discard') {
-      const need = (['world', 'troupe'] as Seat[]).filter((s) => state.players[s].hand.length > 7);
+      const need = (['world', 'troupe'] as Seat[]).filter((s) => state.players[s].hand.length > 7 && !(state.pending as any).dusk?.submitted?.[s]);
       if (need.length === 0) return { seat: 'troupe', command: { type: 'DeclineEndeavour' } };
       const seat = need[0]!;
-      return { seat, command: { type: 'SubmitDiscards', cardIds: state.players[seat].hand.slice(0, state.players[seat].hand.length - 7) } };
+      // DEC-GAME-07: discard uniformly at random (deterministic from the game seed + seq), never "first N".
+      return { seat, command: { type: 'SubmitDiscards', cardIds: seededPick(state.players[seat].hand, state.players[seat].hand.length - 7, `${table.seed ?? state.meta.gameId}:timer-discard:${seat}:${state.log.seq}`) } };
     }
     return { seat: 'troupe', command: { type: 'DeclineEndeavour' } };
   }
@@ -157,21 +251,13 @@ function defaultCommandFor(table: TableRecord): { seat: Seat | 'spectator'; comm
     const d = am.decision;
     if (!d) return null;
     if (d.kind === 'troupeReward') return { seat: 'troupe', command: { type: 'AftermathChoice', choice: { kind: 'troupeReward' } } };
-    if (d.kind === 'worldRewards') return { seat: 'world', command: { type: 'AftermathChoice', choice: { kind: 'worldRewards', placements: d.rewards.map((definitionId) => ({ definitionId, situationId: null })) } } };
-    if (d.kind === 'cap') {
-      let bestSum = 0, best: string[] = [];
-      for (let mask = 0; mask < 1 << d.candidates.length; mask++) {
-        const chosen = d.candidates.filter((_, i) => mask & (1 << i));
-        const sum = chosen.reduce((n, c) => n + c.amount, 0);
-        if (sum <= d.cap && sum > bestSum) { bestSum = sum; best = chosen.map((c) => c.id); }
-      }
-      return { seat: 'world', command: { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: best } } };
-    }
-    if (d.kind === 'sacrifice') return { seat: 'world', command: { type: 'AftermathChoice', choice: { kind: 'sacrifice', situationIds: d.situations.slice(0, d.count) } } };
+    // DEC-GAME-07: reward placement, cap selection and sacrifice are strategic
+    // choices; the timer never makes them (no default -> no deadline).
     return null;
   }
   if (phase.kind === 'dawn') {
-    if (phase.stage === 'refill' && state.queue.length) return { seat: 'world', command: { type: 'ChooseDawnRefill', queueCardId: state.queue[0]! } };
+    // DEC-GAME-07: refill choice is seeded-random between the two offered queue cards.
+    if (phase.stage === 'refill' && state.queue.length) return { seat: 'world', command: { type: 'ChooseDawnRefill', queueCardId: seededPick(state.queue.slice(0, 2), 1, `${table.seed ?? state.meta.gameId}:timer-refill:${state.log.seq}`)[0]! } };
     if (phase.stage === 'recovery' && state.pending.recovery) {
       const rec = state.pending.recovery;
       if (!rec.placed) return { seat: 'world', command: { type: 'PlaceReservedPermanents', assignments: [] } };
@@ -183,20 +269,16 @@ function defaultCommandFor(table: TableRecord): { seat: Seat | 'spectator'; comm
   if (phase.kind === 'night' && state.night) {
     const attempt = state.pending.attempt;
     if (!attempt) {
+      // Withdraw is the "decline Night" default; the engine picks the fatigued person.
       const person = state.players.troupe.creatures.find((c) => state.night!.party.includes(c.id));
-      return person ? { seat: 'troupe', command: { type: 'NightAction', action: { kind: 'Withdraw', personId: person.id } } } : null;
+      return person ? { seat: 'troupe', command: { type: 'NightAction', action: { kind: 'Withdraw' } } } : null;
     }
+    // DEC-GAME-07 / protocol §9.3: only decline windows are auto-submitted.
+    // Forced choices (2b), source allocation (5) and concede-or-fail (7) are
+    // never chosen for a player.
     if (attempt.step === '1b') return { seat: 'troupe', command: { type: 'FinishStep1bIntel' } };
     if (attempt.step === 2) return { seat: 'world', command: { type: 'DeclineIntervention' } };
-    if (attempt.step === '2b') return attempt.intervention?.forcedOptions?.length ? { seat: 'troupe', command: { type: 'ResolveForcedChoice', option: attempt.intervention.forcedOptions[0]! } } : null;
     if (attempt.step === 3) return { seat: 'troupe', command: { type: 'DeclineReply' } };
-    if (attempt.step === 5) {
-      const leader = state.players.troupe.creatures.find((c) => c.id === attempt.leaderId);
-      const caps = leader ? ((db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[]) : [];
-      const cap = caps[0]?.capability ?? 'lore';
-      return { seat: 'troupe', command: { type: 'AllocateSources', leaderCapability: cap } };
-    }
-    if (attempt.step === 7) return { seat: 'troupe', command: { type: 'ConcedeOrFail', choice: 'fail' } };
     return null;
   }
   return null;
@@ -215,6 +297,9 @@ function scheduleTimer(table: TableRecord): void {
   if (!table.timerSeconds || !table.state || table.state.meta.status === 'ended') return;
   const next = defaultCommandFor(table);
   if (!next) return;
+  // Dry-run the default (reduce is pure): never arm a deadline the engine would refuse.
+  const trial = reduce(ctx, table.state, next.command, next.seat === 'spectator' ? undefined : next.seat);
+  if (!trial.ok) return;
   const deadline = Date.now() + table.timerSeconds * 1000;
   table.deadlineAt = new Date(deadline).toISOString();
   timers.set(table.id, setTimeout(() => {
@@ -227,10 +312,16 @@ function scheduleTimer(table: TableRecord): void {
       const candidate: TableRecord = { ...current, state: result.state, events: [...current.events, ...result.events] };
       if (save(candidate)) {
         Object.assign(current, candidate);
+        scheduleTimer(current);
         broadcast(current, result.events);
-      } else {
-        console.error('timer command could not be persisted; state not broadcast');
+        return;
       }
+      console.error('timer command could not be persisted; state not broadcast');
+    } else {
+      console.error(`timer default ${late.command.type} was rejected: ${result.error.code} ${result.error.message}; timer disarmed`);
+      clearTimer(current.id);
+      broadcast(current, []); // carries deadlineAt: null so clients clear the countdown
+      return;
     }
     scheduleTimer(current);
   }, table.timerSeconds * 1000));
@@ -239,16 +330,19 @@ function scheduleTimer(table: TableRecord): void {
 function broadcast(table: TableRecord, events: GameEvent[]): void {
   const map = getSockets(table.id);
   for (const seat of ['troupe', 'world'] as Seat[]) {
-    for (const socket of map.get(seat) ?? []) {
-      send(socket, {
-        type: 'events', seq: table.state?.log.seq ?? 0, events: eventsFor(events, seat), deadlineAt: table.deadlineAt ?? null,
-        state: table.state ? project(table.state, seat) : null,
-        legal: table.state ? legalFor(db, table.state, seat) : [],
-      });
-    }
+    const set = map.get(seat);
+    if (!set?.size) continue;
+    const payload = JSON.stringify({
+      type: 'events', seq: table.state?.log.seq ?? 0, events: outboundEvents(table.state, seat, events), deadlineAt: table.deadlineAt ?? null,
+      state: table.state ? project(table.state, seat) : null,
+      legal: table.state ? legalFor(db, table.state, seat) : [],
+    });
+    for (const socket of set) if (socket.readyState === 1) socket.send(payload);
   }
-  for (const socket of map.get('observer' as unknown as Seat) ?? []) {
-    send(socket, { type: 'events', seq: table.state?.log.seq ?? 0, events: events.filter((e) => e.visibility === 'public'), state: table.state ? project(table.state, 'observer') : null, legal: [] });
+  const observers = map.get('observer' as unknown as Seat);
+  if (observers?.size) {
+    const payload = JSON.stringify({ type: 'events', seq: table.state?.log.seq ?? 0, events: outboundEvents(table.state, 'observer', events), deadlineAt: table.deadlineAt ?? null, state: table.state ? project(table.state, 'observer') : null, legal: [] });
+    for (const socket of observers) if (socket.readyState === 1) socket.send(payload);
   }
 }
 
@@ -274,6 +368,7 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
   }
   if (url.pathname === '/health') { json(res, 200, { ok: true, tables: tables.size, specVersion: 'RC1.0.0' }); return true; }
   if (url.pathname === '/api/tables' && req.method === 'POST') {
+    if (rateLimited(req, 'create')) return tooMany(res);
     const input = await body(req);
     const name = String(input.name ?? 'Host').slice(0, 40);
     const id = randomUUID();
@@ -282,13 +377,14 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const troupeToken = newToken();
     const troupeReclaim = newToken().slice(0, 8).toUpperCase();
     const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: troupeToken, reclaimCode: troupeReclaim }, world: null }, state: null, events: [], allowSpectators: Boolean(input.allowSpectators), spectatorTokens: [], timerSeconds, deadlineAt: null };
-    tables.set(id, table);
     if (!save(table)) { json(res, 500, { error: 'could not persist table' }); return true; }
+    tables.set(id, table);
     json(res, 201, { gameId: id, inviteCode: table.inviteCode, seat: 'troupe', token: table.seats.troupe!.token, reclaimCode: table.seats.troupe!.reclaimCode });
     return true;
   }
   const join = url.pathname.match(/^\/api\/tables\/([^/]+)\/join$/);
   if (join && req.method === 'POST') {
+    if (rateLimited(req, 'join')) return tooMany(res);
     const table = tableFor(join[1]!);
     if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
     const input = await body(req);
@@ -296,7 +392,7 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     if (table.seats.world) { json(res, 409, { error: 'world seat already taken' }); return true; }
     const worldReclaim = newToken().slice(0, 8).toUpperCase();
     table.seats.world = { name: String(input.name ?? 'World').slice(0, 40), token: newToken(), reclaimCode: worldReclaim };
-    if (!save(table)) { json(res, 500, { error: 'could not persist seat' }); return true; }
+    if (!save(table)) { table.seats.world = null; json(res, 500, { error: 'could not persist seat' }); return true; }
     json(res, 200, { gameId: table.id, seat: 'world', token: table.seats.world.token, reclaimCode: worldReclaim });
     return true;
   }
@@ -311,11 +407,12 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     if (table.state) { json(res, 409, { error: 'game already started' }); return true; }
     const seed = randomBytes(16).toString('hex');
     const created = createGame(ctx, { gameId: table.id, seed, players: { troupe: table.seats.troupe!.name, world: table.seats.world.name } });
-    table.seed = seed; table.state = created.state; table.events = created.events;
-    if (!save(table)) { json(res, 500, { error: 'could not persist game start' }); return true; }
+    const candidate: TableRecord = { ...table, seed, state: created.state, events: created.events };
+    if (!save(candidate)) { json(res, 500, { error: 'could not persist game start' }); return true; }
+    Object.assign(table, candidate);
     scheduleTimer(table);
     broadcast(table, created.events);
-    json(res, 200, { gameId: table.id, snapshot: project(table.state, seat), legal: legalFor(db, table.state, seat), deadlineAt: table.deadlineAt });
+    json(res, 200, { gameId: table.id, snapshot: project(created.state, seat), legal: legalFor(db, created.state, seat), deadlineAt: table.deadlineAt });
     return true;
   }
   const stateRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/state$/);
@@ -333,14 +430,14 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
     const viewer = viewerOf(table, url.searchParams.get('token'));
     if (!viewer) { json(res, 403, { error: 'invalid seat token' }); return true; }
-    const events = viewer === 'observer'
-      ? table.events.filter((e) => e.visibility === 'public')
-      : table.events.filter((e) => e.visibility === 'public' || (typeof e.visibility === 'object' && e.visibility.seat === viewer));
-    json(res, 200, { gameId: table.id, seq: table.state?.log.seq ?? 0, viewer, events, finalState: table.state ? project(table.state, viewer) : null });
+    // A2: the replay log is the engine-projected log (filtered + sanitised per viewer).
+    const finalState = table.state ? project(table.state, viewer) : null;
+    json(res, 200, { gameId: table.id, seq: table.state?.log.seq ?? 0, viewer, events: finalState?.log.events ?? [], finalState });
     return true;
   }
   const reclaimRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/reclaim$/);
   if (reclaimRoute && req.method === 'POST') {
+    if (rateLimited(req, 'reclaim')) return tooMany(res);
     const table = tableFor(reclaimRoute[1]!);
     if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
     const input = await body(req);
@@ -348,20 +445,40 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     if (!seat) { json(res, 400, { error: 'seat must be troupe or world' }); return true; }
     const record = table.seats[seat];
     if (!record || !safeEqual(record.reclaimCode, String(input.reclaimCode ?? '').toUpperCase())) { json(res, 403, { error: 'invalid reclaim code' }); return true; }
+    const previous = record.token;
     record.token = newToken();
-    if (!save(table)) { json(res, 500, { error: 'could not persist seat recovery' }); return true; }
+    if (!save(table)) { record.token = previous; json(res, 500, { error: 'could not persist seat recovery' }); return true; }
+    // A3: sockets authenticated with the old token lose the seat.
+    const seatSockets = getSockets(table.id).get(seat);
+    for (const ws of [...(seatSockets ?? [])]) {
+      if (socketTokens.get(ws) === record.token) continue;
+      seatSockets!.delete(ws);
+      send(ws, { type: 'error', code: 'SEAT_RECLAIMED', message: 'This seat was reclaimed with a new token.' });
+      ws.close(4001, 'seat reclaimed');
+    }
     json(res, 200, { gameId: table.id, seat, token: record.token });
     return true;
   }
   const spectateRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/spectate$/);
   if (spectateRoute && req.method === 'POST') {
+    if (rateLimited(req, 'spectate')) return tooMany(res);
     const table = tableFor(spectateRoute[1]!);
     if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
     if (!table.allowSpectators) { json(res, 403, { error: 'spectators are disabled for this table' }); return true; }
     if (!table.state) { json(res, 409, { error: 'game has not started' }); return true; }
+    const connected = getSockets(table.id).get(OBSERVER) ?? new Set<WebSocket>();
+    if (connected.size >= MAX_SPECTATORS_PER_TABLE) { json(res, 409, { error: 'spectator limit reached for this table' }); return true; }
+    const previousTokens = table.spectatorTokens ?? [];
+    const live = new Set([...connected].map((ws) => socketTokens.get(ws)));
+    const kept = [...previousTokens];
+    while (kept.length >= MAX_SPECTATOR_TOKENS) {
+      const idx = kept.findIndex((t) => !live.has(t));
+      if (idx < 0) break;
+      kept.splice(idx, 1);
+    }
     const token = newToken();
-    table.spectatorTokens = [...(table.spectatorTokens ?? []), token];
-    if (!save(table)) { json(res, 500, { error: 'could not persist spectator' }); return true; }
+    table.spectatorTokens = [...kept, token];
+    if (!save(table)) { table.spectatorTokens = previousTokens; json(res, 500, { error: 'could not persist spectator' }); return true; }
     json(res, 200, { gameId: table.id, viewer: 'observer', token, state: project(table.state, 'observer') });
     return true;
   }
@@ -411,10 +528,16 @@ function serveStatic(req: IncomingMessage, res: ServerResponse, url: URL): boole
   return false;
 }
 
-export interface StartOptions { port?: number; host?: string; dataDir?: string }
+export interface StartOptions {
+  port?: number; host?: string; dataDir?: string;
+  /** Per-IP limit on create/join/spectate/reclaim; `false` disables. Env RATE_LIMIT=off also disables. */
+  rateLimit?: RateLimitOptions | false;
+}
 
 export function startServer(options: StartOptions = {}): Promise<{ server: ReturnType<typeof createServer>; port: number; close: () => Promise<void> }> {
   if (options.dataDir) { dataRoot = resolve(options.dataDir); }
+  if (options.rateLimit !== undefined) rateLimit = options.rateLimit || null;
+  else if (process.env.RATE_LIMIT === 'off') rateLimit = null;
   loadPersistedTables();
   const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
@@ -428,6 +551,8 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
     }
   });
   const wss = new WebSocketServer({ noServer: true, maxPayload: 1_000_000 });
+  // A1: a socket/server error (e.g. oversized frame, 1009) must never crash the process.
+  wss.on('error', (err) => console.error('websocket server error', err));
   server.on('upgrade', (req, socket, head) => {
     const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
     const match = url.pathname.match(/^\/api\/tables\/([^/]+)\/socket$/);
@@ -437,17 +562,28 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
     const viewer = viewerOf(table, url.searchParams.get('token'));
     if (!viewer) { socket.destroy(); return; }
     wss.handleUpgrade(req, socket, head, (ws) => {
+      ws.on('error', (err) => {
+        console.warn(`websocket error on table ${table.id}: ${err.message}`);
+        ws.terminate();
+      });
+      socketTokens.set(ws, url.searchParams.get('token')!);
       if (viewer === 'observer') {
-        getSockets(table.id).set('observer' as unknown as Seat, new Set([...(getSockets(table.id).get('observer' as unknown as Seat) ?? []), ws]));
-        send(ws, { type: 'welcome', gameId: table.id, seat: 'observer', seq: table.state?.log.seq ?? 0, state: table.state ? project(table.state, 'observer') : null, legal: [] });
+        if ((getSockets(table.id).get(OBSERVER)?.size ?? 0) >= MAX_SPECTATORS_PER_TABLE) {
+          send(ws, { type: 'error', code: 'SPECTATOR_LIMIT', message: 'spectator limit reached for this table' });
+          ws.close(1013, 'spectator limit');
+          return;
+        }
+        getSockets(table.id).set(OBSERVER, new Set([...(getSockets(table.id).get(OBSERVER) ?? []), ws]));
+        send(ws, { type: 'welcome', gameId: table.id, seat: 'observer', seq: table.state?.log.seq ?? 0, deadlineAt: table.deadlineAt ?? null, state: table.state ? project(table.state, 'observer') : null, legal: [] });
         ws.on('message', () => send(ws, { type: 'error', code: 'ILLEGAL_COMMAND', message: 'observers cannot issue commands' }));
-        ws.on('close', () => { getSockets(table.id).get('observer' as unknown as Seat)?.delete(ws); });
+        ws.on('close', () => removeSocket(table.id, OBSERVER, ws));
         return;
       }
       const seat: Seat = viewer;
+      const token = url.searchParams.get('token')!;
       getSockets(table.id).set(seat, new Set([...(getSockets(table.id).get(seat) ?? []), ws]));
       send(ws, {
-        type: 'welcome', gameId: table.id, seat, seq: table.state?.log.seq ?? 0,
+        type: 'welcome', gameId: table.id, seat, seq: table.state?.log.seq ?? 0, deadlineAt: table.deadlineAt ?? null,
         state: table.state ? project(table.state, seat) : null,
         legal: table.state ? legalFor(db, table.state, seat) : [],
       });
@@ -461,10 +597,25 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
           // Ping is a transport keepalive: never persisted, never consumes a seq.
           if (msg.command.type === 'Ping') return send(ws, { type: 'pong' });
           const current = tableFor(table.id);
-          if (!current || !current.state) { return send(ws, { type: 'error', code: 'WRONG_PHASE', message: 'game not started' }); }
+          // A3: a socket whose token has been rotated by reclaim is no longer authorised.
+          if (!current || seatOf(current, token) !== seat) {
+            send(ws, { type: 'error', code: 'SEAT_RECLAIMED', message: 'This seat token is no longer valid.' });
+            ws.close(4001, 'seat token invalid');
+            return;
+          }
+          if (!current.state) { return send(ws, { type: 'error', code: 'WRONG_PHASE', message: 'game not started' }); }
+          if (msg.commandId !== undefined && (typeof msg.commandId !== 'string' || msg.commandId.length > 128)) {
+            return send(ws, { type: 'error', code: 'BAD_REQUEST', message: 'commandId must be a string of at most 128 characters' });
+          }
           // Idempotency is checked before seq: a client retrying the same
           // command after the first copy applied must not get STALE_STATE.
-          if (msg.commandId && (current.commandIds ?? []).includes(msg.commandId)) {
+          // Keyed by seat + commandId (A5); reuse with a different body is rejected.
+          const hash = msg.commandId ? commandHash(msg.command) : '';
+          const prior = msg.commandId ? (current.commandLog ?? []).find((c) => c.seat === seat && c.commandId === msg.commandId) : undefined;
+          if (prior && prior.hash !== hash) {
+            return send(ws, { type: 'error', commandId: msg.commandId, code: 'BAD_REQUEST', message: 'commandId was already used for a different command' });
+          }
+          if (prior) {
             return send(ws, {
               type: 'events', commandId: msg.commandId, seq: current.state.log.seq, events: [],
               deadlineAt: current.deadlineAt ?? null, state: project(current.state, seat),
@@ -478,25 +629,26 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
           if (auth) { return send(ws, { type: 'error', commandId: msg.commandId, ...auth }); }
           const result = reduce(ctx, current.state, msg.command as Command, seat);
           if (!result.ok) { return send(ws, { type: 'error', commandId: msg.commandId, ...result.error }); }
-          const nextCommandIds = msg.commandId ? [...(current.commandIds ?? []), msg.commandId].slice(-200) : current.commandIds;
+          const nextCommandLog = msg.commandId ? [...(current.commandLog ?? []), { seat, commandId: msg.commandId, hash }].slice(-400) : current.commandLog;
           const candidate: TableRecord = {
             ...current,
             state: result.state,
             events: [...current.events, ...result.events],
-            commandIds: nextCommandIds,
+            commandLog: nextCommandLog,
           };
           if (!save(candidate)) {
             return send(ws, { type: 'error', commandId: msg.commandId, code: 'INTERNAL_INVARIANT', message: 'Command accepted but could not be persisted; state was not broadcast.' });
           }
           Object.assign(current, candidate);
-          broadcast(current, result.events);
+          // A4a: arm the next timer first so the broadcast carries the fresh deadlineAt.
           scheduleTimer(current);
+          broadcast(current, result.events);
         } catch (err) {
           console.error('websocket command failed', err);
           send(ws, { type: 'error', code: 'INTERNAL_INVARIANT', message: 'Command failed safely.' });
         }
       });
-      ws.on('close', () => { const set = getSockets(table.id).get(seat!); set?.delete(ws); });
+      ws.on('close', () => removeSocket(table.id, seat, ws));
     });
   });
   return new Promise((resolveP) => {
@@ -504,11 +656,17 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
       const address = server.address();
       const port = typeof address === 'object' && address ? address.port : (options.port ?? 3000);
       console.log(`Night Over Wernford RC1.0 dev server listening on http://localhost:${port}`);
-      async function close() { for (const id of timers.keys()) clearTimer(id); await new Promise<void>((r) => wss.close(() => r())); await new Promise<void>((r) => server.close(() => r())); }
+      async function close() {
+        for (const id of [...timers.keys()]) clearTimer(id);
+        for (const ws of wss.clients) ws.terminate();
+        await new Promise<void>((r) => wss.close(() => r()));
+        server.closeAllConnections?.();
+        await new Promise<void>((r) => server.close(() => r()));
+      }
       resolveP({ server, port, close });
     });
   });
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) { startServer({ port: Number(process.env.PORT ?? 3000) }); }
+if (isMain) { startServer({ port: Number(process.env.PORT ?? 3000), dataDir: process.env.DATA_DIR || undefined }); }

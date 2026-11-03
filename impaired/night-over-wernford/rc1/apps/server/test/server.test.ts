@@ -141,21 +141,8 @@ describe('multiplayer hardening: state, replay, spectators, persistence', () => 
     const res = await post(`/api/tables/${t.id}/spectate`, {});
     expect(res.status).toBe(403);
   });
-
-  it('reloads persisted tables after a server restart', async () => {
-    const { mkdtempSync, rmSync } = await import('node:fs');
-    const { tmpdir } = await import('node:os');
-    const { join } = await import('node:path');
-    const dir = mkdtempSync(join(tmpdir(), 'now-server-'));
-    const first = await startServer({ port: 0, dataDir: dir });
-    const created = await (await fetch(`http://127.0.0.1:${first.port}/api/tables`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Persist' }) })).json();
-    await first.close();
-    const second = await startServer({ port: 0, dataDir: dir });
-    const found = await fetch(`http://127.0.0.1:${second.port}/api/tables/${created.gameId}`);
-    expect(found.status).toBe(200);
-    await second.close();
-    rmSync(dir, { recursive: true, force: true });
-  });
+  // Real-reload persistence coverage lives in hardening.test.ts (A7): it wipes
+  // in-memory state between restarts instead of reusing this module's Map.
 });
 
 describe('card data endpoint', () => {
