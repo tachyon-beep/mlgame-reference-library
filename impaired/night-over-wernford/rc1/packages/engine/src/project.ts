@@ -1,6 +1,33 @@
 import { createHash } from 'node:crypto';
 import type { GameState, GameEvent, Seat } from './types.ts';
 
+function hiddenPieceIds(state: GameState, viewer: Seat | 'observer'): Set<string> {
+  const ids = new Set<string>();
+  const add = (ref: any) => { if (ref && ref.face === 'down' && ref.controller !== viewer) ids.add(String(ref.id)); };
+  for (const s of state.situations) {
+    add(s.zone.powerSlot);
+    for (const r of s.zone.support) add(r);
+    for (const a of s.attached) add(a);
+  }
+  for (const r of state.reserve) add(r);
+  for (const seat of ['troupe', 'world'] as Seat[]) for (const c of state.players[seat].creatures) add(c);
+  return ids;
+}
+
+function sanitizeEventValue(value: any, hidden: Set<string>): any {
+  if (Array.isArray(value)) return value.map((v) => sanitizeEventValue(v, hidden));
+  if (!value || typeof value !== 'object') return value;
+  const out: any = { ...value };
+  const idKeys = ['permanentId', 'pieceId', 'powerId', 'tokenId', 'itemId', 'targetId', 'attachmentId'];
+  const hiddenLinked = idKeys.some((k) => typeof out[k] === 'string' && hidden.has(out[k]));
+  if (hiddenLinked) {
+    if ('definitionId' in out) out.definitionId = 'hidden';
+    if ('rulesName' in out) out.rulesName = 'Hidden';
+  }
+  for (const [k, v] of Object.entries(out)) if (v && typeof v === 'object') out[k] = sanitizeEventValue(v, hidden);
+  return out;
+}
+
 function redactPermanent(ref: any, viewer: Seat | 'observer'): any {
   if (!ref) return ref;
   const copy = { ...ref };
@@ -46,8 +73,10 @@ export function project(state: GameState, viewer: Seat | 'observer'): any {
     },
     attached: s.attached.map((r: any) => redactPermanent(r, viewer)),
   }));
+  const hidden = hiddenPieceIds(state, viewer);
   copy.log.events = copy.log.events
     .filter((e: GameEvent) => e.visibility === 'public' || (typeof e.visibility === 'object' && e.visibility.seat === viewer))
+    .map((e: GameEvent) => ({ ...e, payload: sanitizeEventValue(e.payload, hidden) }))
     .map((e: GameEvent) => {
       if (e.type === 'GameStarted' && e.payload && typeof e.payload === 'object') {
         const payload = { ...(e.payload as any) };

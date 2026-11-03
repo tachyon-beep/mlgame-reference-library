@@ -5,7 +5,7 @@ import type {
 } from './types.ts';
 import { enterAftermath } from './phases.ts';
 import { runCompulsoryChain } from './compulsory.ts';
-import { resolveArrivals } from './phases.ts';
+import { cleanupAttachments, resolveArrivals } from './phases.ts';
 import { globalPanelState, panelBarredTools, situationKeywords } from './panelEffects.ts';
 import { findPreparedPlan, takeFromHand } from './cards.ts';
 
@@ -196,7 +196,7 @@ export function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect
     }
     if (type === 'forcedChoice') {
       for (const o of (p.options ?? []) as any[]) {
-        const name = String(o.name ?? (o.op === 'adjustSupplies' ? (o.side === 'world' ? 'world-supply' : 'lose-supply') : 'raise-force'));
+        const name = String(o.name ?? (o.op === 'adjustSupplies' ? (o.side === 'world' ? 'world-supply' : 'lose-supply') : (o.capability ? `raise-${o.capability}` : 'raise-requirement')));
         forcedOptions.push(name);
         forcedOptionMap[name] = Array.isArray(o.effects) ? o.effects : [o];
         forcedEffects.push(o);
@@ -300,6 +300,7 @@ export function handleNightDeclaration(ctx: EngineContext, state: GameState, act
     if (!open) return fail(state, 'ILLEGAL_COMMAND', seal ? 'Route is sealed.' : 'Route is closed.');
     const leader = committed(local).find((c) => c.id === act.leaderId);
     if (!leader) return fail(state, 'ILLEGAL_TARGET', 'The leader must be a committed person.');
+    if (leader.stunned) return fail(state, 'ILLEGAL_TARGET', 'A Stunned person cannot lead.');
     if ((leader.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'The leader needs available effort.');
     leader.effort = (leader.effort ?? 0) - 1; // reserved then paid at allocation
     night.beatsRemaining -= 1;
@@ -325,6 +326,7 @@ export function handleNightDeclaration(ctx: EngineContext, state: GameState, act
     } else if (!cardOf(ctx, target.definitionId)?.anchor) return fail(state, 'ILLEGAL_TARGET', 'That creature has no anchor.');
     const leader = committed(local).find((c) => c.id === act.leaderId);
     if (!leader || (leader.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'Leader needs available effort.');
+    if (leader.stunned) return fail(state, 'ILLEGAL_TARGET', 'A Stunned person cannot lead.');
     leader.effort = (leader.effort ?? 0) - 1;
     night.beatsRemaining -= 1;
     emit(local, events, 'BeatSpent', { beatsRemaining: night.beatsRemaining });
@@ -788,6 +790,11 @@ function applyStep4(ctx: EngineContext, state: GameState, events: GameEvent[]): 
     }
     if (iv.prevents) {
       a.outcome = 'prevented';
+      const leader = state.players.troupe.creatures.find((c) => c.id === a.leaderId);
+      if (leader) {
+        leader.effort = Math.min(2, (leader.effort ?? 0) + 1);
+        emit(state, events, 'EffortRestored', { creatureId: leader.id, effort: leader.effort });
+      }
       emit(state, events, 'AttemptPrevented', {});
       finishAttempt(ctx, state, events);
       return;
@@ -849,6 +856,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
       markEtherealConsumed(ctx, local, events, tool);
       sources.push({ kind: 'external', id: tool.id, capability: chosen.capability, level: externalSuppressed ? 0 : chosen.level, label: tool.rulesName, ...(externalSuppressed ? { baseLevel: chosen.level, suppressed: true, suppressionReason: 'suppress' as const } : {}) });
       if (externalSuppressed) emit(local, events, 'ContributionSuppressed', { sourceId: tool.id, capability: chosen.capability, source: 'suppression' });
+      runCompulsoryChain(ctx, local, events, sit.id, 'carriedToolOrGrog');
     } else if (grog) {
       if (!night.carried.includes(grog.id) || grog.used) return fail(state, 'ILLEGAL_TARGET', 'Carried unused grog required.');
       const caps = grogCapabilities(ctx, local, grog);
@@ -858,6 +866,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
       markEtherealConsumed(ctx, local, events, grog);
       sources.push({ kind: 'external', id: grog.id, capability: chosen.capability, level: externalSuppressed ? 0 : chosen.level, label: grog.rulesName, ...(externalSuppressed ? { baseLevel: chosen.level, suppressed: true, suppressionReason: 'suppress' as const } : {}) });
       if (externalSuppressed) emit(local, events, 'ContributionSuppressed', { sourceId: grog.id, capability: chosen.capability, source: 'suppression' });
+      runCompulsoryChain(ctx, local, events, sit.id, 'carriedToolOrGrog');
       if (grog.rulesName === 'Lucky Stranger' && !local.cardPointsUsed.includes('lucky-stranger')) {
         local.cardPointsUsed.push('lucky-stranger');
         local.players.world.recordedPoints.push({ id: `pt-card-lucky-${local.meta.cycle}`, source: 'card', amount: 1, awarded: false, note: 'Lucky Stranger' });
@@ -1016,9 +1025,10 @@ function resolveAnchor(ctx: EngineContext, state: GameState, events: GameEvent[]
       // Clean anchor: the Situation does NOT retreat (CRE-083); an already-broken target is not broken twice.
       if (!alreadyBroken) emit(state, events, 'PowerBroke', { powerId: target.id, definitionId: target.definitionId, cleanAnchor: true });
     } else {
+      cleanupAttachments(state, target.id, events);
       for (const s of state.situations) s.zone.support = s.zone.support.filter((r) => r.id !== target.id);
       if (!target.isToken) state.players[target.owner].discard.push(target.definitionId);
-      emit(state, events, 'CreatureRemoved', { targetId: target.id });
+      emit(state, events, 'CreatureRemoved', { targetId: target.id, definitionId: target.definitionId });
     }
   }
   attempt.outcome = 'clear';
@@ -1069,6 +1079,7 @@ function cleanupEthereal(ctx: EngineContext, state: GameState, events: GameEvent
     state.equipment = state.equipment.filter((r) => r.id !== piece.id);
     state.covenant.grogs = state.covenant.grogs.filter((r) => r.id !== piece.id);
     state.reserve = state.reserve.filter((r) => r.id !== piece.id);
+    cleanupAttachments(state, piece.id, events);
     if (!piece.isToken) state.players[piece.owner].discard.push(piece.definitionId);
     emit(state, events, 'EtherealPieceRemoved', { permanentId: piece.id, definitionId: piece.definitionId });
   };
@@ -1209,9 +1220,9 @@ function resolveNightAction(ctx: EngineContext, state: GameState, events: GameEv
     if (replyName === 'A Rest Before Dawn') person.fatigue = null;
     if (replyName === 'Take My Place at the Winch') {
       const second = state.players.troupe.creatures.find((c) => c.id === na.reply?.targetId && night.party.includes(c.id) && c.id !== person.id);
-      if (second) { second.effort = Math.min(second.fatigue ? 1 : 2, (second.effort ?? 0) + 1); emit(state, events, 'EffortRestored', { creatureId: second.id, effort: second.effort }); }
+      if (second) { const cap = second.fatigue ? 1 : 2; second.effort = Math.max(second.effort ?? 0, Math.min(cap, (second.effort ?? 0) + 1)); emit(state, events, 'EffortRestored', { creatureId: second.id, effort: second.effort }); }
     }
-    person.effort = Math.min(person.fatigue ? 1 : 2, (person.effort ?? 0) + 1);
+    { const cap = person.fatigue ? 1 : 2; person.effort = Math.max(person.effort ?? 0, Math.min(cap, (person.effort ?? 0) + 1)); }
     emit(state, events, 'RegroupPerformed', { personId: person.id, effort: person.effort });
   }
   emit(state, events, 'ReplyResolved', { action: na.kind });

@@ -1,6 +1,6 @@
 import { findPreparedPlan, takeFromHand } from './cards.ts';
 import type { CardDefinition } from '@rc1/data';
-import type { EngineContext, GameEvent, GameState, PermanentRef, Seat } from './types.ts';
+import type { Clause, EngineContext, GameEvent, GameState, PermanentRef, Seat } from './types.ts';
 
 const clone = <T>(v: T): T => structuredClone(v);
 function emit(state: GameState, events: GameEvent[], type: string, payload: Record<string, unknown> = {}, visibility: GameEvent['visibility'] = 'public'): void {
@@ -52,6 +52,7 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
       if (choiceNames && !choiceNames.includes(name)) return { ok: false, error: 'Choose one of the printed holding names.' };
       const hc = holdingCardByName(ctx, name);
       if (!hc) return { ok: false, error: `Unknown holding ${name}` };
+      if (existingHolding(name)) return { ok: false, error: 'You already control a holding with that name.' };
       const destination = p.destination === 'covenant' ? 'covenant' : { situationId: String(choices.situationId ?? '') };
       const added = addHoldingToken(state, ctx, hc, actor, destination);
       if (!added.ok) return { ok: false, error: added.error };
@@ -73,11 +74,17 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
         capability = wanted;
       }
       target.upgrades = [...(target.upgrades ?? [])];
-      const level = Number(option.level ?? 1);
-      const by = Number(option.by ?? 0);
       const existing = target.upgrades.find((u) => u.capability === capability);
-      if (existing) existing.level = Math.min(3, existing.level + (by || 1));
-      else target.upgrades.push({ capability, level: Math.min(3, by ? level : Math.min(3, level)) });
+      const holdingCard = ctx.data.findCard((c) => c.id === target.definitionId);
+      const baseProfile = ((holdingCard?.grogProfile as any)?.options ?? []) as Clause[];
+      const baseLevel = baseProfile.find((c) => c.capability === capability)?.level ?? 1;
+      const current = existing?.level ?? baseLevel;
+      const by = Number(option.by ?? 0);
+      const nextLevel = option.op === 'addAlternative'
+        ? Math.min(3, Number(option.level ?? 1))
+        : Math.min(3, current + (by || 1));
+      if (existing) existing.level = Math.max(existing.level, nextLevel);
+      else target.upgrades.push({ capability, level: nextLevel });
       emit(state, events, 'HoldingEnhanced', { seat: actor, holdingId: target.id, capability, level: target.upgrades.find((u) => u.capability === capability)?.level });
     } else if (p.type === 'gainHolding') {
       const names = (p.choice ?? []) as string[];

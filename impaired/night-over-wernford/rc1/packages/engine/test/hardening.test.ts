@@ -45,6 +45,21 @@ describe('hardening invariants', () => {
     expect(JSON.stringify(project(crafted, 'troupe'))).not.toContain(s.meta.seed);
   });
 
+  it('sanitizes event payloads for hidden pieces', () => {
+    const s = fresh() as any;
+    const sit = s.situations[0];
+    const hidden: PermanentRef = { kind: 'specialist', id: 'hidden-event-piece', definitionId: 'bound-savant', rulesName: 'Bound Savant', controller: 'world', owner: 'world', face: 'down', isToken: true };
+    sit.zone.support.push(hidden);
+    s.log.events.push(
+      { type: 'PermanentMovedToReserve', payload: { pieceId: 'hidden-event-piece', definitionId: 'bound-savant' }, visibility: 'public', seq: 900 },
+      { type: 'RecoveryWindowOpened', payload: { reserved: [{ permanentId: 'hidden-event-piece', definitionId: 'bound-savant', kind: 'specialist' }] }, visibility: 'public', seq: 901 },
+      { type: 'PieceRelocated', payload: { pieceId: 'hidden-event-piece', definitionId: 'bound-savant', situationId: sit.id }, visibility: 'public', seq: 902 },
+    );
+    const troupeJson = JSON.stringify(project(s, 'troupe'));
+    expect(troupeJson).not.toContain('bound-savant');
+    expect(JSON.stringify(project(s, 'world'))).toContain('bound-savant');
+  });
+
   it('hides a face-down piece in reserve and recovery plans from the opponent only', () => {
     const s = fresh() as any;
     const hidden: PermanentRef = { kind: 'specialist', id: 'hidden-spec', definitionId: 'bound-savant', rulesName: 'Bound Savant', controller: 'world', owner: 'world', face: 'down', isToken: true };
@@ -178,7 +193,8 @@ describe('per-copy card handling', () => {
     const others = db.cards.filter((c) => c.id !== template.id).slice(0, 6).map((c) => c.id);
     s.players.troupe.hand = [template.id, template.id, ...others];
     s.phase = { kind: 'dusk', stage: 'discard' };
-    s.pending.dusk = { submitted: { troupe: false, world: false } };
+    // World already submitted so the Troupe's discard completes the reveal.
+    s.pending.dusk = { submitted: { troupe: false, world: true } };
     const next = apply(s, { type: 'SubmitDiscards', cardIds: [template.id] }, 'troupe');
     expect(next.players.troupe.hand).toHaveLength(7);
     expect(next.players.troupe.hand.filter((c) => c === template.id)).toHaveLength(1);

@@ -211,7 +211,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (!card) return fail(state, 'ILLEGAL_TARGET', 'That card is not in your hand.');
       const windowKind = (card.window as any)?.kind;
       if (windowKind !== 'dayOnly' && windowKind !== 'dayAction') return fail(state, 'ILLEGAL_COMMAND', 'That card is not a Day-only Plan.');
-      const cost = Number(card.cost ?? 0);
+      const cost = Math.max(0, Number(card.cost ?? 0) + globalPanelState(ctx, local).planPriceDelta);
       if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this Plan.');
       spendAction(local, actor);
       takeFromHand(p, action.cardId);
@@ -306,6 +306,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       const holding = local.covenant.holdings.find((h) => h.id === action.holdingId)
         ?? local.situations.flatMap((s) => s.zone.holding ? [s.zone.holding] : []).find((h) => h.id === action.holdingId);
       if (!holding) return fail(state, 'ILLEGAL_TARGET', 'No such active holding.');
+      if (holding.controller !== actor) return fail(state, 'ILLEGAL_TARGET', 'You may only hire from a holding you control.');
       const card = cardOf(ctx, holding.definitionId);
       const cost = Number(card?.hireCost ?? card?.cost ?? 0);
       if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Hire price.');
@@ -470,9 +471,17 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         local.reserve = local.reserve.filter((r) => r.id !== piece!.id);
         piece.assignedTo = destination.id; destination.zone.support.push(piece);
       }
+      if (fromSituationId) {
+        const from = local.situations.find((s2) => s2.id === fromSituationId);
+        if (from) {
+          const moving = from.attached.filter((a) => a.hostId === piece!.id);
+          from.attached = from.attached.filter((a) => a.hostId !== piece!.id);
+          destination.attached.push(...moving);
+        }
+      }
       spendAction(local, actor);
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
-      emit(local, events, 'PieceRelocated', { pieceId: piece.id, definitionId: piece.definitionId, situationId: destination.id });
+      emit(local, events, 'PieceRelocated', { pieceId: piece.id, ...(piece.face === 'up' ? { definitionId: piece.definitionId } : {}), situationId: destination.id });
       break;
     }
     case 'ContainPower': {
@@ -777,6 +786,7 @@ export function handleRecoveryPlans(ctx: EngineContext, state: GameState, actor:
 export function resolveArrivals(ctx: EngineContext, state: GameState, sit: SituationState, position: number, events: GameEvent[]): void {
   const def = ctx.data.getSituation(sit.definitionId);
   const entries = def.escalation.filter((e) => (POS[e.position] ?? 0) === position);
+  const powersResolved = new Set<string>();
   for (const entry of entries) {
     if (entry.type === 'musterPoint' && entry.holdingId) {
       if (sit.zone.holding) { emit(state, events, 'ArrivalSuppressed', { situationId: sit.id, reason: 'capacity', kind: 'holding' }); continue; }
@@ -801,6 +811,8 @@ export function resolveArrivals(ctx: EngineContext, state: GameState, sit: Situa
     } else if (entry.type === 'powerToken') {
       const power = ctx.data.findCard((c) => c.family === 'worldPower' && (c.id === entry.powerId || c.rulesName === entry.name));
       if (!power) continue;
+      if (powersResolved.has(power.rulesName)) { emit(state, events, 'ArrivalSuppressed', { situationId: sit.id, reason: 'duplicatePower', kind: 'power' }); continue; }
+      powersResolved.add(power.rulesName);
       if (sit.zone.powerSlot) { emit(state, events, 'ArrivalSuppressed', { situationId: sit.id, reason: 'capacity', kind: 'power' }); continue; }
       const inPlay = state.situations.flatMap((s2) => s2.zone.powerSlot ? [s2.zone.powerSlot] : []);
       const existing = [...inPlay, ...state.reserve.filter((r) => r.kind === 'power')].find((r) => r.rulesName === power.rulesName);
@@ -827,6 +839,7 @@ export function handleSubmitDiscards(ctx: EngineContext, state: GameState, actor
   const local = clone(state); const events: GameEvent[] = [];
   const p = local.players[actor];
   local.pending.dusk ??= { submitted: { troupe: false, world: false } };
+  local.pending.dusk.discarded ??= { troupe: [], world: [] };
   if (local.pending.dusk.submitted[actor]) return fail(state, 'ILLEGAL_COMMAND', 'You already submitted discards.');
   const need = p.hand.length - 7;
   if (need <= 0) return fail(state, 'ILLEGAL_COMMAND', 'You do not need to discard.');
@@ -839,10 +852,15 @@ export function handleSubmitDiscards(ctx: EngineContext, state: GameState, actor
     hand.splice(index, 1);
   }
   p.hand = hand;
-  p.discard.push(...cardIds);
+  // Discards stay hidden until both seats have submitted; then they are revealed together.
+  local.pending.dusk.discarded![actor] = [...cardIds];
   local.pending.dusk.submitted[actor] = true;
-  emit(local, events, 'CardsDiscarded', { seat: actor, count: need });
   if (local.pending.dusk.submitted.troupe && local.pending.dusk.submitted.world) {
+    for (const seat of ['troupe','world'] as Seat[]) {
+      const discarded = local.pending.dusk.discarded![seat] ?? [];
+      local.players[seat].discard.push(...discarded);
+      emit(local, events, 'CardsDiscarded', { seat, count: discarded.length, cardIds: discarded });
+    }
     local.phase.stage = 'intel';
     emit(local, events, 'DuskIntelOpened', {});
   }
@@ -1068,7 +1086,7 @@ function departSituation(ctx: EngineContext, state: GameState, sit: SituationSta
   }
   sit.zone = { powerSlot: null, support: [], holding: null };
   sit.attached = [];
-  for (const p of state.players.troupe.preparedPlans) if (p.situationId === sit.id) { p.mode = 'unbound'; p.situationId = null; }
+  for (const seat of ['troupe','world'] as Seat[]) for (const p of state.players[seat].preparedPlans) if (p.situationId === sit.id) { p.mode = 'unbound'; p.situationId = null; }
   state.players.troupe.resources.intelBySituation[sit.id] = 0;
   const wasRecoveryDue = state.recoveryDue;
   state.recoveryDue = true;

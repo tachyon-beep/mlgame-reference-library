@@ -137,7 +137,8 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 - [x] **Windows/hand Reply/World Plan reveals:** location and window-kind checks for prepared Plans; Troupe hand Reply at printed cost; Intel/reveal effects can expose World prepared Plans.
 - [x] **Client playability round 1:** Night Reply prompt (prepared/hand), World Dusk discard, acting-seat control gating, hot-seat projection fix, card body text and route requirement display; e2e added.
 - [x] **Card/effect interpreter round 1:** five formerly inert cards are parsed/usable (choice raises, replace, exchange); Gossip add-and-reduce, Potent, Preparations upgrade, suppression preconditions and named Plan reveal fixed; client forms added.
-- [ ] Remaining wrong-card behaviours (panel Cheap/Costly, forced-choice naming), full printed-window matching, remaining client composers/log readability.
+- [x] **Rules medium batch:** Hire control, Enhance profile levels, create-name check, hidden Dusk discards, World Plan unbinding, first-summon wins, Relocate attachment following, Prevent effort release, Regroup/Stun fixes, satisfied-clause concession, Workshop Drive, attachment cleanup, projection event sanitization.
+- [ ] Full printed-window matching, remaining client composers/log readability, docs corrections.
 
 ## Language consolidation audit
 

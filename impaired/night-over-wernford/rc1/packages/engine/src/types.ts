@@ -241,7 +241,7 @@ export interface GameState {
     dawn?: { advanced: string[]; entered: string[] };
     attempt?: AttemptState | null;
     nightAction?: { kind: 'reconnoitre'|'regroup'; personId: string; mode?: 'intel'|'reveal'; itemId?: string; reply?: { planId: string; targetId?: string } } | null;
-    dusk?: { submitted: Record<Seat, boolean> };
+    dusk?: { submitted: Record<Seat, boolean>; discarded?: Record<Seat, string[]> };
     aftermath?: null;
     recovery?: { placed: boolean; plans: Record<Seat, { planId: string; situationId: string | null }[] | null>; revealed: boolean } | null;
   };

@@ -66,6 +66,26 @@ Remaining in this group: R6 full window/location checks for every intervention/R
 - [x] Client forms for replacement capability/new capability and exchange pairs; parser tests cover the five formerly inert cards plus Gossip/Preparations; integration tests cover Merchant and Visitor application.
 - [ ] Still open from the card list: panel Cheap/Costly on PlayDayPlan, Everyone Has a Better Offer option naming, remaining medium card behaviours.
 
+## Round 7 — medium rules gaps and hidden-event hardening
+
+**Status: suite 268 green; build clean.**
+
+- [x] **Hire:** only from a holding the actor controls.
+- [x] **Enhance:** upgrades now use the holding's printed profile level (Gatehouse Force 1 → 2, Friends Lore 1 → 2) instead of storing level 1.
+- [x] **Create-holding:** explicit create mode rejects when the actor already controls a holding of that name.
+- [x] **Dusk discards:** both hands' discards stay private until both seats have submitted, then are revealed together; `CardsDiscarded` is emitted once for each seat.
+- [x] **World Plans at departed Situations:** now become unbound (recovery-eligible), not only Troupe Plans.
+- [x] **Summoning:** two same-step arrivals naming one power resolve the first and suppress later duplicates.
+- [x] **Relocate:** attachments follow the relocated host between live Situations; hidden identity no longer appears in the public relocation event.
+- [x] **Prevent:** releases the leader's reserved effort.
+- [x] **Regroup / Take My Place:** no longer reduce a fatigued creature's effort.
+- [x] **Stun:** a Stunned creature cannot be chosen as a later leader.
+- [x] **Concede:** a satisfied clause is no longer conceded.
+- [x] **Workshop Drive:** `carriedToolOrGrog` is emitted when a tool/grog commits to allocation.
+- [x] **Attachment cleanup:** anchor removal and Ethereal cleanup now discard the removed host's attachments.
+- [x] **Projection:** event payloads linked to face-down pieces are sanitized to `hidden`/`Hidden`; test covers reserve/relocation/recovery events. Panel cheap/costly and forced-choice option names fixed.
+- [ ] Still open: attachment-follow on anchor removal of the host itself in all paths, full printed-window matching, Unique reserve edge, reward placement edge, legal-command affordability, remaining client composers and docs.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.

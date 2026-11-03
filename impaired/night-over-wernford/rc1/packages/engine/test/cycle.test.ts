@@ -347,7 +347,7 @@ describe('M3 Day-only Plan effects', () => {
     s = apply(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: card.id, choices: { capability: 'lore' } } }, 'troupe');
     const upgraded = s.covenant.holdings.find((h) => h.id === 'friends-1')!;
     expect(upgraded.upgrades?.some((u) => u.capability === 'lore')).toBe(true);
-    expect(upgraded.upgrades?.find((u) => u.capability === 'lore')?.level).toBe(1);
+    expect(upgraded.upgrades?.find((u) => u.capability === 'lore')?.level).toBe(2); // printed Lore 1 + 1
     expect(s.log.events.some((e) => e.type === 'HoldingEnhanced')).toBe(true);
   });
 
