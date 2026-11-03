@@ -4,6 +4,28 @@ Tracks the work against `systems/AUDIT-2026-11-03.md`. Newest first.
 
 Three passes are recorded here. **Audit round 3** (next section) triages the external review `CODE-REVIEW.md` against this branch. **Audit round 2** is an independent re-review of the first pass, carried out on branch `audit-fixes-2` from `ff1af17`. The numbered "Round 1 … Round 14" sections further down are the **first** pass; they are kept as written, but where round 2 found a claim false it says so below — read them with that list in mind.
 
+## Round 5 (CODE-REVIEW-2) — engine (branch `r5-engine`)
+
+**Source:** `CODE-REVIEW-2.md` §3.2/§3.3/§4.1 and `review2/engine.md` (baseline `11d0d61`; repro `review2/repros/engine-new-findings.ts`, F1–F7). E2-03 (token-copy replacement, F7) was already fixed on HEAD (DEC-ENGINE-25).
+
+| Finding | Status | Fix |
+|---|---|---|
+| E2-01 allocation accepts non-matching sources; Drive fires from them | fixed | every source must match a current clause; leader may contribute nothing (`leaderCapability` optional); legalCommands offers matching capabilities + nothing — DEC-ENGINE-26 |
+| E2-02 summoning leaves attachments behind | fixed | `movePieceTo` used by Relocate, recovery placement, summoning, printed relocation — DEC-ENGINE-27 |
+| E2-04 World hand-Plan ignores global Cheap/Costly | fixed | `price()` helper; hand surcharge is one Costly 1 combined with panel modifiers — DEC-ENGINE-28 |
+| E2-09 price modifiers summed | fixed | panel modifiers maxed per kind; Day Costly combined once with Plan Costly — DEC-ENGINE-28 |
+| E2-05 stale `phase.beatsLeft` | fixed | `spendBeat` keeps it equal to `night.beatsRemaining`; `beats` invariant |
+| E2-06 live vs round-trip `replayHash` | fixed | canonical serialiser (undefined keys dropped); stored hashes unchanged (pinned); server compensation removed — DEC-ENGINE-30 |
+| E2-07 ended state keeps aftermath/night | fixed | cleared on step-7 end and on concession; `ended` invariant — DEC-ENGINE-31 |
+| E2-08 Names Written without a named Plan | fixed | `targetId` required, fallback removed, the invoked Reply cannot name itself — DEC-ENGINE-29 |
+| E2-10 aftermath discharge step guard | fixed | `discharge`/`endStep1` require step 1 open with no decision |
+| E2-11 opening-arrival capacity swallowed | fixed (event only) | `ArrivalSuppressed` at setup; no current seed hits it (checked 2000 seeds). Other E2-11/ENG-18 event-payload drift not addressed here |
+| E2-12 / ENG-19 dead code | fixed | `rngCursor`, `maxSubsetSum`, `findCreature`, `STAGES`, `Ev`, unused imports; `--noUnusedLocals` clean for `packages/engine/src` (RNG streams untouched) |
+
+**Test changes.** New `packages/engine/test/r5-fixes.test.ts`. `checkInvariants` adds `beats`, `ended`, `replay-hash`. Tests that allocated a capability matching no clause (relying on E2-01) now contribute a matching one or nothing; CRE-V12/V-CORE-049 now follow their spec text (The Ledger Nobody Can Read; Lore + Lockwork) instead of a Force tool on a Magic/Lore anchor. HOLD-V05/07/08 re-point the Situation at a Lore route so the grog's Lore matches. The hidden-info sweep's public-knowledge model now includes `revealedHand` (DEC-ENGINE-21), a path the changed bot walk newly reached.
+
+**Outcome changes (stored games may turn legacy on re-verify):** allocations with non-matching capabilities are now refused (a stored log containing one no longer replays); hand-Plan/Prepare/Day prices under Tower III/IV and Boundaries II differ; summoning moves attachments; ended states drop `night`/`aftermath`; moved pieces gain `attachmentsHeld: []`. Deploy between games (DEC-STACK-11).
+
 ## Audit round 3 — external review triage and fixes (branch `audit-fixes-2`)
 
 **Source:** the external implementation review `CODE-REVIEW.md` (baseline `ff1af17`; lead + four area reviewers, repros under `review/`), triaged against this branch after round 2. Of its findings: **48 open and legitimate** (fixed below), **~50 already fixed** by round 2, **4 not legitimate** — deliberate protocol decisions recorded as DEC-GAME-09 (`protocol.md` v0.2 §10) — and **~28 deferred** to a later enhancements pass (product/UX enhancements, architecture investments). Round-3 commits are `2006d3a..4f79012`.
