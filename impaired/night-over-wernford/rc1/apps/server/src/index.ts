@@ -1,0 +1,229 @@
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { WebSocketServer, type WebSocket } from 'ws';
+import { CardDatabase } from '@rc1/data';
+import {
+  createGame, legalFor, makeContext, project, reduce,
+  type Command, type CommandError, type EngineContext, type GameEvent, type GameState, type Seat,
+} from '@rc1/engine';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const webRoot = resolve(here, '../../../apps/web/public');
+const dataRoot = resolve(here, '../data');
+
+export interface SeatRecord { name: string; token: string }
+export interface TableRecord {
+  id: string;
+  inviteCode: string;
+  createdAt: string;
+  seats: { troupe: SeatRecord | null; world: SeatRecord | null };
+  state: GameState | null;
+  events: GameEvent[];
+  seed?: string;
+}
+
+const tables = new Map<string, TableRecord>();
+const sockets = new Map<string, Map<Seat, Set<WebSocket>>>();
+
+function getSockets(gameId: string): Map<Seat, Set<WebSocket>> {
+  let m = sockets.get(gameId);
+  if (!m) { m = new Map(); sockets.set(gameId, m); }
+  return m;
+}
+
+function save(table: TableRecord): void {
+  try {
+    mkdirSync(dataRoot, { recursive: true });
+    writeFileSync(join(dataRoot, `${table.id}.json`), JSON.stringify({ ...table, state: table.state }, null, 2));
+  } catch (err) { console.error('persistence failed', err); }
+}
+
+function json(res: ServerResponse, status: number, body: unknown): void {
+  const text = JSON.stringify(body);
+  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'content-length': Buffer.byteLength(text), 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' });
+  res.end(text);
+}
+
+async function body(req: IncomingMessage): Promise<any> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) chunks.push(chunk as Buffer);
+  if (!chunks.length) return {};
+  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return {}; }
+}
+
+function tableFor(id: string): TableRecord | undefined { return tables.get(id); }
+
+function seatOf(table: TableRecord, token: string | null | undefined): Seat | null {
+  if (!token) return null;
+  if (table.seats.troupe?.token === token) return 'troupe';
+  if (table.seats.world?.token === token) return 'world';
+  return null;
+}
+
+function publicTable(table: TableRecord): unknown {
+  return { gameId: table.id, inviteCode: table.inviteCode, createdAt: table.createdAt, seats: { troupe: table.seats.troupe?.name ?? null, world: table.seats.world?.name ?? null }, started: table.state !== null, phase: table.state?.phase.kind ?? 'lobby' };
+}
+
+function newToken(): string { return randomBytes(18).toString('hex'); }
+function newInvite(): string { return randomBytes(3).toString('hex').toUpperCase(); }
+
+const db: CardDatabase = CardDatabase.load();
+const ctx: EngineContext = makeContext(db);
+
+function send(socket: WebSocket, payload: unknown): void {
+  if (socket.readyState === 1) socket.send(JSON.stringify(payload));
+}
+
+function eventsFor(events: GameEvent[], seat: Seat): GameEvent[] {
+  return events.filter((e) => e.visibility === 'public' || (typeof e.visibility === 'object' && e.visibility.seat === seat));
+}
+
+function broadcast(table: TableRecord, events: GameEvent[]): void {
+  const map = getSockets(table.id);
+  for (const seat of ['troupe', 'world'] as Seat[]) {
+    for (const socket of map.get(seat) ?? []) {
+      send(socket, {
+        type: 'events', seq: table.state?.log.seq ?? 0, events: eventsFor(events, seat),
+        state: table.state ? project(table.state, seat) : null,
+        legal: table.state ? legalFor(db, table.state, seat) : [],
+      });
+    }
+  }
+}
+
+function authorize(table: TableRecord, seat: Seat, command: Command): CommandError | null {
+  const state = table.state;
+  if (!state) return { code: 'WRONG_PHASE', message: 'The game has not started.' };
+  if (command.type === 'Ping') return null;
+  if (state.phase.kind === 'setup') {
+    if (command.type === 'PlaceOpeningSpecialist' && seat !== 'world') return { code: 'NOT_YOUR_TURN', message: 'The World places opening specialists.' };
+    if (command.type === 'FinishOpeningPlacement') return null;
+  }
+  if (state.phase.kind === 'day' && command.type === 'Pass' && seat !== state.activeSeat) return { code: 'NOT_YOUR_TURN', message: 'Only the active player may pass.' };
+  return null;
+}
+
+async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): Promise<boolean> {
+  if (req.method === 'OPTIONS') { json(res, 204, {}); return true; }
+  if (url.pathname === '/health') { json(res, 200, { ok: true, tables: tables.size, specVersion: 'RC1.0.0' }); return true; }
+  if (url.pathname === '/api/tables' && req.method === 'POST') {
+    const input = await body(req);
+    const name = String(input.name ?? 'Host').slice(0, 40);
+    const id = randomUUID();
+    const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: newToken() }, world: null }, state: null, events: [] };
+    tables.set(id, table); save(table);
+    json(res, 201, { gameId: id, inviteCode: table.inviteCode, seat: 'troupe', token: table.seats.troupe!.token });
+    return true;
+  }
+  const join = url.pathname.match(/^\/api\/tables\/([^/]+)\/join$/);
+  if (join && req.method === 'POST') {
+    const table = tableFor(join[1]!);
+    if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
+    const input = await body(req);
+    if (String(input.inviteCode ?? '').toUpperCase() !== table.inviteCode) { json(res, 403, { error: 'invalid invite code' }); return true; }
+    if (table.seats.world) { json(res, 409, { error: 'world seat already taken' }); return true; }
+    table.seats.world = { name: String(input.name ?? 'World').slice(0, 40), token: newToken() }; save(table);
+    json(res, 200, { gameId: table.id, seat: 'world', token: table.seats.world.token });
+    return true;
+  }
+  const start = url.pathname.match(/^\/api\/tables\/([^/]+)\/start$/);
+  if (start && req.method === 'POST') {
+    const table = tableFor(start[1]!);
+    if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
+    const input = await body(req);
+    const seat = seatOf(table, input.token);
+    if (!seat) { json(res, 403, { error: 'invalid seat token' }); return true; }
+    if (!table.seats.world) { json(res, 409, { error: 'waiting for the second player' }); return true; }
+    if (table.state) { json(res, 409, { error: 'game already started' }); return true; }
+    const seed = randomBytes(16).toString('hex');
+    const created = createGame(ctx, { gameId: table.id, seed, players: { troupe: table.seats.troupe!.name, world: table.seats.world.name } });
+    table.seed = seed; table.state = created.state; table.events = created.events; save(table);
+    broadcast(table, created.events);
+    json(res, 200, { gameId: table.id, snapshot: project(table.state, seat), legal: legalFor(db, table.state, seat) });
+    return true;
+  }
+  const get = url.pathname.match(/^\/api\/tables\/([^/]+)$/);
+  if (get && req.method === 'GET') {
+    const table = tableFor(get[1]!);
+    if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
+    json(res, 200, publicTable(table));
+    return true;
+  }
+  return false;
+}
+
+function serveStatic(req: IncomingMessage, res: ServerResponse, url: URL): boolean {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return false;
+  if (url.pathname !== '/' && url.pathname !== '/index.html') return false;
+  const file = join(webRoot, 'index.html');
+  if (!existsSync(file)) { res.writeHead(404); res.end('dev UI not built'); return true; }
+  const html = readFileSync(file);
+  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': html.length });
+  res.end(req.method === 'HEAD' ? undefined : html);
+  return true;
+}
+
+export interface StartOptions { port?: number; host?: string }
+
+export function startServer(options: StartOptions = {}): Promise<{ server: ReturnType<typeof createServer>; port: number; close: () => Promise<void> }> {
+  const server = createServer(async (req, res) => {
+    const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
+    try {
+      if (serveStatic(req, res, url)) return;
+      if (await handleApi(req, res, url)) return;
+      json(res, 404, { error: 'not found' });
+    } catch (err) {
+      console.error(err);
+      if (!res.headersSent) json(res, 500, { error: 'internal error' });
+    }
+  });
+  const wss = new WebSocketServer({ noServer: true });
+  server.on('upgrade', (req, socket, head) => {
+    const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
+    const match = url.pathname.match(/^\/api\/tables\/([^/]+)\/socket$/);
+    if (!match) { socket.destroy(); return; }
+    const table = tableFor(match[1]!);
+    if (!table) { socket.destroy(); return; }
+    const seat = seatOf(table, url.searchParams.get('token'));
+    if (!seat) { socket.destroy(); return; }
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      getSockets(table.id).set(seat, new Set([...(getSockets(table.id).get(seat) ?? []), ws]));
+      send(ws, {
+        type: 'welcome', gameId: table.id, seat, seq: table.state?.log.seq ?? 0,
+        state: table.state ? project(table.state, seat) : null,
+        legal: table.state ? legalFor(db, table.state, seat) : [],
+      });
+      ws.on('message', (raw) => {
+        let msg: any;
+        try { msg = JSON.parse(raw.toString()); } catch { return send(ws, { type: 'error', code: 'BAD_REQUEST', message: 'invalid json' }); }
+        if (msg.type !== 'command' || !msg.command || typeof msg.command.type !== 'string') { return send(ws, { type: 'error', code: 'BAD_REQUEST', message: 'expected {type:"command", command:{type}}' }); }
+        const current = tableFor(table.id);
+        if (!current || !current.state) { return send(ws, { type: 'error', code: 'WRONG_PHASE', message: 'game not started' }); }
+        const auth = authorize(current, seat!, msg.command as Command);
+        if (auth) { return send(ws, { type: 'error', commandId: msg.commandId, ...auth }); }
+        const result = reduce(ctx, current.state, msg.command as Command);
+        if (!result.ok) { return send(ws, { type: 'error', commandId: msg.commandId, ...result.error }); }
+        current.state = result.state;
+        current.events = [...current.events, ...result.events];
+        save(current);
+        broadcast(current, result.events);
+      });
+      ws.on('close', () => { const set = getSockets(table.id).get(seat!); set?.delete(ws); });
+    });
+  });
+  return new Promise((resolveP) => {
+    server.listen(options.port ?? 3000, options.host ?? '127.0.0.1', () => {
+      const address = server.address();
+      const port = typeof address === 'object' && address ? address.port : (options.port ?? 3000);
+      console.log(`Night Over Wernford RC1.0 dev server listening on http://localhost:${port}`);
+      async function close() { await new Promise<void>((r) => wss.close(() => r())); await new Promise<void>((r) => server.close(() => r())); }
+      resolveP({ server, port, close });
+    });
+  });
+}
+
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) { startServer({ port: Number(process.env.PORT ?? 3000) }); }

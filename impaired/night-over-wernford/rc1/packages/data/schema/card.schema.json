@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://night-over-wernford.example/schemas/card.schema.json",
+  "title": "Night Over Wernford RC1.0 — card/profile dataset",
+  "description": "Static card definitions extracted from manual.md Part Three (RC1.0). Every deck card name appears once; deck copies are carried by `copies`. Engine state references a definition by `id` (definitionId in game-state.schema.json).",
+  "type": "object",
+  "required": ["meta", "cards"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "#/$defs/meta" },
+    "cards": {
+      "type": "array",
+      "minItems": 145,
+      "maxItems": 145,
+      "items": { "$ref": "#/$defs/card" }
+    }
+  },
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "required": ["specVersion", "dataset", "source", "generatedBy", "idRule", "families", "counts"],
+      "additionalProperties": true,
+      "properties": {
+        "specVersion": { "const": "RC1.0.0" },
+        "dataset": { "const": "cards" },
+        "source": { "$ref": "#/$defs/datasetSource" },
+        "generatedBy": { "type": "string" },
+        "idRule": { "type": "string" },
+        "families": { "type": "array", "items": { "$ref": "#/$defs/family" } },
+        "counts": { "type": "object" },
+        "powerTokenDefinitions": { "type": "array", "items": { "$ref": "#/$defs/tokenDefinition" } },
+        "unmappedCards": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "datasetSource": {
+      "type": "object",
+      "required": ["manual", "partThree"],
+      "additionalProperties": false,
+      "properties": {
+        "manual": { "const": "manual.md" },
+        "partThree": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["file", "partThree"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "const": "manual.md" },
+        "partThree": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+        "line": { "type": ["integer", "null"] },
+        "lines": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "tokenDefinition": {
+      "type": "object",
+      "required": ["rulesName", "tokenOnly", "arrivalSources"],
+      "additionalProperties": false,
+      "properties": {
+        "rulesName": { "type": "string" },
+        "tokenOnly": { "type": "boolean" },
+        "definitionId": { "type": "string" },
+        "cardDefinitionId": { "type": "string" },
+        "tokenDefinitionId": { "type": "string" },
+        "arrivalSources": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "family": {
+      "enum": ["crew", "tool", "troupePlan", "worldPower", "worldPlan",
+               "attachedPermanent", "specialist", "holding", "situation"]
+    },
+    "kind": {
+      "enum": ["startingCrew", "tool", "plan", "deckPower", "seedPower", "tokenOnlyPower",
+               "permanent", "specialistToken", "holdingToken", "situation"]
+    },
+    "capability": {
+      "enum": ["lockwork", "stealth", "influence", "force", "lore", "magic"]
+    },
+    "clause": {
+      "type": "object",
+      "required": ["capability", "level"],
+      "additionalProperties": false,
+      "properties": {
+        "capability": { "$ref": "#/$defs/capability" },
+        "level": { "type": "integer", "minimum": 1, "maximum": 3 }
+      }
+    },
+    "keyword": {
+      "enum": ["Magus", "Ethereal", "Crime", "Potent 2", "Cheap 1", "Cheap (its own intervention) 1", "Unique", "Arcane"]
+    },
+    "window": {
+      "type": "object",
+      "required": ["kind", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["reply", "intervention", "dayOnly", "unknown"] },
+        "text": { "type": "string" },
+        "dayOnly": { "type": "boolean" },
+        "default": { "type": "boolean" }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": true,
+      "properties": {
+        "type": { "type": "string", "minLength": 1 }
+      }
+    },
+    "behaviour": {
+      "type": "object",
+      "required": ["effect", "trigger", "targets", "costs", "duration", "stateFlags", "primitives", "custom"],
+      "additionalProperties": false,
+      "properties": {
+        "effect": { "type": "string" },
+        "trigger": { "type": "string" },
+        "targets": { "type": "string" },
+        "costs": { "type": "string" },
+        "duration": { "type": "string" },
+        "stateFlags": { "type": "array", "items": { "type": "string" } },
+        "primitives": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "custom": { "type": "boolean" },
+        "bespoke": { "type": "string" }
+      }
+    },
+    "payment": {
+      "type": "object",
+      "required": ["response", "supplies"],
+      "additionalProperties": true,
+      "properties": {
+        "response": { "type": "integer", "minimum": 0 },
+        "supplies": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "grogProfile": {
+      "type": "object",
+      "required": ["name", "keywords"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "keywords": { "type": "array", "items": { "$ref": "#/$defs/keyword" } },
+        "options": { "type": "array", "items": { "$ref": "#/$defs/clause" } },
+        "choiceAt": { "type": ["string", "null"] },
+        "capabilityChoice": {
+          "type": "object",
+          "required": ["level", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "at": { "const": "hire" }
+          }
+        },
+        "interventionRestriction": { "type": "string" }
+      }
+    },
+    "card": {
+      "type": "object",
+      "required": ["id", "name", "rulesName", "family", "kind", "countsToward", "deck", "copies",
+                   "cost", "controller", "keywords", "behaviour", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "rulesName": { "type": "string", "minLength": 1 },
+        "tokenCopy": { "type": "boolean", "description": "this card has a named token-copy profile for escalation arrivals" },
+        "family": { "$ref": "#/$defs/family" },
+        "kind": { "$ref": "#/$defs/kind" },
+        "countsToward": {
+          "enum": ["startingCrewCard", "troupeDeckCopy", "worldDeckCopy", "seedPowerCard",
+                   "referenceCard", "situationCard"]
+        },
+        "deck": { "enum": ["troupe", "world", "seed", "reference", "situations", null] },
+        "copies": { "type": "integer", "minimum": 1 },
+        "cost": { "type": ["integer", "null"], "minimum": 0 },
+        "controller": { "enum": ["troupe", "world", "shared"] },
+        "faction": { "type": ["string", "null"] },
+        "factionId": {
+          "type": ["string", "null"],
+          "enum": ["lords-writ", "river", "common-opinion", "unquiet-dead", "new-mills",
+                   "fae-queens-hunt", "failing-market", "commission", null]
+        },
+        "keywords": { "type": "array", "items": { "$ref": "#/$defs/keyword" } },
+        "behaviour": { "$ref": "#/$defs/behaviour" },
+        "source": { "$ref": "#/$defs/source" },
+        "subtitle": { "type": "string" },
+        "creatureType": { "enum": ["power", "specialist"] },
+        "capabilities": { "type": "array", "items": { "$ref": "#/$defs/clause" } },
+        "effort": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "anchor": { "type": ["array", "null"], "items": { "$ref": "#/$defs/clause" } },
+        "contribution": { "type": "array", "items": { "$ref": "#/$defs/clause" } },
+        "contributionText": { "type": "string" },
+        "extraText": { "type": "string" },
+        "window": {
+          "oneOf": [
+            { "$ref": "#/$defs/window" },
+            { "type": "string" }
+          ]
+        },
+        "bodyText": { "type": "string" },
+        "spell": { "type": "boolean" },
+        "notSpell": { "type": "boolean" },
+        "externalSlot": { "enum": ["uses", "reserves", "none"] },
+        "intervention": { "type": "string" },
+        "drive": { "type": "string" },
+        "relocateCost": { "type": "integer", "minimum": 0 },
+        "seed": { "type": "boolean" },
+        "tokenOnly": { "type": "boolean" },
+        "arrivalText": { "type": "string" },
+        "attachText": { "type": "string" },
+        "host": { "type": "string" },
+        "effectText": { "type": "string" },
+        "payment": { "$ref": "#/$defs/payment" },
+        "oncePerNight": { "type": "boolean" },
+        "usedUntilDawn": { "type": "boolean" },
+        "flavour": { "type": "string" },
+        "side": { "enum": ["world", "troupe"] },
+        "hireCost": { "type": "integer", "minimum": 0 },
+        "grogProfile": { "$ref": "#/$defs/grogProfile" },
+        "notes": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "enum": ["musterPoint", "temporaryArrival", "rewardHolding", "establishable",
+                              "rewardOnly", "troupeHolding", "startingHolding"] }
+        },
+        "tier": { "enum": ["minor", "major"] },
+        "domain": { "enum": ["Magic", "Faerie", "Infernal", "Divine", "Mundane"] },
+        "detail": { "type": "string" },
+        "finalPosition": { "enum": ["III", "IV", "V"] },
+        "holdPosition": { "enum": ["II", "III", "IV", null] },
+        "tightFrom": { "enum": ["II", "III"] },
+        "securedAward": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "worldAward": { "type": "integer", "minimum": 0, "maximum": 3 }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "night-over-wernford-rc1",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:data": "tsx packages/data/src/validate.ts",
+    "sync:data": "node scripts/sync-data.mjs",
+    "dev:server": "tsx apps/server/src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "@types/ws": "^8.5.0"
+  }
+}

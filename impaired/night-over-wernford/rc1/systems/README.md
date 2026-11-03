@@ -41,4 +41,4 @@ Implementation-facing breakdown of the RC1.0 rules for a playable web framework.
 
 ## Status
 
-**v0.1 — implementation spec package integrated.** RC1.0 rulebook frozen (all 68 review findings closed). The specification, card/Situation data, schemas, client UX/API spec, 270 acceptance vectors, traceability and build plan are in place; the data validator is 60/60 PASS. Next step: scaffold the TypeScript monorepo and implement the vertical slice (see `build-plan.md`).
+**v0.1 — specification integrated; build in progress (M1 done).** See [`BUILD-LOG.md`](BUILD-LOG.md). RC1.0 rulebook frozen (all 68 review findings closed). The specification, card/Situation data, schemas, client UX/API spec, 270 acceptance vectors, traceability and build plan are in place; the data validator is 60/60 PASS. Next step: M2 core-loop vertical slice (see `BUILD-LOG.md`).

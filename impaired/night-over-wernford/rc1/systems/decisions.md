@@ -4,15 +4,15 @@ Any decision not fixed by the RC1.0 rulebook is recorded here; defaults are chos
 
 | ID | Decision | Default | Rationale / impact | Status |
 |---|---|---|---|---|
-| DEC-STACK-01 | Monorepo layout | `pnpm` workspaces: `packages/engine`, `packages/data`, `apps/server`, `apps/web`, `packages/testkit` | one toolchain, shared types | proposed |
+| DEC-STACK-01 | Monorepo layout | **npm workspaces** (pnpm unavailable in build env): `packages/engine`, `packages/data`, `apps/server`, `apps/web` | one toolchain, shared types | implemented M1 |
 | DEC-STACK-02 | Language/runtime | TypeScript 5.x, Node 22 LTS | types + web reuse | proposed |
 | DEC-STACK-03 | Client stack | React 18 + Vite + store projected from `ClientState`; CSS modules | fast iteration | proposed |
 | DEC-STACK-04 | Server transport | WS for game channel; REST for lobby/table/replay | simple, testable | proposed |
-| DEC-STACK-05 | Persistence | SQLite (better-sqlite3) — event log + snapshots | zero-ops | proposed |
+| DEC-STACK-05 | Persistence | M1: JSON event/snapshot file per table (`apps/server/data/`); SQLite event log + snapshots in M4 | zero-ops | implemented M1 (JSON), SQLite planned M4 |
 | DEC-STACK-06 | RNG | xoshiro128** seeded at game creation; seed recorded | determinism/replay | proposed |
 | DEC-STACK-07 | Auth v1 | invite code + per-seat token; no accounts | playable immediately | proposed |
 | DEC-STACK-08 | Schema validation | JSON Schema for data; Zod at runtime boundaries (server/client) | dual safety | proposed |
-| DEC-STACK-09 | Spec versioning | `RC1.0.0` rules; semver for engine/data/spec; stored per game | replay safety | proposed |
+| DEC-STACK-09 | Spec versioning | `RC1.0.0` rules; `specVersion` stored in state; semver for engine/data/spec | replay safety | implemented M1 |
 | DEC-GAME-01 | Play mode v1 | two-player online by invite + local hot-seat dev mode | matches game | proposed |
 | DEC-GAME-02 | Timers | disabled v1; optional server timer emitting default action | casual play | proposed |
 | DEC-GAME-03 | Spectators | off; host opt-in after both seats joined | hidden info | proposed |

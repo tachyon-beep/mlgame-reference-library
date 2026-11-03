@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Night Over Wernford — RC1.0 dev table</title>
+<style>
+  :root { color-scheme: dark; --bg:#14161a; --panel:#1e2229; --line:#343a44; --ink:#e7e9ee; --muted:#9aa4b2; --accent:#9ecbff; --good:#7ddc9a; --bad:#ff9a9a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 ui-sans-serif, system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; }
+  h1 { font-size:16px; margin:0; letter-spacing:.02em; }
+  .tag { color:var(--muted); font-size:12px; }
+  main { display:grid; grid-template-columns: 340px 1fr; gap:16px; padding:16px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 10px; }
+  input, button { font:inherit; }
+  input { width:100%; padding:7px 9px; margin:4px 0; background:#11141a; color:var(--ink); border:1px solid var(--line); border-radius:6px; }
+  button { padding:7px 11px; margin:4px 4px 0 0; background:#26303d; color:var(--ink); border:1px solid #3b4a5e; border-radius:6px; cursor:pointer; }
+  button:hover { background:#2e3c4d; }
+  button.primary { background:#1b3a57; border-color:#2f6a9e; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  pre { background:#11141a; border:1px solid var(--line); border-radius:8px; padding:10px; overflow:auto; max-height:60vh; font-size:12px; white-space:pre-wrap; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .msg { color:var(--muted); font-size:12px; min-height:18px; }
+  .good { color:var(--good); } .bad { color:var(--bad); }
+  .sits { display:grid; gap:8px; margin-top:10px; }
+  .sit { border:1px solid var(--line); border-radius:8px; padding:8px; }
+  .sit b { color:var(--accent); }
+  .zone { color:var(--muted); font-size:12px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Night Over Wernford — RC1.0</h1>
+  <span class="tag">M1 dev table · setup pipeline</span>
+</header>
+<main>
+  <section>
+    <h2>Table</h2>
+    <input id="name" placeholder="Your name" value="Player" />
+    <button id="create" class="primary">Create table</button>
+    <div class="msg" id="lobby"></div>
+    <hr style="border-color:var(--line);margin:14px 0" />
+    <div class="row"><input id="invite" placeholder="Invite code" style="flex:1" /><button id="join">Join as World</button></div>
+    <button id="start" class="primary">Start game</button>
+    <div class="msg" id="status"></div>
+    <hr style="border-color:var(--line);margin:14px 0" />
+    <div id="setup" style="display:none">
+      <h2>Opening specialists (World)</h2>
+      <div class="row"><button id="placeDown">Place face down</button><button id="placeUp">Place face up</button><button id="finish" class="primary">Finish placement</button></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button id="pass">Pass</button><button id="refresh">Refresh</button></div>
+  </section>
+  <section>
+    <h2>Table state <span class="tag" id="phase"></span></h2>
+    <div id="sits" class="sits"></div>
+    <pre id="state"></pre>
+  </section>
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+let game = { id: null, invite: null, hostToken: null, worldToken: null, seat: null, ws: null, state: null };
+
+function msg(el, text, good) { const n = $(el); n.textContent = text; n.className = 'msg ' + (good === true ? 'good' : good === false ? 'bad' : ''); }
+async function call(path, payload) {
+  const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload ?? {}) });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error || res.statusText);
+  return json;
+}
+function connect(seat, token) {
+  if (game.ws) game.ws.close();
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  const ws = new WebSocket(`${proto}://${location.host}/api/tables/${game.id}/socket?token=${token}`);
+  game.ws = ws;
+  ws.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    if (data.type === 'welcome') { game.state = data.state; game.seat = data.seat; render(); msg('lobby', `Connected as ${data.seat}`, true); }
+    if (data.type === 'events') { game.state = data.state; render(); msg('status', data.events.map(e => e.type).join(', '), true); }
+    if (data.type === 'error') { msg('status', `${data.code}: ${data.message}`, false); }
+  };
+  ws.onerror = () => msg('lobby', 'socket error', false);
+}
+function render() {
+  const s = game.state;
+  if (!s) return;
+  $('phase').textContent = `${s.phase.kind} · cycle ${s.meta.cycle} · active: ${s.activeSeat ?? '—'}`;
+  $('setup').style.display = s.phase.kind === 'setup' ? 'block' : 'none';
+  $('pass').disabled = s.phase.kind !== 'day';
+  $('sits').innerHTML = s.situations.map((sit) => `
+    <div class="sit"><b>${sit.id}</b> · position ${sit.position} · ${sit.definitionId}
+      <div class="zone">power: ${sit.zone.powerSlot ? (sit.zone.powerSlot.rulesName) : '—'}
+      · support: ${sit.zone.support.map(r => `${r.rulesName || r.definitionId}${r.face === 'down' ? ' (down)' : ''}`).join(', ') || '—'}
+      · holding: ${sit.zone.holding?.rulesName ?? '—'}</div></div>`).join('');
+  $('state').textContent = JSON.stringify(s, null, 2);
+}
+function cmd(command) {
+  if (!game.ws || game.ws.readyState !== 1) return msg('status', 'not connected', false);
+  game.ws.send(JSON.stringify({ type: 'command', command }));
+}
+$('create').onclick = async () => {
+  try {
+    const data = await call('/api/tables', { name: $('name').value });
+    game.id = data.gameId; game.invite = data.inviteCode; game.hostToken = data.token;
+    msg('lobby', `Table ${data.gameId} — invite code ${data.inviteCode}`, true);
+  } catch (e) { msg('lobby', e.message, false); }
+};
+$('join').onclick = async () => {
+  try {
+    const data = await call(`/api/tables/${game.id}/join`, { inviteCode: $('invite').value || game.invite, name: 'World' });
+    game.worldToken = data.token;
+    msg('lobby', 'Joined as World', true);
+  } catch (e) { msg('lobby', e.message, false); }
+};
+$('start').onclick = async () => {
+  try {
+    await call(`/api/tables/${game.id}/start`, { token: game.hostToken });
+    msg('status', 'Game started', true);
+    connect('world', game.worldToken);
+  } catch (e) { msg('status', e.message, false); }
+};
+$('placeDown').onclick = () => cmd({ type: 'PlaceOpeningSpecialist', situationId: game.state?.situations?.[0]?.id, profileId: 'bound-savant', face: 'down' });
+$('placeUp').onclick = () => cmd({ type: 'PlaceOpeningSpecialist', situationId: game.state?.situations?.[0]?.id, profileId: 'bound-savant', face: 'up' });
+$('finish').onclick = () => cmd({ type: 'FinishOpeningPlacement' });
+$('pass').onclick = () => cmd({ type: 'Pass' });
+$('refresh').onclick = () => { if (game.id) fetch(`/api/tables/${game.id}`).then(r => r.json()).then(t => msg('status', JSON.stringify(t), true)); };
+</script>
+</body>
+</html>

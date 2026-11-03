@@ -1,0 +1,7 @@
+{
+  "name": "@rc1/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "echo 'Dev UI is served by @rc1/server (M2); production client arrives in M5'" }
+}

@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://night-over-wernford.example/schemas/situation.schema.json",
+  "title": "Night Over Wernford RC1.0 — Situation dataset",
+  "description": "Full Situation definitions extracted from manual.md 'Situations' and 'Situations of the factions' (RC1.0): track, per-position panels/routes, panel effects, district, escalation and rewards. Engine state references a definition by `id` (definitionId in game-state.schema.json).",
+  "type": "object",
+  "required": ["meta", "situations"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "#/$defs/meta" },
+    "situations": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "items": { "$ref": "#/$defs/situation" }
+    }
+  },
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "required": ["specVersion", "dataset", "source", "generatedBy", "counts", "parseRules"],
+      "additionalProperties": true,
+      "properties": {
+        "specVersion": { "const": "RC1.0.0" },
+        "dataset": { "const": "situations" },
+        "source": { "$ref": "#/$defs/datasetSource" },
+        "generatedBy": { "type": "string" },
+        "counts": { "type": "object" },
+        "parseRules": { "type": "string" }
+      }
+    },
+    "datasetSource": {
+      "type": "object",
+      "required": ["manual", "partThree"],
+      "additionalProperties": false,
+      "properties": {
+        "manual": { "const": "manual.md" },
+        "partThree": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["file"],
+      "additionalProperties": true,
+      "properties": {
+        "file": { "const": "manual.md" },
+        "partThree": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+        "lines": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "capability": { "enum": ["lockwork", "stealth", "influence", "force", "lore", "magic"] },
+    "clause": {
+      "type": "object",
+      "required": ["capability", "level"],
+      "additionalProperties": false,
+      "properties": {
+        "capability": { "$ref": "#/$defs/capability" },
+        "level": { "type": "integer", "minimum": 1, "maximum": 3 }
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": ["capabilities", "hard", "closed"],
+      "additionalProperties": false,
+      "properties": {
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/clause" }
+        },
+        "hard": { "type": "boolean", "description": "◆ printed on this route at this panel" },
+        "closed": { "type": "boolean", "description": "~~struck through~~ at this panel: may not be declared" }
+      }
+    },
+    "stageRoutes": {
+      "type": "object",
+      "required": ["A", "B"],
+      "additionalProperties": false,
+      "properties": {
+        "A": { "$ref": "#/$defs/route" },
+        "B": { "$ref": "#/$defs/route" }
+      }
+    },
+    "panelEffect": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "text": { "type": "string" },
+        "sameAs": { "enum": ["II", "III", "IV"] },
+        "grantsKeyword": { "type": "string" },
+        "removesKeyword": { "type": "string" },
+        "effectName": { "type": "string" },
+        "scope": { "enum": ["global", "local"] },
+        "oncePerSituation": { "type": "boolean" },
+        "timing": { "type": "string" },
+        "barred": { "type": "string" },
+        "planPriceModifier": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 3 }
+        },
+        "dayActionPriceModifier": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 3 }
+        },
+        "gainSupplies": {
+          "type": "object",
+          "required": ["amount", "replaces"],
+          "additionalProperties": false,
+          "properties": {
+            "amount": { "type": "integer" },
+            "replaces": { "type": "integer" }
+          }
+        },
+        "drawAction": {
+          "type": "object",
+          "required": ["amount", "replaces"],
+          "additionalProperties": false,
+          "properties": {
+            "amount": { "type": "integer" },
+            "replaces": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "required": ["position", "index", "tight", "final", "routes"],
+      "additionalProperties": false,
+      "properties": {
+        "position": { "enum": ["I", "II", "III", "IV", "V"] },
+        "index": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "tight": { "type": "boolean", "description": "at or past the printed tight threshold" },
+        "final": { "type": "boolean", "description": "this panel is the printed final position" },
+        "routes": {
+          "type": "object",
+          "required": ["approach", "undertaking", "securing"],
+          "additionalProperties": false,
+          "properties": {
+            "approach": { "$ref": "#/$defs/stageRoutes" },
+            "undertaking": { "$ref": "#/$defs/stageRoutes" },
+            "securing": { "$ref": "#/$defs/stageRoutes" }
+          }
+        },
+        "panelEffect": {
+          "oneOf": [
+            { "$ref": "#/$defs/panelEffect" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "district": {
+      "type": "object",
+      "required": ["faction", "factionId", "domain", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "faction": {
+          "enum": ["The Lord's Writ", "The River", "Common Opinion", "The Unquiet Dead",
+                   "The New Mills", "The Fae Queen's Hunt", "The Failing Market", "The Commission"]
+        },
+        "factionId": {
+          "enum": ["lords-writ", "river", "common-opinion", "unquiet-dead", "new-mills",
+                   "fae-queens-hunt", "failing-market", "commission"]
+        },
+        "domain": { "enum": ["Magic", "Faerie", "Infernal", "Divine", "Mundane"] },
+        "detail": { "type": "string" }
+      }
+    },
+    "escalationEntry": {
+      "type": "object",
+      "required": ["position", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "position": { "enum": ["I", "II", "III", "IV", "V"] },
+        "type": { "enum": ["musterPoint", "grog", "specialistToken", "powerToken"] },
+        "holdingName": { "type": "string" },
+        "holdingId": { "type": "string" },
+        "faction": { "type": "string" },
+        "factionId": { "type": ["string", "null"] },
+        "name": { "type": "string" },
+        "specialistId": { "type": "string" },
+        "powerId": { "type": "string" },
+        "atFinalPosition": { "type": "boolean" }
+      }
+    },
+    "reward": {
+      "type": "object",
+      "required": ["holdingName", "holdingId"],
+      "additionalProperties": false,
+      "properties": {
+        "outcome": { "enum": ["secured", "worldConcluded"] },
+        "winner": { "enum": ["troupe", "world"] },
+        "holdingName": { "type": "string" },
+        "holdingId": { "type": "string" }
+      }
+    },
+    "resolvedPanelEffect": {
+      "type": "object",
+      "required": ["position"],
+      "additionalProperties": true,
+      "properties": {
+        "position": { "enum": ["I", "II", "III", "IV", "V"] }
+      }
+    },
+    "situation": {
+      "type": "object",
+      "required": ["id", "name", "purpose", "tier", "finalPosition", "holdPosition", "holdIncome",
+                   "tightFrom", "securedAward", "worldAward", "hardRoutes", "positions", "district",
+                   "escalation", "quiet", "reward", "section", "keywords", "panelEffects", "notes", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "purpose": { "type": "string" },
+        "tier": { "enum": ["minor", "major"] },
+        "finalPosition": { "enum": ["III", "IV", "V"] },
+        "holdPosition": { "enum": ["II", "III", "IV", null] },
+        "holdIncome": { "type": "boolean" },
+        "tightFrom": { "enum": ["II", "III"] },
+        "securedAward": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "worldAward": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "hardRoutes": {
+          "type": "object",
+          "required": ["approach", "undertaking", "securing"],
+          "additionalProperties": false,
+          "properties": {
+            "approach": { "enum": ["A", "B"] },
+            "undertaking": { "enum": ["A", "B"] },
+            "securing": { "enum": ["A", "B"] }
+          }
+        },
+        "positions": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/position" }
+        },
+        "district": { "$ref": "#/$defs/district" },
+        "escalation": { "type": "array", "items": { "$ref": "#/$defs/escalationEntry" } },
+        "quiet": { "type": "boolean" },
+        "reward": {
+          "oneOf": [
+            { "$ref": "#/$defs/reward" },
+            { "type": "null" }
+          ]
+        },
+        "securedReward": {
+          "oneOf": [{ "$ref": "#/$defs/reward" }, { "type": "null" }]
+        },
+        "worldConcludedReward": {
+          "oneOf": [{ "$ref": "#/$defs/reward" }, { "type": "null" }]
+        },
+        "holdEffects": { "type": "array", "items": { "$ref": "#/$defs/resolvedPanelEffect" } },
+        "section": { "enum": ["base", "faction"] },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "panelEffects": { "type": "array", "items": { "$ref": "#/$defs/resolvedPanelEffect" } },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    }
+  }
+}

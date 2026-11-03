@@ -28,6 +28,18 @@ This repository holds the **RC1.0 release-candidate rulebook**, the chapter map,
 4. **Priorities.** P0 = the 13 Major findings (lifecycle ordering, Night windows, mid-step event sequencing, anchor own-Drive, hidden entry, phantom conclusion effect, Quick Reference legality, optional-module references). Everything is indexed to chapters in `systems-analysis.md` Appendix B.
 5. **Verification.** `python3 .team/verify_register.py` re-checks every evidence quote at its cited line; `python3 .team/build_register.py` rebuilds `register.csv` and the register tables.
 
+## Build (in progress — M1)
+
+```bash
+npm install
+npm run validate:data
+npm run typecheck
+npm test
+npm run dev:server          # dev table at http://localhost:3000
+```
+
+The TypeScript monorepo contains `packages/data` (RC1.0 datasets + validation), `packages/engine` (deterministic setup pipeline, reducer, per-seat projection, replay hash), and `apps/server` (REST lobby + WebSocket game channel + M1 dev table). Milestone status and next steps: [`systems/BUILD-LOG.md`](systems/BUILD-LOG.md).
+
 ## Implementation specification (RC1.0)
 
 The implementation-facing systems breakdown for a playable web framework is in [`systems/`](systems/): architecture, domain model, command/event protocol, effect DSL, per-domain rules specs, extracted card/Situation JSON, client UX/API spec, 270 acceptance vectors, traceability and build plan. Start at [`systems/README.md`](systems/README.md).
