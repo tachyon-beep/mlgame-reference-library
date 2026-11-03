@@ -250,6 +250,22 @@ test('CLIENT-UX-VEC-68 CLIENT-UX-VEC-70 CLIENT-UX-VEC-71 hidden information stay
 });
 
 /** The seat's server projection, fetched with the token the client holds in sessionStorage. */
+/**
+ * The step-5 leader picker (DEC-ENGINE-26): real capability options (only those matching a current
+ * clause), then "contributes nothing"; the default is the first real capability when one exists.
+ * Returns the selected value.
+ */
+async function expectLeaderPicker(page: Page): Promise<string> {
+  const picker = page.getByLabel('Leader capability');
+  const values = await picker.locator('option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+  expect(values.at(-1)).toBe('__nothing__');
+  const real = values.slice(0, -1);
+  for (const v of real) expect(['lockwork', 'stealth', 'influence', 'force', 'lore', 'magic']).toContain(v);
+  const selected = await picker.inputValue();
+  expect(selected).toBe(real[0] ?? '__nothing__');
+  return selected;
+}
+
 async function seatState(page: Page, seat: 'token' | 'worldToken' = 'token'): Promise<any> {
   const session = await page.evaluate(() => JSON.parse(sessionStorage.getItem('now.session.v1')!));
   const res = await page.request.get(`/api/tables/${session.gameId}/state?token=${session[seat]}`);
@@ -332,7 +348,7 @@ test('CLIENT-UX-VEC-33 plays Dusk commitment and opens a Challenge attempt', asy
   await world.getByRole('button', { name: 'Decline intervention' }).click();
   await host.getByRole('button', { name: 'Decline Reply' }).click();
   await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
-  await expect(host.getByLabel('Leader capability').locator('option').first()).toHaveAttribute('value', /.+/);
+  await expectLeaderPicker(host);
   await host.getByRole('button', { name: 'Allocate & pay' }).click();
   await expect(host.locator('.loglist')).toContainText(/Attempt Declared|Sources Allocated|Attempt Failed|Attempt Closed/, { timeout: 10_000 });
   await hostCtx.close(); await worldCtx.close();
@@ -575,12 +591,14 @@ test('CLIENT-UX-VEC-76 reconnects mid-Challenge without losing the attempt step'
   await world.getByRole('button', { name: 'Decline intervention' }).click({ timeout: 10_000 });
   await host.getByRole('button', { name: 'Decline Reply' }).click();
   await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
+  const pickedBefore = await expectLeaderPicker(host);
   // Drop the connection; the client must resync and still be at step 5.
   await host.evaluate(() => (window as any).__NOW_CLOSE_SOCKETS__?.());
   await expect(host.getByRole('status').filter({ hasText: /Reconnecting/ })).toBeVisible({ timeout: 15_000 });
   await expect(host.locator('.gamebar')).toContainText(/live/i, { timeout: 20_000 });
   await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
-  await expect(host.getByLabel('Leader capability').locator('option').first()).toHaveAttribute('value', /.+/);
+  // The resynced picker offers the same options and default as before the drop.
+  expect(await expectLeaderPicker(host)).toBe(pickedBefore);
   await host.getByRole('button', { name: 'Allocate & pay' }).click();
   await hostCtx.close(); await worldCtx.close();
 });
