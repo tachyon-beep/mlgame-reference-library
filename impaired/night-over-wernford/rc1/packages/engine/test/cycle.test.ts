@@ -370,3 +370,31 @@ describe('holding profiles and Hire', () => {
     expect(lore?.level).toBe(2);
   });
 });
+
+describe('holding choice, tool passive and hand-Plan cost', () => {
+  it('Willing Hand records the chosen capability at Hire', () => {
+    let s = started();
+    s = apply(s, { type: 'Pass' }, 'world');
+    const holding = db.cards.find((c) => c.family === 'holding' && c.rulesName === 'Well Regarded')!;
+    s.covenant.holdings.push({ kind: 'holding', id: 'willing-hand', definitionId: holding.id, rulesName: holding.rulesName, controller: 'troupe', owner: 'troupe', face: 'up', isToken: true, role: 'starting' });
+    s.players.troupe.resources.supplies = 9;
+    s = apply(s, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'willing-hand', choices: { capability: 'force' } } }, 'troupe');
+    const grog = s.covenant.grogs.at(-1)!;
+    expect(grog.rulesName).toBe('Willing Hand');
+    expect(grog.capabilities).toEqual([{ capability: 'force', level: 1 }]);
+  });
+
+  it('Covenant Workbench makes tool deployment Cheap 1', () => {
+    let s = started();
+    s = apply(s, { type: 'Pass' }, 'world');
+    const workbench = db.cards.find((c) => c.family === 'tool' && c.rulesName === 'Covenant Workbench')!;
+    const other = db.cards.find((c) => c.family === 'tool' && c.rulesName !== 'Covenant Workbench' && c.cost != null)!;
+    s.players.troupe.hand.push(workbench.id, other.id);
+    s.players.troupe.resources.supplies = 10;
+    s = apply(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: workbench.id } }, 'troupe');
+    expect(s.players.troupe.resources.supplies).toBe(8);
+    s = apply(s, { type: 'Pass' }, 'world');
+    s = apply(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: other.id } }, 'troupe');
+    expect(s.players.troupe.resources.supplies).toBe(8 - Math.max(0, Number(other.cost) - 1));
+  });
+});

@@ -431,3 +431,25 @@ describe('Regroup / Reconnoitre Reply windows', () => {
     expect(s.players.troupe.preparedPlans.some((p) => p.cardId === db.cards.find((c) => c.rulesName === 'A Rest Before Dawn')!.id)).toBe(true);
   });
 });
+
+describe('hand Plan pricing', () => {
+  it('pays printed cost + Costly 1 and allows only one hand Plan per Night', () => {
+    const s0 = toCommit();
+    const sit = s0.situations.find((x) => x.id === s0.night!.targetSituationId)!;
+    const def = db.getSituation(sit.definitionId);
+    const panel = def.positions[sit.position - 1]!;
+    const stage = s0.night!.stage;
+    const route = { route: (['A','B'] as const).find((r) => !panel.routes[stage][r].closed)! };
+    const leader = s0.players.troupe.creatures.find((c) => s0.night!.party.includes(c.id))!;
+    const card = db.cards.find((c) => c.rulesName === 'The Account Comes Due')!;
+    let s = s0;
+    s.players.world.hand.push(card.id);
+    s.players.world.resources.supplies = 10;
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    const before = s.players.world.resources.supplies;
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: card.id }, 'world');
+    expect(s.players.world.resources.supplies).toBe(before - (Number(card.cost ?? 0) + 1));
+    expect(s.night?.handPlanPlayed).toBe(true);
+  });
+});

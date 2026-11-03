@@ -80,7 +80,8 @@ Done so far:
 - [x] **Night/Challenge effect catalogue (core):** Stun at step 4, suppress-contribution (person/carried item), restrict-assistant, remote contain-Strain, Night Supply loss/gain, full forced-choice option application (raise/reduce clause, Supplies, advance Situation + arrivals), Prevent and Negate, Counter-Magic suppression, Reply cancellation (`The Answer Already Sent`) and clause satisfaction (`The Last Contingency`).
 - [x] **Attachments & passives:** attach deployment for creature/Situation hosts, host-tracking and cleanup on host removal/departure; Paid in Advance (host intervention Cheap 1), Standing Arrangements (zone grog interventions Cheap 1), Trick Cane (Potent 2 raises printed +1), Writ of Personal Attendance (Barred tools at Approach). Attachment-aware intervention pricing and barred-tool allocation checks.
 - [x] **Price modifiers & profiles:** specialist printed/effective intervention payments, Loud Alderman recruit discount at Common Opinion, holding upgrade aggregation into hired grog capabilities.
-- [ ] Remaining passives: cheap/costly price modifiers from other board sources, attachment deep-cleanup tests, holding-profile Willing Hand choice.
+- [x] **Willing Hand** capability choice recorded at Hire; **Covenant Workbench** makes tool deployment Cheap 1; **hand-Plan Night rules** (printed cost + Costly 1, once per Night).
+- [ ] Remaining board-wide Cheap/Costly sources, attachment deep-cleanup tests.
 - [ ] Effect-primitive coverage report + tests per card family.
 
 ## M4 — multiplayer hardening — **STARTED**

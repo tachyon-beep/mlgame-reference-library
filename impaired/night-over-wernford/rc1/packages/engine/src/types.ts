@@ -164,6 +164,7 @@ export interface NightState {
   outcome: null | 'secured' | 'salvaged' | 'overrun' | 'withdrawn';
   started: boolean;
   salvaging: boolean;
+  handPlanPlayed: boolean;
 }
 
 export interface AftermathState {
@@ -227,7 +228,7 @@ export type DayAction =
   | { kind: 'ReclaimPlan'; planId: string }
   | { kind: 'PlayDayPlan'; cardId: string; choices?: Record<string, unknown> }
   | { kind: 'DeployCard'; cardId: string; situationId?: string; targetId?: string }
-  | { kind: 'HireGrog'; holdingId: string }
+  | { kind: 'HireGrog'; holdingId: string; choices?: { capability?: string } }
   | { kind: 'Reconnoitre'; creatureId: string; situationId: string; mode: 'intel' | 'reveal'; itemId?: string }
   | { kind: 'Distil'; creatureId: string }
   | { kind: 'Rest'; creatureId: string }

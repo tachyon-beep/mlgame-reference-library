@@ -322,8 +322,10 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     runCompulsoryChain(ctx, local, events, sit.id, 'worldPlanInvoked');
   } else if (sourceKind === 'handPlan') {
     if (!world.hand.includes(sourceId)) return fail(state, 'ILLEGAL_TARGET', 'No such Plan in hand.');
-    applyEffect(sourceId); suppliesCost = Number(cardOf(ctx, sourceId)?.cost ?? 0);
+    if (local.night?.handPlanPlayed) return fail(state, 'ILLEGAL_COMMAND', 'Only one hand Plan per Night.');
+    applyEffect(sourceId); suppliesCost = Number(cardOf(ctx, sourceId)?.cost ?? 0) + 1;
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in this build.');
+    local.night!.handPlanPlayed = true;
     world.hand = world.hand.filter((c) => c !== sourceId); world.discard.push(sourceId);
     emit(local, events, 'PlanInvoked', { planId: sourceId });
     runCompulsoryChain(ctx, local, events, sit.id, 'worldPlanInvoked');

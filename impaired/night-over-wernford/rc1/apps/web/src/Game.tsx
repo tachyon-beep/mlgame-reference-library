@@ -186,6 +186,7 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
   const [person, setPerson] = useState('');
   const [profile, setProfile] = useState('');
   const [anchorTarget, setAnchorTarget] = useState('');
+  const [hireCap, setHireCap] = useState('lore');
   const [jsonCmd, setJsonCmd] = useState('');
   const setupLegal = legal.find((d) => d.commandType === 'PlaceOpeningSpecialist');
   const profiles: string[] = setupLegal?.input?.profiles ?? [];
@@ -283,7 +284,8 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
             {seat === 'troupe' && <button disabled={!person} onClick={() => send({ type: 'DayAction', action: { kind: 'Disperse', creatureId: person, targetId: '' } })}>Disperse (JSON)</button>}
           </div>
           <div className="row">
-            {held.map((h: any) => <button key={h.id} onClick={() => send({ type: 'DayAction', action: { kind: 'HireGrog', holdingId: h.id } })}>Hire at {h.rulesName}</button>)}
+            {held.length > 0 && <select value={hireCap} onChange={(e) => setHireCap(e.target.value)}>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
+            {held.map((h: any) => <button key={h.id} onClick={() => send({ type: 'DayAction', action: { kind: 'HireGrog', holdingId: h.id, choices: { capability: hireCap } } })}>Hire at {h.rulesName}</button>)}
             {seat === 'world' && <select value={profile} onChange={(e) => setProfile(e.target.value)}><option value="">specialist…</option>{data.cards.filter((c: any) => c.family === 'specialist').map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>}
             {seat === 'world' && <button disabled={!profile} onClick={() => send({ type: 'DayAction', action: { kind: 'RecruitSpecialist', situationId: actionSit || state.situations.find((s: any) => s.live)?.id, profileId: profile, faceDown: true } })}>Recruit</button>}
           </div>

@@ -250,7 +250,9 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
         emit(local, events, 'PowerDeployed', { situationId: sit.id, definitionId: card.id });
       } else if (type === 'tool') {
-        if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this tool.');
+        const workbench = local.equipment.some((e) => e.rulesName === 'Covenant Workbench');
+        const toolCost = Math.max(0, cost - (workbench ? 1 : 0));
+        if (!paySupplies(local, actor, toolCost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this tool.');
         spendAction(local, actor);
         p.hand = p.hand.filter((c) => c !== action.cardId);
         const ref: PermanentRef = { kind: 'tool', id: `tool-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: 'up', isToken: false };
@@ -298,7 +300,12 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Hire price.');
       const baseProfile = (card?.grogProfile as any) ?? {};
       const profileName = String(baseProfile.name ?? card?.rulesName ?? 'Grog');
-      const capabilities: { capability: string; level: number }[] = (baseProfile.options ?? []).map((o: any) => ({ capability: String(o.capability), level: Number(o.level ?? 1) }));
+      let capabilities: { capability: string; level: number }[] = (baseProfile.options ?? []).map((o: any) => ({ capability: String(o.capability), level: Number(o.level ?? 1) }));
+      if (baseProfile.capabilityChoice) {
+        const cap = action.choices?.capability ?? 'lore';
+        if (!['lockwork','stealth','influence','force','lore','magic'].includes(cap)) return fail(state, 'ILLEGAL_TARGET', 'Choose a valid capability for the Willing Hand.');
+        capabilities = [{ capability: cap, level: Number(baseProfile.capabilityChoice.level ?? 1) }];
+      }
       for (const up of holding.upgrades ?? []) {
         const existing = capabilities.find((c) => c.capability === up.capability);
         if (existing) existing.level = Math.max(existing.level, up.level);
@@ -819,7 +826,7 @@ export function handleCommit(ctx: EngineContext, state: GameState, actor: Seat, 
     if (!local.equipment.some((t) => t.id === id) && !local.covenant.grogs.some((g) => g.id === id)) return fail(state, 'ILLEGAL_TARGET', 'Carried items must be deployed tools or covenant grogs.');
   }
   local.players.world.resources.responses = 3;
-  local.night = { targetSituationId: situationId, party, carried, beatsRemaining: 6, stage: 'approach', stageIndex: 0, outcome: null, started: true, salvaging: false };
+  local.night = { targetSituationId: situationId, party, carried, beatsRemaining: 6, stage: 'approach', stageIndex: 0, outcome: null, started: true, salvaging: false, handPlanPlayed: false };
   local.phase = { kind: 'night', beatsLeft: 6, stage: 'approach' };
   local.activeSeat = 'troupe';
   local.pending.dusk = undefined;
