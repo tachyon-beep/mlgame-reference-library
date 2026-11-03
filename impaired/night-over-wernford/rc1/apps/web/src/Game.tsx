@@ -188,6 +188,8 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
   const [anchorTarget, setAnchorTarget] = useState('');
   const [hireCap, setHireCap] = useState('lore');
   const [jsonCmd, setJsonCmd] = useState('');
+  const [capPick, setCapPick] = useState<string[]>([]);
+  const [sacPick, setSacPick] = useState<string[]>([]);
   const setupLegal = legal.find((d) => d.commandType === 'PlaceOpeningSpecialist');
   const profiles: string[] = setupLegal?.input?.profiles ?? [];
   const setupSits: string[] = setupLegal?.input?.situations ?? [];
@@ -381,6 +383,48 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
         <div className="form"><p>World may discharge responses (1 response + 1 Supply per Strain).</p>
           {strains.map((p: any) => <button key={p.id} onClick={() => send({ type: 'AftermathChoice', choice: { kind: 'discharge', powerId: p.id } })}>Discharge {p.rulesName}</button>)}
           <button onClick={() => send({ type: 'AftermathChoice', choice: { kind: 'endStep1' } })}>End step 1</button>
+        </div>
+      )}
+      {phase.kind === 'aftermath' && state.aftermath?.decision && (
+        <div className="form">
+          <h3>Aftermath decision: {state.aftermath.decision.kind}</h3>
+          {state.aftermath.decision.kind === 'troupeReward' && (
+            <div>
+              <p>The covenant is full. Discard a holding to keep the reward, or lose it.</p>
+              <select value={target} onChange={(e) => setTarget(e.target.value)}>{state.covenant.holdings.map((h: any) => <option key={h.id} value={h.id}>{h.rulesName}</option>)}</select>
+              <button onClick={() => send({ type: 'AftermathChoice', choice: { kind: 'troupeReward', ...(target ? { discardHoldingId: target } : {}) } })}>{target ? 'Discard & gain reward' : 'Lose reward'}</button>
+              {!target && <button onClick={() => send({ type: 'AftermathChoice', choice: { kind: 'troupeReward' } })}>Lose reward</button>}
+            </div>
+          )}
+          {state.aftermath.decision.kind === 'worldRewards' && (
+            <div>
+              <p>Place each reward holding into a free live zone, or the reserve. Use the buttons for quick defaults.</p>
+              <button onClick={() => send({ type: 'AftermathChoice', choice: { kind: 'worldRewards', placements: state.aftermath.decision.rewards.map((definitionId: string) => ({ definitionId, situationId: null })) } })}>All to reserve</button>
+              <button onClick={() => {
+                const used = new Set<string>();
+                const placements = state.aftermath.decision.rewards.map((definitionId: string) => {
+                  const zone = state.situations.find((s: any) => s.live !== false && !s.zone.holding && !used.has(s.id));
+                  if (zone) { used.add(zone.id); return { definitionId, situationId: zone.id }; }
+                  return { definitionId, situationId: null };
+                });
+                send({ type: 'AftermathChoice', choice: { kind: 'worldRewards', placements } });
+              }}>Place in first free zones</button>
+            </div>
+          )}
+          {state.aftermath.decision.kind === 'cap' && (
+            <div>
+              <p>Select whole Situation-income awards, up to {state.aftermath.decision.cap}, as close to the cap as possible.</p>
+              {state.aftermath.decision.candidates.map((c: any) => <label key={c.id} className="check"><input type="checkbox" checked={capPick.includes(c.id)} onChange={(e) => setCapPick(e.target.checked ? [...capPick, c.id] : capPick.filter((x) => x !== c.id))} />{c.source} {c.amount} ({c.situationId || c.id})</label>)}
+              <button onClick={() => { send({ type: 'AftermathChoice', choice: { kind: 'cap', pointIds: capPick } }); setCapPick([]); }}>Pay selected ({state.aftermath.decision.candidates.filter((c: any) => capPick.includes(c.id)).reduce((n: number, c: any) => n + c.amount, 0)}/{state.aftermath.decision.cap})</button>
+            </div>
+          )}
+          {state.aftermath.decision.kind === 'sacrifice' && (
+            <div>
+              <p>Choose exactly {state.aftermath.decision.count} live Situation(s) to sacrifice.</p>
+              {state.aftermath.decision.situations.map((id: string) => <label key={id} className="check"><input type="checkbox" checked={sacPick.includes(id)} onChange={(e) => setSacPick(e.target.checked ? [...sacPick, id] : sacPick.filter((x) => x !== id))} />{id}</label>)}
+              <button disabled={sacPick.length !== state.aftermath.decision.count} onClick={() => { send({ type: 'AftermathChoice', choice: { kind: 'sacrifice', situationIds: sacPick } }); setSacPick([]); }}>Sacrifice selected</button>
+            </div>
+          )}
         </div>
       )}
 

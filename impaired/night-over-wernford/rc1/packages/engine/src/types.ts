@@ -167,8 +167,16 @@ export interface NightState {
   handPlanPlayed: boolean;
 }
 
+export type AftermathDecision =
+  | { kind: 'troupeReward'; rewardDefinitionId: string; holdingIds: string[] }
+  | { kind: 'worldRewards'; rewards: string[]; situations: string[] }
+  | { kind: 'cap'; candidates: { id: string; amount: number; source: 'conclusion' | 'hold'; situationId: string }[]; cap: number }
+  | { kind: 'sacrifice'; count: number; situations: string[] };
+
 export interface AftermathState {
   step: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  phase: number;
+  decision?: AftermathDecision | null;
   declined: boolean;
   targetOutcome: 'secured' | 'salvaged' | 'overrun' | null;
   capturedWorldConcluded: string[];
@@ -243,7 +251,11 @@ export type DayAction =
 
 export type AftermathChoice =
   | { kind: 'discharge'; powerId: string }
-  | { kind: 'endStep1' };
+  | { kind: 'endStep1' }
+  | { kind: 'troupeReward'; discardHoldingId?: string }
+  | { kind: 'worldRewards'; placements: { definitionId: string; situationId: string | null }[] }
+  | { kind: 'cap'; pointIds: string[] }
+  | { kind: 'sacrifice'; situationIds: string[] };
 
 export type Command =
   | { type: 'StartGame'; seed?: string }

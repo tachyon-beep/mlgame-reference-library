@@ -67,9 +67,34 @@ function submitDiscardsIfNeeded(state: GameState): GameState {
   return s;
 }
 
+function resolveAftermathDecisions(state: GameState): GameState {
+  let s = state;
+  let guard = 0;
+  while (guard++ < 30 && s.phase.kind === 'aftermath' && s.aftermath?.decision) {
+    const d: any = s.aftermath.decision;
+    if (d.kind === 'troupeReward') s = apply(s, { type: 'AftermathChoice', choice: { kind: 'troupeReward' } }, 'troupe');
+    else if (d.kind === 'worldRewards') s = apply(s, { type: 'AftermathChoice', choice: { kind: 'worldRewards', placements: d.rewards.map((definitionId: string) => ({ definitionId, situationId: null })) } }, 'world');
+    else if (d.kind === 'cap') {
+      const candidates = d.candidates as { id: string; amount: number }[];
+      let best: string[] = [];
+      let bestSum = 0;
+      for (let mask = 0; mask < 1 << candidates.length; mask++) {
+        const chosen = candidates.filter((_, i) => mask & (1 << i));
+        const sum = chosen.reduce((n, c) => n + c.amount, 0);
+        if (sum <= d.cap && sum > bestSum) { bestSum = sum; best = chosen.map((c) => c.id); }
+      }
+      s = apply(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: best } }, 'world');
+    } else if (d.kind === 'sacrifice') {
+      s = apply(s, { type: 'AftermathChoice', choice: { kind: 'sacrifice', situationIds: d.situations.slice(0, d.count) } }, 'world');
+    } else break;
+  }
+  return s;
+}
+
 function decline(state: GameState): GameState {
   let s = submitDiscardsIfNeeded(state);
-  return apply(s, { type: 'DeclineEndeavour' }, 'troupe');
+  s = apply(s, { type: 'DeclineEndeavour' }, 'troupe');
+  return resolveAftermathDecisions(s);
 }
 
 describe('M2 cycle controller', () => {
@@ -173,6 +198,7 @@ describe('M2 cycle controller', () => {
     expect(s.meta.status).toBe('ended');
     expect(s.phase.kind).toBe('ended');
     expect(guard).toBeLessThanOrEqual(10);
+    expect(s.log.events.some((e) => e.type === 'AftermathDecisionOpened')).toBe(true);
   });
 
   it('concede ends the match immediately', () => {

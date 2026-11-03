@@ -841,7 +841,7 @@ export function handleCommit(ctx: EngineContext, state: GameState, actor: Seat, 
 
 export function enterAftermath(ctx: EngineContext, state: GameState, events: GameEvent[], declined: boolean): void {
   state.phase = { kind: 'aftermath', stage: 'start' };
-  state.aftermath = { step: 1, declined, targetOutcome: state.night?.outcome === 'secured' ? 'secured' : state.night?.outcome === 'salvaged' ? 'salvaged' : state.night?.outcome === 'overrun' ? 'overrun' : null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [] };
+  state.aftermath = { step: 1, phase: 1, declined, targetOutcome: state.night?.outcome === 'secured' ? 'secured' : state.night?.outcome === 'salvaged' ? 'salvaged' : state.night?.outcome === 'overrun' ? 'overrun' : null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
   state.activeSeat = 'world';
   emit(state, events, 'AftermathStarted', { declined });
   emit(state, events, 'PhaseChanged', { phase: 'aftermath' });
@@ -850,7 +850,7 @@ export function enterAftermath(ctx: EngineContext, state: GameState, events: Gam
   if (!dischargesPossible) {
     state.players.world.resources.responses = 0;
     emit(state, events, 'AftermathStepCompleted', { step: 1 });
-    runAftermath(ctx, state, events);
+    advanceAftermath(ctx, state, events);
   }
 }
 
@@ -860,10 +860,10 @@ function anyStrain(state: GameState): boolean {
 
 export function handleAftermathChoice(ctx: EngineContext, state: GameState, actor: Seat, choice: AftermathChoice): ReduceResult {
   if (state.phase.kind !== 'aftermath' || !state.aftermath) return fail(state, 'WRONG_PHASE', 'Not the Aftermath.');
-  if (state.aftermath.step !== 1) return fail(state, 'ILLEGAL_COMMAND', 'Only step-1 choices are interactive in this build.');
-  if (actor !== 'world') return fail(state, 'NOT_YOUR_TURN', 'The World makes discharge choices.');
   const local = clone(state); const events: GameEvent[] = [];
+  const am = local.aftermath!;
   if (choice.kind === 'discharge') {
+    if (actor !== 'world') return fail(state, 'NOT_YOUR_TURN', 'The World discharges responses.');
     const power = findPowerAnywhere(local, choice.powerId);
     if (!power || (power.strain ?? 0) <= 0) return fail(state, 'ILLEGAL_TARGET', 'No Strain to discharge.');
     if (local.players.world.resources.responses < 1 || local.players.world.resources.supplies < 1) return fail(state, 'ILLEGAL_COMMAND', 'Need 1 response and 1 Supply.');
@@ -875,10 +875,109 @@ export function handleAftermathChoice(ctx: EngineContext, state: GameState, acto
     emit(local, events, 'ContainmentDischarged', { powerId: power.id, strainBefore: before, strainAfter: power.strain });
     return commitEvents(local, events);
   }
-  local.players.world.resources.responses = 0;
-  emit(local, events, 'AftermathStepCompleted', { step: 1 });
-  runAftermath(ctx, local, events);
-  return commitEvents(local, events);
+  if (choice.kind === 'endStep1') {
+    if (actor !== 'world') return fail(state, 'NOT_YOUR_TURN', 'The World ends its discharge step.');
+    local.players.world.resources.responses = 0;
+    emit(local, events, 'AftermathStepCompleted', { step: 1 });
+    advanceAftermath(ctx, local, events);
+    return commitEvents(local, events);
+  }
+  const decision = am.decision;
+  if (!decision) return fail(state, 'ILLEGAL_COMMAND', 'No Aftermath decision is open.');
+  if (actor !== (decision.kind === 'sacrifice' ? 'world' : decision.kind === 'troupeReward' ? 'troupe' : 'world')) return fail(state, 'NOT_YOUR_TURN', 'Not your Aftermath decision.');
+  if (choice.kind === 'troupeReward') {
+    if (decision.kind !== 'troupeReward') return fail(state, 'ILLEGAL_COMMAND', 'Not a reward-discard decision.');
+    if (choice.discardHoldingId) {
+      if (!local.covenant.holdings.some((h) => h.id === choice.discardHoldingId)) return fail(state, 'ILLEGAL_TARGET', 'No such covenant holding.');
+      const dropped = local.covenant.holdings.find((h) => h.id === choice.discardHoldingId)!;
+      local.covenant.holdings = local.covenant.holdings.filter((h) => h.id !== dropped.id);
+      local.players.troupe.discard.push(dropped.definitionId);
+      emit(local, events, 'HoldingDiscarded', { holdingId: dropped.id, definitionId: dropped.definitionId });
+    }
+    placeHoldingReward(ctx, local, decision.rewardDefinitionId, 'troupe', events);
+    am.pendingTroupeRewards = am.pendingTroupeRewards.filter((r) => r !== decision.rewardDefinitionId);
+    am.decision = null;
+    advanceAftermath(ctx, local, events);
+    return commitEvents(local, events);
+  }
+  if (choice.kind === 'worldRewards') {
+    if (decision.kind !== 'worldRewards') return fail(state, 'ILLEGAL_COMMAND', 'Not a reward-placement decision.');
+    if (choice.placements.length !== decision.rewards.length) return fail(state, 'ILLEGAL_COMMAND', 'Place every reward exactly once.');
+    const rewardsLeft = [...decision.rewards];
+    for (const p of choice.placements) {
+      if (!rewardsLeft.includes(p.definitionId)) return fail(state, 'ILLEGAL_COMMAND', 'Invalid reward placement list.');
+      rewardsLeft.splice(rewardsLeft.indexOf(p.definitionId), 1);
+      const def = cardOf(ctx, p.definitionId);
+      if (!def) return fail(state, 'ILLEGAL_TARGET', 'Unknown reward holding.');
+      if (p.situationId) {
+        const sit = local.situations.find((s) => s.id === p.situationId && s.live);
+        if (!sit) return fail(state, 'ILLEGAL_TARGET', 'Reward destination must be a live Situation.');
+        if (sit.zone.holding) return fail(state, 'ILLEGAL_TARGET', 'That zone already has a holding.');
+        const ref: PermanentRef = { kind: 'holding', id: `hold-${++local.tokenCounter}`, definitionId: def.id, rulesName: def.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'reward', assignedTo: sit.id };
+        sit.zone.holding = ref;
+        emit(local, events, 'RewardHoldingGained', { definitionId: def.id, controller: 'world', destination: 'zone', situationId: sit.id });
+      } else {
+        const ref: PermanentRef = { kind: 'holding', id: `hold-${++local.tokenCounter}`, definitionId: def.id, rulesName: def.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'reward' };
+        local.reserve.push(ref);
+        emit(local, events, 'RewardHoldingGained', { definitionId: def.id, controller: 'world', destination: 'reserve' });
+      }
+    }
+    am.pendingWorldRewards = [];
+    am.decision = null;
+    advanceAftermath(ctx, local, events);
+    return commitEvents(local, events);
+  }
+  if (choice.kind === 'cap') {
+    if (decision.kind !== 'cap') return fail(state, 'ILLEGAL_COMMAND', 'Not a cap decision.');
+    const chosen = decision.candidates.filter((c) => choice.pointIds.includes(c.id));
+    if (chosen.length !== choice.pointIds.length) return fail(state, 'ILLEGAL_TARGET', 'Unknown point selection.');
+    const total = chosen.reduce((n, c) => n + c.amount, 0);
+    if (total > decision.cap) return fail(state, 'ILLEGAL_COMMAND', 'Selection exceeds the cap.');
+    const all = decision.candidates;
+    let best = 0;
+    // maximal subset check (small sets: try all subsets)
+    for (let mask = 0; mask < 1 << all.length; mask++) {
+      let sum = 0;
+      for (let i = 0; i < all.length; i++) if (mask & (1 << i)) sum += all[i]!.amount;
+      if (sum <= decision.cap && sum > best) best = sum;
+    }
+    if (total < best) return fail(state, 'ILLEGAL_COMMAND', 'Choose a maximal whole-award selection.');
+    const selectedIds = new Set(chosen.map((c) => c.id));
+    for (const c of all) {
+      if (c.source === 'conclusion' && !selectedIds.has(c.id)) local.players.world.recordedPoints = local.players.world.recordedPoints.filter((p) => p.id !== c.id);
+      if (c.source === 'hold') {
+        const sit = local.situations.find((s) => s.id === c.situationId);
+        if (selectedIds.has(c.id)) {
+          if (sit) sit.holdMarker = 'paid';
+          local.players.world.recordedPoints.push({ id: c.id, source: 'hold', amount: 1, awarded: false, situationId: c.situationId });
+          emit(local, events, 'HoldPaid', { situationId: c.situationId });
+        }
+      }
+    }
+    emit(local, events, 'SituationIncomeCapped', { offered: all.reduce((n, c) => n + c.amount, 0), selected: total, cap: decision.cap });
+    emit(local, events, 'AftermathStepCompleted', { step: 5 });
+    am.decision = null;
+    advanceAftermath(ctx, local, events);
+    return commitEvents(local, events);
+  }
+  if (choice.kind === 'sacrifice') {
+    if (decision.kind !== 'sacrifice') return fail(state, 'ILLEGAL_COMMAND', 'Not a sacrifice decision.');
+    if (choice.situationIds.length !== decision.count) return fail(state, 'ILLEGAL_COMMAND', `Choose exactly ${decision.count} Situations.`);
+    const uniq = new Set(choice.situationIds);
+    if (uniq.size !== choice.situationIds.length) return fail(state, 'ILLEGAL_COMMAND', 'Choose distinct Situations.');
+    for (const id of choice.situationIds) {
+      const sit = local.situations.find((s) => s.id === id && s.live);
+      if (!sit) return fail(state, 'ILLEGAL_TARGET', 'Choose live Situations.');
+      am.sacrificed.push(sit.id);
+      departSituation(ctx, local, sit, 'sacrificed', events);
+    }
+    emit(local, events, 'SituationsSacrificed', { situationIds: am.sacrificed });
+    emit(local, events, 'AftermathStepCompleted', { step: 6 });
+    am.decision = null;
+    advanceAftermath(ctx, local, events);
+    return commitEvents(local, events);
+  }
+  return fail(state, 'ILLEGAL_COMMAND', 'Unknown Aftermath choice.');
 }
 
 function departSituation(ctx: EngineContext, state: GameState, sit: SituationState, reason: 'secured' | 'salvaged' | 'worldConcluded' | 'sacrificed', events: GameEvent[]): void {
@@ -924,99 +1023,59 @@ function placeHoldingReward(ctx: EngineContext, state: GameState, definitionId: 
   else { state.reserve.push(ref); emit(state, events, 'RewardHoldingGained', { definitionId, controller, destination: 'reserve' }); }
 }
 
-function runAftermath(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
-  const am = state.aftermath!;
-  // Step 2: capture outcomes.
-  am.step = 2;
-  const due = dueSituations(ctx, state);
-  const target = state.night ? due.find((s) => s.id === state.night!.targetSituationId) : undefined;
-  if (am.targetOutcome && target) {
-    // target handled separately in step 3
-  }
-  const excluded = am.targetOutcome ? new Set([state.night?.targetSituationId]) : new Set<string>();
-  am.capturedWorldConcluded = due.filter((s) => !excluded.has(s.id)).sort((a, b) => a.creationOrder - b.creationOrder).map((s) => s.id);
-  emit(state, events, 'CaptureRecorded', { targetOutcome: am.targetOutcome, worldConcluded: am.capturedWorldConcluded });
-  emit(state, events, 'AftermathStepCompleted', { step: 2 });
+function rewardId(reward: unknown): string {
+  if (typeof reward === 'string') return reward;
+  const anyReward = reward as any;
+  return String(anyReward?.holdingId ?? anyReward?.definitionId ?? anyReward?.holdingName ?? '');
+}
 
-  // Step 3: departures, points, rewards.
-  am.step = 3;
-  if (am.targetOutcome === 'secured' && target) {
-    const def = ctx.data.getSituation(target.definitionId);
-    if (def.securedAward > 0) {
-      state.players.troupe.recordedPoints.push({ id: `pt-sec-${state.meta.cycle}`, source: 'securedAward', amount: def.securedAward, awarded: false, situationId: target.id });
-      emit(state, events, 'PointRecorded', { seat: 'troupe', source: 'securedAward', amount: def.securedAward, situationId: target.id });
+function settleRewards(ctx: EngineContext, state: GameState, events: GameEvent[], am: NonNullable<GameState['aftermath']>): boolean {
+  while (am.pendingTroupeRewards.length) {
+    if (state.covenant.holdings.length >= 4) {
+      am.decision = { kind: 'troupeReward', rewardDefinitionId: am.pendingTroupeRewards[0]!, holdingIds: state.covenant.holdings.map((h) => h.id) };
+      am.phase = 30;
+      emit(state, events, 'AftermathDecisionOpened', { kind: 'troupeReward', rewardDefinitionId: am.pendingTroupeRewards[0] });
+      return false;
     }
-    if (target.seals.length > 0) {
-      state.players.troupe.recordedPoints.push({ id: `pt-seal-${state.meta.cycle}`, source: 'seals', amount: target.seals.length, awarded: false, situationId: target.id });
-      emit(state, events, 'PointRecorded', { seat: 'troupe', source: 'seals', amount: target.seals.length, situationId: target.id });
-    }
-    if (def.securedReward) am.pendingTroupeRewards.push(def.securedReward);
-    departSituation(ctx, state, target, 'secured', events);
-  } else if (am.targetOutcome === 'salvaged' && target) {
-    departSituation(ctx, state, target, 'salvaged', events);
-  } else if (am.targetOutcome === 'overrun' && target && !target.live) {
-    // already departed? no
+    const reward = am.pendingTroupeRewards.shift()!;
+    placeHoldingReward(ctx, state, reward, 'troupe', events);
   }
-  for (const id of am.capturedWorldConcluded) {
-    const sit = state.situations.find((s) => s.id === id);
-    if (!sit || !sit.live) continue;
-    const def = ctx.data.getSituation(sit.definitionId);
-    const amount = Math.max(0, def.worldAward - (sit.holdMarker === 'paid' ? 1 : 0));
-    if (amount > 0) {
-      state.players.world.recordedPoints.push({ id: `pt-wc-${id}`, source: 'worldConclusion', amount, awarded: false, situationId: id });
-      emit(state, events, 'PointRecorded', { seat: 'world', source: 'worldConclusion', amount, situationId: id });
-    }
-    if (def.worldConcludedReward) am.pendingWorldRewards.push(def.worldConcludedReward);
-    departSituation(ctx, state, sit, 'worldConcluded', events);
+  if (am.pendingWorldRewards.length) {
+    am.decision = { kind: 'worldRewards', rewards: [...am.pendingWorldRewards], situations: liveSituations(state).map((s) => s.id) };
+    am.phase = 31;
+    emit(state, events, 'AftermathDecisionOpened', { kind: 'worldRewards', rewards: [...am.pendingWorldRewards] });
+    return false;
   }
-  for (const reward of am.pendingTroupeRewards) placeHoldingReward(ctx, state, reward, 'troupe', events);
-  for (const reward of am.pendingWorldRewards) placeHoldingReward(ctx, state, reward, 'world', events);
   emit(state, events, 'AftermathStepCompleted', { step: 3 });
+  am.phase = 4;
+  return true;
+}
 
-  // Step 4: provisional Holds.
-  am.step = 4;
-  for (const sit of liveSituations(state).sort((a, b) => a.creationOrder - b.creationOrder)) {
-    const def = ctx.data.getSituation(sit.definitionId);
-    const holdPos = POS[def.holdPosition ?? 'none'] ?? null;
-    if (holdPos !== null && sit.position >= holdPos && sit.holdMarker === 'unused') {
-      am.provisionalHoldSituationIds.push(sit.id);
-      emit(state, events, 'HoldRecorded', { situationId: sit.id, provisional: true, amount: 1 });
-    }
-  }
-  emit(state, events, 'AftermathStepCompleted', { step: 4 });
-
-  // Step 5: cap, whole awards, maximal deterministic subset.
-  am.step = 5;
-  const pointCandidates: { id: string; amount: number; kind: 'conclusion' | 'hold'; situationId: string }[] = [];
+function capCandidates(ctx: EngineContext, state: GameState, am: NonNullable<GameState['aftermath']>): { id: string; amount: number; source: 'conclusion' | 'hold'; situationId: string }[] {
+  const candidates: { id: string; amount: number; source: 'conclusion' | 'hold'; situationId: string }[] = [];
   for (const pt of state.players.world.recordedPoints.filter((p) => p.source === 'worldConclusion' && !p.awarded)) {
-    pointCandidates.push({ id: pt.id, amount: pt.amount, kind: 'conclusion', situationId: pt.situationId ?? '' });
+    candidates.push({ id: pt.id, amount: pt.amount, source: 'conclusion', situationId: pt.situationId ?? '' });
   }
-  for (const id of am.provisionalHoldSituationIds) pointCandidates.push({ id: `pt-hold-${id}`, amount: 1, kind: 'hold', situationId: id });
-  const total = pointCandidates.reduce((n, p) => n + p.amount, 0);
-  let selected = pointCandidates;
-  if (total > 4) {
-    // deterministic maximal subset, conclusions before holds, then creation order
-    const ordered = [...pointCandidates].sort((a, b) => (a.kind === b.kind ? a.situationId.localeCompare(b.situationId) : a.kind === 'conclusion' ? -1 : 1));
-    const best: typeof pointCandidates = [];
-    const search = (idx: number, sum: number, chosen: typeof pointCandidates): void => {
-      if (idx === ordered.length) {
-        const bestSum = best.reduce((n, p) => n + p.amount, 0);
-        if (sum > bestSum) { best.length = 0; best.push(...chosen); }
-        return;
-      }
-      search(idx + 1, sum, chosen);
-      const p = ordered[idx]!;
-      if (sum + p.amount <= 4) search(idx + 1, sum + p.amount, [...chosen, p]);
-    };
-    search(0, 0, []);
-    selected = best;
+  for (const id of am.provisionalHoldSituationIds) candidates.push({ id: `pt-hold-${id}`, amount: 1, source: 'hold', situationId: id });
+  return candidates;
+}
+
+function maxSubsetSum(candidates: { amount: number }[], cap: number): number {
+  let best = 0;
+  for (let mask = 0; mask < 1 << candidates.length; mask++) {
+    let sum = 0;
+    for (let i = 0; i < candidates.length; i++) if (mask & (1 << i)) sum += candidates[i]!.amount;
+    if (sum <= cap && sum > best) best = sum;
   }
-  const selectedIds = new Set(selected.map((p) => p.id));
-  for (const c of pointCandidates) {
-    if (c.kind === 'conclusion' && !selectedIds.has(c.id)) {
+  return best;
+}
+
+function applyCapSelection(state: GameState, events: GameEvent[], am: NonNullable<GameState['aftermath']>, candidates: { id: string; amount: number; source: 'conclusion' | 'hold'; situationId: string }[], selectedIds: Set<string>): void {
+  for (const c of candidates) {
+    if (c.source === 'conclusion' && !selectedIds.has(c.id)) {
       state.players.world.recordedPoints = state.players.world.recordedPoints.filter((p) => p.id !== c.id);
     }
-    if (c.kind === 'hold') {
+    if (c.source === 'hold') {
       const sit = state.situations.find((s) => s.id === c.situationId);
       if (selectedIds.has(c.id)) {
         if (sit) sit.holdMarker = 'paid';
@@ -1025,51 +1084,159 @@ function runAftermath(ctx: EngineContext, state: GameState, events: GameEvent[])
       }
     }
   }
-  const paidTotal = selected.reduce((n, p) => n + p.amount, 0);
-  emit(state, events, 'SituationIncomeCapped', { offered: total, selected: paidTotal, cap: 4 });
+  const total = candidates.filter((c) => selectedIds.has(c.id)).reduce((n, c) => n + c.amount, 0);
+  emit(state, events, 'SituationIncomeCapped', { offered: candidates.reduce((n, c) => n + c.amount, 0), selected: total, cap: 4 });
   emit(state, events, 'AftermathStepCompleted', { step: 5 });
+}
 
-  // Step 6: capacity / sacrifice.
-  am.step = 6;
-  const live = liveSituations(state).sort((a, b) => a.creationOrder - b.creationOrder);
-  if (live.length > 5) {
-    const excess = live.slice(0, live.length - 5);
-    for (const sit of excess) { am.sacrificed.push(sit.id); departSituation(ctx, state, sit, 'sacrificed', events); }
-    emit(state, events, 'SituationsSacrificed', { situationIds: am.sacrificed });
-  }
-  emit(state, events, 'AftermathStepCompleted', { step: 6 });
-
-  // Step 7: award and end check.
-  am.step = 7;
-  for (const seat of ['troupe', 'world'] as Seat[]) {
-    const player = state.players[seat];
-    const awardable = player.recordedPoints.filter((p) => !p.awarded && p.amount > 0);
-    const gained = awardable.reduce((n, p) => n + p.amount, 0);
-    player.score += gained;
-    for (const p of awardable) p.awarded = true;
-    player.recordedPoints = player.recordedPoints.filter((p) => !p.awarded);
-    emit(state, events, 'PointsAwarded', { seat, gained, score: player.score });
-  }
-  const troupeScore = state.players.troupe.score;
-  const worldScore = state.players.world.score;
-  const reached = troupeScore >= 10 || worldScore >= 10 || state.meta.cycle === 10;
-  if (reached) {
-    const winner = troupeScore > worldScore ? 'troupe' : worldScore > troupeScore ? 'world' : 'draw';
-    state.meta.status = 'ended';
-    state.phase = { kind: 'ended', result: { winner, reason: troupeScore >= 10 || worldScore >= 10 ? 'score' : 'cycles', troupeScore, worldScore } };
-    emit(state, events, 'GameEnded', { winner, troupeScore, worldScore });
+export function advanceAftermath(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
+  const am = state.aftermath;
+  if (!am) return;
+  let guard = 0;
+  while (guard++ < 12) {
+    if (am.decision) return;
+    if (am.phase === 1) { am.phase = 2; am.step = 2; continue; }
+    if (am.phase === 2) {
+      const due = dueSituations(ctx, state);
+      const target = state.night ? due.find((s) => s.id === state.night!.targetSituationId) : undefined;
+      void target;
+      const excluded = am.targetOutcome ? new Set([state.night?.targetSituationId]) : new Set<string>();
+      am.capturedWorldConcluded = due.filter((s) => !excluded.has(s.id)).sort((a, b) => a.creationOrder - b.creationOrder).map((s) => s.id);
+      emit(state, events, 'CaptureRecorded', { targetOutcome: am.targetOutcome, worldConcluded: am.capturedWorldConcluded });
+      emit(state, events, 'AftermathStepCompleted', { step: 2 });
+      am.step = 3; am.phase = 3;
+      continue;
+    }
+    if (am.phase === 3) {
+      const due = dueSituations(ctx, state);
+      const target = state.night ? state.situations.find((s) => s.id === state.night!.targetSituationId) : undefined;
+      if (am.targetOutcome === 'secured' && target && target.live) {
+        const def = ctx.data.getSituation(target.definitionId);
+        if (def.securedAward > 0) {
+          state.players.troupe.recordedPoints.push({ id: `pt-sec-${state.meta.cycle}`, source: 'securedAward', amount: def.securedAward, awarded: false, situationId: target.id });
+          emit(state, events, 'PointRecorded', { seat: 'troupe', source: 'securedAward', amount: def.securedAward, situationId: target.id });
+        }
+        if (target.seals.length > 0) {
+          state.players.troupe.recordedPoints.push({ id: `pt-seal-${state.meta.cycle}`, source: 'seals', amount: target.seals.length, awarded: false, situationId: target.id });
+          emit(state, events, 'PointRecorded', { seat: 'troupe', source: 'seals', amount: target.seals.length, situationId: target.id });
+        }
+        if (def.securedReward) am.pendingTroupeRewards.push(rewardId(def.securedReward));
+        departSituation(ctx, state, target, 'secured', events);
+      } else if (am.targetOutcome === 'salvaged' && target && target.live) {
+        departSituation(ctx, state, target, 'salvaged', events);
+      }
+      for (const id of am.capturedWorldConcluded) {
+        const sit = state.situations.find((s) => s.id === id);
+        if (!sit || !sit.live) continue;
+        const def = ctx.data.getSituation(sit.definitionId);
+        const amount = Math.max(0, def.worldAward - (sit.holdMarker === 'paid' ? 1 : 0));
+        if (amount > 0) {
+          state.players.world.recordedPoints.push({ id: `pt-wc-${id}`, source: 'worldConclusion', amount, awarded: false, situationId: id });
+          emit(state, events, 'PointRecorded', { seat: 'world', source: 'worldConclusion', amount, situationId: id });
+        }
+        if (def.worldConcludedReward) am.pendingWorldRewards.push(rewardId(def.worldConcludedReward));
+        departSituation(ctx, state, sit, 'worldConcluded', events);
+      }
+      am.phase = 30;
+      continue;
+    }
+    if (am.phase === 30) {
+      if (!settleRewards(ctx, state, events, am)) return;
+      continue;
+    }
+    if (am.phase === 31) {
+      // Handler places rewards; settle then step 3 completion.
+      am.pendingWorldRewards = [];
+      emit(state, events, 'AftermathStepCompleted', { step: 3 });
+      am.phase = 4;
+      continue;
+    }
+    if (am.phase === 4) {
+      am.step = 4;
+      for (const sit of liveSituations(state).sort((a, b) => a.creationOrder - b.creationOrder)) {
+        const def = ctx.data.getSituation(sit.definitionId);
+        const holdPos = POS[def.holdPosition ?? 'none'] ?? null;
+        if (holdPos !== null && sit.position >= holdPos && sit.holdMarker === 'unused') {
+          am.provisionalHoldSituationIds.push(sit.id);
+          emit(state, events, 'HoldRecorded', { situationId: sit.id, provisional: true, amount: 1 });
+        }
+      }
+      emit(state, events, 'AftermathStepCompleted', { step: 4 });
+      am.phase = 5;
+      continue;
+    }
+    if (am.phase === 5) {
+      am.step = 5;
+      const candidates = capCandidates(ctx, state, am);
+      const total = candidates.reduce((n, c) => n + c.amount, 0);
+      if (total > 4) {
+        am.decision = { kind: 'cap', candidates, cap: 4 };
+        am.phase = 51;
+        emit(state, events, 'AftermathDecisionOpened', { kind: 'cap', candidates, cap: 4 });
+        return;
+      }
+      applyCapSelection(state, events, am, candidates, new Set(candidates.map((c) => c.id)));
+      am.phase = 6;
+      continue;
+    }
+    if (am.phase === 51) {
+      am.phase = 6;
+      continue;
+    }
+    if (am.phase === 6) {
+      am.step = 6;
+      const live = liveSituations(state).sort((a, b) => a.creationOrder - b.creationOrder);
+      if (live.length > 5) {
+        am.decision = { kind: 'sacrifice', count: live.length - 5, situations: live.map((s) => s.id) };
+        am.phase = 61;
+        emit(state, events, 'AftermathDecisionOpened', { kind: 'sacrifice', count: live.length - 5, situations: live.map((s) => s.id) });
+        return;
+      }
+      emit(state, events, 'AftermathStepCompleted', { step: 6 });
+      am.phase = 7;
+      continue;
+    }
+    if (am.phase === 61) {
+      am.phase = 7;
+      continue;
+    }
+    if (am.phase === 7) {
+      am.step = 7;
+      for (const seat of ['troupe', 'world'] as Seat[]) {
+        const player = state.players[seat];
+        const awardable = player.recordedPoints.filter((p) => !p.awarded && p.amount > 0);
+        const gained = awardable.reduce((n, p) => n + p.amount, 0);
+        player.score += gained;
+        for (const p of awardable) p.awarded = true;
+        player.recordedPoints = player.recordedPoints.filter((p) => !p.awarded);
+        emit(state, events, 'PointsAwarded', { seat, gained, score: player.score });
+      }
+      const troupeScore = state.players.troupe.score;
+      const worldScore = state.players.world.score;
+      const reached = troupeScore >= 10 || worldScore >= 10 || state.meta.cycle === 10;
+      if (reached) {
+        const winner = troupeScore > worldScore ? 'troupe' : worldScore > troupeScore ? 'world' : 'draw';
+        state.meta.status = 'ended';
+        state.phase = { kind: 'ended', result: { winner, reason: troupeScore >= 10 || worldScore >= 10 ? 'score' : 'cycles', troupeScore, worldScore } };
+        emit(state, events, 'GameEnded', { winner, troupeScore, worldScore });
+        return;
+      }
+      emit(state, events, 'AftermathStepCompleted', { step: 7 });
+      am.phase = 8;
+      continue;
+    }
+    if (am.phase === 8) {
+      am.step = 8;
+      for (const p of [...state.players.troupe.creatures, ...state.players.world.creatures]) if (p.fatigue === 'old') p.fatigue = null;
+      state.night = null; state.aftermath = null;
+      emit(state, events, 'AftermathStepCompleted', { step: 8 });
+      emit(state, events, 'CycleClosed', { cycle: state.meta.cycle, nextCycle: state.meta.cycle + 1 });
+      state.meta.cycle += 1;
+      startDawn(ctx, state, events);
+      return;
+    }
     return;
   }
-  emit(state, events, 'AftermathStepCompleted', { step: 7 });
-
-  // Step 8: close cycle and enter next Dawn.
-  am.step = 8;
-  for (const p of [...state.players.troupe.creatures, ...state.players.world.creatures]) if (p.fatigue === 'old') p.fatigue = null;
-  state.night = null; state.aftermath = null;
-  emit(state, events, 'AftermathStepCompleted', { step: 8 });
-  emit(state, events, 'CycleClosed', { cycle: state.meta.cycle, nextCycle: state.meta.cycle + 1 });
-  state.meta.cycle += 1;
-  startDawn(ctx, state, events);
 }
 
 // ------------------------------------------------------------------ CONCESSION
