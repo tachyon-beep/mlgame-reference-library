@@ -139,7 +139,8 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 - [x] **Card/effect interpreter round 1:** five formerly inert cards are parsed/usable (choice raises, replace, exchange); Gossip add-and-reduce, Potent, Preparations upgrade, suppression preconditions and named Plan reveal fixed; client forms added.
 - [x] **Rules medium batch:** Hire control, Enhance profile levels, create-name check, hidden Dusk discards, World Plan unbinding, first-summon wins, Relocate attachment following, Prevent effort release, Regroup/Stun fixes, satisfied-clause concession, Workshop Drive, attachment cleanup, projection event sanitization.
 - [x] **Printed windows/reward placement:** stage/capability window preconditions checked for Plans and sources; World reward placement must fill free zones before reserve and cannot duplicate a zone.
-- [ ] Remaining client composers/log readability, docs corrections, remaining edge rules.
+- [x] **Client composers/logs/docs:** Intel/Reclaim/Relocate/Disperse/World-Hire/Seal/Introduce/World-hand-Plan/Concede controls; readable log/replay/end screen; stale FEATURE/architecture/README/spec-gap claims corrected.
+- [ ] Remaining edge rules, worked examples, spectator/mobile depth, final acceptance.
 
 ## Language consolidation audit
 

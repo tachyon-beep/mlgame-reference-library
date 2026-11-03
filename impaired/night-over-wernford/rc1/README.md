@@ -28,7 +28,7 @@ This repository holds the **RC1.0 release-candidate rulebook**, the chapter map,
 4. **Priorities.** P0 = the 13 Major findings (lifecycle ordering, Night windows, mid-step event sequencing, anchor own-Drive, hidden entry, phantom conclusion effect, Quick Reference legality, optional-module references). Everything is indexed to chapters in `systems-analysis.md` Appendix B.
 5. **Verification.** `python3 .team/verify_register.py` re-checks every evidence quote at its cited line; `python3 .team/build_register.py` rebuilds `register.csv` and the register tables.
 
-## Build (in progress — M1)
+## Build and run (RC1.0 implementation)
 
 ```bash
 npm install
@@ -39,7 +39,7 @@ npm run dev:server          # production client at http://localhost:3000 (dev ta
 npm run dev:web             # Vite client dev server (proxy to the game server)
 ```
 
-The TypeScript monorepo contains `packages/data` (RC1.0 datasets + validation), `packages/engine` (deterministic setup pipeline, reducer, per-seat projection, replay hash), and `apps/server` (REST lobby + WebSocket game channel + M1 dev table). Milestone status and next steps: [`systems/BUILD-LOG.md`](systems/BUILD-LOG.md).
+The TypeScript monorepo contains `packages/data` (RC1.0 datasets + validation), `packages/engine` (deterministic setup pipeline, reducer, per-seat projection, replay hash), and `apps/server` (REST lobby + WebSocket game channel), `apps/web` (production React client), and Playwright end-to-end tests. Status and outstanding audit work: [`systems/BUILD-LOG.md`](systems/BUILD-LOG.md), [`systems/AUDIT-FIX-LOG.md`](systems/AUDIT-FIX-LOG.md).
 
 ## Implementation specification (RC1.0)
 

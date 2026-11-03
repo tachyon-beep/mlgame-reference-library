@@ -22,8 +22,8 @@
                                                     └──────────────────────────────┘
                                                                      │ persisted
                                                     ┌────────────────▼─────────────┐
-                                                    │  Event log + snapshots       │
-                                                    │  (SQLite v1)                 │
+                                                    │  Table snapshots + events    │
+                                                    │  (JSON files in v1)          │
                                                     └──────────────────────────────┘
 ```
 
@@ -101,16 +101,9 @@ Each transition is itself a command/event (`PhaseChanged`, `CycleEnded`, `GameEn
 
 ## 6. Persistence
 
-SQLite v1 schema:
+V1 persistence is a JSON file per table (`apps/server/data/<game-id>.json`), written atomically via a temp file and rename. A record contains the table id/invite/seats/tokens/reclaim codes, timer/spectator config, command ids and the authoritative `GameState` (which itself holds the event log and sequence). Events are not stored twice: the loader reconstructs `table.events` from `state.log.events`.
 
-| Table | Contents |
-|---|---|
-| `games` | id, seed, config, created_at, status, result, version |
-| `seats` | game_id, seat (troupe/world), display_name, invite_hash, joined_at |
-| `events` | game_id, seq, type, payload_json, visibility, created_at |
-| `snapshots` | game_id, seq, state_json (periodic, e.g. every 50 events or phase end) |
-
-The `version` field pins the rules version; a stored game records the engine/spec semver (`RC1.0.0`) so migrations are explicit. Event schemas are versioned; no in-place rule changes for running games.
+The `meta.specVersion` field pins the rules version (`RC1.0.0`) so migrations are explicit. A relational database (SQLite/Postgres) remains a planned hardening step, not a v1 claim.
 
 ## 7. Error model
 
@@ -125,9 +118,9 @@ The engine returns structured errors with stable codes and non-leaking messages;
 
 ## 8. Deployment and environments
 
-- **Dev:** `pnpm dev` — server + Vite client + in-memory/SQLite.
+- **Dev:** `npm run dev:server` + `npm run dev:web` — server + Vite client; JSON persistence.
 - **CI:** typecheck, schema validation, data build, engine vectors, Playwright vertical slice.
-- **Prod v1:** single Node process + SQLite file (or volume); TLS reverse proxy; static client build served by CDN/Web server. Horizontal scaling deferred (one process per game is sufficient for two players; add Redis pub/sub for multi-instance later).
+- **Prod v1:** single Node process + JSON data volume; TLS reverse proxy; static client build served from `apps/web/dist`. Horizontal scaling deferred (one process per game is sufficient for two players; add Redis pub/sub for multi-instance later).
 - **Versioning:** spec + engine + data versioned together; `RC1.0.0` tags the frozen rules.
 
 ## 9. Open architecture decisions (to confirm during build)

@@ -169,7 +169,7 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
         <div className="modal" role="dialog" aria-modal="true" aria-label="Replay">
           <div className="modalbox">
             <div className="row spread"><h2>Replay — {replay.events.length} events</h2><button onClick={() => setReplay(null)}>Close</button></div>
-            <div className="loglist">{replay.events.map((e: any) => <div key={e.seq}><b>#{e.seq} {e.type}</b> <span className="muted">{e.payload && Object.keys(e.payload).length ? JSON.stringify(e.payload) : ''}</span></div>)}</div>
+            <div className="loglist">{replay.events.map((e: any) => <div key={e.seq}>#{e.seq} {describeEvent(e)}</div>)}</div>
           </div>
         </div>
       )}
@@ -291,6 +291,17 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
   const [choiceNewCapability, setChoiceNewCapability] = useState('');
   const [choiceSituationId, setChoiceSituationId] = useState('');
   const [jsonCmd, setJsonCmd] = useState('');
+  const [intelSit, setIntelSit] = useState('');
+  const [intelItem, setIntelItem] = useState('');
+  const [reclaimPick, setReclaimPick] = useState('');
+  const [relocatePiece, setRelocatePiece] = useState('');
+  const [relocateDest, setRelocateDest] = useState('');
+  const [disperseTarget, setDisperseTarget] = useState('');
+  const [worldHolding, setWorldHolding] = useState('');
+  const [queuePick, setQueuePick] = useState('');
+  const [sealStage, setSealStage] = useState<'approach'|'undertaking'|'securing'>('approach');
+  const [sealRoute, setSealRoute] = useState<'A'|'B'>('B');
+  const [concedeConfirm, setConcedeConfirm] = useState(false);
   const [capPick, setCapPick] = useState<string[]>([]);
   const [sacPick, setSacPick] = useState<string[]>([]);
   const setupLegal = legal.find((d) => d.commandType === 'PlaceOpeningSpecialist');
@@ -300,6 +311,22 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
   const myPlans = troupe.preparedPlans ?? [];
   const carriedItems = [...(state.equipment ?? []), ...(state.covenant?.grogs ?? [])];
   const held = state.covenant?.holdings ?? [];
+  const intelSituation = state.situations.find((s: any) => s.id === intelSit) ?? state.situations.find((s: any) => s.live !== false);
+  const intelItems: { id: string; name: string }[] = intelSituation
+    ? [
+        ...(intelSituation.zone.powerSlot?.face === 'down' ? [{ id: intelSituation.zone.powerSlot.id, name: intelSituation.zone.powerSlot.rulesName }] : []),
+        ...intelSituation.zone.support.filter((r: any) => r.face === 'down').map((r: any) => ({ id: r.id, name: r.rulesName })),
+        ...(state.players.world.preparedPlans ?? []).filter((p: any) => p.mode === 'placed' && p.situationId === intelSituation.id && !p.knownIdentity).map((p: any) => ({ id: p.instanceId ?? p.cardId, name: `prepared Plan marker ${p.marker}` })),
+      ]
+    : [];
+  const worldHoldings = state.situations.filter((s: any) => s.zone.holding?.controller === 'world').map((s: any) => ({ ...s.zone.holding, situationId: s.id }));
+  const relocatables = [
+    ...state.situations.flatMap((s: any) => [...(s.zone.powerSlot?.controller === 'world' ? [s.zone.powerSlot] : []), ...s.zone.support.filter((r: any) => r.controller === 'world' && (r.kind === 'power' || r.kind === 'specialist'))]),
+    ...(state.reserve ?? []).filter((r: any) => r.kind === 'power' || r.kind === 'specialist'),
+  ];
+  const dispersables = activeSit
+    ? activeSit.zone.support.filter((r: any) => r.kind === 'specialist' || r.kind === 'grog' || r.kind === 'attachedPermanent')
+    : [];
   const canAct = isActor && (phase.kind !== 'day' || state.activeSeat === seat);
   const activePowers = (state.situations ?? []).flatMap((s: any) => s.zone.powerSlot ? [{ ...s.zone.powerSlot, situationId: s.id }] : []);
   const strains = [...activePowers, ...(state.reserve ?? []).filter((r: any) => r.kind === 'power')].filter((p: any) => (p.strain ?? 0) > 0);
@@ -423,27 +450,89 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
           <h3>Other Day actions</h3>
           <div className="row">
             {seat === 'world' && <button onClick={() => send({ type: 'DayAction', action: { kind: 'SteerSituation', situationId: actionSit || state.situations.find((s: any) => s.live)?.id } })}>Steer here</button>}
-            {seat === 'world' && <button onClick={() => send({ type: 'DayAction', action: { kind: 'IntroduceSituation', queueCardId: state.queue[0] } })}>Introduce next</button>}
-            {seat === 'world' && <button onClick={() => send({ type: 'DayAction', action: { kind: 'SealRoute', situationId: actionSit || state.situations.find((s: any) => s.live)?.id, stage: 'approach', route: 'B' } })}>Seal Approach B</button>}
+            {seat === 'world' && <>
+              <select aria-label="Introduce Situation" value={queuePick || state.queue[0] || ''} onChange={(e) => setQueuePick(e.target.value)}>
+                {state.queue.slice(0, 2).map((id: string) => <option key={id} value={id}>{situationName(data, id)}</option>)}
+              </select>
+              <button onClick={() => send({ type: 'DayAction', action: { kind: 'IntroduceSituation', queueCardId: queuePick || state.queue[0] } })}>Introduce</button>
+            </>}
+            {seat === 'world' && <>
+              <select aria-label="Seal stage" value={sealStage} onChange={(e) => setSealStage(e.target.value as any)}><option value="approach">Approach</option><option value="undertaking">Undertaking</option><option value="securing">Securing</option></select>
+              <select aria-label="Seal route" value={sealRoute} onChange={(e) => setSealRoute(e.target.value as any)}><option value="A">Route A</option><option value="B">Route B</option></select>
+              <button onClick={() => send({ type: 'DayAction', action: { kind: 'SealRoute', situationId: actionSit || state.situations.find((s: any) => s.live)?.id, stage: sealStage, route: sealRoute } })}>Seal route</button>
+            </>}
           </div>
+          {seat === 'troupe' && (me.resources?.intelBySituation && Object.values(me.resources.intelBySituation).some((n: any) => n > 0)) && (
+            <div className="row">
+              <select aria-label="Intel Situation" value={intelSit || actionSit || ''} onChange={(e) => setIntelSit(e.target.value)}>
+                <option value="">Situation…</option>
+                {state.situations.filter((s: any) => s.live !== false).map((s: any) => <option key={s.id} value={s.id}>{situationName(data, s.definitionId)} ({me.resources.intelBySituation[s.id] ?? 0} Intel)</option>)}
+              </select>
+              <select aria-label="Intel target" value={intelItem} onChange={(e) => setIntelItem(e.target.value)}>
+                <option value="">face-down item…</option>
+                {intelItems.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
+              </select>
+              <button disabled={!intelItem || !(intelSit || actionSit)} onClick={() => send({ type: 'SpendIntel', situationId: intelSit || actionSit, itemId: intelItem })}>Spend Intel</button>
+            </div>
+          )}
+          {myPlans.length > 0 && (
+            <div className="row">
+              <select aria-label="Reclaim Plan" value={reclaimPick} onChange={(e) => setReclaimPick(e.target.value)}>
+                <option value="">prepared Plan…</option>
+                {myPlans.map((p: any) => <option key={p.instanceId ?? p.cardId} value={p.instanceId ?? p.cardId}>{cardName(data, p.cardId)}</option>)}
+              </select>
+              <button disabled={!reclaimPick} onClick={() => send({ type: 'DayAction', action: { kind: 'ReclaimPlan', planId: reclaimPick } })}>Reclaim Plan</button>
+            </div>
+          )}
+          {seat === 'world' && relocatables.length > 0 && (
+            <div className="row">
+              <select aria-label="Relocate piece" value={relocatePiece} onChange={(e) => setRelocatePiece(e.target.value)}>
+                <option value="">power/specialist…</option>
+                {relocatables.map((r: any) => <option key={r.id} value={r.id}>{r.rulesName}</option>)}
+              </select>
+              <select aria-label="Relocate destination" value={relocateDest} onChange={(e) => setRelocateDest(e.target.value)}>
+                <option value="">destination…</option>
+                {state.situations.filter((s: any) => s.live !== false).map((s: any) => <option key={s.id} value={s.id}>{situationName(data, s.definitionId)}</option>)}
+              </select>
+              <button disabled={!relocatePiece || !relocateDest} onClick={() => send({ type: 'DayAction', action: { kind: 'RelocatePiece', pieceId: relocatePiece, destinationSituationId: relocateDest } })}>Relocate</button>
+            </div>
+          )}
           <div className="row">
             <select value={person} onChange={(e) => setPerson(e.target.value)}><option value="">person…</option>{troupe.creatures.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName} (effort {c.effort ?? 0})</option>)}</select>
             {seat === 'troupe' && <button disabled={!person} onClick={() => send({ type: 'DayAction', action: { kind: 'Reconnoitre', creatureId: person, situationId: actionSit || state.situations.find((s: any) => s.live)?.id, mode: 'intel' } })}>Reconnoitre</button>}
             {seat === 'troupe' && <button disabled={!person} onClick={() => send({ type: 'DayAction', action: { kind: 'Rest', creatureId: person } })}>Rest</button>}
             {seat === 'troupe' && <button disabled={!person} onClick={() => send({ type: 'DayAction', action: { kind: 'Distil', creatureId: person } })}>Distil</button>}
-            {seat === 'troupe' && <button disabled={!person} onClick={() => send({ type: 'DayAction', action: { kind: 'Disperse', creatureId: person, targetId: '' } })}>Disperse (JSON)</button>}
+            {seat === 'troupe' && <>
+              <select aria-label="Disperse target" value={disperseTarget} onChange={(e) => setDisperseTarget(e.target.value)}>
+                <option value="">World piece here…</option>
+                {dispersables.map((r: any) => <option key={r.id} value={r.id}>{r.rulesName}</option>)}
+              </select>
+              <button disabled={!person || !disperseTarget} onClick={() => send({ type: 'DayAction', action: { kind: 'Disperse', creatureId: person, targetId: disperseTarget } })}>Disperse</button>
+            </>}
           </div>
           <div className="row">
             {held.length > 0 && <select value={hireCap} onChange={(e) => setHireCap(e.target.value)}>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
             {held.map((h: any) => <button key={h.id} onClick={() => send({ type: 'DayAction', action: { kind: 'HireGrog', holdingId: h.id, choices: { capability: hireCap } } })}>Hire at {h.rulesName}</button>)}
+            {seat === 'world' && worldHoldings.length > 0 && <>
+              <select aria-label="World holding" value={worldHolding || worldHoldings[0]?.id || ''} onChange={(e) => setWorldHolding(e.target.value)}>
+                {worldHoldings.map((h: any) => <option key={h.id} value={h.id}>{h.rulesName}</option>)}
+              </select>
+              <button onClick={() => send({ type: 'DayAction', action: { kind: 'HireGrog', holdingId: worldHolding || worldHoldings[0]?.id, choices: { capability: hireCap } } })}>World Hire</button>
+            </>}
             {seat === 'world' && <select value={profile} onChange={(e) => setProfile(e.target.value)}><option value="">specialist…</option>{data.cards.filter((c: any) => c.family === 'specialist').map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>}
             {seat === 'world' && <button disabled={!profile} onClick={() => send({ type: 'DayAction', action: { kind: 'RecruitSpecialist', situationId: actionSit || state.situations.find((s: any) => s.live)?.id, profileId: profile, faceDown: true } })}>Recruit</button>}
           </div>
           <details><summary>Contain / Demobilise</summary>
             <div className="row">{activePowers.map((p: any) => <span key={p.id}><button onClick={() => send({ type: 'DayAction', action: { kind: 'ContainPower', powerId: p.id } })}>Contain {p.rulesName}</button><button onClick={() => send({ type: 'DayAction', action: { kind: 'DemobilisePower', powerId: p.id } })}>Demobilise {p.rulesName}</button></span>)}</div>
           </details>
-          <details><summary>More Day actions (JSON)</summary><p className="muted">Use the advanced command box for anything not surfaced here.</p></details>
         </fieldset>
+      )}
+
+      {phase.kind === 'day' && isActor && (
+        <div className="row">
+          <button disabled={!concedeConfirm} onClick={() => send({ type: 'ConcedeMatch' })}>Concede match</button>
+          <label className="check"><input type="checkbox" checked={concedeConfirm} onChange={(e) => setConcedeConfirm(e.target.checked)} /> confirm</label>
+        </div>
       )}
 
       {phase.kind === 'dusk' && phase.stage === 'discard' && me && (
@@ -520,6 +609,7 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
                 {activeSit?.zone?.powerSlot && <option value={`power:${activeSit.zone.powerSlot.id}`}>power: {activeSit.zone.powerSlot.rulesName}</option>}
                 {activeSit?.zone?.support?.filter((r: any) => r.kind === 'specialist' || r.kind === 'grog').map((r: any) => <option key={r.id} value={`${r.kind === 'grog' ? 'worldGrog' : 'specialist'}:${r.id}`}>{r.rulesName}</option>)}
                 {world.preparedPlans?.map((p: any) => <option key={p.instanceId ?? p.cardId} value={`preparedPlan:${p.instanceId ?? p.cardId}`}>prepared Plan: {p.knownIdentity ? cardName(data, p.cardId) : `marker ${p.marker}`}</option>)}
+                {(world.hand ?? []).filter((c: string) => (data.byId[c] as any)?.window?.kind === 'intervention').map((c: string, i: number) => <option key={`worldhand-${c}-${i}`} value={`handPlan:${c}`}>hand: {cardName(data, c)} ({Number((data.byId[c] as any)?.cost ?? 0)} Supplies)</option>)}
                 <option value="complicate:complicate">Complicate (+1 clause, 2 Supplies)</option>
               </select>
               {interventionInfo?.stun && <select aria-label="Stun target" value={choiceTargetId} onChange={(e) => setChoiceTargetId(e.target.value)}><option value="">Stun target…</option>{troupe.creatures.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>}
@@ -615,7 +705,12 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
         </div>
       )}
 
-      {phase.kind === 'ended' && <div className="form"><h3>Game over — {state.phase.result?.winner ?? 'ended'}</h3><pre>{JSON.stringify(state.phase.result, null, 2)}</pre></div>}
+      {phase.kind === 'ended' && (
+        <div className="form">
+          <h3>Game over — {state.phase.result?.winner === 'draw' ? 'draw' : state.phase.result?.winner === 'world' ? 'World wins' : state.phase.result?.winner === 'troupe' ? 'Troupe wins' : 'ended'}</h3>
+          <p className="muted">Troupe {state.phase.result?.troupeScore ?? 0} — World {state.phase.result?.worldScore ?? 0}{state.phase.result?.reason ? ` · ${state.phase.result.reason}` : ''}</p>
+        </div>
+      )}
 
       <details><summary>Advanced command</summary>
         <textarea value={jsonCmd} onChange={(e) => setJsonCmd(e.target.value)} placeholder='{"type":"DayAction","action":{"kind":"SteerSituation","situationId":"s1"}}' />
@@ -625,12 +720,22 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
   );
 }
 
+function describeEvent(e: any): string {
+  const type = String(e.type ?? '').replace(/([a-z])([A-Z])/g, '$1 $2');
+  const p = e.payload ?? {};
+  const bits: string[] = [];
+  for (const key of ['seat','amount','count','capability','outcome','stage','position','reason','rulesName','definitionId','situationId','cardId','marker','intel','score']) {
+    if (p[key] !== undefined && p[key] !== null && typeof p[key] !== 'object') bits.push(`${key}: ${p[key]}`);
+  }
+  return bits.length ? `${type} — ${bits.join(', ')}` : type;
+}
+
 function EventLog({ events }: { events: any[] }) {
   return (
     <section className="card log">
       <h2>Event log</h2>
       <div className="loglist">
-        {events.slice(-80).reverse().map((e) => <div key={e.seq}><b>{e.type}</b> {e.payload && Object.keys(e.payload).length ? <span className="muted">{JSON.stringify(e.payload)}</span> : null}</div>)}
+        {events.slice(-80).reverse().map((e) => <div key={e.seq}>{describeEvent(e)}</div>)}
       </div>
     </section>
   );

@@ -48,7 +48,7 @@
 | World-conclusion "printed effect" | AFT-07 | none exists in base data (RC1.0 removed it); rewards are the only payload; engine ignores the phrase |
 | 2 World Plans print Window + effect on one line | REF-01 | parser stores both `window` and `behaviour`; consumers use `behaviour.primitives` |
 | Non-standard keyword "Cheap (its own intervention) 1" | REF-03 | normalized to `cheap.ownIntervention:1` data flag; interpretation in card catalogue |
-| Potent-effective prose values | REF-04 | engine derives effective level from `potent` at application; raw prose retained in `rulesText` |
+| Potent-effective prose values | REF-04 | resolved: engine applies printed Potent N to qualifying +1 intervention effects at declaration (data also carries effective values); raw prose retained in `rulesText` |
 | Situations duplicated in `cards.json` index | REF-07 | accepted: situations are indexed by both datasets for lookup convenience; single source of truth is `situations.json` |
 | Default power windows / Bailiff's New Posting / forced-choice step 2b | REF-08/09/10 | handled in `card-catalogue.md` primitives; cross-spec step 2b frozen in protocol §9 |
 | Practical Deputy module flag | REF-11 | `moduleOnly:true`; base behaviour is the printed Force option |

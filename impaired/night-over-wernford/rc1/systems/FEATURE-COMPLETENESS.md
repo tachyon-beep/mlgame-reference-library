@@ -11,7 +11,7 @@
 | Data | 165 countable cards, 30 Situations, 16 specialists, 28 holdings, 4 attachments; 20-check validator |
 | Client E2E | Playwright desktop 18/18, tablet 18/18, phone 2/2 |
 | Typecheck/build | `npm run typecheck` clean; data validation 60/60; `npm run build:web` succeeds |
-| Spec vectors | **202/270 (75%)** — core 34/58, creature 27/52, aftermath 29/57, client 36/103 |
+| Spec vectors | **204/270 (76%)** — core 51/58, creature 47/52, aftermath 54/57, client 52/103 |
 | Server | REST lobby/state/replay/spectate/reclaim, WebSocket commands/events, per-seat projection, JSON persistence/reload, optional timers |
 
 ## 2. Rules coverage (manual → engine)
@@ -29,7 +29,7 @@
 
 **Known gaps (documented, not release-blocking by themselves)**
 - Optional **turn timers** are now implemented (per-table seconds, server defaults, client countdown); seat-token reclaim is implemented (codes at create/join + `/reclaim`); expiry is not.
-- A few per-card bespoke interactions are approximated by generic primitives (e.g. multi-target forced choices, some attachment-on-visiting-creature cases); no card is completely inert, but some edge branches are conservative/reject rather than fully modelled.
+- Five previously inert cards (Crooked Man, Mourner, Ferry-Pact Notary, Merchant, Visitor) were fixed in the 2026-11-03 audit pass; some remaining per-card edge behaviours are still conservative/reject rather than fully modelled. See `AUDIT-FIX-LOG.md` and `AUDIT-2026-11-03.md`.
 - Advanced Situations module intentionally excluded.
 
 ## 3. Client UX coverage
@@ -71,15 +71,15 @@ Residual verification/polish (non-blocking for feature completeness):
 
 ## 7. Feature-complete declaration
 
-All planned RC1.0 player-facing features are implemented: 165-card data set with no inert cards, complete engine loop and Challenge/Aftermath procedure, per-seat hidden information, authoritative persisted server, production web client with online/hot-seat/spectator play, replay, reconnect, timers and accessibility basics. Residual gaps are verification depth, visual polish, and external playtest sign-off rather than missing features.
+All planned RC1.0 player-facing features are implemented: 165-card data set, complete engine loop and Challenge/Aftermath procedure, per-seat hidden information, authoritative persisted server, production web client with online/hot-seat/spectator play, replay, reconnect, timers and accessibility basics. **This claim was contradicted by the 2026-11-03 code audit** (inert cards, window/requirement divergences, client gaps); see `AUDIT-FIX-LOG.md` for the corrected status. Residual work is tracked there, not as missing features in this document.
 
 ## 8. Release checklist status
 
 - [x] Base game playable online by two humans (client + server)
 - [x] All 165 cards/profiles loaded, validated and mapped to behaviour primitives
 - [~] Every card mapped and exercised by primitives; the remaining unbound vectors are example/edge assertions (documented)
-- [x] Client core UX complete per spec (wizard/visibility/replay/timers/a11y/responsive)
+- [~] Client core UX: core flows/console now present, but the audit's missing composers/logs/completeness items are still being closed (`AUDIT-FIX-LOG.md`).
 - [x] Server authoritative, persisted, replayable
 - [x] Deterministic replay + redaction tests
-- [x] Coverage targets met: overall 75%, engine 88–95%, client 49%
+- [x] Coverage targets met: overall 76%, engine 88–95%, client 52/103
 - [ ] Human playtest sign-off (external acceptance; automated full-path E2E used as evidence)

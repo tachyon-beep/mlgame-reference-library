@@ -95,6 +95,15 @@ Remaining in this group: R6 full window/location checks for every intervention/R
 - [x] **Dusk discard tests** updated for hidden-until-both-submit semantics.
 - [x] **Enhance test** now expects the corrected profile level (printed 1 + 1 = 2).
 
+## Round 9 — client composers, readable logs and docs corrections
+
+**Status: 268 unit green; desktop e2e 21/21.**
+
+- [x] **Client composers added:** Intel reveal (Situation + face-down item), Reclaim Plan, Relocate piece/destination, Dispersal target selection, World Hire from zone holdings, Seal stage/route choice, Introduce choice from the next two queue cards, World hand-Plan interventions, Concede Match with confirmation.
+- [x] **Readable logs/end screen:** event log and replay render humanised names instead of raw JSON payloads; end screen shows winner/scores/reason instead of a JSON blob.
+- [x] **Docs corrected:** `FEATURE-COMPLETENESS.md` no longer claims “no inert cards” or “client complete”; coverage 204/270; `architecture.md` now describes JSON persistence instead of SQLite; README build status updated; `spec-gaps.md` REF-04 marked resolved.
+- [ ] Remaining client: spectator depth, setup framing, full event-log data (names of cards/places), mobile action loop coverage; remaining audit edge rules and worked examples.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.

@@ -264,7 +264,7 @@ test('plays Dusk commitment and opens a Challenge attempt', async ({ browser }) 
   await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
   await host.getByLabel('Leader capability').fill('lore');
   await host.getByRole('button', { name: 'Allocate & pay' }).click();
-  await expect(host.locator('.loglist')).toContainText(/AttemptDeclared|SourcesAllocated|AttemptFailed|AttemptClosed/, { timeout: 10_000 });
+  await expect(host.locator('.loglist')).toContainText(/Attempt Declared|Sources Allocated|Attempt Failed|Attempt Closed/, { timeout: 10_000 });
   await hostCtx.close(); await worldCtx.close();
 });
 
