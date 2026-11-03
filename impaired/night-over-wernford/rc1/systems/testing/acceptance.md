@@ -5,11 +5,11 @@ Each scenario is implemented as an automated test (engine integration and/or Pla
 
 ## Test gates (must all be green)
 
-1. `python3 systems/data/tools/validate.py` → all PASS (data + counts + source trace; 61 checks at `4f79012`). *Status: implemented — runs in CI alongside the TypeScript `npm run validate:data` (56/56, `packages/data/src/validate-cli.ts`, a separate check set on canonical `systems/data`) and `node scripts/sync-data.mjs --check` (no drift).*
-2. Engine vectors: CORE 58, CREAT 52, AFT 57 → all pass; determinism replay hash equality.
-3. Client/UX vectors: 103 → all pass in Playwright (desktop + tablet viewport). *Status: partially implemented — 34/103 CLIENT-UX vectors are bound (see `VECTOR-COVERAGE.md`; a vector counts only when its ID is in the title of a test in a CI-run Playwright project). CI runs the `desktop`, `tablet` and `phone` projects (at `4f79012`: desktop 28 passed + 1 seed-conditional skip, tablet 28 + 1 skip, phone 2/2).*
-4. Redaction fuzz: no client payload contains `private:other` or `server` fields (generated from visibility schema).
-5. Replay: every E2E game replays to an identical state hash.
+1. `python3 systems/data/tools/validate.py` → all PASS (data + counts + source trace + effect-primitive payloads; 68 checks at `700ec6b`; 60 at `4f79012`). *Status: implemented — runs in CI alongside the TypeScript `npm run validate:data` (64/64, `packages/data/src/validate-cli.ts`, a separate check set on canonical `systems/data`) and `node scripts/sync-data.mjs --check` (no drift).*
+2. Engine vectors: CORE 58, CREAT 52, AFT 57 → all pass; determinism replay hash equality. *Status: partial — 156 engine vectors are bound and pass (core 54/58, creatures-holdings 47/52, aftermath 55/57); 11 remain unbound (listed in `VECTOR-COVERAGE.md`). Each bound vector must make ≥1 assertion (runtime and own; `vector-harness.test.ts`). Replay-hash determinism is checked by the invariant fuzz (`invariants.test.ts`, run-twice/replay) and `hidden-info.test.ts`.*
+3. Client/UX vectors: 103 → all pass in Playwright (desktop + tablet viewport). *Status: partially implemented — 34/103 CLIENT-UX vectors are bound (see `VECTOR-COVERAGE.md`; a vector counts only when its ID is in the title of a test in a CI-run Playwright project). CI runs the `desktop`, `tablet` and `phone` projects (at `700ec6b`: desktop 29 passed + 1 seed-conditional skip, tablet 30/30, phone 3/3).*
+4. Redaction fuzz: no client payload contains `private:other` or `server` fields (generated from visibility schema). *Status: implemented differently — `packages/engine/test/hidden-info.test.ts` plays 7 seeded bot games and checks every event/state/legal projection for both seats and an observer (plus perturbed-secret non-interference); it is play-driven, not generated from a visibility schema.*
+5. Replay: every E2E game replays to an identical state hash. *Status: partial — the server replays a recorded bot game and compares `replayHash` (`apps/server/test/platform.test.ts`), and every table is replay-verified on load; the Playwright suite makes no hash assertion.*
 6. Accessibility smoke: keyboard-only path through a full turn; axe AA scan on main screens. *Status: partial — e2e has keyboard tests (lobby reachability/labels; a keyboard Day action with live error announcement), not a full keyboard-only turn; **no axe scan** (axe is not a dependency). Aspirational.*
 7. Performance: 10-cycle replay <50 ms engine; command <5 ms; UI action <100 ms. *Status: aspirational — no performance test or benchmark exists.*
 
@@ -76,4 +76,4 @@ Each scenario is implemented as an automated test (engine integration and/or Pla
 
 ## Release checklist
 
-- [ ] all gates green; [ ] E2E-01..E2E-14 automated; [ ] data validator all PASS (61 checks at `4f79012`); [ ] no open `SPEC-GAP` above Minor; [ ] version pinned `RC1.0.0`; [ ] event log/snapshot migration documented; [ ] accessibility audit; [ ] one human-vs-human playtest recorded.
+- [ ] all gates green; [ ] E2E-01..E2E-14 automated; [x] data validators all PASS (python 68/68, TypeScript 64/64 at `700ec6b`); [ ] no open `SPEC-GAP` above Minor; [ ] version pinned `RC1.0.0`; [ ] event log/snapshot migration documented; [ ] accessibility audit; [ ] one human-vs-human playtest recorded.

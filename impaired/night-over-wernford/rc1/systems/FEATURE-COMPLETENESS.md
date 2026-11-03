@@ -5,13 +5,13 @@
 
 ## 1. Evidence snapshot
 
-Figures re-measured on branch `audit-fixes-2` at `4f79012` (2026-11-03, audit round 3). Re-run the commands rather than trusting this table.
+Figures re-measured at `700ec6b` (branch `r5-data`, round 5 data/tooling, 2026-11-04). Re-run the commands rather than trusting this table.
 
 | Area | Evidence |
 |---|---|
-| Engine/unit/integration | `npm test` — **601 passing** across 19 files: engine 501 (vector harness 159 tests binding 156 engine vectors, 135 printed-window cases, 20 worked-example tests, hidden-information invariant suite, legal-command property tests, malformed-command fuzz), data 27, server 39, web 34 |
-| Data | 165 countable cards, 30 Situations, 16 specialists, 28 holdings, 4 attached permanents; `npm run validate:data` **56/56** checks on canonical `systems/data` (counts derived from the card entries and cross-checked against `meta.counts`); `python3 systems/data/tools/validate.py` **61 PASS**; `sync-data --check` ok (all three in CI) |
-| Client E2E | Playwright desktop / tablet / phone projects (`e2e/client.spec.ts`, `e2e/phone.spec.ts`) — desktop **28 passed + 1 seed-conditional skip**, tablet **28 + 1 skip**, phone **2/2**; CI runs all three projects |
+| Engine/unit/integration | `npm test` — **952 passing** across 28 files: engine 545 (vector harness 160 tests binding 156 engine vectors with per-vector assertion floors, 135 printed-window cases, 20 worked-example tests, hidden-information invariant suite, legal-command property tests, malformed-command fuzz), data 138 (incl. a 52-case mutation corpus run against both data validators), server 53, web 207, testkit 9 |
+| Data | 165 countable cards, 30 Situations, 16 specialists, 28 holdings, 4 attached permanents; `npm run validate:data` **64/64** checks on canonical `systems/data` (counts derived from the card entries and cross-checked against `meta.counts`); `python3 systems/data/tools/validate.py` **68/68**; effect-primitive payloads closed per type (`packages/data/src/primitives.ts`, schema generated, `schema:primitives --check`); `sync-data --check` ok (all in CI) |
+| Client E2E | Playwright desktop / tablet / phone projects (`e2e/client.spec.ts`, `e2e/phone.spec.ts`) — desktop **29 passed + 1 seed-conditional skip**, tablet **30/30**, phone **3/3**; CI runs all three projects in one invocation with `failOnFlakyTests` |
 | Typecheck/build | `npm run typecheck` clean (packages, server, `apps/web` `.tsx` via its own tsconfig, `e2e`, Playwright config, `scripts`); `npm run build:web` runs in CI before e2e (not re-run for this document) |
 | Spec vectors | `npm run vectors:coverage` → see `systems/testing/VECTOR-COVERAGE.md` (at time of writing **190/270, 70%** — core 54/58, creatures-holdings 47/52, aftermath 55/57, client 34/103; a client vector counts only when its ID is in the title of a test in a CI-run Playwright project — comment tags no longer count, which is why the figure fell from the earlier 204/270; CI enforces per-suite floors with `--check`) |
 | Server | REST lobby/state/replay/spectate/reclaim, WebSocket commands/events, per-viewer projected events, JSON persistence with real reload, optional timers (DEC-GAME-07), rate limits (DEC-GAME-08); protocol documented as shipped in `protocol.md` v0.2 |

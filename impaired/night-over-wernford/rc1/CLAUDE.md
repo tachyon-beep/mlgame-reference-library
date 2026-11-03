@@ -16,6 +16,7 @@ npm install
 npm run validate:data        # pure validateData() over canonical systems/data (schema, counts, cross-references)
 node scripts/sync-data.mjs --check   # packages/data copies must be byte-identical to systems/data
 npm run sync:data            # regenerate packages/data/{data,schema} from systems/data (source of truth)
+npm run schema:primitives    # regenerate card.schema.json $defs.effect from packages/data/src/primitives.ts (then sync:data; `-- --check` verifies)
 npm run typecheck            # tsc: packages + server, web .tsx, e2e + playwright config, scripts (4 projects)
 npm test                     # vitest: engine, data, server, web unit tests, executable vectors
 npx vitest run packages/engine/test/night.test.ts      # single test file
@@ -30,7 +31,7 @@ python3 systems/data/tools/validate.py   # independent python validator (pip ins
 python3 .team/verify_register.py         # re-check analysis evidence quotes at cited manual lines
 ```
 
-CI (`.github/workflows/ci.yml`, Node 24 + Python 3.12): sync-data --check → validate:data → validate.py → typecheck → test → vectors:coverage --check → build:web → Playwright desktop, tablet, phone. Playwright browsers live in `.playwright-browsers`.
+CI (`.github/workflows/ci.yml`, Node 24 + Python 3.12): npm audit --omit=dev → sync-data --check → schema:primitives --check → validate:data → validate.py → typecheck → test (incl. the two-validator data mutation corpus, which needs python3 + jsonschema) → vectors:coverage --check → build:web → one Playwright run of desktop, tablet, phone (`CI=1 E2E_PREBUILT=1`, failOnFlakyTests); separate `docker` job builds the image and probes `/health`. `E2E_PORT` overrides the e2e port (default 3100). Playwright browsers live in `.playwright-browsers`.
 
 TypeScript is run directly via `tsx`; packages export `./src/index.ts` (no build step for libraries). Imports use explicit `.ts` extensions.
 
@@ -38,7 +39,7 @@ TypeScript is run directly via `tsx`; packages export `./src/index.ts` (no build
 
 Layered, with rules living **only** in the engine:
 
-- **`packages/data`** (`@rc1/data`) — loads card/Situation JSON; `CardDatabase.load()` gives typed lookups; `validateData()` (pure, in `validate.ts`; CLI in `validate-cli.ts`) runs the schema + invariant checks. No rules logic. **Edit data in `systems/data/`**, then `npm run sync:data`.
+- **`packages/data`** (`@rc1/data`) — loads card/Situation JSON; `CardDatabase.load()` gives typed lookups; `validateData()` (pure, in `validate.ts`; CLI in `validate-cli.ts`) runs the schema + invariant checks. No rules logic. Effect-primitive payloads are closed per `type` in `primitives.ts` (the schema's `$defs.effect` is generated from it). **Edit data in `systems/data/`**, then `npm run sync:data`.
 - **`packages/engine`** (`@rc1/engine`) — pure, deterministic reducer. Public API in `src/index.ts`: `createGame`, `reduce(ctx, state, command, actor?)`, `legalCommands`, `project` (per-seat redaction), `replayHash`, `replay` (accepts `{command, actor}` steps). No I/O, no timers; randomness only from `rng.ts` (sfc32, seeded from `state.meta.seed`; DEC-STACK-10). Key modules:
   - `validate.ts` — command shape check run first in `reduce` (malformed commands are rejected, never thrown).
   - `reduce.ts` dispatches to `phases.ts` (setup/Dawn/Day/Dusk/Aftermath) and `challenge.ts` (Night, Challenge steps, interventions/Replies).

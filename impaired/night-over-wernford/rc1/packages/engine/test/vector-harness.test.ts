@@ -11,8 +11,8 @@ import { expectRejected } from '@rc1/testkit/vitest';
  *     in expectRejected and shared helpers such as the worked-example players), and
  *  2. contain >= 1 own assertion lexically in registry.ts (its `run` body, or the registry-local helper it names),
  *     unless DELEGATES lists it with the external helper that asserts on its behalf (floor 1 still applies at runtime).
- * Exemption entries are checked for staleness. The floor is deliberately 1: ~20 vectors make exactly one assertion today;
- * raising it means strengthening those vectors one by one (tracked in systems/AUDIT-FIX-LOG.md, Round 5).
+ * Exemption entries are checked for staleness. The floor is deliberately 1: 28 vectors make exactly one assertion today;
+ * raising it means strengthening the 28 single-assertion vectors one by one (tracked in systems/AUDIT-FIX-LOG.md, Round 5).
  */
 const RUNTIME_FLOOR = 1;
 const DELEGATES: Record<string, string> = {
