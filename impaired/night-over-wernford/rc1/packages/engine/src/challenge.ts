@@ -385,7 +385,8 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   if (eff!.stun) {
     const targetId = choices.targetId ? String(choices.targetId) : '';
     const target = local.players.troupe.creatures.find((c) => c.id === targetId);
-    if (!target) return fail(state, 'ILLEGAL_TARGET', 'Name a Stun target.');
+    if (!target || !local.night!.party.includes(targetId)) return fail(state, 'ILLEGAL_TARGET', 'Name a committed Stun target.');
+    if (targetId === a.leaderId) return fail(state, 'ILLEGAL_TARGET', 'The leader can never be Stunned.');
   }
   if (eff!.suppress) {
     const targetId = choices.targetId ? String(choices.targetId) : '';

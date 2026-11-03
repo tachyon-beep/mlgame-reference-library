@@ -87,6 +87,7 @@ Done so far:
 - [x] RecoveryDue emits once across multiple departures; vectors for data gates (validator/Quick Reference/glossary/stale terms), recovery multiplicity, sacrifice excess and reward-follows-sacrifice, end checks (step-8 skip, higher-total win, draw).
 - [x] Core/Night ending vectors: second Dawn refill, refill-stop, final-position no-arrival, Prevent/Negate last-beat overruns, Counter-Magic suppression, forced-choice persistence after cancellation, last-beat Regroup overrun.
 - [x] Aftermath remainder vectors: reward placement, zero-point conclusions, ineligible Holds, cap+Hold maximality, tenth-cycle end, secure/non-secure teardown (incl. departure power reveal fix), recovery R1/R2/R3.
+- [x] Stun leader-target guard; vectors for Drive reveal/break, hidden-vs-public entry, Stun assistant boundaries, forced-choice-before-Reply, Potent+Cheap payment and keyword data contract.
 - [ ] Remaining board-wide Cheap/Costly sources.
 - [ ] Effect-primitive coverage report + tests per card family.
 

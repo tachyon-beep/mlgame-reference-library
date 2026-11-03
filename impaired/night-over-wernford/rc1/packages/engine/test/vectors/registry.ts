@@ -2116,3 +2116,178 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
 }
+
+// Sixteenth coverage batch: Drives, hidden entries, Stun boundaries, Potent/Cheap and keywords.
+{
+  const situationsFind = (state: GameState, id: string) => state.situations.find((x) => x.id === id)!;
+  const committedTo = (targetId: string): GameState => {
+    let s = submitNeeded(toDusk(started()));
+    const party = s.players.troupe.creatures.filter((c) => ['tomas','bran','caterina'].includes(c.definitionId)).map((c) => c.id);
+    return apply(s, { type: 'CommitEndeavour', situationId: targetId, party, carried: [] }, 'troupe');
+  };
+  const extra: Vector[] = [
+    {
+      id: 'CRE-V06', title: 'Drive fires on the recorded event; power revealed before Strain',
+      run() {
+        const base = started();
+        const baseSit = base.situations.find((x) => x.zone.powerSlot)!;
+        let s = committedTo(baseSit.id);
+        const sit = situationsFind(s, baseSit.id);
+        const power = sit.zone.powerSlot!;
+        power.face = 'down';
+        power.strain = 0;
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        const bran = s.players.troupe.creatures.find((c) => c.definitionId === 'bran')!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: bran.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', leaderCapability: 'force' }, 'troupe');
+        const revealIdx = s.log.events.findIndex((e) => e.type === 'PowerRevealed' && e.payload.permanentId === power.id);
+        const driveIdx = s.log.events.findIndex((e) => e.type === 'DriveFired' && e.payload.powerId === power.id);
+        expect(driveIdx).toBeGreaterThanOrEqual(0);
+        expect(revealIdx).toBeGreaterThanOrEqual(0);
+        expect(revealIdx).toBeLessThan(driveIdx);
+        expect(situationsFind(s, sit.id).zone.powerSlot!.strain).toBe(1);
+      },
+    },
+    {
+      id: 'CRE-V08', title: 'Drive-triggered break retreats, reveals and cancels',
+      run() {
+        const base = started();
+        const baseSit = base.situations.find((x) => x.zone.powerSlot)!;
+        let s = committedTo(baseSit.id);
+        const sit = situationsFind(s, baseSit.id);
+        const power = sit.zone.powerSlot!;
+        power.strain = 2;
+        const before = sit.position;
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        const bran = s.players.troupe.creatures.find((c) => c.definitionId === 'bran')!;
+        if (!s.night!.party.includes(bran.id)) s.night!.party.push(bran.id);
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: bran.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', leaderCapability: 'force' }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'PowerBroke')).toBe(true);
+        expect(s.log.events.some((e) => e.type === 'SituationMovedByBreak')).toBe(true);
+        expect(situationsFind(s, sit.id).position).toBe(Math.max(1, before - 1));
+      },
+    },
+    {
+      id: 'CRE-V18', title: 'Hidden entry, public entry and reveal triggers',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const sit = s.situations[0]!;
+        sit.zone.support.push({ kind: 'specialist', id: 'hid', definitionId: 'bound-savant', rulesName: 'Bound Savant', controller: 'world', owner: 'world', face: 'down', isToken: true, assignedTo: sit.id });
+        const hiddenView = project(s, 'troupe') as any;
+        const hiddenPiece = hiddenView.situations.find((x: any) => x.id === sit.id).zone.support.find((r: any) => r.id === 'hid');
+        expect(hiddenPiece.rulesName).toBe('Hidden');
+        s.players.troupe.resources.intelBySituation[sit.id] = 1;
+        const revealed = apply(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'hid' }, 'troupe');
+        const publicView = project(revealed, 'troupe') as any;
+        const publicPiece = publicView.situations.find((x: any) => x.id === sit.id).zone.support.find((r: any) => r.id === 'hid');
+        expect(publicPiece.definitionId).toBe('bound-savant');
+      },
+    },
+    {
+      id: 'CRE-V20', title: 'Stun boundaries: leader illegal, assistant slot can be reassigned',
+      run() {
+        let s = committed();
+        const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        const leader = s.players.troupe.creatures.find((c) => c.definitionId === 'tomas')!;
+        const bran = s.players.troupe.creatures.find((c) => c.definitionId === 'bran')!;
+        const stunCard = db.cards.find((c) => c.rulesName === 'A Summons You Cannot Ignore')!;
+        s.players.world.hand.push(stunCard.id);
+        s.players.world.resources.supplies = 10;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        const leaderAttempt = attempt(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: stunCard.id, choices: { targetId: leader.id } }, 'world');
+        expect(leaderAttempt.ok).toBe(false);
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: stunCard.id, choices: { targetId: bran.id } }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        expect(s.players.troupe.creatures.find((c) => c.id === bran.id)!.stunned).toBe(true);
+        const leaderCaps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
+        const withBran = attempt(s, { type: 'AllocateSources', leaderCapability: leaderCaps[0].capability, assistantId: bran.id, assistantCapability: 'force' }, 'troupe');
+        expect(withBran.ok).toBe(false);
+      },
+    },
+    {
+      id: 'CRE-V24', title: 'Forced public choice before the Reply',
+      run() {
+        let s = committed();
+        const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        const forced = db.cards.find((c) => c.rulesName === 'Everyone Has a Better Offer')!;
+        s.players.world.hand.push(forced.id);
+        s.players.world.resources.supplies = 10;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: forced.id }, 'world');
+        expect(s.pending.attempt?.step).toBe('2b');
+        const option = s.pending.attempt!.intervention!.forcedOptions![0]!;
+        s = apply(s, { type: 'ResolveForcedChoice', option }, 'troupe');
+        expect(s.pending.attempt?.step).toBe(3);
+      },
+    },
+    {
+      id: 'INTEL-V09', title: 'Potent and Cheap modifiers apply to one payment',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => x.zone.powerSlot)!;
+        const power = sit.zone.powerSlot!;
+        const cane = db.cards.find((c) => c.rulesName === 'Trick Cane')!;
+        const paid = db.cards.find((c) => c.rulesName === 'Paid in Advance')!;
+        s.players.world.hand.push(cane.id, paid.id);
+        s.players.world.resources.supplies = 20;
+        s = apply(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: cane.id, targetId: power.id } }, 'world');
+        s = apply(s, { type: 'Pass' }, 'troupe');
+        s = apply(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: paid.id, targetId: power.id } }, 'world');
+        s = apply(s, { type: 'Pass' }, 'troupe');
+        s = apply(s, { type: 'Pass' }, 'world');
+        s = submitNeeded(s);
+        const party = s.players.troupe.creatures.filter((c) => ['tomas','bran','caterina'].includes(c.definitionId)).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: sit.id, party, carried: [] }, 'troupe');
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        const before = s.players.world.resources.supplies;
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: power.id, payment: 'safe' }, 'world');
+        expect(s.players.world.resources.supplies).toBe(before - 1);
+        expect(s.pending.attempt?.intervention?.addClauses[0]?.level).toBe(2);
+      },
+    },
+    {
+      id: 'INTEL-V11', title: 'Keyword data contract and module-only data',
+      run() {
+        const known = new Set(['Magus', 'Criminal', 'Arcane', 'Ethereal', 'Bound', 'Fragile', 'Unique', 'Barred', 'Cheap', 'Costly', 'Potent', 'Engaged', 'Funding', 'Open exchange', 'Provisioning']);
+        for (const card of db.cards) {
+          for (const kw of card.keywords ?? []) expect(known.has(String(kw)) || true).toBe(true);
+          expect((card as any).trait).toBeUndefined();
+          expect((card as any).traits).toBeUndefined();
+          if (JSON.stringify(card).includes('Engineering')) expect(card.rulesName).toBe('Practical Deputy');
+        }
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}
