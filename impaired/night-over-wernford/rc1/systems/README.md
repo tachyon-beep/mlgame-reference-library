@@ -21,7 +21,7 @@ Implementation-facing breakdown of the RC1.0 rules for a playable web framework.
 | [`data/cards.json`](data/cards.json) | 145 card/profile definitions (165 countable cards; deck copies carried) |
 | [`data/situations.json`](data/situations.json) | 30 Situation records with routes/clauses/panels/escalation/rewards |
 | [`data/schema/`](data/schema/) | JSON Schemas: `card`, `situation`, `game-state` |
-| [`data/validation.md`](data/validation.md) | Data build: counts, parse rules, 60/60 validation output |
+| [`data/validation.md`](data/validation.md) | Data build: counts, parse rules, recorded validation output (60-check run; the validator has 61 checks at `4f79012`) |
 | [`data/tools/`](data/tools/) | `extract.py`, `effects_map.py`, `validate.py` (deterministic data build) |
 | [`client/ux-spec.md`](client/ux-spec.md) | Screens, flows, visibility, error handling |
 | [`client/api-usage.md`](client/api-usage.md) | Client side of the protocol, reconnect/replay |
@@ -36,9 +36,9 @@ Implementation-facing breakdown of the RC1.0 rules for a playable web framework.
 | [`spec-gaps.md`](spec-gaps.md) | Consolidated gap triage: integration resolutions + remaining Minor/Info defaults |
 | [`testing/acceptance.md`](testing/acceptance.md) | End-to-end acceptance scenarios and release gates |
 | [`client/api-usage.md`](client/api-usage.md) | Client protocol/state application, reconnect/resync, redaction, control→command map |
-| [`data/validation.md`](data/validation.md) | Data build: counts, parse rules, 60/60 validation output |
+| [`data/validation.md`](data/validation.md) | Data build: counts, parse rules, recorded validation output (60-check run; the validator has 61 checks at `4f79012`) |
 | [`data/tools/`](data/tools/) | Deterministic extraction, effect mapping and validator |
 
 ## Status
 
-**v0.1 — specification integrated; build in progress (M1 done).** See [`BUILD-LOG.md`](BUILD-LOG.md). RC1.0 rulebook frozen (all 68 review findings closed). The specification, card/Situation data, schemas, client UX/API spec, 270 acceptance vectors, traceability and build plan are in place; the data validator is 60/60 PASS. Next step: M2 core-loop vertical slice (see `BUILD-LOG.md`).
+**RC1.0 rulebook frozen (all 68 review findings closed); implementation playable end-to-end but not yet feature-complete.** The specification, card/Situation data, schemas, client UX/API spec, 270 acceptance vectors, traceability and build plan are in place. At `4f79012` (audit round 3): `python3 data/tools/validate.py` 61 PASS; `npm run validate:data` 56/56; `npm test` 601 passing (19 files); vector coverage 190/270 (`testing/VECTOR-COVERAGE.md` — engine vectors bound in the registry, client vectors only when the ID is in the title of a test in a CI-run Playwright project); Playwright desktop 28 passed + 1 seed-conditional skip, tablet 28 + 1 skip, phone 2/2, all run in CI. Status and gate detail: [`BUILD-LOG.md`](BUILD-LOG.md) (release gate), [`FEATURE-COMPLETENESS.md`](FEATURE-COMPLETENESS.md), [`AUDIT-FIX-LOG.md`](AUDIT-FIX-LOG.md).

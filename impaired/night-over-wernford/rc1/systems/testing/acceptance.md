@@ -5,9 +5,9 @@ Each scenario is implemented as an automated test (engine integration and/or Pla
 
 ## Test gates (must all be green)
 
-1. `python3 systems/data/tools/validate.py` → 60/60 PASS (data + counts + source trace). *Status: passes when run locally, but **not run in CI** (a CI step is pending in a round-3 batch); CI's data gate is the TypeScript `npm run validate:data` (`packages/data/src/validate-cli.ts`), a separate, smaller check set.*
+1. `python3 systems/data/tools/validate.py` → all PASS (data + counts + source trace; 61 checks at `4f79012`). *Status: implemented — runs in CI alongside the TypeScript `npm run validate:data` (56/56, `packages/data/src/validate-cli.ts`, a separate check set on canonical `systems/data`) and `node scripts/sync-data.mjs --check` (no drift).*
 2. Engine vectors: CORE 58, CREAT 52, AFT 57 → all pass; determinism replay hash equality.
-3. Client/UX vectors: 103 → all pass in Playwright (desktop + tablet viewport). *Status: partially implemented — only some CLIENT-UX vectors have e2e tests (see `VECTOR-COVERAGE.md`); CI runs the Playwright `desktop` project only (`tablet`/`phone` projects exist in `playwright.config.ts` but run only locally).*
+3. Client/UX vectors: 103 → all pass in Playwright (desktop + tablet viewport). *Status: partially implemented — 34/103 CLIENT-UX vectors are bound (see `VECTOR-COVERAGE.md`; a vector counts only when its ID is in the title of a test in a CI-run Playwright project). CI runs the `desktop`, `tablet` and `phone` projects (at `4f79012`: desktop 28 passed + 1 seed-conditional skip, tablet 28 + 1 skip, phone 2/2).*
 4. Redaction fuzz: no client payload contains `private:other` or `server` fields (generated from visibility schema).
 5. Replay: every E2E game replays to an identical state hash.
 6. Accessibility smoke: keyboard-only path through a full turn; axe AA scan on main screens. *Status: partial — e2e has keyboard tests (lobby reachability/labels; a keyboard Day action with live error announcement), not a full keyboard-only turn; **no axe scan** (axe is not a dependency). Aspirational.*
@@ -76,4 +76,4 @@ Each scenario is implemented as an automated test (engine integration and/or Pla
 
 ## Release checklist
 
-- [ ] all gates green; [ ] E2E-01..E2E-14 automated; [ ] data validator 60/60; [ ] no open `SPEC-GAP` above Minor; [ ] version pinned `RC1.0.0`; [ ] event log/snapshot migration documented; [ ] accessibility audit; [ ] one human-vs-human playtest recorded.
+- [ ] all gates green; [ ] E2E-01..E2E-14 automated; [ ] data validator all PASS (61 checks at `4f79012`); [ ] no open `SPEC-GAP` above Minor; [ ] version pinned `RC1.0.0`; [ ] event log/snapshot migration documented; [ ] accessibility audit; [ ] one human-vs-human playtest recorded.

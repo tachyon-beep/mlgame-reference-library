@@ -2,7 +2,36 @@
 
 Tracks the work against `systems/AUDIT-2026-11-03.md`. Newest first.
 
-Two passes are recorded here. **Audit round 2** (next section) is an independent re-review of the first pass, carried out on branch `audit-fixes-2` from `ff1af17`. The numbered "Round 1 … Round 14" sections further down are the **first** pass; they are kept as written, but where round 2 found a claim false it says so below — read them with that list in mind.
+Three passes are recorded here. **Audit round 3** (next section) triages the external review `CODE-REVIEW.md` against this branch. **Audit round 2** is an independent re-review of the first pass, carried out on branch `audit-fixes-2` from `ff1af17`. The numbered "Round 1 … Round 14" sections further down are the **first** pass; they are kept as written, but where round 2 found a claim false it says so below — read them with that list in mind.
+
+## Audit round 3 — external review triage and fixes (branch `audit-fixes-2`)
+
+**Source:** the external implementation review `CODE-REVIEW.md` (baseline `ff1af17`; lead + four area reviewers, repros under `review/`), triaged against this branch after round 2. Of its findings: **48 open and legitimate** (fixed below), **~50 already fixed** by round 2, **4 not legitimate** — deliberate protocol decisions recorded as DEC-GAME-09 (`protocol.md` v0.2 §10) — and **~28 deferred** to a later enhancements pass (product/UX enhancements, architecture investments). Round-3 commits are `2006d3a..4f79012`.
+
+### What round 3 fixed (by commit)
+
+- **Server — `8cdad5a`:** request URLs parsed with a fixed base inside `try` and the upgrade handler wrapped, so a malformed `Host` or target no longer kills the process (SRV-P0-1; 83-case raw fuzz clean); `startServer` is async and rejects on `EADDRINUSE`/invalid `PORT`, graceful `SIGTERM`; `validateData()` runs at startup and the server refuses invalid data (DAT-P1-2); reclaim issues a fresh single-use code (rolled back on a failed save); JSON responses `no-store`, no wildcard CORS. Docs: RNG as built (DEC-STACK-10), testkit/logging/SQLite claims corrected, acceptance gates marked implemented / partial / aspirational.
+- **Tooling — `0047714`:** `vector-coverage.mjs` is AST-based; client vectors count **only** when the ID is in the title of a test in a CI-run Playwright project; `--check` enforces per-suite floors and rejects phantom IDs and a stale `VECTOR-COVERAGE.md` (DAT-P0-1). `sync-data --check` (byte drift) in CI; `validate-cli` checks canonical `systems/data` (DAT-P1-1); 11 new cross-reference/invariant checks in `validateData` (56 total), each mutation-tested, with the primitive vocabulary shared with the engine coverage gate (DAT-P1-3); `types.ts` aligned with the schema; typecheck covers `e2e`, the Playwright config and `scripts`; the python validator runs in CI.
+- **Engine — `9eec9f1`:** every command is shape-checked before `reduce` (never throws; 5000-payload fuzz test; L-07); Night step-1b Intel only at the active Situation; same-name power uniqueness on Deploy, Relocate and recovery placement; `activeSeat` is the Troupe at step 2b; a reclaimed revealed Plan stays known (DEC-ENGINE-21); `PlayDayPlan` event order per CORE-037; `Ping` emits no event; actor inference for `AftermathChoice`; `replay()` accepts `{command, actor}` (L-13); `legalCommands` tries every candidate; vector-ID lint (`HOLD-V09b` folded). Also closes the remaining items from the earlier DeepSeek rules review.
+- **Polish — `cc39c77`:** revealed hand copies leave first on play/discard, and Dusk applies the change only at the simultaneous reveal; Relocate checks the destination before payment; validator aligned with types; malformed server envelopes always `BAD_REQUEST`; a failed `startServer` leaves no state behind; `validateData` imported from `@rc1/data`; changelog decision 8 applied; DEC-STACK-05/06 match reality.
+- **Client — `cc16f6b`:** full-viewport, focus-trapped hot-seat cover with no Replay, recovery codes or errors rendered under it (CLI-P0-1/2); one command in flight per seat with controls disabled; reconnect resends only when nothing changed, so a double submit applies once (CLI-P1-1); event log seeded from `welcome` and chronological; backoff reset + jitter; `uuid` fallback for plain-HTTP LAN play; error boundary; data-load error banner; tab roles; live announcer for phase/turn/timer; shared focus-trapped dialog; reclaim shows the rotated code; Enhance targets filtered by profile; `CLIENT-UX-VEC` IDs appear only in titles of tests that assert them.
+- **CI — `0870193`:** CI runs the Playwright `tablet` and `phone` projects as well as `desktop`; client coverage floor set to 34.
+- **Engine — `4f79012`:** the final review of this round found that a discarded **only copy** of a revealed card was trimmed from the opponent's `revealedHand` before they submitted their own Dusk discards; the coordinator fixed it by skipping the trim while the Dusk reveal is pending.
+
+### Honest notes
+
+- **Coverage fell from 204/270 to 190/270.** No vectors were lost: the old figure counted client IDs that appeared only in comments (and tablet/phone-only IDs CI never ran). Under the new rule client coverage is 34/103; engine suites are unchanged (core 54/58, creatures-holdings 47/52, aftermath 55/57).
+- **STALE auto-resend deliberately rejected.** The spec asks the client to auto-retry once after `STALE_STATE` (CLIENT-UX-VEC-77, `ux-spec.md` error table, CLIENT-API-53). The client does **not** do this: a blind resend after the state moved on risks applying an intent twice. It resyncs, drops the draft and asks the player to review; the only automatic resend is after a reconnect where nothing changed (server `commandId` idempotency makes that safe). CLIENT-UX-VEC-77 stays unbound.
+
+**Status at the end of round 3 (HEAD `4f79012`):** `npm test` 19 files, 601 passing (engine 501, data 27, server 39, web 34); `npm run validate:data` 56/56; `python3 systems/data/tools/validate.py` 61 PASS; `node scripts/sync-data.mjs --check` ok; `npm run typecheck` clean (packages, server, web `.tsx`, `e2e`, Playwright config, `scripts`); `npm run vectors:coverage -- --check` 190/270 (core 54/58, creatures-holdings 47/52, aftermath 55/57, client 34/103); Playwright desktop 28 passed + 1 seed-conditional skip, tablet 28 + 1 skip, phone 2/2 — all three projects run in CI.
+
+**Remaining known gaps after round 3:**
+- Unbound vectors per `systems/testing/VECTOR-COVERAGE.md`: engine V-CORE-043/045/048/058, CRE-V05/09/10, HOLD-V12, INTEL-V10, SCORE-VEC-010, SETUP-VEC-011; 69 client vectors.
+- The face-down World power Deploy e2e is seed-dependent (it skips when the dealt World hand has no power) — that is the one skip per desktop/tablet run.
+- The client pending-command queue and `STALE_STATE` handling are unit-tested only (web model tests), not exercised end-to-end.
+- ~28 deferred enhancement items from `CODE-REVIEW.md` §6 (product/UX, architecture, testing investments); plus the round-2 carry-overs: deck/discard per-copy identity, seat-token expiry and multi-instance scaling, human playtest sign-off.
+
+---
 
 ## Audit round 2 — independent re-review and fixes (branch `audit-fixes-2`)
 

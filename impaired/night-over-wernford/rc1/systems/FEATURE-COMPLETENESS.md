@@ -1,19 +1,19 @@
 # Feature-completeness audit — RC1.0 web framework
 
-**Status:** living audit, updated each build round (last: audit round 2, 2026-11-03). Definition of done: `systems/build-plan.md` §7.
+**Status:** living audit, updated each build round (last: audit round 3, 2026-11-03). Definition of done: `systems/build-plan.md` §7.
 **Verdict: NOT YET FEATURE-COMPLETE.** The base game is playable end-to-end online and in hot-seat, but client UX is incomplete and some optional/edge features remain.
 
 ## 1. Evidence snapshot
 
-Figures re-measured on branch `audit-fixes-2` (2026-11-03, audit round 2). Re-run the commands rather than trusting this table.
+Figures re-measured on branch `audit-fixes-2` at `4f79012` (2026-11-03, audit round 3). Re-run the commands rather than trusting this table.
 
 | Area | Evidence |
 |---|---|
-| Engine/unit/integration | `npm test` — **530 passing** across 17 files: engine 479 (157 executable vectors, 135 printed-window cases, 20 worked-example tests, hidden-information invariant suite, legal-command property tests), data 3, server 30, web model 18 |
-| Data | 165 countable cards, 30 Situations, 16 specialists, 28 holdings, 4 attached permanents; `npm run validate:data` **45/45** checks (counts derived from the card entries and cross-checked against `meta.counts`) |
-| Client E2E | Playwright desktop / tablet / phone projects (`e2e/client.spec.ts`, `e2e/phone.spec.ts`) — pass counts: **see CI** (not re-run for this document) |
-| Typecheck/build | `npm run typecheck` clean (includes `apps/web` `.tsx` via its own tsconfig); `npm run build:web` runs in CI before e2e (not re-run for this document) |
-| Spec vectors | `npm run vectors:coverage` → see `systems/testing/VECTOR-COVERAGE.md` (at time of writing **204/270, 76%** — core 54/58, creature 47/52, aftermath 55/57, client 48/103; the client figure counts `CLIENT-UX-VEC` tags in `e2e/` and moves with that suite) |
+| Engine/unit/integration | `npm test` — **601 passing** across 19 files: engine 501 (vector harness 159 tests binding 156 engine vectors, 135 printed-window cases, 20 worked-example tests, hidden-information invariant suite, legal-command property tests, malformed-command fuzz), data 27, server 39, web 34 |
+| Data | 165 countable cards, 30 Situations, 16 specialists, 28 holdings, 4 attached permanents; `npm run validate:data` **56/56** checks on canonical `systems/data` (counts derived from the card entries and cross-checked against `meta.counts`); `python3 systems/data/tools/validate.py` **61 PASS**; `sync-data --check` ok (all three in CI) |
+| Client E2E | Playwright desktop / tablet / phone projects (`e2e/client.spec.ts`, `e2e/phone.spec.ts`) — desktop **28 passed + 1 seed-conditional skip**, tablet **28 + 1 skip**, phone **2/2**; CI runs all three projects |
+| Typecheck/build | `npm run typecheck` clean (packages, server, `apps/web` `.tsx` via its own tsconfig, `e2e`, Playwright config, `scripts`); `npm run build:web` runs in CI before e2e (not re-run for this document) |
+| Spec vectors | `npm run vectors:coverage` → see `systems/testing/VECTOR-COVERAGE.md` (at time of writing **190/270, 70%** — core 54/58, creatures-holdings 47/52, aftermath 55/57, client 34/103; a client vector counts only when its ID is in the title of a test in a CI-run Playwright project — comment tags no longer count, which is why the figure fell from the earlier 204/270; CI enforces per-suite floors with `--check`) |
 | Server | REST lobby/state/replay/spectate/reclaim, WebSocket commands/events, per-viewer projected events, JSON persistence with real reload, optional timers (DEC-GAME-07), rate limits (DEC-GAME-08); protocol documented as shipped in `protocol.md` v0.2 |
 
 ## 2. Rules coverage (manual → engine)
@@ -77,5 +77,5 @@ All planned RC1.0 player-facing features are implemented: 165-card data set, com
 - [~] Client core UX: core flows/console now present, but the audit's missing composers/logs/completeness items are still being closed (`AUDIT-FIX-LOG.md`).
 - [x] Server authoritative, persisted, replayable
 - [x] Deterministic replay + redaction tests
-- [~] Vector coverage: overall 76%, engine suites 90–96%, client below half (figures: `systems/testing/VECTOR-COVERAGE.md`)
+- [~] Vector coverage: overall 70% (190/270), engine suites 90–96%, client 33% (34/103, title-bound tests in CI-run projects only; figures: `systems/testing/VECTOR-COVERAGE.md`)
 - [ ] Human playtest sign-off (external acceptance; automated full-path E2E used as evidence)
