@@ -83,6 +83,15 @@ Done so far:
 - [ ] Remaining passives: cheap/costly price modifiers from other board sources, attachment deep-cleanup tests, holding-profile Willing Hand choice.
 - [ ] Effect-primitive coverage report + tests per card family.
 
+## M4 — multiplayer hardening — **STARTED**
+
+- [x] Durable tables: JSON events/state reloaded on server start (configurable data dir).
+- [x] Reconnect/state endpoint: `GET /api/tables/:id/state?token=` returns projection + legal commands.
+- [x] Replay endpoint: `GET /api/tables/:id/replay?token=` returns per-viewer filtered events + final projection.
+- [x] Opt-in spectators: table config, `POST /spectate`, observer WebSocket welcome/events with public-only projection and rejected commands.
+- [x] Server test suite covers state/replay auth, spectator projection/command rejection and restart persistence (84 tests total).
+- [ ] Turn timers, seat rejoin tokens/expiry, reconnection UX in client, async/multi-device support.
+
 ## Next: M2 continued — Night/Challenge
 
 Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Night beats, Challenge 1→7, Aftermath 1→8), vector harness bound to `systems/testing/vectors/core-loop.md`, and the hot-seat dev UI.

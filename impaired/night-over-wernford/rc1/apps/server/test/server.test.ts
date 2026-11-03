@@ -88,3 +88,63 @@ describe('dev table page', () => {
     expect(health.specVersion).toBe('RC1.0.0');
   });
 });
+
+describe('multiplayer hardening: state, replay, spectators, persistence', () => {
+  async function startedTable(allowSpectators = false) {
+    const created = await post('/api/tables', { name: 'Host', allowSpectators });
+    const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'World' });
+    await post(`/api/tables/${created.body.gameId}/start`, { token: created.body.token });
+    return { id: created.body.gameId, hostToken: created.body.token, worldToken: joined.body.token, invite: created.body.inviteCode };
+  }
+
+  it('serves a reconnect snapshot and filtered replay for a seat', async () => {
+    const t = await startedTable();
+    const state = await fetch(`http://127.0.0.1:${port}/api/tables/${t.id}/state?token=${t.hostToken}`).then(async (r) => ({ status: r.status, body: await r.json() }));
+    expect(state.status).toBe(200);
+    expect(state.body.state.phase.kind).toBe('setup');
+    expect(state.body.legal.length).toBeGreaterThan(0);
+    const replay = await fetch(`http://127.0.0.1:${port}/api/tables/${t.id}/replay?token=${t.hostToken}`).then(async (r) => ({ status: r.status, body: await r.json() }));
+    expect(replay.status).toBe(200);
+    expect(replay.body.events.length).toBeGreaterThan(0);
+    expect(replay.body.finalState.phase.kind).toBe('setup');
+    const bad = await fetch(`http://127.0.0.1:${port}/api/tables/${t.id}/state?token=nope`);
+    expect(bad.status).toBe(403);
+  });
+
+  it('supports opt-in spectators with public-only projection and no commands', async () => {
+    const t = await startedTable(true);
+    const spec = await post(`/api/tables/${t.id}/spectate`, { name: 'Observer' });
+    expect(spec.status).toBe(200);
+    expect(spec.body.viewer).toBe('observer');
+    const ws = new WebSocket(`ws://127.0.0.1:${port}/api/tables/${t.id}/socket?token=${spec.body.token}`);
+    const welcome = await nextMessage(ws, (m) => m.type === 'welcome');
+    expect(welcome.seat).toBe('observer');
+    expect(welcome.state.players.troupe.hand).toEqual([]);
+    expect(welcome.legal).toEqual([]);
+    ws.send(JSON.stringify({ type: 'command', command: { type: 'Pass' } }));
+    const err = await nextMessage(ws, (m) => m.type === 'error');
+    expect(err.code).toBe('ILLEGAL_COMMAND');
+    ws.close();
+  });
+
+  it('refuses spectators when the table has them disabled', async () => {
+    const t = await startedTable(false);
+    const res = await post(`/api/tables/${t.id}/spectate`, {});
+    expect(res.status).toBe(403);
+  });
+
+  it('reloads persisted tables after a server restart', async () => {
+    const { mkdtempSync, rmSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const dir = mkdtempSync(join(tmpdir(), 'now-server-'));
+    const first = await startServer({ port: 0, dataDir: dir });
+    const created = await (await fetch(`http://127.0.0.1:${first.port}/api/tables`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Persist' }) })).json();
+    await first.close();
+    const second = await startServer({ port: 0, dataDir: dir });
+    const found = await fetch(`http://127.0.0.1:${second.port}/api/tables/${created.gameId}`);
+    expect(found.status).toBe(200);
+    await second.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+});

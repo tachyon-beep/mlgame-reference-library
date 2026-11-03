@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { randomBytes, randomUUID } from 'node:crypto';
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, type WebSocket } from 'ws';
@@ -12,7 +12,7 @@ import {
 
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = resolve(here, '../../../apps/web/public');
-const dataRoot = resolve(here, '../data');
+let dataRoot = resolve(here, '../data');
 
 export interface SeatRecord { name: string; token: string }
 export interface TableRecord {
@@ -23,9 +23,25 @@ export interface TableRecord {
   state: GameState | null;
   events: GameEvent[];
   seed?: string;
+  allowSpectators?: boolean;
+  spectatorTokens?: string[];
 }
 
 const tables = new Map<string, TableRecord>();
+
+function loadPersistedTables(): void {
+  try {
+    mkdirSync(dataRoot, { recursive: true });
+    for (const file of readdirSync(dataRoot)) {
+      if (!file.endsWith('.json')) continue;
+      try {
+        const record = JSON.parse(readFileSync(join(dataRoot, file), 'utf8')) as TableRecord;
+        if (record && record.id) tables.set(record.id, record);
+      } catch { /* ignore corrupt files */ }
+    }
+    if (tables.size) console.log(`loaded ${tables.size} persisted table(s)`);
+  } catch { /* directory absent */ }
+}
 const sockets = new Map<string, Map<Seat, Set<WebSocket>>>();
 
 function getSockets(gameId: string): Map<Seat, Set<WebSocket>> {
@@ -63,8 +79,16 @@ function seatOf(table: TableRecord, token: string | null | undefined): Seat | nu
   return null;
 }
 
+function spectatorOf(table: TableRecord, token: string | null | undefined): boolean {
+  return Boolean(token && (table.spectatorTokens ?? []).includes(token));
+}
+function viewerOf(table: TableRecord, token: string | null | undefined): Seat | 'observer' | null {
+  const seat = seatOf(table, token);
+  if (seat) return seat;
+  return spectatorOf(table, token) ? 'observer' : null;
+}
 function publicTable(table: TableRecord): unknown {
-  return { gameId: table.id, inviteCode: table.inviteCode, createdAt: table.createdAt, seats: { troupe: table.seats.troupe?.name ?? null, world: table.seats.world?.name ?? null }, started: table.state !== null, phase: table.state?.phase.kind ?? 'lobby' };
+  return { gameId: table.id, inviteCode: table.inviteCode, createdAt: table.createdAt, seats: { troupe: table.seats.troupe?.name ?? null, world: table.seats.world?.name ?? null }, started: table.state !== null, phase: table.state?.phase.kind ?? 'lobby', allowSpectators: Boolean(table.allowSpectators) };
 }
 
 function newToken(): string { return randomBytes(18).toString('hex'); }
@@ -92,6 +116,9 @@ function broadcast(table: TableRecord, events: GameEvent[]): void {
       });
     }
   }
+  for (const socket of map.get('observer' as unknown as Seat) ?? []) {
+    send(socket, { type: 'events', seq: table.state?.log.seq ?? 0, events: events.filter((e) => e.visibility === 'public'), state: table.state ? project(table.state, 'observer') : null, legal: [] });
+  }
 }
 
 function authorize(table: TableRecord, seat: Seat, command: Command): CommandError | null {
@@ -113,7 +140,7 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const input = await body(req);
     const name = String(input.name ?? 'Host').slice(0, 40);
     const id = randomUUID();
-    const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: newToken() }, world: null }, state: null, events: [] };
+    const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: newToken() }, world: null }, state: null, events: [], allowSpectators: Boolean(input.allowSpectators), spectatorTokens: [] };
     tables.set(id, table); save(table);
     json(res, 201, { gameId: id, inviteCode: table.inviteCode, seat: 'troupe', token: table.seats.troupe!.token });
     return true;
@@ -145,6 +172,38 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     json(res, 200, { gameId: table.id, snapshot: project(table.state, seat), legal: legalFor(db, table.state, seat) });
     return true;
   }
+  const stateRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/state$/);
+  if (stateRoute && req.method === 'GET') {
+    const table = tableFor(stateRoute[1]!);
+    if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
+    const viewer = viewerOf(table, url.searchParams.get('token'));
+    if (!viewer) { json(res, 403, { error: 'invalid seat token' }); return true; }
+    json(res, 200, { gameId: table.id, seq: table.state?.log.seq ?? 0, state: table.state ? project(table.state, viewer) : null, legal: table.state && viewer !== 'observer' ? legalFor(db, table.state, viewer) : [] });
+    return true;
+  }
+  const replayRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/replay$/);
+  if (replayRoute && req.method === 'GET') {
+    const table = tableFor(replayRoute[1]!);
+    if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
+    const viewer = viewerOf(table, url.searchParams.get('token'));
+    if (!viewer) { json(res, 403, { error: 'invalid seat token' }); return true; }
+    const events = viewer === 'observer'
+      ? table.events.filter((e) => e.visibility === 'public')
+      : table.events.filter((e) => e.visibility === 'public' || (typeof e.visibility === 'object' && e.visibility.seat === viewer));
+    json(res, 200, { gameId: table.id, seq: table.state?.log.seq ?? 0, viewer, events, finalState: table.state ? project(table.state, viewer) : null });
+    return true;
+  }
+  const spectateRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/spectate$/);
+  if (spectateRoute && req.method === 'POST') {
+    const table = tableFor(spectateRoute[1]!);
+    if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
+    if (!table.allowSpectators) { json(res, 403, { error: 'spectators are disabled for this table' }); return true; }
+    if (!table.state) { json(res, 409, { error: 'game has not started' }); return true; }
+    const token = newToken();
+    table.spectatorTokens = [...(table.spectatorTokens ?? []), token]; save(table);
+    json(res, 200, { gameId: table.id, viewer: 'observer', token, state: project(table.state, 'observer') });
+    return true;
+  }
   const get = url.pathname.match(/^\/api\/tables\/([^/]+)$/);
   if (get && req.method === 'GET') {
     const table = tableFor(get[1]!);
@@ -166,9 +225,11 @@ function serveStatic(req: IncomingMessage, res: ServerResponse, url: URL): boole
   return true;
 }
 
-export interface StartOptions { port?: number; host?: string }
+export interface StartOptions { port?: number; host?: string; dataDir?: string }
 
 export function startServer(options: StartOptions = {}): Promise<{ server: ReturnType<typeof createServer>; port: number; close: () => Promise<void> }> {
+  if (options.dataDir) { dataRoot = resolve(options.dataDir); }
+  loadPersistedTables();
   const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
     try {
@@ -187,9 +248,17 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
     if (!match) { socket.destroy(); return; }
     const table = tableFor(match[1]!);
     if (!table) { socket.destroy(); return; }
-    const seat = seatOf(table, url.searchParams.get('token'));
-    if (!seat) { socket.destroy(); return; }
+    const viewer = viewerOf(table, url.searchParams.get('token'));
+    if (!viewer) { socket.destroy(); return; }
     wss.handleUpgrade(req, socket, head, (ws) => {
+      if (viewer === 'observer') {
+        getSockets(table.id).set('observer' as unknown as Seat, new Set([...(getSockets(table.id).get('observer' as unknown as Seat) ?? []), ws]));
+        send(ws, { type: 'welcome', gameId: table.id, seat: 'observer', seq: table.state?.log.seq ?? 0, state: table.state ? project(table.state, 'observer') : null, legal: [] });
+        ws.on('message', () => send(ws, { type: 'error', code: 'ILLEGAL_COMMAND', message: 'observers cannot issue commands' }));
+        ws.on('close', () => { getSockets(table.id).get('observer' as unknown as Seat)?.delete(ws); });
+        return;
+      }
+      const seat: Seat = viewer;
       getSockets(table.id).set(seat, new Set([...(getSockets(table.id).get(seat) ?? []), ws]));
       send(ws, {
         type: 'welcome', gameId: table.id, seat, seq: table.state?.log.seq ?? 0,
