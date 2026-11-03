@@ -211,6 +211,8 @@ export function printedCapabilities(data: CardData, definitionId: string | undef
 export interface DayPlanNeeds {
   holdingNames?: string[];
   holdingZone?: boolean;
+  gainsCovenantHolding?: boolean;
+  createHoldingName?: string;
   mode?: boolean;
   enhanceHolding?: boolean;
   enhanceCapabilities?: string[];
@@ -229,8 +231,9 @@ export function dayPlanNeeds(card: any): DayPlanNeeds {
   if (create) {
     if (Array.isArray(create.choice)) needs.holdingNames = create.choice.map(String);
     if (create.destination !== 'covenant') needs.holdingZone = true;
+    else { needs.gainsCovenantHolding = true; needs.createHoldingName = create.holdingName; }
   }
-  if (gain && Array.isArray(gain.choice)) needs.holdingNames = gain.choice.map(String);
+  if (gain && Array.isArray(gain.choice)) { needs.holdingNames = gain.choice.map(String); needs.gainsCovenantHolding = true; }
   if (create && enhance) needs.mode = true;
   if (enhance) {
     const caps = new Set<string>();
@@ -291,10 +294,12 @@ export function situationKeywords(data: CardData, sit: any): Set<string> {
 }
 
 /** Positive capabilities a carried tool or covenant grog can contribute (for target pickers). */
-export function carriedSourceCapabilities(data: CardData, piece: any): string[] {
+export function carriedSourceCapabilities(data: CardData, piece: any, state?: AnyState): string[] {
   if (piece?.kind === 'grog' || Array.isArray(piece?.capabilities)) {
     const caps = (piece.capabilities?.length ? piece.capabilities : (data.byId[piece.definitionId]?.grogProfile?.options ?? [])) as any[];
-    return caps.filter((c) => Number(c.level ?? 1) > 0).map((c) => String(c.capability));
+    const holdings = [...(state?.covenant?.holdings ?? []), ...liveSituations(state).flatMap((s) => s.zone.holding ? [s.zone.holding] : [])];
+    const upgrades = holdings.filter((h) => h.controller === piece.controller && h.definitionId === piece.definitionId).flatMap((h) => h.upgrades ?? []);
+    return [...new Set([...caps, ...upgrades].filter((c) => Number(c.level ?? 1) > 0).map((c) => String(c.capability)))];
   }
   const prims = (data.byId[piece?.definitionId]?.behaviour?.primitives ?? []) as any[];
   return prims.filter((p) => p.type === 'toolProfile').flatMap((p) => (p.contribution ?? []) as any[]).filter((c) => Number(c.level ?? 1) > 0).map((c) => String(c.capability));
@@ -306,7 +311,7 @@ export function carriedMatchingSources(data: CardData, state: AnyState): { id: s
   const carried: string[] = state?.night?.carried ?? [];
   const pool = [...(state?.equipment ?? []), ...(state?.covenant?.grogs ?? [])];
   return pool
-    .filter((p: any) => carried.includes(p.id) && !p.used && carriedSourceCapabilities(data, p).some((c) => reqs.has(c)))
+    .filter((p: any) => carried.includes(p.id) && !p.used && carriedSourceCapabilities(data, p, state).some((c) => reqs.has(c)))
     .map((p: any) => ({ id: p.id, name: p.rulesName || cardName(data, p.definitionId) }));
 }
 
@@ -370,7 +375,7 @@ export function stunTargets(data: CardData, state: AnyState): { id: string; name
     .map((c: any) => ({ id: String(c.id), name: `${c.rulesName} (person)` }));
   const carried: string[] = state?.night?.carried ?? [];
   const items = [...(state?.equipment ?? []), ...(state?.covenant?.grogs ?? [])]
-    .filter((p: any) => carried.includes(p.id) && !p.used && !p.stunned && carriedSourceCapabilities(data, p).some((c) => reqs.has(c)))
+    .filter((p: any) => carried.includes(p.id) && !p.used && !p.stunned && carriedSourceCapabilities(data, p, state).some((c) => reqs.has(c)))
     .map((p: any) => ({ id: String(p.id), name: `${p.rulesName || cardName(data, p.definitionId)} (carried ${p.kind === 'grog' ? 'grog' : 'tool'})` }));
   return [...people, ...items];
 }

@@ -2,6 +2,26 @@
 
 Tracks the work against `systems/AUDIT-2026-11-03.md`. Newest first.
 
+## Nine-finding review follow-up — 2026-11-04
+
+Rechecked the nine findings from the independent code review against `6dc6114`. Five were already fixed, three remained open, and the grog client finding was partially fixed (allocation used authoritative capabilities, but Stun/suppression target lists still used only the printed profile).
+
+| Finding | Result | Evidence |
+|---|---|---|
+| 1. Overlapping Night actions / negative effort | Fixed: every new Night action is refused while a Reconnoitre/Regroup Reply is pending. Invariants also reject overlapping windows. | `packages/engine/test/review-followup.test.ts`, `packages/testkit/test/invariants.test.ts` |
+| 2. Last-beat timer stall | Already fixed: `defaultCommandFor` chooses `DeclineReply` for a pending Night action, including at zero beats. | `apps/server/test/review5.test.ts`, including restart/deadline coverage |
+| 3. Nonmatching contributions firing Drives | Already fixed: allocation checks each offered capability against current requirements; leader can contribute nothing. | `packages/engine/test/r5-fixes.test.ts` E2-01 |
+| 4. Summoning orphaning attachments | Already fixed: summoning uses `movePieceTo`, including reserve-held attachments. | `packages/engine/test/r5-fixes.test.ts` E2-02 |
+| 5. Upgraded grog choices | Completed the partial fix: Stun/suppression targets and the older-server allocation fallback include active holding upgrades, without mutating the printed grog profile. | `apps/web/src/game/review-followup.test.tsx`, `e2e/review-followup.spec.ts` |
+| 6. Writ barring anchor tools | Fixed: both Writ and Court panel Barred restrictions apply only to Challenges, never anchors. | `packages/engine/test/review-followup.test.ts` |
+| 7. Alderman Recruit discount | Already fixed: Cheap applies to recruiting that profile at Common Opinion, with no existing Alderman required. | `packages/engine/test/r5-fixes.test.ts` Alderman cases |
+| 8. Card gains at a full covenant | Fixed: Create/Gain card effects accept a chosen replacement; legal examples and the card dialog support the choice. Keeping all four and declining the new holding also resolves the paid Plan, with a readable event. Invalid replacement choices reject atomically; Enhance never discards a holding. | Engine/client follow-up tests and `e2e/review-followup.spec.ts` |
+| 9. Invalid primitive payloads | Already fixed: closed per-type primitive schemas are generated from `primitives.ts`; the shared mutation corpus checks both validators, including `adjustSupplies.amount: "lots"`. | `packages/data/test/primitives.test.ts`, `packages/data/test/mutation-corpus.test.ts` |
+
+**Verification:** typecheck clean; `npm test` **1,028 passing** in 34 files; existing desktop/tablet/phone Playwright suite **66 passed, 1 seed-dependent skip**, then the new browser follow-ups on a fresh build **6/6 passed** (desktop and tablet); TS data validation **64/64**, Python validation **68/68**; schema generation, sync-data and vector coverage checks pass (**189/270** bound vectors). Independent patch review found no remaining issues in scope.
+
+Rules changes affect deterministic outcomes. The existing build-hash/replay verification may make older games that exercised changed behavior view-only; deploy between games per DEC-STACK-11.
+
 Round 5 data/tooling (CODE-REVIEW-2) is recorded first. Three earlier passes follow. **Audit round 3** triages the external review `CODE-REVIEW.md` against this branch. **Audit round 2** is an independent re-review of the first pass, carried out on branch `audit-fixes-2` from `ff1af17`. The numbered "Round 1 … Round 14" sections further down are the **first** pass; they are kept as written, but where round 2 found a claim false it says so below — read them with that list in mind.
 
 ## Round 5 (CODE-REVIEW-2) data/tooling

@@ -78,4 +78,10 @@ describe('checkInvariants', () => {
     expect(rules(mutated(day, (s) => { s.meta.status = 'ended'; }))).toEqual(['phase']);
     expect(rules(mutated(day, (s) => { s.activeSeat = null; }))).toEqual(['phase']);
   });
+
+  it('rejects overlapping attempt and Night-action Reply windows', () => {
+    expect(rules(mutated(night, (s) => {
+      s.pending.nightAction = { kind: 'regroup', personId: s.night!.party[0]! };
+    }))).toContain('phase');
+  });
 });

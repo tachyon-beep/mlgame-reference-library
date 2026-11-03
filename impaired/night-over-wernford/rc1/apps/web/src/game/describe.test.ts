@@ -108,4 +108,9 @@ describe('describeEvent', () => {
     expect(describeEvent({ type: 'BareEvent', payload: {} }, ctx)).toBe('Bare Event');
     expect(human('musterPoint')).toBe('muster point');
   });
+
+  it('explains that a full-covenant holding gain was declined', () => {
+    expect(describeEvent({ type: 'HoldingGainDeclined', payload: { seat: 'troupe', definitionId: 'blue-cap' } }, ctx))
+      .toContain('Troupe kept its current holdings;');
+  });
 });

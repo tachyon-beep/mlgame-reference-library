@@ -91,16 +91,18 @@ function dayPlanChoices(ctx: EngineContext, s: GameState, seat: Seat, cardId: st
   const prims = ((cardOf(ctx, cardId)?.behaviour?.primitives ?? []) as any[]);
   const sits = live(s);
   const holdings = [...s.covenant.holdings, ...sits.flatMap((x) => x.zone.holding ? [x.zone.holding] : [])];
+  const replacements = seat === 'troupe' && s.covenant.holdings.length >= 4
+    ? s.covenant.holdings.filter((h) => h.controller === seat).map((h) => h.id) : [undefined];
   const out: Record<string, unknown>[] = [{}];
   for (const p of prims) {
     if (p.type === 'createHolding') {
       const names = Array.isArray(p.choice) ? p.choice : [undefined];
       const zones = p.destination === 'covenant' ? [undefined] : sits.filter((x) => !x.zone.holding).map((x) => x.id);
-      out.push(...cross({ mode: ['create'], holdingName: names, situationId: zones }));
+      out.push(...cross({ mode: ['create'], holdingName: names, situationId: zones, discardHoldingId: p.destination === 'covenant' ? replacements : [undefined] }));
     } else if (p.type === 'enhanceHolding') {
       out.push(...cross({ mode: ['enhance'], holdingId: holdings.map((h) => h.id), capability: [undefined, ...CAPS] }));
     } else if (p.type === 'gainHolding') {
-      out.push(...cross({ holdingName: (p.choice ?? []) as string[] }));
+      out.push(...cross({ holdingName: (p.choice ?? []) as string[], discardHoldingId: replacements }));
     } else if (p.type === 'discardCards') {
       const count = Number(p.count ?? 1);
       const hand = [...s.players[seat].hand];
@@ -119,7 +121,9 @@ function dayPlanChoices(ctx: EngineContext, s: GameState, seat: Seat, cardId: st
       out.push(...cross({ planId: plans, situationId: sits.map((x) => x.id) }));
     }
   }
-  return out;
+  // Prefer an example that actually gains/enhances the holding; the empty choice may decline a full-covenant gain.
+  return replacements[0] !== undefined && prims.some((p) => p.type === 'gainHolding' || (p.type === 'createHolding' && p.destination === 'covenant'))
+    ? [...out.slice(1), out[0]!] : out;
 }
 
 /** Choice objects for one World intervention source, from its printed effect. */

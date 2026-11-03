@@ -93,6 +93,7 @@ function DayPlanComposer({ state, seat, data, gate, send, cardId, index }: Panel
   const [zone, setZone] = useState('');
   const [mode, setMode] = useState('');
   const [holdingId, setHoldingId] = useState('');
+  const [discardHoldingId, setDiscardHoldingId] = useState('');
   const [capability, setCapability] = useState('');
   const [discards, setDiscards] = useState<number[]>([]);
   const [reveals, setReveals] = useState<string[]>([]);
@@ -100,6 +101,9 @@ function DayPlanComposer({ state, seat, data, gate, send, cardId, index }: Panel
   const [planId, setPlanId] = useState('');
   const [dest, setDest] = useState('');
   const hand: string[] = state.players[seat]?.hand ?? [];
+  const holdings: any[] = state.covenant?.holdings ?? [];
+  const enhances = mode === 'enhance' || (!mode && needs.mode && holdings.some((h) => h.controller === seat && h.rulesName === needs.createHoldingName));
+  const replaceHolding = seat === 'troupe' && needs.gainsCovenantHolding && !enhances && holdings.length >= 4;
   const holdingTargets = enhanceTargets(data, state, card, seat);
   const revealItems = liveSituations(state).flatMap((s) => faceDownItemsAt(state, s.id, seat).map((i) => ({ ...i, name: `${i.name} at ${situationName(data, state, s.id)}` })));
   const worldPowers = liveSituations(state).flatMap((s) => s.zone.powerSlot?.controller === 'world' ? [{ ...s.zone.powerSlot, situationId: s.id }] : []);
@@ -110,6 +114,10 @@ function DayPlanComposer({ state, seat, data, gate, send, cardId, index }: Panel
   if (needs.holdingNames) { if (holdingName) choices.holdingName = holdingName; else missing.push('holding'); }
   if (needs.holdingZone && mode !== 'enhance') { if (zone) choices.situationId = zone; else missing.push('zone'); }
   if (needs.mode && mode) choices.mode = mode;
+  if (replaceHolding) {
+    if (holdings.some((h) => h.id === discardHoldingId && h.controller === seat)) choices.discardHoldingId = discardHoldingId;
+    else if (discardHoldingId) missing.push('holding to replace');
+  }
   if (needs.enhanceHolding) { if (holdingId) choices.holdingId = holdingId; else missing.push('holding to enhance'); }
   if (needs.enhanceCapabilities?.length && (needs.enhanceHolding || mode === 'enhance')) {
     if (capability) choices.capability = capability; else if (needs.enhanceCapabilities.length > 1) missing.push('capability');
@@ -129,6 +137,7 @@ function DayPlanComposer({ state, seat, data, gate, send, cardId, index }: Panel
     <span className="row composer">
       {needs.mode && <select aria-label={`${card?.rulesName} mode`} value={mode} onChange={(e) => setMode(e.target.value)}><option value="">create or enhance (auto)</option><option value="create">create</option><option value="enhance">enhance</option></select>}
       {needs.holdingNames && <select aria-label={`${card?.rulesName} holding`} value={holdingName} onChange={(e) => setHoldingName(e.target.value)}><option value="">holding…</option>{needs.holdingNames.map((n) => <option key={n} value={n}>{n}</option>)}</select>}
+      {replaceHolding && <label>Optional holding to replace<select aria-label={`${card?.rulesName} replace holding`} value={discardHoldingId} onChange={(e) => setDiscardHoldingId(e.target.value)}><option value="">keep current holdings (decline new holding)</option>{holdings.filter((h) => h.controller === seat).map((h) => <option key={h.id} value={h.id}>{h.rulesName}</option>)}</select></label>}
       {needs.holdingZone && mode !== 'enhance' && <SituationSelect state={state} data={data} situations={emptyHoldingZones(state)} label={`${card?.rulesName} zone`} value={zone} onChange={setZone} placeholder="empty holding slot…" />}
       {needs.enhanceHolding && <select aria-label={`${card?.rulesName} target holding`} value={holdingId} onChange={(e) => setHoldingId(e.target.value)}><option value="">holding to enhance…</option>{holdingTargets.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}</select>}
       {needs.enhanceCapabilities && needs.enhanceCapabilities.length > 1 && (needs.enhanceHolding || mode === 'enhance') && <select aria-label={`${card?.rulesName} capability`} value={capability} onChange={(e) => setCapability(e.target.value)}><option value="">capability…</option>{needs.enhanceCapabilities.map((c) => <option key={c} value={c}>{c}</option>)}</select>}

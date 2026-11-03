@@ -313,6 +313,8 @@ export function checkInvariants(state: GameState, prevState: GameState | undefin
     if (k === 'night' && !state.night) bad('phase', 'night phase without night state');
     if (state.night && !['night', 'aftermath', 'ended'].includes(k)) bad('phase', `night state lingers in phase ${k}`);
     if (a && k !== 'night') bad('phase', `attempt open in phase ${k}`);
+    if (a && state.pending.nightAction) bad('phase', 'attempt and Night-action Reply windows overlap');
+    if (state.pending.nightAction && k !== 'night') bad('phase', `Night action open in phase ${k}`);
     if (a && state.night && a.situationId !== state.night.targetSituationId) bad('phase', `attempt at ${a.situationId}, target ${state.night.targetSituationId}`);
     if (k === 'aftermath' && !state.aftermath) bad('phase', 'aftermath phase without aftermath state');
     if (k === 'dusk' && !state.pending.dusk) bad('phase', 'dusk phase without pending.dusk');

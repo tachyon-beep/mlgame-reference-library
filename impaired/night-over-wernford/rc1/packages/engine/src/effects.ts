@@ -10,13 +10,24 @@ function holdingCardByName(ctx: EngineContext, name: string): CardDefinition | u
   return ctx.data.findCard((c) => c.family === 'holding' && c.rulesName === name);
 }
 function zoneOf(state: GameState, id: string) { return state.situations.find((s) => s.id === id && s.live); }
-function addHoldingToken(state: GameState, ctx: EngineContext, card: CardDefinition, controller: Seat, destination: 'covenant' | { situationId: string }): { ok: true; ref: PermanentRef } | { ok: false; error: string } {
+function addHoldingToken(state: GameState, ctx: EngineContext, card: CardDefinition, controller: Seat, destination: 'covenant' | { situationId: string }, events: GameEvent[], discardHoldingId?: string): { ok: true; ref: PermanentRef | null } | { ok: false; error: string } {
+  if (destination === 'covenant' && state.covenant.holdings.length >= 4) {
+    // Manual ch. 11: replacing a holding is optional; declining still resolves the paid Plan.
+    if (discardHoldingId === undefined) {
+      emit(state, events, 'HoldingGainDeclined', { seat: controller, definitionId: card.id, reason: 'covenantFull' });
+      return { ok: true, ref: null };
+    }
+    const dropped = state.covenant.holdings.find((h) => h.id === discardHoldingId && h.controller === controller);
+    if (!dropped) return { ok: false, error: 'Choose one of your covenant holdings to discard.' };
+    state.covenant.holdings = state.covenant.holdings.filter((h) => h.id !== dropped.id);
+    if (!dropped.isToken) state.players[dropped.owner].discard.push(dropped.definitionId);
+    emit(state, events, 'HoldingDiscarded', { holdingId: dropped.id, definitionId: dropped.definitionId });
+  }
   const ref: PermanentRef = {
     kind: 'holding', id: `hold-${++state.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName,
     controller, owner: controller, face: 'up', isToken: true, role: 'permanent',
   };
   if (destination === 'covenant') {
-    if (state.covenant.holdings.length >= 4) return { ok: false, error: 'The covenant already holds four holdings.' };
     state.covenant.holdings.push(ref);
     return { ok: true, ref };
   }
@@ -54,9 +65,9 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
       if (!hc) return { ok: false, error: `Unknown holding ${name}` };
       if (existingHolding(name)) return { ok: false, error: 'You already control a holding with that name.' };
       const destination = p.destination === 'covenant' ? 'covenant' : { situationId: String(choices.situationId ?? '') };
-      const added = addHoldingToken(state, ctx, hc, actor, destination);
+      const added = addHoldingToken(state, ctx, hc, actor, destination, events, choices.discardHoldingId as string | undefined);
       if (!added.ok) return { ok: false, error: added.error };
-      emit(state, events, 'HoldingGained', { seat: actor, definitionId: hc.id, rulesName: hc.rulesName, destination: destination === 'covenant' ? 'covenant' : 'zone' });
+      if (added.ref) emit(state, events, 'HoldingGained', { seat: actor, definitionId: hc.id, rulesName: hc.rulesName, destination: destination === 'covenant' ? 'covenant' : 'zone' });
     } else if (p.type === 'enhanceHolding') {
       // Manual ch. 11 "Enhancing holdings": choose the target holding instance and a legal printed
       // option. The enhancement mode has no controller restriction, so an opponent's holding is
@@ -109,9 +120,9 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
       if (!names.includes(name)) return { ok: false, error: 'Choose one of the printed holding names.' };
       const hc = holdingCardByName(ctx, name);
       if (!hc) return { ok: false, error: `Unknown holding ${name}` };
-      const added = addHoldingToken(state, ctx, hc, actor, 'covenant');
+      const added = addHoldingToken(state, ctx, hc, actor, 'covenant', events, choices.discardHoldingId as string | undefined);
       if (!added.ok) return { ok: false, error: added.error };
-      emit(state, events, 'HoldingGained', { seat: actor, definitionId: hc.id, rulesName: hc.rulesName, destination: 'covenant' });
+      if (added.ref) emit(state, events, 'HoldingGained', { seat: actor, definitionId: hc.id, rulesName: hc.rulesName, destination: 'covenant' });
     } else if (p.type === 'drawCards' || p.type === 'discardCards') {
       const count = Number(p.count ?? 1);
       if (p.type === 'drawCards') {

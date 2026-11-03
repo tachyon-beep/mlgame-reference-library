@@ -253,6 +253,7 @@ function sentenceFor(e: any, ctx: DescribeContext): string {
     case 'PointRecorded': return `${seat(p.seat)} records ${n(p.amount, 'point')}${p.source === 'securedAward' ? ' (secured award)' : p.source === 'seals' ? ' (seals)' : p.source === 'worldConclusion' ? ' (World conclusion)' : p.note ? ` (${p.note})` : ''}${at(p.situationId)}.`;
     case 'HoldingDestroyed': return `${thing(p.holdingId, p.definitionId, 'A holding')} was destroyed${p.reason === 'secured' ? ' (secured)' : ''}.`;
     case 'HoldingDiscarded': return `${thing(p.holdingId, p.definitionId, 'A holding')} was discarded.`;
+    case 'HoldingGainDeclined': return `${seat(p.seat)} kept its current holdings; ${named(p.definitionId, 'the new holding')} was not gained.`;
     case 'RewardLost': return `${named(p.definitionId, 'A reward')} was lost${p.reason === 'covenantFull' ? ' (the covenant is full)' : ''}.`;
     case 'SituationsSacrificed': return `${(p.situationIds ?? []).map((id: string) => sit(id)).join(' and ') || 'No Situation'} sacrificed.`;
     case 'PermanentMovedToReserve': return `${thing(p.pieceId, p.definitionId, 'A face-down piece')} moved to the reserve.`;

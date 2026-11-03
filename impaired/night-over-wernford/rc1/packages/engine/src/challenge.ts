@@ -301,6 +301,7 @@ export function handleNightDeclaration(ctx: EngineContext, state: GameState, act
   if (state.phase.kind !== 'night' || !state.night) return fail(state, 'WRONG_PHASE', 'Not the Night phase.');
   if (actor !== 'troupe') return fail(state, 'NOT_YOUR_TURN', 'The Troupe acts in the Night.');
   if (state.pending.attempt) return fail(state, 'ILLEGAL_COMMAND', 'Finish the current attempt first.');
+  if (state.pending.nightAction) return fail(state, 'ILLEGAL_COMMAND', 'Finish the current Night action first.');
   const local = clone(state); const events: GameEvent[] = [];
   const night = local.night!;
   const sit = activeSituation(ctx, local);
@@ -1046,7 +1047,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     if (a.reply?.reservesExternal && cmd.externalId === a.reply.planId) {
       // Clause-answer Reply: the slot is reserved but contributes no capability.
     } else {
-    const barred = (a.stage === 'approach' && zoneAttachmentNames(local, sit.id).includes('Writ of Personal Attendance')) || panelBarredTools(ctx, local, sit.id, a.stage);
+    const barred = a.kind === 'challenge' && ((a.stage === 'approach' && zoneAttachmentNames(local, sit.id).includes('Writ of Personal Attendance')) || panelBarredTools(ctx, local, sit.id, a.stage));
     const externalPiece = local.equipment.find((t2) => t2.id === cmd.externalId) ?? local.covenant.grogs.find((g) => g.id === cmd.externalId);
     if (barred && externalPiece) return fail(state, 'ILLEGAL_TARGET', 'Tools and carried grogs are barred at Approach here.');
     const externalSuppressed = Boolean(active?.suppress?.scope === 'carriedToolOrGrog' && active.suppress.targetId === cmd.externalId);

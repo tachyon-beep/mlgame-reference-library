@@ -215,7 +215,7 @@ function Allocation({ state, data, gate, send, legal }: PanelProps) {
   // narrowed to current clauses is only the no-descriptor fallback.
   const externalCaps: string[] = !externalRef ? [] : Array.isArray(input?.externalCapabilities?.[external]) ? input.externalCapabilities[external] : matching(externalRef.reply
     ? (attempt.reply?.capabilities ?? []).map((c: any) => String(c.capability))
-    : carriedSourceCapabilities(data, pool.find((p: any) => p.id === external)));
+    : carriedSourceCapabilities(data, pool.find((p: any) => p.id === external), state));
   const assistantRef = committed.find((c: any) => c.id === assistant);
   const assistantCaps: string[] = Array.isArray(input?.assistantCapabilities?.[assistant]) ? input.assistantCapabilities[assistant] : matching(printedCapabilities(data, assistantRef?.definitionId));
   const satisfy = attempt.reply?.mode === 'satisfy' && !attempt.reply?.cancelled;
