@@ -4,6 +4,7 @@ import type {
   AftermathChoice, Command, DayAction, EngineContext, GameEvent, GameState, PermanentRef,
   PlayerState, ReduceResult, Seat, SituationState,
 } from './types.ts';
+import { runCompulsoryChain } from './compulsory.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
 const STAGES = ['approach', 'undertaking', 'securing'] as const;
@@ -252,6 +253,8 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         spendAction(local, actor);
         emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
         emit(local, events, 'EffortSpent', { creatureId: c.id, amount: 1 });
+        emit(local, events, 'ReconnoitrePerformed', { personId: c.id, mode: 'intel' });
+        runCompulsoryChain(ctx, local, events, sit.id, 'reconnoitre');
         emit(local, events, 'IntelGained', { situationId: sit.id, intel: count + 1 });
       } else {
         const item = action.itemId ? findPieceAt(local, sit, action.itemId) : findFaceDownAt(sit);
@@ -261,7 +264,10 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         spendAction(local, actor);
         emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
         emit(local, events, 'EffortSpent', { creatureId: c.id, amount: 1 });
+        emit(local, events, 'ReconnoitrePerformed', { personId: c.id, mode: 'reveal' });
+        runCompulsoryChain(ctx, local, events, sit.id, 'reconnoitre');
         emit(local, events, 'ItemRevealed', { situationId: sit.id, itemId: item.id, rulesName: item.rulesName });
+        runCompulsoryChain(ctx, local, events, sit.id, 'troupeReveal');
       }
       break;
     }
@@ -426,6 +432,7 @@ export function handleSpendIntel(ctx: EngineContext, state: GameState, actor: Se
   item.face = 'up';
   emit(local, events, 'IntelSpent', { situationId: sit.id, remaining: count - 1 });
   emit(local, events, 'ItemRevealed', { situationId: sit.id, itemId: item.id, rulesName: item.rulesName });
+  runCompulsoryChain(ctx, local, events, sit.id, 'troupeReveal');
   return commitEvents(local, events);
 }
 

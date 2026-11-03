@@ -4,6 +4,7 @@ import type {
   NightState, PermanentRef, ReduceResult, Seat, SituationState,
 } from './types.ts';
 import { enterAftermath } from './phases.ts';
+import { runCompulsoryChain } from './compulsory.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
 const clone = <T>(v: T): T => structuredClone(v);
@@ -137,17 +138,22 @@ export function handleNightDeclaration(ctx: EngineContext, state: GameState, act
     if (!person) return fail(state, 'ILLEGAL_TARGET', 'Unknown person.');
     if (act.kind === 'Reconnoitre') {
       if ((person.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'No available effort.');
+      const item = act.mode === 'reveal'
+        ? (act.itemId ? [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : [])].find((r) => r.id === act.itemId && r.face === 'down') : sit.zone.support.find((r) => r.face === 'down'))
+        : undefined;
+      if (act.mode === 'reveal' && !item) return fail(state, 'ILLEGAL_TARGET', 'No face-down item to reveal.');
+      person.effort = (person.effort ?? 0) - 1;
+      emit(local, events, 'EffortSpent', { creatureId: person.id, amount: 1 });
+      emit(local, events, 'ReconnoitrePerformed', { personId: person.id, mode: act.mode });
+      runCompulsoryChain(ctx, local, events, sit.id, 'reconnoitre');
       if (act.mode === 'intel') {
         local.players.troupe.resources.intelBySituation[sit.id] = Math.min(2, (local.players.troupe.resources.intelBySituation[sit.id] ?? 0) + 1);
         emit(local, events, 'IntelGained', { situationId: sit.id, intel: local.players.troupe.resources.intelBySituation[sit.id] });
-      } else {
-        const item = act.itemId ? [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : [])].find((r) => r.id === act.itemId && r.face === 'down') : sit.zone.support.find((r) => r.face === 'down');
-        if (!item) return fail(state, 'ILLEGAL_TARGET', 'No face-down item to reveal.');
+      } else if (item) {
         item.face = 'up';
         emit(local, events, 'ItemRevealed', { itemId: item.id, rulesName: item.rulesName });
+        runCompulsoryChain(ctx, local, events, sit.id, 'troupeReveal');
       }
-      person.effort = (person.effort ?? 0) - 1;
-      emit(local, events, 'ReconnoitrePerformed', { personId: person.id, mode: act.mode });
     } else {
       person.effort = Math.min(person.fatigue ? 1 : 2, (person.effort ?? 0) + 1);
       emit(local, events, 'RegroupPerformed', { personId: person.id, effort: person.effort });
@@ -274,6 +280,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     world.preparedPlans = world.preparedPlans.filter((p) => p !== plan);
     world.discard.push(plan.cardId);
     emit(local, events, 'PlanInvoked', { planId: plan.cardId });
+    runCompulsoryChain(ctx, local, events, sit.id, 'worldPlanInvoked');
   } else if (sourceKind === 'handPlan') {
     if (!world.hand.includes(sourceId)) return fail(state, 'ILLEGAL_TARGET', 'No such Plan in hand.');
     cardId = sourceId; suppliesCost = Number(cardOf(ctx, sourceId)?.cost ?? 0);
@@ -281,6 +288,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     if (!addClauses.length && !forcedOptions && !prevents && !negates && !counterMagic) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in M2.');
     world.hand = world.hand.filter((c) => c !== sourceId); world.discard.push(sourceId);
     emit(local, events, 'PlanInvoked', { planId: sourceId });
+    runCompulsoryChain(ctx, local, events, sit.id, 'worldPlanInvoked');
   } else if (sourceKind === 'complicate') {
     suppliesCost = 2; addClauses = [];
   } else return fail(state, 'ILLEGAL_COMMAND', 'Unknown intervention source.');
@@ -370,10 +378,15 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
     }
   }
   if (!caps.length) return fail(state, 'ILLEGAL_COMMAND', 'This Reply has no supported contribution in M2.');
+  const sit = local.situations.find((s) => s.id === a.situationId);
   troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== plan);
   a.reply = { planId: plan.cardId, invoked: true, capabilities: caps };
   emit(local, events, 'PlanInvoked', { planId: plan.cardId, external: true });
   emit(local, events, 'ReplyInvoked', { planId: plan.cardId });
+  if (sit && (card?.spell || prims.some((p) => p.type === 'contribute' && p.castOnInvocation))) {
+    emit(local, events, 'CastRecorded', { base: false, planId: plan.cardId });
+    runCompulsoryChain(ctx, local, events, sit.id, 'troupeCast');
+  }
   a.step = 4;
   applyStep4(ctx, local, events);
   return commit(local, events);
@@ -460,14 +473,23 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     target.level += 1;
     emit(local, events, 'VisSpent', { amount: 1 });
   }
+  a.frozen = sources;
+  // Compulsory chain for committed contributions, then base Cast.
+  for (const s of sources) {
+    if (s.kind === 'reply') continue;
+    const ev = (`committed${s.capability.charAt(0).toUpperCase()}${s.capability.slice(1)}`) as any;
+    runCompulsoryChain(ctx, local, events, sit.id, ev);
+  }
+  const baseMagic = sources.some((s) => s.capability === 'magic' && s.kind !== 'reply');
   // Counter-Magic suppresses all Magic contributions.
   if (a.intervention?.counterMagic) {
     for (const s of sources) if (s.capability === 'magic') s.level = 0;
     emit(local, events, 'ContributionsSuppressed', { reason: 'counterMagic' });
   }
-  // Base Cast: any person/tool Magic contribution records one Cast.
-  if (sources.some((s) => s.capability === 'magic' && s.kind !== 'reply')) emit(local, events, 'CastRecorded', { base: true });
-  a.frozen = sources;
+  if (baseMagic) {
+    emit(local, events, 'CastRecorded', { base: true });
+    runCompulsoryChain(ctx, local, events, sit.id, 'troupeCast');
+  }
   emit(local, events, 'SourcesAllocated', { frozen: sources });
   if (a.intervention?.negates) {
     a.outcome = 'negated';

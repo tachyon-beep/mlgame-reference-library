@@ -63,7 +63,8 @@ Done so far:
 - [x] Allocation: leader + one assistant + one external (carried tool/grog/Reply Plan), push/Vis boost, Magic Cast, counter-magic suppression.
 - [x] Outcomes: stage clear (Secured/Salvaged on Securing), fail, overrun (Fatigue + carried grogs destroyed + World point), withdraw; attempt cleanup discards invoked Plans.
 - [x] Anchor attempts: declared from a face-up creature, clean-match success breaks powers/removes specialists/grogs.
-- [ ] Drives/Strain/break compulsory chain; full card-effect engine (M3).
+- [x] **Compulsory chain** (NIGHT-070/CRE-060..071): Drive trigger vocabulary derived from power data; drive fires once per cycle on the recorded event; reveal + Strain; break at 3 with retreat/cancel pending intervention; chain hooks at Intel reveal, Reconnoitre, Plan invocation, committed contributions and base Cast. Tested with drive-on-Force, Strain-3 break/retreat and break-cancels-intervention.
+- [ ] Full card-effect engine (M3) — remaining cards/effects beyond the Challenge subset.
 - [ ] Reply cancellation/negation/prevention cards beyond basic parser; World Plan/hand Plan complete effect coverage (M3).
 - [ ] Reconnoitre/Regroup Reply windows; recovery command UX; unique summon/attachment edge rules.
 - [ ] Hot-seat dev UI for the full cycle; full 270-vector harness.

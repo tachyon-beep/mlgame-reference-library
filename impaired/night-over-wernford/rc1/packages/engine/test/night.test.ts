@@ -150,3 +150,74 @@ describe('M2 Night and Challenge', () => {
     expect(worldView.players.troupe.hand).toEqual([]);
   });
 });
+
+describe('compulsory chain: Drives, Strain and break', () => {
+  function powerSituationState(): GameState {
+    const powerSit = started().situations.find((x) => x.zone.powerSlot)!;
+    return toCommit(powerSit.id);
+  }
+  function forceAttempt(state: GameState, leaderDef = 'bran'): GameState {
+    let s = state;
+    const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+    const def = db.getSituation(sit.definitionId);
+    const panel = def.positions[sit.position - 1]!;
+    const stage = s.night!.stage;
+    const route = (['A','B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+    const leader = s.players.troupe.creatures.find((c) => c.definitionId === leaderDef)!;
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    s = apply(s, { type: 'DeclineIntervention' }, 'world');
+    s = apply(s, { type: 'DeclineReply' }, 'troupe');
+    s = apply(s, { type: 'AllocateSources', leaderCapability: 'force' }, 'troupe');
+    return s;
+  }
+
+  it('fires the seeded power Drive on a committed Force contribution', () => {
+    const s = forceAttempt(powerSituationState());
+    const power = s.situations.find((x) => x.id === s.night!.targetSituationId)!.zone.powerSlot!;
+    expect(power.driveFired).toBe(true);
+    expect(power.strain).toBe(1);
+    expect(s.log.events.some((e) => e.type === 'DriveFired')).toBe(true);
+    expect(s.log.events.some((e) => e.type === 'StrainChanged' && e.payload.strain === 1)).toBe(true);
+  });
+
+  it('breaks at Strain 3, retreats the Situation and continues the attempt', () => {
+    const base = powerSituationState();
+    const powerId = base.situations.find((x) => x.zone.powerSlot)!.zone.powerSlot!.id;
+    const powerSitId = base.situations.find((x) => x.zone.powerSlot)!.id;
+    const before = base.situations.find((x) => x.id === powerSitId)!.position;
+    const withStrain = structuredClone(base);
+    withStrain.situations.find((x) => x.zone.powerSlot?.id === powerId)!.zone.powerSlot!.strain = 2;
+    const s = forceAttempt(withStrain);
+    const power = s.situations.find((x) => x.id === powerSitId)!.zone.powerSlot!;
+    expect(power.broken).toBe(true);
+    expect(power.strain).toBe(3);
+    expect(s.situations.find((x) => x.id === powerSitId)!.position).toBe(before - 1);
+    expect(s.log.events.some((e) => e.type === 'PowerBroke')).toBe(true);
+    expect(s.log.events.some((e) => e.type === 'SituationMovedByBreak')).toBe(true);
+    // Attempt continues to the outcome decision rather than vanishing.
+    expect(s.pending.attempt?.step).toBe(7);
+  });
+
+  it('cancels a pending intervention when its power breaks', () => {
+    const base = powerSituationState();
+    const powerSit = base.situations.find((x) => x.zone.powerSlot)!;
+    const powerId = powerSit.zone.powerSlot!.id;
+    const withStrain = structuredClone(base);
+    withStrain.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.strain = 2;
+    const sit = withStrain.situations.find((x) => x.id === powerSit.id)!;
+    const def = db.getSituation(sit.definitionId);
+    const panel = def.positions[sit.position - 1]!;
+    const stage = withStrain.night!.stage;
+    const route = (['A','B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+    const leader = withStrain.players.troupe.creatures.find((c) => c.definitionId === 'bran')!;
+    let s = apply(withStrain, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: powerId, payment: 'safe' }, 'world');
+    s = apply(s, { type: 'DeclineReply' }, 'troupe');
+    s = apply(s, { type: 'AllocateSources', leaderCapability: 'force' }, 'troupe');
+    expect(s.log.events.some((e) => e.type === 'InterventionCancelled')).toBe(true);
+    expect(s.pending.attempt?.intervention?.cancelled).toBe(true);
+    expect(s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.broken).toBe(true);
+  });
+});
