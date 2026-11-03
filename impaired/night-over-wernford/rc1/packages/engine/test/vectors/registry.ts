@@ -1282,3 +1282,49 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
 }
+
+// Tenth coverage batch: raise-type interventions, attachment Disperse and host rules.
+{
+  const situationsFind = (state: GameState, id: string) => state.situations.find((x) => x.id === id)!;
+  const extra: Vector[] = [
+    {
+      id: 'INTEL-V12', title: 'Dispersing an attachment alone leaves its host',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => x.zone.powerSlot)!;
+        const power = sit.zone.powerSlot!;
+        const cane = db.cards.find((c) => c.rulesName === 'Trick Cane')!;
+        s.players.world.hand.push(cane.id);
+        s.players.world.resources.supplies = 10;
+        s = apply(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: cane.id, targetId: power.id } }, 'world');
+        const attachment = situationsFind(s, sit.id).attached.find((a) => a.rulesName === 'Trick Cane')!;
+        expect(attachment).toBeTruthy();
+        // Troupe turn: Disperse the attachment.
+        const helper = s.players.troupe.creatures[0]!;
+        helper.effort = 2;
+        s.players.troupe.resources.supplies = 10;
+        s = apply(s, { type: 'DayAction', action: { kind: 'Disperse', targetId: attachment.id, creatureId: helper.id } }, 'troupe');
+        expect(situationsFind(s, sit.id).attached.some((a) => a.id === attachment.id)).toBe(false);
+        expect(situationsFind(s, sit.id).zone.powerSlot!.id).toBe(power.id);
+      },
+    },
+    {
+      id: 'INTEL-V13', title: 'Standing Arrangements host choice and effect',
+      run() {
+        let s = started();
+        const failingDef = db.situations.find((d) => d.district.factionId === 'failing-market')!;
+        const failingSit = { id: 'failing-sit', definitionId: failingDef.id, position: 1, creationOrder: 71, tier: failingDef.tier, seals: [], holdMarker: 'unused' as const, fundingMarker: 'unused' as const, intel: 0, zone: { powerSlot: null, support: [], holding: null }, attached: [], live: true };
+        s.situations.push(failingSit);
+        const card = db.cards.find((c) => c.rulesName === 'Standing Arrangements')!;
+        s.players.world.hand.push(card.id);
+        s.players.world.resources.supplies = 10;
+        const nonFailing = s.situations.find((x) => x.id !== 'failing-sit' && !x.zone.holding)!;
+        const rejected = attempt(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: card.id, targetId: nonFailing.id } }, 'world');
+        expect(rejected.ok).toBe(false);
+        s = apply(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: card.id, targetId: 'failing-sit' } }, 'world');
+        expect(situationsFind(s, 'failing-sit').attached.some((a) => a.rulesName === 'Standing Arrangements')).toBe(true);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}

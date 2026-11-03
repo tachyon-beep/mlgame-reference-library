@@ -105,12 +105,14 @@ interface ParsedEffect {
   forcedOptions: string[];
   forcedEffects: Record<string, unknown>[];
   forcedOptionMap: Record<string, Record<string, unknown>[]>;
+  requiresRaiseChoice?: boolean;
 }
 
 function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect {
   const card = cardOf(ctx, cardId);
   const addClauses: Clause[] = [];
   let raise: ParsedEffect['raise'];
+  let requiresRaiseChoice = false;
   let prevented = false, negates = false, counterMagic = false, stun = false, cancel = false, satisfy = false;
   let suppress: ParsedEffect['suppress'];
   let restrictAssistant: ParsedEffect['restrictAssistant'];
@@ -123,8 +125,10 @@ function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect {
   for (const p of prims) {
     const type = String(p.type);
     if (type === 'modifyRequirement') {
-      if (p.capability) addClauses.push({ capability: String(p.capability), level: Number(p.level ?? 1) });
-      if (p.operation === 'raise' && p.capability) raise = { capability: String(p.capability), amount: Number(p.amount ?? 1) };
+      if (p.operation === 'raise') {
+        if (p.capability) raise = { capability: String(p.capability), amount: Number(p.amount ?? 1) };
+        else requiresRaiseChoice = true;
+      } else if (p.capability) addClauses.push({ capability: String(p.capability), level: Number(p.level ?? 1) });
     }
     if (type === 'forcedChoice') {
       for (const o of (p.options ?? []) as any[]) {
@@ -155,7 +159,7 @@ function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect {
     if (text.includes('counter-magic') || text.includes('counter magic')) counterMagic = true;
     if (text.includes('forced') && !forcedOptions.length) { forcedOptions.push('lose-supply','raise-force'); forcedOptionMap['lose-supply']=[{ op:'adjustSupplies', side:'troupe', amount:-1 }]; forcedOptionMap['raise-force']=[{ op:'modifyRequirement', operation:'raise', capability:'force', amount:1 }]; }
   }
-  return { addClauses, ...(raise ? { raise } : {}), prevented, negates, counterMagic, stun, cancel, satisfy, ...(suppress ? { suppress } : {}), ...(restrictAssistant ? { restrictAssistant } : {}), ...(contain ? { contain } : {}), ...(suppliesAdjust ? { suppliesAdjust } : {}), forcedOptions, forcedEffects, forcedOptionMap };
+  return { addClauses, ...(raise ? { raise } : {}), ...(requiresRaiseChoice ? { requiresRaiseChoice } : {}), prevented, negates, counterMagic, stun, cancel, satisfy, ...(suppress ? { suppress } : {}), ...(restrictAssistant ? { restrictAssistant } : {}), ...(contain ? { contain } : {}), ...(suppliesAdjust ? { suppliesAdjust } : {}), forcedOptions, forcedEffects, forcedOptionMap };
 }
 
 // keep external requirement helper accessible
@@ -362,6 +366,20 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   if (eff) {
     const hostId = source?.id;
     if (hostId) eff = attachmentApplied(eff, attachmentsOn(local, hostId));
+  }
+  // Raise-type interventions must name an existing clause below the cap.
+  if (eff!.requiresRaiseChoice) {
+    const chosenCap = choices.capability ? String(choices.capability) : '';
+    const reqs = attemptRequirementsStatic(ctx, sit, a);
+    const target = reqs.find((c) => c.capability === chosenCap);
+    if (!chosenCap || !target) return fail(state, 'ILLEGAL_TARGET', 'Name an existing requirement capability to raise.');
+    if (target.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
+    eff!.raise = { capability: chosenCap, amount: 1 };
+  }
+  if (eff!.raise) {
+    const req = attemptRequirementsStatic(ctx, sit, a).find((c) => c.capability === eff!.raise!.capability);
+    if (!req) return fail(state, 'ILLEGAL_COMMAND', 'That capability is not a current requirement.');
+    if (req.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
   }
   // Named choices required by the printed effect.
   if (eff!.stun) {

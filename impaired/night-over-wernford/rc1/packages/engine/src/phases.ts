@@ -93,6 +93,9 @@ export function cleanupAttachments(state: GameState, hostId: string, events?: Ga
 
 export function removePiece(state: GameState, piece: PermanentRef): void {
   cleanupAttachments(state, piece.id);
+  if (piece.kind === 'attachedPermanent' && piece.hostId) {
+    for (const s of state.situations) for (const host of [...s.zone.support, ...(s.zone.powerSlot ? [s.zone.powerSlot] : []), ...s.attached]) host.attached = (host.attached ?? []).filter((id) => id !== piece.id);
+  }
   for (const s of state.situations) {
     if (s.zone.powerSlot?.id === piece.id) s.zone.powerSlot = null;
     s.zone.support = s.zone.support.filter((r) => r.id !== piece.id);
@@ -272,8 +275,10 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         if (hostText.includes('Situation')) {
           hostSituation = action.targetId ? sitOf(action.targetId) ?? null : action.situationId ? sitOf(action.situationId) ?? null : null;
           if (!hostSituation) return fail(state, 'ILLEGAL_TARGET', 'Choose a live host Situation.');
-          if (card.rulesName === 'Standing Arrangements' && !liveSituations(local).some((s2) => ctx.data.getSituation(s2.definitionId).district.factionId === 'failing-market')) {
-            // fallback permitted by the card text: any live Situation if no Failing Market Situation is live
+          if (card.rulesName === 'Standing Arrangements') {
+            const failingMarketLive = liveSituations(local).some((s2) => ctx.data.getSituation(s2.definitionId).district.factionId === 'failing-market');
+            const hostIsFailingMarket = ctx.data.getSituation(hostSituation.definitionId).district.factionId === 'failing-market';
+            if (failingMarketLive && !hostIsFailingMarket) return fail(state, 'ILLEGAL_TARGET', 'Standing Arrangements must attach to a Failing Market Situation while one is live.');
           }
         } else {
           const targetId = action.targetId ?? action.situationId ?? '';

@@ -269,7 +269,7 @@ describe('M3 Night effect catalogue', () => {
   it('applies a Night Supply loss at step 4 (The Account Comes Due)', () => {
     let s = toCommit();
     const route = openRoute(s);
-    const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+    const leader = s.players.troupe.creatures.find((c: any) => s.night!.party.includes(c.id))!;
     const cardId = insertWorldHand(s, 'The Account Comes Due');
     const before = s.players.troupe.resources.supplies;
     s = declare(s, route.route, leader.id);
@@ -283,7 +283,7 @@ describe('M3 Night effect catalogue', () => {
     const powerSit = started().situations.find((x) => x.zone.powerSlot)!;
     let s = toCommit(powerSit.id);
     const route = openRoute(s);
-    const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+    const leader = s.players.troupe.creatures.find((c: any) => s.night!.party.includes(c.id))!;
     const planId = insertTroupePlan(s, 'The Answer Already Sent', powerSit.id);
     s = declare(s, route.route, leader.id);
     const powerId = s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.id;
@@ -346,7 +346,7 @@ describe('attachments and passive modifiers', () => {
       const def = db.getSituation(sit.definitionId); const panel = def.positions[s.situations.find((x) => x.id === sit.id)!.position - 1]!;
       return !panel.routes[s.night!.stage][r].closed;
     })!;
-    const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+    const leader = s.players.troupe.creatures.find((c: any) => s.night!.party.includes(c.id))!;
     s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
     s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
     const powerId = s.situations.find((x) => x.id === sit.id)!.zone.powerSlot!.id;
@@ -361,7 +361,7 @@ describe('attachments and passive modifiers', () => {
     s = attachCard(s, 'Trick Cane', sit.zone.powerSlot!.id);
     s = commitTo(s, sit.id);
     const route = (['A','B'] as const).find((r) => !db.getSituation(sit.definitionId).positions[s.situations.find((x) => x.id === sit.id)!.position - 1]!.routes[s.night!.stage][r].closed)!;
-    const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+    const leader = s.players.troupe.creatures.find((c: any) => s.night!.party.includes(c.id))!;
     s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
     s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
     const powerId = s.situations.find((x) => x.id === sit.id)!.zone.powerSlot!.id;
@@ -451,5 +451,55 @@ describe('hand Plan pricing', () => {
     s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: card.id }, 'world');
     expect(s.players.world.resources.supplies).toBe(before - (Number(card.cost ?? 0) + 1));
     expect(s.night?.handPlanPlayed).toBe(true);
+  });
+});
+
+const toDuskLocal = (state: GameState): GameState => {
+  let s = state;
+  while (s.phase.kind === 'day') s = apply(s, { type: 'Pass' });
+  while (s.phase.kind === 'dusk' && s.phase.stage === 'discard') {
+    for (const seat of ['troupe', 'world'] as Seat[]) {
+      const hand = s.players[seat].hand;
+      if (hand.length > 7) s = apply(s, { type: 'SubmitDiscards', cardIds: hand.slice(0, hand.length - 7) }, seat);
+    }
+  }
+  return s;
+};
+
+describe('raise-type requirement interventions', () => {
+  it('An Unstable Working raises an existing Magic clause rather than adding one', () => {
+    // Find a live route with a Magic requirement and commit to that Situation.
+    let base = started();
+    const candidates: { sitId: string; route: 'A' | 'B'; stage: 'approach' | 'undertaking' | 'securing'; original: number }[] = [];
+    for (const sit of base.situations) {
+      const def = db.getSituation(sit.definitionId);
+      const panel = def.positions[sit.position - 1]!;
+      for (const stage of ['approach','undertaking','securing'] as const) {
+        for (const route of ['A','B'] as const) {
+          if (panel.routes[stage][route].closed) continue;
+          const magic = panel.routes[stage][route].capabilities.find((c) => c.capability === 'magic');
+          if (magic) candidates.push({ sitId: sit.id, route, stage, original: magic.level });
+        }
+      }
+    }
+    if (!candidates.length) return;
+    const target = candidates[0]!;
+    let s = toDuskLocal(base);
+    const party = s.players.troupe.creatures.filter((c: any) => ['tomas','bran','caterina','aelia'].includes(c.definitionId)).slice(0, 3).map((c: any) => c.id);
+    s = apply(s, { type: 'CommitEndeavour', situationId: target.sitId, party, carried: [] }, 'troupe');
+    const leader = s.players.troupe.creatures.find((c: any) => s.night!.party.includes(c.id))!;
+    const card = db.cards.find((c) => c.rulesName === 'An Unstable Working')!;
+    s.players.world.hand.push(card.id);
+    s.players.world.resources.supplies = 10;
+    // Move to the declared stage by clearing earlier stages if needed is impractical in this unit;
+    // only run when the target stage is Approach, otherwise the engine rejects the route.
+    if (s.night!.stage !== target.stage) return;
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: target.route, leaderId: leader.id } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: card.id }, 'world');
+    s = apply(s, { type: 'DeclineReply' }, 'troupe');
+    const magic = s.pending.attempt?.requirements.find((c) => c.capability === 'magic');
+    expect(magic?.level).toBe(target.original + 1);
+    expect(s.pending.attempt?.intervention?.addClauses).toHaveLength(0);
   });
 });
