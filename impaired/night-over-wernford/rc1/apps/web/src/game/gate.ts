@@ -3,14 +3,19 @@
  * enabled and, if not, why. The server's `legal` descriptors (engine `legalCommands`, built by
  * dry-running candidate payloads through `reduce`) are authoritative: a control is enabled only
  * when its descriptor is, a disabled descriptor's `reason` is shown, and grouped descriptors'
- * `input.options` narrow individual cards / sources / Plans by key. The seat / phase rules in
+ * `input.options` narrow individual cards / sources / Plans by key, and enumerated descriptors'
+ * `input.payloads` / `input.rejected` (keyed by `input.dims`) narrow the chosen parameters — a
+ * creature, Situation, stage/route, destination, profile, leader or capability — so a control is
+ * never enabled for a value the engine would reject. The seat / phase rules in
  * `fallbackGate` apply only when no descriptors arrived (e.g. an older server).
  */
 import type { AnyState, Viewer } from './model.ts';
 
 export interface LegalDescriptor { commandType: string; enabled?: boolean; reason?: string; input?: any; actor?: string }
 export interface Gate { enabled: boolean; reason?: string }
-export type GateFn = (commandType: string, optionKey?: string) => Gate;
+/** The parameters a control would send (command fields without `type`/`kind`); `''` means "not chosen yet". */
+export type Params = Record<string, unknown>;
+export type GateFn = (commandType: string, optionKey?: string, params?: Params) => Gate;
 
 export const LEGAL_IS_AUTHORITATIVE = true;
 
@@ -157,9 +162,43 @@ export function legalExample(legal: LegalDescriptor[] | undefined, commandType: 
   return (input?.options ?? []).find((o: any) => String(o.key) === optionKey)?.example;
 }
 
+const sameValue = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+
+/** A listed payload agrees with the chosen parameters on every enumerated key the caller has chosen. */
+export function payloadMatches(payload: Params, params: Params, dims: string[]): boolean {
+  return dims.every((k) => !(k in params) || params[k] === '' || sameValue(payload[k], params[k]));
+}
+
+function enumerated(legal: LegalDescriptor[] | undefined, commandType: string): { dims: string[]; payloads: Params[]; rejected: { payload: Params; reason: string }[]; complete: boolean } | undefined {
+  const input = findLegal(legal, commandType)?.input;
+  if (!input || !Array.isArray(input.dims) || !Array.isArray(input.payloads)) return undefined;
+  return { dims: input.dims, payloads: input.payloads, rejected: Array.isArray(input.rejected) ? input.rejected : [], complete: input.payloadsComplete !== false };
+}
+
+/**
+ * The legal values of one parameter given the others already chosen, from the engine's enumerated
+ * payloads; undefined when the descriptor is not enumerated (callers then offer every value).
+ */
+export function legalValues(legal: LegalDescriptor[] | undefined, commandType: string, key: string, params: Params = {}): Set<string> | undefined {
+  const e = enumerated(legal, commandType);
+  if (!e || !e.complete) return undefined;
+  const others = Object.fromEntries(Object.entries(params).filter(([k]) => k !== key));
+  return new Set(e.payloads.filter((p) => payloadMatches(p, others, e.dims)).map((p) => p[key]).filter((v) => v !== undefined).map(String));
+}
+
+/** Gate a specific parameter choice: the engine's own rejection reason when no accepted payload matches. */
+export function paramGate(legal: LegalDescriptor[] | undefined, commandType: string, params: Params): Gate {
+  const e = enumerated(legal, commandType);
+  if (!e) return OK;
+  if (e.payloads.some((p) => payloadMatches(p, params, e.dims))) return OK;
+  const rejection = e.rejected.find((r) => payloadMatches(r.payload, params, e.dims));
+  if (rejection) return no(rejection.reason);
+  return e.complete ? no('That choice is not legal right now.') : OK;
+}
+
 /** Build the gate for one viewer: the server's legal descriptors, or the seat rules when none arrived. */
 export function makeGate(state: AnyState, seat: Viewer, legal: LegalDescriptor[] | undefined, connected = true, busy = false): GateFn {
-  return (commandType: string, optionKey?: string) => {
+  return (commandType: string, optionKey?: string, params?: Params) => {
     if (!connected) return no('Reconnecting… actions are read-only.');
     // One command in flight per seat: no control fires again until the server answers.
     if (busy) return no('Waiting for the server to confirm your last command…');
@@ -172,6 +211,7 @@ export function makeGate(state: AnyState, seat: Viewer, legal: LegalDescriptor[]
         const keys = legalOptionKeys(legal, commandType);
         if (keys && !keys.has(optionKey)) return no('That choice is not legal right now.');
       }
+      if (params) return paramGate(legal, commandType, params);
       return OK;
     }
     const fb = fallbackGate(state, seat, commandType);
