@@ -93,6 +93,7 @@ export interface PermanentRef {
   hireCost?: number;
   upgrades?: { capability: string; level: number }[];
   stunned?: boolean;
+  hostId?: string;
   [k: string]: unknown;
 }
 
@@ -224,7 +225,7 @@ export type DayAction =
   | { kind: 'PreparePlan'; cardId: string; situationId: string }
   | { kind: 'ReclaimPlan'; planId: string }
   | { kind: 'PlayDayPlan'; cardId: string; choices?: Record<string, unknown> }
-  | { kind: 'DeployCard'; cardId: string; situationId?: string }
+  | { kind: 'DeployCard'; cardId: string; situationId?: string; targetId?: string }
   | { kind: 'HireGrog'; holdingId: string }
   | { kind: 'Reconnoitre'; creatureId: string; situationId: string; mode: 'intel' | 'reveal'; itemId?: string }
   | { kind: 'Distil'; creatureId: string }

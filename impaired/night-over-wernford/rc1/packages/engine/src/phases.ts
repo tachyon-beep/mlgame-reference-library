@@ -72,7 +72,26 @@ function findWorldZonePiece(state: GameState, id: string): { situation: Situatio
   return res ? ({ situation: null as unknown as SituationState, piece: res }) : undefined;
 }
 
+export function cleanupAttachments(state: GameState, hostId: string, events?: GameEvent[]): void {
+  for (const s of state.situations) {
+    for (const r of [...s.zone.support, ...(s.zone.powerSlot ? [s.zone.powerSlot] : [])]) {
+      const ids = new Set(r.attached ?? []);
+      if (!ids.size) continue;
+      r.attached = [];
+      for (const s2 of state.situations) {
+        const kept: PermanentRef[] = [];
+        for (const att of s2.attached) {
+          if (att.hostId === r.id) { if (!att.isToken) state.players[att.owner].discard.push(att.definitionId); if (events) events.push({ type: 'AttachmentDiscarded', payload: { attachmentId: att.id, reason: 'hostLeftPlay' }, visibility: 'public', seq: state.log.seq + events.length }); }
+          else kept.push(att);
+        }
+        s2.attached = kept;
+      }
+    }
+  }
+}
+
 export function removePiece(state: GameState, piece: PermanentRef): void {
+  cleanupAttachments(state, piece.id);
   for (const s of state.situations) {
     if (s.zone.powerSlot?.id === piece.id) s.zone.powerSlot = null;
     s.zone.support = s.zone.support.filter((r) => r.id !== piece.id);
@@ -239,7 +258,34 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
         emit(local, events, 'ToolDeployed', { definitionId: card.id });
       } else {
-        return fail(state, 'ILLEGAL_COMMAND', 'Attachment deployment is not implemented yet.');
+        // Attached permanent deployments (World deck).
+        const hostText = String((card as any).host ?? '');
+        let attachedHost: PermanentRef | null = null;
+        let hostSituation: SituationState | null = null;
+        if (hostText.includes('Situation')) {
+          hostSituation = action.targetId ? sitOf(action.targetId) ?? null : action.situationId ? sitOf(action.situationId) ?? null : null;
+          if (!hostSituation) return fail(state, 'ILLEGAL_TARGET', 'Choose a live host Situation.');
+          if (card.rulesName === 'Standing Arrangements' && !liveSituations(local).some((s2) => ctx.data.getSituation(s2.definitionId).district.factionId === 'failing-market')) {
+            // fallback permitted by the card text: any live Situation if no Failing Market Situation is live
+          }
+        } else {
+          const targetId = action.targetId ?? action.situationId ?? '';
+          const zone = local.situations.find((s2) => s2.zone.support.some((r) => r.id === targetId) || s2.zone.powerSlot?.id === targetId);
+          if (!zone) return fail(state, 'ILLEGAL_TARGET', 'Choose a face-up creature in play as host.');
+          attachedHost = zone.zone.support.find((r) => r.id === targetId) ?? zone.zone.powerSlot ?? null;
+          if (!attachedHost || attachedHost.face !== 'up') return fail(state, 'ILLEGAL_TARGET', 'The host must be face up.');
+          hostSituation = zone;
+        }
+        if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this attachment.');
+        spendAction(local, actor);
+        p.hand = p.hand.filter((c) => c !== action.cardId);
+        const ref: PermanentRef = { kind: 'attachedPermanent', id: `att-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: 'up', isToken: false };
+        if (attachedHost) { ref.hostId = attachedHost.id; attachedHost.attached = [...(attachedHost.attached ?? []), ref.id]; }
+        else if (hostSituation) ref.hostId = hostSituation.id;
+        if (hostSituation) hostSituation.attached.push(ref);
+        p.discard.push(action.cardId);
+        emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
+        emit(local, events, 'PermanentAttached', { definitionId: card.id, hostId: ref.hostId });
       }
       break;
     }
@@ -250,8 +296,15 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       const card = cardOf(ctx, holding.definitionId);
       const cost = Number(card?.hireCost ?? card?.cost ?? 0);
       if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Hire price.');
-      const profileName = String((card?.grogProfile as any)?.name ?? card?.rulesName ?? 'Grog');
-      const ref: PermanentRef = { kind: 'grog', id: `grog-${++local.tokenCounter}`, definitionId: holding.definitionId, rulesName: profileName, controller: actor, owner: actor, face: 'up', isToken: true, used: false, fragile: true };
+      const baseProfile = (card?.grogProfile as any) ?? {};
+      const profileName = String(baseProfile.name ?? card?.rulesName ?? 'Grog');
+      const capabilities: { capability: string; level: number }[] = (baseProfile.options ?? []).map((o: any) => ({ capability: String(o.capability), level: Number(o.level ?? 1) }));
+      for (const up of holding.upgrades ?? []) {
+        const existing = capabilities.find((c) => c.capability === up.capability);
+        if (existing) existing.level = Math.max(existing.level, up.level);
+        else capabilities.push({ ...up });
+      }
+      const ref: PermanentRef = { kind: 'grog', id: `grog-${++local.tokenCounter}`, definitionId: holding.definitionId, rulesName: profileName, controller: actor, owner: actor, face: 'up', isToken: true, used: false, fragile: true, capabilities };
       if (actor === 'world') {
         const zoneSit = local.situations.find((s) => s.zone.holding?.id === holding.id);
         if (!zoneSit || zoneSit.zone.support.length >= 4) return fail(state, 'ILLEGAL_TARGET', 'No support place for the grog.');
@@ -404,7 +457,9 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (sit.zone.support.length >= 4) return fail(state, 'ILLEGAL_TARGET', 'No free support place.');
       const spec = ctx.data.findCard((c) => c.family === 'specialist' && c.id === action.profileId);
       if (!spec) return fail(state, 'ILLEGAL_TARGET', 'Unknown specialist profile.');
-      if (!paySupplies(local, actor, 2)) return fail(state, 'ILLEGAL_COMMAND', 'Recruit costs 2 Supplies.');
+      const loudAlderman = local.situations.flatMap((x) => x.zone.support).some((r) => r.kind === 'specialist' && r.controller === 'world' && r.rulesName === 'The Loud Alderman');
+      const recruitCost = Math.max(0, 2 - (loudAlderman && ctx.data.getSituation(sit.definitionId).district.factionId === 'common-opinion' ? 1 : 0));
+      if (!paySupplies(local, actor, recruitCost)) return fail(state, 'ILLEGAL_COMMAND', `Recruit costs ${recruitCost} Supplies.`);
       const ref: PermanentRef = { kind: 'specialist', id: `spec-${++local.tokenCounter}`, definitionId: spec.id, rulesName: spec.rulesName, controller: 'world', owner: 'world', face: action.faceDown ? 'down' : 'up', isToken: true, assignedTo: sit.id, used: false };
       sit.zone.support.push(ref);
       spendAction(local, actor);
@@ -822,6 +877,7 @@ export function handleAftermathChoice(ctx: EngineContext, state: GameState, acto
 function departSituation(ctx: EngineContext, state: GameState, sit: SituationState, reason: 'secured' | 'salvaged' | 'worldConcluded' | 'sacrificed', events: GameEvent[]): void {
   sit.live = false; sit.departedReason = reason;
   const def = ctx.data.getSituation(sit.definitionId);
+  for (const att of sit.attached) { if (!att.isToken) state.players[att.owner].discard.push(att.definitionId); emit(state, events, 'AttachmentDiscarded', { attachmentId: att.id, reason: 'situationDeparted' }); }
   for (const piece of [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : []), ...sit.attached]) {
     if (piece.kind === 'power' || piece.kind === 'specialist') {
       piece.assignedTo = undefined;

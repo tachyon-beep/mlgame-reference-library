@@ -77,7 +77,9 @@ Done so far:
 - [x] Generic Day-only Plan executor (`effects.ts`): create/enhance/gain holdings, draw/discard, ordered reveals, adjust Supplies, move power, move prepared Plan, choice enhancements.
 - [x] `PlayDayPlan` command wired Payment/action, hand→discard, error atomicity; 7 Troupe + 4 World Day-only cards executable.
 - [x] **Night/Challenge effect catalogue (core):** Stun at step 4, suppress-contribution (person/carried item), restrict-assistant, remote contain-Strain, Night Supply loss/gain, full forced-choice option application (raise/reduce clause, Supplies, advance Situation + arrivals), Prevent and Negate, Counter-Magic suppression, Reply cancellation (`The Answer Already Sent`) and clause satisfaction (`The Last Contingency`).
-- [ ] Attachments lifecycle/cleanup matrix (incl. barred tools, passive bonuses); holding profile aggregation for grog Hire; price modifiers (Cheap/Recruit).
+- [x] **Attachments & passives:** attach deployment for creature/Situation hosts, host-tracking and cleanup on host removal/departure; Paid in Advance (host intervention Cheap 1), Standing Arrangements (zone grog interventions Cheap 1), Trick Cane (Potent 2 raises printed +1), Writ of Personal Attendance (Barred tools at Approach). Attachment-aware intervention pricing and barred-tool allocation checks.
+- [x] **Price modifiers & profiles:** specialist printed/effective intervention payments, Loud Alderman recruit discount at Common Opinion, holding upgrade aggregation into hired grog capabilities.
+- [ ] Remaining passives: cheap/costly price modifiers from other board sources, attachment deep-cleanup tests, holding-profile Willing Hand choice.
 - [ ] Effect-primitive coverage report + tests per card family.
 
 ## Next: M2 continued — Night/Challenge

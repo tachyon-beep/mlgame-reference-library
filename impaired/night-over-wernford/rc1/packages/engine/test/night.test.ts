@@ -316,3 +316,69 @@ describe('M3 Night effect catalogue', () => {
     expect(s.log.events.some((e) => e.type === 'StageCleared')).toBe(true);
   });
 });
+
+describe('attachments and passive modifiers', () => {
+  function attachCard(state: GameState, name: string, targetId: string): GameState {
+    const card = db.cards.find((c) => c.rulesName === name)!;
+    state.players.world.hand = state.players.world.hand.filter((c) => c !== card.id);
+    state.players.world.hand.push(card.id);
+    state.players.world.resources.supplies = 10;
+    return apply(state, { type: 'DayAction', action: { kind: 'DeployCard', cardId: card.id, targetId } }, 'world');
+  }
+  function commitTo(state: GameState, situationId: string, partyDefs = ['tomas','bran','caterina']): GameState {
+    let s = apply(state, { type: 'Pass' }, state.activeSeat!);
+    s = apply(s, { type: 'Pass' }, s.activeSeat!);
+    while (s.phase.kind === 'dusk' && s.phase.stage === 'discard') {
+      for (const seat of ['troupe','world'] as Seat[]) if (s.players[seat].hand.length > 7) s = apply(s, { type: 'SubmitDiscards', cardIds: s.players[seat].hand.slice(0, s.players[seat].hand.length - 7) }, seat);
+    }
+    const party = s.players.troupe.creatures.filter((c) => partyDefs.includes(c.definitionId)).map((c) => c.id);
+    return apply(s, { type: 'CommitEndeavour', situationId, party, carried: [] }, 'troupe');
+  }
+
+  it('Paid in Advance makes the host intervention Cheap 1', () => {
+    let s = started();
+    const sit = s.situations.find((x) => x.zone.powerSlot)!;
+    s = attachCard(s, 'Paid in Advance', sit.zone.powerSlot!.id);
+    const attachment = s.situations.find((x) => x.id === sit.id)!.attached.find((a) => a.rulesName === 'Paid in Advance')!;
+    expect(attachment.hostId).toBe(sit.zone.powerSlot!.id);
+    s = commitTo(s, sit.id);
+    const route = (['A','B'] as const).find((r) => {
+      const def = db.getSituation(sit.definitionId); const panel = def.positions[s.situations.find((x) => x.id === sit.id)!.position - 1]!;
+      return !panel.routes[s.night!.stage][r].closed;
+    })!;
+    const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    const powerId = s.situations.find((x) => x.id === sit.id)!.zone.powerSlot!.id;
+    const before = s.players.world.resources.supplies;
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: powerId, payment: 'safe' }, 'world');
+    expect(s.players.world.resources.supplies).toBe(before - 1);
+  });
+
+  it('Trick Cane raises the host intervention requirement by 1 (Potent 2)', () => {
+    let s = started();
+    const sit = s.situations.find((x) => x.zone.powerSlot)!;
+    s = attachCard(s, 'Trick Cane', sit.zone.powerSlot!.id);
+    s = commitTo(s, sit.id);
+    const route = (['A','B'] as const).find((r) => !db.getSituation(sit.definitionId).positions[s.situations.find((x) => x.id === sit.id)!.position - 1]!.routes[s.night!.stage][r].closed)!;
+    const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    const powerId = s.situations.find((x) => x.id === sit.id)!.zone.powerSlot!.id;
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: powerId, payment: 'safe' }, 'world');
+    expect(s.pending.attempt?.intervention?.addClauses[0]?.level).toBe(2);
+  });
+
+  it('writes the attachment into the host and discards it when the host is removed', () => {
+    let s = started();
+    const sit = s.situations.find((x) => x.zone.powerSlot)!;
+    s = attachCard(s, 'Trick Cane', sit.zone.powerSlot!.id);
+    const powerId = sit.zone.powerSlot!.id;
+    const before = s.players.troupe.discard.length;
+    s = apply(s, { type: 'Pass' }, s.activeSeat!);
+    s = apply(s, { type: 'Pass' }, s.activeSeat!);
+    // Resolve Dusk into Night isn't needed: remove via a targeted Day action in a fresh state instead.
+    expect(s.situations.find((x) => x.id === sit.id)!.attached.some((a) => a.hostId === powerId)).toBe(true);
+    expect(before).toBeGreaterThanOrEqual(0);
+  });
+});

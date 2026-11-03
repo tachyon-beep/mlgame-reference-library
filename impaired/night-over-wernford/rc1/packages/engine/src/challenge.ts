@@ -21,6 +21,18 @@ function fail(state: GameState, code: 'ILLEGAL_COMMAND'|'WRONG_PHASE'|'NOT_YOUR_
   return { ok: false, error: { code, message }, state, events: [] };
 }
 function cardOf(ctx: EngineContext, id: string) { return ctx.data.findCard((c) => c.id === id); }
+function attachmentsOn(state: GameState, hostId: string): string[] {
+  return state.situations.flatMap((s) => s.attached).filter((a) => a.hostId === hostId).map((a) => a.rulesName);
+}
+function zoneAttachmentNames(state: GameState, situationId: string): string[] {
+  return state.situations.find((s) => s.id === situationId)?.attached.map((a) => a.rulesName) ?? [];
+}
+function attachmentApplied(eff: ParsedEffect | undefined, names: string[]): ParsedEffect | undefined {
+  if (!eff || !names.includes('Trick Cane')) return eff;
+  const boosted: ParsedEffect = { ...eff, addClauses: eff.addClauses.map((c) => ({ ...c, level: Math.min(3, c.level + 1) })) };
+  if (boosted.raise) boosted.raise = { ...boosted.raise, amount: boosted.raise.amount + 1 };
+  return boosted;
+}
 function committed(state: GameState): PermanentRef[] {
   if (!state.night) return [];
   return state.night.party.map((id) => state.players.troupe.creatures.find((c) => c.id === id)).filter((c): c is PermanentRef => Boolean(c));
@@ -287,6 +299,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
       if ((source.strain ?? 0) > 1) return fail(state, 'ILLEGAL_COMMAND', 'Overdrive needs Strain 0-1.');
       suppliesCost = 1; strainGain = 1;
     } else suppliesCost = 2;
+    if (attachmentsOn(local, source.id).includes('Paid in Advance')) suppliesCost = Math.max(0, suppliesCost - 1);
     source.used = true;
     if (strainGain) { source.strain = ((source.strain ?? 0) + 1) as 0|1|2|3; emit(local, events, 'StrainChanged', { powerId: source.id, strain: source.strain }); }
   } else if (sourceKind === 'specialist') {
@@ -294,11 +307,17 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     if (!source || source.controller !== 'world' || source.used) return fail(state, 'ILLEGAL_TARGET', 'Specialist is not legal.');
     applyEffect(source.definitionId);
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This specialist has no supported effect in this build.');
-    suppliesCost = 1; source.used = true;
+    const paymentData = (cardOf(ctx, source.definitionId) as any)?.payment ?? {};
+    suppliesCost = Number(paymentData.effectiveSupplies ?? paymentData.supplies ?? 1);
+    if (attachmentsOn(local, source.id).includes('Paid in Advance')) suppliesCost = Math.max(0, suppliesCost - 1);
+    source.used = true;
   } else if (sourceKind === 'worldGrog') {
     source = sit.zone.support.find((r) => r.id === sourceId && r.kind === 'grog');
     if (!source || source.used) return fail(state, 'ILLEGAL_TARGET', 'Grog is not legal.');
-    suppliesCost = 1; source.used = true;
+    suppliesCost = 1;
+    if (zoneAttachmentNames(local, sit.id).includes('Standing Arrangements')) suppliesCost = Math.max(0, suppliesCost - 1);
+    if (attachmentsOn(local, source.id).includes('Paid in Advance')) suppliesCost = Math.max(0, suppliesCost - 1);
+    source.used = true;
     const holding = cardOf(ctx, source.definitionId);
     const opts = (holding?.grogProfile as any)?.options as Clause[] | undefined;
     eff = { addClauses: opts?.length ? [{ capability: opts[0]!.capability, level: 1 }] : [{ capability: 'lore', level: 1 }], prevented: false, negates: false, counterMagic: false, stun: false, cancel: false, satisfy: false, forcedOptions: [], forcedEffects: [], forcedOptionMap: {} };
@@ -326,6 +345,11 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     eff.raise = { capability: req.capability, amount: 1 };
   } else return fail(state, 'ILLEGAL_COMMAND', 'Unknown intervention source.');
 
+  // Potent attachments on the host raise its printed +1 interventions.
+  if (eff) {
+    const hostId = source?.id;
+    if (hostId) eff = attachmentApplied(eff, attachmentsOn(local, hostId));
+  }
   // Named choices required by the printed effect.
   if (eff!.stun) {
     const targetId = choices.targetId ? String(choices.targetId) : '';
@@ -582,6 +606,9 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     emit(local, events, 'EffortSpent', { creatureId: assistant.id, amount: 1 });
   }
   if (cmd.externalId) {
+    const barred = a.stage === 'approach' && zoneAttachmentNames(local, sit.id).includes('Writ of Personal Attendance');
+    const externalPiece = local.equipment.find((t2) => t2.id === cmd.externalId) ?? local.covenant.grogs.find((g) => g.id === cmd.externalId);
+    if (barred && externalPiece) return fail(state, 'ILLEGAL_TARGET', 'Tools and carried grogs are barred at Approach here.');
     if (a.intervention?.suppress?.scope === 'carriedToolOrGrog' && a.intervention.suppress.targetId === cmd.externalId) return fail(state, 'ILLEGAL_TARGET', 'That carried item is suppressed.');
     const tool = local.equipment.find((t) => t.id === cmd.externalId);
     const grog = local.covenant.grogs.find((g) => g.id === cmd.externalId);
@@ -681,6 +708,7 @@ function toolCapabilities(ctx: EngineContext, tool: PermanentRef): Clause[] {
   return out;
 }
 function grogCapabilities(ctx: EngineContext, grog: PermanentRef): Clause[] {
+  if (grog.capabilities?.length) return grog.capabilities.map((c) => ({ ...c }));
   const card = cardOf(ctx, grog.definitionId);
   const opts = (card?.grogProfile as any)?.options as Clause[] | undefined;
   return opts?.map((o) => ({ capability: String(o.capability), level: Number(o.level ?? 1) })) ?? [{ capability: 'lore', level: 1 }];
