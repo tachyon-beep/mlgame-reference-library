@@ -65,7 +65,9 @@ test('CLIENT-UX-VEC-01 CLIENT-UX-VEC-02 CLIENT-UX-VEC-08 CLIENT-UX-VEC-09 CLIENT
   const placedAt = after.situations.find((x: any) => x.zone.support.some((r: any) => !beforeIds.has(r.id)));
   const placed = placedAt.zone.support.find((r: any) => !beforeIds.has(r.id));
   expect(placed.face).toBe('up');
-  await expect(world.getByRole('article', { name: names[placedAt.definitionId], exact: true }).locator('.pill', { hasText: placed.rulesName })).toBeVisible();
+  // (The zone may already hold a same-named specialist from an escalation arrival: count them all.)
+  const sameName = placedAt.zone.support.filter((r: any) => r.rulesName === placed.rulesName).length;
+  await expect(world.getByRole('article', { name: names[placedAt.definitionId], exact: true }).locator('.zonegrid .pill', { hasText: placed.rulesName })).toHaveCount(sameName);
   await world.getByRole('button', { name: 'Finish placement' }).click();
   await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
   // VEC-13/14: both seats' resources and hand counts match the server; World acts first.
@@ -77,7 +79,7 @@ test('CLIENT-UX-VEC-01 CLIENT-UX-VEC-02 CLIENT-UX-VEC-08 CLIENT-UX-VEC-09 CLIENT
     await expect(panel.locator('span', { hasText: 'Supplies' }).locator('b')).toHaveText(String(p.resources.supplies));
     await expect(panel).toContainText(`Hand ${p.handCount ?? p.hand.length}`);
   }
-  await expect(world.locator('.handrow')).toHaveCount(day.players.world.hand.length);
+  await expect(world.locator('.handtile')).toHaveCount(day.players.world.hand.length);
   // VEC-17: Gain Supplies updates the visible total to the server's new value.
   const suppliesBefore = day.players.world.resources.supplies;
   await world.getByRole('button', { name: 'Gain Supplies' }).click();
@@ -376,7 +378,7 @@ test('CLIENT-UX-VEC-90 CLIENT-UX-VEC-91 CLIENT-UX-VEC-92 CLIENT-UX-VEC-94 hot-se
   const troupeState = await seatState(page, 'token');
   expect(troupeState.players.world.hand).toEqual([]);
   const troupeHandNames: string[] = troupeState.players.troupe.hand.map((id: string) => id);
-  await expect(page.locator('.handrow').first()).toBeVisible();
+  await expect(page.locator('.handtile').first()).toBeVisible();
   // World view: the reverse.
   await page.getByRole('button', { name: 'World view' }).click();
   await page.getByRole('button', { name: /Show World board/ }).click();
@@ -395,7 +397,25 @@ test('CLIENT-UX-VEC-90 CLIENT-UX-VEC-91 CLIENT-UX-VEC-92 CLIENT-UX-VEC-94 hot-se
     const d = await (await fetch('/api/data')).json();
     return ids.map((id: string) => d.cards.find((c: any) => c.id === id)?.rulesName).filter(Boolean);
   }, worldHand);
-  for (const { id, name } of named) if (!worldHand.includes(id) && !worldHandNames.includes(name)) expect(worldText).not.toContain(name);
+  // The World's hand tiles never show a Troupe hand card (unless the World holds a copy too).
+  const tileText = (await page.locator('.handtile').allInnerTexts()).join('\n');
+  expect(await page.locator('.handtile').count()).toBe(worldHand.length);
+  for (const { id, name } of named) if (!worldHand.includes(id) && !worldHandNames.includes(name)) expect(tileText).not.toContain(name);
+  // Nowhere else in the DOM either — except names that are public in the World's own view: some
+  // Troupe Plans share a name with a holding (Greybank's Gatehouse, The Mercenary Hall, Friends at
+  // the Archive) that the board legitimately shows in the covenant or as a Secured reward.
+  const publicText: string = await page.evaluate(async (st) => {
+    const d = await (await fetch('/api/data')).json();
+    const { players, ...board } = st;
+    const live = st.situations.filter((x: any) => x.live !== false).map((x: any) => d.situations.find((y: any) => y.id === x.definitionId));
+    const pieces = JSON.stringify(board);
+    const ids = [...pieces.matchAll(/"definitionId":"([^"]+)"/g)].map((m) => m[1]);
+    const queue = (st.queue ?? []).map((q: string) => d.situations.find((y: any) => y.id === q));
+    return [pieces, JSON.stringify(live), JSON.stringify(queue), ...ids.map((i) => JSON.stringify(d.cards.find((c: any) => c.id === i) ?? {}))].join('\n');
+  }, worldState);
+  const isPublic = (name: string) => publicText.includes(JSON.stringify(name).slice(1, -1));
+  const checked = named.filter(({ id, name }) => !worldHand.includes(id) && !worldHandNames.includes(name) && !isPublic(name));
+  for (const { name } of checked) expect(worldText).not.toContain(name);
   const stored = await page.evaluate(() => JSON.stringify({ ...sessionStorage }) + JSON.stringify({ ...localStorage }));
   expect(stored).not.toContain('"hand"');
   for (const id of troupeHandNames) expect(stored).not.toContain(id);
@@ -446,6 +466,8 @@ test('CLIENT-UX-VEC-80 automatically reconnects after a network drop and is read
   test.setTimeout(120_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   await world.getByRole('button', { name: 'Finish placement' }).click();
+  // 'active world' is also true during setup: wait for the Day itself before dropping the socket.
+  await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
   await expect(world.locator('.gamebar')).toContainText('active world', { timeout: 20_000 });
   // Hold the World's socket down: new connections are refused until we let them through.
   let blocked = true;
@@ -620,7 +642,49 @@ test('only the acting seat gets enabled Day controls', async ({ browser }) => {
   await expect(host.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
   await expect(host.getByRole('button', { name: 'Pass', exact: true })).toBeDisabled();
   await expect(world.getByRole('button', { name: 'Pass', exact: true })).toBeEnabled();
-  await expect(host.locator('.handrow .cardtext').first()).toHaveText(/.+/);
+  // Hand cards are compact tiles; choosing one opens its zoom with the full rules text.
+  const hand: string[] = (await seatState(host)).players.troupe.hand;
+  const body: string = await host.evaluate(async (id) => { const d = await (await fetch('/api/data')).json(); const c = d.cards.find((x: any) => x.id === id); return c.bodyText ?? ''; }, hand[0]);
+  await host.locator('.handtile').first().click();
+  const zoom = host.getByRole('dialog');
+  await expect(zoom.locator('.cardtext')).toHaveText(/.+/);
+  if (body.trim()) await expect(zoom.locator('.cardtext')).toContainText(body.trim().slice(0, 40));
+  await host.keyboard.press('Escape');
+  await expect(zoom).toHaveCount(0);
+  await expect(host.locator('.handtile').first()).toBeFocused();
+  await hostCtx.close(); await worldCtx.close();
+});
+
+test('the board shows each live panel as a route grid and the Troupe crew with effort', async ({ browser }) => {
+  const { host, hostCtx, worldCtx } = await createAndStart(browser);
+  const st = await seatState(host);
+  const defs: Record<string, any> = await host.evaluate(async () => { const d = await (await fetch('/api/data')).json(); return Object.fromEntries(d.situations.map((x: any) => [x.id, x])); });
+  const cap = (c: string) => c[0]!.toUpperCase() + c.slice(1);
+  for (const sit of st.situations.filter((x: any) => x.live !== false)) {
+    const def = defs[sit.definitionId];
+    const article = host.getByRole('article', { name: def.name, exact: true });
+    const grid = article.locator('table.routegrid');
+    await expect(grid).toBeVisible();
+    await expect(grid.locator('tbody tr')).toHaveCount(3);
+    const panel = def.positions[sit.position - 1];
+    for (const [i, stage] of (['approach', 'undertaking', 'securing'] as const).entries()) {
+      for (const [j, r] of (['A', 'B'] as const).entries()) {
+        const route = panel.routes[stage][r];
+        const text = route.capabilities.map((c: any) => `${cap(c.capability)} ${c.level}`).join(' + ');
+        const cell = grid.locator('tbody tr').nth(i).locator('td').nth(j);
+        await expect(cell).toContainText(text);
+        if (route.closed) await expect(cell).toContainText('Closed (tight)');
+        if (route.hard) await expect(cell.locator('.hard')).toBeVisible();
+      }
+    }
+  }
+  // The crew strip: every Troupe creature with its effort.
+  const crew = host.locator('.troupestrip .crewcard');
+  await expect(crew).toHaveCount(st.players.troupe.creatures.length);
+  for (const c of st.players.troupe.creatures) await expect(crew.filter({ hasText: c.rulesName })).toContainText(`effort ${c.effort}/`);
+  await expect(host.locator('.troupestrip')).toContainText(st.covenant.holdings[0].rulesName);
+  // Plain-language HUD.
+  await expect(host.getByTestId('hud')).toContainText('World to act — Setup');
   await hostCtx.close(); await worldCtx.close();
 });
 
@@ -667,10 +731,18 @@ test('the World can Deploy a power from hand face down', async ({ browser }) => 
   test.setTimeout(90_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
   await expect(world.locator('.gamebar')).toContainText('active world', { timeout: 20_000 });
+  // Open each World power tile's zoom until one offers a Deploy face choice.
+  const tiles = world.locator('.handtile[data-family="worldPower"]');
   const faces = world.getByLabel(/^Deploy .+ face$/);
+  for (let i = 0; i < await tiles.count(); i++) {
+    await tiles.nth(i).click();
+    if (await faces.count() > 0) break;
+    await world.keyboard.press('Escape');
+  }
   if (await faces.count() === 0) test.skip(true, 'No World power in the dealt hand for this seed.');
-  const row = world.locator('.handrow').filter({ has: faces.first() });
+  const row = world.getByRole('dialog');
   const deploy = row.getByRole('button', { name: 'Deploy power' });
   if (await deploy.isDisabled()) {
     // Disabled controls always explain themselves (legal descriptor reason).
@@ -775,7 +847,7 @@ test('CLIENT-UX-VEC-91 hot-seat cover leaves no Replay control, replay modal or 
   const assertGated = async () => {
     await expect(page.getByRole('button', { name: 'Replay', exact: true })).toHaveCount(0);
     await expect(page.getByRole('dialog', { name: 'Replay' })).toHaveCount(0);
-    await expect(page.locator('.situations, .layout, .loglist, .handrow')).toHaveCount(0);
+    await expect(page.locator('.situations, .layout, .loglist, .handtile')).toHaveCount(0);
     // The cover is fixed, opaque and spans the viewport, above everything else.
     const box = await cover.evaluate((el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { w: r.width, h: r.height, pos: cs.position, z: Number(cs.zIndex), bg: cs.backgroundColor }; });
     const vp = page.viewportSize()!;

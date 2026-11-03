@@ -1,11 +1,17 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { api, type Session, type TableInfo } from './api.ts';
 import { Board } from './game/Board.tsx';
+import { hudView } from './game/board.ts';
+import { Hand } from './game/Hand.tsx';
 import { CommandPanel } from './game/CommandPanel.tsx';
 import { Dialog } from './game/Dialog.tsx';
 import { describeEvent } from './game/describe.ts';
 import { EventLog } from './game/EventLog.tsx';
 import { useCardData, useGameSockets } from './game/hooks.ts';
+import type { Viewer } from './game/model.ts';
+
+export type Tab = 'board' | 'hand' | 'actions' | 'log';
+const TABS: { id: Tab; label: string }[] = [{ id: 'board', label: 'Board' }, { id: 'hand', label: 'Hand' }, { id: 'actions', label: 'Actions' }, { id: 'log', label: 'Log' }];
 
 /** Hot-seat: a revealed board hides itself after this long without input (CLIENT-UX-VEC-93). */
 export const HOTSEAT_IDLE_MS = 60_000;
@@ -42,6 +48,29 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
   const deadlineSeconds = sockets.deadlineAt ? Math.max(0, Math.ceil((new Date(sockets.deadlineAt).getTime() - now) / 1000)) : null;
   const announcement = useAnnouncement(state, viewSeat, deadlineSeconds);
   const send = (command: any) => sockets.sendTo(viewSeat, command);
+  const hud = state ? hudView(data, state, viewSeat as Viewer) : null;
+  const [tab, setTab] = useState<Tab>('board');
+  const [dayTarget, setDayTarget] = useState('');
+  /** Focus mode (phone): the tablist drives which pane shows; panes are tabpanels only then. */
+  const focusMode = useMediaQuery('(max-width: 700px)');
+  const paneProps = (id: Tab) => focusMode ? { role: 'tabpanel', 'aria-labelledby': `tab-${id}`, tabIndex: -1 } : {};
+  const onTabKey = (e: KeyboardEvent) => {
+    const i = TABS.findIndex((t) => t.id === tab);
+    const next = e.key === 'ArrowRight' ? (i + 1) % TABS.length : e.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    setTab(TABS[next]!.id);
+    document.getElementById(`tab-${TABS[next]!.id}`)?.focus();
+  };
+  // Focus mode (phone tabs): the decision panel opens itself when it becomes this viewer's decision (UX-TABLE-04).
+  const wasMine = useRef(false);
+  useEffect(() => {
+    const mine = Boolean(hud?.mine);
+    if (mine && !wasMine.current) setTab('actions');
+    wasMine.current = mine;
+  }, [hud?.mine, viewSeat]);
+  // A different hot-seat viewer starts on the board (or on Actions when it is their decision).
+  useEffect(() => { setTab(hud?.mine ? 'actions' : 'board'); setDayTarget(''); }, [viewSeat]);
   const [table, setTable] = useState<TableInfo | null>(null);
   const [starting, setStarting] = useState(false);
   const [replayError, setReplayError] = useState('');
@@ -82,7 +111,7 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
       <header className="gamebar">
         <div><strong>Night Over Wernford</strong> <span className="muted">RC1.0</span></div>
         <div className="muted">{session.seat === 'observer' ? 'Observer' : `Playing ${session.hotseat ? 'both seats' : session.seat}`} · {connected ? 'live' : 'offline'}</div>
-        <div className="muted">{state ? `${state.phase.kind}${state.phase.stage ? ':' + state.phase.stage : ''} · cycle ${state.meta.cycle} · active ${state.activeSeat ?? '—'}` : 'not started'}</div>
+        <div className="muted phasecode">{state ? `${state.phase.kind}${state.phase.stage ? ':' + state.phase.stage : ''} · cycle ${state.meta.cycle} · active ${state.activeSeat ?? '—'}` : 'not started'}</div>
         {session.hotseat && (
           <span className="row" role="group" aria-label="Hot-seat viewer">
             {(['troupe', 'world'] as const).map((s) => <button key={s} aria-pressed={viewSeat === s} onClick={() => switchSeat(s)}>{s === 'troupe' ? 'Troupe' : 'World'} view</button>)}
@@ -100,6 +129,7 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
           </details>
         )}
         <button onClick={onLeave}>Leave</button>
+        {hud && <div className={'hud' + (hud.mine ? ' mine' : '')} data-testid="hud"><strong>{hud.mine ? '▶ ' : '⌛ '}{hud.headline}</strong>{hud.detail && <span className="muted"> · {hud.detail}</span>}</div>}
       </header>
       {data.error && <div className="banner error" role="alert">{data.error} <button onClick={data.retry}>Retry</button></div>}
       {session.reclaimRotated && session.reclaimCode && !rotatedSeen && (
@@ -135,11 +165,19 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
         </section>
       )}
       {!gated && state && (
-        <div className="layout">
-          <Board state={state} seat={viewSeat} data={data} />
+        <div className="layout" data-tab={tab}>
+          <div className="tabbar" role="tablist" aria-label="Table sections" onKeyDown={onTabKey}>
+            {TABS.map((t) => (
+              <button key={t.id} type="button" role="tab" id={`tab-${t.id}`} aria-selected={tab === t.id} aria-controls={`pane-${t.id}`} tabIndex={tab === t.id ? 0 : -1} onClick={() => setTab(t.id)}>
+                {t.label}{t.id === 'actions' && hud?.mine ? ' •' : ''}{t.id === 'hand' ? ` ${(state.players[viewSeat]?.hand ?? []).length || ''}`.trimEnd() : ''}
+              </button>
+            ))}
+          </div>
+          <div className="pane pane-board" id="pane-board" {...paneProps('board')}><Board state={state} seat={viewSeat} data={data} /></div>
           <aside className="side">
-            <CommandPanel state={state} legal={legal} seat={viewSeat} send={send} data={data} connected={connected} busy={Boolean(sockets.inFlight[viewSeat])} />
-            <EventLog events={events} data={data} state={state} />
+            <div className="pane pane-hand" id="pane-hand" {...paneProps('hand')}><Hand state={state} seat={viewSeat} data={data} legal={legal} send={send} connected={connected} busy={Boolean(sockets.inFlight[viewSeat])} dayTarget={dayTarget} /></div>
+            <div className="pane pane-actions" id="pane-actions" {...paneProps('actions')}><CommandPanel state={state} legal={legal} seat={viewSeat} send={send} data={data} connected={connected} busy={Boolean(sockets.inFlight[viewSeat])} dayTarget={dayTarget} setDayTarget={setDayTarget} /></div>
+            <div className="pane pane-log" id="pane-log" {...paneProps('log')}><EventLog events={events} data={data} state={state} /></div>
           </aside>
         </div>
       )}
@@ -167,4 +205,18 @@ function useAnnouncement(state: any, viewSeat: string, deadlineSeconds: number |
     lastMark.current = mark;
   }, [deadlineSeconds]);
   return message;
+}
+
+/** Tracks a CSS media query (focus-mode layout). */
+function useMediaQuery(query: string): boolean {
+  const get = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches;
+  const [matches, setMatches] = useState(get);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia(query);
+    const on = () => setMatches(mq.matches);
+    on(); mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, [query]);
+  return matches;
 }

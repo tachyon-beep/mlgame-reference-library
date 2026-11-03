@@ -25,6 +25,9 @@ export interface PanelProps {
   send: (command: any) => void;
   /** The seat's legal descriptors (undefined when the server sent none). */
   legal?: LegalDescriptor[];
+  /** Day target Situation shared by the Actions panel and the hand-card zoom (one choice, two places). */
+  dayTarget?: string;
+  setDayTarget?: (id: string) => void;
 }
 
 /** Live Situation picker labelled with printed names. */

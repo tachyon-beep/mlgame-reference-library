@@ -10,7 +10,9 @@ const day = (kind: string) => `DayAction:${kind}`;
 
 export function DayPanel(props: PanelProps) {
   const { state, seat, data, gate, send } = props;
-  const [actionSit, setActionSit] = useState('');
+  const [localSit, setLocalSit] = useState('');
+  const actionSit = props.dayTarget ?? localSit;
+  const setActionSit = props.setDayTarget ?? setLocalSit;
   const sitId = resolveSituationId(state, actionSit);
   const act = (action: any) => send({ type: 'DayAction', action });
   const isActive = state.activeSeat === seat;
@@ -25,8 +27,7 @@ export function DayPanel(props: PanelProps) {
         <CmdButton gate={gate(day('DrawCard'))} onClick={() => act({ kind: 'DrawCard' })}>Draw card</CmdButton>
       </div>
       <SituationSelect state={state} data={data} label="Target Situation" value={sitId} onChange={setActionSit} />
-      <h3>Your hand</h3>
-      {myHand.length ? myHand.map((id, i) => <HandRow key={`${id}-${i}`} {...props} cardId={id} index={i} defaultSituationId={sitId} />) : <p className="muted">No cards in hand.</p>}
+      <p className="muted handhint">{myHand.length ? `To play, prepare or deploy a card, choose it in your hand (${myHand.length} card${myHand.length === 1 ? '' : 's'}).` : 'No cards in hand.'}</p>
       <h3>Other Day actions</h3>
       {seat === 'world' ? <WorldActions {...props} sitId={sitId} /> : <TroupeActions {...props} sitId={sitId} />}
       <ReclaimRow {...props} />
@@ -34,7 +35,8 @@ export function DayPanel(props: PanelProps) {
   );
 }
 
-function HandRow({ state, seat, data, gate, send, cardId, index, defaultSituationId }: PanelProps & { cardId: string; index: number; defaultSituationId: string }) {
+/** The Day actions for one hand card (Prepare / Play / Deploy), shown in the card's zoom. Returns null when the card has none. */
+export function HandCardActions({ state, seat, data, gate, send, cardId, index, defaultSituationId }: PanelProps & { cardId: string; index: number; defaultSituationId: string }) {
   const def = data.byId[cardId];
   const windowKind = def?.window?.kind;
   const family = def?.family;
@@ -45,43 +47,37 @@ function HandRow({ state, seat, data, gate, send, cardId, index, defaultSituatio
   let controls: ReactNode = null;
   if (windowKind === 'dayOnly' || windowKind === 'dayAction') {
     controls = <DayPlanComposer state={state} seat={seat} data={data} gate={gate} send={send} cardId={cardId} index={index} />;
-  } else if (windowKind === 'reply' || windowKind === 'intervention') {
-    const sitId = resolveSituationId(state, sit, defaultSituationId);
-    controls = <>
-      <SituationSelect state={state} data={data} label={`Prepare ${cardName(data, cardId)} at`} value={sitId} onChange={setSit} />
-      <CmdButton gate={gate(day('PreparePlan'), cardId)} extraDisabled={!sitId} extraReason="Choose a Situation." onClick={() => act({ kind: 'PreparePlan', cardId, situationId: sitId })}>Prepare here</CmdButton>
-    </>;
   } else if (family === 'tool') {
     controls = <CmdButton gate={gate(day('DeployCard'), cardId)} onClick={() => act({ kind: 'DeployCard', cardId })}>Deploy tool</CmdButton>;
   } else if (family === 'worldPower') {
+    // Powers are Deployed from hand (manual ch. 3 Deploy, ch. 7), even though they print an intervention window.
     const slots = liveSituations(state).filter((s) => !s.zone.powerSlot || (s.zone.powerSlot.isToken && s.zone.powerSlot.controller === seat && s.zone.powerSlot.rulesName === def?.rulesName));
     const sitId = slots.some((s) => s.id === sit) ? sit : slots.some((s) => s.id === defaultSituationId) ? defaultSituationId : slots[0]?.id ?? '';
     controls = <>
-      <SituationSelect state={state} data={data} situations={slots} label={`Deploy ${cardName(data, cardId)} at`} value={sitId} onChange={setSit} />
+      <label className="field"><span>Deploy at (empty power slot)</span><SituationSelect state={state} data={data} situations={slots} label={`Deploy ${cardName(data, cardId)} at`} value={sitId} onChange={setSit} /></label>
       {/* A World power Deployed from hand may enter face down (manual ch. 9); its identity stays private. */}
-      <select aria-label={`Deploy ${cardName(data, cardId)} face`} value={powerFace} onChange={(e) => setPowerFace(e.target.value as 'up' | 'down')}><option value="up">face up</option><option value="down">face down (hidden)</option></select>
+      <label className="field"><span>Face</span><select aria-label={`Deploy ${cardName(data, cardId)} face`} value={powerFace} onChange={(e) => setPowerFace(e.target.value as 'up' | 'down')}><option value="up">face up</option><option value="down">face down (hidden)</option></select></label>
       <CmdButton gate={gate(day('DeployCard'), cardId)} extraDisabled={!sitId} extraReason="No free power slot." onClick={() => act({ kind: 'DeployCard', cardId, situationId: sitId, ...(powerFace === 'down' ? { faceDown: true } : {}) })}>Deploy power</CmdButton>
     </>;
   } else if (family === 'attachedPermanent') {
     const hosts = attachmentHosts(data, state, def);
     const hostId = hosts.some((h) => h.id === host) ? host : '';
     controls = <>
-      <select aria-label={`Host for ${cardName(data, cardId)}`} value={hostId} onChange={(e) => setHost(e.target.value)}>
+      <label className="field"><span>Host</span><select aria-label={`Host for ${cardName(data, cardId)}`} value={hostId} onChange={(e) => setHost(e.target.value)}>
         <option value="">host ({String(def?.host ?? 'choose')})…</option>
         {hosts.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}
-      </select>
+      </select></label>
       <CmdButton gate={gate(day('DeployCard'), cardId)} extraDisabled={!hostId} extraReason="Choose a host." onClick={() => act({ kind: 'DeployCard', cardId, targetId: hostId })}>Deploy attachment</CmdButton>
     </>;
+  } else if (windowKind === 'reply' || windowKind === 'intervention') {
+    const sitId = resolveSituationId(state, sit, defaultSituationId);
+    controls = <>
+      <label className="field"><span>Prepare at Situation</span><SituationSelect state={state} data={data} label={`Prepare ${cardName(data, cardId)} at`} value={sitId} onChange={setSit} /></label>
+      <CmdButton gate={gate(day('PreparePlan'), cardId)} extraDisabled={!sitId} extraReason="Choose a Situation." onClick={() => act({ kind: 'PreparePlan', cardId, situationId: sitId })}>Prepare here</CmdButton>
+    </>;
   }
-  return (
-    <div className="handrow">
-      <span>
-        <b>{cardName(data, cardId)}</b> <span className="pill">{family} {def?.cost != null ? `· ${def.cost}` : ''}</span>
-        <div className="cardtext muted">{def?.bodyText ?? def?.behaviour?.effect ?? ''}</div>
-      </span>
-      <span className="row">{controls}</span>
-    </div>
-  );
+  if (!controls) return null;
+  return <div className="row composer">{controls}</div>;
 }
 
 /** Builds PlayDayPlan `choices` from the card's printed primitives instead of guessing first options. */
