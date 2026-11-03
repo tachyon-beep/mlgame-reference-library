@@ -967,7 +967,7 @@ export const VECTORS: Vector[] = [
         const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
         s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
-        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'worldGrog', sourceId: 'ethereal-grog' }, 'world');
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'worldGrog', sourceId: 'ethereal-grog', choices: { capability: route.requirements[0]!.capability } }, 'world');
         expect(s.situations.find((x) => x.id === sit.id)!.zone.support.find((r) => r.id === 'ethereal-grog')!.etherealConsumed).toBe(true);
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
         // Minimal allocation; whether it clears or stalls, the attempt will close and cleanup runs.
@@ -2630,7 +2630,7 @@ export const VECTORS: Vector[] = [
         const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
         s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
-        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'worldGrog', sourceId: 'set-ethereal' }, 'world');
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'worldGrog', sourceId: 'set-ethereal', choices: { capability: panel.routes[stage][route].capabilities[0]!.capability } }, 'world');
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
         s = apply(s, { type: 'AllocateSources', leaderCapability: 'force' }, 'troupe');
         if (s.pending.attempt?.step === 7) s = apply(s, { type: 'ConcedeOrFail', choice: 'fail' }, 'troupe');

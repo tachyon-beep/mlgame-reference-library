@@ -17,6 +17,22 @@ Tracks the work against `systems/AUDIT-2026-11-03.md`. Newest first.
 
 Still outstanding for the audit's full card-instance recommendation: deck/discard identity, attachments stored on hosts, and prepared-Plan/recovery event identity breadth.
 
+## Round 3 — requirement model (R1–R5, R8–R9, R11)
+
+**Status: green; suite 256.**
+
+- [x] **R1 source summing:** `unmetClauses` sums every source matching a capability; two smaller sources can meet a larger clause. Test: Influence 2 + Influence 1 clears Influence 3.
+- [x] **R2 clause merging:** duplicate capabilities merge before testing (capped 3); `Add X` raises an existing clause and never creates a duplicate; new capabilities are rejected at the three-clause limit. Test covers lockwork 1 + Add 1 + Add 1 → one lockwork 3, plus a new force clause.
+- [x] **R3 World grog:** activation now raises a World-chosen existing requirement by 1 (fails without a valid choice/cap), instead of adding Lore 1. Client renders the requirement picker.
+- [x] **R4 seals:** Night route openness respects seals; a sealed route is refused at declaration and the other route is accepted. Test added.
+- [x] **R5 cancellation:** cancelled interventions no longer negate, suppress, restrict or counter; suppressed sources commit at level 0 and restore if suppression is cancelled/broken before the final check. Negate-with-cancel test added.
+- [x] **R8 anchors:** Work an Anchor may only target a face-up creature at the active Situation.
+- [x] **R9 grog anchors:** a grog anchor uses the Troupe-declared pair of two different capabilities at 1; missing/invalid pairs are rejected, and a clean anchor removes the grog. Test added.
+- [x] **R11 suppression:** no longer refused at allocation; source is frozen at 0 with its base level retained, and can be restored by a later cancellation/break.
+- [x] **Complicate:** now raises a World-chosen requirement, not always the first; requires an existing clause below 3.
+
+Remaining in this group: R6 full window/location checks for every intervention/Reply, R7 Troupe Reply from hand, R12 reveal of World prepared Plans. Client forms for grog/complicate are wired.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.

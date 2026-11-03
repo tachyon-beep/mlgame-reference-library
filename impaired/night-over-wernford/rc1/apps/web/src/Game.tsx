@@ -315,6 +315,14 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
     const raiseChoice = prims.some((p) => p.type === 'modifyRequirement' && p.operation === 'raise' && !p.capability);
     return { card, stun, suppress, restrict, contain, forcedAdvance, raiseChoice };
   })();
+  const requirementCapabilities: string[] = (() => {
+    const def: any = activeSit ? data.byId[activeSit.definitionId] : undefined;
+    const panel = def?.positions?.[activeSit.position - 1];
+    const stage = attempt?.stage ?? 'approach';
+    const route = attempt?.routeId ?? 'A';
+    const caps = panel?.routes?.[stage]?.[route]?.capabilities;
+    return Array.isArray(caps) ? caps.map((c: any) => String(c.capability)) : CAPS;
+  })();
   function interventionChoices(): Record<string, unknown> {
     const info = interventionInfo;
     if (!info) return {};
@@ -325,6 +333,8 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
     if (info.contain) choices.powerId = choicePowerId || [...activePowers, ...(state.reserve ?? [])].find((p: any) => (p.strain ?? 0) > 0)?.id;
     if (info.forcedAdvance) choices.situationId = choiceSituationId || state.situations.find((s: any) => s.live !== false)?.id;
     if (info.raiseChoice) choices.capability = choiceCapability || (state.pending?.attempt?.requirements?.[0]?.capability ?? 'lore');
+    if (interventionSource.startsWith('worldGrog:')) choices.capability = choiceCapability || requirementCapabilities[0];
+    if (interventionSource.startsWith('complicate:')) choices.capability = choiceCapability || requirementCapabilities[0];
     return choices;
   }
 
@@ -486,6 +496,7 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
               {interventionInfo?.contain && <select aria-label="Contain power" value={choicePowerId} onChange={(e) => setChoicePowerId(e.target.value)}><option value="">power to contain…</option>{activePowers.concat((state.reserve ?? []).filter((r: any) => r.kind === 'power')).filter((p: any) => (p.strain ?? 0) > 0).map((p: any) => <option key={p.id} value={p.id}>{p.rulesName} (Strain {p.strain})</option>)}</select>}
               {interventionInfo?.forcedAdvance && <select aria-label="Advanced Situation" value={choiceSituationId} onChange={(e) => setChoiceSituationId(e.target.value)}><option value="">Situation to advance…</option>{state.situations.filter((s: any) => s.live !== false).map((s: any) => <option key={s.id} value={s.id}>{s.id} — {situationName(data, s.definitionId)} @ {s.position}</option>)}</select>}
               {interventionInfo?.raiseChoice && <select aria-label="Capability to raise" value={choiceCapability} onChange={(e) => setChoiceCapability(e.target.value)}><option value="">capability to raise…</option>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
+              {(interventionSource.startsWith('worldGrog:') || interventionSource.startsWith('complicate:')) && <select aria-label="Requirement to raise" value={choiceCapability} onChange={(e) => setChoiceCapability(e.target.value)}><option value="">requirement to raise…</option>{requirementCapabilities.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
               <div className="row"><select value={payment} onChange={(e) => setPayment(e.target.value as 'safe' | 'overdrive')}><option value="safe">safe</option><option value="overdrive">overdrive</option></select>
                 <button disabled={!interventionSource} onClick={() => { const [kind, id] = interventionSource.split(':'); send({ type: 'DeclareIntervention', sourceKind: kind, sourceId: id, payment, choices: interventionChoices() }); }}>Declare intervention</button></div>
               <p className="muted">Targeted sources show the required named choices above; other bespoke cases can use the advanced command box.</p>

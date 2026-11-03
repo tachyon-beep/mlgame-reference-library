@@ -127,7 +127,14 @@ export interface SituationState {
 
 export interface Clause { capability: string; level: number }
 
-export interface AttemptSource { kind: 'leader'|'assistant'|'external'|'reply'; id: string; capability: string; level: number; label: string }
+export interface AttemptSource {
+  kind: 'leader'|'assistant'|'external'|'reply';
+  id: string; capability: string; level: number; label: string;
+  /** Printed/allocated level before suppression; used to restore a frozen source if a break cancels the effect. */
+  baseLevel?: number;
+  suppressed?: boolean;
+  suppressionReason?: 'suppress' | 'counterMagic';
+}
 
 export interface AttemptState {
   id: string;
@@ -136,6 +143,8 @@ export interface AttemptState {
   stage: 'approach' | 'undertaking' | 'securing';
   routeId?: 'A' | 'B';
   anchorTargetId?: string;
+  /** World grog anchor: two different capabilities at 1, fixed at declaration. */
+  anchorPair?: { a: string; b: string };
   leaderId: string;
   step: '1b' | 2 | '2b' | 3 | 4 | 5 | 6 | 7;
   requirements: Clause[];
