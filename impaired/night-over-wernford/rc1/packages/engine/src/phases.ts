@@ -196,12 +196,20 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         if (actor !== 'world') return fail(state, 'ILLEGAL_COMMAND', 'Only the World deploys powers.');
         const sit = action.situationId ? sitOf(action.situationId) : undefined;
         if (!sit) return fail(state, 'ILLEGAL_TARGET', 'Deploy needs a live target Situation.');
-        if (sit.zone.powerSlot) return fail(state, 'ILLEGAL_TARGET', 'Power slot is occupied.');
+        const occupying = sit.zone.powerSlot;
+        const replaceCopy = Boolean(occupying && occupying.isToken && occupying.controller === actor && occupying.rulesName === card.rulesName);
+        if (occupying && !replaceCopy) return fail(state, 'ILLEGAL_TARGET', 'Power slot is occupied.');
+        const sameNameElsewhere = local.situations.flatMap((s2) => s2.zone.powerSlot ? [s2.zone.powerSlot] : []).concat(local.reserve.filter((r) => r.kind === 'power')).some((r) => r.rulesName === card.rulesName && r.id !== occupying?.id);
+        if (!occupying && sameNameElsewhere) return fail(state, 'ILLEGAL_COMMAND', 'A power with that name is already in play or reserve.');
         if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this power.');
         spendAction(local, actor);
         p.hand = p.hand.filter((c) => c !== action.cardId);
         const ref: PermanentRef = { kind: 'power', id: `pw-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: 'up', isToken: false, assignedTo: sit.id, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
-        sit.zone.powerSlot = ref;
+        if (replaceCopy && occupying) {
+          ref.strain = occupying.strain; ref.broken = occupying.broken; ref.used = occupying.used; ref.driveFired = occupying.driveFired; ref.face = occupying.face; ref.attached = occupying.attached ?? [];
+          sit.zone.powerSlot = ref;
+          emit(local, events, 'PowerCopyReplaced', { situationId: sit.id, cardId: card.id, tokenId: occupying.id });
+        } else sit.zone.powerSlot = ref;
         emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
         emit(local, events, 'PowerDeployed', { situationId: sit.id, definitionId: card.id });
       } else if (type === 'tool') {
@@ -499,11 +507,33 @@ function finishDawn(ctx: EngineContext, state: GameState, events: GameEvent[], a
     if (sit) resolveArrivals(ctx, state, sit, 1, events);
   }
   state.pending.dawn = undefined;
-  // Recovery (M2 default: reserved pieces stay in reserve, unbound Plans stay unbound).
   if (state.recoveryDue) {
-    state.recoveryDue = false;
-    emit(state, events, 'RecoveryCompleted', { auto: true, note: 'M2 default: no placements chosen' });
+    const unbound = (seat: Seat) => state.players[seat].preparedPlans.filter((p) => p.mode === 'unbound');
+    state.phase = { kind: 'dawn', stage: 'recovery' };
+    state.activeSeat = 'world';
+    state.pending.recovery = {
+      placed: state.reserve.length === 0,
+      plans: {
+        troupe: unbound('troupe').length === 0 ? [] : null,
+        world: unbound('world').length === 0 ? [] : null,
+      },
+      revealed: false,
+    };
+    emit(state, events, 'RecoveryWindowOpened', {
+      reserved: state.reserve.map((r) => ({ permanentId: r.id, definitionId: r.definitionId, kind: r.kind })),
+      plans: { troupe: unbound('troupe').length, world: unbound('world').length },
+    });
+    if (state.pending.recovery.placed && state.pending.recovery.plans.troupe !== null && state.pending.recovery.plans.world !== null) {
+      finalizeRecovery(ctx, state, events);
+    }
+    return;
   }
+  completeDawn(ctx, state, events);
+}
+
+function completeDawn(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
+  state.recoveryDue = false;
+  state.pending.recovery = null;
   emit(state, events, 'MarkersReset', {});
   emit(state, events, 'StunCleared', {});
   for (const seat of ['troupe', 'world'] as Seat[]) {
@@ -519,7 +549,7 @@ function finishDawn(ctx: EngineContext, state: GameState, events: GameEvent[], a
     const before = p.resources.supplies;
     p.resources.supplies = Math.min(12, before + 3);
     p.resources.dayActions = 4;
-    if (seat === 'troupe' || seat === 'world') drawOne(state, seat, events);
+    drawOne(state, seat, events);
   }
   state.phase = { kind: 'day', actionsLeft: { troupe: 4, world: 4 }, passesInRow: 0 };
   state.activeSeat = state.meta.cycle % 2 === 1 ? 'world' : 'troupe';
@@ -528,9 +558,82 @@ function finishDawn(ctx: EngineContext, state: GameState, events: GameEvent[], a
   emit(state, events, 'PhaseChanged', { phase: 'day', activeSeat: state.activeSeat });
 }
 
+function finalizeRecovery(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
+  const rec = state.pending.recovery;
+  if (!rec) return;
+  for (const seat of ['troupe', 'world'] as Seat[]) {
+    const assignments = rec.plans[seat] ?? [];
+    for (const a of assignments) {
+      const plan = state.players[seat].preparedPlans.find((p) => p.cardId === a.planId);
+      if (!plan) continue;
+      if (a.situationId && state.situations.some((s) => s.id === a.situationId && s.live)) {
+        plan.mode = 'placed'; plan.situationId = a.situationId;
+        emit(state, events, 'PlanReplaced', { seat, planId: plan.cardId, situationId: a.situationId }, { seat });
+      } else {
+        plan.mode = 'unbound'; plan.situationId = null;
+      }
+    }
+  }
+  state.recoveryDue = false;
+  state.pending.recovery = null;
+  emit(state, events, 'PlanDestinationsRevealed', {});
+  emit(state, events, 'RecoveryCompleted', {});
+  completeDawn(ctx, state, events);
+}
+
+export function handlePlaceReserved(ctx: EngineContext, state: GameState, actor: Seat, assignments: { permanentId: string; situationId: string | null }[]): ReduceResult {
+  if (state.phase.kind !== 'dawn' || state.phase.stage !== 'recovery' || !state.pending.recovery) return fail(state, 'WRONG_PHASE', 'No recovery window is open.');
+  if (actor !== 'world') return fail(state, 'NOT_YOUR_TURN', 'The World places reserved permanents.');
+  if (state.pending.recovery.placed) return fail(state, 'ILLEGAL_COMMAND', 'Reserved permanents were already placed.');
+  const local = clone(state); const events: GameEvent[] = [];
+  const rec = local.pending.recovery!;
+  for (const a of assignments) {
+    const piece = local.reserve.find((r) => r.id === a.permanentId);
+    if (!piece) return fail(state, 'ILLEGAL_TARGET', 'Not a reserved permanent.');
+    if (!a.situationId) continue;
+    const sit = liveSituations(local).find((s) => s.id === a.situationId);
+    if (!sit) return fail(state, 'ILLEGAL_TARGET', 'Destination is not live.');
+    if (piece.kind === 'power') {
+      if (sit.zone.powerSlot) return fail(state, 'ILLEGAL_TARGET', 'Power slot is occupied.');
+      sit.zone.powerSlot = piece;
+    } else if (piece.kind === 'specialist' || piece.kind === 'grog') {
+      if (sit.zone.support.length >= 4) return fail(state, 'ILLEGAL_TARGET', 'Support places are full.');
+      sit.zone.support.push(piece);
+    } else if (piece.kind === 'holding') {
+      if (sit.zone.holding) return fail(state, 'ILLEGAL_TARGET', 'Holding slot is occupied.');
+      sit.zone.holding = piece;
+    } else return fail(state, 'ILLEGAL_TARGET', 'That permanent cannot be placed by recovery.');
+    piece.assignedTo = sit.id;
+    local.reserve = local.reserve.filter((r) => r.id !== piece.id);
+    emit(local, events, 'ReservedPermanentPlaced', { permanentId: piece.id, definitionId: piece.definitionId, situationId: sit.id });
+  }
+  rec.placed = true;
+  emit(local, events, 'ReservedPermanentsPlaced', { assignments });
+  if (rec.plans.troupe !== null && rec.plans.world !== null) finalizeRecovery(ctx, local, events);
+  else emit(local, events, 'RecoveryPlanWindowOpened', {});
+  return commitEvents(local, events);
+}
+
+export function handleRecoveryPlans(ctx: EngineContext, state: GameState, actor: Seat, assignments: { planId: string; situationId: string | null }[]): ReduceResult {
+  if (state.phase.kind !== 'dawn' || state.phase.stage !== 'recovery' || !state.pending.recovery) return fail(state, 'WRONG_PHASE', 'No recovery window is open.');
+  if (!state.pending.recovery.placed) return fail(state, 'ILLEGAL_COMMAND', 'The World must place reserved permanents first.');
+  const local = clone(state); const events: GameEvent[] = [];
+  const rec = local.pending.recovery!;
+  if (rec.plans[actor] !== null) return fail(state, 'ILLEGAL_COMMAND', 'Destinations already submitted.');
+  const unbound = local.players[actor].preparedPlans.filter((p) => p.mode === 'unbound');
+  for (const a of assignments) {
+    if (!unbound.some((p) => p.cardId === a.planId)) return fail(state, 'ILLEGAL_TARGET', 'Not one of your unbound Plans.');
+    if (a.situationId && !liveSituations(local).some((s) => s.id === a.situationId)) return fail(state, 'ILLEGAL_TARGET', 'Destination is not live.');
+  }
+  rec.plans[actor] = assignments;
+  emit(local, events, 'RecoveryDestinationSubmitted', { seat: actor }, 'server');
+  if (rec.plans.troupe !== null && rec.plans.world !== null) finalizeRecovery(ctx, local, events);
+  return commitEvents(local, events);
+}
+
 // ------------------------------------------------------------------ ARRIVALS
 
-function resolveArrivals(ctx: EngineContext, state: GameState, sit: SituationState, position: number, events: GameEvent[]): void {
+export function resolveArrivals(ctx: EngineContext, state: GameState, sit: SituationState, position: number, events: GameEvent[]): void {
   const def = ctx.data.getSituation(sit.definitionId);
   const entries = def.escalation.filter((e) => (POS[e.position] ?? 0) === position);
   for (const entry of entries) {
@@ -558,7 +661,19 @@ function resolveArrivals(ctx: EngineContext, state: GameState, sit: SituationSta
       const power = ctx.data.findCard((c) => c.family === 'worldPower' && (c.id === entry.powerId || c.rulesName === entry.name));
       if (!power) continue;
       if (sit.zone.powerSlot) { emit(state, events, 'ArrivalSuppressed', { situationId: sit.id, reason: 'capacity', kind: 'power' }); continue; }
-      sit.zone.powerSlot = { kind: 'power', id: `pw-${++state.tokenCounter}`, definitionId: power.id, rulesName: power.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, assignedTo: sit.id, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
+      const inPlay = state.situations.flatMap((s2) => s2.zone.powerSlot ? [s2.zone.powerSlot] : []);
+      const existing = [...inPlay, ...state.reserve.filter((r) => r.kind === 'power')].find((r) => r.rulesName === power.rulesName);
+      if (existing) {
+        // Unique summoning (CRE-090/091): move the named power, keeping its state, and reveal it.
+        for (const s2 of state.situations) if (s2.zone.powerSlot?.id === existing.id) s2.zone.powerSlot = null;
+        state.reserve = state.reserve.filter((r) => r.id !== existing.id);
+        existing.assignedTo = sit.id;
+        existing.face = 'up';
+        sit.zone.powerSlot = existing;
+        emit(state, events, 'PowerSummoned', { situationId: sit.id, powerId: existing.id, definitionId: existing.definitionId });
+      } else {
+        sit.zone.powerSlot = { kind: 'power', id: `pw-${++state.tokenCounter}`, definitionId: power.id, rulesName: power.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, assignedTo: sit.id, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
+      }
       emit(state, events, 'ArrivalResolved', { situationId: sit.id, position, kind: 'power', definitionId: power.id, instanceId: sit.zone.powerSlot.id });
     }
   }

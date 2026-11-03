@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { CardDatabase } from '@rc1/data';
+import { resolveArrivals } from '../src/phases.ts';
 import {
   createGame, makeContext, reduce, replay, replayHash, project,
   type Command, type CreateGameOptions, type GameState, type Seat,
@@ -29,8 +30,20 @@ function started(): GameState {
 function resolveDawnRefills(state: GameState): GameState {
   let s = state;
   let guard = 0;
-  while (guard++ < 10 && s.phase.kind === 'dawn' && s.phase.stage === 'refill' && s.queue.length > 0) {
+  while (guard++ < 20 && s.phase.kind === 'dawn' && s.phase.stage === 'refill' && s.queue.length > 0) {
     s = apply(s, { type: 'ChooseDawnRefill', queueCardId: s.queue[0]! }, 'world');
+  }
+  // Interactive recovery: leave every reserved piece in reserve and every unbound Plan unbound.
+  while (guard++ < 30 && s.phase.kind === 'dawn' && s.phase.stage === 'recovery') {
+    const rec: any = s.pending.recovery;
+    if (!rec) break;
+    if (!rec.placed) s = apply(s, { type: 'PlaceReservedPermanents', assignments: s.reserve.map((r) => ({ permanentId: r.id, situationId: null })) }, 'world');
+    const rec2: any = s.pending.recovery;
+    if (!rec2) break;
+    if (rec2.plans.troupe === null) s = apply(s, { type: 'RecoveryPlanDestinations', assignments: [] }, 'troupe');
+    const rec3: any = s.pending.recovery;
+    if (!rec3) break;
+    if (rec3.plans.world === null) s = apply(s, { type: 'RecoveryPlanDestinations', assignments: [] }, 'world');
   }
   return s;
 }
@@ -190,4 +203,89 @@ describe('M2 cycle controller', () => {
     expect(view.players.troupe.hand.length).toBeGreaterThan(0);
     expect(view.players.world.hand).toEqual([]);
   });
+});
+
+describe('recovery pipeline', () => {
+  it('World places reserved permanents and both seats reveal Plan destinations', () => {
+    let s = started();
+    const from = s.situations.find((x) => x.zone.powerSlot)!;
+    const piece = from.zone.powerSlot!;
+    from.zone.powerSlot = null;
+    s.reserve.push(piece);
+    const dest = s.situations.find((x) => !x.zone.powerSlot && x.id !== from.id)!;
+    const planCard = db.cardsByFamily('troupePlan').find((c) => (c.window as any)?.kind === 'reply')!.id;
+    s.players.troupe.preparedPlans.push({ cardId: planCard, mode: 'unbound', situationId: null, marker: 1, prepaid: true, knownIdentity: false });
+    s.phase = { kind: 'dawn', stage: 'recovery' };
+    s.recoveryDue = true;
+    s.activeSeat = 'world';
+    s.pending.recovery = { placed: false, plans: { troupe: null, world: [] }, revealed: false };
+
+    s = apply(s, { type: 'PlaceReservedPermanents', assignments: [{ permanentId: piece.id, situationId: dest.id }] }, 'world');
+    expect(s.reserve.some((r) => r.id === piece.id)).toBe(false);
+    expect(s.situations.find((x) => x.id === dest.id)!.zone.powerSlot?.id).toBe(piece.id);
+    expect(s.pending.recovery?.plans.troupe).toBeNull();
+
+    const plan = s.players.troupe.preparedPlans.find((p) => p.mode === 'unbound')!;
+    s = apply(s, { type: 'RecoveryPlanDestinations', assignments: [{ planId: plan.cardId, situationId: dest.id }] }, 'troupe');
+    expect(s.phase.kind).toBe('day');
+    const moved = s.players.troupe.preparedPlans.find((p) => p.cardId === plan.cardId)!;
+    expect(moved.mode).toBe('placed');
+    expect(moved.situationId).toBe(dest.id);
+    expect(s.log.events.some((e) => e.type === 'RecoveryCompleted')).toBe(true);
+  });
+
+  it('rejects placing a reserved permanent into an occupied slot', () => {
+    let s = started();
+    const from = s.situations.find((x) => x.zone.powerSlot)!;
+    const piece = from.zone.powerSlot!;
+    from.zone.powerSlot = null;
+    s.reserve.push(piece);
+    const occupied = s.situations.find((x) => x.id !== from.id)!;
+    occupied.zone.powerSlot = { ...piece, id: 'occupied-power' };
+    s.phase = { kind: 'dawn', stage: 'recovery' };
+    s.recoveryDue = true;
+    s.activeSeat = 'world';
+    s.pending.recovery = { placed: false, plans: { troupe: [], world: [] }, revealed: false };
+    const result = reduce(ctx, s, { type: 'PlaceReservedPermanents', assignments: [{ permanentId: piece.id, situationId: occupied.id }] }, 'world');
+    expect(result.ok).toBe(false);
+  });
+});
+
+describe('unique powers and copy replacement', () => {
+  it('deploys a power card onto its own token copy keeping state', () => {
+    let s = started();
+    const sit = s.situations.find((x) => x.zone.powerSlot)!;
+    const token = sit.zone.powerSlot!;
+    token.isToken = true;
+    token.strain = 2; token.used = true; token.face = 'down';
+    const cardId = token.definitionId;
+    s.players.world.hand.push(cardId);
+    s.players.world.resources.supplies = 10;
+    s = apply(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId, situationId: sit.id } }, 'world');
+    const next = s.situations.find((x) => x.id === sit.id)!.zone.powerSlot!;
+    expect(next.isToken).toBe(false);
+    expect(next.strain).toBe(2);
+    expect(next.used).toBe(true);
+    expect(next.face).toBe('down');
+    expect(s.log.events.some((e) => e.type === 'PowerCopyReplaced')).toBe(true);
+  });
+
+  it('summons a named power from the reserve into a freeing slot', () => {
+    let s = started();
+    const seedSit = s.situations.find((x) => x.zone.powerSlot)!;
+    const power = seedSit.zone.powerSlot!;
+    seedSit.zone.powerSlot = null;
+    power.strain = 2;
+    s.reserve.push(power);
+    const def = db.situations.find((d) => d.escalation.some((e) => e.type === 'powerToken' && e.powerId === 'custodian-under-water'))!;
+    const sit = { id: 'summon-sit', definitionId: def.id, position: 3, creationOrder: 99, tier: def.tier, seals: [], holdMarker: 'unused' as const, intel: 0, zone: { powerSlot: null, support: [], holding: null }, attached: [], live: true };
+    s.situations.push(sit);
+    const events: any[] = [];
+    resolveArrivals(ctx, s, sit, 3, events);
+    const placed = s.situations.find((x) => x.id === 'summon-sit')!.zone.powerSlot;
+    expect(placed?.id).toBe(power.id);
+    expect(placed?.strain).toBe(2);
+    expect(events.some((e) => e.type === 'PowerSummoned')).toBe(true);
+  });
+
 });

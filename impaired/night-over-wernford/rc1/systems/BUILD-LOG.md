@@ -66,7 +66,9 @@ Done so far:
 - [x] **Compulsory chain** (NIGHT-070/CRE-060..071): Drive trigger vocabulary derived from power data; drive fires once per cycle on the recorded event; reveal + Strain; break at 3 with retreat/cancel pending intervention; chain hooks at Intel reveal, Reconnoitre, Plan invocation, committed contributions and base Cast. Tested with drive-on-Force, Strain-3 break/retreat and break-cancels-intervention.
 - [ ] Full card-effect engine (M3) — remaining cards/effects beyond the Challenge subset.
 - [ ] Reply cancellation/negation/prevention cards beyond basic parser; World Plan/hand Plan complete effect coverage (M3).
-- [ ] Reconnoitre/Regroup Reply windows; recovery command UX; unique summon/attachment edge rules.
+- [x] **Recovery pipeline** (AFT-240..260/CORE-025): interactive `PlaceReservedPermanents` (World, one batch, capacity-checked) and `RecoveryPlanDestinations` (both seats, secret then revealed), held between Dawn arrivals and resets; moves unbound Plans placed/unbound with public destination reveal.
+- [x] **Unique powers and copy replacement**: summoning a named power from play/reserve into a freeing slot keeps Strain/broken/markers/face; Deploy-onto-own-token-copy replaces the copy while preserving state; duplicate named power elsewhere is rejected.
+- [ ] Attachments lifecycle/cleanup matrix; Reconnoitre/Regroup Reply windows.
 - [ ] Hot-seat dev UI for the full cycle; full 270-vector harness.
 
 ## Next: M2 continued — Night/Challenge

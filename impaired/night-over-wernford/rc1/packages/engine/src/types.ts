@@ -202,7 +202,7 @@ export interface GameState {
     attempt?: AttemptState | null;
     dusk?: { submitted: Record<Seat, boolean> };
     aftermath?: null;
-    recovery?: null;
+    recovery?: { placed: boolean; plans: Record<Seat, { planId: string; situationId: string | null }[] | null>; revealed: boolean } | null;
   };
   log: { seq: number; events: GameEvent[] };
   rngCursor?: number;
@@ -239,6 +239,8 @@ export type Command =
   | { type: 'Pass' }
   | { type: 'SpendIntel'; situationId: string; itemId: string }
   | { type: 'ChooseDawnRefill'; queueCardId: string }
+  | { type: 'PlaceReservedPermanents'; assignments: { permanentId: string; situationId: string | null }[] }
+  | { type: 'RecoveryPlanDestinations'; assignments: { planId: string; situationId: string | null }[] }
   | { type: 'SubmitDiscards'; cardIds: string[] }
   | { type: 'CommitEndeavour'; situationId: string; party: string[]; carried: string[] }
   | { type: 'DeclineEndeavour' }

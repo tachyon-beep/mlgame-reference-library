@@ -2,7 +2,8 @@ import type { CardDatabase } from '@rc1/data';
 import { makeRng, shuffle } from './rng.ts';
 import {
   handleAftermathChoice, handleChooseDawnRefill, handleCommit, handleConcede, handleDayAction,
-  handleDecline, handlePass, handleSpendIntel, handleSubmitDiscards, liveSituations,
+  handleDecline, handlePass, handlePlaceReserved, handleRecoveryPlans, handleSpendIntel,
+  handleSubmitDiscards, liveSituations,
 } from './phases.ts';
 import {
   handleAllocate, handleConcedeOrFail, handleDeclareIntervention, handleDeclineIntervention,
@@ -118,6 +119,8 @@ export function reduce(ctx: EngineContext, state: GameState, command: Command, a
     case 'Pass': return handlePass(ctx, state, seat);
     case 'SpendIntel': return handleSpendIntel(ctx, state, seat, command.situationId, command.itemId);
     case 'ChooseDawnRefill': return handleChooseDawnRefill(ctx, state, seat, command.queueCardId);
+    case 'PlaceReservedPermanents': return handlePlaceReserved(ctx, state, seat, command.assignments);
+    case 'RecoveryPlanDestinations': return handleRecoveryPlans(ctx, state, seat, command.assignments);
     case 'SubmitDiscards': return handleSubmitDiscards(ctx, state, seat, command.cardIds);
     case 'CommitEndeavour': return handleCommit(ctx, state, seat, command.situationId, command.party, command.carried);
     case 'DeclineEndeavour': return handleDecline(ctx, state, seat);
@@ -166,6 +169,9 @@ export function legalCommands(ctx: EngineContext, state: GameState, seat: Seat):
     }
   } else if (phase === 'dawn' && state.phase.stage === 'refill') {
     list.push({ commandType: 'ChooseDawnRefill', phase, actor: 'world', enabled: seat === 'world', input: { choices: state.queue.slice(0, 2) } });
+  } else if (phase === 'dawn' && state.phase.stage === 'recovery' && state.pending.recovery) {
+    if (seat === 'world' && !state.pending.recovery.placed) list.push({ commandType: 'PlaceReservedPermanents', phase, actor: 'world', enabled: true, input: { reserved: state.reserve.map((r) => ({ permanentId: r.id, kind: r.kind, definitionId: r.definitionId })), situations: liveSituations(state).map((s) => s.id) } });
+    if (state.pending.recovery.placed && state.pending.recovery.plans[seat] === null) list.push({ commandType: 'RecoveryPlanDestinations', phase, actor: seat, enabled: true, input: { plans: state.players[seat].preparedPlans.filter((p) => p.mode === 'unbound').map((p) => p.cardId), situations: liveSituations(state).map((s) => s.id) } });
   }
   list.push({ commandType: 'ConcedeMatch', phase, actor: seat, enabled: state.meta.status === 'playing' });
   return list;
