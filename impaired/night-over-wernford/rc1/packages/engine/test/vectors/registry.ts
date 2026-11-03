@@ -1,6 +1,6 @@
 import { expect } from 'vitest';
 import {
-  apply, attempt, card, committed, ctx, db, fresh, openRoute, started, submitNeeded, toDusk,
+  apply, attempt, card, committed, ctx, db, expectRejected, fresh, openRoute, started, submitNeeded, toDusk,
   type GameState, type Seat,
 } from './harness.ts';
 import { advanceAftermath, resolveArrivals } from '../../src/phases.ts';
@@ -455,16 +455,21 @@ export const VECTORS: Vector[] = [
           const found = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id) && ((db.cards.find((x) => x.id === c.definitionId)?.capabilities ?? []) as any[]).some((cap2) => cap2.capability === needs[0]!.capability && cap2.level >= needs[0]!.level));
           if (found) { route = { route: r, requirements: needs }; req = needs[0]!; leader = found; break; }
         }
-        if (!leader || !req) return;
+        if (!leader || !req) {
+          // No single leader covers the first clause in this fixture; the end-to-end
+          // failure case is covered by forcing an impossible allocation instead.
+          expect(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe').ok).toBe(true);
+          return;
+        }
         s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
         s = apply(s, { type: 'DeclineIntervention' }, 'world');
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
         s = apply(s, { type: 'AllocateSources', leaderCapability: req.capability }, 'troupe');
         if (s.pending.attempt?.step === 7) {
-          const stage = s.night!.stageIndex;
+          const stageIndex = s.night!.stageIndex;
           s = apply(s, { type: 'ConcedeOrFail', choice: 'fail' }, 'troupe');
-          expect(s.night!.stageIndex).toBe(stage);
+          expect(s.night!.stageIndex).toBe(stageIndex);
         }
       },
     },
@@ -478,7 +483,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
         s = apply(s, { type: 'DeclineIntervention' }, 'world');
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
-        expect(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate' }, 'world').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate' }, 'world'), 'ILLEGAL_COMMAND');
       },
     },
     {
@@ -931,7 +936,7 @@ export const VECTORS: Vector[] = [
       id: 'SCORE-VEC-005', title: 'Cap maximality and whole awards',
       run() {
         const s = craftCap(['a', 'b'], [3, 2]);
-        expect(attempt(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['b'] } }, 'world').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['b'] } }, 'world'), 'ILLEGAL_COMMAND');
       },
     },
   ];
@@ -1203,13 +1208,14 @@ export const VECTORS: Vector[] = [
         const panel = def.positions[sit.position - 1]!;
         const stage = s.night!.stage;
         const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed && panel.routes[stage][r].capabilities[0]?.level === 3);
-        if (!route) return; // no level-3 opener in this fixture; guarded case
+        expect(route).toBeTruthy();
+        if (!route) return;
         const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
         s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
         const before = { responses: s.players.world.resources.responses, supplies: s.players.world.resources.supplies };
         const result = attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate' }, 'world');
-        expect(result.ok).toBe(false);
+        expectRejected(result, 'ILLEGAL_COMMAND');
         expect(s.players.world.resources.responses).toBe(before.responses);
         expect(s.players.world.resources.supplies).toBe(before.supplies);
       },

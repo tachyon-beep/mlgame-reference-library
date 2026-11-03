@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { CardDatabase } from '@rc1/data';
 import { createGame, makeContext, reduce, project, type Command, type CreateGameOptions, type GameState, type Seat } from '../src/index.ts';
+import { removePiece } from '../src/phases.ts';
 
 let db: CardDatabase;
 let ctx: ReturnType<typeof makeContext>;
@@ -371,17 +372,18 @@ describe('attachments and passive modifiers', () => {
     expect(s.pending.attempt?.intervention?.addClauses[0]?.level).toBe(2);
   });
 
-  it('writes the attachment into the host and discards it when the host is removed', () => {
+  it('writes the attachment into the host and discards it exactly once when the host is removed', () => {
     let s = started();
     const sit = s.situations.find((x) => x.zone.powerSlot)!;
     s = attachCard(s, 'Trick Cane', sit.zone.powerSlot!.id);
     const powerId = sit.zone.powerSlot!.id;
-    const before = s.players.troupe.discard.length;
-    s = apply(s, { type: 'Pass' }, s.activeSeat!);
-    s = apply(s, { type: 'Pass' }, s.activeSeat!);
-    // Resolve Dusk into Night isn't needed: remove via a targeted Day action in a fresh state instead.
+    const before = s.players.world.discard.filter((c) => c === db.cards.find((x) => x.rulesName === 'Trick Cane')!.id).length;
     expect(s.situations.find((x) => x.id === sit.id)!.attached.some((a) => a.hostId === powerId)).toBe(true);
-    expect(before).toBeGreaterThanOrEqual(0);
+    const events: any[] = [];
+    removePiece(s, s.situations.find((x) => x.id === sit.id)!.zone.powerSlot!, events);
+    expect(s.situations.find((x) => x.id === sit.id)!.attached.some((a) => a.hostId === powerId)).toBe(false);
+    expect(s.players.world.discard.filter((c) => c === db.cards.find((x) => x.rulesName === 'Trick Cane')!.id).length).toBe(before + 1);
+    expect(events.filter((e) => e.type === 'AttachmentDiscarded')).toHaveLength(1);
   });
 });
 
@@ -476,15 +478,14 @@ describe('raise-type requirement interventions', () => {
     for (const sit of base.situations) {
       const def = db.getSituation(sit.definitionId);
       const panel = def.positions[sit.position - 1]!;
-      for (const stage of ['approach','undertaking','securing'] as const) {
-        for (const route of ['A','B'] as const) {
-          if (panel.routes[stage][route].closed) continue;
-          const magic = panel.routes[stage][route].capabilities.find((c) => c.capability === 'magic');
-          if (magic) candidates.push({ sitId: sit.id, route, stage, original: magic.level });
-        }
+      const stage = 'approach' as const;
+      for (const route of ['A','B'] as const) {
+        if (panel.routes[stage][route].closed) continue;
+        const magic = panel.routes[stage][route].capabilities.find((c) => c.capability === 'magic');
+        if (magic) candidates.push({ sitId: sit.id, route, stage, original: magic.level });
       }
     }
-    if (!candidates.length) return;
+    expect(candidates.length).toBeGreaterThan(0);
     const target = candidates[0]!;
     let s = toDuskLocal(base);
     const party = s.players.troupe.creatures.filter((c: any) => ['tomas','bran','caterina','aelia'].includes(c.definitionId)).slice(0, 3).map((c: any) => c.id);
@@ -493,9 +494,6 @@ describe('raise-type requirement interventions', () => {
     const card = db.cards.find((c) => c.rulesName === 'An Unstable Working')!;
     s.players.world.hand.push(card.id);
     s.players.world.resources.supplies = 10;
-    // Move to the declared stage by clearing earlier stages if needed is impractical in this unit;
-    // only run when the target stage is Approach, otherwise the engine rejects the route.
-    if (s.night!.stage !== target.stage) return;
     s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: target.route, leaderId: leader.id } }, 'troupe');
     s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
     s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: card.id }, 'world');

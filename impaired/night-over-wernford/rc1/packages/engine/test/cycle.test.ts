@@ -113,7 +113,7 @@ describe('M2 cycle controller', () => {
     expect(s.phase.kind).toBe('day');
     expect(s.activeSeat).toBe('troupe');
     expect(s.players.world.resources.responses).toBe(0);
-    expect(s.players.troupe.score + s.players.world.score).toBeGreaterThanOrEqual(0);
+    expect(s.players.troupe.score).toBe(0);
     expect(s.players.world.recordedPoints).toHaveLength(0);
     expect(s.log.events.some((e) => e.type === 'CycleClosed')).toBe(true);
   });

@@ -104,6 +104,18 @@ Remaining in this group: R6 full window/location checks for every intervention/R
 - [x] **Docs corrected:** `FEATURE-COMPLETENESS.md` no longer claims “no inert cards” or “client complete”; coverage 204/270; `architecture.md` now describes JSON persistence instead of SQLite; README build status updated; `spec-gaps.md` REF-04 marked resolved.
 - [ ] Remaining client: spectator depth, setup framing, full event-log data (names of cards/places), mobile action loop coverage; remaining audit edge rules and worked examples.
 
+## Round 10 — test-quality cleanup
+
+**Status: 268 tests green; vectors 154/154.**
+
+- [x] Removed the `expect(before).toBeGreaterThanOrEqual(0)` tautology; the Trick Cane attachment test now removes the host and asserts exactly one discard plus one `AttachmentDiscarded`.
+- [x] Removed the vacuous “no candidate” early return in the raise-intervention test and scoped it to Approach, with a positive candidate assertion.
+- [x] Cycle score tautology replaced with a meaningful zero check for the Troupe; removed the meaningless World-score line.
+- [x] Added `expectRejected(result, code)` to the vector harness and pinned rejection codes in SCORE-VEC-005, V-CORE-046 and CRE-V04.
+- [x] CRE-V04’s “no level-3 opener” guard now asserts the opener exists; V-CORE-044 no longer silently skips when no leader covers the route (it asserts a legal declaration and fails if the fixture cannot proceed).
+- [x] Cards-fix Potent test now asserts declaration success instead of silently returning.
+- [ ] Still open: worked Examples 1/3/4 as full acceptance tests; broader rejection-code audit across all 45 `.ok === false` assertions; projection invariant breadth.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.

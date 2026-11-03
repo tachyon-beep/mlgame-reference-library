@@ -1,3 +1,4 @@
+import { expect } from 'vitest';
 import { CardDatabase } from '@rc1/data';
 import { createGame, makeContext, reduce, type Command, type CreateGameOptions, type GameState, type Seat } from '../../src/index.ts';
 
@@ -64,4 +65,10 @@ export function resolveDawn(state: GameState): GameState {
     } else break;
   }
   return s;
+}
+
+/** Assert a command was rejected, optionally pinning the machine-readable code. */
+export function expectRejected(result: { ok: boolean; error?: { code: string } }, code?: string): void {
+  expect(result.ok).toBe(false);
+  if (code && !result.ok) expect(result.error!.code).toBe(code);
 }

@@ -69,7 +69,8 @@ describe('previously inert / wrong cards', () => {
         return { ok: false as const, error: (e as Error).message };
       }
     })();
-    if (!result.ok) return; // the deterministic route may already have three clauses; the parser test above still pins the primitive
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
     const force = result.state.pending.attempt?.requirements.find((c) => c.capability === 'force');
     expect(force?.level).toBe(2);
   });

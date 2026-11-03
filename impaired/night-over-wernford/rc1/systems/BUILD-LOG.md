@@ -140,7 +140,8 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 - [x] **Rules medium batch:** Hire control, Enhance profile levels, create-name check, hidden Dusk discards, World Plan unbinding, first-summon wins, Relocate attachment following, Prevent effort release, Regroup/Stun fixes, satisfied-clause concession, Workshop Drive, attachment cleanup, projection event sanitization.
 - [x] **Printed windows/reward placement:** stage/capability window preconditions checked for Plans and sources; World reward placement must fill free zones before reserve and cannot duplicate a zone.
 - [x] **Client composers/logs/docs:** Intel/Reclaim/Relocate/Disperse/World-Hire/Seal/Introduce/World-hand-Plan/Concede controls; readable log/replay/end screen; stale FEATURE/architecture/README/spec-gap claims corrected.
-- [ ] Remaining edge rules, worked examples, spectator/mobile depth, final acceptance.
+- [x] **Test-quality round 1:** removed tautologies/vacuous guards, added pinned rejection-code assertions for key vectors, strengthened attachment/raise/Potent tests.
+- [ ] Worked Examples 1/3/4 acceptance tests, broader rejection-code audit, spectator/mobile depth, final acceptance.
 
 ## Language consolidation audit
 
