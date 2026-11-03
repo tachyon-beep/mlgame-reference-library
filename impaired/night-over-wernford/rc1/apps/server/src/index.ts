@@ -178,8 +178,8 @@ export function verifyRecord(record: TableRecord): void {
     const steps = record.commands.map((c) => (c.actor ? { command: c.command, actor: c.actor } as ReplayStep : c.command));
     replaysRun += 1;
     const rebuilt = replay(db, record.setup, steps);
-    // Hash the JSON round-trip of the rebuilt state: the stored state went through JSON (undefined fields dropped).
-    const rebuiltHash = replayHash(JSON.parse(JSON.stringify(rebuilt.state)) as GameState);
+    // replayHash is canonical: a live state and its JSON round-trip hash equally (DEC-ENGINE-30).
+    const rebuiltHash = replayHash(rebuilt.state);
     if (rebuiltHash !== replayHash(record.state)) return markLegacy(record, `replayed command log does not reproduce the stored state (${record.commands.length} commands)`);
   } catch (err) {
     return markLegacy(record, `command log does not replay on this engine: ${err instanceof Error ? err.message : String(err)}`);
@@ -242,8 +242,8 @@ function save(table: TableRecord): boolean {
     delete persisted.verified;
     const key = stampKey();
     if (key !== undefined && !table.legacy && table.state && (table.schemaVersion ?? 1) >= 2 && table.setup && Array.isArray(table.commands)) {
-      // Hash the JSON round-trip: that is what the loader will hash (undefined fields are dropped).
-      persisted.verified = { key, stateHash: replayHash(JSON.parse(JSON.stringify(table.state)) as GameState), commands: table.commands.length };
+      // replayHash is canonical (undefined fields ignored), so it equals the loader's hash of the stored JSON.
+      persisted.verified = { key, stateHash: replayHash(table.state), commands: table.commands.length };
     }
     const fd = openSync(tmp, 'w');
     try { writeSync(fd, JSON.stringify(persisted)); if (durableWrites) fsyncSync(fd); } finally { closeSync(fd); }
