@@ -272,6 +272,7 @@ function checkViewer(label: string, before: GameState, after: GameState, viewer:
   walk({ stateOnly, legal }, (v, path) => {
     // The specialist catalogue offered for the viewer's own Recruit/placement is public card data.
     if (/\.input\.profiles\[/.test(path) || /\.input\.(?:example|options\[\d+\]\.example)\.(?:action\.)?profileId$/.test(path)) return;
+    if (/\.input\.(?:payloads\[\d+\]|rejected\[\d+\]\.payload)\.profileId$/.test(path)) return;
     // A Day-only Plan's printed holding-name choice (Create mode) is public card text.
     if (/\.input\.(?:example|options\[\d+\]\.example)\.action\.choices\.holdingName$/.test(path)) return;
     if (typeof v === 'string' && ALL_IDS.has(v) && !known.has(v)) problems.push(`${label}: ${viewer} projection exposes ${v} at ${path}`);
@@ -288,6 +289,13 @@ function checkViewer(label: string, before: GameState, after: GameState, viewer:
     let where = '';
     walk(P, (x, path) => { if (!where && typeof x !== 'object') { const y = path.split(/\.|\[|\]/).filter(Boolean).reduce((o: any, k) => o?.[k], Pv); if (y !== x) where = `${path}: ${JSON.stringify(x)} vs ${JSON.stringify(y)}`; } });
     problems.push(`${label}: ${viewer} projection depends on hidden information (${where})`);
+  }
+  // 3c. Per-parameter legality (enumerated payloads / rejection reasons) is no oracle for hidden information.
+  if (viewer !== 'observer') {
+    const enumerated = (ds: typeof legal) => JSON.stringify(ds.filter((d) => d.input?.dims).map((d) => [d.commandType, d.input!.payloads, d.input!.rejected]));
+    const mine = enumerated(legal);
+    const theirs = enumerated(legalCommands(ctx, perturbSecrets(after, viewer), viewer));
+    if (mine !== theirs) problems.push(`${label}: ${viewer} enumerated legal payloads depend on hidden information`);
   }
   // 4. Nothing anywhere (state, whole log, legal inputs) links a hidden piece id to its identity.
   const pieces = hiddenPieces(after, viewer, tracker);
