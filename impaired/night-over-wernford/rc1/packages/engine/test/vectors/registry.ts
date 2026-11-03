@@ -1925,3 +1925,194 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
 }
+
+// Fifteenth coverage batch: reward placement, zero-point, ineligible Holds, cap, cycle-10, teardown, recovery.
+{
+  const situationsFind = (state: GameState, id: string) => state.situations.find((x) => x.id === id)!;
+  const addSit = (state: GameState, id: string, defId: string, position: number, extra: any = {}) => {
+    const def = db.getSituation(defId);
+    state.situations.push({ id, definitionId: def.id, position, creationOrder: 90 + position, tier: def.tier, seals: [], holdMarker: 'unused', fundingMarker: 'unused', intel: 0, zone: { powerSlot: null, support: [], holding: null }, attached: [], live: true, ...extra });
+  };
+  const extra: Vector[] = [
+    {
+      id: 'AFT-VEC-008', title: 'World-concluded reward placement: zone or reserve',
+      run() {
+        const s = started();
+        addSit(s, 'r-sit-a', 'galleries-beneath-the-failing-seal', 4);
+        addSit(s, 'r-sit-b', 'the-debts-come-due', 4);
+        const zone = s.situations[0]!;
+        zone.zone.holding = null;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 3, phase: 3, declined: true, targetOutcome: null, capturedWorldConcluded: ['r-sit-a', 'r-sit-b'], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        const decision: any = s.aftermath?.decision;
+        expect(decision?.kind).toBe('worldRewards');
+        const rewards = decision.rewards as string[];
+        const placements = rewards.map((definitionId, i) => ({ definitionId, situationId: i === 0 ? zone.id : null }));
+        const result = apply(s, { type: 'AftermathChoice', choice: { kind: 'worldRewards', placements } }, 'world');
+        expect(result.log.events.some((e) => e.type === 'RewardHoldingGained' && e.payload.destination === 'zone')).toBe(true);
+        expect(result.log.events.some((e) => e.type === 'RewardHoldingGained' && e.payload.destination === 'reserve')).toBe(true);
+      },
+    },
+    {
+      id: 'AFT-VEC-009', title: 'Zero-point conclusion departs, grants reward and recovery',
+      run() {
+        let s = started();
+        addSit(s, 'zero-sit', 'the-bailiff-calls-the-households', 4);
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 3, phase: 3, declined: true, targetOutcome: null, capturedWorldConcluded: ['zero-sit'], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        const decision: any = s.aftermath?.decision;
+        if (decision?.kind === 'worldRewards') {
+          const result = attempt(s, { type: 'AftermathChoice', choice: { kind: 'worldRewards', placements: decision.rewards.map((definitionId: string) => ({ definitionId, situationId: null })) } }, 'world');
+          expect(result.ok).toBe(true);
+          if (result.ok) { s = result.state; events.push(...result.events); }
+        }
+        expect(events.some((e) => e.type === 'PointRecorded' && e.payload.situationId === 'zero-sit')).toBe(false);
+        expect(events.some((e) => e.type === 'SituationDeparted' && e.payload.situationId === 'zero-sit')).toBe(true);
+        expect(events.some((e) => e.type === 'RewardHoldingGained')).toBe(true);
+        expect(s.recoveryDue).toBe(true);
+      },
+    },
+    {
+      id: 'AFT-VEC-014', title: 'Step 4 ineligible Holds never record',
+      run() {
+        const s = started();
+        const holdDef = db.situations.find((d) => d.holdPosition && ['II','III'].includes(d.holdPosition))!;
+        addSit(s, 'hold-below', holdDef.id, 1);
+        addSit(s, 'hold-paid', holdDef.id, 4, { holdMarker: 'paid' });
+        addSit(s, 'hold-none', 'a-season-of-open-tables', 1);
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 4, phase: 4, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        for (const id of ['hold-below', 'hold-paid', 'hold-none']) {
+          expect(events.some((e) => e.type === 'HoldRecorded' && e.payload.situationId === id)).toBe(false);
+        }
+      },
+    },
+    {
+      id: 'AFT-VEC-018', title: 'Conclusions + Holds maximal subset',
+      run() {
+        const s = started();
+        for (const x of s.situations) x.holdMarker = 'paid';
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.players.world.recordedPoints.push({ id: 'c3', source: 'worldConclusion', amount: 3, awarded: false, situationId: 'a' });
+        const candidates = [
+          { id: 'c3', amount: 3, source: 'conclusion' as const, situationId: 'a' },
+          { id: 'holdA', amount: 1, source: 'hold' as const, situationId: 'b' },
+          { id: 'holdB', amount: 1, source: 'hold' as const, situationId: 'c' },
+        ];
+        s.aftermath = { step: 5, phase: 51, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: ['b', 'c'], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: { kind: 'cap', cap: 4, candidates } };
+        expect(attempt(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['c3'] } }, 'world').ok).toBe(false);
+        const result = apply(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['c3', 'holdA'] } }, 'world');
+        expect(result.log.events.some((e) => e.type === 'HoldPaid' && e.payload.situationId === 'b')).toBe(true);
+        expect(result.log.events.some((e) => e.type === 'HoldPaid' && e.payload.situationId === 'c')).toBe(false);
+      },
+    },
+    {
+      id: 'AFT-VEC-025', title: 'Tenth-cycle end check even below ten',
+      run() {
+        const s = started();
+        s.meta.cycle = 10;
+        s.players.troupe.score = 5; s.players.world.score = 6;
+        s.players.troupe.recordedPoints.push({ id: 't1', source: 'securedAward', amount: 1, awarded: false });
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 7, phase: 7, declined: false, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        expect(s.phase.kind).toBe('ended');
+        if (s.phase.kind === 'ended') {
+          expect(s.phase.result?.reason).toBe('cycles');
+          expect(s.phase.result?.winner).toBe('draw');
+          expect(s.players.troupe.score).toBe(6);
+        }
+      },
+    },
+    {
+      id: 'AFT-VEC-029', title: 'Secured zone teardown: destroy holdings, reveal power, unbind Plan',
+      run() {
+        const s = started();
+        const target = s.situations[0]!;
+        target.position = db.getSituation(target.definitionId).positions.length;
+        target.zone.powerSlot = { kind: 'power', id: 'pw-down', definitionId: 'custodian-under-water', rulesName: 'Custodian Under Water', controller: 'world', owner: 'world', face: 'down', isToken: true, strain: 2, broken: false, used: true, driveFired: false, assignedTo: target.id };
+        target.zone.support.push({ kind: 'grog', id: 'dep-grog', definitionId: 'grog', rulesName: 'Grog', controller: 'world', owner: 'world', face: 'up', isToken: true });
+        const h = db.cardsByFamily('holding').slice(0, 2);
+        target.zone.holding = { kind: 'holding', id: 'temp-h', definitionId: h[0]!.id, rulesName: h[0]!.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'temporary', assignedTo: target.id };
+        s.players.troupe.preparedPlans.push({ cardId: db.cardsByFamily('troupePlan')[0]!.id, mode: 'placed', situationId: target.id, marker: 1, prepaid: true, knownIdentity: true });
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.night = { targetSituationId: target.id, party: [], carried: [], beatsRemaining: 0, stage: 'approach', stageIndex: 0, outcome: 'secured', started: true, salvaging: false, handPlanPlayed: false };
+        s.aftermath = { step: 3, phase: 3, declined: false, targetOutcome: 'secured', capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        const revealIdx = events.findIndex((e) => e.type === 'PowerRevealed' && e.payload.permanentId === 'pw-down');
+        const departIdx = events.findIndex((e) => e.type === 'SituationDeparted' && e.payload.situationId === target.id);
+        expect(revealIdx).toBeGreaterThanOrEqual(0);
+        expect(revealIdx).toBeLessThan(departIdx);
+        expect(events.some((e) => e.type === 'HoldingDestroyed')).toBe(true);
+        expect(events.some((e) => e.type === 'TokenCeased' && e.payload.pieceId === 'dep-grog')).toBe(true);
+        expect(s.players.troupe.preparedPlans.find((p) => p.situationId === null)?.mode).toBe('unbound');
+        expect(s.recoveryDue).toBe(true);
+      },
+    },
+    {
+      id: 'AFT-VEC-030', title: 'Non-secured teardown keeps permanent holdings, follows hosts',
+      run() {
+        const s = started();
+        const target = s.situations[0]!;
+        target.position = db.getSituation(target.definitionId).positions.length;
+        const h = db.cardsByFamily('holding')[0]!;
+        target.zone.holding = { kind: 'holding', id: 'perm-h', definitionId: h.id, rulesName: h.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'permanent', assignedTo: target.id };
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 3, phase: 3, declined: true, targetOutcome: null, capturedWorldConcluded: [target.id], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        expect(s.reserve.some((r) => r.id === 'perm-h')).toBe(true);
+      },
+    },
+    {
+      id: 'AFT-VEC-031', title: 'Recovery R1: reserved permanent placement with capacity',
+      run() {
+        let s = started();
+        const p = s.situations.find((x) => x.zone.powerSlot)!.zone.powerSlot!;
+        const from = s.situations.find((x) => x.zone.powerSlot)!;
+        from.zone.powerSlot = null;
+        s.reserve.push(p);
+        s.recoveryDue = true;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 8, phase: 8, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        expect(s.phase.kind).toBe('dawn');
+        expect(s.phase.stage).toBe('recovery');
+        const dest = s.situations.find((x) => !x.zone.powerSlot)!;
+        s = apply(s, { type: 'PlaceReservedPermanents', assignments: [{ permanentId: p.id, situationId: dest.id }] }, 'world');
+        expect(s.situations.find((x) => x.id === dest.id)!.zone.powerSlot?.id).toBe(p.id);
+      },
+    },
+    {
+      id: 'AFT-VEC-032', title: 'Recovery R2/R3: Plan destinations and reveal',
+      run() {
+        let s = started();
+        const plan = db.cardsByFamily('troupePlan')[0]!;
+        s.players.troupe.preparedPlans.push({ cardId: plan.id, mode: 'unbound', situationId: null, marker: 1, prepaid: true, knownIdentity: false });
+        s.recoveryDue = true;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 8, phase: 8, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        const dest = s.situations[0]!;
+        s = apply(s, { type: 'RecoveryPlanDestinations', assignments: [{ planId: plan.id, situationId: dest.id }] }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'PlanDestinationsRevealed')).toBe(true);
+        expect(s.players.troupe.preparedPlans.find((p) => p.cardId === plan.id)!.mode).toBe('placed');
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}

@@ -1036,9 +1036,12 @@ function departSituation(ctx: EngineContext, state: GameState, sit: SituationSta
   for (const att of sit.attached) { if (!att.isToken) state.players[att.owner].discard.push(att.definitionId); emit(state, events, 'AttachmentDiscarded', { attachmentId: att.id, reason: 'situationDeparted' }); }
   for (const piece of [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : []), ...(sit.zone.holding ? [sit.zone.holding] : []), ...sit.attached]) {
     if (piece.kind === 'power' || piece.kind === 'specialist') {
+      if (piece.kind === 'power' && piece.face === 'down') { piece.face = 'up'; emit(state, events, 'PowerRevealed', { permanentId: piece.id }); }
       piece.assignedTo = undefined;
       state.reserve.push(piece);
       emit(state, events, 'PermanentMovedToReserve', { pieceId: piece.id, definitionId: piece.definitionId });
+    } else if (piece.kind === 'grog') {
+      emit(state, events, 'TokenCeased', { pieceId: piece.id, definitionId: piece.definitionId });
     } else if (piece.kind === 'holding') {
       if (reason === 'secured' && piece.controller === 'world') {
         // Secure destroys World holdings outright.

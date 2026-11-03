@@ -86,6 +86,7 @@ Done so far:
 - [x] Overrun/withdrawn due-target capture fixed; same-type holding upgrades aggregate into grog profiles at max levels; vectors for overrun capture/scoring, cap exclusions, secured reward at full covenant, profile aggregation, visibility and opening-specialist capacity.
 - [x] RecoveryDue emits once across multiple departures; vectors for data gates (validator/Quick Reference/glossary/stale terms), recovery multiplicity, sacrifice excess and reward-follows-sacrifice, end checks (step-8 skip, higher-total win, draw).
 - [x] Core/Night ending vectors: second Dawn refill, refill-stop, final-position no-arrival, Prevent/Negate last-beat overruns, Counter-Magic suppression, forced-choice persistence after cancellation, last-beat Regroup overrun.
+- [x] Aftermath remainder vectors: reward placement, zero-point conclusions, ineligible Holds, cap+Hold maximality, tenth-cycle end, secure/non-secure teardown (incl. departure power reveal fix), recovery R1/R2/R3.
 - [ ] Remaining board-wide Cheap/Costly sources.
 - [ ] Effect-primitive coverage report + tests per card family.
 
