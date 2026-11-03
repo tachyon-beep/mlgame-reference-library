@@ -434,6 +434,40 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       resolveArrivals(ctx, local, sit, 1, events);
       break;
     }
+    case 'RelocatePiece': {
+      if (actor !== 'world') return fail(state, 'ILLEGAL_COMMAND', 'Only the World relocates powers and specialists.');
+      const destination = sitOf(action.destinationSituationId);
+      if (!destination) return fail(state, 'ILLEGAL_TARGET', 'Choose a live destination Situation.');
+      let piece: PermanentRef | undefined;
+      let fromSituationId: string | undefined;
+      for (const s2 of local.situations) {
+        if (s2.zone.powerSlot?.id === action.pieceId) { piece = s2.zone.powerSlot; fromSituationId = s2.id; }
+        const sup = s2.zone.support.find((r) => r.id === action.pieceId);
+        if (sup) { piece = sup; fromSituationId = s2.id; }
+      }
+      if (!piece) { piece = local.reserve.find((r) => r.id === action.pieceId && (r.kind === 'power' || r.kind === 'specialist')); }
+      if (!piece || (piece.kind !== 'power' && piece.kind !== 'specialist')) return fail(state, 'ILLEGAL_TARGET', 'Relocate a power or specialist.');
+      if (piece.boundTo) return fail(state, 'ILLEGAL_TARGET', 'Bound grogs cannot relocate.');
+      if (fromSituationId === destination.id) return fail(state, 'ILLEGAL_TARGET', 'Choose a different Situation.');
+      const card = cardOf(ctx, piece.definitionId);
+      const cost = Number((card as any)?.relocateCost ?? (piece.kind === 'power' ? 2 : 1));
+      if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Relocate price.');
+      if (piece.kind === 'power') {
+        if (destination.zone.powerSlot) return fail(state, 'ILLEGAL_TARGET', 'Destination power slot is occupied.');
+        if (fromSituationId) { const from = local.situations.find((s2) => s2.id === fromSituationId)!; from.zone.powerSlot = null; }
+        local.reserve = local.reserve.filter((r) => r.id !== piece!.id);
+        piece.assignedTo = destination.id; destination.zone.powerSlot = piece;
+      } else {
+        if (destination.zone.support.length >= 4) return fail(state, 'ILLEGAL_TARGET', 'Destination support places are full.');
+        if (fromSituationId) { const from = local.situations.find((s2) => s2.id === fromSituationId)!; from.zone.support = from.zone.support.filter((r) => r.id !== piece!.id); }
+        local.reserve = local.reserve.filter((r) => r.id !== piece!.id);
+        piece.assignedTo = destination.id; destination.zone.support.push(piece);
+      }
+      spendAction(local, actor);
+      emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
+      emit(local, events, 'PieceRelocated', { pieceId: piece.id, definitionId: piece.definitionId, situationId: destination.id });
+      break;
+    }
     case 'ContainPower': {
       if (actor !== 'world') return fail(state, 'ILLEGAL_COMMAND', 'Only the World may Contain.');
       const power = findPowerAnywhere(local, action.powerId);

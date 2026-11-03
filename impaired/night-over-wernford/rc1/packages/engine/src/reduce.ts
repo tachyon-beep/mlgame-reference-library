@@ -150,7 +150,7 @@ export function legalCommands(ctx: EngineContext, state: GameState, seat: Seat):
   } else if (phase === 'day') {
     if (state.activeSeat === seat) {
       list.push({ commandType: 'Pass', phase, actor: seat, enabled: true, rule: 'CORE-030' });
-      for (const kind of ['GainSupplies', 'DrawCard', 'PreparePlan', 'ReclaimPlan', 'PlayDayPlan', 'DeployCard', 'HireGrog', 'Reconnoitre', 'Distil', 'Rest', 'Disperse', 'SteerSituation', 'IntroduceSituation', 'ContainPower', 'DemobilisePower', 'RecruitSpecialist', 'SealRoute']) list.push({ commandType: `DayAction:${kind}`, phase, actor: seat, enabled: true });
+      for (const kind of ['GainSupplies', 'DrawCard', 'PreparePlan', 'ReclaimPlan', 'PlayDayPlan', 'DeployCard', 'HireGrog', 'RelocatePiece', 'Reconnoitre', 'Distil', 'Rest', 'Disperse', 'SteerSituation', 'IntroduceSituation', 'ContainPower', 'DemobilisePower', 'RecruitSpecialist', 'SealRoute']) list.push({ commandType: `DayAction:${kind}`, phase, actor: seat, enabled: true });
       if (seat === 'troupe') list.push({ commandType: 'SpendIntel', phase, actor: seat, enabled: true });
     }
   } else if (phase === 'dusk') {

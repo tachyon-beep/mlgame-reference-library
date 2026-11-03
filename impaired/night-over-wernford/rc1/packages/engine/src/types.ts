@@ -243,6 +243,7 @@ export type DayAction =
   | { kind: 'Disperse'; targetId: string; creatureId: string }
   | { kind: 'SteerSituation'; situationId: string }
   | { kind: 'IntroduceSituation'; queueCardId: string }
+  | { kind: 'RelocatePiece'; pieceId: string; destinationSituationId: string }
   | { kind: 'ContainPower'; powerId: string }
   | { kind: 'DemobilisePower'; powerId: string }
   | { kind: 'RecruitSpecialist'; situationId: string; profileId: string; faceDown: boolean }

@@ -3,7 +3,7 @@ import {
   apply, attempt, card, committed, ctx, db, fresh, openRoute, started, submitNeeded, toDusk,
   type GameState, type Seat,
 } from './harness.ts';
-import { advanceAftermath } from '../../src/phases.ts';
+import { advanceAftermath, resolveArrivals } from '../../src/phases.ts';
 
 export interface Vector { id: string; title: string; run: () => void }
 
@@ -832,4 +832,120 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
   function situationsFind(state: GameState, id: string) { return state.situations.find((x) => x.id === id)!; }
+}
+
+// Fourth coverage batch: creature movement/anchors/Unique and Aftermath scoring choices.
+{
+  const situationsFind = (state: GameState, id: string) => state.situations.find((x) => x.id === id)!;
+  const extra: Vector[] = [
+    {
+      id: 'CRE-V15', title: 'Relocate and Demobilise state rules',
+      run() {
+        let s = started();
+        const from = s.situations[0]!;
+        if (!from.zone.support.some((r) => r.kind === 'specialist')) from.zone.support.push({ kind: 'specialist', id: 'reloc-spec', definitionId: 'bound-savant', rulesName: 'Bound Savant', controller: 'world', owner: 'world', face: 'up', isToken: true, assignedTo: from.id, used: false });
+        const specialist = from.zone.support.find((r) => r.kind === 'specialist')!;
+        const destination = s.situations.find((x) => x.id !== from.id && x.zone.support.length < 4)!;
+        const supplies = s.players.world.resources.supplies;
+        s = apply(s, { type: 'DayAction', action: { kind: 'RelocatePiece', pieceId: specialist.id, destinationSituationId: destination.id } }, 'world');
+        expect(situationsFind(s, destination.id).zone.support.some((r) => r.id === specialist.id)).toBe(true);
+        expect(situationsFind(s, from.id).zone.support.some((r) => r.id === specialist.id)).toBe(false);
+        expect(s.players.world.resources.supplies).toBeLessThanOrEqual(supplies);
+      },
+    },
+    {
+      id: 'CRE-V16', title: 'Unique card and token are the same power',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => x.zone.powerSlot)!;
+        const power = sit.zone.powerSlot!;
+        const def = db.cards.find((c) => c.id === power.definitionId)!;
+        const other = s.situations.find((x) => !x.zone.powerSlot)!;
+        // A same-name card cannot be deployed into a second slot while the power is in play.
+        s.players.world.hand.push(def.id);
+        s.players.world.resources.supplies = 10;
+        const result = attempt(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: def.id, situationId: other.id } }, 'world');
+        expect(result.ok).toBe(false);
+      },
+    },
+    {
+      id: 'CRE-V17', title: 'Summon a named power from the reserve',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => x.zone.powerSlot)!;
+        const power = sit.zone.powerSlot!;
+        sit.zone.powerSlot = null;
+        power.strain = 2;
+        s.reserve.push(power);
+        const def = db.situations.find((d) => d.escalation.some((e) => e.type === 'powerToken' && e.powerId === 'custodian-under-water'))!;
+        const target = { id: 'summon-vector', definitionId: def.id, position: 3, creationOrder: 99, tier: def.tier, seals: [], holdMarker: 'unused' as const, intel: 0, zone: { powerSlot: null, support: [], holding: null }, attached: [], live: true };
+        s.situations.push(target);
+        const events: any[] = [];
+        resolveArrivals(ctx, s, target, 3, events);
+        expect(situationsFind(s, 'summon-vector').zone.powerSlot?.id).toBe(power.id);
+        expect(situationsFind(s, 'summon-vector').zone.powerSlot?.strain).toBe(2);
+        expect(events.some((e) => e.type === 'PowerSummoned')).toBe(true);
+      },
+    },
+    {
+      id: 'CRE-V22', title: 'Clean anchor on a specialist removes it',
+      run() {
+        let s = started();
+        const powerSit = s.situations[0]!;
+        // Put a face-up Bound Savant (anchor Magic 2) at the committed Situation.
+        powerSit.zone.support.push({ kind: 'specialist', id: 'anchor-spec', definitionId: 'bound-savant', rulesName: 'Bound Savant', controller: 'world', owner: 'world', face: 'up', isToken: true, assignedTo: powerSit.id, used: false });
+        s = submitNeeded(toDusk(s));
+        const party = s.players.troupe.creatures.filter((c) => ['tomas','aelia','caterina'].includes(c.definitionId)).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: powerSit.id, party, carried: [] }, 'troupe');
+        const leader = s.players.troupe.creatures.find((c) => c.definitionId === 'aelia')!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'WorkAnchor', targetId: 'anchor-spec', leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', leaderCapability: 'magic' }, 'troupe');
+        expect(situationsFind(s, powerSit.id).zone.support.some((r) => r.id === 'anchor-spec')).toBe(false);
+        expect(s.log.events.some((e) => e.type === 'CreatureRemoved')).toBe(true);
+      },
+    },
+    {
+      id: 'AFT-VEC-017', title: 'Whole awards 3 and 2: the World collects 3, not 4',
+      run() {
+        const s = craftCap(['a', 'b'], [3, 2]);
+        expect(attempt(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['a', 'b'] } }, 'world').ok).toBe(false);
+        const accepted = apply(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['a'] } }, 'world');
+        expect(accepted.players.world.score).toBe(3);
+      },
+    },
+    {
+      id: 'AFT-VEC-019', title: 'Tie among maximal subsets is the World’s choice',
+      run() {
+        const s = craftCap(['a', 'b', 'c'], [2, 2, 2]);
+        const accepted = apply(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['c', 'b'] } }, 'world');
+        expect(accepted.players.world.score).toBe(4);
+      },
+    },
+    {
+      id: 'SCORE-VEC-005', title: 'Cap maximality and whole awards',
+      run() {
+        const s = craftCap(['a', 'b'], [3, 2]);
+        expect(attempt(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['b'] } }, 'world').ok).toBe(false);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+
+  function craftCap(ids: string[], amounts: number[]): GameState {
+    const s = started();
+    s.phase = { kind: 'aftermath', stage: 'start' };
+    s.activeSeat = 'world';
+    for (let i = 0; i < ids.length; i++) {
+      s.players.world.recordedPoints.push({ id: ids[i]!, source: 'worldConclusion', amount: amounts[i]!, awarded: false, situationId: `sit-${i}` });
+    }
+    s.aftermath = {
+      step: 5, phase: 51, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [],
+      pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [],
+      decision: { kind: 'cap', cap: 4, candidates: ids.map((id, i) => ({ id, amount: amounts[i]!, source: 'conclusion' as const, situationId: `sit-${i}` })) },
+    };
+    return s;
+  }
 }

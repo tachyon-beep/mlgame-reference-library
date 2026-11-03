@@ -71,7 +71,7 @@ Done so far:
 - [x] **Unique powers and copy replacement**: summoning a named power from play/reserve into a freeing slot keeps Strain/broken/markers/face; Deploy-onto-own-token-copy replaces the copy while preserving state; duplicate named power elsewhere is rejected.
 - [ ] Attachments lifecycle/cleanup matrix; Reconnoitre/Regroup Reply windows.
 - [x] **Hot-seat dev table** (`apps/web/public/index.html`): create/join/start, dual-seat WebSocket connections, live board (Situations/zones/power/support/holding/seals/attachments), player resources/scores/hands, legal-command list, event log, setup specialist placement, quick-command presets and raw JSON command sender for every engine command.
-- [x] **Executable vector harness:** registry + Playwright client suite now bind **85/270 vectors** (34 core, 10 creature, 17 aftermath, 24 client) — 31%; `npm run vectors:coverage` regenerates `systems/testing/VECTOR-COVERAGE.md`. Clean-anchor no-retreat bug found and fixed by CRE-V11.
+- [x] **Executable vector harness:** registry + Playwright client suite now bind **92/270 vectors** (34 core, 14 creature, 20 aftermath, 24 client) — 34%; `npm run vectors:coverage` regenerates `systems/testing/VECTOR-COVERAGE.md`. Clean-anchor no-retreat bug found and fixed by CRE-V11.
 
 ## M3 — card-effect engine — **STARTED**
 
