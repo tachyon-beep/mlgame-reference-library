@@ -127,3 +127,14 @@ Done so far:
 ## Next: M2 continued — Night/Challenge
 
 Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Night beats, Challenge 1→7, Aftermath 1→8), vector harness bound to `systems/testing/vectors/core-loop.md`, and the hot-seat dev UI.
+
+
+## Release gate (RC1.0 web framework)
+
+- `npm run typecheck` — clean.
+- `npm run validate:data` — validation checks pass.
+- `npm run build:web` — production client builds.
+- `npm test` — **234/234** (engine, data, server, executable vectors).
+- Playwright: desktop **18/18**, tablet **18/18**, phone **2/2**.
+- Vector coverage: **202/270 (75%)** — core 51/58 (88%), creature 47/52 (90%), aftermath 54/57 (95%), client 50/103.
+- Feature-complete declaration and residual non-blocking gaps: `systems/FEATURE-COMPLETENESS.md`.
