@@ -14,7 +14,7 @@
     "validate:data": "tsx packages/data/src/validate-cli.ts",
     "sync:data": "node scripts/sync-data.mjs",
     "dev:server": "tsx apps/server/src/index.ts",
-    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit && tsc -p tsconfig.e2e.json --noEmit && tsc -p tsconfig.scripts.json --noEmit",
     "vectors:coverage": "node scripts/vector-coverage.mjs",
     "dev:web": "npm run dev --workspace @rc1/web",
     "build:web": "npm run build --workspace @rc1/web",

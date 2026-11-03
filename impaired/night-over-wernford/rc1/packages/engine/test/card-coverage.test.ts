@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CardDatabase } from '@rc1/data';
+import { CardDatabase, PRIMITIVE_TYPES } from '@rc1/data';
 
 /**
  * Hard data-coverage gate: every card must be classified, every primitive must be
@@ -17,6 +17,10 @@ const SUPPORTED = new Set([
 
 describe('card data coverage gate', () => {
   const db = CardDatabase.load();
+  it('engine-known primitive set equals the data vocabulary (validateData enforces the vocabulary on the data)', () => {
+    expect([...SUPPORTED].sort()).toEqual([...PRIMITIVE_TYPES].sort());
+  });
+
   it('every primitive type is known to the engine/data layer', () => {
     const unknown = new Set<string>();
     for (const card of db.cards) {
@@ -34,16 +38,25 @@ describe('card data coverage gate', () => {
 
   it('every card is executable or pure data', () => {
     for (const card of db.cards) {
-      const prims = (card.behaviour?.primitives ?? []) as any[];
+      const prims = (card.behaviour?.primitives ?? []) as unknown[];
       expect(prims.length, `${card.family}/${card.rulesName} has no behaviour mapping`).toBeGreaterThan(0);
+      for (const p of prims) {
+        expect(p !== null && typeof p === 'object' && typeof (p as { type?: unknown }).type === 'string', `${card.rulesName}: malformed primitive`).toBe(true);
+      }
     }
   });
 
   it('all family contracts are present', () => {
     for (const card of db.cardsByFamily('crew')) expect(card.effort).toBeGreaterThan(0);
     for (const card of db.cardsByFamily('tool')) expect((card.behaviour?.primitives ?? []).some((p: any) => p.type === 'toolProfile')).toBe(true);
-    for (const card of db.cardsByFamily('specialist')) expect(typeof card.anchor).toBe('object');
-    for (const card of db.cardsByFamily('holding')) expect((card as any).grogProfile).toBeTruthy();
+    for (const card of db.cardsByFamily('specialist')) {
+      expect(Array.isArray(card.anchor) && card.anchor.length > 0, `${card.rulesName} anchor`).toBe(true);
+      for (const a of card.anchor ?? []) expect(typeof a.capability === 'string' && a.level > 0, `${card.rulesName} anchor clause`).toBe(true);
+    }
+    for (const card of db.cardsByFamily('holding')) {
+      expect(typeof card.grogProfile?.name === 'string' && card.grogProfile.name.length > 0, `${card.rulesName} grogProfile`).toBe(true);
+      expect(card.side === 'troupe' || card.side === 'world', `${card.rulesName} side`).toBe(true);
+    }
     for (const card of db.cardsByFamily('worldPower')) expect((card.behaviour?.primitives ?? []).some((p: any) => p.type === 'anchor')).toBe(true);
     expect(db.cardsByFamily('situation')).toHaveLength(30);
   });

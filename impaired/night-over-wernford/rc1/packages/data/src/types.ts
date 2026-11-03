@@ -13,9 +13,10 @@ export interface CardDefinition {
   deck?: string | null;
   copies?: number;
   cost?: number | null;
-  controller?: 'troupe' | 'world' | null;
+  controller?: 'troupe' | 'world' | 'shared' | null;
   faction?: string | null;
-  factionId?: string | null;
+  /** Schema permits null; no shipped entry uses it and validateData() requires a factionId on grog entries. */
+  factionId?: string;
   keywords?: string[];
   capabilities?: CapabilityLevel[];
   effort?: number;
@@ -48,18 +49,28 @@ export interface PanelDefinition {
   routes: Record<'approach' | 'undertaking' | 'securing', Record<'A' | 'B', RouteDefinition>>;
 }
 
+/** Mirrors `situation.schema.json` `$defs.escalationEntry` (additionalProperties: false). */
 export interface EscalationEntry {
-  position: string;
-  type: 'grog' | 'specialist' | 'power' | 'musterPoint' | 'holding' | 'specialistToken' | 'powerToken';
-  faction?: string;
-  factionId?: string;
-  holdingId?: string;
+  position: 'I' | 'II' | 'III' | 'IV' | 'V';
+  type: 'musterPoint' | 'grog' | 'specialistToken' | 'powerToken';
   holdingName?: string;
-  specialistName?: string;
+  holdingId?: string;
+  faction?: string;
+  /** Schema permits null; no shipped entry uses it and validateData() requires a factionId on grog entries. */
+  factionId?: string;
+  /** Printed name of the specialist/power token (specialistToken / powerToken entries). */
+  name?: string;
   specialistId?: string;
-  powerName?: string;
   powerId?: string;
-  [k: string]: unknown;
+  atFinalPosition?: boolean;
+}
+
+/** Mirrors `situation.schema.json` `$defs.reward`. */
+export interface RewardRef {
+  outcome?: 'secured' | 'worldConcluded';
+  winner?: 'troupe' | 'world';
+  holdingName: string;
+  holdingId: string;
 }
 
 export interface SituationDefinition {
@@ -78,9 +89,11 @@ export interface SituationDefinition {
   district: { faction: string; factionId: string; domain: string; detail: string };
   escalation: EscalationEntry[];
   quiet: boolean;
-  reward: unknown;
-  securedReward: string | null;
-  worldConcludedReward: string | null;
+  reward: RewardRef | null;
+  /** Convenience copy of `reward` when outcome is `secured` ({holdingId, holdingName}). */
+  securedReward: RewardRef | null;
+  /** Convenience copy of `reward` when outcome is `worldConcluded` ({holdingId, holdingName}). */
+  worldConcludedReward: RewardRef | null;
   holdEffects: unknown[];
   panelEffects: unknown[];
   keywords: string[];

@@ -1,0 +1,2 @@
+# Python tooling for systems/data/tools (validate.py / extract.py).
+jsonschema==4.23.0

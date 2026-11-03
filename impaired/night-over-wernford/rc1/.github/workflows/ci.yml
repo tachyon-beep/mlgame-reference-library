@@ -13,10 +13,23 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: systems/data/tools/requirements.txt
       - run: npm ci
+      # packages/data copies must be byte-identical to the canonical systems/data sources
+      - run: node scripts/sync-data.mjs --check
       - run: npm run validate:data
+      - run: pip install -r systems/data/tools/requirements.txt
+      - run: python3 systems/data/tools/validate.py
       - run: npm run typecheck
       - run: npm test
+      # per-suite vector coverage floors (scripts/vector-floors.json) + VECTOR-COVERAGE.md up to date
+      - run: npm run vectors:coverage -- --check
       - run: npm run build:web
       - run: PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers npx playwright install --with-deps chromium
+      # tablet/phone projects are not run in CI yet (not verified locally in this change); phone.spec.ts vectors
+      # therefore do not count toward client coverage (see scripts/vector-coverage.mjs).
       - run: npm run test:e2e -- --project=desktop

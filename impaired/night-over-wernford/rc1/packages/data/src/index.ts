@@ -48,3 +48,4 @@ export class CardDatabase {
 }
 
 export interface DataValidationResult { ok: boolean; checks: { name: string; ok: boolean; detail?: string }[]; errors: string[] }
+export * from './vocabulary.ts';

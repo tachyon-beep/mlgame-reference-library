@@ -1348,7 +1348,6 @@ def main() -> int:
     lines = load_manual()
     cards, situations_raw, _ = build_models(lines)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    (DATA_DIR / "cards.schema.json")  # noqa: B018 - schema lives beside data
     cards_doc = cards
     situations_doc = build_situations(situations_raw, cards["cards"])
     (DATA_DIR / "cards.json").write_text(json.dumps(cards_doc, indent=2, ensure_ascii=False) + "\n",
