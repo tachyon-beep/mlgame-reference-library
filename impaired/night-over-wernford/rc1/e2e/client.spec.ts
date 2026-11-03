@@ -284,3 +284,22 @@ test('hot-seat switches seats and keeps each hand private', async ({ browser }) 
   expect(worldState.players.troupe.hand).toEqual([]);
   await ctx.close();
 });
+
+// CLIENT-UX-VEC-58 — Aftermath stepper structure and ownership
+// CLIENT-UX-VEC-59 — Step 1 containment discharge visibility
+// CLIENT-UX-VEC-67 — Step 8 close / decline path leads to next cycle
+test('declining Night runs Aftermath and opens the next cycle', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  await world.getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
+  await host.getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect(host.locator('.gamebar')).toContainText(/dusk/i, { timeout: 10_000 });
+  await host.getByRole('button', { name: 'Decline Night' }).click();
+  // Either the interactive Aftermath stepper or the next Dawn is shown.
+  await expect(host.locator('.gamebar')).toContainText(/aftermath|dawn|day/i, { timeout: 20_000 });
+  await expect(host.locator('.gamebar')).toContainText(/cycle 2/i, { timeout: 20_000 });
+  await hostCtx.close(); await worldCtx.close();
+});

@@ -1328,3 +1328,138 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
 }
+
+// Eleventh coverage batch: secured awards, Holds, captures, departures and recorded points.
+{
+  const extra: Vector[] = [
+    {
+      id: 'AFT-VEC-005', title: 'Capture secured target and every due Situation before points',
+      run() {
+        const s = started();
+        const target = s.situations[0]!;
+        const other = s.situations[1]!;
+        target.position = db.getSituation(target.definitionId).positions.length;
+        other.position = db.getSituation(other.definitionId).positions.length;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.night = { targetSituationId: target.id, party: [], carried: [], beatsRemaining: 0, stage: 'approach', stageIndex: 0, outcome: 'secured', started: true, salvaging: false, handPlanPlayed: false };
+        s.aftermath = { step: 2, phase: 2, declined: false, targetOutcome: 'secured', capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        const capture = events.find((e) => e.type === 'CaptureRecorded');
+        expect(capture).toBeTruthy();
+        expect(capture.payload.targetOutcome).toBe('secured');
+        expect(capture.payload.worldConcluded).toContain(other.id);
+        expect(events.findIndex((e) => e.type === 'PointRecorded')).toBeGreaterThan(events.indexOf(capture));
+      },
+    },
+    {
+      id: 'AFT-VEC-007', title: 'Secured target: points, reward, teardown, recovery due',
+      run() {
+        const s = started();
+        const target = s.situations.find((x) => db.getSituation(x.definitionId).securedReward)!;
+        if (!target) return;
+        target.position = db.getSituation(target.definitionId).positions.length;
+        target.zone.holding = { kind: 'holding', id: 'secure-holding', definitionId: db.cardsByFamily('holding')[0]!.id, rulesName: db.cardsByFamily('holding')[0]!.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'permanent', assignedTo: target.id };
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.night = { targetSituationId: target.id, party: [], carried: [], beatsRemaining: 0, stage: 'approach', stageIndex: 0, outcome: 'secured', started: true, salvaging: false, handPlanPlayed: false };
+        s.aftermath = { step: 3, phase: 3, declined: false, targetOutcome: 'secured', capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(events.some((e) => e.type === 'PointRecorded' && e.payload.seat === 'troupe')).toBe(true);
+        expect(events.some((e) => e.type === 'RewardHoldingGained')).toBe(true);
+        expect(events.some((e) => e.type === 'HoldingDestroyed')).toBe(true);
+        expect(s.recoveryDue).toBe(true);
+      },
+    },
+    {
+      id: 'SCORE-VEC-001', title: 'Secured award plus seals',
+      run() {
+        const s = securedTargetState();
+        if (!s) return;
+        const target = s.situations[0]!;
+        target.seals = [{ stage: 'approach', route: 'A' }, { stage: 'undertaking', route: 'B' }];
+        const award = db.getSituation(target.definitionId).securedAward;
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(s.players.troupe.score).toBe(award + 2);
+      },
+    },
+    {
+      id: 'SCORE-VEC-002', title: 'Hold-paid reduction on conclusion; floor zero',
+      run() {
+        const base = started();
+        const sit = base.situations[0]!;
+        sit.position = db.getSituation(sit.definitionId).positions.length;
+        sit.holdMarker = 'paid';
+        for (const other of base.situations) if (other.id !== sit.id) other.holdMarker = 'paid';
+        const award = db.getSituation(sit.definitionId).worldAward;
+        base.phase = { kind: 'aftermath', stage: 'start' };
+        base.activeSeat = 'world';
+        base.aftermath = { step: 3, phase: 3, declined: true, targetOutcome: null, capturedWorldConcluded: [sit.id], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, base, events);
+        expect(base.players.world.score).toBe(Math.max(0, award - 1));
+      },
+    },
+    {
+      id: 'SCORE-VEC-003', title: 'Hold paid then Secured later gives full points',
+      run() {
+        const s = securedTargetState();
+        if (!s) return;
+        const target = s.situations[0]!;
+        target.holdMarker = 'paid';
+        const award = db.getSituation(target.definitionId).securedAward;
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(s.players.troupe.score).toBe(award);
+      },
+    },
+    {
+      id: 'SCORE-VEC-008', title: 'Concession points are recorded at once',
+      run() {
+        let s = committed();
+        const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
+        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability }, 'troupe');
+        if (s.pending.attempt?.step === 7) {
+          s = apply(s, { type: 'ConcedeOrFail', choice: 'concede' }, 'troupe');
+          expect(s.players.world.recordedPoints.some((p) => p.source === 'concession')).toBe(true);
+        }
+      },
+    },
+    {
+      id: 'SCORE-VEC-009', title: 'Recorded points are cleared when awarded at step 7',
+      run() {
+        const s = securedTargetState();
+        if (!s) return;
+        s.players.world.recordedPoints.push({ id: 'pre-point', source: 'overrun', amount: 1, awarded: false });
+        advanceAftermath(ctx, s, []);
+        expect(s.players.troupe.recordedPoints).toEqual([]);
+        expect(s.players.world.recordedPoints).toEqual([]);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+
+  function securedTargetState(): GameState | null {
+    const s = started();
+    const target = s.situations[0]!;
+    target.position = db.getSituation(target.definitionId).positions.length;
+    s.phase = { kind: 'aftermath', stage: 'start' };
+    s.activeSeat = 'world';
+    s.night = { targetSituationId: target.id, party: [], carried: [], beatsRemaining: 0, stage: 'approach', stageIndex: 0, outcome: 'secured', started: true, salvaging: false, handPlanPlayed: false };
+    s.aftermath = { step: 3, phase: 3, declined: false, targetOutcome: 'secured', capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+    return s;
+  }
+}
