@@ -6,6 +6,7 @@ import type {
 import { enterAftermath } from './phases.ts';
 import { runCompulsoryChain } from './compulsory.ts';
 import { resolveArrivals } from './phases.ts';
+import { panelBarredTools, situationKeywords } from './panelEffects.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
 const clone = <T>(v: T): T => structuredClone(v);
@@ -307,6 +308,12 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     source = sit.zone.support.find((r) => r.id === sourceId && r.kind === 'specialist');
     if (!source || source.controller !== 'world' || source.used) return fail(state, 'ILLEGAL_TARGET', 'Specialist is not legal.');
     applyEffect(source.definitionId);
+    // Arcane alternate: a specialist's conditional alternate replaces the printed addition.
+    const specCard = cardOf(ctx, source.definitionId);
+    const alternate = ((specCard?.behaviour?.primitives ?? []) as any[]).find((p) => p.keywordAlternate?.requiresKeyword === 'Arcane');
+    if (alternate && situationKeywords(ctx, sit).has('Arcane')) {
+      eff!.addClauses = (alternate.keywordAlternate.add ?? []).map((c: any) => ({ capability: String(c.capability), level: Number(c.level ?? 1) }));
+    }
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This specialist has no supported effect in this build.');
     const paymentData = (cardOf(ctx, source.definitionId) as any)?.payment ?? {};
     suppliesCost = Number(paymentData.effectiveSupplies ?? paymentData.supplies ?? 1);
@@ -618,7 +625,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     emit(local, events, 'EffortSpent', { creatureId: assistant.id, amount: 1 });
   }
   if (cmd.externalId) {
-    const barred = a.stage === 'approach' && zoneAttachmentNames(local, sit.id).includes('Writ of Personal Attendance');
+    const barred = (a.stage === 'approach' && zoneAttachmentNames(local, sit.id).includes('Writ of Personal Attendance')) || panelBarredTools(ctx, local, sit.id, a.stage);
     const externalPiece = local.equipment.find((t2) => t2.id === cmd.externalId) ?? local.covenant.grogs.find((g) => g.id === cmd.externalId);
     if (barred && externalPiece) return fail(state, 'ILLEGAL_TARGET', 'Tools and carried grogs are barred at Approach here.');
     if (a.intervention?.suppress?.scope === 'carriedToolOrGrog' && a.intervention.suppress.targetId === cmd.externalId) return fail(state, 'ILLEGAL_TARGET', 'That carried item is suppressed.');

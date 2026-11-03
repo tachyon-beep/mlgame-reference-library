@@ -424,3 +424,47 @@ describe('holding choice, tool passive and hand-Plan cost', () => {
     expect(s.players.troupe.resources.supplies).toBe(8 - Math.max(0, Number(other.cost) - 1));
   });
 });
+
+describe('panel effects', () => {
+  const addSituation = (state: GameState, defId: string, position: number) => {
+    const def = db.getSituation(defId);
+    state.situations.push({ id: `panel-${position}`, definitionId: def.id, position, creationOrder: 90 + position, tier: def.tier, seals: [], holdMarker: 'unused', fundingMarker: 'unused', intel: 0, zone: { powerSlot: null, support: [], holding: null }, attached: [], live: true });
+  };
+
+  it('Provisioning raises Day Gain Supplies to 3', () => {
+    let s = started();
+    addSituation(s, 'a-season-of-open-tables', 1);
+    s.players.world.resources.supplies = 5;
+    s = apply(s, { type: 'DayAction', action: { kind: 'GainSupplies' } }, 'world');
+    expect(s.players.world.resources.supplies).toBe(8);
+  });
+
+  it('News at the tables raises Day Draw to 2', () => {
+    let s = started();
+    addSituation(s, 'a-season-of-open-tables', 3);
+    s = apply(s, { type: 'Pass' }, 'world');
+    const before = s.players.troupe.hand.length;
+    s = apply(s, { type: 'DayAction', action: { kind: 'DrawCard' } }, 'troupe');
+    expect(s.players.troupe.hand.length).toBe(before + 2);
+  });
+
+  it('Reorganisation makes a positive Day Supply payment Costly 1', () => {
+    let s = started();
+    addSituation(s, 'the-boundaries-that-moved', 2);
+    const target = s.situations.find((x) => x.position > 1)!;
+    const supplies = s.players.world.resources.supplies;
+    s = apply(s, { type: 'DayAction', action: { kind: 'SteerSituation', situationId: target.id } }, 'world');
+    expect(s.players.world.resources.supplies).toBe(supplies - 2);
+  });
+
+  it('Open exchange makes preparing a Plan Cheap 1 at the Tower III', () => {
+    let s = started();
+    addSituation(s, 'the-working-at-the-unfinished-tower', 3);
+    s = apply(s, { type: 'Pass' }, 'world');
+    const plan = db.cardsByFamily('troupePlan').find((c) => (c.window as any)?.kind === 'reply')!;
+    s.players.troupe.hand.push(plan.id);
+    const supplies = s.players.troupe.resources.supplies;
+    s = apply(s, { type: 'DayAction', action: { kind: 'PreparePlan', cardId: plan.id, situationId: s.situations[0]!.id } }, 'troupe');
+    expect(s.players.troupe.resources.supplies).toBe(supplies - Math.max(0, Number(plan.cost ?? 0) - 1));
+  });
+});

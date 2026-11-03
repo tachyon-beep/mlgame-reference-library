@@ -1045,3 +1045,28 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
 }
+
+// Seventh coverage batch: panel effects (Funding).
+{
+  const extra: Vector[] = [
+    {
+      id: 'AFT-VEC-013', title: 'Step 4 Funding panel effect resolves even if capped',
+      run() {
+        const s = started();
+        s.players.world.resources.supplies = 11;
+        const def = db.situations.find((x) => x.id === 'the-bailiff-calls-the-households')!;
+        s.situations.push({ id: 'funding-sit', definitionId: def.id, position: 3, creationOrder: 6, tier: def.tier, seals: [], holdMarker: 'unused', fundingMarker: 'unused', intel: 0, zone: { powerSlot: null, support: [], holding: null }, attached: [], live: true });
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 4, phase: 4, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        const funded = s.situations.find((x) => x.id === 'funding-sit')!;
+        expect(funded.fundingMarker).toBe('used');
+        expect(s.players.world.resources.supplies).toBe(12);
+        expect(events.some((e) => e.type === 'SuppliesGained' && e.payload.source === 'Funding')).toBe(true);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}

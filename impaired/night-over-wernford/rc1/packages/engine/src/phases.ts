@@ -6,6 +6,7 @@ import type {
 } from './types.ts';
 import { runCompulsoryChain } from './compulsory.ts';
 import { executeDayPlan } from './effects.ts';
+import { applyAftermathStep4Panels, globalPanelState } from './panelEffects.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
 const STAGES = ['approach', 'undertaking', 'securing'] as const;
@@ -165,19 +166,23 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
   const p = local.players[actor];
   const sitOf = (id: string) => liveSituations(local).find((s) => s.id === id);
 
+  const daySurcharge = globalPanelState(ctx, local).daySupplySurcharge;
+  const payDay = (n: number) => paySupplies(local, actor, n > 0 ? n + daySurcharge : n);
   switch (action.kind) {
     case 'GainSupplies': {
       spendAction(local, actor);
       const before = p.resources.supplies;
-      p.resources.supplies = Math.min(12, before + 2);
+      const amount = globalPanelState(ctx, local).gainSupplies ?? 2;
+      p.resources.supplies = Math.min(12, before + amount);
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
-      emit(local, events, 'SuppliesGained', { seat: actor, amount: p.resources.supplies - before, capped: p.resources.supplies === 12 && before + 2 > 12 });
+      emit(local, events, 'SuppliesGained', { seat: actor, amount: p.resources.supplies - before, capped: p.resources.supplies === 12 && before + amount > 12 });
       break;
     }
     case 'DrawCard': {
       spendAction(local, actor);
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
-      drawOne(local, actor, events);
+      const draws = globalPanelState(ctx, local).drawCards ?? 1;
+      for (let i = 0; i < draws; i++) drawOne(local, actor, events);
       break;
     }
     case 'PreparePlan': {
@@ -188,8 +193,8 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (windowKind !== 'reply' && windowKind !== 'intervention') return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no Night window.');
       if (p.preparedPlans.length >= 3) return fail(state, 'ILLEGAL_COMMAND', 'Prepared-Plan limit reached (3).');
       if (!sitOf(action.situationId)) return fail(state, 'ILLEGAL_TARGET', 'Unknown or departed Situation.');
-      const cost = Number(card.cost ?? 0);
-      if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Plan.');
+      const cost = Math.max(0, Number(card.cost ?? 0) + globalPanelState(ctx, local).planPriceDelta);
+      if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Plan.');
       spendAction(local, actor);
       p.hand = p.hand.filter((c) => c !== action.cardId);
       p.preparedPlans.push({ cardId: action.cardId, mode: 'placed', situationId: action.situationId, marker: p.preparedPlans.length + 1, prepaid: true, knownIdentity: false });
@@ -203,7 +208,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       const windowKind = (card.window as any)?.kind;
       if (windowKind !== 'dayOnly' && windowKind !== 'dayAction') return fail(state, 'ILLEGAL_COMMAND', 'That card is not a Day-only Plan.');
       const cost = Number(card.cost ?? 0);
-      if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this Plan.');
+      if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this Plan.');
       spendAction(local, actor);
       p.hand = p.hand.filter((c) => c !== action.cardId);
       const effect = executeDayPlan(ctx, local, events, actor, card, action.choices ?? {});
@@ -238,7 +243,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         if (occupying && !replaceCopy) return fail(state, 'ILLEGAL_TARGET', 'Power slot is occupied.');
         const sameNameElsewhere = local.situations.flatMap((s2) => s2.zone.powerSlot ? [s2.zone.powerSlot] : []).concat(local.reserve.filter((r) => r.kind === 'power')).some((r) => r.rulesName === card.rulesName && r.id !== occupying?.id);
         if (!occupying && sameNameElsewhere) return fail(state, 'ILLEGAL_COMMAND', 'A power with that name is already in play or reserve.');
-        if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this power.');
+        if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this power.');
         spendAction(local, actor);
         p.hand = p.hand.filter((c) => c !== action.cardId);
         const ref: PermanentRef = { kind: 'power', id: `pw-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: 'up', isToken: false, assignedTo: sit.id, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
@@ -252,7 +257,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       } else if (type === 'tool') {
         const workbench = local.equipment.some((e) => e.rulesName === 'Covenant Workbench');
         const toolCost = Math.max(0, cost - (workbench ? 1 : 0));
-        if (!paySupplies(local, actor, toolCost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this tool.');
+        if (!payDay(toolCost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this tool.');
         spendAction(local, actor);
         p.hand = p.hand.filter((c) => c !== action.cardId);
         const ref: PermanentRef = { kind: 'tool', id: `tool-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: 'up', isToken: false };
@@ -278,7 +283,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
           if (!attachedHost || attachedHost.face !== 'up') return fail(state, 'ILLEGAL_TARGET', 'The host must be face up.');
           hostSituation = zone;
         }
-        if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this attachment.');
+        if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this attachment.');
         spendAction(local, actor);
         p.hand = p.hand.filter((c) => c !== action.cardId);
         const ref: PermanentRef = { kind: 'attachedPermanent', id: `att-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: 'up', isToken: false };
@@ -297,7 +302,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (!holding) return fail(state, 'ILLEGAL_TARGET', 'No such active holding.');
       const card = cardOf(ctx, holding.definitionId);
       const cost = Number(card?.hireCost ?? card?.cost ?? 0);
-      if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Hire price.');
+      if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Hire price.');
       const baseProfile = (card?.grogProfile as any) ?? {};
       const profileName = String(baseProfile.name ?? card?.rulesName ?? 'Grog');
       let capabilities: { capability: string; level: number }[] = (baseProfile.options ?? []).map((o: any) => ({ capability: String(o.capability), level: Number(o.level ?? 1) }));
@@ -363,7 +368,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       const card = c ? cardOf(ctx, c.definitionId) : undefined;
       const magic = (card?.capabilities ?? []).find((x) => x.capability === 'magic');
       if (!c || !magic || (c.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'That creature cannot Distil.');
-      if (!paySupplies(local, actor, 2)) return fail(state, 'ILLEGAL_COMMAND', 'Distil costs 2 Supplies.');
+      if (!payDay(2)) return fail(state, 'ILLEGAL_COMMAND', 'Distil costs 2 Supplies.');
       c.effort = (c.effort ?? 0) - 1;
       const before = p.resources.vis; p.resources.vis = Math.min(3, before + 1);
       spendAction(local, actor);
@@ -377,7 +382,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (actor !== 'troupe') return fail(state, 'ILLEGAL_COMMAND', 'Rest is a Troupe action.');
       const c = local.players.troupe.creatures.find((x) => x.id === action.creatureId);
       if (!c) return fail(state, 'ILLEGAL_TARGET', 'Unknown creature.');
-      if (!paySupplies(local, actor, 1)) return fail(state, 'ILLEGAL_COMMAND', 'Rest costs 1 Supply.');
+      if (!payDay(1)) return fail(state, 'ILLEGAL_COMMAND', 'Rest costs 1 Supply.');
       const hadFatigue = c.fatigue != null; c.fatigue = null;
       c.effort = Math.min(2, (c.effort ?? 0) + 1);
       spendAction(local, actor);
@@ -393,7 +398,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (!helper || (helper.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'No available effort on that creature.');
       const found = findWorldZonePiece(local, action.targetId);
       if (!found) return fail(state, 'ILLEGAL_TARGET', 'No such World piece.');
-      if (!paySupplies(local, actor, 3)) return fail(state, 'ILLEGAL_COMMAND', 'Disperse costs 3 Supplies.');
+      if (!payDay(3)) return fail(state, 'ILLEGAL_COMMAND', 'Disperse costs 3 Supplies.');
       helper.effort = (helper.effort ?? 0) - 1;
       const piece = found.piece;
       removePiece(local, piece);
@@ -409,7 +414,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (local.players.world.dailySteerUsed) return fail(state, 'ILLEGAL_COMMAND', 'Already Steered this Day.');
       const sit = sitOf(action.situationId);
       if (!sit || sit.position <= 1) return fail(state, 'ILLEGAL_TARGET', 'Steer requires a live Situation above I.');
-      if (!paySupplies(local, actor, 1)) return fail(state, 'ILLEGAL_COMMAND', 'Steer costs 1 Supply.');
+      if (!payDay(1)) return fail(state, 'ILLEGAL_COMMAND', 'Steer costs 1 Supply.');
       local.players.world.dailySteerUsed = true;
       const from = sit.position; sit.position -= 1;
       spendAction(local, actor);
@@ -422,7 +427,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (actor !== 'world') return fail(state, 'ILLEGAL_COMMAND', 'Only the World may Introduce.');
       const nextTwo = local.queue.slice(0, 2);
       if (!nextTwo.includes(action.queueCardId)) return fail(state, 'ILLEGAL_TARGET', 'Choose one of the next two queue cards.');
-      if (!paySupplies(local, actor, 1)) return fail(state, 'ILLEGAL_COMMAND', 'Introduce costs 1 Supply.');
+      if (!payDay(1)) return fail(state, 'ILLEGAL_COMMAND', 'Introduce costs 1 Supply.');
       local.queue = local.queue.filter((id) => id !== action.queueCardId);
       const def = ctx.data.getSituation(action.queueCardId);
       const sit: SituationState = { id: `s-new-${++local.district.creationCounter}`, definitionId: def.id, position: 1, creationOrder: local.district.creationCounter, tier: def.tier, seals: [], holdMarker: 'unused', intel: 0, zone: { powerSlot: null, support: [], holding: null }, attached: [], live: true };
@@ -451,7 +456,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (fromSituationId === destination.id) return fail(state, 'ILLEGAL_TARGET', 'Choose a different Situation.');
       const card = cardOf(ctx, piece.definitionId);
       const cost = Number((card as any)?.relocateCost ?? (piece.kind === 'power' ? 2 : 1));
-      if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Relocate price.');
+      if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Relocate price.');
       if (piece.kind === 'power') {
         if (destination.zone.powerSlot) return fail(state, 'ILLEGAL_TARGET', 'Destination power slot is occupied.');
         if (fromSituationId) { const from = local.situations.find((s2) => s2.id === fromSituationId)!; from.zone.powerSlot = null; }
@@ -472,7 +477,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (actor !== 'world') return fail(state, 'ILLEGAL_COMMAND', 'Only the World may Contain.');
       const power = findPowerAnywhere(local, action.powerId);
       if (!power || typeof power.strain !== 'number' || power.strain <= 0) return fail(state, 'ILLEGAL_TARGET', 'That power has no Strain to contain.');
-      if (!paySupplies(local, actor, 1)) return fail(state, 'ILLEGAL_COMMAND', 'Contain costs 1 Supply.');
+      if (!payDay(1)) return fail(state, 'ILLEGAL_COMMAND', 'Contain costs 1 Supply.');
       const before = power.strain; power.strain = Math.max(0, power.strain - 2) as 0 | 1 | 2 | 3; power.broken = power.strain >= 3;
       spendAction(local, actor);
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
@@ -483,7 +488,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (actor !== 'world') return fail(state, 'ILLEGAL_COMMAND', 'Only the World may Demobilise.');
       const power = findPowerAnywhere(local, action.powerId);
       if (!power || power.strain !== 0) return fail(state, 'ILLEGAL_TARGET', 'Only a power at Strain 0 can be Demobilised.');
-      if (!paySupplies(local, actor, 1)) return fail(state, 'ILLEGAL_COMMAND', 'Demobilise costs 1 Supply.');
+      if (!payDay(1)) return fail(state, 'ILLEGAL_COMMAND', 'Demobilise costs 1 Supply.');
       removePiece(local, power);
       if (!power.isToken) discardCard(local, power.owner, power.definitionId, events);
       spendAction(local, actor);
@@ -500,7 +505,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (!spec) return fail(state, 'ILLEGAL_TARGET', 'Unknown specialist profile.');
       const loudAlderman = local.situations.flatMap((x) => x.zone.support).some((r) => r.kind === 'specialist' && r.controller === 'world' && r.rulesName === 'The Loud Alderman');
       const recruitCost = Math.max(0, 2 - (loudAlderman && ctx.data.getSituation(sit.definitionId).district.factionId === 'common-opinion' ? 1 : 0));
-      if (!paySupplies(local, actor, recruitCost)) return fail(state, 'ILLEGAL_COMMAND', `Recruit costs ${recruitCost} Supplies.`);
+      if (!payDay(recruitCost)) return fail(state, 'ILLEGAL_COMMAND', `Recruit costs ${recruitCost} Supplies.`);
       const ref: PermanentRef = { kind: 'specialist', id: `spec-${++local.tokenCounter}`, definitionId: spec.id, rulesName: spec.rulesName, controller: 'world', owner: 'world', face: action.faceDown ? 'down' : 'up', isToken: true, assignedTo: sit.id, used: false };
       sit.zone.support.push(ref);
       spendAction(local, actor);
@@ -1201,6 +1206,7 @@ export function advanceAftermath(ctx: EngineContext, state: GameState, events: G
           emit(state, events, 'HoldRecorded', { situationId: sit.id, provisional: true, amount: 1 });
         }
       }
+      applyAftermathStep4Panels(ctx, state, events);
       emit(state, events, 'AftermathStepCompleted', { step: 4 });
       am.phase = 5;
       continue;

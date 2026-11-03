@@ -39,7 +39,7 @@ function emptyPlayer(seat: Seat, name: string): PlayerState {
 
 function situationState(def: SituationDefinition, id: string, position: number, creationOrder: number): SituationState {
   const zone: ZoneState = { powerSlot: null, support: [], holding: null };
-  return { id, definitionId: def.id, position, creationOrder, tier: def.tier, seals: [], holdMarker: 'unused', intel: 0, zone, attached: [], live: true };
+  return { id, definitionId: def.id, position, creationOrder, tier: def.tier, seals: [], holdMarker: 'unused', fundingMarker: 'unused', intel: 0, zone, attached: [], live: true };
 }
 
 function crewRef(card: CardDefinition): PermanentRef {

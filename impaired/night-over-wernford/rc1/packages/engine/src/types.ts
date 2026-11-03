@@ -114,6 +114,7 @@ export interface SituationState {
   tier: 'minor' | 'major';
   seals: SealRef[];
   holdMarker: 'unused' | 'paid';
+  fundingMarker?: 'unused' | 'used';
   intel: number;
   zone: ZoneState;
   attached: PermanentRef[];
