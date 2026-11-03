@@ -316,7 +316,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         if (existing) existing.level = Math.max(existing.level, up.level);
         else capabilities.push({ ...up });
       }
-      const ref: PermanentRef = { kind: 'grog', id: `grog-${++local.tokenCounter}`, definitionId: holding.definitionId, rulesName: profileName, controller: actor, owner: actor, face: 'up', isToken: true, used: false, fragile: true, capabilities };
+      const ref: PermanentRef = { kind: 'grog', id: `grog-${++local.tokenCounter}`, definitionId: holding.definitionId, rulesName: profileName, controller: actor, owner: actor, face: 'up', isToken: true, used: false, fragile: true, capabilities, sourceHoldingId: holding.id };
       if (actor === 'world') {
         const zoneSit = local.situations.find((s) => s.zone.holding?.id === holding.id);
         if (!zoneSit || zoneSit.zone.support.length >= 4) return fail(state, 'ILLEGAL_TARGET', 'No support place for the grog.');
@@ -1029,13 +1029,17 @@ function departSituation(ctx: EngineContext, state: GameState, sit: SituationSta
   sit.live = false; sit.departedReason = reason;
   const def = ctx.data.getSituation(sit.definitionId);
   for (const att of sit.attached) { if (!att.isToken) state.players[att.owner].discard.push(att.definitionId); emit(state, events, 'AttachmentDiscarded', { attachmentId: att.id, reason: 'situationDeparted' }); }
-  for (const piece of [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : []), ...sit.attached]) {
+  for (const piece of [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : []), ...(sit.zone.holding ? [sit.zone.holding] : []), ...sit.attached]) {
     if (piece.kind === 'power' || piece.kind === 'specialist') {
       piece.assignedTo = undefined;
       state.reserve.push(piece);
       emit(state, events, 'PermanentMovedToReserve', { pieceId: piece.id, definitionId: piece.definitionId });
     } else if (piece.kind === 'holding') {
-      if (piece.role === 'permanent' || piece.role === 'reward') {
+      if (reason === 'secured' && piece.controller === 'world') {
+        // Secure destroys World holdings outright.
+        if (!piece.isToken) state.players[piece.owner].discard.push(piece.definitionId);
+        emit(state, events, 'HoldingDestroyed', { holdingId: piece.id, definitionId: piece.definitionId, reason: 'secured' });
+      } else if (piece.role === 'permanent' || piece.role === 'reward') {
         piece.assignedTo = undefined; state.reserve.push(piece);
         emit(state, events, 'PermanentMovedToReserve', { pieceId: piece.id, definitionId: piece.definitionId });
       } else {

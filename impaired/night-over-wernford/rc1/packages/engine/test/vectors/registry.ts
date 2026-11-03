@@ -1070,3 +1070,94 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
 }
+
+// Eighth coverage batch: Lucky Stranger, holding-profile enhancement, Secure destruction.
+{
+  const extra: Vector[] = [
+    {
+      id: 'SCORE-VEC-007', title: 'Lucky Stranger card point records once per game',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const holding = db.cards.find((c) => c.rulesName === 'Luck Borrowed at the Fair')!;
+        s.covenant.holdings.push({ kind: 'holding', id: 'luck-holding', definitionId: holding.id, rulesName: holding.rulesName, controller: 'troupe', owner: 'troupe', face: 'up', isToken: true, role: 'permanent' });
+        s.players.troupe.resources.supplies = 10;
+        s = apply(s, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'luck-holding' } }, 'troupe');
+        const grog = s.covenant.grogs.find((g) => g.rulesName === 'Lucky Stranger')!;
+        expect(grog).toBeTruthy();
+        s = apply(s, { type: 'Pass' }, 'world');
+        s = apply(s, { type: 'Pass' }, 'troupe');
+        s = submitNeeded(s);
+        const sit = s.situations[0]!;
+        const party = s.players.troupe.creatures.slice(0, 2).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: sit.id, party, carried: [grog.id] }, 'troupe');
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        const leader = s.players.troupe.creatures.find((c) => c.id === party[0]!)!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        const req = panel.routes[stage][route].capabilities[0]!;
+        const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
+        const cap = caps.find((c) => c.capability === req.capability) ?? caps[0];
+        const externalCap = grog.capabilities?.[0]?.capability ?? 'lore';
+        s = apply(s, { type: 'AllocateSources', leaderCapability: cap.capability, externalId: grog.id, externalCapability: externalCap }, 'troupe');
+        expect(s.cardPointsUsed).toContain('lucky-stranger');
+        expect(s.players.world.recordedPoints.some((p) => p.source === 'card' && p.note === 'Lucky Stranger')).toBe(true);
+      },
+    },
+    {
+      id: 'HOLD-V05', title: 'Enhance raises the current profile; existing grogs benefit',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const holding = db.cards.find((c) => c.rulesName === "The Hedge Tutor's Hearth")!;
+        s.covenant.holdings.push({ kind: 'holding', id: 'hedge-holding', definitionId: holding.id, rulesName: holding.rulesName, controller: 'troupe', owner: 'troupe', face: 'up', isToken: true, role: 'permanent' });
+        s.players.troupe.resources.supplies = 10;
+        s = apply(s, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'hedge-holding' } }, 'troupe');
+        const grog = s.covenant.grogs.find((g) => g.sourceHoldingId === 'hedge-holding')!;
+        s.covenant.holdings.find((h) => h.id === 'hedge-holding')!.upgrades = [{ capability: 'lore', level: 2 }];
+        s = apply(s, { type: 'Pass' }, 'world');
+        s = apply(s, { type: 'Pass' }, 'troupe');
+        s = submitNeeded(s);
+        const sit = s.situations[0]!;
+        const party = s.players.troupe.creatures.slice(0, 2).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: sit.id, party, carried: [grog.id] }, 'troupe');
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: party[0]! } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        const leader = s.players.troupe.creatures.find((c) => c.id === party[0]!)!;
+        const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
+        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability, externalId: grog.id, externalCapability: 'lore' }, 'troupe');
+        const external = s.pending.attempt?.frozen?.find((f) => f.kind === 'external');
+        expect(external?.level).toBe(2);
+      },
+    },
+    {
+      id: 'HOLD-V09', title: 'Secure destroys World holdings instead of reserving them',
+      run() {
+        const s = started();
+        const target = s.situations[0]!;
+        const holding = db.cards.find((c) => c.family === 'holding' && c.side === 'world')!;
+        target.zone.holding = { kind: 'holding', id: 'secure-me', definitionId: holding.id, rulesName: holding.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'permanent', assignedTo: target.id };
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.night = { targetSituationId: target.id, party: [], carried: [], beatsRemaining: 0, stage: 'approach', stageIndex: 0, outcome: 'secured', started: true, salvaging: false, handPlanPlayed: false };
+        s.aftermath = { step: 3, phase: 3, declined: false, targetOutcome: 'secured', capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(events.some((e) => e.type === 'HoldingDestroyed')).toBe(true);
+        expect(s.reserve.some((r) => r.id === 'secure-me')).toBe(false);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}

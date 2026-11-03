@@ -186,6 +186,7 @@ export function createGame(ctx: EngineContext, opts: CreateGameOptions): SetupRe
     aftermath: null,
     recoveryDue: false,
     tokenCounter: tokenSeq.value,
+    cardPointsUsed: [],
     pending: { setup: { placementsLeft: 3 } },
     log: { seq: history.length + 1, events: history },
   };

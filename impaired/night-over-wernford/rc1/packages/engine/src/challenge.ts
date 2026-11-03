@@ -641,12 +641,17 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
       sources.push({ kind: 'external', id: tool.id, capability: chosen.capability, level: chosen.level, label: tool.rulesName });
     } else if (grog) {
       if (!night.carried.includes(grog.id) || grog.used) return fail(state, 'ILLEGAL_TARGET', 'Carried unused grog required.');
-      const caps = grogCapabilities(ctx, grog);
+      const caps = grogCapabilities(ctx, local, grog);
       const chosen = cmd.externalCapability ? caps.find((c) => c.capability === cmd.externalCapability) : caps[0];
       if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Grog cannot contribute that capability.');
       grog.used = true;
       markEtherealConsumed(ctx, local, events, grog);
       sources.push({ kind: 'external', id: grog.id, capability: chosen.capability, level: chosen.level, label: grog.rulesName });
+      if (grog.rulesName === 'Lucky Stranger' && !local.cardPointsUsed.includes('lucky-stranger')) {
+        local.cardPointsUsed.push('lucky-stranger');
+        local.players.world.recordedPoints.push({ id: `pt-card-lucky-${local.meta.cycle}`, source: 'card', amount: 1, awarded: false, note: 'Lucky Stranger' });
+        emit(local, events, 'PointRecorded', { seat: 'world', source: 'card', amount: 1, note: 'Lucky Stranger' });
+      }
     } else if (a.reply?.capabilities) {
       if (cmd.externalId !== a.reply.planId) return fail(state, 'ILLEGAL_TARGET', 'External source must be the Reply Plan.');
       const chosen = cmd.externalCapability ? a.reply.capabilities.find((c) => c.capability === cmd.externalCapability) : a.reply.capabilities[0];
@@ -728,8 +733,20 @@ function toolCapabilities(ctx: EngineContext, tool: PermanentRef): Clause[] {
   for (const p of (card?.behaviour?.primitives ?? []) as any[]) if (p.type === 'toolProfile') for (const c of p.contribution ?? []) out.push({ capability: String(c.capability), level: Number(c.level ?? 1) });
   return out;
 }
-function grogCapabilities(ctx: EngineContext, grog: PermanentRef): Clause[] {
-  if (grog.capabilities?.length) return grog.capabilities.map((c) => ({ ...c }));
+function grogCapabilities(ctx: EngineContext, state: GameState, grog: PermanentRef): Clause[] {
+  if (grog.capabilities?.length) {
+    const caps = grog.capabilities.map((c) => ({ ...c }));
+    // Enhancements on the source holding benefit its existing grogs.
+    if (grog.sourceHoldingId) {
+      const holding = [...state.covenant.holdings, ...state.situations.flatMap((s) => s.zone.holding ? [s.zone.holding] : [])].find((h) => h.id === grog.sourceHoldingId);
+      for (const up of holding?.upgrades ?? []) {
+        const existing = caps.find((c) => c.capability === up.capability);
+        if (existing) existing.level = Math.max(existing.level, up.level);
+        else caps.push({ ...up });
+      }
+    }
+    return caps;
+  }
   const card = cardOf(ctx, grog.definitionId);
   const opts = (card?.grogProfile as any)?.options as Clause[] | undefined;
   return opts?.map((o) => ({ capability: String(o.capability), level: Number(o.level ?? 1) })) ?? [{ capability: 'lore', level: 1 }];

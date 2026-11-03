@@ -95,6 +95,7 @@ export interface PermanentRef {
   stunned?: boolean;
   etherealConsumed?: boolean;
   hostId?: string;
+  sourceHoldingId?: string;
   [k: string]: unknown;
 }
 
@@ -218,6 +219,7 @@ export interface GameState {
   aftermath: AftermathState | null;
   recoveryDue: boolean;
   tokenCounter: number;
+  cardPointsUsed: string[];
   pending: {
     setup?: { placementsLeft: number };
     dawn?: { advanced: string[]; entered: string[] };

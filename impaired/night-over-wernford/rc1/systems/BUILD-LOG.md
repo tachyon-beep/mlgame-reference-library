@@ -71,7 +71,7 @@ Done so far:
 - [x] **Unique powers and copy replacement**: summoning a named power from play/reserve into a freeing slot keeps Strain/broken/markers/face; Deploy-onto-own-token-copy replaces the copy while preserving state; duplicate named power elsewhere is rejected.
 - [ ] Attachments lifecycle/cleanup matrix; Reconnoitre/Regroup Reply windows.
 - [x] **Hot-seat dev table** (`apps/web/public/index.html`): create/join/start, dual-seat WebSocket connections, live board (Situations/zones/power/support/holding/seals/attachments), player resources/scores/hands, legal-command list, event log, setup specialist placement, quick-command presets and raw JSON command sender for every engine command.
-- [x] **Executable vector harness:** registry + Playwright client suite now bind **97/270 vectors** (34 core, 15 creature, 21 aftermath, 24 client) — 36%; `npm run vectors:coverage` regenerates `systems/testing/VECTOR-COVERAGE.md`. Clean-anchor no-retreat bug found and fixed by CRE-V11.
+- [x] **Executable vector harness:** registry + Playwright client suite now bind **100/270 vectors** (34 core, 17 creature, 22 aftermath, 24 client) — 37%; `npm run vectors:coverage` regenerates `systems/testing/VECTOR-COVERAGE.md`. Clean-anchor no-retreat bug found and fixed by CRE-V11.
 
 ## M3 — card-effect engine — **STARTED**
 
@@ -81,6 +81,7 @@ Done so far:
 - [x] **Attachments & passives:** attach deployment for creature/Situation hosts, host-tracking and cleanup on host removal/departure; Paid in Advance (host intervention Cheap 1), Standing Arrangements (zone grog interventions Cheap 1), Trick Cane (Potent 2 raises printed +1), Writ of Personal Attendance (Barred tools at Approach). Attachment-aware intervention pricing and barred-tool allocation checks.
 - [x] **Price modifiers & profiles:** specialist printed/effective intervention payments, Loud Alderman recruit discount at Common Opinion, holding upgrade aggregation into hired grog capabilities.
 - [x] **Willing Hand** capability choice recorded at Hire; **Covenant Workbench** makes tool deployment Cheap 1; **hand-Plan Night rules** (printed cost + Costly 1, once per Night).
+- [x] Lucky Stranger once-per-game card point; existing grogs benefit from holding Enhancements; Secure departure destroys World holdings (departure teardown bug fixed to include the holding slot).
 - [ ] Remaining board-wide Cheap/Costly sources, attachment deep-cleanup tests.
 - [ ] Effect-primitive coverage report + tests per card family.
 
