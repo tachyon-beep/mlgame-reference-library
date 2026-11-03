@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
-import { api, loadSession, saveSession, type Session, type TableInfo } from './api.ts';
+import { api, loadSession, saveSession, type Seat, type Session } from './api.ts';
 import { Game } from './Game.tsx';
 
-type Tab = 'create' | 'join' | 'spectate';
+type Tab = 'create' | 'join' | 'spectate' | 'reclaim';
+
+const TAB_LABEL: Record<Tab, string> = { create: 'Create table', join: 'Join with invite', spectate: 'Spectate', reclaim: 'Reclaim seat' };
+const ACTION_LABEL: Record<Tab, string> = { create: 'Create', join: 'Join', spectate: 'Watch', reclaim: 'Reclaim' };
 
 export function App() {
   const [session, setSession] = useState<Session | null>(() => loadSession());
@@ -10,6 +13,8 @@ export function App() {
   const [name, setName] = useState('Player');
   const [invite, setInvite] = useState('');
   const [gameId, setGameId] = useState('');
+  const [reclaimSeat, setReclaimSeat] = useState<Seat>('troupe');
+  const [reclaimCode, setReclaimCode] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [allowSpectators, setAllowSpectators] = useState(false);
@@ -24,9 +29,9 @@ export function App() {
       const created = await api.create(name || 'Player', allowSpectators, timerSeconds);
       if (hotseat) {
         const joined = await api.join(created.gameId, created.inviteCode, 'World');
-        setSession({ gameId: created.gameId, inviteCode: created.inviteCode, token: created.token, worldToken: joined.token, seat: 'troupe', name, hotseat: true });
+        setSession({ gameId: created.gameId, inviteCode: created.inviteCode, token: created.token, reclaimCode: created.reclaimCode, worldToken: joined.token, worldReclaimCode: joined.reclaimCode, seat: 'troupe', name, hotseat: true });
       } else {
-        setSession({ gameId: created.gameId, inviteCode: created.inviteCode, token: created.token, seat: created.seat, name });
+        setSession({ gameId: created.gameId, inviteCode: created.inviteCode, token: created.token, reclaimCode: created.reclaimCode, seat: created.seat, name });
       }
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
@@ -34,7 +39,7 @@ export function App() {
     setBusy(true); setError('');
     try {
       const joined = await api.join(gameId.trim() || invite.trim(), invite.trim(), name || 'Player');
-      setSession({ gameId: joined.gameId, inviteCode: invite.trim(), token: joined.token, seat: joined.seat, name });
+      setSession({ gameId: joined.gameId, inviteCode: invite.trim(), token: joined.token, reclaimCode: joined.reclaimCode, seat: joined.seat, name });
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
   async function spectate() {
@@ -44,10 +49,21 @@ export function App() {
       setSession({ gameId: spec.gameId, inviteCode: invite.trim(), token: spec.token, seat: 'observer', name: 'Observer' });
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
+  async function reclaim() {
+    setBusy(true); setError('');
+    try {
+      const code = reclaimCode.trim().toUpperCase();
+      const got = await api.reclaim(gameId.trim(), reclaimSeat, code);
+      // The server rotates the reclaim token, but the code itself stays valid for the seat.
+      setSession({ gameId: got.gameId, token: got.token, seat: got.seat, reclaimCode: code, name });
+    } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  }
 
   if (session) {
     return <Game session={session} onLeave={() => { setSession(null); setGameId(''); setInvite(''); }} />;
   }
+
+  const submit = tab === 'create' ? create : tab === 'join' ? join : tab === 'spectate' ? spectate : reclaim;
 
   return (
     <div className="lobby">
@@ -56,26 +72,27 @@ export function App() {
         <p className="tag">RC1.0 · two-player table</p>
       </header>
       <div className="tabs">
-        {(['create', 'join', 'spectate'] as Tab[]).map((t) => (
-          <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{t === 'create' ? 'Create table' : t === 'join' ? 'Join with invite' : 'Spectate'}</button>
+        {(['create', 'join', 'spectate', 'reclaim'] as Tab[]).map((t) => (
+          <button key={t} className={tab === t ? 'active' : ''} onClick={() => { setTab(t); setError(''); }}>{TAB_LABEL[t]}</button>
         ))}
       </div>
       <section className="card" aria-label="Lobby form">
-        <label>Display name<input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} /></label>
+        {tab !== 'spectate' && <label>Display name<input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} /></label>}
         {tab !== 'create' && <label>Game id<input value={gameId} onChange={(e) => setGameId(e.target.value)} placeholder="from the host" /></label>}
-        {tab !== 'create' && <label>Invite code<input value={invite} onChange={(e) => setInvite(e.target.value.toUpperCase())} placeholder="e.g. A1B2C3" /></label>}
+        {(tab === 'join' || tab === 'spectate') && <label>Invite code<input value={invite} onChange={(e) => setInvite(e.target.value.toUpperCase())} placeholder="e.g. A1B2C3" /></label>}
+        {tab === 'reclaim' && <>
+          <label>Seat<select value={reclaimSeat} onChange={(e) => setReclaimSeat(e.target.value as Seat)}><option value="troupe">Troupe</option><option value="world">World</option></select></label>
+          <label>Reclaim code<input value={reclaimCode} onChange={(e) => setReclaimCode(e.target.value.toUpperCase())} placeholder="8-character code shown at the table" /></label>
+          <p className="muted">Lost your tab? Enter the game id and the reclaim code shown at your table to take your seat back. Any other tab holding the seat stops working.</p>
+        </>}
         {tab === 'create' && <><p className="muted">You will be the Troupe. Share the invite code with the World player.</p><label className="check"><input type="checkbox" checked={hotseat} onChange={(e) => setHotseat(e.target.checked)} /> Hot-seat (both seats on this device)</label><label className="check"><input type="checkbox" checked={allowSpectators} onChange={(e) => setAllowSpectators(e.target.checked)} /> Allow spectators</label><label>Turn timer (seconds, 0 = off)<input type="number" min={0} max={300} value={timerSeconds} onChange={(e) => setTimerSeconds(Math.max(0, Math.min(300, Number(e.target.value) || 0)))} /></label></>}
         {tab === 'join' && <p className="muted">Join as the World. Ask the host for the game id and invite code.</p>}
         {tab === 'spectate' && <p className="muted">Only works if the host enabled spectators.</p>}
-        <button className="primary" disabled={busy} onClick={tab === 'create' ? create : tab === 'join' ? join : spectate}>
-          {busy ? 'Working…' : tab === 'create' ? 'Create' : tab === 'join' ? 'Join' : 'Watch'}
+        <button className="primary" disabled={busy} onClick={submit}>
+          {busy ? 'Working…' : ACTION_LABEL[tab]}
         </button>
         {error && <p className="error">{error}</p>}
       </section>
     </div>
   );
-}
-
-export function waitingTable(gameId: string, token: string): Promise<TableInfo> {
-  return api.table(gameId).then(async (table) => table);
 }

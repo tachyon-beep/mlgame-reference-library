@@ -1,0 +1,297 @@
+import { useState } from 'react';
+import { CmdButton, GateNote, IntelSpender, SituationSelect, type PanelProps } from '../controls.tsx';
+import {
+  CAPS, attemptReplyOptions, cardName, faceDownItemsAt, liveSituations, nightActionReplyOptions, pieceName,
+  planKey, printedCapabilities, routeCapabilities, situationName, zonePieces,
+} from '../model.ts';
+
+export function NightPanel(props: PanelProps) {
+  const { state } = props;
+  const attempt = state.pending?.attempt;
+  if (attempt) return <AttemptPanel {...props} />;
+  if (state.pending?.nightAction) return <NightActionReply {...props} />;
+  return <NightDeclaration {...props} />;
+}
+
+function committedOf(state: any): any[] {
+  return (state.night?.party ?? []).map((id: string) => state.players.troupe.creatures.find((c: any) => c.id === id)).filter(Boolean);
+}
+
+function NightDeclaration({ state, seat, data, gate, send }: PanelProps) {
+  const [route, setRoute] = useState<'A' | 'B'>('A');
+  const [leader, setLeader] = useState('');
+  const [anchorTarget, setAnchorTarget] = useState('');
+  const [pairA, setPairA] = useState('');
+  const [pairB, setPairB] = useState('');
+  const [reconMode, setReconMode] = useState<'intel' | 'reveal'>('intel');
+  const [revealItem, setRevealItem] = useState('');
+  const g = (kind: string) => gate(`NightAction:${kind}`);
+  const activeSit = state.situations.find((s: any) => s.id === state.night?.targetSituationId);
+  if (seat !== 'troupe') return <div className="form"><p className="muted">The Troupe is declaring its Night action{activeSit ? ` at ${situationName(data, state, activeSit.id)}` : ''}.</p></div>;
+  const committed = committedOf(state);
+  const anchorTargets = activeSit ? zonePieces(activeSit).filter((r: any) => r.face === 'up' && r.kind !== 'holding' && (r.kind === 'grog' || data.byId[r.definitionId]?.anchor)) : [];
+  const anchorRef = anchorTargets.find((r: any) => r.id === anchorTarget);
+  const isGrog = anchorRef?.kind === 'grog';
+  const grogPairOk = !isGrog || (pairA && pairB && pairA !== pairB);
+  const revealItems = activeSit ? faceDownItemsAt(state, activeSit.id, 'troupe') : [];
+  const reveal = revealItems.some((i) => i.id === revealItem) ? revealItem : '';
+  const routesText = (() => {
+    if (!activeSit) return null;
+    const panel = data.byId[activeSit.definitionId]?.positions?.[activeSit.position - 1];
+    const stage = state.night?.stage ?? 'approach';
+    const routes = panel?.routes?.[stage];
+    if (!routes) return null;
+    const text = (r: any) => r?.closed ? 'closed' : (r?.capabilities ?? []).map((c: any) => `${c.capability} ${c.level}`).join(' AND ');
+    const seal = activeSit.seals.find((s: any) => s.stage === stage);
+    return `${stage} routes — A: ${text(routes.A)}; B: ${text(routes.B)}${seal ? ` (route ${seal.route} sealed)` : ''}`;
+  })();
+  return (
+    <div className="form">
+      <p className="muted">Night at {activeSit ? situationName(data, state, activeSit.id) : '—'}. Beats remaining: {state.night?.beatsRemaining}. Stage: {state.night?.stage}.</p>
+      {routesText && <p className="muted">{routesText}</p>}
+      <div className="row">
+        <select aria-label="Challenge route" value={route} onChange={(e) => setRoute(e.target.value as 'A' | 'B')}><option value="A">Route A</option><option value="B">Route B</option></select>
+        <select aria-label="Challenge leader" value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">leader / person…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName} (effort {c.effort ?? 0})</option>)}</select>
+        <CmdButton className="primary" gate={g('Challenge')} extraDisabled={!leader} extraReason="Choose a leader." onClick={() => send({ type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader } })}>Challenge</CmdButton>
+      </div>
+      <div className="row">
+        <select aria-label="Anchor target" value={anchorTarget} onChange={(e) => setAnchorTarget(e.target.value)}><option value="">anchor target…</option>
+          {anchorTargets.map((r: any) => <option key={r.id} value={r.id}>{pieceName(r)}</option>)}
+        </select>
+        {isGrog && <>
+          <select aria-label="Grog anchor capability 1" value={pairA} onChange={(e) => setPairA(e.target.value)}><option value="">first capability…</option>{CAPS.map((c) => <option key={c} value={c}>{c} 1</option>)}</select>
+          <select aria-label="Grog anchor capability 2" value={pairB} onChange={(e) => setPairB(e.target.value)}><option value="">second capability…</option>{CAPS.filter((c) => c !== pairA).map((c) => <option key={c} value={c}>{c} 1</option>)}</select>
+        </>}
+        <CmdButton gate={g('WorkAnchor')} extraDisabled={!leader || !anchorTarget || !grogPairOk} extraReason={!leader ? 'Choose a leader.' : !anchorTarget ? 'Choose an anchor target.' : 'Choose two different capabilities.'} onClick={() => send({ type: 'NightAction', action: { kind: 'WorkAnchor', targetId: anchorTarget, leaderId: leader, ...(isGrog ? { grogPair: { a: pairA, b: pairB } } : {}) } })}>Work anchor</CmdButton>
+      </div>
+      <div className="row">
+        <select aria-label="Night action person" value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">person…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
+        <CmdButton gate={g('Regroup')} extraDisabled={!leader} extraReason="Choose a person." onClick={() => send({ type: 'NightAction', action: { kind: 'Regroup', personId: leader } })}>Regroup</CmdButton>
+        <CmdButton gate={g('Reconnoitre')} extraDisabled={!leader} extraReason="Choose a person." onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: leader, mode: 'intel' } })}>Reconnoitre (Intel)</CmdButton>
+        <CmdButton gate={g('Withdraw')} extraDisabled={!leader} extraReason="Choose a person." onClick={() => send({ type: 'NightAction', action: { kind: 'Withdraw', personId: leader } })}>Withdraw</CmdButton>
+      </div>
+      <div className="row">
+        <select aria-label="Night reveal target" value={reveal} onChange={(e) => { setRevealItem(e.target.value); setReconMode('reveal'); }}><option value="">{revealItems.length ? 'face-down item to reveal…' : 'nothing face down here'}</option>{revealItems.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select>
+        <CmdButton gate={g('Reconnoitre')} extraDisabled={!leader || !reveal || reconMode !== 'reveal'} extraReason={!leader ? 'Choose a person.' : 'Choose an item to reveal.'} onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: leader, mode: 'reveal', itemId: reveal } })}>Reconnoitre (reveal)</CmdButton>
+      </div>
+    </div>
+  );
+}
+
+/** Reply window after a declared Regroup / Reconnoitre, with the targets some Replies need. */
+function NightActionReply({ state, seat, data, gate, send }: PanelProps) {
+  const [planPick, setPlanPick] = useState('');
+  const [targetId, setTargetId] = useState('');
+  const na = state.pending.nightAction;
+  if (seat !== 'troupe') return <div className="form"><p className="muted">The Troupe declared {na.kind === 'regroup' ? 'Regroup' : 'Reconnoitre'} and may reply.</p></div>;
+  const options = nightActionReplyOptions(data, state);
+  const chosen = options.find((o) => o.value === planPick);
+  const replyName = chosen ? data.byId[chosen.cardId]?.rulesName : '';
+  const sitId = state.night?.targetSituationId;
+  const targets: { id: string; name: string }[] = replyName === 'Names Written Before Nightfall'
+    ? (['troupe', 'world'] as const).flatMap((s) => (state.players[s].preparedPlans ?? []).filter((p: any) => p.mode === 'placed' && p.situationId === sitId && !p.knownIdentity).map((p: any) => ({ id: planKey(p), name: `${s === 'troupe' ? 'your' : 'World'} prepared Plan #${p.marker}` })))
+    : replyName === 'Take My Place at the Winch'
+      ? committedOf(state).filter((c: any) => c.id !== na.personId).map((c: any) => ({ id: c.id, name: c.rulesName }))
+      : [];
+  return (
+    <div className="form">
+      <p><strong>{na.kind === 'regroup' ? 'Regroup' : 'Reconnoitre'} declared.</strong> You may invoke one eligible Reply, or decline.</p>
+      <div className="row">
+        <CmdButton gate={gate('DeclineReply')} onClick={() => send({ type: 'DeclineReply' })}>Decline Reply</CmdButton>
+        <select aria-label="Night Reply" value={planPick} onChange={(e) => { setPlanPick(e.target.value); setTargetId(''); }}>
+          <option value="">{options.length ? 'eligible Reply…' : 'no eligible Reply'}</option>
+          {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+        </select>
+        {targets.length > 0 && <select aria-label="Reply target" value={targetId} onChange={(e) => setTargetId(e.target.value)}><option value="">target…</option>{targets.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>}
+        <CmdButton gate={gate('InvokeReply')} extraDisabled={!planPick} extraReason="Choose a Reply." onClick={() => send({ type: 'InvokeReply', planId: planPick, ...(targetId ? { targetId } : {}) })}>Invoke Reply</CmdButton>
+      </div>
+    </div>
+  );
+}
+
+function AttemptPanel(props: PanelProps) {
+  const { state, seat, gate, send } = props;
+  const attempt = state.pending.attempt;
+  const waiting = (who: string, what: string) => <p className="muted">Waiting for the {who} to {what}.</p>;
+  return (
+    <div className="form">
+      <p className="muted">Attempt step {attempt.step} · stage {attempt.stage} · {attempt.kind}{attempt.requirements?.length ? ` · needs ${attempt.requirements.map((c: any) => `${c.capability} ${c.level}`).join(' AND ')}` : ''}.</p>
+      {attempt.step === '1b' && (seat === 'troupe'
+        ? <><IntelSpender {...props} defaultSituationId={attempt.situationId} /><CmdButton gate={gate('FinishStep1bIntel')} onClick={() => send({ type: 'FinishStep1bIntel' })}>Finish Intel window</CmdButton></>
+        : waiting('Troupe', 'close its Intel window'))}
+      {attempt.step === 2 && (seat === 'world' ? <InterventionComposer {...props} /> : waiting('World', 'intervene or decline'))}
+      {attempt.step === '2b' && (seat === 'troupe'
+        ? <div className="row">{(attempt.intervention?.forcedOptions ?? []).map((o: string) => <CmdButton key={o} gate={gate('ResolveForcedChoice')} onClick={() => send({ type: 'ResolveForcedChoice', option: o })}>{o}</CmdButton>)}</div>
+        : waiting('Troupe', 'choose the forced effect'))}
+      {attempt.step === 3 && (seat === 'troupe' ? <AttemptReply {...props} /> : waiting('Troupe', 'reply or decline'))}
+      {attempt.step === 5 && (seat === 'troupe' ? <Allocation {...props} /> : waiting('Troupe', 'allocate sources'))}
+      {attempt.step === 7 && (seat === 'troupe'
+        ? <div className="row"><CmdButton gate={gate('ConcedeOrFail')} onClick={() => send({ type: 'ConcedeOrFail', choice: 'concede' })}>Concede clauses</CmdButton><CmdButton gate={gate('ConcedeOrFail')} onClick={() => send({ type: 'ConcedeOrFail', choice: 'fail' })}>Fail attempt</CmdButton></div>
+        : waiting('Troupe', 'concede or fail'))}
+    </div>
+  );
+}
+
+function AttemptReply({ state, data, gate, send }: PanelProps) {
+  const [planPick, setPlanPick] = useState('');
+  const [capability, setCapability] = useState('');
+  const options = attemptReplyOptions(data, state);
+  const chosen = options.find((o) => o.value === planPick);
+  const prims: any[] = chosen ? data.byId[chosen.cardId]?.behaviour?.primitives ?? [] : [];
+  const satisfies = prims.some((p) => p.type === 'satisfyClause');
+  const optionCaps = prims.filter((p) => p.type === 'contribute').flatMap((p) => (p.options ?? []).map((o: any) => String(o.capability)));
+  const capChoices = satisfies ? routeCapabilities(data, state) : optionCaps.length > 1 ? optionCaps : [];
+  return (
+    <div className="form">
+      <p className="muted">Reply window: prepared Plans at this Situation, or a Reply from hand at its printed cost.</p>
+      <div className="row">
+        <CmdButton gate={gate('DeclineReply')} onClick={() => send({ type: 'DeclineReply' })}>Decline Reply</CmdButton>
+        <select aria-label="Reply Plan" value={planPick} onChange={(e) => { setPlanPick(e.target.value); setCapability(''); }}>
+          <option value="">{options.length ? 'Reply…' : 'no Reply available here'}</option>
+          {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+        </select>
+        {capChoices.length > 0 && <select aria-label="Reply capability" value={capability} onChange={(e) => setCapability(e.target.value)}><option value="">{satisfies ? 'clause to answer…' : 'capability…'}</option>{capChoices.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
+        <CmdButton gate={gate('InvokeReply')} extraDisabled={!planPick} extraReason="Choose a Reply." onClick={() => send({ type: 'InvokeReply', planId: planPick, ...(capability ? { capability } : {}) })}>Invoke Reply</CmdButton>
+      </div>
+    </div>
+  );
+}
+
+function Allocation({ state, data, gate, send }: PanelProps) {
+  const attempt = state.pending.attempt;
+  const committed = committedOf(state);
+  const leaderRef = committed.find((c: any) => c.id === attempt.leaderId);
+  const leaderCaps = printedCapabilities(data, leaderRef?.definitionId);
+  const [leaderCap, setLeaderCap] = useState(leaderCaps[0] ?? '');
+  const [assistant, setAssistant] = useState('');
+  const [assistantCap, setAssistantCap] = useState('');
+  const [external, setExternal] = useState('');
+  const [externalCap, setExternalCap] = useState('');
+  const [boost, setBoost] = useState('');
+  const [boostTarget, setBoostTarget] = useState('');
+  const [answerCap, setAnswerCap] = useState('');
+  const carriedIds: string[] = state.night?.carried ?? [];
+  const carriedItems = [...(state.equipment ?? []), ...(state.covenant?.grogs ?? [])].filter((c: any) => carriedIds.length === 0 || carriedIds.includes(c.id));
+  const assistantRef = committed.find((c: any) => c.id === assistant);
+  const assistantCaps = printedCapabilities(data, assistantRef?.definitionId);
+  const satisfy = attempt.reply?.mode === 'satisfy';
+  const requirementCaps = routeCapabilities(data, state);
+  return (
+    <div className="form">
+      <label className="check">Leader {leaderRef?.rulesName ?? ''}
+        <input aria-label="Leader capability" value={leaderCap} onChange={(e) => setLeaderCap(e.target.value)} list="leader-caps" placeholder="leader capability" />
+      </label>
+      <datalist id="leader-caps">{(leaderCaps.length ? leaderCaps : CAPS).map((c) => <option key={c} value={c} />)}</datalist>
+      <div className="row">
+        <select aria-label="Assistant" value={assistant} onChange={(e) => { setAssistant(e.target.value); setAssistantCap(''); }}><option value="">no assistant</option>{committed.filter((c: any) => c.id !== attempt.leaderId).map((c: any) => <option key={c.id} value={c.id}>{c.rulesName} (effort {c.effort ?? 0})</option>)}</select>
+        {assistant && <select aria-label="Assistant capability" value={assistantCap} onChange={(e) => setAssistantCap(e.target.value)}><option value="">capability…</option>{assistantCaps.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
+      </div>
+      <div className="row">
+        <select aria-label="External source" value={external} onChange={(e) => setExternal(e.target.value)}><option value="">no external source</option>{carriedItems.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName || cardName(data, c.definitionId)}</option>)}{attempt.reply?.planId && <option value={attempt.reply.planId}>Reply Plan: {cardName(data, attempt.reply.planId)}</option>}</select>
+        {external && <select aria-label="External capability" value={externalCap} onChange={(e) => setExternalCap(e.target.value)}><option value="">capability…</option>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
+      </div>
+      <div className="row">
+        <select aria-label="Boost" value={boost} onChange={(e) => setBoost(e.target.value)}><option value="">no boost</option><option value="push">push (+1, Fatigue)</option><option value="vis">spend Vis (+1 Magic)</option></select>
+        {boost && <select aria-label="Boost target" value={boostTarget} onChange={(e) => setBoostTarget(e.target.value)}><option value="">boost target…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>}
+      </div>
+      {satisfy && <select aria-label="Clause answered by the Reply" value={answerCap} onChange={(e) => setAnswerCap(e.target.value)}><option value="">clause the Reply answers…</option>{requirementCaps.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
+      <CmdButton className="primary" gate={gate('AllocateSources')} extraDisabled={!leaderCap || (satisfy && !answerCap) || Boolean(assistant && !assistantCap) || Boolean(external && !externalCap && external !== attempt.reply?.planId)} extraReason="Complete the allocation." onClick={() => send({ type: 'AllocateSources', leaderCapability: leaderCap, ...(assistant ? { assistantId: assistant, assistantCapability: assistantCap } : {}), ...(external ? { externalId: external, ...(externalCap ? { externalCapability: externalCap } : {}) } : {}), ...(boost ? { boost } : {}), ...(boost && boostTarget ? { boostTargetId: boostTarget } : {}), ...(answerCap ? { clauseAnswerCapability: answerCap } : {}) })}>Allocate & pay</CmdButton>
+    </div>
+  );
+}
+
+function interventionInfo(data: any, state: any, source: string) {
+  if (!source) return null;
+  const [kind, id] = source.split(':');
+  let defId = id ?? '';
+  if (kind === 'power' || kind === 'specialist' || kind === 'worldGrog') {
+    const piece = liveSituations(state).flatMap(zonePieces).find((p: any) => p.id === id);
+    defId = piece?.definitionId ?? defId;
+  }
+  if (kind === 'preparedPlan') defId = (state.players.world.preparedPlans ?? []).find((p: any) => planKey(p) === id)?.cardId ?? defId;
+  const card = data.byId[defId];
+  const prims = (card?.behaviour?.primitives ?? []) as any[];
+  return {
+    card,
+    stun: prims.some((p) => p.type === 'stun'),
+    suppress: prims.find((p) => p.type === 'suppressContribution'),
+    restrict: prims.find((p) => p.type === 'restrictRole'),
+    contain: prims.find((p) => p.type === 'containStrain'),
+    forcedAdvance: prims.some((p) => p.type === 'forcedChoice' && JSON.stringify(p).includes('advanceSituation')),
+    raiseChoice: prims.some((p) => p.type === 'modifyRequirement' && p.operation === 'raise' && !p.capability) || prims.some((p) => p.type === 'modifyRequirement' && String(p.capability ?? '').startsWith('choice')),
+    replace: prims.some((p) => p.type === 'modifyRequirement' && p.operation === 'replace'),
+    exchange: prims.some((p) => p.type === 'modifyRequirement' && p.operation === 'exchangeLevels'),
+  };
+}
+
+function InterventionComposer({ state, data, gate, send }: PanelProps) {
+  const [source, setSource] = useState('');
+  const [payment, setPayment] = useState<'safe' | 'overdrive'>('safe');
+  const [targetId, setTargetId] = useState('');
+  const [powerId, setPowerId] = useState('');
+  const [capability, setCapability] = useState('');
+  const [capability2, setCapability2] = useState('');
+  const [newCapability, setNewCapability] = useState('');
+  const [situationId, setSituationId] = useState('');
+  const attempt = state.pending.attempt;
+  const world = state.players.world;
+  const troupe = state.players.troupe;
+  const activeSit = state.situations.find((s: any) => s.id === attempt.situationId);
+  const committed = committedOf(state);
+  const carriedItems = [...(state.equipment ?? []), ...(state.covenant?.grogs ?? [])];
+  const reqCaps = routeCapabilities(data, state);
+  const info = interventionInfo(data, state, source);
+  const strained = [...liveSituations(state).flatMap((s) => s.zone.powerSlot ? [s.zone.powerSlot] : []), ...(state.reserve ?? []).filter((r: any) => r.kind === 'power')].filter((p: any) => (p.strain ?? 0) > 0);
+  const isGrog = source.startsWith('worldGrog:');
+  const isComplicate = source.startsWith('complicate:');
+  const isPower = source.startsWith('power:');
+
+  const choices: Record<string, unknown> = {};
+  const missing: string[] = [];
+  const need = (key: string, value: string, what: string) => { if (value) choices[key] = value; else missing.push(what); };
+  if (info?.stun || info?.suppress?.scope === 'person' || info?.suppress?.scope === 'carriedToolOrGrog') need('targetId', targetId, 'target');
+  if (info?.restrict) { need('targetId', targetId, 'restricted person'); if (info.restrict.capability) need('capability', capability, 'restricted capability'); }
+  if (info?.contain) need('powerId', powerId, 'power to contain');
+  if (info?.forcedAdvance) need('situationId', situationId, 'Situation');
+  if (info?.raiseChoice || isGrog || isComplicate) need('capability', capability, 'requirement');
+  if (info?.replace) { need('replaceCapability', capability, 'clause to replace'); need('newCapability', newCapability, 'new capability'); }
+  if (info?.exchange) { need('firstCapability', capability, 'first clause'); need('secondCapability', capability2, 'second clause'); }
+
+  const declare = gate('DeclareIntervention');
+  return (
+    <div>
+      <div className="row">
+        <CmdButton gate={gate('DeclineIntervention')} onClick={() => send({ type: 'DeclineIntervention' })}>Decline intervention</CmdButton>
+        <select aria-label="Intervention source" value={source} onChange={(e) => { setSource(e.target.value); setTargetId(''); setCapability(''); setCapability2(''); setNewCapability(''); }}>
+          <option value="">intervention source…</option>
+          {activeSit?.zone?.powerSlot && <option value={`power:${activeSit.zone.powerSlot.id}`}>power: {pieceName(activeSit.zone.powerSlot)}</option>}
+          {activeSit?.zone?.support?.filter((r: any) => r.controller === 'world' && (r.kind === 'specialist' || r.kind === 'grog')).map((r: any) => <option key={r.id} value={`${r.kind === 'grog' ? 'worldGrog' : 'specialist'}:${r.id}`}>{r.kind}: {pieceName(r)}</option>)}
+          {(world.preparedPlans ?? []).filter((p: any) => p.mode === 'placed' && p.situationId === attempt.situationId).map((p: any) => <option key={planKey(p)} value={`preparedPlan:${planKey(p)}`}>prepared: {cardName(data, p.cardId)}</option>)}
+          {(world.hand ?? []).filter((c: string, i: number, all: string[]) => data.byId[c]?.window?.kind === 'intervention' && all.indexOf(c) === i).map((c: string) => <option key={`hand-${c}`} value={`handPlan:${c}`}>hand: {cardName(data, c)} ({Number(data.byId[c]?.cost ?? 0)} Supplies)</option>)}
+          <option value="complicate:complicate">Complicate (+1 to a clause, 2 Supplies)</option>
+        </select>
+      </div>
+      {info?.card && <p className="cardtext muted">{info.card.bodyText ?? info.card.effectText ?? ''}</p>}
+      <div className="row">
+        {info?.stun && <select aria-label="Stun target" value={targetId} onChange={(e) => setTargetId(e.target.value)}><option value="">Stun target…</option>{troupe.creatures.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>}
+        {info?.suppress && <select aria-label={info.suppress.scope === 'person' ? 'Suppressed person' : 'Suppressed carried item'} value={targetId} onChange={(e) => setTargetId(e.target.value)}>
+          <option value="">{info.suppress.scope === 'person' ? 'suppressed person…' : 'suppressed carried item…'}</option>
+          {(info.suppress.scope === 'person' ? committed.map((c: any) => ({ id: c.id, name: c.rulesName })) : carriedItems.map((c: any) => ({ id: c.id, name: c.rulesName || cardName(data, c.definitionId) }))).map((o: any) => <option key={o.id} value={o.id}>{o.name}</option>)}
+        </select>}
+        {info?.restrict && <><select aria-label="Restricted person" value={targetId} onChange={(e) => setTargetId(e.target.value)}><option value="">restricted person…</option>{committed.filter((c: any) => c.id !== attempt.leaderId).map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
+          {info.restrict.capability && <select aria-label="Restricted capability" value={capability} onChange={(e) => setCapability(e.target.value)}><option value="">restricted capability…</option>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select>}</>}
+        {info?.contain && <select aria-label="Contain power" value={powerId} onChange={(e) => setPowerId(e.target.value)}><option value="">power to contain…</option>{strained.map((p: any) => <option key={p.id} value={p.id}>{pieceName(p)} (Strain {p.strain})</option>)}</select>}
+        {info?.forcedAdvance && <SituationSelect state={state} data={data} label="Advanced Situation" value={situationId} onChange={setSituationId} placeholder="Situation to advance…" />}
+        {info?.raiseChoice && !isGrog && <select aria-label="Capability to raise" value={capability} onChange={(e) => setCapability(e.target.value)}><option value="">capability to raise…</option>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
+        {(isGrog || isComplicate) && <select aria-label="Requirement to raise" value={capability} onChange={(e) => setCapability(e.target.value)}><option value="">requirement to raise…</option>{reqCaps.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
+        {info?.replace && <><select aria-label="Clause to replace" value={capability} onChange={(e) => setCapability(e.target.value)}><option value="">level-1 clause to replace…</option>{reqCaps.map((c) => <option key={c} value={c}>{c}</option>)}</select><select aria-label="New capability" value={newCapability} onChange={(e) => setNewCapability(e.target.value)}><option value="">absent capability…</option>{CAPS.filter((c) => !reqCaps.includes(c)).map((c) => <option key={c} value={c}>{c}</option>)}</select></>}
+        {info?.exchange && <><select aria-label="First clause" value={capability} onChange={(e) => setCapability(e.target.value)}><option value="">first clause…</option>{reqCaps.map((c) => <option key={c} value={c}>{c}</option>)}</select><select aria-label="Second clause" value={capability2} onChange={(e) => setCapability2(e.target.value)}><option value="">second clause…</option>{reqCaps.filter((c) => c !== capability).map((c) => <option key={c} value={c}>{c}</option>)}</select></>}
+      </div>
+      <div className="row">
+        {isPower && <select aria-label="Payment" value={payment} onChange={(e) => setPayment(e.target.value as 'safe' | 'overdrive')}><option value="safe">safe (2 Supplies)</option><option value="overdrive">overdrive (1 Supply, +1 Strain)</option></select>}
+        <CmdButton gate={declare} extraDisabled={!source || missing.length > 0} extraReason={!source ? 'Choose a source.' : `Choose: ${missing.join(', ')}`} onClick={() => { const [kind, id] = source.split(':'); send({ type: 'DeclareIntervention', sourceKind: kind, sourceId: id, ...(isPower ? { payment } : {}), choices }); }}>Declare intervention</CmdButton>
+      </div>
+      <GateNote gate={declare} />
+    </div>
+  );
+}

@@ -13,12 +13,13 @@ import { test, expect, type Page, type BrowserContext } from '@playwright/test';
 // CLIENT-UX-VEC-24 — illegal/no-op UX (no crash on bad JSON command)
 // CLIENT-UX-VEC-27 — Discard UI appears only above hand limit (Day->Dusk smoke)
 
-async function createAndStart(browser: any): Promise<{ host: Page; world: Page; hostCtx: BrowserContext; worldCtx: BrowserContext }> {
+async function createAndStart(browser: any, opts: { dev?: boolean } = {}): Promise<{ host: Page; world: Page; hostCtx: BrowserContext; worldCtx: BrowserContext }> {
   const hostCtx = await browser.newContext();
   const worldCtx = await browser.newContext();
   const host = await hostCtx.newPage();
   const world = await worldCtx.newPage();
-  await host.goto('/');
+  const home = opts.dev ? '/?dev=1' : '/';
+  await host.goto(home);
   await expect(host.getByRole('heading', { name: /Night Over Wernford/i })).toBeVisible();
   const name = host.getByLabel('Display name');
   await name.fill('Troupe Player');
@@ -29,7 +30,7 @@ async function createAndStart(browser: any): Promise<{ host: Page; world: Page; 
   expect(gameId.length).toBeGreaterThan(10);
   expect(invite.length).toBeGreaterThan(3);
 
-  await world.goto('/');
+  await world.goto(home);
   await world.getByRole('button', { name: 'Join with invite' }).click();
   await world.getByLabel('Display name').fill('World Player');
   await world.getByLabel('Game id').fill(gameId);
@@ -162,10 +163,10 @@ test('hidden information stays seat-private', async ({ browser }) => {
   await world.getByRole('button', { name: 'Place face down' }).click();
   await expect(host.locator('.situation').filter({ hasText: '?' }).first()).toBeVisible({ timeout: 10_000 });
   // Raw projections: the Troupe sees a hidden definition, never the profile; neither hand leaks.
-  const troupeState = await rawState(host);
+  const troupeState = await seatState(host);
   expect(JSON.stringify(troupeState)).toContain('"definitionId":"hidden"');
   expect(troupeState.players.world.hand).toEqual([]);
-  const worldState = await rawState(world);
+  const worldState = await seatState(world);
   expect(worldState.players.troupe.hand).toEqual([]);
   // Private log rows are gated per seat.
   await expect(world.locator('.loglist')).not.toContainText('\"hand\"');
@@ -173,11 +174,11 @@ test('hidden information stays seat-private', async ({ browser }) => {
   await hostCtx.close(); await worldCtx.close();
 });
 
-async function rawState(page: Page): Promise<any> {
-  const details = page.locator('details.raw');
-  await details.locator('summary').click();
-  const text = await details.locator('pre').textContent();
-  return JSON.parse(text!);
+/** The seat's server projection, fetched with the token the client holds in sessionStorage. */
+async function seatState(page: Page, seat: 'token' | 'worldToken' = 'token'): Promise<any> {
+  const session = await page.evaluate(() => JSON.parse(sessionStorage.getItem('now.session.v1')!));
+  const res = await page.request.get(`/api/tables/${session.gameId}/state?token=${session[seat]}`);
+  return (await res.json()).state;
 }
 
 async function sendAdvanced(page: Page, command: unknown): Promise<void> {
@@ -193,7 +194,8 @@ async function sendAdvanced(page: Page, command: unknown): Promise<void> {
 // CLIENT-UX-VEC-88 — Malformed / unknown command
 test('illegal commands surface a player-facing error and never wedge the UI', async ({ browser }) => {
   test.setTimeout(120_000);
-  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  // The JSON command box is a developer affordance: this test opts into ?dev=1.
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser, { dev: true });
   // Wrong phase during setup.
   await sendAdvanced(world, { type: 'Pass' });
   await expect(world.getByRole('alert')).toContainText(/WRONG_PHASE|wrong phase/i, { timeout: 10_000 });
@@ -214,7 +216,6 @@ test('illegal commands surface a player-facing error and never wedge the UI', as
 
 // CLIENT-UX-VEC-96 — Keyboard-complete Day flow
 // CLIENT-UX-VEC-97 — Screen-reader state labels and live announcements
-// CLIENT-UX-VEC-98 — Colour is never the only channel
 test('keyboard Day flow, live error announcements and textual turn state', async ({ browser }) => {
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   await world.getByRole('button', { name: 'Finish placement' }).click();
@@ -233,7 +234,6 @@ test('keyboard Day flow, live error announcements and textual turn state', async
 // CLIENT-UX-VEC-34 — Beat 1 declare/intervene
 // CLIENT-UX-VEC-35 — Beat 1 allocate and clear/close
 // CLIENT-UX-VEC-38 — Reply window (decline is a valid response)
-// CLIENT-UX-VEC-39 — Allocation wizard panels
 // CLIENT-UX-VEC-54 — Payment controls and allocation
 // CLIENT-UX-VEC-55 — Outcome resolution in the log
 test('plays Dusk commitment and opens a Challenge attempt', async ({ browser }) => {
@@ -269,7 +269,6 @@ test('plays Dusk commitment and opens a Challenge attempt', async ({ browser }) 
 });
 
 // CLIENT-UX-VEC-90 — Hot-seat table with two seats on one device
-// CLIENT-UX-VEC-93 — Auto-hide and manual hide
 // CLIENT-UX-VEC-91 — Gate before any private view
 // CLIENT-UX-VEC-92 — No previous-seat residue in DOM or storage
 test('hot-seat switches seats and keeps each hand private', async ({ browser }) => {
@@ -297,18 +296,55 @@ test('hot-seat switches seats and keeps each hand private', async ({ browser }) 
   await page.getByRole('button', { name: 'Troupe view' }).click();
   await expect(page.getByRole('dialog', { name: 'Pass the device' })).toBeVisible();
   await page.getByRole('button', { name: /Show Troupe board/ }).click();
-  const troupeState = await rawState(page);
+  const troupeState = await seatState(page, 'token');
   expect(troupeState.players.world.hand).toEqual([]);
+  const troupeHandNames: string[] = troupeState.players.troupe.hand.map((id: string) => id);
+  await expect(page.locator('.handrow').first()).toBeVisible();
   // World view: the reverse.
   await page.getByRole('button', { name: 'World view' }).click();
   await page.getByRole('button', { name: /Show World board/ }).click();
-  const worldState = await rawState(page);
+  const worldState = await seatState(page, 'worldToken');
   expect(worldState.players.troupe.hand).toEqual([]);
+  // CLIENT-UX-VEC-92: no Troupe hand card names in the World view's DOM, and no hand in storage.
+  const names = await page.evaluate(async (ids) => {
+    const d = await (await fetch('/api/data')).json();
+    return ids.map((id: string) => d.cards.find((c: any) => c.id === id)?.rulesName).filter(Boolean);
+  }, troupeHandNames);
+  expect(names.length).toBeGreaterThan(0);
+  const worldText = (await page.locator('body').innerText());
+  const worldHand: string[] = worldState.players.world.hand;
+  for (const [i, name] of names.entries()) if (!worldHand.includes(troupeHandNames[i]!)) expect(worldText).not.toContain(name);
+  const stored = await page.evaluate(() => JSON.stringify({ ...sessionStorage }) + JSON.stringify({ ...localStorage }));
+  expect(stored).not.toContain('"hand"');
+  for (const id of troupeHandNames) expect(stored).not.toContain(id);
   await ctx.close();
 });
 
-// CLIENT-UX-VEC-58 — Aftermath stepper structure and ownership
-// CLIENT-UX-VEC-59 — Step 1 containment discharge visibility
+// CLIENT-UX-VEC-93 — Auto-hide and manual hide
+test('hot-seat board hides on demand and after the idle timeout', async ({ browser }) => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.clock.install();
+  await page.goto('/');
+  await page.getByLabel('Display name').fill('Hotseat');
+  await page.getByLabel('Hot-seat (both seats on this device)').check();
+  await page.getByRole('button', { name: 'Create', exact: true }).click();
+  await page.getByRole('button', { name: 'Start game' }).click({ timeout: 20_000 });
+  await page.getByRole('button', { name: /Show Troupe board/ }).click({ timeout: 20_000 });
+  await expect(page.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
+  // Manual hide unmounts the board.
+  await page.getByRole('button', { name: 'Hide board' }).click();
+  await expect(page.getByRole('dialog', { name: 'Pass the device' })).toBeVisible();
+  await expect(page.locator('.situations .situation')).toHaveCount(0);
+  // Re-reveal, then let 61 s pass without input: the gate returns with no board in the DOM.
+  await page.getByRole('button', { name: /Show Troupe board/ }).click();
+  await expect(page.locator('.situations .situation')).toHaveCount(5);
+  await page.clock.runFor(61_000);
+  await expect(page.getByRole('dialog', { name: 'Pass the device' })).toBeVisible();
+  await expect(page.locator('.situations .situation')).toHaveCount(0);
+  await ctx.close();
+});
+
 // CLIENT-UX-VEC-67 — Step 8 close / decline path leads to next cycle
 test('declining Night runs Aftermath and opens the next cycle', async ({ browser }) => {
   test.setTimeout(120_000);
@@ -331,16 +367,28 @@ test('declining Night runs Aftermath and opens the next cycle', async ({ browser
 // CLIENT-UX-VEC-80 — Offline/reconnecting is read-only
 test('automatically reconnects after a network drop', async ({ browser }) => {
   test.setTimeout(120_000);
-  const { host, hostCtx, worldCtx } = await createAndStart(browser);
-  await host.evaluate(() => (window as any).__NOW_CLOSE_SOCKETS__?.());
-  await expect(host.getByRole('status')).toContainText(/Reconnecting/i, { timeout: 15_000 });
-  await expect(host.locator('.gamebar')).toContainText(/live/i, { timeout: 20_000 });
-  await expect(host.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText('active world', { timeout: 20_000 });
+  // Hold the World's socket down: new connections are refused until we let them through.
+  let blocked = true;
+  await world.routeWebSocket(/\/socket/, (ws) => { if (blocked) ws.close(); else ws.connectToServer(); });
+  await world.evaluate(() => (window as any).__NOW_CLOSE_SOCKETS__?.());
+  await expect(world.getByRole('status')).toContainText(/Reconnecting/i, { timeout: 15_000 });
+  // CLIENT-UX-VEC-80: while offline every control is read-only and nothing is sent.
+  await expect(world.getByRole('button', { name: 'Pass', exact: true })).toBeDisabled();
+  await expect(world.getByRole('button', { name: 'Gain Supplies' })).toBeDisabled();
+  await world.getByRole('button', { name: 'Pass', exact: true }).click({ force: true }).catch(() => undefined);
+  blocked = false;
+  await expect(world.locator('.gamebar')).toContainText(/live/i, { timeout: 30_000 });
+  await expect(world.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
+  // Nothing was queued: it is still the World's turn and Pass is live again.
+  await expect(world.locator('.gamebar')).toContainText('active world');
+  await expect(world.getByRole('button', { name: 'Pass', exact: true })).toBeEnabled();
   await hostCtx.close(); await worldCtx.close();
 });
 
 // CLIENT-UX-VEC-102 — Timer expiry applies the server default and updates the client
-// CLIENT-UX-VEC-99 — Reduced motion
 test('shows the server timer countdown and auto-advances when time expires', async ({ browser }) => {
   test.setTimeout(120_000);
   const hostCtx = await browser.newContext();
@@ -367,12 +415,23 @@ test('shows the server timer countdown and auto-advances when time expires', asy
   await hostCtx.close(); await worldCtx.close();
 });
 
+// CLIENT-UX-VEC-99 — Reduced motion
 test('respects reduced-motion preference', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Create', exact: true })).toBeVisible();
-  await expect(page.getByLabel('Display name')).toBeVisible();
+  await page.getByLabel('Display name').fill('Calm');
+  await page.getByLabel('Hot-seat (both seats on this device)').check();
+  await page.getByRole('button', { name: 'Create', exact: true }).click();
+  await page.getByRole('button', { name: 'Start game' }).click({ timeout: 20_000 });
+  await page.getByRole('button', { name: /Show Troupe board/ }).click({ timeout: 20_000 });
+  await expect(page.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
+  // The turn state is textual and nothing animates (no infinite pulse as the turn signal).
+  await expect(page.locator('.gamebar .pill').filter({ hasText: /Your turn|Waiting for/ })).toBeVisible();
+  const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
+  expect(running).toBe(0);
+  const longTransitions = await page.evaluate(() => [...document.querySelectorAll('*')].filter((el) => parseFloat(getComputedStyle(el).transitionDuration) > 0.01 || getComputedStyle(el).animationIterationCount === 'infinite').length);
+  expect(longTransitions).toBe(0);
   await ctx.close();
 });
 
@@ -380,7 +439,7 @@ test('respects reduced-motion preference', async ({ browser }) => {
 // CLIENT-UX-VEC-82 — Replay reproduces the final board (parity)
 test('replay final board matches the live seat projection', async ({ browser, request }) => {
   const { host, hostCtx, worldCtx } = await createAndStart(browser);
-  const session = await host.evaluate(() => JSON.parse(localStorage.getItem('now.session.v1')!));
+  const session = await host.evaluate(() => JSON.parse(sessionStorage.getItem('now.session.v1')!));
   const live = await (await request.get(`/api/tables/${session.gameId}/state?token=${session.token}`)).json();
   const replay = await (await request.get(`/api/tables/${session.gameId}/replay?token=${session.token}`)).json();
   expect(JSON.stringify(replay.finalState)).toBe(JSON.stringify(live.state));
@@ -443,7 +502,11 @@ test('the World seat can discard at Dusk', async ({ browser }) => {
   await world.getByRole('button', { name: 'Pass', exact: true }).click();
   await expect(world.locator('.gamebar')).toContainText(/dusk/i, { timeout: 10_000 });
   await expect(world.getByText(/Discard down to seven cards/)).toBeVisible({ timeout: 10_000 });
-  await world.locator('.form input[type="checkbox"]').first().check();
+  // Draw effects can vary with the dealt panels: discard exactly the excess the UI asks for.
+  const need = Number((await world.getByText(/choose \d+/).textContent())!.match(/choose (\d+)/)![1]);
+  const boxes = world.locator('.form input[type="checkbox"]');
+  await expect(world.getByRole('button', { name: 'Submit discards' })).toBeDisabled();
+  for (let i = 0; i < need; i++) await boxes.nth(i).check();
   await world.getByRole('button', { name: 'Submit discards' }).click();
   await expect(world.getByText(/Discard down to seven cards/)).toHaveCount(0, { timeout: 10_000 });
   await hostCtx.close(); await worldCtx.close();
@@ -472,8 +535,8 @@ test('answers a Night Reconnoitre via the Reply prompt', async ({ browser }) => 
   await host.getByRole('button', { name: 'Decline Reply' }).click();
   // The action resolves and the normal Night controls come back: no JSON needed.
   await expect(host.getByRole('button', { name: 'Challenge', exact: true })).toBeVisible({ timeout: 10_000 });
-  // Hand cards show their rules text.
-  await expect(host.locator('.gamebar')).not.toContainText(/error/i);
+  // No error surfaced along the way.
+  await expect(host.getByRole('alert')).toHaveCount(0);
   await hostCtx.close(); await worldCtx.close();
 });
 
@@ -486,4 +549,90 @@ test('only the acting seat gets enabled Day controls', async ({ browser }) => {
   await expect(world.getByRole('button', { name: 'Pass', exact: true })).toBeEnabled();
   await expect(host.locator('.handrow .cardtext').first()).toHaveText(/.+/);
   await hostCtx.close(); await worldCtx.close();
+});
+
+
+// D8 — developer affordances are hidden unless ?dev=1
+test('raw state and the JSON command box only appear in dev mode', async ({ browser }) => {
+  const { host, hostCtx, worldCtx } = await createAndStart(browser);
+  await expect(host.getByText('Raw state')).toHaveCount(0);
+  await expect(host.getByText('Advanced command')).toHaveCount(0);
+  await host.goto('/?dev=1');
+  await expect(host.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
+  await expect(host.getByText('Raw state')).toBeVisible();
+  await expect(host.getByText('Advanced command')).toBeVisible();
+  await hostCtx.close(); await worldCtx.close();
+});
+
+// D4 — every control is seat-gated
+test('setup and Day controls are shown only to the seat that may use them', async ({ browser }) => {
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  // Setup belongs to the World: the Troupe gets a waiting note, not buttons.
+  await expect(host.getByText(/World is placing/)).toBeVisible();
+  await expect(host.getByRole('button', { name: 'Finish placement' })).toHaveCount(0);
+  await expect(host.getByRole('button', { name: 'Place face up' })).toHaveCount(0);
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText('active world', { timeout: 20_000 });
+  // World-only and Troupe-only Day actions never cross over.
+  await expect(world.getByRole('button', { name: 'Disperse' })).toHaveCount(0);
+  await expect(world.getByRole('button', { name: 'Rest' })).toHaveCount(0);
+  await expect(world.getByRole('button', { name: /^Hire at / })).toHaveCount(0);
+  await expect(world.getByRole('button', { name: 'Recruit' })).toBeVisible();
+  await expect(host.getByRole('button', { name: 'Recruit' })).toHaveCount(0);
+  await expect(host.getByRole('button', { name: 'Steer here' })).toHaveCount(0);
+  // Recruit without a World holding is disabled with a reason.
+  await expect(world.getByRole('button', { name: 'Recruit' })).toBeDisabled();
+  await expect(world.getByRole('button', { name: 'Recruit' })).toHaveAttribute('title', /.+/);
+  // Off-turn Troupe controls are disabled.
+  await expect(host.getByRole('button', { name: 'Gain Supplies' })).toBeDisabled();
+  await hostCtx.close(); await worldCtx.close();
+});
+
+// D1 + D7 — Day Disperse picks any Situation's World piece; the log names cards, not ids
+test('the Troupe can Disperse a World specialist during the Day', async ({ browser }) => {
+  test.setTimeout(90_000);
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  await world.getByRole('button', { name: 'Place face up' }).click();
+  await expect(world.locator('.loglist')).toContainText(/Specialist Placed — .+ at .+\./, { timeout: 10_000 });
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText('active world', { timeout: 20_000 });
+  await world.getByRole('button', { name: 'Gain Supplies' }).click();
+  await expect(world.locator('.loglist')).toContainText('Supplies Gained — World gained 2 Supplies.', { timeout: 10_000 });
+  await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
+  await host.getByLabel('Day person').selectOption({ index: 1 });
+  const target = host.getByLabel('Disperse target');
+  expect(await target.locator('optgroup option').count()).toBeGreaterThan(0);
+  await target.selectOption({ index: 1 });
+  await host.getByRole('button', { name: 'Disperse' }).click();
+  await expect(host.locator('.loglist')).toContainText(/Piece Dispersed — .+ dispersed\./, { timeout: 10_000 });
+  await expect(host.getByRole('alert')).toHaveCount(0);
+  // No internal ids leak into the log.
+  await expect(host.locator('.loglist')).not.toContainText(/spec-s|s-new-|tokenId|situationId/);
+  await hostCtx.close(); await worldCtx.close();
+});
+
+// D9 — tokens stay in sessionStorage; a lost tab reclaims its seat with the reclaim code
+test('seat tokens are session-scoped and the seat can be reclaimed', async ({ browser }) => {
+  test.setTimeout(90_000);
+  const { host, hostCtx, worldCtx } = await createAndStart(browser);
+  expect(await host.evaluate(() => localStorage.getItem('now.session.v1'))).toBeNull();
+  const session = await host.evaluate(() => JSON.parse(sessionStorage.getItem('now.session.v1')!));
+  expect(session.token).toBeTruthy();
+  await host.getByText('Seat recovery').click();
+  const code = (await host.getByTestId('reclaim-troupe').textContent())!.trim();
+  expect(code).toMatch(/^[A-Z0-9]{6,}$/);
+  // A fresh browser context (no storage) takes the seat back.
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Reclaim seat' }).click();
+  await page.getByLabel('Game id').fill(session.gameId);
+  await page.getByLabel('Seat').selectOption('troupe');
+  await page.getByLabel('Reclaim code').fill(code);
+  await page.getByRole('button', { name: 'Reclaim', exact: true }).click();
+  await expect(page.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
+  await expect(page.locator('.gamebar')).toContainText('Playing troupe');
+  // The old tab's token was rotated: it says so and stops reconnecting.
+  await expect(host.getByText('Seat reclaimed elsewhere')).toBeVisible({ timeout: 20_000 });
+  await hostCtx.close(); await worldCtx.close(); await ctx.close();
 });
