@@ -40,7 +40,7 @@
 - Challenge wizard lacks some advanced choice forms (named targets/choices beyond simple defaults) and full price/eligibility lists.
 - No dedicated setup wizard screens (steps are represented by the waiting screen + board actions).
 - Timer countdown is shown, but timer-related client vectors are not yet bound.
-- No hot-seat "pass device" cover/hide gesture (seat switching is explicit; DOM privacy holds).
+- Hot-seat now gates each private view behind a Pass-the-device cover with a manual Hide button; DOM contains no board while covered.
 - Turn/timer countdown, tablet-specific Challenge layout tests, reduced-motion/large-text coverage, fully keyboard-complete Night flow not yet automated.
 - Reconnect now auto-reconnects with backoff and resyncs from the welcome snapshot; full sequence-gap/duplicate-command reconciliation UX is still pending.
 

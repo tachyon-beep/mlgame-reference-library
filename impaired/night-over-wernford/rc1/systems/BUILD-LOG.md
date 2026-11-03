@@ -95,6 +95,7 @@ Done so far:
 - [x] Server test suite covers state/replay auth, spectator projection/command rejection and restart persistence (84 tests total).
 - [x] **Turn timers:** optional per-table `timerSeconds`; server schedules deadlines, broadcasts `deadlineAt`, and auto-submits non-inventive defaults (setup Finish, Day Pass, Dusk decline/discard, Night window defaults, Aftermath end/discharge decisions, Dawn refill/recovery). Client shows a countdown.
 - [x] **Automatic client reconnect:** WebSocket reconnect with exponential backoff, welcome snapshot resync, read-only offline banner, test hook for deterministic reconnect tests.
+- [x] **Hot-seat privacy cover:** initial and per-switch “Pass the device” gate renders no board in the DOM until the current seat reveals; manual Hide board.
 - [ ] Seat-token expiry/reclaim, async/multi-device support.
 
 ## M5 — production React client — **STARTED**

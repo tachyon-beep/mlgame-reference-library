@@ -110,7 +110,9 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
   const sockets = useGameSockets(session);
   const data = useCardData();
   const [viewSeat, setViewSeat] = useState<string>(session.seat === 'observer' ? 'observer' : session.hotseat ? 'troupe' : session.seat);
-  useEffect(() => { setViewSeat(session.seat === 'observer' ? 'observer' : session.hotseat ? 'troupe' : session.seat); }, [session.gameId, session.hotseat, session.seat]);
+  const [covered, setCovered] = useState<boolean>(Boolean(session.hotseat));
+  useEffect(() => { setViewSeat(session.seat === 'observer' ? 'observer' : session.hotseat ? 'troupe' : session.seat); setCovered(Boolean(session.hotseat)); }, [session.gameId, session.hotseat, session.seat]);
+  useEffect(() => { if (session.hotseat) setCovered(true); }, [viewSeat, session.hotseat]);
   const state = sockets.states[viewSeat] ?? sockets.states[session.seat] ?? Object.values(sockets.states)[0] ?? null;
   const legal = sockets.legal[viewSeat] ?? [];
   const events = sockets.events[viewSeat] ?? [];
@@ -150,6 +152,7 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
         {session.hotseat && (
           <span className="row" role="group" aria-label="Hot-seat viewer">
             {(['troupe','world'] as const).map((s) => <button key={s} aria-pressed={viewSeat === s} onClick={() => setViewSeat(s)}>{s === 'troupe' ? 'Troupe' : 'World'} view</button>)}
+            {session.hotseat && <button onClick={() => setCovered(true)}>Hide board</button>}
           </span>
         )}
         {deadlineSeconds !== null && <span className={'pill ' + (deadlineSeconds <= 10 ? 'turn' : '')}>⏱ {deadlineSeconds}s</span>}
@@ -168,7 +171,18 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
           </div>
         </div>
       )}
+      {session.hotseat && covered && state && (
+        <section className="cover" role="dialog" aria-modal="true" aria-label="Pass the device">
+          <div className="coverbox">
+            <h2>Pass the device</h2>
+            <p className="muted">The board is hidden. Hand the device to the <strong>{viewSeat === 'world' ? 'World' : 'Troupe'}</strong> player, then reveal their view.</p>
+            {state && <p className="muted">Game phase: {state.phase.kind}{state.phase.stage ? ':' + state.phase.stage : ''} · active: {state.activeSeat ?? '—'}</p>}
+            <button className="primary" onClick={() => setCovered(false)}>Show {viewSeat === 'world' ? 'World' : 'Troupe'} board</button>
+          </div>
+        </section>
+      )}
       {!state && (
+
         <section className="card waiting">
           <h2>Waiting for the table</h2>
           <p>Game id: <code>{session.gameId}</code></p>
@@ -177,7 +191,7 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
           {session.seat === 'troupe' && <button className="primary" disabled={starting || !table?.seats.world} onClick={startGame}>{table?.seats.world ? 'Start game' : 'Waiting for the World player…'}</button>}
         </section>
       )}
-      {state && (
+      {(!session.hotseat || !covered) && state && (
         <div className="layout">
           <Board state={state} session={{ ...session, seat: viewSeat as any }} data={data} />
           <aside className="side">

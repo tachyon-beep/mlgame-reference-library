@@ -257,6 +257,7 @@ test('plays Dusk commitment and opens a Challenge attempt', async ({ browser }) 
 });
 
 // CLIENT-UX-VEC-90 — Hot-seat table with two seats on one device
+// CLIENT-UX-VEC-93 — Auto-hide and manual hide
 // CLIENT-UX-VEC-91 — Gate before any private view
 // CLIENT-UX-VEC-92 — No previous-seat residue in DOM or storage
 test('hot-seat switches seats and keeps each hand private', async ({ browser }) => {
@@ -268,18 +269,27 @@ test('hot-seat switches seats and keeps each hand private', async ({ browser }) 
   await page.getByRole('button', { name: 'Create', exact: true }).click();
   await expect(page.getByText(/Waiting for the table/)).toBeVisible();
   await page.getByRole('button', { name: 'Start game' }).click({ timeout: 20_000 });
+  // Hot-seat starts covered; no board is in the DOM before reveal.
+  await expect(page.getByRole('dialog', { name: 'Pass the device' })).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('.situations .situation')).toHaveCount(0);
+  await page.getByRole('button', { name: /Show Troupe board/ }).click();
   await expect(page.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
-  // World view: place and finish setup.
+  // World view: reveal, place and finish setup.
   await page.getByRole('button', { name: 'World view' }).click();
+  await expect(page.getByRole('dialog', { name: 'Pass the device' })).toBeVisible();
+  await page.getByRole('button', { name: /Show World board/ }).click();
   await page.getByRole('button', { name: 'Place face up' }).click();
   await page.getByRole('button', { name: 'Finish placement' }).click();
   await expect(page.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
   // Troupe view: its own hand is visible, the World's hand is not.
   await page.getByRole('button', { name: 'Troupe view' }).click();
+  await expect(page.getByRole('dialog', { name: 'Pass the device' })).toBeVisible();
+  await page.getByRole('button', { name: /Show Troupe board/ }).click();
   const troupeState = await rawState(page);
   expect(troupeState.players.world.hand).toEqual([]);
   // World view: the reverse.
   await page.getByRole('button', { name: 'World view' }).click();
+  await page.getByRole('button', { name: /Show World board/ }).click();
   const worldState = await rawState(page);
   expect(worldState.players.troupe.hand).toEqual([]);
   await ctx.close();
