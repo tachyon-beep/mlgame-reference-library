@@ -83,9 +83,9 @@ function recordFrom(id: string, setup: { gameId: string; seed: string }, steps: 
 describe('NEW-1: timer default for the Night-action Reply window', () => {
   // The first seeded walk that reaches a Reconnoitre/Regroup Reply window with no beat left (engine/bot changes move it).
   const lastBeat = (s: GameState) => s.phase.kind === 'night' && !s.pending.attempt && !!s.pending.nightAction && s.night!.beatsRemaining === 0;
-  let walkSeed = 'timer-walk-1';
-  let w = walk({ seed: walkSeed, botSeed: 1, maxCommands: 400 });
-  for (let i = 2; i <= 40 && !w.states.some(lastBeat); i++) { walkSeed = `timer-walk-${i}`; w = walk({ seed: walkSeed, botSeed: i, maxCommands: 400 }); }
+  let botSeed = 1;
+  let w = walk({ seed: 'timer-walk-1', botSeed, maxCommands: 400 });
+  while (botSeed < 40 && !w.states.some(lastBeat)) { botSeed += 1; w = walk({ seed: `timer-walk-${botSeed}`, botSeed, maxCommands: 400 }); }
 
   it('chooses DeclineReply while a Reconnoitre/Regroup Reply is pending (even with no beat left)', () => {
     const windows = w.states.filter((s) => s.phase.kind === 'night' && !s.pending.attempt && s.pending.nightAction);
@@ -112,7 +112,7 @@ describe('NEW-1: timer default for the Night-action Reply window', () => {
 
   it('arms a deadline after a restart at the last-beat Reply window', async () => {
     const i = w.states.findIndex(lastBeat);
-    const rec = recordFrom('r5-gap', { gameId: 'inv-1', seed: walkSeed }, w.steps.slice(0, i), w.states[i]!);
+    const rec = recordFrom('r5-gap', { gameId: `inv-${botSeed}`, seed: `timer-walk-${botSeed}` }, w.steps.slice(0, i), w.states[i]!);
     writeFileSync(fileOf(rec.id), JSON.stringify(rec));
     await boot();
     const loaded = tableRecordForTests(rec.id)!;
