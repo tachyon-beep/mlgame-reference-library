@@ -1,5 +1,7 @@
 # Enhancement plan — post-audit (2026-11-03, main @ 8da5a1d)
 
+> **Superseded for sequencing by [`ROADMAP.md`](ROADMAP.md) (2026-11-04).** Kept for its evidence; sprint 1 (A1, A2, B1–B3, C1) has landed.
+
 Three independent evaluations (player experience, engineering, platform/ops) run after audit rounds 1–3. Bugs are out of scope here; see `AUDIT-FIX-LOG.md`. Effort: S ≈ ≤1 day, M ≈ days, L ≈ 1–2 weeks, XL ≈ more.
 
 ## Evidence that drives the ranking
