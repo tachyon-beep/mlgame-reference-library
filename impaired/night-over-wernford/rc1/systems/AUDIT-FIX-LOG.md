@@ -124,6 +124,15 @@ Remaining in this group: R6 full window/location checks for every intervention/R
 - [x] **Boost target:** `AllocateSources.boostTargetId` lets the Troupe choose which person receives a Push (or which Magic source gets Vis); client exposes a target selector.
 - [ ] Worked Examples 1/3/4 acceptance tests, Unique reserve/copy interaction, broader rejection-code audit, spectator/mobile depth, final acceptance.
 
+## Round 12 — worked-example acceptance tests
+
+**Status: 271 tests green (3 example tests); build clean.**
+
+- [x] **Example 1 (drowned records):** full five-beat acceptance test now plays as written — prepared Negate cancelled by hand Reply, source summing + Push clears Approach, Overdrive Custodian/intervention failure on Undertaking, retry with Push, Regroup restores the fatigued limit, Securing clears with Shaman/Shoring sources, Aftermath opened Secured.
+- [x] **Example 3 (seals):** World Day preparation (Seal Approach B, Seal Securing A, prepare Invitation) then at III verifies the sealed A route is refused and the preserved Securing B route is legal across the tight threshold.
+- [x] **Example 4 (break lifts suppression):** a suppressing Choir power breaks on a committed Lore contribution; the suppressed frozen Force counts again and the stage clears.
+- [ ] Remaining example scenarios: cancelled-intervention Ethereal consumption, Lucky Stranger allocation consumption, Regroup/Take My Place, specialist relocation, anchor self-break; Unique reserve interaction; broader rejection-code audit; spectator/mobile depth; final acceptance.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.

@@ -142,7 +142,8 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 - [x] **Client composers/logs/docs:** Intel/Reclaim/Relocate/Disperse/World-Hire/Seal/Introduce/World-hand-Plan/Concede controls; readable log/replay/end screen; stale FEATURE/architecture/README/spec-gap claims corrected.
 - [x] **Test-quality round 1:** removed tautologies/vacuous guards, added pinned rejection-code assertions for key vectors, strengthened attachment/raise/Potent tests.
 - [x] **External-slot reservation and Boost target:** satisfy Replies reserve the external slot; Push/Vis can target a chosen contributor; client selector added.
-- [ ] Worked Examples 1/3/4 acceptance tests, Unique reserve/copy interaction, broader rejection-code audit, spectator/mobile depth, final acceptance.
+- [x] **Worked-example acceptance tests:** Example 1 five-beat clean line, Example 3 seals across the tight threshold, Example 4 break-lifts-suppression.
+- [ ] Remaining Example 4 scenarios, Unique reserve/copy interaction, broader rejection-code audit, spectator/mobile depth, final acceptance.
 
 ## Language consolidation audit
 
