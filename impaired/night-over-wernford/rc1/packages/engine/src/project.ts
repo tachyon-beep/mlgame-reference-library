@@ -46,9 +46,17 @@ export function project(state: GameState, viewer: Seat | 'observer'): any {
   if (copy.pending.recovery) {
     const rec = copy.pending.recovery;
     for (const seat of ['troupe', 'world'] as Seat[]) {
-      if (viewer !== seat && !rec.revealed && Array.isArray(rec.plans[seat])) {
-        rec.plans[seat] = rec.plans[seat]!.map((plan: any) => ({ ...plan, planId: 'hidden' }));
-      }
+      // Destinations are chosen secretly (manual ch. 10 recovery step 2): the opponent
+      // learns only that this seat has submitted (non-null), not which Plans go where.
+      if (viewer !== seat && !rec.revealed && Array.isArray(rec.plans[seat])) rec.plans[seat] = [];
+    }
+  }
+  // Dusk discards are chosen face down and revealed together (manual, Dusk step 1):
+  // until both seats have submitted, the opponent sees only how many were chosen.
+  const dusk = copy.pending.dusk;
+  if (dusk?.discarded && !(dusk.submitted?.troupe && dusk.submitted?.world)) {
+    for (const seat of ['troupe', 'world'] as Seat[]) {
+      if (viewer !== seat && Array.isArray(dusk.discarded[seat])) dusk.discarded[seat] = dusk.discarded[seat].map(() => 'hidden');
     }
   }
   copy.reserve = (copy.reserve ?? []).map((ref: any) => redactPermanent(ref, viewer));

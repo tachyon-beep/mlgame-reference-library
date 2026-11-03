@@ -102,6 +102,11 @@ export function cleanupAttachments(state: GameState, hostId: string, events?: Ga
 }
 
 export function removePiece(state: GameState, piece: PermanentRef, events?: GameEvent[]): void {
+  // Manual ch. 9: a face-down creature is revealed when it leaves play.
+  if (piece.face === 'down') {
+    piece.face = 'up';
+    if (events) emit(state, events, piece.kind === 'power' ? 'PowerRevealed' : piece.kind === 'specialist' ? 'SpecialistRevealed' : 'GrogRevealed', { permanentId: piece.id, definitionId: piece.definitionId, rulesName: piece.rulesName, reason: 'leftPlay' });
+  }
   cleanupAttachments(state, piece.id, events);
   if (piece.kind === 'attachedPermanent' && piece.hostId) {
     for (const s of state.situations) for (const host of [...s.zone.support, ...(s.zone.powerSlot ? [s.zone.powerSlot] : []), ...s.attached]) host.attached = (host.attached ?? []).filter((id) => id !== piece.id);
@@ -787,7 +792,7 @@ export function handleRecoveryPlans(ctx: EngineContext, state: GameState, actor:
   if (rec.plans[actor] !== null) return fail(state, 'ILLEGAL_COMMAND', 'Destinations already submitted.');
   const unbound = local.players[actor].preparedPlans.filter((p) => p.mode === 'unbound');
   for (const a of assignments) {
-    if (!unbound.some((p) => p.cardId === a.planId)) return fail(state, 'ILLEGAL_TARGET', 'Not one of your unbound Plans.');
+    if (!unbound.some((p) => p.instanceId === a.planId || p.cardId === a.planId)) return fail(state, 'ILLEGAL_TARGET', 'Not one of your unbound Plans.');
     if (a.situationId && !liveSituations(local).some((s) => s.id === a.situationId)) return fail(state, 'ILLEGAL_TARGET', 'Destination is not live.');
   }
   rec.plans[actor] = assignments;

@@ -70,7 +70,8 @@ describe('hardening invariants', () => {
     const worldView: any = project(s, 'world');
     expect(troupeView.reserve[0].definitionId).toBe('hidden');
     expect(troupeView.pending.recovery.plans.troupe[0].planId).toBe('secret-plan');
-    expect(worldView.pending.recovery.plans.troupe[0].planId).toBe('hidden');
+    // Destinations (and which Plans stay unbound) are secret: only 'submitted' (non-null) shows.
+    expect(worldView.pending.recovery.plans.troupe).toEqual([]);
     s.pending.recovery.revealed = true;
     expect((project(s, 'world') as any).pending.recovery.plans.troupe[0].planId).toBe('secret-plan');
     // Public metadata is not over-redacted.

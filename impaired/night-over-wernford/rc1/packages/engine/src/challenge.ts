@@ -53,6 +53,13 @@ function markEtherealConsumed(ctx: EngineContext, state: GameState, events: Game
   piece.etherealConsumed = true;
   emit(state, events, 'EtherealPieceConsumed', { permanentId: piece.id, definitionId: piece.definitionId });
 }
+/** Manual ch. 9: a face-down World creature is revealed before it activates (before any payment). */
+function revealBeforeActivation(state: GameState, events: GameEvent[], piece: PermanentRef): void {
+  if (piece.face !== 'down') return;
+  piece.face = 'up';
+  const type = piece.kind === 'power' ? 'PowerRevealed' : piece.kind === 'specialist' ? 'SpecialistRevealed' : 'GrogRevealed';
+  emit(state, events, type, { permanentId: piece.id, definitionId: piece.definitionId, rulesName: piece.rulesName, reason: 'activated' });
+}
 function attachmentsOn(state: GameState, hostId: string): string[] {
   return state.situations.flatMap((s) => s.attached).filter((a) => a.hostId === hostId).map((a) => a.rulesName);
 }
@@ -406,6 +413,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     if (!source || source.controller !== 'world' || source.broken || source.used) return fail(state, 'ILLEGAL_TARGET', 'Power is not legal.');
     applyEffect(source.definitionId);
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This power has no supported effect in this build.');
+    revealBeforeActivation(local, events, source);
     if (payment === 'overdrive') {
       if ((source.strain ?? 0) > 1) return fail(state, 'ILLEGAL_COMMAND', 'Overdrive needs Strain 0-1.');
       suppliesCost = 1; strainGain = 1;
@@ -425,6 +433,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
       eff!.addClauses = (alternate.keywordAlternate.add ?? []).map((c: any) => ({ capability: String(c.capability), level: Number(c.level ?? 1) }));
     }
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This specialist has no supported effect in this build.');
+    revealBeforeActivation(local, events, source);
     const paymentData = (cardOf(ctx, source.definitionId) as any)?.payment ?? {};
     suppliesCost = Number(paymentData.effectiveSupplies ?? paymentData.supplies ?? 1);
     if (attachmentsOn(local, source.id).includes('Paid in Advance')) suppliesCost = Math.max(0, suppliesCost - 1);
@@ -433,6 +442,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   } else if (sourceKind === 'worldGrog') {
     source = sit.zone.support.find((r) => r.id === sourceId && r.kind === 'grog');
     if (!source || source.used) return fail(state, 'ILLEGAL_TARGET', 'Grog is not legal.');
+    revealBeforeActivation(local, events, source);
     suppliesCost = 1;
     if (zoneAttachmentNames(local, sit.id).includes('Standing Arrangements')) suppliesCost = Math.max(0, suppliesCost - 1);
     if (attachmentsOn(local, source.id).includes('Paid in Advance')) suppliesCost = Math.max(0, suppliesCost - 1);

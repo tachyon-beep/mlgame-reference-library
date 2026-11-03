@@ -1,6 +1,6 @@
 import { findPreparedPlan, takeFromHand } from './cards.ts';
 import type { CardDefinition } from '@rc1/data';
-import type { Clause, EngineContext, GameEvent, GameState, PermanentRef, Seat } from './types.ts';
+import type { Clause, EngineContext, GameEvent, GameState, PermanentRef, PreparedPlan, Seat } from './types.ts';
 
 const clone = <T>(v: T): T => structuredClone(v);
 function emit(state: GameState, events: GameEvent[], type: string, payload: Record<string, unknown> = {}, visibility: GameEvent['visibility'] = 'public'): void {
@@ -164,13 +164,27 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
       power.assignedTo = destination.id; destination.zone.powerSlot = power;
       emit(state, events, 'PowerRelocated', { powerId: power.id, situationId: destination.id });
     } else if (p.type === 'movePreparedPlan') {
+      // Transfer Preparations: "any prepared Plan placed at a live Situation" (either owner).
+      // An opponent's Plan is named by its public instance handle; a hidden card id must
+      // not act as an identity oracle. The Plan is revealed, then moved face down.
       const planId = String(choices.planId ?? '');
-      const plan = findPreparedPlan(state.players.troupe, planId);
-      if (!plan) return { ok: false, error: 'Choose a placed prepared Plan.' };
+      let owner: Seat | undefined; let plan: PreparedPlan | undefined;
+      for (const seat of ['troupe', 'world'] as Seat[]) {
+        const found = state.players[seat].preparedPlans.find((x) => x.instanceId === planId)
+          ?? (seat === actor ? findPreparedPlan(state.players[seat], planId) : state.players[seat].preparedPlans.find((x) => x.knownIdentity && x.cardId === planId));
+        if (found) { owner = seat; plan = found; break; }
+      }
+      if (!plan || !owner || plan.mode !== 'placed' || !zoneOf(state, plan.situationId ?? '')) return { ok: false, error: 'Choose a prepared Plan placed at a live Situation.' };
       const destination = zoneOf(state, String(choices.situationId ?? ''));
       if (!destination) return { ok: false, error: 'Choose a live destination.' };
+      if (destination.id === plan.situationId) return { ok: false, error: 'Choose a different live Situation.' };
+      const handle = plan.instanceId ?? plan.cardId;
+      if (!plan.knownIdentity) {
+        plan.knownIdentity = true;
+        emit(state, events, 'ItemRevealed', { situationId: plan.situationId, planId: handle, seat: owner, definitionId: plan.cardId });
+      }
       plan.situationId = destination.id;
-      emit(state, events, 'PlanReplaced', { planId: plan.cardId, situationId: destination.id });
+      emit(state, events, 'PlanReplaced', { planId: handle, seat: owner, definitionId: plan.cardId, situationId: destination.id });
     }
     // Primitive types that only make sense in Night windows are ignored here.
   }
