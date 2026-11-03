@@ -92,6 +92,7 @@ export interface PermanentRef {
   relocateCost?: number;
   hireCost?: number;
   upgrades?: { capability: string; level: number }[];
+  stunned?: boolean;
   [k: string]: unknown;
 }
 
@@ -138,8 +139,16 @@ export interface AttemptState {
     forcedOptions?: string[]; chosenOption?: string;
     prevents?: boolean; negates?: boolean; counterMagic?: boolean; cancelled?: boolean; applied?: boolean;
     paid?: Record<string, number>;
+    stunTargetId?: string;
+    suppress?: { scope: 'person'|'carriedToolOrGrog'; targetId?: string; capability?: string };
+    restrictAssistant?: { targetId?: string; capability?: string };
+    contain?: { powerId: string; amount: number };
+    suppliesAdjust?: { side: Seat; amount: number; cap?: number; loseAll?: boolean };
+    forcedEffects?: Record<string, unknown>[];
+    namedSituationId?: string;
+    namedCapability?: string;
   };
-  reply?: { planId: string; cancelled?: boolean; capabilities?: Clause[]; invoked: boolean };
+  reply?: { planId: string; cancelled?: boolean; capabilities?: Clause[]; invoked: boolean; mode?: 'contribute'|'cancel'|'satisfy'; satisfiesCapability?: string };
   frozen?: AttemptSource[];
   outcome?: 'clear'|'fail'|'prevented'|'negated';
 }
@@ -255,11 +264,11 @@ export type Command =
       | { kind: 'Withdraw'; personId?: string } }
   | { type: 'FinishStep1bIntel' }
   | { type: 'DeclineIntervention' }
-  | { type: 'DeclareIntervention'; sourceKind: 'power'|'preparedPlan'|'handPlan'|'specialist'|'worldGrog'|'complicate'; sourceId: string; payment?: 'safe'|'overdrive' }
+  | { type: 'DeclareIntervention'; sourceKind: 'power'|'preparedPlan'|'handPlan'|'specialist'|'worldGrog'|'complicate'; sourceId: string; payment?: 'safe'|'overdrive'; choices?: Record<string, unknown> }
   | { type: 'ResolveForcedChoice'; option: string }
   | { type: 'DeclineReply' }
   | { type: 'InvokeReply'; planId: string; capability?: string }
-  | { type: 'AllocateSources'; leaderCapability: string; assistantId?: string; assistantCapability?: string; externalId?: string; externalCapability?: string; boost?: 'push' | 'vis' }
+  | { type: 'AllocateSources'; leaderCapability: string; assistantId?: string; assistantCapability?: string; externalId?: string; externalCapability?: string; boost?: 'push' | 'vis'; clauseAnswerCapability?: string }
   | { type: 'ConcedeOrFail'; choice: 'concede' | 'fail' }
   | { type: 'ConcedeMatch' }
   | { type: 'Ping' };

@@ -564,6 +564,14 @@ function completeDawn(ctx: EngineContext, state: GameState, events: GameEvent[])
       if (c.effort == null || c.effort < target) c.effort = Math.min(printed, target);
     }
     p.dailySteerUsed = false;
+    for (const c of p.creatures) { c.used = false; c.stunned = false; }
+    for (const t2 of state.equipment) { t2.used = false; }
+    for (const s2 of state.situations) {
+      for (const r of s2.zone.support) { r.used = false; r.stunned = false; }
+      if (s2.zone.powerSlot) { s2.zone.powerSlot.used = false; s2.zone.powerSlot.driveFired = false; s2.zone.powerSlot.stunned = false; }
+      if (s2.zone.holding) s2.zone.holding.used = false;
+    }
+    for (const g of state.covenant.grogs) g.used = false;
     const before = p.resources.supplies;
     p.resources.supplies = Math.min(12, before + 3);
     p.resources.dayActions = 4;

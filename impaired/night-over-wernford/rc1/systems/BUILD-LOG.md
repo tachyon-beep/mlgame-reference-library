@@ -76,8 +76,8 @@ Done so far:
 
 - [x] Generic Day-only Plan executor (`effects.ts`): create/enhance/gain holdings, draw/discard, ordered reveals, adjust Supplies, move power, move prepared Plan, choice enhancements.
 - [x] `PlayDayPlan` command wired Payment/action, hand→discard, error atomicity; 7 Troupe + 4 World Day-only cards executable.
-- [ ] Night/Challenge effect catalogue: cancellation, Negate/Prevent, Stun, suppress-contribution, restrict-role, contain-Strain, counter-magic variants, forced-choice full catalogue.
-- [ ] Attachments lifecycle/cleanup matrix; holding profile aggregation for grog Hire.
+- [x] **Night/Challenge effect catalogue (core):** Stun at step 4, suppress-contribution (person/carried item), restrict-assistant, remote contain-Strain, Night Supply loss/gain, full forced-choice option application (raise/reduce clause, Supplies, advance Situation + arrivals), Prevent and Negate, Counter-Magic suppression, Reply cancellation (`The Answer Already Sent`) and clause satisfaction (`The Last Contingency`).
+- [ ] Attachments lifecycle/cleanup matrix (incl. barred tools, passive bonuses); holding profile aggregation for grog Hire; price modifiers (Cheap/Recruit).
 - [ ] Effect-primitive coverage report + tests per card family.
 
 ## Next: M2 continued — Night/Challenge

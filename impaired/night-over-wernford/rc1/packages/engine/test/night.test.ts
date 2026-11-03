@@ -221,3 +221,98 @@ describe('compulsory chain: Drives, Strain and break', () => {
     expect(s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.broken).toBe(true);
   });
 });
+
+describe('M3 Night effect catalogue', () => {
+  const cardBy = (name: string) => db.cards.find((c) => c.rulesName === name)!;
+
+  function insertWorldHand(state: GameState, name: string): string {
+    const card = cardBy(name);
+    state.players.world.hand = state.players.world.hand.filter((c) => c !== card.id);
+    state.players.world.hand.push(card.id);
+    return card.id;
+  }
+  function insertTroupePlan(state: GameState, name: string, situationId: string): string {
+    const card = cardBy(name);
+    state.players.troupe.hand = state.players.troupe.hand.filter((c) => c !== card.id);
+    state.players.troupe.preparedPlans.push({ cardId: card.id, mode: 'placed', situationId, marker: 1, prepaid: true, knownIdentity: false });
+    return card.id;
+  }
+  function declare(state: GameState, route: 'A'|'B', leaderId: string): GameState {
+    let s = apply(state, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    return s;
+  }
+  function openRoute(state: GameState): { route: 'A'|'B'; reqs: any[] } {
+    const sit = state.situations.find((x) => x.id === state.night!.targetSituationId)!;
+    const def = db.getSituation(sit.definitionId);
+    const panel = def.positions[sit.position - 1]!;
+    const stage = state.night!.stage;
+    const route = (['A','B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+    return { route, reqs: panel.routes[stage][route].capabilities };
+  }
+
+  it('Stuns a named target at step 4 and blocks its contribution', () => {
+    let s = toCommit();
+    const route = openRoute(s);
+    const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id) && canCover(c.id, route.reqs[0]!))!;
+    const cardId = insertWorldHand(s, 'A Summons You Cannot Ignore');
+    s = declare(s, route.route, leader.id);
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: cardId, choices: { targetId: leader.id } }, 'world');
+    s = apply(s, { type: 'DeclineReply' }, 'troupe');
+    const stunned = s.players.troupe.creatures.find((c) => c.id === leader.id)!;
+    expect(stunned.stunned).toBe(true);
+    expect(s.log.events.some((e) => e.type === 'StunApplied')).toBe(true);
+    const result = reduce(ctx, s, { type: 'AllocateSources', leaderCapability: route.reqs[0]!.capability }, 'troupe');
+    expect(result.ok).toBe(false);
+  });
+
+  it('applies a Night Supply loss at step 4 (The Account Comes Due)', () => {
+    let s = toCommit();
+    const route = openRoute(s);
+    const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+    const cardId = insertWorldHand(s, 'The Account Comes Due');
+    const before = s.players.troupe.resources.supplies;
+    s = declare(s, route.route, leader.id);
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: cardId }, 'world');
+    s = apply(s, { type: 'DeclineReply' }, 'troupe');
+    expect(s.players.troupe.resources.supplies).toBe(Math.max(0, before - 2));
+    expect(s.log.events.some((e) => e.type === 'SuppliesSpent' && e.payload.source === 'nightPlan')).toBe(true);
+  });
+
+  it('cancels an intervention with The Answer Already Sent', () => {
+    const powerSit = started().situations.find((x) => x.zone.powerSlot)!;
+    let s = toCommit(powerSit.id);
+    const route = openRoute(s);
+    const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+    const planId = insertTroupePlan(s, 'The Answer Already Sent', powerSit.id);
+    s = declare(s, route.route, leader.id);
+    const powerId = s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.id;
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: powerId }, 'world');
+    s = apply(s, { type: 'InvokeReply', planId }, 'troupe');
+    expect(s.pending.attempt?.intervention?.cancelled).toBe(true);
+    expect(s.log.events.some((e) => e.type === 'InterventionCancelled')).toBe(true);
+    expect(s.log.events.some((e) => e.type === 'InterventionCancelledApplied')).toBe(true);
+  });
+
+  it('satisfies one clause at the final check with The Last Contingency', () => {
+    let s = started();
+    // Commit to s1 and pick a route whose clauses can be covered by one leader + the clause answer.
+    s = apply(s, { type: 'Pass' }, s.activeSeat!);
+    s = apply(s, { type: 'Pass' }, s.activeSeat!);
+    while (s.phase.kind === 'dusk' && s.phase.stage === 'discard') {
+      for (const seat of ['troupe','world'] as Seat[]) if (s.players[seat].hand.length > 7) s = apply(s, { type: 'SubmitDiscards', cardIds: s.players[seat].hand.slice(0, s.players[seat].hand.length - 7) }, seat);
+    }
+    const party = s.players.troupe.creatures.filter((c) => ['tomas','bran','caterina'].includes(c.definitionId)).map((c) => c.id);
+    s = apply(s, { type: 'CommitEndeavour', situationId: s.situations[0]!.id, party, carried: [] }, 'troupe');
+    const planId = insertTroupePlan(s, 'The Last Contingency', s.situations[0]!.id);
+    const route = openRoute(s);
+    const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id) && canCover(c.id, route.reqs[0]!)) ?? s.players.troupe.creatures[0]!;
+    s = declare(s, route.route, leader.id);
+    s = apply(s, { type: 'DeclineIntervention' }, 'world');
+    s = apply(s, { type: 'InvokeReply', planId }, 'troupe');
+    const leaderCap = route.reqs.find((r) => canCover(leader.id, r))?.capability ?? route.reqs[0]!.capability;
+    const answerCap = route.reqs.find((r) => r.capability !== leaderCap)?.capability ?? route.reqs[0]!.capability;
+    s = apply(s, { type: 'AllocateSources', leaderCapability: leaderCap, clauseAnswerCapability: answerCap }, 'troupe');
+    expect(s.log.events.some((e) => e.type === 'StageCleared')).toBe(true);
+  });
+});

@@ -128,7 +128,7 @@ export function reduce(ctx: EngineContext, state: GameState, command: Command, a
     case 'NightAction': return handleNightDeclaration(ctx, state, seat, command);
     case 'FinishStep1bIntel': return handleFinishStep1b(ctx, state, seat);
     case 'DeclineIntervention': return handleDeclineIntervention(ctx, state, seat);
-    case 'DeclareIntervention': return handleDeclareIntervention(ctx, state, seat, command.sourceKind, command.sourceId, command.payment);
+    case 'DeclareIntervention': return handleDeclareIntervention(ctx, state, seat, command.sourceKind, command.sourceId, command.payment, command.choices ?? {});
     case 'ResolveForcedChoice': return handleForcedChoice(ctx, state, seat, command.option);
     case 'DeclineReply': return handleDeclineReply(ctx, state, seat);
     case 'InvokeReply': return handleInvokeReply(ctx, state, seat, command.planId, command.capability);
