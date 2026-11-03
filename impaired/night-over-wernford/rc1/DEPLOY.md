@@ -17,7 +17,17 @@ curl -s http://127.0.0.1:3000/health   # {"ok":true,"tables":0,"specVersion":"RC
 
 The image builds the client, installs production dependencies only, and runs the TypeScript server with `tsx`
 as the non-root `node` user. `HOST=0.0.0.0`, `PORT=3000` and `DATA_DIR=/data` (a volume) are preset; Docker's
-`HEALTHCHECK` polls `/health`. `docker stop` sends SIGTERM, which closes the server cleanly. Use `--init`
+`HEALTHCHECK` polls `/health` (60 s start period, see *Upgrades*). The runtime stage normalises file modes
+(`chmod -R a+rX,go-w /app`), so a build from a checkout with restrictive file modes (e.g. a generated `0600`
+schema) still starts as `node`; tests are not shipped. Smoke-check an image before deploying:
+
+```bash
+docker run --rm --entrypoint sh wernford -c 'id -un; test -r /app/packages/data/schema/card.schema.json && echo readable'
+docker run -d --name wernford-smoke -p 127.0.0.1:3299:3000 wernford && sleep 5 \
+  && curl -sf http://127.0.0.1:3299/health; docker rm -f wernford-smoke
+```
+
+`docker stop` sends SIGTERM, which closes the server cleanly. Use `--init`
 (compose: `init: true`): the server runs as `tsx` → `node`, and the init process forwards signals and reaps
 children, so neither process is left behind as PID 1.
 
@@ -31,9 +41,9 @@ under systemd (`Restart=always`) or similar. `npm start` runs npm → tsx → no
 |---|---|---|
 | `PORT` | `3000` | listen port (integer 0–65535; invalid → exit 1) |
 | `HOST` | `127.0.0.1` | listen address. Use `0.0.0.0` in a container (the image sets it); keep loopback on a bare host behind a proxy |
-| `DATA_DIR` | `apps/server/data` | table files (`<id>.json`, previous write `<id>.json.bak`) |
+| `DATA_DIR` | `apps/server/data` | table files (`<id>.json`, previous write `<id>.json.bak`). Files hold seat tokens and reclaim codes: they are written `0600`, and on start the server removes group/other access from the directory and existing table files (owner bits are left alone) |
 | `TRUST_PROXY` | off | `1` = the server sits behind exactly one trusted reverse proxy; rate limits key on the X-Forwarded-For hop that proxy appended (DEC-GAME-08). Only set it when the port is reachable **only** through that proxy |
-| `RATE_LIMIT` | on | `off` disables lobby rate limits |
+| `RATE_LIMIT` | on | `off` disables the lobby rate limits and the per-socket WebSocket message budget (40 burst, 20/s). Other transport limits stay on: commands ≤ 4 KB, 4 MiB unsent data per socket (slow consumers closed 1013), HTTP headers 10 s / request 30 s |
 | `GIT_SHA` | `git rev-parse HEAD` if available | recorded in new table files (informational only; not used to skip verification) |
 | `FSYNC` | on | `off` skips fsync on saves — dev/test only |
 | `ALLOW_TEST_SEED` | off | `1` lets `POST /api/tables/:id/start` take a `seed` (deterministic e2e tests). **Never set in production** |
@@ -73,7 +83,8 @@ logs `PERSISTENCE ERROR … RECOVERED FROM BACKUP` and uses `<id>.json.bak` (los
 ## Upgrades: deploy engine changes only between games
 
 Every table records its command log, setup (seed), schema version and the engine/data version. On start the
-server replays each game's log and compares the result with the stored state. If an engine or card-data change
+server replays each in-progress game's log and compares the result with the stored state (finished games are
+checked the first time someone opens them). If an engine or card-data change
 makes an in-progress game replay differently, that table becomes **legacy**: still viewable (`/state`,
 `/replay`), but every command is rejected with `LEGACY_TABLE`. There are no state migrations yet, so:
 
@@ -89,3 +100,10 @@ hash**: sha256 of `packages/engine/src`, `packages/data/{src,data,schema}`, `app
 `package-lock.json`, computed from the shipped files at startup (no `.git` or `GIT_SHA` needed). Any change to
 those files — committed or not — re-verifies every table once on the next start. If the hash cannot be computed
 (missing source directory), the server logs a warning and replays every table on every load.
+
+Boot cost: loading parses every table file (~0.4 s for 1,000 files) and replays only the **games in progress**
+whose cached verdict is stale — after a deploy that changed engine/data/server files, roughly 0.1 s per game
+(a 136-command game) on a small host; `/health` answers once that is done. Finished games are verified lazily,
+so they add nothing. The Docker healthcheck allows 60 s; with hundreds of games in progress across an engine
+upgrade, raise `--health-start-period` accordingly. A server-only deploy that does not touch those files
+(e.g. a new `GIT_SHA` alone) replays nothing.

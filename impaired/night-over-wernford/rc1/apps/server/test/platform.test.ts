@@ -142,8 +142,10 @@ describe('B1: command log + table versioning', () => {
     rec.verified!.key = 'RC0.9|old-data|old-sha';
     writeFileSync(fileOf(game.id), JSON.stringify(rec));
     await boot();
-    expect(replaysRunForTests()).toBe(before + 1);
+    // NEW-3 (R5): a finished game is not replayed at boot; its check runs on first access.
+    expect(replaysRunForTests()).toBe(before);
     expect(tableRecordForTests(game.id)!.legacy).toBeUndefined();
+    expect(replaysRunForTests()).toBe(before + 1);
   }, 30_000);
 
   it('the cache key is a source content hash: a changed engine build re-verifies; no hash ⇒ no cache (DEC-STACK-11)', async () => {
@@ -159,15 +161,18 @@ describe('B1: command log + table versioning', () => {
     expect(replaysRunForTests()).toBe(r0); // same build: every verdict trusted
     // Same spec, data and (empty) gitSha, but different engine bytes ⇒ different build hash ⇒ replay.
     await boot({ buildHash: 'build-B' });
-    expect(replaysRunForTests()).toBe(r0 + 2); // both tables replayed
+    expect(replaysRunForTests()).toBe(r0 + 1); // the live table at boot (NEW-3)…
     expect(tableRecordForTests(game.id)!.legacy).toBeUndefined();
+    expect(replaysRunForTests()).toBe(r0 + 2); // …and the finished one on first access
     // Uncomputable hash: a matching-looking verdict is never trusted, and saves write none.
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     try {
       await boot({ buildHash: null });
+      tableRecordForTests(game.id); // the finished game verifies on first access (NEW-3)
       const r1 = replaysRunForTests();
       expect(r1).toBeGreaterThanOrEqual(r0 + 4); // nothing trusted, even build-B's fresh verdicts
       await boot({ buildHash: null });
+      tableRecordForTests(game.id);
       expect(replaysRunForTests() - r1).toBe(r1 - (r0 + 2)); // replays again on every load
       const t = await table({}, 'nohash-seed');
       expect(t.started.status).toBe(200);

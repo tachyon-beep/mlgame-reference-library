@@ -18,6 +18,7 @@ scripts
 !apps/**/*.md
 !packages/**/*.md
 zz-*
+review*/
 **/*.tmp
 **/*.tsbuildinfo
 Dockerfile
