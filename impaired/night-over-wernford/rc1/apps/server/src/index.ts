@@ -1,7 +1,8 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
-import { closeSync, copyFileSync, existsSync, fsyncSync, linkSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeSync } from 'node:fs';
+import { chmodSync, closeSync, copyFileSync, fchmodSync, existsSync, fsyncSync, linkSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { gzipSync } from 'node:zlib';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Duplex } from 'node:stream';
@@ -47,9 +48,12 @@ export interface TableRecord {
   legacyReason?: string;
   /**
    * Cached replay verdict, written on every save of a verifiable table: the engine stamp key it was checked
-   * against, the stored state's replayHash and the log length. Load skips the replay when all three still match.
+   * against, the stored state's replayHash, the log length and a sha256 of the whole log (NEW-9, R5). Load skips
+   * the replay only when all four still match; a verdict without `logHash` (written before R5) is not trusted.
    */
-  verified?: { key: string; stateHash: string; commands: number };
+  verified?: { key: string; stateHash: string; commands: number; logHash?: string };
+  /** Runtime only (NEW-3, R5): a finished version-2 game whose replay check is deferred to its first access. */
+  verifyPending?: boolean;
   seed?: string;
   allowSpectators?: boolean;
   spectatorTokens?: string[];
@@ -63,7 +67,7 @@ export interface TableRecord {
 export interface CommandLogEntry { seat: Seat; commandId: string; hash: string }
 
 /** Thrown away on save: load-time verdicts are recomputed on every load. */
-const RUNTIME_ONLY_KEYS = ['legacy', 'legacyReason'] as const;
+const RUNTIME_ONLY_KEYS = ['legacy', 'legacyReason', 'verifyPending'] as const;
 
 const tables = new Map<string, TableRecord>();
 const timers = new Map<string, NodeJS.Timeout>();
@@ -105,10 +109,33 @@ function loadTableFile(file: string): TableRecord | null {
   }
 }
 
+/**
+ * NEW-3 (R5): a finished version-2 game cannot accept commands, so its replay check is deferred to its first access
+ * (`tableFor`): boot cost is proportional to the games in progress, not to every game ever played. Everything else
+ * (games in progress, lobbies, version-1 and future-schema files) is verified at load, before any timer is armed.
+ */
+function deferVerification(record: TableRecord): boolean {
+  return record.schemaVersion === SCHEMA_VERSION && record.state?.meta?.status === 'ended';
+}
+
+/** Run a deferred replay check (NEW-3) before the record is used. */
+function ensureVerified(record: TableRecord): TableRecord {
+  if (record.verifyPending) {
+    delete record.verifyPending;
+    verifyRecord(record);
+  }
+  return record;
+}
+
 export function loadPersistedTables(): number {
   let loaded = 0;
+  let deferred = 0;
+  const replaysBefore = replaysRun;
   try {
-    mkdirSync(dataRoot, { recursive: true });
+    mkdirSync(dataRoot, { recursive: true, mode: 0o700 });
+    // NEW-6 (R5): table files hold seat tokens and reclaim codes: drop group/other access to the directory (best
+    // effort; the owner bits are left alone, so an operator's read-only directory stays read-only).
+    stripGroupOther(dataRoot);
     const files = readdirSync(dataRoot);
     const names = new Set(files);
     for (const file of files) {
@@ -124,18 +151,25 @@ export function loadPersistedTables(): number {
         for (const seat of ['troupe', 'world'] as Seat[]) if (record.seats?.[seat] && !record.seats[seat]!.reclaimCode) record.seats[seat]!.reclaimCode = newToken().slice(0, 8).toUpperCase();
         delete (record as { events?: unknown }).events; // pre-B1 files carried an (empty) duplicate of state.log.events
         record.deadlineAt = null;
-        verifyRecord(record);
+        delete record.verifyPending;
+        if (deferVerification(record)) { record.verifyPending = true; deferred += 1; } else verifyRecord(record);
         tables.set(record.id, record);
         loaded += 1;
+        // NEW-6 (R5): tighten files written by older builds (0644) to owner-only.
+        for (const f of [mainName, `${mainName}.bak`]) if (existsSync(join(dataRoot, f))) stripGroupOther(join(dataRoot, f));
       } catch (err) {
         console.error(`PERSISTENCE ERROR: could not load table file ${join(dataRoot, file)}; it was skipped:`, err);
       }
     }
-    if (loaded) console.log(`loaded ${loaded} persisted table(s)`);
+    if (loaded) console.log(`loaded ${loaded} persisted table(s): ${replaysRun - replaysBefore} replayed, ${deferred} finished game(s) verified on first access`);
   } catch (err) { console.error(`PERSISTENCE ERROR: could not read data directory ${dataRoot}:`, err); }
   // Timers are not persisted; re-arm them for every live table (A4c).
   for (const table of tables.values()) scheduleTimer(table);
   return loaded;
+}
+
+function stripGroupOther(path: string): void {
+  try { const mode = statSync(path).mode & 0o777; if (mode & 0o077) chmodSync(path, mode & 0o700); } catch { /* not ours / unsupported */ }
 }
 
 function markLegacy(record: TableRecord, reason: string): void {
@@ -172,7 +206,7 @@ export function verifyRecord(record: TableRecord): void {
   const stamp = engineStamp();
   const v = record.verified;
   const key = stampKey();
-  if (v && key !== undefined && v.key === key && v.commands === record.commands.length && v.stateHash === replayHash(record.state)) return;
+  if (v && key !== undefined && v.key === key && v.commands === record.commands.length && v.logHash === commandLogHash(record.commands) && v.stateHash === replayHash(record.state)) return;
   if (record.engine && record.engine.dataHash !== stamp.dataHash) console.warn(`table ${record.id} was started with different card data (${record.engine.dataHash.slice(0, 12)} vs ${stamp.dataHash.slice(0, 12)}); verifying by replay`);
   try {
     const steps = record.commands.map((c) => (c.actor ? { command: c.command, actor: c.actor } as ReplayStep : c.command));
@@ -231,8 +265,10 @@ function fsyncDir(dir: string): void {
  * atomic rename over `<id>.json`, fsync the directory. The loader falls back to `.bak` if the main file is corrupt.
  */
 function save(table: TableRecord): boolean {
+  // Never stamp a fresh verdict on a record whose deferred check has not run (NEW-3).
+  ensureVerified(table);
   try {
-    mkdirSync(dataRoot, { recursive: true });
+    mkdirSync(dataRoot, { recursive: true, mode: 0o700 });
     const file = join(dataRoot, `${table.id}.json`);
     const tmp = `${file}.tmp`;
     const bak = `${file}.bak`;
@@ -243,10 +279,11 @@ function save(table: TableRecord): boolean {
     const key = stampKey();
     if (key !== undefined && !table.legacy && table.state && (table.schemaVersion ?? 1) >= 2 && table.setup && Array.isArray(table.commands)) {
       // Hash the JSON round-trip: that is what the loader will hash (undefined fields are dropped).
-      persisted.verified = { key, stateHash: replayHash(JSON.parse(JSON.stringify(table.state)) as GameState), commands: table.commands.length };
+      persisted.verified = { key, stateHash: replayHash(JSON.parse(JSON.stringify(table.state)) as GameState), commands: table.commands.length, logHash: commandLogHash(table.commands) };
     }
-    const fd = openSync(tmp, 'w');
-    try { writeSync(fd, JSON.stringify(persisted)); if (durableWrites) fsyncSync(fd); } finally { closeSync(fd); }
+    // NEW-6 (R5): owner-only (0600); fchmod too in case a stale temp file already existed with wider bits.
+    const fd = openSync(tmp, 'w', 0o600);
+    try { try { fchmodSync(fd, 0o600); } catch { /* unsupported */ } writeSync(fd, JSON.stringify(persisted)); if (durableWrites) fsyncSync(fd); } finally { closeSync(fd); }
     if (existsSync(file)) {
       rmSync(bak, { force: true });
       try { linkSync(file, bak); } catch { copyFileSync(file, bak); fsyncFile(bak); }
@@ -255,6 +292,48 @@ function save(table: TableRecord): boolean {
     fsyncDir(dataRoot);
     return true;
   } catch (err) { console.error('persistence failed', err); return false; }
+}
+
+/** NEW-2 (R5): largest accepted command, as compact JSON (UTF-8 bytes). The largest command seen in 40 bot games is ~450 B. */
+export const MAX_COMMAND_BYTES = 4096;
+
+/**
+ * Every field name the engine's command shapes declare (`packages/engine/src/validate.ts`: COMMANDS, the nested
+ * DayAction/NightAction/AftermathChoice kinds). A normalisation hint only — never an acceptance whitelist.
+ */
+const COMMAND_FIELDS = new Set([
+  'type', 'action', 'choice', 'kind', 'choices',
+  'a', 'b', 'assignments', 'assistantCapability', 'assistantId', 'boost', 'boostTargetId', 'capability', 'cardId', 'cardIds',
+  'carried', 'clauseAnswerCapability', 'creatureId', 'definitionId', 'destinationSituationId', 'discardHoldingId',
+  'externalCapability', 'externalId', 'face', 'faceDown', 'grogPair', 'holdingId', 'itemId', 'leaderCapability', 'leaderId',
+  'mode', 'option', 'party', 'payment', 'permanentId', 'personId', 'pieceId', 'placements', 'planId', 'pointIds', 'powerId',
+  'profileId', 'queueCardId', 'route', 'seed', 'situationId', 'situationIds', 'sourceId', 'sourceKind', 'stage', 'targetId',
+]);
+function stripUnknownFields(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(stripUnknownFields);
+  if (!value || typeof value !== 'object') return value;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(value)) {
+    if (!COMMAND_FIELDS.has(k)) continue;
+    // `choices` is free-form card input (its keys are card-specific): kept verbatim.
+    out[k] = k === 'choices' ? v : stripUnknownFields(v);
+  }
+  return out;
+}
+
+/**
+ * NEW-2 (R5): the form of an accepted command that goes into the persisted log. Keys the engine's shapes do not
+ * declare are dropped — but only if a dry-run of the stripped command from the same prior state yields a state
+ * with the identical `replayHash`, so the normalisation can never change what a replay rebuilds. Otherwise the
+ * command is kept as sent (already bounded by MAX_COMMAND_BYTES).
+ */
+export function canonicalCommand(prior: GameState, command: Command, actor: Seat, accepted: GameState): Command {
+  const stripped = stripUnknownFields(command) as Command;
+  if (stableStringify(stripped) === stableStringify(command)) return command;
+  const trial = reduce(ctx, prior, stripped, actor);
+  if (trial.ok && replayHash(trial.state) === replayHash(accepted)) return stripped;
+  console.warn(`command ${command.type} kept verbatim: its stripped form does not reproduce the accepted state`);
+  return command;
 }
 
 /** B1: append an accepted command to a version-≥2 table's log (version-1 games in progress are not logged). */
@@ -347,15 +426,19 @@ function stableStringify(value: unknown): string {
   return JSON.stringify(value) ?? 'null';
 }
 function commandHash(command: unknown): string { return createHash('sha256').update(stableStringify(command)).digest('hex'); }
+/** NEW-9 (R5): sha256 of the full command log (every field), so an edited log never reuses a cached verdict. */
+function commandLogHash(commands: CommandRecord[]): string { return createHash('sha256').update(stableStringify(commands)).digest('hex'); }
 function safeEqual(a: string, b: string): boolean {
   const ab = Buffer.from(String(a));
   const bb = Buffer.from(String(b));
   return ab.length === bb.length && timingSafeEqual(ab, bb);
 }
 
-function tableFor(id: string): TableRecord | undefined { return tables.get(id); }
-/** Test/inspection hook: the in-memory record for a table (do not mutate). */
-export function tableRecordForTests(id: string): TableRecord | undefined { return tables.get(id); }
+function tableFor(id: string): TableRecord | undefined { const t = tables.get(id); return t && ensureVerified(t); }
+/** Test/inspection hook: the in-memory record for a table (do not mutate); runs a deferred verification like any access. */
+export function tableRecordForTests(id: string): TableRecord | undefined { return tableFor(id); }
+/** Test hook: the record without triggering a deferred verification. */
+export function rawTableRecordForTests(id: string): TableRecord | undefined { return tables.get(id); }
 
 function seatOf(table: TableRecord, token: string | null | undefined): Seat | null {
   if (!token) return null;
@@ -388,6 +471,24 @@ const db: CardDatabase = CardDatabase.load();
 const ctx: EngineContext = makeContext(db);
 /** sha256 of the canonical card + Situation data this engine plays with (B1 version stamp). */
 export const DATA_HASH = createHash('sha256').update(stableStringify({ cards: db.cards, situations: db.situations })).digest('hex');
+/** NEW-5 (R5): the static `/api/data` body, serialised and compressed once. */
+const DATA_PAYLOAD = (() => {
+  const raw = Buffer.from(JSON.stringify({ cards: db.cards, situations: db.situations }));
+  return { raw, gzip: gzipSync(raw, { level: 9 }), etag: `"${createHash('sha256').update(raw).digest('base64url').slice(0, 32)}"` };
+})();
+function etagMatches(header: string | undefined, etag: string): boolean {
+  if (!header) return false;
+  return header.split(',').map((t) => t.trim().replace(/^W\//, '')).some((t) => t === '*' || t === etag);
+}
+function acceptsGzip(header: string | undefined): boolean {
+  if (!header) return false;
+  return header.split(',').some((part) => {
+    const [coding, ...params] = part.trim().toLowerCase().split(';').map((x) => x.trim());
+    if (coding !== 'gzip' && coding !== '*') return false;
+    const q = params.find((p) => p.startsWith('q='));
+    return !q || Number(q.slice(2)) > 0;
+  });
+}
 let stampCache: EngineStamp | undefined;
 /**
  * Cache key for `verified`: any change of spec, card data or engine/data/server source re-verifies every table
@@ -460,8 +561,52 @@ function engineStamp(): EngineStamp {
   return stampCache;
 }
 
+/**
+ * NEW-4 (R5): outbound backpressure. A socket whose unsent queue (`bufferedAmount`: bytes queued in `ws` plus the
+ * kernel-refused tail) would exceed this is a slow or non-reading consumer: it gets nothing more and is closed with
+ * 1013 (the client reconnects and resyncs from a fresh `welcome`). Default 4 MiB ≈ 100+ full-state frames.
+ */
+let maxBufferedBytes = 4 * 1024 * 1024;
+const SLOW_CONSUMER_GRACE_MS = 10_000;
+let slowConsumerCloses = 0;
+/** Test hook: sockets closed as slow consumers in this process. */
+export function slowConsumerClosesForTests(): number { return slowConsumerCloses; }
+function sendText(socket: WebSocket, text: string): void {
+  if (socket.readyState !== 1) return;
+  if (socket.bufferedAmount + Buffer.byteLength(text) > maxBufferedBytes) {
+    slowConsumerCloses += 1;
+    console.warn(`closing slow websocket consumer (${socket.bufferedAmount} bytes unsent)`);
+    socket.close(1013, 'slow consumer');
+    // The close frame queues behind the unsent data; a peer that still does not read is cut off.
+    setTimeout(() => { if (socket.readyState !== 3) socket.terminate(); }, SLOW_CONSUMER_GRACE_MS).unref();
+    return;
+  }
+  socket.send(text);
+}
 function send(socket: WebSocket, payload: unknown): void {
-  if (socket.readyState === 1) socket.send(JSON.stringify(payload));
+  if (socket.readyState === 1) sendText(socket, JSON.stringify(payload));
+}
+
+/**
+ * NEW-11 (R5, partial): per-socket token bucket over every inbound message (commands, pings, junk). Over the
+ * limit a message is answered `RATE_LIMITED` and dropped; a socket that keeps sending until its deficit reaches
+ * the bucket capacity is closed 1008. Off with RATE_LIMIT=off / `rateLimit: false` unless `wsRateLimit` is given.
+ */
+let wsRateLimit: RateLimitOptions | null = { capacity: 40, refillPerSecond: 20 };
+const wsBuckets = new WeakMap<WebSocket, { tokens: number; at: number }>();
+/** true ⇒ process the message; false ⇒ already answered (or the socket closed). */
+function wsAdmit(ws: WebSocket): boolean {
+  if (!wsRateLimit) return true;
+  const now = Date.now();
+  const b = wsBuckets.get(ws) ?? { tokens: wsRateLimit.capacity, at: now };
+  b.tokens = Math.min(wsRateLimit.capacity, b.tokens + ((now - b.at) / 1000) * wsRateLimit.refillPerSecond);
+  b.at = now;
+  b.tokens -= 1;
+  wsBuckets.set(ws, b);
+  if (b.tokens >= 0) return true;
+  if (b.tokens <= -wsRateLimit.capacity) { ws.close(1008, 'message rate limit'); return false; }
+  send(ws, { type: 'error', code: 'RATE_LIMITED', message: 'Too many messages; slow down.' });
+  return false;
 }
 
 /**
@@ -526,6 +671,9 @@ export function defaultCommandFor(table: TableRecord): { seat: Seat | 'spectator
   }
   if (phase.kind === 'night' && state.night) {
     const attempt = state.pending.attempt;
+    // NEW-1 (R5): a Night Reconnoitre/Regroup opens a Troupe Reply window (`pending.nightAction`, no attempt).
+    // Its decline is DeclineReply; Withdraw is not the answer to that window (and is refused once no beat is left).
+    if (!attempt && state.pending.nightAction) return { seat: 'troupe', command: { type: 'DeclineReply' } };
     if (!attempt) {
       // Withdraw is the "decline Night" default; the engine picks the fatigued person.
       const person = state.players.troupe.creatures.find((c) => state.night!.party.includes(c.id));
@@ -542,6 +690,33 @@ export function defaultCommandFor(table: TableRecord): { seat: Seat | 'spectator
   return null;
 }
 
+/**
+ * DEC-GAME-07 decline windows, tried in order when the phase default is missing or refused: each is a pure
+ * "do nothing" answer to an open window and never a strategic or hidden choice.
+ */
+const DECLINE_FALLBACKS: readonly { seat: Seat; command: Command }[] = [
+  { seat: 'troupe', command: { type: 'DeclineReply' } },
+  { seat: 'world', command: { type: 'DeclineIntervention' } },
+  { seat: 'troupe', command: { type: 'FinishStep1bIntel' } },
+];
+
+/**
+ * The command the timer will submit, already dry-run through `reduce` (pure): the phase default from
+ * `defaultCommandFor` if the engine accepts it, else the first legal DEC-GAME-07 decline. `null` only when no
+ * non-inventive answer is legal — then no deadline is armed (NEW-1: a timer game is never left without a
+ * deadline while a legal decline exists).
+ */
+export function timerDefaultFor(table: TableRecord): { seat: Seat | 'spectator'; command: Command } | null {
+  const state = table.state;
+  if (!state || state.meta.status === 'ended') return null;
+  const primary = defaultCommandFor(table);
+  const tries = primary ? [primary, ...DECLINE_FALLBACKS] : DECLINE_FALLBACKS;
+  for (const next of tries) {
+    if (reduce(ctx, state, next.command, next.seat === 'spectator' ? undefined : next.seat).ok) return next;
+  }
+  return null;
+}
+
 function clearTimer(tableId: string): void {
   const existing = timers.get(tableId);
   if (existing) clearTimeout(existing);
@@ -553,18 +728,15 @@ function clearTimer(tableId: string): void {
 function scheduleTimer(table: TableRecord): void {
   clearTimer(table.id);
   if (!table.timerSeconds || !table.state || table.state.meta.status === 'ended' || table.legacy) return;
-  const next = defaultCommandFor(table);
-  if (!next) return;
-  // Dry-run the default (reduce is pure): never arm a deadline the engine would refuse.
-  const trial = reduce(ctx, table.state, next.command, next.seat === 'spectator' ? undefined : next.seat);
-  if (!trial.ok) return;
+  // The default is dry-run inside timerDefaultFor (reduce is pure): never arm a deadline the engine would refuse.
+  if (!timerDefaultFor(table)) return;
   const deadline = Date.now() + table.timerSeconds * 1000;
   table.deadlineAt = new Date(deadline).toISOString();
   timers.set(table.id, setTimeout(() => {
     const current = tables.get(table.id);
     if (!current || !current.state || current.legacy) return;
-    const late = defaultCommandFor(current);
-    if (!late) return;
+    const late = timerDefaultFor(current);
+    if (!late) { clearTimer(current.id); broadcast(current, []); return; }
     const result = reduce(ctx, current.state, late.command, late.seat === 'spectator' ? undefined : late.seat);
     if (result.ok) {
       const candidate: TableRecord = { ...current, state: result.state, commands: appendCommand(current, late.seat === 'spectator' ? null : late.seat, late.command, 'timer') };
@@ -595,12 +767,12 @@ function broadcast(table: TableRecord, events: GameEvent[]): void {
       state: table.state ? project(table.state, seat) : null,
       legal: table.state ? legalFor(db, table.state, seat) : [],
     });
-    for (const socket of set) if (socket.readyState === 1) socket.send(payload);
+    for (const socket of set) sendText(socket, payload);
   }
   const observers = map.get('observer' as unknown as Seat);
   if (observers?.size) {
     const payload = JSON.stringify({ type: 'events', seq: table.state?.log.seq ?? 0, events: outboundEvents(table.state, 'observer', events), deadlineAt: table.deadlineAt ?? null, state: table.state ? project(table.state, 'observer') : null, legal: [] });
-    for (const socket of observers) if (socket.readyState === 1) socket.send(payload);
+    for (const socket of observers) sendText(socket, payload);
   }
 }
 
@@ -618,23 +790,31 @@ function authorize(table: TableRecord, seat: Seat, command: Command): CommandErr
 
 async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): Promise<boolean> {
   if (req.method === 'OPTIONS') { res.writeHead(204, { 'cache-control': 'no-store' }); res.end(); return true; }
-  if (url.pathname === '/api/data' && req.method === 'GET') {
-    const payload = JSON.stringify({ cards: db.cards, situations: db.situations });
-    res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'content-length': Buffer.byteLength(payload), 'cache-control': 'public, max-age=300' });
-    res.end(payload);
+  if (url.pathname === '/api/data' && (req.method === 'GET' || req.method === 'HEAD')) {
+    // NEW-5 (R5): serialised once at boot; strong ETag (304 on If-None-Match) and gzip when accepted.
+    const common = { 'cache-control': 'public, max-age=300', etag: DATA_PAYLOAD.etag, vary: 'accept-encoding', 'x-content-type-options': 'nosniff' };
+    if (etagMatches(req.headers['if-none-match'], DATA_PAYLOAD.etag)) { res.writeHead(304, common); res.end(); return true; }
+    const gzip = acceptsGzip(req.headers['accept-encoding']);
+    const bytes = gzip ? DATA_PAYLOAD.gzip : DATA_PAYLOAD.raw;
+    res.writeHead(200, { ...common, 'content-type': 'application/json; charset=utf-8', 'content-length': bytes.length, ...(gzip ? { 'content-encoding': 'gzip' } : {}) });
+    res.end(req.method === 'HEAD' ? undefined : bytes);
     return true;
   }
   if (url.pathname === '/health') { json(res, 200, { ok: true, tables: tables.size, specVersion: SPEC_VERSION, schemaVersion: SCHEMA_VERSION }); return true; }
   if (url.pathname === '/api/tables' && req.method === 'POST') {
     if (rateLimited(req, 'create')) return tooMany(res);
     const input = await body(req);
-    const name = String(input.name ?? 'Host').slice(0, 40);
+    // NEW-7 (R5): typed body fields; no truthiness coercion (`allowSpectators: "false"` must not enable spectators).
+    if (input.name !== undefined && input.name !== null && typeof input.name !== 'string') { json(res, 400, { error: 'name must be a string' }); return true; }
+    if (input.allowSpectators !== undefined && input.allowSpectators !== null && typeof input.allowSpectators !== 'boolean') { json(res, 400, { error: 'allowSpectators must be a boolean' }); return true; }
+    const rawTimer = input.timerSeconds ?? 0;
+    if (typeof rawTimer !== 'number' || !Number.isInteger(rawTimer) || rawTimer < 0 || rawTimer > 300) { json(res, 400, { error: 'timerSeconds must be an integer from 0 to 300' }); return true; }
+    const name = (input.name ?? 'Host').slice(0, 40);
     const id = randomUUID();
-    const rawTimer = Number(input.timerSeconds ?? 0);
-    const timerSeconds = Number.isFinite(rawTimer) ? Math.max(0, Math.min(300, Math.floor(rawTimer))) : 0;
+    const timerSeconds = rawTimer;
     const troupeToken = newToken();
     const troupeReclaim = newToken().slice(0, 8).toUpperCase();
-    const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: troupeToken, reclaimCode: troupeReclaim }, world: null }, state: null, schemaVersion: SCHEMA_VERSION, engine: engineStamp(), commands: [], allowSpectators: Boolean(input.allowSpectators), spectatorTokens: [], timerSeconds, deadlineAt: null };
+    const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: troupeToken, reclaimCode: troupeReclaim }, world: null }, state: null, schemaVersion: SCHEMA_VERSION, engine: engineStamp(), commands: [], allowSpectators: input.allowSpectators === true, spectatorTokens: [], timerSeconds, deadlineAt: null };
     if (!save(table)) { json(res, 500, { error: 'could not persist table' }); return true; }
     tables.set(id, table);
     json(res, 201, { gameId: id, inviteCode: table.inviteCode, seat: 'troupe', token: table.seats.troupe!.token, reclaimCode: table.seats.troupe!.reclaimCode });
@@ -646,10 +826,11 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const table = tableFor(join[1]!);
     if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
     const input = await body(req);
+    if (input.name !== undefined && input.name !== null && typeof input.name !== 'string') { json(res, 400, { error: 'name must be a string' }); return true; }
     if (!safeEqual(String(input.inviteCode ?? '').toUpperCase(), table.inviteCode)) { json(res, 403, { error: 'invalid invite code' }); return true; }
     if (table.seats.world) { json(res, 409, { error: 'world seat already taken' }); return true; }
     const worldReclaim = newToken().slice(0, 8).toUpperCase();
-    table.seats.world = { name: String(input.name ?? 'World').slice(0, 40), token: newToken(), reclaimCode: worldReclaim };
+    table.seats.world = { name: (input.name ?? 'World').slice(0, 40), token: newToken(), reclaimCode: worldReclaim };
     if (!save(table)) { table.seats.world = null; json(res, 500, { error: 'could not persist seat' }); return true; }
     json(res, 200, { gameId: table.id, seat: 'world', token: table.seats.world.token, reclaimCode: worldReclaim });
     return true;
@@ -730,6 +911,8 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     if (rateLimited(req, 'spectate')) return tooMany(res);
     const table = tableFor(spectateRoute[1]!);
     if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
+    // NEW-8 (R5): the body is read (and size-capped: 413 over 1 MB) like every other POST, though it carries nothing.
+    await body(req);
     if (!table.allowSpectators) { json(res, 403, { error: 'spectators are disabled for this table' }); return true; }
     if (!table.state) { json(res, 409, { error: 'game has not started' }); return true; }
     const connected = getSockets(table.id).get(OBSERVER) ?? new Set<WebSocket>();
@@ -850,6 +1033,13 @@ export interface StartOptions {
    * (DEC-STACK-11); `null` simulates an uncomputable hash (cache disabled). Omit to compute it from the sources.
    */
   buildHash?: string | null;
+  /**
+   * Per-socket inbound message bucket (NEW-11); `false` disables. Default `{capacity: 40, refillPerSecond: 20}`,
+   * disabled whenever the lobby rate limit is (`rateLimit: false` / RATE_LIMIT=off) unless given explicitly.
+   */
+  wsRateLimit?: RateLimitOptions | false;
+  /** Outbound backpressure cap per socket in bytes (NEW-4); default 4 MiB. */
+  maxBufferedBytes?: number;
 }
 
 let dataValidated = false;
@@ -884,6 +1074,9 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
   const heartbeatMs = options.heartbeatMs ?? 25_000;
   const nextDurable = options.fsync ?? process.env.FSYNC !== 'off';
   const nextWebDist = options.webDistDir ? resolve(options.webDistDir) : webDist;
+  const nextWsRateLimit = options.wsRateLimit !== undefined ? (options.wsRateLimit || null)
+    : nextRateLimit === null ? null : { capacity: 40, refillPerSecond: 20 };
+  const nextMaxBuffered = options.maxBufferedBytes ?? 4 * 1024 * 1024;
   const server = createServer(async (req, res) => {
     try {
       // SRV-P0-1: fixed base (never the client's Host header), parsed inside the try.
@@ -897,6 +1090,10 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
       if (!res.headersSent) json(res, err instanceof HttpError ? err.statusCode : 500, { error: err instanceof HttpError ? err.message : 'internal error' });
     }
   });
+  // NEW-11 (R5): bound slow/idle HTTP clients (Node's defaults are 300 s / 60 s). WebSocket upgrades leave the
+  // HTTP machinery once handled, so these do not affect game sockets.
+  server.requestTimeout = 30_000;
+  server.headersTimeout = 10_000;
   // B3: every frame carries the full projected state (~35 KB mid-game); permessage-deflate with context takeover
   // shrinks it ~7×. Frames under 1 KB (pong, small errors) are sent uncompressed.
   const wss = new WebSocketServer({ noServer: true, maxPayload: 1_000_000, perMessageDeflate: { threshold: 1024, concurrencyLimit: 10, zlibDeflateOptions: { level: 6 } } });
@@ -934,7 +1131,14 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
         }
         getSockets(table.id).set(OBSERVER, new Set([...(getSockets(table.id).get(OBSERVER) ?? []), ws]));
         send(ws, { type: 'welcome', gameId: table.id, seat: 'observer', seq: table.state?.log.seq ?? 0, deadlineAt: table.deadlineAt ?? null, ...legacyFields(table), state: table.state ? project(table.state, 'observer') : null, legal: [] });
-        ws.on('message', () => send(ws, { type: 'error', code: 'ILLEGAL_COMMAND', message: 'observers cannot issue commands' }));
+        ws.on('message', (raw) => {
+          if (!wsAdmit(ws)) return;
+          // NEW-8 (R5): Ping is a transport keepalive for every viewer (protocol §1); anything else is refused.
+          let msg: any;
+          try { msg = JSON.parse(raw.toString()); } catch { msg = null; }
+          if (msg && typeof msg === 'object' && msg.type === 'command' && msg.command?.type === 'Ping') return send(ws, { type: 'pong' });
+          send(ws, { type: 'error', code: 'ILLEGAL_COMMAND', message: 'observers cannot issue commands' });
+        });
         ws.on('close', () => removeSocket(table.id, OBSERVER, ws));
         return;
       }
@@ -947,11 +1151,16 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
         legal: table.state && !table.legacy ? legalFor(db, table.state, seat) : [],
       });
       ws.on('message', (raw) => {
+        if (!wsAdmit(ws)) return;
         try {
           let msg: any;
           try { msg = JSON.parse(raw.toString()); } catch { return send(ws, { type: 'error', code: 'BAD_REQUEST', message: 'invalid json' }); }
           if (!msg || typeof msg !== 'object' || Array.isArray(msg) || msg.type !== 'command' || !msg.command || typeof msg.command !== 'object' || typeof msg.command.type !== 'string') {
             return send(ws, { type: 'error', code: 'BAD_REQUEST', message: 'expected {type:"command", command:{type}}' });
+          }
+          // NEW-2 (R5): bound what a seat can append to the immutable command log.
+          if (Buffer.byteLength(JSON.stringify(msg.command)) > MAX_COMMAND_BYTES) {
+            return send(ws, { type: 'error', commandId: typeof msg.commandId === 'string' ? msg.commandId : undefined, code: 'BAD_REQUEST', message: `command too large (max ${MAX_COMMAND_BYTES} bytes)` });
           }
           // Ping is a transport keepalive: never persisted, never consumes a seq.
           if (msg.command.type === 'Ping') return send(ws, { type: 'pong' });
@@ -995,7 +1204,7 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
           const candidate: TableRecord = {
             ...current,
             state: result.state,
-            commands: appendCommand(current, seat, msg.command as Command, 'player'),
+            commands: appendCommand(current, seat, canonicalCommand(current.state, msg.command as Command, seat, result.state), 'player'),
             commandLog: nextCommandLog,
           };
           if (!save(candidate)) {
@@ -1026,6 +1235,8 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
       allowTestSeed = nextAllowTestSeed;
       durableWrites = nextDurable;
       webDist = nextWebDist;
+      wsRateLimit = nextWsRateLimit;
+      maxBufferedBytes = nextMaxBuffered;
       if (options.buildHash !== undefined || buildHashOverride !== undefined) { buildHashOverride = options.buildHash; stampCache = undefined; }
       loadPersistedTables();
       // B3: heartbeat. A socket that has not answered the previous ping is terminated; its 'close' handler
