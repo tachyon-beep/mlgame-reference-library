@@ -1,9 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { CardDatabase, PRIMITIVE_TYPES } from '@rc1/data';
+import { readFileSync } from 'node:fs';
+import { CardDatabase, PRIMITIVE_PAYLOADS, PRIMITIVE_TYPES, primitivePayloadChecker } from '@rc1/data';
 
 /**
  * Hard data-coverage gate: every card must be classified, every primitive must be
  * known to the engine (or data-only), and non-Situation cards must not be bespoke.
+ *
+ * N4 (CODE-REVIEW-2): beyond vocabulary, the payload keys the engine computes state from are bound to the data
+ * contract — ENGINE_READS lists, per primitive type, the keys an engine reader dereferences (file cited); each must be a
+ * REQUIRED key of the closed payload table (packages/data/src/primitives.ts), every shipped primitive must satisfy that
+ * table, and clause payloads the engine turns into contributions must be non-empty and well-formed. Emptying a tool's
+ * `toolProfile.contribution` therefore fails here and in validateData. Limitation: the engine has no exported
+ * handler registry, so ENGINE_READS and SUPPORTED remain hand-maintained lists checked against the data, not
+ * derived from engine code.
  */
 const DATA_ONLY = new Set(['grog', 'situationDefinition', 'holdingProfile', 'creatureProfile', 'rewardHolding', 'musterPoint', 'powerToken', 'specialistToken', 'anchor', 'drive']);
 const SUPPORTED = new Set([
@@ -14,6 +23,26 @@ const SUPPORTED = new Set([
   'satisfyClause', 'movePower', 'movePreparedPlan', 'modifyRequirement', 'forcedChoice', 'priceModifier', 'recruitPriceModifier',
   'powerIntervention', 'specialistIntervention', 'toolProfile', 'panelEffect',
 ]);
+
+/** Payload keys engine readers dereference to compute state (reader in comment). */
+const ENGINE_READS: Record<string, string[]> = {
+  toolProfile: ['contribution'], // challenge.ts toolCapabilities
+  anchor: ['clauses'], // anchor profile (data-only mirror of card.anchor; validateData cross-checks)
+  creatureProfile: ['capabilities', 'effort'], // mirror of crew capabilities/effort
+  adjustSupplies: ['side', 'amount'], // effects.ts executeDayPlan, challenge.ts parseEffect suppliesAdjust
+  containStrain: ['amount'], // challenge.ts parseEffect contain
+  drawCards: ['count'], discardCards: ['count'], // effects.ts executeDayPlan
+  reveal: ['target', 'count'], // effects.ts reveal; challenge.ts Reply 'preparedPlan'
+  createHolding: ['destination'], // effects.ts createHolding
+  enhanceHolding: ['options'], // effects.ts enhanceHolding
+  gainHolding: ['choice'], // effects.ts gainHolding
+  modifyRequirement: ['operation'], // challenge.ts parseEffect
+  forcedChoice: ['options'], // challenge.ts parseEffect forcedOptions
+  suppressContribution: ['target'], // challenge.ts parseEffect suppress scope
+  contribute: ['externalSlot'], // challenge.ts Reply contribution (required/options enforced by anyOf)
+  restoreEffort: ['amount'], // challenge.ts Reply restoreEffort
+  satisfyClause: ['choice', 'externalSlot'],
+};
 
 describe('card data coverage gate', () => {
   const db = CardDatabase.load();
@@ -59,5 +88,34 @@ describe('card data coverage gate', () => {
     }
     for (const card of db.cardsByFamily('worldPower')) expect((card.behaviour?.primitives ?? []).some((p: any) => p.type === 'anchor')).toBe(true);
     expect(db.cardsByFamily('situation')).toHaveLength(30);
+  });
+
+  it('every engine-read payload key is a required key of the closed payload table (N4)', () => {
+    for (const [type, keys] of Object.entries(ENGINE_READS)) {
+      expect(PRIMITIVE_PAYLOADS[type], type).toBeDefined();
+      expect(keys.filter((k) => !PRIMITIVE_PAYLOADS[type]!.required.includes(k)), type).toEqual([]);
+    }
+  });
+
+  it('every shipped primitive satisfies its closed payload definition (same checker as validateData)', () => {
+    const schema = JSON.parse(readFileSync(new URL('../../data/schema/card.schema.json', import.meta.url), 'utf8'));
+    const check = primitivePayloadChecker(schema);
+    const bad: string[] = [];
+    for (const card of db.cards) for (const p of (card.behaviour?.primitives ?? []) as unknown[]) {
+      const errs = check(p);
+      if (errs.length) bad.push(`${card.id}: ${errs.join('; ')}`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('tool contributions the engine reads are non-empty, well-formed and match the printed contribution', () => {
+    const CAPS = ['lockwork', 'stealth', 'influence', 'force', 'lore', 'magic'];
+    for (const card of db.cardsByFamily('tool')) {
+      const profile = ((card.behaviour?.primitives ?? []) as any[]).find((p) => p.type === 'toolProfile');
+      const clauses = (profile?.contribution ?? []) as { capability: string; level: number }[];
+      expect(clauses.length, `${card.rulesName} toolProfile.contribution`).toBeGreaterThan(0);
+      for (const c of clauses) expect(CAPS.includes(c.capability) && Number.isInteger(c.level) && c.level >= 1 && c.level <= 3, `${card.rulesName} clause ${JSON.stringify(c)}`).toBe(true);
+      expect(clauses, `${card.rulesName} toolProfile vs contribution`).toEqual(card.contribution);
+    }
   });
 });

@@ -183,7 +183,7 @@
         "name": { "type": "string" },
         "specialistId": { "type": "string" },
         "powerId": { "type": "string" },
-        "atFinalPosition": { "type": "boolean" }
+        "atFinalPosition": { "const": true, "description": "extractor marks \"a power token, …, at its final position\"; validators require type powerToken and position = finalPosition" }
       }
     },
     "reward": {

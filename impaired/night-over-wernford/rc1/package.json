@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "validate:data": "tsx packages/data/src/validate-cli.ts",
     "sync:data": "node scripts/sync-data.mjs",
+    "schema:primitives": "tsx packages/data/src/primitives-cli.ts",
     "dev:server": "tsx apps/server/src/index.ts",
     "start": "tsx apps/server/src/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit && tsc -p tsconfig.e2e.json --noEmit && tsc -p tsconfig.scripts.json --noEmit",
