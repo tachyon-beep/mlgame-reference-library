@@ -11,8 +11,11 @@
  *
  * The shapes are derived from what the engine reads (`packages/engine/src/effects.ts` executeDayPlan,
  * `challenge.ts` parseEffect/toolCapabilities/Reply checks, `legal.ts` Day-plan choices) plus the descriptive
- * flags the extractor emits. Keys the engine reads to compute state (amounts, counts, capabilities, contribution
- * clauses, operations) are typed tightly and required; descriptive flags are optional but still closed and typed.
+ * flags the extractor emits. Required keys are (a) keys an engine reader dereferences to compute state (amounts,
+ * counts, capabilities, contribution clauses, operations, compared targets) and (b) the printed prose identity of
+ * descriptive types the engine never reads (window/effect/event/timing text, position/name on Situation-only
+ * entries). Keys the engine ignores or hard-codes (e.g. restoreEffort.amount, a raise's `max`) are optional; every
+ * key is still closed and typed. Value ranges follow what the engine/legal.ts can act on (e.g. reveal.count 1-2).
  *
  * Fragments may reference card.schema.json `$defs` (`#/$defs/capability`, `#/$defs/clause`,
  * `#/$defs/keyword`) — they are resolved against the card schema in both validators.
@@ -80,7 +83,7 @@ export const PRIMITIVE_PAYLOADS: Readonly<Record<string, PrimitivePayload>> = {
     properties: { amount: int(1, 3), min: int(0), atStep4IfSurvives: bool, notFromReserve: bool, cancellationPrevents: bool, keepsUsedAndDriveMarkers: bool, exceptionRemoteNightContainment: bool },
   },
   contribute: {
-    required: ['externalSlot'],
+    required: [],
     properties: {
       externalSlot: enumOf('used', 'reserved'), required: clauses, options: { ...clauses, minItems: 2 }, chooseAt: enumOf('finalAllocation'),
       castOnInvocation: bool, castEvenWhenSupplyingLore: bool, restriction: text, requires: text,
@@ -174,9 +177,8 @@ export const PRIMITIVE_PAYLOADS: Readonly<Record<string, PrimitivePayload>> = {
     extra: {
       allOf: [
         { if: { properties: { operation: { const: 'add' } } }, then: { required: ['capability'] } },
-        { if: { properties: { operation: { const: 'raise' } } }, then: { required: ['max'] } },
         { if: { properties: { operation: { const: 'addAndReduce' } } }, then: { required: ['add', 'reduce'] } },
-        { if: { properties: { operation: { const: 'replace' } } }, then: { required: ['newLevel', 'replaceLevel1Clause'] } },
+        { if: { properties: { operation: { const: 'replace' } } }, then: { required: ['newLevel'] } },
       ],
     },
   },
@@ -204,10 +206,12 @@ export const PRIMITIVE_PAYLOADS: Readonly<Record<string, PrimitivePayload>> = {
   preventAttempt: { required: [], properties: { releaseLeaderEffort: bool, noAllocationNoCastNoConcession: bool } },
   priceModifier: { required: ['payment', 'cheap'], properties: { payment: text, cheap: int(1) } },
   recruitPriceModifier: { required: ['cheap'], properties: { cheap: int(1), condition: text } },
-  removeFatigue: { required: ['target'], properties: { target: text, requiresFatigued: bool } },
+  // challenge.ts reads requiresFatigued only; target is descriptive (closed to the one printed value).
+  removeFatigue: { required: [], properties: { target: enumOf('regroupTarget'), requiresFatigued: bool } },
   restoreEffort: {
-    required: ['amount'],
-    properties: { amount: int(1, 2), capWhenUnfatigued: int(0, 2), capWhenFatigued: int(0, 2), neverReduce: bool, trigger: text, target: text },
+    // challenge.ts compares target to 'secondCommittedCreature' (Reply check); the amount/caps are hard-coded by name.
+    required: [],
+    properties: { amount: int(1, 2), capWhenUnfatigued: int(0, 2), capWhenFatigued: int(0, 2), neverReduce: bool, trigger: text, target: enumOf('secondCommittedCreature') },
   },
   restrictRole: {
     required: ['role'],
@@ -219,13 +223,14 @@ export const PRIMITIVE_PAYLOADS: Readonly<Record<string, PrimitivePayload>> = {
   reveal: {
     required: ['target', 'count'],
     properties: {
-      target: enumOf('preparedPlan', 'faceDownCreatureOrPreparedPlan'), count: int(1), situations: int(1), requiresPlanRemainsFaceDown: bool,
+      target: enumOf('preparedPlan', 'faceDownCreatureOrPreparedPlan'), count: int(1, 2), situations: int(1), requiresPlanRemainsFaceDown: bool,
       onActionNotResolved: text, noCast: bool, ordered: bool, resolveConsequencesBetween: bool, ifSecondLeftPlay: text,
     },
   },
   rewardHolding: { required: ['outcome', 'winner', 'holdingName'], properties: { outcome: enumOf('secured', 'worldConcluded'), winner: side, holdingName: text } },
   satisfyClause: {
-    required: ['choice', 'externalSlot'],
+    // challenge.ts keys on the type only.
+    required: [],
     properties: { choice: text, chosenAt: text, appliedAt: text, externalSlot: enumOf('used', 'reserved'), retargetable: bool },
   },
   situationDefinition: {

@@ -39,9 +39,9 @@ const ENGINE_READS: Record<string, string[]> = {
   modifyRequirement: ['operation'], // challenge.ts parseEffect
   forcedChoice: ['options'], // challenge.ts parseEffect forcedOptions
   suppressContribution: ['target'], // challenge.ts parseEffect suppress scope
-  contribute: ['externalSlot'], // challenge.ts Reply contribution (required/options enforced by anyOf)
-  restoreEffort: ['amount'], // challenge.ts Reply restoreEffort
-  satisfyClause: ['choice', 'externalSlot'],
+  // contribute: challenge.ts reads required/options (one of them is enforced by the table's anyOf), castOnInvocation, requires.
+  // restoreEffort: only `target` is compared (optional, enum); amounts are hard-coded by Plan name (challenge.ts Reply).
+  // satisfyClause / removeFatigue: keyed on the type (removeFatigue also reads optional requiresFatigued).
 };
 
 describe('card data coverage gate', () => {
@@ -88,6 +88,11 @@ describe('card data coverage gate', () => {
     }
     for (const card of db.cardsByFamily('worldPower')) expect((card.behaviour?.primitives ?? []).some((p: any) => p.type === 'anchor')).toBe(true);
     expect(db.cardsByFamily('situation')).toHaveLength(30);
+  });
+
+  it('contribute must offer clauses through required and/or options (anyOf)', () => {
+    expect(JSON.stringify(PRIMITIVE_PAYLOADS.contribute!.extra)).toContain('"required":["required"]');
+    expect(JSON.stringify(PRIMITIVE_PAYLOADS.contribute!.extra)).toContain('"required":["options","chooseAt"]');
   });
 
   it('every engine-read payload key is a required key of the closed payload table (N4)', () => {

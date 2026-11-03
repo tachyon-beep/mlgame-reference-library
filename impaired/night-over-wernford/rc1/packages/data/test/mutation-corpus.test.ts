@@ -61,7 +61,7 @@ const CASES: Case[] = [
   { name: 'primitive: adjustSupplies amount numeric string', caught: 'both', mutate: (c) => { prim(c, 'adjustSupplies').amount = '2'; } },
   { name: 'primitive: toolProfile contribution emptied', caught: 'both', mutate: (c) => { prim(c, 'toolProfile').contribution = []; } },
   { name: 'primitive: unknown payload key', caught: 'both', mutate: (c) => { prim(c, 'drawCards').cuont = 3; } },
-  { name: 'primitive: modifyRequirement raise without max', caught: 'both', mutate: (c) => { delete prim(c, 'modifyRequirement', (p) => p.operation === 'raise').max; } },
+  { name: 'primitive: modifyRequirement addAndReduce without reduce', caught: 'both', mutate: (c) => { delete prim(c, 'modifyRequirement', (p) => p.operation === 'addAndReduce').reduce; } },
   { name: 'primitive: contribute clause capability misspelt', caught: 'both', mutate: (c) => { prim(c, 'contribute', (p) => p.options).options[0].capability = 'lockpick'; } },
   { name: 'primitive: forcedChoice option op unknown', caught: 'both', mutate: (c) => { prim(c, 'forcedChoice').options[0].op = 'teleport'; } },
   { name: 'primitive: anchor clauses differ from card anchor', caught: 'both', mutate: (c) => { prim(c, 'anchor').clauses = [{ capability: 'force', level: 3 }]; } },
@@ -100,7 +100,8 @@ const CASES: Case[] = [
   { name: 'panel: routes object removed (shaped gap)', caught: 'both', mutate: (_c, s) => { delete s[0]!.positions[0].routes; } },
 ];
 
-const pythonOk = spawnSync('python3', ['-c', 'import jsonschema'], { encoding: 'utf8' }).status === 0;
+// RC1_SKIP_PYTHON=1 simulates a machine without python (used to test the skip path).
+const pythonOk = !process.env.RC1_SKIP_PYTHON && spawnSync('python3', ['-c', 'import jsonschema'], { encoding: 'utf8' }).status === 0;
 
 interface Outcome { ts: string[]; py: string[]; pyStatus: number | null; pyStderr: string }
 const outcomes = new Map<string, Outcome>();
@@ -167,7 +168,9 @@ describe('data mutation corpus — TS validateData and python validate.py', () =
   });
 
   it('no mutation passes both gates', () => {
-    const blind = CASES.filter((c) => { const o = outcomes.get(c.name)!; return o.ts.length === 0 && (!pythonOk || o.py.length === 0); }).map((c) => c.name);
+    // Without python, cases only python catches cannot be judged here (their python half is skipped).
+    const judged = pythonOk ? CASES : CASES.filter((c) => c.caught !== 'py');
+    const blind = judged.filter((c) => { const o = outcomes.get(c.name)!; return o.ts.length === 0 && (!pythonOk || o.py.length === 0); }).map((c) => c.name);
     expect(blind).toEqual([]);
   });
 });

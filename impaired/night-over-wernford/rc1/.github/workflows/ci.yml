@@ -4,10 +4,11 @@ on:
     branches: [main]
   pull_request:
 
-# One run per ref; a newer push to the same PR/branch cancels the older run.
+# One run per ref.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # cancel superseded PR runs only; every push to main runs to completion
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read

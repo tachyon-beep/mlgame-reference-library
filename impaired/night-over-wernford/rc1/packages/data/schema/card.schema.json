@@ -367,7 +367,7 @@
         "contribute": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["type", "externalSlot"],
+          "required": ["type"],
           "properties": {
             "type": { "const": "contribute" },
             "externalSlot": { "enum": ["used", "reserved"] },
@@ -695,9 +695,8 @@
           },
           "allOf": [
             { "if": { "properties": { "operation": { "const": "add" } } }, "then": { "required": ["capability"] } },
-            { "if": { "properties": { "operation": { "const": "raise" } } }, "then": { "required": ["max"] } },
             { "if": { "properties": { "operation": { "const": "addAndReduce" } } }, "then": { "required": ["add", "reduce"] } },
-            { "if": { "properties": { "operation": { "const": "replace" } } }, "then": { "required": ["newLevel", "replaceLevel1Clause"] } }
+            { "if": { "properties": { "operation": { "const": "replace" } } }, "then": { "required": ["newLevel"] } }
           ]
         },
         "movePower": {
@@ -846,17 +845,13 @@
         "removeFatigue": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["type", "target"],
-          "properties": {
-            "type": { "const": "removeFatigue" },
-            "target": { "type": "string", "minLength": 1 },
-            "requiresFatigued": { "type": "boolean" }
-          }
+          "required": ["type"],
+          "properties": { "type": { "const": "removeFatigue" }, "target": { "enum": ["regroupTarget"] }, "requiresFatigued": { "type": "boolean" } }
         },
         "restoreEffort": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["type", "amount"],
+          "required": ["type"],
           "properties": {
             "type": { "const": "restoreEffort" },
             "amount": { "type": "integer", "minimum": 1, "maximum": 2 },
@@ -864,7 +859,7 @@
             "capWhenFatigued": { "type": "integer", "minimum": 0, "maximum": 2 },
             "neverReduce": { "type": "boolean" },
             "trigger": { "type": "string", "minLength": 1 },
-            "target": { "type": "string", "minLength": 1 }
+            "target": { "enum": ["secondCommittedCreature"] }
           }
         },
         "restrictRole": {
@@ -888,7 +883,7 @@
           "properties": {
             "type": { "const": "reveal" },
             "target": { "enum": ["preparedPlan", "faceDownCreatureOrPreparedPlan"] },
-            "count": { "type": "integer", "minimum": 1 },
+            "count": { "type": "integer", "minimum": 1, "maximum": 2 },
             "situations": { "type": "integer", "minimum": 1 },
             "requiresPlanRemainsFaceDown": { "type": "boolean" },
             "onActionNotResolved": { "type": "string", "minLength": 1 },
@@ -912,7 +907,7 @@
         "satisfyClause": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["type", "choice", "externalSlot"],
+          "required": ["type"],
           "properties": {
             "type": { "const": "satisfyClause" },
             "choice": { "type": "string", "minLength": 1 },

@@ -572,6 +572,8 @@ SECTIONS = [
 
 
 def main() -> int:
+    if os.environ.get("RC1_DATA_DIR"):
+        print(f"data dir: {DATA} (RC1_DATA_DIR override)")
     ctx = Ctx()
     try:
         load(ctx)
