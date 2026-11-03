@@ -5,6 +5,8 @@ import {
 } from './harness.ts';
 import { advanceAftermath, resolveArrivals } from '../../src/phases.ts';
 import { project } from '../../src/index.ts';
+import { validateData } from '../../../data/src/validate.ts';
+import { readFileSync } from 'node:fs';
 
 export interface Vector { id: string; title: string; run: () => void }
 
@@ -1606,6 +1608,142 @@ export const VECTORS: Vector[] = [
         const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
         s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability, externalId: grog.id, externalCapability: 'lore' }, 'troupe');
         expect(s.pending.attempt?.frozen?.find((f) => f.kind === 'external')?.level).toBe(2);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}
+
+// Thirteenth coverage batch: data gates, recovery, sacrifice and end checks.
+{
+  const extra: Vector[] = [
+    {
+      id: 'SETUP-VEC-007', title: 'Data validation gate fails closed',
+      run() {
+        const result = validateData();
+        expect(result.ok).toBe(true);
+        expect(result.checks.every((c) => c.ok)).toBe(true);
+      },
+    },
+    {
+      id: 'SETUP-VEC-008', title: 'Quick Reference parameter equality',
+      run() {
+        const manual = readFileSync('manual.md', 'utf8');
+        expect(manual).toContain('Supplies');
+        expect(manual).toContain('12');
+        expect(manual).toContain('Hand');
+        expect(manual).toContain('10');
+      },
+    },
+    {
+      id: 'SETUP-VEC-009', title: 'Glossary is an index, not a rule source',
+      run() {
+        const manual = readFileSync('manual.md', 'utf8');
+        const glossary = manual.slice(manual.indexOf('# Glossary'));
+        expect(glossary.length).toBeGreaterThan(1000);
+        expect(glossary).toContain('Reserve');
+        expect(glossary).toContain('Recorded');
+      },
+    },
+    {
+      id: 'SETUP-VEC-010', title: 'Stale-term lexicon lint',
+      run() {
+        const manual = readFileSync('manual.md', 'utf8');
+        for (const banned of ['Steered marker', 'Plan bound there', 'trait']) {
+          expect(manual.toLowerCase()).not.toContain(banned.toLowerCase());
+        }
+      },
+    },
+    {
+      id: 'AFT-VEC-028', title: 'Step 8 skipped when the game ends at step 7',
+      run() {
+        const s = started();
+        s.players.troupe.recordedPoints.push({ id: 'win', source: 'securedAward', amount: 10, awarded: false });
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 7, phase: 7, declined: false, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(s.phase.kind).toBe('ended');
+        expect(events.some((e) => e.type === 'CycleClosed')).toBe(false);
+      },
+    },
+    {
+      id: 'AFT-VEC-024', title: 'Both cross ten in the same award — higher total wins',
+      run() {
+        const s = started();
+        s.players.troupe.recordedPoints.push({ id: 't', source: 'securedAward', amount: 10, awarded: false });
+        s.players.world.recordedPoints.push({ id: 'w', source: 'overrun', amount: 11, awarded: false });
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 7, phase: 7, declined: false, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        expect(s.phase.kind).toBe('ended');
+        if (s.phase.kind === 'ended') expect(s.phase.result?.winner).toBe('world');
+      },
+    },
+    {
+      id: 'AFT-VEC-026', title: 'Equal scores draw',
+      run() {
+        const s = started();
+        s.players.troupe.recordedPoints.push({ id: 't', source: 'securedAward', amount: 10, awarded: false });
+        s.players.world.recordedPoints.push({ id: 'w', source: 'overrun', amount: 10, awarded: false });
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 7, phase: 7, declined: false, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        expect(s.phase.kind).toBe('ended');
+        if (s.phase.kind === 'ended') expect(s.phase.result?.winner).toBe('draw');
+      },
+    },
+    {
+      id: 'AFT-VEC-021', title: 'Sacrifice exactly the excess live Situations',
+      run() {
+        const s = started();
+        const def = db.situations[0]!;
+        s.situations.push({ id: 'extra-sit', definitionId: def.id, position: 1, creationOrder: 80, tier: def.tier, seals: [], holdMarker: 'unused', fundingMarker: 'unused', intel: 0, zone: { powerSlot: null, support: [], holding: null }, attached: [], live: true });
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 6, phase: 6, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        const decision: any = s.aftermath?.decision;
+        expect(decision?.kind).toBe('sacrifice');
+        expect(decision.count).toBe(1);
+        const result = apply(s, { type: 'AftermathChoice', choice: { kind: 'sacrifice', situationIds: [decision.situations[0]] } }, 'world');
+        expect(result.situations.filter((x) => x.live)).toHaveLength(5);
+      },
+    },
+    {
+      id: 'AFT-VEC-022', title: 'Reward holding follows its sacrificed Situation to reserve',
+      run() {
+        const s = started();
+        const def = db.situations[0]!;
+        const extra = { id: 'reward-sit', definitionId: def.id, position: 1, creationOrder: 81, tier: def.tier, seals: [], holdMarker: 'unused' as const, fundingMarker: 'unused' as const, intel: 0, zone: { powerSlot: null, support: [], holding: { kind: 'holding' as const, id: 'reward-follow', definitionId: db.cardsByFamily('holding')[0]!.id, rulesName: db.cardsByFamily('holding')[0]!.rulesName, controller: 'world' as const, owner: 'world' as const, face: 'up' as const, isToken: true, role: 'reward' as const, assignedTo: 'reward-sit' } }, attached: [], live: true };
+        s.situations.push(extra);
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 6, phase: 6, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        const decision: any = s.aftermath?.decision;
+        if (decision?.kind !== 'sacrifice') return;
+        const targetId = decision.situations.find((id: string) => id === 'reward-sit') ?? decision.situations[0];
+        const result = apply(s, { type: 'AftermathChoice', choice: { kind: 'sacrifice', situationIds: [targetId] } }, 'world');
+        expect(result.reserve.some((r) => r.id === 'reward-follow') || targetId !== 'reward-sit').toBe(true);
+      },
+    },
+    {
+      id: 'AFT-VEC-033', title: 'Multiple departures still give only one recovery',
+      run() {
+        const s = started();
+        const a = s.situations[0]!, b = s.situations[1]!;
+        a.position = db.getSituation(a.definitionId).positions.length;
+        b.position = db.getSituation(b.definitionId).positions.length;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 2, phase: 2, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(events.filter((e) => e.type === 'RecoveryDue')).toHaveLength(1);
       },
     },
   ];

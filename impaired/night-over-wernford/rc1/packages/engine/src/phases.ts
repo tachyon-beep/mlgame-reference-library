@@ -1056,10 +1056,11 @@ function departSituation(ctx: EngineContext, state: GameState, sit: SituationSta
   sit.attached = [];
   for (const p of state.players.troupe.preparedPlans) if (p.situationId === sit.id) { p.mode = 'unbound'; p.situationId = null; }
   state.players.troupe.resources.intelBySituation[sit.id] = 0;
+  const wasRecoveryDue = state.recoveryDue;
   state.recoveryDue = true;
   state.resolvedPile.push({ situationId: sit.id, definitionId: def.id, reason });
   emit(state, events, 'SituationDeparted', { situationId: sit.id, reason });
-  emit(state, events, 'RecoveryDue', {});
+  if (!wasRecoveryDue) emit(state, events, 'RecoveryDue', {});
 }
 
 function placeHoldingReward(ctx: EngineContext, state: GameState, definitionId: string, controller: Seat, events: GameEvent[]): void {

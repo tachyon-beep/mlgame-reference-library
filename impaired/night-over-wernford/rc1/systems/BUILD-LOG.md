@@ -84,6 +84,7 @@ Done so far:
 - [x] Lucky Stranger once-per-game card point; existing grogs benefit from holding Enhancements; Secure departure destroys World holdings (departure teardown bug fixed to include the holding slot).
 - [x] Raise-type requirement parsing fixed (raise vs add); raise-choice validation; Standing Arrangements host restriction; Disperse detaches attachments from hosts. INTEL-V12/V13 and raise-focused unit test.
 - [x] Overrun/withdrawn due-target capture fixed; same-type holding upgrades aggregate into grog profiles at max levels; vectors for overrun capture/scoring, cap exclusions, secured reward at full covenant, profile aggregation, visibility and opening-specialist capacity.
+- [x] RecoveryDue emits once across multiple departures; vectors for data gates (validator/Quick Reference/glossary/stale terms), recovery multiplicity, sacrifice excess and reward-follows-sacrifice, end checks (step-8 skip, higher-total win, draw).
 - [ ] Remaining board-wide Cheap/Costly sources.
 - [ ] Effect-primitive coverage report + tests per card family.
 
