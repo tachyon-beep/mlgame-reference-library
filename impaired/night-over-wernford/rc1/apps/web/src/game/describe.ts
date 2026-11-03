@@ -3,7 +3,7 @@
  * Situation and piece names and are never shown raw. Unknown events fall back to their title
  * plus any plain (non-id) values.
  */
-import { cardName, pieceIndex, pieceName, situationName, type AnyState, type CardData } from './model.ts';
+import { cardName, faceDownPowerLabel, pieceIndex, pieceName, situationName, type AnyState, type CardData } from './model.ts';
 
 export interface DescribeContext { data: CardData; state: AnyState | null }
 
@@ -50,7 +50,9 @@ function sentenceFor(e: any, ctx: DescribeContext): string {
     case 'PlanPrepared': return `${seat(p.seat)} prepared Plan #${p.marker} at ${sit(p.situationId)}.`;
     case 'PlanReclaimed': return `${seat(p.seat)} reclaimed Plan #${p.marker}.`;
     case 'DayPlanPlayed': return `${seat(p.seat)} played ${card(p.cardId)}.`;
-    case 'PowerDeployed': return `${card(p.definitionId)} deployed at ${sit(p.situationId)}.`;
+    case 'PowerDeployed': return p.definitionId && p.definitionId !== 'hidden'
+      ? `${card(p.definitionId)} deployed at ${sit(p.situationId)}.`
+      : `${faceDownPowerLabel(data, pieces.get(String(p.powerId)))} was deployed at ${sit(p.situationId)}.`;
     case 'ToolDeployed': return `${card(p.definitionId)} joins the covenant's equipment.`;
     case 'PermanentAttached': return `${card(p.definitionId)} attached to ${pieces.has(String(p.hostId)) ? piece(p.hostId) : sit(p.hostId)}.`;
     case 'GrogCreated': return `${seat(p.seat)} hired ${p.profile ?? 'a grog'}.`;

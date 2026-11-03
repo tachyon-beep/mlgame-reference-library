@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CmdButton, GateNote, type PanelProps } from '../controls.tsx';
+import { legalInput } from '../gate.ts';
 import { cardName, emptyHoldingZones, liveSituations, pieceName, situationLabel, situationName, worldRewardProblem } from '../model.ts';
 
 const AFTERMATH_STEPS = ['Containment', 'Capture outcomes', 'Departures and awards', 'Hold', 'Situation-income cap', 'Capacity', 'Award and end check', 'Close the cycle'];
@@ -28,7 +29,7 @@ export function AftermathPanel(props: PanelProps) {
   );
 }
 
-function Decision({ state, seat, data, gate, send }: PanelProps) {
+function Decision({ state, seat, data, gate, send, legal }: PanelProps) {
   const decision = state.aftermath.decision;
   const [discardHolding, setDiscardHolding] = useState('');
   const [rewardDest, setRewardDest] = useState<Record<number, string>>({});
@@ -80,12 +81,14 @@ function Decision({ state, seat, data, gate, send }: PanelProps) {
 
   if (decision.kind === 'cap') {
     const total = decision.candidates.filter((c: any) => capPick.includes(c.id)).reduce((n: number, c: any) => n + c.amount, 0);
+    // The engine reports the maximal whole-award total it will accept.
+    const required: number | undefined = legalInput(legal, 'AftermathChoice:cap')?.requiredTotal;
     return (
       <div className="form">
         <h3>Situation income cap</h3>
-        <p>Select whole Situation-income awards, up to {decision.cap}, as close to the cap as possible.</p>
+        <p>Select whole Situation-income awards, up to {decision.cap}, as close to the cap as possible{required !== undefined ? ` (the maximal total is ${required})` : ''}.</p>
         {decision.candidates.map((c: any) => <label key={c.id} className="check"><input type="checkbox" checked={capPick.includes(c.id)} onChange={(e) => setCapPick(e.target.checked ? [...capPick, c.id] : capPick.filter((x) => x !== c.id))} />{c.source === 'hold' ? 'Hold' : 'Conclusion'} {c.amount} — {situationName(data, state, c.situationId)}</label>)}
-        <CmdButton gate={g} extraDisabled={total > decision.cap} extraReason="Over the cap." onClick={() => { send({ type: 'AftermathChoice', choice: { kind: 'cap', pointIds: capPick } }); setCapPick([]); }}>Pay selected ({total}/{decision.cap})</CmdButton>
+        <CmdButton gate={g} extraDisabled={total > decision.cap || (required !== undefined && total !== required)} extraReason={total > decision.cap ? 'Over the cap.' : `Choose whole awards totalling ${required}.`} onClick={() => { send({ type: 'AftermathChoice', choice: { kind: 'cap', pointIds: capPick } }); setCapPick([]); }}>Pay selected ({total}/{decision.cap})</CmdButton>
       </div>
     );
   }

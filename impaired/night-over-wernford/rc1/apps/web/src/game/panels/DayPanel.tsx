@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { CmdButton, IntelSpender, SituationSelect, type PanelProps } from '../controls.tsx';
 import {
-  CAPS, attachmentHosts, cardName, dayPlanNeeds, dispersableTargets, emptyHoldingZones, emptyPowerSlots,
+  CAPS, attachmentHosts, cardName, dayPlanNeeds, dispersableTargets, emptyHoldingZones, emptyPowerSlots, enhanceTargets,
   faceDownItemsAt, liveSituations, myPreparedPlans, pieceName, planKey, planLabel, recruitProfiles,
   recruitSituations, resolveSituationId, situationName,
 } from '../model.ts';
@@ -40,6 +40,7 @@ function HandRow({ state, seat, data, gate, send, cardId, index, defaultSituatio
   const family = def?.family;
   const [sit, setSit] = useState('');
   const [host, setHost] = useState('');
+  const [powerFace, setPowerFace] = useState<'up' | 'down'>('up');
   const act = (action: any) => send({ type: 'DayAction', action });
   let controls: ReactNode = null;
   if (windowKind === 'dayOnly' || windowKind === 'dayAction') {
@@ -48,16 +49,18 @@ function HandRow({ state, seat, data, gate, send, cardId, index, defaultSituatio
     const sitId = resolveSituationId(state, sit, defaultSituationId);
     controls = <>
       <SituationSelect state={state} data={data} label={`Prepare ${cardName(data, cardId)} at`} value={sitId} onChange={setSit} />
-      <CmdButton gate={gate(day('PreparePlan'))} extraDisabled={!sitId || myPreparedPlans(state, seat).length >= 3} extraReason="Prepared-Plan limit reached (3)." onClick={() => act({ kind: 'PreparePlan', cardId, situationId: sitId })}>Prepare here</CmdButton>
+      <CmdButton gate={gate(day('PreparePlan'), cardId)} extraDisabled={!sitId} extraReason="Choose a Situation." onClick={() => act({ kind: 'PreparePlan', cardId, situationId: sitId })}>Prepare here</CmdButton>
     </>;
   } else if (family === 'tool') {
-    controls = <CmdButton gate={gate(day('DeployCard'))} onClick={() => act({ kind: 'DeployCard', cardId })}>Deploy tool</CmdButton>;
+    controls = <CmdButton gate={gate(day('DeployCard'), cardId)} onClick={() => act({ kind: 'DeployCard', cardId })}>Deploy tool</CmdButton>;
   } else if (family === 'worldPower') {
     const slots = liveSituations(state).filter((s) => !s.zone.powerSlot || (s.zone.powerSlot.isToken && s.zone.powerSlot.controller === seat && s.zone.powerSlot.rulesName === def?.rulesName));
     const sitId = slots.some((s) => s.id === sit) ? sit : slots.some((s) => s.id === defaultSituationId) ? defaultSituationId : slots[0]?.id ?? '';
     controls = <>
       <SituationSelect state={state} data={data} situations={slots} label={`Deploy ${cardName(data, cardId)} at`} value={sitId} onChange={setSit} />
-      <CmdButton gate={gate(day('DeployCard'))} extraDisabled={!sitId} extraReason="No free power slot." onClick={() => act({ kind: 'DeployCard', cardId, situationId: sitId })}>Deploy power</CmdButton>
+      {/* A World power Deployed from hand may enter face down (manual ch. 9); its identity stays private. */}
+      <select aria-label={`Deploy ${cardName(data, cardId)} face`} value={powerFace} onChange={(e) => setPowerFace(e.target.value as 'up' | 'down')}><option value="up">face up</option><option value="down">face down (hidden)</option></select>
+      <CmdButton gate={gate(day('DeployCard'), cardId)} extraDisabled={!sitId} extraReason="No free power slot." onClick={() => act({ kind: 'DeployCard', cardId, situationId: sitId, ...(powerFace === 'down' ? { faceDown: true } : {}) })}>Deploy power</CmdButton>
     </>;
   } else if (family === 'attachedPermanent') {
     const hosts = attachmentHosts(data, state, def);
@@ -67,7 +70,7 @@ function HandRow({ state, seat, data, gate, send, cardId, index, defaultSituatio
         <option value="">host ({String(def?.host ?? 'choose')})…</option>
         {hosts.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}
       </select>
-      <CmdButton gate={gate(day('DeployCard'))} extraDisabled={!hostId} extraReason="Choose a host." onClick={() => act({ kind: 'DeployCard', cardId, targetId: hostId })}>Deploy attachment</CmdButton>
+      <CmdButton gate={gate(day('DeployCard'), cardId)} extraDisabled={!hostId} extraReason="Choose a host." onClick={() => act({ kind: 'DeployCard', cardId, targetId: hostId })}>Deploy attachment</CmdButton>
     </>;
   }
   return (
@@ -96,9 +99,7 @@ function DayPlanComposer({ state, seat, data, gate, send, cardId, index }: Panel
   const [planId, setPlanId] = useState('');
   const [dest, setDest] = useState('');
   const hand: string[] = state.players[seat]?.hand ?? [];
-  const myHoldings: any[] = seat === 'troupe'
-    ? state.covenant?.holdings ?? []
-    : liveSituations(state).flatMap((s) => s.zone.holding?.controller === 'world' ? [s.zone.holding] : []);
+  const holdingTargets = enhanceTargets(data, state, card, seat);
   const revealItems = liveSituations(state).flatMap((s) => faceDownItemsAt(state, s.id, seat).map((i) => ({ ...i, name: `${i.name} at ${situationName(data, state, s.id)}` })));
   const worldPowers = liveSituations(state).flatMap((s) => s.zone.powerSlot?.controller === 'world' ? [{ ...s.zone.powerSlot, situationId: s.id }] : []);
   const troupePlans = (state.players.troupe.preparedPlans ?? []).filter((p: any) => p.mode === 'placed');
@@ -128,7 +129,7 @@ function DayPlanComposer({ state, seat, data, gate, send, cardId, index }: Panel
       {needs.mode && <select aria-label={`${card?.rulesName} mode`} value={mode} onChange={(e) => setMode(e.target.value)}><option value="">create or enhance (auto)</option><option value="create">create</option><option value="enhance">enhance</option></select>}
       {needs.holdingNames && <select aria-label={`${card?.rulesName} holding`} value={holdingName} onChange={(e) => setHoldingName(e.target.value)}><option value="">holding…</option>{needs.holdingNames.map((n) => <option key={n} value={n}>{n}</option>)}</select>}
       {needs.holdingZone && mode !== 'enhance' && <SituationSelect state={state} data={data} situations={emptyHoldingZones(state)} label={`${card?.rulesName} zone`} value={zone} onChange={setZone} placeholder="empty holding slot…" />}
-      {needs.enhanceHolding && <select aria-label={`${card?.rulesName} target holding`} value={holdingId} onChange={(e) => setHoldingId(e.target.value)}><option value="">your holding…</option>{myHoldings.map((h: any) => <option key={h.id} value={h.id}>{h.rulesName}</option>)}</select>}
+      {needs.enhanceHolding && <select aria-label={`${card?.rulesName} target holding`} value={holdingId} onChange={(e) => setHoldingId(e.target.value)}><option value="">holding to enhance…</option>{holdingTargets.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}</select>}
       {needs.enhanceCapabilities && needs.enhanceCapabilities.length > 1 && (needs.enhanceHolding || mode === 'enhance') && <select aria-label={`${card?.rulesName} capability`} value={capability} onChange={(e) => setCapability(e.target.value)}><option value="">capability…</option>{needs.enhanceCapabilities.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
       {needs.discardCount && <span className="checks" aria-label={`${card?.rulesName} discards`}>{hand.map((c, i) => i === index ? null : <label key={`${c}-${i}`} className="check"><input type="checkbox" checked={discards.includes(i)} onChange={(e) => setDiscards(e.target.checked ? [...discards, i] : discards.filter((x) => x !== i))} />discard {cardName(data, c)}</label>)}</span>}
       {needs.revealCount && Array.from({ length: needs.revealCount }, (_, k) => (
@@ -140,7 +141,7 @@ function DayPlanComposer({ state, seat, data, gate, send, cardId, index }: Panel
       {needs.movePower && <select aria-label={`${card?.rulesName} power`} value={powerId} onChange={(e) => setPowerId(e.target.value)}><option value="">power in play…</option>{worldPowers.map((p: any) => <option key={p.id} value={p.id}>{pieceName(p)} at {situationName(data, state, p.situationId)}</option>)}</select>}
       {needs.movePlan && <select aria-label={`${card?.rulesName} Plan`} value={planId} onChange={(e) => setPlanId(e.target.value)}><option value="">prepared Plan…</option>{troupePlans.map((p: any) => <option key={planKey(p)} value={planKey(p)}>{planLabel(data, state, p)}</option>)}</select>}
       {(needs.movePower || needs.movePlan) && <SituationSelect state={state} data={data} situations={needs.movePower ? emptyPowerSlots(state) : liveSituations(state)} label={`${card?.rulesName} destination`} value={dest} onChange={setDest} placeholder="destination…" />}
-      <CmdButton gate={gate('DayAction:PlayDayPlan')} extraDisabled={missing.length > 0} extraReason={`Choose: ${missing.join(', ')}`} onClick={() => send({ type: 'DayAction', action: { kind: 'PlayDayPlan', cardId, choices } })}>Play</CmdButton>
+      <CmdButton gate={gate('DayAction:PlayDayPlan', cardId)} extraDisabled={missing.length > 0} extraReason={`Choose: ${missing.join(', ')}`} onClick={() => send({ type: 'DayAction', action: { kind: 'PlayDayPlan', cardId, choices } })}>Play</CmdButton>
     </span>
   );
 }
@@ -191,7 +192,7 @@ function WorldActions({ state, data, gate, send, sitId }: PanelProps & { sitId: 
             {relocatables.map((r: any) => <option key={r.id} value={r.id}>{pieceName(r)}{r.face === 'down' ? ' (face down)' : ''} — {r.at ? situationName(data, state, r.at) : 'reserve'}</option>)}
           </select>
           <SituationSelect state={state} data={data} label="Relocate destination" value={relocateDest} onChange={setRelocateDest} placeholder="destination…" />
-          <CmdButton gate={gate(day('RelocatePiece'))} extraDisabled={!relocatePiece || !relocateDest} extraReason="Choose a piece and destination." onClick={() => act({ kind: 'RelocatePiece', pieceId: relocatePiece, destinationSituationId: relocateDest })}>Relocate</CmdButton>
+          <CmdButton gate={gate(day('RelocatePiece'), relocatePiece || undefined)} extraDisabled={!relocatePiece || !relocateDest} extraReason="Choose a piece and destination." onClick={() => act({ kind: 'RelocatePiece', pieceId: relocatePiece, destinationSituationId: relocateDest })}>Relocate</CmdButton>
         </div>
       )}
       {worldHoldings.length > 0 && (
@@ -200,7 +201,7 @@ function WorldActions({ state, data, gate, send, sitId }: PanelProps & { sitId: 
             {worldHoldings.map((h: any) => <option key={h.id} value={h.id}>{h.rulesName} — {situationName(data, state, h.situationId)}</option>)}
           </select>
           {holdingCard?.grogProfile?.capabilityChoice && <select aria-label="Hire capability" value={hireCap} onChange={(e) => setHireCap(e.target.value)}>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
-          <CmdButton gate={gate(day('HireGrog'))} onClick={() => act({ kind: 'HireGrog', holdingId, ...(holdingCard?.grogProfile?.capabilityChoice ? { choices: { capability: hireCap } } : {}) })}>World Hire</CmdButton>
+          <CmdButton gate={gate(day('HireGrog'), holdingId)} onClick={() => act({ kind: 'HireGrog', holdingId, ...(holdingCard?.grogProfile?.capabilityChoice ? { choices: { capability: hireCap } } : {}) })}>World Hire</CmdButton>
         </div>
       )}
       <div className="row">
@@ -259,7 +260,7 @@ function TroupeActions(props: PanelProps & { sitId: string }) {
       {held.length > 0 && (
         <div className="row">
           {held.some((h) => data.byId[h.definitionId]?.grogProfile?.capabilityChoice) && <select aria-label="Hire capability" value={hireCap} onChange={(e) => setHireCap(e.target.value)}>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
-          {held.map((h: any) => <CmdButton key={h.id} gate={gate(day('HireGrog'))} onClick={() => act({ kind: 'HireGrog', holdingId: h.id, ...(data.byId[h.definitionId]?.grogProfile?.capabilityChoice ? { choices: { capability: hireCap } } : {}) })}>Hire at {h.rulesName}</CmdButton>)}
+          {held.map((h: any) => <CmdButton key={h.id} gate={gate(day('HireGrog'), h.id)} onClick={() => act({ kind: 'HireGrog', holdingId: h.id, ...(data.byId[h.definitionId]?.grogProfile?.capabilityChoice ? { choices: { capability: hireCap } } : {}) })}>Hire at {h.rulesName}</CmdButton>)}
         </div>
       )}
       <IntelSpender {...props} defaultSituationId={sitId} />
@@ -278,7 +279,7 @@ function ReclaimRow({ state, seat, data, gate, send }: PanelProps) {
         <option value="">prepared Plan…</option>
         {plans.map((p: any) => <option key={planKey(p)} value={planKey(p)}>{planLabel(data, state, p)}</option>)}
       </select>
-      <CmdButton gate={gate(day('ReclaimPlan'))} extraDisabled={!value} extraReason="Choose a Plan." onClick={() => send({ type: 'DayAction', action: { kind: 'ReclaimPlan', planId: value } })}>Reclaim Plan</CmdButton>
+      <CmdButton gate={gate(day('ReclaimPlan'), value || undefined)} extraDisabled={!value} extraReason="Choose a Plan." onClick={() => send({ type: 'DayAction', action: { kind: 'ReclaimPlan', planId: value } })}>Reclaim Plan</CmdButton>
     </div>
   );
 }

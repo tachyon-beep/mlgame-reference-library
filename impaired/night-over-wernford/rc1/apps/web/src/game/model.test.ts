@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { describeEvent } from './describe.ts';
-import { fallbackGate, makeGate } from './gate.ts';
+import { fallbackGate, legalExample, makeGate } from './gate.ts';
 import {
+  allocationExternals, attachmentHosts, enhanceTargets, routeCapabilities, stunTargets,
   attemptReplyOptions, dayPlanNeeds, dispersableTargets, intelItemsAt, myPreparedPlans, resolveSituationId,
   worldRewardProblem, type CardData, carriedMatchingSources, situationKeywords,
 } from './model.ts';
@@ -107,12 +108,112 @@ describe('client view-model', () => {
     expect(fallbackGate(s, 'troupe', 'ChooseDawnRefill').enabled).toBe(false);
   });
 
-  it('D4: legal descriptors narrow the fallback and carry their reason', () => {
+  it('D4: legal descriptors are authoritative and carry their reason', () => {
     const s = baseState();
-    const gate = makeGate(s, 'troupe', [{ commandType: 'DayAction:Disperse', enabled: false, reason: 'Disperse costs 3 Supplies.' }]);
+    const legal = [
+      { commandType: 'DayAction:Disperse', enabled: false, reason: 'Disperse costs 3 Supplies.' },
+      { commandType: 'Pass', enabled: true },
+      { commandType: 'DayAction:DeployCard', enabled: true, input: { example: { type: 'DayAction', action: { kind: 'DeployCard', cardId: 'a' } }, options: [{ key: 'a', example: { type: 'DayAction', action: { kind: 'DeployCard', cardId: 'a' } } }] } },
+    ];
+    const gate = makeGate(s, 'troupe', legal);
     expect(gate('DayAction:Disperse')).toEqual({ enabled: false, reason: 'Disperse costs 3 Supplies.' });
     expect(gate('Pass').enabled).toBe(true);
-    expect(makeGate(s, 'troupe', [], false)('Pass').enabled).toBe(false);
+    // A command the engine did not list is disabled, even if the seat rules would allow it.
+    expect(gate('DayAction:GainSupplies')).toEqual({ enabled: false, reason: 'Not available right now.' });
+    // Grouped descriptors gate individual cards by option key.
+    expect(gate('DayAction:DeployCard', 'a').enabled).toBe(true);
+    expect(gate('DayAction:DeployCard', 'b')).toMatchObject({ enabled: false });
+    expect(legalExample(legal, 'DayAction:DeployCard', 'a').action.cardId).toBe('a');
+    expect(makeGate(s, 'troupe', legal, false)('Pass').enabled).toBe(false);
+    expect(makeGate(s, 'observer', legal)('Pass').enabled).toBe(false);
+  });
+
+  it('D4: seat rules apply only when no descriptors arrived', () => {
+    const s = baseState();
+    expect(makeGate(s, 'troupe', undefined)('DayAction:GainSupplies').enabled).toBe(true);
+    expect(makeGate(s, 'troupe', [])('DayAction:GainSupplies').enabled).toBe(true);
+    expect(makeGate(s, 'world', undefined)('Pass')).toMatchObject({ enabled: false, reason: 'Not your turn.' });
+  });
+
+  it('face-down PowerDeployed names no card unless the owner\'s projection has it', () => {
+    const s = baseState();
+    expect(describeEvent({ type: 'PowerDeployed', payload: { situationId: 's1', powerId: 'pw-9', face: 'down' } }, { data, state: s }))
+      .toBe('Power Deployed — A face-down power was deployed at The Levy.');
+    s.situations[0].zone.powerSlot = { id: 'pw-9', kind: 'power', face: 'down', definitionId: 'bound-savant', rulesName: 'Bound Savant', controller: 'world' };
+    expect(describeEvent({ type: 'PowerDeployed', payload: { situationId: 's1', powerId: 'pw-9', face: 'down' } }, { data, state: s }))
+      .toBe('Power Deployed — A face-down power (Bound Savant) was deployed at The Levy.');
+    expect(describeEvent({ type: 'PowerDeployed', payload: { situationId: 's1', powerId: 'pw-9', face: 'up', definitionId: 'bound-savant' } }, { data, state: s }))
+      .toBe('Power Deployed — Bound Savant deployed at The Levy.');
+  });
+
+  it('Enhance targets list both controllers\' holdings, labelled by controller', () => {
+    const s = baseState();
+    s.covenant.holdings = [{ id: 'h-t', rulesName: 'Mill', controller: 'troupe' }];
+    s.situations[1].zone.holding = { id: 'h-w', rulesName: 'Mill', controller: 'world' };
+    s.situations[0].zone.holding = { id: 'h-x', rulesName: 'Tavern', controller: 'world' };
+    const any = { behaviour: { primitives: [{ type: 'enhanceHolding', holdingName: 'anyHolding' }] } };
+    expect(enhanceTargets(data, s, any, 'troupe').map((h) => h.name)).toEqual(['Mill (yours, covenant)', 'Tavern (World, The Levy)', 'Mill (World, Open Tables)']);
+    const mill = { behaviour: { primitives: [{ type: 'enhanceHolding', holdingName: 'Mill' }] } };
+    expect(enhanceTargets(data, s, mill, 'world').map((h) => h.id)).toEqual(['h-t', 'h-w']);
+    expect(enhanceTargets(data, s, mill, 'world')[0]!.name).toBe('Mill (Troupe, covenant)');
+  });
+
+  it('Standing Arrangements hosts are Failing Market Situations while one is live', () => {
+    const d: CardData = { ...data, byId: { ...data.byId, 'sit-b': { id: 'sit-b', name: 'Open Tables', district: { factionId: 'failing-market' } } } };
+    const s = baseState();
+    const card = { id: 'standing-arrangements', rulesName: 'Standing Arrangements', host: 'any live Situation' };
+    expect(attachmentHosts(d, s, card).map((h) => h.id)).toEqual(['s2']);
+    s.situations[1].live = false;
+    expect(attachmentHosts(d, s, card).map((h) => h.id)).toEqual(['s1']);
+    expect(attachmentHosts(d, baseState(), { host: 'any live Situation', rulesName: 'Writ' }).map((h) => h.id)).toEqual(['s1', 's2']);
+  });
+});
+
+describe('Night allocation and Stun pickers', () => {
+  const d: CardData = {
+    cards: [], situations: [],
+    byId: {
+      hob: { id: 'hob', anchor: [{ capability: 'lore', level: 1 }, { capability: 'magic', level: 1 }] },
+      sneak: { id: 'sneak', rulesName: 'Sneak', capabilities: [{ capability: 'stealth', level: 2 }] },
+      brute: { id: 'brute', rulesName: 'Brute', capabilities: [{ capability: 'force', level: 2 }] },
+      kit: { id: 'kit', rulesName: 'Quiet Passage Kit', behaviour: { primitives: [{ type: 'toolProfile', contribution: [{ capability: 'stealth', level: 2 }] }] } },
+      reply: { id: 'reply', rulesName: 'Hold the Result' },
+    },
+  };
+  function nightState(): any {
+    return {
+      situations: [{ id: 's1', live: true, zone: { powerSlot: null, support: [{ id: 'g-hob', kind: 'grog', definitionId: 'hob', face: 'up' }], holding: null } }],
+      night: { party: ['c1', 'c2', 'c3'], carried: ['t1', 'g1'] },
+      equipment: [{ id: 't1', kind: 'tool', definitionId: 'kit', used: false }, { id: 't2', kind: 'tool', definitionId: 'kit', used: false }],
+      covenant: { grogs: [{ id: 'g1', kind: 'grog', rulesName: 'Lookout', capabilities: [{ capability: 'stealth', level: 1 }], used: false }] },
+      players: { troupe: { creatures: [
+        { id: 'c1', rulesName: 'Leader', definitionId: 'sneak', effort: 2 },
+        { id: 'c2', rulesName: 'Sneak', definitionId: 'sneak', effort: 1 },
+        { id: 'c3', rulesName: 'Brute', definitionId: 'brute', effort: 1 },
+      ] } },
+      pending: { attempt: { step: 2, leaderId: 'c1', requirements: [{ capability: 'stealth', level: 2 }] } },
+    };
+  }
+  it('Stun offers matching non-leaders and unused carried tools or Troupe grogs', () => {
+    const s = nightState();
+    expect(stunTargets(d, s).map((t) => t.id)).toEqual(['c2', 't1', 'g1']);
+    s.covenant.grogs[0].stunned = true; s.equipment[0].used = true;
+    expect(stunTargets(d, s).map((t) => t.id)).toEqual(['c2']);
+  });
+  it('anchor clauses come from the declared pair or the target\'s printed anchor', () => {
+    const s = nightState();
+    s.pending.attempt = { kind: 'anchor', anchorTargetId: 'g-hob', requirements: [] };
+    expect(routeCapabilities(d, s)).toEqual(['lore', 'magic']);
+    s.pending.attempt.anchorPair = { a: 'force', b: 'influence' };
+    expect(routeCapabilities(d, s)).toEqual(['force', 'influence']);
+  });
+  it('external sources never list uncarried equipment; the engine list wins when present', () => {
+    const s = nightState();
+    expect(allocationExternals(d, s).map((x) => x.id)).toEqual(['t1', 'g1']);
+    s.night.carried = [];
+    expect(allocationExternals(d, s)).toEqual([]);
+    s.pending.attempt.reply = { planId: 'reply', mode: 'contribute', capabilities: [] };
+    expect(allocationExternals(d, s, { externals: ['reply'] })).toEqual([{ id: 'reply', name: 'Reply Plan: Hold the Result', reply: true }]);
   });
 
   it('D7: event log resolves ids to printed names and never shows raw ids', () => {

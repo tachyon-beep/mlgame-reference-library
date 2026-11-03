@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import type { Gate } from './gate.ts';
+import type { Gate, GateFn, LegalDescriptor } from './gate.ts';
 import { intelItemsAt, liveSituations, resolveSituationId, situationLabel, type AnyState, type CardData } from './model.ts';
 
 /** A command button whose enabled state and reason come from a Gate. */
@@ -21,8 +21,10 @@ export interface PanelProps {
   state: AnyState;
   seat: 'troupe' | 'world';
   data: CardData;
-  gate: (commandType: string) => Gate;
+  gate: GateFn;
   send: (command: any) => void;
+  /** The seat's legal descriptors (undefined when the server sent none). */
+  legal?: LegalDescriptor[];
 }
 
 /** Live Situation picker labelled with printed names. */

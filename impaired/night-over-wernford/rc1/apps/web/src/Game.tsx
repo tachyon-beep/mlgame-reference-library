@@ -15,18 +15,22 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
   const [viewSeat, setViewSeat] = useState<string>(session.seat === 'observer' ? 'observer' : session.hotseat ? 'troupe' : session.seat);
   const [covered, setCovered] = useState<boolean>(Boolean(session.hotseat));
   useEffect(() => { setViewSeat(session.seat === 'observer' ? 'observer' : session.hotseat ? 'troupe' : session.seat); setCovered(Boolean(session.hotseat)); }, [session.gameId, session.hotseat, session.seat]);
-  useEffect(() => { if (session.hotseat) setCovered(true); }, [viewSeat, session.hotseat]);
+  const [replay, setReplay] = useState<{ events: any[] } | null>(null);
+  /** Cover the hot-seat board; the replay modal (seat-private log) closes with it. */
+  const hide = () => { setCovered(true); setReplay(null); };
+  /** Switching the hot-seat viewer covers the board in the same click (no flash of the other seat). */
+  const switchSeat = (s: string) => { if (session.hotseat && s !== viewSeat) hide(); setViewSeat(s); };
   // Auto-hide a revealed hot-seat board after a period without input.
   useEffect(() => {
     if (!session.hotseat || covered) return;
-    let timer = setTimeout(() => setCovered(true), HOTSEAT_IDLE_MS);
-    const reset = () => { clearTimeout(timer); timer = setTimeout(() => setCovered(true), HOTSEAT_IDLE_MS); };
+    let timer = setTimeout(hide, HOTSEAT_IDLE_MS);
+    const reset = () => { clearTimeout(timer); timer = setTimeout(hide, HOTSEAT_IDLE_MS); };
     const kinds = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
     for (const k of kinds) window.addEventListener(k, reset, { passive: true });
     return () => { clearTimeout(timer); for (const k of kinds) window.removeEventListener(k, reset); };
   }, [session.hotseat, covered, viewSeat]);
   const state = sockets.states[viewSeat] ?? (session.hotseat ? null : (sockets.states[session.seat] ?? Object.values(sockets.states)[0] ?? null));
-  const legal = sockets.legal[viewSeat] ?? [];
+  const legal = sockets.legal[viewSeat];
   const events = sockets.events[viewSeat] ?? [];
   const { error, connected, reclaimed, setError } = sockets;
   const [now, setNow] = useState(Date.now());
@@ -35,7 +39,6 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
   const send = (command: any) => sockets.sendTo(viewSeat, command);
   const [table, setTable] = useState<TableInfo | null>(null);
   const [starting, setStarting] = useState(false);
-  const [replay, setReplay] = useState<{ events: any[] } | null>(null);
   const [replayError, setReplayError] = useState('');
   const reclaimCodes = [
     ...(session.reclaimCode ? [{ seat: session.seat === 'world' ? 'World' : 'Troupe', code: session.reclaimCode }] : []),
@@ -77,8 +80,8 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
         <div className="muted">{state ? `${state.phase.kind}${state.phase.stage ? ':' + state.phase.stage : ''} · cycle ${state.meta.cycle} · active ${state.activeSeat ?? '—'}` : 'not started'}</div>
         {session.hotseat && (
           <span className="row" role="group" aria-label="Hot-seat viewer">
-            {(['troupe', 'world'] as const).map((s) => <button key={s} aria-pressed={viewSeat === s} onClick={() => setViewSeat(s)}>{s === 'troupe' ? 'Troupe' : 'World'} view</button>)}
-            <button onClick={() => setCovered(true)}>Hide board</button>
+            {(['troupe', 'world'] as const).map((s) => <button key={s} aria-pressed={viewSeat === s} onClick={() => switchSeat(s)}>{s === 'troupe' ? 'Troupe' : 'World'} view</button>)}
+            <button onClick={hide}>Hide board</button>
           </span>
         )}
         {deadlineSeconds !== null && <span className={'pill ' + (deadlineSeconds <= 10 ? 'turn' : '')}>⏱ {deadlineSeconds}s</span>}

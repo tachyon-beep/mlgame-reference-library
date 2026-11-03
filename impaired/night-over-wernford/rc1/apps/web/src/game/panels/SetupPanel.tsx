@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { CmdButton, GateNote, SituationSelect, type PanelProps } from '../controls.tsx';
 import { cardName, liveSituations, recruitProfiles } from '../model.ts';
-import type { LegalDescriptor } from '../gate.ts';
+import { legalInput } from '../gate.ts';
 
-export function SetupPanel({ state, seat, data, gate, send, legal }: PanelProps & { legal: LegalDescriptor[] }) {
+export function SetupPanel({ state, seat, data, gate, send, legal }: PanelProps) {
   const [specProfile, setSpecProfile] = useState('');
   const [specSit, setSpecSit] = useState('');
   const place = gate('PlaceOpeningSpecialist');
@@ -11,9 +11,9 @@ export function SetupPanel({ state, seat, data, gate, send, legal }: PanelProps 
   if (seat !== 'world') {
     return <div className="form"><p className="muted">The World is placing up to three opening specialists.</p></div>;
   }
-  const descriptor = legal.find((d) => d.commandType === 'PlaceOpeningSpecialist');
-  const profiles: string[] = descriptor?.input?.profiles ?? recruitProfiles(data).map((c: any) => c.id);
-  const sitIds: string[] = descriptor?.input?.situations ?? liveSituations(state).map((s) => s.id);
+  const input = legalInput(legal, 'PlaceOpeningSpecialist');
+  const profiles: string[] = input?.profiles ?? recruitProfiles(data).map((c: any) => c.id);
+  const sitIds: string[] = input?.situations ?? liveSituations(state).map((s) => s.id);
   const situations = liveSituations(state).filter((s) => sitIds.includes(s.id));
   const profile = profiles.includes(specProfile) ? specProfile : profiles[0] ?? '';
   const sitId = situations.some((s) => s.id === specSit) ? specSit : situations[0]?.id ?? '';

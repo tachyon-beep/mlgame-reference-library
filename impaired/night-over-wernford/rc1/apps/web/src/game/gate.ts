@@ -1,18 +1,18 @@
 /**
- * Control gating. Every command control asks `gate(commandType)` whether it is enabled and,
- * if not, why. Today the answer comes from seat / phase / active-seat rules mirrored from
- * the engine's handlers; the server's `legal` descriptors (`{commandType, enabled, reason?}`)
- * can only narrow that further. Once the engine's `legalCommands` is complete and
- * affordability-aware, flip `LEGAL_IS_AUTHORITATIVE` so an absent descriptor disables the
- * control too.
+ * Control gating. Every command control asks `gate(commandType, optionKey?)` whether it is
+ * enabled and, if not, why. The server's `legal` descriptors (engine `legalCommands`, built by
+ * dry-running candidate payloads through `reduce`) are authoritative: a control is enabled only
+ * when its descriptor is, a disabled descriptor's `reason` is shown, and grouped descriptors'
+ * `input.options` narrow individual cards / sources / Plans by key. The seat / phase rules in
+ * `fallbackGate` apply only when no descriptors arrived (e.g. an older server).
  */
 import type { AnyState, Viewer } from './model.ts';
 
 export interface LegalDescriptor { commandType: string; enabled?: boolean; reason?: string; input?: any; actor?: string }
 export interface Gate { enabled: boolean; reason?: string }
-export type GateFn = (commandType: string) => Gate;
+export type GateFn = (commandType: string, optionKey?: string) => Gate;
 
-export const LEGAL_IS_AUTHORITATIVE = false;
+export const LEGAL_IS_AUTHORITATIVE = true;
 
 const OK: Gate = { enabled: true };
 const no = (reason: string): Gate => ({ enabled: false, reason });
@@ -130,15 +130,52 @@ export function fallbackGate(state: AnyState, seat: Viewer, commandType: string)
   }
 }
 
-/** Build the gate for one viewer: fallback rules, narrowed by the server's legal descriptors. */
+/** True when the server sent descriptors for this seat (an acting seat always gets at least ConcedeMatch). */
+export function hasLegal(legal: LegalDescriptor[] | undefined): legal is LegalDescriptor[] {
+  return Array.isArray(legal) && legal.length > 0;
+}
+
+export function findLegal(legal: LegalDescriptor[] | undefined, commandType: string): LegalDescriptor | undefined {
+  return (legal ?? []).find((x) => x.commandType === commandType);
+}
+
+/** A descriptor's viewer-safe `input` hints (choices, counts, examples), or undefined. */
+export function legalInput(legal: LegalDescriptor[] | undefined, commandType: string): any {
+  return findLegal(legal, commandType)?.input;
+}
+
+/** Keys of a grouped descriptor's accepted options (`input.options[].key`), or undefined when not grouped. */
+export function legalOptionKeys(legal: LegalDescriptor[] | undefined, commandType: string): Set<string> | undefined {
+  const options = findLegal(legal, commandType)?.input?.options;
+  return Array.isArray(options) ? new Set(options.map((o: any) => String(o.key))) : undefined;
+}
+
+/** Example payload the engine accepted for one option key (or the descriptor's first example). */
+export function legalExample(legal: LegalDescriptor[] | undefined, commandType: string, optionKey?: string): any {
+  const input = findLegal(legal, commandType)?.input;
+  if (optionKey === undefined) return input?.example;
+  return (input?.options ?? []).find((o: any) => String(o.key) === optionKey)?.example;
+}
+
+/** Build the gate for one viewer: the server's legal descriptors, or the seat rules when none arrived. */
 export function makeGate(state: AnyState, seat: Viewer, legal: LegalDescriptor[] | undefined, connected = true): GateFn {
-  return (commandType: string) => {
+  return (commandType: string, optionKey?: string) => {
     if (!connected) return no('Reconnecting… actions are read-only.');
+    if (seat === 'observer') return no('Observers cannot act.');
+    if (LEGAL_IS_AUTHORITATIVE && hasLegal(legal)) {
+      const d = findLegal(legal, commandType);
+      if (!d) return no('Not available right now.');
+      if (d.enabled === false) return no(d.reason ?? (d as any).disabledReason ?? 'Not legal right now.');
+      if (optionKey !== undefined) {
+        const keys = legalOptionKeys(legal, commandType);
+        if (keys && !keys.has(optionKey)) return no('That choice is not legal right now.');
+      }
+      return OK;
+    }
     const fb = fallbackGate(state, seat, commandType);
     if (!fb.enabled) return fb;
-    const d = (legal ?? []).find((x) => x.commandType === commandType);
+    const d = findLegal(legal, commandType);
     if (d && d.enabled === false) return no(d.reason ?? 'Not legal right now.');
-    if (!d && LEGAL_IS_AUTHORITATIVE) return no('Not available right now.');
     return OK;
   };
 }

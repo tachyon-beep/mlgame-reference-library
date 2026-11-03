@@ -1,5 +1,5 @@
 import { isDevMode } from '../api.ts';
-import { liveSituations, pieceName, situationName, type AnyState, type CardData } from './model.ts';
+import { cardName, liveSituations, pieceName, situationName, type AnyState, type CardData } from './model.ts';
 
 const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V'];
 
@@ -38,7 +38,7 @@ export function Board({ state, seat, data }: { state: AnyState; seat: string; da
               <div><span className="label">Holding</span>{sit.zone.holding ? <span>{sit.zone.holding.rulesName} ({sit.zone.holding.controller})</span> : <span className="muted">empty</span>}</div>
               <div><span className="label">Seals</span>{sit.seals.length ? sit.seals.map((s: any, i: number) => <span key={i} className="pill">{s.stage}: route {s.route} sealed</span>) : <span className="muted">none</span>}</div>
               <div><span className="label">Intel</span>{state.players.troupe.resources?.intelBySituation?.[sit.id] ?? 0}</div>
-              <div><span className="label">Plans</span>{(['troupe', 'world'] as const).flatMap((s) => (state.players[s].preparedPlans ?? []).filter((p: any) => p.mode === 'placed' && p.situationId === sit.id).map((p: any) => <span key={`${s}-${p.instanceId ?? p.marker}`} className="pill">{s === 'troupe' ? 'T' : 'W'}{p.marker}{p.knownIdentity ? ' · known' : ''}</span>))}</div>
+              <div><span className="label">Plans</span>{(['troupe', 'world'] as const).flatMap((s) => (state.players[s].preparedPlans ?? []).filter((p: any) => p.mode === 'placed' && p.situationId === sit.id).map((p: any) => <span key={`${s}-${p.instanceId ?? p.marker}`} className="pill">{s === 'troupe' ? 'T' : 'W'}{p.marker}{p.knownIdentity ? (p.cardId && p.cardId !== 'hidden' ? ` · ${cardName(data, p.cardId)}` : ' · known') : ''}</span>))}</div>
               <div><span className="label">Attached</span>{sit.attached.length ? sit.attached.map((a: any) => <span key={a.id} className="pill">{pieceName(a)}</span>) : <span className="muted">none</span>}</div>
             </div>
           </article>

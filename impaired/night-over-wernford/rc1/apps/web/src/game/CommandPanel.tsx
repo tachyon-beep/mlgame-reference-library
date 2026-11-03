@@ -11,19 +11,19 @@ import { NightPanel } from './panels/NightPanel.tsx';
 import { SetupPanel } from './panels/SetupPanel.tsx';
 
 export function CommandPanel({ state, legal, seat, send, data, connected }: {
-  state: AnyState; legal: LegalDescriptor[]; seat: string; send: (c: any) => void; data: CardData; connected: boolean;
+  state: AnyState; legal: LegalDescriptor[] | undefined; seat: string; send: (c: any) => void; data: CardData; connected: boolean;
 }) {
   const [concedeConfirm, setConcedeConfirm] = useState(false);
   if (seat !== 'troupe' && seat !== 'world') return <section className="card"><h2>Observer</h2><p className="muted">You are watching this table. Commands are disabled.</p></section>;
   const gate = makeGate(state, seat, legal, connected);
-  const props: PanelProps = { state, seat, data, gate, send };
+  const props: PanelProps = { state, seat, data, gate, send, legal };
   const phase = state.phase.kind;
   return (
     <section className="card">
       <h2>Actions</h2>
       <fieldset className="plain" disabled={!connected} aria-disabled={!connected}>
         {!connected && <p className="muted" role="note">Reconnecting… actions are read-only.</p>}
-        {phase === 'setup' && <SetupPanel {...props} legal={legal} />}
+        {phase === 'setup' && <SetupPanel {...props} />}
         {phase === 'dawn' && <DawnPanel {...props} />}
         {phase === 'day' && <DayPanel {...props} />}
         {phase === 'dusk' && <DuskPanel {...props} />}

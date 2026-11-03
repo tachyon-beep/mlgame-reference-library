@@ -262,7 +262,7 @@ test('plays Dusk commitment and opens a Challenge attempt', async ({ browser }) 
   await world.getByRole('button', { name: 'Decline intervention' }).click();
   await host.getByRole('button', { name: 'Decline Reply' }).click();
   await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
-  await host.getByLabel('Leader capability').fill('lore');
+  await expect(host.getByLabel('Leader capability').locator('option').first()).toHaveAttribute('value', /.+/);
   await host.getByRole('button', { name: 'Allocate & pay' }).click();
   await expect(host.locator('.loglist')).toContainText(/Attempt Declared|Sources Allocated|Attempt Failed|Attempt Closed/, { timeout: 10_000 });
   await hostCtx.close(); await worldCtx.close();
@@ -306,14 +306,19 @@ test('hot-seat switches seats and keeps each hand private', async ({ browser }) 
   const worldState = await seatState(page, 'worldToken');
   expect(worldState.players.troupe.hand).toEqual([]);
   // CLIENT-UX-VEC-92: no Troupe hand card names in the World view's DOM, and no hand in storage.
-  const names = await page.evaluate(async (ids) => {
+  // Keep id/name pairs together so a card with no printed name cannot shift the indices.
+  const named: { id: string; name: string }[] = await page.evaluate(async (ids) => {
     const d = await (await fetch('/api/data')).json();
-    return ids.map((id: string) => d.cards.find((c: any) => c.id === id)?.rulesName).filter(Boolean);
+    return ids.map((id: string) => ({ id, name: d.cards.find((c: any) => c.id === id)?.rulesName })).filter((x: any) => Boolean(x.name));
   }, troupeHandNames);
-  expect(names.length).toBeGreaterThan(0);
+  expect(named.length).toBeGreaterThan(0);
   const worldText = (await page.locator('body').innerText());
   const worldHand: string[] = worldState.players.world.hand;
-  for (const [i, name] of names.entries()) if (!worldHand.includes(troupeHandNames[i]!)) expect(worldText).not.toContain(name);
+  const worldHandNames: string[] = await page.evaluate(async (ids) => {
+    const d = await (await fetch('/api/data')).json();
+    return ids.map((id: string) => d.cards.find((c: any) => c.id === id)?.rulesName).filter(Boolean);
+  }, worldHand);
+  for (const { id, name } of named) if (!worldHand.includes(id) && !worldHandNames.includes(name)) expect(worldText).not.toContain(name);
   const stored = await page.evaluate(() => JSON.stringify({ ...sessionStorage }) + JSON.stringify({ ...localStorage }));
   expect(stored).not.toContain('"hand"');
   for (const id of troupeHandNames) expect(stored).not.toContain(id);
@@ -481,7 +486,7 @@ test('reconnects mid-Challenge without losing the attempt step', async ({ browse
   await expect(host.getByRole('status')).toContainText(/Reconnecting/i, { timeout: 15_000 });
   await expect(host.locator('.gamebar')).toContainText(/live/i, { timeout: 20_000 });
   await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
-  await host.getByLabel('Leader capability').fill('lore');
+  await expect(host.getByLabel('Leader capability').locator('option').first()).toHaveAttribute('value', /.+/);
   await host.getByRole('button', { name: 'Allocate & pay' }).click();
   await hostCtx.close(); await worldCtx.close();
 });
@@ -583,8 +588,32 @@ test('setup and Day controls are shown only to the seat that may use them', asyn
   // Recruit without a World holding is disabled with a reason.
   await expect(world.getByRole('button', { name: 'Recruit' })).toBeDisabled();
   await expect(world.getByRole('button', { name: 'Recruit' })).toHaveAttribute('title', /.+/);
-  // Off-turn Troupe controls are disabled.
+  // Off-turn Troupe controls are disabled, with the engine's legal reason.
   await expect(host.getByRole('button', { name: 'Gain Supplies' })).toBeDisabled();
+  await expect(host.getByRole('button', { name: 'Gain Supplies' })).toHaveAttribute('title', 'Wait for your turn.');
+  await hostCtx.close(); await worldCtx.close();
+});
+
+// Legal-authoritative gating + face-down World power Deploy (manual ch. 9).
+test('the World can Deploy a power from hand face down', async ({ browser }) => {
+  test.setTimeout(90_000);
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText('active world', { timeout: 20_000 });
+  const faces = world.getByLabel(/^Deploy .+ face$/);
+  if (await faces.count() === 0) test.skip(true, 'No World power in the dealt hand for this seed.');
+  const row = world.locator('.handrow').filter({ has: faces.first() });
+  const deploy = row.getByRole('button', { name: 'Deploy power' });
+  if (await deploy.isDisabled()) {
+    // Disabled controls always explain themselves (legal descriptor reason).
+    await expect(deploy).toHaveAttribute('title', /.+/);
+    test.skip(true, 'The dealt power is not deployable at the start of this seed.');
+  }
+  await faces.first().selectOption('down');
+  await deploy.click();
+  await expect(world.locator('.loglist')).toContainText(/Power Deployed — A face-down power( \(.+\))? was deployed at .+\./, { timeout: 10_000 });
+  await expect(host.locator('.loglist')).toContainText('Power Deployed — A face-down power was deployed at', { timeout: 10_000 });
+  await expect(world.getByRole('alert')).toHaveCount(0);
   await hostCtx.close(); await worldCtx.close();
 });
 

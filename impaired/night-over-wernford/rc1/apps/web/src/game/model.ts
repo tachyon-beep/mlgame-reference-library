@@ -128,7 +128,15 @@ export function recruitProfiles(data: CardData): any[] {
 /** Host candidates for an attached permanent from hand, from its printed host line. */
 export function attachmentHosts(data: CardData, state: AnyState, card: any): { id: string; name: string }[] {
   const hostText = String(card?.host ?? '');
-  if (hostText.includes('Situation')) return liveSituations(state).map((s) => ({ id: s.id, name: situationLabel(data, state, s) }));
+  if (hostText.includes('Situation')) {
+    let sits = liveSituations(state);
+    // Standing Arrangements: "a live Situation of the Failing Market, or any live Situation if none is live".
+    if (card?.rulesName === 'Standing Arrangements' || card?.id === 'standing-arrangements') {
+      const market = sits.filter((s) => data.byId[s.definitionId]?.district?.factionId === 'failing-market');
+      if (market.length) sits = market;
+    }
+    return sits.map((s) => ({ id: s.id, name: situationLabel(data, state, s) }));
+  }
   return liveSituations(state).flatMap((s) => zonePieces(s)
     .filter((r: any) => r.face === 'up' && r.kind !== 'holding')
     .map((r: any) => ({ id: String(r.id), name: `${pieceName(r)} at ${situationName(data, state, s.id)}` })));
@@ -247,6 +255,13 @@ export function dayPlanNeeds(card: any): DayPlanNeeds {
 export function routeCapabilities(data: CardData, state: AnyState): string[] {
   const attempt = state?.pending?.attempt;
   if (attempt?.requirements?.length) return [...new Set<string>(attempt.requirements.map((c: any) => String(c.capability)))];
+  if (attempt?.kind === 'anchor') {
+    // An anchor's clauses are its declared grog pair or the target's printed anchor.
+    if (attempt.anchorPair) return [String(attempt.anchorPair.a), String(attempt.anchorPair.b)];
+    const target = (state?.situations ?? []).flatMap(zonePieces).find((r: any) => r.id === attempt.anchorTargetId);
+    const anchor = (target ? data.byId[target.definitionId]?.anchor : undefined) as any[] | undefined;
+    if (Array.isArray(anchor)) return [...new Set(anchor.map((c) => String(c.capability)))];
+  }
   const sit = state?.situations?.find((s: any) => s.id === (attempt?.situationId ?? state?.night?.targetSituationId));
   const def: any = sit ? data.byId[sit.definitionId] : undefined;
   const panel = def?.positions?.[sit.position - 1];
@@ -293,4 +308,68 @@ export function carriedMatchingSources(data: CardData, state: AnyState): { id: s
   return pool
     .filter((p: any) => carried.includes(p.id) && !p.used && carriedSourceCapabilities(data, p).some((c) => reqs.has(c)))
     .map((p: any) => ({ id: p.id, name: p.rulesName || cardName(data, p.definitionId) }));
+}
+
+/**
+ * Enhance targets: the engine lets a Day Plan enhance either controller's holding by instance id
+ * (C2-6), so both seats' holdings are offered, labelled by controller. A printed holding name on
+ * the primitive (anything but "anyHolding") narrows the list.
+ */
+export function enhanceTargets(data: CardData, state: AnyState, card: any, viewer: Viewer): { id: string; name: string }[] {
+  const prim = ((card?.behaviour?.primitives ?? []) as any[]).find((p) => p.type === 'enhanceHolding');
+  const required = prim?.holdingName && prim.holdingName !== 'anyHolding' ? String(prim.holdingName) : undefined;
+  const pool: { ref: any; where: string }[] = [
+    ...(state?.covenant?.holdings ?? []).map((ref: any) => ({ ref, where: 'covenant' })),
+    ...liveSituations(state).flatMap((s) => s.zone.holding ? [{ ref: s.zone.holding, where: situationName(data, state, s.id) }] : []),
+  ];
+  return pool
+    .filter(({ ref }) => !required || ref.rulesName === required)
+    .map(({ ref, where }) => {
+      const owner = ref.controller === viewer ? 'yours' : ref.controller === 'troupe' ? 'Troupe' : ref.controller === 'world' ? 'World' : 'unknown';
+      return { id: String(ref.id), name: `${ref.rulesName ?? 'holding'} (${owner}, ${where})` };
+    });
+}
+
+/**
+ * Stun targets (manual ch. 5, C3-7): a committed non-leader with available effort, or an unused
+ * carried tool / carried Troupe grog, offering a positive capability matching the declared route.
+ */
+export function stunTargets(data: CardData, state: AnyState): { id: string; name: string }[] {
+  const attempt = state?.pending?.attempt;
+  const reqs = new Set(routeCapabilities(data, state));
+  const people = (state?.night?.party ?? [])
+    .map((id: string) => (state.players?.troupe?.creatures ?? []).find((c: any) => c.id === id))
+    .filter((c: any) => c && c.id !== attempt?.leaderId && (c.effort ?? 0) >= 1 && !c.stunned && printedCapabilities(data, c.definitionId).some((x) => reqs.has(x)))
+    .map((c: any) => ({ id: String(c.id), name: `${c.rulesName} (person)` }));
+  const carried: string[] = state?.night?.carried ?? [];
+  const items = [...(state?.equipment ?? []), ...(state?.covenant?.grogs ?? [])]
+    .filter((p: any) => carried.includes(p.id) && !p.used && !p.stunned && carriedSourceCapabilities(data, p).some((c) => reqs.has(c)))
+    .map((p: any) => ({ id: String(p.id), name: `${p.rulesName || cardName(data, p.definitionId)} (carried ${p.kind === 'grog' ? 'grog' : 'tool'})` }));
+  return [...people, ...items];
+}
+
+/**
+ * External-slot sources at allocation: the engine's own list (`AllocateSources` input.externals)
+ * when present, otherwise only the Night's carried, unused tools/grogs (never uncarried equipment)
+ * plus a surviving Reply Plan.
+ */
+export function allocationExternals(data: CardData, state: AnyState, input?: { externals?: string[] }): { id: string; name: string; reply: boolean }[] {
+  const attempt = state?.pending?.attempt;
+  const replyId = attempt?.reply?.planId as string | undefined;
+  const pool = [...(state?.equipment ?? []), ...(state?.covenant?.grogs ?? [])];
+  const carried: string[] = state?.night?.carried ?? [];
+  const ids: string[] = Array.isArray(input?.externals)
+    ? input!.externals!.map(String)
+    : [...pool.filter((p: any) => carried.includes(p.id) && !p.used).map((p: any) => String(p.id)), ...(replyId && attempt?.reply?.mode !== 'cancel' && !attempt?.reply?.cancelled ? [replyId] : [])];
+  return ids.map((id) => {
+    const piece = pool.find((p: any) => p.id === id);
+    if (piece) return { id, name: piece.rulesName || cardName(data, piece.definitionId), reply: false };
+    return { id, name: `Reply Plan: ${cardName(data, id)}`, reply: true };
+  });
+}
+
+/** Label for a face-down power deployed from hand: the owner's projection may carry its identity. */
+export function faceDownPowerLabel(data: CardData, piece: any): string {
+  const def = piece?.definitionId && piece.definitionId !== 'hidden' ? piece.definitionId : undefined;
+  return def ? `A face-down power (${cardName(data, def)})` : 'A face-down power';
 }
