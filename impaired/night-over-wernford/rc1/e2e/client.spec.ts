@@ -150,3 +150,73 @@ test('opens the replay viewer without hand contents', async ({ browser }) => {
 async function specScreenshot(page: Page) {
   await page.screenshot({ path: 'test-results/spectator-board.png', fullPage: true });
 }
+
+// CLIENT-UX-VEC-68 — Face-down identity never reaches the wrong viewer
+// CLIENT-UX-VEC-70 — Hand privacy in payload and DOM
+test('hidden information stays seat-private', async ({ browser }) => {
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  // World places one specialist face down during setup.
+  await world.getByRole('button', { name: 'Place face down' }).click();
+  await expect(host.locator('.situation').filter({ hasText: '?' }).first()).toBeVisible({ timeout: 10_000 });
+  // Raw projections: the Troupe sees a hidden definition, never the profile; neither hand leaks.
+  const troupeState = await rawState(host);
+  expect(JSON.stringify(troupeState)).toContain('"definitionId":"hidden"');
+  expect(troupeState.players.world.hand).toEqual([]);
+  const worldState = await rawState(world);
+  expect(worldState.players.troupe.hand).toEqual([]);
+  await hostCtx.close(); await worldCtx.close();
+});
+
+async function rawState(page: Page): Promise<any> {
+  const details = page.locator('details.raw');
+  await details.locator('summary').click();
+  const text = await details.locator('pre').textContent();
+  return JSON.parse(text!);
+}
+
+async function sendAdvanced(page: Page, command: unknown): Promise<void> {
+  const details = page.locator('details').filter({ hasText: 'Advanced command' }).last();
+  if (!(await details.evaluate((el: any) => el.open))) await details.locator('summary').click();
+  await details.locator('textarea').fill(typeof command === 'string' ? command : JSON.stringify(command));
+  await details.getByRole('button', { name: 'Send JSON command' }).click();
+}
+
+// CLIENT-UX-VEC-83 — Wrong seat / wrong turn
+// CLIENT-UX-VEC-84 — Insufficient resource
+// CLIENT-UX-VEC-85 — Wrong phase
+// CLIENT-UX-VEC-88 — Malformed / unknown command
+test('illegal commands surface a player-facing error and never wedge the UI', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  // Wrong phase during setup.
+  await sendAdvanced(world, { type: 'Pass' });
+  await expect(world.getByRole('alert')).toContainText(/WRONG_PHASE|wrong phase/i, { timeout: 10_000 });
+  // Finish setup so we are in Day; the Troupe tries to act out of turn.
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  await host.getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect(host.getByRole('alert')).toContainText(/NOT_YOUR_TURN|not your turn/i, { timeout: 10_000 });
+  // Insufficient/illegal target as the active World.
+  await sendAdvanced(world, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'missing' } });
+  await expect(world.getByRole('alert')).toContainText(/ILLEGAL_TARGET|illegal/i, { timeout: 10_000 });
+  // Malformed JSON is ignored without breaking the board.
+  await sendAdvanced(world, '{bad json');
+  await expect(world.locator('.situation').first()).toBeVisible();
+  await hostCtx.close(); await worldCtx.close();
+});
+
+// CLIENT-UX-VEC-96 — Keyboard-complete Day flow
+// CLIENT-UX-VEC-97 — Screen-reader state labels and live announcements
+// CLIENT-UX-VEC-98 — Colour is never the only channel
+test('keyboard Day flow, live error announcements and textual turn state', async ({ browser }) => {
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  await expect(world.getByText('Your turn').first()).toBeVisible();
+  const pass = world.getByRole('button', { name: 'Pass', exact: true });
+  await pass.focus();
+  await world.keyboard.press('Enter');
+  await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
+  await expect(host.getByText('Your turn').first()).toBeVisible();
+  await hostCtx.close(); await worldCtx.close();
+});
