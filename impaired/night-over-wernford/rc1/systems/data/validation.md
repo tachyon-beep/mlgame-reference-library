@@ -8,18 +8,22 @@
 |---|---|
 | `systems/data/cards.json` | 145 definition records = 165 countable RC1.0 cards (deck copies carried in `copies`); family/kind/cost/deck/faction/keywords + parsed rules payload + curated engine `behaviour` (effect primitives). |
 | `systems/data/situations.json` | 30 full Situation records: tier, final/Hold/tight, awards, per-position routes (capabilities+levels, hard/closed flags), panel effects, district, escalation, rewards, keywords, source lines. |
-| `systems/data/schema/card.schema.json` | JSON Schema 2020-12 for `cards.json`. |
+| `systems/data/schema/card.schema.json` | JSON Schema 2020-12 for `cards.json` (`$defs.effect` generated from `packages/data/src/primitives.ts`). |
 | `systems/data/schema/situation.schema.json` | JSON Schema 2020-12 for `situations.json`. |
 | `systems/rules/card-catalogue.md` | Generated behaviour catalogue: every definition mapped to engine effect primitives, windows, targets, costs, duration, state flags, custom-code flags. |
 | `systems/data/tools/extract.py` | Parser/builder (manual.md → both JSON datasets + catalogue). |
 | `systems/data/tools/effects_map.py` | Curated per-card engine-effect mapping (the only hand-authored rules layer). |
-| `systems/data/tools/validate.py` | Schema + count + cross-reference validator (60 checks). |
+| `systems/data/tools/validate.py` | Python schema + count + cross-reference + source-trace validator (68 checks incl. the pinned-count check). |
+| `packages/data/src/primitives.ts` | Closed payload definition per effect-primitive `type` (source of `card.schema.json` `$defs.effect`; regenerate with `npm run schema:primitives`, then `npm run sync:data`). |
+| `packages/data/src/validate.ts` | TypeScript data gate (`npm run validate:data`, 64 checks). |
 
 **Regenerate / validate**
 
 ```bash
 python3 systems/data/tools/extract.py     # writes cards.json, situations.json, card-catalogue.md
-python3 systems/data/tools/validate.py    # 60 checks; exit 0 = PASS
+python3 systems/data/tools/validate.py    # 68 checks; exit 0 = PASS
+npm run schema:primitives -- --check     # card.schema.json $defs.effect == primitives.ts
+npm run validate:data                    # TypeScript gate, 64 checks
 ```
 
 Part Three is identical in both manuals: `manual.md:1334-2334` = `manual2.md:1618-2618` (1,001 lines, verified). All definitions cite their Part Three source line in `source.line` (validated).
@@ -43,10 +47,18 @@ Part Three is identical in both manuals: `manual.md:1334-2334` = `manual2.md:161
 | Definitions in cards.json | 145 distinct (165 countable - deck-copy multiplicity) | 145 | PASS |
 | Definition ids | unique, kebab-case | 145 unique | PASS |
 
-## 2. Validation result — 60/60 PASS
+## 2. Validation result — 68/68 PASS (python), plus the TypeScript gate
+
+Two gates validate the canonical `systems/data` (both in CI): `python3 systems/data/tools/validate.py` (below) and
+`npm run validate:data` (`packages/data/src/validate.ts`, a separate check set). Effect-primitive payloads are closed
+per primitive `type` by the table in `packages/data/src/primitives.ts`; `card.schema.json` `$defs.effect` is generated
+from it (`npm run schema:primitives`, CI `-- --check`) so both gates enforce the same payload contract. A shared mutation
+corpus (`packages/data/test/mutation-corpus.test.ts`) runs crafted mutations against both gates and fails if any passes
+both. The python validator isolates each section (a malformed shape is a named `FAIL … (crashed)` line, not a traceback)
+and pins its check count.
 
 ```
-RC1.0 data validation — 60/60 checks passed
+RC1.0 data validation — 68/68 checks passed
 
 PASS  schema: cards.json validates against card.schema.json
 PASS  schema: situations.json validates against situation.schema.json
@@ -65,6 +77,7 @@ PASS  counts: 16 specialists
 PASS  counts: 28 holdings = 13 World + 15 Troupe
 PASS  counts: 4 attached permanents
 PASS  counts: 4 token-only power reference cards
+PASS  counts: meta.counts.byFamily equals the per-family entry counts (same keys)
 PASS  situations: 30 = 19 minor + 11 major
 PASS  situations: 2 Hold: none
 PASS  situations: 13 rewards = 8 Secured + 5 World-concluded
@@ -73,12 +86,15 @@ PASS  escalation: 10 muster-point entries
 PASS  escalation: 1 Quiet Situation
 PASS  panels: 120 position rows
 PASS  panels: 720 printed routes (120x3x2)
+PASS  situations: quiet <=> no escalation; keywords = panel-granted keywords
 PASS  ids: unique card definition ids
 PASS  ids: situation cards match situations.json ids
+PASS  cards: family/kind/deck/countsToward/controller/copies coupling
 PASS  keywords: all card keywords in RC1.0 vocabulary
 PASS  factions: every factioned card has a valid factionId
 PASS  factions: 8 Situation factions present
 PASS  factions: 8 Situation factionIds present
+PASS  factions: faction name <-> factionId mapping agrees (cards, districts, grog entries)
 PASS  rewards: 13 rewards resolve to correct-side holdings
 PASS  escalation: 59 entries resolve to existing definitions
 PASS  escalation: 8 distinct faction muster-point holdings
@@ -97,17 +113,21 @@ PASS  source: every definition traces to its manual.md Part Three line
 PASS  cards: rulesName alias present on every definition
 PASS  tokens: 9 named power-token profiles (4 token-only + 5 token copies)
 PASS  tokens: every power-token profile names an arrival Situation
+PASS  tokens: arrivalSources are exactly the Situations whose escalation lists the power
 PASS  tokens: tokenCopy flag on the five copy powers
 PASS  tokens: every escalation power entry covered by a token definition
 PASS  situations: securedReward 8 / worldConcludedReward 5 convenience fields
 PASS  situations: Funding holdEffects expose Aftermath-step-4 effects (II, III)
 PASS  behaviour: all 145 definitions mapped to effect primitives
 PASS  behaviour: all primitives are typed
+PASS  behaviour: every primitive payload matches its closed per-type definition
+PASS  behaviour: profile primitives agree with the card fields they restate
 PASS  behaviour: custom-code cards flagged
 PASS  catalogue: card-catalogue.md covers every definition
 PASS  catalogue: countable-item reconciliation section present (165 total)
 PASS  manuals: Part Three identical in manual.md and manual2.md
 PASS  manuals: dataset source range matches the RC1.0 Part Three headings
+PASS  validator: ran exactly 67 checks (no section skipped)
 
 RESULT: PASS — 165 countable cards, 40/40 deck copies, 30 Situations (19/11), 16 specialists, 28 holdings, 4 attached permanents, 13 rewards, 59 escalation entries, 8 faction musters, 9 power-token profiles all reconcile.
 ```

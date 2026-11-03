@@ -4,9 +4,19 @@ on:
     branches: [main]
   pull_request:
 
+# One run per ref.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # cancel superseded PR runs only; every push to main runs to completion
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,9 +29,14 @@ jobs:
           cache: pip
           cache-dependency-path: systems/data/tools/requirements.txt
       - run: npm ci
+      # production dependency advisories only (dev-chain advisories are tracked in systems/AUDIT-FIX-LOG.md)
+      - run: npm audit --omit=dev --audit-level=high
       # packages/data copies must be byte-identical to the canonical systems/data sources
       - run: node scripts/sync-data.mjs --check
+      # card.schema.json $defs.effect must equal the schema generated from packages/data/src/primitives.ts
+      - run: npm run schema:primitives -- --check
       - run: npm run validate:data
+      # installed before `npm test`: the data mutation corpus runs validate.py too
       - run: pip install -r systems/data/tools/requirements.txt
       - run: python3 systems/data/tools/validate.py
       - run: npm run typecheck
@@ -30,6 +45,38 @@ jobs:
       - run: npm run vectors:coverage -- --check
       - run: npm run build:web
       - run: PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers npx playwright install --with-deps chromium
-      - run: npm run test:e2e -- --project=desktop
-      - run: npm run test:e2e -- --project=tablet
-      - run: npm run test:e2e -- --project=phone
+      # all three projects (desktop, tablet, phone) in one invocation against the web build above;
+      # CI=1 turns on failOnFlakyTests and the HTML report (playwright.config.ts)
+      - run: npm run test:e2e
+        env:
+          CI: '1'
+          E2E_PREBUILT: '1'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-and-traces
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  docker:
+    # Builds the production image and smoke-tests /health. Separate job: independent of the gates above.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t wernford:ci --build-arg GIT_SHA=${{ github.sha }} .
+      - name: run the image and probe /health
+        run: |
+          docker run -d --init --name wernford -p 127.0.0.1:3000:3000 wernford:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/health; then echo; echo "healthy after ${i} probe(s)"; exit 0; fi
+            sleep 2
+          done
+          echo "server did not become healthy"
+          exit 1
+      - name: container logs
+        if: always()
+        run: docker logs wernford || true

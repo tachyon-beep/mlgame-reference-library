@@ -15,8 +15,9 @@ export interface CardDefinition {
   cost?: number | null;
   controller?: 'troupe' | 'world' | 'shared' | null;
   faction?: string | null;
-  /** Schema permits null; no shipped entry uses it and validateData() requires a factionId on grog entries. */
-  factionId?: string;
+  /** null on the 18 unfactioned definitions that carry the key (e.g. paid-in-advance, trick-cane); when `faction` is set,
+   * validateData() requires the matching id (FACTION_NAMES). */
+  factionId?: string | null;
   keywords?: string[];
   capabilities?: CapabilityLevel[];
   effort?: number;
@@ -62,7 +63,8 @@ export interface EscalationEntry {
   name?: string;
   specialistId?: string;
   powerId?: string;
-  atFinalPosition?: boolean;
+  /** Only on a powerToken entry at the Situation's finalPosition (validated); absent elsewhere. */
+  atFinalPosition?: true;
 }
 
 /** Mirrors `situation.schema.json` `$defs.reward`. */

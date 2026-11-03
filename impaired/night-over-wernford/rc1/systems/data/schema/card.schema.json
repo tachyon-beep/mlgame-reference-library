@@ -100,11 +100,913 @@
       }
     },
     "effect": {
+      "$comment": "GENERATED from packages/data/src/primitives.ts (npm run schema:primitives). Do not edit by hand.",
       "type": "object",
       "required": ["type"],
-      "additionalProperties": true,
       "properties": {
-        "type": { "type": "string", "minLength": 1 }
+        "type": {
+          "enum": [
+            "adjustSupplies", "anchor", "attachPassive", "barredTools", "cancelIntervention", "capabilityChoice", "containStrain",
+            "contribute", "counterMagic", "createHolding", "creatureProfile", "discardCards", "drawCards", "drive", "enhanceHolding",
+            "forcedChoice", "gainHolding", "gainPoint", "grog", "holdingProfile", "modifyRequirement", "movePower", "movePreparedPlan",
+            "musterPoint", "negateAttempt", "panelEffect", "powerIntervention", "powerToken", "preventAttempt", "priceModifier",
+            "recruitPriceModifier", "removeFatigue", "restoreEffort", "restrictRole", "reveal", "rewardHolding", "satisfyClause",
+            "situationDefinition", "specialistIntervention", "specialistToken", "stun", "suppressContribution", "toolProfile"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "adjustSupplies" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/adjustSupplies" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "anchor" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/anchor" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "attachPassive" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/attachPassive" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "barredTools" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/barredTools" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "cancelIntervention" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/cancelIntervention" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "capabilityChoice" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/capabilityChoice" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "containStrain" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/containStrain" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "contribute" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/contribute" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "counterMagic" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/counterMagic" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "createHolding" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/createHolding" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "creatureProfile" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/creatureProfile" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "discardCards" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/discardCards" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "drawCards" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/drawCards" }
+        },
+        { "if": { "properties": { "type": { "const": "drive" } }, "required": ["type"] }, "then": { "$ref": "#/$defs/effect/$defs/drive" } },
+        {
+          "if": { "properties": { "type": { "const": "enhanceHolding" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/enhanceHolding" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "forcedChoice" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/forcedChoice" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "gainHolding" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/gainHolding" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "gainPoint" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/gainPoint" }
+        },
+        { "if": { "properties": { "type": { "const": "grog" } }, "required": ["type"] }, "then": { "$ref": "#/$defs/effect/$defs/grog" } },
+        {
+          "if": { "properties": { "type": { "const": "holdingProfile" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/holdingProfile" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "modifyRequirement" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/modifyRequirement" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "movePower" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/movePower" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "movePreparedPlan" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/movePreparedPlan" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "musterPoint" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/musterPoint" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "negateAttempt" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/negateAttempt" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "panelEffect" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/panelEffect" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "powerIntervention" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/powerIntervention" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "powerToken" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/powerToken" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "preventAttempt" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/preventAttempt" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "priceModifier" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/priceModifier" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "recruitPriceModifier" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/recruitPriceModifier" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "removeFatigue" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/removeFatigue" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "restoreEffort" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/restoreEffort" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "restrictRole" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/restrictRole" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "reveal" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/reveal" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "rewardHolding" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/rewardHolding" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "satisfyClause" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/satisfyClause" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "situationDefinition" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/situationDefinition" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "specialistIntervention" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/specialistIntervention" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "specialistToken" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/specialistToken" }
+        },
+        { "if": { "properties": { "type": { "const": "stun" } }, "required": ["type"] }, "then": { "$ref": "#/$defs/effect/$defs/stun" } },
+        {
+          "if": { "properties": { "type": { "const": "suppressContribution" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/suppressContribution" }
+        },
+        {
+          "if": { "properties": { "type": { "const": "toolProfile" } }, "required": ["type"] },
+          "then": { "$ref": "#/$defs/effect/$defs/toolProfile" }
+        }
+      ],
+      "$defs": {
+        "adjustSupplies": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "side", "amount"],
+          "properties": {
+            "type": { "const": "adjustSupplies" },
+            "side": { "enum": ["troupe", "world"] },
+            "amount": { "type": "integer", "minimum": -12, "maximum": 12 },
+            "cap": { "type": "integer", "minimum": 0, "maximum": 12 },
+            "loseAllIfFewer": { "type": "boolean" },
+            "isLossNotCost": { "type": "boolean" },
+            "noDebt": { "type": "boolean" },
+            "cancellationPrevents": { "type": "boolean" },
+            "notCastOrInvocation": { "type": "boolean" },
+            "atStep4IfSurvives": { "type": "boolean" },
+            "exceptionNoRequirementChange": { "type": "boolean" }
+          }
+        },
+        "anchor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "clauses"],
+          "properties": { "type": { "const": "anchor" }, "clauses": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/clause" } } }
+        },
+        "attachPassive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "effect"],
+          "properties": {
+            "type": { "const": "attachPassive" },
+            "effect": { "type": "string", "minLength": 1 },
+            "excludes": { "type": "array", "items": { "type": "string" } },
+            "appliesTo": { "type": "string", "minLength": 1 },
+            "responseAndOncePerNightStillRequired": { "type": "boolean" },
+            "grantKeyword": { "$ref": "#/$defs/keyword" },
+            "to": { "type": "string", "minLength": 1 }
+          }
+        },
+        "barredTools": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "stage"],
+          "properties": {
+            "type": { "const": "barredTools" },
+            "stage": { "enum": ["approach", "undertaking", "securing"] },
+            "scope": { "type": "string", "minLength": 1 },
+            "carriedGrogsCountAsTools": { "type": "boolean" },
+            "notSuppressionNotIntervention": { "type": "boolean" },
+            "replyPlansRemainLegal": { "type": "boolean" }
+          }
+        },
+        "cancelIntervention": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": { "type": { "const": "cancelIntervention" }, "paidCostsRemain": { "type": "boolean" }, "castsRemain": { "type": "boolean" } }
+        },
+        "capabilityChoice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "level", "at"],
+          "properties": {
+            "type": { "const": "capabilityChoice" },
+            "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "at": { "const": "hire" },
+            "note": { "type": "string" }
+          }
+        },
+        "containStrain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "amount"],
+          "properties": {
+            "type": { "const": "containStrain" },
+            "amount": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "min": { "type": "integer", "minimum": 0 },
+            "atStep4IfSurvives": { "type": "boolean" },
+            "notFromReserve": { "type": "boolean" },
+            "cancellationPrevents": { "type": "boolean" },
+            "keepsUsedAndDriveMarkers": { "type": "boolean" },
+            "exceptionRemoteNightContainment": { "type": "boolean" }
+          }
+        },
+        "contribute": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "contribute" },
+            "externalSlot": { "enum": ["used", "reserved"] },
+            "required": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/clause" } },
+            "options": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/clause" } },
+            "chooseAt": { "enum": ["finalAllocation"] },
+            "castOnInvocation": { "type": "boolean" },
+            "castEvenWhenSupplyingLore": { "type": "boolean" },
+            "restriction": { "type": "string", "minLength": 1 },
+            "requires": { "type": "string", "minLength": 1 }
+          },
+          "anyOf": [{ "required": ["required"] }, { "required": ["options", "chooseAt"] }]
+        },
+        "counterMagic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "timing"],
+          "properties": {
+            "type": { "const": "counterMagic" },
+            "timing": { "type": "string", "minLength": 1 },
+            "castOnInvocationEvenIfCancelled": { "type": "boolean" }
+          }
+        },
+        "createHolding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "mode", "destination"],
+          "properties": {
+            "type": { "const": "createHolding" },
+            "mode": { "const": "create" },
+            "destination": { "enum": ["covenant", "liveZoneEmptyHoldingSlot"] },
+            "holdingName": { "type": "string", "minLength": 1 },
+            "choice": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+            "createsGrog": { "type": "boolean" },
+            "countsAgainstFourHoldingLimit": { "type": "boolean" },
+            "permanent": { "type": "boolean" },
+            "createsGrogOrSpecialist": { "type": "boolean" },
+            "cannotReplaceHolding": { "type": "boolean" },
+            "cannotEnterReserveDirectly": { "type": "boolean" }
+          },
+          "anyOf": [{ "required": ["holdingName"] }, { "required": ["choice"] }]
+        },
+        "creatureProfile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "capabilities", "effort"],
+          "properties": {
+            "type": { "const": "creatureProfile" },
+            "capabilities": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/clause" } },
+            "effort": { "type": "integer", "minimum": 1, "maximum": 2 },
+            "keyword": { "$ref": "#/$defs/keyword" },
+            "note": { "type": "string" }
+          }
+        },
+        "discardCards": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "count", "from"],
+          "properties": {
+            "type": { "const": "discardCards" },
+            "count": { "type": "integer", "minimum": 1 },
+            "from": { "enum": ["hand"] },
+            "mandatoryIfAble": { "type": "boolean" }
+          }
+        },
+        "drawCards": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "count"],
+          "properties": { "type": { "const": "drawCards" }, "count": { "type": "integer", "minimum": 1 }, "upToRemainingDeck": { "type": "boolean" } }
+        },
+        "drive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "event"],
+          "properties": { "type": { "const": "drive" }, "event": { "type": "string", "minLength": 1 } }
+        },
+        "enhanceHolding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "mode", "options"],
+          "properties": {
+            "type": { "const": "enhanceHolding" },
+            "mode": { "const": "enhance" },
+            "holdingName": { "type": "string", "minLength": 1 },
+            "target": { "type": "string", "minLength": 1 },
+            "scope": { "type": "string", "minLength": 1 },
+            "excludes": { "type": "array", "items": { "type": "string" } },
+            "options": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["op", "capability"],
+                "properties": {
+                  "op": { "enum": ["raise", "addAlternative"] },
+                  "capability": {
+                    "type": "string",
+                    "pattern": "^(?:lockwork|stealth|influence|force|lore|magic|choice(?:Lockwork|Stealth|Influence|Force|Lore|Magic)(?:Or(?:Lockwork|Stealth|Influence|Force|Lore|Magic))+)$"
+                  },
+                  "from": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1, "maximum": 3 } },
+                  "by": { "type": "integer", "minimum": 1, "maximum": 2 },
+                  "max": { "type": "integer", "minimum": 1, "maximum": 3 },
+                  "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+                  "ifProfileLacks": { "$ref": "#/$defs/capability" },
+                  "note": { "type": "string" }
+                },
+                "allOf": [
+                  { "if": { "properties": { "op": { "const": "raise" } } }, "then": { "required": ["from", "by", "max"] } },
+                  { "if": { "properties": { "op": { "const": "addAlternative" } } }, "then": { "required": ["level"] } }
+                ]
+              }
+            }
+          },
+          "anyOf": [{ "required": ["holdingName"] }, { "required": ["target"] }]
+        },
+        "forcedChoice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "chooser", "timing", "options"],
+          "properties": {
+            "type": { "const": "forcedChoice" },
+            "chooser": { "enum": ["troupe", "world"] },
+            "timing": { "type": "string", "minLength": 1 },
+            "potentAffects": { "type": "string", "minLength": 1 },
+            "appliedAtStep4IfSurvives": { "type": "boolean" },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name", "effects"],
+                    "properties": {
+                      "name": { "type": "string", "minLength": 1 },
+                      "effects": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [],
+                          "properties": {
+                            "op": { "enum": ["adjustSupplies", "modifyRequirement", "advanceSituation"] },
+                            "type": { "enum": ["adjustSupplies", "modifyRequirement", "advanceSituation"] },
+                            "side": { "enum": ["troupe", "world"] },
+                            "amount": { "type": "integer" },
+                            "cap": { "type": "integer", "minimum": 0 },
+                            "clause": { "$ref": "#/$defs/capability" },
+                            "raise": { "type": "integer", "minimum": 1 },
+                            "reduce": { "type": "integer", "minimum": 1 },
+                            "operation": { "enum": ["raise", "reduce"] },
+                            "capability": { "$ref": "#/$defs/capability" },
+                            "max": { "oneOf": [{ "type": "integer", "minimum": 1, "maximum": 3 }, { "const": "finalPosition" }] },
+                            "min": { "type": "integer", "minimum": 0, "maximum": 3 },
+                            "resolveArrivals": { "type": "boolean" }
+                          },
+                          "anyOf": [{ "required": ["op"] }, { "required": ["type"] }]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [],
+                    "properties": {
+                      "op": { "enum": ["adjustSupplies", "modifyRequirement", "advanceSituation"] },
+                      "type": { "enum": ["adjustSupplies", "modifyRequirement", "advanceSituation"] },
+                      "side": { "enum": ["troupe", "world"] },
+                      "amount": { "type": "integer" },
+                      "cap": { "type": "integer", "minimum": 0 },
+                      "clause": { "$ref": "#/$defs/capability" },
+                      "raise": { "type": "integer", "minimum": 1 },
+                      "reduce": { "type": "integer", "minimum": 1 },
+                      "operation": { "enum": ["raise", "reduce"] },
+                      "capability": { "$ref": "#/$defs/capability" },
+                      "max": { "oneOf": [{ "type": "integer", "minimum": 1, "maximum": 3 }, { "const": "finalPosition" }] },
+                      "min": { "type": "integer", "minimum": 0, "maximum": 3 },
+                      "resolveArrivals": { "type": "boolean" }
+                    },
+                    "anyOf": [{ "required": ["op"] }, { "required": ["type"] }]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "gainHolding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "choice"],
+          "properties": {
+            "type": { "const": "gainHolding" },
+            "choice": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+            "countsAgainstFourHoldingLimit": { "type": "boolean" },
+            "createsGrog": { "type": "boolean" }
+          }
+        },
+        "gainPoint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "side", "amount"],
+          "properties": {
+            "type": { "const": "gainPoint" },
+            "side": { "enum": ["troupe", "world"] },
+            "amount": { "type": "integer", "minimum": 1 },
+            "oncePerGame": { "type": "boolean" },
+            "trigger": { "type": "string", "minLength": 1 },
+            "outsideSituationIncomeCap": { "type": "boolean" }
+          }
+        },
+        "grog": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "position", "faction"],
+          "properties": {
+            "type": { "const": "grog" },
+            "position": { "enum": ["I", "II", "III", "IV", "V"] },
+            "faction": { "type": "string", "minLength": 1 }
+          }
+        },
+        "holdingProfile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "grogProfile", "hire"],
+          "properties": {
+            "type": { "const": "holdingProfile" },
+            "grogProfile": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "keywords": { "type": "array", "items": { "$ref": "#/$defs/keyword" } },
+                "options": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/clause" } },
+                "interventionRestriction": { "type": "string", "minLength": 1 },
+                "capabilityChoice": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["level", "at"],
+                  "properties": { "level": { "type": "integer", "minimum": 1, "maximum": 3 }, "at": { "const": "hire" } }
+                }
+              }
+            },
+            "hire": { "type": "string", "minLength": 1 }
+          }
+        },
+        "modifyRequirement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "operation"],
+          "properties": {
+            "type": { "const": "modifyRequirement" },
+            "operation": { "enum": ["add", "raise", "addAndReduce", "replace", "exchangeLevels"] },
+            "capability": {
+              "type": "string",
+              "pattern": "^(?:lockwork|stealth|influence|force|lore|magic|choice(?:Lockwork|Stealth|Influence|Force|Lore|Magic)(?:Or(?:Lockwork|Stealth|Influence|Force|Lore|Magic))+)$"
+            },
+            "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "amount": { "type": "integer", "minimum": 1, "maximum": 2 },
+            "max": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "potent": { "type": "integer", "minimum": 2, "maximum": 3 },
+            "printedLevel": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "effectiveLevel": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "printedAmount": { "type": "integer", "minimum": 1, "maximum": 2 },
+            "effectiveAmount": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "newLevel": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "add": { "$ref": "#/$defs/clause" },
+            "reduce": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["capability", "amount", "min"],
+              "properties": {
+                "capability": { "$ref": "#/$defs/capability" },
+                "amount": { "type": "integer", "minimum": 1, "maximum": 2 },
+                "min": { "type": "integer", "minimum": 0, "maximum": 3 }
+              }
+            },
+            "upgradeIf": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["level"],
+              "properties": { "preparedSameSituationContinuously": { "type": "boolean" }, "level": { "type": "integer", "minimum": 1, "maximum": 3 } }
+            },
+            "keywordAlternate": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["requiresKeyword", "add"],
+              "properties": {
+                "requiresKeyword": { "type": "string", "minLength": 1 },
+                "add": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/clause" } }
+              }
+            },
+            "moduleAlternate": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["module", "requiresKeyword", "add"],
+              "properties": {
+                "module": { "type": "string", "minLength": 1 },
+                "absentFromRelease": { "type": "boolean" },
+                "requiresKeyword": { "type": "string", "minLength": 1 },
+                "add": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/clause" } }
+              }
+            },
+            "potentAffects": { "type": "string", "minLength": 1 },
+            "notCounterMagic": { "type": "boolean" },
+            "castOnInvocation": { "type": "boolean" },
+            "cannotAddCapability": { "type": "boolean" },
+            "doesNotChangePrintedAnchor": { "type": "boolean" },
+            "withinClauseAndLevelLimits": { "type": "boolean" },
+            "mustChangeRequirement": { "type": "boolean" },
+            "recoveryOrUnbindClearsBonus": { "type": "boolean" },
+            "cannotAdd": { "type": "boolean" },
+            "replaceLevel1Clause": { "type": "boolean" },
+            "withAbsentCapability": { "type": "boolean" },
+            "potentDoesNotAffect": { "type": "boolean" },
+            "rereadPerAppendix": { "type": "boolean" },
+            "cannotAffectAnchors": { "type": "boolean" },
+            "twoNamedCapabilities": { "type": "boolean" },
+            "noCapabilityAddRemove": { "type": "boolean" }
+          },
+          "allOf": [
+            { "if": { "properties": { "operation": { "const": "add" } } }, "then": { "required": ["capability"] } },
+            { "if": { "properties": { "operation": { "const": "addAndReduce" } } }, "then": { "required": ["add", "reduce"] } },
+            { "if": { "properties": { "operation": { "const": "replace" } } }, "then": { "required": ["newLevel"] } }
+          ]
+        },
+        "movePower": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "movePower" },
+            "keep": { "type": "array", "items": { "type": "string" } },
+            "noDriveReplay": { "type": "boolean" },
+            "occupiedDestinationIllegal": { "type": "boolean" },
+            "cannotTakeFromReserve": { "type": "boolean" },
+            "grantExtraActionOrResponse": { "type": "boolean" }
+          }
+        },
+        "movePreparedPlan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "movePreparedPlan" },
+            "faceDown": { "type": "boolean" },
+            "identityStaysKnown": { "type": "boolean" },
+            "keepsPrepaidStatus": { "type": "boolean" },
+            "countsPreparedLimit": { "type": "boolean" },
+            "clearsSameSituationPreparationBenefit": { "type": "boolean" },
+            "noRefundNoCastNoInvocation": { "type": "boolean" }
+          }
+        },
+        "musterPoint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "position", "holdingName"],
+          "properties": {
+            "type": { "const": "musterPoint" },
+            "position": { "enum": ["I", "II", "III", "IV", "V"] },
+            "holdingName": { "type": "string", "minLength": 1 }
+          }
+        },
+        "negateAttempt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "negateAttempt" },
+            "after": { "type": "string", "minLength": 1 },
+            "before": { "type": "string", "minLength": 1 },
+            "committedCostsRemain": { "type": "boolean" }
+          }
+        },
+        "panelEffect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "position"],
+          "properties": {
+            "type": { "const": "panelEffect" },
+            "position": { "enum": ["I", "II", "III", "IV", "V"] },
+            "text": { "type": "string", "minLength": 1 },
+            "effectName": { "type": "string", "minLength": 1 },
+            "scope": { "enum": ["global", "local"] },
+            "timing": { "type": "string", "minLength": 1 },
+            "barred": { "enum": ["tools"] },
+            "sameAs": { "enum": ["I", "II", "III", "IV", "V"] },
+            "oncePerSituation": { "type": "boolean" },
+            "grantsKeyword": { "type": "string", "minLength": 1 },
+            "removesKeyword": { "type": "string", "minLength": 1 },
+            "gainSupplies": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["amount", "replaces"],
+              "properties": { "amount": { "type": "integer", "minimum": 1 }, "replaces": { "type": "integer", "minimum": 0 } }
+            },
+            "drawAction": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["amount", "replaces"],
+              "properties": { "amount": { "type": "integer", "minimum": 1 }, "replaces": { "type": "integer", "minimum": 0 } }
+            },
+            "dayActionPriceModifier": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": { "cheap": { "type": "integer", "minimum": 1 }, "costly": { "type": "integer", "minimum": 1 } },
+              "minProperties": 1
+            },
+            "planPriceModifier": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": { "cheap": { "type": "integer", "minimum": 1 }, "costly": { "type": "integer", "minimum": 1 } },
+              "minProperties": 1
+            }
+          },
+          "anyOf": [{ "required": ["text"] }, { "required": ["sameAs"] }]
+        },
+        "powerIntervention": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "window", "intervention"],
+          "properties": {
+            "type": { "const": "powerIntervention" },
+            "window": { "type": "string", "minLength": 1 },
+            "intervention": { "type": "string", "minLength": 1 }
+          }
+        },
+        "powerToken": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "position", "name"],
+          "properties": {
+            "type": { "const": "powerToken" },
+            "position": { "enum": ["I", "II", "III", "IV", "V"] },
+            "name": { "type": "string", "minLength": 1 }
+          }
+        },
+        "preventAttempt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "preventAttempt" },
+            "releaseLeaderEffort": { "type": "boolean" },
+            "noAllocationNoCastNoConcession": { "type": "boolean" }
+          }
+        },
+        "priceModifier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "payment", "cheap"],
+          "properties": {
+            "type": { "const": "priceModifier" },
+            "payment": { "type": "string", "minLength": 1 },
+            "cheap": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "recruitPriceModifier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "cheap"],
+          "properties": {
+            "type": { "const": "recruitPriceModifier" },
+            "cheap": { "type": "integer", "minimum": 1 },
+            "condition": { "type": "string", "minLength": 1 }
+          }
+        },
+        "removeFatigue": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": { "type": { "const": "removeFatigue" }, "target": { "enum": ["regroupTarget"] }, "requiresFatigued": { "type": "boolean" } }
+        },
+        "restoreEffort": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "restoreEffort" },
+            "amount": { "type": "integer", "minimum": 1, "maximum": 2 },
+            "capWhenUnfatigued": { "type": "integer", "minimum": 0, "maximum": 2 },
+            "capWhenFatigued": { "type": "integer", "minimum": 0, "maximum": 2 },
+            "neverReduce": { "type": "boolean" },
+            "trigger": { "type": "string", "minLength": 1 },
+            "target": { "enum": ["secondCommittedCreature"] }
+          }
+        },
+        "restrictRole": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "role"],
+          "properties": {
+            "type": { "const": "restrictRole" },
+            "role": { "enum": ["assistant"] },
+            "target": { "type": "string", "minLength": 1 },
+            "targetMustHaveMatchingCapability": { "type": "boolean" },
+            "capability": { "type": "string", "minLength": 1 },
+            "leaderAndExternalUnaffected": { "type": "boolean" },
+            "exceptionRequirementModifier": { "type": "boolean" }
+          }
+        },
+        "reveal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "target", "count"],
+          "properties": {
+            "type": { "const": "reveal" },
+            "target": { "enum": ["preparedPlan", "faceDownCreatureOrPreparedPlan"] },
+            "count": { "type": "integer", "minimum": 1, "maximum": 2 },
+            "situations": { "type": "integer", "minimum": 1 },
+            "requiresPlanRemainsFaceDown": { "type": "boolean" },
+            "onActionNotResolved": { "type": "string", "minLength": 1 },
+            "noCast": { "type": "boolean" },
+            "ordered": { "type": "boolean" },
+            "resolveConsequencesBetween": { "type": "boolean" },
+            "ifSecondLeftPlay": { "type": "string", "minLength": 1 }
+          }
+        },
+        "rewardHolding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "outcome", "winner", "holdingName"],
+          "properties": {
+            "type": { "const": "rewardHolding" },
+            "outcome": { "enum": ["secured", "worldConcluded"] },
+            "winner": { "enum": ["troupe", "world"] },
+            "holdingName": { "type": "string", "minLength": 1 }
+          }
+        },
+        "satisfyClause": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "satisfyClause" },
+            "choice": { "type": "string", "minLength": 1 },
+            "chosenAt": { "type": "string", "minLength": 1 },
+            "appliedAt": { "type": "string", "minLength": 1 },
+            "externalSlot": { "enum": ["used", "reserved"] },
+            "retargetable": { "type": "boolean" }
+          }
+        },
+        "situationDefinition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "tier", "finalPosition", "holdPosition", "tightFrom", "securedAward", "worldAward", "hardRoutes"],
+          "properties": {
+            "type": { "const": "situationDefinition" },
+            "tier": { "enum": ["minor", "major"] },
+            "finalPosition": { "enum": ["III", "IV", "V"] },
+            "holdPosition": { "enum": ["II", "III", "IV", null] },
+            "tightFrom": { "enum": ["II", "III"] },
+            "securedAward": { "type": "integer", "minimum": 0, "maximum": 3 },
+            "worldAward": { "type": "integer", "minimum": 0, "maximum": 3 },
+            "hardRoutes": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["approach", "undertaking", "securing"],
+              "properties": { "approach": { "enum": ["A", "B"] }, "undertaking": { "enum": ["A", "B"] }, "securing": { "enum": ["A", "B"] } }
+            }
+          }
+        },
+        "specialistIntervention": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "window", "effect"],
+          "properties": {
+            "type": { "const": "specialistIntervention" },
+            "window": { "type": "string", "minLength": 1 },
+            "effect": { "type": "string", "minLength": 1 }
+          }
+        },
+        "specialistToken": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "position", "name"],
+          "properties": {
+            "type": { "const": "specialistToken" },
+            "position": { "enum": ["I", "II", "III", "IV", "V"] },
+            "name": { "type": "string", "minLength": 1 }
+          }
+        },
+        "stun": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "timing"],
+          "properties": { "type": { "const": "stun" }, "timing": { "type": "string", "minLength": 1 }, "cancellationPrevents": { "type": "boolean" } }
+        },
+        "suppressContribution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "target"],
+          "properties": {
+            "type": { "const": "suppressContribution" },
+            "target": { "enum": ["person", "source"] },
+            "capability": { "$ref": "#/$defs/capability" },
+            "requiresRouteCapability": { "type": "boolean" },
+            "scope": { "enum": ["toolOrGrog", "carriedToolOrGrog"] },
+            "fixedOnActivation": { "type": "boolean" },
+            "needNotBeLeaderOrAllocated": { "type": "boolean" },
+            "breakingSeparatePowerDoesNotCancel": { "type": "boolean" },
+            "fixedOnInvocation": { "type": "boolean" },
+            "toolMustBeUnused": { "type": "boolean" },
+            "cannotTargetPlanOrUncarriedTool": { "type": "boolean" }
+          }
+        },
+        "toolProfile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "contribution", "dayPassive"],
+          "properties": {
+            "type": { "const": "toolProfile" },
+            "contribution": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/clause" } },
+            "dayPassive": {
+              "oneOf": [
+                { "type": "null" },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["type", "action", "cheap"],
+                  "properties": {
+                    "type": { "const": "dayActionPriceModifier" },
+                    "action": { "enum": ["deployTool"] },
+                    "cheap": { "type": "integer", "minimum": 1 },
+                    "costs": { "type": "string", "minLength": 1 }
+                  }
+                }
+              ]
+            },
+            "note": { "type": "string" }
+          }
+        }
       }
     },
     "behaviour": {
@@ -118,7 +1020,7 @@
         "costs": { "type": "string" },
         "duration": { "type": "string" },
         "stateFlags": { "type": "array", "items": { "type": "string" } },
-        "primitives": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "primitives": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/effect" } },
         "custom": { "type": "boolean" },
         "bespoke": { "type": "string" }
       }
@@ -207,7 +1109,7 @@
         "tokenOnly": { "type": "boolean" },
         "arrivalText": { "type": "string" },
         "attachText": { "type": "string" },
-        "host": { "type": "string" },
+        "host": { "enum": ["face-up creature in play", "any live Situation"], "description": "closed vocabulary: the engine parses this prose (legal.ts/phases.ts: 'Situation' => Situation host, else creature host)" },
         "effectText": { "type": "string" },
         "payment": { "$ref": "#/$defs/payment" },
         "oncePerNight": { "type": "boolean" },

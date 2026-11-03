@@ -156,13 +156,13 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 
 ## Release gate (RC1.0 web framework)
 
-Re-measured on branch `audit-fixes-2` at `4f79012` (audit round 3, 2026-11-03). Earlier figures in this log (234/246/…/275/530 tests, 18/18 or 21/21 Playwright, 202/270 or 204/270 vectors) are historical snapshots of their round; the vector figures before round 3 counted comment-only client tags.
+Re-measured on branch `r5-data` at `700ec6b` (round 5 data/tooling, 2026-11-04). Earlier figures in this log (234/246/…/275/530/601 tests, 28+1 Playwright, 18/18 or 21/21 Playwright, 202/270 or 204/270 vectors) are historical snapshots of their round; the vector figures before round 3 counted comment-only client tags.
 
 - `npm run typecheck` — clean (packages, server, `apps/web` `.tsx` via `apps/web/tsconfig.json`, `e2e`, the Playwright config and `scripts`).
-- `npm run validate:data` — **56/56** checks against canonical `systems/data` (`packages/data/src/validate.ts` is a pure module; the CLI is `validate-cli.ts`; counts are derived from the card entries and cross-checked against `meta.counts`).
-- `python3 systems/data/tools/validate.py` — **61 PASS** (run in CI); `node scripts/sync-data.mjs --check` — ok (no drift between `systems/data` and `packages/data`; run in CI).
-- `npm run build:web` — not re-run for this entry (the e2e webServer builds it; see CI). `apps/web/dist` is a build output and is not tracked.
-- `npm test` — **601/601** across 19 files (engine 501, data 27, server 39, web 34).
-- Playwright — desktop **28 passed + 1 seed-conditional skip**, tablet **28 + 1 skip**, phone **2/2**; CI runs all three projects.
+- `npm run validate:data` — **64/64** checks against canonical `systems/data` (`packages/data/src/validate.ts` is a pure module; the CLI is `validate-cli.ts`; counts are derived from the card entries and cross-checked against `meta.counts`).
+- `python3 systems/data/tools/validate.py` — **68/68** (run in CI; it was 60/60 at `4f79012`, earlier misquoted as 61); `npm run schema:primitives -- --check` — ok; `node scripts/sync-data.mjs --check` — ok (no drift between `systems/data` and `packages/data`; run in CI).
+- `npm run build:web` — ok (built once, reused by the e2e run via `E2E_PREBUILT=1`, as in CI). `apps/web/dist` is a build output and is not tracked.
+- `npm test` — **952/952** across 28 files (engine 545, data 138, server 53, web 207, testkit 9).
+- Playwright — desktop **29 passed + 1 seed-conditional skip**, tablet **30/30**, phone **3/3** in one invocation (`CI=1`, `failOnFlakyTests`, 7.8 min); CI runs all three projects.
 - Vector coverage — `npm run vectors:coverage -- --check` → `systems/testing/VECTOR-COVERAGE.md`: **190/270, 70%** (core 54/58, creatures-holdings 47/52, aftermath 55/57, client 34/103). Engine vectors count when bound in the vector registry; client vectors count only when the ID is in the title of a test in a CI-run Playwright project (comment tags do not count — the old 204/270 did count them).
 - Feature-complete declaration and residual non-blocking gaps: `systems/FEATURE-COMPLETENESS.md`; audit status: `systems/AUDIT-FIX-LOG.md`.

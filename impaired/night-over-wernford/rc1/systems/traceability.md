@@ -20,7 +20,7 @@
 | ch.12 Keywords (tags) | `rules/holdings-intel-tags.md` (keyword spec/table), `data/cards.json` keywords | `card-catalogue.md` primitive mapping | `vectors/creatures-holdings.md` keyword vectors |
 | ch.13 Fine points | `rules/core-loop.md` (targeting/adjudication), `rules/creatures-powers.md` invariants | — | cross-cutting vectors |
 | Part Two worked examples | integration scenarios in `testing/acceptance.md` (E2E-05..E2E-08) | full datasets | `vectors/core-loop.md` Examples 1–2; `vectors/aftermath.md` Example 2 |
-| Part Three card reference | `data/cards.json`, `data/situations.json`, `rules/card-catalogue.md` | all 165 countable cards | `data/tools/validate.py` (60 checks) |
+| Part Three card reference | `data/cards.json`, `data/situations.json`, `rules/card-catalogue.md` | all 165 countable cards | `data/tools/validate.py` (68 checks) + `npm run validate:data` (64 checks) |
 | Back matter: Timing and edge cases | `rules/reference-apparatus.md` (timing algorithms), `rules/core-loop.md` (compulsory chain) | — | vectors tagged EDGE-CORE/AFT |
 | Back matter: Glossary | `rules/reference-apparatus.md` (index-not-normative contract) | `domain-model.md` field names | consistency checks in validation/audit |
 | Back matter: Quick Reference | `rules/reference-apparatus.md` (mapping table) | — | `vectors/client-ux.md` |
@@ -32,7 +32,7 @@
 ## Coverage summary
 
 - **Normative rule units:** ~650 rule IDs across the domain specs (CORE 101, CREAT/S7–S8 184, AFT/SCORE/SETUP 118, client ~230 UX/API rules).
-- **Vectors:** 270 Given/When/Then scenarios (CORE 58, CREAT 52, AFT 57, client 103) + the 60-check data validator.
-- **Cards/data:** 145 definitions = 165 countable cards; 30 Situations with 120 panels/720 printed routes; 13 rewards; 59 escalation entries; 8 faction musters; 13/13 World and 15/15 Troupe holdings reachable; data validator 60/60 PASS.
+- **Vectors:** 270 Given/When/Then scenarios (CORE 58, CREAT 52, AFT 57, client 103) + the two data validators (python 68 checks, TypeScript 64).
+- **Cards/data:** 145 definitions = 165 countable cards; 30 Situations with 120 panels/720 printed routes; 13 rewards; 59 escalation entries; 8 faction musters; 13/13 World and 15/15 Troupe holdings reachable; data validators 68/68 (python) and 64/64 (TypeScript) PASS.
 - **Client:** 39 screens/regions, 20 decisions, 20 speculation gaps resolved or defaulted; protocol frozen in `protocol.md` §9.
 - **Open:** no blocking gaps. Remaining Minor/Info defaults are listed in `spec-gaps.md` and the owning specs.

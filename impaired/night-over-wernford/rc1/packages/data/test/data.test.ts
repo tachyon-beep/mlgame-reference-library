@@ -4,7 +4,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 import { CardDatabase } from '../src/index.ts';
-import { validateData } from '../src/validate.ts';
+import { primitivePayloadChecker, validateData } from '../src/validate.ts';
+import { PRIMITIVE_PAYLOADS, PRIMITIVE_TYPE_LIST } from '../src/primitives.ts';
 
 const pkgRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const schemaDir = join(pkgRoot, 'schema');
@@ -16,9 +17,10 @@ const EXPECTED_CHECKS = [
   '145 raw card entries', '30 situations', 'situation cards match situation dataset', '19 minor / 11 major',
   '48 reference cards', '48 reference cards (meta.counts agrees)', 'Troupe deck 40 copies', 'Troupe deck 40 copies (meta.counts agrees)',
   'World deck 40 copies', 'World deck 40 copies (meta.counts agrees)', 'Troupe deck 29 names', 'Troupe deck 29 names (meta.counts agrees)',
-  'World deck 31 names', 'World deck 31 names (meta.counts agrees)', '6 starting crew', '6 starting crew (meta.counts agrees)',
+  'World deck 31 names', 'World deck 31 names (meta.counts agrees)', 'meta.counts.decks sub-counts agree with the entries', '6 starting crew', '6 starting crew (meta.counts agrees)',
   '16 specialists', '16 specialists (meta.counts agrees)', '28 holdings', '28 holdings (meta.counts agrees)',
   '4 attached permanents', '4 attached permanents (meta.counts agrees)', '4 token-only powers', '4 token-only powers (meta.counts agrees)',
+  'meta.counts.byFamily lists exactly the families present',
   'byFamily crew (meta.counts agrees)', 'byFamily tool (meta.counts agrees)', 'byFamily troupePlan (meta.counts agrees)',
   'byFamily worldPower (meta.counts agrees)', 'byFamily worldPlan (meta.counts agrees)', 'byFamily attachedPermanent (meta.counts agrees)',
   'byFamily specialist (meta.counts agrees)', 'byFamily holding (meta.counts agrees)', 'byFamily situation (meta.counts agrees)',
@@ -28,6 +30,12 @@ const EXPECTED_CHECKS = [
   'card keywords in RC1.0 vocabulary',
   'factioned cards carry a valid factionId',
   'behaviour primitives typed from the known vocabulary',
+  'behaviour primitive payloads match their closed per-type definition',
+  'profile primitives agree with the card fields they restate',
+  'rulesName alias equals name on every definition',
+  'faction names and factionIds agree (cards, districts, grog escalation)',
+  'power-token profiles: arrivalSources and tokenCopy flags match escalation',
+  'situation quiet/keywords derived from escalation and panels',
   'per-family required payload fields',
   'rewards resolve to correct-side holdings (outcome/winner coherent)',
   'escalation entries resolve to existing definitions',
@@ -40,6 +48,7 @@ const COUPLING = 'family/kind/deck/countsToward/controller/copies coupling';
 const PANELS = 'panels valid (finalPosition, tier/tight/Hold, final/tight flags, hardRoutes/closed routes, clauses)';
 const REWARDS = 'rewards resolve to correct-side holdings (outcome/winner coherent)';
 const ESCALATION = 'escalation entries resolve to existing definitions';
+const PAYLOAD = 'behaviour primitive payloads match their closed per-type definition';
 
 describe('RC1.0 data package', () => {
   it('loads the extracted datasets', () => {
@@ -134,5 +143,43 @@ describe('data gate catches semantically broken data (mutation tests)', () => {
   it.each(cases)('%s -> fails "%s"', (_label, check, mutate) => {
     expect(EXPECTED_CHECKS).toContain(check);
     expect(failed(run(mutate))).toContain(check);
+  });
+
+  // DAT-N1: one payload mutation per primitive type — an unknown key is rejected for every type, and for every type
+  // with a required payload key, deleting it is rejected too (so each closed definition is exercised by a failing case).
+  const firstOfType = (cards: Doc[], type: string) => {
+    for (const c of cards) for (const p of c.behaviour.primitives) if (p.type === type) return p as Doc;
+    throw new Error(`no ${type} primitive in the data`);
+  };
+  // Per-type cases run against the same compiled checker validateData uses (fast); the payloadCases below go through
+  // the full gate on a temp copy.
+  const pristineCards = pristine().cards.cards as Doc[];
+  const checker = primitivePayloadChecker(JSON.parse(readFileSync(join(schemaDir, 'card.schema.json'), 'utf8')));
+  it.each(PRIMITIVE_TYPE_LIST.map((t) => [t]))('%s payload: data passes; an unknown key and a missing required key fail', (type) => {
+    const original = firstOfType(pristineCards, type);
+    expect(checker(original)).toEqual([]);
+    expect(checker({ ...original, bogusPayloadKey: 1 }).join()).toContain('bogusPayloadKey');
+    for (const key of PRIMITIVE_PAYLOADS[type]!.required) {
+      const { [key]: _dropped, ...rest } = original;
+      expect(checker(rest).length, `${type} without ${key}`).toBeGreaterThan(0);
+    }
+  });
+  const payloadCases: [string, (cards: Doc[]) => void][] = [
+    ['adjustSupplies amount "lots" (engine Number() -> NaN Supplies)', (c) => { firstOfType(c, 'adjustSupplies').amount = 'lots'; }],
+    ['adjustSupplies amount as a numeric string', (c) => { firstOfType(c, 'adjustSupplies').amount = '2'; }],
+    ['toolProfile contribution emptied (inert tool)', (c) => { firstOfType(c, 'toolProfile').contribution = []; }],
+    ['toolProfile clause capability misspelt', (c) => { firstOfType(c, 'toolProfile').contribution[0].capability = 'lockpicking'; }],
+    ['modifyRequirement addAndReduce without reduce', (c) => { const p = c.flatMap((x) => x.behaviour.primitives).find((q: Doc) => q.type === 'modifyRequirement' && q.operation === 'addAndReduce'); delete p.reduce; }],
+    ['reveal count 3 (legalCommands offers 1-2 targets)', (c) => { firstOfType(c, 'reveal').count = 3; }],
+    ['modifyRequirement unknown operation', (c) => { firstOfType(c, 'modifyRequirement').operation = 'double'; }],
+    ['forcedChoice option effect with unknown op', (c) => { firstOfType(c, 'forcedChoice').options[0].op = 'teleport'; }],
+    ['reveal count 0', (c) => { firstOfType(c, 'reveal').count = 0; }],
+    ['situationDefinition hardRoutes route C', (c) => { firstOfType(c, 'situationDefinition').hardRoutes.approach = 'C'; }],
+  ];
+  it.each(payloadCases)('%s -> fails the payload check', (_label, mutate) => {
+    expect(failed(run(mutate))).toContain(PAYLOAD);
+  });
+  it('toolProfile.contribution must agree with the card contribution', () => {
+    expect(failed(run((c) => { firstOfType(c, 'toolProfile').contribution = [{ capability: 'force', level: 3 }]; }))).toContain('profile primitives agree with the card fields they restate');
   });
 });
