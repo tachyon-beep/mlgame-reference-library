@@ -56,3 +56,6 @@ button[aria-pressed="true"] { background:#1a3a57; }
 .cover { min-height:70vh; display:flex; align-items:center; justify-content:center; padding:24px; }
 .coverbox { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px; max-width:520px; text-align:center; display:grid; gap:12px; }
 .coverbox h2 { font-size:20px; text-transform:none; letter-spacing:0; color:var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}

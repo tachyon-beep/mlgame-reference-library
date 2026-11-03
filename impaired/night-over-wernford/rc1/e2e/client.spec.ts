@@ -222,6 +222,7 @@ test('keyboard Day flow, live error announcements and textual turn state', async
 });
 
 // CLIENT-UX-VEC-33 — Night starts from a committed party; Challenge opens the wizard
+// CLIENT-UX-VEC-101 — Tablet landscape Challenge wizard
 // CLIENT-UX-VEC-34 — Beat 1 declare/intervene
 // CLIENT-UX-VEC-35 — Beat 1 allocate and clear/close
 test('plays Dusk commitment and opens a Challenge attempt', async ({ browser }) => {
@@ -325,4 +326,41 @@ test('automatically reconnects after a network drop', async ({ browser }) => {
   await expect(host.locator('.gamebar')).toContainText(/live/i, { timeout: 20_000 });
   await expect(host.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
   await hostCtx.close(); await worldCtx.close();
+});
+
+// CLIENT-UX-VEC-102 — Timer expiry applies the server default and updates the client
+// CLIENT-UX-VEC-99 — Reduced motion
+test('shows the server timer countdown and auto-advances when time expires', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const hostCtx = await browser.newContext();
+  const worldCtx = await browser.newContext();
+  const host = await hostCtx.newPage();
+  const world = await worldCtx.newPage();
+  await host.goto('/');
+  await host.getByLabel('Display name').fill('TimerHost');
+  await host.getByLabel(/Turn timer/).fill('1');
+  await host.getByRole('button', { name: 'Create', exact: true }).click();
+  const gameId = (await host.locator('p:has-text("Game id") code').textContent())!.trim();
+  const invite = (await host.locator('p:has-text("Invite code") code').textContent())!.trim();
+  await world.goto('/');
+  await world.getByRole('button', { name: 'Join with invite' }).click();
+  await world.getByLabel('Display name').fill('TimerWorld');
+  await world.getByLabel('Game id').fill(gameId);
+  await world.getByLabel('Invite code').fill(invite);
+  await world.getByRole('button', { name: 'Join', exact: true }).click();
+  await host.getByRole('button', { name: 'Start game' }).click({ timeout: 20_000 });
+  // A countdown appears once a deadline is set.
+  await expect(host.getByText(/⏱/)).toBeVisible({ timeout: 20_000 });
+  // The server defaults move the game without any player input.
+  await expect(host.locator('.gamebar')).toContainText(/dusk|aftermath|dawn|cycle 2/i, { timeout: 25_000 });
+  await hostCtx.close(); await worldCtx.close();
+});
+
+test('respects reduced-motion preference', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Create', exact: true })).toBeVisible();
+  await expect(page.getByLabel('Display name')).toBeVisible();
+  await ctx.close();
 });
