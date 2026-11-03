@@ -787,7 +787,7 @@ export function example4CancelledHob(): void {
     expect(s.players.troupe.resources.supplies).toBe(troupeSupplies - 2);
     expect(s.pending.attempt!.requirements).toEqual([{ capability: 'influence', level: 2 }, { capability: 'magic', level: 1 }]); // raise cancelled
     expect(sitById(s, 'here').zone.support.map((r) => r.id)).toEqual(['hob']); // stays until the attempt closes
-    s = apply(s, { type: 'AllocateSources', leaderCapability: 'lore' }, 'troupe');
+    s = apply(s, { type: 'AllocateSources' }, 'troupe'); // Tomas's Lore matches no clause: he contributes nothing
     expect(s.pending.attempt!.step).toBe(7); // Influence 2 and Magic 1 both unmet
     s = apply(s, { type: 'ConcedeOrFail', choice: 'fail' }, 'troupe');
     expect(sitById(s, 'here').zone.support).toEqual([]);

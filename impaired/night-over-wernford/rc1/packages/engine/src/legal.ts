@@ -272,7 +272,10 @@ function nightSpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
   if (a.step === 5) {
     if (seat !== 'troupe') return [];
     const leader = s.players.troupe.creatures.find((c) => c.id === a.leaderId);
-    const leaderCaps = leader ? capsOf(ctx, leader).map((c) => c.capability) : [];
+    // Only a capability matching a current clause may be contributed; the leader may also
+    // contribute nothing (an omitted `leaderCapability`, DEC-ENGINE-26).
+    const reqCaps = new Set((a.requirements ?? []).map((c) => c.capability));
+    const leaderCaps = leader ? capsOf(ctx, leader).filter((c) => c.level > 0 && reqCaps.has(c.capability)).map((c) => c.capability) : [];
     const answerCaps = a.reply?.mode === 'satisfy' ? (a.requirements ?? []).map((c) => c.capability) : [];
     const answer = a.reply?.mode === 'satisfy' ? answerCaps : [undefined];
     const assistants = crew.filter((c) => c.id !== a.leaderId && (c.effort ?? 0) >= 1 && !c.stunned).map((c) => c.id);
@@ -282,8 +285,8 @@ function nightSpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
     const externals = replyHoldsSlot ? [a.reply!.planId] : (s.night?.carried ?? []).filter(usable);
     return [{
       commandType: 'AllocateSources',
-      groups: one('allocate', cross<{ leaderCapability: string; clauseAnswerCapability?: string }>({ leaderCapability: leaderCaps, clauseAnswerCapability: uniq(answer) }).map((x) => ({ type: 'AllocateSources', ...x }) as Command)),
-      input: { leaderId: a.leaderId, leaderCapabilities: leaderCaps, assistants, externals, requirements: a.requirements, clauseAnswer: a.reply?.mode === 'satisfy', ...(a.reply?.mode === 'satisfy' ? { clauseAnswerCapabilities: answerCaps } : {}) },
+      groups: one('allocate', cross<{ leaderCapability?: string; clauseAnswerCapability?: string }>({ leaderCapability: [...leaderCaps, undefined], clauseAnswerCapability: uniq(answer) }).map((x) => ({ type: 'AllocateSources', ...x }) as Command)),
+      input: { leaderId: a.leaderId, leaderCapabilities: leaderCaps, leaderMayContributeNothing: true, assistants, externals, requirements: a.requirements, clauseAnswer: a.reply?.mode === 'satisfy', ...(a.reply?.mode === 'satisfy' ? { clauseAnswerCapabilities: answerCaps } : {}) },
     }];
   }
   if (a.step === 7) return seat === 'troupe' ? [{ commandType: 'ConcedeOrFail', groups: [{ key: 'concede', candidates: [{ type: 'ConcedeOrFail', choice: 'concede' }] }, { key: 'fail', candidates: [{ type: 'ConcedeOrFail', choice: 'fail' }] }], listOptions: true }] : [];

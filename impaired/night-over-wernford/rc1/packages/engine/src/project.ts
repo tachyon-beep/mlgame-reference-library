@@ -97,12 +97,24 @@ export function project(state: GameState, viewer: Seat | 'observer'): any {
   return copy;
 }
 
+/** Values JSON drops from an object (and writes as `null` inside an array). */
+const absent = (v: unknown) => v === undefined || typeof v === 'function' || typeof v === 'symbol';
+
+/**
+ * Canonical serialisation with sorted keys and JSON semantics: an `undefined`-valued key is
+ * omitted exactly as `JSON.stringify` omits it, so a live state and its persisted JSON round-trip
+ * serialise identically (E2-06, DEC-ENGINE-30). For a JSON-clean value the output is unchanged
+ * from earlier builds, so hashes stored by the server stay valid.
+ */
 function stable(value: unknown): string {
+  if (absent(value)) return 'null';
   if (value === null || typeof value !== 'object') return JSON.stringify(value);
   if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`;
-  return `{${Object.keys(value as object).sort().map((k) => `${JSON.stringify(k)}:${stable((value as any)[k])}`).join(',')}}`;
+  const obj = value as Record<string, unknown>;
+  return `{${Object.keys(obj).filter((k) => !absent(obj[k])).sort().map((k) => `${JSON.stringify(k)}:${stable(obj[k])}`).join(',')}}`;
 }
 
+/** SHA-256 of the canonical state; equal for a live state and its JSON round-trip. */
 export function replayHash(state: GameState): string {
   return createHash('sha256').update(stable(state)).digest('hex');
 }

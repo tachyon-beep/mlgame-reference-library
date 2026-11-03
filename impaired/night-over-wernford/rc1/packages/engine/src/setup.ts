@@ -95,7 +95,9 @@ function applyOpeningArrival(
     const spec = entry.specialistId
       ? db.findCard((c) => c.id === entry.specialistId)
       : db.findCard((c) => c.family === 'specialist' && c.rulesName === entry.name);
-    if (!spec || zone.support.length >= 4) return;
+    if (!spec) return;
+    // Capacity suppression is announced as at a later Dawn arrival (E2-11).
+    if (zone.support.length >= 4) { events.make('ArrivalSuppressed', { situationId: situation.id, reason: 'capacity', kind: 'specialist' }); return; }
     const ref = token('specialist', `token-s-${++tokenSeq.value}`, spec.id, spec.rulesName, 'world', { assignedTo: situation.id });
     zone.support.push(ref);
     events.make('ArrivalCreated', { situationId: situation.id, type: 'specialist', definitionId: spec.id, tokenId: ref.id });
@@ -105,7 +107,8 @@ function applyOpeningArrival(
     const power = entry.powerId
       ? db.findCard((c) => c.id === entry.powerId)
       : db.findCard((c) => c.family === 'worldPower' && c.rulesName === entry.name);
-    if (!power || zone.powerSlot) return;
+    if (!power) return;
+    if (zone.powerSlot) { events.make('ArrivalSuppressed', { situationId: situation.id, reason: 'capacity', kind: 'power' }); return; }
     zone.powerSlot = token('power', `token-p-${++tokenSeq.value}`, power.id, power.rulesName, 'world', {
       assignedTo: situation.id, strain: 0, broken: false, used: false, driveFired: false, attached: [],
     });

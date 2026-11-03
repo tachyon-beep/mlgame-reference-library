@@ -171,6 +171,9 @@ export function candidates(rand: () => number, s: GameState): Cand[] {
       if (assistant) out.push({ seat: 'troupe', command: { type: 'AllocateSources', leaderCapability: c.capability, assistantId: assistant, assistantCapability: pick(rand, CAPS) } });
     }
     out.push({ seat: 'troupe', command: { type: 'AllocateSources', leaderCapability: 'lore' } });
+    // A leader may contribute nothing (DEC-ENGINE-26); also with a clause-answer Reply.
+    out.push({ seat: 'troupe', command: { type: 'AllocateSources' } });
+    for (const r of a.requirements ?? []) out.push({ seat: 'troupe', command: { type: 'AllocateSources', clauseAnswerCapability: r.capability } });
     for (const c of [...caps.map((x) => x.capability), 'lore']) out.push({ seat: 'troupe', command: { type: 'AllocateSources', leaderCapability: c, clauseAnswerCapability: pick(rand, (a.requirements ?? []).map((r) => r.capability).concat(CAPS)) } });
     out.push({ seat: 'troupe', command: { type: 'ConcedeOrFail', choice: rand() < 0.5 ? 'concede' : 'fail' } });
     out.push({ seat: 'troupe', command: { type: 'ConcedeOrFail', choice: 'fail' } });

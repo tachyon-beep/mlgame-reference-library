@@ -10,6 +10,38 @@ import { readFileSync } from 'node:fs';
 
 export interface Vector { id: string; title: string; run: () => void }
 
+/**
+ * Re-point a committed Situation at a panel whose first open route this stage needs `capability`,
+ * so a carried source of that capability matches a clause (DEC-ENGINE-26).
+ */
+function routeNeeding(s: GameState, situationId: string, capability: string) {
+  const sit = s.situations.find((x) => x.id === situationId)!;
+  const stage = s.night!.stage;
+  for (const def of db.situations) {
+    for (let i = 0; i < def.positions.length; i++) {
+      const panel = def.positions[i]!;
+      const first = (['A', 'B'] as const).map((r) => panel.routes[stage][r]).find((r) => !r.closed);
+      if (first?.capabilities.some((c) => c.capability === capability)) {
+        sit.definitionId = def.id; sit.position = i + 1;
+        return { def, panel };
+      }
+    }
+  }
+  throw new Error(`No ${stage} route needs ${capability}`);
+}
+
+/**
+ * The leader's contribution for a "minimal allocation": a printed capability matching a current
+ * clause, else nothing (manual ch. 5: the leader may contribute nothing; DEC-ENGINE-26).
+ */
+function leaderMatch(s: GameState): { leaderCapability?: string } {
+  const a = s.pending.attempt!;
+  const leader = s.players.troupe.creatures.find((c) => c.id === a.leaderId)!;
+  const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as { capability: string }[];
+  const hit = caps.find((c) => (a.requirements ?? []).some((r) => r.capability === c.capability));
+  return hit ? { leaderCapability: hit.capability } : {};
+}
+
 export const VECTORS: Vector[] = [
   {
     id: 'V-CORE-003', title: 'Opening specialist placement and limit',
@@ -999,7 +1031,7 @@ export const VECTORS: Vector[] = [
         const leaderWith = s.players.troupe.creatures.find((c) => c.id === s.pending.attempt!.leaderId)!;
         const caps = (db.cards.find((c) => c.id === leaderWith.definitionId)?.capabilities ?? []) as any[];
         const cap = caps.find((c) => c.capability === req.capability) ?? caps[0];
-        s = apply(s, { type: 'AllocateSources', leaderCapability: cap.capability }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', ...leaderMatch(s) }, 'troupe');
         if (s.pending.attempt?.step === 7) s = apply(s, { type: 'ConcedeOrFail', choice: 'fail' }, 'troupe');
         expect(s.log.events.some((e) => e.type === 'EtherealPieceConsumed')).toBe(true);
         expect(s.situations.find((x) => x.id === sit.id)!.zone.support.some((r) => r.id === 'ethereal-grog')).toBe(false);
@@ -1131,7 +1163,7 @@ export const VECTORS: Vector[] = [
         const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
         const cap = caps.find((c) => c.capability === req.capability) ?? caps[0];
         const externalCap = grog.capabilities?.[0]?.capability ?? 'lore';
-        s = apply(s, { type: 'AllocateSources', leaderCapability: cap.capability, externalId: grog.id, externalCapability: externalCap }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', ...leaderMatch(s), externalId: grog.id, externalCapability: externalCap }, 'troupe');
         expect(s.cardPointsUsed).toContain('lucky-stranger');
         expect(s.players.world.recordedPoints.some((p) => p.source === 'card' && p.note === 'Lucky Stranger')).toBe(true);
       },
@@ -1153,8 +1185,7 @@ export const VECTORS: Vector[] = [
         const sit = s.situations[0]!;
         const party = s.players.troupe.creatures.slice(0, 2).map((c) => c.id);
         s = apply(s, { type: 'CommitEndeavour', situationId: sit.id, party, carried: [grog.id] }, 'troupe');
-        const def = db.getSituation(sit.definitionId);
-        const panel = def.positions[sit.position - 1]!;
+        const { panel } = routeNeeding(s, sit.id, 'lore');
         const stage = s.night!.stage;
         const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
         s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: party[0]! } }, 'troupe');
@@ -1163,7 +1194,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
         const leader = s.players.troupe.creatures.find((c) => c.id === party[0]!)!;
         const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
-        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability, externalId: grog.id, externalCapability: 'lore' }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', ...leaderMatch(s), externalId: grog.id, externalCapability: 'lore' }, 'troupe');
         const external = s.pending.attempt?.frozen?.find((f) => f.kind === 'external');
         expect(external?.level).toBe(2);
       },
@@ -1457,7 +1488,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'DeclineIntervention' }, 'world');
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
         const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
-        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', ...leaderMatch(s) }, 'troupe');
         if (s.pending.attempt?.step === 7) {
           s = apply(s, { type: 'ConcedeOrFail', choice: 'concede' }, 'troupe');
           expect(s.players.world.recordedPoints.some((p) => p.source === 'concession')).toBe(true);
@@ -1618,8 +1649,7 @@ export const VECTORS: Vector[] = [
         const sit = s.situations[0]!;
         const party = s.players.troupe.creatures.slice(0, 2).map((c) => c.id);
         s = apply(s, { type: 'CommitEndeavour', situationId: sit.id, party, carried: [grog.id] }, 'troupe');
-        const def = db.getSituation(sit.definitionId);
-        const panel = def.positions[sit.position - 1]!;
+        const { panel } = routeNeeding(s, sit.id, 'lore');
         const stage = s.night!.stage;
         const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
         s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: party[0]! } }, 'troupe');
@@ -1628,7 +1658,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
         const leader = s.players.troupe.creatures.find((c) => c.id === party[0]!)!;
         const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
-        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability, externalId: grog.id, externalCapability: 'lore' }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', ...leaderMatch(s), externalId: grog.id, externalCapability: 'lore' }, 'troupe');
         expect(s.pending.attempt?.frozen?.find((f) => f.kind === 'external')?.level).toBe(2);
       },
     },
@@ -1868,7 +1898,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: negateCard.id }, 'world');
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
         const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
-        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', ...leaderMatch(s) }, 'troupe');
         expect(s.log.events.some((e) => e.type === 'AttemptNegated')).toBe(true);
         expect(s.log.events.some((e) => e.type === 'EndeavourEnded' && e.payload.outcome === 'overrun')).toBe(true);
       },
@@ -1932,7 +1962,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: negateCard.id }, 'world');
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
         const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
-        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', ...leaderMatch(s) }, 'troupe');
         expect(s.log.events.some((e) => e.type === 'EndeavourEnded' && e.payload.outcome === 'overrun')).toBe(true);
       },
     },
@@ -2456,8 +2486,7 @@ export const VECTORS: Vector[] = [
         const sit = s.situations[0]!;
         const party = s.players.troupe.creatures.slice(0, 2).map((c) => c.id);
         s = apply(s, { type: 'CommitEndeavour', situationId: sit.id, party, carried: [grog.id] }, 'troupe');
-        const def = db.getSituation(sit.definitionId);
-        const panel = def.positions[sit.position - 1]!;
+        const { panel } = routeNeeding(s, sit.id, 'lore');
         const stage = s.night!.stage;
         const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
         s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: party[0]! } }, 'troupe');
@@ -2466,7 +2495,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
         const leader = s.players.troupe.creatures.find((c) => c.id === party[0]!)!;
         const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
-        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability, externalId: grog.id, externalCapability: 'lore' }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', ...leaderMatch(s), externalId: grog.id, externalCapability: 'lore' }, 'troupe');
         expect(s.pending.attempt?.frozen?.find((f) => f.kind === 'external')?.level).toBe(1);
       },
     },
@@ -2517,26 +2546,30 @@ export const VECTORS: Vector[] = [
 {
   const situationsFind = (state: GameState, id: string) => state.situations.find((x) => x.id === id)!;
   function anchorDriveRun(): void {
+    // Spec CRE-V12 / V-CORE-049: The Ledger Nobody Can Read (Drive: the first committed Lore here)
+    // at Strain 2 at a Situation at III; Tomas (Lore 2) leads its anchor Lore 2 AND Lockwork 1,
+    // Martin assists with Lockwork 1. (Every contribution must match a clause, DEC-ENGINE-26.)
     let s = started();
     const powerSit = s.situations.find((x) => x.zone.powerSlot)!;
+    const ledger = card('The Ledger Nobody Can Read');
+    powerSit.position = 3;
+    Object.assign(powerSit.zone.powerSlot!, { definitionId: ledger.id, rulesName: ledger.rulesName, strain: 2, driveFired: false, face: 'up' });
     const powerId = powerSit.zone.powerSlot!.id;
-    powerSit.zone.powerSlot!.strain = 2;
-    const tool = { kind: 'tool' as const, id: 'force-tool', definitionId: 'shoring-frame-and-tackle', rulesName: 'Shoring Frame and Tackle', controller: 'troupe' as const, owner: 'troupe' as const, face: 'up' as const, isToken: false };
-    s.equipment.push(tool);
     s = submitNeeded(toDusk(s));
-    const party = s.players.troupe.creatures.filter((c) => ['aelia','tomas','caterina'].includes(c.definitionId)).map((c) => c.id);
-    s = apply(s, { type: 'CommitEndeavour', situationId: powerSit.id, party, carried: [tool.id] }, 'troupe');
-    const leader = s.players.troupe.creatures.find((c) => c.definitionId === 'aelia')!;
-    const lore = s.players.troupe.creatures.find((c) => c.definitionId === 'tomas')!;
+    const party = s.players.troupe.creatures.filter((c) => ['tomas', 'martin'].includes(c.definitionId)).map((c) => c.id);
+    s = apply(s, { type: 'CommitEndeavour', situationId: powerSit.id, party, carried: [] }, 'troupe');
+    const leader = s.players.troupe.creatures.find((c) => c.definitionId === 'tomas')!;
+    const martin = s.players.troupe.creatures.find((c) => c.definitionId === 'martin')!;
     const before = situationsFind(s, powerSit.id).position;
     s = apply(s, { type: 'NightAction', action: { kind: 'WorkAnchor', targetId: powerId, leaderId: leader.id } }, 'troupe');
     s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
     s = apply(s, { type: 'DeclineIntervention' }, 'world');
     s = apply(s, { type: 'DeclineReply' }, 'troupe');
-    s = apply(s, { type: 'AllocateSources', leaderCapability: 'magic', assistantId: lore.id, assistantCapability: 'lore', externalId: tool.id, externalCapability: 'force' }, 'troupe');
+    s = apply(s, { type: 'AllocateSources', leaderCapability: 'lore', assistantId: martin.id, assistantCapability: 'lockwork' }, 'troupe');
+    expect(s.log.events.some((e) => e.type === 'DriveFired' && e.payload.event === 'committedLore')).toBe(true);
     expect(s.log.events.filter((e) => e.type === 'PowerBroke')).toHaveLength(1);
     expect(s.log.events.filter((e) => e.type === 'SituationMovedByBreak')).toHaveLength(1);
-    expect(situationsFind(s, powerSit.id).position).toBe(Math.max(1, before - 1));
+    expect(situationsFind(s, powerSit.id).position).toBe(before - 1);
     expect(s.log.events.some((e) => e.type === 'AnchorSucceeded')).toBe(true);
   }
   const extra: Vector[] = [
@@ -2654,7 +2687,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
         s = apply(s, { type: 'DeclareIntervention', sourceKind: 'worldGrog', sourceId: 'set-ethereal', choices: { capability: panel.routes[stage][route].capabilities[0]!.capability } }, 'world');
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
-        s = apply(s, { type: 'AllocateSources', leaderCapability: 'force' }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', ...leaderMatch(s) }, 'troupe');
         if (s.pending.attempt?.step === 7) s = apply(s, { type: 'ConcedeOrFail', choice: 'fail' }, 'troupe');
         expect(s.log.events.filter((e) => e.type === 'EtherealPieceConsumed')).toHaveLength(1);
         expect(s.log.events.filter((e) => e.type === 'EtherealPieceRemoved')).toHaveLength(1);

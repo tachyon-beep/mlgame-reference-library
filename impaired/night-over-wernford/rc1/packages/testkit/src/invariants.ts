@@ -15,7 +15,7 @@
  *  - effort lower bounds for World creatures / grogs: they have no effort (checked as absent or 0).
  */
 import type { CardDatabase } from '@rc1/data';
-import type { GameEvent, GameState, PermanentKind, PermanentRef, Seat } from '@rc1/engine';
+import { replayHash, type GameEvent, type GameState, type PermanentKind, type PermanentRef, type Seat } from '@rc1/engine';
 
 export interface Violation { rule: string; detail: string }
 export interface InvariantContext {
@@ -269,6 +269,21 @@ export function checkInvariants(state: GameState, prevState: GameState | undefin
   if (state.night) {
     if (state.night.party.length < 1 || state.night.party.length > PARTY_MAX) bad('night', `party size ${state.night.party.length}`);
     if (state.night.carried.length > CARRIED_MAX) bad('night', `carried ${state.night.carried.length} items`);
+    // The public beat track mirrors the Night's own counter after every beat (E2-05).
+    if (state.phase.kind === 'night' && state.phase.beatsLeft !== state.night.beatsRemaining) bad('beats', `phase.beatsLeft ${state.phase.beatsLeft} != night.beatsRemaining ${state.night.beatsRemaining}`);
+  }
+  // AFT-006.9: an ended game keeps no in-progress Night or Aftermath record (E2-07, DEC-ENGINE-31).
+  if (state.meta.status === 'ended' || state.phase.kind === 'ended') {
+    if (state.aftermath) bad('ended', `ended state retains aftermath step ${state.aftermath.step}`);
+    if (state.night) bad('ended', 'ended state retains night');
+    if (state.pending.attempt || state.pending.nightAction) bad('ended', 'ended state retains a pending attempt or Night action');
+  }
+  // replayHash is canonical: the live state and its persisted JSON round-trip hash equally (E2-06,
+  // DEC-ENGINE-30). The log is left out here only for speed (the canonicalisation is generic; the
+  // full-state round trip is pinned in r5-fixes.test.ts).
+  {
+    const rules = { ...state, log: { seq: state.log.seq, events: [] } } as GameState;
+    if (replayHash(rules) !== replayHash(JSON.parse(JSON.stringify(rules)) as GameState)) bad('replay-hash', 'replayHash(state) differs from replayHash of its JSON round-trip');
   }
 
   // ---- requirements (ch. 4 "Requirements")

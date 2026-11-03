@@ -139,7 +139,7 @@ const COMMANDS: Record<string, Shape> = {
   DeclineReply: {},
   InvokeReply: { planId: 'string', capability: 'string?', targetId: 'string?' },
   AllocateSources: {
-    leaderCapability: 'string', assistantId: 'string?', assistantCapability: 'string?', externalId: 'string?',
+    leaderCapability: 'string?', assistantId: 'string?', assistantCapability: 'string?', externalId: 'string?',
     externalCapability: 'string?', boost: { enum: ['push', 'vis'], optional: true }, boostTargetId: 'string?',
     clauseAnswerCapability: 'string?',
   },

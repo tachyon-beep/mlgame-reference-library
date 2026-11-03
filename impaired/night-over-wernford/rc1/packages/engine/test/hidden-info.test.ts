@@ -214,6 +214,8 @@ function knownIds(state: GameState, viewer: Viewer): Set<string> {
     addPublic(p.discard);
     addPublic(scrub(p.creatures));
     for (const plan of p.preparedPlans) if (plan.knownIdentity || viewer === seat) out.add(plan.cardId);
+    // Hand copies whose identity is public (a revealed Plan reclaimed to hand, DEC-ENGINE-21).
+    addPublic(p.revealedHand ?? []);
     const dusk = state.pending.dusk;
     if (dusk?.discarded && (viewer === seat || (dusk.submitted.troupe && dusk.submitted.world))) addPublic(dusk.discarded[seat]);
     const rec = state.pending.recovery;

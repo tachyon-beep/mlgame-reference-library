@@ -70,7 +70,7 @@ const oldNameIntervention = (s: GameState): GameState => {
 function afterFailedChallenge(s: GameState): GameState {
   let n = apply(s, { type: 'DeclineIntervention' }, 'world');
   n = apply(n, { type: 'DeclineReply' }, 'troupe');
-  n = apply(n, { type: 'AllocateSources', leaderCapability: 'force' }, 'troupe');
+  n = apply(n, { type: 'AllocateSources' }, 'troupe'); // the leader contributes nothing: the Challenge fails
   if (n.pending.attempt?.step === 7) n = apply(n, { type: 'ConcedeOrFail', choice: 'fail' }, 'troupe');
   const sit = activeSit(n);
   const route = (['A', 'B'] as const).find((r) => !db.getSituation(sit.definitionId).positions[sit.position - 1]!.routes[n.night!.stage][r].closed)!;

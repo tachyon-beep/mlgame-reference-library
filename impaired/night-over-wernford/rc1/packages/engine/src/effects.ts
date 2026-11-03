@@ -1,9 +1,8 @@
-import { dropRevealedCopies, findPreparedPlan, moveHostAttachments } from './cards.ts';
+import { dropRevealedCopies, findPreparedPlan, movePieceTo } from './cards.ts';
 import { runCompulsoryChain } from './compulsory.ts';
 import type { CardDefinition } from '@rc1/data';
 import type { Clause, EngineContext, GameEvent, GameState, PermanentRef, PreparedPlan, Seat } from './types.ts';
 
-const clone = <T>(v: T): T => structuredClone(v);
 function emit(state: GameState, events: GameEvent[], type: string, payload: Record<string, unknown> = {}, visibility: GameEvent['visibility'] = 'public'): void {
   events.push({ type, payload: structuredClone(payload), visibility, seq: state.log.seq + events.length });
 }
@@ -195,11 +194,8 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
       if (!power || !source) return { ok: false, error: 'Choose a power assigned to a live Situation.' };
       if (destination.id === source.situationId) return { ok: false, error: 'Choose a different live Situation.' };
       if (destination.zone.powerSlot) return { ok: false, error: 'Destination power slot is occupied.' };
-      const from = state.situations.find((x) => x.id === source!.situationId)!;
-      from.zone.powerSlot = null;
-      power.assignedTo = destination.id; destination.zone.powerSlot = power;
       // "its attached permanents stay attached" (C2-8).
-      moveHostAttachments(state, power.id, from, destination, events);
+      movePieceTo(state, power, destination, events);
       emit(state, events, 'PowerRelocated', { powerId: power.id, situationId: destination.id });
     } else if (p.type === 'movePreparedPlan') {
       // Transfer Preparations: "any prepared Plan placed at a live Situation" (either owner).

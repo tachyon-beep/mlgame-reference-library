@@ -14,9 +14,10 @@ describe('C3-1 concession never concedes a clause a clause-answer Reply satisfie
     let s = declare({ route: exactly('lockwork 3, stealth 1') }, (x) => { x.players.troupe.hand.push('the-last-contingency'); });
     s = apply(s, { type: 'DeclineIntervention' }, 'world');
     s = apply(s, { type: 'InvokeReply', planId: 'the-last-contingency' }, 'troupe');
-    // Tomas leads with Lore: Lockwork 3 is unmet; The Last Contingency answers Stealth.
-    expectRejected(attempt(s, { type: 'AllocateSources', leaderCapability: 'lore' }, 'troupe'), 'ILLEGAL_COMMAND', "Choose a capability clause in the current requirements for the Reply");
-    s = apply(s, { type: 'AllocateSources', leaderCapability: 'lore', clauseAnswerCapability: 'stealth' }, 'troupe');
+    // Tomas leads and contributes nothing (no Lore clause): Lockwork 3 is unmet; The Last Contingency answers Stealth.
+    expectRejected(attempt(s, { type: 'AllocateSources' }, 'troupe'), 'ILLEGAL_COMMAND', "Choose a capability clause in the current requirements for the Reply");
+    expectRejected(attempt(s, { type: 'AllocateSources', leaderCapability: 'lore', clauseAnswerCapability: 'stealth' }, 'troupe'), 'ILLEGAL_TARGET', 'The leader must contribute a capability matching a current requirement, or nothing.');
+    s = apply(s, { type: 'AllocateSources', clauseAnswerCapability: 'stealth' }, 'troupe');
     expect(s.pending.attempt?.step).toBe(7);
     return s;
   }
@@ -161,7 +162,7 @@ describe('C3-7 Boost, Stun and external-slot details', () => {
     expectRejected(attempt(s, { type: 'AllocateSources', leaderCapability: 'lore', externalId: 'guide', externalCapability: 'stealth' }, 'troupe'), 'ILLEGAL_TARGET', "A Stunned grog cannot contribute");
     const allocate = legalCommands(ctx, s, 'troupe').find((d) => d.commandType === 'AllocateSources')!;
     expect(allocate.input!.externals).not.toContain('guide');
-    s = apply(s, { type: 'AllocateSources', leaderCapability: 'lore' }, 'troupe');
+    s = apply(s, { type: 'AllocateSources' }, 'troupe');
     if (s.pending.attempt) s = apply(s, { type: 'ConcedeOrFail', choice: 'fail' }, 'troupe');
     s = apply(s, { type: 'NightAction', action: { kind: 'Withdraw', personId: partyId(s, 'bran') } }, 'troupe');
     if (s.aftermath?.step === 1 && !s.aftermath.decision) s = apply(s, { type: 'AftermathChoice', choice: { kind: 'endStep1' } }, 'world');

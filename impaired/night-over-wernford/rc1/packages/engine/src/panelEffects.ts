@@ -18,23 +18,27 @@ export function panelEffectAt(def: SituationDefinition, position: number): any |
 export interface GlobalPanelState {
   gainSupplies?: number;
   drawCards?: number;
-  daySupplySurcharge: number;
-  planPriceDelta: number;
+  /** Largest live global Costly on paid Day actions (e.g. Reorganisation). */
+  dayCostly: number;
+  /** Largest live global Cheap / Costly on Plan payments (e.g. Open exchange, Conflicting commitments). */
+  planCheap: number;
+  planCostly: number;
   keywords: Set<string>;
 }
 
 /** Global/scoped panel effects currently active on live Situations. */
 export function globalPanelState(ctx: EngineContext, state: GameState): GlobalPanelState {
-  const out: GlobalPanelState = { daySupplySurcharge: 0, planPriceDelta: 0, keywords: new Set() };
+  const out: GlobalPanelState = { dayCostly: 0, planCheap: 0, planCostly: 0, keywords: new Set() };
   for (const sit of state.situations.filter((s) => s.live)) {
     const def = ctx.data.getSituation(sit.definitionId);
     const effect = panelEffectAt(def, sit.position);
     if (!effect) continue;
     if (effect.gainSupplies?.amount) out.gainSupplies = Math.max(out.gainSupplies ?? 0, Number(effect.gainSupplies.amount));
     if (effect.drawAction?.amount) out.drawCards = Math.max(out.drawCards ?? 0, Number(effect.drawAction.amount));
-    if (effect.dayActionPriceModifier?.costly) out.daySupplySurcharge += Number(effect.dayActionPriceModifier.costly);
-    if (effect.planPriceModifier?.cheap) out.planPriceDelta -= Number(effect.planPriceModifier.cheap);
-    if (effect.planPriceModifier?.costly) out.planPriceDelta += Number(effect.planPriceModifier.costly);
+    // Largest of each kind, never summed (manual ch. 12 "Payment order").
+    if (effect.dayActionPriceModifier?.costly) out.dayCostly = Math.max(out.dayCostly, Number(effect.dayActionPriceModifier.costly));
+    if (effect.planPriceModifier?.cheap) out.planCheap = Math.max(out.planCheap, Number(effect.planPriceModifier.cheap));
+    if (effect.planPriceModifier?.costly) out.planCostly = Math.max(out.planCostly, Number(effect.planPriceModifier.costly));
   }
   return out;
 }

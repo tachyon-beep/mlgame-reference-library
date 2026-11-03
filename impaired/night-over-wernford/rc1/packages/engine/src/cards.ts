@@ -1,4 +1,4 @@
-import type { GameEvent, GameState, PermanentKind, PlayerState, PreparedPlan, Seat, SituationState } from './types.ts';
+import type { GameEvent, GameState, PermanentKind, PermanentRef, PlayerState, PreparedPlan, Seat, SituationState } from './types.ts';
 
 /** Remove exactly one copy of a definition from a hand, unlike filter(() => !== id). */
 export function takeFromHand(player: PlayerState, cardId: string): boolean {
@@ -77,4 +77,28 @@ export function moveHostAttachments(state: GameState, hostId: string, from: Situ
     events.push({ type: 'AttachmentRecovered', payload: { attachmentId: att.id, hostId }, visibility: 'public', seq: state.log.seq + events.length });
   }
   if (host) host.attachmentsHeld = [];
+}
+
+/**
+ * Move a permanent into a Situation's zone, wherever it is now (another zone or the reserve), and
+ * bring its attachments with it (E2-02, DEC-ENGINE-27). The single piece-move primitive for
+ * Relocate, recovery placement, summoning and printed relocation: it removes the piece from its
+ * current place, puts it in `to`'s power slot / holding slot / support row by kind, sets
+ * `assignedTo`, and re-homes attachments via `moveHostAttachments`. Capacity, uniqueness and
+ * payment are the caller's checks. Returns the zone the piece left (null from the reserve).
+ */
+export function movePieceTo(state: GameState, piece: PermanentRef, to: SituationState, events: GameEvent[]): SituationState | null {
+  const from = state.situations.find((s) => s.zone.powerSlot?.id === piece.id || s.zone.holding?.id === piece.id || s.zone.support.some((r) => r.id === piece.id)) ?? null;
+  if (from) {
+    if (from.zone.powerSlot?.id === piece.id) from.zone.powerSlot = null;
+    if (from.zone.holding?.id === piece.id) from.zone.holding = null;
+    from.zone.support = from.zone.support.filter((r) => r.id !== piece.id);
+  }
+  state.reserve = state.reserve.filter((r) => r.id !== piece.id);
+  if (piece.kind === 'power') to.zone.powerSlot = piece;
+  else if (piece.kind === 'holding') to.zone.holding = piece;
+  else to.zone.support.push(piece);
+  piece.assignedTo = to.id;
+  moveHostAttachments(state, piece.id, from, to, events);
+  return from;
 }

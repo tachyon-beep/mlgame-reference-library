@@ -239,7 +239,7 @@ describe('C2-7 Negate: commitment Drives resolve before the attempt ends', () =>
     s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: card('The Apparatus Is Seized').id }, 'world');
     s = apply(s, { type: 'DeclineReply' }, 'troupe');
     const before = s.log.events.length;
-    s = apply(s, { type: 'AllocateSources', leaderCapability: 'force', externalId: 'test-tool', externalCapability: 'stealth' }, 'troupe');
+    s = apply(s, { type: 'AllocateSources', externalId: 'test-tool', externalCapability: 'stealth' }, 'troupe');
     const types = s.log.events.slice(before).map((e) => e.type);
     expect(types.indexOf('DriveFired')).toBeGreaterThanOrEqual(0);
     expect(types.indexOf('DriveFired')).toBeLessThan(types.indexOf('AttemptNegated'));

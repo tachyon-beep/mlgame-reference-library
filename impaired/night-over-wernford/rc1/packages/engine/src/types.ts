@@ -262,7 +262,6 @@ export interface GameState {
     recovery?: { placed: boolean; plans: Record<Seat, { planId: string; situationId: string | null }[] | null>; revealed: boolean } | null;
   };
   log: { seq: number; events: GameEvent[] };
-  rngCursor?: number;
 }
 
 export type DayAction =
@@ -320,7 +319,7 @@ export type Command =
   | { type: 'ResolveForcedChoice'; option: string }
   | { type: 'DeclineReply' }
   | { type: 'InvokeReply'; planId: string; capability?: string; targetId?: string }
-  | { type: 'AllocateSources'; leaderCapability: string; assistantId?: string; assistantCapability?: string; externalId?: string; externalCapability?: string; boost?: 'push' | 'vis'; boostTargetId?: string; clauseAnswerCapability?: string }
+  | { type: 'AllocateSources'; /** Omit for a leader who contributes nothing (manual ch. 5). */ leaderCapability?: string; assistantId?: string; assistantCapability?: string; externalId?: string; externalCapability?: string; boost?: 'push' | 'vis'; boostTargetId?: string; clauseAnswerCapability?: string }
   | { type: 'ConcedeOrFail'; choice: 'concede' | 'fail' }
   | { type: 'ConcedeMatch' }
   | { type: 'Ping' };

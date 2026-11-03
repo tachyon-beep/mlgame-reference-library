@@ -156,7 +156,21 @@ describe('M2 Night and Challenge', () => {
 describe('compulsory chain: Drives, Strain and break', () => {
   function powerSituationState(): GameState {
     const powerSit = started().situations.find((x) => x.zone.powerSlot)!;
-    return toCommit(powerSit.id);
+    const s = toCommit(powerSit.id);
+    // A Force contribution must match a current clause (DEC-ENGINE-26): re-point the power's
+    // Situation at a panel (position II+, so a break can retreat it) whose first open Approach
+    // route needs Force plus another clause (so the attempt still reaches step 7).
+    const sit = s.situations.find((x) => x.id === powerSit.id)!;
+    outer: for (const def of db.situations) {
+      for (let i = 1; i < def.positions.length; i++) {
+        const routes = def.positions[i]!.routes.approach;
+        const first = (['A', 'B'] as const).map((r) => routes[r]).find((r) => !r.closed);
+        if (first && first.capabilities.length >= 2 && first.capabilities.some((c) => c.capability === 'force')) {
+          sit.definitionId = def.id; sit.position = i + 1; break outer;
+        }
+      }
+    }
+    return s;
   }
   function forceAttempt(state: GameState, leaderDef = 'bran'): GameState {
     let s = state;
@@ -421,7 +435,9 @@ describe('Regroup / Reconnoitre Reply windows', () => {
     s.players.troupe.preparedPlans.push({ cardId: otherPlan.id, mode: 'placed', situationId: s.night!.targetSituationId, marker: 2, prepaid: true, knownIdentity: false });
     const personId = s.night!.party[0]!;
     s = apply(s, { type: 'NightAction', action: { kind: 'Reconnoitre', personId, mode: 'intel' } }, 'troupe');
-    s = apply(s, { type: 'InvokeReply', planId: planCard.id }, 'troupe');
+    // "Name one such Plan when invoking" (E2-08): the target is required.
+    expect(reduce(ctx, s, { type: 'InvokeReply', planId: planCard.id }, 'troupe').ok).toBe(false);
+    s = apply(s, { type: 'InvokeReply', planId: planCard.id, targetId: otherPlan.id }, 'troupe');
     expect(s.players.troupe.resources.intelBySituation[s.night!.targetSituationId]).toBe(1);
     expect(s.players.troupe.preparedPlans.find((p) => p.cardId === otherPlan.id)!.knownIdentity).toBe(true);
     expect(s.log.events.some((e) => e.type === 'ItemRevealed' && e.payload.planId === otherPlan.id)).toBe(true);
