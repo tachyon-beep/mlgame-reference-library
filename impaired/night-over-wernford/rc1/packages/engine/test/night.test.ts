@@ -382,3 +382,52 @@ describe('attachments and passive modifiers', () => {
     expect(before).toBeGreaterThanOrEqual(0);
   });
 });
+
+describe('Regroup / Reconnoitre Reply windows', () => {
+  function nightWithPlan(planName: string, extra?: (s: GameState) => void): { state: GameState; planId: string; personId: string } {
+    let s = toCommit();
+    const na = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+    const card = db.cards.find((c) => c.rulesName === planName)!;
+    s.players.troupe.preparedPlans.push({ cardId: card.id, mode: 'placed', situationId: s.night!.targetSituationId, marker: 1, prepaid: true, knownIdentity: false });
+    extra?.(s);
+    return { state: s, planId: card.id, personId: na.id };
+  }
+
+  it('Regroup restores effort and A Rest Before Dawn removes Fatigue first', () => {
+    const { state, planId, personId } = nightWithPlan('A Rest Before Dawn', (s) => {
+      const c = s.players.troupe.creatures.find((x) => x.id === s.night!.party[0]!)!;
+      c.fatigue = 'new'; c.effort = 0;
+    });
+    let s = apply(state, { type: 'NightAction', action: { kind: 'Regroup', personId } }, 'troupe');
+    expect(s.pending.nightAction?.kind).toBe('regroup');
+    s = apply(s, { type: 'InvokeReply', planId }, 'troupe');
+    const c = s.players.troupe.creatures.find((x) => x.id === personId)!;
+    expect(c.fatigue).toBeNull();
+    expect(c.effort).toBe(1);
+    expect(s.log.events.some((e) => e.type === 'RegroupPerformed')).toBe(true);
+    expect(s.pending.nightAction).toBeNull();
+  });
+
+  it('Reconnoitre with Names Written Before Nightfall reveals a prepared Plan', () => {
+    let s = toCommit();
+    const planCard = db.cards.find((c) => c.rulesName === 'Names Written Before Nightfall')!;
+    const otherPlan = db.cards.find((c) => c.rulesName === 'Measure Twice, Descend Once')!;
+    s.players.troupe.preparedPlans.push({ cardId: planCard.id, mode: 'placed', situationId: s.night!.targetSituationId, marker: 1, prepaid: true, knownIdentity: false });
+    s.players.troupe.preparedPlans.push({ cardId: otherPlan.id, mode: 'placed', situationId: s.night!.targetSituationId, marker: 2, prepaid: true, knownIdentity: false });
+    const personId = s.night!.party[0]!;
+    s = apply(s, { type: 'NightAction', action: { kind: 'Reconnoitre', personId, mode: 'intel' } }, 'troupe');
+    s = apply(s, { type: 'InvokeReply', planId: planCard.id }, 'troupe');
+    expect(s.players.troupe.resources.intelBySituation[s.night!.targetSituationId]).toBe(1);
+    expect(s.players.troupe.preparedPlans.find((p) => p.cardId === otherPlan.id)!.knownIdentity).toBe(true);
+    expect(s.log.events.some((e) => e.type === 'ItemRevealed' && e.payload.planId === otherPlan.id)).toBe(true);
+  });
+
+  it('Declining the Regroup Reply still restores effort', () => {
+    const { state, personId } = nightWithPlan('A Rest Before Dawn');
+    let s = apply(state, { type: 'NightAction', action: { kind: 'Regroup', personId } }, 'troupe');
+    const before = s.players.troupe.creatures.find((c) => c.id === personId)!.effort;
+    s = apply(s, { type: 'DeclineReply' }, 'troupe');
+    expect(s.players.troupe.creatures.find((c) => c.id === personId)!.effort).toBe(Math.min(2, (before ?? 0) + 1));
+    expect(s.players.troupe.preparedPlans.some((p) => p.cardId === db.cards.find((c) => c.rulesName === 'A Rest Before Dawn')!.id)).toBe(true);
+  });
+});

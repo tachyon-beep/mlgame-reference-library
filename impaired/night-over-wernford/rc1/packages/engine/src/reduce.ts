@@ -131,7 +131,7 @@ export function reduce(ctx: EngineContext, state: GameState, command: Command, a
     case 'DeclareIntervention': return handleDeclareIntervention(ctx, state, seat, command.sourceKind, command.sourceId, command.payment, command.choices ?? {});
     case 'ResolveForcedChoice': return handleForcedChoice(ctx, state, seat, command.option);
     case 'DeclineReply': return handleDeclineReply(ctx, state, seat);
-    case 'InvokeReply': return handleInvokeReply(ctx, state, seat, command.planId, command.capability);
+    case 'InvokeReply': return handleInvokeReply(ctx, state, seat, command.planId, command.capability, command.targetId);
     case 'AllocateSources': return handleAllocate(ctx, state, seat, command);
     case 'ConcedeOrFail': return handleConcedeOrFail(ctx, state, seat, command.choice);
     case 'ConcedeMatch': return handleConcede(state, seat);
@@ -162,6 +162,7 @@ export function legalCommands(ctx: EngineContext, state: GameState, seat: Seat):
     }
   } else if (phase === 'night' || state.pending.attempt) {
     for (const commandType of legalChallengeCommands(state, seat)) list.push({ commandType, phase: state.phase.kind, actor: seat, enabled: true });
+    if (state.pending.nightAction && seat === 'troupe') { list.push({ commandType: 'InvokeReply', phase: state.phase.kind, actor: seat, enabled: true }); list.push({ commandType: 'DeclineReply', phase: state.phase.kind, actor: seat, enabled: true }); }
   } else if (phase === 'aftermath') {
     if (state.aftermath?.step === 1 && seat === 'world') {
       list.push({ commandType: 'AftermathChoice:discharge', phase, actor: 'world', enabled: true });

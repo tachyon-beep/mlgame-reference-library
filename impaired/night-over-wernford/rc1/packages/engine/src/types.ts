@@ -211,6 +211,7 @@ export interface GameState {
     setup?: { placementsLeft: number };
     dawn?: { advanced: string[]; entered: string[] };
     attempt?: AttemptState | null;
+    nightAction?: { kind: 'reconnoitre'|'regroup'; personId: string; mode?: 'intel'|'reveal'; itemId?: string; reply?: { planId: string; targetId?: string } } | null;
     dusk?: { submitted: Record<Seat, boolean> };
     aftermath?: null;
     recovery?: { placed: boolean; plans: Record<Seat, { planId: string; situationId: string | null }[] | null>; revealed: boolean } | null;
@@ -268,7 +269,7 @@ export type Command =
   | { type: 'DeclareIntervention'; sourceKind: 'power'|'preparedPlan'|'handPlan'|'specialist'|'worldGrog'|'complicate'; sourceId: string; payment?: 'safe'|'overdrive'; choices?: Record<string, unknown> }
   | { type: 'ResolveForcedChoice'; option: string }
   | { type: 'DeclineReply' }
-  | { type: 'InvokeReply'; planId: string; capability?: string }
+  | { type: 'InvokeReply'; planId: string; capability?: string; targetId?: string }
   | { type: 'AllocateSources'; leaderCapability: string; assistantId?: string; assistantCapability?: string; externalId?: string; externalCapability?: string; boost?: 'push' | 'vis'; clauseAnswerCapability?: string }
   | { type: 'ConcedeOrFail'; choice: 'concede' | 'fail' }
   | { type: 'ConcedeMatch' }

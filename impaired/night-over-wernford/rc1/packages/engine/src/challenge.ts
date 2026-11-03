@@ -185,32 +185,22 @@ export function handleNightDeclaration(ctx: EngineContext, state: GameState, act
   if (act.kind === 'Reconnoitre' || act.kind === 'Regroup') {
     const person = local.players.troupe.creatures.find((c) => c.id === act.personId);
     if (!person) return fail(state, 'ILLEGAL_TARGET', 'Unknown person.');
+    if (act.kind === 'Regroup' && !night.party.includes(person.id)) return fail(state, 'ILLEGAL_TARGET', 'Regroup targets a committed person.');
     if (act.kind === 'Reconnoitre') {
       if ((person.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'No available effort.');
-      const item = act.mode === 'reveal'
-        ? (act.itemId ? [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : [])].find((r) => r.id === act.itemId && r.face === 'down') : sit.zone.support.find((r) => r.face === 'down'))
-        : undefined;
-      if (act.mode === 'reveal' && !item) return fail(state, 'ILLEGAL_TARGET', 'No face-down item to reveal.');
-      person.effort = (person.effort ?? 0) - 1;
-      emit(local, events, 'EffortSpent', { creatureId: person.id, amount: 1 });
-      emit(local, events, 'ReconnoitrePerformed', { personId: person.id, mode: act.mode });
-      runCompulsoryChain(ctx, local, events, sit.id, 'reconnoitre');
-      if (act.mode === 'intel') {
-        local.players.troupe.resources.intelBySituation[sit.id] = Math.min(2, (local.players.troupe.resources.intelBySituation[sit.id] ?? 0) + 1);
-        emit(local, events, 'IntelGained', { situationId: sit.id, intel: local.players.troupe.resources.intelBySituation[sit.id] });
-      } else if (item) {
-        item.face = 'up';
-        emit(local, events, 'ItemRevealed', { itemId: item.id, rulesName: item.rulesName });
-        runCompulsoryChain(ctx, local, events, sit.id, 'troupeReveal');
+      if (act.mode === 'intel' && (local.players.troupe.resources.intelBySituation[sit.id] ?? 0) >= 2) return fail(state, 'ILLEGAL_COMMAND', 'Intel cap reached at that Situation.');
+      if (act.mode === 'reveal') {
+        const item = act.itemId ? [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : [])].find((r) => r.id === act.itemId && r.face === 'down') : sit.zone.support.find((r) => r.face === 'down');
+        if (!item) return fail(state, 'ILLEGAL_TARGET', 'No face-down item to reveal.');
       }
-    } else {
-      person.effort = Math.min(person.fatigue ? 1 : 2, (person.effort ?? 0) + 1);
-      emit(local, events, 'RegroupPerformed', { personId: person.id, effort: person.effort });
     }
-    night.beatsRemaining -= 0; // beat spent below
     night.beatsRemaining -= 1;
     emit(local, events, 'BeatSpent', { beatsRemaining: night.beatsRemaining });
-    return finishOrContinue(ctx, local, events, null);
+    local.pending.nightAction = { kind: act.kind === 'Regroup' ? 'regroup' : 'reconnoitre', personId: person.id, ...(act.kind === 'Reconnoitre' ? { mode: act.mode, ...(act.itemId ? { itemId: act.itemId } : {}) } : {}) };
+    local.activeSeat = 'troupe';
+    emit(local, events, act.kind === 'Regroup' ? 'RegroupDeclared' : 'ReconnoitreDeclared', { personId: person.id });
+    emit(local, events, 'ReplyWindowOpened', { action: act.kind });
+    return commit(local, events);
   }
   if (act.kind === 'Challenge') {
     const def = ctx.data.getSituation(sit.definitionId);
@@ -430,8 +420,14 @@ export function handleForcedChoice(ctx: EngineContext, state: GameState, actor: 
 }
 
 export function handleDeclineReply(ctx: EngineContext, state: GameState, actor: Seat): ReduceResult {
-  if (state.phase.kind !== 'night' || !state.pending.attempt || state.pending.attempt.step !== 3) return fail(state, 'WRONG_PHASE', 'No Reply window.');
   if (actor !== 'troupe') return fail(state, 'NOT_YOUR_TURN', 'Troupe holds the Reply window.');
+  if (state.phase.kind === 'night' && state.pending.nightAction && !state.pending.attempt) {
+    const local = clone(state); const events: GameEvent[] = [];
+    emit(local, events, 'ReplyDeclined', {});
+    resolveNightAction(ctx, local, events);
+    return commit(local, events);
+  }
+  if (state.phase.kind !== 'night' || !state.pending.attempt || state.pending.attempt.step !== 3) return fail(state, 'WRONG_PHASE', 'No Reply window.');
   const local = clone(state); const events: GameEvent[] = [];
   const a = local.pending.attempt!;
   emit(local, events, 'ReplyDeclined', {});
@@ -440,9 +436,10 @@ export function handleDeclineReply(ctx: EngineContext, state: GameState, actor: 
   return commit(local, events);
 }
 
-export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: Seat, planId: string, capability?: string): ReduceResult {
-  if (state.phase.kind !== 'night' || !state.pending.attempt || state.pending.attempt.step !== 3) return fail(state, 'WRONG_PHASE', 'No Reply window.');
+export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: Seat, planId: string, capability?: string, targetId?: string): ReduceResult {
   if (actor !== 'troupe') return fail(state, 'NOT_YOUR_TURN', 'Troupe holds the Reply window.');
+  if (state.phase.kind === 'night' && state.pending.nightAction && !state.pending.attempt) return handleNightActionReply(ctx, state, planId, targetId);
+  if (state.phase.kind !== 'night' || !state.pending.attempt || state.pending.attempt.step !== 3) return fail(state, 'WRONG_PHASE', 'No Reply window.');
   const local = clone(state); const events: GameEvent[] = [];
   const a = local.pending.attempt!;
   const troupe = local.players.troupe;
@@ -851,4 +848,64 @@ export function legalChallengeCommands(state: GameState, seat: Seat): string[] {
   if (a.step === 5 && seat === 'troupe') return ['AllocateSources'];
   if (a.step === 7 && seat === 'troupe') return ['ConcedeOrFail'];
   return [];
+}
+
+
+function handleNightActionReply(ctx: EngineContext, state: GameState, planId: string, targetId?: string): ReduceResult {
+  const na = state.pending.nightAction!;
+  const local = clone(state); const events: GameEvent[] = [];
+  const troupe = local.players.troupe;
+  const plan = troupe.preparedPlans.find((p) => p.cardId === planId);
+  if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
+  const card = cardOf(ctx, plan.cardId);
+  const windowText = String((card?.window as any)?.text ?? '').toLowerCase();
+  const matches = (na.kind === 'regroup' && windowText.includes('regroup')) || (na.kind === 'reconnoitre' && windowText.includes('reconnoitre'));
+  if (!matches) return fail(state, 'ILLEGAL_COMMAND', 'That Plan does not reply to this action.');
+  troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== plan);
+  troupe.discard.push(plan.cardId);
+  local.pending.nightAction!.reply = { planId: plan.cardId, ...(targetId ? { targetId } : {}) };
+  emit(local, events, 'PlanInvoked', { planId: plan.cardId, external: true });
+  emit(local, events, 'ReplyInvoked', { planId: plan.cardId });
+  resolveNightAction(ctx, local, events);
+  return commit(local, events);
+}
+
+function resolveNightAction(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
+  const na = state.pending.nightAction!;
+  const night = state.night!;
+  const sit = state.situations.find((s) => s.id === night.targetSituationId)!;
+  const person = state.players.troupe.creatures.find((c) => c.id === na.personId)!;
+  const replyCard = na.reply ? cardOf(ctx, na.reply.planId) : undefined;
+  const replyName = replyCard?.rulesName ?? '';
+  if (na.kind === 'reconnoitre') {
+    person.effort = (person.effort ?? 0) - 1;
+    emit(state, events, 'EffortSpent', { creatureId: person.id, amount: 1 });
+    emit(state, events, 'ReconnoitrePerformed', { personId: person.id, mode: na.mode });
+    runCompulsoryChain(ctx, state, events, sit.id, 'reconnoitre');
+    if (na.mode === 'intel') {
+      state.players.troupe.resources.intelBySituation[sit.id] = Math.min(2, (state.players.troupe.resources.intelBySituation[sit.id] ?? 0) + 1);
+      emit(state, events, 'IntelGained', { situationId: sit.id, intel: state.players.troupe.resources.intelBySituation[sit.id] });
+    } else if (na.itemId) {
+      const item = [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : [])].find((r) => r.id === na.itemId && r.face === 'down');
+      if (item) { item.face = 'up'; emit(state, events, 'ItemRevealed', { itemId: item.id, rulesName: item.rulesName }); runCompulsoryChain(ctx, state, events, sit.id, 'troupeReveal'); }
+    }
+    if (replyName === 'Names Written Before Nightfall') {
+      // Reveal one face-down prepared Plan at the active Situation (any controller).
+      for (const seat of ['troupe','world'] as Seat[]) {
+        const plan = state.players[seat].preparedPlans.find((p) => p.mode === 'placed' && p.situationId === sit.id && !p.knownIdentity);
+        if (plan) { plan.knownIdentity = true; emit(state, events, 'ItemRevealed', { planId: plan.cardId, seat }); break; }
+      }
+    }
+  } else {
+    if (replyName === 'A Rest Before Dawn') person.fatigue = null;
+    if (replyName === 'Take My Place at the Winch') {
+      const second = state.players.troupe.creatures.find((c) => c.id === na.reply?.targetId && night.party.includes(c.id) && c.id !== person.id);
+      if (second) { second.effort = Math.min(second.fatigue ? 1 : 2, (second.effort ?? 0) + 1); emit(state, events, 'EffortRestored', { creatureId: second.id, effort: second.effort }); }
+    }
+    person.effort = Math.min(person.fatigue ? 1 : 2, (person.effort ?? 0) + 1);
+    emit(state, events, 'RegroupPerformed', { personId: person.id, effort: person.effort });
+  }
+  emit(state, events, 'ReplyResolved', { action: na.kind });
+  state.pending.nightAction = null;
+  finishOrContinue(ctx, state, events, null);
 }
