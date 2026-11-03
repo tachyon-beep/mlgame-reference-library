@@ -9,7 +9,7 @@
 
 type FieldSpec =
   | 'string' | 'string?'
-  | 'boolean?'
+  | 'boolean' | 'boolean?'
   | 'stringArray' | 'stringArray?'
   | 'nullableString'
   | 'choices?'
@@ -34,7 +34,7 @@ function checkField(path: string, value: unknown, spec: FieldSpec): string | nul
     if (optional && value === undefined) return null;
     switch (spec) {
       case 'string': case 'string?': return typeof value === 'string' ? null : `${path} must be a string`;
-      case 'boolean?': return typeof value === 'boolean' ? null : `${path} must be a boolean`;
+      case 'boolean': case 'boolean?': return typeof value === 'boolean' ? null : `${path} must be a boolean`;
       case 'stringArray': case 'stringArray?': return isStringArray(value) ? null : `${path} must be an array of strings`;
       case 'nullableString': return value === null || typeof value === 'string' ? null : `${path} must be a string or null`;
       case 'choices?': {
@@ -90,9 +90,9 @@ const DAY_ACTIONS: Record<string, Shape> = {
   RelocatePiece: { pieceId: 'string', destinationSituationId: 'string' },
   ContainPower: { powerId: 'string' },
   DemobilisePower: { powerId: 'string' },
-  RecruitSpecialist: { situationId: 'string', profileId: 'string', faceDown: 'boolean?' },
+  RecruitSpecialist: { situationId: 'string', profileId: 'string', faceDown: 'boolean' },
   SealRoute: { situationId: 'string', stage: { enum: ['approach', 'undertaking', 'securing'] }, route: ROUTE },
-  SpendIntel: { situationId: 'string', itemId: 'string?' },
+  SpendIntel: { situationId: 'string', itemId: 'string' },
 };
 
 const NIGHT_ACTIONS: Record<string, Shape> = {
@@ -118,7 +118,7 @@ const COMMANDS: Record<string, Shape> = {
   FinishOpeningPlacement: {},
   DayAction: {},
   Pass: {},
-  SpendIntel: { situationId: 'string', itemId: 'string?' },
+  SpendIntel: { situationId: 'string', itemId: 'string' },
   ChooseDawnRefill: { queueCardId: 'string' },
   PlaceReservedPermanents: { assignments: { arrayOf: { permanentId: 'string', situationId: 'nullableString' } } },
   RecoveryPlanDestinations: { assignments: { arrayOf: { planId: 'string', situationId: 'nullableString' } } },

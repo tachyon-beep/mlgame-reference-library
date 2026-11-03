@@ -6,7 +6,7 @@ import type {
 } from './types.ts';
 import { runCompulsoryChain } from './compulsory.ts';
 import { executeDayPlan } from './effects.ts';
-import { findPreparedPlan, moveHostAttachments, revealEventType, takeFromHand } from './cards.ts';
+import { dropRevealedCopies, findPreparedPlan, moveHostAttachments, revealEventType, takeFromHand, takeFromHandPublicly } from './cards.ts';
 import { applyAftermathStep4Panels, globalPanelState } from './panelEffects.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
@@ -241,7 +241,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       const cost = Math.max(0, Number(card.cost ?? 0) + globalPanelState(ctx, local).planPriceDelta);
       if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this Plan.');
       spendAction(local, actor);
-      takeFromHand(p, action.cardId);
+      takeFromHandPublicly(p, action.cardId);
       // CORE-037 order (ENG-17): DayPlanPlayed -> card-effect events -> CardDiscarded.
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
       emit(local, events, 'DayPlanPlayed', { seat: actor, cardId: action.cardId });
@@ -490,15 +490,17 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (fromSituationId === destination.id) return fail(state, 'ILLEGAL_TARGET', 'Choose a different Situation.');
       const card = cardOf(ctx, piece.definitionId);
       const cost = Number((card as any)?.relocateCost ?? (piece.kind === 'power' ? 2 : 1));
-      if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Relocate price.');
+      // Destination and Unique checks come before payment (manual: check eligibility, then pay).
       if (piece.kind === 'power') {
         if (destination.zone.powerSlot) return fail(state, 'ILLEGAL_TARGET', 'Destination power slot is occupied.');
         if (sameNamePowerElsewhere(local, piece.rulesName, piece.id)) return fail(state, 'ILLEGAL_COMMAND', 'Another power with that name is in play or reserve.');
+      } else if (destination.zone.support.length >= 4) return fail(state, 'ILLEGAL_TARGET', 'Destination support places are full.');
+      if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Relocate price.');
+      if (piece.kind === 'power') {
         if (fromSituationId) { const from = local.situations.find((s2) => s2.id === fromSituationId)!; from.zone.powerSlot = null; }
         local.reserve = local.reserve.filter((r) => r.id !== piece!.id);
         piece.assignedTo = destination.id; destination.zone.powerSlot = piece;
       } else {
-        if (destination.zone.support.length >= 4) return fail(state, 'ILLEGAL_TARGET', 'Destination support places are full.');
         if (fromSituationId) { const from = local.situations.find((s2) => s2.id === fromSituationId)!; from.zone.support = from.zone.support.filter((r) => r.id !== piece!.id); }
         local.reserve = local.reserve.filter((r) => r.id !== piece!.id);
         piece.assignedTo = destination.id; destination.zone.support.push(piece);
@@ -940,6 +942,16 @@ export function handleSubmitDiscards(ctx: EngineContext, state: GameState, actor
     if (index < 0) return fail(state, 'ILLEGAL_TARGET', 'Discard cards from your hand only.');
     hand.splice(index, 1);
   }
+  // Discarding is a public exit, so a revealed copy (DEC-ENGINE-21) leaves before a hidden one —
+  // but only once the discards are revealed together; until then `revealedHand` must not hint at
+  // the hidden choice. Compute the post-reveal list now (from the pre-discard list) and apply it at
+  // the reveal; `reduce` keeps `revealedHand` a sub-multiset of the hand in between.
+  if (p.revealedHand?.length) {
+    const after: PlayerState = { ...p, revealedHand: [...p.revealedHand] };
+    dropRevealedCopies(after, cardIds);
+    local.pending.dusk.revealedAfter ??= {};
+    local.pending.dusk.revealedAfter[actor] = after.revealedHand ?? [];
+  }
   p.hand = hand;
   // Discards stay hidden until both seats have submitted; then they are revealed together.
   local.pending.dusk.discarded![actor] = [...cardIds];
@@ -948,8 +960,11 @@ export function handleSubmitDiscards(ctx: EngineContext, state: GameState, actor
     for (const seat of ['troupe','world'] as Seat[]) {
       const discarded = local.pending.dusk.discarded![seat] ?? [];
       local.players[seat].discard.push(...discarded);
+      const revealedAfter = local.pending.dusk.revealedAfter?.[seat];
+      if (revealedAfter) local.players[seat].revealedHand = revealedAfter;
       emit(local, events, 'CardsDiscarded', { seat, count: discarded.length, cardIds: discarded });
     }
+    delete local.pending.dusk.revealedAfter;
     local.phase.stage = 'intel';
     emit(local, events, 'DuskIntelOpened', {});
   }

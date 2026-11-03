@@ -9,6 +9,29 @@ export function takeFromHand(player: PlayerState, cardId: string): boolean {
 }
 
 /**
+ * Remove one copy that leaves the hand publicly (played face up or discarded). When the hand holds
+ * a copy whose identity is already public (`revealedHand`, CORE-036 / DEC-ENGINE-21), that revealed
+ * copy is the one that leaves: the manual keeps it face up beside the hand "until it is played or
+ * discarded". Hidden exits (Prepare face down) keep using hidden copies first.
+ */
+export function takeFromHandPublicly(player: PlayerState, cardId: string): boolean {
+  if (!takeFromHand(player, cardId)) return false;
+  dropRevealedCopies(player, [cardId]);
+  return true;
+}
+
+/** Remove one `revealedHand` entry per listed id (when present) — revealed copies leave first on public exits. */
+export function dropRevealedCopies(player: PlayerState, cardIds: readonly string[]): void {
+  if (!player.revealedHand?.length) return;
+  const revealed = [...player.revealedHand];
+  for (const id of cardIds) {
+    const i = revealed.indexOf(id);
+    if (i >= 0) revealed.splice(i, 1);
+  }
+  if (revealed.length !== player.revealedHand.length) player.revealedHand = revealed;
+}
+
+/**
  * Find a prepared Plan by its per-copy instance id.
  *
  * A printed card id is only accepted as a handle when the viewer already knows the Plan's

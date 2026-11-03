@@ -57,6 +57,7 @@ export function project(state: GameState, viewer: Seat | 'observer'): any {
   if (dusk?.discarded && !(dusk.submitted?.troupe && dusk.submitted?.world)) {
     for (const seat of ['troupe', 'world'] as Seat[]) {
       if (viewer !== seat && Array.isArray(dusk.discarded[seat])) dusk.discarded[seat] = dusk.discarded[seat].map(() => 'hidden');
+      if (viewer !== seat && dusk.revealedAfter?.[seat]) delete dusk.revealedAfter[seat];
     }
   }
   copy.reserve = (copy.reserve ?? []).map((ref: any) => redactPermanent(ref, viewer));

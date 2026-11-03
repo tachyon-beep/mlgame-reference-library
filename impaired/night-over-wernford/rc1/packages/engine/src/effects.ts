@@ -1,4 +1,4 @@
-import { findPreparedPlan, moveHostAttachments } from './cards.ts';
+import { dropRevealedCopies, findPreparedPlan, moveHostAttachments } from './cards.ts';
 import type { CardDefinition } from '@rc1/data';
 import type { Clause, EngineContext, GameEvent, GameState, PermanentRef, PreparedPlan, Seat } from './types.ts';
 
@@ -131,6 +131,7 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
           copy.splice(index, 1);
         }
         state.players[actor].hand = copy;
+        dropRevealedCopies(state.players[actor], discards);
         state.players[actor].discard.push(...discards);
         emit(state, events, 'CardsDiscarded', { seat: actor, count });
       }

@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { advanceAftermath } from '../src/phases.ts';
-import { legalCommands, project, reduce, replay, type Command, type GameState, type Seat } from '../src/index.ts';
+import { legalCommands, project, reduce, replay, type Command, type GameState, type PermanentRef, type Seat } from '../src/index.ts';
 import { OPTS, apply, attempt, card, committed, ctx, db, expectRejected, fresh, started, submitNeeded, toDusk } from './vectors/harness.ts';
 
 // ------------------------------------------------------------------ L-07 fuzz
@@ -285,6 +285,73 @@ describe('ENG-16 a revealed Plan reclaimed to hand keeps its public identity (CO
     expect(r.players.troupe.revealedHand).toEqual([plan.id]);
     r = apply(r, { type: 'SubmitDiscards', cardIds: [plan.id, card('Word from Both Banks').id] }, 'troupe');
     expect(r.players.troupe.revealedHand).toEqual([]);
+  });
+});
+
+describe('DEC-ENGINE-21 public exits take the revealed copy first (manual ch. 3: face up "until it is played or discarded")', () => {
+  it('Dusk discard of one of two copies drops the revealed mark — but only when discards are revealed together', () => {
+    let s = troupeTurn(started());
+    const plan = nightPlan();
+    const filler = card('Word from Both Banks').id;
+    s.players.troupe.hand = [plan.id, plan.id, ...Array(6).fill(filler)];
+    s.players.troupe.revealedHand = [plan.id];
+    s.players.world.hand = [...s.players.world.hand, ...Array(9).fill(s.players.world.hand[0] ?? filler)].slice(0, 9);
+    s = toDusk(s);
+    expect(s.phase).toMatchObject({ kind: 'dusk', stage: 'discard' });
+    s = apply(s, { type: 'SubmitDiscards', cardIds: [plan.id] }, 'troupe');
+    // The World has not submitted: its view must not reveal which card the Troupe chose.
+    expect(s.players.troupe.revealedHand).toEqual([plan.id]);
+    expect(project(s, 'world').players.troupe.revealedHand).toEqual([plan.id]);
+    expect(project(s, 'world').pending.dusk?.revealedAfter?.troupe).toBeUndefined();
+    s = submitNeeded(s);
+    expect(s.players.troupe.hand.filter((c) => c === plan.id)).toHaveLength(1);
+    expect(s.players.troupe.revealedHand).toEqual([]);
+    expect(s.pending.dusk?.revealedAfter).toBeUndefined();
+  });
+
+  it('a Reply played from hand with a revealed and a hidden copy takes the revealed one', () => {
+    let s = committed();
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    const negate = card('The Apparatus Is Seized');
+    s.players.world.hand.push(negate.id);
+    s.players.world.resources.supplies = 10;
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: negate.id }, 'world');
+    const cancel = card('The Answer Already Sent');
+    s.players.troupe.hand.push(cancel.id, cancel.id);
+    s.players.troupe.revealedHand = [cancel.id];
+    s.players.troupe.resources.supplies = 10;
+    const r = reduce(ctx, s, { type: 'InvokeReply', planId: cancel.id }, 'troupe');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.state.players.troupe.hand.filter((c) => c === cancel.id)).toHaveLength(1);
+    expect(r.state.players.troupe.revealedHand).toEqual([]);
+  });
+
+  it('Prepare (a hidden exit) still uses the hidden copy first', () => {
+    let s = troupeTurn(started());
+    const plan = nightPlan();
+    s.players.troupe.hand = [plan.id, plan.id];
+    s.players.troupe.revealedHand = [plan.id];
+    s.players.troupe.resources.supplies = 10;
+    s = apply(s, { type: 'DayAction', action: { kind: 'PreparePlan', cardId: plan.id, situationId: s.situations[0]!.id } }, 'troupe');
+    expect(s.players.troupe.revealedHand).toEqual([plan.id]);
+    expect(s.players.troupe.preparedPlans[0]!.knownIdentity).toBe(false);
+  });
+});
+
+describe('Relocate checks the destination before payment', () => {
+  it('a same-name power elsewhere is reported even when the World cannot afford the price', () => {
+    const s = started();
+    const w = s.activeSeat === 'world' ? s : apply(s, { type: 'Pass' }, 'troupe');
+    const power = db.cardsByFamily('worldPower')[0]!;
+    const mk = (id: string, assignedTo?: string): PermanentRef => ({ kind: 'power', id, definitionId: power.id, rulesName: power.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: false, assignedTo, strain: 0, broken: false, used: false, driveFired: false, attached: [] });
+    w.situations[0]!.zone.powerSlot = mk('pw-a', w.situations[0]!.id);
+    w.reserve.push(mk('pw-b'));
+    w.situations[1]!.zone.powerSlot = null;
+    w.players.world.resources.supplies = 0;
+    const r = attempt(w, { type: 'DayAction', action: { kind: 'RelocatePiece', pieceId: 'pw-b', destinationSituationId: w.situations[1]!.id } }, 'world');
+    expectRejected(r, 'ILLEGAL_COMMAND', 'Another power with that name is in play or reserve.');
   });
 });
 

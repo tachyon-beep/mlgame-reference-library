@@ -49,3 +49,7 @@ export class CardDatabase {
 
 export interface DataValidationResult { ok: boolean; checks: { name: string; ok: boolean; detail?: string }[]; errors: string[] }
 export * from './vocabulary.ts';
+
+// Pure data gate (DAT-P1-2). validate.ts imports CardDatabase from this module only inside
+// validateData(), so the cycle is safe under ESM live bindings.
+export { validateData, type ValidateOptions } from './validate.ts';

@@ -2,7 +2,7 @@
 
 **Version:** RC1.0 (replaces the K3 working label; the rules text is otherwise the same edition plus the fixes below)
 **Date:** 3 November 2026
-**Scope:** final decision pass on the 68-finding systems review. Decisions 1–7 and 9 were approved and applied; decision 8 (two orphan holdings) is deferred; decision 10 set the product name to RC1.0.
+**Scope:** final decision pass on the 68-finding systems review. Decisions 1–9 were approved and applied, including decision 8 (the two orphan holdings, now attached as muster points — see row 8 and manual ch. 11); decision 10 set the product name to RC1.0.
 
 ## 1. Approved decisions applied
 

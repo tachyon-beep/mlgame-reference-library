@@ -7,7 +7,7 @@ import { enterAftermath } from './phases.ts';
 import { runCompulsoryChain } from './compulsory.ts';
 import { applyReveal, cleanupAttachments, resolveArrivals, revealTargetAt } from './phases.ts';
 import { globalPanelState, panelBarredTools, situationKeywords } from './panelEffects.ts';
-import { findPreparedPlan, revealEventType, takeFromHand } from './cards.ts';
+import { findPreparedPlan, revealEventType, takeFromHandPublicly } from './cards.ts';
 import { nightActionWindowMatches, windowProblem, type WindowEnv } from './windows.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
@@ -552,7 +552,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     applyEffect(sourceId); suppliesCost = Number(cardOf(ctx, sourceId)?.cost ?? 0) + 1;
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in this build.');
     local.night!.handPlanPlayed = true;
-    takeFromHand(world, sourceId); world.discard.push(sourceId);
+    takeFromHandPublicly(world, sourceId); world.discard.push(sourceId);
     emit(local, events, 'PlanInvoked', { planId: sourceId });
     runCompulsoryChain(ctx, local, events, sit.id, 'worldPlanInvoked');
   } else if (sourceKind === 'complicate') {
@@ -825,7 +825,7 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
     if (troupe.resources.supplies < cost) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford that Reply.');
     troupe.resources.supplies -= cost;
     if (cost) emit(local, events, 'SuppliesSpent', { seat: 'troupe', amount: cost });
-    takeFromHand(troupe, planId);
+    takeFromHandPublicly(troupe, planId);
     replyCardId = planId;
   }
   const card = cardOf(ctx, replyCardId);
@@ -1335,7 +1335,7 @@ function handleNightActionReply(ctx: EngineContext, state: GameState, planId: st
     if (troupe.resources.supplies < cost) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford that Reply.');
     troupe.resources.supplies -= cost;
     if (cost) emit(local, events, 'SuppliesSpent', { seat: 'troupe', amount: cost });
-    takeFromHand(troupe, planId);
+    takeFromHandPublicly(troupe, planId);
     replyCardId = planId;
   }
   const card = cardOf(ctx, replyCardId);

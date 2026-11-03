@@ -5,9 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
-import { CardDatabase, type DataValidationResult } from '@rc1/data';
-// Pure data gate (DAT-P1-2); not re-exported from @rc1/data's index, so imported by path.
-import { validateData } from '../../../packages/data/src/validate.ts';
+import { CardDatabase, validateData, type DataValidationResult } from '@rc1/data';
 import {
   createGame, legalFor, makeContext, project, reduce,
   type Command, type CommandError, type EngineContext, type GameEvent, type GameState, type Seat,
@@ -565,10 +563,12 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
   const listenPort = options.port ?? 3000;
   if (!Number.isInteger(listenPort) || listenPort < 0 || listenPort > 65535) throw new Error(`invalid port: ${String(options.port)}`);
   checkData(options.validateData);
-  if (options.dataDir) { dataRoot = resolve(options.dataDir); }
-  if (options.rateLimit !== undefined) rateLimit = options.rateLimit || null;
-  else if (process.env.RATE_LIMIT === 'off') rateLimit = null;
-  loadPersistedTables();
+  // Module state (data dir, rate limit, persisted tables, re-armed timers) changes only once the
+  // listen succeeds, so a rejected start (bad data, EADDRINUSE) leaves a running server untouched.
+  // The 'listening' callback runs before any connection on this server is handled.
+  const nextDataRoot = options.dataDir ? resolve(options.dataDir) : dataRoot;
+  const nextRateLimit = options.rateLimit !== undefined ? (options.rateLimit || null)
+    : process.env.RATE_LIMIT === 'off' ? null : rateLimit;
   const server = createServer(async (req, res) => {
     try {
       // SRV-P0-1: fixed base (never the client's Host header), parsed inside the try.
@@ -697,6 +697,9 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
     server.once('error', onListenError);
     server.listen(listenPort, options.host ?? '127.0.0.1', () => {
       server.off('error', onListenError);
+      dataRoot = nextDataRoot;
+      rateLimit = nextRateLimit;
+      loadPersistedTables();
       server.on('error', (err) => console.error('http server error', err));
       const address = server.address();
       const port = typeof address === 'object' && address ? address.port : listenPort;

@@ -257,7 +257,7 @@ export interface GameState {
     dawn?: { advanced: string[]; entered: string[] };
     attempt?: AttemptState | null;
     nightAction?: { kind: 'reconnoitre'|'regroup'; personId: string; mode?: 'intel'|'reveal'; itemId?: string; reply?: { planId: string; targetId?: string } } | null;
-    dusk?: { submitted: Record<Seat, boolean>; discarded?: Record<Seat, string[]> };
+    dusk?: { submitted: Record<Seat, boolean>; discarded?: Record<Seat, string[]>; /** Per seat: `revealedHand` to apply when discards are revealed (revealed copies leave first; owner-only until then). */ revealedAfter?: Partial<Record<Seat, string[]>> };
     aftermath?: null;
     recovery?: { placed: boolean; plans: Record<Seat, { planId: string; situationId: string | null }[] | null>; revealed: boolean } | null;
   };

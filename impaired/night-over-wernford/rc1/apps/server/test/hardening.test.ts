@@ -2,7 +2,7 @@
 // This file runs in its own module instance, so it may restart the server and
 // reset in-memory state without disturbing server.test.ts.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { connect as netConnect, createServer as netCreateServer } from 'node:net';
 import { spawn } from 'node:child_process';
@@ -241,6 +241,23 @@ describe('A5: dedupe, failed saves, invalid JSON, corrupt files', () => {
     w.ws.close(); tr.ws.close();
   });
 
+  it('a non-object or untyped command is BAD_REQUEST (envelope), never INTERNAL_INVARIANT; a typed malformed one is ILLEGAL_COMMAND', async () => {
+    const t = await table();
+    const w = connect(t.id, t.world);
+    await w.next((m) => m.type === 'welcome');
+    for (const command of [null, 5, 'Ping', [], { type: 7 }, {}]) {
+      w.ws.send(JSON.stringify({ type: 'command', command }));
+      const err = await w.next((m) => m.type === 'error');
+      expect(err.code).toBe('BAD_REQUEST');
+    }
+    w.ws.send(JSON.stringify({ type: 'command', command: { type: 'DayAction', action: 3 } }));
+    expect((await w.next((m) => m.type === 'error')).code).toBe('ILLEGAL_COMMAND');
+    // The socket is still usable.
+    w.ws.send(JSON.stringify({ type: 'command', command: { type: 'Ping' } }));
+    await w.next((m) => m.type === 'pong');
+    w.ws.close();
+  });
+
   it('returns 400 for an invalid JSON body', async () => {
     const before = (await getJson('/health')).tables;
     const res = await post('/api/tables', '{not json');
@@ -385,6 +402,27 @@ describe('R3 SRV-P3-5 / DAT-P1-2: startup failures reject instead of crashing', 
     expect(await healthy()).toBe(200);
     // startServer reloaded tables from disk; restart for a clean, consistent in-memory state.
     await restart();
+  });
+
+  it('a rejected start leaves module state alone (no data-dir switch, no table load, no timers)', async () => {
+    const other = mkdtempSync(join(tmpdir(), 'now-server-other-'));
+    try {
+      writeFileSync(join(other, 'ghost.json'), JSON.stringify({ id: 'ghost-table', inviteCode: 'GHOST1', createdAt: new Date().toISOString(), seats: { troupe: null, world: null }, state: null, events: [] }));
+      const blocker = netCreateServer();
+      await new Promise<void>((r) => blocker.listen(0, '127.0.0.1', () => r()));
+      const busy = (blocker.address() as { port: number }).port;
+      try {
+        await expect(startServer({ port: busy, dataDir: other, rateLimit: false })).rejects.toMatchObject({ code: 'EADDRINUSE' });
+      } finally { await new Promise((r) => blocker.close(r)); }
+      const failing = () => ({ ok: false, checks: [], errors: ['bad'] });
+      await expect(startServer({ port: 0, dataDir: other, rateLimit: false, validateData: failing })).rejects.toThrow(/data validation failed/);
+      expect(tableRecordForTests('ghost-table')).toBeUndefined();
+      // New tables still persist to the running server's data dir, not the rejected one.
+      const created = await post('/api/tables', { name: 'Host' });
+      expect(created.status).toBe(201);
+      expect(existsSync(join(dir, `${created.body.gameId}.json`))).toBe(true);
+      expect(existsSync(join(other, `${created.body.gameId}.json`))).toBe(false);
+    } finally { rmSync(other, { recursive: true, force: true }); }
   });
 
   it('refuses to start when data validation fails', async () => {
