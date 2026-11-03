@@ -126,7 +126,7 @@ Remaining in this group: R6 full window/location checks for every intervention/R
 
 ## Round 12 — worked-example acceptance tests
 
-**Status: 271 tests green (3 example tests); build clean.**
+**Status: 272 tests green (3 example-test files); build clean.**
 
 - [x] **Example 1 (drowned records):** full five-beat acceptance test now plays as written — prepared Negate cancelled by hand Reply, source summing + Push clears Approach, Overdrive Custodian/intervention failure on Undertaking, retry with Push, Regroup restores the fatigued limit, Securing clears with Shaman/Shoring sources, Aftermath opened Secured.
 - [x] **Example 3 (seals):** World Day preparation (Seal Approach B, Seal Securing A, prepare Invitation) then at III verifies the sealed A route is refused and the preserved Securing B route is legal across the tight threshold.
