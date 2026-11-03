@@ -7,9 +7,7 @@ function redactPermanent(ref: any, viewer: Seat | 'observer'): any {
   if (copy.face === 'down' && viewer !== copy.controller) {
     copy.definitionId = 'hidden';
     copy.rulesName = 'Hidden';
-    delete copy.attached;
   }
-  delete copy.assignedTo;
   return copy;
 }
 
@@ -18,6 +16,15 @@ export function project(state: GameState, viewer: Seat | 'observer'): any {
   const copy: any = structuredClone(state);
   copy.meta.seed = undefined;
   copy.aside = [];
+  if (copy.pending.recovery) {
+    const rec = copy.pending.recovery;
+    for (const seat of ['troupe', 'world'] as Seat[]) {
+      if (viewer !== seat && !rec.revealed && Array.isArray(rec.plans[seat])) {
+        rec.plans[seat] = rec.plans[seat]!.map((plan: any) => ({ ...plan, planId: 'hidden' }));
+      }
+    }
+  }
+  copy.reserve = (copy.reserve ?? []).map((ref: any) => redactPermanent(ref, viewer));
   for (const seat of ['troupe', 'world'] as Seat[]) {
     const p: any = copy.players[seat];
     p.deck = [];
@@ -39,8 +46,16 @@ export function project(state: GameState, viewer: Seat | 'observer'): any {
     },
     attached: s.attached.map((r: any) => redactPermanent(r, viewer)),
   }));
-  copy.log.events = copy.log.events.filter((e: GameEvent) =>
-    e.visibility === 'public' || (typeof e.visibility === 'object' && e.visibility.seat === viewer));
+  copy.log.events = copy.log.events
+    .filter((e: GameEvent) => e.visibility === 'public' || (typeof e.visibility === 'object' && e.visibility.seat === viewer))
+    .map((e: GameEvent) => {
+      if (e.type === 'GameStarted' && e.payload && typeof e.payload === 'object') {
+        const payload = { ...(e.payload as any) };
+        delete payload.seed;
+        return { ...e, payload };
+      }
+      return e;
+    });
   return copy;
 }
 

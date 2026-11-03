@@ -130,7 +130,7 @@ export function createGame(ctx: EngineContext, opts: CreateGameOptions): SetupRe
 
   const situations: SituationState[] = dealtDefs.map((def, i) => situationState(def, `s${i + 1}`, DEAL_POSITIONS[i]!, i + 1));
 
-  events.make('GameStarted', { gameId: opts.gameId, specVersion: SPEC_VERSION, seed: opts.seed });
+  events.make('GameStarted', { gameId: opts.gameId, specVersion: SPEC_VERSION }, 'server');
   events.make('SituationsDealt', {
     deal: situations.map((s) => ({ situationId: s.id, definitionId: s.definitionId, position: s.position, creationOrder: s.creationOrder })),
   });

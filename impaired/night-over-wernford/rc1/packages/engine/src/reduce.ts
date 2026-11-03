@@ -113,6 +113,7 @@ export function reduce(ctx: EngineContext, state: GameState, command: Command, a
     }
     case 'FinishOpeningPlacement': {
       if (state.phase.kind !== 'setup' || !state.pending.setup) return reject(state, { code: 'WRONG_PHASE', message: 'The opening placement window is already closed.' });
+      if (seat !== 'world') return reject(state, { code: 'NOT_YOUR_TURN', message: 'Only the World may finish opening placement.' });
       return finishOpeningPlacement(ctx, state);
     }
     case 'DayAction': return handleDayAction(ctx, state, seat, command.action);

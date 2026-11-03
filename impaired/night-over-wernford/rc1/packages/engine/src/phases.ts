@@ -74,25 +74,25 @@ function findWorldZonePiece(state: GameState, id: string): { situation: Situatio
 }
 
 export function cleanupAttachments(state: GameState, hostId: string, events?: GameEvent[]): void {
+  // Only the attachments on this host are discarded. Attachments on every other
+  // host stay exactly where they are.
   for (const s of state.situations) {
-    for (const r of [...s.zone.support, ...(s.zone.powerSlot ? [s.zone.powerSlot] : [])]) {
-      const ids = new Set(r.attached ?? []);
-      if (!ids.size) continue;
-      r.attached = [];
-      for (const s2 of state.situations) {
-        const kept: PermanentRef[] = [];
-        for (const att of s2.attached) {
-          if (att.hostId === r.id) { if (!att.isToken) state.players[att.owner].discard.push(att.definitionId); if (events) events.push({ type: 'AttachmentDiscarded', payload: { attachmentId: att.id, reason: 'hostLeftPlay' }, visibility: 'public', seq: state.log.seq + events.length }); }
-          else kept.push(att);
-        }
-        s2.attached = kept;
-      }
+    const kept: PermanentRef[] = [];
+    for (const att of s.attached) {
+      if (att.hostId !== hostId) { kept.push(att); continue; }
+      if (!att.isToken) state.players[att.owner].discard.push(att.definitionId);
+      if (events) events.push({ type: 'AttachmentDiscarded', payload: { attachmentId: att.id, definitionId: att.definitionId, reason: 'hostLeftPlay' }, visibility: 'public', seq: state.log.seq + events.length });
     }
+    s.attached = kept;
   }
+  const clear = (refs: PermanentRef[]) => { for (const ref of refs) if (ref.id === hostId) ref.attached = []; };
+  for (const s of state.situations) clear([...s.zone.support, ...(s.zone.powerSlot ? [s.zone.powerSlot] : [])]);
+  for (const seat of ['troupe', 'world'] as Seat[]) clear(state.players[seat].creatures);
+  clear(state.equipment); clear(state.reserve); clear(state.covenant.grogs); clear(state.covenant.holdings);
 }
 
-export function removePiece(state: GameState, piece: PermanentRef): void {
-  cleanupAttachments(state, piece.id);
+export function removePiece(state: GameState, piece: PermanentRef, events?: GameEvent[]): void {
+  cleanupAttachments(state, piece.id, events);
   if (piece.kind === 'attachedPermanent' && piece.hostId) {
     for (const s of state.situations) for (const host of [...s.zone.support, ...(s.zone.powerSlot ? [s.zone.powerSlot] : []), ...s.attached]) host.attached = (host.attached ?? []).filter((id) => id !== piece.id);
   }
@@ -236,7 +236,8 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       const card = p.hand.includes(action.cardId) ? cardOf(ctx, action.cardId) : undefined;
       if (!card) return fail(state, 'ILLEGAL_TARGET', 'That card is not in your hand.');
       const cost = Number(card.cost ?? 0);
-      const type: 'tool' | 'power' | 'permanent' = card.family === 'tool' ? 'tool' : card.family === 'worldPower' ? 'power' : card.family === 'attachedPermanent' ? 'permanent' : (() => { throw new Error('unsupported'); })();
+      const type: 'tool' | 'power' | 'permanent' | null = card.family === 'tool' ? 'tool' : card.family === 'worldPower' ? 'power' : card.family === 'attachedPermanent' ? 'permanent' : null;
+      if (!type) return fail(state, 'ILLEGAL_COMMAND', 'That card cannot be deployed.');
       if (type === 'power') {
         if (actor !== 'world') return fail(state, 'ILLEGAL_COMMAND', 'Only the World deploys powers.');
         const sit = action.situationId ? sitOf(action.situationId) : undefined;
@@ -295,7 +296,6 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         if (attachedHost) { ref.hostId = attachedHost.id; attachedHost.attached = [...(attachedHost.attached ?? []), ref.id]; }
         else if (hostSituation) ref.hostId = hostSituation.id;
         if (hostSituation) hostSituation.attached.push(ref);
-        p.discard.push(action.cardId);
         emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
         emit(local, events, 'PermanentAttached', { definitionId: card.id, hostId: ref.hostId });
       }
@@ -398,10 +398,11 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (!helper || (helper.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'No available effort on that creature.');
       const found = findWorldZonePiece(local, action.targetId);
       if (!found) return fail(state, 'ILLEGAL_TARGET', 'No such World piece.');
+      const piece = found.piece;
+      if (piece.kind !== 'specialist' && piece.kind !== 'grog' && piece.kind !== 'attachedPermanent') return fail(state, 'ILLEGAL_TARGET', 'Disperse can only remove a specialist, grog or attached permanent.');
       if (!payDay(3)) return fail(state, 'ILLEGAL_COMMAND', 'Disperse costs 3 Supplies.');
       helper.effort = (helper.effort ?? 0) - 1;
-      const piece = found.piece;
-      removePiece(local, piece);
+      removePiece(local, piece, events);
       if (!piece.isToken) discardCard(local, piece.owner, piece.definitionId, events);
       emit(local, events, 'EffortSpent', { creatureId: helper.id, amount: 1 });
       emit(local, events, 'PieceDispersed', { targetId: piece.id, definitionId: piece.definitionId, face: piece.face });
@@ -489,7 +490,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       const power = findPowerAnywhere(local, action.powerId);
       if (!power || power.strain !== 0) return fail(state, 'ILLEGAL_TARGET', 'Only a power at Strain 0 can be Demobilised.');
       if (!payDay(1)) return fail(state, 'ILLEGAL_COMMAND', 'Demobilise costs 1 Supply.');
-      removePiece(local, power);
+      removePiece(local, power, events);
       if (!power.isToken) discardCard(local, power.owner, power.definitionId, events);
       spendAction(local, actor);
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
@@ -1031,7 +1032,10 @@ function departSituation(ctx: EngineContext, state: GameState, sit: SituationSta
   for (const att of sit.attached) { if (!att.isToken) state.players[att.owner].discard.push(att.definitionId); emit(state, events, 'AttachmentDiscarded', { attachmentId: att.id, reason: 'situationDeparted' }); }
   for (const piece of [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : []), ...(sit.zone.holding ? [sit.zone.holding] : []), ...sit.attached]) {
     if (piece.kind === 'power' || piece.kind === 'specialist') {
-      if (piece.kind === 'power' && piece.face === 'down') { piece.face = 'up'; emit(state, events, 'PowerRevealed', { permanentId: piece.id }); }
+      if (piece.face === 'down') {
+        piece.face = 'up';
+        emit(state, events, piece.kind === 'power' ? 'PowerRevealed' : 'SpecialistRevealed', { permanentId: piece.id, definitionId: piece.definitionId });
+      }
       piece.assignedTo = undefined;
       state.reserve.push(piece);
       emit(state, events, 'PermanentMovedToReserve', { pieceId: piece.id, definitionId: piece.definitionId });

@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { randomBytes, randomUUID } from 'node:crypto';
-import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync } from 'node:fs';
+import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, type WebSocket } from 'ws';
@@ -43,6 +43,7 @@ function loadPersistedTables(): void {
         const record = JSON.parse(readFileSync(join(dataRoot, file), 'utf8')) as TableRecord;
         if (record && record.id) {
           for (const seat of ['troupe', 'world'] as Seat[]) if (record.seats?.[seat] && !record.seats[seat]!.reclaimCode) record.seats[seat]!.reclaimCode = newToken().slice(0, 8).toUpperCase();
+          if ((!record.events || !record.events.length) && record.state?.log?.events) record.events = record.state.log.events;
           tables.set(record.id, record);
         }
       } catch { /* ignore corrupt files */ }
@@ -58,11 +59,16 @@ function getSockets(gameId: string): Map<Seat, Set<WebSocket>> {
   return m;
 }
 
-function save(table: TableRecord): void {
+function save(table: TableRecord): boolean {
   try {
     mkdirSync(dataRoot, { recursive: true });
-    writeFileSync(join(dataRoot, `${table.id}.json`), JSON.stringify({ ...table, state: table.state }, null, 2));
-  } catch (err) { console.error('persistence failed', err); }
+    const file = join(dataRoot, `${table.id}.json`);
+    const tmp = `${file}.tmp`;
+    // The event log lives inside state.log; do not persist a second copy.
+    writeFileSync(tmp, JSON.stringify({ ...table, events: [], state: table.state }, null, 2));
+    renameSync(tmp, file);
+    return true;
+  } catch (err) { console.error('persistence failed', err); return false; }
 }
 
 function json(res: ServerResponse, status: number, body: unknown): void {
@@ -71,11 +77,28 @@ function json(res: ServerResponse, status: number, body: unknown): void {
   res.end(text);
 }
 
+class HttpError extends Error {
+  statusCode: number;
+  constructor(statusCode: number, message: string) { super(message); this.statusCode = statusCode; }
+}
+const MAX_BODY = 1_000_000;
 async function body(req: IncomingMessage): Promise<any> {
+  const declared = Number(req.headers['content-length'] ?? 0);
+  if (Number.isFinite(declared) && declared > MAX_BODY) throw new HttpError(413, 'request body too large');
   const chunks: Buffer[] = [];
-  for await (const chunk of req) chunks.push(chunk as Buffer);
+  let size = 0;
+  for await (const chunk of req) {
+    size += (chunk as Buffer).length;
+    if (size > MAX_BODY) throw new HttpError(413, 'request body too large');
+    chunks.push(chunk as Buffer);
+  }
   if (!chunks.length) return {};
   try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return {}; }
+}
+function safeEqual(a: string, b: string): boolean {
+  const ab = Buffer.from(String(a));
+  const bb = Buffer.from(String(b));
+  return ab.length === bb.length && timingSafeEqual(ab, bb);
 }
 
 function tableFor(id: string): TableRecord | undefined { return tables.get(id); }
@@ -96,7 +119,7 @@ function viewerOf(table: TableRecord, token: string | null | undefined): Seat | 
   return spectatorOf(table, token) ? 'observer' : null;
 }
 function publicTable(table: TableRecord): unknown {
-  return { gameId: table.id, inviteCode: table.inviteCode, createdAt: table.createdAt, seats: { troupe: table.seats.troupe?.name ?? null, world: table.seats.world?.name ?? null }, started: table.state !== null, phase: table.state?.phase.kind ?? 'lobby', allowSpectators: Boolean(table.allowSpectators) };
+  return { gameId: table.id, createdAt: table.createdAt, seats: { troupe: table.seats.troupe?.name ?? null, world: table.seats.world?.name ?? null }, started: table.state !== null, phase: table.state?.phase.kind ?? 'lobby', allowSpectators: Boolean(table.allowSpectators) };
 }
 
 function newToken(): string { return randomBytes(18).toString('hex'); }
@@ -201,10 +224,13 @@ function scheduleTimer(table: TableRecord): void {
     if (!late) return;
     const result = reduce(ctx, current.state, late.command, late.seat === 'spectator' ? undefined : late.seat);
     if (result.ok) {
-      current.state = result.state;
-      current.events = [...current.events, ...result.events];
-      save(current);
-      broadcast(current, result.events);
+      const candidate: TableRecord = { ...current, state: result.state, events: [...current.events, ...result.events] };
+      if (save(candidate)) {
+        Object.assign(current, candidate);
+        broadcast(current, result.events);
+      } else {
+        console.error('timer command could not be persisted; state not broadcast');
+      }
     }
     scheduleTimer(current);
   }, table.timerSeconds * 1000));
@@ -232,7 +258,7 @@ function authorize(table: TableRecord, seat: Seat, command: Command): CommandErr
   if (command.type === 'Ping') return null;
   if (state.phase.kind === 'setup') {
     if (command.type === 'PlaceOpeningSpecialist' && seat !== 'world') return { code: 'NOT_YOUR_TURN', message: 'The World places opening specialists.' };
-    if (command.type === 'FinishOpeningPlacement') return null;
+    if (command.type === 'FinishOpeningPlacement') return seat === 'world' ? null : { code: 'NOT_YOUR_TURN', message: 'Only the World may finish opening placement.' };
   }
   if (state.phase.kind === 'day' && command.type === 'Pass' && seat !== state.activeSeat) return { code: 'NOT_YOUR_TURN', message: 'Only the active player may pass.' };
   return null;
@@ -256,7 +282,8 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const troupeToken = newToken();
     const troupeReclaim = newToken().slice(0, 8).toUpperCase();
     const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: troupeToken, reclaimCode: troupeReclaim }, world: null }, state: null, events: [], allowSpectators: Boolean(input.allowSpectators), spectatorTokens: [], timerSeconds, deadlineAt: null };
-    tables.set(id, table); save(table);
+    tables.set(id, table);
+    if (!save(table)) { json(res, 500, { error: 'could not persist table' }); return true; }
     json(res, 201, { gameId: id, inviteCode: table.inviteCode, seat: 'troupe', token: table.seats.troupe!.token, reclaimCode: table.seats.troupe!.reclaimCode });
     return true;
   }
@@ -265,11 +292,11 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const table = tableFor(join[1]!);
     if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
     const input = await body(req);
-    if (String(input.inviteCode ?? '').toUpperCase() !== table.inviteCode) { json(res, 403, { error: 'invalid invite code' }); return true; }
+    if (!safeEqual(String(input.inviteCode ?? '').toUpperCase(), table.inviteCode)) { json(res, 403, { error: 'invalid invite code' }); return true; }
     if (table.seats.world) { json(res, 409, { error: 'world seat already taken' }); return true; }
     const worldReclaim = newToken().slice(0, 8).toUpperCase();
     table.seats.world = { name: String(input.name ?? 'World').slice(0, 40), token: newToken(), reclaimCode: worldReclaim };
-    save(table);
+    if (!save(table)) { json(res, 500, { error: 'could not persist seat' }); return true; }
     json(res, 200, { gameId: table.id, seat: 'world', token: table.seats.world.token, reclaimCode: worldReclaim });
     return true;
   }
@@ -284,7 +311,8 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     if (table.state) { json(res, 409, { error: 'game already started' }); return true; }
     const seed = randomBytes(16).toString('hex');
     const created = createGame(ctx, { gameId: table.id, seed, players: { troupe: table.seats.troupe!.name, world: table.seats.world.name } });
-    table.seed = seed; table.state = created.state; table.events = created.events; save(table);
+    table.seed = seed; table.state = created.state; table.events = created.events;
+    if (!save(table)) { json(res, 500, { error: 'could not persist game start' }); return true; }
     scheduleTimer(table);
     broadcast(table, created.events);
     json(res, 200, { gameId: table.id, snapshot: project(table.state, seat), legal: legalFor(db, table.state, seat), deadlineAt: table.deadlineAt });
@@ -319,7 +347,9 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const seat = input.seat === 'troupe' || input.seat === 'world' ? input.seat as Seat : null;
     if (!seat) { json(res, 400, { error: 'seat must be troupe or world' }); return true; }
     const record = table.seats[seat];
-    if (!record || record.reclaimCode !== String(input.reclaimCode ?? '').toUpperCase()) { json(res, 403, { error: 'invalid reclaim code' }); return true; }
+    if (!record || !safeEqual(record.reclaimCode, String(input.reclaimCode ?? '').toUpperCase())) { json(res, 403, { error: 'invalid reclaim code' }); return true; }
+    record.token = newToken();
+    if (!save(table)) { json(res, 500, { error: 'could not persist seat recovery' }); return true; }
     json(res, 200, { gameId: table.id, seat, token: record.token });
     return true;
   }
@@ -330,7 +360,8 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     if (!table.allowSpectators) { json(res, 403, { error: 'spectators are disabled for this table' }); return true; }
     if (!table.state) { json(res, 409, { error: 'game has not started' }); return true; }
     const token = newToken();
-    table.spectatorTokens = [...(table.spectatorTokens ?? []), token]; save(table);
+    table.spectatorTokens = [...(table.spectatorTokens ?? []), token];
+    if (!save(table)) { json(res, 500, { error: 'could not persist spectator' }); return true; }
     json(res, 200, { gameId: table.id, viewer: 'observer', token, state: project(table.state, 'observer') });
     return true;
   }
@@ -392,11 +423,11 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
       if (await handleApi(req, res, url)) return;
       json(res, 404, { error: 'not found' });
     } catch (err) {
-      console.error(err);
-      if (!res.headersSent) json(res, 500, { error: 'internal error' });
+      if (!(err instanceof HttpError)) console.error(err);
+      if (!res.headersSent) json(res, err instanceof HttpError ? err.statusCode : 500, { error: err instanceof HttpError ? err.message : 'internal error' });
     }
   });
-  const wss = new WebSocketServer({ noServer: true });
+  const wss = new WebSocketServer({ noServer: true, maxPayload: 1_000_000 });
   server.on('upgrade', (req, socket, head) => {
     const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
     const match = url.pathname.match(/^\/api\/tables\/([^/]+)\/socket$/);
@@ -421,27 +452,49 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
         legal: table.state ? legalFor(db, table.state, seat) : [],
       });
       ws.on('message', (raw) => {
-        let msg: any;
-        try { msg = JSON.parse(raw.toString()); } catch { return send(ws, { type: 'error', code: 'BAD_REQUEST', message: 'invalid json' }); }
-        if (msg.type !== 'command' || !msg.command || typeof msg.command.type !== 'string') { return send(ws, { type: 'error', code: 'BAD_REQUEST', message: 'expected {type:"command", command:{type}}' }); }
-        const current = tableFor(table.id);
-        if (!current || !current.state) { return send(ws, { type: 'error', code: 'WRONG_PHASE', message: 'game not started' }); }
-        if (msg.expectedSeq !== undefined && msg.expectedSeq !== current.state.log.seq) {
-          return send(ws, { type: 'error', commandId: msg.commandId, code: 'STALE_STATE', message: 'State advanced; resync required.', expectedSeq: current.state.log.seq, state: project(current.state, seat!), legal: legalFor(db, current.state, seat!) });
+        try {
+          let msg: any;
+          try { msg = JSON.parse(raw.toString()); } catch { return send(ws, { type: 'error', code: 'BAD_REQUEST', message: 'invalid json' }); }
+          if (!msg || typeof msg !== 'object' || Array.isArray(msg) || msg.type !== 'command' || !msg.command || typeof msg.command !== 'object' || typeof msg.command.type !== 'string') {
+            return send(ws, { type: 'error', code: 'BAD_REQUEST', message: 'expected {type:"command", command:{type}}' });
+          }
+          // Ping is a transport keepalive: never persisted, never consumes a seq.
+          if (msg.command.type === 'Ping') return send(ws, { type: 'pong' });
+          const current = tableFor(table.id);
+          if (!current || !current.state) { return send(ws, { type: 'error', code: 'WRONG_PHASE', message: 'game not started' }); }
+          // Idempotency is checked before seq: a client retrying the same
+          // command after the first copy applied must not get STALE_STATE.
+          if (msg.commandId && (current.commandIds ?? []).includes(msg.commandId)) {
+            return send(ws, {
+              type: 'events', commandId: msg.commandId, seq: current.state.log.seq, events: [],
+              deadlineAt: current.deadlineAt ?? null, state: project(current.state, seat),
+              legal: legalFor(db, current.state, seat),
+            });
+          }
+          if (msg.expectedSeq !== undefined && msg.expectedSeq !== current.state.log.seq) {
+            return send(ws, { type: 'error', commandId: msg.commandId, code: 'STALE_STATE', message: 'State advanced; resync required.', expectedSeq: current.state.log.seq, state: project(current.state, seat), legal: legalFor(db, current.state, seat) });
+          }
+          const auth = authorize(current, seat, msg.command as Command);
+          if (auth) { return send(ws, { type: 'error', commandId: msg.commandId, ...auth }); }
+          const result = reduce(ctx, current.state, msg.command as Command, seat);
+          if (!result.ok) { return send(ws, { type: 'error', commandId: msg.commandId, ...result.error }); }
+          const nextCommandIds = msg.commandId ? [...(current.commandIds ?? []), msg.commandId].slice(-200) : current.commandIds;
+          const candidate: TableRecord = {
+            ...current,
+            state: result.state,
+            events: [...current.events, ...result.events],
+            commandIds: nextCommandIds,
+          };
+          if (!save(candidate)) {
+            return send(ws, { type: 'error', commandId: msg.commandId, code: 'INTERNAL_INVARIANT', message: 'Command accepted but could not be persisted; state was not broadcast.' });
+          }
+          Object.assign(current, candidate);
+          broadcast(current, result.events);
+          scheduleTimer(current);
+        } catch (err) {
+          console.error('websocket command failed', err);
+          send(ws, { type: 'error', code: 'INTERNAL_INVARIANT', message: 'Command failed safely.' });
         }
-        if (msg.commandId && (current.commandIds ?? []).includes(msg.commandId)) {
-          return send(ws, { type: 'error', commandId: msg.commandId, code: 'DUPLICATE_COMMAND', message: 'Command already processed.', seq: current.state.log.seq, state: project(current.state, seat!), legal: legalFor(db, current.state, seat!) });
-        }
-        const auth = authorize(current, seat!, msg.command as Command);
-        if (auth) { return send(ws, { type: 'error', commandId: msg.commandId, ...auth }); }
-        const result = reduce(ctx, current.state, msg.command as Command, seat);
-        if (!result.ok) { return send(ws, { type: 'error', commandId: msg.commandId, ...result.error }); }
-        if (msg.commandId) { current.commandIds = [...(current.commandIds ?? []), msg.commandId].slice(-200); }
-        current.state = result.state;
-        current.events = [...current.events, ...result.events];
-        save(current);
-        broadcast(current, result.events);
-        scheduleTimer(current);
       });
       ws.on('close', () => { const set = getSockets(table.id).get(seat!); set?.delete(ws); });
     });

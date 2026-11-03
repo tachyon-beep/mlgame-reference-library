@@ -122,6 +122,12 @@ function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect {
   const forcedEffects: Record<string, unknown>[] = [];
   const forcedOptionMap: Record<string, Record<string, unknown>[]> = {};
   const prims = (card?.behaviour?.primitives ?? []) as any[];
+  const typed = new Set(prims.map((p) => String((p as any).type)));
+  const hasTypedRequirement = typed.has('modifyRequirement');
+  const hasTypedPrevent = typed.has('preventAttempt');
+  const hasTypedNegate = typed.has('negateAttempt');
+  const hasTypedCounterMagic = typed.has('counterMagic');
+  const hasTypedForcedChoice = typed.has('forcedChoice');
   for (const p of prims) {
     const type = String(p.type);
     if (type === 'modifyRequirement') {
@@ -148,16 +154,20 @@ function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect {
     if (type === 'restrictRole') restrictAssistant = { ...(p.capability ? { capability: String(p.capability) } : {}) };
     if (type === 'containStrain') contain = { amount: Math.abs(Number(p.amount ?? 2)) };
     if (type === 'adjustSupplies') suppliesAdjust = { side: (p.side ?? 'troupe') as Seat, amount: Number(p.amount ?? 0), ...(p.cap ? { cap: Number(p.cap) } : {}) };
-    // Text fallbacks for power/specialist intervention prose.
+    // Text fallbacks only for prose-only definitions. When a typed primitive
+    // exists, the typed branch above is authoritative and the prose would
+    // otherwise apply the same effect twice.
     const text = String(p.intervention ?? p.effect ?? '').toLowerCase();
-    for (const cap of ['lockwork','stealth','influence','force','lore','magic']) {
-      const m = text.match(new RegExp(`add ${cap} (\\d)`));
-      if (m) addClauses.push({ capability: cap, level: Number(m[1]) });
+    if (!hasTypedRequirement) {
+      for (const cap of ['lockwork','stealth','influence','force','lore','magic']) {
+        const m = text.match(new RegExp(`add ${cap} (\\d)`));
+        if (m) addClauses.push({ capability: cap, level: Number(m[1]) });
+      }
     }
-    if (text.includes('prevent')) prevented = true;
-    if (text.includes('negate')) negates = true;
-    if (text.includes('counter-magic') || text.includes('counter magic')) counterMagic = true;
-    if (text.includes('forced') && !forcedOptions.length) { forcedOptions.push('lose-supply','raise-force'); forcedOptionMap['lose-supply']=[{ op:'adjustSupplies', side:'troupe', amount:-1 }]; forcedOptionMap['raise-force']=[{ op:'modifyRequirement', operation:'raise', capability:'force', amount:1 }]; }
+    if (!hasTypedPrevent && text.includes('prevent')) prevented = true;
+    if (!hasTypedNegate && text.includes('negate')) negates = true;
+    if (!hasTypedCounterMagic && (text.includes('counter-magic') || text.includes('counter magic'))) counterMagic = true;
+    if (!hasTypedForcedChoice && text.includes('forced') && !forcedOptions.length) { forcedOptions.push('lose-supply','raise-force'); forcedOptionMap['lose-supply']=[{ op:'adjustSupplies', side:'troupe', amount:-1 }]; forcedOptionMap['raise-force']=[{ op:'modifyRequirement', operation:'raise', capability:'force', amount:1 }]; }
   }
   return { addClauses, ...(raise ? { raise } : {}), ...(requiresRaiseChoice ? { requiresRaiseChoice } : {}), prevented, negates, counterMagic, stun, cancel, satisfy, ...(suppress ? { suppress } : {}), ...(restrictAssistant ? { restrictAssistant } : {}), ...(contain ? { contain } : {}), ...(suppliesAdjust ? { suppliesAdjust } : {}), forcedOptions, forcedEffects, forcedOptionMap };
 }
@@ -697,6 +707,13 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     emit(local, events, 'VisSpent', { amount: 1 });
   }
   a.frozen = sources;
+  // Negate ends the attempt after allocation/payment, before any Cast or Drives.
+  if (a.intervention?.negates) {
+    a.outcome = 'negated';
+    emit(local, events, 'AttemptNegated', {});
+    finishAttempt(ctx, local, events);
+    return commit(local, events);
+  }
   // Compulsory chain for committed contributions, then base Cast.
   for (const s of sources) {
     if (s.kind === 'reply') continue;
@@ -714,12 +731,6 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     runCompulsoryChain(ctx, local, events, sit.id, 'troupeCast');
   }
   emit(local, events, 'SourcesAllocated', { frozen: sources });
-  if (a.intervention?.negates) {
-    a.outcome = 'negated';
-    emit(local, events, 'AttemptNegated', {});
-    finishAttempt(ctx, state, events);
-    return commit(local, events);
-  }
   // Step 6/7: evaluate requirements.
   const requirements = currentRequirements(ctx, local, a);
   a.requirements = requirements;

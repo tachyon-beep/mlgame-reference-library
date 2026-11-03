@@ -1,16 +1,20 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import WebSocket from 'ws';
 import { startServer } from '../src/index.ts';
 
 let port: number;
 let close: () => Promise<void>;
+const testDataDir = mkdtempSync(join(tmpdir(), 'now-server-main-'));
 
 beforeAll(async () => {
-  const started = await startServer({ port: 0 });
+  const started = await startServer({ port: 0, dataDir: testDataDir });
   port = started.port;
   close = started.close;
 });
-afterAll(async () => { await close?.(); });
+afterAll(async () => { await close?.(); rmSync(testDataDir, { recursive: true, force: true }); });
 
 async function post(path: string, payload: unknown): Promise<{ status: number; body: any }> {
   const res = await fetch(`http://127.0.0.1:${port}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
@@ -186,14 +190,18 @@ describe('turn timers', () => {
 });
 
 describe('seat reclaim', () => {
-  it('issues reclaim codes and restores the same seat token', async () => {
+  it('issues reclaim codes and rotates the seat token', async () => {
     const created = await post('/api/tables', { name: 'Host' });
     expect(created.body.reclaimCode).toHaveLength(8);
     const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'World' });
     expect(joined.body.reclaimCode).toHaveLength(8);
     const reclaimed = await post(`/api/tables/${created.body.gameId}/reclaim`, { seat: 'troupe', reclaimCode: created.body.reclaimCode });
     expect(reclaimed.status).toBe(200);
-    expect(reclaimed.body.token).toBe(created.body.token);
+    expect(reclaimed.body.token).not.toBe(created.body.token);
+    const oldToken = await fetch(`http://127.0.0.1:${port}/api/tables/${created.body.gameId}/state?token=${created.body.token}`);
+    expect(oldToken.status).toBe(403);
+    const newToken = await fetch(`http://127.0.0.1:${port}/api/tables/${created.body.gameId}/state?token=${reclaimed.body.token}`);
+    expect(newToken.status).toBe(200);
     const bad = await post(`/api/tables/${created.body.gameId}/reclaim`, { seat: 'world', reclaimCode: 'NOPE1234' });
     expect(bad.status).toBe(403);
   });
@@ -212,13 +220,61 @@ describe('command integrity', () => {
     expect(finished.state.phase.kind).toBe('day');
     // Duplicate the same commandId: no duplicate effect.
     ws.send(JSON.stringify({ type: 'command', commandId: 'cmd-1', expectedSeq: finished.seq, command: { type: 'FinishOpeningPlacement' } }));
-    const dup = await nextMessage(ws, (m) => m.type === 'error');
-    expect(dup.code).toBe('DUPLICATE_COMMAND');
+    const dup = await nextMessage(ws, (m) => m.type === 'events' && m.commandId === 'cmd-1');
+    expect(dup.events).toEqual([]);
+    expect(dup.seq).toBe(finished.seq);
     // Stale sequence is rejected with a resync snapshot.
     ws.send(JSON.stringify({ type: 'command', commandId: 'cmd-2', expectedSeq: 1, command: { type: 'Pass' } }));
     const stale = await nextMessage(ws, (m) => m.type === 'error' && m.code === 'STALE_STATE');
     expect(stale.expectedSeq).toBeGreaterThan(1);
     expect(stale.state).toBeTruthy();
+    ws.close();
+  });
+});
+
+
+describe('server hardening', () => {
+  it('does not expose the invite code on the public table endpoint', async () => {
+    const created = await post('/api/tables', { name: 'PublicHost' });
+    const table = await fetch(`http://127.0.0.1:${port}/api/tables/${created.body.gameId}`).then((r) => r.json());
+    expect(table.gameId).toBe(created.body.gameId);
+    expect(table.inviteCode).toBeUndefined();
+    expect(table.seats.troupe).toBe('PublicHost');
+  });
+
+  it('survives malformed WebSocket messages and keeps serving commands', async () => {
+    const created = await post('/api/tables', { name: 'MalformedHost' });
+    const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'MalformedWorld' });
+    await post(`/api/tables/${created.body.gameId}/start`, { token: created.body.token });
+    const ws = new WebSocket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${joined.body.token}`);
+    const welcome = await nextMessage(ws, (m) => m.type === 'welcome');
+    for (const raw of ['null', 'not json', '{"type":"command","command":{"type":"DayAction"}}', '{"type":"command","command":{"type":"NoSuchCommand"}}']) {
+      const pending = nextMessage(ws, (m) => m.type === 'error');
+      ws.send(raw);
+      await pending;
+    }
+    const pong = nextMessage(ws, (m) => m.type === 'pong');
+    ws.send(JSON.stringify({ type: 'command', command: { type: 'Ping' } }));
+    expect((await pong).type).toBe('pong');
+    const finishedPromise = nextMessage(ws, (m) => m.type === 'events' && m.events.some((e: any) => e.type === 'PhaseChanged'));
+    ws.send(JSON.stringify({ type: 'command', commandId: 'survive-1', expectedSeq: welcome.seq, command: { type: 'FinishOpeningPlacement' } }));
+    const finished = await finishedPromise;
+    expect(finished.state.phase.kind).toBe('day');
+    expect((await fetch(`http://127.0.0.1:${port}/health`)).status).toBe(200);
+    ws.close();
+  });
+
+  it('rejects the host trying to finish the World setup window', async () => {
+    const created = await post('/api/tables', { name: 'SetupHost' });
+    const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'SetupWorld' });
+    await post(`/api/tables/${created.body.gameId}/start`, { token: created.body.token });
+    const ws = new WebSocket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${created.body.token}`);
+    const welcome = await nextMessage(ws, (m) => m.type === 'welcome');
+    ws.send(JSON.stringify({ type: 'command', commandId: 'host-finish', expectedSeq: welcome.seq, command: { type: 'FinishOpeningPlacement' } }));
+    const rejected = await nextMessage(ws, (m) => m.type === 'error' && m.commandId === 'host-finish');
+    expect(rejected.code).toBe('NOT_YOUR_TURN');
+    const state = await (await fetch(`http://127.0.0.1:${port}/api/tables/${created.body.gameId}/state?token=${joined.body.token}`)).json();
+    expect(state.state.phase.kind).toBe('setup');
     ws.close();
   });
 });

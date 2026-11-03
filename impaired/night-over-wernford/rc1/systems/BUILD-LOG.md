@@ -129,6 +129,11 @@ Done so far:
 Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Night beats, Challenge 1→7, Aftermath 1→8), vector harness bound to `systems/testing/vectors/core-loop.md`, and the hot-seat dev UI.
 
 
+## Code-quality audit (2026-11-03)
+
+- [x] **P0 hardening round 1** — see `systems/AUDIT-FIX-LOG.md`: WS crash guard, seed/invite leaks, setup authority, Ping, atomic persistence, attachment isolation, Negate purity, duplicate Add-X fallback, Stun/Dispere guards, projection redaction fixes, Withdraw contradiction. Suite 246 green.
+- [ ] Per-copy card instances; requirement-model rewrite; typed effect interpreter; client playability; remaining rules gaps.
+
 ## Language consolidation audit
 
 - [x] Full-document terminology audit written to `systems/language-consolidation.md`: structural duplication (both manuals share 100% of normative sections), same-word/different-concept collisions, synonym clusters, undefined terms, canonical ladders and a P0–P2 consolidation plan.
