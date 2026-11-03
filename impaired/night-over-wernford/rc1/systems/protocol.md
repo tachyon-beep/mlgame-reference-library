@@ -189,7 +189,7 @@ Matches `Command` in `packages/engine/src/types.ts` (v0.2). The actor is the soc
 | `DeclareIntervention` / `DeclineIntervention` | World, step 2 | `{ sourceKind:'power'|'preparedPlan'|'handPlan'|'specialist'|'worldGrog'|'complicate', sourceId, payment?:'safe'|'overdrive', choices? }` / `{}` |
 | `ResolveForcedChoice` | Troupe, step 2b | `{ option }` |
 | `InvokeReply` / `DeclineReply` | Troupe, step 3 or the Reconnoitre/Regroup Reply window | `{ planId, capability?, targetId? }` / `{}` |
-| `AllocateSources` | Troupe, step 5 | `{ leaderCapability, assistantId?, assistantCapability?, externalId?, externalCapability?, boost?:'push'|'vis', boostTargetId?, clauseAnswerCapability? }` |
+| `AllocateSources` | Troupe, step 5 | `{ leaderCapability?, assistantId?, assistantCapability?, externalId?, externalCapability?, boost?:'push'|'vis', boostTargetId?, clauseAnswerCapability? }` — omit `leaderCapability` for a leader who contributes nothing; every named contribution must match a current clause (DEC-ENGINE-26); an omitted assistant/external capability defaults to the source's first matching one |
 | `ConcedeOrFail` | Troupe, step 7 | `{ choice:'concede'|'fail' }` |
 | `AftermathChoice` | decision owner, aftermath | `{ choice }`, kinds: `discharge{powerId}`, `endStep1`, `troupeReward{discardHoldingId?}`, `worldRewards{placements:[{definitionId,situationId|null}]}`, `cap{pointIds[]}`, `sacrifice{situationIds[]}` |
 | `ConcedeMatch` | either seat, after start | `{}` — opponent wins immediately |

@@ -530,8 +530,10 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (sit.zone.support.length >= 4) return fail(state, 'ILLEGAL_TARGET', 'No free support place.');
       const spec = ctx.data.findCard((c) => c.family === 'specialist' && c.id === action.profileId);
       if (!spec) return fail(state, 'ILLEGAL_TARGET', 'Unknown specialist profile.');
-      const loudAlderman = local.situations.flatMap((x) => x.zone.support).some((r) => r.kind === 'specialist' && r.controller === 'world' && r.rulesName === 'The Loud Alderman');
-      const recruitCost = dayPrice(2, { cheap: [loudAlderman && ctx.data.getSituation(sit.definitionId).district.factionId === 'common-opinion' ? 1 : 0] });
+      // The Loud Alderman: "A Recruit action creating this token at a Common Opinion Situation is
+      // Cheap 1; no existing Alderman is needed for that entry price" — only that profile (DEC-ENGINE-32).
+      const aldermanEntry = spec.rulesName === 'The Loud Alderman' && ctx.data.getSituation(sit.definitionId).district.factionId === 'common-opinion';
+      const recruitCost = dayPrice(2, { cheap: [aldermanEntry ? 1 : 0] });
       if (!paySupplies(local, actor, recruitCost)) return fail(state, 'ILLEGAL_COMMAND', `Recruit costs ${recruitCost} Supplies.`);
       const ref: PermanentRef = { kind: 'specialist', id: `spec-${++local.tokenCounter}`, definitionId: spec.id, rulesName: spec.rulesName, controller: 'world', owner: 'world', face: action.faceDown ? 'down' : 'up', isToken: true, assignedTo: sit.id, used: false };
       sit.zone.support.push(ref);

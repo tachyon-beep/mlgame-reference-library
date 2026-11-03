@@ -278,11 +278,15 @@ function nightSpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
     const leaderCaps = leader ? capsOf(ctx, leader).filter((c) => c.level > 0 && reqCaps.has(c.capability)).map((c) => c.capability) : [];
     const answerCaps = a.reply?.mode === 'satisfy' ? (a.requirements ?? []).map((c) => c.capability) : [];
     const answer = a.reply?.mode === 'satisfy' ? answerCaps : [undefined];
-    const assistants = crew.filter((c) => c.id !== a.leaderId && (c.effort ?? 0) >= 1 && !c.stunned).map((c) => c.id);
+    // Hints list only sources with an allocation the engine accepts (a capability matching a
+    // current clause, DEC-ENGINE-26): dry-run each with the leader contributing nothing; an
+    // omitted source capability defaults to the first matching one.
+    const allocates = (extra: Record<string, string>) => uniq(answer).some((ans) => probe(ctx, s, { type: 'AllocateSources', ...extra, ...(ans ? { clauseAnswerCapability: ans } : {}) } as Command, seat).ok);
+    const assistants = crew.filter((c) => c.id !== a.leaderId && (c.effort ?? 0) >= 1 && !c.stunned).map((c) => c.id).filter((id) => allocates({ assistantId: id }));
     const replyHoldsSlot = Boolean(a.reply?.invoked && !a.reply.cancelled && (a.reply.mode === 'contribute' || a.reply.mode === 'satisfy'));
     const usable = (id: string) => { const piece = s.equipment.find((t) => t.id === id) ?? s.covenant.grogs.find((g) => g.id === id); return Boolean(piece && !piece.used && !piece.stunned); };
     // A contribution or clause-answer Reply occupies the one external slot.
-    const externals = replyHoldsSlot ? [a.reply!.planId] : (s.night?.carried ?? []).filter(usable);
+    const externals = (replyHoldsSlot ? [a.reply!.planId] : (s.night?.carried ?? []).filter(usable)).filter((id) => allocates({ externalId: id }));
     return [{
       commandType: 'AllocateSources',
       groups: one('allocate', cross<{ leaderCapability?: string; clauseAnswerCapability?: string }>({ leaderCapability: [...leaderCaps, undefined], clauseAnswerCapability: uniq(answer) }).map((x) => ({ type: 'AllocateSources', ...x }) as Command)),

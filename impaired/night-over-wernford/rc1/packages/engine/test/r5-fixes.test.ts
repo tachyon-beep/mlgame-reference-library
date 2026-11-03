@@ -295,3 +295,30 @@ describe('E2-10 Aftermath step-1 choices are guarded by step', () => {
     expect(attempt(atStep1(), { type: 'AftermathChoice', choice: { kind: 'endStep1' } }, 'world').ok).toBe(true);
   });
 });
+
+// ------------------------------------------------------------------ Loud Alderman entry price (R5 follow-up)
+describe('The Loud Alderman: Recruiting this token at a Common Opinion Situation is Cheap 1', () => {
+  const recruitPaid = (definitionId: string, profile: string, existingAlderman = false) => {
+    const s = started();
+    s.activeSeat = 'world';
+    const sit = s.situations[0]!;
+    sit.definitionId = definitionId;
+    sit.zone = { powerSlot: null, support: [], holding: { kind: 'holding', id: 'w-hold', definitionId: 'w-hold', rulesName: 'World holding', controller: 'world', owner: 'world', face: 'up', isToken: true } };
+    if (existingAlderman) {
+      const a = card('The Loud Alderman');
+      s.situations[1]!.zone.support.push({ kind: 'specialist', id: 'old-alderman', definitionId: a.id, rulesName: a.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, used: false });
+    }
+    s.players.world.resources.supplies = 10;
+    const next = apply(s, { type: 'DayAction', action: { kind: 'RecruitSpecialist', situationId: sit.id, profileId: card(profile).id, faceDown: false } }, 'world');
+    return s.players.world.resources.supplies - next.players.world.resources.supplies;
+  };
+  it('costs 1 with no Alderman already in play', () => {
+    expect(recruitPaid('a-season-of-open-tables', 'The Loud Alderman')).toBe(1);
+  });
+  it('another profile pays the full 2 even with an Alderman in play', () => {
+    expect(recruitPaid('a-season-of-open-tables', "The Ferry-Pact Notary", true)).toBe(2);
+  });
+  it('outside Common Opinion the Alderman pays the full 2', () => {
+    expect(recruitPaid('below-the-drowned-scriptorium', 'The Loud Alderman')).toBe(2);
+  });
+});
