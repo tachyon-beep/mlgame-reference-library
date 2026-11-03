@@ -49,6 +49,9 @@ export interface PreparedPlan {
   marker: number;
   prepaid: boolean;
   knownIdentity: boolean;
+  /** Situation where a Day Prepare placed this copy; cleared whenever it is moved, unbound or
+   * recovered (Preparations at the Ford's continuous-preparation bonus). */
+  preparedAt?: string;
 }
 
 export interface PlayerState {
@@ -159,6 +162,8 @@ export interface AttemptState {
     exchangeLevels?: boolean;
     namedCapability2?: string;
     forcedOptions?: string[]; chosenOption?: string;
+    /** Potent rating of a creature source, applied to a forced option's printed +1 requirement increase. */
+    potent?: number;
     prevents?: boolean; negates?: boolean; counterMagic?: boolean; cancelled?: boolean; applied?: boolean;
     paid?: Record<string, number>;
     stunTargetId?: string;
@@ -186,6 +191,9 @@ export interface NightState {
   started: boolean;
   salvaging: boolean;
   handPlanPlayed: boolean;
+  /** An earlier stage Challenge in this endeavour ended without clearing a stage (failed,
+   * Prevented or Negated); What the Rubble Revealed reads this. */
+  unclearedStageChallenge?: boolean;
 }
 
 export type AftermathDecision =

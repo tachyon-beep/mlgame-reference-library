@@ -65,8 +65,8 @@ function RecoveryPanel({ state, seat, data, gate, send }: PanelProps) {
               </select>
             </label>
           ))}
-          {/* The engine matches recovery Plans by printed card id today (phases.ts handleRecoveryPlans). */}
-          <CmdButton gate={plansGate} onClick={() => send({ type: 'RecoveryPlanDestinations', assignments: unbound.map((p: any) => ({ planId: p.cardId, situationId: planDest[p.instanceId ?? p.cardId] || null })) })}>Submit Plan destinations</CmdButton>
+          {/* Plans are addressed by instance id: a card id is ambiguous when two copies are unbound. */}
+          <CmdButton gate={plansGate} onClick={() => send({ type: 'RecoveryPlanDestinations', assignments: unbound.map((p: any) => ({ planId: p.instanceId ?? p.cardId, situationId: planDest[p.instanceId ?? p.cardId] || null })) })}>Submit Plan destinations</CmdButton>
           <GateNote gate={plansGate} />
         </>
       )}

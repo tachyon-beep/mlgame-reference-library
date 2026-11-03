@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CmdButton, GateNote, IntelSpender, SituationSelect, type PanelProps } from '../controls.tsx';
 import {
   CAPS, attemptReplyOptions, cardName, faceDownItemsAt, liveSituations, nightActionReplyOptions, pieceName,
-  planKey, printedCapabilities, routeCapabilities, situationName, zonePieces,
+  planKey, printedCapabilities, routeCapabilities, situationName, zonePieces, carriedMatchingSources, situationKeywords,
 } from '../model.ts';
 
 export function NightPanel(props: PanelProps) {
@@ -211,10 +211,16 @@ function interventionInfo(data: any, state: any, source: string) {
   if (kind === 'preparedPlan') defId = (state.players.world.preparedPlans ?? []).find((p: any) => planKey(p) === id)?.cardId ?? defId;
   const card = data.byId[defId];
   const prims = (card?.behaviour?.primitives ?? []) as any[];
+  const suppressPrim = prims.find((p) => p.type === 'suppressContribution');
+  // Mirrors the engine: scope carriedToolOrGrog/toolOrGrog or target "source" names a carried tool/grog.
+  const suppressCarried = Boolean(suppressPrim && (suppressPrim.scope === 'carriedToolOrGrog' || suppressPrim.scope === 'toolOrGrog' || suppressPrim.target === 'source'));
+  const alternatePrim = kind === 'specialist' ? prims.find((p) => p.keywordAlternate?.requiresKeyword) : undefined;
+  const activeSit = state.situations.find((s: any) => s.id === state.pending?.attempt?.situationId);
   return {
     card,
     stun: prims.some((p) => p.type === 'stun'),
-    suppress: prims.find((p) => p.type === 'suppressContribution'),
+    suppress: suppressPrim ? { scope: suppressCarried ? 'carriedToolOrGrog' : 'person' } : undefined,
+    alternate: alternatePrim && situationKeywords(data, activeSit).has(String(alternatePrim.keywordAlternate.requiresKeyword)) ? alternatePrim.keywordAlternate : undefined,
     restrict: prims.find((p) => p.type === 'restrictRole'),
     contain: prims.find((p) => p.type === 'containStrain'),
     forcedAdvance: prims.some((p) => p.type === 'forcedChoice' && JSON.stringify(p).includes('advanceSituation')),
@@ -233,12 +239,13 @@ function InterventionComposer({ state, data, gate, send }: PanelProps) {
   const [capability2, setCapability2] = useState('');
   const [newCapability, setNewCapability] = useState('');
   const [situationId, setSituationId] = useState('');
+  const [useAlternate, setUseAlternate] = useState(true);
   const attempt = state.pending.attempt;
   const world = state.players.world;
   const troupe = state.players.troupe;
   const activeSit = state.situations.find((s: any) => s.id === attempt.situationId);
   const committed = committedOf(state);
-  const carriedItems = [...(state.equipment ?? []), ...(state.covenant?.grogs ?? [])];
+  const carriedItems = carriedMatchingSources(data, state);
   const reqCaps = routeCapabilities(data, state);
   const info = interventionInfo(data, state, source);
   const strained = [...liveSituations(state).flatMap((s) => s.zone.powerSlot ? [s.zone.powerSlot] : []), ...(state.reserve ?? []).filter((r: any) => r.kind === 'power')].filter((p: any) => (p.strain ?? 0) > 0);
@@ -256,13 +263,14 @@ function InterventionComposer({ state, data, gate, send }: PanelProps) {
   if (info?.raiseChoice || isGrog || isComplicate) need('capability', capability, 'requirement');
   if (info?.replace) { need('replaceCapability', capability, 'clause to replace'); need('newCapability', newCapability, 'new capability'); }
   if (info?.exchange) { need('firstCapability', capability, 'first clause'); need('secondCapability', capability2, 'second clause'); }
+  if (info?.alternate && !useAlternate) choices.alternate = false;
 
   const declare = gate('DeclareIntervention');
   return (
     <div>
       <div className="row">
         <CmdButton gate={gate('DeclineIntervention')} onClick={() => send({ type: 'DeclineIntervention' })}>Decline intervention</CmdButton>
-        <select aria-label="Intervention source" value={source} onChange={(e) => { setSource(e.target.value); setTargetId(''); setCapability(''); setCapability2(''); setNewCapability(''); }}>
+        <select aria-label="Intervention source" value={source} onChange={(e) => { setSource(e.target.value); setTargetId(''); setUseAlternate(true); setCapability(''); setCapability2(''); setNewCapability(''); }}>
           <option value="">intervention source…</option>
           {activeSit?.zone?.powerSlot && <option value={`power:${activeSit.zone.powerSlot.id}`}>power: {pieceName(activeSit.zone.powerSlot)}</option>}
           {activeSit?.zone?.support?.filter((r: any) => r.controller === 'world' && (r.kind === 'specialist' || r.kind === 'grog')).map((r: any) => <option key={r.id} value={`${r.kind === 'grog' ? 'worldGrog' : 'specialist'}:${r.id}`}>{r.kind}: {pieceName(r)}</option>)}
@@ -276,7 +284,11 @@ function InterventionComposer({ state, data, gate, send }: PanelProps) {
         {info?.stun && <select aria-label="Stun target" value={targetId} onChange={(e) => setTargetId(e.target.value)}><option value="">Stun target…</option>{troupe.creatures.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>}
         {info?.suppress && <select aria-label={info.suppress.scope === 'person' ? 'Suppressed person' : 'Suppressed carried item'} value={targetId} onChange={(e) => setTargetId(e.target.value)}>
           <option value="">{info.suppress.scope === 'person' ? 'suppressed person…' : 'suppressed carried item…'}</option>
-          {(info.suppress.scope === 'person' ? committed.map((c: any) => ({ id: c.id, name: c.rulesName })) : carriedItems.map((c: any) => ({ id: c.id, name: c.rulesName || cardName(data, c.definitionId) }))).map((o: any) => <option key={o.id} value={o.id}>{o.name}</option>)}
+          {(info.suppress.scope === 'person' ? committed.map((c: any) => ({ id: c.id, name: c.rulesName })) : carriedItems).map((o: any) => <option key={o.id} value={o.id}>{o.name}</option>)}
+        </select>}
+        {info?.alternate && <select aria-label="Arcane alternate" value={useAlternate ? 'alternate' : 'printed'} onChange={(e) => setUseAlternate(e.target.value === 'alternate')}>
+          <option value="alternate">Arcane: add {(info.alternate.add ?? []).map((c: any) => `${c.capability} ${c.level}`).join(' and ')}</option>
+          <option value="printed">printed addition only</option>
         </select>}
         {info?.restrict && <><select aria-label="Restricted person" value={targetId} onChange={(e) => setTargetId(e.target.value)}><option value="">restricted person…</option>{committed.filter((c: any) => c.id !== attempt.leaderId).map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
           {info.restrict.capability && <select aria-label="Restricted capability" value={capability} onChange={(e) => setCapability(e.target.value)}><option value="">restricted capability…</option>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select>}</>}

@@ -3,7 +3,7 @@ import { describeEvent } from './describe.ts';
 import { fallbackGate, makeGate } from './gate.ts';
 import {
   attemptReplyOptions, dayPlanNeeds, dispersableTargets, intelItemsAt, myPreparedPlans, resolveSituationId,
-  worldRewardProblem, type CardData,
+  worldRewardProblem, type CardData, carriedMatchingSources, situationKeywords,
 } from './model.ts';
 
 const data: CardData = {
@@ -124,5 +124,36 @@ describe('client view-model', () => {
     const unknown = describeEvent({ type: 'SomethingNew', payload: { situationId: 's1', pieceId: 'spec-1', amount: 2 } }, { data, state: s });
     expect(unknown).toBe('Something New — amount 2');
     expect(describeEvent({ type: 'RefillChosen', payload: { queueCardId: 'sit-a', situationId: 's-new-1' } }, { data, state: s })).not.toMatch(/s-new|sit-a/);
+  });
+});
+
+describe('Night intervention pickers (C2 review)', () => {
+  const d: CardData = {
+    cards: [], situations: [],
+    byId: {
+      tower: { id: 'tower', positions: [{}, { panelEffect: { grantsKeyword: 'Arcane' } }, { panelEffect: { grantsKeyword: 'Arcane' } }, { panelEffect: { removesKeyword: 'Arcane' } }] },
+      kit: { id: 'kit', rulesName: 'Quiet Passage Kit', behaviour: { primitives: [{ type: 'toolProfile', contribution: [{ capability: 'stealth', level: 2 }] }] } },
+      letters: { id: 'letters', rulesName: 'Letters of Safe Conduct', behaviour: { primitives: [{ type: 'toolProfile', contribution: [{ capability: 'influence', level: 2 }] }] } },
+    },
+  };
+  it('reads the cumulative Arcane keyword from the current panel', () => {
+    expect(situationKeywords(d, { definitionId: 'tower', position: 1 }).has('Arcane')).toBe(false);
+    expect(situationKeywords(d, { definitionId: 'tower', position: 2 }).has('Arcane')).toBe(true);
+    expect(situationKeywords(d, { definitionId: 'tower', position: 4 }).has('Arcane')).toBe(false);
+  });
+  it('offers only carried, unused tools matching the route as suppression targets', () => {
+    const state: any = {
+      night: { carried: ['t1', 't2', 't3'] },
+      equipment: [
+        { id: 't1', kind: 'tool', definitionId: 'kit', used: false },
+        { id: 't2', kind: 'tool', definitionId: 'letters', used: false },
+        { id: 't3', kind: 'tool', definitionId: 'kit', used: true },
+        { id: 't4', kind: 'tool', definitionId: 'kit', used: false },
+      ],
+      covenant: { grogs: [] },
+      pending: { attempt: { requirements: [{ capability: 'stealth', level: 2 }] } },
+      situations: [],
+    };
+    expect(carriedMatchingSources(d, state).map((x) => x.id)).toEqual(['t1']);
   });
 });

@@ -620,26 +620,36 @@ function playAndCheck(seed: string, botSeed: number, maxCommands: number): { pro
 
 describe('C1-4 play-driven hidden-information invariant', () => {
   const RUNS: [string, number][] = [['hidden-seed-alpha', 1], ['hidden-seed-bravo', 7], ['hidden-seed-charlie', 23], ['hidden-seed-delta', 101], ['hidden-seed-echo', 4242], ['hidden-seed-foxtrot', 31337], ['hidden-seed-golf', 9001]];
-  let cycles = 0;
-  const totals = new Map<string, number>();
-  const windows = new Map<string, number>();
+  // Each run is deterministic, so results are memoised: the sweep test below reads the same
+  // results whether or not (and in whatever order) the per-seed tests ran first.
+  const cache = new Map<string, ReturnType<typeof playAndCheck>>();
+  const run = (seed: string, botSeed: number) => {
+    if (!cache.has(seed)) cache.set(seed, playAndCheck(seed, botSeed, 700));
+    return cache.get(seed)!;
+  };
   for (const [seed, botSeed] of RUNS) {
     it(`no viewer learns a secret: ${seed}`, () => {
-      const { problems, stats } = playAndCheck(seed, botSeed, 700);
+      const { problems, stats } = run(seed, botSeed);
       if (process.env.HIDDEN_DEBUG) console.log(seed, stats.commands, stats.cycles, stats.ended, JSON.stringify([...stats.windows]));
-      for (const [k, v] of stats.events) totals.set(k, (totals.get(k) ?? 0) + v);
-      for (const [k, v] of stats.windows) windows.set(k, (windows.get(k) ?? 0) + v);
       expect(problems).toEqual([]);
       expect(stats.cycles).toBeGreaterThanOrEqual(2);
-      cycles += stats.cycles;
     }, 120_000);
   }
   it('the sweep exercised the hidden-information surface', () => {
+    let cycles = 0;
+    const totals = new Map<string, number>();
+    const windows = new Map<string, number>();
+    for (const [seed, botSeed] of RUNS) {
+      const { stats } = run(seed, botSeed);
+      cycles += stats.cycles;
+      for (const [k, v] of stats.events) totals.set(k, (totals.get(k) ?? 0) + v);
+      for (const [k, v] of stats.windows) windows.set(k, (windows.get(k) ?? 0) + v);
+    }
     // Guard against the bot silently degenerating into Pass/Decline loops.
     expect(cycles).toBeGreaterThanOrEqual(18);
     const required = ['SpecialistPlaced', 'PieceRelocated', 'InterventionInvoked', 'SpecialistRevealed', 'CardsDiscarded', 'PlanPrepared', 'PlanInvoked', 'SituationDeparted', 'PermanentMovedToReserve', 'RecoveryCompleted', 'ItemRevealed', 'NightStarted'];
     expect(required.filter((t) => !totals.get(t))).toEqual([]);
     const requiredWindows = ['interventionByFaceDownSource', 'duskOneSeatSubmitted', 'relocateFaceDown', 'disperseFaceDown', 'hiddenPreparedPlan', 'transferPreparations'];
     expect(requiredWindows.filter((w) => !windows.get(w))).toEqual([]);
-  });
+  }, 600_000);
 });

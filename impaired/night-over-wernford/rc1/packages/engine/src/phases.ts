@@ -6,7 +6,7 @@ import type {
 } from './types.ts';
 import { runCompulsoryChain } from './compulsory.ts';
 import { executeDayPlan } from './effects.ts';
-import { findPreparedPlan, takeFromHand } from './cards.ts';
+import { findPreparedPlan, moveHostAttachments, revealEventType, takeFromHand } from './cards.ts';
 import { applyAftermathStep4Panels, globalPanelState } from './panelEffects.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
@@ -105,7 +105,7 @@ export function removePiece(state: GameState, piece: PermanentRef, events?: Game
   // Manual ch. 9: a face-down creature is revealed when it leaves play.
   if (piece.face === 'down') {
     piece.face = 'up';
-    if (events) emit(state, events, piece.kind === 'power' ? 'PowerRevealed' : piece.kind === 'specialist' ? 'SpecialistRevealed' : 'GrogRevealed', { permanentId: piece.id, definitionId: piece.definitionId, rulesName: piece.rulesName, reason: 'leftPlay' });
+    if (events) emit(state, events, revealEventType(piece.kind), { permanentId: piece.id, definitionId: piece.definitionId, rulesName: piece.rulesName, reason: 'leftPlay' });
   }
   cleanupAttachments(state, piece.id, events);
   if (piece.kind === 'attachedPermanent' && piece.hostId) {
@@ -215,7 +215,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Plan.');
       spendAction(local, actor);
       takeFromHand(p, action.cardId);
-      p.preparedPlans.push({ instanceId: `plan-${++local.tokenCounter}`, cardId: action.cardId, mode: 'placed', situationId: action.situationId, marker: p.preparedPlans.length + 1, prepaid: true, knownIdentity: false });
+      p.preparedPlans.push({ instanceId: `plan-${++local.tokenCounter}`, cardId: action.cardId, mode: 'placed', situationId: action.situationId, marker: p.preparedPlans.length + 1, prepaid: true, knownIdentity: false, preparedAt: action.situationId });
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
       emit(local, events, 'PlanPrepared', { seat: actor, situationId: action.situationId, marker: p.preparedPlans.length, paid: cost });
       break;
@@ -485,14 +485,8 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         local.reserve = local.reserve.filter((r) => r.id !== piece!.id);
         piece.assignedTo = destination.id; destination.zone.support.push(piece);
       }
-      if (fromSituationId) {
-        const from = local.situations.find((s2) => s2.id === fromSituationId);
-        if (from) {
-          const moving = from.attached.filter((a) => a.hostId === piece!.id);
-          from.attached = from.attached.filter((a) => a.hostId !== piece!.id);
-          destination.attached.push(...moving);
-        }
-      }
+      // Attachments follow the host, including from the reserve (C2-8).
+      moveHostAttachments(local, piece.id, fromSituationId ? local.situations.find((s2) => s2.id === fromSituationId) ?? null : null, destination, events);
       spendAction(local, actor);
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
       emit(local, events, 'PieceRelocated', { pieceId: piece.id, ...(piece.face === 'up' ? { definitionId: piece.definitionId } : {}), situationId: destination.id });
@@ -579,9 +573,10 @@ export function handleSpendIntel(ctx: EngineContext, state: GameState, actor: Se
   const count = local.players.troupe.resources.intelBySituation[sit.id] ?? 0;
   if (count < 1) return fail(state, 'ILLEGAL_COMMAND', 'No Intel at that Situation.');
   const item = findPieceAt(local, sit, itemId);
-  const plan = findPreparedPlan(local.players.troupe, itemId);
+  const plan = findPreparedPlan(local.players.troupe, itemId, { viewer: 'troupe', situationId: sit.id });
   const planAtSit = plan && plan.mode === 'placed' && plan.situationId === sit.id && !plan.knownIdentity ? plan : undefined;
-  const worldPlan = findPreparedPlan(local.players.world, itemId);
+  // A World Plan is named by its public instance handle only (C2-11).
+  const worldPlan = findPreparedPlan(local.players.world, itemId, { viewer: 'troupe', situationId: sit.id });
   const worldPlanAtSit = worldPlan && worldPlan.mode === 'placed' && worldPlan.situationId === sit.id && !worldPlan.knownIdentity ? worldPlan : undefined;
   if ((!item || item.face !== 'down') && !planAtSit && !worldPlanAtSit) return fail(state, 'ILLEGAL_TARGET', 'Choose a face-down item there.');
   local.players.troupe.resources.intelBySituation[sit.id] = count - 1;
@@ -722,14 +717,25 @@ function completeDawn(ctx: EngineContext, state: GameState, events: GameEvent[])
   emit(state, events, 'PhaseChanged', { phase: 'day', activeSeat: state.activeSeat });
 }
 
+/** An unbound Plan of the owner's, by instance id or by a card id naming exactly one unbound copy. */
+function unboundPlan(player: GameState['players'][Seat], id: string) {
+  const unbound = player.preparedPlans.filter((p) => p.mode === 'unbound');
+  const byInstance = unbound.find((p) => p.instanceId === id);
+  if (byInstance) return byInstance;
+  const byCard = unbound.filter((p) => p.cardId === id);
+  return byCard.length === 1 ? byCard[0] : undefined;
+}
+
 function finalizeRecovery(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
   const rec = state.pending.recovery;
   if (!rec) return;
   for (const seat of ['troupe', 'world'] as Seat[]) {
     const assignments = rec.plans[seat] ?? [];
     for (const a of assignments) {
-      const plan = findPreparedPlan(state.players[seat], a.planId);
+      const plan = unboundPlan(state.players[seat], a.planId);
       if (!plan) continue;
+      // A recovered Plan was not prepared at its new Situation (manual ch. 8 recovery step 5).
+      delete plan.preparedAt;
       if (a.situationId && state.situations.some((s) => s.id === a.situationId && s.live)) {
         plan.mode = 'placed'; plan.situationId = a.situationId;
         emit(state, events, 'PlanReplaced', { seat, planId: plan.cardId, situationId: a.situationId }, { seat });
@@ -790,9 +796,11 @@ export function handleRecoveryPlans(ctx: EngineContext, state: GameState, actor:
   const local = clone(state); const events: GameEvent[] = [];
   const rec = local.pending.recovery!;
   if (rec.plans[actor] !== null) return fail(state, 'ILLEGAL_COMMAND', 'Destinations already submitted.');
-  const unbound = local.players[actor].preparedPlans.filter((p) => p.mode === 'unbound');
+  const named = new Set<unknown>();
   for (const a of assignments) {
-    if (!unbound.some((p) => p.instanceId === a.planId || p.cardId === a.planId)) return fail(state, 'ILLEGAL_TARGET', 'Not one of your unbound Plans.');
+    const plan = unboundPlan(local.players[actor], a.planId);
+    if (!plan || named.has(plan)) return fail(state, 'ILLEGAL_TARGET', 'Not one of your unbound Plans (name a copy by its instance id).');
+    named.add(plan);
     if (a.situationId && !liveSituations(local).some((s) => s.id === a.situationId)) return fail(state, 'ILLEGAL_TARGET', 'Destination is not live.');
   }
   rec.plans[actor] = assignments;
@@ -1134,7 +1142,7 @@ function departSituation(ctx: EngineContext, state: GameState, sit: SituationSta
   }
   sit.zone = { powerSlot: null, support: [], holding: null };
   sit.attached = [];
-  for (const seat of ['troupe','world'] as Seat[]) for (const p of state.players[seat].preparedPlans) if (p.situationId === sit.id) { p.mode = 'unbound'; p.situationId = null; }
+  for (const seat of ['troupe','world'] as Seat[]) for (const p of state.players[seat].preparedPlans) if (p.situationId === sit.id) { p.mode = 'unbound'; p.situationId = null; delete p.preparedAt; }
   state.players.troupe.resources.intelBySituation[sit.id] = 0;
   const wasRecoveryDue = state.recoveryDue;
   state.recoveryDue = true;

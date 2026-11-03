@@ -401,19 +401,37 @@ export const VECTORS: Vector[] = [
     {
       id: 'V-CORE-038', title: 'Forced public choice before Reply',
       run() {
-        let s = committed();
-        const route = openRoute(s);
-        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
-        const card = db.cards.find((c) => c.rulesName === 'Everyone Has a Better Offer')!;
-        s.players.world.hand.push(card.id);
-        s.players.world.resources.supplies = 10;
-        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
-        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
-        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: card.id }, 'world');
-        expect(s.pending.attempt?.step).toBe('2b');
-        const option = s.pending.attempt!.intervention!.forcedOptions![0]!;
-        s = apply(s, { type: 'ResolveForcedChoice', option }, 'troupe');
+        // The River Keeps Its Price on a legal route: Securing A at the target is Stealth 2 AND Force 1.
+        const setup = () => {
+          const s = committed();
+          s.night!.stage = 'securing'; s.night!.stageIndex = 2;
+          const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+          const river = db.cards.find((c) => c.rulesName === 'The River Keeps Its Price')!;
+          sit.zone.powerSlot = { kind: 'power', id: 'river', definitionId: river.id, rulesName: river.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: false, strain: 0, broken: false, used: false };
+          s.players.world.resources.supplies = 10;
+          s.players.troupe.resources.supplies = 1;
+          const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+          let n = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: leader.id } }, 'troupe');
+          n = apply(n, { type: 'FinishStep1bIntel' }, 'troupe');
+          n = apply(n, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: 'river', payment: 'safe' }, 'world');
+          expect(n.pending.attempt?.step).toBe('2b');
+          expect(n.pending.attempt!.intervention!.forcedOptions).toEqual(['lose-supply', 'raise-force']);
+          return n;
+        };
+        let s = setup();
+        const from = s.log.events.length;
+        s = apply(s, { type: 'ResolveForcedChoice', option: 'raise-force' }, 'troupe');
         expect(s.pending.attempt?.step).toBe(3);
+        const types = s.log.events.slice(from).map((e) => e.type);
+        expect(types.indexOf('ForcedChoiceResolved')).toBeLessThan(types.indexOf('ReplyWindowOpened'));
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        expect(s.pending.attempt!.requirements.find((c) => c.capability === 'force')?.level).toBe(2);
+        expect(s.players.troupe.resources.supplies).toBe(1);
+        // The other branch: the loss applies at step 4 and the requirement is unchanged.
+        let lose = apply(setup(), { type: 'ResolveForcedChoice', option: 'lose-supply' }, 'troupe');
+        lose = apply(lose, { type: 'DeclineReply' }, 'troupe');
+        expect(lose.players.troupe.resources.supplies).toBe(0);
+        expect(lose.pending.attempt!.requirements.find((c) => c.capability === 'force')?.level).toBe(1);
       },
     },
     {
@@ -1828,7 +1846,9 @@ export const VECTORS: Vector[] = [
         const preventCard = db.cards.find((c) => c.rulesName === 'The Invitation Is Revoked')!;
         s.players.world.hand.push(preventCard.id);
         s.players.world.resources.supplies = 10;
-        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        // Printed window: an Approach stage route containing Influence.
+        const influenceRoute = route.requirements.some((c) => c.capability === 'influence') ? route.route : (route.route === 'A' ? 'B' : 'A');
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: influenceRoute, leaderId: leader.id } }, 'troupe');
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
         s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: preventCard.id }, 'world');
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
@@ -1861,12 +1881,13 @@ export const VECTORS: Vector[] = [
         let s = committed();
         const aelia = s.players.troupe.creatures.find((c) => c.definitionId === 'aelia')!;
         if (!s.night!.party.includes(aelia.id)) s.night!.party.push(aelia.id);
-        const route = openRoute(s);
+        // Printed window: current requirements contain Magic (Undertaking B: Lockwork 2 AND Magic 1).
+        s.night!.stage = 'undertaking'; s.night!.stageIndex = 1;
         const leader = aelia;
         const cmCard = db.cards.find((c) => c.rulesName === 'A Working Unmade')!;
         s.players.world.hand.push(cmCard.id);
         s.players.world.resources.supplies = 10;
-        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'B', leaderId: leader.id } }, 'troupe');
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
         s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: cmCard.id }, 'world');
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
@@ -1880,10 +1901,9 @@ export const VECTORS: Vector[] = [
       run() {
         let s = committed();
         const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
-        const def = db.getSituation(sit.definitionId);
-        const panel = def.positions[sit.position - 1]!;
-        const stage = s.night!.stage;
-        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        // Printed window: a Securing stage Challenge with an Influence clause below 3 (Securing B).
+        s.night!.stage = 'securing'; s.night!.stageIndex = 2;
+        const route = 'B' as const;
         const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
         const forcedCard = db.cards.find((c) => c.rulesName === 'Everyone Has a Better Offer')!;
         const cancelCard = db.cards.find((c) => c.rulesName === 'The Answer Already Sent')!;
@@ -2239,11 +2259,9 @@ export const VECTORS: Vector[] = [
       id: 'CRE-V24', title: 'Forced public choice before the Reply',
       run() {
         let s = committed();
-        const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
-        const def = db.getSituation(sit.definitionId);
-        const panel = def.positions[sit.position - 1]!;
-        const stage = s.night!.stage;
-        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        // Printed window: a Securing stage Challenge with an Influence clause below 3 (Securing B).
+        s.night!.stage = 'securing'; s.night!.stageIndex = 2;
+        const route = 'B' as const;
         const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
         const forced = db.cards.find((c) => c.rulesName === 'Everyone Has a Better Offer')!;
         s.players.world.hand.push(forced.id);
@@ -2585,13 +2603,14 @@ export const VECTORS: Vector[] = [
       run() {
         let s = started();
         s = apply(s, { type: 'Pass' }, 'world');
-        const holding = db.cards.find((c) => c.rulesName === 'Friends at the Archive')!;
+        const holding = db.cards.find((c) => c.family === 'holding' && c.rulesName === 'Friends at the Archive')!;
         s.covenant.holdings.push({ kind: 'holding', id: 'train-h', definitionId: holding.id, rulesName: holding.rulesName, controller: 'troupe', owner: 'troupe', face: 'up', isToken: true, role: 'permanent' });
         const training = db.cards.find((c) => c.rulesName === 'Training for the Work Ahead')!;
         s.players.troupe.hand.push(training.id);
         s.players.troupe.resources.supplies = 10;
-        s = apply(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: training.id, choices: { capability: 'force', holdingId: 'train-h' } } }, 'troupe');
-        expect(s.covenant.holdings.find((h) => h.id === 'train-h')!.upgrades?.some((u) => u.capability === 'force')).toBe(true);
+        s = apply(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: training.id, choices: { capability: 'lore', holdingId: 'train-h' } } }, 'troupe');
+        // Friends at the Archive lists fixed Lore 1 (Scribe); Training raises it to 2. It lists no Force.
+        expect(s.covenant.holdings.find((h) => h.id === 'train-h')!.upgrades).toEqual([{ capability: 'lore', level: 2 }]);
       },
     },
     {

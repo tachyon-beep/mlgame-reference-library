@@ -1,4 +1,4 @@
-import type { PlayerState, PreparedPlan } from './types.ts';
+import type { GameEvent, GameState, PermanentKind, PlayerState, PreparedPlan, Seat, SituationState } from './types.ts';
 
 /** Remove exactly one copy of a definition from a hand, unlike filter(() => !== id). */
 export function takeFromHand(player: PlayerState, cardId: string): boolean {
@@ -8,8 +8,50 @@ export function takeFromHand(player: PlayerState, cardId: string): boolean {
   return true;
 }
 
-/** Find a prepared Plan by per-copy id, falling back to the card id for older states/commands. */
-export function findPreparedPlan(player: PlayerState, id: string): PreparedPlan | undefined {
-  return player.preparedPlans.find((p) => p.instanceId === id)
-    ?? player.preparedPlans.find((p) => p.cardId === id);
+/**
+ * Find a prepared Plan by its per-copy instance id.
+ *
+ * A printed card id is only accepted as a handle when the viewer already knows the Plan's
+ * identity (its owner, or anyone once it is revealed) and it picks out exactly one copy —
+ * restricted to `situationId` when given. An opponent's hidden Plan can never be addressed by a
+ * guessed card id, so a rejection is not an identity oracle (C2-9, C2-11).
+ */
+export function findPreparedPlan(player: PlayerState, id: string, opts: { viewer?: Seat; situationId?: string } = {}): PreparedPlan | undefined {
+  const byInstance = player.preparedPlans.find((p) => p.instanceId === id);
+  if (byInstance) return byInstance;
+  const viewer = opts.viewer ?? player.seat;
+  const candidates = player.preparedPlans.filter((p) => p.cardId === id
+    && (viewer === player.seat || p.knownIdentity)
+    && (opts.situationId === undefined || (p.mode === 'placed' && p.situationId === opts.situationId)));
+  return candidates.length === 1 ? candidates[0] : undefined;
+}
+
+/** Event type announcing that a face-down permanent of this kind turned face up. */
+export function revealEventType(kind: PermanentKind): string {
+  switch (kind) {
+    case 'power': return 'PowerRevealed';
+    case 'specialist': return 'SpecialistRevealed';
+    case 'grog': return 'GrogRevealed';
+    default: return 'PermanentRevealed';
+  }
+}
+
+/**
+ * Attachments follow their host when it moves between zones or comes back from the reserve
+ * (manual ch. 12 "Attach"). `from` is the zone the host left (null when it was held in the
+ * reserve, where its attachments wait in `attachmentsHeld`). Call after the host is placed in `to`.
+ */
+export function moveHostAttachments(state: GameState, hostId: string, from: SituationState | null, to: SituationState, events: GameEvent[]): void {
+  const host = [...to.zone.support, ...(to.zone.powerSlot ? [to.zone.powerSlot] : []), ...(to.zone.holding ? [to.zone.holding] : [])].find((p) => p.id === hostId);
+  if (from && from !== to) {
+    const moving = from.attached.filter((a) => a.hostId === hostId);
+    from.attached = from.attached.filter((a) => a.hostId !== hostId);
+    to.attached.push(...moving);
+  }
+  for (const att of host?.attachmentsHeld ?? []) {
+    att.hostId = hostId;
+    to.attached.push(att);
+    events.push({ type: 'AttachmentRecovered', payload: { attachmentId: att.id, hostId }, visibility: 'public', seq: state.log.seq + events.length });
+  }
+  if (host) host.attachmentsHeld = [];
 }

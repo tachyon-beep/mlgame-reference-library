@@ -254,3 +254,43 @@ export function routeCapabilities(data: CardData, state: AnyState): string[] {
   const caps = panel?.routes?.[stage]?.[attempt?.routeId ?? 'A']?.capabilities;
   return Array.isArray(caps) ? caps.map((c: any) => String(c.capability)) : [...CAPS];
 }
+
+/** Keywords a Situation's current panel gives it (cumulative grant/remove up to its position). */
+export function situationKeywords(data: CardData, sit: any): Set<string> {
+  const out = new Set<string>();
+  const def: any = sit ? data.byId[sit.definitionId] : undefined;
+  if (!def) return out;
+  const labels = ['I', 'II', 'III', 'IV', 'V'];
+  for (let pos = 1; pos <= Number(sit.position ?? 0); pos++) {
+    let effect: any = def.positions?.[pos - 1]?.panelEffect;
+    if (!effect || effect.sameAs) {
+      const target = effect?.sameAs ?? labels[pos - 1];
+      const fromDef = (def.panelEffects ?? []).find((e: any) => e.position === target);
+      effect = fromDef?.sameAs ? (def.panelEffects ?? []).find((e: any) => e.position === fromDef.sameAs) : (fromDef ?? effect);
+    }
+    if (!effect) continue;
+    if (effect.removesKeyword) out.delete(String(effect.removesKeyword));
+    if (effect.grantsKeyword) out.add(String(effect.grantsKeyword));
+  }
+  return out;
+}
+
+/** Positive capabilities a carried tool or covenant grog can contribute (for target pickers). */
+export function carriedSourceCapabilities(data: CardData, piece: any): string[] {
+  if (piece?.kind === 'grog' || Array.isArray(piece?.capabilities)) {
+    const caps = (piece.capabilities?.length ? piece.capabilities : (data.byId[piece.definitionId]?.grogProfile?.options ?? [])) as any[];
+    return caps.filter((c) => Number(c.level ?? 1) > 0).map((c) => String(c.capability));
+  }
+  const prims = (data.byId[piece?.definitionId]?.behaviour?.primitives ?? []) as any[];
+  return prims.filter((p) => p.type === 'toolProfile').flatMap((p) => (p.contribution ?? []) as any[]).filter((c) => Number(c.level ?? 1) > 0).map((c) => String(c.capability));
+}
+
+/** Carried, unused tools/grogs with a positive capability matching the active route. */
+export function carriedMatchingSources(data: CardData, state: AnyState): { id: string; name: string }[] {
+  const reqs = new Set(routeCapabilities(data, state));
+  const carried: string[] = state?.night?.carried ?? [];
+  const pool = [...(state?.equipment ?? []), ...(state?.covenant?.grogs ?? [])];
+  return pool
+    .filter((p: any) => carried.includes(p.id) && !p.used && carriedSourceCapabilities(data, p).some((c) => reqs.has(c)))
+    .map((p: any) => ({ id: p.id, name: p.rulesName || cardName(data, p.definitionId) }));
+}

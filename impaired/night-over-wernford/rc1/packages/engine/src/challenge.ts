@@ -7,7 +7,8 @@ import { enterAftermath } from './phases.ts';
 import { runCompulsoryChain } from './compulsory.ts';
 import { cleanupAttachments, resolveArrivals } from './phases.ts';
 import { globalPanelState, panelBarredTools, situationKeywords } from './panelEffects.ts';
-import { findPreparedPlan, takeFromHand } from './cards.ts';
+import { findPreparedPlan, revealEventType, takeFromHand } from './cards.ts';
+import { nightActionWindowMatches, windowProblem, type WindowEnv } from './windows.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
 const clone = <T>(v: T): T => structuredClone(v);
@@ -24,25 +25,6 @@ function fail(state: GameState, code: 'ILLEGAL_COMMAND'|'WRONG_PHASE'|'NOT_YOUR_
 }
 function cardOf(ctx: EngineContext, id: string) { return ctx.data.findCard((c) => c.id === id); }
 
-/** Validate the printed window text against the current attempt. Conservative: only
- * rejects conditions the text states explicitly. */
-function windowProblem(ctx: EngineContext, state: GameState, attempt: AttemptState, cardId: string | undefined): string | null {
-  const card = cardId ? cardOf(ctx, cardId) : undefined;
-  const text = String((card?.window as any)?.text ?? '').toLowerCase();
-  if (!text) return null;
-  const kind = String((card?.window as any)?.kind ?? '');
-  if (text.includes('stage challenge') && !text.includes('or work an anchor') && attempt.kind !== 'challenge') return 'That Plan replies to a stage Challenge.';
-  if (text.includes('work an anchor') && !text.includes('stage challenge') && attempt.kind !== 'anchor') return 'That Plan replies to an anchor attempt.';
-  const stageMatch = text.match(/(?:at|while the endeavour is at)\s+(approach|undertaking|securing)/);
-  if (stageMatch && stageMatch[1] !== attempt.stage) return `That Plan only applies at ${stageMatch[1]}.`;
-  const base = attemptRequirementsStatic(ctx, state.situations.find((s) => s.id === attempt.situationId)!, attempt);
-  for (const cap of ['lockwork','stealth','influence','force','lore','magic']) {
-    if (new RegExp(`requiring ${cap}\\b`).test(text) && !base.some((c) => c.capability === cap)) return `The attempt does not require ${cap}.`;
-  }
-  if (kind === 'intervention' && !text.includes('intervention')) return null;
-  return null;
-}
-
 function isEthereal(ctx: EngineContext, piece: PermanentRef): boolean {
   const card = cardOf(ctx, piece.definitionId);
   const keywords = [...(card?.keywords ?? []), ...(card?.grogProfile?.keywords ?? [])];
@@ -57,20 +39,13 @@ function markEtherealConsumed(ctx: EngineContext, state: GameState, events: Game
 function revealBeforeActivation(state: GameState, events: GameEvent[], piece: PermanentRef): void {
   if (piece.face !== 'down') return;
   piece.face = 'up';
-  const type = piece.kind === 'power' ? 'PowerRevealed' : piece.kind === 'specialist' ? 'SpecialistRevealed' : 'GrogRevealed';
-  emit(state, events, type, { permanentId: piece.id, definitionId: piece.definitionId, rulesName: piece.rulesName, reason: 'activated' });
+  emit(state, events, revealEventType(piece.kind), { permanentId: piece.id, definitionId: piece.definitionId, rulesName: piece.rulesName, reason: 'activated' });
 }
 function attachmentsOn(state: GameState, hostId: string): string[] {
   return state.situations.flatMap((s) => s.attached).filter((a) => a.hostId === hostId).map((a) => a.rulesName);
 }
 function zoneAttachmentNames(state: GameState, situationId: string): string[] {
   return state.situations.find((s) => s.id === situationId)?.attached.map((a) => a.rulesName) ?? [];
-}
-function attachmentApplied(eff: ParsedEffect | undefined, names: string[]): ParsedEffect | undefined {
-  if (!eff || !names.includes('Trick Cane')) return eff;
-  const boosted: ParsedEffect = { ...eff, addClauses: eff.addClauses.map((c) => ({ ...c, level: Math.min(3, c.level + 1) })) };
-  if (boosted.raise) boosted.raise = { ...boosted.raise, amount: boosted.raise.amount + 1 };
-  return boosted;
 }
 function committed(state: GameState): PermanentRef[] {
   if (!state.night) return [];
@@ -146,9 +121,35 @@ function currentRequirements(ctx: EngineContext, state: GameState, attempt: Atte
       const second = clauses.find((c) => c.capability === iv.namedCapability2);
       if (first && second) { const level = first.level; first.level = second.level; second.level = level; }
     }
-    if (iv.chosenOption === 'raise-force') raiseClause(clauses, 'force', 1);
+    for (const e of chosenOptionEffects(iv)) {
+      const mod = requirementEffect(e, iv.namedCapability, iv.potent);
+      if (mod) raiseClause(clauses, mod.capability, mod.amount);
+    }
   }
   return clauses;
+}
+
+type Intervention = NonNullable<AttemptState['intervention']>;
+/** The printed effects of the forced option the Troupe chose (step 2b). */
+function chosenOptionEffects(iv: Intervention): Record<string, any>[] {
+  if (!iv.chosenOption) return [];
+  const idx = (iv.forcedOptions ?? []).indexOf(iv.chosenOption);
+  const option = iv.forcedEffects?.[idx] as Record<string, any> | undefined;
+  if (!option) return [];
+  return Array.isArray(option.effects) ? option.effects : [option];
+}
+/** Normalise a forced-option requirement change. The data uses both `{op|type: modifyRequirement,
+ * operation, capability, amount}` and `{op: modifyRequirement, clause, raise}`; a named clause
+ * falls back to the clause the World named at invocation. Returns a signed level change. */
+function requirementEffect(e: Record<string, any>, named?: string, potent?: number): { capability: string; amount: number } | null {
+  if ((e.op ?? e.type) !== 'modifyRequirement') return null;
+  const capability = String(e.capability ?? e.clause ?? named ?? '');
+  if (!capability) return null;
+  const operation = e.operation ?? (e.raise != null ? 'raise' : e.reduce != null ? 'reduce' : 'raise');
+  const amount = Math.abs(Number(e.amount ?? e.raise ?? e.reduce ?? 1));
+  if (operation === 'raise') return { capability, amount: amount === 1 && potent && potent > 1 ? potent : amount };
+  if (operation === 'reduce') return { capability, amount: -amount };
+  return null;
 }
 
 interface ParsedEffect {
@@ -200,6 +201,12 @@ export function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect
   const hasTypedNegate = typed.has('negateAttempt');
   const hasTypedCounterMagic = typed.has('counterMagic');
   const hasTypedForcedChoice = typed.has('forcedChoice');
+  // A typed effect primitive (anything beyond the descriptive intervention/drive/anchor/price
+  // entries) makes the data authoritative: the prose then only restates it, and parsing it again
+  // would add phantom effects (e.g. The River Keeps Its Price's "raise a named Force clause"
+  // becoming an unconditional raise on top of its forced choice).
+  const DESCRIPTIVE = new Set(['powerIntervention', 'specialistIntervention', 'drive', 'anchor', 'priceModifier', 'recruitPriceModifier']);
+  const hasTypedEffect = prims.some((p) => !DESCRIPTIVE.has(String(p.type)));
   for (const p of prims) {
     const type = String(p.type);
     if (type === 'modifyRequirement') {
@@ -223,7 +230,8 @@ export function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect
     }
     if (type === 'forcedChoice') {
       for (const o of (p.options ?? []) as any[]) {
-        const name = String(o.name ?? (o.op === 'adjustSupplies' ? (o.side === 'world' ? 'world-supply' : 'lose-supply') : (o.capability ? `raise-${o.capability}` : 'raise-requirement')));
+        const optionCap = o.capability ?? o.clause;
+        const name = String(o.name ?? (o.op === 'adjustSupplies' ? (o.side === 'world' ? 'world-supply' : 'lose-supply') : (optionCap ? `raise-${optionCap}` : 'raise-requirement')));
         forcedOptions.push(name);
         forcedOptionMap[name] = Array.isArray(o.effects) ? o.effects : [o];
         forcedEffects.push(o);
@@ -235,14 +243,14 @@ export function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect
     if (type === 'counterMagic') counterMagic = true;
     if (type === 'preventAttempt') prevented = true;
     if (type === 'negateAttempt') negates = true;
-    if (type === 'suppressContribution') suppress = { scope: p.scope === 'carriedToolOrGrog' ? 'carriedToolOrGrog' : 'person', ...(p.capability ? { capability: String(p.capability) } : {}), ...(p.requiresRouteCapability ? { requiresRouteCapability: true } : {}) };
+    if (type === 'suppressContribution') suppress = { scope: (p.scope === 'carriedToolOrGrog' || p.scope === 'toolOrGrog' || p.target === 'source') ? 'carriedToolOrGrog' : 'person', ...(p.capability ? { capability: String(p.capability) } : {}), ...(p.requiresRouteCapability ? { requiresRouteCapability: true } : {}) };
     if (type === 'restrictRole') restrictAssistant = { ...(p.capability ? { capability: String(p.capability) } : {}) };
     if (type === 'containStrain') contain = { amount: Math.abs(Number(p.amount ?? 2)) };
     if (type === 'adjustSupplies') suppliesAdjust = { side: (p.side ?? 'troupe') as Seat, amount: Number(p.amount ?? 0), ...(p.cap ? { cap: Number(p.cap) } : {}) };
     // Text fallbacks only for prose-only definitions. When a typed primitive
     // exists, the typed branch above is authoritative and the prose would
     // otherwise apply the same effect twice.
-    const text = String(p.intervention ?? p.effect ?? '').toLowerCase();
+    const text = hasTypedEffect ? '' : String(p.intervention ?? p.effect ?? '').toLowerCase();
     if (!hasTypedRequirement) {
       for (const cap of CAPS6) {
         const m = text.match(new RegExp(`add ${cap} (\\d)`));
@@ -257,7 +265,7 @@ export function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect
     if (!hasTypedPrevent && text.includes('prevent')) prevented = true;
     if (!hasTypedNegate && text.includes('negate')) negates = true;
     if (!hasTypedCounterMagic && (text.includes('counter-magic') || text.includes('counter magic'))) counterMagic = true;
-    if (!hasTypedForcedChoice && text.includes('forced') && !forcedOptions.length) { forcedOptions.push('lose-supply','raise-force'); forcedOptionMap['lose-supply']=[{ op:'adjustSupplies', side:'troupe', amount:-1 }]; forcedOptionMap['raise-force']=[{ op:'modifyRequirement', operation:'raise', capability:'force', amount:1 }]; }
+    if (!hasTypedForcedChoice && text.includes('forced') && !forcedOptions.length) { forcedOptions.push('lose-supply','raise-force'); forcedOptionMap['lose-supply']=[{ op:'adjustSupplies', side:'troupe', amount:-1 }]; forcedOptionMap['raise-force']=[{ op:'modifyRequirement', operation:'raise', capability:'force', amount:1 }]; forcedEffects.push(forcedOptionMap['lose-supply'][0]!, forcedOptionMap['raise-force'][0]!); }
   }
   return { addClauses, ...(raise ? { raise } : {}), ...(raiseChoices ? { raiseChoices } : {}), ...(addAndReduce ? { addAndReduce } : {}), ...(replace ? { replace } : {}), ...(exchangeLevels ? { exchangeLevels } : {}), ...(requiresRaiseChoice ? { requiresRaiseChoice } : {}), prevented, negates, counterMagic, stun, cancel, satisfy, ...(suppress ? { suppress } : {}), ...(restrictAssistant ? { restrictAssistant } : {}), ...(contain ? { contain } : {}), ...(suppliesAdjust ? { suppliesAdjust } : {}), forcedOptions, forcedEffects, forcedOptionMap };
 }
@@ -388,6 +396,43 @@ export function handleDeclineIntervention(ctx: EngineContext, state: GameState, 
   return commit(local, events);
 }
 
+const CAPS = ['lockwork','stealth','influence','force','lore','magic'];
+
+/** Facts the printed windows test (see windows.ts). */
+function windowEnv(ctx: EngineContext, state: GameState, attempt: AttemptState, requirements: Clause[]): WindowEnv {
+  const reqCaps = new Set(requirements.map((c) => c.capability));
+  const night = state.night;
+  const carriedUnusedMatching = (night?.carried ?? []).some((id) => {
+    const tool = state.equipment.find((t) => t.id === id);
+    if (tool) return !tool.used && toolCapabilities(ctx, tool).some((c) => c.level > 0 && reqCaps.has(c.capability));
+    const grog = state.covenant.grogs.find((g) => g.id === id);
+    return Boolean(grog && !grog.used && grogCapabilities(ctx, state, grog).some((c) => c.level > 0 && reqCaps.has(c.capability)));
+  });
+  const nonleaderCouldContribute = committed(state).some((c) => c.id !== attempt.leaderId && (c.effort ?? 0) >= 1 && !c.stunned
+    && ((cardOf(ctx, c.definitionId)?.capabilities ?? []) as Clause[]).some((cap) => cap.level > 0 && reqCaps.has(cap.capability)));
+  const iv = attempt.intervention && !attempt.intervention.cancelled ? attempt.intervention : undefined;
+  let pendingAddsOrRaises = false;
+  if (iv) {
+    const before = mergeClauses(anchorClauses(ctx, state, attempt));
+    pendingAddsOrRaises = currentRequirements(ctx, state, attempt).some((c) => c.level > (before.find((b) => b.capability === c.capability)?.level ?? 0));
+  }
+  const live = state.situations.filter((s) => s.live);
+  return {
+    attempt, requirements,
+    troupeSupplies: state.players.troupe.resources.supplies,
+    worldSupplies: state.players.world.resources.supplies,
+    remoteStrainedPower: live.some((s) => s.id !== attempt.situationId && (s.zone.powerSlot?.strain ?? 0) > 0),
+    otherSituationBelowFinal: live.some((s) => s.id !== attempt.situationId && s.position < (POS[ctx.data.getSituation(s.definitionId).finalPosition] ?? 4)),
+    carriedUnusedMatching, nonleaderCouldContribute, pendingAddsOrRaises,
+    interventionSurvives: Boolean(iv),
+  };
+}
+
+/** Largest printed Cheap N among keywords such as "Cheap 1" or "Cheap (its own intervention) 1". */
+function printedCheap(keywords: unknown[]): number {
+  return Math.max(0, ...keywords.map((k) => Number(String(k).match(/^Cheap(?: \([^)]*\))? (\d)$/)?.[1] ?? 0)));
+}
+
 export function handleDeclareIntervention(ctx: EngineContext, state: GameState, actor: Seat, sourceKind: string, sourceId: string, payment?: 'safe' | 'overdrive', choices: Record<string, unknown> = {}): ReduceResult {
   if (state.phase.kind !== 'night' || !state.pending.attempt) return fail(state, 'WRONG_PHASE', 'No attempt.');
   if (actor !== 'world') return fail(state, 'NOT_YOUR_TURN', 'World holds the intervention window.');
@@ -400,25 +445,38 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   if (world.resources.responses < 1) return fail(state, 'ILLEGAL_COMMAND', 'No response available.');
   let source: PermanentRef | undefined;
   let cardId: string | undefined;
+  /** Card whose printed keywords (Potent) apply to this intervention. */
+  let keywordSource: { keywords: unknown[] } | undefined;
   let eff: ParsedEffect | undefined;
   let suppliesCost = 0;
+  /** Largest applicable Cheap; Cheap effects never stack (manual ch. 12 "Payment order"). */
+  let cheap = 0;
   let strainGain = 0;
   let forcedOptions: string[] = [];
   let preparedHere = false;
-  const applyEffect = (id: string) => { cardId = id; eff = effectFromCard(ctx, id); forcedOptions = eff.forcedOptions; };
-  const hasSupported = (e: ParsedEffect | undefined) => Boolean(e && (e.addClauses.length || e.raise || e.addAndReduce || e.replace || e.exchangeLevels || e.forcedOptions.length || e.prevented || e.negates || e.counterMagic || e.stun || e.cancel || e.satisfy || e.suppress || e.restrictAssistant || e.contain || e.suppliesAdjust));
+  // An intervention reads the declared route (or anchor) before any modifier.
+  const baseRequirements = attemptRequirementsStatic(ctx, sit, a);
+  const env = windowEnv(ctx, local, a, baseRequirements);
+  const closed = (id: string) => windowProblem(cardOf(ctx, id), env);
+  const applyEffect = (id: string) => {
+    cardId = id; eff = effectFromCard(ctx, id); forcedOptions = eff.forcedOptions;
+    const card = cardOf(ctx, id);
+    keywordSource = { keywords: [...(card?.keywords ?? []), ...(((card as any)?.grogProfile?.keywords ?? []) as string[])] };
+  };
+  const hasSupported = (e: ParsedEffect | undefined) => Boolean(e && (e.addClauses.length || e.raise || e.requiresRaiseChoice || e.addAndReduce || e.replace || e.exchangeLevels || e.forcedOptions.length || e.prevented || e.negates || e.counterMagic || e.stun || e.cancel || e.satisfy || e.suppress || e.restrictAssistant || e.contain || e.suppliesAdjust));
 
   if (sourceKind === 'power') {
     source = sit.zone.powerSlot?.id === sourceId ? sit.zone.powerSlot : undefined;
     if (!source || source.controller !== 'world' || source.broken || source.used) return fail(state, 'ILLEGAL_TARGET', 'Power is not legal.');
     applyEffect(source.definitionId);
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This power has no supported effect in this build.');
+    { const problem = closed(source.definitionId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
     revealBeforeActivation(local, events, source);
     if (payment === 'overdrive') {
       if ((source.strain ?? 0) > 1) return fail(state, 'ILLEGAL_COMMAND', 'Overdrive needs Strain 0-1.');
       suppliesCost = 1; strainGain = 1;
     } else suppliesCost = 2;
-    if (attachmentsOn(local, source.id).includes('Paid in Advance')) suppliesCost = Math.max(0, suppliesCost - 1);
+    if (attachmentsOn(local, source.id).includes('Paid in Advance')) cheap = Math.max(cheap, 1);
     source.used = true;
     markEtherealConsumed(ctx, local, events, source);
     if (strainGain) { source.strain = ((source.strain ?? 0) + 1) as 0|1|2|3; emit(local, events, 'StrainChanged', { powerId: source.id, strain: source.strain }); }
@@ -426,44 +484,53 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     source = sit.zone.support.find((r) => r.id === sourceId && r.kind === 'specialist');
     if (!source || source.controller !== 'world' || source.used) return fail(state, 'ILLEGAL_TARGET', 'Specialist is not legal.');
     applyEffect(source.definitionId);
-    // Arcane alternate: a specialist's conditional alternate replaces the printed addition.
+    // Arcane alternate: the specialist may instead make its conditional alternate addition.
     const specCard = cardOf(ctx, source.definitionId);
     const alternate = ((specCard?.behaviour?.primitives ?? []) as any[]).find((p) => p.keywordAlternate?.requiresKeyword === 'Arcane');
-    if (alternate && situationKeywords(ctx, sit).has('Arcane')) {
+    if (alternate && situationKeywords(ctx, sit).has('Arcane') && choices.alternate !== false) {
       eff!.addClauses = (alternate.keywordAlternate.add ?? []).map((c: any) => ({ capability: String(c.capability), level: Number(c.level ?? 1) }));
     }
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This specialist has no supported effect in this build.');
+    { const problem = closed(source.definitionId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
     revealBeforeActivation(local, events, source);
-    const paymentData = (cardOf(ctx, source.definitionId) as any)?.payment ?? {};
-    suppliesCost = Number(paymentData.effectiveSupplies ?? paymentData.supplies ?? 1);
-    if (attachmentsOn(local, source.id).includes('Paid in Advance')) suppliesCost = Math.max(0, suppliesCost - 1);
+    const paymentData = (specCard as any)?.payment ?? {};
+    suppliesCost = Number(paymentData.supplies ?? 1);
+    cheap = Math.max(cheap, Number(paymentData.cheapSupplies ?? 0), printedCheap(specCard?.keywords ?? []));
+    if (attachmentsOn(local, source.id).includes('Paid in Advance')) cheap = Math.max(cheap, 1);
     source.used = true;
     markEtherealConsumed(ctx, local, events, source);
   } else if (sourceKind === 'worldGrog') {
     source = sit.zone.support.find((r) => r.id === sourceId && r.kind === 'grog');
-    if (!source || source.used) return fail(state, 'ILLEGAL_TARGET', 'Grog is not legal.');
+    if (!source || source.used || source.controller !== 'world') return fail(state, 'ILLEGAL_TARGET', 'Grog is not legal.');
+    // Manual ch. 11 "World grogs": raise one existing clause by 1 (more if Potent), to a maximum
+    // of 3; it must change a requirement, cannot add a capability or affect an anchor.
+    if (a.kind === 'anchor') return fail(state, 'ILLEGAL_COMMAND', 'A World grog intervention cannot affect an anchor attempt.');
+    const profile = ((cardOf(ctx, source.definitionId) as any)?.grogProfile ?? {}) as { keywords?: string[]; interventionRestriction?: string };
+    keywordSource = { keywords: profile.keywords ?? [] };
+    const chosenCap = choices.capability ? String(choices.capability) : '';
+    const targetClause = baseRequirements.find((c) => c.capability === chosenCap);
+    if (!targetClause) return fail(state, 'ILLEGAL_TARGET', 'Choose an existing requirement for the grog to raise.');
+    // A printed restriction such as "Influence/Lore only" narrows the eligible capabilities.
+    const restricted = String(profile.interventionRestriction ?? '').toLowerCase().match(new RegExp(`^((?:${CAPS.join('|')})(?:/(?:${CAPS.join('|')}))*) only$`));
+    if (restricted && !restricted[1]!.split('/').includes(chosenCap)) return fail(state, 'ILLEGAL_TARGET', `This grog may only raise ${restricted[1]!.split('/').join(' or ')}.`);
+    if (targetClause.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
     revealBeforeActivation(local, events, source);
     suppliesCost = 1;
-    if (zoneAttachmentNames(local, sit.id).includes('Standing Arrangements')) suppliesCost = Math.max(0, suppliesCost - 1);
-    if (attachmentsOn(local, source.id).includes('Paid in Advance')) suppliesCost = Math.max(0, suppliesCost - 1);
+    cheap = Math.max(cheap, printedCheap(profile.keywords ?? []));
+    if (zoneAttachmentNames(local, sit.id).includes('Standing Arrangements')) cheap = Math.max(cheap, 1);
+    if (attachmentsOn(local, source.id).includes('Paid in Advance')) cheap = Math.max(cheap, 1);
     source.used = true;
     markEtherealConsumed(ctx, local, events, source);
-    // A World grog raises one existing clause by 1 (chosen by the World), rather
-    // than adding a new Lore clause or using its profile capability directly.
-    const chosenCap = choices.capability ? String(choices.capability) : '';
-    const current = attemptRequirementsStatic(ctx, sit, a);
-    if (!chosenCap) return fail(state, 'ILLEGAL_TARGET', 'Choose an existing requirement for the grog to raise.');
-    const targetClause = current.find((c) => c.capability === chosenCap);
-    if (!targetClause) return fail(state, 'ILLEGAL_TARGET', 'Choose an existing requirement for the grog to raise.');
-    if (targetClause.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
     eff = { addClauses: [], raise: { capability: targetClause.capability, amount: 1 }, prevented: false, negates: false, counterMagic: false, stun: false, cancel: false, satisfy: false, forcedOptions: [], forcedEffects: [], forcedOptionMap: {} };
   } else if (sourceKind === 'preparedPlan') {
-    const plan = findPreparedPlan(world, sourceId);
+    const plan = findPreparedPlan(world, sourceId, { viewer: 'world', situationId: sit.id });
     if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
     if (plan.mode !== 'placed' || plan.situationId !== sit.id) return fail(state, 'ILLEGAL_TARGET', 'That prepared Plan is not at the active Situation.');
     if (String((cardOf(ctx, plan.cardId)?.window as any)?.kind) !== 'intervention') return fail(state, 'ILLEGAL_COMMAND', 'That Plan has no intervention window.');
-    { const problem = windowProblem(ctx, local, a, plan.cardId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
-    preparedHere = true;
+    { const problem = closed(plan.cardId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
+    // Preparations at the Ford: only a Plan actually prepared by a Day Prepare at this Situation,
+    // and never moved, unbound or recovered since (manual ch. 8 recovery step 5; Transfer Preparations).
+    preparedHere = plan.preparedAt === sit.id;
     applyEffect(plan.cardId); suppliesCost = 0;
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in this build.');
     world.preparedPlans = world.preparedPlans.filter((p) => p !== plan);
@@ -473,7 +540,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   } else if (sourceKind === 'handPlan') {
     if (!world.hand.includes(sourceId)) return fail(state, 'ILLEGAL_TARGET', 'No such Plan in hand.');
     if (String((cardOf(ctx, sourceId)?.window as any)?.kind) !== 'intervention') return fail(state, 'ILLEGAL_COMMAND', 'That Plan has no intervention window.');
-    { const problem = windowProblem(ctx, local, a, sourceId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
+    { const problem = closed(sourceId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
     if (local.night?.handPlanPlayed) return fail(state, 'ILLEGAL_COMMAND', 'Only one hand Plan per Night.');
     applyEffect(sourceId); suppliesCost = Number(cardOf(ctx, sourceId)?.cost ?? 0) + 1;
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in this build.');
@@ -485,148 +552,171 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     suppliesCost = 2;
     eff = { addClauses: [], prevented: false, negates: false, counterMagic: false, stun: false, cancel: false, satisfy: false, forcedOptions: [], forcedEffects: [], forcedOptionMap: {} };
     if (a.kind === 'anchor') return fail(state, 'ILLEGAL_COMMAND', 'Complicate cannot affect an anchor attempt.');
-    const current = attemptRequirementsStatic(ctx, sit, a);
-    const chosen = choices.capability ? current.find((c) => c.capability === String(choices.capability)) : current[0];
+    const chosen = choices.capability ? baseRequirements.find((c) => c.capability === String(choices.capability)) : baseRequirements[0];
     if (!chosen || chosen.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'Complicate cannot legally change that requirement.');
     eff.raise = { capability: chosen.capability, amount: 1 };
   } else return fail(state, 'ILLEGAL_COMMAND', 'Unknown intervention source.');
 
-  // Potent attachments on the host raise its printed +1 interventions.
-  if (eff) {
-    const hostId = source?.id;
-    if (hostId) eff = attachmentApplied(eff, attachmentsOn(local, hostId));
+  const e = eff!;
+  const printedPrims = ((cardId ? cardOf(ctx, cardId)?.behaviour?.primitives : undefined) ?? []) as any[];
+  if (a.kind === 'anchor' && printedPrims.some((p) => p.cannotAffectAnchors)) return fail(state, 'ILLEGAL_COMMAND', 'That intervention cannot affect anchors.');
+  // Raise-type interventions name one existing clause: one of the printed capabilities when the
+  // card lists them (Mourner, Notary), otherwise any existing clause (Guard the Weak Point).
+  if (e.requiresRaiseChoice) {
+    const chosen = choices.capability ? String(choices.capability) : '';
+    const allowed = e.raiseChoices ?? baseRequirements.map((c) => c.capability);
+    if (!chosen || !allowed.includes(chosen)) return fail(state, 'ILLEGAL_TARGET', 'Choose one of the printed capabilities to raise.');
+    e.raise = { capability: chosen, amount: 1 };
   }
-  if (eff && cardId) {
-    const sourceCard = cardOf(ctx, cardId);
-    const keywords = [...(sourceCard?.keywords ?? []), ...(((sourceCard as any)?.grogProfile?.keywords ?? []) as string[])];
-    const potent = keywords.map((k) => String(k).match(/^Potent (\d)$/)).find(Boolean)?.[1];
-    if (potent && !eff.replace && !eff.exchangeLevels) {
-      const n = Math.min(3, Number(potent));
-      for (const add of eff.addClauses) if (add.level === 1) add.level = n;
-      if (eff.raise && eff.raise.amount === 1) eff.raise.amount = n;
-      if (eff.addAndReduce?.add.level === 1) eff.addAndReduce.add.level = n;
+  // Potent N (manual ch. 12): a creature's printed +1 clause additions or raises become +N, using
+  // the highest simultaneous rating (printed keyword or Trick Cane's Potent 2); never added.
+  // Plans and Complicate are not Potent. A forced option's requirement increase is read later, so
+  // the rating is kept on the intervention (River: "Potent changes the printed requirement increase").
+  let potentN = 0;
+  if (sourceKind === 'power' || sourceKind === 'specialist' || sourceKind === 'worldGrog') {
+    potentN = Math.max(0, ...(keywordSource?.keywords ?? []).map((k) => Number(String(k).match(/^Potent (\d)$/)?.[1] ?? 0)));
+    if (source && attachmentsOn(local, source.id).includes('Trick Cane')) potentN = Math.max(potentN, 2);
+    potentN = Math.min(3, potentN);
+  }
+  const ef = e;
+  if (potentN > 1 && !ef.replace && !ef.exchangeLevels) {
+    for (const add of ef.addClauses) if (add.level === 1) add.level = potentN;
+    if (ef.raise && ef.raise.amount === 1) ef.raise.amount = potentN;
+    if (ef.addAndReduce?.add.level === 1) ef.addAndReduce.add.level = potentN;
+  }
+  if (preparedHere) {
+    for (const prim of printedPrims) {
+      const upgrade = prim.upgradeIf?.level;
+      if (!upgrade || prim.operation !== 'add' || !prim.capability) continue;
+      for (const add of ef.addClauses) if (add.capability === String(prim.capability)) add.level = Math.max(add.level, Number(upgrade));
     }
-    // Preparations at the Ford-style conditional upgrade while continuously prepared here.
-    if (preparedHere) {
-      for (const prim of ((sourceCard?.behaviour?.primitives ?? []) as any[])) {
-        const upgrade = prim.upgradeIf?.level;
-        if (!upgrade || prim.operation !== 'add' || !prim.capability) continue;
-        for (const add of eff.addClauses) if (add.capability === String(prim.capability)) add.level = Math.max(add.level, Number(upgrade));
+  }
+  // "It must change a requirement" / "within the clause and level limits" (manual ch. 4: no
+  // modifier that would have no effect). Every addition must change the route, cumulatively:
+  // an addition to a clause already at 3, or a new capability beyond three clauses, is illegal.
+  {
+    const sim = baseRequirements.map((c) => ({ ...c }));
+    for (const add of ef.addClauses) {
+      const existing = sim.find((c) => c.capability === add.capability);
+      if (existing) {
+        if (existing.level >= 3) return fail(state, 'ILLEGAL_COMMAND', `${add.capability} is already at 3; the addition would not change the requirement.`);
+        existing.level = Math.min(3, existing.level + add.level);
+      } else {
+        if (sim.length >= 3) return fail(state, 'ILLEGAL_COMMAND', 'A route can have at most three clauses.');
+        sim.push({ ...add });
       }
     }
+    if (ef.raise) {
+      const existing = sim.find((c) => c.capability === ef.raise!.capability);
+      if (!existing) return fail(state, 'ILLEGAL_COMMAND', 'Only an existing requirement can be raised.');
+      if (existing.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
+    }
+    if (ef.addAndReduce) {
+      // Gossip With Two Voices: Force must be above its minimum (2 or 3) and Influence must be
+      // able to increase legally; if either fails, neither change applies, so it is illegal.
+      const reduced = sim.find((c) => c.capability === ef.addAndReduce!.reduce.capability);
+      if (!reduced || reduced.level <= ef.addAndReduce.reduce.min) return fail(state, 'ILLEGAL_COMMAND', `${ef.addAndReduce.reduce.capability} must be at least ${ef.addAndReduce.reduce.min + 1}.`);
+      const added = sim.find((c) => c.capability === ef.addAndReduce!.add.capability);
+      if (added ? added.level >= 3 : sim.length >= 3) return fail(state, 'ILLEGAL_COMMAND', `${ef.addAndReduce.add.capability} cannot legally increase.`);
+    }
   }
-  // Raise-type interventions must name an existing clause below the cap.
-  if (eff!.requiresRaiseChoice) {
-    const chosenCap = choices.capability ? String(choices.capability) : '';
-    const reqs = attemptRequirementsStatic(ctx, sit, a);
-    const target = reqs.find((c) => c.capability === chosenCap);
-    if (!chosenCap || !target) return fail(state, 'ILLEGAL_TARGET', 'Name an existing requirement capability to raise.');
-    if (target.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
-    eff!.raise = { capability: chosenCap, amount: 1 };
-  }
-  const baseRequirements = attemptRequirementsStatic(ctx, sit, a);
-  if (eff!.requiresRaiseChoice) {
-    const chosen = choices.capability ? String(choices.capability) : '';
-    if (!chosen || !(eff!.raiseChoices ?? []).includes(chosen)) return fail(state, 'ILLEGAL_TARGET', 'Choose one of the printed capabilities to raise.');
-    const req = baseRequirements.find((c) => c.capability === chosen);
-    if (!req) return fail(state, 'ILLEGAL_COMMAND', 'That capability is not a current requirement.');
-    if (req.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
-    eff!.raise = { capability: chosen, amount: 1 };
-  }
-  if (eff!.raise) {
-    const req = baseRequirements.find((c) => c.capability === eff!.raise!.capability);
-    if (!req) return fail(state, 'ILLEGAL_COMMAND', 'That capability is not a current requirement.');
-    if (req.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
-  }
-  if (eff!.replace) {
+  if (ef.replace) {
     const from = choices.replaceCapability ? String(choices.replaceCapability) : '';
     const to = choices.newCapability ? String(choices.newCapability) : '';
     const existing = baseRequirements.find((c) => c.capability === from);
-    const caps = ['lockwork','stealth','influence','force','lore','magic'];
-    if (!existing || !to || !caps.includes(to)) return fail(state, 'ILLEGAL_TARGET', 'Choose a level-1 clause and an absent capability.');
-    if (eff!.replace.requireLevel1 && existing.level !== 1) return fail(state, 'ILLEGAL_TARGET', 'That clause is not level 1.');
+    if (!existing || !to || !CAPS.includes(to)) return fail(state, 'ILLEGAL_TARGET', 'Choose a level-1 clause and an absent capability.');
+    if (ef.replace.requireLevel1 && existing.level !== 1) return fail(state, 'ILLEGAL_TARGET', 'That clause is not level 1.');
     if (baseRequirements.some((c) => c.capability === to)) return fail(state, 'ILLEGAL_TARGET', 'The new capability must be absent from the route.');
-    choices.replaceCapability = from; choices.newCapability = to;
   }
-  if (eff!.exchangeLevels) {
+  if (ef.exchangeLevels) {
     const first = choices.firstCapability ? String(choices.firstCapability) : '';
     const second = choices.secondCapability ? String(choices.secondCapability) : '';
     const a1 = baseRequirements.find((c) => c.capability === first);
     const b1 = baseRequirements.find((c) => c.capability === second);
     if (!a1 || !b1 || first === second || a1.level === b1.level) return fail(state, 'ILLEGAL_TARGET', 'Choose two existing clauses with different levels.');
   }
-  if (eff!.suppress?.requiresRouteCapability && eff!.suppress.capability) {
-    if (!baseRequirements.some((c) => c.capability === eff!.suppress!.capability)) return fail(state, 'ILLEGAL_COMMAND', 'The route does not require that capability.');
-  }
-  if (cardId) {
-    const windowText = String((cardOf(ctx, cardId)?.window as any)?.text ?? '').toLowerCase();
-    const required = ['lockwork','stealth','influence','force','lore','magic'].find((cap) => windowText.includes(`requiring ${cap}`));
-    if (required && !baseRequirements.some((c) => c.capability === required)) return fail(state, 'ILLEGAL_COMMAND', `The attempt does not currently require ${required}.`);
+  if (ef.suppress?.requiresRouteCapability && ef.suppress.capability) {
+    if (!baseRequirements.some((c) => c.capability === ef.suppress!.capability)) return fail(state, 'ILLEGAL_COMMAND', 'The route does not require that capability.');
   }
   // Named choices required by the printed effect.
-  if (eff!.stun) {
+  if (ef.stun) {
     const targetId = choices.targetId ? String(choices.targetId) : '';
     const target = local.players.troupe.creatures.find((c) => c.id === targetId);
     if (!target || !local.night!.party.includes(targetId)) return fail(state, 'ILLEGAL_TARGET', 'Name a committed Stun target.');
     if (targetId === a.leaderId) return fail(state, 'ILLEGAL_TARGET', 'The leader can never be Stunned.');
   }
-  if (eff!.suppress) {
+  // A printed suppression capability is fixed; the World cannot retarget it (C2-5).
+  const suppressCapability = ef.suppress ? (ef.suppress.capability ?? (choices.capability ? String(choices.capability) : undefined)) : undefined;
+  if (ef.suppress) {
     const targetId = choices.targetId ? String(choices.targetId) : '';
     if (!targetId) return fail(state, 'ILLEGAL_TARGET', 'Name the suppression target.');
-    if (eff!.suppress.scope === 'person') {
+    if (ef.suppress.scope === 'person') {
       if (!local.night!.party.includes(targetId)) return fail(state, 'ILLEGAL_TARGET', 'Suppress a committed person.');
       const targetCreature = local.players.troupe.creatures.find((c) => c.id === targetId);
       const targetCaps = (cardOf(ctx, targetCreature?.definitionId ?? '')?.capabilities ?? []) as Clause[];
-      if (!targetCreature || !targetCaps.some((c) => c.capability === eff!.suppress!.capability && c.level > 0)) return fail(state, 'ILLEGAL_TARGET', 'That person has no positive capability there.');
+      if (!targetCreature || !targetCaps.some((c) => c.capability === suppressCapability && c.level > 0)) return fail(state, 'ILLEGAL_TARGET', 'That person has no positive capability there.');
     }
-    if (eff!.suppress.scope === 'carriedToolOrGrog' && !local.night!.carried.includes(targetId)) return fail(state, 'ILLEGAL_TARGET', 'Suppress a carried tool or grog.');
+    if (ef.suppress.scope === 'carriedToolOrGrog') {
+      if (!local.night!.carried.includes(targetId)) return fail(state, 'ILLEGAL_TARGET', 'Suppress a carried tool or grog.');
+      const tool = local.equipment.find((t) => t.id === targetId);
+      const grog = local.covenant.grogs.find((g) => g.id === targetId);
+      const piece = tool ?? grog;
+      const caps = tool ? toolCapabilities(ctx, tool) : grog ? grogCapabilities(ctx, local, grog) : [];
+      if (!piece || piece.used || !caps.some((c) => c.level > 0 && baseRequirements.some((r) => r.capability === c.capability))) return fail(state, 'ILLEGAL_TARGET', 'Name a carried, unused tool or grog with a capability matching the route.');
+    }
   }
-  if (eff!.restrictAssistant?.capability) {
-    if (!choices.capability) return fail(state, 'ILLEGAL_TARGET', 'Choose the restricted requirement capability.');
+  if (ef.restrictAssistant) {
+    if (ef.restrictAssistant.capability) {
+      // Official Spectator: one requirement capability an eligible committed nonleader could supply.
+      const chosen = choices.capability ? String(choices.capability) : '';
+      if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Choose the restricted requirement capability.');
+      const sub = windowEnv(ctx, local, a, baseRequirements.filter((c) => c.capability === chosen));
+      if (!sub.requirements.length || !sub.nonleaderCouldContribute) return fail(state, 'ILLEGAL_TARGET', 'Choose a requirement capability an eligible nonleader could contribute.');
+    } else {
+      // Crowded Threshold: a named committed nonleader with effort and a matching positive capability.
+      const targetId = choices.targetId ? String(choices.targetId) : '';
+      const person = committed(local).find((c) => c.id === targetId);
+      const caps = (cardOf(ctx, person?.definitionId ?? '')?.capabilities ?? []) as Clause[];
+      if (!person || targetId === a.leaderId || (person.effort ?? 0) < 1 || !caps.some((c) => c.level > 0 && baseRequirements.some((r) => r.capability === c.capability))) {
+        return fail(state, 'ILLEGAL_TARGET', 'Name a committed nonleader with available effort and a capability matching the route.');
+      }
+    }
   }
-  if (eff!.contain) {
+  if (ef.contain) {
     const powerId = choices.powerId ? String(choices.powerId) : '';
-    const remote = local.situations.flatMap((s2) => s2.zone.powerSlot ? [{ s2, p: s2.zone.powerSlot }] : []).find((x) => x.p.id === powerId && x.s2.id !== sit.id && (x.p.strain ?? 0) > 0);
+    const remote = local.situations.flatMap((s2) => s2.zone.powerSlot && s2.live ? [{ s2, p: s2.zone.powerSlot }] : []).find((x) => x.p.id === powerId && x.s2.id !== sit.id && (x.p.strain ?? 0) > 0);
     if (!remote) return fail(state, 'ILLEGAL_TARGET', 'Choose a strained power at another Situation.');
   }
-  if (forcedOptions.length && (Math.abs(Number((eff!.forcedEffects as any)?.[0]?.amount ?? 0)) === 0) && eff!.forcedOptionMap) { /* choices not needed */ }
-  if (eff!.forcedOptionMap && Object.keys(eff!.forcedOptionMap).some((k) => JSON.stringify(eff!.forcedOptionMap[k]).includes('advanceSituation')) && !choices.situationId) {
-    return fail(state, 'ILLEGAL_TARGET', 'Choose the named Situation for this effect.');
-  }
-  if (eff) {
-    const base = attemptRequirementsStatic(ctx, sit, a);
-    for (const add of eff.addClauses) {
-      const existing = base.find((c) => c.capability === add.capability);
-      if (!existing && base.length >= 3) return fail(state, 'ILLEGAL_COMMAND', 'A route can have at most three clauses.');
-    }
-    if (eff.raise) {
-      const existing = base.find((c) => c.capability === eff!.raise!.capability);
-      if (!existing) return fail(state, 'ILLEGAL_COMMAND', 'Only an existing requirement can be raised.');
-      if (existing.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
+  if (Object.values(ef.forcedOptionMap).some((list) => JSON.stringify(list).includes('advanceSituation'))) {
+    const named = local.situations.find((s2) => s2.id === String(choices.situationId ?? '') && s2.live);
+    if (!named || named.id === sit.id || named.position >= (POS[ctx.data.getSituation(named.definitionId).finalPosition] ?? 4)) {
+      return fail(state, 'ILLEGAL_TARGET', 'Name another live Situation below its final position.');
     }
   }
+  suppliesCost = Math.max(0, suppliesCost - cheap);
   if (world.resources.supplies < suppliesCost) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the intervention.');
   world.resources.supplies -= suppliesCost;
   world.resources.responses -= 1;
   if (suppliesCost) emit(local, events, 'SuppliesSpent', { seat: 'world', amount: suppliesCost });
   emit(local, events, 'ResponseSpent', { seat: 'world', remaining: world.resources.responses });
-  const intervention: NonNullable<AttemptState['intervention']> = {
-    sourceKind, sourceId, ...(cardId ? { definitionId: cardId } : {}), addClauses: eff!.addClauses, ...(eff!.raise ? { raise: eff!.raise } : {}),
-    ...(eff!.raiseChoices ? { raiseChoices: eff!.raiseChoices } : {}), ...(eff!.addAndReduce ? { addAndReduce: eff!.addAndReduce } : {}),
-    ...(eff!.replace ? { replace: eff!.replace } : {}), ...(eff!.exchangeLevels ? { exchangeLevels: true } : {}),
+  const intervention: Intervention = {
+    sourceKind, sourceId, ...(cardId ? { definitionId: cardId } : {}), addClauses: ef.addClauses, ...(ef.raise ? { raise: ef.raise } : {}),
+    ...(ef.raiseChoices ? { raiseChoices: ef.raiseChoices } : {}), ...(ef.addAndReduce ? { addAndReduce: ef.addAndReduce } : {}),
+    ...(ef.replace ? { replace: ef.replace } : {}), ...(ef.exchangeLevels ? { exchangeLevels: true } : {}),
+    ...(choices.capability ? { namedCapability: String(choices.capability) } : {}),
     ...(choices.replaceCapability ? { namedCapability: String(choices.replaceCapability) } : {}),
     ...(choices.newCapability ? { namedCapability2: String(choices.newCapability) } : {}),
     ...(choices.firstCapability ? { namedCapability: String(choices.firstCapability) } : {}),
     ...(choices.secondCapability ? { namedCapability2: String(choices.secondCapability) } : {}),
-    forcedOptions: forcedOptions.length ? forcedOptions : undefined, prevents: eff!.prevented, negates: eff!.negates, counterMagic: eff!.counterMagic,
-    ...(eff!.stun ? { stunTargetId: String(choices.targetId) } : {}),
-    ...(eff!.suppress ? { suppress: { ...eff!.suppress, targetId: choices.targetId ? String(choices.targetId) : undefined, ...(choices.capability ? { capability: String(choices.capability) } : {}) } } : {}),
-    ...(eff!.restrictAssistant ? { restrictAssistant: { targetId: choices.targetId ? String(choices.targetId) : undefined, capability: choices.capability ? String(choices.capability) : undefined } } : {}),
-    ...(eff!.contain ? { contain: { powerId: String(choices.powerId), amount: eff!.contain.amount } } : {}),
-    ...(eff!.suppliesAdjust ? { suppliesAdjust: eff!.suppliesAdjust } : {}),
-    ...(forcedOptions.length ? { forcedEffects: eff!.forcedEffects } : {}),
+    forcedOptions: forcedOptions.length ? forcedOptions : undefined, prevents: ef.prevented, negates: ef.negates, counterMagic: ef.counterMagic,
+    ...(ef.stun ? { stunTargetId: String(choices.targetId) } : {}),
+    ...(ef.suppress ? { suppress: { scope: ef.suppress.scope, targetId: choices.targetId ? String(choices.targetId) : undefined, ...(suppressCapability ? { capability: suppressCapability } : {}) } } : {}),
+    ...(ef.restrictAssistant ? { restrictAssistant: { targetId: choices.targetId ? String(choices.targetId) : undefined, capability: ef.restrictAssistant.capability && choices.capability ? String(choices.capability) : undefined } } : {}),
+    ...(ef.contain ? { contain: { powerId: String(choices.powerId), amount: ef.contain.amount } } : {}),
+    ...(ef.suppliesAdjust ? { suppliesAdjust: ef.suppliesAdjust } : {}),
+    ...(forcedOptions.length ? { forcedEffects: ef.forcedEffects } : {}),
+    ...(forcedOptions.length && potentN > 1 ? { potent: potentN } : {}),
     ...(choices.situationId ? { namedSituationId: String(choices.situationId) } : {}),
-    ...(choices.capability ? { namedCapability: String(choices.capability) } : {}),
   };
   a.intervention = intervention;
   emit(local, events, 'InterventionInvoked', { sourceKind, sourceId, definitionId: cardId, price: { supplies: suppliesCost, responses: 1 }, choices });
@@ -690,18 +780,21 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
   const local = clone(state); const events: GameEvent[] = [];
   const a = local.pending.attempt!;
   const troupe = local.players.troupe;
-  const preparedPlan = findPreparedPlan(troupe, planId);
+  // A Reply reads the declared route including any pending World modifier (manual ch. 4).
+  const replyRequirements = currentRequirements(ctx, local, a);
+  const env = windowEnv(ctx, local, a, replyRequirements);
+  const preparedPlan = findPreparedPlan(troupe, planId, { viewer: 'troupe', situationId: a.situationId }) ?? (troupe.hand.includes(planId) ? undefined : findPreparedPlan(troupe, planId, { viewer: 'troupe' }));
   let replyCardId: string;
   if (preparedPlan) {
     if (preparedPlan.mode !== 'placed' || preparedPlan.situationId !== a.situationId) return fail(state, 'ILLEGAL_TARGET', 'That prepared Plan is not at the active Situation.');
-    { const problem = windowProblem(ctx, local, a, preparedPlan.cardId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
+    { const problem = windowProblem(cardOf(ctx, preparedPlan.cardId), env); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
     replyCardId = preparedPlan.cardId;
   } else {
     // The Troupe may Reply from hand at the printed cost (no hand-play surcharge).
     if (!troupe.hand.includes(planId)) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan or hand card.');
     const handCard = cardOf(ctx, planId);
     if (String((handCard?.window as any)?.kind) !== 'reply') return fail(state, 'ILLEGAL_COMMAND', 'That Plan has no Reply window.');
-    { const problem = windowProblem(ctx, local, a, planId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
+    { const problem = windowProblem(handCard, env); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
     const cost = Math.max(0, Number(handCard?.cost ?? 0) + globalPanelState(ctx, local).planPriceDelta);
     if (troupe.resources.supplies < cost) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford that Reply.');
     troupe.resources.supplies -= cost;
@@ -711,6 +804,11 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
   }
   const card = cardOf(ctx, replyCardId);
   const prims = (card?.behaviour?.primitives ?? []) as any[];
+  // What the Rubble Revealed: "Invoke only if an earlier stage Challenge in this endeavour ended
+  // without clearing a stage".
+  if (prims.some((p) => /earlier stage challenge/i.test(String(p.requires ?? ''))) && !local.night?.unclearedStageChallenge) {
+    return fail(state, 'ILLEGAL_COMMAND', 'No earlier stage Challenge in this endeavour ended without clearing a stage.');
+  }
   const caps: Clause[] = [];
   for (const p of prims) {
     if (p.type === 'contribute') {
@@ -743,6 +841,9 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
     return commit(local, events);
   }
   if (!caps.length) return fail(state, 'ILLEGAL_COMMAND', 'This Reply has no supported contribution in this build.');
+  // "A contribution Plan needs at least one offered capability that matches the declared route,
+  // including any pending World modifier." (manual ch. 4)
+  if (!caps.some((c) => replyRequirements.some((r) => r.capability === c.capability))) return fail(state, 'ILLEGAL_COMMAND', 'No offered capability matches the declared route.');
   if (preparedPlan) troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== preparedPlan);
   a.reply = { planId: replyCardId, invoked: true, mode: 'contribute', capabilities: caps };
   emit(local, events, 'PlanInvoked', { planId: replyCardId, external: true });
@@ -794,21 +895,16 @@ function applyStep4(ctx: EngineContext, state: GameState, events: GameEvent[]): 
       }
     }
     if (iv.chosenOption) {
-      const idx = (iv.forcedOptions ?? []).indexOf(iv.chosenOption);
-      const option = iv.forcedEffects?.[idx] as any;
-      const effects = option?.effects ?? (option ? [option] : []);
-      for (const e of effects) {
+      // Requirement changes from the chosen option are read by currentRequirements; only the
+      // non-requirement effects resolve here.
+      for (const e of chosenOptionEffects(iv)) {
         if (e.op === 'adjustSupplies' || e.type === 'adjustSupplies') {
           const side: Seat = e.side ?? 'world';
           const p = state.players[side];
           const amount = Number(e.amount ?? 0);
           if (amount < 0) { const loss = Math.min(p.resources.supplies, -amount); p.resources.supplies -= loss; emit(state, events, 'SuppliesSpent', { seat: side, amount: loss }); }
           else { const before = p.resources.supplies; p.resources.supplies = Math.min(Number(e.cap ?? 12), before + amount); emit(state, events, 'SuppliesGained', { seat: side, amount: p.resources.supplies - before }); }
-        } else if (e.type === 'modifyRequirement' && e.operation === 'raise' && e.capability) {
-          iv.raise = { capability: String(e.capability), amount: Number(e.amount ?? 1) };
-        } else if (e.type === 'modifyRequirement' && e.operation === 'reduce' && e.capability) {
-          iv.raise = { capability: String(e.capability), amount: -Math.abs(Number(e.amount ?? 1)) };
-        } else if (e.type === 'advanceSituation' && iv.namedSituationId) {
+        } else if ((e.op ?? e.type) === 'advanceSituation' && iv.namedSituationId) {
           const target = state.situations.find((s) => s.id === iv.namedSituationId && s.live);
           if (target) {
             const def = ctx.data.getSituation(target.definitionId);
@@ -874,6 +970,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     if (assistantSuppressed) emit(local, events, 'ContributionSuppressed', { sourceId: assistant.id, capability: chosen.capability, source: 'suppression' });
     emit(local, events, 'EffortSpent', { creatureId: assistant.id, amount: 1 });
   }
+  let carriedExternal = false;
   if (cmd.externalId) {
     if (a.reply?.reservesExternal && cmd.externalId !== a.reply.planId) return fail(state, 'ILLEGAL_TARGET', 'The Reply Plan reserves the external slot.');
     if (a.reply?.reservesExternal && cmd.externalId === a.reply.planId) {
@@ -894,7 +991,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
       markEtherealConsumed(ctx, local, events, tool);
       sources.push({ kind: 'external', id: tool.id, capability: chosen.capability, level: externalSuppressed ? 0 : chosen.level, label: tool.rulesName, ...(externalSuppressed ? { baseLevel: chosen.level, suppressed: true, suppressionReason: 'suppress' as const } : {}) });
       if (externalSuppressed) emit(local, events, 'ContributionSuppressed', { sourceId: tool.id, capability: chosen.capability, source: 'suppression' });
-      runCompulsoryChain(ctx, local, events, sit.id, 'carriedToolOrGrog');
+      carriedExternal = true;
     } else if (grog) {
       if (!night.carried.includes(grog.id) || grog.used) return fail(state, 'ILLEGAL_TARGET', 'Carried unused grog required.');
       const caps = grogCapabilities(ctx, local, grog);
@@ -904,7 +1001,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
       markEtherealConsumed(ctx, local, events, grog);
       sources.push({ kind: 'external', id: grog.id, capability: chosen.capability, level: externalSuppressed ? 0 : chosen.level, label: grog.rulesName, ...(externalSuppressed ? { baseLevel: chosen.level, suppressed: true, suppressionReason: 'suppress' as const } : {}) });
       if (externalSuppressed) emit(local, events, 'ContributionSuppressed', { sourceId: grog.id, capability: chosen.capability, source: 'suppression' });
-      runCompulsoryChain(ctx, local, events, sit.id, 'carriedToolOrGrog');
+      carriedExternal = true;
       if (grog.rulesName === 'Lucky Stranger' && !local.cardPointsUsed.includes('lucky-stranger')) {
         local.cardPointsUsed.push('lucky-stranger');
         local.players.world.recordedPoints.push({ id: `pt-card-lucky-${local.meta.cycle}`, source: 'card', amount: 1, awarded: false, note: 'Lucky Stranger' });
@@ -936,18 +1033,21 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     emit(local, events, 'VisSpent', { amount: 1 });
   }
   a.frozen = sources;
-  // Negate ends the attempt after allocation/payment, before any Cast or Drives.
-  if (active?.negates) {
-    a.outcome = 'negated';
-    emit(local, events, 'AttemptNegated', {});
-    finishAttempt(ctx, local, events);
-    return commit(local, events);
-  }
-  // Compulsory chain for committed contributions, then base Cast.
+  // Manual ch. 5 step 5: pay and freeze, resolve commitment Drives and breaks (contributions
+  // and the carried tool/grog alike), then — if a Negate survives them — end the attempt with no
+  // base Cast and no concession (C2-7).
+  if (carriedExternal) runCompulsoryChain(ctx, local, events, sit.id, 'carriedToolOrGrog');
   for (const s of sources) {
     if (s.kind === 'reply') continue;
     const ev = (`committed${s.capability.charAt(0).toUpperCase()}${s.capability.slice(1)}`) as any;
     runCompulsoryChain(ctx, local, events, sit.id, ev);
+  }
+  const negateNow = a.intervention && !a.intervention.cancelled ? a.intervention : undefined;
+  if (negateNow?.negates) {
+    a.outcome = 'negated';
+    emit(local, events, 'AttemptNegated', {});
+    finishAttempt(ctx, local, events);
+    return commit(local, events);
   }
   const baseMagic = sources.some((s) => s.capability === 'magic' && s.kind !== 'reply');
   // Counter-Magic suppresses all Magic contributions.
@@ -1133,6 +1233,7 @@ function finishAttempt(ctx: EngineContext, state: GameState, events: GameEvent[]
   const night = state.night!;
   // Discard invoked Plans.
   if (a.reply?.invoked) state.players.troupe.discard.push(a.reply.planId);
+  if (a.kind === 'challenge' && a.outcome !== 'clear') night.unclearedStageChallenge = true;
   cleanupEthereal(ctx, state, events);
   emit(state, events, 'AttemptClosed', { outcome: a.outcome });
   state.pending.attempt = null;
@@ -1192,9 +1293,11 @@ function handleNightActionReply(ctx: EngineContext, state: GameState, planId: st
   const na = state.pending.nightAction!;
   const local = clone(state); const events: GameEvent[] = [];
   const troupe = local.players.troupe;
-  const preparedPlan = findPreparedPlan(troupe, planId);
+  const sitId = local.night!.targetSituationId;
+  const preparedPlan = findPreparedPlan(troupe, planId, { viewer: 'troupe', situationId: sitId }) ?? (troupe.hand.includes(planId) ? undefined : findPreparedPlan(troupe, planId, { viewer: 'troupe' }));
   let replyCardId: string;
   if (preparedPlan) {
+    if (preparedPlan.mode !== 'placed' || preparedPlan.situationId !== sitId) return fail(state, 'ILLEGAL_TARGET', 'That prepared Plan is not at the active Situation.');
     replyCardId = preparedPlan.cardId;
   } else {
     if (!troupe.hand.includes(planId)) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan or hand card.');
@@ -1208,9 +1311,25 @@ function handleNightActionReply(ctx: EngineContext, state: GameState, planId: st
     replyCardId = planId;
   }
   const card = cardOf(ctx, replyCardId);
-  const windowText = String((card?.window as any)?.text ?? '').toLowerCase();
-  const matches = (na.kind === 'regroup' && windowText.includes('regroup')) || (na.kind === 'reconnoitre' && windowText.includes('reconnoitre'));
-  if (!matches) return fail(state, 'ILLEGAL_COMMAND', 'That Plan does not reply to this action.');
+  if (!nightActionWindowMatches(card, { kind: na.kind, ...(na.mode ? { mode: na.mode } : {}) })) return fail(state, 'ILLEGAL_COMMAND', 'That Plan does not reply to this action.');
+  // Printed invocation conditions of the Night-action Replies.
+  const person = troupe.creatures.find((c) => c.id === na.personId);
+  for (const p of (card?.behaviour?.primitives ?? []) as any[]) {
+    if (p.type === 'removeFatigue' && p.requiresFatigued && !person?.fatigue) return fail(state, 'ILLEGAL_COMMAND', 'The Regroup target has no Fatigue.');
+    if (p.type === 'restoreEffort' && p.target === 'secondCommittedCreature') {
+      const second = troupe.creatures.find((c) => c.id === targetId);
+      const printedEffort = Number(cardOf(ctx, second?.definitionId ?? '')?.effort ?? second?.printedEffort ?? 0);
+      if (!second || second.id === na.personId || !local.night!.party.includes(second.id) || printedEffort < 1) return fail(state, 'ILLEGAL_TARGET', 'Name a second committed creature with positive printed effort.');
+    }
+    if (p.type === 'reveal' && p.target === 'preparedPlan') {
+      // Names Written Before Nightfall: a Plan must remain prepared face down here; name it.
+      const hidden = (['troupe', 'world'] as Seat[]).flatMap((seat) => local.players[seat].preparedPlans.filter((x) => x.mode === 'placed' && x.situationId === sitId && !x.knownIdentity));
+      if (!hidden.length) return fail(state, 'ILLEGAL_COMMAND', 'No Plan remains prepared face down at the active Situation.');
+      if (targetId && !(['troupe', 'world'] as Seat[]).some((seat) => { const x = findPreparedPlan(local.players[seat], targetId, { viewer: 'troupe', situationId: sitId }); return x && hidden.includes(x); })) {
+        return fail(state, 'ILLEGAL_TARGET', 'Name a Plan prepared face down at the active Situation.');
+      }
+    }
+  }
   if (preparedPlan) troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== preparedPlan);
   troupe.discard.push(replyCardId);
   local.pending.nightAction!.reply = { planId: replyCardId, ...(targetId ? { targetId } : {}) };
@@ -1244,7 +1363,7 @@ function resolveNightAction(ctx: EngineContext, state: GameState, events: GameEv
       let revealed = false;
       if (na.reply?.targetId) {
         for (const seat of ['troupe','world'] as Seat[]) {
-          const plan = findPreparedPlan(state.players[seat], na.reply.targetId);
+          const plan = findPreparedPlan(state.players[seat], na.reply.targetId, { viewer: 'troupe', situationId: sit.id });
           if (plan && plan.mode === 'placed' && plan.situationId === sit.id && !plan.knownIdentity) {
             plan.knownIdentity = true; emit(state, events, 'ItemRevealed', { planId: plan.instanceId ?? plan.cardId, seat }); revealed = true; break;
           }
