@@ -1135,7 +1135,8 @@ test('CLIENT-UX-VEC-79 stale state: resync, one confirmed retry with the same co
   staleNext = 2;
   await world.getByRole('button', { name: 'Place face up' }).click();
   await banner.getByRole('button', { name: 'Retry last action' }).click({ timeout: 10_000 });
-  await expect(world.getByRole('alert')).toContainText(/game moved on/, { timeout: 10_000 });
+  await expect(world.getByRole('alert')).toContainText(/game moved on.*Review the board and choose again/, { timeout: 10_000 });
+  await expect(world.getByRole('alert')).not.toContainText(/retry/i);
   await expect(banner).toHaveCount(0);
   expect(placed(await seatState(world))).toBe(placed(s1));
 

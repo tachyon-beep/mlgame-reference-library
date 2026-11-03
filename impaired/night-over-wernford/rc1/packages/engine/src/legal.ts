@@ -446,25 +446,37 @@ function evaluate(ctx: EngineContext, state: GameState, seat: Seat, spec: Spec, 
   let complete = true;
   let firstError: string | undefined;
   let ruleError: string | undefined;
+  const record = (command: Command, r: ReduceResult) => {
+    if (r.ok) { if (enumerate) payloads.push(payloadOf(command)); return; }
+    firstError ??= r.error.message;
+    if (r.error.code !== 'ILLEGAL_TARGET') ruleError ??= r.error.message;
+    if (enumerate) rejected.push({ payload: payloadOf(command), reason: r.error.message });
+  };
+  // Phase 1 — options: every group is probed until its first accepted candidate (up to
+  // PER_GROUP_LIMIT), outside the enumeration budget, so `options`/`enabled` never depend on it.
+  const resumeAt: number[] = [];
   for (const group of spec.groups) {
-    let hit = false;
-    for (const command of group.candidates.slice(0, enumerate ? ENUM_LIMIT : PER_GROUP_LIMIT)) {
-      if (enumerate && probes >= ENUM_LIMIT) { complete = false; break; }
-      probes++;
+    let next = 0;
+    const head = group.candidates.slice(0, PER_GROUP_LIMIT);
+    for (; next < head.length; next++) {
+      const command = head[next]!;
       const r = probe(ctx, state, command, seat);
-      if (r.ok) {
-        if (!hit) options.push({ key: group.key, example: command });
-        hit = true;
-        if (!enumerate) break;
-        payloads.push(payloadOf(command));
-        continue;
-      }
-      firstError ??= r.error.message;
-      if (r.error.code !== 'ILLEGAL_TARGET') ruleError ??= r.error.message;
-      if (enumerate) rejected.push({ payload: payloadOf(command), reason: r.error.message });
+      record(command, r);
+      if (r.ok) { options.push({ key: group.key, example: command }); next++; break; }
     }
-    if (enumerate && group.candidates.length > ENUM_LIMIT) complete = false;
+    resumeAt.push(next);
     if (options.length && !spec.listOptions && !enumerate) break;
+  }
+  // Phase 2 — enumeration: the remaining candidates of every group, within ENUM_LIMIT probes.
+  if (enumerate) {
+    spec.groups.forEach((group, g) => {
+      for (let i = resumeAt[g] ?? 0; i < group.candidates.length; i++) {
+        if (probes >= ENUM_LIMIT) { complete = false; return; }
+        probes++;
+        const command = group.candidates[i]!;
+        record(command, probe(ctx, state, command, seat));
+      }
+    });
   }
   const enabled = options.length > 0;
   const reason = enabled ? undefined : (ruleError ?? firstError ?? spec.emptyReason ?? 'No legal choice.');

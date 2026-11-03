@@ -157,7 +157,11 @@ export function situationAccessibleName(data: CardData, state: AnyState, sit: an
     parts.push(`power slot: ${hidden ? 'face-down power' : String(p.rulesName ?? 'power')}${!hidden && p.face === 'down' ? ' (face down)' : ''}, Strain ${p.strain ?? 0}${p.used ? ', used' : ''}${p.broken ? ', broken' : ''}`);
   } else parts.push('power slot empty');
   const support = sit.zone?.support ?? [];
-  parts.push(`support ${support.length} of 4 occupied${support.length ? ` (${support.map((r: any) => (r.face === 'down' && r.rulesName === 'Hidden' ? `face-down ${r.kind}` : String(r.rulesName ?? r.kind)) + (r.used ? ' used' : '')).join(', ')})` : ''}`);
+  parts.push(`support ${support.length} of 4 occupied${support.length ? ` (${support.map((r: any) => {
+    const hidden = r.face === 'down' && (r.definitionId === 'hidden' || r.rulesName === 'Hidden');
+    // The owner sees its own face-down piece's identity, still marked face down (as the power slot is).
+    return (hidden ? `face-down ${r.kind}` : String(r.rulesName ?? r.kind)) + (!hidden && r.face === 'down' ? ' (face down)' : '') + (r.used ? ' used' : '');
+  }).join(', ')})` : ''}`);
   parts.push(sit.zone?.holding ? `holding: ${sit.zone.holding.rulesName} (${sit.zone.holding.controller})` : 'no holding');
   const intel = state?.players?.troupe?.resources?.intelBySituation?.[sit.id] ?? 0;
   if (intel) parts.push(`Intel ${intel}`);

@@ -140,4 +140,8 @@ describe('situationAccessibleName (UX-A11Y-05)', () => {
     const name = situationAccessibleName(data, st, s, 'Test Situation');
     expect(name).toBe('Test Situation, minor Situation, position II of III, Hold at II, unused, power slot: face-down power, Strain 2, used, support 2 of 4 occupied (face-down specialist, Guard), no holding, Intel 1, approach route A sealed, 1 prepared Plan');
   });
+  it("marks the owner's own face-down support specialist as face down", () => {
+    const s = sit({ zone: { powerSlot: null, support: [{ id: 'x', kind: 'specialist', face: 'down', definitionId: 'spec-a', rulesName: 'The Moneylender' }], holding: null } });
+    expect(situationAccessibleName(data, baseState({ situations: [s] }), s, 'Test Situation')).toContain('support 1 of 4 occupied (The Moneylender (face down))');
+  });
 });

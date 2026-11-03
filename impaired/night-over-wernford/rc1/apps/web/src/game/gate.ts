@@ -191,9 +191,43 @@ export function paramGate(legal: LegalDescriptor[] | undefined, commandType: str
   const e = enumerated(legal, commandType);
   if (!e) return OK;
   if (e.payloads.some((p) => payloadMatches(p, params, e.dims))) return OK;
-  const rejection = e.rejected.find((r) => payloadMatches(r.payload, params, e.dims));
+  // A complete enumeration settles it. An incomplete one (probe budget hit) may lack the accepted
+  // payload, so a listed rejection is trusted only when every enumerated parameter is chosen.
+  const fullyChosen = e.dims.every((k) => k in params && params[k] !== '');
+  const rejection = (e.complete || fullyChosen) ? e.rejected.find((r) => payloadMatches(r.payload, params, e.dims)) : undefined;
   if (rejection) return no(rejection.reason);
   return e.complete ? no('That choice is not legal right now.') : OK;
+}
+
+/** The descriptor key of a client command (mirrors the engine's `commandTypeKey`). */
+export function commandKey(command: any): string {
+  if (command?.type === 'DayAction') return `DayAction:${command.action?.kind}`;
+  if (command?.type === 'NightAction') return `NightAction:${command.action?.kind}`;
+  if (command?.type === 'AftermathChoice') return `AftermathChoice:${command.choice?.kind}`;
+  return String(command?.type);
+}
+
+/** A command's parameters without its `type`/`kind` wrapper (the shape of `input.payloads`). */
+export function commandParams(command: any): Params {
+  const inner = command?.type === 'DayAction' || command?.type === 'NightAction' ? command.action : command?.type === 'AftermathChoice' ? command.choice : command;
+  const { type: _t, kind: _k, ...rest } = inner ?? {};
+  return rest;
+}
+
+/**
+ * May a set-aside command be offered for retry (DEC-GAME-10)? Only if the refreshed descriptors still
+ * accept it: its type is enabled and, where the engine enumerates parameters, they match an accepted
+ * payload. (Whether the player still *wants* it is their call — the retry is never automatic.)
+ */
+export function retryGate(legal: LegalDescriptor[] | undefined, command: any): Gate {
+  if (!command) return no('Nothing to retry.');
+  if (!hasLegal(legal)) return OK;
+  const d = findLegal(legal, commandKey(command));
+  if (!d) return no('That action is not available any more.');
+  if (d.enabled === false) return no(d.reason ?? 'That action is not legal any more.');
+  const params = commandParams(command);
+  const e = d.input && Array.isArray(d.input.dims) ? d.input.dims as string[] : null;
+  return e ? paramGate(legal, d.commandType, Object.fromEntries(e.map((k) => [k, params[k]]))) : OK;
 }
 
 /** Build the gate for one viewer: the server's legal descriptors, or the seat rules when none arrived. */
@@ -209,7 +243,8 @@ export function makeGate(state: AnyState, seat: Viewer, legal: LegalDescriptor[]
       if (d.enabled === false) return no(d.reason ?? (d as any).disabledReason ?? 'Not legal right now.');
       if (optionKey !== undefined) {
         const keys = legalOptionKeys(legal, commandType);
-        if (keys && !keys.has(optionKey)) return no('That choice is not legal right now.');
+        // Options are exhaustive per group; still, never disable a key on an enumeration the budget cut short.
+        if (keys && !keys.has(optionKey) && d.input?.payloadsComplete !== false) return no('That choice is not legal right now.');
       }
       if (params) return paramGate(legal, commandType, params);
       return OK;

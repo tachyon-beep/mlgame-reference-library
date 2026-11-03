@@ -70,6 +70,28 @@ describe('C3-6 legalCommands descriptors', () => {
     }
   });
 
+  it('D1: a long grouped list is never truncated by the enumeration budget (50 reserve specialists)', () => {
+    for (const boundFirst of [false, true]) {
+      const s = started();
+      expect(s.activeSeat).toBe('world');
+      s.players.world.resources.supplies = 20;
+      const profile = ctx.data.cardsByFamily('specialist')[0]!;
+      for (let i = 0; i < 50; i++) {
+        // With boundFirst, the first 48 pieces are refused (bound) — 240 rejections before any acceptance.
+        s.reserve.push({ kind: 'specialist', id: `res-${i}`, definitionId: profile.id, rulesName: profile.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, used: false, ...(boundFirst && i < 48 ? { boundTo: 's-x' } : {}) } as any);
+      }
+      const d = listed(s, 'world').find((x) => x.commandType === 'DayAction:RelocatePiece')!;
+      expect(d.enabled).toBe(true);
+      const keys = new Set((d.input!.options as { key: string }[]).map((o) => o.key));
+      for (let i = 0; i < 50; i++) {
+        const id = `res-${i}`;
+        const legalSomewhere = s.situations.filter((x) => x.live).some((x) => reduce(ctx, s, { type: 'DayAction', action: { kind: 'RelocatePiece', pieceId: id, destinationSituationId: x.id } }, 'world').ok);
+        expect(keys.has(id), `${id} listed iff legal (boundFirst=${boundFirst})`).toBe(legalSomewhere);
+      }
+      expect(keys.has('res-49')).toBe(true);
+    }
+  });
+
   it('lists a World hand-Plan intervention at the price the engine charges (surcharge + panel Cheap/Costly), even when unaffordable', () => {
     for (const [position, expected] of [[3, 2], [4, 3]] as const) {
       let s = committed();

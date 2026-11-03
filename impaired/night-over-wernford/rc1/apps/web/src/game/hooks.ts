@@ -5,7 +5,11 @@ import { friendlyError } from './errors.ts';
 import { backoffDelay, CommandSlot, mergeEvents, seedLog } from './net.ts';
 
 const CONNECTION_ERRORS = ['connection error — reconnecting', 'Offline — command not sent. Reconnecting…'];
+/** Shown when the unconfirmed command is kept for a (user-confirmed) retry. */
 export const STALE_NOTICE = 'The game moved on before your command was confirmed — the board has been refreshed. Check it, then retry your last action or choose again.';
+/** Shown when no retry is offered (a retry already went stale, or the command is no longer legal). */
+export const STALE_REVIEW_NOTICE = 'The game moved on before your command was confirmed — the board has been refreshed. Review the board and choose again.';
+const staleNotice = (slot: CommandSlot) => (slot.dropped ? STALE_NOTICE : STALE_REVIEW_NOTICE);
 export const RETRY_ALREADY_APPLIED = 'Your earlier command had already been applied — nothing was repeated.';
 export const IN_FLIGHT_NOTICE = 'Still waiting for the server to confirm your last command.';
 /** An in-flight command with no reply after this long is abandoned so the controls come back. */
@@ -57,6 +61,8 @@ export interface SocketsResult {
   setError: (message: string) => void;
   /** Per-seat: a command was set aside unconfirmed (STALE_STATE / seq-advanced welcome) and may be retried once. */
   retryable: Record<string, boolean>;
+  /** Per-seat: the command set aside for retry (so the UI can check it against the refreshed legal). */
+  retryCommand: Record<string, any>;
   /** User-confirmed retry: resend the set-aside command with its SAME commandId and a fresh expectedSeq. */
   retry: (seat: string) => void;
   /** Forget the set-aside command. */
@@ -83,12 +89,15 @@ export function useGameSockets(session: Session): SocketsResult {
   const slot = (seat: string) => (slots.current[seat] ??= new CommandSlot());
   const [inFlight, setInFlight] = useState<Record<string, boolean>>({});
   const [retryable, setRetryable] = useState<Record<string, boolean>>({});
+  const [retryCommand, setRetryCommand] = useState<Record<string, any>>({});
   const timers = useRef<Record<string, ReturnType<typeof setTimeout> | undefined>>({});
   const syncBusy = useCallback((seat: string) => {
     const busy = slot(seat).busy;
     if (!busy && timers.current[seat]) { clearTimeout(timers.current[seat]); timers.current[seat] = undefined; }
     setInFlight((prev) => (Boolean(prev[seat]) === busy ? prev : { ...prev, [seat]: busy }));
     const can = Boolean(slot(seat).dropped);
+    const dropped = slot(seat).dropped?.command;
+    setRetryCommand((prev) => (prev[seat] === dropped ? prev : { ...prev, [seat]: dropped }));
     setRetryable((prev) => (Boolean(prev[seat]) === can ? prev : { ...prev, [seat]: can }));
   }, []);
 
@@ -148,7 +157,7 @@ export function useGameSockets(session: Session): SocketsResult {
           // Resend an in-flight command only if nothing happened while we were away.
           const r = cmd.onWelcome(data.seq);
           if (r.resend && ws.readyState === 1) ws.send(r.resend);
-          if (r.dropped) setError(STALE_NOTICE);
+          if (r.dropped) setError(staleNotice(cmd));
           syncBusy(seat);
           return;
         }
@@ -166,7 +175,7 @@ export function useGameSockets(session: Session): SocketsResult {
         if (data.type === 'error' && data.code === 'STALE_STATE') {
           // Apply the attached snapshot; never auto-retry — the player may confirm a retry (see CommandSlot).
           applySnapshot(seat, data);
-          setError(STALE_NOTICE);
+          setError(staleNotice(cmd));
           return;
         }
         if (data.type === 'error') setError(friendlyError(data.code, data.message));
@@ -206,5 +215,5 @@ export function useGameSockets(session: Session): SocketsResult {
   };
   const discardRetry = (seat: string) => { slot(seat).discard(); syncBusy(seat); };
   useEffect(() => () => { for (const t of Object.values(timers.current)) if (t) clearTimeout(t); }, []);
-  return { states, legal, events, connected, deadlineAt, error, reclaimed, inFlight, sendTo, setError, retryable, retry, discardRetry };
+  return { states, legal, events, connected, deadlineAt, error, reclaimed, inFlight, sendTo, setError, retryable, retryCommand, retry, discardRetry };
 }

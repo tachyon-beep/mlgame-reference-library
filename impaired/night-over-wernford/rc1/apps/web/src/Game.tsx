@@ -7,7 +7,8 @@ import { CommandPanel } from './game/CommandPanel.tsx';
 import { Dialog, HotseatHideContext } from './game/Dialog.tsx';
 import { describeEvent } from './game/describe.ts';
 import { EventLog } from './game/EventLog.tsx';
-import { useCardData, useGameSockets } from './game/hooks.ts';
+import { STALE_NOTICE, STALE_REVIEW_NOTICE, useCardData, useGameSockets } from './game/hooks.ts';
+import { retryGate } from './game/gate.ts';
 import type { Viewer } from './game/model.ts';
 
 export type Tab = 'board' | 'hand' | 'actions' | 'log';
@@ -57,6 +58,13 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
     prevConnected.current = connected;
   }, [connected]);
   const send = (command: any) => { setResumed(false); sockets.sendTo(viewSeat, command); };
+  // DEC-GAME-10: a set-aside command is offered for one confirmed retry only while the refreshed
+  // legal descriptors still accept it; otherwise the notice says "review the board" and it is dropped.
+  const retryCheck = retryGate(legal, sockets.retryCommand[viewSeat]);
+  const offerRetry = Boolean(sockets.retryable[viewSeat]) && retryCheck.enabled;
+  useEffect(() => {
+    if (sockets.retryable[viewSeat] && legal && !retryCheck.enabled) sockets.discardRetry(viewSeat);
+  }, [sockets.retryable[viewSeat], legal, retryCheck.enabled, viewSeat]);
   const hud = state ? hudView(data, state, viewSeat as Viewer) : null;
   const [tab, setTab] = useState<Tab>('board');
   const [dayTarget, setDayTarget] = useState('');
@@ -162,8 +170,8 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
           {state.pending?.attempt ? `Resumed at step ${state.pending.attempt.step} of the Challenge (${state.pending.attempt.stage} stage) — nothing was repeated.` : 'Reconnected — the board is up to date and nothing was repeated.'}
         </div>
       )}
-      {error && <div className="banner error" role="alert" aria-live="assertive" onClick={() => setError('')}>{error}</div>}
-      {!gated && state && sockets.retryable[viewSeat] && (
+      {error && <div className="banner error" role="alert" aria-live="assertive" onClick={() => setError('')}>{error === STALE_NOTICE && !offerRetry ? STALE_REVIEW_NOTICE : error}</div>}
+      {!gated && state && offerRetry && (
         <div className="banner warn" role="group" aria-label="Unconfirmed action">
           Your last action was not confirmed before the game moved on. Review the board, then
           {' '}<button disabled={!connected || Boolean(sockets.inFlight[viewSeat])} onClick={() => sockets.retry(viewSeat)}>Retry last action</button>
