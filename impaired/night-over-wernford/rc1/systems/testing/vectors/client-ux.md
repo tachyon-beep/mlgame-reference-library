@@ -8,7 +8,7 @@ Purpose: turn the client UX spec and the client API contract into **executable a
 - **Wire** — the command/frames emitted and their sequencing (`CLIENT-API-*`).
 - **Privacy** — what must never appear (DOM, payloads, error text) (`CLIENT-API-40`, `CLIENT-API-99`).
 
-**Execution model:** Playwright E2E against the real server + engine (primary) and Playwright Component/Unit tests against injected frames (secondary). Raw-protocol cases use a test-only WebSocket client to bypass the UI. Fixtures are **scripted event logs** replayed into the server/engine testkit (`architecture.md` §2, `packages/testkit`); until the engine exists, the same vectors can run against a mock server that replays the fixture frames.
+**Execution model:** Playwright E2E against the real server + engine (primary) and Playwright Component/Unit tests against injected frames (secondary). Raw-protocol cases use a test-only WebSocket client to bypass the UI. Fixtures are **scripted event logs** replayed into the server/engine testkit (`architecture.md` §2, `packages/testkit`); until the engine exists, the same vectors can run against a mock server that replays the fixture frames. *As built: `packages/testkit` does not exist and no fixture-replay or mock server is used; client vectors run as Playwright specs (`e2e/*.spec.ts`) driving the real server + engine through the UI (REST `/state`, `/replay` and `/api/data` reads for assertions; Playwright `routeWebSocket` to simulate drops).*
 
 **IDs:** `CLIENT-UX-VEC-nn`. Status of each vector: automatic where noted; `MANUAL` where a human should judge copy/layout.
 

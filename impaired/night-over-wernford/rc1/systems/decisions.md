@@ -59,3 +59,9 @@ Any decision not fixed by the RC1.0 rulebook is recorded here; defaults are chos
 5. **Timer defaults** — none, or 90s per decision for online play?
 6. **Spectator/replay visibility** — public replays allowed after game end?
 7. **Accessibility target** — WCAG AA assumed; any stronger requirement?
+
+## Round-3 decisions recording as-built reality
+
+| ID | Decision | Default | Rationale / impact | Status |
+|---|---|---|---|---|
+| DEC-STACK-10 | RNG as built (supersedes DEC-STACK-06, `architecture.md` DEC-ARCH-04, and the stream layout of `rules/core-loop.md` DEC-CORE-01) | `packages/engine/src/rng.ts`: **sfc32**, its four 32-bit lanes seeded by an FNV-1a-style hash of the seed string, 8 warm-up outputs; Fisher–Yates `shuffle`. The server generates the seed as 16 random bytes in hex (`randomBytes(16)`, 128 bits) at `/start`; it is stored in `state.meta.seed` (stripped by `project()`; `GameStarted` carries only `gameId`/`specVersion`). Two derived streams, not one per domain: `makeRng(seed)` in `createGame` shuffles the minor pool (deal 5) and then the remaining pool (queue 13 / aside) from one stream; ``makeRng(`${seed}:decks`)`` in `FinishOpeningPlacement` shuffles the Troupe deck, then the World deck, from one stream. The RNG is not in `EngineContext`. Server timer defaults (DEC-GAME-07) use a separate sha256-keyed pick, outside the engine. Changing the algorithm or stream layout changes every seeded deal/deck and invalidates recorded replays, so it is left as is | determinism/replay hold (same seed → same deal and decks); per-domain stream separation, which would keep deck order independent of setup-pool changes, is not implemented — deferred | implemented (engine) |

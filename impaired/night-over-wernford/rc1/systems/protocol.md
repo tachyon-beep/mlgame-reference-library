@@ -21,7 +21,7 @@ The seat is fixed by the token the socket was opened with (`/api/tables/:id/sock
 **Server → client (WebSocket)**
 
 ```json
-{ "type": "welcome", "gameId": "...", "seat": "troupe" | "world" | "observer", "seq": 42, "deadlineAt": 1730000000000 | null,
+{ "type": "welcome", "gameId": "...", "seat": "troupe" | "world" | "observer", "seq": 42, "deadlineAt": "2026-11-03T12:00:00.000Z" | null,
   "state": { /* project(state, viewer) or null before start */ }, "legal": [ /* CommandDescriptor[]; [] for observers */ ] }
 { "type": "events", "seq": 44, "events": [ /* per-viewer projected GameEvent[] */ ], "deadlineAt": null,
   "state": { /* ClientState */ }, "legal": [ /* ... */ ], "commandId": "only on a duplicate-commandId replay" }
@@ -36,7 +36,7 @@ Rules as implemented:
 - **Idempotency is checked before `expectedSeq`.** `commandId` is keyed by seat + id with a hash of the command body: a retry of the same body returns an `events` message with `events: []` and the current snapshot (no double effect); reuse with a different body → `BAD_REQUEST`. The last 400 command ids per table are remembered.
 - `expectedSeq` is optional; when present and different from the current `seq` → `STALE_STATE` carrying the fresh snapshot and legal list.
 - An accepted command is persisted (atomic temp-file + rename) **before** anything is broadcast; if persistence fails the sender gets `INTERNAL_INVARIANT` and nothing is broadcast.
-- Every outbound event goes through the engine's per-viewer `project()` sanitiser (live `events` and `/replay` alike): private events reach only their seat, server-only events (e.g. `GameStarted`, which carries the seed) reach nobody, observers get public events only.
+- Every outbound event goes through the engine's per-viewer `project()` sanitiser (live `events` and `/replay` alike): private events reach only their seat, server-only events (e.g. `GameStarted`, payload `{ gameId, specVersion }`) reach nobody; the seed itself lives in `state.meta.seed`, which `project()` strips for every viewer; observers get public events only.
 - `Ping` is answered at the transport layer with `{type:"pong"}`; it is never persisted and never consumes a `seq`.
 - Each `events` broadcast carries the full projected `state` and the seat's `legal` list, so a client never has to patch state from events.
 
@@ -50,7 +50,7 @@ Commands are grouped by phase and validated by the engine (`reduce`). Names are 
 
 ### 2.1 Lobby / game control (REST, implemented)
 
-All bodies and responses are JSON. HTTP errors are `{ "error": "<human message>" }` with status 400 (bad body / bad seat), 403 (bad token, invite or reclaim code; spectators disabled), 404 (unknown table/route), 409 (seat taken, not started, already started, spectator limit), 413 (body > 1 MB), 429 (rate limited, DEC-GAME-08), 500 (persistence failure; the change is rolled back).
+All bodies and responses are JSON. HTTP errors are `{ "error": "<human message>" }` with status 400 (bad body / bad seat), 403 (bad token, invite or reclaim code; spectators disabled), 404 (unknown table/route), 409 (seat taken, `start` before the World seat is filled, game not started, already started, spectator limit), 413 (body > 1 MB), 429 (rate limited, DEC-GAME-08), 500 (persistence failure; the change is rolled back).
 
 | Endpoint | Body / query | Response |
 |---|---|---|
@@ -62,7 +62,7 @@ All bodies and responses are JSON. HTTP errors are `{ "error": "<human message>"
 | `GET /api/tables/:id` | — | public table info `{ gameId, createdAt, seats:{troupe,world} (names), started, phase, allowSpectators }` — never the invite code |
 | `GET /api/tables/:id/state?token=` | seat or spectator token | `{ gameId, seq, deadlineAt, state, legal }` (reconnect/resync snapshot) |
 | `GET /api/tables/:id/replay?token=` | seat or spectator token | `{ gameId, seq, viewer, events, finalState }` — the viewer-projected log |
-| `POST /api/tables/:id/reclaim` | `{ seat, reclaimCode }` | `{ gameId, seat, token }` — rotates the seat token; sockets on the old token get `SEAT_RECLAIMED` and are closed (4001) |
+| `POST /api/tables/:id/reclaim` | `{ seat, reclaimCode }` | `{ gameId, seat, token, reclaimCode }` — rotates the seat token and issues a fresh single-use reclaim code (the old code stops working); sockets on the old token get `SEAT_RECLAIMED` and are closed (4001) |
 | `POST /api/tables/:id/spectate` | `{}` (table must allow spectators and be started) | `{ gameId, viewer:'observer', token, state }` |
 | `WS /api/tables/:id/socket?token=` | seat or spectator token | live channel (§1); an unknown token/table destroys the upgrade |
 
@@ -80,7 +80,7 @@ Engine response: ordered events, then the projected per-viewer state. Illegal co
 
 All events: `{ type, payload, visibility: 'public' | { seat: Seat } | 'server', seq }`; `seq` is assigned by the engine as the event is emitted. Engine events are past tense and immutable.
 
-> **Implementation note (v0.2).** The table below is the v0.1 design vocabulary. The engine emits its own, larger set (about 150 types — e.g. `AttemptDeclared`, `InterventionInvoked`, `SourcesAllocated`, `RequirementsRead`, `StageCleared`, `EndeavourEnded`, `PointRecorded`, `PointsAwarded`, `CycleClosed`); the authoritative list is whatever `packages/engine/src` emits, and the client's `describe.ts` renders the common ones. Setup emits `GameStarted` (**server-only** — it carries the seed), `SituationsDealt`, `QueueCreated`, `AsideSet`, `SeedPowerPlaced`, `ArrivalCreated`, `GatehousePlaced`. Clients must ignore unknown event types.
+> **Implementation note (v0.2).** The table below is the v0.1 design vocabulary. The engine emits its own, larger set (about 150 types — e.g. `AttemptDeclared`, `InterventionInvoked`, `SourcesAllocated`, `RequirementsRead`, `StageCleared`, `EndeavourEnded`, `PointRecorded`, `PointsAwarded`, `CycleClosed`); the authoritative list is whatever `packages/engine/src` emits, and the client's `describe.ts` renders the common ones. Setup emits `GameStarted` (**server-only**; payload `{ gameId, specVersion }` — the seed is not in the event but in `state.meta.seed`, stripped by `project()`), `SituationsDealt`, `QueueCreated`, `AsideSet`, `SeedPowerPlaced`, `ArrivalCreated`, `GatehousePlaced`. Clients must ignore unknown event types.
 
 | Family | Events |
 |---|---|
@@ -128,7 +128,7 @@ Queries must be pure and must not mutate state; queries never accept another sea
 ## 6. Timing, reconnects, spectators
 
 - **Reconnect (implemented):** the client reopens the WebSocket with its token and receives a fresh `welcome` (snapshot + legal + `deadlineAt`); `GET /api/tables/:id/state?token=` returns the same snapshot over REST. There is no `ACK_STATE`; the client applies the snapshot and continues. The production client reconnects automatically with backoff.
-- **Timers:** optional per-table `timerSeconds` (0 = off, max 300) chosen at create. On expiry the server submits the default legal command for the current decision — never a hidden choice. The exact default table is `DEC-GAME-07` in `decisions.md`; a window with no non-inventive default (or whose default the engine would refuse, checked by a dry-run `reduce`) gets no deadline (`deadlineAt: null`). `deadlineAt` (epoch ms or null) is sent on `welcome`, every `events` message and `/state`; timers are re-armed after a server restart.
+- **Timers:** optional per-table `timerSeconds` (0 = off, max 300) chosen at create. On expiry the server submits the default legal command for the current decision — never a hidden choice. The exact default table is `DEC-GAME-07` in `decisions.md`; a window with no non-inventive default (or whose default the engine would refuse, checked by a dry-run `reduce`) gets no deadline (`deadlineAt: null`). `deadlineAt` (ISO-8601 UTC string, e.g. `"2026-11-03T12:00:00.000Z"`, or null) is sent on `welcome`, every `events` message and `/state`; timers are re-armed after a server restart.
 - **Spectators:** opt-in per table (`allowSpectators` at create); `viewer='observer'`; public projection only; any message on an observer socket is answered with `ILLEGAL_COMMAND`. Limits per DEC-GAME-08.
 - **Versioning:** `specVersion` (`RC1.0.0`) is stored in game state and reported by `/health`; the server does **not** currently reject clients by version (the client is served by the same server).
 
@@ -211,7 +211,7 @@ REST additions actually shipped: `POST /api/tables/:id/spectate`, `POST /api/tab
 | Day-turn Intel missing | `SpendIntel` is window-based (Day-turn start / Dusk / step 1b) |
 | Aftermath step 1/3/4 choices | `AftermathChoice` discriminated union (discharge, reward discard, reward placement, panel choice); cap/sacrifice included |
 | Night Reply for Reconnoitre/Regroup | `InvokeReply` |
-| Spectator/hot-seat auth | REST `spectate`/`hotseat`; observers receive public projection only |
+| Spectator/hot-seat auth | REST `spectate` (spectator token); hot-seat has no route — the client creates and joins the table itself and holds both seat tokens (§9.1); observers receive public projection only |
 | Command naming split | §9 names freeze; CORE/CREAT/AFT command tables are mapped 1:1 |
 | Simultaneous secret projection | server projects `pending.recovery` as `{youChoose:boolean, waitingForSeat?}`; destinations revealed only after both |
 | CommandDescriptor shape | implemented by `legalCommands` (DEC-ENGINE-16): `{ commandType, enabled, reason?/disabledReason?, input?: { example?, options? } }` |

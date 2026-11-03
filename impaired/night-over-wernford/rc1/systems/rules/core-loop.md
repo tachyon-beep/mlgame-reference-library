@@ -126,7 +126,7 @@ Full entity model is `domain-model.md`; this is the slice the core-loop reducer 
 7. Set `phaseStep = setup:specialists`, `activeSeat = world`. Emit `DistrictDealt` (payload: starting five with positions, queue card ids PUB, set-aside count PUB, seed placement).
 8. `MatchCreated` is emitted first; on `FinishOpeningPlacement` continue:
 9. Resources: both `supplies=5`; Troupe `vis=2`; scores/recordedPoints/Intel 0; Hold markers unused; no route sealed; reserve/tools/prepared/discards empty (RC1.0 175–179). Emit `ResourcesInitialized`.
-10. Shuffle each player's 40-card deck (separate seeded streams; DEC-CORE-01); each draws 5 (no mulligan). Emit `HandDrawn{seat, count=5}` PUB and `CardDrawn` PRIV per card (RC1.0 181).
+10. Shuffle each player's 40-card deck (separate seeded streams; DEC-CORE-01 — *as built, one shared `${seed}:decks` stream, see DEC-STACK-10*); each draws 5 (no mulligan). Emit `HandDrawn{seat, count=5}` PUB and `CardDrawn` PRIV per card (RC1.0 181).
 11. Emit `GameStarted`, then enter the **first Dawn** (CORE-010).
 
 **Rule CORE-002 — opening specialist placement.** Between `DistrictDealt` and `FinishOpeningPlacement`, the World MAY issue `PlaceOpeningSpecialist{situationId, profileId, faceDown}` up to **three** times (RC1.0 170–173).
@@ -407,7 +407,7 @@ The attempt is an interactive sub-state-machine inside the Night action. Step nu
 
 ## 13. DECISIONS (implementation defaults for manual silences)
 
-- **DEC-CORE-01 — RNG and shuffles.** All shuffles and draws use a seeded PRNG (PCG/xoshiro) from `match.seed` with domain-separated streams (`setup.minorPool`, `setup.remainingPool`, `troupe.deck`, `world.deck`, later randoms). Shuffle = Fisher–Yates. The seed is recorded in `MatchCreated` (SERVER). Justification: engine determinism/replay.
+- **DEC-CORE-01 — RNG and shuffles.** All shuffles and draws use a seeded PRNG (PCG/xoshiro) from `match.seed` with domain-separated streams (`setup.minorPool`, `setup.remainingPool`, `troupe.deck`, `world.deck`, later randoms). Shuffle = Fisher–Yates. The seed is recorded in `MatchCreated` (SERVER). Justification: engine determinism/replay. *Superseded in part by DEC-STACK-10 (`decisions.md`): the engine uses sfc32 with two derived streams — the raw seed for both setup pools (minor deal, then remaining pool, one stream) and `${seed}:decks` for both decks (Troupe shuffled first, then World, one stream); no `MatchCreated` event — the seed is in `state.meta.seed` and `GameStarted` is server-only. Fisher–Yates and seed recording are as specified.*
 - **DEC-CORE-02 — Event/instruction order.** Where one instruction emits multiple events, resolve them in the printed order of the instruction; run the compulsory chain for each event before recording the next. Manual has "no general stack of effects" (RC1.0 1080) so no reordering.
 - **DEC-CORE-03 — Within-position arrival order.** Multiple arrival entries printed at one position resolve left-to-right; across Situations, creation order (RC1.0 1015).
 - **DEC-CORE-04 — Forced-choice legality.** A forced public choice is validated at step 2b after the intervention's Drives/breaks; if no printed option is legal, the choice is recorded as `skipped` and the intervention has no forced-choice effect (costs remain paid). (SPEC-GAP-CORE-01.)

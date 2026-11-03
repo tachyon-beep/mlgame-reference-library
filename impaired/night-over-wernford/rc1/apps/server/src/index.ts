@@ -3,8 +3,11 @@ import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypt
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
-import { CardDatabase } from '@rc1/data';
+import { CardDatabase, type DataValidationResult } from '@rc1/data';
+// Pure data gate (DAT-P1-2); not re-exported from @rc1/data's index, so imported by path.
+import { validateData } from '../../../packages/data/src/validate.ts';
 import {
   createGame, legalFor, makeContext, project, reduce,
   type Command, type CommandError, type EngineContext, type GameEvent, type GameState, type Seat,
@@ -105,7 +108,9 @@ function save(table: TableRecord): boolean {
 
 function json(res: ServerResponse, status: number, body: unknown): void {
   const text = JSON.stringify(body);
-  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'content-length': Buffer.byteLength(text), 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' });
+  // SRV-P3-4: API JSON carries seat/spectator tokens and live state, so it is never cached; no CORS
+  // headers are sent because the client is same-origin (served by this process or via the Vite proxy).
+  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'content-length': Buffer.byteLength(text), 'cache-control': 'no-store' });
   res.end(text);
 }
 
@@ -359,7 +364,7 @@ function authorize(table: TableRecord, seat: Seat, command: Command): CommandErr
 }
 
 async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): Promise<boolean> {
-  if (req.method === 'OPTIONS') { json(res, 204, {}); return true; }
+  if (req.method === 'OPTIONS') { res.writeHead(204, { 'cache-control': 'no-store' }); res.end(); return true; }
   if (url.pathname === '/api/data' && req.method === 'GET') {
     const payload = JSON.stringify({ cards: db.cards, situations: db.situations });
     res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'content-length': Buffer.byteLength(payload), 'cache-control': 'public, max-age=300' });
@@ -446,8 +451,11 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const record = table.seats[seat];
     if (!record || !safeEqual(record.reclaimCode, String(input.reclaimCode ?? '').toUpperCase())) { json(res, 403, { error: 'invalid reclaim code' }); return true; }
     const previous = record.token;
+    const previousCode = record.reclaimCode;
     record.token = newToken();
-    if (!save(table)) { record.token = previous; json(res, 500, { error: 'could not persist seat recovery' }); return true; }
+    // SRV-P1-1: the reclaim code is single-use; a fresh one is issued with the new token.
+    record.reclaimCode = newToken().slice(0, 8).toUpperCase();
+    if (!save(table)) { record.token = previous; record.reclaimCode = previousCode; json(res, 500, { error: 'could not persist seat recovery' }); return true; }
     // A3: sockets authenticated with the old token lose the seat.
     const seatSockets = getSockets(table.id).get(seat);
     for (const ws of [...(seatSockets ?? [])]) {
@@ -456,7 +464,7 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
       send(ws, { type: 'error', code: 'SEAT_RECLAIMED', message: 'This seat was reclaimed with a new token.' });
       ws.close(4001, 'seat reclaimed');
     }
-    json(res, 200, { gameId: table.id, seat, token: record.token });
+    json(res, 200, { gameId: table.id, seat, token: record.token, reclaimCode: record.reclaimCode });
     return true;
   }
   const spectateRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/spectate$/);
@@ -532,16 +540,40 @@ export interface StartOptions {
   port?: number; host?: string; dataDir?: string;
   /** Per-IP limit on create/join/spectate/reclaim; `false` disables. Env RATE_LIMIT=off also disables. */
   rateLimit?: RateLimitOptions | false;
+  /** DAT-P1-2 test hook: replaces the startup data validation gate. */
+  validateData?: () => DataValidationResult;
 }
 
-export function startServer(options: StartOptions = {}): Promise<{ server: ReturnType<typeof createServer>; port: number; close: () => Promise<void> }> {
+let dataValidated = false;
+/** Fail-fast data gate: the bundled card/situation data must pass validation before the server listens. */
+function checkData(validator?: () => DataValidationResult): void {
+  if (!validator && dataValidated) return;
+  const result = (validator ?? validateData)();
+  if (!result.ok) throw new Error(`data validation failed; refusing to start:\n  ${result.errors.join('\n  ')}`);
+  if (!validator) dataValidated = true;
+}
+
+/** Strict port parse for the entrypoint: an integer 0..65535, else undefined. */
+export function parsePort(raw: string | undefined, fallback = 3000): number | undefined {
+  if (raw === undefined || raw.trim() === '') return fallback;
+  if (!/^\d+$/.test(raw.trim())) return undefined;
+  const n = Number(raw);
+  return n <= 65535 ? n : undefined;
+}
+
+export async function startServer(options: StartOptions = {}): Promise<{ server: ReturnType<typeof createServer>; port: number; close: () => Promise<void> }> {
+  const listenPort = options.port ?? 3000;
+  if (!Number.isInteger(listenPort) || listenPort < 0 || listenPort > 65535) throw new Error(`invalid port: ${String(options.port)}`);
+  checkData(options.validateData);
   if (options.dataDir) { dataRoot = resolve(options.dataDir); }
   if (options.rateLimit !== undefined) rateLimit = options.rateLimit || null;
   else if (process.env.RATE_LIMIT === 'off') rateLimit = null;
   loadPersistedTables();
   const server = createServer(async (req, res) => {
-    const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
     try {
+      // SRV-P0-1: fixed base (never the client's Host header), parsed inside the try.
+      let url: URL;
+      try { url = new URL(req.url ?? '/', 'http://localhost'); } catch { throw new HttpError(400, 'malformed request target'); }
       if (serveStatic(req, res, url)) return;
       if (await handleApi(req, res, url)) return;
       json(res, 404, { error: 'not found' });
@@ -554,7 +586,15 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
   // A1: a socket/server error (e.g. oversized frame, 1009) must never crash the process.
   wss.on('error', (err) => console.error('websocket server error', err));
   server.on('upgrade', (req, socket, head) => {
-    const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
+    // SRV-P0-1: nothing in the upgrade path may throw out of this listener (it would kill the process).
+    try { handleUpgradeRequest(req, socket, head); } catch (err) {
+      console.warn('websocket upgrade rejected:', err instanceof Error ? err.message : err);
+      socket.destroy();
+    }
+  });
+  function handleUpgradeRequest(req: IncomingMessage, socket: Duplex, head: Buffer): void {
+    socket.on('error', () => socket.destroy());
+    const url = new URL(req.url ?? '/', 'http://localhost');
     const match = url.pathname.match(/^\/api\/tables\/([^/]+)\/socket$/);
     if (!match) { socket.destroy(); return; }
     const table = tableFor(match[1]!);
@@ -650,11 +690,16 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
       });
       ws.on('close', () => removeSocket(table.id, seat, ws));
     });
-  });
-  return new Promise((resolveP) => {
-    server.listen(options.port ?? 3000, options.host ?? '127.0.0.1', () => {
+  }
+  return new Promise((resolveP, rejectP) => {
+    // SRV-P3-5: a listen failure (EADDRINUSE, EACCES) rejects instead of crashing the process.
+    const onListenError = (err: Error) => { wss.close(); rejectP(err); };
+    server.once('error', onListenError);
+    server.listen(listenPort, options.host ?? '127.0.0.1', () => {
+      server.off('error', onListenError);
+      server.on('error', (err) => console.error('http server error', err));
       const address = server.address();
-      const port = typeof address === 'object' && address ? address.port : (options.port ?? 3000);
+      const port = typeof address === 'object' && address ? address.port : listenPort;
       console.log(`Night Over Wernford RC1.0 dev server listening on http://localhost:${port}`);
       async function close() {
         for (const id of [...timers.keys()]) clearTimer(id);
@@ -669,4 +714,24 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) { startServer({ port: Number(process.env.PORT ?? 3000), dataDir: process.env.DATA_DIR || undefined }); }
+if (isMain) {
+  // SRV-P3-5: a stray exception is logged and the process exits non-zero (state may be inconsistent);
+  // a stray rejection is logged and the server keeps serving.
+  process.on('uncaughtException', (err) => { console.error('FATAL uncaught exception:', err); process.exit(1); });
+  process.on('unhandledRejection', (reason) => { console.error('unhandled promise rejection:', reason); });
+  const port = parsePort(process.env.PORT);
+  if (port === undefined) { console.error(`invalid PORT ${JSON.stringify(process.env.PORT)}: expected an integer 0-65535`); process.exit(1); }
+  startServer({ port, dataDir: process.env.DATA_DIR || undefined }).then(({ close }) => {
+    let closing = false;
+    const shutdown = (signal: string) => {
+      if (closing) return;
+      closing = true;
+      console.log(`${signal} received; closing server`);
+      const force = setTimeout(() => process.exit(1), 10_000);
+      force.unref();
+      close().then(() => process.exit(0), (err) => { console.error('shutdown failed', err); process.exit(1); });
+    };
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => shutdown('SIGINT'));
+  }, (err) => { console.error('server failed to start:', err instanceof Error ? err.message : err); process.exit(1); });
+}

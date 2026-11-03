@@ -32,7 +32,7 @@ Parallel tracks after M2: **engine/cards** and **client** can proceed concurrent
 - pnpm monorepo, TS config, Vitest, ESLint/Prettier, CI.
 - `packages/data`: JSON loaders + schema validation + manifest counts; generated card/situation lookups.
 - `packages/engine`: `GameState` types, event/apply framework, seeded RNG, command registry, `reduce`/`legalCommands`/`project` stubs; setup pipeline (deal five minors at I,II,III,I,II; 13 queue; 12 aside; seed power; opening arrivals; opening specialists; resources; draw five; first Dawn).
-- Minimal server: create/join/start, WS channel, SQLite event log.
+- Minimal server: create/join/start, WS channel, SQLite event log. *(Superseded by DEC-STACK-05: JSON file persistence; SQLite not implemented.)*
 - Gate: setup vectors pass; replay hash deterministic; data validation in CI.
 
 ### M2 — Loop vertical slice, no card effects (≈2 weeks)

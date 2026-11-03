@@ -4,11 +4,14 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { connect as netConnect, createServer as netCreateServer } from 'node:net';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import WebSocket from 'ws';
 import { CardDatabase } from '@rc1/data';
 import { createGame, makeContext, type GameEvent } from '@rc1/engine';
-import { defaultCommandFor, outboundEvents, resetServerMemory, startServer, tableRecordForTests, type TableRecord } from '../src/index.ts';
+import { defaultCommandFor, outboundEvents, parsePort, resetServerMemory, startServer, tableRecordForTests, type TableRecord } from '../src/index.ts';
 
 let dir: string;
 let port: number;
@@ -291,6 +294,127 @@ describe('A6: rate limiting and spectator cap', () => {
     expect((await post(`/api/tables/${t.id}/spectate`, {})).status).toBe(200);
     for (const c of sockets.slice(1)) c.ws.close();
   });
+});
+
+/** Write a raw HTTP request on a TCP socket; resolves with whatever came back before close/timeout. */
+function rawRequest(payload: string, ms = 400): Promise<string> {
+  return new Promise((resolve) => {
+    const s = netConnect(port, '127.0.0.1', () => s.write(payload));
+    let out = '';
+    let done = false;
+    const finish = () => { if (!done) { done = true; s.destroy(); resolve(out); } };
+    s.on('data', (d) => { out += d.toString(); });
+    s.on('error', finish);
+    s.on('close', finish);
+    setTimeout(finish, ms);
+  });
+}
+const healthy = async () => (await fetch(`${base()}/health`)).status;
+
+describe('R3 SRV-P0-1: malformed requests never kill the process', () => {
+  const upgradeHeaders = 'Upgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n';
+  it('HTTP: malformed request target gets 400; malformed Host is ignored', async () => {
+    const a = await rawRequest('GET http://[bad HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n');
+    expect(a).toMatch(/^HTTP\/1\.1 400/);
+    expect(await healthy()).toBe(200);
+    const b = await rawRequest('GET /health HTTP/1.1\r\nHost: [bad\r\nConnection: close\r\n\r\n');
+    expect(b).toMatch(/^HTTP\/1\.1 200/);
+    const c = await rawRequest('GET /%E0%A4%A HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n');
+    expect(c).toMatch(/^HTTP\/1\.1 404/);
+    expect(await healthy()).toBe(200);
+  });
+  it('WebSocket upgrade: malformed Host and malformed target are survived', async () => {
+    const t = await table();
+    // Malformed Host on a valid table/token: the Host header is not used, so the upgrade succeeds.
+    const ok = await rawRequest(`GET /api/tables/${t.id}/socket?token=${t.world} HTTP/1.1\r\nHost: [bad\r\n${upgradeHeaders}\r\n`);
+    expect(ok).toMatch(/^HTTP\/1\.1 101/);
+    expect(await healthy()).toBe(200);
+    const unknown = await rawRequest(`GET /api/tables/x/socket?token=y HTTP/1.1\r\nHost: [bad\r\n${upgradeHeaders}\r\n`);
+    expect(unknown).toBe('');
+    const target = await rawRequest(`GET http://[bad/api/tables/${t.id}/socket HTTP/1.1\r\nHost: x\r\n${upgradeHeaders}\r\n`);
+    expect(target).not.toMatch(/101/);
+    expect(await healthy()).toBe(200);
+  });
+});
+
+describe('R3 SRV-P3-4: token-bearing responses are not cacheable and carry no wildcard CORS', () => {
+  it('sends Cache-Control: no-store and no access-control-allow-origin', async () => {
+    const created = await fetch(`${base()}/api/tables`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    const body = await created.json();
+    const state = await fetch(`${base()}/api/tables/${body.gameId}/state?token=${body.token}`);
+    const replay = await fetch(`${base()}/api/tables/${body.gameId}/replay?token=${body.token}`);
+    const reclaim = await fetch(`${base()}/api/tables/${body.gameId}/reclaim`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ seat: 'troupe', reclaimCode: body.reclaimCode }) });
+    for (const r of [created, state, replay, reclaim]) {
+      expect(r.headers.get('cache-control')).toBe('no-store');
+      expect(r.headers.get('access-control-allow-origin')).toBeNull();
+    }
+  });
+});
+
+describe('R3 SRV-P1-1: reclaim codes are single-use and rotate', () => {
+  it('returns a fresh reclaim code; the old one stops working, the new one works', async () => {
+    const t = await table();
+    const first = await post(`/api/tables/${t.id}/reclaim`, { seat: 'world', reclaimCode: t.worldReclaim });
+    expect(first.status).toBe(200);
+    expect(first.body.reclaimCode).toMatch(/^[0-9A-F]{8}$/);
+    expect(first.body.reclaimCode).not.toBe(t.worldReclaim);
+    expect((await post(`/api/tables/${t.id}/reclaim`, { seat: 'world', reclaimCode: t.worldReclaim })).status).toBe(403);
+    const second = await post(`/api/tables/${t.id}/reclaim`, { seat: 'world', reclaimCode: first.body.reclaimCode });
+    expect(second.status).toBe(200);
+    expect(second.body.reclaimCode).not.toBe(first.body.reclaimCode);
+    // The rotated code is persisted (survives a real reload).
+    await restart();
+    expect((await post(`/api/tables/${t.id}/reclaim`, { seat: 'world', reclaimCode: first.body.reclaimCode })).status).toBe(403);
+    expect((await post(`/api/tables/${t.id}/reclaim`, { seat: 'world', reclaimCode: second.body.reclaimCode })).status).toBe(200);
+  });
+});
+
+describe('R3 SRV-P3-5 / DAT-P1-2: startup failures reject instead of crashing', () => {
+  it('rejects startServer on EADDRINUSE and on an invalid port', async () => {
+    const blocker = netCreateServer();
+    await new Promise<void>((r) => blocker.listen(0, '127.0.0.1', () => r()));
+    const busy = (blocker.address() as { port: number }).port;
+    try {
+      await expect(startServer({ port: busy, dataDir: dir, rateLimit: false })).rejects.toMatchObject({ code: 'EADDRINUSE' });
+    } finally { await new Promise((r) => blocker.close(r)); }
+    await expect(startServer({ port: 70000, dataDir: dir, rateLimit: false })).rejects.toThrow(/invalid port/);
+    await expect(startServer({ port: 1.5, dataDir: dir, rateLimit: false })).rejects.toThrow(/invalid port/);
+    expect(parsePort(undefined)).toBe(3000);
+    expect(parsePort('8080')).toBe(8080);
+    for (const bad of ['abc', '-1', '65536', '80x', '1e3']) expect(parsePort(bad)).toBeUndefined();
+    expect(await healthy()).toBe(200);
+    // startServer reloaded tables from disk; restart for a clean, consistent in-memory state.
+    await restart();
+  });
+
+  it('refuses to start when data validation fails', async () => {
+    const failing = () => ({ ok: false, checks: [{ name: 'unique card ids', ok: false }], errors: ['unique card ids'] });
+    await expect(startServer({ port: 0, dataDir: dir, rateLimit: false, validateData: failing })).rejects.toThrow(/data validation failed[\s\S]*unique card ids/);
+    expect(await healthy()).toBe(200);
+  });
+
+  it('entrypoint: invalid PORT exits non-zero; SIGTERM closes gracefully', async () => {
+    const entry = fileURLToPath(new URL('../src/index.ts', import.meta.url));
+    const tsx = fileURLToPath(new URL('../../../node_modules/.bin/tsx', import.meta.url));
+    const dataDir = mkdtempSync(join(tmpdir(), 'now-server-entry-'));
+    const run = (env: Record<string, string>, onOut?: (text: string, kill: () => void) => void) => new Promise<{ code: number | null; out: string }>((resolve) => {
+      const child = spawn(tsx, [entry], { env: { ...process.env, DATA_DIR: dataDir, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
+      let out = '';
+      const onData = (d: Buffer) => { out += d.toString(); onOut?.(out, () => child.kill('SIGTERM')); };
+      child.stdout.on('data', onData);
+      child.stderr.on('data', onData);
+      child.on('exit', (code) => resolve({ code, out }));
+    });
+    try {
+      const bad = await run({ PORT: 'abc' });
+      expect(bad.code).toBe(1);
+      expect(bad.out).toMatch(/invalid PORT/);
+      let signalled = false;
+      const term = await run({ PORT: '0' }, (text, kill) => { if (!signalled && /listening on/.test(text)) { signalled = true; kill(); } });
+      expect(term.out).toMatch(/SIGTERM received/);
+      expect(term.code).toBe(0);
+    } finally { rmSync(dataDir, { recursive: true, force: true }); }
+  }, 30_000);
 });
 
 describe('A7: persistence is a real reload from disk', () => {

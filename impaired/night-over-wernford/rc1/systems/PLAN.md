@@ -35,11 +35,11 @@ These are defaults so the spec is concrete; they are flagged decisions (see §7)
 | Server | Node (`apps/server`) — authoritative game host, WebSocket + REST lobby, event log persistence | hidden information and anti-cheat require server authority |
 | Client | React + Vite (`apps/web`) — table, hand, situation panels, challenge wizard, log | browser-first, fast iteration |
 | State | event-sourced: commands → validated events → deterministic state projection; snapshots for reconnect | replay, audit, tests |
-| Persistence | SQLite for v1 (event log + snapshots + seats) | zero-ops, upgradeable |
+| Persistence | SQLite for v1 (event log + snapshots + seats) — *superseded by DEC-STACK-05: v1 ships a JSON file per table (state incl. event log, seats, tokens) in the server data dir; SQLite deferred* | zero-ops, upgradeable |
 | Auth | invite-link + display name, no accounts in v1 | playable quickly |
 | Hidden information | server redaction per viewer; clients never receive private data they cannot know | core requirement of the game |
 | Tests | Vitest for engine + data validation; Playwright for the vertical slice | engine truth + UI regression |
-| RNG | seeded PRNG (PCG/xoshiro) injected via engine context; seed recorded in event log | deterministic replay |
+| RNG | seeded PRNG (PCG/xoshiro) injected via engine context; seed recorded in event log — *superseded by DEC-STACK-10: sfc32 derived from `state.meta.seed` inside the engine (not injected via context); seed recorded in state, not the event log* | deterministic replay |
 
 **Non-goals for v1:** AI opponent, matchmaking, campaigns, art production, tournament tooling, mobile-native apps, asynchronous play.
 
@@ -115,7 +115,7 @@ These are defaults so the spec is concrete; they are flagged decisions (see §7)
 | D1 | Stack | TypeScript monorepo (engine/data/server/web) |
 | D2 | Play mode v1 | Two-player online by invite, plus local hot-seat for development |
 | D3 | Authority | Server-authoritative; engine deterministic; client only proposes commands |
-| D4 | Persistence | SQLite event log + snapshots; upgrade path to Postgres |
+| D4 | Persistence | SQLite event log + snapshots; upgrade path to Postgres — *superseded by DEC-STACK-05 (JSON file persistence in v1)* |
 | D5 | Auth | Invite links + display names, no accounts |
 | D6 | UI scope v1 | Card faces rendered from data (no art), table + hands + panels + log |
 | D7 | Rule enforcement | Engine enforces legality; UI disables illegal actions but never solely relies on it |

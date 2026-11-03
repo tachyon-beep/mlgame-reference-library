@@ -5,13 +5,13 @@ Each scenario is implemented as an automated test (engine integration and/or Pla
 
 ## Test gates (must all be green)
 
-1. `python3 systems/data/tools/validate.py` → 60/60 PASS (data + counts + source trace).
+1. `python3 systems/data/tools/validate.py` → 60/60 PASS (data + counts + source trace). *Status: passes when run locally, but **not run in CI** (a CI step is pending in a round-3 batch); CI's data gate is the TypeScript `npm run validate:data` (`packages/data/src/validate-cli.ts`), a separate, smaller check set.*
 2. Engine vectors: CORE 58, CREAT 52, AFT 57 → all pass; determinism replay hash equality.
-3. Client/UX vectors: 103 → all pass in Playwright (desktop + tablet viewport).
+3. Client/UX vectors: 103 → all pass in Playwright (desktop + tablet viewport). *Status: partially implemented — only some CLIENT-UX vectors have e2e tests (see `VECTOR-COVERAGE.md`); CI runs the Playwright `desktop` project only (`tablet`/`phone` projects exist in `playwright.config.ts` but run only locally).*
 4. Redaction fuzz: no client payload contains `private:other` or `server` fields (generated from visibility schema).
 5. Replay: every E2E game replays to an identical state hash.
-6. Accessibility smoke: keyboard-only path through a full turn; axe AA scan on main screens.
-7. Performance: 10-cycle replay <50 ms engine; command <5 ms; UI action <100 ms.
+6. Accessibility smoke: keyboard-only path through a full turn; axe AA scan on main screens. *Status: partial — e2e has keyboard tests (lobby reachability/labels; a keyboard Day action with live error announcement), not a full keyboard-only turn; **no axe scan** (axe is not a dependency). Aspirational.*
+7. Performance: 10-cycle replay <50 ms engine; command <5 ms; UI action <100 ms. *Status: aspirational — no performance test or benchmark exists.*
 
 ## Scenarios
 
