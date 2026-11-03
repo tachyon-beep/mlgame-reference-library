@@ -78,7 +78,9 @@ describe('dev server (M1)', () => {
 
 describe('dev table page', () => {
   it('serves the hot-seat table and exposes a health check', async () => {
-    const page = await fetch(`http://127.0.0.1:${port}/`);
+    const page = await fetch(`http://127.0.0.1:${port}/dev`);
+    const root = await fetch(`http://127.0.0.1:${port}/`);
+    expect([200, 404]).toContain(root.status);
     expect(page.status).toBe(200);
     const html = await page.text();
     expect(html).toContain('Night Over Wernford');

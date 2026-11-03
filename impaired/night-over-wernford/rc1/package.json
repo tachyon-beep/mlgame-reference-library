@@ -15,7 +15,9 @@
     "sync:data": "node scripts/sync-data.mjs",
     "dev:server": "tsx apps/server/src/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "vectors:coverage": "node scripts/vector-coverage.mjs"
+    "vectors:coverage": "node scripts/vector-coverage.mjs",
+    "dev:web": "npm run dev --workspace @rc1/web",
+    "build:web": "npm run build --workspace @rc1/web"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

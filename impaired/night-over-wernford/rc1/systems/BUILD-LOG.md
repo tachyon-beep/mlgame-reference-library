@@ -92,6 +92,17 @@ Done so far:
 - [x] Server test suite covers state/replay auth, spectator projection/command rejection and restart persistence (84 tests total).
 - [ ] Turn timers, seat rejoin tokens/expiry, reconnection UX in client, async/multi-device support.
 
+## M5 — production React client — **STARTED**
+
+- [x] Vite + React TS app in `apps/web` (`npm run dev:web`, `npm run build:web`).
+- [x] Lobby: create table, join by invite, spectate; localStorage session/resume.
+- [x] Live game shell over WebSocket: reconnect snapshot, state/legal/event updates, leave.
+- [x] Board: players/resources/scores, Situations with power/support/holding/seals/Intel/attachments, raw-state inspector, event log.
+- [x] Command UI: setup specialists, Dawn refill/recovery, Day basics, Dusk discard/commit/decline, Night actions and Challenge step panels (Intel, intervention, forced choice, Reply, allocation, outcome), Aftermath discharge, end screen, advanced JSON command console.
+- [x] Server serves the built client at `/` with `/dev` retaining the plain dev table; CI builds the client.
+- [ ] Visual polish/UX spec fidelity, replay viewer, reconnect/replay UI states, accessibility/tablet pass.
+- [ ] Client-vector Playwright suite (CLIENT-UX-VEC 103 vectors).
+
 ## Next: M2 continued — Night/Challenge
 
 Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Night beats, Challenge 1→7, Aftermath 1→8), vector harness bound to `systems/testing/vectors/core-loop.md`, and the hot-seat dev UI.

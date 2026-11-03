@@ -35,7 +35,8 @@ npm install
 npm run validate:data
 npm run typecheck
 npm test
-npm run dev:server          # dev table at http://localhost:3000
+npm run dev:server          # production client at http://localhost:3000 (dev table: /dev)
+npm run dev:web             # Vite client dev server (proxy to the game server)
 ```
 
 The TypeScript monorepo contains `packages/data` (RC1.0 datasets + validation), `packages/engine` (deterministic setup pipeline, reducer, per-seat projection, replay hash), and `apps/server` (REST lobby + WebSocket game channel + M1 dev table). Milestone status and next steps: [`systems/BUILD-LOG.md`](systems/BUILD-LOG.md).

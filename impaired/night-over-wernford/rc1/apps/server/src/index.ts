@@ -12,6 +12,7 @@ import {
 
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = resolve(here, '../../../apps/web/public');
+const webDist = resolve(here, '../../web/dist');
 let dataRoot = resolve(here, '../data');
 
 export interface SeatRecord { name: string; token: string }
@@ -214,15 +215,40 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
   return false;
 }
 
+const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+
 function serveStatic(req: IncomingMessage, res: ServerResponse, url: URL): boolean {
   if (req.method !== 'GET' && req.method !== 'HEAD') return false;
-  if (url.pathname !== '/' && url.pathname !== '/index.html') return false;
-  const file = join(webRoot, 'index.html');
-  if (!existsSync(file)) { res.writeHead(404); res.end('dev UI not built'); return true; }
-  const html = readFileSync(file);
-  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': html.length });
-  res.end(req.method === 'HEAD' ? undefined : html);
-  return true;
+  // Development table (single-file, no build required).
+  if (url.pathname === '/dev') {
+    const file = join(webRoot, 'index.html');
+    if (!existsSync(file)) { res.writeHead(404); res.end('dev UI missing'); return true; }
+    const html = readFileSync(file);
+    res.writeHead(200, { 'content-type': MIME['.html']!, 'content-length': html.length });
+    res.end(req.method === 'HEAD' ? undefined : html);
+    return true;
+  }
+  // Production React client (apps/web/dist); falls back to the plain dev page if not built.
+  if (url.pathname === '/' || url.pathname.startsWith('/assets/') || url.pathname === '/index.html') {
+    const built = join(webDist, url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\//, ''));
+    if (existsSync(built)) {
+      const data = readFileSync(built);
+      const ext = built.slice(built.lastIndexOf('.'));
+      res.writeHead(200, { 'content-type': MIME[ext] ?? 'application/octet-stream', 'content-length': data.length });
+      res.end(req.method === 'HEAD' ? undefined : data);
+      return true;
+    }
+    if (url.pathname === '/') {
+      const fallback = join(webRoot, 'index.html');
+      if (!existsSync(fallback)) { res.writeHead(404); res.end('client not built'); return true; }
+      const html = readFileSync(fallback);
+      res.writeHead(200, { 'content-type': MIME['.html']!, 'content-length': html.length });
+      res.end(req.method === 'HEAD' ? undefined : html);
+      return true;
+    }
+    res.writeHead(404); res.end('not found'); return true;
+  }
+  return false;
 }
 
 export interface StartOptions { port?: number; host?: string; dataDir?: string }
