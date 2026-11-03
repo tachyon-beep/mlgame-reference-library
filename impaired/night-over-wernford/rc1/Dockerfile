@@ -17,7 +17,8 @@ FROM ${NODE_IMAGE} AS run
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY packages packages
-# (test code and the test-only @rc1/testkit sources are removed after install; its package.json stays for the workspace link)
+# (test code — packages/*/test, apps/server/test — and the test-only @rc1/testkit sources are removed after install;
+# testkit's package.json stays for the workspace link)
 COPY apps/server apps/server
 COPY apps/web/package.json apps/web/package.json
 COPY apps/web/public apps/web/public
@@ -26,8 +27,11 @@ COPY --from=build /app/apps/web/dist apps/web/dist
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund \
  && npm install -g --no-audit --no-fund "tsx@$(node -p "require('./package-lock.json').packages['node_modules/tsx'].version")" \
  && npm cache clean --force \
- && rm -rf packages/*/test packages/testkit/src \
- && mkdir -p /data && chown node:node /data
+ && rm -rf packages/*/test packages/testkit/src apps/server/test \
+ && chmod -R a+rX,go-w /app \
+ && mkdir -p /data && chown node:node /data && chmod 700 /data
+# ↑ R5 NEW-10: COPY keeps the build host's file modes; a 0600 file (e.g. a generated schema) would be unreadable by
+# the non-root `node` user and the server would fail to start. Normalise to world-readable, root-owned, not writable.
 
 # GIT_SHA is informational (recorded in table files). Replay-verdict caching keys on a content hash of the
 # shipped engine/data/server sources computed at startup, so an empty GIT_SHA cannot bypass re-verification.
@@ -40,6 +44,8 @@ ENV NODE_ENV=production \
 VOLUME ["/data"]
 EXPOSE 3000
 USER node
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+# start-period: boot replays only games in progress whose cached verdict is stale (after an engine/data/server change,
+# ~0.1 s per game); finished games verify lazily. 60 s leaves room for a few hundred live games on a small host.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
 CMD ["tsx", "apps/server/src/index.ts"]
