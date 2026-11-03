@@ -215,6 +215,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
     case 'PreparePlan': {
       const card = p.hand.includes(action.cardId) ? cardOf(ctx, action.cardId) : undefined;
       if (!card) return fail(state, 'ILLEGAL_TARGET', 'That card is not in your hand.');
+      if (card.family !== 'troupePlan' && card.family !== 'worldPlan') return fail(state, 'ILLEGAL_COMMAND', 'Only Plans can be prepared; powers, tools and attachments are deployed.');
       const windowKind = (card.window as any)?.kind;
       if (windowKind === 'dayAction' || windowKind === 'dayOnly') return fail(state, 'ILLEGAL_COMMAND', 'Day-only Plans cannot be prepared.');
       if (windowKind !== 'reply' && windowKind !== 'intervention') return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no Night window.');
