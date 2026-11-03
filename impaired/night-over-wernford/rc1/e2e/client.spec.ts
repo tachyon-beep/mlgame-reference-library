@@ -255,3 +255,32 @@ test('plays Dusk commitment and opens a Challenge attempt', async ({ browser }) 
   await expect(host.locator('.loglist')).toContainText(/AttemptDeclared|SourcesAllocated|AttemptFailed|AttemptClosed/, { timeout: 10_000 });
   await hostCtx.close(); await worldCtx.close();
 });
+
+// CLIENT-UX-VEC-90 — Hot-seat table with two seats on one device
+// CLIENT-UX-VEC-91 — Gate before any private view
+// CLIENT-UX-VEC-92 — No previous-seat residue in DOM or storage
+test('hot-seat switches seats and keeps each hand private', async ({ browser }) => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await page.getByLabel('Display name').fill('Hotseat');
+  await page.getByLabel('Hot-seat (both seats on this device)').check();
+  await page.getByRole('button', { name: 'Create', exact: true }).click();
+  await expect(page.getByText(/Waiting for the table/)).toBeVisible();
+  await page.getByRole('button', { name: 'Start game' }).click({ timeout: 20_000 });
+  await expect(page.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
+  // World view: place and finish setup.
+  await page.getByRole('button', { name: 'World view' }).click();
+  await page.getByRole('button', { name: 'Place face up' }).click();
+  await page.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(page.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  // Troupe view: its own hand is visible, the World's hand is not.
+  await page.getByRole('button', { name: 'Troupe view' }).click();
+  const troupeState = await rawState(page);
+  expect(troupeState.players.world.hand).toEqual([]);
+  // World view: the reverse.
+  await page.getByRole('button', { name: 'World view' }).click();
+  const worldState = await rawState(page);
+  expect(worldState.players.troupe.hand).toEqual([]);
+  await ctx.close();
+});

@@ -6,7 +6,10 @@ export interface Session {
   token: string;
   seat: Seat | 'observer';
   name?: string;
+  worldToken?: string;
+  hotseat?: boolean;
 }
+
 
 export interface TableInfo {
   gameId: string;

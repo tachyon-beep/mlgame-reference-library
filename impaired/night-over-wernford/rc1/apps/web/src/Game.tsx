@@ -22,46 +22,83 @@ function situationName(data: { byId: Record<string, any> }, id: string): string 
   return data.byId[id]?.name ?? id;
 }
 
-function useGameSocket(session: Session) {
-  const [state, setState] = useState<AnyState>(null);
-  const [legal, setLegal] = useState<any[]>([]);
-  const [events, setEvents] = useState<any[]>([]);
+interface SocketsResult {
+  states: Record<string, any>;
+  legal: Record<string, any[]>;
+  events: Record<string, any[]>;
+  connected: boolean;
+  error: string;
+  sendTo: (seat: string, command: any) => void;
+  setError: (message: string) => void;
+}
+
+function useGameSockets(session: Session): SocketsResult {
+  const seats = useMemo(() => {
+    if (session.seat === 'observer') return ['observer'];
+    if (session.hotseat && session.worldToken) return ['troupe', 'world'];
+    return [session.seat];
+  }, [session.seat, session.hotseat, session.worldToken]);
+  const [states, setStates] = useState<Record<string, any>>({});
+  const [legal, setLegal] = useState<Record<string, any[]>>({});
+  const [events, setEvents] = useState<Record<string, any[]>>({});
   const [error, setError] = useState('');
   const [connected, setConnected] = useState(false);
-  const wsRef = useRef<WebSocket | null>(null);
+  const sockets = useRef<Record<string, WebSocket>>({});
 
   useEffect(() => {
     let closed = false;
-    const ws = new WebSocket(socketUrl(session.gameId, session.token));
-    wsRef.current = ws;
-    ws.onopen = () => setConnected(true);
-    ws.onclose = () => { if (!closed) setConnected(false); };
-    ws.onerror = () => setError('connection error');
-    ws.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      if (data.type === 'welcome') { setState(data.state); setLegal(data.legal ?? []); }
-      if (data.type === 'events') {
-        setState(data.state); setLegal(data.legal ?? []);
-        setEvents((prev) => {
-          const known = new Set(prev.map((e) => e.seq));
-          return [...prev, ...(data.events ?? []).filter((e: any) => !known.has(e.seq))];
-        });
-      }
-      if (data.type === 'error') setError(`${data.code}: ${data.message}`);
+    const tokens: Record<string, string> = {
+      troupe: session.token,
+      world: session.hotseat && session.worldToken ? session.worldToken : session.token,
+      observer: session.token,
     };
-    return () => { closed = true; ws.close(); };
-  }, [session.gameId, session.token]);
+    let openCount = 0;
+    for (const seat of seats) {
+      const ws = new WebSocket(socketUrl(session.gameId, tokens[seat]!));
+      sockets.current[seat] = ws;
+      ws.onopen = () => { openCount += 1; if (openCount === seats.length) setConnected(true); };
+      ws.onclose = () => { if (!closed) setConnected(false); };
+      ws.onerror = () => setError('connection error');
+      ws.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        if (data.type === 'welcome') {
+          setStates((prev) => ({ ...prev, [seat]: data.state }));
+          setLegal((prev) => ({ ...prev, [seat]: data.legal ?? [] }));
+        }
+        if (data.type === 'events') {
+          setStates((prev) => ({ ...prev, [seat]: data.state }));
+          setLegal((prev) => ({ ...prev, [seat]: data.legal ?? [] }));
+          setEvents((prev) => {
+            const known = new Set((prev[seat] ?? []).map((e) => e.seq));
+            return { ...prev, [seat]: [...(prev[seat] ?? []), ...(data.events ?? []).filter((e: any) => !known.has(e.seq))] };
+          });
+        }
+        if (data.type === 'error') setError(`${data.code}: ${data.message}`);
+      };
+    }
+    return () => { closed = true; for (const seat of seats) sockets.current[seat]?.close(); };
+  }, [session.gameId, session.token, session.worldToken, session.hotseat, session.seat, seats]);
 
-  const send = (command: any) => {
-    if (!wsRef.current || wsRef.current.readyState !== 1) { setError('Not connected.'); return; }
-    wsRef.current.send(JSON.stringify({ type: 'command', command }));
+  const sendTo = (seat: string, command: any) => {
+    const ws = sockets.current[seat];
+    if (!ws || ws.readyState !== 1) { setError('Not connected.'); return; }
+    ws.send(JSON.stringify({ type: 'command', command }));
   };
-  return { state, legal, events, error, connected, send, setError };
+  return { states, legal, events, connected, error, sendTo, setError };
 }
 
 export function Game({ session, onLeave }: { session: Session; onLeave: () => void }) {
-  const { state, legal, events, error, connected, send, setError } = useGameSocket(session);
+  const sockets = useGameSockets(session);
   const data = useCardData();
+  const [viewSeat, setViewSeat] = useState<string>(session.seat === 'observer' ? 'observer' : session.hotseat ? 'troupe' : session.seat);
+  useEffect(() => { setViewSeat(session.seat === 'observer' ? 'observer' : session.hotseat ? 'troupe' : session.seat); }, [session.gameId, session.hotseat, session.seat]);
+  const state = sockets.states[viewSeat] ?? sockets.states[session.seat] ?? Object.values(sockets.states)[0] ?? null;
+  const legal = sockets.legal[viewSeat] ?? [];
+  const events = sockets.events[viewSeat] ?? [];
+  const error = sockets.error;
+  const connected = sockets.connected;
+  const setError = sockets.setError;
+  const send = (command: any) => sockets.sendTo(viewSeat, command);
   const [table, setTable] = useState<TableInfo | null>(null);
   const [starting, setStarting] = useState(false);
   const [replay, setReplay] = useState<{ events: any[] } | null>(null);
@@ -88,8 +125,13 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
         <div><strong>Night Over Wernford</strong> <span className="muted">RC1.0</span></div>
         <div className="muted">{session.seat === 'observer' ? 'Observer' : `Playing ${session.seat}`} · {connected ? 'live' : 'offline'}</div>
         <div className="muted">{state ? `${state.phase.kind}${state.phase.stage ? ':' + state.phase.stage : ''} · cycle ${state.meta.cycle} · active ${state.activeSeat ?? '—'}` : 'not started'}</div>
-        {state && <span className={'pill ' + (state.activeSeat === session.seat ? 'turn' : '')}>{state.activeSeat === session.seat ? 'Your turn' : state.activeSeat ? `Waiting for ${state.activeSeat}` : ''}</span>}
-        {state && <button onClick={async () => { setReplayError(''); try { const r = await api.replay(session.gameId, session.token); setReplay(r); } catch (e) { setReplayError((e as Error).message); } }}>Replay</button>}
+        {session.hotseat && (
+          <span className="row" role="group" aria-label="Hot-seat viewer">
+            {(['troupe','world'] as const).map((s) => <button key={s} aria-pressed={viewSeat === s} onClick={() => setViewSeat(s)}>{s === 'troupe' ? 'Troupe' : 'World'} view</button>)}
+          </span>
+        )}
+        {state && <span className={'pill ' + (state.activeSeat === viewSeat ? 'turn' : '')}>{state.activeSeat === viewSeat ? 'Your turn' : state.activeSeat ? `Waiting for ${state.activeSeat}` : ''}</span>}
+        {state && <button onClick={async () => { setReplayError(''); try { const r = await api.replay(session.gameId, viewSeat === 'world' && session.worldToken ? session.worldToken : session.token); setReplay(r); } catch (e) { setReplayError((e as Error).message); } }}>Replay</button>}
         <button onClick={onLeave}>Leave</button>
       </header>
       {!connected && state && <div className="banner warn">Connection lost — <button onClick={() => location.reload()}>Reconnect</button> actions may fail until reconnected.</div>}
@@ -114,9 +156,9 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
       )}
       {state && (
         <div className="layout">
-          <Board state={state} session={session} data={data} />
+          <Board state={state} session={{ ...session, seat: viewSeat as any }} data={data} />
           <aside className="side">
-            <CommandPanel state={state} legal={legal} session={session} send={send} data={data} />
+            <CommandPanel state={state} legal={legal} session={{ ...session, seat: viewSeat as any }} send={send} data={data} />
               <EventLog events={events} />
           </aside>
         </div>
