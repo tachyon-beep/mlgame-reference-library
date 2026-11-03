@@ -138,7 +138,8 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 - [x] **Client playability round 1:** Night Reply prompt (prepared/hand), World Dusk discard, acting-seat control gating, hot-seat projection fix, card body text and route requirement display; e2e added.
 - [x] **Card/effect interpreter round 1:** five formerly inert cards are parsed/usable (choice raises, replace, exchange); Gossip add-and-reduce, Potent, Preparations upgrade, suppression preconditions and named Plan reveal fixed; client forms added.
 - [x] **Rules medium batch:** Hire control, Enhance profile levels, create-name check, hidden Dusk discards, World Plan unbinding, first-summon wins, Relocate attachment following, Prevent effort release, Regroup/Stun fixes, satisfied-clause concession, Workshop Drive, attachment cleanup, projection event sanitization.
-- [ ] Full printed-window matching, remaining client composers/log readability, docs corrections.
+- [x] **Printed windows/reward placement:** stage/capability window preconditions checked for Plans and sources; World reward placement must fill free zones before reserve and cannot duplicate a zone.
+- [ ] Remaining client composers/log readability, docs corrections, remaining edge rules.
 
 ## Language consolidation audit
 

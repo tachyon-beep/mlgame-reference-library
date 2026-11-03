@@ -979,6 +979,10 @@ export function handleAftermathChoice(ctx: EngineContext, state: GameState, acto
   if (choice.kind === 'worldRewards') {
     if (decision.kind !== 'worldRewards') return fail(state, 'ILLEGAL_COMMAND', 'Not a reward-placement decision.');
     if (choice.placements.length !== decision.rewards.length) return fail(state, 'ILLEGAL_COMMAND', 'Place every reward exactly once.');
+    const freeZones = liveSituations(local).filter((s) => !s.zone.holding).length;
+    const toReserve = choice.placements.filter((p) => !p.situationId).length;
+    if (toReserve > Math.max(0, decision.rewards.length - freeZones)) return fail(state, 'ILLEGAL_TARGET', 'Rewards must use free live zones before the reserve.');
+    const usedZones = new Set<string>();
     const rewardsLeft = [...decision.rewards];
     for (const p of choice.placements) {
       if (!rewardsLeft.includes(p.definitionId)) return fail(state, 'ILLEGAL_COMMAND', 'Invalid reward placement list.');
@@ -989,6 +993,8 @@ export function handleAftermathChoice(ctx: EngineContext, state: GameState, acto
         const sit = local.situations.find((s) => s.id === p.situationId && s.live);
         if (!sit) return fail(state, 'ILLEGAL_TARGET', 'Reward destination must be a live Situation.');
         if (sit.zone.holding) return fail(state, 'ILLEGAL_TARGET', 'That zone already has a holding.');
+        if (usedZones.has(sit.id)) return fail(state, 'ILLEGAL_TARGET', 'Two rewards cannot use the same zone.');
+        usedZones.add(sit.id);
         const ref: PermanentRef = { kind: 'holding', id: `hold-${++local.tokenCounter}`, definitionId: def.id, rulesName: def.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'reward', assignedTo: sit.id };
         sit.zone.holding = ref;
         emit(local, events, 'RewardHoldingGained', { definitionId: def.id, controller: 'world', destination: 'zone', situationId: sit.id });

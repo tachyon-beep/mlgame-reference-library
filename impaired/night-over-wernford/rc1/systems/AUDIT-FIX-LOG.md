@@ -86,6 +86,15 @@ Remaining in this group: R6 full window/location checks for every intervention/R
 - [x] **Projection:** event payloads linked to face-down pieces are sanitized to `hidden`/`Hidden`; test covers reserve/relocation/recovery events. Panel cheap/costly and forced-choice option names fixed.
 - [ ] Still open: attachment-follow on anchor removal of the host itself in all paths, full printed-window matching, Unique reserve edge, reward placement edge, legal-command affordability, remaining client composers and docs.
 
+## Round 8 — printed windows, rewards, remaining medium rules
+
+**Status: suite 268 green; build clean.**
+
+- [x] **Printed window matching:** Plan/source window text is checked for stage-restricted windows, explicit “requiring <capability>” prerequisites, and anchor/stage-Challenge type. Applies to prepared/hand interventions and Replies.
+- [x] **World reward placement:** rewards must use free live zones before reserve, and may not stack two rewards in one zone; test helpers/vectors updated to the rule.
+- [x] **Dusk discard tests** updated for hidden-until-both-submit semantics.
+- [x] **Enhance test** now expects the corrected profile level (printed 1 + 1 = 2).
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.

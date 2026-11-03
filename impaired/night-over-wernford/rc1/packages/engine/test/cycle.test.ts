@@ -73,7 +73,10 @@ function resolveAftermathDecisions(state: GameState): GameState {
   while (guard++ < 30 && s.phase.kind === 'aftermath' && s.aftermath?.decision) {
     const d: any = s.aftermath.decision;
     if (d.kind === 'troupeReward') s = apply(s, { type: 'AftermathChoice', choice: { kind: 'troupeReward' } }, 'troupe');
-    else if (d.kind === 'worldRewards') s = apply(s, { type: 'AftermathChoice', choice: { kind: 'worldRewards', placements: d.rewards.map((definitionId: string) => ({ definitionId, situationId: null })) } }, 'world');
+    else if (d.kind === 'worldRewards') {
+      const free = s.situations.filter((x) => x.live && !x.zone.holding);
+      s = apply(s, { type: 'AftermathChoice', choice: { kind: 'worldRewards', placements: d.rewards.map((definitionId: string, i: number) => ({ definitionId, situationId: free[i]?.id ?? null })) } }, 'world');
+    }
     else if (d.kind === 'cap') {
       const candidates = d.candidates as { id: string; amount: number }[];
       let best: string[] = [];

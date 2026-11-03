@@ -1948,6 +1948,11 @@ export const VECTORS: Vector[] = [
         advanceAftermath(ctx, s, []);
         const decision: any = s.aftermath?.decision;
         expect(decision?.kind).toBe('worldRewards');
+        // Match the vector's premise: only one free surviving holding slot.
+        const hc = db.cardsByFamily('holding')[0]!;
+        for (const live of s.situations.filter((x) => x.live && x.id !== zone.id && !x.zone.holding)) {
+          live.zone.holding = { kind: 'holding', id: `fill-${live.id}`, definitionId: hc.id, rulesName: hc.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'temporary' };
+        }
         const rewards = decision.rewards as string[];
         const placements = rewards.map((definitionId, i) => ({ definitionId, situationId: i === 0 ? zone.id : null }));
         const result = apply(s, { type: 'AftermathChoice', choice: { kind: 'worldRewards', placements } }, 'world');
@@ -1967,14 +1972,15 @@ export const VECTORS: Vector[] = [
         advanceAftermath(ctx, s, events);
         const decision: any = s.aftermath?.decision;
         if (decision?.kind === 'worldRewards') {
-          const result = attempt(s, { type: 'AftermathChoice', choice: { kind: 'worldRewards', placements: decision.rewards.map((definitionId: string) => ({ definitionId, situationId: null })) } }, 'world');
+          const free = s.situations.filter((x: any) => x.live && !x.zone.holding);
+          const result = attempt(s, { type: 'AftermathChoice', choice: { kind: 'worldRewards', placements: decision.rewards.map((definitionId: string, i: number) => ({ definitionId, situationId: free[i]?.id ?? null })) } }, 'world');
           expect(result.ok).toBe(true);
           if (result.ok) { s = result.state; events.push(...result.events); }
         }
         expect(events.some((e) => e.type === 'PointRecorded' && e.payload.situationId === 'zero-sit')).toBe(false);
         expect(events.some((e) => e.type === 'SituationDeparted' && e.payload.situationId === 'zero-sit')).toBe(true);
         expect(events.some((e) => e.type === 'RewardHoldingGained')).toBe(true);
-        expect(s.recoveryDue).toBe(true);
+        expect(events.some((e) => e.type === 'RecoveryDue')).toBe(true);
       },
     },
     {

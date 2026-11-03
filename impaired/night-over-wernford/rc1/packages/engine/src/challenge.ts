@@ -23,6 +23,26 @@ function fail(state: GameState, code: 'ILLEGAL_COMMAND'|'WRONG_PHASE'|'NOT_YOUR_
   return { ok: false, error: { code, message }, state, events: [] };
 }
 function cardOf(ctx: EngineContext, id: string) { return ctx.data.findCard((c) => c.id === id); }
+
+/** Validate the printed window text against the current attempt. Conservative: only
+ * rejects conditions the text states explicitly. */
+function windowProblem(ctx: EngineContext, state: GameState, attempt: AttemptState, cardId: string | undefined): string | null {
+  const card = cardId ? cardOf(ctx, cardId) : undefined;
+  const text = String((card?.window as any)?.text ?? '').toLowerCase();
+  if (!text) return null;
+  const kind = String((card?.window as any)?.kind ?? '');
+  if (text.includes('stage challenge') && !text.includes('or work an anchor') && attempt.kind !== 'challenge') return 'That Plan replies to a stage Challenge.';
+  if (text.includes('work an anchor') && !text.includes('stage challenge') && attempt.kind !== 'anchor') return 'That Plan replies to an anchor attempt.';
+  const stageMatch = text.match(/(?:at|while the endeavour is at)\s+(approach|undertaking|securing)/);
+  if (stageMatch && stageMatch[1] !== attempt.stage) return `That Plan only applies at ${stageMatch[1]}.`;
+  const base = attemptRequirementsStatic(ctx, state.situations.find((s) => s.id === attempt.situationId)!, attempt);
+  for (const cap of ['lockwork','stealth','influence','force','lore','magic']) {
+    if (new RegExp(`requiring ${cap}\\b`).test(text) && !base.some((c) => c.capability === cap)) return `The attempt does not require ${cap}.`;
+  }
+  if (kind === 'intervention' && !text.includes('intervention')) return null;
+  return null;
+}
+
 function isEthereal(ctx: EngineContext, piece: PermanentRef): boolean {
   const card = cardOf(ctx, piece.definitionId);
   const keywords = [...(card?.keywords ?? []), ...(card?.grogProfile?.keywords ?? [])];
@@ -432,6 +452,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
     if (plan.mode !== 'placed' || plan.situationId !== sit.id) return fail(state, 'ILLEGAL_TARGET', 'That prepared Plan is not at the active Situation.');
     if (String((cardOf(ctx, plan.cardId)?.window as any)?.kind) !== 'intervention') return fail(state, 'ILLEGAL_COMMAND', 'That Plan has no intervention window.');
+    { const problem = windowProblem(ctx, local, a, plan.cardId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
     preparedHere = true;
     applyEffect(plan.cardId); suppliesCost = 0;
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in this build.');
@@ -442,6 +463,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   } else if (sourceKind === 'handPlan') {
     if (!world.hand.includes(sourceId)) return fail(state, 'ILLEGAL_TARGET', 'No such Plan in hand.');
     if (String((cardOf(ctx, sourceId)?.window as any)?.kind) !== 'intervention') return fail(state, 'ILLEGAL_COMMAND', 'That Plan has no intervention window.');
+    { const problem = windowProblem(ctx, local, a, sourceId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
     if (local.night?.handPlanPlayed) return fail(state, 'ILLEGAL_COMMAND', 'Only one hand Plan per Night.');
     applyEffect(sourceId); suppliesCost = Number(cardOf(ctx, sourceId)?.cost ?? 0) + 1;
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in this build.');
@@ -662,12 +684,14 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
   let replyCardId: string;
   if (preparedPlan) {
     if (preparedPlan.mode !== 'placed' || preparedPlan.situationId !== a.situationId) return fail(state, 'ILLEGAL_TARGET', 'That prepared Plan is not at the active Situation.');
+    { const problem = windowProblem(ctx, local, a, preparedPlan.cardId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
     replyCardId = preparedPlan.cardId;
   } else {
     // The Troupe may Reply from hand at the printed cost (no hand-play surcharge).
     if (!troupe.hand.includes(planId)) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan or hand card.');
     const handCard = cardOf(ctx, planId);
     if (String((handCard?.window as any)?.kind) !== 'reply') return fail(state, 'ILLEGAL_COMMAND', 'That Plan has no Reply window.');
+    { const problem = windowProblem(ctx, local, a, planId); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
     const cost = Math.max(0, Number(handCard?.cost ?? 0) + globalPanelState(ctx, local).planPriceDelta);
     if (troupe.resources.supplies < cost) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford that Reply.');
     troupe.resources.supplies -= cost;
