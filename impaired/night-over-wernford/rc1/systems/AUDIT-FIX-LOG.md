@@ -2,6 +2,47 @@
 
 Tracks the work against `systems/AUDIT-2026-11-03.md`. Newest first.
 
+Two passes are recorded here. **Audit round 2** (next section) is an independent re-review of the first pass, carried out on branch `audit-fixes-2` from `ff1af17`. The numbered "Round 1 … Round 14" sections further down are the **first** pass; they are kept as written, but where round 2 found a claim false it says so below — read them with that list in mind.
+
+## Audit round 2 — independent re-review and fixes (branch `audit-fixes-2`)
+
+**Why:** an independent reviewer re-probed every round-1 claim through `reduce` and a live server. Several "fixed" items were not fixed, and the green suite hid it (bare `.ok === false` assertions that passed for the wrong reason, `if (!x) return;` fixture guards that silently skipped). Every item below was reproduced first and has a regression test.
+
+### Round-1 claims found false
+
+| Round-1 claim (section) | What was actually true at `ff1af17` | Fixed in |
+|---|---|---|
+| Mourner / Ferry-Pact Notary no longer inert (Round 6) | Still inert: `hasSupported` ignored `requiresRaiseChoice`, so both were refused as "no supported effect" | `044dab6` — usable with a raise choice; Mourner refuses anchors (tested through `reduce`) |
+| Concede: a satisfied clause is no longer conceded (Round 7) | `ConcedeOrFail` recomputed unmet clauses without the satisfy Reply, so the answered clause was conceded and scored | `a172768`, DEC-ENGINE-11 |
+| Same-step Unique summoning: first arrival wins (Round 7) | Duplicate tracking was per Situation; the **last** arrival won | `a172768`, DEC-ENGINE-12 (one shared arrival step, creation order) |
+| Complicate raises a World-chosen requirement (Round 3) | Refused on anchor attempts (manual, Example 4 and DEC-CRE-09 allow it) and silently defaulted to the first clause | `a172768`, DEC-ENGINE-13 (anchors allowed, clause choice mandatory) |
+| Hidden information handled (Round 1 "Hidden info part": recovery-plan projections redacted; Round 7 "Projection": payloads linked to face-down pieces sanitised) | A face-down power or specialist used as an intervention was never flipped and its definition id was published in `InterventionInvoked`; the opponent could see recovery destinations and Dusk discards before submitting; Transfer Preparations published a hidden Plan id; live WebSocket events and `/replay` sent raw, unsanitised payloads (only `project()` sanitised) | `d49bc15` (reveal before paying; leaks closed; seeded play-driven invariant suite `hidden-info.test.ts`) and `93b3ec0` (outbound events via per-viewer `project()`) |
+| "Printed window matching" / full window checks (Rounds 4, 8) | The checker knew only "at <stage>" and "requiring <capability>": several illegal invocations were accepted and A Working Unmade / An Unstable Working were wrongly refused on anchors | `044dab6`, DEC-ENGINE-05 — `windows.ts` + a table test over every windowed card (legal and illegal case each, reason asserted) |
+| SCORE-VEC-005 rejection code pinned (Round 10) | Not pinned (bare rejection assertion) | this round, batch E — pinned with code and message |
+
+### What round 2 fixed (by commit)
+
+- **Server — `93b3ec0`:** error handlers on every socket and on the server (an oversized frame no longer kills the process); live events and `/replay` derived from per-viewer `project()` (raw payloads never sent); reclaim deauthorises and closes old-token sockets (`SEAT_RECLAIMED`, 4001); timers armed before broadcast, `deadlineAt` on welcome, re-armed after restart, dry-run defaults and no hidden or strategic auto-choices (DEC-GAME-07); dedupe keyed by seat + `commandId` with a body hash; 400 on invalid JSON; rollback on failed saves; per-IP lobby rate limits and observer caps (DEC-GAME-08); a real disk-reload persistence test.
+- **Hidden information — `d49bc15`:** see the table above, plus Disperse/Demobilise reveal face-down pieces as they leave play and Transfer Preparations follows its printed text.
+- **Client — `0541af7`:** `Game.tsx` split into per-phase panels; every control gated by seat/phase with reasons; Disperse/Reclaim/Intel picker bugs fixed; composers for attachment Deploy + host, Reconnoitre reveal, grog-pair anchor, Recruit face, Day Plan choices, recovery placement, per-reward placement, Reply target/capability, Intel at Dusk and step 1b; names instead of ids and a sentence event log; raw state / JSON console behind `?dev=1`; tokens in sessionStorage with a reclaim UI; e2e uses a temp data dir and real assertions instead of nominal vector tags.
+- **Requirement model, windows, card effects — `044dab6`** (DEC-ENGINE-05..10): cumulative "must change a requirement" (nothing past 3, no fourth capability, nothing paid on refusal); World grogs read printed restriction, Potent and Cheap and cannot affect anchors; forced-choice options execute their data generically; printed suppression capability wins; Gossip / Word from Both Banks / Training / Enhance preconditions; Cheap never stacks; Negate after commitment Drives and before base Cast; attachments follow hosts on Relocate and Bailiff's New Posting; prepared Plans addressed by instance id with no card-id oracle; Preparations at the Ford bonus only where prepared.
+- **Build — `89472ff`:** `npm run typecheck` now covers `apps/web` `.tsx`; `apps/web/dist` is no longer tracked.
+- **Remaining rules, `legalCommands`, worked examples — `a172768`** (DEC-ENGINE-11..18): items in the table above; Reconnoitre/Intel reveal prepared Plans by instance handle; face-down power Deploy; Boost (a person's Magic only), Stun (effort + matching capability; unused carried tool or Troupe grog), external slot reserved by contribution Replies; `legalCommands` built by dry-running candidate payloads through `reduce`, with disabled reasons and open Aftermath decisions (property test: no false negatives; hidden-info sweep: no oracle); worked Examples 1–4 played through `reduce` and bound as V-CORE-055/056/057 and AFT-VEC-040.
+- **Tests and docs — batch E (this round):**
+  - `expectRejected(result, code, message?)` now **requires** the error code; all 63 bare `.ok).toBe(false)` sites in `packages/engine/test/**` were converted (and the existing pinned sites given message substrings), so 101 rejection assertions now name the rule that fired. Three tests were being rejected for the wrong reason and were fixed: CRE-V02 (Overdrive at Strain 2 was tried in the Day, so it got "No attempt."; now tried at the intervention step, plus a positive Safe case), Training for the Work Ahead "already 3" (got `NOT_YOUR_TURN`; now on the Troupe's turn, refused for the printed level), and V-CORE-034 (the closed-route check sat behind `if (closed)` and never ran; it now commits to a Situation with a closed Approach route).
+  - Silent `if (!x) return;` fixture guards in the vector registry replaced with assertions (V-CORE-024, AFT-VEC-007/011, SCORE-VEC-001/003/009, AFT-VEC-022); CRE-V04's guard (already asserted) became a throw so the type narrows without a `return`.
+  - `packages/data/src/validate.ts` is a pure module (no output or exit at import); the CLI is `validate-cli.ts`. Counts are derived from the card entries and cross-checked against `meta.counts` (45 checks).
+  - Vector harness `openRoute` respects seals (mirrors the engine's Challenge check); helper test added.
+  - Docs: `protocol.md` v0.2 describes the shipped server (deviations in its §10, DEC-GAME-09); `FEATURE-COMPLETENESS.md`, `BUILD-LOG.md` release gate and README re-measured; stale Withdraw quote in `rules/aftermath-scoring.md` SPEC-GAP-04 marked resolved; this section.
+
+**Status at the end of round 2:** `npm test` 530 passing (engine 479, data 3, server 30, web 18 — web taken mid-rework); data validation 45/45; typecheck clean; vector coverage 204/270 (`systems/testing/VECTOR-COVERAGE.md`); Playwright: see CI.
+
+**Still open after round 2:** deck/discard per-copy identity; seat-token expiry and multi-instance scaling; client follow-ups listed in the round-2 issue list (the client was being reworked concurrently — check its commit); unbound vectors in VECTOR-COVERAGE; human playtest sign-off.
+
+---
+
+# Audit round 1
+
 ## Round 2 — per-copy card handling (E1/E3 part)
 
 **Status: green; suite 249.**

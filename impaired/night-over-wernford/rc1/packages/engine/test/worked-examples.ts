@@ -209,7 +209,8 @@ export function example1CleanLine(): Example1Beats {
   expect(s.players.world.resources).toMatchObject({ responses: 1, supplies: 2 });
   expect(sitById(s, 'scriptorium').zone.powerSlot).toMatchObject({ strain: 1, used: true });
   // "Nothing in the Troupe's hand answers this."
-  for (const planId of ['measure-twice-descend-once', 'take-my-place-at-the-winch']) expectRejected(attempt(s, { type: 'InvokeReply', planId }, 'troupe'), 'ILLEGAL_COMMAND');
+  expectRejected(attempt(s, { type: 'InvokeReply', planId: 'measure-twice-descend-once' }, 'troupe'), 'ILLEGAL_COMMAND', 'only open at approach');
+  expectRejected(attempt(s, { type: 'InvokeReply', planId: 'take-my-place-at-the-winch' }, 'troupe'), 'ILLEGAL_COMMAND', 'replies to a Regroup or Reconnoitre, not to an attempt');
   s = apply(s, { type: 'DeclineReply' }, 'troupe');
   expect(s.pending.attempt!.requirements).toEqual([{ capability: 'lore', level: 3 }, { capability: 'stealth', level: 1 }]);
   const beat2Step5 = s;
@@ -230,9 +231,9 @@ export function example1CleanLine(): Example1Beats {
   s = challenge(s, 'A', 'tomas');
   expect(s.pending.attempt!.requirements).toEqual([]); // not read yet; printed Lore 3 below
   // The World cannot intervene: Custodian used, Complicate cannot raise Lore 3, Sanctuary costs 3 from hand.
-  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: 'custodian', payment: 'safe' }, 'world'), 'ILLEGAL_TARGET');
-  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate', choices: { capability: 'lore' } }, 'world'), 'ILLEGAL_COMMAND');
-  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: 'the-sanctuary-has-conditions' }, 'world'), 'ILLEGAL_COMMAND');
+  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: 'custodian', payment: 'safe' }, 'world'), 'ILLEGAL_TARGET', "Power is not legal");
+  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate', choices: { capability: 'lore' } }, 'world'), 'ILLEGAL_COMMAND', "That requirement is already at 3; Complicate would not change it");
+  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: 'the-sanctuary-has-conditions' }, 'world'), 'ILLEGAL_COMMAND', "Cannot afford the intervention");
   expect(legalCommands(ctx, s, 'world').find((d) => d.commandType === 'DeclareIntervention')!.enabled).toBe(false);
   s = declineBoth(s);
   expect(s.pending.attempt!.requirements).toEqual([{ capability: 'lore', level: 3 }]);
@@ -244,7 +245,7 @@ export function example1CleanLine(): Example1Beats {
   // ---- Beat 4: Regroup Tomas to his fatigued limit of 1; no World intervention is possible.
   b = s;
   s = apply(s, { type: 'NightAction', action: { kind: 'Regroup', personId: crewId('tomas') } }, 'troupe');
-  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate', choices: { capability: 'lore' } }, 'world'), 'WRONG_PHASE');
+  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate', choices: { capability: 'lore' } }, 'world'), 'WRONG_PHASE', "No attempt");
   expect(legalCommands(ctx, s, 'world').filter((d) => d.enabled).map((d) => d.commandType)).toEqual(['ConcedeMatch']);
   s = apply(s, { type: 'DeclineReply' }, 'troupe');
   expect(crew(s, 'tomas').effort).toBe(1);
@@ -255,8 +256,8 @@ export function example1CleanLine(): Example1Beats {
   // ---- Beat 5: Securing.
   b = s;
   s = challenge(s, 'A', 'bran');
-  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: 'the-sanctuary-has-conditions' }, 'world'), 'ILLEGAL_COMMAND');
-  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate', choices: { capability: 'force' } }, 'world'), 'ILLEGAL_COMMAND');
+  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: 'the-sanctuary-has-conditions' }, 'world'), 'ILLEGAL_COMMAND', "Cannot afford the intervention");
+  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate', choices: { capability: 'force' } }, 'world'), 'ILLEGAL_COMMAND', "That requirement is already at 3; Complicate would not change it");
   expect(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate', choices: { capability: 'lore' } }, 'world').ok).toBe(true); // "Complicate could raise Lore 1 to 2"
   s = declineBoth(s);
   s = apply(s, { type: 'AllocateSources', leaderCapability: 'force', assistantId: crewId('tomas'), assistantCapability: 'lore', externalId: 'shoring', externalCapability: 'force' }, 'troupe');
@@ -332,7 +333,7 @@ export function example1Alternatives(beats: Example1Beats): void {
   expect(s.night).toMatchObject({ stage: 'securing', salvaging: true, beatsRemaining: 4 }); // no extra beat
   // Beat 3: Bran Force 2 + Shoring Force 2 + Tomas Lore 2; Tomas 1 → 0; the Drive takes Strain 1 → 2.
   s = challenge(s, 'A', 'bran');
-  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: 'the-sanctuary-has-conditions' }, 'world'), 'ILLEGAL_COMMAND');
+  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: 'the-sanctuary-has-conditions' }, 'world'), 'ILLEGAL_COMMAND', "Cannot afford the intervention");
   s = declineBoth(s);
   const b = s;
   s = apply(s, { type: 'AllocateSources', leaderCapability: 'force', assistantId: crewId('tomas'), assistantCapability: 'lore', externalId: 'shoring', externalCapability: 'force' }, 'troupe');
@@ -408,7 +409,7 @@ export function example2Night(scores: { troupe: number; world: number } = { trou
   s.pending = {};
   // Securing at II: route A (Stealth 2 AND Force 1). Martin leads with Stealth 2, Bran assists with Force.
   s = challenge(s, 'A', 'martin');
-  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate', choices: { capability: 'force' } }, 'world'), 'ILLEGAL_COMMAND');
+  expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate', choices: { capability: 'force' } }, 'world'), 'ILLEGAL_COMMAND', "No response available");
   s = declineBoth(s);
   return apply(s, { type: 'AllocateSources', leaderCapability: 'stealth', assistantId: crewId('bran'), assistantCapability: 'force' }, 'troupe');
 }
@@ -495,9 +496,9 @@ export function example2Conformance(): void {
   expect(sitById(alt2, 'stair').holdMarker).toBe('paid');
   expect(sitById(alt2, 'conjunction').holdMarker).toBe('paid');
   expect(sitById(alt2, 'observatory').live).toBe(false);
-  expectRejected(attempt(atCap, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['pt-wc-river', 'pt-wc-observatory'] } }, 'world'), 'ILLEGAL_COMMAND');
-  expectRejected(attempt(atCap, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['pt-wc-river', 'pt-wc-observatory', 'pt-hold-stair', 'pt-hold-conjunction'] } }, 'world'), 'ILLEGAL_COMMAND');
-  expectRejected(attempt(atCap, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: STANDARD_CAP } }, 'troupe'), 'NOT_YOUR_TURN');
+  expectRejected(attempt(atCap, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['pt-wc-river', 'pt-wc-observatory'] } }, 'world'), 'ILLEGAL_COMMAND', "Choose a maximal whole-award selection");
+  expectRejected(attempt(atCap, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['pt-wc-river', 'pt-wc-observatory', 'pt-hold-stair', 'pt-hold-conjunction'] } }, 'world'), 'ILLEGAL_COMMAND', "Selection exceeds the cap");
+  expectRejected(attempt(atCap, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: STANDARD_CAP } }, 'troupe'), 'NOT_YOUR_TURN', "Not your Aftermath decision");
   // "Reaching 10 triggers the end check, not an automatic victory": from 8 and 7, World wins 11 to 10.
   const high = apply(example2Night({ troupe: 8, world: 7 }), { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: STANDARD_CAP } }, 'world');
   expect(high.meta.status).toBe('ended');
@@ -582,7 +583,7 @@ const commitBailiff = (s: GameState, id: string, carried: string[] = []) =>
 
 /** Approach A at the Bailiff: the Invitation is invoked and cancelled; Caterina and Martin cover it. */
 function bailiffApproach(s: GameState, planId: string): GameState {
-  expectRejected(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'B', leaderId: crewId('caterina') } }, 'troupe'), 'ILLEGAL_COMMAND'); // sealed
+  expectRejected(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'B', leaderId: crewId('caterina') } }, 'troupe'), 'ILLEGAL_COMMAND', "Route is sealed"); // sealed
   let next = challenge(s, 'A', 'caterina');
   next = intervene(next, 'preparedPlan', planId); // Prevent on an Approach route containing Influence
   next = apply(next, { type: 'InvokeReply', planId: 'the-answer-already-sent' }, 'troupe');
@@ -601,7 +602,7 @@ export function example3(): void {
   s = bailiffApproach(s, planId);
   s = declineBoth(challenge(s, 'A', 'ysabel'));
   s = apply(s, { type: 'AllocateSources', leaderCapability: 'lockwork', assistantId: crewId('caterina'), assistantCapability: 'influence' }, 'troupe');
-  expectRejected(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: crewId('ysabel') } }, 'troupe'), 'ILLEGAL_COMMAND'); // Securing A sealed
+  expectRejected(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: crewId('ysabel') } }, 'troupe'), 'ILLEGAL_COMMAND', "Route is sealed"); // Securing A sealed
   s = declineBoth(challenge(s, 'B', 'ysabel'));
   expect(s.pending.attempt!.requirements).toEqual([{ capability: 'lockwork', level: 1 }]);
   // Each paid the ordinary effort (the leader's is paid at declaration).
@@ -634,10 +635,10 @@ export function example3(): void {
   const waited = passDay(s);
   s = commitBailiff(waited, id, ['shoring']);
   s = bailiffApproach(s, planId);
-  expectRejected(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'B', leaderId: crewId('ysabel') } }, 'troupe'), 'ILLEGAL_COMMAND'); // printed closed at III, no seal
+  expectRejected(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'B', leaderId: crewId('ysabel') } }, 'troupe'), 'ILLEGAL_COMMAND', "Route is closed"); // printed closed at III, no seal
   s = declineBoth(challenge(s, 'A', 'ysabel'));
   s = apply(s, { type: 'AllocateSources', leaderCapability: 'lockwork', assistantId: crewId('caterina'), assistantCapability: 'influence' }, 'troupe');
-  expectRejected(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: crewId('ysabel') } }, 'troupe'), 'ILLEGAL_COMMAND');
+  expectRejected(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: crewId('ysabel') } }, 'troupe'), 'ILLEGAL_COMMAND', "Route is sealed");
   s = declineBoth(challenge(s, 'B', 'ysabel')); // preserved Securing B, though printed struck at III
   expect(s.pending.attempt!.requirements).toEqual([{ capability: 'lockwork', level: 2 }, { capability: 'force', level: 1 }]);
   const atSecuring = s;
@@ -679,7 +680,7 @@ export function sealBeforeThreshold(): void {
   const routesAt = (dusk: GameState, position: number) => {
     expect(sitById(dusk, id).position).toBe(position);
     const night = apply(dusk, { type: 'CommitEndeavour', situationId: id, party: [crewId('bran'), crewId('tomas')], carried: [] }, 'troupe');
-    expectRejected(attempt(night, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: crewId('bran') } }, 'troupe'), 'ILLEGAL_COMMAND');
+    expectRejected(attempt(night, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: crewId('bran') } }, 'troupe'), 'ILLEGAL_COMMAND', "Route is sealed");
     expect(attempt(night, { type: 'NightAction', action: { kind: 'Challenge', route: 'B', leaderId: crewId('bran') } }, 'troupe').ok).toBe(true);
     return night;
   };
@@ -743,7 +744,7 @@ export function example4GrogAnchor(): void {
   s = intervene(s, 'complicate', 'complicate', { choices: { capability: 'lore' } });
   expect(s.players.world.resources).toMatchObject({ responses: 2, supplies: 6 });
   // The pair cannot change after the intervention: there is no command for it, and no second declaration.
-  expectRejected(attempt(s, { type: 'NightAction', action: { kind: 'WorkAnchor', targetId: 'hob', leaderId: crewId('tomas'), grogPair: { a: 'lore', b: 'stealth' } } }, 'troupe'), 'ILLEGAL_COMMAND');
+  expectRejected(attempt(s, { type: 'NightAction', action: { kind: 'WorkAnchor', targetId: 'hob', leaderId: crewId('tomas'), grogPair: { a: 'lore', b: 'stealth' } } }, 'troupe'), 'ILLEGAL_COMMAND', "Finish the current attempt first");
   s = apply(s, { type: 'DeclineReply' }, 'troupe');
   expect(s.pending.attempt!.requirements).toEqual([{ capability: 'lore', level: 2 }, { capability: 'influence', level: 1 }]);
   const b = s;
@@ -1001,7 +1002,7 @@ export function example4OneSteer(): void {
   expect(since(b, s).some((e) => e.type === 'ArrivalResolved')).toBe(false); // moving back creates no arrival
   expect(sitById(s, 'bounds').zone.powerSlot).toBeNull();
   s = apply(s, { type: 'Pass' }, 'troupe');
-  expectRejected(attempt(s, { type: 'DayAction', action: { kind: 'SteerSituation', situationId: 'fair' } }, 'world'), 'ILLEGAL_COMMAND');
+  expectRejected(attempt(s, { type: 'DayAction', action: { kind: 'SteerSituation', situationId: 'fair' } }, 'world'), 'ILLEGAL_COMMAND', "Already Steered this Day");
   // Reorganisation now makes later paid Day actions Costly 1.
   s = apply(s, { type: 'DayAction', action: { kind: 'SealRoute', situationId: 'fair', stage: 'approach', route: 'B' } }, 'world'); // zero-cost: unaffected
   expect(s.players.world.resources.supplies).toBe(7);
@@ -1149,7 +1150,7 @@ export function example4LastContingency(): void {
   expect(s.players.troupe.resources.supplies).toBe(supplies - 3);
   expect(s.pending.attempt!.requirements).toEqual([{ capability: 'lockwork', level: 3 }, { capability: 'stealth', level: 2 }]);
   // No tool or grog can join that allocation: the Plan reserves the external slot.
-  expectRejected(attempt(s, { type: 'AllocateSources', leaderCapability: 'lockwork', boost: 'push', externalId: 'kit', externalCapability: 'stealth', clauseAnswerCapability: 'stealth' }, 'troupe'), 'ILLEGAL_TARGET');
+  expectRejected(attempt(s, { type: 'AllocateSources', leaderCapability: 'lockwork', boost: 'push', externalId: 'kit', externalCapability: 'stealth', clauseAnswerCapability: 'stealth' }, 'troupe'), 'ILLEGAL_TARGET', "The Reply Plan reserves the external slot");
   const b = s;
   s = apply(s, { type: 'AllocateSources', leaderCapability: 'lockwork', boost: 'push', clauseAnswerCapability: 'stealth' }, 'troupe');
   const ev = since(b, s);

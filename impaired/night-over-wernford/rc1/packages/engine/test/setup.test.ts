@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { CardDatabase } from '@rc1/data';
+import { expectRejected } from './vectors/harness.ts';
 import {
   createGame, legalCommands, legalFor, makeContext, project, reduce, replay, replayHash,
   type CreateGameOptions, type GameState, type Seat,
@@ -84,8 +85,7 @@ describe('RC1.0 setup pipeline (M1)', () => {
     state = placeSpecialist(state, 2);
     expect(state.pending.setup?.placementsLeft).toBe(0);
     const fourth = reduce(ctx, state, { type: 'PlaceOpeningSpecialist', situationId: state.situations[1]!.id, profileId: db.cardsByFamily('specialist')[3]!.id, face: 'up' });
-    expect(fourth.ok).toBe(false);
-    if (!fourth.ok) expect(fourth.error.code).toBe('ILLEGAL_COMMAND');
+    expectRejected(fourth, 'ILLEGAL_COMMAND', "No opening placements remain");
   });
 
   it('redacts hidden placements from the Troupe projection', () => {
@@ -127,8 +127,7 @@ describe('RC1.0 setup pipeline (M1)', () => {
     const finished = reduce(ctx, state, { type: 'FinishOpeningPlacement' });
     if (!finished.ok) throw new Error('finish failed');
     const late = reduce(ctx, finished.state, { type: 'PlaceOpeningSpecialist', situationId: finished.state.situations[0]!.id, profileId: db.cardsByFamily('specialist')[0]!.id, face: 'up' });
-    expect(late.ok).toBe(false);
-    if (!late.ok) expect(late.error.code).toBe('WRONG_PHASE');
+    expectRejected(late, 'WRONG_PHASE', "Opening specialists are only placed during setup");
   });
 });
 

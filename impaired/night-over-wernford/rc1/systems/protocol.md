@@ -1,32 +1,44 @@
 # Protocol — commands, events, queries and redaction
 
-**Status:** v0.1 · owner: Lead · types refer to `domain-model.md`; engine API in `architecture.md`.
-Transport default: **REST for lobby/table control + WebSocket for the live game channel.**
+**Status:** v0.2 (2026-11-03) — reconciled with the shipped server (`apps/server/src/index.ts`) and engine (`packages/engine/src/types.ts`). Where the original v0.1 design and the implementation differ, this document now describes the implementation and lists the difference under **Deliberate deviations** (§10). Owner: Lead · types refer to `domain-model.md`; engine API in `architecture.md`.
+Transport: **REST (JSON over HTTP) for lobby/table control + one WebSocket per viewer for the live game channel.** All routes live under `/api`.
 
 ---
 
 ## 1. Envelope and sequencing
 
-Every game has a strictly increasing `seq` (event sequence). Clients send the last `seq` they have applied.
+Every game has a strictly increasing `seq` (= `state.log.seq`, the engine event sequence). Clients send the `seq` they last applied as `expectedSeq`.
 
-**Client → server**
-
-```json
-{ "type": "command", "gameId": "...", "seatToken": "...", "commandId": "uuid",
-  "expectedSeq": 42, "command": { "type": "DAY_ACTION", "action": { "kind": "GAIN_SUPPLIES" } } }
-```
-
-**Server → client**
+**Client → server (WebSocket)**
 
 ```json
-{ "type": "welcome", "gameId": "...", "seat": "troupe", "specVersion": "RC1.0.0", "seq": 42,
-  "snapshot": { "state": { /* ClientState for this viewer */ }, "legal": [ /* CommandDescriptor[] */ ] } }
-{ "type": "events", "seq": 44, "events": [ { "type": "PhaseChanged", "payload": {}, "visibility": "public" } ], "state": { /* ClientState */ } }
-{ "type": "error", "commandId": "...", "code": "ILLEGAL_COMMAND", "message": "...", "detail": { "rule": "CORE-042" }, "seq": 42 }
-{ "type": "rejected", "commandId": "...", "code": "STALE_STATE", "actualSeq": 45 }
+{ "type": "command", "commandId": "uuid (optional, ≤128 chars)", "expectedSeq": 42,
+  "command": { "type": "DayAction", "action": { "kind": "GainSupplies" } } }
 ```
 
-Rules: server applies commands in order; `commandId` is idempotent (duplicate returns the original outcome); `expectedSeq` mismatch → `STALE_STATE` with the current snapshot; every accepted command produces ≥1 event and a new `seq`; events are broadcast only after persistence; private events are delivered **only** to their seat; observers get public events only.
+The seat is fixed by the token the socket was opened with (`/api/tables/:id/socket?token=`); the envelope carries no `gameId` or token. `command` is an engine `Command` (§9.1).
+
+**Server → client (WebSocket)**
+
+```json
+{ "type": "welcome", "gameId": "...", "seat": "troupe" | "world" | "observer", "seq": 42, "deadlineAt": 1730000000000 | null,
+  "state": { /* project(state, viewer) or null before start */ }, "legal": [ /* CommandDescriptor[]; [] for observers */ ] }
+{ "type": "events", "seq": 44, "events": [ /* per-viewer projected GameEvent[] */ ], "deadlineAt": null,
+  "state": { /* ClientState */ }, "legal": [ /* ... */ ], "commandId": "only on a duplicate-commandId replay" }
+{ "type": "error", "commandId": "...", "code": "ILLEGAL_COMMAND", "message": "...", "rule": "optional spec id" }
+{ "type": "error", "commandId": "...", "code": "STALE_STATE", "message": "State advanced; resync required.",
+  "expectedSeq": 45, "state": { /* fresh snapshot */ }, "legal": [ /* ... */ ] }
+{ "type": "pong" }
+```
+
+Rules as implemented:
+- Commands are applied in arrival order per table; the engine reducer is pure and an illegal command never mutates state.
+- **Idempotency is checked before `expectedSeq`.** `commandId` is keyed by seat + id with a hash of the command body: a retry of the same body returns an `events` message with `events: []` and the current snapshot (no double effect); reuse with a different body → `BAD_REQUEST`. The last 400 command ids per table are remembered.
+- `expectedSeq` is optional; when present and different from the current `seq` → `STALE_STATE` carrying the fresh snapshot and legal list.
+- An accepted command is persisted (atomic temp-file + rename) **before** anything is broadcast; if persistence fails the sender gets `INTERNAL_INVARIANT` and nothing is broadcast.
+- Every outbound event goes through the engine's per-viewer `project()` sanitiser (live `events` and `/replay` alike): private events reach only their seat, server-only events (e.g. `GameStarted`, which carries the seed) reach nobody, observers get public events only.
+- `Ping` is answered at the transport layer with `{type:"pong"}`; it is never persisted and never consumes a `seq`.
+- Each `events` broadcast carries the full projected `state` and the seat's `legal` list, so a client never has to patch state from events.
 
 ---
 
@@ -36,38 +48,29 @@ Rules: server applies commands in order; `commandId` is idempotent (duplicate re
 
 Commands are grouped by phase and validated by the engine (`reduce`). Names are stable; payloads are typed.
 
-### 2.1 Lobby / game control (REST)
+### 2.1 Lobby / game control (REST, implemented)
 
-| Endpoint | Body | Response |
+All bodies and responses are JSON. HTTP errors are `{ "error": "<human message>" }` with status 400 (bad body / bad seat), 403 (bad token, invite or reclaim code; spectators disabled), 404 (unknown table/route), 409 (seat taken, not started, already started, spectator limit), 413 (body > 1 MB), 429 (rate limited, DEC-GAME-08), 500 (persistence failure; the change is rolled back).
+
+| Endpoint | Body / query | Response |
 |---|---|---|
-| `POST /tables` | `{ hostName, config? }` | `{ gameId, inviteCode, seat: 'troupe'|'world' }` |
-| `POST /tables/:id/join` | `{ inviteCode, displayName }` | `{ seatToken, seat, snapshot }` |
-| `POST /tables/:id/start` | `{ seatToken }` (host, both seats filled) | `{ ok }` |
-| `POST /tables/:id/concede` | `{ seatToken }` | game ends, opponent wins |
-| `GET /tables/:id` | — | public table info |
-| `WS /tables/:id/socket?seatToken=` | — | live channel (welcome/snapshot/events/errors) |
-| `GET /tables/:id/replay` | — | event log (participants; observers if enabled) |
+| `GET /health` | — | `{ ok, tables, specVersion }` |
+| `GET /api/data` | — | `{ cards, situations }` (static card database for name/text rendering; cacheable) |
+| `POST /api/tables` | `{ name?, allowSpectators?, timerSeconds? (0–300) }` | 201 `{ gameId, inviteCode, seat:'troupe', token, reclaimCode }` — the creator is always the Troupe |
+| `POST /api/tables/:id/join` | `{ inviteCode, name? }` | `{ gameId, seat:'world', token, reclaimCode }` |
+| `POST /api/tables/:id/start` | `{ token }` (either seat; both seats filled) | `{ gameId, snapshot, legal, deadlineAt }`; runs `createGame` with a fresh server seed and broadcasts its events |
+| `GET /api/tables/:id` | — | public table info `{ gameId, createdAt, seats:{troupe,world} (names), started, phase, allowSpectators }` — never the invite code |
+| `GET /api/tables/:id/state?token=` | seat or spectator token | `{ gameId, seq, deadlineAt, state, legal }` (reconnect/resync snapshot) |
+| `GET /api/tables/:id/replay?token=` | seat or spectator token | `{ gameId, seq, viewer, events, finalState }` — the viewer-projected log |
+| `POST /api/tables/:id/reclaim` | `{ seat, reclaimCode }` | `{ gameId, seat, token }` — rotates the seat token; sockets on the old token get `SEAT_RECLAIMED` and are closed (4001) |
+| `POST /api/tables/:id/spectate` | `{}` (table must allow spectators and be started) | `{ gameId, viewer:'observer', token, state }` |
+| `WS /api/tables/:id/socket?token=` | seat or spectator token | live channel (§1); an unknown token/table destroys the upgrade |
+
+Concession is the in-game `ConcedeMatch` command, not a REST route. Static routes: `/` serves the built client (`apps/web/dist`), `/dev` the single-file dev table.
 
 ### 2.2 In-game commands (WebSocket)
 
-| Phase | Command type | Payload | Notes |
-|---|---|---|---|
-| setup | `START_GAME` | `{}` | host only; runs setup pipeline; emits `GameStarted` + deal events (deal ORDER public, hidden setup fields private/server) |
-| Day | `DAY_ACTION` | `{ action: DayAction }` | exactly one action, includes cost payment; alternation engine-checked |
-| Day | `PASS` | `{}` | two consecutive passes end Day |
-| Dusk | `DUSK_DISCARD` | `{ cardIds }` | down to hand limit 7; public event `CardsDiscarded` (which cards discarded is public) |
-| Dusk | `INTEL_REVEAL` | `{ situationId, targetId }` | spend Intel in the Dusk window; emits `IntelSpent` + `ItemRevealed` |
-| Dusk | `COMMIT_NIGHT` | `{ situationId, party: CreatureId[1..3], carried: CarriedId[0..2] }` | declares target/party/carried |
-| Dusk | `DECLINE_NIGHT` | `{}` | skips Night; Aftermath still runs |
-| Night | `NIGHT_ACTION` | `{ action: NightAction }` | one per beat |
-| Night | `CHALLENGE_STEP` | `{ step: 1|'1b'|2|'2b'|3|4|5|6|7, input }` | step pointer must match attempt state; inputs: route/leader, Intel targets, intervention source/costs, forced choice, Reply plan/targets, allocation+payment, clause answer |
-| Night | `WORK_ANCHOR_STEP` | same shape, kind=anchor | anchor uses the Challenge pipeline with printed requirements as route |
-| Night | `WITHDRAW` | `{ personId }` | ends endeavour; takes Fatigue |
-| Aftermath | `AFTERMATH_CHOICE` | `{ step, choice }` | cap selection (whole awards), sacrifice selection, and any printed optional choices; all other steps auto-resolve |
-| Recovery | `RECOVERY_PLACEMENT` | `{ permanentIds: id[] }` | World places reserved permanents at next Dawn |
-| Recovery | `RECOVERY_PLAN_DESTINATIONS` | `{ assignments: { planId, situationId|null }[] }` | simultaneous reveal |
-| Any | `CONCEDE_MATCH` | `{}` | opponent wins immediately |
-| Any | `PING` / `ACK_STATE` | `{ seq }` | connection hygiene |
+The v0.1 SCREAMING_CASE sketch (`DAY_ACTION`, `CHALLENGE_STEP`, `DUSK_DISCARD`, …) was never implemented; the engine's PascalCase `Command` union in §9.1 is the wire format. Notable shape decisions: there is no generic `ChallengeStep` — each Challenge step has its own command (`FinishStep1bIntel`, `DeclareIntervention`/`DeclineIntervention`, `ResolveForcedChoice`, `InvokeReply`/`DeclineReply`, `AllocateSources`, `ConcedeOrFail`); a Work-an-anchor attempt uses the same step commands after `NightAction{kind:'WorkAnchor'}`.
 
 Engine response: ordered events, then the projected per-viewer state. Illegal commands never partially mutate state.
 
@@ -75,7 +78,9 @@ Engine response: ordered events, then the projected per-viewer state. Illegal co
 
 ## 3. Events (engine → log → clients)
 
-All events: `{ type, payload, visibility: 'public' | { seat: Seat } | 'server' }` and a `seq` assigned at persistence. Engine events are past tense and immutable.
+All events: `{ type, payload, visibility: 'public' | { seat: Seat } | 'server', seq }`; `seq` is assigned by the engine as the event is emitted. Engine events are past tense and immutable.
+
+> **Implementation note (v0.2).** The table below is the v0.1 design vocabulary. The engine emits its own, larger set (about 150 types — e.g. `AttemptDeclared`, `InterventionInvoked`, `SourcesAllocated`, `RequirementsRead`, `StageCleared`, `EndeavourEnded`, `PointRecorded`, `PointsAwarded`, `CycleClosed`); the authoritative list is whatever `packages/engine/src` emits, and the client's `describe.ts` renders the common ones. Setup emits `GameStarted` (**server-only** — it carries the seed), `SituationsDealt`, `QueueCreated`, `AsideSet`, `SeedPowerPlaced`, `ArrivalCreated`, `GatehousePlaced`. Clients must ignore unknown event types.
 
 | Family | Events |
 |---|---|
@@ -96,6 +101,7 @@ Private events carry `visibility:{seat}`: e.g. `CardDrawn`, `PlanIdentityReveale
 
 | Query | Returns |
 |---|---|
+| *(implemented: `project`, `legalCommands`/`legalFor`, `replayHash`; the rest are design-only and not exported)* | |
 | `project(state, viewer)` | `ClientState` with per-viewer redaction (see domain-model §9) |
 | `legalCommands(state, seat)` | `CommandDescriptor[]` (type, expected phase/step, required inputs, enabled/disabled reason) |
 | `visibility(state, fieldPath)` | visibility tag (debug/validation) |
@@ -121,18 +127,22 @@ Queries must be pure and must not mutate state; queries never accept another sea
 
 ## 6. Timing, reconnects, spectators
 
-- **Reconnect:** client fetches `GET /tables/:id` + opens WS with token; server replies `welcome` with snapshot + legal commands; client may then `ACK_STATE`.
-- **Timers:** optional per-command timer managed by server; on expiry server submits the default legal command (`PASS`, `DECLINE_NIGHT`, or `AFTERMATH_CHOICE` default) — never a hidden choice. The exact default table is `DEC-GAME-07` in `decisions.md`; a window with no non-inventive default (or whose default the engine would refuse, checked by a dry-run `reduce`) gets no deadline (`deadlineAt: null`).
-- **Spectators:** opt-in; `viewer='observer'`; only public projection; no command channel.
-- **Versioning:** server rejects clients with mismatched `specVersion`; event schema version stored per game.
+- **Reconnect (implemented):** the client reopens the WebSocket with its token and receives a fresh `welcome` (snapshot + legal + `deadlineAt`); `GET /api/tables/:id/state?token=` returns the same snapshot over REST. There is no `ACK_STATE`; the client applies the snapshot and continues. The production client reconnects automatically with backoff.
+- **Timers:** optional per-table `timerSeconds` (0 = off, max 300) chosen at create. On expiry the server submits the default legal command for the current decision — never a hidden choice. The exact default table is `DEC-GAME-07` in `decisions.md`; a window with no non-inventive default (or whose default the engine would refuse, checked by a dry-run `reduce`) gets no deadline (`deadlineAt: null`). `deadlineAt` (epoch ms or null) is sent on `welcome`, every `events` message and `/state`; timers are re-armed after a server restart.
+- **Spectators:** opt-in per table (`allowSpectators` at create); `viewer='observer'`; public projection only; any message on an observer socket is answered with `ILLEGAL_COMMAND`. Limits per DEC-GAME-08.
+- **Versioning:** `specVersion` (`RC1.0.0`) is stored in game state and reported by `/health`; the server does **not** currently reject clients by version (the client is served by the same server).
 
 ---
 
 ## 7. Error codes
 
-`ILLEGAL_COMMAND`, `WRONG_PHASE`, `NOT_YOUR_TURN`, `INSUFFICIENT_RESOURCE`, `ILLEGAL_TARGET`, `STEP_MISMATCH`, `STALE_STATE`, `DUPLICATE_COMMAND`, `VERSION_MISMATCH`, `TABLE_FULL`, `INVALID_INVITE`, `GAME_ENDED`, `INTERNAL_INVARIANT`.
+**Engine rejections** (`CommandError.code`, returned as a WebSocket `error` with the engine's `message` and optional `rule`): `ILLEGAL_COMMAND` (rule refusal, e.g. window closed, cannot afford, would not change a requirement), `ILLEGAL_TARGET` (named target/source/choice invalid), `WRONG_PHASE`, `NOT_YOUR_TURN`, `UNKNOWN_COMMAND`. Messages are written to be player-readable and never name hidden identities (a guessed hidden Plan id gets the same error as a bogus id — DEC-ENGINE-08).
 
-Every error carries `{ code, message, rule?: <spec id> }`. HTTP equivalents: 400 illegal, 409 state/version, 403 auth, 404 unknown.
+**Server/transport codes** (WebSocket `error`): `BAD_REQUEST` (invalid JSON, malformed envelope, bad/reused `commandId`), `STALE_STATE` (`expectedSeq` mismatch; carries a fresh snapshot), `SEAT_RECLAIMED` (token rotated by `/reclaim`; socket closed 4001), `SPECTATOR_LIMIT` (observer socket refused; closed 1013), `INTERNAL_INVARIANT` (accepted but not persisted, or a handler fault — nothing broadcast).
+
+REST routes do not use these codes; they return an HTTP status with `{ error }` (§2.1).
+
+Design codes from v0.1 that are **not** used: `INSUFFICIENT_RESOURCE` (affordability is `ILLEGAL_COMMAND`), `STEP_MISMATCH` (`WRONG_PHASE`), `DUPLICATE_COMMAND` (a duplicate is answered with the snapshot, not an error), `VERSION_MISMATCH`, `TABLE_FULL` (HTTP 409), `INVALID_INVITE` (HTTP 403), `GAME_ENDED` (`WRONG_PHASE`).
 
 ---
 
@@ -140,11 +150,11 @@ Every error carries `{ code, message, rule?: <spec id> }`. HTTP equivalents: 400
 
 | ID | Question | Default |
 |---|---|---|
-| `DEC-PROTO-01` | WebSocket-only versus REST polling fallback | WebSocket primary; snapshot REST fallback |
-| `DEC-PROTO-02` | Are Dusk discards public by card identity? | Yes — discarded plans/cards are public in RC1.0 rules windows |
-| `DEC-PROTO-03` | Timer defaults | none in v1; optional 90s per Day/Night command |
-| `DEC-PROTO-04` | Observer access default | off; host enables after both players agree |
-| `DEC-PROTO-05` | Command ordering under reconnect | client sends `expectedSeq`; server authoritative |
+| `DEC-PROTO-01` | WebSocket-only versus REST polling fallback | WebSocket primary; snapshot REST fallback (`GET …/state`) — **as implemented** |
+| `DEC-PROTO-02` | Are Dusk discards public by card identity? | Yes, but only once **both** seats have submitted (hidden from the opponent until then) — as implemented |
+| `DEC-PROTO-03` | Timer defaults | off by default; per-table 0–300 s; defaults per `DEC-GAME-07` — as implemented |
+| `DEC-PROTO-04` | Observer access default | off; the creator opts in at table creation (no second-player consent step) — as implemented |
+| `DEC-PROTO-05` | Command ordering under reconnect | client sends `expectedSeq` + `commandId`; server authoritative — as implemented |
 
 
 ---
@@ -155,32 +165,38 @@ This section resolves the naming/shape differences between `rules/core-loop.md`,
 
 ### 9.1 Commands
 
+Matches `Command` in `packages/engine/src/types.ts` (v0.2). The actor is the socket's seat; the engine re-checks it for every command.
+
 | Command | Owner / phase-window | Payload |
 |---|---|---|
-| `StartGame` | host, setup | `{}` — runs deal (5 minors I,II,III,I,II; queue 13; aside 12), seed placement, opening arrivals, Gatehouse; leaves setup awaiting specialist placement |
-| `PlaceOpeningSpecialist` | World, setup | `{ situationId, profileDefinitionId, face:'up'|'down' }` — ≤3, unused lost at finish; placement PUBLIC, identity PRIVATE:world if down |
-| `FinishOpeningPlacement` | World/host, setup | `{}` — then resources, hands, first Dawn resolve automatically |
-| `DayAction` | active seat, day | `{ action: DayAction }` where DayAction = `GainSupplies|DrawCard|PreparePlan{cardId,situationId}|ReclaimPlan{planId}|PlayDayPlan{cardId,choices}|Deploy{cardId,kind,target?}|Hire{holdingId}|ReconnoitreDay{situationId,mode,targetId?,effortFrom}|Distil{effortFrom}|Rest{creatureId}|Disperse{targetId}|Steer{situationId}|Seal{situationId,stage,route}|Introduce{}|Recruit{situationId,profileDefinitionId,face}|Relocate{permanentId,destinationSituationId}|Contain{powerId}|Demobilise{powerId}` |
-| `Pass` | active seat, day | `{}` |
-| `SpendIntel` | Troupe; Day-turn start, Dusk, Challenge step 1b | `{ situationId, targetId }` — one Intel counter; legality depends on current window; per-reveal compulsory chain |
-| `DuskDiscard` | Troupe, dusk:discard | `{ cardIds: string[] }` — down to 7 |
-| `CommitEndeavour` | Troupe, dusk:commit | `{ situationId, party: creatureId[1..3], carried: carriedRef[0..2] }` |
-| `DeclineEndeavour` | Troupe, dusk:commit | `{}` |
-| `NightAction` | Troupe, night | `{ action: NightAction }`, NightAction = `Challenge{stage,route,leaderId}|ReconnoitreNight{personId,mode,targetId?,situationId}|Regroup{personId}|WorkAnchor{targetId,anchorPair?,leaderId}|Withdraw{personId}` — spends one beat |
-| `ChallengeStep` | depends on step | `{ attemptId, step: 1|'1b'|2|'2b'|3|4|5|6|7, input }`; input shapes per CORE §NIGHT-0xx (declare route/leader; Intel reveals; intervention source/payment; forced choice; Reply plan/targets; allocation+payment; final check/concede/fail) |
-| `WorkAnchorStep` | depends on step | same shape; anchor requirements are read as the declared route |
-| `InvokeReply` | Troupe, Reconnoitre/Regroup window | `{ planId, targets?, choices? }` — the one Reply for non-Challenge Night actions |
-| `AftermathChoice` | decision owner per step, aftermath | `{ step: 1..8, choice: AftermathChoice }`, choice kinds: `dischargeResponse{powerId}|endDischarge{}|securedRewardDiscard{holdingId}|placeRewardHolding{definitionId,situationId|null}|panelChoice{effectId,option}|selectPaidAwards{pointIds[]}|sacrifice{situationIds[]}` |
+| `StartGame` | — | not accepted by `reduce` (`WRONG_PHASE`): the game is created by `createGame()` when `POST /api/tables/:id/start` is called (deal 5 minors I,II,III,I,II; queue 13; aside 12; seed power; opening arrivals; Gatehouse), leaving setup awaiting specialist placement |
+| `PlaceOpeningSpecialist` | World, setup | `{ situationId, profileId, face:'up'|'down' }` — ≤3; placement public, identity `private:world` if down |
+| `FinishOpeningPlacement` | World only, setup | `{}` — then resources, hands, first Dawn resolve automatically |
+| `ChooseDawnRefill` | World, dawn:refill | `{ queueCardId }` (one of the two offered queue cards) |
 | `PlaceReservedPermanents` | World, dawn:recovery | `{ assignments: [{permanentId, situationId|null}] }` — all at once, capacity applies |
-| `RecoveryPlanDestinations` | both, dawn:recovery | `{ assignments: [{planId, situationId|null}] }` — secret until simultaneous reveal |
-| `ConcedeMatch` | either, any time | `{}` — opponent wins immediately |
-| `Ping` | any | `{}` |
+| `RecoveryPlanDestinations` | both, dawn:recovery | `{ assignments: [{planId (instance id), situationId|null}] }` — secret until both submit |
+| `DayAction` | active seat, day | `{ action }`, action kinds: `GainSupplies`, `DrawCard`, `PreparePlan{cardId,situationId}`, `ReclaimPlan{planId}`, `PlayDayPlan{cardId,choices?}`, `DeployCard{cardId,situationId?,targetId?,faceDown?}`, `HireGrog{holdingId,choices?}`, `Reconnoitre{creatureId,situationId,mode:'intel'|'reveal',itemId?}`, `Distil{creatureId}`, `Rest{creatureId}`, `Disperse{targetId,creatureId}`, `SteerSituation{situationId}`, `IntroduceSituation{queueCardId}`, `RelocatePiece{pieceId,destinationSituationId}`, `ContainPower{powerId}`, `DemobilisePower{powerId}`, `RecruitSpecialist{situationId,profileId,faceDown}`, `SealRoute{situationId,stage,route}`, `SpendIntel{situationId,itemId}` |
+| `Pass` | active seat, day | `{}` — two consecutive passes end the Day |
+| `SpendIntel` | Troupe; Dusk Intel window, Challenge step 1b | `{ situationId, itemId }` — one Intel counter; per-reveal compulsory chain |
+| `SubmitDiscards` | each seat over the hand limit, dusk:discard | `{ cardIds: string[] }` — down to 7; repeated ids discard one copy each; hidden from the opponent until both submit |
+| `CommitEndeavour` | Troupe, dusk:commit | `{ situationId, party: creatureId[1..3], carried: id[0..2] }` |
+| `DeclineEndeavour` | Troupe, dusk:commit | `{}` |
+| `NightAction` | Troupe, night | `{ action }`, action kinds: `Challenge{route,leaderId}` (stage is the endeavour's current stage), `Reconnoitre{personId,mode,itemId?}`, `Regroup{personId}`, `WorkAnchor{targetId,leaderId,grogPair?:{a,b}}`, `Withdraw{personId?}` — spends one beat |
+| `FinishStep1bIntel` | Troupe, step 1b | `{}` |
+| `DeclareIntervention` / `DeclineIntervention` | World, step 2 | `{ sourceKind:'power'|'preparedPlan'|'handPlan'|'specialist'|'worldGrog'|'complicate', sourceId, payment?:'safe'|'overdrive', choices? }` / `{}` |
+| `ResolveForcedChoice` | Troupe, step 2b | `{ option }` |
+| `InvokeReply` / `DeclineReply` | Troupe, step 3 or the Reconnoitre/Regroup Reply window | `{ planId, capability?, targetId? }` / `{}` |
+| `AllocateSources` | Troupe, step 5 | `{ leaderCapability, assistantId?, assistantCapability?, externalId?, externalCapability?, boost?:'push'|'vis', boostTargetId?, clauseAnswerCapability? }` |
+| `ConcedeOrFail` | Troupe, step 7 | `{ choice:'concede'|'fail' }` |
+| `AftermathChoice` | decision owner, aftermath | `{ choice }`, kinds: `discharge{powerId}`, `endStep1`, `troupeReward{discardHoldingId?}`, `worldRewards{placements:[{definitionId,situationId|null}]}`, `cap{pointIds[]}`, `sacrifice{situationIds[]}` |
+| `ConcedeMatch` | either seat, after start | `{}` — opponent wins immediately |
+| `Ping` | any | `{}` — answered by the server with `{type:'pong'}`; never reaches the reducer over WS |
 
-REST additions: `POST /tables/:id/spectate` (observer token; opt-in), `GET /tables/:id/resync?seq` (snapshot + events since), `POST /tables/:id/hotseat` (dev-only second seat token). Setup: `POST /tables/:id/start` then WS commands above; the REST start endpoint is equivalent to `StartGame` + host `FinishOpeningPlacement` only when no interactive placements are requested.
+REST additions actually shipped: `POST /api/tables/:id/spectate`, `POST /api/tables/:id/reclaim`, `GET /api/tables/:id/state` (resync snapshot; there is no `?seq` delta form) and `GET /api/tables/:id/replay`. There is **no** `/hotseat` route: hot-seat play creates a table and joins it from the same device, holding both seat tokens client-side.
 
 ### 9.2 Canonical event names
 
-Authoritative event payloads live in the domain specs: `rules/core-loop.md` §12 (CORE/NIGHT), `rules/creatures-powers.md` §12 (CRE), `rules/holdings-intel-tags.md` (HOLD/INTEL), `rules/aftermath-scoring.md` AFT-005 (AFT/SCORE). Protocol-level canonical additions:
+*(v0.2: design vocabulary; the engine's emitted names differ in places — see the implementation note in §3.)* Authoritative event payloads live in the domain specs: `rules/core-loop.md` §12 (CORE/NIGHT), `rules/creatures-powers.md` §12 (CRE), `rules/holdings-intel-tags.md` (HOLD/INTEL), `rules/aftermath-scoring.md` AFT-005 (AFT/SCORE). Protocol-level canonical additions:
 
 - **Reveals:** `IntelSpent`, `ItemRevealed` (canonical; replaces the earlier `IntelRevealed` sketch), `DriveFired`, `RevealDrivesResolved`.
 - **Creature/power:** `PowerDeployed`, `PowerCopyReplaced`, `PowerSummoned`, `PowerRelocated`, `PowerContained`, `PowerDemobilised`, `PowerBroke`, `PowerRevealed`, `StrainChanged`, `UsedMarkerSet`, `SpecialistRecruited`, `SpecialistRelocated`, `AnchorDeclared`, `AnchorSucceeded`, `CreatureRemoved`, `StunApplied`, `EtherealPieceConsumed`, `EtherealPieceRemoved`, `GrogCreated`, `GrogProfileApplied`, `HoldingHired`.
@@ -198,8 +214,8 @@ Authoritative event payloads live in the domain specs: `rules/core-loop.md` §12
 | Spectator/hot-seat auth | REST `spectate`/`hotseat`; observers receive public projection only |
 | Command naming split | §9 names freeze; CORE/CREAT/AFT command tables are mapped 1:1 |
 | Simultaneous secret projection | server projects `pending.recovery` as `{youChoose:boolean, waitingForSeat?}`; destinations revealed only after both |
-| CommandDescriptor shape | `{ commandType, phase, window, actor, inputSchemaRef, enabled, disabledReason?, ruleId? }` |
-| Welcome/resync schema | `{ type:'welcome'|'resync', gameId, seat, seq, state, legal[], pendingDecision?, serverTime }` |
+| CommandDescriptor shape | implemented by `legalCommands` (DEC-ENGINE-16): `{ commandType, enabled, reason?/disabledReason?, input?: { example?, options? } }` |
+| Welcome/resync schema | implemented as `{ type:'welcome', gameId, seat, seq, deadlineAt, state, legal[] }`; resync is a fresh `welcome` (reconnect) or `GET …/state`; no `pendingDecision`/`serverTime` (pending decisions are in `state.pending` / `state.aftermath.decision`) |
 | Deadlines | optional `deadlineAt` on welcome/events when timers enabled |
 | Hidden-entry metadata | setup/Recruit/Deploy events carry `{face, identityRef?}`; identityRef omitted when down |
 | Typed event payloads | JSON Schemas generated from the event tables in the domain specs |
@@ -212,3 +228,22 @@ Authoritative event payloads live in the domain specs: `rules/core-loop.md` §12
 - Opening placement/Recruit chosen profile: `private:world` until revealed; placement/type/time public.
 - Deck order, RNG state, unseen set-aside Situations: `server`.
 - Errors and event shapes must never disclose values from a private partition; cardinality follows only public information.
+
+---
+
+## 10. Deliberate deviations from v0.1 (implementation is normative)
+
+| v0.1 design | Shipped behaviour | Why |
+|---|---|---|
+| Envelope carries `gameId` + `seatToken` per command | Token bound once at socket upgrade; envelope is `{type, commandId?, expectedSeq?, command}` | one auth point; tokens never repeated in frames |
+| SCREAMING_CASE commands; generic `CHALLENGE_STEP`/`WORK_ANCHOR_STEP` with a step pointer | PascalCase engine commands, one per Challenge step (§9.1) | each step's payload is typed; the engine's pending step is the pointer |
+| Separate `rejected` message for `STALE_STATE` | `error` with `code:'STALE_STATE'` plus `expectedSeq`, `state`, `legal` | one error channel; the snapshot lets the client resync without a round trip |
+| Duplicate `commandId` returns the original outcome | Returns the *current* snapshot with `events: []`; reuse with a different body is `BAD_REQUEST` | the original events were already broadcast; no double effect |
+| `ACK_STATE` | not implemented | every `events`/`welcome` carries the full projected state |
+| Version rejection (`VERSION_MISMATCH`) | not implemented; `specVersion` stored and reported | client and server ship together |
+| REST lobby under `/tables`, REST `concede`, `/hotseat`, `/resync?seq` | under `/api/tables`; concede is `ConcedeMatch`; hot-seat is client-side; resync is `/state` | smaller surface |
+| Error codes `INSUFFICIENT_RESOURCE`, `STEP_MISMATCH`, `DUPLICATE_COMMAND`, `TABLE_FULL`, `INVALID_INVITE`, `GAME_ENDED` | folded into the codes in §7 / HTTP statuses | engine has five rejection codes; messages carry the reason |
+| Queries `visibility`, `scorePreview`, `situationView`, `challengePreview` | not implemented | the projected state carries the needed data |
+| Spectators enabled "after both players agree" | creator opts in at table creation | no consent flow in v1 |
+| Timers per command, 90 s default | per-table 0–300 s, off by default, defaults per DEC-GAME-07 | never auto-make a strategic or hidden choice |
+| — (not in v0.1) | per-IP rate limits on create/join/spectate/reclaim; observer caps (DEC-GAME-08); `GET /api/data` card database; `GET /health` | abuse protection; client rendering |

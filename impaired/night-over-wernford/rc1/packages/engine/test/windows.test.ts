@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { reduce, type Command, type GameState, type Seat } from '../src/index.ts';
-import { apply, card, ctx, db } from './vectors/harness.ts';
+import { apply, card, ctx, db, expectRejected } from './vectors/harness.ts';
 import { unknownWindowWording, windowTexts } from '../src/windows.ts';
 import {
   activeSit, carryTool, declare, exactly, nightAt, partyId, placePower, placeSpecialist, type NightSetup,
@@ -180,7 +180,8 @@ const rows: Row[] = [
  * `windowProblem`); a `[RegExp, label]` pair is a refusal by another rule, labelled so the table
  * does not overstate what the window checker covers.
  */
-type Why = RegExp | [RegExp, string];
+/** A refusal reason: the message pattern, an optional non-window label, and the error code (ILLEGAL_COMMAND unless stated). */
+type Why = RegExp | [RegExp, string] | [RegExp, string, 'ILLEGAL_TARGET'];
 const KIND_C = /stage Challenge, not an anchor attempt/;
 const KIND_A = /anchor attempt, not a stage Challenge/;
 const STAGE_ = /only open (?:at|while the endeavour is at)/;
@@ -196,7 +197,7 @@ const WHY: Record<string, Why[]> = {
   'Guard the Weak Point': [KIND_A],
   'Our People Need Time': [/No power at another Situation has Strain/, KIND_C],
   'Preparations at the Ford': [KIND_C],
-  'Shelter on Their Terms': [/no influence clause at level 1 or 2/, [/another live Situation below its final position/, 'non-window: the named Situation must be another one below final (target validation)']],
+  'Shelter on Their Terms': [/no influence clause at level 1 or 2/, [/another live Situation below its final position/, 'non-window: the named Situation must be another one below final (target validation)', 'ILLEGAL_TARGET']],
   'Someone Knows the Old Name': [KIND_C],
   'The Account Comes Due': [NO_SUPPLY],
   'The Apparatus Is Seized': [/does not currently require lockwork/],
@@ -225,7 +226,7 @@ const WHY: Record<string, Why[]> = {
   'The River Keeps Its Price': [/no force clause below 3/, KIND_C, NO_SUPPLY],
   'The Thing Beneath the Weir': [CHANGE],
   'The Watching Bell': [CHANGE],
-  'The Workshop That Never Closes': [KIND_C, [/carried, unused tool or grog with a capability matching/, 'non-window: printed target condition']],
+  'The Workshop That Never Closes': [KIND_C, [/carried, unused tool or grog with a capability matching/, 'non-window: printed target condition', 'ILLEGAL_TARGET']],
   'Bound Savant': [KIND_C],
   'Practical Deputy': [KIND_C],
   'Sadistic Fey': [STAGE_, KIND_C],
@@ -250,6 +251,7 @@ const ACTION_WHY: Record<string, Why> = {
 };
 const whyLabel = (w: Why) => (Array.isArray(w) ? w[1] : 'window');
 const whyRe = (w: Why) => (Array.isArray(w) ? w[0] : w);
+const whyCode = (w: Why) => (Array.isArray(w) && w.length === 3 ? w[2] : 'ILLEGAL_COMMAND');
 
 function nightCardDefs() {
   return db.cards.filter((c) => {
@@ -285,11 +287,7 @@ describe('C2-10 printed Night windows: every card, legal and illegal', () => {
       it(`${row.name}: illegal case ${i + 1} is refused (${why ? whyLabel(why) : 'unlabelled'})`, () => {
         expect(why, 'every illegal case states why it is refused').toBeDefined();
         const r = play(step);
-        expect(r.ok).toBe(false);
-        if (!r.ok) {
-          expect(r.error.code).toMatch(/ILLEGAL_COMMAND|ILLEGAL_TARGET/);
-          expect(r.error.message).toMatch(whyRe(why!));
-        }
+        expectRejected(r, whyCode(why!), whyRe(why!));
       });
     });
   }
@@ -300,8 +298,7 @@ describe('C2-10 printed Night windows: every card, legal and illegal', () => {
     });
     it(`${row.name}: illegal Reply is refused (${whyLabel(ACTION_WHY[row.name]!)})`, () => {
       const r = playAction(row.illegal);
-      expect(r.ok).toBe(false);
-      if (!r.ok) expect(r.error.message).toMatch(whyRe(ACTION_WHY[row.name]!));
+      expectRejected(r, whyCode(ACTION_WHY[row.name]!), whyRe(ACTION_WHY[row.name]!));
     });
   }
   it('a multi-stage window (Sadistic Fey: Approach or Securing) is open at each printed stage', () => {
@@ -314,7 +311,7 @@ describe('C2-10 printed Night windows: every card, legal and illegal', () => {
   });
   it('A Night-action Reply cannot answer an attempt', () => {
     const r = play(replyStep(reply('A Rest Before Dawn'), at('approach', 'stealth 2')));
-    expect(r.ok).toBe(false);
+    expectRejected(r, 'ILLEGAL_COMMAND', 'replies to a Regroup or Reconnoitre, not to an attempt');
   });
 
   it('every window sentence uses known vocabulary (unknown wording cannot silently open a window)', () => {

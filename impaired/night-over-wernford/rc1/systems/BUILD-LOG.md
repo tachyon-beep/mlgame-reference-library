@@ -146,6 +146,7 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 - [x] **Example 4 Ethereal-cancel test** and full acceptance gate (typecheck, data, build, 273 tests, desktop/tablet/phone Playwright).
 - [x] **Attachment host-follow + audit closure:** non-Secure departure keeps host-held attachments for recovery, Secure discards them; final gate green (275 tests, desktop/tablet 21/21, phone 2/2).
 - [ ] Residual non-blocking: full deck/discard instance identity, Unique reserve edge, a few Example 4 sub-scenarios, spectator/mobile depth, human playtest.
+- [x] **Audit round 2 (independent re-review, branch `audit-fixes-2`):** server crash/leak/timer fixes (DEC-GAME-07/08), hidden-information leaks closed with a play-driven invariant suite, requirement model / printed windows / card effects (DEC-ENGINE-05..10), remaining rules + truthful `legalCommands` + worked Examples 1–4 through `reduce` (DEC-ENGINE-11..18), client phase panels and composers, web `.tsx` typecheck, and test/doc truthfulness (mandatory rejection codes, no silent fixture guards, pure data validator, protocol v0.2). Several round-1 "fixed" claims were found false — see `AUDIT-FIX-LOG.md` → "Audit round 2".
 
 ## Language consolidation audit
 
@@ -154,10 +155,12 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 
 ## Release gate (RC1.0 web framework)
 
-- `npm run typecheck` — clean.
-- `npm run validate:data` — validation checks pass.
-- `npm run build:web` — production client builds.
-- `npm test` — **234/234** (engine, data, server, executable vectors).
-- Playwright: desktop **18/18**, tablet **18/18**, phone **2/2**.
-- Vector coverage: **202/270 (75%)** — core 51/58 (88%), creature 47/52 (90%), aftermath 54/57 (95%), client 50/103.
-- Feature-complete declaration and residual non-blocking gaps: `systems/FEATURE-COMPLETENESS.md`.
+Re-measured on branch `audit-fixes-2` (audit round 2, 2026-11-03). Earlier figures in this log (234/246/…/275 tests, 18/18 or 21/21 Playwright, 202/270 vectors) are historical snapshots of their round.
+
+- `npm run typecheck` — clean (root `tsc` plus `apps/web` `.tsx` via `apps/web/tsconfig.json`).
+- `npm run validate:data` — **45/45** checks (`packages/data/src/validate.ts` is a pure module; the CLI is `validate-cli.ts`; counts are derived from the card entries and cross-checked against `meta.counts`).
+- `npm run build:web` — not re-run for this entry (the e2e webServer builds it; see CI). `apps/web/dist` is a build output and is not tracked.
+- `npm test` — **530/530** (engine 479, data 3, server 30, web model 18). The web figure was taken while the client was being reworked concurrently; re-run for the current number.
+- Playwright desktop / tablet / phone — **see CI** (not re-run for this entry).
+- Vector coverage — `systems/testing/VECTOR-COVERAGE.md` (**204/270, 76%** at time of writing: core 54/58, creature 47/52, aftermath 55/57, client 48/103 — the client count follows the `CLIENT-UX-VEC` tags in `e2e/`).
+- Feature-complete declaration and residual non-blocking gaps: `systems/FEATURE-COMPLETENESS.md`; audit status: `systems/AUDIT-FIX-LOG.md`.

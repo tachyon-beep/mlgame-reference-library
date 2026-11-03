@@ -1,6 +1,6 @@
 import { expect } from 'vitest';
 import { CardDatabase } from '@rc1/data';
-import { createGame, makeContext, reduce, type Command, type CreateGameOptions, type GameState, type Seat } from '../../src/index.ts';
+import { createGame, makeContext, reduce, type Command, type CommandError, type CreateGameOptions, type GameState, type ReduceResult, type Seat } from '../../src/index.ts';
 
 export const db = CardDatabase.load();
 export const ctx = makeContext(db);
@@ -45,7 +45,11 @@ export function openRoute(state: GameState): { route: 'A'|'B'; requirements: { c
   const def = db.getSituation(sit.definitionId);
   const panel = def.positions[sit.position - 1]!;
   const stage = state.night!.stage;
-  const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+  // Mirrors the engine's Challenge check: a seal at this stage closes the sealed route (and the World may only
+  // seal when the other route is open); without a seal, the printed panel decides.
+  const seal = (sit.seals ?? []).find((x) => x.stage === stage);
+  const route = (['A', 'B'] as const).find((r) => (seal ? seal.route !== r : !panel.routes[stage][r].closed));
+  if (!route) throw new Error(`openRoute: no open, unsealed route at ${sit.id} ${stage}`);
   return { route, requirements: panel.routes[stage][route].capabilities };
 }
 
@@ -67,8 +71,18 @@ export function resolveDawn(state: GameState): GameState {
   return s;
 }
 
-/** Assert a command was rejected, optionally pinning the machine-readable code. */
-export function expectRejected(result: { ok: boolean; error?: { code: string } }, code?: string): void {
-  expect(result.ok).toBe(false);
-  if (code && !result.ok) expect(result.error!.code).toBe(code);
+/**
+ * Assert a command was rejected for a specific reason: the machine-readable code is mandatory, and an optional
+ * message substring/pattern pins which rule fired (codes alone are coarse — most refusals are ILLEGAL_COMMAND).
+ */
+export function expectRejected(
+  result: ReduceResult,
+  code: CommandError['code'],
+  message?: string | RegExp,
+): asserts result is Extract<ReduceResult, { ok: false }> {
+  expect(result.ok ? 'accepted' : result.error.code, result.ok ? 'command was accepted' : result.error.message).toBe(code);
+  if (!result.ok && message !== undefined) {
+    if (typeof message === 'string') expect(result.error.message).toContain(message);
+    else expect(result.error.message).toMatch(message);
+  }
 }

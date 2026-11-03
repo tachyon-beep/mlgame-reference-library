@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { CardDatabase } from '@rc1/data';
+import { expectRejected } from './vectors/harness.ts';
 import { resolveArrivals } from '../src/phases.ts';
 import {
   createGame, makeContext, reduce, replay, replayHash, project,
@@ -143,7 +144,7 @@ describe('M2 cycle controller', () => {
     expect(s.activeSeat).toBe('world');
     // Wrong seat is rejected.
     const rejected = reduce(ctx, s, { type: 'DayAction', action: { kind: 'GainSupplies' } }, 'troupe');
-    expect(rejected.ok).toBe(false);
+    expectRejected(rejected, 'NOT_YOUR_TURN', "Not your turn");
   });
 
   it('steers, seals and introduces without breaking the loop', () => {
@@ -276,7 +277,7 @@ describe('recovery pipeline', () => {
     s.activeSeat = 'world';
     s.pending.recovery = { placed: false, plans: { troupe: [], world: [] }, revealed: false };
     const result = reduce(ctx, s, { type: 'PlaceReservedPermanents', assignments: [{ permanentId: piece.id, situationId: occupied.id }] }, 'world');
-    expect(result.ok).toBe(false);
+    expectRejected(result, 'ILLEGAL_TARGET', "Power slot is occupied");
   });
 });
 

@@ -22,7 +22,7 @@ export const VECTORS: Vector[] = [
       for (let i = 0; i < 3; i++) s = apply(s, { type: 'PlaceOpeningSpecialist', situationId: sit.id, profileId: specs[i]!.id, face: i === 0 ? 'down' : 'up' }, 'world');
       expect(s.pending.setup?.placementsLeft).toBe(0);
       const rejected = attempt(s, { type: 'PlaceOpeningSpecialist', situationId: s.situations[1]!.id, profileId: specs[3]!.id, face: 'up' }, 'world');
-      expect(rejected.ok).toBe(false);
+      expectRejected(rejected, 'ILLEGAL_COMMAND', "No opening placements remain");
     },
   },
   {
@@ -53,8 +53,8 @@ export const VECTORS: Vector[] = [
     id: 'V-CORE-007', title: 'Setup is not replayable once begun',
     run() {
       const s = started();
-      expect(attempt(s, { type: 'PlaceOpeningSpecialist', situationId: s.situations[0]!.id, profileId: db.cardsByFamily('specialist')[0]!.id, face: 'up' }, 'world').ok).toBe(false);
-      expect(attempt(s, { type: 'FinishOpeningPlacement' }, 'world').ok).toBe(false);
+      expectRejected(attempt(s, { type: 'PlaceOpeningSpecialist', situationId: s.situations[0]!.id, profileId: db.cardsByFamily('specialist')[0]!.id, face: 'up' }, 'world'), 'WRONG_PHASE', "Opening specialists are only placed during setup");
+      expectRejected(attempt(s, { type: 'FinishOpeningPlacement' }, 'world'), 'WRONG_PHASE', "The opening placement window is already closed");
     },
   },
   {
@@ -66,7 +66,7 @@ export const VECTORS: Vector[] = [
       expect(s.activeSeat).toBe('troupe');
       s = apply(s, { type: 'DayAction', action: { kind: 'DrawCard' } }, 'troupe');
       expect(s.activeSeat).toBe('world');
-      expect(attempt(s, { type: 'DayAction', action: { kind: 'GainSupplies' } }, 'troupe').ok).toBe(false);
+      expectRejected(attempt(s, { type: 'DayAction', action: { kind: 'GainSupplies' } }, 'troupe'), 'NOT_YOUR_TURN', "Not your turn");
     },
   },
   {
@@ -125,7 +125,7 @@ export const VECTORS: Vector[] = [
       s = apply(s, { type: 'DayAction', action: { kind: 'SteerSituation', situationId: target.id } }, 'world');
       expect(s.situations.find((x) => x.id === target.id)!.position).toBe(from - 1);
       s = apply(s, { type: 'Pass' }, 'troupe');
-      expect(attempt(s, { type: 'DayAction', action: { kind: 'SteerSituation', situationId: target.id } }, 'world').ok).toBe(false);
+      expectRejected(attempt(s, { type: 'DayAction', action: { kind: 'SteerSituation', situationId: target.id } }, 'world'), 'ILLEGAL_COMMAND', "Already Steered this Day");
     },
   },
   {
@@ -146,7 +146,7 @@ export const VECTORS: Vector[] = [
     run() {
       let s = submitNeeded(toDusk(started()));
       const sit = s.situations[0]!;
-      expect(attempt(s, { type: 'CommitEndeavour', situationId: sit.id, party: [], carried: [] }, 'troupe').ok).toBe(false);
+      expectRejected(attempt(s, { type: 'CommitEndeavour', situationId: sit.id, party: [], carried: [] }, 'troupe'), 'ILLEGAL_COMMAND', "Party must be 1-3 creatures");
       const party = s.players.troupe.creatures.slice(0, 2).map((c) => c.id);
       s = apply(s, { type: 'CommitEndeavour', situationId: sit.id, party, carried: [] }, 'troupe');
       expect(s.phase.kind).toBe('night');
@@ -212,16 +212,16 @@ export const VECTORS: Vector[] = [
     run() {
       const s = committed();
       const route = openRoute(s);
-      expect(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: 'stranger' } }, 'troupe').ok).toBe(false);
-      const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
-      const def = db.getSituation(sit.definitionId);
-      const panel = def.positions[sit.position - 1]!;
-      const stage = s.night!.stage;
-      const closed = (['A','B'] as const).find((r) => panel.routes[stage][r].closed);
-      if (closed) {
-        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
-        expect(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: closed, leaderId: leader.id } }, 'troupe').ok).toBe(false);
-      }
+      expectRejected(attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: 'stranger' } }, 'troupe'), 'ILLEGAL_TARGET', "The leader must be a committed person");
+      // Commit to a Situation whose printed Approach panel has a closed route, then try to Challenge it.
+      const dusk = submitNeeded(toDusk(started()));
+      const panelOf = (x: GameState['situations'][number]) => db.getSituation(x.definitionId).positions[x.position - 1]!;
+      const target = dusk.situations.find((x) => x.live && (['A', 'B'] as const).some((r) => panelOf(x).routes.approach[r].closed));
+      expect(target, 'the vector seed must deal a Situation with a closed Approach route').toBeDefined();
+      const closed = (['A', 'B'] as const).find((r) => panelOf(target!).routes.approach[r].closed)!;
+      const party = dusk.players.troupe.creatures.filter((c) => ['tomas', 'bran', 'caterina'].includes(c.definitionId)).map((c) => c.id);
+      const night = apply(dusk, { type: 'CommitEndeavour', situationId: target!.id, party, carried: [] }, 'troupe');
+      expectRejected(attempt(night, { type: 'NightAction', action: { kind: 'Challenge', route: closed, leaderId: party[0]! } }, 'troupe'), 'ILLEGAL_COMMAND', 'Route is closed');
     },
   },
   {
@@ -323,10 +323,10 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'Pass' }, 'world');
         const creature = s.players.troupe.creatures[0]!;
         creature.effort = 0;
-        expect(attempt(s, { type: 'DayAction', action: { kind: 'Reconnoitre', creatureId: creature.id, situationId: s.situations[0]!.id, mode: 'intel' } }, 'troupe').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'DayAction', action: { kind: 'Reconnoitre', creatureId: creature.id, situationId: s.situations[0]!.id, mode: 'intel' } }, 'troupe'), 'ILLEGAL_TARGET', "No available effort on that creature");
         creature.effort = 2;
         s.players.troupe.resources.intelBySituation[s.situations[0]!.id] = 2;
-        expect(attempt(s, { type: 'DayAction', action: { kind: 'Reconnoitre', creatureId: creature.id, situationId: s.situations[0]!.id, mode: 'intel' } }, 'troupe').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'DayAction', action: { kind: 'Reconnoitre', creatureId: creature.id, situationId: s.situations[0]!.id, mode: 'intel' } }, 'troupe'), 'ILLEGAL_COMMAND', "Intel cap reached (2)");
       },
     },
     {
@@ -353,7 +353,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'DayAction', action: { kind: 'SealRoute', situationId: sit.id, stage: 'approach', route: 'A' } }, 'world');
         expect(s.situations.find((x) => x.id === sit.id)!.seals).toHaveLength(1);
         s = apply(s, { type: 'Pass' }, 'troupe');
-        expect(attempt(s, { type: 'DayAction', action: { kind: 'SealRoute', situationId: sit.id, stage: 'approach', route: 'B' } }, 'world').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'DayAction', action: { kind: 'SealRoute', situationId: sit.id, stage: 'approach', route: 'B' } }, 'world'), 'ILLEGAL_COMMAND', "That stage already has a seal");
       },
     },
     {
@@ -362,7 +362,7 @@ export const VECTORS: Vector[] = [
         let s = started();
         // Choose a queue card with a position-I arrival.
         const idx = s.queue.findIndex((id) => db.getSituation(id).escalation.some((e) => e.position === 'I'));
-        if (idx < 0) return;
+        expect(idx, 'the vector seed must queue a Situation with a position-I arrival').toBeGreaterThanOrEqual(0);
         const cardId = s.queue[idx]!;
         if (idx > 1) s.queue = [cardId, ...s.queue.filter((x) => x !== cardId)];
         s = apply(s, { type: 'DayAction', action: { kind: 'IntroduceSituation', queueCardId: cardId } }, 'world');
@@ -375,7 +375,7 @@ export const VECTORS: Vector[] = [
       run() {
         let s = submitNeeded(toDusk(started()));
         for (const c of s.players.troupe.creatures) c.effort = 0;
-        expect(attempt(s, { type: 'CommitEndeavour', situationId: s.situations[0]!.id, party: [s.players.troupe.creatures[0]!.id], carried: [] }, 'troupe').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'CommitEndeavour', situationId: s.situations[0]!.id, party: [s.players.troupe.creatures[0]!.id], carried: [] }, 'troupe'), 'ILLEGAL_TARGET', "Each party creature needs available effort and must be distinct");
         s = apply(s, { type: 'DeclineEndeavour' }, 'troupe');
         expect(s.log.events.some((e) => e.type === 'NightSkipped')).toBe(true);
       },
@@ -503,7 +503,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
         s = apply(s, { type: 'DeclineIntervention' }, 'world');
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
-        expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate' }, 'world'), 'ILLEGAL_COMMAND');
+        expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate' }, 'world'), 'ILLEGAL_COMMAND', "Not at intervention step");
       },
     },
     {
@@ -536,17 +536,18 @@ export const VECTORS: Vector[] = [
         const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
         s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        const atStep2 = structuredClone(s);
         const powerId = s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.id;
         s = apply(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: powerId, payment: 'overdrive' }, 'world');
         expect(s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.strain).toBe(1);
-        // Overdrive at Strain 2 is illegal.
-        const s2 = started();
-        const sit2 = s2.situations.find((x) => x.zone.powerSlot)!;
-        const p2 = sit2.zone.powerSlot!;
+        // Overdrive at Strain 2 is illegal (same intervention step, power pre-strained).
+        const p2 = atStep2.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!;
         p2.strain = 2;
-        s2.players.world.resources.supplies = 10;
-        const refused = attempt(s2, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: p2.id, payment: 'overdrive' }, 'world');
-        expect(refused.ok).toBe(false);
+        atStep2.players.world.resources.supplies = 10;
+        const refused = attempt(atStep2, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: p2.id, payment: 'overdrive' }, 'world');
+        expectRejected(refused, 'ILLEGAL_COMMAND', 'Overdrive needs Strain 0-1');
+        // ...while a Safe activation of the same Strain-2 power is still accepted.
+        expect(attempt(atStep2, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: p2.id, payment: 'safe' }, 'world').ok).toBe(true);
       },
     },
     {
@@ -623,7 +624,7 @@ export const VECTORS: Vector[] = [
         s.players.world.resources.responses = 1;
         s.players.world.resources.supplies = 0;
         s.aftermath = { step: 1, phase: 1, declined: false, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
-        expect(attempt(s, { type: 'AftermathChoice', choice: { kind: 'discharge', powerId: power.id } }, 'world').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'AftermathChoice', choice: { kind: 'discharge', powerId: power.id } }, 'world'), 'ILLEGAL_COMMAND', "Need 1 response and 1 Supply");
       },
     },
   ];
@@ -815,7 +816,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'Pass' }, 'world');
         const sit = s.situations[0]!;
         s.players.troupe.resources.intelBySituation[sit.id] = 2;
-        expect(attempt(s, { type: 'DayAction', action: { kind: 'Reconnoitre', creatureId: s.players.troupe.creatures[0]!.id, situationId: sit.id, mode: 'intel' } }, 'troupe').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'DayAction', action: { kind: 'Reconnoitre', creatureId: s.players.troupe.creatures[0]!.id, situationId: sit.id, mode: 'intel' } }, 'troupe'), 'ILLEGAL_COMMAND', "Intel cap reached (2)");
       },
     },
     {
@@ -837,7 +838,7 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'Pass' }, 'world');
         const sit = s.situations[0]!;
         s.players.troupe.resources.intelBySituation[sit.id] = 1;
-        expect(attempt(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'missing' }, 'troupe').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'missing' }, 'troupe'), 'ILLEGAL_TARGET', "Choose a face-down item there");
       },
     },
     {
@@ -893,7 +894,7 @@ export const VECTORS: Vector[] = [
         s.players.world.hand.push(def.id);
         s.players.world.resources.supplies = 10;
         const result = attempt(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: def.id, situationId: other.id } }, 'world');
-        expect(result.ok).toBe(false);
+        expectRejected(result, 'ILLEGAL_COMMAND', "A power with that name is already in play or reserve");
       },
     },
     {
@@ -939,7 +940,7 @@ export const VECTORS: Vector[] = [
       id: 'AFT-VEC-017', title: 'Whole awards 3 and 2: the World collects 3, not 4',
       run() {
         const s = craftCap(['a', 'b'], [3, 2]);
-        expect(attempt(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['a', 'b'] } }, 'world').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['a', 'b'] } }, 'world'), 'ILLEGAL_COMMAND', "Selection exceeds the cap");
         const accepted = apply(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['a'] } }, 'world');
         expect(accepted.players.world.score).toBe(3);
       },
@@ -956,7 +957,7 @@ export const VECTORS: Vector[] = [
       id: 'SCORE-VEC-005', title: 'Cap maximality and whole awards',
       run() {
         const s = craftCap(['a', 'b'], [3, 2]);
-        expectRejected(attempt(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['b'] } }, 'world'), 'ILLEGAL_COMMAND');
+        expectRejected(attempt(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['b'] } }, 'world'), 'ILLEGAL_COMMAND', "Choose a maximal whole-award selection");
       },
     },
   ];
@@ -1228,8 +1229,7 @@ export const VECTORS: Vector[] = [
         const panel = def.positions[sit.position - 1]!;
         const stage = s.night!.stage;
         const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed && panel.routes[stage][r].capabilities[0]?.level === 3);
-        expect(route).toBeTruthy();
-        if (!route) return;
+        if (!route) throw new Error('the scenario must offer an open route with a level-3 first clause');
         const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
         s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
@@ -1237,8 +1237,8 @@ export const VECTORS: Vector[] = [
         // Name the level-3 clause explicitly (C3-3: Complicate requires a named clause).
         const capped = panel.routes[stage][route].capabilities[0]!.capability;
         const result = attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate', choices: { capability: capped } }, 'world');
-        expectRejected(result, 'ILLEGAL_COMMAND');
-        expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate' }, 'world'), 'ILLEGAL_TARGET');
+        expectRejected(result, 'ILLEGAL_COMMAND', "That requirement is already at 3; Complicate would not change it");
+        expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate' }, 'world'), 'ILLEGAL_TARGET', "Name the existing requirement Complicate raises");
         expect(s.players.world.resources.responses).toBe(before.responses);
         expect(s.players.world.resources.supplies).toBe(before.supplies);
       },
@@ -1272,7 +1272,7 @@ export const VECTORS: Vector[] = [
       run() {
         let s = started();
         const sit = s.situations.find((x) => !x.zone.holding)!;
-        expect(attempt(s, { type: 'DayAction', action: { kind: 'RecruitSpecialist', situationId: sit.id, profileId: db.cardsByFamily('specialist')[0]!.id, faceDown: true } }, 'world').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'DayAction', action: { kind: 'RecruitSpecialist', situationId: sit.id, profileId: db.cardsByFamily('specialist')[0]!.id, faceDown: true } }, 'world'), 'ILLEGAL_TARGET', "Recruit needs a live Situation with a World holding");
         sit.zone.holding = { kind: 'holding', id: 'foothold', definitionId: db.cardsByFamily('holding')[0]!.id, rulesName: db.cardsByFamily('holding')[0]!.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'temporary', assignedTo: sit.id };
         s = apply(s, { type: 'DayAction', action: { kind: 'RecruitSpecialist', situationId: sit.id, profileId: db.cardsByFamily('specialist')[0]!.id, faceDown: true } }, 'world');
         expect(situationsFind(s, sit.id).zone.support.some((r) => r.kind === 'specialist')).toBe(true);
@@ -1352,7 +1352,7 @@ export const VECTORS: Vector[] = [
         s.players.world.resources.supplies = 10;
         const nonFailing = s.situations.find((x) => x.id !== 'failing-sit' && !x.zone.holding)!;
         const rejected = attempt(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: card.id, targetId: nonFailing.id } }, 'world');
-        expect(rejected.ok).toBe(false);
+        expectRejected(rejected, 'ILLEGAL_TARGET', "Standing Arrangements must attach to a Failing Market Situation while one is live");
         s = apply(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: card.id, targetId: 'failing-sit' } }, 'world');
         expect(situationsFind(s, 'failing-sit').attached.some((a) => a.rulesName === 'Standing Arrangements')).toBe(true);
       },
@@ -1389,8 +1389,8 @@ export const VECTORS: Vector[] = [
       id: 'AFT-VEC-007', title: 'Secured target: points, reward, teardown, recovery due',
       run() {
         const s = started();
-        const target = s.situations.find((x) => db.getSituation(x.definitionId).securedReward)!;
-        if (!target) return;
+        const target = s.situations.find((x) => db.getSituation(x.definitionId).securedReward);
+        if (!target) throw new Error('the vector seed must deal a Situation with a Secured reward');
         target.position = db.getSituation(target.definitionId).positions.length;
         target.zone.holding = { kind: 'holding', id: 'secure-holding', definitionId: db.cardsByFamily('holding')[0]!.id, rulesName: db.cardsByFamily('holding')[0]!.rulesName, controller: 'world', owner: 'world', face: 'up', isToken: true, role: 'permanent', assignedTo: target.id };
         s.phase = { kind: 'aftermath', stage: 'start' };
@@ -1409,7 +1409,6 @@ export const VECTORS: Vector[] = [
       id: 'SCORE-VEC-001', title: 'Secured award plus seals',
       run() {
         const s = securedTargetState();
-        if (!s) return;
         const target = s.situations[0]!;
         target.seals = [{ stage: 'approach', route: 'A' }, { stage: 'undertaking', route: 'B' }];
         const award = db.getSituation(target.definitionId).securedAward;
@@ -1439,7 +1438,6 @@ export const VECTORS: Vector[] = [
       id: 'SCORE-VEC-003', title: 'Hold paid then Secured later gives full points',
       run() {
         const s = securedTargetState();
-        if (!s) return;
         const target = s.situations[0]!;
         target.holdMarker = 'paid';
         const award = db.getSituation(target.definitionId).securedAward;
@@ -1474,7 +1472,6 @@ export const VECTORS: Vector[] = [
       id: 'SCORE-VEC-009', title: 'Recorded points are cleared when awarded at step 7',
       run() {
         const s = securedTargetState();
-        if (!s) return;
         s.players.world.recordedPoints.push({ id: 'pre-point', source: 'overrun', amount: 1, awarded: false });
         advanceAftermath(ctx, s, []);
         expect(s.players.troupe.recordedPoints).toEqual([]);
@@ -1484,7 +1481,7 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
 
-  function securedTargetState(): GameState | null {
+  function securedTargetState(): GameState {
     const s = started();
     const target = s.situations[0]!;
     target.position = db.getSituation(target.definitionId).positions.length;
@@ -1540,7 +1537,7 @@ export const VECTORS: Vector[] = [
       run() {
         const s = started();
         const target = s.situations.find((x) => db.getSituation(x.definitionId).securedReward);
-        if (!target) return;
+        if (!target) throw new Error('the vector seed must deal a Situation with a Secured reward');
         target.position = db.getSituation(target.definitionId).positions.length;
         s.covenant.holdings = [];
         for (let i = 0; i < 4; i++) {
@@ -1599,11 +1596,11 @@ export const VECTORS: Vector[] = [
         let state = s;
         const sit = state.situations[0]!;
         for (let i = 0; i < 3; i++) state = apply(state, { type: 'PlaceOpeningSpecialist', situationId: sit.id, profileId: specs[i]!.id, face: 'up' }, 'world');
-        expect(attempt(state, { type: 'PlaceOpeningSpecialist', situationId: sit.id, profileId: specs[3]!.id, face: 'up' }, 'world').ok).toBe(false);
+        expectRejected(attempt(state, { type: 'PlaceOpeningSpecialist', situationId: sit.id, profileId: specs[3]!.id, face: 'up' }, 'world'), 'ILLEGAL_COMMAND', "No opening placements remain");
         const s2 = fresh();
         const sit2 = s2.situations[1]!;
         sit2.zone.support = Array.from({ length: 4 }, (_, i) => ({ kind: 'specialist', id: `fill-${i}`, definitionId: 'bound-savant', rulesName: 'Bound Savant', controller: 'world', owner: 'world', face: 'up', isToken: true }));
-        expect(attempt(s2, { type: 'PlaceOpeningSpecialist', situationId: sit2.id, profileId: specs[0]!.id, face: 'up' }, 'world').ok).toBe(false);
+        expectRejected(attempt(s2, { type: 'PlaceOpeningSpecialist', situationId: sit2.id, profileId: specs[0]!.id, face: 'up' }, 'world'), 'ILLEGAL_TARGET', "Support places are full");
       },
     },
     {
@@ -1754,7 +1751,7 @@ export const VECTORS: Vector[] = [
         s.aftermath = { step: 6, phase: 6, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
         advanceAftermath(ctx, s, []);
         const decision: any = s.aftermath?.decision;
-        if (decision?.kind !== 'sacrifice') return;
+        expect(decision?.kind, 'step 6 with a Concluded reward Situation must ask for a sacrifice').toBe('sacrifice');
         const targetId = decision.situations.find((id: string) => id === 'reward-sit') ?? decision.situations[0];
         const result = apply(s, { type: 'AftermathChoice', choice: { kind: 'sacrifice', situationIds: [targetId] } }, 'world');
         expect(result.reserve.some((r) => r.id === 'reward-follow') || targetId !== 'reward-sit').toBe(true);
@@ -2046,7 +2043,7 @@ export const VECTORS: Vector[] = [
           { id: 'holdB', amount: 1, source: 'hold' as const, situationId: 'c' },
         ];
         s.aftermath = { step: 5, phase: 51, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: ['b', 'c'], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: { kind: 'cap', cap: 4, candidates } };
-        expect(attempt(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['c3'] } }, 'world').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['c3'] } }, 'world'), 'ILLEGAL_COMMAND', "Choose a maximal whole-award selection");
         const result = apply(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['c3', 'holdA'] } }, 'world');
         expect(result.log.events.some((e) => e.type === 'HoldPaid' && e.payload.situationId === 'b')).toBe(true);
         expect(result.log.events.some((e) => e.type === 'HoldPaid' && e.payload.situationId === 'c')).toBe(false);
@@ -2248,13 +2245,13 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
         const leaderAttempt = attempt(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: stunCard.id, choices: { targetId: leader.id } }, 'world');
-        expect(leaderAttempt.ok).toBe(false);
+        expectRejected(leaderAttempt, 'ILLEGAL_TARGET', "The leader can never be Stunned");
         s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: stunCard.id, choices: { targetId: bran.id } }, 'world');
         s = apply(s, { type: 'DeclineReply' }, 'troupe');
         expect(s.players.troupe.creatures.find((c) => c.id === bran.id)!.stunned).toBe(true);
         const leaderCaps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
         const withBran = attempt(s, { type: 'AllocateSources', leaderCapability: leaderCaps[0].capability, assistantId: bran.id, assistantCapability: 'force' }, 'troupe');
-        expect(withBran.ok).toBe(false);
+        expectRejected(withBran, 'ILLEGAL_TARGET', "The assistant is Stunned");
       },
     },
     {
@@ -2362,7 +2359,7 @@ export const VECTORS: Vector[] = [
         expect(s.phase.kind).toBe('dawn');
         const occupied = s.situations.find((x) => x.id !== from.id)!;
         occupied.zone.powerSlot = { kind: 'power', id: 'occupied-power', definitionId: 'custodian-under-water', rulesName: 'Custodian Under Water', controller: 'world', owner: 'world', face: 'up', isToken: true, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
-        expect(attempt(s, { type: 'PlaceReservedPermanents', assignments: [{ permanentId: power.id, situationId: occupied.id }] }, 'world').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'PlaceReservedPermanents', assignments: [{ permanentId: power.id, situationId: occupied.id }] }, 'world'), 'ILLEGAL_TARGET', "Power slot is occupied");
         const dest = s.situations.find((x) => !x.zone.powerSlot)!;
         const ok = apply(s, { type: 'PlaceReservedPermanents', assignments: [{ permanentId: power.id, situationId: dest.id }] }, 'world');
         expect(ok.situations.find((x) => x.id === dest.id)!.zone.powerSlot?.id).toBe(power.id);
@@ -2411,7 +2408,7 @@ export const VECTORS: Vector[] = [
         const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
         const declared = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
         const afterIntel = apply(declared, { type: 'FinishStep1bIntel' }, 'troupe');
-        expect(attempt(afterIntel, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: card.id }, 'world').ok).toBe(false);
+        expectRejected(attempt(afterIntel, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: card.id }, 'world'), 'ILLEGAL_COMMAND', "Only one hand Plan per Night");
       },
     },
     {
@@ -2441,7 +2438,7 @@ export const VECTORS: Vector[] = [
         const s = started();
         s.players.world.resources.supplies = 0;
         const before = s.players.world.resources.supplies;
-        expect(attempt(s, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'missing' } }, 'world').ok).toBe(false);
+        expectRejected(attempt(s, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'missing' } }, 'world'), 'ILLEGAL_TARGET', "No such active holding");
         expect(s.players.world.resources.supplies).toBe(before);
         expect(s.players.world.resources.dayActions).toBe(4);
       },

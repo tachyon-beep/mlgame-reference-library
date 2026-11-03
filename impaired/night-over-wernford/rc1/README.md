@@ -7,6 +7,7 @@ This repository holds the **RC1.0 release-candidate rulebook**, the chapter map,
 ## Status
 
 - **Rulebooks:** `manual.md` (base rulebook) and `manual2.md` (teaching companion), both at **RC1.0**. Manual 2 shares its rules blocks byte-identically with Manual 1; it adds teaching front matter and a first-cycle walkthrough.
+- **Implementation:** playable end-to-end (online two-seat, hot-seat, spectator) but **not yet feature-complete** — see [`systems/FEATURE-COMPLETENESS.md`](systems/FEATURE-COMPLETENESS.md). Two code-audit rounds on 2026-11-03; the second, independent review found several first-round “fixed” claims false, and the round-2 fixes correct them ([`systems/AUDIT-FIX-LOG.md`](systems/AUDIT-FIX-LOG.md)). At last measurement: `npm test` 530 passing, data validation 45/45, spec-vector coverage 204/270 (`systems/testing/VECTOR-COVERAGE.md`); Playwright results are in CI.
 - **Analysis:** complete — 68 findings (24 gaps, 20 edge cases, 24 duplications), verified. The fix passes closed the whole register: 67 fixed and 1 superseded, with 0 open. See `RC1.0-CHANGELOG.md`.
 
 ## Layout
@@ -32,14 +33,17 @@ This repository holds the **RC1.0 release-candidate rulebook**, the chapter map,
 
 ```bash
 npm install
-npm run validate:data
-npm run typecheck
-npm test
+npm run validate:data       # data gate (packages/data/src/validate-cli.ts)
+npm run typecheck           # engine/server/data + web .tsx
+npm test                    # vitest: engine, data, server, web model
+npm run vectors:coverage    # regenerate systems/testing/VECTOR-COVERAGE.md
+npm run build:web           # production client into apps/web/dist (untracked)
+npm run test:e2e            # Playwright desktop/tablet/phone (builds the client, temp data dir)
 npm run dev:server          # production client at http://localhost:3000 (dev table: /dev)
 npm run dev:web             # Vite client dev server (proxy to the game server)
 ```
 
-The TypeScript monorepo contains `packages/data` (RC1.0 datasets + validation), `packages/engine` (deterministic setup pipeline, reducer, per-seat projection, replay hash), and `apps/server` (REST lobby + WebSocket game channel), `apps/web` (production React client), and Playwright end-to-end tests. Status and outstanding audit work: [`systems/BUILD-LOG.md`](systems/BUILD-LOG.md), [`systems/AUDIT-FIX-LOG.md`](systems/AUDIT-FIX-LOG.md).
+The TypeScript monorepo contains `packages/data` (RC1.0 datasets + validation), `packages/engine` (deterministic setup pipeline, reducer, per-seat projection, `legalCommands`, replay hash), `apps/server` (REST lobby + WebSocket game channel), `apps/web` (production React client), and Playwright end-to-end tests. Status and outstanding audit work: [`systems/BUILD-LOG.md`](systems/BUILD-LOG.md), [`systems/AUDIT-FIX-LOG.md`](systems/AUDIT-FIX-LOG.md).
 
 ## Implementation specification (RC1.0)
 
@@ -49,7 +53,7 @@ The implementation-facing systems breakdown for a playable web framework is in [
 
 - **Accidental duplication is real, and it has a shape.** The same function is re-implemented per phase, per seat or per creature type: Day/Night Reconnoitre; Rest / Regroup / Dawn effort recovery; the World intervention machinery for powers, specialists, grogs and Plans; Contain vs Aftermath containment; Recover a Plan vs Dawn Recovery; Tag vs Keyword vs Trait. The homonyms **Source**, **Bound**, **Recover**, **Hold/holding** and **recorded/pending** are the other half of the word-drift.
 - **Refuted hypotheses:** Disperse and Demobilise are not mirror removals; the exhaustion family is five distinct state machines; the action economies are genuinely distinct; the power/specialist type split is deliberate (only their shared machinery duplicates).
-- **Counts reconcile:** 165 cards = 6 crew + 40 Troupe deck + 40 World deck + 1 seed + 30 Situations + 48 reference cards; 19 minor / 11 major Situations; 52/52 data checks pass.
+- **Counts reconcile:** 165 cards = 6 crew + 40 Troupe deck + 40 World deck + 1 seed + 30 Situations + 48 reference cards; 19 minor / 11 major Situations; 52/52 analysis count checks pass (the `.team` count audit — distinct from the implementation's `validate:data` gate).
 - **Sole dataset hole:** two World holding reference cards can never enter play (GAP-14); two external references are dangling (the optional Advanced Situations module and `manual-2.html`).
 
 ## Conventions

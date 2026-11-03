@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { CardDatabase } from '@rc1/data';
 import { createGame, makeContext, reduce, project, type Command, type CreateGameOptions, type GameState, type Seat } from '../src/index.ts';
 import { removePiece } from '../src/phases.ts';
+import { expectRejected } from './vectors/harness.ts';
 
 let db: CardDatabase;
 let ctx: ReturnType<typeof makeContext>;
@@ -266,7 +267,7 @@ describe('M3 Night effect catalogue', () => {
     expect(stunned.stunned).toBe(true);
     expect(s.log.events.some((e) => e.type === 'StunApplied')).toBe(true);
     const result = reduce(ctx, s, { type: 'AllocateSources', leaderCapability: route.reqs[0]!.capability, assistantId: assistant.id, assistantCapability: assistantCap[0]?.capability }, 'troupe');
-    expect(result.ok).toBe(false);
+    expectRejected(result, 'ILLEGAL_TARGET', "The assistant is Stunned");
   });
 
   it('applies a Night Supply loss at step 4 (The Account Comes Due)', () => {

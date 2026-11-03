@@ -3,7 +3,7 @@ import { project, reduce } from '../src/index.ts';
 import { removePiece } from '../src/phases.ts';
 import { requirementList } from '../src/challenge.ts';
 import { advanceAftermath } from '../src/phases.ts';
-import { apply, attempt, card, committed, ctx, db, fresh, openRoute, started, submitNeeded, toDusk } from './vectors/harness.ts';
+import { apply, attempt, card, committed, ctx, db, fresh, openRoute, started, submitNeeded, toDusk, expectRejected } from './vectors/harness.ts';
 import type { GameState, PermanentRef } from '../src/index.ts';
 
 function simplePlan(s: GameState): { route: 'A' | 'B'; leaderId: string; leaderCap: string; assistantId?: string; assistantCap?: string } {
@@ -84,8 +84,7 @@ describe('hardening invariants', () => {
   it('requires the World seat to finish opening placement', () => {
     const s = fresh();
     const hostTry = reduce(ctx, s, { type: 'FinishOpeningPlacement' }, 'troupe');
-    expect(hostTry.ok).toBe(false);
-    if (!hostTry.ok) expect(hostTry.error.code).toBe('NOT_YOUR_TURN');
+    expectRejected(hostTry, 'NOT_YOUR_TURN', "Only the World may finish opening placement");
     const worldTry = reduce(ctx, s, { type: 'FinishOpeningPlacement' }, 'world');
     expect(worldTry.ok).toBe(true);
   });
@@ -95,8 +94,7 @@ describe('hardening invariants', () => {
     const plan = db.cardsByFamily('troupePlan')[0]!;
     s.players.world.hand.push(plan.id);
     const result = reduce(ctx, s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: plan.id } }, 'world');
-    expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error.code).toBe('ILLEGAL_COMMAND');
+    expectRejected(result, 'ILLEGAL_COMMAND', "That card cannot be deployed");
   });
 
   it('removes only attachments on the departing host', () => {
@@ -162,8 +160,7 @@ describe('hardening invariants', () => {
     s.players.world.hand.push(stun.id);
     s.players.world.resources.supplies = 10;
     const result = attempt(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: stun.id }, 'world');
-    expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error.code).toBe('ILLEGAL_TARGET');
+    expectRejected(result, 'ILLEGAL_TARGET', "Name a committed non-leader or an unused carried tool to Stun");
   });
 
   it('forbids Disperse from removing a power', () => {
@@ -172,8 +169,7 @@ describe('hardening invariants', () => {
     const power = s.situations.find((x) => x.zone.powerSlot)!.zone.powerSlot!;
     const helper = s.players.troupe.creatures.find((c) => (c.effort ?? 0) > 0)!;
     const result = attempt(s, { type: 'DayAction', action: { kind: 'Disperse', creatureId: helper.id, targetId: power.id } }, 'troupe');
-    expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error.code).toBe('ILLEGAL_TARGET');
+    expectRejected(result, 'ILLEGAL_TARGET', "Disperse can only remove a specialist, grog or attached permanent");
   });
 });
 
@@ -273,7 +269,7 @@ describe('requirement model', () => {
     s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
     s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
     const bad = attempt(s, { type: 'DeclareIntervention', sourceKind: 'worldGrog', sourceId: grog.id }, 'world');
-    expect(bad.ok).toBe(false);
+    expectRejected(bad, 'ILLEGAL_TARGET', "Choose an existing requirement for the grog to raise");
     s = apply(s, { type: 'DeclareIntervention', sourceKind: 'worldGrog', sourceId: grog.id, choices: { capability: 'stealth' } }, 'world');
     s = apply(s, { type: 'DeclineReply' }, 'troupe');
     const stealth = s.pending.attempt!.requirements.find((c) => c.capability === 'stealth');
@@ -285,7 +281,7 @@ describe('requirement model', () => {
     const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
     sit.seals.push({ stage: 'approach', route: 'A' });
     const sealed = attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
-    expect(sealed.ok).toBe(false);
+    expectRejected(sealed, 'ILLEGAL_COMMAND', "Route is sealed");
     const open = attempt(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'B', leaderId: s.night!.party[0]! } }, 'troupe');
     expect(open.ok).toBe(true);
   });
@@ -338,7 +334,7 @@ describe('requirement model', () => {
     const tomas = s.players.troupe.creatures.find((c) => c.rulesName.includes('Tomas'))!;
     const caterina = s.players.troupe.creatures.find((c) => c.rulesName.includes('Caterina'))!;
     const bad = attempt(s, { type: 'NightAction', action: { kind: 'WorkAnchor', targetId: grog.id, leaderId: tomas.id } }, 'troupe');
-    expect(bad.ok).toBe(false);
+    expectRejected(bad, 'ILLEGAL_TARGET', "Declare two different capabilities at 1 for the grog anchor");
     s = apply(s, { type: 'NightAction', action: { kind: 'WorkAnchor', targetId: grog.id, leaderId: tomas.id, grogPair: { a: 'lore', b: 'influence' } } }, 'troupe');
     s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
     s = apply(s, { type: 'DeclineIntervention' }, 'world');
@@ -358,8 +354,7 @@ describe('windows, locations and reveals', () => {
     s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
     s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
     const result = attempt(s, { type: 'DeclareIntervention', sourceKind: 'preparedPlan', sourceId: 'wp-wrong' }, 'world');
-    expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error.code).toBe('ILLEGAL_TARGET');
+    expectRejected(result, 'ILLEGAL_TARGET', "That prepared Plan is not at the active Situation");
   });
 
   it('lets the Troupe Reply from hand at the printed cost', () => {
@@ -395,8 +390,7 @@ describe('windows, locations and reveals', () => {
     const cap = ((db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[])[0]?.capability ?? 'force';
     // A valid clause choice, so the rejection is the reserved external slot.
     const result = attempt(s, { type: 'AllocateSources', leaderCapability: cap, externalId: 'not-the-reply', clauseAnswerCapability: s.pending.attempt!.requirements[0]!.capability }, 'troupe');
-    expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error.code).toBe('ILLEGAL_TARGET');
+    expectRejected(result, 'ILLEGAL_TARGET', "The Reply Plan reserves the external slot");
   });
 
   it('rejects a prepared Reply that is not at the active Situation', () => {
@@ -409,8 +403,7 @@ describe('windows, locations and reveals', () => {
     s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
     s = apply(s, { type: 'DeclineIntervention' }, 'world');
     const result = attempt(s, { type: 'InvokeReply', planId: 'rp-wrong' }, 'troupe');
-    expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error.code).toBe('ILLEGAL_TARGET');
+    expectRejected(result, 'ILLEGAL_TARGET', "That prepared Plan is not at the active Situation");
   });
 
   it('lets Intel reveal a World prepared Plan', () => {

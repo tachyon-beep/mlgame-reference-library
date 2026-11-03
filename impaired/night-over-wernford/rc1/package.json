@@ -11,7 +11,7 @@
     "build": "npm run typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate:data": "tsx packages/data/src/validate.ts",
+    "validate:data": "tsx packages/data/src/validate-cli.ts",
     "sync:data": "node scripts/sync-data.mjs",
     "dev:server": "tsx apps/server/src/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",

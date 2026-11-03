@@ -1,7 +1,7 @@
 /** Batch C2 (requirement model and cards): each fix played through `reduce`. */
 import { describe, expect, it } from 'vitest';
 import { reduce, type GameState, type PermanentRef } from '../src/index.ts';
-import { apply, attempt, card, ctx, db, started, submitNeeded, toDusk } from './vectors/harness.ts';
+import { apply, attempt, card, ctx, db, started, submitNeeded, toDusk, expectRejected } from './vectors/harness.ts';
 import { activeSit, carryTool, declare, exactly, partyId, placePower, placeSpecialist, placeWorldGrog } from './scenario.ts';
 
 const reqsOf = (s: GameState) => s.pending.attempt!.requirements;
@@ -18,9 +18,9 @@ describe('C2-1 Mourner Who Remains and Ferry-Pact Notary raise a chosen printed 
   });
   it('Mourner refuses a capability it does not print, and cannot affect an anchor', () => {
     const s = declare({ stage: 'undertaking', route: exactly('lore 2, magic 1') }, (x) => { placeSpecialist(x, 'The Mourner Who Remains'); });
-    expect(declareSpec(s, { capability: 'magic' }).ok).toBe(false);
+    expectRejected(declareSpec(s, { capability: 'magic' }), 'ILLEGAL_TARGET', "Choose one of the printed capabilities to raise");
     const anchor = declare({ anchorPair: { a: 'lore', b: 'influence' } }, (x) => { placeSpecialist(x, 'The Mourner Who Remains'); });
-    expect(declareSpec(anchor, { capability: 'lore' }).ok).toBe(false);
+    expectRejected(declareSpec(anchor, { capability: 'lore' }), 'ILLEGAL_COMMAND', "That window is a stage Challenge, not an anchor attempt");
   });
   it('Ferry-Pact Notary raises Stealth for its Cheap price (0 Supplies)', () => {
     let s = declare({ stage: 'approach', route: exactly('stealth 2, lockwork 1') }, (x) => { placeSpecialist(x, 'The Ferry-Pact Notary'); });
@@ -30,7 +30,7 @@ describe('C2-1 Mourner Who Remains and Ferry-Pact Notary raise a chosen printed 
     s = apply(s, { type: 'DeclineReply' }, 'troupe');
     expect(level(s, 'stealth')).toBe(3);
     const lock = declare({ stage: 'approach', route: exactly('stealth 2, lockwork 1') }, (x) => { placeSpecialist(x, 'The Ferry-Pact Notary'); });
-    expect(declareSpec(lock, { capability: 'lockwork' }).ok).toBe(false);
+    expectRejected(declareSpec(lock, { capability: 'lockwork' }), 'ILLEGAL_TARGET', "Choose one of the printed capabilities to raise");
   });
 });
 
@@ -38,7 +38,7 @@ describe('C2-2 World grog intervention reads its holding profile', () => {
   const grog = (s: GameState, capability: string) => attempt(s, { type: 'DeclareIntervention', sourceKind: 'worldGrog', sourceId: 'test-grog', choices: { capability } }, 'world');
   it('Account-Caller (The Black Ledger): Influence/Lore only, Potent 2', () => {
     const s = declare({ stage: 'approach', route: exactly('lockwork 1, influence 1') }, (x) => { placeWorldGrog(x, 'The Black Ledger'); });
-    expect(grog(s, 'lockwork').ok).toBe(false);
+    expectRejected(grog(s, 'lockwork'), 'ILLEGAL_TARGET', "This grog may only raise influence or lore");
     const r = grog(s, 'influence');
     expect(r.ok).toBe(true);
     const after = apply(r.state, { type: 'DeclineReply' }, 'troupe');
@@ -65,7 +65,7 @@ describe('C2-2 World grog intervention reads its holding profile', () => {
   });
   it('cannot affect an anchor attempt', () => {
     const s = declare({ anchorPair: { a: 'influence', b: 'lore' } }, (x) => { placeWorldGrog(x, 'The Black Ledger'); });
-    expect(grog(s, 'influence').ok).toBe(false);
+    expectRejected(grog(s, 'influence'), 'ILLEGAL_COMMAND', "A World grog intervention cannot affect an anchor attempt");
   });
 });
 
@@ -73,7 +73,7 @@ describe('C2-3 an intervention must change a requirement', () => {
   it('an addition to a clause already at 3 is refused and nothing is charged', () => {
     const s = declare({ stage: 'approach', route: exactly('influence 3') }, (x) => { placePower(x, 'The Council of Neighbours'); });
     const r = attempt(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: 'test-power', payment: 'safe' }, 'world');
-    expect(r.ok).toBe(false);
+    expectRejected(r, 'ILLEGAL_COMMAND', "influence is already at 3; the addition would not change the requirement");
     expect(r.state.players.world.resources.supplies).toBe(10);
     expect(r.state.players.world.resources.responses).toBe(3);
     expect(r.state.pending.attempt!.intervention).toBeUndefined();
@@ -87,7 +87,7 @@ describe('C2-3 an intervention must change a requirement', () => {
     const s = declare({ stage: 'securing', route: exactly('force 2, stealth 1') }, arcane);
     expect(s.pending.attempt!.routeId).toBeDefined();
     // Lore 1 AND Magic 1 on a two-clause route would make four clauses: that option is illegal.
-    expect(declareSpec(s).ok).toBe(false);
+    expectRejected(declareSpec(s), 'ILLEGAL_COMMAND', "A route can have at most three clauses");
     // The printed Lore 1 alone remains legal.
     const r = declareSpec(s, { alternate: false });
     expect(r.ok ? 'ok' : r.error.message).toBe('ok');
@@ -173,7 +173,7 @@ describe('C2-6 Day Plan targeting and preconditions', () => {
   it('Word from Both Banks needs items at two different live Situations', () => {
     const s = troupeTurn(started());
     faceDown(s, 0, 'fd-a'); faceDown(s, 0, 'fd-b'); faceDown(s, 1, 'fd-c');
-    expect(play(structuredClone(s), 'Word from Both Banks', { targetIds: ['fd-a', 'fd-b'] }).ok).toBe(false);
+    expectRejected(play(structuredClone(s), 'Word from Both Banks', { targetIds: ['fd-a', 'fd-b'] }), 'ILLEGAL_COMMAND', "Choose the items at different live Situations");
     const r = play(structuredClone(s), 'Word from Both Banks', { targetIds: ['fd-a', 'fd-c'] });
     expect(r.ok).toBe(true);
     const up = (id: string) => r.state.situations.flatMap((x) => x.zone.support).find((p) => p.id === id)!.face;
@@ -189,13 +189,14 @@ describe('C2-6 Day Plan targeting and preconditions', () => {
     holding(s, 'Well Regarded', 'h-willing', 'covenant');
     holding(s, 'The Mercenary Hall', 'h-merc', 'covenant');
     holding(s, "Greybank's Gatehouse", 'h-gate-world', 1, 'world');
-    expect(play(structuredClone(s), 'Training for the Work Ahead', { holdingId: 'h-willing', capability: 'force' }).ok).toBe(false);
-    expect(play(structuredClone(s), 'Training for the Work Ahead', { holdingId: 'h-merc', capability: 'lore' }).ok).toBe(false); // lists no Lore
+    expectRejected(play(structuredClone(s), 'Training for the Work Ahead', { holdingId: 'h-willing', capability: 'force' }), 'ILLEGAL_COMMAND', "The holding's profile does not list force at an eligible level");
+    expectRejected(play(structuredClone(s), 'Training for the Work Ahead', { holdingId: 'h-merc', capability: 'lore' }), 'ILLEGAL_COMMAND', "The holding's profile does not list lore at an eligible level"); // lists no Lore
     const merc = play(structuredClone(s), 'Training for the Work Ahead', { holdingId: 'h-merc', capability: 'force' });
     expect(merc.ok).toBe(true);
     expect(merc.state.covenant.holdings.find((h) => h.id === 'h-merc')!.upgrades).toEqual([{ capability: 'force', level: 3 }]);
-    const again = merc.state;
-    expect(play(again, 'Training for the Work Ahead', { holdingId: 'h-merc', capability: 'force' }).ok).toBe(false); // already 3
+    const again = troupeTurn(merc.state);
+    expect(again.activeSeat).toBe('troupe');
+    expectRejected(play(again, 'Training for the Work Ahead', { holdingId: 'h-merc', capability: 'force' }), 'ILLEGAL_COMMAND', "The holding's profile does not list force at an eligible level"); // already 3
     const world = play(structuredClone(s), 'Training for the Work Ahead', { holdingId: 'h-gate-world', capability: 'force' });
     expect(world.ok).toBe(true);
     expect(world.state.situations[1]!.zone.holding!.upgrades).toEqual([{ capability: 'force', level: 2 }]);
@@ -208,7 +209,7 @@ describe('C2-6 Day Plan targeting and preconditions', () => {
     expect(r.ok ? 'ok' : r.error.message).toBe('ok');
     expect(r.state.situations[1]!.zone.holding!.upgrades).toEqual([{ capability: 'force', level: 2 }]);
     expect(r.state.covenant.holdings.find((h) => h.id === 'h-gate-own')!.upgrades).toBeUndefined();
-    expect(play(structuredClone(s), "Greybank's Gatehouse", { mode: 'enhance', holdingId: 'no-such-holding', capability: 'force' }).ok).toBe(false);
+    expectRejected(play(structuredClone(s), "Greybank's Gatehouse", { mode: 'enhance', holdingId: 'no-such-holding', capability: 'force' }), 'ILLEGAL_COMMAND', "That holding cannot be enhanced by this card");
   });
 });
 
@@ -269,7 +270,7 @@ describe('C2-8 attachments follow their host', () => {
     s.players.world.hand.push(posting, posting);
     const reservePower: PermanentRef = { ...structuredClone(power), id: 'res-power', attached: [] };
     s.reserve.push(reservePower);
-    expect(attempt(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: posting, choices: { powerId: 'res-power', situationId: to.id } } }, 'world').ok).toBe(false);
+    expectRejected(attempt(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: posting, choices: { powerId: 'res-power', situationId: to.id } } }, 'world'), 'ILLEGAL_COMMAND', "Choose a power assigned to a live Situation");
     s = apply(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: posting, choices: { powerId: power.id, situationId: to.id } } }, 'world');
     expect(s.situations.find((x) => x.id === to.id)!.attached.find((a) => a.id === 'att-cane')?.hostId).toBe(power.id);
     expect(s.situations.find((x) => x.id === from.id)!.attached.some((a) => a.id === 'att-cane')).toBe(false);
@@ -285,7 +286,7 @@ describe('C2-9 / C2-11 prepared Plans are addressed by instance', () => {
     s = apply(s, { type: 'Pass' }, 'world');
     const guessed = attempt(s, { type: 'SpendIntel', situationId: sit.id, itemId: card('The Apparatus Is Seized').id }, 'troupe');
     const bogus = attempt(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'not-a-card' }, 'troupe');
-    expect(guessed.ok).toBe(false);
+    expectRejected(guessed, 'ILLEGAL_TARGET', "Choose a face-down item there");
     expect(!guessed.ok && !bogus.ok && guessed.error).toEqual(!bogus.ok && bogus.error);
     const byHandle = apply(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'wp-x' }, 'troupe');
     expect(byHandle.players.world.preparedPlans[0]!.knownIdentity).toBe(true);

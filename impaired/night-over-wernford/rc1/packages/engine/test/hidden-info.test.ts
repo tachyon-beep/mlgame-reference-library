@@ -15,7 +15,7 @@ import {
   createGame, legalCommands, makeContext, project, reduce,
   type Command, type GameEvent, type GameState, type PermanentRef, type Seat,
 } from '../src/index.ts';
-import { apply, card, committed, started, toDusk } from './vectors/harness.ts';
+import { apply, card, committed, started, toDusk, expectRejected } from './vectors/harness.ts';
 import { candidates, rng, type Cand } from './bot.ts';
 
 const db = CardDatabase.load();
@@ -94,7 +94,7 @@ describe('C1-2 a face-down creature is revealed before it activates as an interv
     const def = card('The Merchant of Unlikely Certainties');
     const s = atStep2({ kind: 'specialist', definitionId: def.id });
     const r = reduce(ctx, s, { type: 'DeclareIntervention', sourceKind: 'specialist', sourceId: 'hidden-src', choices: {} }, 'world');
-    expect(r.ok).toBe(false);
+    expectRejected(r, 'ILLEGAL_TARGET', "Choose a level-1 clause and an absent capability");
     expect(s.situations.flatMap((x) => x.zone.support).find((x) => x.id === 'hidden-src')!.face).toBe('down');
   });
 
@@ -138,12 +138,12 @@ describe('C1-3 Transfer Preparations reveals the moved Plan (printed text) and n
   it('the World cannot name an opponent\'s hidden Plan by card id (no identity oracle)', () => {
     const { s, cardId } = withTroupePlan();
     const r = reduce(ctx, s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: 'transfer-preparations', choices: { planId: cardId, situationId: s.situations[1]!.id } } }, 'world');
-    expect(r.ok).toBe(false);
+    expectRejected(r, 'ILLEGAL_COMMAND', "Choose a prepared Plan placed at a live Situation");
   });
   it('requires a different live destination', () => {
     const { s, instanceId } = withTroupePlan();
     const r = reduce(ctx, s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: 'transfer-preparations', choices: { planId: instanceId, situationId: s.situations[0]!.id } } }, 'world');
-    expect(r.ok).toBe(false);
+    expectRejected(r, 'ILLEGAL_COMMAND', "Choose a different live Situation");
   });
 });
 
