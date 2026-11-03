@@ -625,12 +625,25 @@ test('answers a Night Reconnoitre via the Reply prompt', async ({ browser }) => 
   await expect(host.locator('.gamebar')).toContainText(/night/i, { timeout: 20_000 });
   // The active situation's routes are rendered, not just internal ids.
   await expect(host.getByText(/routes — A:/)).toBeVisible({ timeout: 10_000 });
-  await host.getByLabel('Challenge leader').selectOption({ index: 1 });
+  // Home crew (not committed) may Reconnoitre at Night: the picker lists them, labelled.
+  const night = (await seatState(host)).night;
+  const reconPicker = host.getByLabel('Reconnoitre person');
+  await expect(reconPicker.locator('option', { hasText: /\(party, / })).toHaveCount(night.party.length);
+  const homeOption = reconPicker.locator('option', { hasText: /\(home, / }).first();
+  await expect(homeOption).toBeAttached();
+  const homeId = await homeOption.getAttribute('value');
+  expect(night.party).not.toContain(homeId);
+  const effortBefore = (await seatState(host)).players.troupe.creatures.find((c: any) => c.id === homeId).effort;
+  // Regroup / Withdraw name only committed persons.
+  await expect(host.getByLabel('Night action person').locator('option', { hasText: /\(home, / })).toHaveCount(0);
+  await reconPicker.selectOption(homeId!);
   await host.getByRole('button', { name: 'Reconnoitre (Intel)' }).click();
   await expect(host.getByText(/Reconnoitre declared/)).toBeVisible({ timeout: 10_000 });
   await host.getByRole('button', { name: 'Decline Reply' }).click();
   // The action resolves and the normal Night controls come back: no JSON needed.
   await expect(host.getByRole('button', { name: 'Challenge', exact: true })).toBeVisible({ timeout: 10_000 });
+  // The home person paid the Reconnoitre's effort.
+  expect((await seatState(host)).players.troupe.creatures.find((c: any) => c.id === homeId).effort).toBe(effortBefore - 1);
   // No error surfaced along the way.
   await expect(host.getByRole('alert')).toHaveCount(0);
   await hostCtx.close(); await worldCtx.close();
