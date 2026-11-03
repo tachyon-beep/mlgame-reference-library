@@ -5,6 +5,7 @@ import type {
   PlayerState, ReduceResult, Seat, SituationState,
 } from './types.ts';
 import { runCompulsoryChain } from './compulsory.ts';
+import { executeDayPlan } from './effects.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
 const STAGES = ['approach', 'undertaking', 'securing'] as const;
@@ -175,6 +176,23 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       p.preparedPlans.push({ cardId: action.cardId, mode: 'placed', situationId: action.situationId, marker: p.preparedPlans.length + 1, prepaid: true, knownIdentity: false });
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
       emit(local, events, 'PlanPrepared', { seat: actor, situationId: action.situationId, marker: p.preparedPlans.length, paid: cost });
+      break;
+    }
+    case 'PlayDayPlan': {
+      const card = p.hand.includes(action.cardId) ? cardOf(ctx, action.cardId) : undefined;
+      if (!card) return fail(state, 'ILLEGAL_TARGET', 'That card is not in your hand.');
+      const windowKind = (card.window as any)?.kind;
+      if (windowKind !== 'dayOnly' && windowKind !== 'dayAction') return fail(state, 'ILLEGAL_COMMAND', 'That card is not a Day-only Plan.');
+      const cost = Number(card.cost ?? 0);
+      if (!paySupplies(local, actor, cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this Plan.');
+      spendAction(local, actor);
+      p.hand = p.hand.filter((c) => c !== action.cardId);
+      const effect = executeDayPlan(ctx, local, events, actor, card, action.choices ?? {});
+      if (!effect.ok) return fail(state, 'ILLEGAL_COMMAND', effect.error ?? 'Effect failed.');
+      p.discard.push(action.cardId);
+      emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
+      emit(local, events, 'DayPlanPlayed', { seat: actor, cardId: action.cardId });
+      emit(local, events, 'CardDiscarded', { seat: actor, definitionId: action.cardId });
       break;
     }
     case 'ReclaimPlan': {

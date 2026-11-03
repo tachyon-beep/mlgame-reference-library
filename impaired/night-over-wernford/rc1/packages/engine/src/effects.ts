@@ -1,0 +1,152 @@
+import type { CardDefinition } from '@rc1/data';
+import type { EngineContext, GameEvent, GameState, PermanentRef, Seat } from './types.ts';
+
+const clone = <T>(v: T): T => structuredClone(v);
+function emit(state: GameState, events: GameEvent[], type: string, payload: Record<string, unknown> = {}, visibility: GameEvent['visibility'] = 'public'): void {
+  events.push({ type, payload, visibility, seq: state.log.seq + events.length });
+}
+function holdingCardByName(ctx: EngineContext, name: string): CardDefinition | undefined {
+  return ctx.data.findCard((c) => c.family === 'holding' && c.rulesName === name);
+}
+function zoneOf(state: GameState, id: string) { return state.situations.find((s) => s.id === id && s.live); }
+function addHoldingToken(state: GameState, ctx: EngineContext, card: CardDefinition, controller: Seat, destination: 'covenant' | { situationId: string }): { ok: true; ref: PermanentRef } | { ok: false; error: string } {
+  const ref: PermanentRef = {
+    kind: 'holding', id: `hold-${++state.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName,
+    controller, owner: controller, face: 'up', isToken: true, role: 'permanent',
+  };
+  if (destination === 'covenant') {
+    if (state.covenant.holdings.length >= 4) return { ok: false, error: 'The covenant already holds four holdings.' };
+    state.covenant.holdings.push(ref);
+    return { ok: true, ref };
+  }
+  const sit = zoneOf(state, destination.situationId);
+  if (!sit) return { ok: false, error: 'Destination is not a live Situation.' };
+  if (sit.zone.holding) return { ok: false, error: 'That zone already has a holding.' };
+  ref.assignedTo = sit.id;
+  sit.zone.holding = ref;
+  return { ok: true, ref };
+}
+
+export interface EffectResult { ok: boolean; error?: string }
+
+/** Execute a Day-only Plan's printed effect. Payment/action have already been validated by the caller. */
+export function executeDayPlan(ctx: EngineContext, state: GameState, events: GameEvent[], actor: Seat, card: CardDefinition, choices: Record<string, unknown> = {}): EffectResult {
+  const prims = (card.behaviour?.primitives ?? []) as any[];
+  for (const p of prims) {
+    if (p.type === 'createHolding') {
+      const choiceNames: string[] | undefined = Array.isArray(p.choice) ? p.choice : undefined;
+      const name = choiceNames ? String(choices.holdingName ?? choiceNames[0]) : String(p.holdingName);
+      if (choiceNames && !choiceNames.includes(name)) return { ok: false, error: 'Choose one of the printed holding names.' };
+      const hc = holdingCardByName(ctx, name);
+      if (!hc) return { ok: false, error: `Unknown holding ${name}` };
+      const destination = p.destination === 'covenant' ? 'covenant' : { situationId: String(choices.situationId ?? '') };
+      const added = addHoldingToken(state, ctx, hc, actor, destination);
+      if (!added.ok) return { ok: false, error: added.error };
+      emit(state, events, 'HoldingGained', { seat: actor, definitionId: hc.id, rulesName: hc.rulesName, destination: destination === 'covenant' ? 'covenant' : 'zone' });
+    } else if (p.type === 'enhanceHolding') {
+      const held = actor === 'troupe'
+        ? state.covenant.holdings
+        : state.situations.flatMap((s) => s.zone.holding ? [s.zone.holding] : []).filter((h) => h.controller === actor);
+      const target = held.find((h) => h.rulesName === String(p.holdingName)) ?? held.find((h) => h.definitionId === (choices.holdingId ? String(choices.holdingId) : '')) ?? (p.holdingName === 'anyHolding' ? held[0] : undefined);
+      if (!target) return { ok: false, error: 'No matching holding to enhance.' };
+      const opts = (p.options ?? []) as any[];
+      const wanted = choices.capability ? String(choices.capability) : undefined;
+      let option = opts.find((o) => o.capability === wanted) ?? opts[0];
+      if (!option) return { ok: false, error: 'No enhancement option.' };
+      let capability = String(option.capability);
+      if (capability.startsWith('choice')) {
+        const allowed = capability.replace(/^choice/, '').split(/Or/i).map((x) => x.toLowerCase());
+        if (!wanted || !allowed.includes(wanted)) return { ok: false, error: `Choose one of: ${allowed.join(', ')}` };
+        capability = wanted;
+      }
+      target.upgrades = [...(target.upgrades ?? [])];
+      const level = Number(option.level ?? 1);
+      const by = Number(option.by ?? 0);
+      const existing = target.upgrades.find((u) => u.capability === capability);
+      if (existing) existing.level = Math.min(3, existing.level + (by || 1));
+      else target.upgrades.push({ capability, level: Math.min(3, by ? level : Math.min(3, level)) });
+      emit(state, events, 'HoldingEnhanced', { seat: actor, holdingId: target.id, capability, level: target.upgrades.find((u) => u.capability === capability)?.level });
+    } else if (p.type === 'gainHolding') {
+      const names = (p.choice ?? []) as string[];
+      const name = choices.holdingName ? String(choices.holdingName) : names[0]!;
+      if (!names.includes(name)) return { ok: false, error: 'Choose one of the printed holding names.' };
+      const hc = holdingCardByName(ctx, name);
+      if (!hc) return { ok: false, error: `Unknown holding ${name}` };
+      const added = addHoldingToken(state, ctx, hc, actor, 'covenant');
+      if (!added.ok) return { ok: false, error: added.error };
+      emit(state, events, 'HoldingGained', { seat: actor, definitionId: hc.id, rulesName: hc.rulesName, destination: 'covenant' });
+    } else if (p.type === 'drawCards' || p.type === 'discardCards') {
+      const count = Number(p.count ?? 1);
+      if (p.type === 'drawCards') {
+        for (let i = 0; i < count; i++) {
+          const cardId = state.players[actor].deck.shift();
+          if (!cardId) break;
+          state.players[actor].hand.push(cardId);
+          emit(state, events, 'CardDrawn', { seat: actor, count: state.players[actor].hand.length }, { seat: actor });
+        }
+      } else {
+        const discards = (choices.discardCardIds ?? []) as string[];
+        if (discards.length !== count) return { ok: false, error: `Choose exactly ${count} cards to discard.` };
+        const hand = state.players[actor].hand;
+        if (!discards.every((id) => hand.includes(id))) return { ok: false, error: 'Discard from your hand only.' };
+        state.players[actor].hand = hand.filter((id) => !discards.includes(id));
+        state.players[actor].discard.push(...discards);
+        emit(state, events, 'CardsDiscarded', { seat: actor, count });
+      }
+    } else if (p.type === 'reveal') {
+      const ids = Array.isArray(choices.targetIds) ? (choices.targetIds as string[]) : [String(choices.targetId ?? '')];
+      const wanted = Math.min(Number(p.count ?? 1), ids.length);
+      const revealed: string[] = [];
+      for (const targetId of ids.slice(0, Math.max(wanted, 1))) {
+        let item: PermanentRef | undefined;
+        for (const s of state.situations) {
+          item = s.zone.support.find((r) => r.id === targetId && r.face === 'down') ?? (s.zone.powerSlot?.id === targetId && s.zone.powerSlot.face === 'down' ? s.zone.powerSlot : undefined);
+          if (item) break;
+        }
+        const plan = state.players.troupe.preparedPlans.find((x) => x.cardId === targetId && x.mode === 'placed' && !x.knownIdentity);
+        if (item) { item.face = 'up'; revealed.push(item.id); emit(state, events, 'ItemRevealed', { itemId: item.id, rulesName: item.rulesName }); }
+        else if (plan) { plan.knownIdentity = true; revealed.push(plan.cardId); emit(state, events, 'ItemRevealed', { planId: plan.cardId }); }
+        else return { ok: false, error: 'Choose a face-down creature or prepared Plan.' };
+      }
+      if (revealed.length < Number(p.count ?? 1)) return { ok: false, error: `Choose ${p.count} face-down items.` };
+    } else if (p.type === 'adjustSupplies') {
+      const amount = Number(p.amount ?? 0);
+      const side: Seat = p.side ?? actor;
+      const cap = Number(p.cap ?? 12);
+      const player = state.players[side];
+      if (amount < 0) {
+        const loss = Math.min(player.resources.supplies, -amount);
+        player.resources.supplies -= loss;
+        emit(state, events, 'SuppliesSpent', { seat: side, amount: loss });
+      } else {
+        const before = player.resources.supplies;
+        player.resources.supplies = Math.min(cap, before + amount);
+        emit(state, events, 'SuppliesGained', { seat: side, amount: player.resources.supplies - before, capped: player.resources.supplies === cap });
+      }
+    } else if (p.type === 'movePower') {
+      const powerId = String(choices.powerId ?? '');
+      const destination = zoneOf(state, String(choices.situationId ?? ''));
+      if (!destination) return { ok: false, error: 'Choose a live destination.' };
+      let power: PermanentRef | undefined;
+      let source: { kind: 'zone' | 'reserve'; situationId?: string } | undefined;
+      for (const s of state.situations) if (s.zone.powerSlot?.id === powerId) { power = s.zone.powerSlot; source = { kind: 'zone', situationId: s.id }; }
+      if (!power) { power = state.reserve.find((r) => r.id === powerId && r.kind === 'power'); if (power) source = { kind: 'reserve' }; }
+      if (!power || !source) return { ok: false, error: 'Choose a power in play.' };
+      if (destination.zone.powerSlot) return { ok: false, error: 'Destination power slot is occupied.' };
+      if (source.kind === 'zone') { const s = state.situations.find((x) => x.id === source!.situationId)!; s.zone.powerSlot = null; }
+      else state.reserve = state.reserve.filter((r) => r.id !== power!.id);
+      power.assignedTo = destination.id; destination.zone.powerSlot = power;
+      emit(state, events, 'PowerRelocated', { powerId: power.id, situationId: destination.id });
+    } else if (p.type === 'movePreparedPlan') {
+      const planId = String(choices.planId ?? '');
+      const plan = state.players.troupe.preparedPlans.find((x) => x.cardId === planId && x.mode === 'placed');
+      if (!plan) return { ok: false, error: 'Choose a placed prepared Plan.' };
+      const destination = zoneOf(state, String(choices.situationId ?? ''));
+      if (!destination) return { ok: false, error: 'Choose a live destination.' };
+      plan.situationId = destination.id;
+      emit(state, events, 'PlanReplaced', { planId: plan.cardId, situationId: destination.id });
+    }
+    // Primitive types that only make sense in Night windows are ignored here.
+  }
+  return { ok: true };
+}

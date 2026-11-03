@@ -289,3 +289,69 @@ describe('unique powers and copy replacement', () => {
   });
 
 });
+
+describe('M3 Day-only Plan effects', () => {
+  function troupeTurn(state: GameState): GameState {
+    return apply(state, { type: 'Pass' }, state.activeSeat!);
+  }
+  function forceHand(state: GameState, seat: Seat, cardId: string): void {
+    const p = state.players[seat];
+    p.hand = p.hand.filter((c) => c !== cardId);
+    p.hand.push(cardId);
+  }
+  const cardBy = (name: string) => db.cards.find((c) => c.rulesName === name && (c.family === 'troupePlan' || c.family === 'worldPlan'))!;
+
+  it('creates a covenant holding (Friends at the Archive)', () => {
+    let s = troupeTurn(started());
+    const card = cardBy('Friends at the Archive');
+    forceHand(s, 'troupe', card.id);
+    const supplies = s.players.troupe.resources.supplies;
+    s = apply(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: card.id } }, 'troupe');
+    expect(s.covenant.holdings.some((h) => h.rulesName === 'Friends at the Archive')).toBe(true);
+    expect(s.players.troupe.resources.supplies).toBe(supplies - Number(card.cost));
+    expect(s.log.events.some((e) => e.type === 'HoldingGained')).toBe(true);
+  });
+
+  it('enhances an existing covenant holding', () => {
+    let s = troupeTurn(started());
+    const card = cardBy('Friends at the Archive');
+    forceHand(s, 'troupe', card.id);
+    const hc = db.cards.find((c) => c.family === 'holding' && c.rulesName === 'Friends at the Archive')!;
+    s.covenant.holdings.push({ kind: 'holding', id: 'friends-1', definitionId: hc.id, rulesName: hc.rulesName, controller: 'troupe', owner: 'troupe', face: 'up', isToken: true, role: 'starting' });
+    s = apply(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: card.id, choices: { capability: 'lore' } } }, 'troupe');
+    const upgraded = s.covenant.holdings.find((h) => h.id === 'friends-1')!;
+    expect(upgraded.upgrades?.some((u) => u.capability === 'lore')).toBe(true);
+    expect(upgraded.upgrades?.find((u) => u.capability === 'lore')?.level).toBe(1);
+    expect(s.log.events.some((e) => e.type === 'HoldingEnhanced')).toBe(true);
+  });
+
+  it('Establishes a new World holding in a live zone', () => {
+    let s = started();
+    const card = cardBy('Establish a Holding');
+    forceHand(s, 'world', card.id);
+    const empty = s.situations.find((x) => !x.zone.holding)!;
+    s = apply(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: card.id, choices: { holdingName: 'The Black Ledger', situationId: empty.id } } }, 'world');
+    expect(s.situations.find((x) => x.id === empty.id)!.zone.holding?.rulesName).toBe('The Black Ledger');
+    expect(s.log.events.some((e) => e.type === 'HoldingGained')).toBe(true);
+  });
+
+  it('plays Windfall for +3 Supplies (capped)', () => {
+    let s = started();
+    const card = cardBy('Windfall');
+    forceHand(s, 'world', card.id);
+    const before = s.players.world.resources.supplies;
+    s = apply(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: card.id } }, 'world');
+    expect(s.players.world.resources.supplies).toBe(Math.min(12, before + 3));
+  });
+
+  it('draws three and discards one (Read the Whole Dispatch)', () => {
+    let s = troupeTurn(started());
+    const card = cardBy('Read the Whole Dispatch');
+    forceHand(s, 'troupe', card.id);
+    const handBefore = s.players.troupe.hand.length;
+    const discardId = s.players.troupe.hand.find((c) => c !== card.id)!;
+    s = apply(s, { type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: card.id, choices: { discardCardIds: [discardId] } } }, 'troupe');
+    expect(s.players.troupe.hand.length).toBe(handBefore - 1 + 2); // card leaves hand, 3 drawn, 1 discarded
+    expect(s.players.troupe.discard).toContain(discardId);
+  });
+});

@@ -64,12 +64,21 @@ Done so far:
 - [x] Outcomes: stage clear (Secured/Salvaged on Securing), fail, overrun (Fatigue + carried grogs destroyed + World point), withdraw; attempt cleanup discards invoked Plans.
 - [x] Anchor attempts: declared from a face-up creature, clean-match success breaks powers/removes specialists/grogs.
 - [x] **Compulsory chain** (NIGHT-070/CRE-060..071): Drive trigger vocabulary derived from power data; drive fires once per cycle on the recorded event; reveal + Strain; break at 3 with retreat/cancel pending intervention; chain hooks at Intel reveal, Reconnoitre, Plan invocation, committed contributions and base Cast. Tested with drive-on-Force, Strain-3 break/retreat and break-cancels-intervention.
-- [ ] Full card-effect engine (M3) — remaining cards/effects beyond the Challenge subset.
+- [x] **Day-only Plan effects** (M3 start): create/enhance/gain holdings, draw/discard, reveals, Supplies, move power, move Plan — 7 Troupe + 4 World Day cards executable.
+- [ ] Full card-effect engine (M3) — Night/Challenge effect catalogue, attachments, remaining card families.
 - [ ] Reply cancellation/negation/prevention cards beyond basic parser; World Plan/hand Plan complete effect coverage (M3).
 - [x] **Recovery pipeline** (AFT-240..260/CORE-025): interactive `PlaceReservedPermanents` (World, one batch, capacity-checked) and `RecoveryPlanDestinations` (both seats, secret then revealed), held between Dawn arrivals and resets; moves unbound Plans placed/unbound with public destination reveal.
 - [x] **Unique powers and copy replacement**: summoning a named power from play/reserve into a freeing slot keeps Strain/broken/markers/face; Deploy-onto-own-token-copy replaces the copy while preserving state; duplicate named power elsewhere is rejected.
 - [ ] Attachments lifecycle/cleanup matrix; Reconnoitre/Regroup Reply windows.
 - [ ] Hot-seat dev UI for the full cycle; full 270-vector harness.
+
+## M3 — card-effect engine — **STARTED**
+
+- [x] Generic Day-only Plan executor (`effects.ts`): create/enhance/gain holdings, draw/discard, ordered reveals, adjust Supplies, move power, move prepared Plan, choice enhancements.
+- [x] `PlayDayPlan` command wired Payment/action, hand→discard, error atomicity; 7 Troupe + 4 World Day-only cards executable.
+- [ ] Night/Challenge effect catalogue: cancellation, Negate/Prevent, Stun, suppress-contribution, restrict-role, contain-Strain, counter-magic variants, forced-choice full catalogue.
+- [ ] Attachments lifecycle/cleanup matrix; holding profile aggregation for grog Hire.
+- [ ] Effect-primitive coverage report + tests per card family.
 
 ## Next: M2 continued — Night/Challenge
 
