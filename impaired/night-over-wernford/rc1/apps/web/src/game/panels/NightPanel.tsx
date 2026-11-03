@@ -110,11 +110,14 @@ function NightActionReply({ state, seat, data, gate, send }: PanelProps) {
   const chosen = options.find((o) => o.value === planPick);
   const replyName = chosen ? data.byId[chosen.cardId]?.rulesName : '';
   const sitId = state.night?.targetSituationId;
-  const targets: { id: string; name: string }[] = replyName === 'Names Written Before Nightfall'
-    ? (['troupe', 'world'] as const).flatMap((s) => (state.players[s].preparedPlans ?? []).filter((p: any) => p.mode === 'placed' && p.situationId === sitId && !p.knownIdentity).map((p: any) => ({ id: planKey(p), name: `${s === 'troupe' ? 'your' : 'World'} prepared Plan #${p.marker}` })))
+  const namesWritten = replyName === 'Names Written Before Nightfall';
+  // Names Written names one *other* face-down Plan here (DEC-ENGINE-29): never the invoked Plan itself.
+  const targets: { id: string; name: string }[] = namesWritten
+    ? (['troupe', 'world'] as const).flatMap((s) => (state.players[s].preparedPlans ?? []).filter((p: any) => p.mode === 'placed' && p.situationId === sitId && !p.knownIdentity && planKey(p) !== planPick).map((p: any) => ({ id: planKey(p), name: `${s === 'troupe' ? 'your' : 'World'} prepared Plan #${p.marker}` })))
     : replyName === 'Take My Place at the Winch'
       ? committedOf(state).filter((c: any) => c.id !== na.personId).map((c: any) => ({ id: c.id, name: c.rulesName }))
       : [];
+  const target = targets.some((t) => t.id === targetId) ? targetId : '';
   return (
     <div className="form">
       <p><strong>{na.kind === 'regroup' ? 'Regroup' : 'Reconnoitre'} declared.</strong> You may invoke one eligible Reply, or decline.</p>
@@ -124,8 +127,8 @@ function NightActionReply({ state, seat, data, gate, send }: PanelProps) {
           <option value="">{options.length ? 'eligible Reply…' : 'no eligible Reply'}</option>
           {options.map((o) => <option key={o.value} value={o.value} disabled={!gate('InvokeReply', o.value).enabled}>{o.label}</option>)}
         </select>
-        {targets.length > 0 && <select aria-label="Reply target" value={targetId} onChange={(e) => setTargetId(e.target.value)}><option value="">target…</option>{targets.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>}
-        <CmdButton gate={gate('InvokeReply', planPick || undefined)} extraDisabled={!planPick} extraReason="Choose a Reply." onClick={() => send({ type: 'InvokeReply', planId: planPick, ...(targetId ? { targetId } : {}) })}>Invoke Reply</CmdButton>
+        {targets.length > 0 && <select aria-label="Reply target" value={target} onChange={(e) => setTargetId(e.target.value)}><option value="">target…</option>{targets.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>}
+        <CmdButton gate={gate('InvokeReply', planPick || undefined)} extraDisabled={!planPick || (namesWritten && !target)} extraReason={!planPick ? 'Choose a Reply.' : targets.length ? 'Name the face-down Plan it reveals.' : 'No other face-down Plan here to name.'} onClick={() => send({ type: 'InvokeReply', planId: planPick, ...(target ? { targetId: target } : {}) })}>Invoke Reply</CmdButton>
       </div>
     </div>
   );
@@ -188,7 +191,10 @@ function Allocation({ state, data, gate, send, legal }: PanelProps) {
   const leaderRef = committed.find((c: any) => c.id === attempt.leaderId);
   // The engine lists the leader's printed capabilities, eligible assistants, external sources and
   // the current requirements; the printed card data is only a fallback when no descriptor arrived.
-  const leaderCaps: string[] = Array.isArray(input?.leaderCapabilities) ? input.leaderCapabilities : printedCapabilities(data, leaderRef?.definitionId);
+  // Without a descriptor (older server) only clauses of the current requirements can be matched (DEC-ENGINE-26).
+  const clauseCaps = new Set<string>((attempt.requirements ?? []).map((c: any) => String(c.capability)));
+  const matching = (caps: string[]) => caps.filter((c) => clauseCaps.has(c));
+  const leaderCaps: string[] = Array.isArray(input?.leaderCapabilities) ? input.leaderCapabilities : matching(printedCapabilities(data, leaderRef?.definitionId));
   const [leaderPick, setLeaderCap] = useState('');
   // The engine lists only capabilities matching a current clause; the leader may contribute nothing.
   const leaderOk = legalValues(legal, 'AllocateSources', 'leaderCapability');
@@ -205,14 +211,16 @@ function Allocation({ state, data, gate, send, legal }: PanelProps) {
   const externals = allocationExternals(data, state, input);
   const pool = [...(state.equipment ?? []), ...(state.covenant?.grogs ?? [])];
   const externalRef = externals.find((x) => x.id === external);
-  const externalCaps: string[] = !externalRef ? [] : externalRef.reply
+  // The engine lists, per source, the capabilities it accepts (dry-run); the printed/offered list
+  // narrowed to current clauses is only the no-descriptor fallback.
+  const externalCaps: string[] = !externalRef ? [] : Array.isArray(input?.externalCapabilities?.[external]) ? input.externalCapabilities[external] : matching(externalRef.reply
     ? (attempt.reply?.capabilities ?? []).map((c: any) => String(c.capability))
-    : carriedSourceCapabilities(data, pool.find((p: any) => p.id === external));
+    : carriedSourceCapabilities(data, pool.find((p: any) => p.id === external)));
   const assistantRef = committed.find((c: any) => c.id === assistant);
-  const assistantCaps = printedCapabilities(data, assistantRef?.definitionId);
+  const assistantCaps: string[] = Array.isArray(input?.assistantCapabilities?.[assistant]) ? input.assistantCapabilities[assistant] : matching(printedCapabilities(data, assistantRef?.definitionId));
   const satisfy = attempt.reply?.mode === 'satisfy' && !attempt.reply?.cancelled;
   // A clause-answer Reply must name a capability clause in the *current* requirements.
-  const assistantCapsOk = assistant ? legalValues(legal, 'AllocateSources', 'assistantCapability', { leaderCapability: leaderCap, assistantId: assistant }) : undefined;
+  const assistantCapsOk = assistant ? legalValues(legal, 'AllocateSources', 'assistantCapability', { leaderCapability: leaderCap || undefined, assistantId: assistant }) : undefined;
   const allocParams = { leaderCapability: leaderCap || undefined, assistantId: assistant || undefined, assistantCapability: assistant ? assistantCap : undefined, ...(satisfy ? { clauseAnswerCapability: answerCap } : {}) };
   const requirementCaps: string[] = Array.isArray(input?.clauseAnswerCapabilities) ? [...new Set<string>(input.clauseAnswerCapabilities.map(String))] : Array.isArray(input?.requirements) ? [...new Set<string>(input.requirements.map((c: any) => String(c.capability)))] : routeCapabilities(data, state);
   return (
@@ -272,7 +280,13 @@ function interventionInfo(data: any, state: any, source: string) {
   };
 }
 
-function InterventionComposer({ state, data, gate, send }: PanelProps) {
+function InterventionComposer({ state, data, gate, send, legal }: PanelProps) {
+  // Hand-Plan prices as the engine charges them now (printed + hand-play surcharge + live Cheap/Costly).
+  const prices: Record<string, number> = legalInput(legal, 'DeclareIntervention')?.prices ?? {};
+  const handPrice = (c: string) => {
+    const engine = prices[`handPlan:${c}`];
+    return typeof engine === 'number' ? `${engine} Suppl${engine === 1 ? 'y' : 'ies'}` : `printed ${Number(data.byId[c]?.cost ?? 0)} + hand surcharge`;
+  };
   const [source, setSource] = useState('');
   const [payment, setPayment] = useState<'safe' | 'overdrive'>('safe');
   const [targetId, setTargetId] = useState('');
@@ -314,7 +328,7 @@ function InterventionComposer({ state, data, gate, send }: PanelProps) {
     ...(activeSit?.zone?.powerSlot ? [{ value: `power:${activeSit.zone.powerSlot.id}`, label: `power: ${pieceName(activeSit.zone.powerSlot)}` }] : []),
     ...(activeSit?.zone?.support ?? []).filter((r: any) => r.controller === 'world' && (r.kind === 'specialist' || r.kind === 'grog')).map((r: any) => ({ value: `${r.kind === 'grog' ? 'worldGrog' : 'specialist'}:${r.id}`, label: `${r.kind}: ${pieceName(r)}` })),
     ...(world.preparedPlans ?? []).filter((p: any) => p.mode === 'placed' && p.situationId === attempt.situationId).map((p: any) => ({ value: `preparedPlan:${planKey(p)}`, label: `prepared: ${cardName(data, p.cardId)}` })),
-    ...(world.hand ?? []).filter((c: string, i: number, all: string[]) => data.byId[c]?.window?.kind === 'intervention' && all.indexOf(c) === i).map((c: string) => ({ value: `handPlan:${c}`, label: `hand: ${cardName(data, c)} (${Number(data.byId[c]?.cost ?? 0)} Supplies)` })),
+    ...(world.hand ?? []).filter((c: string, i: number, all: string[]) => data.byId[c]?.window?.kind === 'intervention' && all.indexOf(c) === i).map((c: string) => ({ value: `handPlan:${c}`, label: `hand: ${cardName(data, c)} (${handPrice(c)})` })),
     { value: 'complicate:complicate', label: 'Complicate (+1 to a named clause, 2 Supplies)' },
   ];
   const declare = gate('DeclareIntervention', source || undefined);

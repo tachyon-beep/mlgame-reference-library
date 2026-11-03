@@ -264,16 +264,22 @@ function nightSpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
     for (const p of world.preparedPlans.filter((x) => x.mode === 'placed' && x.situationId === sit.id)) sources.push({ kind: 'preparedPlan', id: planHandle(p), def: p.cardId });
     for (const id of uniq(world.hand.filter((c) => windowKind(ctx, c) === 'intervention'))) sources.push({ kind: 'handPlan', id, def: id });
     sources.push({ kind: 'complicate', id: 'complicate' });
+    const groups = sources.map((src) => {
+      const payments: ('safe' | 'overdrive' | undefined)[] = src.kind === 'power' ? ['safe', 'overdrive'] : [undefined];
+      const choices = interventionChoices(ctx, s, src.kind, src.def);
+      return { key: `${src.kind}:${src.id}`, candidates: payments.flatMap((payment) => choices.map((c) => ({ type: 'DeclareIntervention', sourceKind: src.kind, sourceId: src.id, ...(payment ? { payment } : {}), choices: c }) as Command)) };
+    });
+    // The Supply price of each hand Plan as the engine charges it right now (printed cost, hand-play
+    // surcharge, live Plan Cheap/Costly — DEC-ENGINE-28), read from a dry run with ample Supplies so an
+    // unaffordable Plan still shows its real price.
+    const prices: Record<string, number> = {};
+    for (const g of groups.filter((x) => x.key.startsWith('handPlan:'))) {
+      const paid = dryRunSupplyPrice(ctx, s, 'world', g.candidates);
+      if (paid !== undefined) prices[g.key] = paid;
+    }
     return [
       { commandType: 'DeclineIntervention', groups: one('decline', [{ type: 'DeclineIntervention' }]) },
-      {
-        commandType: 'DeclareIntervention', listOptions: true, emptyReason: 'No intervention source.',
-        groups: sources.map((src) => {
-          const payments: ('safe' | 'overdrive' | undefined)[] = src.kind === 'power' ? ['safe', 'overdrive'] : [undefined];
-          const choices = interventionChoices(ctx, s, src.kind, src.def);
-          return { key: `${src.kind}:${src.id}`, candidates: payments.flatMap((payment) => choices.map((c) => ({ type: 'DeclareIntervention', sourceKind: src.kind, sourceId: src.id, ...(payment ? { payment } : {}), choices: c }) as Command)) };
-        }),
-      },
+      { commandType: 'DeclareIntervention', listOptions: true, emptyReason: 'No intervention source.', groups, input: { prices } },
     ];
   }
   if (a.step === '2b') return seat === 'troupe' ? [{ commandType: 'ResolveForcedChoice', groups: (a.intervention?.forcedOptions ?? []).map((option) => ({ key: option, candidates: [{ type: 'ResolveForcedChoice', option }] })), listOptions: true }] : [];
@@ -309,13 +315,22 @@ function nightSpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
       const ref = crew.find((c) => c.id === id);
       return (ref ? uniq(capsOf(ctx, ref).map((c) => c.capability)) : []).map((assistantCapability) => ({ assistantId: id, assistantCapability }));
     })];
+    // Per-source capabilities the engine accepts (each dry-run with the leader contributing nothing):
+    // pickers offer only these, never a capability that matches no current clause (DEC-ENGINE-26).
+    const assistantCapabilities: Record<string, string[]> = {};
+    for (const id of assistants) {
+      const ref = crew.find((c) => c.id === id);
+      assistantCapabilities[id] = (ref ? uniq(capsOf(ctx, ref).map((c) => c.capability)) : []).filter((assistantCapability) => allocates({ assistantId: id, assistantCapability }));
+    }
+    const externalCapabilities: Record<string, string[]> = {};
+    for (const id of externals) externalCapabilities[id] = CAPS.filter((externalCapability) => allocates({ externalId: id, externalCapability }));
     // `leaderCapability: undefined` is the "leader contributes nothing" candidate (DEC-ENGINE-26).
     const base = cross<{ leaderCapability?: string; clauseAnswerCapability?: string }>({ leaderCapability: [...leaderCaps, undefined], clauseAnswerCapability: uniq(answer) });
     return [{
       commandType: 'AllocateSources',
       dims: ['leaderCapability', 'clauseAnswerCapability', 'assistantId', 'assistantCapability'],
       groups: one('allocate', base.flatMap((x) => assistantOpts.map((y) => ({ type: 'AllocateSources', ...x, ...y }) as Command))),
-      input: { leaderId: a.leaderId, leaderCapabilities: leaderCaps, leaderMayContributeNothing: true, assistants, externals, requirements: a.requirements, clauseAnswer: a.reply?.mode === 'satisfy', ...(a.reply?.mode === 'satisfy' ? { clauseAnswerCapabilities: answerCaps } : {}) },
+      input: { leaderId: a.leaderId, leaderCapabilities: leaderCaps, leaderMayContributeNothing: true, assistants, externals, assistantCapabilities, externalCapabilities, requirements: a.requirements, clauseAnswer: a.reply?.mode === 'satisfy', ...(a.reply?.mode === 'satisfy' ? { clauseAnswerCapabilities: answerCaps } : {}) },
     }];
   }
   if (a.step === 7) return seat === 'troupe' ? [{ commandType: 'ConcedeOrFail', groups: [{ key: 'concede', candidates: [{ type: 'ConcedeOrFail', choice: 'concede' }] }, { key: 'fail', candidates: [{ type: 'ConcedeOrFail', choice: 'fail' }] }], listOptions: true }] : [];
@@ -409,6 +424,17 @@ export function commandFromPayload(commandType: string, payload: Record<string, 
   if (type === 'NightAction') return { type, action: { kind, ...payload } } as unknown as Command;
   if (type === 'AftermathChoice') return { type, choice: { kind, ...payload } } as unknown as Command;
   return { type, ...payload } as unknown as Command;
+}
+
+/** Supplies the engine would charge `seat` for the first accepted candidate, probed with ample Supplies. */
+function dryRunSupplyPrice(ctx: EngineContext, state: GameState, seat: Seat, candidates: Command[]): number | undefined {
+  const p = state.players[seat];
+  const rich: GameState = { ...state, players: { ...state.players, [seat]: { ...p, resources: { ...p.resources, supplies: p.resources.supplies + 99 } } } };
+  for (const command of candidates.slice(0, PER_GROUP_LIMIT)) {
+    const r = probe(ctx, rich, command, seat);
+    if (r.ok) return r.events.filter((e) => e.type === 'SuppliesSpent' && (e.payload as any)?.seat === seat && !(e.payload as any)?.source).reduce((n, e) => n + Number((e.payload as any).amount ?? 0), 0);
+  }
+  return undefined;
 }
 
 function evaluate(ctx: EngineContext, state: GameState, seat: Seat, spec: Spec, phase: PhaseKind): LegalCommandDescriptor {

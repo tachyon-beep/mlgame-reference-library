@@ -384,7 +384,7 @@ async function skipToAction(page: Page): Promise<void> {
   await expect.poll(() => page.evaluate(() => Boolean(document.getElementById('pane-actions')?.contains(document.activeElement)))).toBe(true);
 }
 
-test('CLIENT-UX-VEC-96 keyboard-only Day flow: skip link, Gain Supplies, pass, dialog focus return, no trap', async ({ browser }) => {
+test('keyboard-only Day flow (VEC-96 minus its unbuilt wizard-step-heading clause): skip link, Gain Supplies, pass, dialog focus return, no trap', async ({ browser }) => {
   test.setTimeout(90_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   await world.getByRole('button', { name: 'Finish placement' }).click();

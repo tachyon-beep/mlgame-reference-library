@@ -11,7 +11,8 @@
 import { describe, expect, it } from 'vitest';
 import { commandTypeKey, createGame, legalCommands, reduce, type GameState, type Seat } from '../src/index.ts';
 import { commandFromPayload, payloadOf } from '../src/legal.ts';
-import { apply, candidates, ctx, rng, started } from '@rc1/testkit';
+import { apply, candidates, card, committed, ctx, db, rng, started } from '@rc1/testkit';
+import { activeSit, partyId } from './scenario.ts';
 
 const SEATS: Seat[] = ['troupe', 'world'];
 const listed = (s: GameState, seat: Seat) => legalCommands(ctx, s, seat);
@@ -66,6 +67,26 @@ describe('C3-6 legalCommands descriptors', () => {
     for (const c of nonMagic) {
       expect((distil.input?.payloads as any[] | undefined)?.some((p) => p.creatureId === c.id) ?? false).toBe(false);
       if (distil.enabled) expect((distil.input!.rejected as any[]).find((x) => x.payload.creatureId === c.id)?.reason).toBe('That creature cannot Distil.');
+    }
+  });
+
+  it('lists a World hand-Plan intervention at the price the engine charges (surcharge + panel Cheap/Costly), even when unaffordable', () => {
+    for (const [position, expected] of [[3, 2], [4, 3]] as const) {
+      let s = committed();
+      const sit = activeSit(s);
+      sit.definitionId = 'the-working-at-the-unfinished-tower';
+      sit.position = position;
+      const panel = db.getSituation(sit.definitionId).positions[position - 1]!;
+      const route = (['A', 'B'] as const).find((r) => !panel.routes[s.night!.stage][r].closed)!;
+      s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: partyId(s, 'tomas') } }, 'troupe');
+      s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+      const plan = card('Someone Knows the Old Name').id;
+      s.players.world.hand.push(plan);
+      for (const supplies of [10, 0]) {
+        s.players.world.resources.supplies = supplies;
+        const d = listed(s, 'world').find((x) => x.commandType === 'DeclareIntervention')!;
+        expect((d.input!.prices as Record<string, number>)[`handPlan:${plan}`]).toBe(expected);
+      }
     }
   });
 
@@ -124,6 +145,23 @@ describe('C3-6 property: legalCommands agrees with reduce on reachable states', 
                 if (rp.ok || rp.error.message !== reason) problems.push(`${where} ${seat} ${d.commandType}: rejection ${JSON.stringify(payload)} not reproduced (${rp.ok ? 'accepted' : rp.error.message} vs ${reason})`);
               }
             }
+          }
+          // Hand-Plan intervention prices are what the engine actually charges for the accepted option.
+          const declare = descriptors.find((d) => d.commandType === 'DeclareIntervention' && d.enabled);
+          for (const o of ((declare?.input?.options ?? []) as { key: string; example: any }[]).filter((x) => x.key.startsWith('handPlan:'))) {
+            const r = reduce(ctx, s, o.example, seat);
+            const paid = r.ok ? r.events.filter((e) => e.type === 'SuppliesSpent' && (e.payload as any).seat === seat && !(e.payload as any).source).reduce((n, e) => n + Number((e.payload as any).amount), 0) : NaN;
+            if ((declare!.input!.prices as Record<string, number>)[o.key] !== paid) problems.push(`${where} ${seat} price ${o.key}: listed ${(declare!.input!.prices as any)[o.key]} vs charged ${paid}`);
+          }
+          // Allocation capability hints: every listed assistant/external capability is accepted (leader contributing nothing).
+          const alloc = descriptors.find((d) => d.commandType === 'AllocateSources' && d.enabled);
+          if (alloc) {
+            const hint = (ok: boolean, what: string) => { if (!ok) problems.push(`${where} ${seat} allocation hint rejected: ${what}`); };
+            for (const [id, caps] of Object.entries((alloc.input!.assistantCapabilities ?? {}) as Record<string, string[]>)) for (const c of caps) hint((alloc.input!.clauseAnswerCapabilities as string[] | undefined ?? [undefined]).some((a) => reduce(ctx, s, { type: 'AllocateSources', assistantId: id, assistantCapability: c, ...(a ? { clauseAnswerCapability: a } : {}) } as any, seat).ok), `assistant ${id} ${c}`);
+            for (const [id, caps] of Object.entries((alloc.input!.externalCapabilities ?? {}) as Record<string, string[]>)) for (const c of caps) hint((alloc.input!.clauseAnswerCapabilities as string[] | undefined ?? [undefined]).some((a) => reduce(ctx, s, { type: 'AllocateSources', externalId: id, externalCapability: c, ...(a ? { clauseAnswerCapability: a } : {}) } as any, seat).ok), `external ${id} ${c}`);
+            // The "leader contributes nothing" candidate is enumerated (accepted or rejected with a reason).
+            const listed = [...(alloc.input!.payloads as any[]), ...(alloc.input!.rejected as any[]).map((r) => r.payload)];
+            if (!listed.some((p) => p.leaderCapability === undefined)) problems.push(`${where} ${seat} AllocateSources: no leader-contributes-nothing candidate enumerated`);
           }
           const byType = new Map(descriptors.map((d) => [d.commandType, d]));
           // Independent candidates from the bot: anything the engine accepts must be listed.
