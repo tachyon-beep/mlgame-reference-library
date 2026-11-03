@@ -39,6 +39,7 @@
 **Gaps**
 - Challenge wizard now surfaces required named choices for Stun/suppression/restriction/containment/forced-advance/raise interventions; some eligibility/price details remain summarised rather than enumerated.
 - No dedicated setup wizard screens (steps are represented by the waiting screen + board actions).
+- Prepared-Plan identity projection leak fixed (hidden until revealed) and covered by a unit test; replay parity, private log gating, enlarged text and phone full-loop now tested.
 - Timer countdown is bound and tested; reduced-motion preference honoured; tablet Challenge flow covered.
 - Hot-seat now gates each private view behind a Pass-the-device cover with a manual Hide button; DOM contains no board while covered.
 - Turn/timer countdown, tablet-specific Challenge layout tests, reduced-motion/large-text coverage, fully keyboard-complete Night flow not yet automated.

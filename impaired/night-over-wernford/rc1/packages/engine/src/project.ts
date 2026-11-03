@@ -24,7 +24,7 @@ export function project(state: GameState, viewer: Seat | 'observer'): any {
     p.handCount = state.players[seat].hand.length;
     p.deckCount = state.players[seat].deck.length;
     if (viewer !== seat) p.hand = [];
-    p.preparedPlans = p.preparedPlans.map((plan: any) => viewer === seat || !plan.knownIdentity
+    p.preparedPlans = p.preparedPlans.map((plan: any) => viewer === seat || plan.knownIdentity
       ? plan
       : { ...plan, cardId: 'hidden' });
     p.creatures = p.creatures.map((ref: any) => redactPermanent(ref, viewer));

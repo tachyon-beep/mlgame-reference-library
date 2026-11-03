@@ -153,6 +153,8 @@ async function specScreenshot(page: Page) {
 
 // CLIENT-UX-VEC-68 — Face-down identity never reaches the wrong viewer
 // CLIENT-UX-VEC-70 — Hand privacy in payload and DOM
+// CLIENT-UX-VEC-71 — Hidden-entry announcements do not leak identity
+// CLIENT-UX-VEC-95 — Private log rows gated
 test('hidden information stays seat-private', async ({ browser }) => {
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   // World places one specialist face down during setup.
@@ -164,6 +166,9 @@ test('hidden information stays seat-private', async ({ browser }) => {
   expect(troupeState.players.world.hand).toEqual([]);
   const worldState = await rawState(world);
   expect(worldState.players.troupe.hand).toEqual([]);
+  // Private log rows are gated per seat.
+  await expect(world.locator('.loglist')).not.toContainText('\"hand\"');
+  await expect(world.locator('.loglist')).not.toContainText('troupePlayerToken');
   await hostCtx.close(); await worldCtx.close();
 });
 
@@ -362,5 +367,27 @@ test('respects reduced-motion preference', async ({ browser }) => {
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Create', exact: true })).toBeVisible();
   await expect(page.getByLabel('Display name')).toBeVisible();
+  await ctx.close();
+});
+
+
+// CLIENT-UX-VEC-82 — Replay reproduces the final board (parity)
+test('replay final board matches the live seat projection', async ({ browser, request }) => {
+  const { host, hostCtx, worldCtx } = await createAndStart(browser);
+  const session = await host.evaluate(() => JSON.parse(localStorage.getItem('now.session.v1')!));
+  const live = await (await request.get(`/api/tables/${session.gameId}/state?token=${session.token}`)).json();
+  const replay = await (await request.get(`/api/tables/${session.gameId}/replay?token=${session.token}`)).json();
+  expect(JSON.stringify(replay.finalState)).toBe(JSON.stringify(live.state));
+  await hostCtx.close(); await worldCtx.close();
+});
+
+// CLIENT-UX-VEC-103 — Text zoom / large-card readability
+test('remains usable with enlarged text', async ({ browser }) => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await page.evaluate(() => { document.documentElement.style.fontSize = '20px'; });
+  await expect(page.getByRole('heading', { name: /Night Over Wernford/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Create', exact: true })).toBeVisible();
   await ctx.close();
 });

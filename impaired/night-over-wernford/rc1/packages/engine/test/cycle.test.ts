@@ -468,3 +468,18 @@ describe('panel effects', () => {
     expect(s.players.troupe.resources.supplies).toBe(supplies - Math.max(0, Number(plan.cost ?? 0) - 1));
   });
 });
+
+
+describe('prepared Plan projection', () => {
+  it('hides an unknown Plan identity from the opponent and shows revealed identities', () => {
+    let s = started();
+    const plan = db.cardsByFamily('troupePlan').find((c) => (c.window as any)?.kind === 'reply')!;
+    s.players.troupe.preparedPlans.push({ cardId: plan.id, mode: 'placed', situationId: s.situations[0]!.id, marker: 1, prepaid: true, knownIdentity: false });
+    const playerView = project(s, 'troupe') as any;
+    const oppView = project(s, 'world') as any;
+    expect(playerView.players.troupe.preparedPlans[0].cardId).toBe(plan.id);
+    expect(oppView.players.troupe.preparedPlans[0].cardId).toBe('hidden');
+    s.players.troupe.preparedPlans[0]!.knownIdentity = true;
+    expect((project(s, 'world') as any).players.troupe.preparedPlans[0].cardId).toBe(plan.id);
+  });
+});
