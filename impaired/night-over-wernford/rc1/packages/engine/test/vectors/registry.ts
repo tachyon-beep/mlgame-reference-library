@@ -1749,3 +1749,179 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
 }
+
+// Fourteenth coverage batch: Dawn refill, last-beat endings, counter-magic, forced-choice persistence, recovery.
+{
+  const situationsFind = (state: GameState, id: string) => state.situations.find((x) => x.id === id)!;
+  function lastBeatCommitted(): GameState {
+    const s = committed();
+    s.night!.beatsRemaining = 1;
+    return s;
+  }
+  function commitToSituation(targetId: string): GameState {
+    let s = submitNeeded(toDusk(started()));
+    const party = s.players.troupe.creatures.filter((c) => ['tomas','bran','caterina','aelia'].includes(c.definitionId)).slice(0, 3).map((c) => c.id);
+    return apply(s, { type: 'CommitEndeavour', situationId: targetId, party, carried: [] }, 'troupe');
+  }
+  const extra: Vector[] = [
+    {
+      id: 'V-CORE-008', title: 'Second Dawn drifts and opens a refill when below five',
+      run() {
+        let s = started();
+        s.situations[0]!.live = false;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 8, phase: 8, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(s.meta.cycle).toBe(2);
+        expect(events.filter((e) => e.type === 'SituationDrifted')).toHaveLength(4);
+        expect(s.phase.kind).toBe('dawn');
+        expect(s.phase.stage).toBe('refill');
+        const queueCard = s.queue[0]!;
+        s = apply(s, { type: 'ChooseDawnRefill', queueCardId: queueCard }, 'world');
+        expect(s.situations.filter((x) => x.live)).toHaveLength(5);
+      },
+    },
+    {
+      id: 'V-CORE-009', title: 'Refill stops at five live or empty queue',
+      run() {
+        let s = started();
+        for (const x of s.situations.slice(1)) x.live = false;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 8, phase: 8, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        let guard = 0;
+        while (guard++ < 6 && s.phase.kind === 'dawn' && s.phase.stage === 'refill' && s.queue.length) s = apply(s, { type: 'ChooseDawnRefill', queueCardId: s.queue[0]! }, 'world');
+        expect(s.situations.filter((x) => x.live)).toHaveLength(5);
+        expect(s.phase.kind).not.toBe('dawn');
+      },
+    },
+    {
+      id: 'V-CORE-011', title: 'A Situation at final position gets no arrival at Dawn',
+      run() {
+        const s = started();
+        const finalSit = s.situations[0]!;
+        finalSit.position = db.getSituation(finalSit.definitionId).positions.length;
+        finalSit.live = true;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 8, phase: 8, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        expect(events.some((e) => e.type === 'SituationDrifted' && e.payload.situationId === finalSit.id)).toBe(false);
+      },
+    },
+    {
+      id: 'V-CORE-040', title: 'Prevent ends the attempt; last beat overruns',
+      run() {
+        let s = lastBeatCommitted();
+        const route = openRoute(s);
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        const preventCard = db.cards.find((c) => c.rulesName === 'The Invitation Is Revoked')!;
+        s.players.world.hand.push(preventCard.id);
+        s.players.world.resources.supplies = 10;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: preventCard.id }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'AttemptPrevented')).toBe(true);
+        expect(s.log.events.some((e) => e.type === 'EndeavourEnded' && e.payload.outcome === 'overrun')).toBe(true);
+      },
+    },
+    {
+      id: 'V-CORE-041', title: 'Negate after allocation keeps costs and ends attempt',
+      run() {
+        let s = lastBeatCommitted();
+        const route = openRoute(s);
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        const negateCard = db.cards.find((c) => c.rulesName === 'The Apparatus Is Seized')!;
+        s.players.world.hand.push(negateCard.id);
+        s.players.world.resources.supplies = 10;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: negateCard.id }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
+        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'AttemptNegated')).toBe(true);
+        expect(s.log.events.some((e) => e.type === 'EndeavourEnded' && e.payload.outcome === 'overrun')).toBe(true);
+      },
+    },
+    {
+      id: 'V-CORE-042', title: 'Counter-Magic suppresses Magic contributions',
+      run() {
+        let s = committed();
+        const aelia = s.players.troupe.creatures.find((c) => c.definitionId === 'aelia')!;
+        if (!s.night!.party.includes(aelia.id)) s.night!.party.push(aelia.id);
+        const route = openRoute(s);
+        const leader = aelia;
+        const cmCard = db.cards.find((c) => c.rulesName === 'A Working Unmade')!;
+        s.players.world.hand.push(cmCard.id);
+        s.players.world.resources.supplies = 10;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: cmCard.id }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        const magic = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []).find((c) => c.capability === 'magic')!;
+        s = apply(s, { type: 'AllocateSources', leaderCapability: magic.capability }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'ContributionsSuppressed' && e.payload.reason === 'counterMagic')).toBe(true);
+      },
+    },
+    {
+      id: 'V-CORE-050', title: 'Forced public choice stands after a later cancellation',
+      run() {
+        let s = committed();
+        const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        const forcedCard = db.cards.find((c) => c.rulesName === 'Everyone Has a Better Offer')!;
+        const cancelCard = db.cards.find((c) => c.rulesName === 'The Answer Already Sent')!;
+        s.players.world.hand.push(forcedCard.id);
+        s.players.world.resources.supplies = 10;
+        s.players.troupe.preparedPlans.push({ cardId: cancelCard.id, mode: 'placed', situationId: sit.id, marker: 1, prepaid: true, knownIdentity: false });
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: forcedCard.id }, 'world');
+        const option = s.pending.attempt!.intervention!.forcedOptions![0]!;
+        s = apply(s, { type: 'ResolveForcedChoice', option }, 'troupe');
+        s = apply(s, { type: 'InvokeReply', planId: cancelCard.id }, 'troupe');
+        expect(s.pending.attempt?.intervention?.cancelled).toBe(true);
+        expect(s.pending.attempt?.intervention?.chosenOption).toBe(option);
+      },
+    },
+    {
+      id: 'V-CORE-052', title: 'Last-beat Negate overruns',
+      run() {
+        let s = lastBeatCommitted();
+        const route = openRoute(s);
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        const negateCard = db.cards.find((c) => c.rulesName === 'The Apparatus Is Seized')!;
+        s.players.world.hand.push(negateCard.id);
+        s.players.world.resources.supplies = 10;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: negateCard.id }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
+        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'EndeavourEnded' && e.payload.outcome === 'overrun')).toBe(true);
+      },
+    },
+    {
+      id: 'V-CORE-053', title: 'Last-beat Regroup overruns',
+      run() {
+        let s = lastBeatCommitted();
+        const person = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Regroup', personId: person.id } }, 'troupe');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'EndeavourEnded' && e.payload.outcome === 'overrun')).toBe(true);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}

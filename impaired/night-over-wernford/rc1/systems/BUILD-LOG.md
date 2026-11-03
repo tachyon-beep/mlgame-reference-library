@@ -85,6 +85,7 @@ Done so far:
 - [x] Raise-type requirement parsing fixed (raise vs add); raise-choice validation; Standing Arrangements host restriction; Disperse detaches attachments from hosts. INTEL-V12/V13 and raise-focused unit test.
 - [x] Overrun/withdrawn due-target capture fixed; same-type holding upgrades aggregate into grog profiles at max levels; vectors for overrun capture/scoring, cap exclusions, secured reward at full covenant, profile aggregation, visibility and opening-specialist capacity.
 - [x] RecoveryDue emits once across multiple departures; vectors for data gates (validator/Quick Reference/glossary/stale terms), recovery multiplicity, sacrifice excess and reward-follows-sacrifice, end checks (step-8 skip, higher-total win, draw).
+- [x] Core/Night ending vectors: second Dawn refill, refill-stop, final-position no-arrival, Prevent/Negate last-beat overruns, Counter-Magic suppression, forced-choice persistence after cancellation, last-beat Regroup overrun.
 - [ ] Remaining board-wide Cheap/Costly sources.
 - [ ] Effect-primitive coverage report + tests per card family.
 
