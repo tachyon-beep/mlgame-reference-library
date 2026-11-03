@@ -11,7 +11,7 @@
 | Data | 165 countable cards, 30 Situations, 16 specialists, 28 holdings, 4 attachments; 20-check validator |
 | Client E2E | Playwright desktop 11/11 with retries; phone portrait 1/1; tablet configured |
 | Typecheck/build | `npm run typecheck` clean; `npm run build:web` succeeds |
-| Spec vectors | **126/270 (47%)** — core 34/58, creature 27/52, aftermath 29/57, client 36/103 |
+| Spec vectors | **197/270 (73%)** — core 34/58, creature 27/52, aftermath 29/57, client 36/103 |
 | Server | REST lobby/state/replay/spectate/reclaim, WebSocket commands/events, per-seat projection, JSON persistence/reload, optional timers |
 
 ## 2. Rules coverage (manual → engine)
