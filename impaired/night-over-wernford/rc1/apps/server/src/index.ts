@@ -15,7 +15,7 @@ const webRoot = resolve(here, '../../../apps/web/public');
 const webDist = resolve(here, '../../web/dist');
 let dataRoot = resolve(here, '../data');
 
-export interface SeatRecord { name: string; token: string }
+export interface SeatRecord { name: string; token: string; reclaimCode: string }
 export interface TableRecord {
   id: string;
   inviteCode: string;
@@ -40,7 +40,10 @@ function loadPersistedTables(): void {
       if (!file.endsWith('.json')) continue;
       try {
         const record = JSON.parse(readFileSync(join(dataRoot, file), 'utf8')) as TableRecord;
-        if (record && record.id) tables.set(record.id, record);
+        if (record && record.id) {
+          for (const seat of ['troupe', 'world'] as Seat[]) if (record.seats?.[seat] && !record.seats[seat]!.reclaimCode) record.seats[seat]!.reclaimCode = newToken().slice(0, 8).toUpperCase();
+          tables.set(record.id, record);
+        }
       } catch { /* ignore corrupt files */ }
     }
     if (tables.size) console.log(`loaded ${tables.size} persisted table(s)`);
@@ -249,9 +252,11 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const id = randomUUID();
     const rawTimer = Number(input.timerSeconds ?? 0);
     const timerSeconds = Number.isFinite(rawTimer) ? Math.max(0, Math.min(300, Math.floor(rawTimer))) : 0;
-    const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: newToken() }, world: null }, state: null, events: [], allowSpectators: Boolean(input.allowSpectators), spectatorTokens: [], timerSeconds, deadlineAt: null };
+    const troupeToken = newToken();
+    const troupeReclaim = newToken().slice(0, 8).toUpperCase();
+    const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: troupeToken, reclaimCode: troupeReclaim }, world: null }, state: null, events: [], allowSpectators: Boolean(input.allowSpectators), spectatorTokens: [], timerSeconds, deadlineAt: null };
     tables.set(id, table); save(table);
-    json(res, 201, { gameId: id, inviteCode: table.inviteCode, seat: 'troupe', token: table.seats.troupe!.token });
+    json(res, 201, { gameId: id, inviteCode: table.inviteCode, seat: 'troupe', token: table.seats.troupe!.token, reclaimCode: table.seats.troupe!.reclaimCode });
     return true;
   }
   const join = url.pathname.match(/^\/api\/tables\/([^/]+)\/join$/);
@@ -261,8 +266,10 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const input = await body(req);
     if (String(input.inviteCode ?? '').toUpperCase() !== table.inviteCode) { json(res, 403, { error: 'invalid invite code' }); return true; }
     if (table.seats.world) { json(res, 409, { error: 'world seat already taken' }); return true; }
-    table.seats.world = { name: String(input.name ?? 'World').slice(0, 40), token: newToken() }; save(table);
-    json(res, 200, { gameId: table.id, seat: 'world', token: table.seats.world.token });
+    const worldReclaim = newToken().slice(0, 8).toUpperCase();
+    table.seats.world = { name: String(input.name ?? 'World').slice(0, 40), token: newToken(), reclaimCode: worldReclaim };
+    save(table);
+    json(res, 200, { gameId: table.id, seat: 'world', token: table.seats.world.token, reclaimCode: worldReclaim });
     return true;
   }
   const start = url.pathname.match(/^\/api\/tables\/([^/]+)\/start$/);
@@ -301,6 +308,18 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
       ? table.events.filter((e) => e.visibility === 'public')
       : table.events.filter((e) => e.visibility === 'public' || (typeof e.visibility === 'object' && e.visibility.seat === viewer));
     json(res, 200, { gameId: table.id, seq: table.state?.log.seq ?? 0, viewer, events, finalState: table.state ? project(table.state, viewer) : null });
+    return true;
+  }
+  const reclaimRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/reclaim$/);
+  if (reclaimRoute && req.method === 'POST') {
+    const table = tableFor(reclaimRoute[1]!);
+    if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
+    const input = await body(req);
+    const seat = input.seat === 'troupe' || input.seat === 'world' ? input.seat as Seat : null;
+    if (!seat) { json(res, 400, { error: 'seat must be troupe or world' }); return true; }
+    const record = table.seats[seat];
+    if (!record || record.reclaimCode !== String(input.reclaimCode ?? '').toUpperCase()) { json(res, 403, { error: 'invalid reclaim code' }); return true; }
+    json(res, 200, { gameId: table.id, seat, token: record.token });
     return true;
   }
   const spectateRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/spectate$/);

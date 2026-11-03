@@ -96,7 +96,9 @@ Done so far:
 - [x] **Turn timers:** optional per-table `timerSeconds`; server schedules deadlines, broadcasts `deadlineAt`, and auto-submits non-inventive defaults (setup Finish, Day Pass, Dusk decline/discard, Night window defaults, Aftermath end/discharge decisions, Dawn refill/recovery). Client shows a countdown.
 - [x] **Automatic client reconnect:** WebSocket reconnect with exponential backoff, welcome snapshot resync, read-only offline banner, test hook for deterministic reconnect tests.
 - [x] **Hot-seat privacy cover:** initial and per-switch “Pass the device” gate renders no board in the DOM until the current seat reveals; manual Hide board.
-- [ ] Seat-token expiry/reclaim, async/multi-device support.
+- [x] **Seat reclaim:** per-seat reclaim codes issued at create/join and a `POST /reclaim` endpoint restoring the seat token; persisted tables backfill codes. No expiry yet.
+- [x] **Card-coverage gate:** automated test asserts every card primitive is known, only Situation panels are bespoke, every card has a behaviour mapping, and family contracts are present.
+- [ ] Seat-token expiry, async/multi-device support.
 
 ## M5 — production React client — **STARTED**
 

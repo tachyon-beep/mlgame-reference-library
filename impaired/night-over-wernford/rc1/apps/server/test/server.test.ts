@@ -181,3 +181,17 @@ describe('turn timers', () => {
     expect(last.state.meta.cycle >= 2 || last.state.meta.status === 'ended').toBe(true);
   });
 });
+
+describe('seat reclaim', () => {
+  it('issues reclaim codes and restores the same seat token', async () => {
+    const created = await post('/api/tables', { name: 'Host' });
+    expect(created.body.reclaimCode).toHaveLength(8);
+    const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'World' });
+    expect(joined.body.reclaimCode).toHaveLength(8);
+    const reclaimed = await post(`/api/tables/${created.body.gameId}/reclaim`, { seat: 'troupe', reclaimCode: created.body.reclaimCode });
+    expect(reclaimed.status).toBe(200);
+    expect(reclaimed.body.token).toBe(created.body.token);
+    const bad = await post(`/api/tables/${created.body.gameId}/reclaim`, { seat: 'world', reclaimCode: 'NOPE1234' });
+    expect(bad.status).toBe(403);
+  });
+});

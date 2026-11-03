@@ -12,7 +12,7 @@
 | Client E2E | Playwright desktop 11/11 with retries; phone portrait 1/1; tablet configured |
 | Typecheck/build | `npm run typecheck` clean; `npm run build:web` succeeds |
 | Spec vectors | **126/270 (47%)** — core 34/58, creature 27/52, aftermath 29/57, client 36/103 |
-| Server | REST lobby/state/replay/spectate, WebSocket commands/events, per-seat projection, JSON persistence/reload |
+| Server | REST lobby/state/replay/spectate/reclaim, WebSocket commands/events, per-seat projection, JSON persistence/reload, optional timers |
 
 ## 2. Rules coverage (manual → engine)
 
@@ -28,7 +28,7 @@
 - Per-seat visibility/redaction; deterministic seeded replay.
 
 **Known gaps (documented, not release-blocking by themselves)**
-- Optional **turn timers** are now implemented (per-table seconds, server defaults, client countdown); seat-token expiry/reclaim remains unimplemented.
+- Optional **turn timers** are now implemented (per-table seconds, server defaults, client countdown); seat-token reclaim is implemented (codes at create/join + `/reclaim`); expiry is not.
 - A few per-card bespoke interactions are approximated by generic primitives (e.g. multi-target forced choices, some attachment-on-visiting-creature cases); no card is completely inert, but some edge branches are conservative/reject rather than fully modelled.
 - Advanced Situations module intentionally excluded.
 
