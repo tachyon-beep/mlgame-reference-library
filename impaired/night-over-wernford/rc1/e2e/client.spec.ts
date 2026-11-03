@@ -155,6 +155,7 @@ async function specScreenshot(page: Page) {
 // CLIENT-UX-VEC-70 — Hand privacy in payload and DOM
 // CLIENT-UX-VEC-71 — Hidden-entry announcements do not leak identity
 // CLIENT-UX-VEC-95 — Private log rows gated
+// CLIENT-UX-VEC-94 — Acting-seat token authorises commands
 test('hidden information stays seat-private', async ({ browser }) => {
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   // World places one specialist face down during setup.
@@ -230,6 +231,10 @@ test('keyboard Day flow, live error announcements and textual turn state', async
 // CLIENT-UX-VEC-101 — Tablet landscape Challenge wizard
 // CLIENT-UX-VEC-34 — Beat 1 declare/intervene
 // CLIENT-UX-VEC-35 — Beat 1 allocate and clear/close
+// CLIENT-UX-VEC-38 — Reply window (decline is a valid response)
+// CLIENT-UX-VEC-39 — Allocation wizard panels
+// CLIENT-UX-VEC-54 — Payment controls and allocation
+// CLIENT-UX-VEC-55 — Outcome resolution in the log
 test('plays Dusk commitment and opens a Challenge attempt', async ({ browser }) => {
   test.setTimeout(120_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
@@ -390,4 +395,33 @@ test('remains usable with enlarged text', async ({ browser }) => {
   await expect(page.getByRole('heading', { name: /Night Over Wernford/i })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Create', exact: true })).toBeVisible();
   await ctx.close();
+});
+
+
+// CLIENT-UX-VEC-76 — Reconnect mid-Challenge restores the attempt and its step
+test('reconnects mid-Challenge without losing the attempt step', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  await world.getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
+  await host.getByRole('button', { name: 'Pass', exact: true }).click();
+  await host.getByLabel('Commit target').selectOption({ index: 1 });
+  await host.locator('.checks').first().locator('input[type="checkbox"]').first().check();
+  await host.getByRole('button', { name: 'Commit Night' }).click();
+  await host.getByLabel('Challenge leader').selectOption({ index: 1 });
+  await host.getByRole('button', { name: 'Challenge', exact: true }).click();
+  await host.getByRole('button', { name: 'Finish Intel window' }).click();
+  await world.getByRole('button', { name: 'Decline intervention' }).click({ timeout: 10_000 });
+  await host.getByRole('button', { name: 'Decline Reply' }).click();
+  await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
+  // Drop the connection; the client must resync and still be at step 5.
+  await host.evaluate(() => (window as any).__NOW_CLOSE_SOCKETS__?.());
+  await expect(host.getByRole('status')).toContainText(/Reconnecting/i, { timeout: 15_000 });
+  await expect(host.locator('.gamebar')).toContainText(/live/i, { timeout: 20_000 });
+  await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
+  await host.getByLabel('Leader capability').fill('lore');
+  await host.getByRole('button', { name: 'Allocate & pay' }).click();
+  await hostCtx.close(); await worldCtx.close();
 });
