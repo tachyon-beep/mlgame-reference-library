@@ -204,7 +204,7 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
         if (!current || !current.state) { return send(ws, { type: 'error', code: 'WRONG_PHASE', message: 'game not started' }); }
         const auth = authorize(current, seat!, msg.command as Command);
         if (auth) { return send(ws, { type: 'error', commandId: msg.commandId, ...auth }); }
-        const result = reduce(ctx, current.state, msg.command as Command);
+        const result = reduce(ctx, current.state, msg.command as Command, seat);
         if (!result.ok) { return send(ws, { type: 'error', commandId: msg.commandId, ...result.error }); }
         current.state = result.state;
         current.events = [...current.events, ...result.events];

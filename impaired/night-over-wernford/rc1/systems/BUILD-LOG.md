@@ -46,6 +46,22 @@ npm run dev:server          # http://localhost:3000 — M1 dev table
 - No React client; the M1 dev table is plain HTML/JS → M2 dev UI, M5 production client.
 - Server has no timers/spectators/reconnect replay endpoint yet → M4.
 
-## Next: M2 — core-loop vertical slice
+## M2 — core-loop vertical slice — **IN PROGRESS**
+
+Done so far:
+- [x] Phase controller: setup → day → dusk → aftermath → dawn/ended.
+- [x] Dawn pipeline: cycle-1 override; drift; interactive refill (`ChooseDawnRefill`); arrival resolution on advance/entry (grog/specialist/power/muster, capacity); resets/fatigue/effort/income.
+- [x] Day loop: single-action alternation; two-pass Day end; `GainSupplies`, `DrawCard`, `PreparePlan`, `ReclaimPlan`, `DeployCard` (tools/powers), `HireGrog`, `Reconnoitre`, `Distil`, `Rest`, `Disperse`, `SteerSituation`, `IntroduceSituation`, `ContainPower`, `DemobilisePower`, `RecruitSpecialist`, `SealRoute`, `SpendIntel`, `Pass`.
+- [x] Dusk: discard-to-7 submission, Intel window, commit/decline, 3 World responses.
+- [x] Aftermath: step 1 interactive discharge/end; steps 2–8 automatic for M2 (capture, world conclusions, departures, provisional Holds, whole-award cap ≤4 with deterministic maximal subset, capacity/sacrifice, award + end check, cycle close → Dawn).
+- [x] End conditions: score ≥10 after award; cycle 10; match concession; refusal to start in setup.
+- [x] Night entry + Withdraw → Aftermath (full Challenge/beats still to come).
+- [x] 10-cycle decline game completes and ends deterministically; replay hash equality; tests now 29 passing.
+- [ ] Full Challenge procedure (steps 1–7, 2b, intervention/Reply, allocation/Cast/Counter-Magic, outcomes).
+- [ ] Night beats (Reconnoitre/Regroup/Work an anchor/Challenge action).
+- [ ] Recovery interactive commands; attachment/unique summoning edge rules.
+- [ ] Hot-seat dev UI for the full cycle.
+
+## Next: M2 continued — Night/Challenge
 
 Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Night beats, Challenge 1→7, Aftermath 1→8), vector harness bound to `systems/testing/vectors/core-loop.md`, and the hot-seat dev UI.

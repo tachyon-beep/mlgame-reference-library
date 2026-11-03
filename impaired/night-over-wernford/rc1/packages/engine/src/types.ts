@@ -15,8 +15,9 @@ export interface GameConfig {
 
 export interface PhaseState {
   kind: PhaseKind;
-  stage?: 'drift' | 'refill' | 'arrivals' | 'recovery' | 'reset' | 'income' | 'enterDay'
-    | 'discard' | 'intel' | 'commit';
+  stage?: 'start' | 'drift' | 'refill' | 'arrivals' | 'recovery' | 'reset' | 'income' | 'enterDay'
+    | 'discard' | 'intel' | 'commit' | 'night' | 'approach' | 'undertaking' | 'securing';
+  result?: { winner: 'troupe' | 'world' | 'draw'; reason?: string; troupeScore?: number; worldScore?: number };
   actionsLeft?: Record<Seat, number>;
   passesInRow?: number;
   beatsLeft?: number;
@@ -83,6 +84,13 @@ export interface PermanentRef {
   carried?: boolean;
   fragile?: boolean;
   attached?: string[];
+  role?: 'temporary' | 'permanent' | 'reward' | 'musterPoint' | 'starting';
+  printedEffort?: number;
+  capabilities?: { capability: string; level: number }[];
+  magic?: number;
+  fatigue?: 'new' | 'old' | null;
+  relocateCost?: number;
+  hireCost?: number;
   [k: string]: unknown;
 }
 
@@ -105,6 +113,30 @@ export interface SituationState {
   intel: number;
   zone: ZoneState;
   attached: PermanentRef[];
+  live: boolean;
+  departedReason?: 'secured' | 'salvaged' | 'worldConcluded' | 'sacrificed';
+}
+
+export interface NightState {
+  targetSituationId: string;
+  party: string[];
+  carried: string[];
+  beatsRemaining: number;
+  stage: 'approach' | 'undertaking' | 'securing';
+  stageIndex: number;
+  outcome: null | 'secured' | 'salvaged' | 'overrun' | 'withdrawn';
+  started: boolean;
+}
+
+export interface AftermathState {
+  step: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  declined: boolean;
+  targetOutcome: 'secured' | 'salvaged' | 'overrun' | null;
+  capturedWorldConcluded: string[];
+  provisionalHoldSituationIds: string[];
+  pendingTroupeRewards: string[];
+  pendingWorldRewards: string[];
+  sacrificed: string[];
 }
 
 export interface GameEvent {
@@ -130,10 +162,17 @@ export interface GameState {
   aside: string[];          // unseen set-aside (server)
   reserve: PermanentRef[];
   resolvedPile: { situationId: string; definitionId: string; reason: string }[];
-  covenant: { holdings: PermanentRef[]; waitingGrogIds: string[] };
+  covenant: { holdings: PermanentRef[]; grogs: PermanentRef[] };
   equipment: PermanentRef[];
+  district: { creationCounter: number };
+  night: NightState | null;
+  aftermath: AftermathState | null;
+  recoveryDue: boolean;
+  tokenCounter: number;
   pending: {
     setup?: { placementsLeft: number };
+    dawn?: { advanced: string[]; entered: string[] };
+    dusk?: { submitted: Record<Seat, boolean> };
     attempt?: null;
     aftermath?: null;
     recovery?: null;
@@ -142,11 +181,43 @@ export interface GameState {
   rngCursor?: number;
 }
 
+export type DayAction =
+  | { kind: 'GainSupplies' }
+  | { kind: 'DrawCard' }
+  | { kind: 'PreparePlan'; cardId: string; situationId: string }
+  | { kind: 'ReclaimPlan'; planId: string }
+  | { kind: 'DeployCard'; cardId: string; situationId?: string }
+  | { kind: 'HireGrog'; holdingId: string }
+  | { kind: 'Reconnoitre'; creatureId: string; situationId: string; mode: 'intel' | 'reveal'; itemId?: string }
+  | { kind: 'Distil'; creatureId: string }
+  | { kind: 'Rest'; creatureId: string }
+  | { kind: 'Disperse'; targetId: string; creatureId: string }
+  | { kind: 'SteerSituation'; situationId: string }
+  | { kind: 'IntroduceSituation'; queueCardId: string }
+  | { kind: 'ContainPower'; powerId: string }
+  | { kind: 'DemobilisePower'; powerId: string }
+  | { kind: 'RecruitSpecialist'; situationId: string; profileId: string; faceDown: boolean }
+  | { kind: 'SealRoute'; situationId: string; stage: 'approach' | 'undertaking' | 'securing'; route: 'A' | 'B' }
+  | { kind: 'SpendIntel'; situationId: string; itemId: string };
+
+export type AftermathChoice =
+  | { kind: 'discharge'; powerId: string }
+  | { kind: 'endStep1' };
+
 export type Command =
   | { type: 'StartGame'; seed?: string }
   | { type: 'PlaceOpeningSpecialist'; situationId: string; profileId: string; face: 'up' | 'down' }
   | { type: 'FinishOpeningPlacement' }
+  | { type: 'DayAction'; action: DayAction }
   | { type: 'Pass' }
+  | { type: 'SpendIntel'; situationId: string; itemId: string }
+  | { type: 'ChooseDawnRefill'; queueCardId: string }
+  | { type: 'SubmitDiscards'; cardIds: string[] }
+  | { type: 'CommitEndeavour'; situationId: string; party: string[]; carried: string[] }
+  | { type: 'DeclineEndeavour' }
+  | { type: 'AftermathChoice'; choice: AftermathChoice }
+  | { type: 'NightAction'; action: { kind: 'Withdraw'; personId?: string } }
+  | { type: 'ConcedeMatch' }
   | { type: 'Ping' };
 
 export interface CommandError {

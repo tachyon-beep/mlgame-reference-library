@@ -39,7 +39,7 @@ function emptyPlayer(seat: Seat, name: string): PlayerState {
 
 function situationState(def: SituationDefinition, id: string, position: number, creationOrder: number): SituationState {
   const zone: ZoneState = { powerSlot: null, support: [], holding: null };
-  return { id, definitionId: def.id, position, creationOrder, tier: def.tier, seals: [], holdMarker: 'unused', intel: 0, zone, attached: [] };
+  return { id, definitionId: def.id, position, creationOrder, tier: def.tier, seals: [], holdMarker: 'unused', intel: 0, zone, attached: [], live: true };
 }
 
 function crewRef(card: CardDefinition): PermanentRef {
@@ -160,7 +160,7 @@ export function createGame(ctx: EngineContext, opts: CreateGameOptions): SetupRe
 
   const gatehouse = db.findCard((c) => c.family === 'holding' && c.rulesName === "Greybank's Gatehouse");
   const covenantHoldings: PermanentRef[] = gatehouse
-    ? [token('holding', 'token-gatehouse', gatehouse.id, gatehouse.rulesName, 'troupe')]
+    ? [token('holding', 'token-gatehouse', gatehouse.id, gatehouse.rulesName, 'troupe', { role: 'starting' })]
     : [];
   events.make('GatehousePlaced', { holdingId: gatehouse?.id ?? null });
 
@@ -179,8 +179,13 @@ export function createGame(ctx: EngineContext, opts: CreateGameOptions): SetupRe
     aside: asideDefs.map((d) => d.id),
     reserve: [],
     resolvedPile: [],
-    covenant: { holdings: covenantHoldings, waitingGrogIds: [] },
+    covenant: { holdings: covenantHoldings, grogs: [] },
     equipment: [],
+    district: { creationCounter: 5 },
+    night: null,
+    aftermath: null,
+    recoveryDue: false,
+    tokenCounter: tokenSeq.value,
     pending: { setup: { placementsLeft: 3 } },
     log: { seq: history.length + 1, events: history },
   };
