@@ -1,5 +1,5 @@
 import { isDevMode } from '../api.ts';
-import { capLabel, covenantView, crewView, situationPanel, type CrewMember, type RouteCell, type SituationPanel } from './board.ts';
+import { capLabel, covenantView, crewView, situationAccessibleName, situationPanel, type CrewMember, type RouteCell, type SituationPanel } from './board.ts';
 import { cardName, liveSituations, pieceIndex, pieceName, situationName, type AnyState, type CardData } from './model.ts';
 
 const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V'];
@@ -46,7 +46,7 @@ function SituationCard({ state, data, sit }: { state: AnyState; data: CardData; 
   const intel = state.players.troupe.resources?.intelBySituation?.[sit.id] ?? sit.intel ?? 0;
   const plans = (['troupe', 'world'] as const).flatMap((s) => (state.players[s].preparedPlans ?? []).filter((p: any) => p.mode === 'placed' && p.situationId === sit.id).map((p: any) => ({ s, p })));
   return (
-    <article className={'situation' + (panel?.nightTarget ? ' target' : '') + (panel?.due ? ' due' : '')} aria-label={name}>
+    <article className={'situation' + (panel?.nightTarget ? ' target' : '') + (panel?.due ? ' due' : '')} aria-label={situationAccessibleName(data, state, sit, name)}>
       <div className="sittop">
         <strong title={`Position ${ROMAN[sit.position] ?? sit.position}`}>{ROMAN[sit.position] ?? sit.position}</strong>
         <span className="sitname">{name}</span>

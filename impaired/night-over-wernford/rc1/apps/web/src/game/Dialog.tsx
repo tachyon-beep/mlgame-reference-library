@@ -1,4 +1,10 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
+
+/**
+ * Hot-seat "Hide & pass" (UX-HOTSEAT-03): while a hot-seat board is revealed, every dismissible
+ * dialog carries the control itself, because a modal covers the header's copy. Null otherwise.
+ */
+export const HotseatHideContext = createContext<(() => void) | null>(null);
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -10,6 +16,7 @@ export function Dialog({ label, className, boxClassName, onClose, children }: {
   label: string; className: string; boxClassName: string; onClose?: () => void; children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const hotseatHide = useContext(HotseatHideContext);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   useEffect(() => {
@@ -36,7 +43,10 @@ export function Dialog({ label, className, boxClassName, onClose, children }: {
   }, []);
   return (
     <div className={className} role="dialog" aria-modal="true" aria-label={label} ref={ref} tabIndex={-1}>
-      <div className={boxClassName}>{children}</div>
+      <div className={boxClassName}>
+        {children}
+        {hotseatHide && onClose && <div className="row hidepass"><button onClick={hotseatHide}>Hide &amp; pass</button><span className="muted">Covers the board for the next player.</span></div>}
+      </div>
     </div>
   );
 }
