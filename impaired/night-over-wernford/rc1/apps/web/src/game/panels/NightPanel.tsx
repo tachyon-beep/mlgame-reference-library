@@ -7,6 +7,9 @@ import {
   nightCommittedPeople, nightLeaders, reconnoitrePeople, type NightPerson,
 } from '../model.ts';
 
+/** Leader-capability picker value for a leader who contributes nothing (manual ch. 5). */
+const LEADER_NOTHING = '__nothing__';
+
 export function NightPanel(props: PanelProps) {
   const { state } = props;
   const attempt = state.pending?.attempt;
@@ -183,7 +186,8 @@ function Allocation({ state, data, gate, send, legal }: PanelProps) {
   // the current requirements; the printed card data is only a fallback when no descriptor arrived.
   const leaderCaps: string[] = Array.isArray(input?.leaderCapabilities) ? input.leaderCapabilities : printedCapabilities(data, leaderRef?.definitionId);
   const [leaderPick, setLeaderCap] = useState('');
-  const leaderCap = leaderCaps.includes(leaderPick) ? leaderPick : leaderCaps[0] ?? '';
+  // The engine lists only capabilities matching a current clause; the leader may contribute nothing.
+  const leaderCap = leaderPick === LEADER_NOTHING ? '' : leaderCaps.includes(leaderPick) ? leaderPick : leaderCaps[0] ?? '';
   const [assistant, setAssistant] = useState('');
   const [assistantCap, setAssistantCap] = useState('');
   const [external, setExternal] = useState('');
@@ -208,9 +212,9 @@ function Allocation({ state, data, gate, send, legal }: PanelProps) {
     <div className="form">
       <div className="row">
         <span>Leader {leaderRef?.rulesName ?? ''}</span>
-        <select aria-label="Leader capability" value={leaderCap} onChange={(e) => setLeaderCap(e.target.value)}>
-          {leaderCaps.length === 0 && <option value="">no printed capability</option>}
+        <select aria-label="Leader capability" value={leaderCap || LEADER_NOTHING} onChange={(e) => setLeaderCap(e.target.value)}>
           {leaderCaps.map((c) => <option key={c} value={c}>{c}</option>)}
+          <option value={LEADER_NOTHING}>contributes nothing</option>
         </select>
       </div>
       <div className="row">
@@ -226,7 +230,7 @@ function Allocation({ state, data, gate, send, legal }: PanelProps) {
         {boost && <select aria-label="Boost target" value={boostTarget} onChange={(e) => setBoostTarget(e.target.value)}><option value="">boost target…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>}
       </div>
       {satisfy && <select aria-label="Clause answered by the Reply" value={answerCap} onChange={(e) => setAnswerCap(e.target.value)}><option value="">clause the Reply answers…</option>{requirementCaps.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
-      <CmdButton className="primary" gate={gate('AllocateSources')} extraDisabled={!leaderCap || (satisfy && !answerCap) || Boolean(assistant && !assistantCap)} extraReason={!leaderCap ? 'The leader has no capability to contribute.' : satisfy && !answerCap ? 'Choose the clause the Reply answers.' : 'Choose the assistant\'s capability.'} onClick={() => send({ type: 'AllocateSources', leaderCapability: leaderCap, ...(assistant ? { assistantId: assistant, assistantCapability: assistantCap } : {}), ...(external ? { externalId: external, ...(externalCap ? { externalCapability: externalCap } : {}) } : {}), ...(boost ? { boost } : {}), ...(boost && boostTarget ? { boostTargetId: boostTarget } : {}), ...(satisfy && answerCap ? { clauseAnswerCapability: answerCap } : {}) })}>Allocate & pay</CmdButton>
+      <CmdButton className="primary" gate={gate('AllocateSources')} extraDisabled={(satisfy && !answerCap) || Boolean(assistant && !assistantCap)} extraReason={satisfy && !answerCap ? 'Choose the clause the Reply answers.' : 'Choose the assistant\'s capability.'} onClick={() => send({ type: 'AllocateSources', ...(leaderCap ? { leaderCapability: leaderCap } : {}), ...(assistant ? { assistantId: assistant, assistantCapability: assistantCap } : {}), ...(external ? { externalId: external, ...(externalCap ? { externalCapability: externalCap } : {}) } : {}), ...(boost ? { boost } : {}), ...(boost && boostTarget ? { boostTargetId: boostTarget } : {}), ...(satisfy && answerCap ? { clauseAnswerCapability: answerCap } : {}) })}>Allocate & pay</CmdButton>
     </div>
   );
 }
