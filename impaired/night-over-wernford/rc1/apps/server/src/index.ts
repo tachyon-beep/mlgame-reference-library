@@ -1,8 +1,8 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
-import { closeSync, copyFileSync, existsSync, fsyncSync, linkSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, writeSync } from 'node:fs';
+import { closeSync, copyFileSync, existsSync, fsyncSync, linkSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { dirname, join, resolve, sep } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
@@ -23,8 +23,12 @@ export const SCHEMA_VERSION = 2;
 export interface SeatRecord { name: string; token: string; reclaimCode: string }
 /** One accepted command, in application order (B1). `seq` is the 1-based position in the log. */
 export interface CommandRecord { seq: number; actor: Seat | null; command: Command; source: 'player' | 'timer'; at: string }
-/** Which server build wrote/started the game (informational; the replay check is authoritative). */
-export interface EngineStamp { specVersion: string; dataHash: string; gitSha?: string }
+/**
+ * Which server build wrote/started the game (informational; the replay check is authoritative).
+ * `buildHash` is a content hash of the engine, data and server sources (see `computeBuildHash`); `gitSha` is
+ * informational only — it is empty in images built without `--build-arg GIT_SHA` and blind to uncommitted edits.
+ */
+export interface EngineStamp { specVersion: string; dataHash: string; buildHash?: string; gitSha?: string }
 export interface TableRecord {
   id: string;
   inviteCode: string;
@@ -167,7 +171,8 @@ export function verifyRecord(record: TableRecord): void {
   if (!record.setup || !Array.isArray(record.commands)) return markLegacy(record, 'version-2 table without setup/command log');
   const stamp = engineStamp();
   const v = record.verified;
-  if (v && v.key === stampKey() && v.commands === record.commands.length && v.stateHash === replayHash(record.state)) return;
+  const key = stampKey();
+  if (v && key !== undefined && v.key === key && v.commands === record.commands.length && v.stateHash === replayHash(record.state)) return;
   if (record.engine && record.engine.dataHash !== stamp.dataHash) console.warn(`table ${record.id} was started with different card data (${record.engine.dataHash.slice(0, 12)} vs ${stamp.dataHash.slice(0, 12)}); verifying by replay`);
   try {
     const steps = record.commands.map((c) => (c.actor ? { command: c.command, actor: c.actor } as ReplayStep : c.command));
@@ -235,9 +240,10 @@ function save(table: TableRecord): boolean {
     for (const key of RUNTIME_ONLY_KEYS) delete persisted[key];
     // B1: the server built this state from this log itself, so record the verdict and skip the replay next load.
     delete persisted.verified;
-    if (!table.legacy && table.state && (table.schemaVersion ?? 1) >= 2 && table.setup && Array.isArray(table.commands)) {
+    const key = stampKey();
+    if (key !== undefined && !table.legacy && table.state && (table.schemaVersion ?? 1) >= 2 && table.setup && Array.isArray(table.commands)) {
       // Hash the JSON round-trip: that is what the loader will hash (undefined fields are dropped).
-      persisted.verified = { key: stampKey(), stateHash: replayHash(JSON.parse(JSON.stringify(table.state)) as GameState), commands: table.commands.length };
+      persisted.verified = { key, stateHash: replayHash(JSON.parse(JSON.stringify(table.state)) as GameState), commands: table.commands.length };
     }
     const fd = openSync(tmp, 'w');
     try { writeSync(fd, JSON.stringify(persisted)); if (durableWrites) fsyncSync(fd); } finally { closeSync(fd); }
@@ -383,18 +389,74 @@ const ctx: EngineContext = makeContext(db);
 /** sha256 of the canonical card + Situation data this engine plays with (B1 version stamp). */
 export const DATA_HASH = createHash('sha256').update(stableStringify({ cards: db.cards, situations: db.situations })).digest('hex');
 let stampCache: EngineStamp | undefined;
-/** Cache key for `verified`: any change of spec, card data or build re-verifies every table once. */
-function stampKey(): string { const st = engineStamp(); return `${st.specVersion}|${st.dataHash}|${st.gitSha ?? ''}`; }
+/**
+ * Cache key for `verified`: any change of spec, card data or engine/data/server source re-verifies every table
+ * once. `undefined` when no build hash could be computed: the cache is then disabled (every load replays).
+ * gitSha is deliberately not part of the key (DEC-STACK-11).
+ */
+function stampKey(): string | undefined { const st = engineStamp(); return st.buildHash ? `${st.specVersion}|${st.dataHash}|${st.buildHash}` : undefined; }
 let replaysRun = 0;
 /** Test hook: number of load-time replays performed so far in this process. */
 export function replaysRunForTests(): number { return replaysRun; }
+
+const repoRoot = resolve(here, '../../..');
+/**
+ * Sources whose bytes can change a game's outcome or how a table file is read (relative to the repo root):
+ * the engine, the data loader + bundled card/Situation JSON and schema, and the server itself. All are shipped
+ * in the image (Dockerfile), so the hash is computable without `.git`.
+ */
+export const BUILD_HASH_DIRS = ['packages/engine/src', 'packages/data/src', 'packages/data/data', 'packages/data/schema', 'apps/server/src'] as const;
+/** Optional files folded in when present (dependency versions). */
+const BUILD_HASH_FILES = ['package-lock.json'] as const;
+const BUILD_HASH_EXT = /\.(?:[cm]?[jt]s|json)$/;
+
+/**
+ * DEC-STACK-11: sha256 over every source file under `dirs` (sorted relative path + length + bytes), plus the
+ * optional lockfile. Returns `undefined` if any directory is missing/unreadable or holds no source file, so a
+ * broken install never yields a stable key that could vouch for a stale verdict.
+ */
+export function computeBuildHash(root: string = repoRoot, dirs: readonly string[] = BUILD_HASH_DIRS): string | undefined {
+  try {
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
+        const full = join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.isFile() && BUILD_HASH_EXT.test(entry.name)) files.push(full);
+      }
+    };
+    for (const d of dirs) {
+      const before = files.length;
+      const abs = resolve(root, d);
+      if (!statSync(abs).isDirectory()) return undefined;
+      walk(abs);
+      if (files.length === before) return undefined;
+    }
+    for (const f of BUILD_HASH_FILES) if (existsSync(resolve(root, f))) files.push(resolve(root, f));
+    const h = createHash('sha256');
+    const rel = files.map((f) => ({ f, r: relative(root, f).split(sep).join('/') })).sort((a, b) => (a.r < b.r ? -1 : a.r > b.r ? 1 : 0));
+    for (const { f, r } of rel) {
+      const bytes = readFileSync(f);
+      h.update(`${r}\0${bytes.length}\0`); h.update(bytes); h.update('\0');
+    }
+    return h.digest('hex');
+  } catch {
+    return undefined;
+  }
+}
+
+/** Set by `startServer({ buildHash })` (test hook); `null` simulates an uncomputable hash. */
+let buildHashOverride: string | null | undefined;
 function engineStamp(): EngineStamp {
   if (stampCache) return stampCache;
   let gitSha = process.env.GIT_SHA?.trim().slice(0, 40) || undefined;
   if (!gitSha) {
     try { gitSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: here, stdio: ['ignore', 'pipe', 'ignore'], timeout: 2000 }).toString().trim() || undefined; } catch { /* not a checkout (e.g. container) */ }
   }
-  stampCache = { specVersion: SPEC_VERSION, dataHash: DATA_HASH, ...(gitSha ? { gitSha } : {}) };
+  const buildHash = buildHashOverride === undefined ? computeBuildHash() : (buildHashOverride ?? undefined);
+  if (!buildHash) console.warn('could not compute the engine/data/server build hash: the replay-verdict cache is disabled (every table is replayed on load)');
+  stampCache = { specVersion: SPEC_VERSION, dataHash: DATA_HASH, ...(buildHash ? { buildHash } : {}), ...(gitSha ? { gitSha } : {}) };
   return stampCache;
 }
 
@@ -783,6 +845,11 @@ export interface StartOptions {
   fsync?: boolean;
   /** Test hook: directory of the built client (default apps/web/dist). */
   webDistDir?: string;
+  /**
+   * Test hook: replaces the computed engine/data/server build hash used in the replay-verdict cache key
+   * (DEC-STACK-11); `null` simulates an uncomputable hash (cache disabled). Omit to compute it from the sources.
+   */
+  buildHash?: string | null;
 }
 
 let dataValidated = false;
@@ -959,6 +1026,7 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
       allowTestSeed = nextAllowTestSeed;
       durableWrites = nextDurable;
       webDist = nextWebDist;
+      if (options.buildHash !== undefined || buildHashOverride !== undefined) { buildHashOverride = options.buildHash; stampCache = undefined; }
       loadPersistedTables();
       // B3: heartbeat. A socket that has not answered the previous ping is terminated; its 'close' handler
       // removes it from the seat/observer sets, so dead observers stop counting toward the spectator cap.

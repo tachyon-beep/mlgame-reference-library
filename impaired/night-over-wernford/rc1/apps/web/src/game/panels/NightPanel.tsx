@@ -4,6 +4,7 @@ import { legalInput } from '../gate.ts';
 import {
   CAPS, allocationExternals, attemptReplyOptions, cardName, carriedSourceCapabilities, faceDownItemsAt, liveSituations, nightActionReplyOptions, pieceName,
   planKey, printedCapabilities, routeCapabilities, situationName, stunTargets, zonePieces, carriedMatchingSources, situationKeywords,
+  nightCommittedPeople, nightLeaders, reconnoitrePeople, type NightPerson,
 } from '../model.ts';
 
 export function NightPanel(props: PanelProps) {
@@ -20,7 +21,9 @@ function committedOf(state: any): any[] {
 
 function NightDeclaration({ state, seat, data, gate, send }: PanelProps) {
   const [route, setRoute] = useState<'A' | 'B'>('A');
-  const [leader, setLeader] = useState('');
+  const [leaderPick, setLeader] = useState('');
+  const [personPick, setPerson] = useState('');
+  const [reconPick, setRecon] = useState('');
   const [anchorTarget, setAnchorTarget] = useState('');
   const [pairA, setPairA] = useState('');
   const [pairB, setPairB] = useState('');
@@ -29,7 +32,15 @@ function NightDeclaration({ state, seat, data, gate, send }: PanelProps) {
   const g = (kind: string) => gate(`NightAction:${kind}`);
   const activeSit = state.situations.find((s: any) => s.id === state.night?.targetSituationId);
   if (seat !== 'troupe') return <div className="form"><p className="muted">The Troupe is declaring its Night action{activeSit ? ` at ${situationName(data, state, activeSit.id)}` : ''}.</p></div>;
-  const committed = committedOf(state);
+  // Each picker offers exactly the people its action may name (manual ch. 4); a stale pick is dropped.
+  const leaders = nightLeaders(state);
+  const committedPeople = nightCommittedPeople(state);
+  const reconPeople = reconnoitrePeople(state);
+  const pick = (list: NightPerson[], id: string) => (list.some((p) => p.id === id) ? id : '');
+  const leader = pick(leaders, leaderPick);
+  const person = pick(committedPeople, personPick);
+  const recon = pick(reconPeople, reconPick);
+  const options = (list: NightPerson[]) => list.map((p) => <option key={p.id} value={p.id}>{p.name}</option>);
   const anchorTargets = activeSit ? zonePieces(activeSit).filter((r: any) => r.face === 'up' && r.kind !== 'holding' && (r.kind === 'grog' || data.byId[r.definitionId]?.anchor)) : [];
   const anchorRef = anchorTargets.find((r: any) => r.id === anchorTarget);
   const isGrog = anchorRef?.kind === 'grog';
@@ -52,7 +63,7 @@ function NightDeclaration({ state, seat, data, gate, send }: PanelProps) {
       {routesText && <p className="muted">{routesText}</p>}
       <div className="row">
         <select aria-label="Challenge route" value={route} onChange={(e) => setRoute(e.target.value as 'A' | 'B')}><option value="A">Route A</option><option value="B">Route B</option></select>
-        <select aria-label="Challenge leader" value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">leader / person…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName} (effort {c.effort ?? 0})</option>)}</select>
+        <select aria-label="Challenge leader" value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">{leaders.length ? 'leader…' : 'no eligible leader'}</option>{options(leaders)}</select>
         <CmdButton className="primary" gate={g('Challenge')} extraDisabled={!leader} extraReason="Choose a leader." onClick={() => send({ type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader } })}>Challenge</CmdButton>
       </div>
       <div className="row">
@@ -66,14 +77,17 @@ function NightDeclaration({ state, seat, data, gate, send }: PanelProps) {
         <CmdButton gate={gate('NightAction:WorkAnchor', anchorTarget || undefined)} extraDisabled={!leader || !anchorTarget || !grogPairOk} extraReason={!leader ? 'Choose a leader.' : !anchorTarget ? 'Choose an anchor target.' : 'Choose two different capabilities.'} onClick={() => send({ type: 'NightAction', action: { kind: 'WorkAnchor', targetId: anchorTarget, leaderId: leader, ...(isGrog ? { grogPair: { a: pairA, b: pairB } } : {}) } })}>Work anchor</CmdButton>
       </div>
       <div className="row">
-        <select aria-label="Night action person" value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">person…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
-        <CmdButton gate={g('Regroup')} extraDisabled={!leader} extraReason="Choose a person." onClick={() => send({ type: 'NightAction', action: { kind: 'Regroup', personId: leader } })}>Regroup</CmdButton>
-        <CmdButton gate={g('Reconnoitre')} extraDisabled={!leader} extraReason="Choose a person." onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: leader, mode: 'intel' } })}>Reconnoitre (Intel)</CmdButton>
-        <CmdButton gate={g('Withdraw')} extraDisabled={!leader} extraReason="Choose a person." onClick={() => send({ type: 'NightAction', action: { kind: 'Withdraw', personId: leader } })}>Withdraw</CmdButton>
+        <select aria-label="Night action person" value={person} onChange={(e) => setPerson(e.target.value)}><option value="">committed person…</option>{options(committedPeople)}</select>
+        <CmdButton gate={g('Regroup')} extraDisabled={!person} extraReason="Choose a committed person." onClick={() => send({ type: 'NightAction', action: { kind: 'Regroup', personId: person } })}>Regroup</CmdButton>
+        <CmdButton gate={g('Withdraw')} extraDisabled={!person} extraReason="Choose a committed person." onClick={() => send({ type: 'NightAction', action: { kind: 'Withdraw', personId: person } })}>Withdraw</CmdButton>
+      </div>
+      <div className="row">
+        <select aria-label="Reconnoitre person" value={recon} onChange={(e) => setRecon(e.target.value)}><option value="">{reconPeople.length ? 'person (party or home)…' : 'no one has available effort'}</option>{options(reconPeople)}</select>
+        <CmdButton gate={g('Reconnoitre')} extraDisabled={!recon} extraReason="Choose a person to Reconnoitre." onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: recon, mode: 'intel' } })}>Reconnoitre (Intel)</CmdButton>
       </div>
       <div className="row">
         <select aria-label="Night reveal target" value={reveal} onChange={(e) => { setRevealItem(e.target.value); setReconMode('reveal'); }}><option value="">{revealItems.length ? 'face-down item to reveal…' : 'nothing face down here'}</option>{revealItems.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select>
-        <CmdButton gate={g('Reconnoitre')} extraDisabled={!leader || !reveal || reconMode !== 'reveal'} extraReason={!leader ? 'Choose a person.' : 'Choose an item to reveal.'} onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: leader, mode: 'reveal', itemId: reveal } })}>Reconnoitre (reveal)</CmdButton>
+        <CmdButton gate={g('Reconnoitre')} extraDisabled={!recon || !reveal || reconMode !== 'reveal'} extraReason={!recon ? 'Choose a person to Reconnoitre.' : 'Choose an item to reveal.'} onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: recon, mode: 'reveal', itemId: reveal } })}>Reconnoitre (reveal)</CmdButton>
       </div>
     </div>
   );

@@ -5,6 +5,7 @@ import {
   allocationExternals, attachmentHosts, enhanceTargets, routeCapabilities, stunTargets,
   attemptReplyOptions, dayPlanNeeds, dispersableTargets, intelItemsAt, myPreparedPlans, resolveSituationId,
   worldRewardProblem, type CardData, carriedMatchingSources, situationKeywords,
+  nightCommittedPeople, nightLeaders, reconnoitrePeople,
 } from './model.ts';
 
 const data: CardData = {
@@ -274,5 +275,39 @@ describe('Night intervention pickers (C2 review)', () => {
       situations: [],
     };
     expect(carriedMatchingSources(d, state).map((x) => x.id)).toEqual(['t1']);
+  });
+});
+
+describe('Night person pickers (manual ch. 4)', () => {
+  function nightState(): any {
+    const s = baseState();
+    s.phase = { kind: 'night', beatsLeft: 6, stage: 'approach' };
+    s.night = { targetSituationId: 's1', party: ['c-lead', 'c-tired', 'c-stun'], carried: [], beatsRemaining: 6, stage: 'approach' };
+    s.players.troupe.creatures = [
+      { id: 'c-home', rulesName: 'Martin', effort: 2 },
+      { id: 'c-lead', rulesName: 'Caterina', effort: 1 },
+      { id: 'c-tired', rulesName: 'Tomas', effort: 0 },
+      { id: 'c-stun', rulesName: 'Ysabel', effort: 2, stunned: true },
+      { id: 'c-home-spent', rulesName: 'Guido', effort: 0 },
+      { id: 'c-home-stun', rulesName: 'Agnes', effort: 1, stunned: true },
+    ];
+    return s;
+  }
+  it('Reconnoitre offers committed and home crew with available effort, never Stunned, labelled party/home', () => {
+    const people = reconnoitrePeople(nightState());
+    expect(people.map((p) => [p.id, p.where])).toEqual([['c-lead', 'party'], ['c-home', 'home']]);
+    expect(people.find((p) => p.id === 'c-home')!.name).toMatch(/Martin \(home/);
+    expect(people.find((p) => p.id === 'c-lead')!.name).toMatch(/Caterina \(party/);
+  });
+  it('Regroup / Withdraw offer every committed person (a Stunned or spent person may still be named)', () => {
+    expect(nightCommittedPeople(nightState()).map((p) => p.id)).toEqual(['c-lead', 'c-tired', 'c-stun']);
+  });
+  it('Challenge / anchor leaders are committed, not Stunned, with available effort; home crew never lead', () => {
+    expect(nightLeaders(nightState()).map((p) => p.id)).toEqual(['c-lead']);
+  });
+  it('outside Night there is no party, so only home crew could Reconnoitre and no one leads', () => {
+    const s = nightState(); delete s.night;
+    expect(nightLeaders(s)).toEqual([]);
+    expect(reconnoitrePeople(s).every((p) => p.where === 'home')).toBe(true);
   });
 });

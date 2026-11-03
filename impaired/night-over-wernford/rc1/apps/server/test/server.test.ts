@@ -3,14 +3,17 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { startServer } from '../src/index.ts';
+import { resetServerMemory, startServer } from '../src/index.ts';
 
 let port: number;
 let close: () => Promise<void>;
 const testDataDir = mkdtempSync(join(tmpdir(), 'now-server-main-'));
 
 beforeAll(async () => {
-  const started = await startServer({ port: 0, dataDir: testDataDir });
+  // Like the other server suites: no per-save fsync (durable writes are covered in platform.test.ts) and no
+  // rate limit. Synchronous fsyncs on a busy disk stalled the event loop for seconds and made the 3 s message
+  // waits below flaky under load (R4 flake).
+  const started = await startServer({ port: 0, dataDir: testDataDir, fsync: false, rateLimit: false });
   port = started.port;
   close = started.close;
 });
@@ -21,15 +24,33 @@ async function post(path: string, payload: unknown): Promise<{ status: number; b
   return { status: res.status, body: await res.json() };
 }
 
-function nextMessage(ws: WebSocket, predicate: (data: any) => boolean, timeoutMs = 3000): Promise<any> {
+/**
+ * Wait for the next socket message matching `predicate`. Messages are buffered from the moment the socket is
+ * created (see `track`), so a frame that arrives before the wait starts — e.g. coalesced in the same TCP chunk
+ * as the previous one — is still found instead of being dropped and timing out.
+ */
+const inboxes = new WeakMap<WebSocket, { seen: any[]; waiters: { pred: (m: any) => boolean; resolve: (m: any) => void }[] }>();
+function track(ws: WebSocket): WebSocket {
+  const box = { seen: [] as any[], waiters: [] as { pred: (m: any) => boolean; resolve: (m: any) => void }[] };
+  inboxes.set(ws, box);
+  ws.on('message', (raw) => {
+    const m = JSON.parse(raw.toString());
+    const i = box.waiters.findIndex((w) => w.pred(m));
+    if (i >= 0) box.waiters.splice(i, 1)[0]!.resolve(m); else box.seen.push(m);
+  });
+  return ws;
+}
+function socket(url: string): WebSocket { return track(new WebSocket(url)); }
+function nextMessage(ws: WebSocket, predicate: (data: any) => boolean, timeoutMs = 5000): Promise<any> {
+  const box = inboxes.get(ws);
+  if (!box) throw new Error('socket not tracked: create it with socket()');
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => { ws.off('message', onMessage); reject(new Error('timeout waiting for message')); }, timeoutMs);
-    function onMessage(raw: WebSocket.RawData): void {
-      const data = JSON.parse(raw.toString());
-      if (!predicate(data)) return;
-      clearTimeout(timer); ws.off('message', onMessage); resolve(data);
-    }
-    ws.on('message', onMessage);
+    const j = box.seen.findIndex(predicate);
+    if (j >= 0) { resolve(box.seen.splice(j, 1)[0]); return; }
+    const waiter = { pred: predicate, resolve: (m: any) => { clearTimeout(timer); resolve(m); } };
+    // A timed-out waiter is removed so it cannot swallow a later message meant for another wait.
+    const timer = setTimeout(() => { box.waiters.splice(box.waiters.indexOf(waiter), 1); reject(new Error('timeout waiting for message')); }, timeoutMs);
+    box.waiters.push(waiter);
   });
 }
 
@@ -56,7 +77,7 @@ describe('dev server (M1)', () => {
     const created = await post('/api/tables', { name: 'Host' });
     const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'World' });
     await post(`/api/tables/${created.body.gameId}/start`, { token: created.body.token });
-    const ws = new WebSocket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${joined.body.token}`);
+    const ws = socket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${joined.body.token}`);
     const welcome = await nextMessage(ws, (m) => m.type === 'welcome');
     expect(welcome.seat).toBe('world');
     const situationId = welcome.state.situations[0].id;
@@ -74,7 +95,7 @@ describe('dev server (M1)', () => {
     const created = await post('/api/tables', { name: 'Host' });
     const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'World' });
     await post(`/api/tables/${created.body.gameId}/start`, { token: created.body.token });
-    const ws = new WebSocket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${created.body.token}`);
+    const ws = socket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${created.body.token}`);
     const welcome = await nextMessage(ws, (m) => m.type === 'welcome');
     ws.send(JSON.stringify({ type: 'command', command: { type: 'PlaceOpeningSpecialist', situationId: welcome.state.situations[0].id, profileId: 'bound-savant', face: 'up' } }));
     const err = await nextMessage(ws, (m) => m.type === 'error');
@@ -125,7 +146,7 @@ describe('multiplayer hardening: state, replay, spectators, persistence', () => 
     const spec = await post(`/api/tables/${t.id}/spectate`, { name: 'Observer' });
     expect(spec.status).toBe(200);
     expect(spec.body.viewer).toBe('observer');
-    const ws = new WebSocket(`ws://127.0.0.1:${port}/api/tables/${t.id}/socket?token=${spec.body.token}`);
+    const ws = socket(`ws://127.0.0.1:${port}/api/tables/${t.id}/socket?token=${spec.body.token}`);
     const welcome = await nextMessage(ws, (m) => m.type === 'welcome');
     expect(welcome.seat).toBe('observer');
     expect(welcome.state.players.troupe.hand).toEqual([]);
@@ -162,6 +183,7 @@ describe('turn timers', () => {
     const created = await post('/api/tables', { name: 'TimerHost', timerSeconds: 1 });
     const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'TimerWorld' });
     await post(`/api/tables/${created.body.gameId}/start`, { token: created.body.token });
+    try {
     let last: any = null;
     const started = Date.now();
     while (Date.now() - started < 12_000) {
@@ -173,6 +195,11 @@ describe('turn timers', () => {
     expect(last.state).toBeTruthy();
     expect(last.deadlineAt === null || typeof last.deadlineAt === 'string').toBe(true);
     expect(last.state.meta.cycle >= 2 || last.state.meta.status === 'ended').toBe(true);
+    } finally {
+      // Stop the 1-second timer even if the assertions fail: otherwise it keeps auto-playing (and saving)
+      // this game through every later test.
+      resetServerMemory();
+    }
   });
 });
 
@@ -200,7 +227,7 @@ describe('command integrity', () => {
     const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'IntegrityWorld' });
     await post(`/api/tables/${created.body.gameId}/start`, { token: created.body.token });
     // Finish setup to reach Day using world's token.
-    const ws = new WebSocket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${joined.body.token}`);
+    const ws = socket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${joined.body.token}`);
     const welcome = await nextMessage(ws, (m) => m.type === 'welcome');
     ws.send(JSON.stringify({ type: 'command', commandId: 'cmd-1', expectedSeq: welcome.seq, command: { type: 'FinishOpeningPlacement' } }));
     const finished = await nextMessage(ws, (m) => m.type === 'events' && m.events.some((e: any) => e.type === 'PhaseChanged'));
@@ -233,7 +260,7 @@ describe('server hardening', () => {
     const created = await post('/api/tables', { name: 'MalformedHost' });
     const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'MalformedWorld' });
     await post(`/api/tables/${created.body.gameId}/start`, { token: created.body.token });
-    const ws = new WebSocket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${joined.body.token}`);
+    const ws = socket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${joined.body.token}`);
     const welcome = await nextMessage(ws, (m) => m.type === 'welcome');
     for (const raw of ['null', 'not json', '{"type":"command","command":{"type":"DayAction"}}', '{"type":"command","command":{"type":"NoSuchCommand"}}']) {
       const pending = nextMessage(ws, (m) => m.type === 'error');
@@ -255,7 +282,7 @@ describe('server hardening', () => {
     const created = await post('/api/tables', { name: 'SetupHost' });
     const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'SetupWorld' });
     await post(`/api/tables/${created.body.gameId}/start`, { token: created.body.token });
-    const ws = new WebSocket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${created.body.token}`);
+    const ws = socket(`ws://127.0.0.1:${port}/api/tables/${created.body.gameId}/socket?token=${created.body.token}`);
     const welcome = await nextMessage(ws, (m) => m.type === 'welcome');
     ws.send(JSON.stringify({ type: 'command', commandId: 'host-finish', expectedSeq: welcome.seq, command: { type: 'FinishOpeningPlacement' } }));
     const rejected = await nextMessage(ws, (m) => m.type === 'error' && m.commandId === 'host-finish');

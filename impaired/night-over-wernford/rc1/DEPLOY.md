@@ -34,7 +34,7 @@ under systemd (`Restart=always`) or similar. `npm start` runs npm → tsx → no
 | `DATA_DIR` | `apps/server/data` | table files (`<id>.json`, previous write `<id>.json.bak`) |
 | `TRUST_PROXY` | off | `1` = the server sits behind exactly one trusted reverse proxy; rate limits key on the X-Forwarded-For hop that proxy appended (DEC-GAME-08). Only set it when the port is reachable **only** through that proxy |
 | `RATE_LIMIT` | on | `off` disables lobby rate limits |
-| `GIT_SHA` | `git rev-parse HEAD` if available | recorded in new table files (informational) |
+| `GIT_SHA` | `git rev-parse HEAD` if available | recorded in new table files (informational only; not used to skip verification) |
 | `FSYNC` | on | `off` skips fsync on saves — dev/test only |
 | `ALLOW_TEST_SEED` | off | `1` lets `POST /api/tables/:id/start` take a `seed` (deterministic e2e tests). **Never set in production** |
 
@@ -83,3 +83,9 @@ makes an in-progress game replay differently, that table becomes **legacy**: sti
   automatically and re-arms turn timers;
 - older files without a command log (schema 1): unstarted tables are upgraded; games in progress keep working
   but cannot be verified; finished ones are view-only (DEC-STACK-11).
+
+To keep restarts fast, each save records a replay verdict keyed by spec version, card-data hash and a **build
+hash**: sha256 of `packages/engine/src`, `packages/data/{src,data,schema}`, `apps/server/src` and
+`package-lock.json`, computed from the shipped files at startup (no `.git` or `GIT_SHA` needed). Any change to
+those files — committed or not — re-verifies every table once on the next start. If the hash cannot be computed
+(missing source directory), the server logs a warning and replays every table on every load.

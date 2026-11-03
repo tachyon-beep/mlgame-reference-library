@@ -29,6 +29,8 @@ RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund \
  && rm -rf packages/*/test packages/testkit/src \
  && mkdir -p /data && chown node:node /data
 
+# GIT_SHA is informational (recorded in table files). Replay-verdict caching keys on a content hash of the
+# shipped engine/data/server sources computed at startup, so an empty GIT_SHA cannot bypass re-verification.
 ARG GIT_SHA=""
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \

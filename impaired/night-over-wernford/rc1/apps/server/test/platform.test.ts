@@ -2,17 +2,17 @@
 // deployability (HOST, TRUST_PROXY), robustness (heartbeat, fsync/.bak, deflate, headers, test seed).
 // Own module instance: restarts the server freely with different options.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import type { IncomingMessage } from 'node:http';
 import WebSocket from 'ws';
 import { CardDatabase } from '@rc1/data';
 import { makeContext, reduce, replay, replayHash, SPEC_VERSION, type GameState, type ReplayStep } from '@rc1/engine';
 import { candidates, rng } from '@rc1/testkit';
-import { clientIp, contentSecurityPolicy, DATA_HASH, replaysRunForTests, resetServerMemory, SCHEMA_VERSION, startServer, tableRecordForTests, type TableRecord } from '../src/index.ts';
+import { BUILD_HASH_DIRS, clientIp, computeBuildHash, contentSecurityPolicy, DATA_HASH, replaysRunForTests, resetServerMemory, SCHEMA_VERSION, startServer, tableRecordForTests, type TableRecord } from '../src/index.ts';
 
 const db = CardDatabase.load();
 const ctx = makeContext(db);
@@ -56,8 +56,10 @@ function connect(id: string, token: string, opts: WebSocket.ClientOptions = {}) 
   const next = (pred: (m: any) => boolean, ms = 5000) => new Promise<any>((resolve, reject) => {
     const j = seen.findIndex(pred);
     if (j >= 0) return resolve(seen.splice(j, 1)[0]);
-    const timer = setTimeout(() => reject(new Error('timeout waiting for message')), ms);
-    waiters.push({ pred, resolve: (m) => { clearTimeout(timer); resolve(m); } });
+    const waiter = { pred, resolve: (m: any) => { clearTimeout(timer); resolve(m); } };
+    // A timed-out waiter is removed so it cannot swallow a later message meant for another wait.
+    const timer = setTimeout(() => { waiters.splice(waiters.indexOf(waiter), 1); reject(new Error('timeout waiting for message')); }, ms);
+    waiters.push(waiter);
   });
   return { ws, next, closed, opened };
 }
@@ -143,6 +145,55 @@ describe('B1: command log + table versioning', () => {
     expect(replaysRunForTests()).toBe(before + 1);
     expect(tableRecordForTests(game.id)!.legacy).toBeUndefined();
   }, 30_000);
+
+  it('the cache key is a source content hash: a changed engine build re-verifies; no hash ⇒ no cache (DEC-STACK-11)', async () => {
+    await boot({ buildHash: 'build-A' });
+    // A save under build-A records a key built from the build hash (not gitSha).
+    const keyA = `${SPEC_VERSION}|${DATA_HASH}|build-A`;
+    const fresh = await table({}, 'build-a-seed');
+    expect(readDisk(fresh.id).verified?.key).toBe(keyA);
+    const rec = readDisk(game.id);
+    writeFileSync(fileOf(game.id), JSON.stringify({ ...rec, verified: { ...rec.verified!, key: keyA } }));
+    const r0 = replaysRunForTests();
+    await boot({ buildHash: 'build-A' });
+    expect(replaysRunForTests()).toBe(r0); // same build: every verdict trusted
+    // Same spec, data and (empty) gitSha, but different engine bytes ⇒ different build hash ⇒ replay.
+    await boot({ buildHash: 'build-B' });
+    expect(replaysRunForTests()).toBe(r0 + 2); // both tables replayed
+    expect(tableRecordForTests(game.id)!.legacy).toBeUndefined();
+    // Uncomputable hash: a matching-looking verdict is never trusted, and saves write none.
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      await boot({ buildHash: null });
+      const r1 = replaysRunForTests();
+      expect(r1).toBeGreaterThanOrEqual(r0 + 4); // nothing trusted, even build-B's fresh verdicts
+      await boot({ buildHash: null });
+      expect(replaysRunForTests() - r1).toBe(r1 - (r0 + 2)); // replays again on every load
+      const t = await table({}, 'nohash-seed');
+      expect(t.started.status).toBe(200);
+      expect(readDisk(t.id).verified).toBeUndefined();
+    } finally { warn.mockRestore(); }
+    await boot(); // back to the computed hash
+  }, 30_000);
+
+  it('computeBuildHash changes when one engine source byte changes, and is undefined when a source dir is missing', () => {
+    const repo = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
+    const copy = mkdtempSync(join(tmpdir(), 'now-buildhash-'));
+    try {
+      for (const d of BUILD_HASH_DIRS) cpSync(join(repo, d), join(copy, d), { recursive: true });
+      const h1 = computeBuildHash(copy);
+      expect(h1).toMatch(/^[0-9a-f]{64}$/);
+      expect(computeBuildHash(copy)).toBe(h1); // deterministic
+      expect(computeBuildHash(repo)).toMatch(/^[0-9a-f]{64}$/);
+      appendFileSync(join(copy, 'packages/engine/src/reduce.ts'), ' ');
+      const h2 = computeBuildHash(copy);
+      expect(h2).not.toBe(h1);
+      const dataFile = join(copy, 'packages/data/data', 'situations.json');
+      if (existsSync(dataFile)) { appendFileSync(dataFile, '\n'); expect(computeBuildHash(copy)).not.toBe(h2); }
+      rmSync(join(copy, 'packages/engine/src'), { recursive: true });
+      expect(computeBuildHash(copy)).toBeUndefined();
+    } finally { rmSync(copy, { recursive: true, force: true }); }
+  });
 
   it('a tampered record loads as legacy: viewable, but commands are rejected with LEGACY_TABLE', async () => {
     const t = await table({ allowSpectators: true }, 'tamper-seed');

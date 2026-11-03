@@ -54,8 +54,10 @@ function connect(id: string, token: string): { ws: WebSocket; next: (pred: (m: a
   const next = (pred: (m: any) => boolean, ms = 3000) => new Promise<any>((resolve, reject) => {
     const j = seen.findIndex(pred);
     if (j >= 0) return resolve(seen.splice(j, 1)[0]);
-    const timer = setTimeout(() => reject(new Error('timeout waiting for message')), ms);
-    waiters.push({ pred, resolve: (m) => { clearTimeout(timer); resolve(m); } });
+    const waiter = { pred, resolve: (m: any) => { clearTimeout(timer); resolve(m); } };
+    // A timed-out waiter is removed so it cannot swallow a later message meant for another wait.
+    const timer = setTimeout(() => { waiters.splice(waiters.indexOf(waiter), 1); reject(new Error('timeout waiting for message')); }, ms);
+    waiters.push(waiter);
   });
   return { ws, next, closed };
 }

@@ -400,3 +400,35 @@ export function faceDownPowerLabel(data: CardData, piece: any): string {
   const def = piece?.definitionId && piece.definitionId !== 'hidden' ? piece.definitionId : undefined;
   return def ? `A face-down power (${cardName(data, def)})` : 'A face-down power';
 }
+
+/** A Night person-picker entry: id, label and whether the person is committed (party) or home. */
+export type NightPerson = { id: string; name: string; where: 'party' | 'home' };
+
+function nightCreature(c: any, party: string[]): NightPerson {
+  const where = party.includes(c.id) ? 'party' : 'home';
+  return { id: String(c.id), name: `${c.rulesName} (${where}, effort ${c.effort ?? 0}${c.stunned ? ', Stunned' : ''})`, where };
+}
+
+/** Committed persons, in party order (manual ch. 4: Regroup and Withdraw name a committed person). */
+export function nightCommittedPeople(state: AnyState): NightPerson[] {
+  const party: string[] = state?.night?.party ?? [];
+  const creatures: any[] = state?.players?.troupe?.creatures ?? [];
+  return party.map((id) => creatures.find((c) => c.id === id)).filter(Boolean).map((c) => nightCreature(c, party));
+}
+
+/** Challenge / Work an anchor leaders: committed, not Stunned, with available effort (mirrors the engine). */
+export function nightLeaders(state: AnyState): NightPerson[] {
+  const creatures: any[] = state?.players?.troupe?.creatures ?? [];
+  return nightCommittedPeople(state).filter((p) => { const c = creatures.find((x) => x.id === p.id); return (c?.effort ?? 0) >= 1 && !c?.stunned; });
+}
+
+/**
+ * Night Reconnoitre: one committed **or home** person with available effort who is not Stunned
+ * (manual ch. 4 "At Night, a home crew member can only Reconnoitre"; ch. 9; Stunned cannot spend effort).
+ * Committed persons first, then home crew.
+ */
+export function reconnoitrePeople(state: AnyState): NightPerson[] {
+  const party: string[] = state?.night?.party ?? [];
+  const eligible = (state?.players?.troupe?.creatures ?? []).filter((c: any) => (c.effort ?? 0) >= 1 && !c.stunned).map((c: any) => nightCreature(c, party));
+  return [...eligible.filter((p: NightPerson) => p.where === 'party'), ...eligible.filter((p: NightPerson) => p.where === 'home')];
+}
