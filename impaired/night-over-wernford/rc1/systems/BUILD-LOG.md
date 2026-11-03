@@ -129,6 +129,11 @@ Done so far:
 Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Night beats, Challenge 1→7, Aftermath 1→8), vector harness bound to `systems/testing/vectors/core-loop.md`, and the hot-seat dev UI.
 
 
+## Language consolidation audit
+
+- [x] Full-document terminology audit written to `systems/language-consolidation.md`: structural duplication (both manuals share 100% of normative sections), same-word/different-concept collisions, synonym clusters, undefined terms, canonical ladders and a P0–P2 consolidation plan.
+- [ ] Editorial decisions in §8 and application of the canonical vocabulary (not started; language only, no rules changes).
+
 ## Release gate (RC1.0 web framework)
 
 - `npm run typecheck` — clean.
