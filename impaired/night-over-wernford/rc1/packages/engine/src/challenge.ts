@@ -102,6 +102,23 @@ function currentRequirements(ctx: EngineContext, state: GameState, attempt: Atte
   if (iv && !iv.cancelled) {
     for (const add of iv.addClauses) addClause(clauses, add);
     if (iv.raise) raiseClause(clauses, iv.raise.capability, iv.raise.amount);
+    if (iv.addAndReduce) {
+      addClause(clauses, iv.addAndReduce.add);
+      const reduced = clauses.find((c) => c.capability === iv.addAndReduce!.reduce.capability);
+      if (reduced) reduced.level = Math.max(iv.addAndReduce.reduce.min, reduced.level - iv.addAndReduce.reduce.amount);
+    }
+    if (iv.replace) {
+      const existing = clauses.find((c) => c.capability === iv.namedCapability);
+      if (existing) {
+        existing.capability = iv.namedCapability2 ?? existing.capability;
+        existing.level = Math.min(3, Math.max(1, iv.replace.newLevel));
+      }
+    }
+    if (iv.exchangeLevels) {
+      const first = clauses.find((c) => c.capability === iv.namedCapability);
+      const second = clauses.find((c) => c.capability === iv.namedCapability2);
+      if (first && second) { const level = first.level; first.level = second.level; second.level = level; }
+    }
     if (iv.chosenOption === 'raise-force') raiseClause(clauses, 'force', 1);
   }
   return clauses;
@@ -110,13 +127,17 @@ function currentRequirements(ctx: EngineContext, state: GameState, attempt: Atte
 interface ParsedEffect {
   addClauses: Clause[];
   raise?: { capability: string; amount: number };
+  raiseChoices?: string[];
+  addAndReduce?: { add: Clause; reduce: { capability: string; amount: number; min: number } };
+  replace?: { newLevel: number; requireLevel1: boolean; newCapabilityAbsent: boolean };
+  exchangeLevels?: boolean;
   prevented: boolean;
   negates: boolean;
   counterMagic: boolean;
   stun: boolean;
   cancel: boolean;
   satisfy: boolean;
-  suppress?: { scope: 'person' | 'carriedToolOrGrog'; capability?: string };
+  suppress?: { scope: 'person' | 'carriedToolOrGrog'; capability?: string; requiresRouteCapability?: boolean };
   restrictAssistant?: { capability?: string };
   contain?: { amount: number };
   suppliesAdjust?: { side: Seat; amount: number; cap?: number };
@@ -126,11 +147,17 @@ interface ParsedEffect {
   requiresRaiseChoice?: boolean;
 }
 
-function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect {
+export function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect {
   const card = cardOf(ctx, cardId);
   const addClauses: Clause[] = [];
   let raise: ParsedEffect['raise'];
+  let raiseChoices: string[] | undefined;
+  let addAndReduce: ParsedEffect['addAndReduce'];
+  let replace: ParsedEffect['replace'];
+  let exchangeLevels = false;
   let requiresRaiseChoice = false;
+  const CAPS6 = ['lockwork','stealth','influence','force','lore','magic'];
+  const choiceCaps = (raw: string) => raw.replace(/^choice/, '').replace(/Or/g, ',').split(',').map((x) => x.toLowerCase()).filter((x) => CAPS6.includes(x));
   let prevented = false, negates = false, counterMagic = false, stun = false, cancel = false, satisfy = false;
   let suppress: ParsedEffect['suppress'];
   let restrictAssistant: ParsedEffect['restrictAssistant'];
@@ -150,8 +177,21 @@ function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect {
     const type = String(p.type);
     if (type === 'modifyRequirement') {
       if (p.operation === 'raise') {
-        if (p.capability) raise = { capability: String(p.capability), amount: Number(p.amount ?? 1) };
+        const cap = String(p.capability ?? '');
+        if (cap.startsWith('choice')) { requiresRaiseChoice = true; raiseChoices = choiceCaps(cap); }
+        else if (cap) raise = { capability: cap, amount: Number(p.amount ?? 1) };
         else requiresRaiseChoice = true;
+      } else if (p.operation === 'add') {
+        if (p.capability) addClauses.push({ capability: String(p.capability), level: Number(p.level ?? 1) });
+      } else if (p.operation === 'addAndReduce') {
+        addAndReduce = {
+          add: { capability: String(p.add?.capability ?? 'influence'), level: Number(p.add?.level ?? 1) },
+          reduce: { capability: String(p.reduce?.capability ?? 'force'), amount: Number(p.reduce?.amount ?? 1), min: Number(p.reduce?.min ?? 1) },
+        };
+      } else if (p.operation === 'replace') {
+        replace = { newLevel: Number(p.newLevel ?? 2), requireLevel1: Boolean(p.replaceLevel1Clause), newCapabilityAbsent: Boolean(p.withAbsentCapability) };
+      } else if (p.operation === 'exchangeLevels') {
+        exchangeLevels = true;
       } else if (p.capability) addClauses.push({ capability: String(p.capability), level: Number(p.level ?? 1) });
     }
     if (type === 'forcedChoice') {
@@ -168,7 +208,7 @@ function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect {
     if (type === 'counterMagic') counterMagic = true;
     if (type === 'preventAttempt') prevented = true;
     if (type === 'negateAttempt') negates = true;
-    if (type === 'suppressContribution') suppress = { scope: p.scope === 'carriedToolOrGrog' ? 'carriedToolOrGrog' : 'person', ...(p.capability ? { capability: String(p.capability) } : {}) };
+    if (type === 'suppressContribution') suppress = { scope: p.scope === 'carriedToolOrGrog' ? 'carriedToolOrGrog' : 'person', ...(p.capability ? { capability: String(p.capability) } : {}), ...(p.requiresRouteCapability ? { requiresRouteCapability: true } : {}) };
     if (type === 'restrictRole') restrictAssistant = { ...(p.capability ? { capability: String(p.capability) } : {}) };
     if (type === 'containStrain') contain = { amount: Math.abs(Number(p.amount ?? 2)) };
     if (type === 'adjustSupplies') suppliesAdjust = { side: (p.side ?? 'troupe') as Seat, amount: Number(p.amount ?? 0), ...(p.cap ? { cap: Number(p.cap) } : {}) };
@@ -177,9 +217,14 @@ function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect {
     // otherwise apply the same effect twice.
     const text = String(p.intervention ?? p.effect ?? '').toLowerCase();
     if (!hasTypedRequirement) {
-      for (const cap of ['lockwork','stealth','influence','force','lore','magic']) {
+      for (const cap of CAPS6) {
         const m = text.match(new RegExp(`add ${cap} (\\d)`));
         if (m) addClauses.push({ capability: cap, level: Number(m[1]) });
+      }
+      if (/raise/.test(text) && !raise && !requiresRaiseChoice) {
+        const found = CAPS6.filter((cap) => new RegExp(`\\b${cap}\\b`).test(text));
+        if (found.length === 1) raise = { capability: found[0]!, amount: 1 };
+        else if (found.length > 1) { requiresRaiseChoice = true; raiseChoices = found; }
       }
     }
     if (!hasTypedPrevent && text.includes('prevent')) prevented = true;
@@ -187,7 +232,7 @@ function effectFromCard(ctx: EngineContext, cardId: string): ParsedEffect {
     if (!hasTypedCounterMagic && (text.includes('counter-magic') || text.includes('counter magic'))) counterMagic = true;
     if (!hasTypedForcedChoice && text.includes('forced') && !forcedOptions.length) { forcedOptions.push('lose-supply','raise-force'); forcedOptionMap['lose-supply']=[{ op:'adjustSupplies', side:'troupe', amount:-1 }]; forcedOptionMap['raise-force']=[{ op:'modifyRequirement', operation:'raise', capability:'force', amount:1 }]; }
   }
-  return { addClauses, ...(raise ? { raise } : {}), ...(requiresRaiseChoice ? { requiresRaiseChoice } : {}), prevented, negates, counterMagic, stun, cancel, satisfy, ...(suppress ? { suppress } : {}), ...(restrictAssistant ? { restrictAssistant } : {}), ...(contain ? { contain } : {}), ...(suppliesAdjust ? { suppliesAdjust } : {}), forcedOptions, forcedEffects, forcedOptionMap };
+  return { addClauses, ...(raise ? { raise } : {}), ...(raiseChoices ? { raiseChoices } : {}), ...(addAndReduce ? { addAndReduce } : {}), ...(replace ? { replace } : {}), ...(exchangeLevels ? { exchangeLevels } : {}), ...(requiresRaiseChoice ? { requiresRaiseChoice } : {}), prevented, negates, counterMagic, stun, cancel, satisfy, ...(suppress ? { suppress } : {}), ...(restrictAssistant ? { restrictAssistant } : {}), ...(contain ? { contain } : {}), ...(suppliesAdjust ? { suppliesAdjust } : {}), forcedOptions, forcedEffects, forcedOptionMap };
 }
 
 // keep external requirement helper accessible
@@ -330,8 +375,9 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   let suppliesCost = 0;
   let strainGain = 0;
   let forcedOptions: string[] = [];
+  let preparedHere = false;
   const applyEffect = (id: string) => { cardId = id; eff = effectFromCard(ctx, id); forcedOptions = eff.forcedOptions; };
-  const hasSupported = (e: ParsedEffect | undefined) => Boolean(e && (e.addClauses.length || e.raise || e.forcedOptions.length || e.prevented || e.negates || e.counterMagic || e.stun || e.cancel || e.satisfy || e.suppress || e.restrictAssistant || e.contain || e.suppliesAdjust));
+  const hasSupported = (e: ParsedEffect | undefined) => Boolean(e && (e.addClauses.length || e.raise || e.addAndReduce || e.replace || e.exchangeLevels || e.forcedOptions.length || e.prevented || e.negates || e.counterMagic || e.stun || e.cancel || e.satisfy || e.suppress || e.restrictAssistant || e.contain || e.suppliesAdjust));
 
   if (sourceKind === 'power') {
     source = sit.zone.powerSlot?.id === sourceId ? sit.zone.powerSlot : undefined;
@@ -384,6 +430,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
     if (plan.mode !== 'placed' || plan.situationId !== sit.id) return fail(state, 'ILLEGAL_TARGET', 'That prepared Plan is not at the active Situation.');
     if (String((cardOf(ctx, plan.cardId)?.window as any)?.kind) !== 'intervention') return fail(state, 'ILLEGAL_COMMAND', 'That Plan has no intervention window.');
+    preparedHere = true;
     applyEffect(plan.cardId); suppliesCost = 0;
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in this build.');
     world.preparedPlans = world.preparedPlans.filter((p) => p !== plan);
@@ -415,6 +462,25 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     const hostId = source?.id;
     if (hostId) eff = attachmentApplied(eff, attachmentsOn(local, hostId));
   }
+  if (eff && cardId) {
+    const sourceCard = cardOf(ctx, cardId);
+    const keywords = [...(sourceCard?.keywords ?? []), ...(((sourceCard as any)?.grogProfile?.keywords ?? []) as string[])];
+    const potent = keywords.map((k) => String(k).match(/^Potent (\d)$/)).find(Boolean)?.[1];
+    if (potent && !eff.replace && !eff.exchangeLevels) {
+      const n = Math.min(3, Number(potent));
+      for (const add of eff.addClauses) if (add.level === 1) add.level = n;
+      if (eff.raise && eff.raise.amount === 1) eff.raise.amount = n;
+      if (eff.addAndReduce?.add.level === 1) eff.addAndReduce.add.level = n;
+    }
+    // Preparations at the Ford-style conditional upgrade while continuously prepared here.
+    if (preparedHere) {
+      for (const prim of ((sourceCard?.behaviour?.primitives ?? []) as any[])) {
+        const upgrade = prim.upgradeIf?.level;
+        if (!upgrade || prim.operation !== 'add' || !prim.capability) continue;
+        for (const add of eff.addClauses) if (add.capability === String(prim.capability)) add.level = Math.max(add.level, Number(upgrade));
+      }
+    }
+  }
   // Raise-type interventions must name an existing clause below the cap.
   if (eff!.requiresRaiseChoice) {
     const chosenCap = choices.capability ? String(choices.capability) : '';
@@ -424,10 +490,44 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     if (target.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
     eff!.raise = { capability: chosenCap, amount: 1 };
   }
-  if (eff!.raise) {
-    const req = attemptRequirementsStatic(ctx, sit, a).find((c) => c.capability === eff!.raise!.capability);
+  const baseRequirements = attemptRequirementsStatic(ctx, sit, a);
+  if (eff!.requiresRaiseChoice) {
+    const chosen = choices.capability ? String(choices.capability) : '';
+    if (!chosen || !(eff!.raiseChoices ?? []).includes(chosen)) return fail(state, 'ILLEGAL_TARGET', 'Choose one of the printed capabilities to raise.');
+    const req = baseRequirements.find((c) => c.capability === chosen);
     if (!req) return fail(state, 'ILLEGAL_COMMAND', 'That capability is not a current requirement.');
     if (req.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
+    eff!.raise = { capability: chosen, amount: 1 };
+  }
+  if (eff!.raise) {
+    const req = baseRequirements.find((c) => c.capability === eff!.raise!.capability);
+    if (!req) return fail(state, 'ILLEGAL_COMMAND', 'That capability is not a current requirement.');
+    if (req.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at its cap.');
+  }
+  if (eff!.replace) {
+    const from = choices.replaceCapability ? String(choices.replaceCapability) : '';
+    const to = choices.newCapability ? String(choices.newCapability) : '';
+    const existing = baseRequirements.find((c) => c.capability === from);
+    const caps = ['lockwork','stealth','influence','force','lore','magic'];
+    if (!existing || !to || !caps.includes(to)) return fail(state, 'ILLEGAL_TARGET', 'Choose a level-1 clause and an absent capability.');
+    if (eff!.replace.requireLevel1 && existing.level !== 1) return fail(state, 'ILLEGAL_TARGET', 'That clause is not level 1.');
+    if (baseRequirements.some((c) => c.capability === to)) return fail(state, 'ILLEGAL_TARGET', 'The new capability must be absent from the route.');
+    choices.replaceCapability = from; choices.newCapability = to;
+  }
+  if (eff!.exchangeLevels) {
+    const first = choices.firstCapability ? String(choices.firstCapability) : '';
+    const second = choices.secondCapability ? String(choices.secondCapability) : '';
+    const a1 = baseRequirements.find((c) => c.capability === first);
+    const b1 = baseRequirements.find((c) => c.capability === second);
+    if (!a1 || !b1 || first === second || a1.level === b1.level) return fail(state, 'ILLEGAL_TARGET', 'Choose two existing clauses with different levels.');
+  }
+  if (eff!.suppress?.requiresRouteCapability && eff!.suppress.capability) {
+    if (!baseRequirements.some((c) => c.capability === eff!.suppress!.capability)) return fail(state, 'ILLEGAL_COMMAND', 'The route does not require that capability.');
+  }
+  if (cardId) {
+    const windowText = String((cardOf(ctx, cardId)?.window as any)?.text ?? '').toLowerCase();
+    const required = ['lockwork','stealth','influence','force','lore','magic'].find((cap) => windowText.includes(`requiring ${cap}`));
+    if (required && !baseRequirements.some((c) => c.capability === required)) return fail(state, 'ILLEGAL_COMMAND', `The attempt does not currently require ${required}.`);
   }
   // Named choices required by the printed effect.
   if (eff!.stun) {
@@ -439,7 +539,12 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   if (eff!.suppress) {
     const targetId = choices.targetId ? String(choices.targetId) : '';
     if (!targetId) return fail(state, 'ILLEGAL_TARGET', 'Name the suppression target.');
-    if (eff!.suppress.scope === 'person' && !local.players.troupe.creatures.some((c) => c.id === targetId)) return fail(state, 'ILLEGAL_TARGET', 'Suppress a committed person.');
+    if (eff!.suppress.scope === 'person') {
+      if (!local.night!.party.includes(targetId)) return fail(state, 'ILLEGAL_TARGET', 'Suppress a committed person.');
+      const targetCreature = local.players.troupe.creatures.find((c) => c.id === targetId);
+      const targetCaps = (cardOf(ctx, targetCreature?.definitionId ?? '')?.capabilities ?? []) as Clause[];
+      if (!targetCreature || !targetCaps.some((c) => c.capability === eff!.suppress!.capability && c.level > 0)) return fail(state, 'ILLEGAL_TARGET', 'That person has no positive capability there.');
+    }
     if (eff!.suppress.scope === 'carriedToolOrGrog' && !local.night!.carried.includes(targetId)) return fail(state, 'ILLEGAL_TARGET', 'Suppress a carried tool or grog.');
   }
   if (eff!.restrictAssistant?.capability) {
@@ -473,6 +578,12 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   emit(local, events, 'ResponseSpent', { seat: 'world', remaining: world.resources.responses });
   const intervention: NonNullable<AttemptState['intervention']> = {
     sourceKind, sourceId, ...(cardId ? { definitionId: cardId } : {}), addClauses: eff!.addClauses, ...(eff!.raise ? { raise: eff!.raise } : {}),
+    ...(eff!.raiseChoices ? { raiseChoices: eff!.raiseChoices } : {}), ...(eff!.addAndReduce ? { addAndReduce: eff!.addAndReduce } : {}),
+    ...(eff!.replace ? { replace: eff!.replace } : {}), ...(eff!.exchangeLevels ? { exchangeLevels: true } : {}),
+    ...(choices.replaceCapability ? { namedCapability: String(choices.replaceCapability) } : {}),
+    ...(choices.newCapability ? { namedCapability2: String(choices.newCapability) } : {}),
+    ...(choices.firstCapability ? { namedCapability: String(choices.firstCapability) } : {}),
+    ...(choices.secondCapability ? { namedCapability2: String(choices.secondCapability) } : {}),
     forcedOptions: forcedOptions.length ? forcedOptions : undefined, prevents: eff!.prevented, negates: eff!.negates, counterMagic: eff!.counterMagic,
     ...(eff!.stun ? { stunTargetId: String(choices.targetId) } : {}),
     ...(eff!.suppress ? { suppress: { ...eff!.suppress, targetId: choices.targetId ? String(choices.targetId) : undefined, ...(choices.capability ? { capability: String(choices.capability) } : {}) } } : {}),
@@ -1079,10 +1190,19 @@ function resolveNightAction(ctx: EngineContext, state: GameState, events: GameEv
       if (item) { item.face = 'up'; emit(state, events, 'ItemRevealed', { itemId: item.id, rulesName: item.rulesName }); runCompulsoryChain(ctx, state, events, sit.id, 'troupeReveal'); }
     }
     if (replyName === 'Names Written Before Nightfall') {
-      // Reveal one face-down prepared Plan at the active Situation (any controller).
-      for (const seat of ['troupe','world'] as Seat[]) {
+      // Reveal the named Plan if the caller supplied one; otherwise the first face-down Plan here.
+      let revealed = false;
+      if (na.reply?.targetId) {
+        for (const seat of ['troupe','world'] as Seat[]) {
+          const plan = findPreparedPlan(state.players[seat], na.reply.targetId);
+          if (plan && plan.mode === 'placed' && plan.situationId === sit.id && !plan.knownIdentity) {
+            plan.knownIdentity = true; emit(state, events, 'ItemRevealed', { planId: plan.instanceId ?? plan.cardId, seat }); revealed = true; break;
+          }
+        }
+      }
+      if (!revealed) for (const seat of ['troupe','world'] as Seat[]) {
         const plan = state.players[seat].preparedPlans.find((p) => p.mode === 'placed' && p.situationId === sit.id && !p.knownIdentity);
-        if (plan) { plan.knownIdentity = true; emit(state, events, 'ItemRevealed', { planId: plan.cardId, seat }); break; }
+        if (plan) { plan.knownIdentity = true; emit(state, events, 'ItemRevealed', { planId: plan.instanceId ?? plan.cardId, seat }); break; }
       }
     }
   } else {

@@ -151,6 +151,11 @@ export interface AttemptState {
   intervention?: {
     sourceKind: string; sourceId: string; definitionId?: string;
     addClauses: Clause[]; raise?: { capability: string; amount: number };
+    raiseChoices?: string[];
+    addAndReduce?: { add: Clause; reduce: { capability: string; amount: number; min: number } };
+    replace?: { newLevel: number; requireLevel1: boolean; newCapabilityAbsent: boolean };
+    exchangeLevels?: boolean;
+    namedCapability2?: string;
     forcedOptions?: string[]; chosenOption?: string;
     prevents?: boolean; negates?: boolean; counterMagic?: boolean; cancelled?: boolean; applied?: boolean;
     paid?: Record<string, number>;

@@ -287,6 +287,8 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
   const [choiceTargetId, setChoiceTargetId] = useState('');
   const [choicePowerId, setChoicePowerId] = useState('');
   const [choiceCapability, setChoiceCapability] = useState('');
+  const [choiceCapability2, setChoiceCapability2] = useState('');
+  const [choiceNewCapability, setChoiceNewCapability] = useState('');
   const [choiceSituationId, setChoiceSituationId] = useState('');
   const [jsonCmd, setJsonCmd] = useState('');
   const [capPick, setCapPick] = useState<string[]>([]);
@@ -314,7 +316,9 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
     const restrict = prims.find((p) => p.type === 'restrictRole');
     const contain = prims.find((p) => p.type === 'containStrain');
     const forcedAdvance = prims.some((p) => p.type === 'forcedChoice' && JSON.stringify(p).includes('advanceSituation'));
-    const raiseChoice = prims.some((p) => p.type === 'modifyRequirement' && p.operation === 'raise' && !p.capability);
+    const raiseChoice = prims.some((p) => p.type === 'modifyRequirement' && p.operation === 'raise' && !p.capability) || prims.some((p) => p.type === 'modifyRequirement' && String(p.capability ?? '').startsWith('choice'));
+    const replace = prims.some((p) => p.type === 'modifyRequirement' && p.operation === 'replace');
+    const exchange = prims.some((p) => p.type === 'modifyRequirement' && p.operation === 'exchangeLevels');
     return { card, stun, suppress, restrict, contain, forcedAdvance, raiseChoice };
   })();
   const requirementCapabilities: string[] = (() => {
@@ -335,6 +339,8 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
     if (info.contain) choices.powerId = choicePowerId || [...activePowers, ...(state.reserve ?? [])].find((p: any) => (p.strain ?? 0) > 0)?.id;
     if (info.forcedAdvance) choices.situationId = choiceSituationId || state.situations.find((s: any) => s.live !== false)?.id;
     if (info.raiseChoice) choices.capability = choiceCapability || (state.pending?.attempt?.requirements?.[0]?.capability ?? 'lore');
+    if (info.replace) { choices.replaceCapability = choiceCapability || requirementCapabilities[0]; choices.newCapability = choiceNewCapability; }
+    if (info.exchange) { choices.firstCapability = choiceCapability || requirementCapabilities[0]; choices.secondCapability = choiceCapability2 || requirementCapabilities[1]; }
     if (interventionSource.startsWith('worldGrog:')) choices.capability = choiceCapability || requirementCapabilities[0];
     if (interventionSource.startsWith('complicate:')) choices.capability = choiceCapability || requirementCapabilities[0];
     return choices;
@@ -527,6 +533,8 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
               {interventionInfo?.forcedAdvance && <select aria-label="Advanced Situation" value={choiceSituationId} onChange={(e) => setChoiceSituationId(e.target.value)}><option value="">Situation to advance…</option>{state.situations.filter((s: any) => s.live !== false).map((s: any) => <option key={s.id} value={s.id}>{s.id} — {situationName(data, s.definitionId)} @ {s.position}</option>)}</select>}
               {interventionInfo?.raiseChoice && <select aria-label="Capability to raise" value={choiceCapability} onChange={(e) => setChoiceCapability(e.target.value)}><option value="">capability to raise…</option>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
               {(interventionSource.startsWith('worldGrog:') || interventionSource.startsWith('complicate:')) && <select aria-label="Requirement to raise" value={choiceCapability} onChange={(e) => setChoiceCapability(e.target.value)}><option value="">requirement to raise…</option>{requirementCapabilities.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
+              {interventionInfo?.replace && <><select aria-label="Clause to replace" value={choiceCapability} onChange={(e) => setChoiceCapability(e.target.value)}><option value="">level-1 clause to replace…</option>{requirementCapabilities.map((c) => <option key={c} value={c}>{c}</option>)}</select><select aria-label="New capability" value={choiceNewCapability} onChange={(e) => setChoiceNewCapability(e.target.value)}><option value="">absent capability…</option>{CAPS.filter((c) => !requirementCapabilities.includes(c)).map((c) => <option key={c} value={c}>{c}</option>)}</select></>}
+              {interventionInfo?.exchange && <><select aria-label="First clause" value={choiceCapability} onChange={(e) => setChoiceCapability(e.target.value)}><option value="">first clause…</option>{requirementCapabilities.map((c) => <option key={c} value={c}>{c}</option>)}</select><select aria-label="Second clause" value={choiceCapability2} onChange={(e) => setChoiceCapability2(e.target.value)}><option value="">second clause…</option>{requirementCapabilities.filter((c) => c !== (choiceCapability || requirementCapabilities[0])).map((c) => <option key={c} value={c}>{c}</option>)}</select></>}
               <div className="row"><select value={payment} onChange={(e) => setPayment(e.target.value as 'safe' | 'overdrive')}><option value="safe">safe</option><option value="overdrive">overdrive</option></select>
                 <button disabled={!interventionSource} onClick={() => { const [kind, id] = interventionSource.split(':'); send({ type: 'DeclareIntervention', sourceKind: kind, sourceId: id, payment, choices: interventionChoices() }); }}>Declare intervention</button></div>
               <p className="muted">Targeted sources show the required named choices above; other bespoke cases can use the advanced command box.</p>

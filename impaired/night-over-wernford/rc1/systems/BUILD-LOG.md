@@ -136,7 +136,8 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 - [x] **Requirement model round 1** — source summing, clause merge/raise, World-grog raise, seal route openness, cancellation/suppression semantics, anchor local target and grog pairs, Complicate choice. Tests in `hardening.test.ts`.
 - [x] **Windows/hand Reply/World Plan reveals:** location and window-kind checks for prepared Plans; Troupe hand Reply at printed cost; Intel/reveal effects can expose World prepared Plans.
 - [x] **Client playability round 1:** Night Reply prompt (prepared/hand), World Dusk discard, acting-seat control gating, hot-seat projection fix, card body text and route requirement display; e2e added.
-- [ ] Full printed-window matching, typed effect interpreter, inert/wrong cards, remaining client composers/log readability.
+- [x] **Card/effect interpreter round 1:** five formerly inert cards are parsed/usable (choice raises, replace, exchange); Gossip add-and-reduce, Potent, Preparations upgrade, suppression preconditions and named Plan reveal fixed; client forms added.
+- [ ] Remaining wrong-card behaviours (panel Cheap/Costly, forced-choice naming), full printed-window matching, remaining client composers/log readability.
 
 ## Language consolidation audit
 

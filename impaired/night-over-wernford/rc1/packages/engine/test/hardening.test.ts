@@ -294,16 +294,14 @@ describe('requirement model', () => {
 
   it('allocates a suppressed source at 0 instead of refusing it', () => {
     let s = committed();
-    const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
-    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
+    const caterina = s.players.troupe.creatures.find((c) => c.rulesName.includes('Caterina'))!;
+    // Route B requires Influence 3, so Borrowed Authority's route precondition holds.
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'B', leaderId: caterina.id } }, 'troupe');
     s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
     const authority = card('Borrowed Authority');
     s.players.world.hand.push(authority.id);
     s.players.world.resources.supplies = 10;
-    const leader = s.players.troupe.creatures.find((c) => c.id === s.night!.party[0])!;
-    const influence = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []).find((c: any) => c.capability === 'influence');
-    if (!influence) return; // deterministic seed may pick a non-Influence leader; the other suppression test covers shape
-    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: authority.id, choices: { targetId: leader.id } }, 'world');
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: authority.id, choices: { targetId: caterina.id } }, 'world');
     s = apply(s, { type: 'DeclineReply' }, 'troupe');
     const result = reduce(ctx, s, { type: 'AllocateSources', leaderCapability: 'influence' }, 'troupe');
     expect(result.ok).toBe(true);

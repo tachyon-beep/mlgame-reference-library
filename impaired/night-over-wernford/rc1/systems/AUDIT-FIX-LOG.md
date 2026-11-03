@@ -52,6 +52,20 @@ Remaining in this group: R6 full window/location checks for every intervention/R
 - [x] **Visible rules text:** hand cards show `bodyText`; the Night panel lists the active Situation's route requirements (A/B by capability/level); anchor target list includes grogs.
 - [x] Add e2e: World Dusk discard, Night Reconnoitre Reply flow, acting-seat control gating, card/route text.
 
+## Round 6 — card/effect interpreter improvements
+
+**Status: suite 267 green; build clean.**
+
+- [x] **Crooked Man:** prose power intervention now parses “raise existing Influence 1” into a raise effect (previously inert).
+- [x] **Mourner / Ferry-Pact Notary:** `choiceLoreOrInfluence` / `choiceStealthOrMagic` parse as a capability choice, validated at declaration against existing clauses below 3 (previously literal capabilities, so inert).
+- [x] **Merchant / Visitor:** implemented `replace` (level-1 clause → absent capability at level 2) and `exchangeLevels` (swap two named clauses) in declaration validation and current requirements; client forms added.
+- [x] **Gossip With Two Voices:** parses and applies add-and-reduce (`+Influence 1`, `−Force 1` min 1).
+- [x] **Preparations at the Ford:** Add Force benefits from the continuous-prepared-here upgrade; Potent handling added for printed `Potent N` on powers/specialists.
+- [x] **Exacting Bailiff / Choir / Borrowed Authority:** enforce route-capability and target-capability preconditions; suppression target must be committed with a positive capability.
+- [x] **Names Written Before Nightfall:** reveals the named Plan when supplied instead of always the first.
+- [x] Client forms for replacement capability/new capability and exchange pairs; parser tests cover the five formerly inert cards plus Gossip/Preparations; integration tests cover Merchant and Visitor application.
+- [ ] Still open from the card list: panel Cheap/Costly on PlayDayPlan, Everyone Has a Better Offer option naming, remaining medium card behaviours.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.
