@@ -239,6 +239,19 @@ export function checkInvariants(state: GameState, prevState: GameState | undefin
     if (s.zone.support.length > SUPPORT_MAX) bad('zones', `${s.id} has ${s.zone.support.length} support pieces`);
     if (s.seals.length > 3 || new Set(s.seals.map((x) => x.stage)).size !== s.seals.length) bad('zones', `${s.id} seals ${JSON.stringify(s.seals)}`);
   }
+  // ---- attachment hosts (ch. 9 Attach): an attachment at a Situation names that Situation or a
+  // piece in that Situation's zone; a host's `attached` list names attachments that point back at it.
+  for (const s of state.situations) {
+    const zonePieces = [...s.zone.support, ...(s.zone.powerSlot ? [s.zone.powerSlot] : []), ...(s.zone.holding ? [s.zone.holding] : [])];
+    for (const att of s.attached) {
+      if (att.hostId === s.id) continue;
+      if (!att.hostId || !zonePieces.some((p) => p.id === att.hostId)) bad('attachment-hosts', `${att.id} at ${s.id} names host ${att.hostId}, not in that zone`);
+    }
+    for (const host of zonePieces) for (const id of host.attached ?? []) {
+      const att = s.attached.find((x) => x.id === id);
+      if (att && att.hostId !== host.id) bad('attachment-hosts', `${host.id} lists ${id}, whose hostId is ${att.hostId}`);
+    }
+  }
   if (state.covenant.holdings.length > COVENANT_HOLDINGS_MAX) bad('zones', `covenant holds ${state.covenant.holdings.length} holdings`);
   if (state.covenant.grogs.length > COVENANT_GROGS_MAX) bad('zones', `covenant holds ${state.covenant.grogs.length} grogs`);
   for (const r of state.reserve) if (r.face !== 'up') bad('zones', `reserve piece ${r.id} is face down (ch. 6: reserve is always face up)`);

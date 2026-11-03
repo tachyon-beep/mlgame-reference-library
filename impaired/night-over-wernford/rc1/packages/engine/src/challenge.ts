@@ -811,6 +811,8 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
   const env = windowEnv(ctx, local, a, replyRequirements);
   const preparedPlan = findPreparedPlan(troupe, planId, { viewer: 'troupe', situationId: a.situationId }) ?? (troupe.hand.includes(planId) ? undefined : findPreparedPlan(troupe, planId, { viewer: 'troupe' }));
   let replyCardId: string;
+  // An identity already public (a revealed prepared Plan, or a revealed copy beside the hand) is not revealed again (DEC-ENGINE-23).
+  const revealsIdentity = preparedPlan ? !preparedPlan.knownIdentity : !(troupe.revealedHand ?? []).includes(planId);
   if (preparedPlan) {
     if (preparedPlan.mode !== 'placed' || preparedPlan.situationId !== a.situationId) return fail(state, 'ILLEGAL_TARGET', 'That prepared Plan is not at the active Situation.');
     { const problem = windowProblem(cardOf(ctx, preparedPlan.cardId), env); if (problem) return fail(state, 'ILLEGAL_COMMAND', problem); }
@@ -849,10 +851,15 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
     if (!a.intervention || a.intervention.cancelled) return fail(state, 'ILLEGAL_COMMAND', 'There is no surviving intervention to cancel.');
     if (preparedPlan) troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== preparedPlan);
     a.reply = { planId: replyCardId, invoked: true, mode: 'cancel', capabilities: [] };
-    a.intervention.cancelled = true;
     emit(local, events, 'PlanInvoked', { planId: replyCardId, external: true });
     emit(local, events, 'ReplyInvoked', { planId: replyCardId, mode: 'cancel' });
-    emit(local, events, 'InterventionCancelled', { sourceId: a.intervention.sourceId, reason: 'reply' });
+    // Manual ch. 5 step 3 / Timing: the invocation is a Troupe reveal; its Drives and breaks resolve
+    // before the Reply does (a break may already have cancelled its own intervention).
+    if (revealsIdentity) runCompulsoryChain(ctx, local, events, a.situationId, 'troupeReveal');
+    if (!a.intervention.cancelled) {
+      a.intervention.cancelled = true;
+      emit(local, events, 'InterventionCancelled', { sourceId: a.intervention.sourceId, reason: 'reply' });
+    }
     a.step = 4;
     applyStep4(ctx, local, events);
     return commit(local, events);
@@ -862,6 +869,7 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
     a.reply = { planId: replyCardId, invoked: true, mode: 'satisfy', capabilities: [], reservesExternal: true };
     emit(local, events, 'PlanInvoked', { planId: replyCardId, external: true });
     emit(local, events, 'ReplyInvoked', { planId: replyCardId, mode: 'satisfy' });
+    if (revealsIdentity) runCompulsoryChain(ctx, local, events, a.situationId, 'troupeReveal');
     a.step = 4;
     applyStep4(ctx, local, events);
     return commit(local, events);
@@ -874,10 +882,12 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
   a.reply = { planId: replyCardId, invoked: true, mode: 'contribute', capabilities: caps };
   emit(local, events, 'PlanInvoked', { planId: replyCardId, external: true });
   emit(local, events, 'ReplyInvoked', { planId: replyCardId, mode: 'contribute' });
-  if (sit && (card?.spell || prims.some((p) => p.type === 'contribute' && p.castOnInvocation))) {
-    emit(local, events, 'CastRecorded', { base: false, planId: replyCardId });
-    runCompulsoryChain(ctx, local, events, sit.id, 'troupeCast');
-  }
+  // Record the invocation, its Troupe reveal and any Cast, then resolve Drives and breaks before
+  // the Reply resolves (manual ch. 5 step 3; Timing "Plan invocation").
+  const cast = Boolean(sit && (card?.spell || prims.some((p) => p.type === 'contribute' && p.castOnInvocation)));
+  if (cast) emit(local, events, 'CastRecorded', { base: false, planId: replyCardId });
+  if (revealsIdentity) runCompulsoryChain(ctx, local, events, a.situationId, 'troupeReveal');
+  if (cast) runCompulsoryChain(ctx, local, events, a.situationId, 'troupeCast');
   a.step = 4;
   applyStep4(ctx, local, events);
   return commit(local, events);
@@ -1051,14 +1061,16 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     } else if (!(a.reply?.reservesExternal && cmd.externalId === a.reply.planId)) return fail(state, 'ILLEGAL_TARGET', 'No such external source.');
     }
   }
-  // Boost: push adds +1 to a person; vis adds +1 to a Magic contribution.
+  // Boost: push adds +1 to a person; vis adds +1 to a Magic contribution. A suppressed source keeps
+  // its full (boosted) value in baseLevel and still counts 0 while the suppression survives.
+  const boostSource = (s: AttemptSource) => { if (s.suppressed) s.baseLevel = (s.baseLevel ?? 0) + 1; else s.level += 1; };
   if (cmd.boost === 'push') {
     const target = cmd.boostTargetId ? sources.find((s) => s.id === cmd.boostTargetId) : sources.find((s) => s.kind === 'leader' || s.kind === 'assistant');
     if (!target) return fail(state, 'ILLEGAL_COMMAND', 'No person to push.');
     const person = party.find((c) => c.id === target.id);
     if (!person || person.fatigue) return fail(state, 'ILLEGAL_TARGET', 'Push requires an unfatigued person.');
     person.fatigue = 'new';
-    target.level += 1;
+    boostSource(target);
     emit(local, events, 'FatigueGained', { creatureId: person.id, source: 'push' });
   } else if (cmd.boost === 'vis') {
     if (local.players.troupe.resources.vis < 1) return fail(state, 'ILLEGAL_COMMAND', 'No Vis to spend.');
@@ -1067,7 +1079,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     const target = cmd.boostTargetId ? sources.find((s) => s.id === cmd.boostTargetId && personal(s)) : sources.find(personal);
     if (!target) return fail(state, 'ILLEGAL_TARGET', "Vis boost needs a person's Magic contribution.");
     local.players.troupe.resources.vis -= 1;
-    target.level += 1;
+    boostSource(target);
     emit(local, events, 'VisSpent', { amount: 1 });
   }
   a.frozen = sources;
@@ -1088,9 +1100,16 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     return commit(local, events);
   }
   const baseMagic = sources.some((s) => s.capability === 'magic' && s.kind !== 'reply');
-  // Counter-Magic suppresses all Magic contributions.
-  if (active?.counterMagic) {
-    for (const s of sources) if (s.capability === 'magic') { s.baseLevel = s.level; s.level = 0; s.suppressed = true; s.suppressionReason = 'counterMagic'; }
+  // Step 6: the base Cast resolves its own Drives and breaks before Counter-Magic, and before
+  // surviving suppression is read again below.
+  if (baseMagic) {
+    emit(local, events, 'CastRecorded', { base: true });
+    runCompulsoryChain(ctx, local, events, sit.id, 'troupeCast');
+  }
+  // A surviving Counter-Magic suppresses all Magic contributions (their full value is kept).
+  const counterNow = a.intervention && !a.intervention.cancelled ? a.intervention : undefined;
+  if (counterNow?.counterMagic) {
+    for (const s of sources) if (s.capability === 'magic' && !s.suppressed) { s.baseLevel = s.level; s.level = 0; s.suppressed = true; s.suppressionReason = 'counterMagic'; }
     emit(local, events, 'ContributionsSuppressed', { reason: 'counterMagic' });
   }
   // A later break/cancel removes suppression; frozen sources count again at the final check.
@@ -1103,10 +1122,6 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
       s.suppressed = false;
       emit(local, events, 'ContributionRestored', { sourceId: s.id, capability: s.capability });
     }
-  }
-  if (baseMagic) {
-    emit(local, events, 'CastRecorded', { base: true });
-    runCompulsoryChain(ctx, local, events, sit.id, 'troupeCast');
   }
   emit(local, events, 'SourcesAllocated', { frozen: sources });
   // Step 6/7: evaluate requirements.
@@ -1324,6 +1339,8 @@ function handleNightActionReply(ctx: EngineContext, state: GameState, planId: st
   const sitId = local.night!.targetSituationId;
   const preparedPlan = findPreparedPlan(troupe, planId, { viewer: 'troupe', situationId: sitId }) ?? (troupe.hand.includes(planId) ? undefined : findPreparedPlan(troupe, planId, { viewer: 'troupe' }));
   let replyCardId: string;
+  // An identity already public (a revealed prepared Plan, or a revealed copy beside the hand) is not revealed again (DEC-ENGINE-23).
+  const revealsIdentity = preparedPlan ? !preparedPlan.knownIdentity : !(troupe.revealedHand ?? []).includes(planId);
   if (preparedPlan) {
     if (preparedPlan.mode !== 'placed' || preparedPlan.situationId !== sitId) return fail(state, 'ILLEGAL_TARGET', 'That prepared Plan is not at the active Situation.');
     replyCardId = preparedPlan.cardId;
@@ -1363,6 +1380,8 @@ function handleNightActionReply(ctx: EngineContext, state: GameState, planId: st
   local.pending.nightAction!.reply = { planId: replyCardId, ...(targetId ? { targetId } : {}) };
   emit(local, events, 'PlanInvoked', { planId: replyCardId, external: true });
   emit(local, events, 'ReplyInvoked', { planId: replyCardId });
+  // The invocation is a Troupe reveal: resolve its Drives before paying and resolving the action.
+  if (revealsIdentity) runCompulsoryChain(ctx, local, events, sitId, 'troupeReveal');
   resolveNightAction(ctx, local, events);
   return commit(local, events);
 }
@@ -1394,13 +1413,13 @@ function resolveNightAction(ctx: EngineContext, state: GameState, events: GameEv
         for (const seat of ['troupe','world'] as Seat[]) {
           const plan = findPreparedPlan(state.players[seat], na.reply.targetId, { viewer: 'troupe', situationId: sit.id });
           if (plan && plan.mode === 'placed' && plan.situationId === sit.id && !plan.knownIdentity) {
-            plan.knownIdentity = true; emit(state, events, 'ItemRevealed', { planId: plan.instanceId ?? plan.cardId, seat }); revealed = true; break;
+            plan.knownIdentity = true; emit(state, events, 'ItemRevealed', { planId: plan.instanceId ?? plan.cardId, seat }); runCompulsoryChain(ctx, state, events, sit.id, 'troupeReveal'); revealed = true; break;
           }
         }
       }
       if (!revealed) for (const seat of ['troupe','world'] as Seat[]) {
         const plan = state.players[seat].preparedPlans.find((p) => p.mode === 'placed' && p.situationId === sit.id && !p.knownIdentity);
-        if (plan) { plan.knownIdentity = true; emit(state, events, 'ItemRevealed', { planId: plan.instanceId ?? plan.cardId, seat }); break; }
+        if (plan) { plan.knownIdentity = true; emit(state, events, 'ItemRevealed', { planId: plan.instanceId ?? plan.cardId, seat }); runCompulsoryChain(ctx, state, events, sit.id, 'troupeReveal'); break; }
       }
     }
   } else {

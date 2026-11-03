@@ -1,4 +1,5 @@
 import { dropRevealedCopies, findPreparedPlan, moveHostAttachments } from './cards.ts';
+import { runCompulsoryChain } from './compulsory.ts';
 import type { CardDefinition } from '@rc1/data';
 import type { Clause, EngineContext, GameEvent, GameState, PermanentRef, PreparedPlan, Seat } from './types.ts';
 
@@ -157,9 +158,17 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
         located.push(found);
       }
       if (Number(p.situations ?? 1) > 1 && new Set(located.map((l) => l.situationId)).size !== located.length) return { ok: false, error: 'Choose the items at different live Situations.' };
+      // Each is a Troupe reveal: resolve its Drives and breaks before the next reveal; an item that
+      // has meanwhile been revealed or left play is not replaced (manual: Word from Both Banks; Timing).
       for (const l of located) {
-        if (l.item) { l.item.face = 'up'; emit(state, events, 'ItemRevealed', { itemId: l.item.id, rulesName: l.item.rulesName }); }
-        else if (l.plan) { l.plan.knownIdentity = true; emit(state, events, 'ItemRevealed', { planId: l.plan.instanceId ?? l.plan.cardId }); }
+        if (l.item) {
+          if (l.item.face !== 'down') continue;
+          l.item.face = 'up'; emit(state, events, 'ItemRevealed', { itemId: l.item.id, rulesName: l.item.rulesName });
+        } else if (l.plan) {
+          if (l.plan.knownIdentity || !(['troupe', 'world'] as Seat[]).some((seat) => state.players[seat].preparedPlans.includes(l.plan!))) continue;
+          l.plan.knownIdentity = true; emit(state, events, 'ItemRevealed', { planId: l.plan.instanceId ?? l.plan.cardId });
+        }
+        if (actor === 'troupe') runCompulsoryChain(ctx, state, events, l.situationId, 'troupeReveal');
       }
     } else if (p.type === 'adjustSupplies') {
       const amount = Number(p.amount ?? 0);

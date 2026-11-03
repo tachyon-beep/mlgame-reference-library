@@ -283,11 +283,14 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         takeFromHand(p, action.cardId);
         // Manual ch. 9 "Hidden World creatures": a power Deployed from hand may enter face down; its
         // card is not announced (C3-5). Replacing its own token copy keeps that copy's (public) face.
-        const ref: PermanentRef = { kind: 'power', id: `pw-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: action.faceDown ? 'down' : 'up', isToken: false, assignedTo: sit.id, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
+        // Replacing its own token copy keeps that piece's id, so attachments (hostId/attached) and
+        // any pending reference still name the same host (DEC-ENGINE-25).
+        const ref: PermanentRef = { kind: 'power', id: replaceCopy && occupying ? occupying.id : `pw-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: action.faceDown ? 'down' : 'up', isToken: false, assignedTo: sit.id, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
         if (replaceCopy && occupying) {
           ref.strain = occupying.strain; ref.broken = occupying.broken; ref.used = occupying.used; ref.driveFired = occupying.driveFired; ref.face = occupying.face; ref.attached = occupying.attached ?? [];
           sit.zone.powerSlot = ref;
-          emit(local, events, 'PowerCopyReplaced', { situationId: sit.id, cardId: card.id, tokenId: occupying.id });
+          // A face-down token copy stays face down: don't name the card in the public event.
+          emit(local, events, 'PowerCopyReplaced', { situationId: sit.id, tokenId: occupying.id, ...(ref.face === 'up' ? { cardId: card.id } : {}) });
         } else sit.zone.powerSlot = ref;
         emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
         emit(local, events, 'PowerDeployed', { situationId: sit.id, powerId: ref.id, face: ref.face, ...(ref.face === 'up' ? { definitionId: card.id } : {}) });
