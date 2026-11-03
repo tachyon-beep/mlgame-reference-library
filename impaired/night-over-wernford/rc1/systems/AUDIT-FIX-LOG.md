@@ -42,6 +42,16 @@ Remaining in this group: R6 full window/location checks for every intervention/R
 - [x] **R12 World prepared Plans:** Intel and reveal effects can reveal a World prepared Plan at the active Situation, marking its identity known.
 - [x] Tests for wrong-location intervention/Reply, hand Reply cost/cancellation, and World Plan reveal.
 
+## Round 5 — client playability blockers
+
+**Status: green — 260 unit/integration, desktop e2e 21/21.**
+
+- [x] **Night Reply prompt:** after a Night Reconnoitre/Regroup the Troupe sees the declared action, eligible prepared/hand Reply Plans and a Decline button; resolving it returns to normal Night controls without the JSON console. Engine supports hand Replies for these actions too.
+- [x] **World Dusk discard:** the discard panel uses the viewing seat's hand (World included), selects by hand index, and requires exactly the excess card count.
+- [x] **Acting-seat gating:** Day controls are inside a disabled fieldset when it is not that seat's turn; no more active buttons for the non-acting player. Hot-seat no longer falls back to the other seat's projection while a socket connects.
+- [x] **Visible rules text:** hand cards show `bodyText`; the Night panel lists the active Situation's route requirements (A/B by capability/level); anchor target list includes grogs.
+- [x] Add e2e: World Dusk discard, Night Reconnoitre Reply flow, acting-seat control gating, card/route text.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.

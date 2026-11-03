@@ -115,7 +115,7 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
   const [covered, setCovered] = useState<boolean>(Boolean(session.hotseat));
   useEffect(() => { setViewSeat(session.seat === 'observer' ? 'observer' : session.hotseat ? 'troupe' : session.seat); setCovered(Boolean(session.hotseat)); }, [session.gameId, session.hotseat, session.seat]);
   useEffect(() => { if (session.hotseat) setCovered(true); }, [viewSeat, session.hotseat]);
-  const state = sockets.states[viewSeat] ?? sockets.states[session.seat] ?? Object.values(sockets.states)[0] ?? null;
+  const state = sockets.states[viewSeat] ?? (session.hotseat ? null : (sockets.states[session.seat] ?? Object.values(sockets.states)[0] ?? null));
   const legal = sockets.legal[viewSeat] ?? [];
   const events = sockets.events[viewSeat] ?? [];
   const error = sockets.error;
@@ -257,6 +257,8 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
   const isActor = seat !== 'observer';
   const troupe = state.players.troupe;
   const world = state.players.world;
+  const me = seat === 'world' ? world : troupe;
+  const nightAction = state.pending?.nightAction;
   const activeSit = state.situations.find((s: any) => s.id === state.night?.targetSituationId);
   const attempt = state.pending?.attempt;
   const [cardPick, setCardPick] = useState<number[]>([]);
@@ -367,7 +369,7 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
       )}
 
       {phase.kind === 'day' && (
-        <div className="form">
+        <fieldset className="form" disabled={!canAct || seat === 'observer'}>
           <p className="muted">{state.activeSeat === seat ? 'Your turn — one action or pass.' : 'Waiting for the other player…'}</p>
           <div className="row">
             <button onClick={() => send({ type: 'Pass' })}>Pass</button>
@@ -398,7 +400,10 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
               const family = def?.family;
               return (
                 <div key={id + i} className="handrow">
-                  <span>{cardName(data, id)} <span className="pill">{family} {def?.cost != null ? `· ${def.cost}` : ''}</span></span>
+                  <span>
+                    <b>{cardName(data, id)}</b> <span className="pill">{family} {def?.cost != null ? `· ${def.cost}` : ''}</span>
+                    <div className="cardtext muted">{def?.bodyText ?? def?.behaviour?.effect ?? ''}</div>
+                  </span>
                   <span className="row">
                     {windowKind === 'dayOnly' && <button onClick={() => send({ type: 'DayAction', action: { kind: 'PlayDayPlan', cardId: id, choices: smartChoices(id) } })}>Play</button>}
                     {(windowKind === 'reply' || windowKind === 'intervention') && <button onClick={() => send({ type: 'DayAction', action: { kind: 'PreparePlan', cardId: id, situationId: sit } })}>Prepare here</button>}
@@ -432,16 +437,17 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
             <div className="row">{activePowers.map((p: any) => <span key={p.id}><button onClick={() => send({ type: 'DayAction', action: { kind: 'ContainPower', powerId: p.id } })}>Contain {p.rulesName}</button><button onClick={() => send({ type: 'DayAction', action: { kind: 'DemobilisePower', powerId: p.id } })}>Demobilise {p.rulesName}</button></span>)}</div>
           </details>
           <details><summary>More Day actions (JSON)</summary><p className="muted">Use the advanced command box for anything not surfaced here.</p></details>
-        </div>
+        </fieldset>
       )}
 
-      {phase.kind === 'dusk' && phase.stage === 'discard' && (
+      {phase.kind === 'dusk' && phase.stage === 'discard' && me && (
         <div className="form">
-          <p>Discard down to seven cards (yours: {troupe.hand.length}).</p>
-          {troupe.hand.map((cardId: string, i: number) => (
+          <p>Discard down to seven cards (yours: {me.hand.length}).</p>
+          {!me.hand.length && <p className="muted">No cards to discard.</p>}
+          {me.hand.map((cardId: string, i: number) => (
             <label key={`${cardId}-${i}`} className="check"><input type="checkbox" checked={cardPick.includes(i)} onChange={(e) => setCardPick(e.target.checked ? [...cardPick, i] : cardPick.filter((c) => c !== i))} />{cardName(data, cardId)}</label>
           ))}
-          <button onClick={() => { send({ type: 'SubmitDiscards', cardIds: cardPick.map((i) => troupe.hand[i]) }); setCardPick([]); }}>Submit discards</button>
+          <button disabled={me.hand.length <= 7 || cardPick.length !== me.hand.length - 7} onClick={() => { send({ type: 'SubmitDiscards', cardIds: cardPick.map((i) => me.hand[i]) }); setCardPick([]); }}>Submit discards</button>
         </div>
       )}
       {phase.kind === 'dusk' && phase.stage !== 'discard' && seat === 'troupe' && (
@@ -454,20 +460,44 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
         </div>
       )}
 
-      {phase.kind === 'night' && !attempt && (
+      {phase.kind === 'night' && !attempt && nightAction && seat === 'troupe' && (
         <div className="form">
-          <p>Night beats remaining: {state.night?.beatsRemaining}. Stage: {state.night?.stage}.</p>
+          <p><strong>{nightAction.kind === 'regroup' ? 'Regroup' : 'Reconnoitre'} declared.</strong> You may invoke one eligible Reply, or decline.</p>
+          <div className="row">
+            <button onClick={() => send({ type: 'DeclineReply' })}>Decline Reply</button>
+            <select value={planPick} onChange={(e) => setPlanPick(e.target.value)}>
+              <option value="">eligible Reply…</option>
+              {myPlans.filter((p: any) => { const w = data.byId[p.cardId]?.window; return w?.kind === 'reply' && String(w.text ?? '').toLowerCase().includes(nightAction.kind); }).map((p: any) => <option key={p.instanceId ?? p.cardId} value={p.instanceId ?? p.cardId}>{cardName(data, p.cardId)}</option>)}
+              {(troupe.hand ?? []).filter((c: string) => { const w = data.byId[c]?.window; return w?.kind === 'reply' && String(w.text ?? '').toLowerCase().includes(nightAction.kind); }).map((c: string, i: number) => <option key={`hand-${c}-${i}`} value={c}>hand: {cardName(data, c)} ({Number(data.byId[c]?.cost ?? 0)} Supplies)</option>)}
+            </select>
+            <button disabled={!planPick} onClick={() => send({ type: 'InvokeReply', planId: planPick })}>Invoke Reply</button>
+          </div>
+        </div>
+      )}
+
+      {phase.kind === 'night' && !attempt && !nightAction && seat === 'troupe' && state.activeSeat === 'troupe' && (
+        <div className="form">
+          <p className="muted">Night beats remaining: {state.night?.beatsRemaining}. Stage: {state.night?.stage}.</p>
+          {activeSit && (() => {
+            const def: any = data.byId[activeSit.definitionId];
+            const panel = def?.positions?.[activeSit.position - 1];
+            const stage = state.night?.stage ?? 'approach';
+            const routes = panel?.routes?.[stage];
+            if (!routes) return null;
+            const text = (r: any) => (r.capabilities ?? []).map((c: any) => `${c.capability} ${c.level}`).join(' AND ');
+            return <p className="muted">{stage} routes — A: {text(routes.A)}; B: {text(routes.B)}</p>;
+          })()}
           <div className="row"><select aria-label="Challenge route" value={route} onChange={(e) => setRoute(e.target.value as 'A' | 'B')}><option value="A">Route A</option><option value="B">Route B</option></select>
             <select aria-label="Challenge leader" value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">leader…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
             <button className="primary" disabled={!leader} onClick={() => send({ type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader } })}>Challenge</button>
           </div>
           <div className="row"><select value={anchorTarget} onChange={(e) => setAnchorTarget(e.target.value)}><option value="">anchor target…</option>
-              {activeSit && [...(activeSit.zone.powerSlot ? [activeSit.zone.powerSlot] : []), ...activeSit.zone.support].filter((r: any) => r.face === 'up' && r.kind !== 'holding' && data.byId[r.definitionId]?.anchor).map((r: any) => <option key={r.id} value={r.id}>{r.rulesName}</option>)}
-            </select><button disabled={!leader || !anchorTarget} onClick={() => send({ type: 'NightAction', action: { kind: 'WorkAnchor', targetId: anchorTarget, leaderId: leader } })}>Work anchor</button></div>
+              {activeSit && [...(activeSit.zone.powerSlot ? [activeSit.zone.powerSlot] : []), ...activeSit.zone.support].filter((r: any) => r.face === 'up' && r.kind !== 'holding' && (r.kind === 'grog' || data.byId[r.definitionId]?.anchor)).map((r: any) => <option key={r.id} value={r.id}>{r.rulesName}</option>)}
+            </select><button disabled={!leader || !anchorTarget} onClick={() => send({ type: 'NightAction', action: { kind: 'WorkAnchor', targetId: anchorTarget, leaderId: leader, ...(activeSit && [...(activeSit.zone.powerSlot ? [activeSit.zone.powerSlot] : []), ...activeSit.zone.support].find((r: any) => r.id === anchorTarget)?.kind === 'grog' ? { grogPair: { a: 'lore', b: 'influence' } } : {}) } })}>Work anchor</button></div>
           <div className="row"><select aria-label="Night action person" value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">person…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
-            <button onClick={() => send({ type: 'NightAction', action: { kind: 'Regroup', personId: leader } })}>Regroup</button>
-            <button onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: leader, mode: 'intel' } })}>Reconnoitre (Intel)</button>
-            <button onClick={() => send({ type: 'NightAction', action: { kind: 'Withdraw', personId: leader } })}>Withdraw</button>
+            <button disabled={!leader} onClick={() => send({ type: 'NightAction', action: { kind: 'Regroup', personId: leader } })}>Regroup</button>
+            <button disabled={!leader} onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: leader, mode: 'intel' } })}>Reconnoitre (Intel)</button>
+            <button disabled={!leader} onClick={() => send({ type: 'NightAction', action: { kind: 'Withdraw', personId: leader } })}>Withdraw</button>
           </div>
         </div>
       )}

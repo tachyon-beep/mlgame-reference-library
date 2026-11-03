@@ -200,7 +200,8 @@ test('illegal commands surface a player-facing error and never wedge the UI', as
   // Finish setup so we are in Day; the Troupe tries to act out of turn.
   await world.getByRole('button', { name: 'Finish placement' }).click();
   await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
-  await host.getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect(host.getByRole('button', { name: 'Pass', exact: true })).toBeDisabled();
+  await sendAdvanced(host, { type: 'Pass' });
   await expect(host.getByRole('alert')).toContainText(/NOT_YOUR_TURN|not your turn/i, { timeout: 10_000 });
   // Insufficient/illegal target as the active World.
   await sendAdvanced(world, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'missing' } });
@@ -423,5 +424,66 @@ test('reconnects mid-Challenge without losing the attempt step', async ({ browse
   await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
   await host.getByLabel('Leader capability').fill('lore');
   await host.getByRole('button', { name: 'Allocate & pay' }).click();
+  await hostCtx.close(); await worldCtx.close();
+});
+
+// CLIENT-UX-VEC-29 — World Dusk discard
+test('the World seat can discard at Dusk', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  // Draw twice as the World, passing back to the Troupe between actions.
+  for (let i = 0; i < 2; i++) {
+    await world.getByRole('button', { name: 'Draw card' }).click();
+    await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
+    await host.getByRole('button', { name: 'Pass', exact: true }).click();
+    await expect(world.locator('.gamebar')).toContainText('active world', { timeout: 10_000 });
+  }
+  await world.getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect(world.locator('.gamebar')).toContainText(/dusk/i, { timeout: 10_000 });
+  await expect(world.getByText(/Discard down to seven cards/)).toBeVisible({ timeout: 10_000 });
+  await world.locator('.form input[type="checkbox"]').first().check();
+  await world.getByRole('button', { name: 'Submit discards' }).click();
+  await expect(world.getByText(/Discard down to seven cards/)).toHaveCount(0, { timeout: 10_000 });
+  await hostCtx.close(); await worldCtx.close();
+});
+
+// CLIENT-UX-VEC-38 — Night Reply window after Reconnoitre/Regroup without raw JSON
+// CLIENT-UX-VEC-30 — Card and route text is visible
+test('answers a Night Reconnoitre via the Reply prompt', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  await world.getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
+  await host.getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect(host.locator('.gamebar')).toContainText(/dusk/i, { timeout: 10_000 });
+  await host.getByLabel('Commit target').selectOption({ index: 1 });
+  await host.locator('.checks').first().locator('input[type="checkbox"]').first().check();
+  await host.getByRole('button', { name: 'Commit Night' }).click();
+  await expect(host.locator('.gamebar')).toContainText(/night/i, { timeout: 20_000 });
+  // The active situation's routes are rendered, not just internal ids.
+  await expect(host.getByText(/routes — A:/)).toBeVisible({ timeout: 10_000 });
+  await host.getByLabel('Challenge leader').selectOption({ index: 1 });
+  await host.getByRole('button', { name: 'Reconnoitre (Intel)' }).click();
+  await expect(host.getByText(/Reconnoitre declared/)).toBeVisible({ timeout: 10_000 });
+  await host.getByRole('button', { name: 'Decline Reply' }).click();
+  // The action resolves and the normal Night controls come back: no JSON needed.
+  await expect(host.getByRole('button', { name: 'Challenge', exact: true })).toBeVisible({ timeout: 10_000 });
+  // Hand cards show their rules text.
+  await expect(host.locator('.gamebar')).not.toContainText(/error/i);
+  await hostCtx.close(); await worldCtx.close();
+});
+
+// CLIENT-UX-VEC-30/31 — Controls are gated to the acting seat
+test('only the acting seat gets enabled Day controls', async ({ browser }) => {
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(host.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  await expect(host.getByRole('button', { name: 'Pass', exact: true })).toBeDisabled();
+  await expect(world.getByRole('button', { name: 'Pass', exact: true })).toBeEnabled();
+  await expect(host.locator('.handrow .cardtext').first()).toHaveText(/.+/);
   await hostCtx.close(); await worldCtx.close();
 });

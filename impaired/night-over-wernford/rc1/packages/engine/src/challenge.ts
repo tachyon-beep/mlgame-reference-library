@@ -1031,17 +1031,30 @@ function handleNightActionReply(ctx: EngineContext, state: GameState, planId: st
   const na = state.pending.nightAction!;
   const local = clone(state); const events: GameEvent[] = [];
   const troupe = local.players.troupe;
-  const plan = findPreparedPlan(troupe, planId);
-  if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
-  const card = cardOf(ctx, plan.cardId);
+  const preparedPlan = findPreparedPlan(troupe, planId);
+  let replyCardId: string;
+  if (preparedPlan) {
+    replyCardId = preparedPlan.cardId;
+  } else {
+    if (!troupe.hand.includes(planId)) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan or hand card.');
+    const handCard = cardOf(ctx, planId);
+    if (String((handCard?.window as any)?.kind) !== 'reply') return fail(state, 'ILLEGAL_COMMAND', 'That Plan has no Reply window.');
+    const cost = Math.max(0, Number(handCard?.cost ?? 0) + globalPanelState(ctx, local).planPriceDelta);
+    if (troupe.resources.supplies < cost) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford that Reply.');
+    troupe.resources.supplies -= cost;
+    if (cost) emit(local, events, 'SuppliesSpent', { seat: 'troupe', amount: cost });
+    takeFromHand(troupe, planId);
+    replyCardId = planId;
+  }
+  const card = cardOf(ctx, replyCardId);
   const windowText = String((card?.window as any)?.text ?? '').toLowerCase();
   const matches = (na.kind === 'regroup' && windowText.includes('regroup')) || (na.kind === 'reconnoitre' && windowText.includes('reconnoitre'));
   if (!matches) return fail(state, 'ILLEGAL_COMMAND', 'That Plan does not reply to this action.');
-  troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== plan);
-  troupe.discard.push(plan.cardId);
-  local.pending.nightAction!.reply = { planId: plan.cardId, ...(targetId ? { targetId } : {}) };
-  emit(local, events, 'PlanInvoked', { planId: plan.cardId, external: true });
-  emit(local, events, 'ReplyInvoked', { planId: plan.cardId });
+  if (preparedPlan) troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== preparedPlan);
+  troupe.discard.push(replyCardId);
+  local.pending.nightAction!.reply = { planId: replyCardId, ...(targetId ? { targetId } : {}) };
+  emit(local, events, 'PlanInvoked', { planId: replyCardId, external: true });
+  emit(local, events, 'ReplyInvoked', { planId: replyCardId });
   resolveNightAction(ctx, local, events);
   return commit(local, events);
 }
