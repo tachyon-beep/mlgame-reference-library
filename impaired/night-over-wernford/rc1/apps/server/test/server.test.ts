@@ -150,3 +150,15 @@ describe('multiplayer hardening: state, replay, spectators, persistence', () => 
     rmSync(dir, { recursive: true, force: true });
   });
 });
+
+describe('card data endpoint', () => {
+  it('serves the public card and Situation database', async () => {
+    const res = await fetch(`http://127.0.0.1:${port}/api/data`);
+    expect(res.status).toBe(200);
+    const data = await res.json();
+    expect(data.cards.length).toBe(145);
+    expect(data.situations.length).toBe(30);
+    const seed = data.cards.find((c: any) => c.rulesName === 'Custodian Under Water');
+    expect(seed).toBeTruthy();
+  });
+});

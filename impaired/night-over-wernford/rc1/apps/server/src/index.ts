@@ -136,6 +136,12 @@ function authorize(table: TableRecord, seat: Seat, command: Command): CommandErr
 
 async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): Promise<boolean> {
   if (req.method === 'OPTIONS') { json(res, 204, {}); return true; }
+  if (url.pathname === '/api/data' && req.method === 'GET') {
+    const payload = JSON.stringify({ cards: db.cards, situations: db.situations });
+    res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'content-length': Buffer.byteLength(payload), 'cache-control': 'public, max-age=300' });
+    res.end(payload);
+    return true;
+  }
   if (url.pathname === '/health') { json(res, 200, { ok: true, tables: tables.size, specVersion: 'RC1.0.0' }); return true; }
   if (url.pathname === '/api/tables' && req.method === 'POST') {
     const input = await body(req);

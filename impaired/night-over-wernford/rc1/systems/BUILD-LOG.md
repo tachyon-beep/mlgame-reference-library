@@ -100,6 +100,8 @@ Done so far:
 - [x] Board: players/resources/scores, Situations with power/support/holding/seals/Intel/attachments, raw-state inspector, event log.
 - [x] Command UI: setup specialists, Dawn refill/recovery, Day basics, Dusk discard/commit/decline, Night actions and Challenge step panels (Intel, intervention, forced choice, Reply, allocation, outcome), Aftermath discharge, end screen, advanced JSON command console.
 - [x] Server serves the built client at `/` with `/dev` retaining the plain dev table; CI builds the client.
+- [x] Card database endpoint (`/api/data`) and client card/situation name resolution.
+- [x] Richer Day actions in client: play/prepare/deploy hand cards with smart choices, Hire, Recruit, Steer, Introduce, Seal, Reconnoitre/Rest/Distil, contain/demobilise; Work an Anchor at Night.
 - [ ] Visual polish/UX spec fidelity, replay viewer, reconnect/replay UI states, accessibility/tablet pass.
 - [ ] Client-vector Playwright suite (CLIENT-UX-VEC 103 vectors).
 
