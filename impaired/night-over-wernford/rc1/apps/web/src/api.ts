@@ -39,8 +39,8 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  async create(name: string, allowSpectators = false): Promise<{ gameId: string; inviteCode: string; seat: Seat; token: string }> {
-    return call('/api/tables', { method: 'POST', body: JSON.stringify({ name, allowSpectators }) });
+  async create(name: string, allowSpectators = false, timerSeconds = 0): Promise<{ gameId: string; inviteCode: string; seat: Seat; token: string }> {
+    return call('/api/tables', { method: 'POST', body: JSON.stringify({ name, allowSpectators, timerSeconds }) });
   },
   async join(gameId: string, inviteCode: string, name: string): Promise<{ gameId: string; seat: Seat; token: string }> {
     return call(`/api/tables/${gameId}/join`, { method: 'POST', body: JSON.stringify({ inviteCode, name }) });

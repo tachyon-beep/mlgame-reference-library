@@ -14,13 +14,14 @@ export function App() {
   const [busy, setBusy] = useState(false);
   const [allowSpectators, setAllowSpectators] = useState(false);
   const [hotseat, setHotseat] = useState(false);
+  const [timerSeconds, setTimerSeconds] = useState(0);
 
   useEffect(() => { saveSession(session); }, [session]);
 
   async function create() {
     setBusy(true); setError('');
     try {
-      const created = await api.create(name || 'Player', allowSpectators);
+      const created = await api.create(name || 'Player', allowSpectators, timerSeconds);
       if (hotseat) {
         const joined = await api.join(created.gameId, created.inviteCode, 'World');
         setSession({ gameId: created.gameId, inviteCode: created.inviteCode, token: created.token, worldToken: joined.token, seat: 'troupe', name, hotseat: true });
@@ -63,7 +64,7 @@ export function App() {
         <label>Display name<input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} /></label>
         {tab !== 'create' && <label>Game id<input value={gameId} onChange={(e) => setGameId(e.target.value)} placeholder="from the host" /></label>}
         {tab !== 'create' && <label>Invite code<input value={invite} onChange={(e) => setInvite(e.target.value.toUpperCase())} placeholder="e.g. A1B2C3" /></label>}
-        {tab === 'create' && <><p className="muted">You will be the Troupe. Share the invite code with the World player.</p><label className="check"><input type="checkbox" checked={hotseat} onChange={(e) => setHotseat(e.target.checked)} /> Hot-seat (both seats on this device)</label><label className="check"><input type="checkbox" checked={allowSpectators} onChange={(e) => setAllowSpectators(e.target.checked)} /> Allow spectators</label></>}
+        {tab === 'create' && <><p className="muted">You will be the Troupe. Share the invite code with the World player.</p><label className="check"><input type="checkbox" checked={hotseat} onChange={(e) => setHotseat(e.target.checked)} /> Hot-seat (both seats on this device)</label><label className="check"><input type="checkbox" checked={allowSpectators} onChange={(e) => setAllowSpectators(e.target.checked)} /> Allow spectators</label><label>Turn timer (seconds, 0 = off)<input type="number" min={0} max={300} value={timerSeconds} onChange={(e) => setTimerSeconds(Math.max(0, Math.min(300, Number(e.target.value) || 0)))} /></label></>}
         {tab === 'join' && <p className="muted">Join as the World. Ask the host for the game id and invite code.</p>}
         {tab === 'spectate' && <p className="muted">Only works if the host enabled spectators.</p>}
         <button className="primary" disabled={busy} onClick={tab === 'create' ? create : tab === 'join' ? join : spectate}>

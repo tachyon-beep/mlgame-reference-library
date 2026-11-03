@@ -27,6 +27,7 @@ interface SocketsResult {
   legal: Record<string, any[]>;
   events: Record<string, any[]>;
   connected: boolean;
+  deadlineAt: string | null;
   error: string;
   sendTo: (seat: string, command: any) => void;
   setError: (message: string) => void;
@@ -43,6 +44,7 @@ function useGameSockets(session: Session): SocketsResult {
   const [events, setEvents] = useState<Record<string, any[]>>({});
   const [error, setError] = useState('');
   const [connected, setConnected] = useState(false);
+  const [deadlineAt, setDeadlineAt] = useState<string | null>(null);
   const sockets = useRef<Record<string, WebSocket>>({});
 
   useEffect(() => {
@@ -62,10 +64,12 @@ function useGameSockets(session: Session): SocketsResult {
       ws.onmessage = (event) => {
         const data = JSON.parse(event.data);
         if (data.type === 'welcome') {
+          setDeadlineAt(data.deadlineAt ?? null);
           setStates((prev) => ({ ...prev, [seat]: data.state }));
           setLegal((prev) => ({ ...prev, [seat]: data.legal ?? [] }));
         }
         if (data.type === 'events') {
+          setDeadlineAt(data.deadlineAt ?? null);
           setStates((prev) => ({ ...prev, [seat]: data.state }));
           setLegal((prev) => ({ ...prev, [seat]: data.legal ?? [] }));
           setEvents((prev) => {
@@ -84,7 +88,7 @@ function useGameSockets(session: Session): SocketsResult {
     if (!ws || ws.readyState !== 1) { setError('Not connected.'); return; }
     ws.send(JSON.stringify({ type: 'command', command }));
   };
-  return { states, legal, events, connected, error, sendTo, setError };
+  return { states, legal, events, connected, deadlineAt, error, sendTo, setError };
 }
 
 export function Game({ session, onLeave }: { session: Session; onLeave: () => void }) {
@@ -97,6 +101,9 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
   const events = sockets.events[viewSeat] ?? [];
   const error = sockets.error;
   const connected = sockets.connected;
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  const deadlineSeconds = sockets.deadlineAt ? Math.max(0, Math.ceil((new Date(sockets.deadlineAt).getTime() - now) / 1000)) : null;
   const setError = sockets.setError;
   const send = (command: any) => sockets.sendTo(viewSeat, command);
   const [table, setTable] = useState<TableInfo | null>(null);
@@ -130,6 +137,7 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
             {(['troupe','world'] as const).map((s) => <button key={s} aria-pressed={viewSeat === s} onClick={() => setViewSeat(s)}>{s === 'troupe' ? 'Troupe' : 'World'} view</button>)}
           </span>
         )}
+        {deadlineSeconds !== null && <span className={'pill ' + (deadlineSeconds <= 10 ? 'turn' : '')}>⏱ {deadlineSeconds}s</span>}
         {state && <span className={'pill ' + (state.activeSeat === viewSeat ? 'turn' : '')}>{state.activeSeat === viewSeat ? 'Your turn' : state.activeSeat ? `Waiting for ${state.activeSeat}` : ''}</span>}
         {state && <button onClick={async () => { setReplayError(''); try { const r = await api.replay(session.gameId, viewSeat === 'world' && session.worldToken ? session.worldToken : session.token); setReplay(r); } catch (e) { setReplayError((e as Error).message); } }}>Replay</button>}
         <button onClick={onLeave}>Leave</button>

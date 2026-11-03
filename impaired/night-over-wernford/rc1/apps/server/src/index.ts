@@ -26,9 +26,12 @@ export interface TableRecord {
   seed?: string;
   allowSpectators?: boolean;
   spectatorTokens?: string[];
+  timerSeconds?: number;
+  deadlineAt?: string | null;
 }
 
 const tables = new Map<string, TableRecord>();
+const timers = new Map<string, NodeJS.Timeout>();
 
 function loadPersistedTables(): void {
   try {
@@ -106,12 +109,109 @@ function eventsFor(events: GameEvent[], seat: Seat): GameEvent[] {
   return events.filter((e) => e.visibility === 'public' || (typeof e.visibility === 'object' && e.visibility.seat === seat));
 }
 
+function defaultCommandFor(table: TableRecord): { seat: Seat | 'spectator'; command: Command } | null {
+  const state = table.state;
+  if (!state || state.meta.status === 'ended') return null;
+  const phase = state.phase;
+  if (phase.kind === 'setup') return { seat: 'world', command: { type: 'FinishOpeningPlacement' } };
+  if (phase.kind === 'day' && state.activeSeat) return { seat: state.activeSeat, command: { type: 'Pass' } };
+  if (phase.kind === 'dusk') {
+    if (phase.stage === 'discard') {
+      const need = (['world', 'troupe'] as Seat[]).filter((s) => state.players[s].hand.length > 7);
+      if (need.length === 0) return { seat: 'troupe', command: { type: 'DeclineEndeavour' } };
+      const seat = need[0]!;
+      return { seat, command: { type: 'SubmitDiscards', cardIds: state.players[seat].hand.slice(0, state.players[seat].hand.length - 7) } };
+    }
+    return { seat: 'troupe', command: { type: 'DeclineEndeavour' } };
+  }
+  if (phase.kind === 'aftermath' && state.aftermath) {
+    const am = state.aftermath;
+    if (am.step === 1 && !am.decision) return { seat: 'world', command: { type: 'AftermathChoice', choice: { kind: 'endStep1' } } };
+    const d = am.decision;
+    if (!d) return null;
+    if (d.kind === 'troupeReward') return { seat: 'troupe', command: { type: 'AftermathChoice', choice: { kind: 'troupeReward' } } };
+    if (d.kind === 'worldRewards') return { seat: 'world', command: { type: 'AftermathChoice', choice: { kind: 'worldRewards', placements: d.rewards.map((definitionId) => ({ definitionId, situationId: null })) } } };
+    if (d.kind === 'cap') {
+      let bestSum = 0, best: string[] = [];
+      for (let mask = 0; mask < 1 << d.candidates.length; mask++) {
+        const chosen = d.candidates.filter((_, i) => mask & (1 << i));
+        const sum = chosen.reduce((n, c) => n + c.amount, 0);
+        if (sum <= d.cap && sum > bestSum) { bestSum = sum; best = chosen.map((c) => c.id); }
+      }
+      return { seat: 'world', command: { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: best } } };
+    }
+    if (d.kind === 'sacrifice') return { seat: 'world', command: { type: 'AftermathChoice', choice: { kind: 'sacrifice', situationIds: d.situations.slice(0, d.count) } } };
+    return null;
+  }
+  if (phase.kind === 'dawn') {
+    if (phase.stage === 'refill' && state.queue.length) return { seat: 'world', command: { type: 'ChooseDawnRefill', queueCardId: state.queue[0]! } };
+    if (phase.stage === 'recovery' && state.pending.recovery) {
+      const rec = state.pending.recovery;
+      if (!rec.placed) return { seat: 'world', command: { type: 'PlaceReservedPermanents', assignments: [] } };
+      const waiting = (['troupe', 'world'] as Seat[]).find((s) => rec.plans[s] === null);
+      if (waiting) return { seat: waiting, command: { type: 'RecoveryPlanDestinations', assignments: [] } };
+    }
+    return null;
+  }
+  if (phase.kind === 'night' && state.night) {
+    const attempt = state.pending.attempt;
+    if (!attempt) {
+      const person = state.players.troupe.creatures.find((c) => state.night!.party.includes(c.id));
+      return person ? { seat: 'troupe', command: { type: 'NightAction', action: { kind: 'Withdraw', personId: person.id } } } : null;
+    }
+    if (attempt.step === '1b') return { seat: 'troupe', command: { type: 'FinishStep1bIntel' } };
+    if (attempt.step === 2) return { seat: 'world', command: { type: 'DeclineIntervention' } };
+    if (attempt.step === '2b') return attempt.intervention?.forcedOptions?.length ? { seat: 'troupe', command: { type: 'ResolveForcedChoice', option: attempt.intervention.forcedOptions[0]! } } : null;
+    if (attempt.step === 3) return { seat: 'troupe', command: { type: 'DeclineReply' } };
+    if (attempt.step === 5) {
+      const leader = state.players.troupe.creatures.find((c) => c.id === attempt.leaderId);
+      const caps = leader ? ((db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[]) : [];
+      const cap = caps[0]?.capability ?? 'lore';
+      return { seat: 'troupe', command: { type: 'AllocateSources', leaderCapability: cap } };
+    }
+    if (attempt.step === 7) return { seat: 'troupe', command: { type: 'ConcedeOrFail', choice: 'fail' } };
+    return null;
+  }
+  return null;
+}
+
+function clearTimer(tableId: string): void {
+  const existing = timers.get(tableId);
+  if (existing) clearTimeout(existing);
+  timers.delete(tableId);
+  const table = tables.get(tableId);
+  if (table) table.deadlineAt = null;
+}
+
+function scheduleTimer(table: TableRecord): void {
+  clearTimer(table.id);
+  if (!table.timerSeconds || !table.state || table.state.meta.status === 'ended') return;
+  const next = defaultCommandFor(table);
+  if (!next) return;
+  const deadline = Date.now() + table.timerSeconds * 1000;
+  table.deadlineAt = new Date(deadline).toISOString();
+  timers.set(table.id, setTimeout(() => {
+    const current = tables.get(table.id);
+    if (!current || !current.state) return;
+    const late = defaultCommandFor(current);
+    if (!late) return;
+    const result = reduce(ctx, current.state, late.command, late.seat === 'spectator' ? undefined : late.seat);
+    if (result.ok) {
+      current.state = result.state;
+      current.events = [...current.events, ...result.events];
+      save(current);
+      broadcast(current, result.events);
+    }
+    scheduleTimer(current);
+  }, table.timerSeconds * 1000));
+}
+
 function broadcast(table: TableRecord, events: GameEvent[]): void {
   const map = getSockets(table.id);
   for (const seat of ['troupe', 'world'] as Seat[]) {
     for (const socket of map.get(seat) ?? []) {
       send(socket, {
-        type: 'events', seq: table.state?.log.seq ?? 0, events: eventsFor(events, seat),
+        type: 'events', seq: table.state?.log.seq ?? 0, events: eventsFor(events, seat), deadlineAt: table.deadlineAt ?? null,
         state: table.state ? project(table.state, seat) : null,
         legal: table.state ? legalFor(db, table.state, seat) : [],
       });
@@ -147,7 +247,9 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const input = await body(req);
     const name = String(input.name ?? 'Host').slice(0, 40);
     const id = randomUUID();
-    const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: newToken() }, world: null }, state: null, events: [], allowSpectators: Boolean(input.allowSpectators), spectatorTokens: [] };
+    const rawTimer = Number(input.timerSeconds ?? 0);
+    const timerSeconds = Number.isFinite(rawTimer) ? Math.max(0, Math.min(300, Math.floor(rawTimer))) : 0;
+    const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: newToken() }, world: null }, state: null, events: [], allowSpectators: Boolean(input.allowSpectators), spectatorTokens: [], timerSeconds, deadlineAt: null };
     tables.set(id, table); save(table);
     json(res, 201, { gameId: id, inviteCode: table.inviteCode, seat: 'troupe', token: table.seats.troupe!.token });
     return true;
@@ -175,8 +277,9 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const seed = randomBytes(16).toString('hex');
     const created = createGame(ctx, { gameId: table.id, seed, players: { troupe: table.seats.troupe!.name, world: table.seats.world.name } });
     table.seed = seed; table.state = created.state; table.events = created.events; save(table);
+    scheduleTimer(table);
     broadcast(table, created.events);
-    json(res, 200, { gameId: table.id, snapshot: project(table.state, seat), legal: legalFor(db, table.state, seat) });
+    json(res, 200, { gameId: table.id, snapshot: project(table.state, seat), legal: legalFor(db, table.state, seat), deadlineAt: table.deadlineAt });
     return true;
   }
   const stateRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/state$/);
@@ -185,7 +288,7 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
     const viewer = viewerOf(table, url.searchParams.get('token'));
     if (!viewer) { json(res, 403, { error: 'invalid seat token' }); return true; }
-    json(res, 200, { gameId: table.id, seq: table.state?.log.seq ?? 0, state: table.state ? project(table.state, viewer) : null, legal: table.state && viewer !== 'observer' ? legalFor(db, table.state, viewer) : [] });
+    json(res, 200, { gameId: table.id, seq: table.state?.log.seq ?? 0, deadlineAt: table.deadlineAt ?? null, state: table.state ? project(table.state, viewer) : null, legal: table.state && viewer !== 'observer' ? legalFor(db, table.state, viewer) : [] });
     return true;
   }
   const replayRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/replay$/);
@@ -311,6 +414,7 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
         current.events = [...current.events, ...result.events];
         save(current);
         broadcast(current, result.events);
+        scheduleTimer(current);
       });
       ws.on('close', () => { const set = getSockets(table.id).get(seat!); set?.delete(ws); });
     });
@@ -320,7 +424,7 @@ export function startServer(options: StartOptions = {}): Promise<{ server: Retur
       const address = server.address();
       const port = typeof address === 'object' && address ? address.port : (options.port ?? 3000);
       console.log(`Night Over Wernford RC1.0 dev server listening on http://localhost:${port}`);
-      async function close() { await new Promise<void>((r) => wss.close(() => r())); await new Promise<void>((r) => server.close(() => r())); }
+      async function close() { for (const id of timers.keys()) clearTimer(id); await new Promise<void>((r) => wss.close(() => r())); await new Promise<void>((r) => server.close(() => r())); }
       resolveP({ server, port, close });
     });
   });

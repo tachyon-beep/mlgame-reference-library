@@ -162,3 +162,22 @@ describe('card data endpoint', () => {
     expect(seed).toBeTruthy();
   });
 });
+
+describe('turn timers', () => {
+  it('auto-plays default actions and advances the cycle when time expires', async () => {
+    const created = await post('/api/tables', { name: 'TimerHost', timerSeconds: 1 });
+    const joined = await post(`/api/tables/${created.body.gameId}/join`, { inviteCode: created.body.inviteCode, name: 'TimerWorld' });
+    await post(`/api/tables/${created.body.gameId}/start`, { token: created.body.token });
+    let last: any = null;
+    const started = Date.now();
+    while (Date.now() - started < 12_000) {
+      const res = await fetch(`http://127.0.0.1:${port}/api/tables/${created.body.gameId}/state?token=${created.body.token}`);
+      last = await res.json();
+      if (last.state?.meta.cycle >= 2 || last.state?.meta.status === 'ended') break;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    expect(last.state).toBeTruthy();
+    expect(last.deadlineAt === null || typeof last.deadlineAt === 'string').toBe(true);
+    expect(last.state.meta.cycle >= 2 || last.state.meta.status === 'ended').toBe(true);
+  });
+});

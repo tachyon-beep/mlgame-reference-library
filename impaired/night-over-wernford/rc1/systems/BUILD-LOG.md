@@ -93,7 +93,8 @@ Done so far:
 - [x] Replay endpoint: `GET /api/tables/:id/replay?token=` returns per-viewer filtered events + final projection.
 - [x] Opt-in spectators: table config, `POST /spectate`, observer WebSocket welcome/events with public-only projection and rejected commands.
 - [x] Server test suite covers state/replay auth, spectator projection/command rejection and restart persistence (84 tests total).
-- [ ] Turn timers, seat rejoin tokens/expiry, reconnection UX in client, async/multi-device support.
+- [x] **Turn timers:** optional per-table `timerSeconds`; server schedules deadlines, broadcasts `deadlineAt`, and auto-submits non-inventive defaults (setup Finish, Day Pass, Dusk decline/discard, Night window defaults, Aftermath end/discharge decisions, Dawn refill/recovery). Client shows a countdown.
+- [ ] Seat-token expiry/reclaim, async/multi-device support.
 
 ## M5 — production React client — **STARTED**
 
