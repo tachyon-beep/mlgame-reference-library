@@ -35,7 +35,8 @@ Rules as implemented:
 - Commands are applied in arrival order per table; the engine reducer is pure and an illegal command never mutates state.
 - **Idempotency is checked before `expectedSeq`.** `commandId` is keyed by seat + id with a hash of the command body: a retry of the same body returns an `events` message with `events: []` and the current snapshot (no double effect); reuse with a different body → `BAD_REQUEST`. The last 400 command ids per table are remembered.
 - `expectedSeq` is optional; when present and different from the current `seq` → `STALE_STATE` carrying the fresh snapshot and legal list.
-- An accepted command is persisted (atomic temp-file + rename) **before** anything is broadcast; if persistence fails the sender gets `INTERNAL_INVARIANT` and nothing is broadcast.
+- An accepted command is persisted (compact JSON → temp file, fsync, previous file kept as `<id>.json.bak`, atomic rename, directory fsync) **before** anything is broadcast; if persistence fails the sender gets `INTERNAL_INVARIANT` and nothing is broadcast. Every accepted command — player or timer default — is appended to the table's command log (`commands`, DEC-STACK-11).
+- **Legacy tables.** A table whose command log does not replay to its stored state on this engine (or an unverifiable old file, DEC-STACK-11) is view-only: `welcome`, `/state`, `/replay` and `GET /api/tables/:id` carry `legacy: true` (+ `legacyReason` except on the public route), `legal` is `[]`, and every command except `Ping` is answered with `error` code `LEGACY_TABLE`.
 - Every outbound event goes through the engine's per-viewer `project()` sanitiser (live `events` and `/replay` alike): private events reach only their seat, server-only events (e.g. `GameStarted`, payload `{ gameId, specVersion }`) reach nobody; the seed itself lives in `state.meta.seed`, which `project()` strips for every viewer; observers get public events only.
 - `Ping` is answered at the transport layer with `{type:"pong"}`; it is never persisted and never consumes a `seq`.
 - Each `events` broadcast carries the full projected `state` and the seat's `legal` list, so a client never has to patch state from events.
@@ -54,19 +55,19 @@ All bodies and responses are JSON. HTTP errors are `{ "error": "<human message>"
 
 | Endpoint | Body / query | Response |
 |---|---|---|
-| `GET /health` | — | `{ ok, tables, specVersion }` |
+| `GET /health` | — | `{ ok, tables, specVersion, schemaVersion }` |
 | `GET /api/data` | — | `{ cards, situations }` (static card database for name/text rendering; cacheable) |
 | `POST /api/tables` | `{ name?, allowSpectators?, timerSeconds? (0–300) }` | 201 `{ gameId, inviteCode, seat:'troupe', token, reclaimCode }` — the creator is always the Troupe |
 | `POST /api/tables/:id/join` | `{ inviteCode, name? }` | `{ gameId, seat:'world', token, reclaimCode }` |
-| `POST /api/tables/:id/start` | `{ token }` (either seat; both seats filled) | `{ gameId, snapshot, legal, deadlineAt }`; runs `createGame` with a fresh server seed and broadcasts its events |
-| `GET /api/tables/:id` | — | public table info `{ gameId, createdAt, seats:{troupe,world} (names), started, phase, allowSpectators }` — never the invite code |
-| `GET /api/tables/:id/state?token=` | seat or spectator token | `{ gameId, seq, deadlineAt, state, legal }` (reconnect/resync snapshot) |
-| `GET /api/tables/:id/replay?token=` | seat or spectator token | `{ gameId, seq, viewer, events, finalState }` — the viewer-projected log |
+| `POST /api/tables/:id/start` | `{ token, seed? }` (either seat; both seats filled) | `{ gameId, snapshot, legal, deadlineAt }`; runs `createGame` with a fresh server seed and broadcasts its events. `seed` (string ≤128) is a **test-only** hook honoured only when the server runs with `ALLOW_TEST_SEED=1`; otherwise sending it is a 400. 409 on a legacy table |
+| `GET /api/tables/:id` | — | public table info `{ gameId, createdAt, seats:{troupe,world} (names), started, phase, allowSpectators, legacy? }` — never the invite code |
+| `GET /api/tables/:id/state?token=` | seat or spectator token | `{ gameId, seq, deadlineAt, legacy?, legacyReason?, state, legal }` (reconnect/resync snapshot) |
+| `GET /api/tables/:id/replay?token=` | seat or spectator token | `{ gameId, seq, viewer, legacy?, legacyReason?, events, finalState }` — the viewer-projected log (from `state.log`) |
 | `POST /api/tables/:id/reclaim` | `{ seat, reclaimCode }` | `{ gameId, seat, token, reclaimCode }` — rotates the seat token and issues a fresh single-use reclaim code (the old code stops working); sockets on the old token get `SEAT_RECLAIMED` and are closed (4001) |
 | `POST /api/tables/:id/spectate` | `{}` (table must allow spectators and be started) | `{ gameId, viewer:'observer', token, state }` |
 | `WS /api/tables/:id/socket?token=` | seat or spectator token | live channel (§1); an unknown token/table destroys the upgrade |
 
-Concession is the in-game `ConcedeMatch` command, not a REST route. Static routes: `/` serves the built client (`apps/web/dist`), `/dev` the single-file dev table.
+Concession is the in-game `ConcedeMatch` command, not a REST route. Static routes: `/` serves the built client (`apps/web/dist`), `/dev` the single-file dev table. HTML responses carry `Content-Security-Policy` (`script-src 'self'` plus sha256 hashes of any inline script in the served file; `style-src 'self' 'unsafe-inline'`; `connect-src 'self'`; `frame-ancestors 'none'`; `object-src`/`base-uri 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and `Cache-Control: no-cache`; content-hashed `/assets/*` files are `Cache-Control: public, max-age=31536000, immutable`.
 
 ### 2.2 In-game commands (WebSocket)
 
@@ -130,7 +131,9 @@ Queries must be pure and must not mutate state; queries never accept another sea
 - **Reconnect (implemented):** the client reopens the WebSocket with its token and receives a fresh `welcome` (snapshot + legal + `deadlineAt`); `GET /api/tables/:id/state?token=` returns the same snapshot over REST. There is no `ACK_STATE`; the client applies the snapshot and continues. The production client reconnects automatically with backoff.
 - **Timers:** optional per-table `timerSeconds` (0 = off, max 300) chosen at create. On expiry the server submits the default legal command for the current decision — never a hidden choice. The exact default table is `DEC-GAME-07` in `decisions.md`; a window with no non-inventive default (or whose default the engine would refuse, checked by a dry-run `reduce`) gets no deadline (`deadlineAt: null`). `deadlineAt` (ISO-8601 UTC string, e.g. `"2026-11-03T12:00:00.000Z"`, or null) is sent on `welcome`, every `events` message and `/state`; timers are re-armed after a server restart.
 - **Spectators:** opt-in per table (`allowSpectators` at create); `viewer='observer'`; public projection only; any message on an observer socket is answered with `ILLEGAL_COMMAND`. Limits per DEC-GAME-08.
-- **Versioning:** `specVersion` (`RC1.0.0`) is stored in game state and reported by `/health`; the server does **not** currently reject clients by version (the client is served by the same server).
+- **Versioning:** `specVersion` (`RC1.0.0`) is stored in game state and reported by `/health` with the table-file `schemaVersion` (2); the server does **not** reject clients by version (the client is served by the same server). Table files record `schemaVersion`, the engine stamp `{ specVersion, dataHash, gitSha? }`, the `createGame` options (`setup`) and the command log; tables that fail the load-time replay check are view-only (§1, DEC-STACK-11).
+- **Heartbeat:** the server pings every WebSocket every 25 s and terminates a socket that has not answered the previous ping (browsers answer automatically); a terminated observer no longer counts toward the spectator cap. Clients still reconnect on close.
+- **Compression:** `permessage-deflate` is negotiated when the client offers it (all browsers do); frames under 1 KB are sent uncompressed. A full-state `welcome` is ~7.7 KB raw vs ~1.9 KB compressed on the wire; a mid-game `events` frame ~36 KB vs ~5 KB.
 
 ---
 
@@ -138,7 +141,7 @@ Queries must be pure and must not mutate state; queries never accept another sea
 
 **Engine rejections** (`CommandError.code`, returned as a WebSocket `error` with the engine's `message` and optional `rule`): `ILLEGAL_COMMAND` (rule refusal, e.g. window closed, cannot afford, would not change a requirement), `ILLEGAL_TARGET` (named target/source/choice invalid), `WRONG_PHASE`, `NOT_YOUR_TURN`, `UNKNOWN_COMMAND`. Messages are written to be player-readable and never name hidden identities (a guessed hidden Plan id gets the same error as a bogus id — DEC-ENGINE-08).
 
-**Server/transport codes** (WebSocket `error`): `BAD_REQUEST` (invalid JSON, malformed envelope, bad/reused `commandId`), `STALE_STATE` (`expectedSeq` mismatch; carries a fresh snapshot), `SEAT_RECLAIMED` (token rotated by `/reclaim`; socket closed 4001), `SPECTATOR_LIMIT` (observer socket refused; closed 1013), `INTERNAL_INVARIANT` (accepted but not persisted, or a handler fault — nothing broadcast).
+**Server/transport codes** (WebSocket `error`): `BAD_REQUEST` (invalid JSON, malformed envelope, bad/reused `commandId`), `STALE_STATE` (`expectedSeq` mismatch; carries a fresh snapshot), `SEAT_RECLAIMED` (token rotated by `/reclaim`; socket closed 4001), `SPECTATOR_LIMIT` (observer socket refused; closed 1013), `LEGACY_TABLE` (view-only legacy table, §1), `INTERNAL_INVARIANT` (accepted but not persisted, or a handler fault — nothing broadcast).
 
 REST routes do not use these codes; they return an HTTP status with `{ error }` (§2.1).
 
@@ -247,3 +250,4 @@ REST additions actually shipped: `POST /api/tables/:id/spectate`, `POST /api/tab
 | Spectators enabled "after both players agree" | creator opts in at table creation | no consent flow in v1 |
 | Timers per command, 90 s default | per-table 0–300 s, off by default, defaults per DEC-GAME-07 | never auto-make a strategic or hidden choice |
 | — (not in v0.1) | per-IP rate limits on create/join/spectate/reclaim; observer caps (DEC-GAME-08); `GET /api/data` card database; `GET /health` | abuse protection; client rendering |
+| — (not in v0.1) | persisted command log + table schema version, load-time replay check, view-only legacy tables with `LEGACY_TABLE` (DEC-STACK-11); WS heartbeat; permessage-deflate; security headers; test-only `seed` on `/start` | rebuildable, verifiable games; deployability |

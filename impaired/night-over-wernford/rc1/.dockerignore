@@ -1,0 +1,24 @@
+# Build context for the Dockerfile: only what install + build:web + the server need.
+.git
+.github
+**/node_modules
+.npm-cache
+.playwright-browsers
+test-results
+playwright-report
+coverage
+apps/web/dist
+apps/server/data
+old
+.team
+systems
+e2e
+scripts
+*.md
+!apps/**/*.md
+!packages/**/*.md
+zz-*
+**/*.tmp
+**/*.tsbuildinfo
+Dockerfile
+.dockerignore

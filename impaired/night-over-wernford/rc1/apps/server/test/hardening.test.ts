@@ -18,7 +18,8 @@ let port: number;
 let close: () => Promise<void>;
 
 async function boot(opts: Parameters<typeof startServer>[0] = {}): Promise<void> {
-  const started = await startServer({ port: 0, dataDir: dir, rateLimit: false, ...opts });
+  // fsync off for speed here (slow on some dev disks); platform.test.ts covers durable saves.
+  const started = await startServer({ port: 0, dataDir: dir, rateLimit: false, fsync: false, ...opts });
   port = started.port;
   close = started.close;
 }
@@ -175,7 +176,7 @@ describe('A4: timers', () => {
   });
 
   it('never auto-makes strategic choices; Dusk discards are seeded-random, not first N', () => {
-    const rec = (state: any): TableRecord => ({ id: 'x', inviteCode: 'X', createdAt: '', seats: { troupe: null, world: null }, state, events: [], seed: 's' });
+    const rec = (state: any): TableRecord => ({ id: 'x', inviteCode: 'X', createdAt: '', seats: { troupe: null, world: null }, state, seed: 's' });
     const night = (attempt: any) => ({ meta: { status: 'active', gameId: 'x' }, phase: { kind: 'night' }, night: { party: [] }, pending: { attempt }, players: { troupe: { creatures: [] } }, log: { seq: 1 } });
     expect(defaultCommandFor(rec(night({ step: '2b', intervention: { forcedOptions: [{ id: 'a' }] } })))).toBeNull();
     expect(defaultCommandFor(rec(night({ step: 5, leaderId: 'p' })))).toBeNull();

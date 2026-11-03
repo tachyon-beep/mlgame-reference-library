@@ -28,7 +28,7 @@ export default defineConfig({
     command: 'npm run build:web && npm run dev:server',
     cwd: '.',
     url: 'http://127.0.0.1:3100/health',
-    env: { ...process.env, PORT: '3100', DATA_DIR: dataDir, RATE_LIMIT: 'off' } as Record<string, string>,
+    env: { ...process.env, PORT: '3100', DATA_DIR: dataDir, RATE_LIMIT: 'off', ALLOW_TEST_SEED: '1' } as Record<string, string>,
     reuseExistingServer: false,
     timeout: 120_000,
   },

@@ -1,29 +1,51 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
-import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, renameSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { closeSync, copyFileSync, existsSync, fsyncSync, linkSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, writeSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { CardDatabase, validateData, type DataValidationResult } from '@rc1/data';
 import {
-  createGame, legalFor, makeContext, project, reduce,
-  type Command, type CommandError, type EngineContext, type GameEvent, type GameState, type Seat,
+  createGame, legalFor, makeContext, project, reduce, replay, replayHash, SPEC_VERSION,
+  type Command, type CommandError, type CreateGameOptions, type EngineContext, type GameEvent, type GameState, type ReplayStep, type Seat,
 } from '@rc1/engine';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = resolve(here, '../../../apps/web/public');
-const webDist = resolve(here, '../../web/dist');
+let webDist = resolve(here, '../../web/dist');
 let dataRoot = resolve(here, '../data');
 
+/** Table file format. Records without `schemaVersion` are version 1 (no command log). DEC-STACK-11. */
+export const SCHEMA_VERSION = 2;
+
 export interface SeatRecord { name: string; token: string; reclaimCode: string }
+/** One accepted command, in application order (B1). `seq` is the 1-based position in the log. */
+export interface CommandRecord { seq: number; actor: Seat | null; command: Command; source: 'player' | 'timer'; at: string }
+/** Which server build wrote/started the game (informational; the replay check is authoritative). */
+export interface EngineStamp { specVersion: string; dataHash: string; gitSha?: string }
 export interface TableRecord {
   id: string;
   inviteCode: string;
   createdAt: string;
   seats: { troupe: SeatRecord | null; world: SeatRecord | null };
   state: GameState | null;
-  events: GameEvent[];
+  /** Absent ⇒ version 1. */
+  schemaVersion?: number;
+  engine?: EngineStamp;
+  /** createGame options, so the game can be rebuilt from scratch with `replay(setup, commands)`. */
+  setup?: CreateGameOptions;
+  /** Every accepted command since createGame (player and timer); version ≥ 2 only. */
+  commands?: CommandRecord[];
+  /** Load-time verdict (not persisted): the record cannot be verified/rebuilt; view-only, commands rejected. */
+  legacy?: boolean;
+  legacyReason?: string;
+  /**
+   * Cached replay verdict, written on every save of a verifiable table: the engine stamp key it was checked
+   * against, the stored state's replayHash and the log length. Load skips the replay when all three still match.
+   */
+  verified?: { key: string; stateHash: string; commands: number };
   seed?: string;
   allowSpectators?: boolean;
   spectatorTokens?: string[];
@@ -36,24 +58,69 @@ export interface TableRecord {
 }
 export interface CommandLogEntry { seat: Seat; commandId: string; hash: string }
 
+/** Thrown away on save: load-time verdicts are recomputed on every load. */
+const RUNTIME_ONLY_KEYS = ['legacy', 'legacyReason'] as const;
+
 const tables = new Map<string, TableRecord>();
 const timers = new Map<string, NodeJS.Timeout>();
 const sockets = new Map<string, Map<Seat, Set<WebSocket>>>();
 /** Seat token each player socket authenticated with (A3: rotated tokens lose their sockets). */
 const socketTokens = new WeakMap<WebSocket, string>();
+/** B3 heartbeat: false once pinged, true again on pong. */
+const alive = new WeakMap<WebSocket, boolean>();
+
+function readRecord(path: string): TableRecord {
+  const record = JSON.parse(readFileSync(path, 'utf8')) as TableRecord;
+  if (!record || typeof record !== 'object' || !record.id) throw new Error('record has no id');
+  return record;
+}
+
+/**
+ * Load `<id>.json`; if it is unreadable fall back to `<id>.json.bak` (the previous good write) and restore
+ * the main file from it, so the next save does not rotate the corrupt copy into the backup slot (B3).
+ */
+function loadTableFile(file: string): TableRecord | null {
+  const main = join(dataRoot, file);
+  const bak = `${main}.bak`;
+  if (!existsSync(main)) console.error(`PERSISTENCE ERROR: ${main} is missing; loading its backup ${bak}`);
+  else try { return readRecord(main); } catch (err) {
+    if (!existsSync(bak)) {
+      console.error(`PERSISTENCE ERROR: could not load table file ${main}; it was skipped:`, err);
+      return null;
+    }
+    console.error(`PERSISTENCE ERROR: could not load table file ${main}; trying backup ${bak}:`, err);
+  }
+  try {
+    const record = readRecord(bak);
+    console.error(`PERSISTENCE ERROR: table ${record.id} RECOVERED FROM BACKUP ${bak}; its most recent change may be lost`);
+    try { copyFileSync(bak, main); fsyncFile(main); fsyncDir(dataRoot); } catch (err) { console.error(`PERSISTENCE ERROR: could not restore ${main} from its backup:`, err); }
+    return record;
+  } catch (err) {
+    console.error(`PERSISTENCE ERROR: backup ${bak} is also unreadable; table file ${main} was skipped:`, err);
+    return null;
+  }
+}
 
 export function loadPersistedTables(): number {
   let loaded = 0;
   try {
     mkdirSync(dataRoot, { recursive: true });
-    for (const file of readdirSync(dataRoot)) {
-      if (!file.endsWith('.json')) continue;
+    const files = readdirSync(dataRoot);
+    const names = new Set(files);
+    for (const file of files) {
+      // A temp file is a save that never reached its rename; the main file (or .bak) is authoritative.
+      if (file.endsWith('.json.tmp')) { try { rmSync(join(dataRoot, file), { force: true }); } catch { /* ignore */ } continue; }
+      // An orphaned backup (crash between writes, or the main file deleted) is loaded as the table.
+      const orphan = file.endsWith('.json.bak') && !names.has(file.slice(0, -'.bak'.length));
+      if (!file.endsWith('.json') && !orphan) continue;
+      const mainName = orphan ? file.slice(0, -'.bak'.length) : file;
       try {
-        const record = JSON.parse(readFileSync(join(dataRoot, file), 'utf8')) as TableRecord;
-        if (!record || typeof record !== 'object' || !record.id) throw new Error('record has no id');
+        const record = orphan ? loadTableFile(mainName) : loadTableFile(file);
+        if (!record) continue;
         for (const seat of ['troupe', 'world'] as Seat[]) if (record.seats?.[seat] && !record.seats[seat]!.reclaimCode) record.seats[seat]!.reclaimCode = newToken().slice(0, 8).toUpperCase();
-        if ((!record.events || !record.events.length) && record.state?.log?.events) record.events = record.state.log.events;
+        delete (record as { events?: unknown }).events; // pre-B1 files carried an (empty) duplicate of state.log.events
         record.deadlineAt = null;
+        verifyRecord(record);
         tables.set(record.id, record);
         loaded += 1;
       } catch (err) {
@@ -65,6 +132,53 @@ export function loadPersistedTables(): number {
   // Timers are not persisted; re-arm them for every live table (A4c).
   for (const table of tables.values()) scheduleTimer(table);
   return loaded;
+}
+
+function markLegacy(record: TableRecord, reason: string): void {
+  record.legacy = true;
+  record.legacyReason = reason;
+  console.warn(`table ${record.id} loaded as LEGACY (view-only): ${reason}`);
+}
+
+/**
+ * B1 / DEC-STACK-11: decide whether a loaded table may keep accepting commands.
+ * - version ≥ 2 with a game: rebuild from `setup` + `commands` via the engine's `replay` and compare `replayHash`
+ *   with the stored state; any mismatch or replay failure ⇒ legacy (view-only).
+ * - version 1 lobby (no game yet): upgraded in memory to version 2 (nothing to replay).
+ * - version 1 in progress: keeps working unverified while its `specVersion` matches this engine; finished or
+ *   spec-mismatched version-1 games ⇒ legacy.
+ * - a schema newer than this server ⇒ legacy.
+ */
+export function verifyRecord(record: TableRecord): void {
+  delete record.legacy;
+  delete record.legacyReason;
+  const version = record.schemaVersion ?? 1;
+  if (version > SCHEMA_VERSION) return markLegacy(record, `table schema ${version} is newer than this server (${SCHEMA_VERSION})`);
+  if (!record.state) {
+    if (version < SCHEMA_VERSION) { record.schemaVersion = SCHEMA_VERSION; record.engine = engineStamp(); record.commands = []; }
+    return;
+  }
+  if (version < 2) {
+    if (record.state.meta?.specVersion !== SPEC_VERSION) return markLegacy(record, `version-1 table from spec ${String(record.state.meta?.specVersion)} (this engine: ${SPEC_VERSION}) has no command log`);
+    if (record.state.meta.status === 'ended') return markLegacy(record, 'version-1 table (no command log); finished game is view-only');
+    console.warn(`table ${record.id} is a version-1 game in progress: it keeps working but has no command log and cannot be verified`);
+    return;
+  }
+  if (!record.setup || !Array.isArray(record.commands)) return markLegacy(record, 'version-2 table without setup/command log');
+  const stamp = engineStamp();
+  const v = record.verified;
+  if (v && v.key === stampKey() && v.commands === record.commands.length && v.stateHash === replayHash(record.state)) return;
+  if (record.engine && record.engine.dataHash !== stamp.dataHash) console.warn(`table ${record.id} was started with different card data (${record.engine.dataHash.slice(0, 12)} vs ${stamp.dataHash.slice(0, 12)}); verifying by replay`);
+  try {
+    const steps = record.commands.map((c) => (c.actor ? { command: c.command, actor: c.actor } as ReplayStep : c.command));
+    replaysRun += 1;
+    const rebuilt = replay(db, record.setup, steps);
+    // Hash the JSON round-trip of the rebuilt state: the stored state went through JSON (undefined fields dropped).
+    const rebuiltHash = replayHash(JSON.parse(JSON.stringify(rebuilt.state)) as GameState);
+    if (rebuiltHash !== replayHash(record.state)) return markLegacy(record, `replayed command log does not reproduce the stored state (${record.commands.length} commands)`);
+  } catch (err) {
+    return markLegacy(record, `command log does not replay on this engine: ${err instanceof Error ? err.message : String(err)}`);
+  }
 }
 
 /** Drop all in-memory tables, timers and socket bookkeeping (tests use this to force a real reload from disk). */
@@ -92,23 +206,63 @@ function getSockets(gameId: string): Map<Seat, Set<WebSocket>> {
   return m;
 }
 
+function fsyncFile(path: string): void {
+  if (!durableWrites) return;
+  const fd = openSync(path, 'r+');
+  try { fsyncSync(fd); } finally { closeSync(fd); }
+}
+
+/** fsync on save (default). `FSYNC=off` / `fsync: false` trades crash durability for speed (dev/test only). */
+let durableWrites = true;
+function fsyncDir(dir: string): void {
+  if (!durableWrites) return;
+  // Persist the rename itself. Directories cannot be opened for fsync on every platform (e.g. Windows): best effort.
+  let fd: number | undefined;
+  try { fd = openSync(dir, 'r'); fsyncSync(fd); } catch { /* unsupported */ } finally { if (fd !== undefined) closeSync(fd); }
+}
+
+/**
+ * B3: compact JSON → `<id>.json.tmp`, fsync, keep the previous file as `<id>.json.bak` (hard link, copy fallback),
+ * atomic rename over `<id>.json`, fsync the directory. The loader falls back to `.bak` if the main file is corrupt.
+ */
 function save(table: TableRecord): boolean {
   try {
     mkdirSync(dataRoot, { recursive: true });
     const file = join(dataRoot, `${table.id}.json`);
     const tmp = `${file}.tmp`;
-    // The event log lives inside state.log; do not persist a second copy.
-    writeFileSync(tmp, JSON.stringify({ ...table, events: [], state: table.state }, null, 2));
+    const bak = `${file}.bak`;
+    const persisted: Record<string, unknown> = { ...table };
+    for (const key of RUNTIME_ONLY_KEYS) delete persisted[key];
+    // B1: the server built this state from this log itself, so record the verdict and skip the replay next load.
+    delete persisted.verified;
+    if (!table.legacy && table.state && (table.schemaVersion ?? 1) >= 2 && table.setup && Array.isArray(table.commands)) {
+      // Hash the JSON round-trip: that is what the loader will hash (undefined fields are dropped).
+      persisted.verified = { key: stampKey(), stateHash: replayHash(JSON.parse(JSON.stringify(table.state)) as GameState), commands: table.commands.length };
+    }
+    const fd = openSync(tmp, 'w');
+    try { writeSync(fd, JSON.stringify(persisted)); if (durableWrites) fsyncSync(fd); } finally { closeSync(fd); }
+    if (existsSync(file)) {
+      rmSync(bak, { force: true });
+      try { linkSync(file, bak); } catch { copyFileSync(file, bak); fsyncFile(bak); }
+    }
     renameSync(tmp, file);
+    fsyncDir(dataRoot);
     return true;
   } catch (err) { console.error('persistence failed', err); return false; }
+}
+
+/** B1: append an accepted command to a version-≥2 table's log (version-1 games in progress are not logged). */
+function appendCommand(table: TableRecord, actor: Seat | null, command: Command, source: CommandRecord['source']): CommandRecord[] | undefined {
+  if ((table.schemaVersion ?? 1) < 2) return table.commands;
+  const list = table.commands ?? [];
+  return [...list, { seq: list.length + 1, actor, command, source, at: new Date().toISOString() }];
 }
 
 function json(res: ServerResponse, status: number, body: unknown): void {
   const text = JSON.stringify(body);
   // SRV-P3-4: API JSON carries seat/spectator tokens and live state, so it is never cached; no CORS
   // headers are sent because the client is same-origin (served by this process or via the Vite proxy).
-  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'content-length': Buffer.byteLength(text), 'cache-control': 'no-store' });
+  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'content-length': Buffer.byteLength(text), 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
   res.end(text);
 }
 
@@ -137,13 +291,30 @@ async function body(req: IncomingMessage): Promise<any> {
 // ---- A6: simple in-memory per-IP token bucket for lobby mutations.
 export interface RateLimitOptions { capacity: number; refillPerSecond: number }
 let rateLimit: RateLimitOptions | null = { capacity: 30, refillPerSecond: 1 };
+/** B3: `/start` honours a caller-supplied `seed` only when enabled (ALLOW_TEST_SEED=1 / `allowTestSeed`). */
+let allowTestSeed = false;
 const rateBuckets = new Map<string, { tokens: number; at: number }>();
 let lastRateSweep = Date.now();
 /** Concurrently connected observer sockets per table. */
 const MAX_SPECTATORS_PER_TABLE = 20;
 /** Issued spectator tokens retained per table; the oldest unconnected token is evicted beyond this. */
 const MAX_SPECTATOR_TOKENS = 50;
-function clientIp(req: IncomingMessage): string { return req.socket.remoteAddress ?? 'unknown'; }
+/** DEC-GAME-08: with TRUST_PROXY=1 the server sits behind exactly one trusted reverse proxy. */
+let trustProxy = false;
+/**
+ * Rate-limit key. Behind a trusted proxy, the X-Forwarded-For hop nearest this server (the rightmost entry, which
+ * the proxy itself appended) is used; entries to its left were supplied by the client and are ignored (spoofable).
+ */
+export function clientIp(req: IncomingMessage, trusted = trustProxy): string {
+  if (trusted) {
+    const raw = req.headers['x-forwarded-for'];
+    const header = Array.isArray(raw) ? raw.join(',') : raw;
+    const hops = (header ?? '').split(',').map((h) => h.trim()).filter(Boolean);
+    const nearest = hops[hops.length - 1];
+    if (nearest && nearest.length <= 64) return nearest;
+  }
+  return req.socket.remoteAddress ?? 'unknown';
+}
 function rateLimited(req: IncomingMessage, action: string): boolean {
   if (!rateLimit) return false;
   const key = `${clientIp(req)}|${action}`;
@@ -196,7 +367,12 @@ function viewerOf(table: TableRecord, token: string | null | undefined): Seat | 
   return spectatorOf(table, token) ? 'observer' : null;
 }
 function publicTable(table: TableRecord): unknown {
-  return { gameId: table.id, createdAt: table.createdAt, seats: { troupe: table.seats.troupe?.name ?? null, world: table.seats.world?.name ?? null }, started: table.state !== null, phase: table.state?.phase.kind ?? 'lobby', allowSpectators: Boolean(table.allowSpectators) };
+  return { gameId: table.id, createdAt: table.createdAt, seats: { troupe: table.seats.troupe?.name ?? null, world: table.seats.world?.name ?? null }, started: table.state !== null, phase: table.state?.phase.kind ?? 'lobby', allowSpectators: Boolean(table.allowSpectators), ...(table.legacy ? { legacy: true } : {}) };
+}
+
+/** Present only on legacy (view-only) tables: `{ legacy: true, legacyReason }`. */
+function legacyFields(table: TableRecord): { legacy?: true; legacyReason?: string } {
+  return table.legacy ? { legacy: true, legacyReason: table.legacyReason ?? 'unverifiable table record' } : {};
 }
 
 function newToken(): string { return randomBytes(18).toString('hex'); }
@@ -204,6 +380,23 @@ function newInvite(): string { return randomBytes(3).toString('hex').toUpperCase
 
 const db: CardDatabase = CardDatabase.load();
 const ctx: EngineContext = makeContext(db);
+/** sha256 of the canonical card + Situation data this engine plays with (B1 version stamp). */
+export const DATA_HASH = createHash('sha256').update(stableStringify({ cards: db.cards, situations: db.situations })).digest('hex');
+let stampCache: EngineStamp | undefined;
+/** Cache key for `verified`: any change of spec, card data or build re-verifies every table once. */
+function stampKey(): string { const st = engineStamp(); return `${st.specVersion}|${st.dataHash}|${st.gitSha ?? ''}`; }
+let replaysRun = 0;
+/** Test hook: number of load-time replays performed so far in this process. */
+export function replaysRunForTests(): number { return replaysRun; }
+function engineStamp(): EngineStamp {
+  if (stampCache) return stampCache;
+  let gitSha = process.env.GIT_SHA?.trim().slice(0, 40) || undefined;
+  if (!gitSha) {
+    try { gitSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: here, stdio: ['ignore', 'pipe', 'ignore'], timeout: 2000 }).toString().trim() || undefined; } catch { /* not a checkout (e.g. container) */ }
+  }
+  stampCache = { specVersion: SPEC_VERSION, dataHash: DATA_HASH, ...(gitSha ? { gitSha } : {}) };
+  return stampCache;
+}
 
 function send(socket: WebSocket, payload: unknown): void {
   if (socket.readyState === 1) socket.send(JSON.stringify(payload));
@@ -297,7 +490,7 @@ function clearTimer(tableId: string): void {
 
 function scheduleTimer(table: TableRecord): void {
   clearTimer(table.id);
-  if (!table.timerSeconds || !table.state || table.state.meta.status === 'ended') return;
+  if (!table.timerSeconds || !table.state || table.state.meta.status === 'ended' || table.legacy) return;
   const next = defaultCommandFor(table);
   if (!next) return;
   // Dry-run the default (reduce is pure): never arm a deadline the engine would refuse.
@@ -307,12 +500,12 @@ function scheduleTimer(table: TableRecord): void {
   table.deadlineAt = new Date(deadline).toISOString();
   timers.set(table.id, setTimeout(() => {
     const current = tables.get(table.id);
-    if (!current || !current.state) return;
+    if (!current || !current.state || current.legacy) return;
     const late = defaultCommandFor(current);
     if (!late) return;
     const result = reduce(ctx, current.state, late.command, late.seat === 'spectator' ? undefined : late.seat);
     if (result.ok) {
-      const candidate: TableRecord = { ...current, state: result.state, events: [...current.events, ...result.events] };
+      const candidate: TableRecord = { ...current, state: result.state, commands: appendCommand(current, late.seat === 'spectator' ? null : late.seat, late.command, 'timer') };
       if (save(candidate)) {
         Object.assign(current, candidate);
         scheduleTimer(current);
@@ -369,7 +562,7 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     res.end(payload);
     return true;
   }
-  if (url.pathname === '/health') { json(res, 200, { ok: true, tables: tables.size, specVersion: 'RC1.0.0' }); return true; }
+  if (url.pathname === '/health') { json(res, 200, { ok: true, tables: tables.size, specVersion: SPEC_VERSION, schemaVersion: SCHEMA_VERSION }); return true; }
   if (url.pathname === '/api/tables' && req.method === 'POST') {
     if (rateLimited(req, 'create')) return tooMany(res);
     const input = await body(req);
@@ -379,7 +572,7 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     const timerSeconds = Number.isFinite(rawTimer) ? Math.max(0, Math.min(300, Math.floor(rawTimer))) : 0;
     const troupeToken = newToken();
     const troupeReclaim = newToken().slice(0, 8).toUpperCase();
-    const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: troupeToken, reclaimCode: troupeReclaim }, world: null }, state: null, events: [], allowSpectators: Boolean(input.allowSpectators), spectatorTokens: [], timerSeconds, deadlineAt: null };
+    const table: TableRecord = { id, inviteCode: newInvite(), createdAt: new Date().toISOString(), seats: { troupe: { name, token: troupeToken, reclaimCode: troupeReclaim }, world: null }, state: null, schemaVersion: SCHEMA_VERSION, engine: engineStamp(), commands: [], allowSpectators: Boolean(input.allowSpectators), spectatorTokens: [], timerSeconds, deadlineAt: null };
     if (!save(table)) { json(res, 500, { error: 'could not persist table' }); return true; }
     tables.set(id, table);
     json(res, 201, { gameId: id, inviteCode: table.inviteCode, seat: 'troupe', token: table.seats.troupe!.token, reclaimCode: table.seats.troupe!.reclaimCode });
@@ -408,9 +601,14 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     if (!seat) { json(res, 403, { error: 'invalid seat token' }); return true; }
     if (!table.seats.world) { json(res, 409, { error: 'waiting for the second player' }); return true; }
     if (table.state) { json(res, 409, { error: 'game already started' }); return true; }
-    const seed = randomBytes(16).toString('hex');
-    const created = createGame(ctx, { gameId: table.id, seed, players: { troupe: table.seats.troupe!.name, world: table.seats.world.name } });
-    const candidate: TableRecord = { ...table, seed, state: created.state, events: created.events };
+    if (table.legacy) { json(res, 409, { error: `table is view-only (legacy): ${table.legacyReason ?? ''}` }); return true; }
+    // B3 test hook: a caller-chosen seed only when the operator opted in (ALLOW_TEST_SEED=1); never in production.
+    if (input.seed !== undefined && !allowTestSeed) { json(res, 400, { error: 'seed is not accepted by this server (test-only: ALLOW_TEST_SEED=1)' }); return true; }
+    if (input.seed !== undefined && (typeof input.seed !== 'string' || !input.seed || input.seed.length > 128)) { json(res, 400, { error: 'seed must be a non-empty string of at most 128 characters' }); return true; }
+    const seed: string = input.seed ?? randomBytes(16).toString('hex');
+    const setup: CreateGameOptions = { gameId: table.id, seed, players: { troupe: table.seats.troupe!.name, world: table.seats.world.name } };
+    const created = createGame(ctx, setup);
+    const candidate: TableRecord = { ...table, seed, state: created.state, schemaVersion: SCHEMA_VERSION, engine: engineStamp(), setup, commands: [] };
     if (!save(candidate)) { json(res, 500, { error: 'could not persist game start' }); return true; }
     Object.assign(table, candidate);
     scheduleTimer(table);
@@ -424,7 +622,7 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     if (!table) { json(res, 404, { error: 'unknown table' }); return true; }
     const viewer = viewerOf(table, url.searchParams.get('token'));
     if (!viewer) { json(res, 403, { error: 'invalid seat token' }); return true; }
-    json(res, 200, { gameId: table.id, seq: table.state?.log.seq ?? 0, deadlineAt: table.deadlineAt ?? null, state: table.state ? project(table.state, viewer) : null, legal: table.state && viewer !== 'observer' ? legalFor(db, table.state, viewer) : [] });
+    json(res, 200, { gameId: table.id, seq: table.state?.log.seq ?? 0, deadlineAt: table.deadlineAt ?? null, ...legacyFields(table), state: table.state ? project(table.state, viewer) : null, legal: table.state && viewer !== 'observer' && !table.legacy ? legalFor(db, table.state, viewer) : [] });
     return true;
   }
   const replayRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/replay$/);
@@ -435,7 +633,7 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     if (!viewer) { json(res, 403, { error: 'invalid seat token' }); return true; }
     // A2: the replay log is the engine-projected log (filtered + sanitised per viewer).
     const finalState = table.state ? project(table.state, viewer) : null;
-    json(res, 200, { gameId: table.id, seq: table.state?.log.seq ?? 0, viewer, events: finalState?.log.events ?? [], finalState });
+    json(res, 200, { gameId: table.id, seq: table.state?.log.seq ?? 0, viewer, ...legacyFields(table), events: finalState?.log.events ?? [], finalState });
     return true;
   }
   const reclaimRoute = url.pathname.match(/^\/api\/tables\/([^/]+)\/reclaim$/);
@@ -500,36 +698,71 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
 
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
+const BASE_SECURITY_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'no-referrer',
+  'x-frame-options': 'DENY',
+} as const;
+
+/**
+ * B3: CSP for served HTML. The built client is external module scripts + one stylesheet from /assets; inline
+ * scripts (the /dev page) are allowed by sha256 hash, computed from the file actually served. Styles allow
+ * 'unsafe-inline' (inline style attributes in the dev page; low risk). WebSocket is same-origin ('self').
+ */
+export function contentSecurityPolicy(html: string): string {
+  const hashes = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map((m) => `'sha256-${createHash('sha256').update(m[1] ?? '').digest('base64')}'`);
+  return [
+    "default-src 'self'",
+    `script-src 'self'${hashes.length ? ` ${[...new Set(hashes)].join(' ')}` : ''}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self' data:",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ');
+}
+
+function sendHtml(req: IncomingMessage, res: ServerResponse, html: Buffer): void {
+  res.writeHead(200, {
+    'content-type': MIME['.html']!, 'content-length': html.length, 'cache-control': 'no-cache',
+    'content-security-policy': contentSecurityPolicy(html.toString('utf8')), ...BASE_SECURITY_HEADERS,
+  });
+  res.end(req.method === 'HEAD' ? undefined : html);
+}
+
 function serveStatic(req: IncomingMessage, res: ServerResponse, url: URL): boolean {
   if (req.method !== 'GET' && req.method !== 'HEAD') return false;
   // Development table (single-file, no build required).
   if (url.pathname === '/dev') {
     const file = join(webRoot, 'index.html');
     if (!existsSync(file)) { res.writeHead(404); res.end('dev UI missing'); return true; }
-    const html = readFileSync(file);
-    res.writeHead(200, { 'content-type': MIME['.html']!, 'content-length': html.length });
-    res.end(req.method === 'HEAD' ? undefined : html);
+    sendHtml(req, res, readFileSync(file));
     return true;
   }
   // Production React client (apps/web/dist); falls back to the plain dev page if not built.
   if (url.pathname === '/' || url.pathname.startsWith('/assets/') || url.pathname === '/index.html') {
-    const built = join(webDist, url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\//, ''));
-    if (existsSync(built)) {
+    const built = resolve(webDist, url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\//, ''));
+    if (built.startsWith(webDist + sep) && existsSync(built)) {
       const data = readFileSync(built);
       const ext = built.slice(built.lastIndexOf('.'));
-      res.writeHead(200, { 'content-type': MIME[ext] ?? 'application/octet-stream', 'content-length': data.length });
+      if (ext === '.html') { sendHtml(req, res, data); return true; }
+      // Vite content-hashes every /assets file name, so they never change in place.
+      const cache = url.pathname.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache';
+      res.writeHead(200, { 'content-type': MIME[ext] ?? 'application/octet-stream', 'content-length': data.length, 'cache-control': cache, ...BASE_SECURITY_HEADERS });
       res.end(req.method === 'HEAD' ? undefined : data);
       return true;
     }
     if (url.pathname === '/') {
       const fallback = join(webRoot, 'index.html');
       if (!existsSync(fallback)) { res.writeHead(404); res.end('client not built'); return true; }
-      const html = readFileSync(fallback);
-      res.writeHead(200, { 'content-type': MIME['.html']!, 'content-length': html.length });
-      res.end(req.method === 'HEAD' ? undefined : html);
+      sendHtml(req, res, readFileSync(fallback));
       return true;
     }
-    res.writeHead(404); res.end('not found'); return true;
+    res.writeHead(404, { 'cache-control': 'no-store', ...BASE_SECURITY_HEADERS }); res.end('not found'); return true;
   }
   return false;
 }
@@ -540,6 +773,16 @@ export interface StartOptions {
   rateLimit?: RateLimitOptions | false;
   /** DAT-P1-2 test hook: replaces the startup data validation gate. */
   validateData?: () => DataValidationResult;
+  /** Use the trusted proxy's X-Forwarded-For hop for rate limiting (DEC-GAME-08). Default: env TRUST_PROXY=1. */
+  trustProxy?: boolean;
+  /** Accept `seed` on `/start` (test-only). Default: env ALLOW_TEST_SEED=1. */
+  allowTestSeed?: boolean;
+  /** WebSocket heartbeat interval (ms); a socket that misses one pong is terminated. Default 25 000. */
+  heartbeatMs?: number;
+  /** fsync table files and the data directory on every save. Default true; env FSYNC=off disables (dev/test only). */
+  fsync?: boolean;
+  /** Test hook: directory of the built client (default apps/web/dist). */
+  webDistDir?: string;
 }
 
 let dataValidated = false;
@@ -569,6 +812,11 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
   const nextDataRoot = options.dataDir ? resolve(options.dataDir) : dataRoot;
   const nextRateLimit = options.rateLimit !== undefined ? (options.rateLimit || null)
     : process.env.RATE_LIMIT === 'off' ? null : rateLimit;
+  const nextTrustProxy = options.trustProxy ?? process.env.TRUST_PROXY === '1';
+  const nextAllowTestSeed = options.allowTestSeed ?? process.env.ALLOW_TEST_SEED === '1';
+  const heartbeatMs = options.heartbeatMs ?? 25_000;
+  const nextDurable = options.fsync ?? process.env.FSYNC !== 'off';
+  const nextWebDist = options.webDistDir ? resolve(options.webDistDir) : webDist;
   const server = createServer(async (req, res) => {
     try {
       // SRV-P0-1: fixed base (never the client's Host header), parsed inside the try.
@@ -582,7 +830,9 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
       if (!res.headersSent) json(res, err instanceof HttpError ? err.statusCode : 500, { error: err instanceof HttpError ? err.message : 'internal error' });
     }
   });
-  const wss = new WebSocketServer({ noServer: true, maxPayload: 1_000_000 });
+  // B3: every frame carries the full projected state (~35 KB mid-game); permessage-deflate with context takeover
+  // shrinks it ~7×. Frames under 1 KB (pong, small errors) are sent uncompressed.
+  const wss = new WebSocketServer({ noServer: true, maxPayload: 1_000_000, perMessageDeflate: { threshold: 1024, concurrencyLimit: 10, zlibDeflateOptions: { level: 6 } } });
   // A1: a socket/server error (e.g. oversized frame, 1009) must never crash the process.
   wss.on('error', (err) => console.error('websocket server error', err));
   server.on('upgrade', (req, socket, head) => {
@@ -602,6 +852,8 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
     const viewer = viewerOf(table, url.searchParams.get('token'));
     if (!viewer) { socket.destroy(); return; }
     wss.handleUpgrade(req, socket, head, (ws) => {
+      alive.set(ws, true);
+      ws.on('pong', () => alive.set(ws, true));
       ws.on('error', (err) => {
         console.warn(`websocket error on table ${table.id}: ${err.message}`);
         ws.terminate();
@@ -614,7 +866,7 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
           return;
         }
         getSockets(table.id).set(OBSERVER, new Set([...(getSockets(table.id).get(OBSERVER) ?? []), ws]));
-        send(ws, { type: 'welcome', gameId: table.id, seat: 'observer', seq: table.state?.log.seq ?? 0, deadlineAt: table.deadlineAt ?? null, state: table.state ? project(table.state, 'observer') : null, legal: [] });
+        send(ws, { type: 'welcome', gameId: table.id, seat: 'observer', seq: table.state?.log.seq ?? 0, deadlineAt: table.deadlineAt ?? null, ...legacyFields(table), state: table.state ? project(table.state, 'observer') : null, legal: [] });
         ws.on('message', () => send(ws, { type: 'error', code: 'ILLEGAL_COMMAND', message: 'observers cannot issue commands' }));
         ws.on('close', () => removeSocket(table.id, OBSERVER, ws));
         return;
@@ -623,9 +875,9 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
       const token = url.searchParams.get('token')!;
       getSockets(table.id).set(seat, new Set([...(getSockets(table.id).get(seat) ?? []), ws]));
       send(ws, {
-        type: 'welcome', gameId: table.id, seat, seq: table.state?.log.seq ?? 0, deadlineAt: table.deadlineAt ?? null,
+        type: 'welcome', gameId: table.id, seat, seq: table.state?.log.seq ?? 0, deadlineAt: table.deadlineAt ?? null, ...legacyFields(table),
         state: table.state ? project(table.state, seat) : null,
-        legal: table.state ? legalFor(db, table.state, seat) : [],
+        legal: table.state && !table.legacy ? legalFor(db, table.state, seat) : [],
       });
       ws.on('message', (raw) => {
         try {
@@ -644,6 +896,9 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
             return;
           }
           if (!current.state) { return send(ws, { type: 'error', code: 'WRONG_PHASE', message: 'game not started' }); }
+          if (current.legacy) {
+            return send(ws, { type: 'error', commandId: typeof msg.commandId === 'string' ? msg.commandId : undefined, code: 'LEGACY_TABLE', message: `This table is view-only: it was recorded by an incompatible server version (${current.legacyReason ?? 'unverifiable record'}).` });
+          }
           if (msg.commandId !== undefined && (typeof msg.commandId !== 'string' || msg.commandId.length > 128)) {
             return send(ws, { type: 'error', code: 'BAD_REQUEST', message: 'commandId must be a string of at most 128 characters' });
           }
@@ -673,7 +928,7 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
           const candidate: TableRecord = {
             ...current,
             state: result.state,
-            events: [...current.events, ...result.events],
+            commands: appendCommand(current, seat, msg.command as Command, 'player'),
             commandLog: nextCommandLog,
           };
           if (!save(candidate)) {
@@ -695,16 +950,32 @@ export async function startServer(options: StartOptions = {}): Promise<{ server:
     // SRV-P3-5: a listen failure (EADDRINUSE, EACCES) rejects instead of crashing the process.
     const onListenError = (err: Error) => { wss.close(); rejectP(err); };
     server.once('error', onListenError);
-    server.listen(listenPort, options.host ?? '127.0.0.1', () => {
+    const listenHost = options.host ?? '127.0.0.1';
+    server.listen(listenPort, listenHost, () => {
       server.off('error', onListenError);
       dataRoot = nextDataRoot;
       rateLimit = nextRateLimit;
+      trustProxy = nextTrustProxy;
+      allowTestSeed = nextAllowTestSeed;
+      durableWrites = nextDurable;
+      webDist = nextWebDist;
       loadPersistedTables();
+      // B3: heartbeat. A socket that has not answered the previous ping is terminated; its 'close' handler
+      // removes it from the seat/observer sets, so dead observers stop counting toward the spectator cap.
+      const heartbeat = setInterval(() => {
+        for (const ws of wss.clients) {
+          if (alive.get(ws) === false) { ws.terminate(); continue; }
+          alive.set(ws, false);
+          try { ws.ping(); } catch { ws.terminate(); }
+        }
+      }, heartbeatMs);
+      heartbeat.unref();
       server.on('error', (err) => console.error('http server error', err));
       const address = server.address();
       const port = typeof address === 'object' && address ? address.port : listenPort;
-      console.log(`Night Over Wernford RC1.0 dev server listening on http://localhost:${port}`);
+      console.log(`Night Over Wernford RC1.0 server listening on http://${listenHost.includes(':') ? `[${listenHost}]` : listenHost}:${port}`);
       async function close() {
+        clearInterval(heartbeat);
         for (const id of [...timers.keys()]) clearTimer(id);
         for (const ws of wss.clients) ws.terminate();
         await new Promise<void>((r) => wss.close(() => r()));
@@ -724,7 +995,8 @@ if (isMain) {
   process.on('unhandledRejection', (reason) => { console.error('unhandled promise rejection:', reason); });
   const port = parsePort(process.env.PORT);
   if (port === undefined) { console.error(`invalid PORT ${JSON.stringify(process.env.PORT)}: expected an integer 0-65535`); process.exit(1); }
-  startServer({ port, dataDir: process.env.DATA_DIR || undefined }).then(({ close }) => {
+  // HOST: default 127.0.0.1 (dev); containers set HOST=0.0.0.0 (see DEPLOY.md).
+  startServer({ port, host: process.env.HOST || undefined, dataDir: process.env.DATA_DIR || undefined }).then(({ close }) => {
     let closing = false;
     const shutdown = (signal: string) => {
       if (closing) return;
