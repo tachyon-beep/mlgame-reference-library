@@ -49,3 +49,19 @@ export function openRoute(state: GameState): { route: 'A'|'B'; requirements: { c
 }
 
 export type { GameState, Seat } from '../../src/index.ts';
+
+export function resolveDawn(state: GameState): GameState {
+  let s = state;
+  let guard = 0;
+  while (guard++ < 30 && s.phase.kind === 'dawn') {
+    if (s.phase.stage === 'refill' && s.queue.length > 0) s = apply(s, { type: 'ChooseDawnRefill', queueCardId: s.queue[0]! }, 'world');
+    else if (s.phase.stage === 'recovery' && s.pending.recovery) {
+      if (!s.pending.recovery.placed) s = apply(s, { type: 'PlaceReservedPermanents', assignments: s.reserve.map((r) => ({ permanentId: r.id, situationId: null })) }, 'world');
+      const rec: any = s.pending.recovery;
+      if (rec && rec.plans.troupe === null) s = apply(s, { type: 'RecoveryPlanDestinations', assignments: [] }, 'troupe');
+      const rec2: any = s.pending.recovery;
+      if (rec2 && rec2.plans.world === null) s = apply(s, { type: 'RecoveryPlanDestinations', assignments: [] }, 'world');
+    } else break;
+  }
+  return s;
+}

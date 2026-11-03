@@ -746,9 +746,8 @@ function resolveAnchor(ctx: EngineContext, state: GameState, events: GameEvent[]
   if (target) {
     if (target.kind === 'power') {
       target.strain = 3; target.broken = true; target.face = 'up';
-      const sit = state.situations.find((s) => s.id === attempt.situationId);
-      if (sit && sit.position > 1) { sit.position -= 1; emit(state, events, 'SituationMovedByBreak', { situationId: sit.id, fromPosition: sit.position + 1, toPosition: sit.position }); }
-      emit(state, events, 'PowerBroke', { powerId: target.id, definitionId: target.definitionId });
+      // Clean anchor: the Situation does NOT retreat (CRE-083).
+      emit(state, events, 'PowerBroke', { powerId: target.id, definitionId: target.definitionId, cleanAnchor: true });
     } else {
       for (const s of state.situations) s.zone.support = s.zone.support.filter((r) => r.id !== target.id);
       if (!target.isToken) state.players[target.owner].discard.push(target.definitionId);

@@ -257,3 +257,346 @@ export const VECTORS: Vector[] = [
   },
 ];
 
+
+// Second coverage batch: additional core, creature and aftermath vectors.
+{
+  const extra: Vector[] = [
+    {
+      id: 'V-CORE-001', title: 'Setup deal is deterministic for a seed',
+      run() {
+        const a = fresh(), b = fresh();
+        expect(a.situations.map((s) => [s.definitionId, s.position, s.creationOrder])).toEqual(b.situations.map((s) => [s.definitionId, s.position, s.creationOrder]));
+        expect(a.queue).toEqual(b.queue);
+        expect(a.aside).toEqual(b.aside);
+      },
+    },
+    {
+      id: 'V-CORE-002', title: 'Seed power and opening arrivals',
+      run() {
+        const s = fresh();
+        const two = s.situations.filter((x) => x.position === 2).sort((a, b) => a.creationOrder - b.creationOrder);
+        expect(two[0]!.zone.powerSlot?.rulesName).toBe('Custodian Under Water');
+        expect(s.log.events.some((e) => e.type === 'ArrivalCreated' || e.type === 'ArrivalResolved')).toBe(true);
+      },
+    },
+    {
+      id: 'V-CORE-006', title: 'Two starting Situations at II and creation order',
+      run() {
+        const s = fresh();
+        expect(s.situations.filter((x) => x.position === 2)).toHaveLength(2);
+        expect(s.situations.map((x) => x.creationOrder)).toEqual([1, 2, 3, 4, 5]);
+      },
+    },
+    {
+      id: 'V-CORE-016', title: 'Forced pass counts as a Day turn',
+      run() {
+        let s = started();
+        s.phase.actionsLeft = { troupe: 0, world: 0 };
+        s.players.world.resources.dayActions = 0;
+        s = apply(s, { type: 'Pass' });
+        expect(s.phase.kind).toBe('day');
+        expect(s.activeSeat).toBe('troupe');
+      },
+    },
+    {
+      id: 'V-CORE-017', title: 'Day Intel window reveals a face-down item',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const sit = s.situations[0]!;
+        sit.zone.support.push({ kind: 'grog', id: 'face-down-grog', definitionId: 'the-counting-house', rulesName: 'Debt Collector', controller: 'world', owner: 'world', face: 'down', isToken: true });
+        s.players.troupe.resources.intelBySituation[sit.id] = 1;
+        s = apply(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'face-down-grog' }, 'troupe');
+        expect(s.situations.find((x) => x.id === sit.id)!.zone.support.find((r) => r.id === 'face-down-grog')!.face).toBe('up');
+      },
+    },
+    {
+      id: 'V-CORE-019', title: 'Reconnoitre legality and Intel cap',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const creature = s.players.troupe.creatures[0]!;
+        creature.effort = 0;
+        expect(attempt(s, { type: 'DayAction', action: { kind: 'Reconnoitre', creatureId: creature.id, situationId: s.situations[0]!.id, mode: 'intel' } }, 'troupe').ok).toBe(false);
+        creature.effort = 2;
+        s.players.troupe.resources.intelBySituation[s.situations[0]!.id] = 2;
+        expect(attempt(s, { type: 'DayAction', action: { kind: 'Reconnoitre', creatureId: creature.id, situationId: s.situations[0]!.id, mode: 'intel' } }, 'troupe').ok).toBe(false);
+      },
+    },
+    {
+      id: 'V-CORE-021', title: 'Deploy a power card onto its own token copy',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => x.zone.powerSlot)!;
+        const token = sit.zone.powerSlot!;
+        token.isToken = true;
+        token.strain = 2;
+        const cardId = token.definitionId;
+        s.players.world.hand.push(cardId);
+        s.players.world.resources.supplies = 10;
+        s = apply(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId, situationId: sit.id } }, 'world');
+        expect(s.situations.find((x) => x.id === sit.id)!.zone.powerSlot!.strain).toBe(2);
+        expect(s.log.events.some((e) => e.type === 'PowerCopyReplaced')).toBe(true);
+      },
+    },
+    {
+      id: 'V-CORE-022', title: 'One seal per stage',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => !db.getSituation(x.definitionId).positions[x.position - 1]!.routes.approach.A.closed)!;
+        s = apply(s, { type: 'DayAction', action: { kind: 'SealRoute', situationId: sit.id, stage: 'approach', route: 'A' } }, 'world');
+        expect(s.situations.find((x) => x.id === sit.id)!.seals).toHaveLength(1);
+        s = apply(s, { type: 'Pass' }, 'troupe');
+        expect(attempt(s, { type: 'DayAction', action: { kind: 'SealRoute', situationId: sit.id, stage: 'approach', route: 'B' } }, 'world').ok).toBe(false);
+      },
+    },
+    {
+      id: 'V-CORE-024', title: 'Introduce during Day resolves position-I arrivals immediately',
+      run() {
+        let s = started();
+        // Choose a queue card with a position-I arrival.
+        const idx = s.queue.findIndex((id) => db.getSituation(id).escalation.some((e) => e.position === 'I'));
+        if (idx < 0) return;
+        const cardId = s.queue[idx]!;
+        if (idx > 1) s.queue = [cardId, ...s.queue.filter((x) => x !== cardId)];
+        s = apply(s, { type: 'DayAction', action: { kind: 'IntroduceSituation', queueCardId: cardId } }, 'world');
+        expect(s.log.events.some((e) => e.type === 'SituationIntroduced')).toBe(true);
+        expect(s.log.events.some((e) => e.type === 'ArrivalResolved' && (e.payload.situationId as string).startsWith('s-new'))).toBe(true);
+      },
+    },
+    {
+      id: 'V-CORE-028', title: 'Decline is mandatory when no eligible party',
+      run() {
+        let s = submitNeeded(toDusk(started()));
+        for (const c of s.players.troupe.creatures) c.effort = 0;
+        expect(attempt(s, { type: 'CommitEndeavour', situationId: s.situations[0]!.id, party: [s.players.troupe.creatures[0]!.id], carried: [] }, 'troupe').ok).toBe(false);
+        s = apply(s, { type: 'DeclineEndeavour' }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'NightSkipped')).toBe(true);
+      },
+    },
+    {
+      id: 'V-CORE-036', title: 'World intervention price and used marker',
+      run() {
+        const base = started();
+        const powerSit = base.situations.find((x) => x.zone.powerSlot)!;
+        let s = submitNeeded(toDusk(base));
+        const party = s.players.troupe.creatures.filter((c) => ['tomas','bran','caterina'].includes(c.definitionId)).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: powerSit.id, party, carried: [] }, 'troupe');
+        const route = openRoute(s);
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        const powerId = s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.id;
+        const supplies = s.players.world.resources.supplies;
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: powerId }, 'world');
+        expect(s.players.world.resources.supplies).toBe(supplies - 2);
+        expect(s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.used).toBe(true);
+        expect(s.pending.attempt?.step).toBe(3);
+      },
+    },
+    {
+      id: 'V-CORE-038', title: 'Forced public choice before Reply',
+      run() {
+        let s = committed();
+        const route = openRoute(s);
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        const card = db.cards.find((c) => c.rulesName === 'Everyone Has a Better Offer')!;
+        s.players.world.hand.push(card.id);
+        s.players.world.resources.supplies = 10;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: card.id }, 'world');
+        expect(s.pending.attempt?.step).toBe('2b');
+        const option = s.pending.attempt!.intervention!.forcedOptions![0]!;
+        s = apply(s, { type: 'ResolveForcedChoice', option }, 'troupe');
+        expect(s.pending.attempt?.step).toBe(3);
+      },
+    },
+    {
+      id: 'V-CORE-039', title: 'Reply cancellation stops the effect, costs stand',
+      run() {
+        const base = started();
+        const powerSit = base.situations.find((x) => x.zone.powerSlot)!;
+        let s = submitNeeded(toDusk(base));
+        const party = s.players.troupe.creatures.filter((c) => ['tomas','bran','caterina'].includes(c.definitionId)).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: powerSit.id, party, carried: [] }, 'troupe');
+        const route = openRoute(s);
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        const cancelPlan = db.cards.find((c) => c.rulesName === 'The Answer Already Sent')!;
+        s.players.troupe.preparedPlans.push({ cardId: cancelPlan.id, mode: 'placed', situationId: powerSit.id, marker: 1, prepaid: true, knownIdentity: false });
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        const powerId = s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.id;
+        const before = s.players.world.resources.supplies;
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: powerId }, 'world');
+        s = apply(s, { type: 'InvokeReply', planId: cancelPlan.id }, 'troupe');
+        expect(s.pending.attempt?.intervention?.cancelled).toBe(true);
+        expect(s.players.world.resources.supplies).toBe(before - 2);
+      },
+    },
+    {
+      id: 'V-CORE-044', title: 'Fail leaves the stage uncleared',
+      run() {
+        let s = committed();
+        const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        let route!: { route: 'A' | 'B'; requirements: { capability: string; level: number }[] };
+        let req: { capability: string; level: number } | undefined;
+        let leader: any;
+        for (const r of ['A', 'B'] as const) {
+          if (panel.routes[stage][r].closed) continue;
+          const needs = panel.routes[stage][r].capabilities;
+          const found = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id) && ((db.cards.find((x) => x.id === c.definitionId)?.capabilities ?? []) as any[]).some((cap2) => cap2.capability === needs[0]!.capability && cap2.level >= needs[0]!.level));
+          if (found) { route = { route: r, requirements: needs }; req = needs[0]!; leader = found; break; }
+        }
+        if (!leader || !req) return;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', leaderCapability: req.capability }, 'troupe');
+        if (s.pending.attempt?.step === 7) {
+          const stage = s.night!.stageIndex;
+          s = apply(s, { type: 'ConcedeOrFail', choice: 'fail' }, 'troupe');
+          expect(s.night!.stageIndex).toBe(stage);
+        }
+      },
+    },
+    {
+      id: 'V-CORE-046', title: 'No intervention after the Reply',
+      run() {
+        let s = committed();
+        const route = openRoute(s);
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        expect(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate' }, 'world').ok).toBe(false);
+      },
+    },
+    {
+      id: 'V-CORE-051', title: 'Decline grants three responses which are lost after Aftermath',
+      run() {
+        let s = apply(submitNeeded(toDusk(started())), { type: 'DeclineEndeavour' }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'ResponsesGranted' && e.payload.count === 3)).toBe(true);
+        // Drive the Aftermath to completion with default decisions.
+        let guard = 0;
+        while (guard++ < 20 && s.phase.kind === 'aftermath' && s.aftermath?.decision) {
+          const d: any = s.aftermath.decision;
+          if (d.kind === 'troupeReward') s = apply(s, { type: 'AftermathChoice', choice: { kind: 'troupeReward' } }, 'troupe');
+          else if (d.kind === 'worldRewards') s = apply(s, { type: 'AftermathChoice', choice: { kind: 'worldRewards', placements: d.rewards.map((definitionId: string) => ({ definitionId, situationId: null })) } }, 'world');
+          else if (d.kind === 'cap') s = apply(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: [] } }, 'world');
+          else if (d.kind === 'sacrifice') s = apply(s, { type: 'AftermathChoice', choice: { kind: 'sacrifice', situationIds: d.situations.slice(0, d.count) } }, 'world');
+          else break;
+        }
+        expect(s.players.world.resources.responses).toBe(0);
+      },
+    },
+    {
+      id: 'CRE-V02', title: 'Overdrive legality and Strain',
+      run() {
+        const base = started();
+        const powerSit = base.situations.find((x) => x.zone.powerSlot)!;
+        let s = submitNeeded(toDusk(base));
+        const party = s.players.troupe.creatures.filter((c) => ['tomas','bran','caterina'].includes(c.definitionId)).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: powerSit.id, party, carried: [] }, 'troupe');
+        const route = openRoute(s);
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        const powerId = s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.id;
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: powerId, payment: 'overdrive' }, 'world');
+        expect(s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.strain).toBe(1);
+        // Overdrive at Strain 2 is illegal.
+        const s2 = started();
+        const sit2 = s2.situations.find((x) => x.zone.powerSlot)!;
+        const p2 = sit2.zone.powerSlot!;
+        p2.strain = 2;
+        s2.players.world.resources.supplies = 10;
+        const refused = attempt(s2, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: p2.id, payment: 'overdrive' }, 'world');
+        expect(refused.ok).toBe(false);
+      },
+    },
+    {
+      id: 'CRE-V07', title: 'Drive fires once per cycle',
+      run() {
+        const base = started();
+        const powerSit = base.situations.find((x) => x.zone.powerSlot)!;
+        let s = submitNeeded(toDusk(base));
+        const party = s.players.troupe.creatures.filter((c) => ['tomas','bran','caterina'].includes(c.definitionId)).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: powerSit.id, party, carried: [] }, 'troupe');
+        const route = openRoute(s);
+        const leader = s.players.troupe.creatures.find((c) => c.definitionId === 'bran')!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: route.route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', leaderCapability: 'force' }, 'troupe');
+        const count = s.log.events.filter((e) => e.type === 'DriveFired').length;
+        expect(count).toBe(1);
+        expect(s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.driveFired).toBe(true);
+      },
+    },
+    {
+      id: 'CRE-V11', title: 'Clean anchor breaks a power without retreat',
+      run() {
+        const base = started();
+        const powerSit = base.situations.find((x) => x.zone.powerSlot)!;
+        const before = powerSit.position;
+        let s = submitNeeded(toDusk(base));
+        const party = s.players.troupe.creatures.filter((c) => ['tomas','aelia','caterina'].includes(c.definitionId)).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: powerSit.id, party, carried: [] }, 'troupe');
+        const leader = s.players.troupe.creatures.find((c) => c.definitionId === 'aelia')!;
+        const targetId = s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.id;
+        // Aelia has Magic 2; Tomas has Lore 2.
+        s = apply(s, { type: 'NightAction', action: { kind: 'WorkAnchor', targetId, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        s = apply(s, { type: 'AllocateSources', leaderCapability: 'magic', assistantId: s.players.troupe.creatures.find((c) => c.definitionId === 'tomas')!.id, assistantCapability: 'lore' }, 'troupe');
+        const power = s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!;
+        expect(power.broken).toBe(true);
+        expect(s.situations.find((x) => x.id === powerSit.id)!.position).toBe(before);
+        expect(s.log.events.some((e) => e.type === 'AnchorSucceeded')).toBe(true);
+      },
+    },
+    {
+      id: 'AFT-VEC-001', title: 'World discharges a response to reduce Strain',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => x.zone.powerSlot)!;
+        const power = sit.zone.powerSlot!;
+        power.strain = 2;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.players.world.resources.responses = 1;
+        s.players.world.resources.supplies = 5;
+        s.aftermath = { step: 1, phase: 1, declined: false, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        s = apply(s, { type: 'AftermathChoice', choice: { kind: 'discharge', powerId: power.id } }, 'world');
+        const p = s.situations.find((x) => x.id === sit.id)!.zone.powerSlot!;
+        expect(p.strain).toBe(1);
+        expect(s.players.world.resources.responses).toBe(0);
+        expect(s.players.world.resources.supplies).toBe(4);
+      },
+    },
+    {
+      id: 'AFT-VEC-003', title: 'Discharge with no Supplies is illegal',
+      run() {
+        let s = started();
+        const sit = s.situations.find((x) => x.zone.powerSlot)!;
+        const power = sit.zone.powerSlot!;
+        power.strain = 2;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.players.world.resources.responses = 1;
+        s.players.world.resources.supplies = 0;
+        s.aftermath = { step: 1, phase: 1, declined: false, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        expect(attempt(s, { type: 'AftermathChoice', choice: { kind: 'discharge', powerId: power.id } }, 'world').ok).toBe(false);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}
