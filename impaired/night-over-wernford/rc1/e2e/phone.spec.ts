@@ -13,7 +13,7 @@ test('phone portrait lobby and waiting table fit the viewport', async ({ page })
   expect(overflow2).toBe(false);
 });
 
-test('CLIENT-UX-VEC-100 phone portrait can create, start and finish setup', async ({ page }) => {
+test('phone portrait can create, start and finish setup', async ({ page }) => {
   test.setTimeout(60_000);
   await page.goto('/');
   await page.getByLabel('Display name').fill('PhoneHotseat');
