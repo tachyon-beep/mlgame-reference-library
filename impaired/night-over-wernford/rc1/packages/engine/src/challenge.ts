@@ -5,7 +5,7 @@ import type {
 } from './types.ts';
 import { enterAftermath } from './phases.ts';
 import { runCompulsoryChain } from './compulsory.ts';
-import { cleanupAttachments, resolveArrivals } from './phases.ts';
+import { applyReveal, cleanupAttachments, resolveArrivals, revealTargetAt } from './phases.ts';
 import { globalPanelState, panelBarredTools, situationKeywords } from './panelEffects.ts';
 import { findPreparedPlan, revealEventType, takeFromHand } from './cards.ts';
 import { nightActionWindowMatches, windowProblem, type WindowEnv } from './windows.ts';
@@ -306,20 +306,24 @@ export function handleNightDeclaration(ctx: EngineContext, state: GameState, act
     return commit(local, events);
   }
   if (act.kind === 'Reconnoitre' || act.kind === 'Regroup') {
+    let revealItemId: string | undefined;
     const person = local.players.troupe.creatures.find((c) => c.id === act.personId);
     if (!person) return fail(state, 'ILLEGAL_TARGET', 'Unknown person.');
     if (act.kind === 'Regroup' && !night.party.includes(person.id)) return fail(state, 'ILLEGAL_TARGET', 'Regroup targets a committed person.');
     if (act.kind === 'Reconnoitre') {
       if ((person.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'No available effort.');
+      if (person.stunned) return fail(state, 'ILLEGAL_TARGET', 'A Stunned person cannot spend effort.');
       if (act.mode === 'intel' && (local.players.troupe.resources.intelBySituation[sit.id] ?? 0) >= 2) return fail(state, 'ILLEGAL_COMMAND', 'Intel cap reached at that Situation.');
       if (act.mode === 'reveal') {
-        const item = act.itemId ? [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : [])].find((r) => r.id === act.itemId && r.face === 'down') : sit.zone.support.find((r) => r.face === 'down');
-        if (!item) return fail(state, 'ILLEGAL_TARGET', 'No face-down item to reveal.');
+        const target = revealTargetAt(local, sit, act.itemId);
+        if (!target) return fail(state, 'ILLEGAL_TARGET', 'No face-down item to reveal.');
+        // Fix the declared item now (manual ch. 4: declare the target, mode and person).
+        revealItemId = target.kind === 'piece' ? target.piece.id : (target.plan.instanceId ?? target.plan.cardId);
       }
     }
     night.beatsRemaining -= 1;
     emit(local, events, 'BeatSpent', { beatsRemaining: night.beatsRemaining });
-    local.pending.nightAction = { kind: act.kind === 'Regroup' ? 'regroup' : 'reconnoitre', personId: person.id, ...(act.kind === 'Reconnoitre' ? { mode: act.mode, ...(act.itemId ? { itemId: act.itemId } : {}) } : {}) };
+    local.pending.nightAction = { kind: act.kind === 'Regroup' ? 'regroup' : 'reconnoitre', personId: person.id, ...(act.kind === 'Reconnoitre' ? { mode: act.mode, ...(revealItemId ? { itemId: revealItemId } : {}) } : {}) };
     local.activeSeat = 'troupe';
     emit(local, events, act.kind === 'Regroup' ? 'RegroupDeclared' : 'ReconnoitreDeclared', { personId: person.id });
     emit(local, events, 'ReplyWindowOpened', { action: act.kind });
@@ -354,6 +358,9 @@ export function handleNightDeclaration(ctx: EngineContext, state: GameState, act
     if (target.kind === 'power' && target.broken) return fail(state, 'ILLEGAL_TARGET', 'The power is already broken.');
     let anchorPair: { a: string; b: string } | undefined;
     if (target.kind === 'grog') {
+      // Only a grog whose profile has an anchor (a World grog, manual ch. 11) uses the declared pair;
+      // Troupe grogs have no anchor (C3-7).
+      if (target.controller !== 'world') return fail(state, 'ILLEGAL_TARGET', 'That grog has no anchor.');
       const pair = act.grogPair;
       const caps = ['lockwork','stealth','influence','force','lore','magic'];
       if (!pair || pair.a === pair.b || !caps.includes(pair.a) || !caps.includes(pair.b)) return fail(state, 'ILLEGAL_TARGET', 'Declare two different capabilities at 1 for the grog anchor.');
@@ -551,9 +558,12 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   } else if (sourceKind === 'complicate') {
     suppliesCost = 2;
     eff = { addClauses: [], prevented: false, negates: false, counterMagic: false, stun: false, cancel: false, satisfy: false, forcedOptions: [], forcedEffects: [], forcedOptionMap: {} };
-    if (a.kind === 'anchor') return fail(state, 'ILLEGAL_COMMAND', 'Complicate cannot affect an anchor attempt.');
-    const chosen = choices.capability ? baseRequirements.find((c) => c.capability === String(choices.capability)) : baseRequirements[0];
-    if (!chosen || chosen.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'Complicate cannot legally change that requirement.');
+    // Manual ch. 4: raise one existing requirement of a Challenge or anchor attempt by 1 (max 3);
+    // Example 4 Complicates a Hob's declared anchor pair. The World names the clause (C3-3).
+    if (!choices.capability) return fail(state, 'ILLEGAL_TARGET', 'Name the existing requirement Complicate raises.');
+    const chosen = baseRequirements.find((c) => c.capability === String(choices.capability));
+    if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Complicate can only raise an existing requirement.');
+    if (chosen.level >= 3) return fail(state, 'ILLEGAL_COMMAND', 'That requirement is already at 3; Complicate would not change it.');
     eff.raise = { capability: chosen.capability, amount: 1 };
   } else return fail(state, 'ILLEGAL_COMMAND', 'Unknown intervention source.');
 
@@ -640,10 +650,25 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
   }
   // Named choices required by the printed effect.
   if (ef.stun) {
+    // Manual ch. 5 "Stun": a committed non-leader crew member with available effort, or an unused
+    // carried tool; either way offering a positive capability matching the declared route (C3-7).
     const targetId = choices.targetId ? String(choices.targetId) : '';
-    const target = local.players.troupe.creatures.find((c) => c.id === targetId);
-    if (!target || !local.night!.party.includes(targetId)) return fail(state, 'ILLEGAL_TARGET', 'Name a committed Stun target.');
     if (targetId === a.leaderId) return fail(state, 'ILLEGAL_TARGET', 'The leader can never be Stunned.');
+    const matches = (caps: Clause[]) => caps.some((c) => c.level > 0 && baseRequirements.some((r) => r.capability === c.capability));
+    const person = local.night!.party.includes(targetId) ? local.players.troupe.creatures.find((c) => c.id === targetId) : undefined;
+    // A carried Troupe grog "counts as a carried tool for every rule, including Stun" (manual ch. 11).
+    const tool = local.night!.carried.includes(targetId) ? local.equipment.find((t) => t.id === targetId) : undefined;
+    const grog = local.night!.carried.includes(targetId) ? local.covenant.grogs.find((g) => g.id === targetId) : undefined;
+    if (person) {
+      if ((person.effort ?? 0) < 1 || person.stunned) return fail(state, 'ILLEGAL_TARGET', 'The Stun target must have available effort.');
+      if (!matches((cardOf(ctx, person.definitionId)?.capabilities ?? []) as Clause[])) return fail(state, 'ILLEGAL_TARGET', 'The Stun target must offer a capability matching the route.');
+    } else if (tool) {
+      if (tool.used || tool.stunned) return fail(state, 'ILLEGAL_TARGET', 'Stun an unused carried tool.');
+      if (!matches(toolCapabilities(ctx, tool))) return fail(state, 'ILLEGAL_TARGET', 'The Stun target must offer a capability matching the route.');
+    } else if (grog) {
+      if (grog.used || grog.stunned) return fail(state, 'ILLEGAL_TARGET', 'Stun an unused carried grog.');
+      if (!matches(grogCapabilities(ctx, local, grog))) return fail(state, 'ILLEGAL_TARGET', 'The Stun target must offer a capability matching the route.');
+    } else return fail(state, 'ILLEGAL_TARGET', 'Name a committed non-leader or an unused carried tool to Stun.');
   }
   // A printed suppression capability is fixed; the World cannot retarget it (C2-5).
   const suppressCapability = ef.suppress ? (ef.suppress.capability ?? (choices.capability ? String(choices.capability) : undefined)) : undefined;
@@ -871,7 +896,7 @@ function applyStep4(ctx: EngineContext, state: GameState, events: GameEvent[]): 
   emit(state, events, 'InterventionApplied', { ...(iv ?? {}) });
   if (iv) {
     if (iv.stunTargetId) {
-      const target = state.players.troupe.creatures.find((c) => c.id === iv.stunTargetId) ?? state.situations.flatMap((s) => s.zone.support).find((c) => c.id === iv.stunTargetId);
+      const target = state.players.troupe.creatures.find((c) => c.id === iv.stunTargetId) ?? state.equipment.find((t) => t.id === iv.stunTargetId) ?? state.covenant.grogs.find((g) => g.id === iv.stunTargetId);
       if (target) { target.stunned = true; emit(state, events, 'StunApplied', { targetId: target.id }); }
     }
     if (iv.contain) {
@@ -950,6 +975,12 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
   const leaderCap = leaderCaps.find((c) => c.capability === cmd.leaderCapability);
   if (!leaderCap) return fail(state, 'ILLEGAL_TARGET', 'Leader cannot contribute that capability.');
   if (leader.stunned) return fail(state, 'ILLEGAL_TARGET', 'The leader is Stunned.');
+  // The Last Contingency: "choose one capability clause in the current requirements" at final
+  // allocation (a later break may still remove it; the choice then satisfies nothing).
+  if (a.reply?.mode === 'satisfy') {
+    const cap = cmd.clauseAnswerCapability;
+    if (!cap || !(a.requirements ?? []).some((c) => c.capability === cap)) return fail(state, 'ILLEGAL_COMMAND', 'Choose a capability clause in the current requirements for the Reply.');
+  }
   const active = a.intervention && !a.intervention.cancelled ? a.intervention : undefined;
   const suppress = active?.suppress;
   const leaderSuppressed = Boolean(suppress?.scope === 'person' && suppress.targetId === leader.id && (!suppress.capability || suppress.capability === cmd.leaderCapability));
@@ -973,6 +1004,8 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
   let carriedExternal = false;
   if (cmd.externalId) {
     if (a.reply?.reservesExternal && cmd.externalId !== a.reply.planId) return fail(state, 'ILLEGAL_TARGET', 'The Reply Plan reserves the external slot.');
+    // A contribution Reply "uses the one external slot" (e.g. Hold the Result Together): no tool or grog may join (C3-7).
+    if (a.reply?.mode === 'contribute' && cmd.externalId !== a.reply.planId) return fail(state, 'ILLEGAL_TARGET', 'The Reply Plan uses the external slot.');
     if (a.reply?.reservesExternal && cmd.externalId === a.reply.planId) {
       // Clause-answer Reply: the slot is reserved but contributes no capability.
     } else {
@@ -984,6 +1017,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     const grog = local.covenant.grogs.find((g) => g.id === cmd.externalId);
     if (tool) {
       if (!night.carried.includes(tool.id) || tool.used) return fail(state, 'ILLEGAL_TARGET', 'Carried unused tool required.');
+      if (tool.stunned) return fail(state, 'ILLEGAL_TARGET', 'A Stunned tool cannot contribute.');
       const caps = (toolCapabilities(ctx, tool) ?? []);
       const chosen = cmd.externalCapability ? caps.find((c) => c.capability === cmd.externalCapability) : caps[0];
       if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Tool cannot contribute that capability.');
@@ -994,6 +1028,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
       carriedExternal = true;
     } else if (grog) {
       if (!night.carried.includes(grog.id) || grog.used) return fail(state, 'ILLEGAL_TARGET', 'Carried unused grog required.');
+      if (grog.stunned) return fail(state, 'ILLEGAL_TARGET', 'A Stunned grog cannot contribute.');
       const caps = grogCapabilities(ctx, local, grog);
       const chosen = cmd.externalCapability ? caps.find((c) => c.capability === cmd.externalCapability) : caps[0];
       if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Grog cannot contribute that capability.');
@@ -1026,8 +1061,10 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     emit(local, events, 'FatigueGained', { creatureId: person.id, source: 'push' });
   } else if (cmd.boost === 'vis') {
     if (local.players.troupe.resources.vis < 1) return fail(state, 'ILLEGAL_COMMAND', 'No Vis to spend.');
-    const target = cmd.boostTargetId ? sources.find((s) => s.id === cmd.boostTargetId && s.capability === 'magic') : sources.find((s) => s.capability === 'magic');
-    if (!target) return fail(state, 'ILLEGAL_TARGET', 'Vis boost needs a Magic contribution.');
+    // Manual ch. 5 "Boost": Vis adds 1 to a person's Magic contribution (not a tool, grog or Plan) (C3-7).
+    const personal = (s: AttemptSource) => (s.kind === 'leader' || s.kind === 'assistant') && s.capability === 'magic';
+    const target = cmd.boostTargetId ? sources.find((s) => s.id === cmd.boostTargetId && personal(s)) : sources.find(personal);
+    if (!target) return fail(state, 'ILLEGAL_TARGET', "Vis boost needs a person's Magic contribution.");
     local.players.troupe.resources.vis -= 1;
     target.level += 1;
     emit(local, events, 'VisSpent', { amount: 1 });
@@ -1074,14 +1111,8 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
   // Step 6/7: evaluate requirements.
   const requirements = currentRequirements(ctx, local, a);
   a.requirements = requirements;
-  let unmet = unmetClauses(requirements, sources);
-  if (a.reply?.mode === 'satisfy') {
-    const cap = cmd.clauseAnswerCapability;
-    if (!cap) return fail(state, 'ILLEGAL_COMMAND', 'Choose a capability clause for the Reply.');
-    a.reply.satisfiesCapability = cap;
-    const idx = unmet.findIndex((c) => c.capability === cap);
-    if (idx >= 0) unmet = unmet.filter((_, i) => i !== idx);
-  }
+  if (a.reply?.mode === 'satisfy') a.reply.satisfiesCapability = cmd.clauseAnswerCapability;
+  const unmet = unmetAfterAnswer(requirements, sources, a);
   emit(local, events, 'RequirementsRead', { requirements, unmet });
   if (a.kind === 'anchor') {
     const clean = unmet.length === 0;
@@ -1122,6 +1153,16 @@ function grogCapabilities(ctx: EngineContext, state: GameState, grog: PermanentR
   const card = cardOf(ctx, grog.definitionId);
   const opts = (card?.grogProfile as any)?.options as Clause[] | undefined;
   return opts?.map((o) => ({ capability: String(o.capability), level: Number(o.level ?? 1) })) ?? [{ capability: 'lore', level: 1 }];
+}
+
+/** Unmet clauses at the final check, after a clause-answer Reply (The Last Contingency): a clause
+ * of the chosen capability counts as satisfied at its current level; if that capability is absent
+ * from the current requirements it satisfies nothing. Shared by step 6 and the step-7 concession so
+ * a satisfied clause is never conceded (C3-1). */
+function unmetAfterAnswer(requirements: Clause[], sources: AttemptSource[], a: AttemptState): Clause[] {
+  const unmet = unmetClauses(requirements, sources);
+  const cap = a.reply?.mode === 'satisfy' && !a.reply.cancelled ? a.reply.satisfiesCapability : undefined;
+  return cap ? unmet.filter((c) => c.capability !== cap) : unmet;
 }
 
 function unmetClauses(requirements: Clause[], sources: AttemptSource[]): Clause[] {
@@ -1182,7 +1223,7 @@ export function handleConcedeOrFail(ctx: EngineContext, state: GameState, actor:
   const local = clone(state); const events: GameEvent[] = [];
   const a = local.pending.attempt!;
   const requirements = currentRequirements(ctx, local, a);
-  const unmet = unmetClauses(requirements, a.frozen ?? []);
+  const unmet = unmetAfterAnswer(requirements, a.frozen ?? [], a);
   if (choice === 'concede') {
     for (const clause of unmet) {
       local.players.world.recordedPoints.push({ id: `pt-conc-${local.tokenCounter++}`, source: 'concession', amount: 1, awarded: false, situationId: a.situationId, note: clause.capability });
@@ -1273,20 +1314,6 @@ export function endNight(ctx: EngineContext, state: GameState, events: GameEvent
   enterAftermath(ctx, state, events, false);
 }
 
-export function legalChallengeCommands(state: GameState, seat: Seat): string[] {
-  const a = state.pending.attempt;
-  if (!a) {
-    if (state.phase.kind === 'night' && seat === 'troupe') return ['NightAction:Challenge','NightAction:Reconnoitre','NightAction:Regroup','NightAction:WorkAnchor','NightAction:Withdraw'];
-    return [];
-  }
-  if (a.step === '1b' && seat === 'troupe') return ['FinishStep1bIntel','SpendIntel'];
-  if (a.step === 2 && seat === 'world') return ['DeclineIntervention','DeclareIntervention'];
-  if (a.step === '2b' && seat === 'troupe') return ['ResolveForcedChoice'];
-  if (a.step === 3 && seat === 'troupe') return ['DeclineReply','InvokeReply'];
-  if (a.step === 5 && seat === 'troupe') return ['AllocateSources'];
-  if (a.step === 7 && seat === 'troupe') return ['ConcedeOrFail'];
-  return [];
-}
 
 
 function handleNightActionReply(ctx: EngineContext, state: GameState, planId: string, targetId?: string): ReduceResult {
@@ -1354,9 +1381,10 @@ function resolveNightAction(ctx: EngineContext, state: GameState, events: GameEv
     if (na.mode === 'intel') {
       state.players.troupe.resources.intelBySituation[sit.id] = Math.min(2, (state.players.troupe.resources.intelBySituation[sit.id] ?? 0) + 1);
       emit(state, events, 'IntelGained', { situationId: sit.id, intel: state.players.troupe.resources.intelBySituation[sit.id] });
-    } else if (na.itemId) {
-      const item = [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : [])].find((r) => r.id === na.itemId && r.face === 'down');
-      if (item) { item.face = 'up'; emit(state, events, 'ItemRevealed', { itemId: item.id, rulesName: item.rulesName }); runCompulsoryChain(ctx, state, events, sit.id, 'troupeReveal'); }
+    } else {
+      // The declared item is fixed: if a Drive already revealed it, nothing further is revealed.
+      const target = na.itemId ? revealTargetAt(state, sit, na.itemId) : undefined;
+      if (target) applyReveal(ctx, state, events, sit, target);
     }
     if (replyName === 'Names Written Before Nightfall') {
       // Reveal the named Plan if the caller supplied one; otherwise the first face-down Plan here.

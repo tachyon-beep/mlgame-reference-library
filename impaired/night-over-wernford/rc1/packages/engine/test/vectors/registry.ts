@@ -5,6 +5,8 @@ import {
 } from './harness.ts';
 import { advanceAftermath, resolveArrivals } from '../../src/phases.ts';
 import { project } from '../../src/index.ts';
+import { nightAt } from '../scenario.ts';
+import { example1, example2, example2Conformance, example3, sealBeforeThreshold } from '../worked-examples.ts';
 import { validateData } from '../../../data/src/validate.ts';
 import { readFileSync } from 'node:fs';
 
@@ -1232,8 +1234,11 @@ export const VECTORS: Vector[] = [
         s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
         s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
         const before = { responses: s.players.world.resources.responses, supplies: s.players.world.resources.supplies };
-        const result = attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate' }, 'world');
+        // Name the level-3 clause explicitly (C3-3: Complicate requires a named clause).
+        const capped = panel.routes[stage][route].capabilities[0]!.capability;
+        const result = attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate', choices: { capability: capped } }, 'world');
         expectRejected(result, 'ILLEGAL_COMMAND');
+        expectRejected(attempt(s, { type: 'DeclareIntervention', sourceKind: 'complicate', sourceId: 'complicate' }, 'world'), 'ILLEGAL_TARGET');
         expect(s.players.world.resources.responses).toBe(before.responses);
         expect(s.players.world.resources.supplies).toBe(before.supplies);
       },
@@ -2232,12 +2237,9 @@ export const VECTORS: Vector[] = [
     {
       id: 'CRE-V20', title: 'Stun boundaries: leader illegal, assistant slot can be reassigned',
       run() {
-        let s = committed();
-        const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
-        const def = db.getSituation(sit.definitionId);
-        const panel = def.positions[sit.position - 1]!;
-        const stage = s.night!.stage;
-        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        // Stun needs a target whose capability matches the route (manual ch. 5): use a route Bran (Force/Influence) can match.
+        const { s: base, route } = nightAt({ route: (reqs) => reqs.some((c) => c.capability === 'force' || c.capability === 'influence') });
+        let s = base;
         const leader = s.players.troupe.creatures.find((c) => c.definitionId === 'tomas')!;
         const bran = s.players.troupe.creatures.find((c) => c.definitionId === 'bran')!;
         const stunCard = db.cards.find((c) => c.rulesName === 'A Summons You Cannot Ignore')!;
@@ -2415,13 +2417,9 @@ export const VECTORS: Vector[] = [
     {
       id: 'V-CORE-047', title: 'Stun does not prevent a different assistant being chosen',
       run() {
-        // Same setup as CRE-V20 but choose another assistant after the stun.
-        let s = committed();
-        const sit = situationsFind(s, s.night!.targetSituationId);
-        const def = db.getSituation(sit.definitionId);
-        const panel = def.positions[sit.position - 1]!;
-        const stage = s.night!.stage;
-        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        // Stun needs a target whose capability matches the route (manual ch. 5): use a route Bran (Force/Influence) can match.
+        const { s: base, route } = nightAt({ route: (reqs) => reqs.some((c) => c.capability === 'force' || c.capability === 'influence') });
+        let s = base;
         const leader = s.players.troupe.creatures.find((c) => c.definitionId === 'tomas')!;
         const bran = s.players.troupe.creatures.find((c) => c.definitionId === 'bran')!;
         const caterina = s.players.troupe.creatures.find((c) => c.definitionId === 'caterina')!;
@@ -2672,3 +2670,11 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
 }
+
+// RC1.0 Part Two worked examples, played through `reduce` (packages/engine/test/worked-examples.ts).
+VECTORS.push(
+  { id: 'V-CORE-055', title: 'Seal before the threshold decides which route survives tightening (Example 3)', run() { sealBeforeThreshold(); example3(); } },
+  { id: 'V-CORE-056', title: 'RC1.0 Example 1 (The drowned records): full clean line and alternatives', run() { example1(); } },
+  { id: 'V-CORE-057', title: 'RC1.0 Example 2 (A crowded reckoning): simultaneous Aftermath scoring', run() { example2(); } },
+  { id: 'AFT-VEC-040', title: 'Example 2 conformance: event order, alternative cap selections, end check', run() { example2Conformance(); } },
+);

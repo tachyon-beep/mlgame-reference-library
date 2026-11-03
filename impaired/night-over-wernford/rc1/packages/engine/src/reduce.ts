@@ -3,15 +3,15 @@ import { makeRng, shuffle } from './rng.ts';
 import {
   handleAftermathChoice, handleChooseDawnRefill, handleCommit, handleConcede, handleDayAction,
   handleDecline, handlePass, handlePlaceReserved, handleRecoveryPlans, handleSpendIntel,
-  handleSubmitDiscards, liveSituations,
+  handleSubmitDiscards,
 } from './phases.ts';
 import {
   handleAllocate, handleConcedeOrFail, handleDeclareIntervention, handleDeclineIntervention,
   handleDeclineReply, handleFinishStep1b, handleForcedChoice, handleInvokeReply,
-  handleNightDeclaration, legalChallengeCommands,
+  handleNightDeclaration,
 } from './challenge.ts';
 import type {
-  Command, CommandError, EngineContext, GameEvent, GameState, LegalCommandDescriptor,
+  Command, CommandError, EngineContext, GameEvent, GameState,
   PermanentRef, ReduceResult, Seat,
 } from './types.ts';
 
@@ -138,43 +138,4 @@ export function reduce(ctx: EngineContext, state: GameState, command: Command, a
     case 'ConcedeMatch': return handleConcede(state, seat);
     default: return reject(state, { code: 'UNKNOWN_COMMAND', message: 'Unknown command.' });
   }
-}
-
-export function legalCommands(ctx: EngineContext, state: GameState, seat: Seat): LegalCommandDescriptor[] {
-  const phase = state.phase.kind;
-  const list: LegalCommandDescriptor[] = [];
-  if (phase === 'setup') {
-    if (seat === 'world' && (state.pending.setup?.placementsLeft ?? 0) > 0) {
-      list.push({ commandType: 'PlaceOpeningSpecialist', phase, actor: 'world', enabled: true, rule: 'CORE-002', input: { profiles: ctx.data.cardsByFamily('specialist').map((c) => c.id), situations: state.situations.map((s) => s.id), placementsLeft: state.pending.setup!.placementsLeft } });
-    }
-    if (seat === 'world') list.push({ commandType: 'FinishOpeningPlacement', phase, actor: 'world', enabled: true, rule: 'CORE-003' });
-  } else if (phase === 'day') {
-    if (state.activeSeat === seat) {
-      list.push({ commandType: 'Pass', phase, actor: seat, enabled: true, rule: 'CORE-030' });
-      for (const kind of ['GainSupplies', 'DrawCard', 'PreparePlan', 'ReclaimPlan', 'PlayDayPlan', 'DeployCard', 'HireGrog', 'RelocatePiece', 'Reconnoitre', 'Distil', 'Rest', 'Disperse', 'SteerSituation', 'IntroduceSituation', 'ContainPower', 'DemobilisePower', 'RecruitSpecialist', 'SealRoute']) list.push({ commandType: `DayAction:${kind}`, phase, actor: seat, enabled: true });
-      if (seat === 'troupe') list.push({ commandType: 'SpendIntel', phase, actor: seat, enabled: true });
-    }
-  } else if (phase === 'dusk') {
-    if (state.phase.stage === 'discard') list.push({ commandType: 'SubmitDiscards', phase, actor: seat, enabled: !state.pending.dusk?.submitted[seat] });
-    if (state.phase.stage === 'intel' || (state.phase.stage === 'discard' && state.pending.dusk?.submitted[seat])) {
-      list.push({ commandType: 'SpendIntel', phase, actor: 'troupe', enabled: seat === 'troupe' });
-      list.push({ commandType: 'CommitEndeavour', phase, actor: 'troupe', enabled: seat === 'troupe' });
-      list.push({ commandType: 'DeclineEndeavour', phase, actor: 'troupe', enabled: seat === 'troupe' });
-    }
-  } else if (phase === 'night' || state.pending.attempt) {
-    for (const commandType of legalChallengeCommands(state, seat)) list.push({ commandType, phase: state.phase.kind, actor: seat, enabled: true });
-    if (state.pending.nightAction && seat === 'troupe') { list.push({ commandType: 'InvokeReply', phase: state.phase.kind, actor: seat, enabled: true }); list.push({ commandType: 'DeclineReply', phase: state.phase.kind, actor: seat, enabled: true }); }
-  } else if (phase === 'aftermath') {
-    if (state.aftermath?.step === 1 && seat === 'world') {
-      list.push({ commandType: 'AftermathChoice:discharge', phase, actor: 'world', enabled: true });
-      list.push({ commandType: 'AftermathChoice:endStep1', phase, actor: 'world', enabled: true });
-    }
-  } else if (phase === 'dawn' && state.phase.stage === 'refill') {
-    list.push({ commandType: 'ChooseDawnRefill', phase, actor: 'world', enabled: seat === 'world', input: { choices: state.queue.slice(0, 2) } });
-  } else if (phase === 'dawn' && state.phase.stage === 'recovery' && state.pending.recovery) {
-    if (seat === 'world' && !state.pending.recovery.placed) list.push({ commandType: 'PlaceReservedPermanents', phase, actor: 'world', enabled: true, input: { reserved: state.reserve.map((r) => ({ permanentId: r.id, kind: r.kind, definitionId: r.definitionId })), situations: liveSituations(state).map((s) => s.id) } });
-    if (state.pending.recovery.placed && state.pending.recovery.plans[seat] === null) list.push({ commandType: 'RecoveryPlanDestinations', phase, actor: seat, enabled: true, input: { plans: state.players[seat].preparedPlans.filter((p) => p.mode === 'unbound').map((p) => p.instanceId ?? p.cardId), situations: liveSituations(state).map((s) => s.id) } });
-  }
-  list.push({ commandType: 'ConcedeMatch', phase, actor: seat, enabled: state.meta.status === 'playing' });
-  return list;
 }

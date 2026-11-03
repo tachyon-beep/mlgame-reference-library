@@ -393,7 +393,8 @@ describe('windows, locations and reveals', () => {
     s = apply(s, { type: 'InvokeReply', planId: 'satisfy-plan' }, 'troupe');
     const leader = s.players.troupe.creatures.find((c) => c.id === s.pending.attempt!.leaderId)!;
     const cap = ((db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[])[0]?.capability ?? 'force';
-    const result = attempt(s, { type: 'AllocateSources', leaderCapability: cap, externalId: 'not-the-reply' }, 'troupe');
+    // A valid clause choice, so the rejection is the reserved external slot.
+    const result = attempt(s, { type: 'AllocateSources', leaderCapability: cap, externalId: 'not-the-reply', clauseAnswerCapability: s.pending.attempt!.requirements[0]!.capability }, 'troupe');
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.error.code).toBe('ILLEGAL_TARGET');
   });

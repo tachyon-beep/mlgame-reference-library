@@ -108,7 +108,8 @@ const actionRows: { name: string; legal: ActionStep; illegal: ActionStep }[] = [
 
 const rows: Row[] = [
   // World Night Plans
-  { name: 'A Summons You Cannot Ignore', legal: withBefore(handPlan('A Summons You Cannot Ignore', (s) => ({ targetId: bran(s) })), at('approach', 'stealth 2')), illegal: [withBefore(handPlan('A Summons You Cannot Ignore', (s) => ({ targetId: bran(s) })), anchor('stealth', 'lore'))] },
+  // The Stun target must offer a capability matching the route (manual ch. 5 "Stun"): Caterina has Stealth.
+  { name: 'A Summons You Cannot Ignore', legal: withBefore(handPlan('A Summons You Cannot Ignore', (s) => ({ targetId: caterina(s) })), at('approach', 'stealth 2')), illegal: [withBefore(handPlan('A Summons You Cannot Ignore', (s) => ({ targetId: caterina(s) })), anchor('stealth', 'lore'))] },
   { name: 'A Working Unmade', legal: withBefore(handPlan('A Working Unmade'), anchor('magic', 'lore')), illegal: [withBefore(handPlan('A Working Unmade'), at('approach', 'stealth 2'))] },
   { name: 'An Unstable Working', legal: withBefore(handPlan('An Unstable Working'), anchor('magic', 'lore')), illegal: [withBefore(handPlan('An Unstable Working'), at('undertaking', 'magic 3, lore 1'))] },
   { name: 'Borrowed Authority', legal: withBefore(handPlan('Borrowed Authority', (s) => ({ targetId: caterina(s) })), at('approach', 'influence 2, lore 1')), illegal: [withBefore(handPlan('Borrowed Authority', (s) => ({ targetId: caterina(s) })), at('approach', 'stealth 2'))] },

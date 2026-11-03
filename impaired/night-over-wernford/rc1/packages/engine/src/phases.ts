@@ -2,7 +2,7 @@ import type { CardDatabase, SituationDefinition } from '@rc1/data';
 import { makeRng, shuffle } from './rng.ts';
 import type {
   AftermathChoice, Command, DayAction, EngineContext, GameEvent, GameState, PermanentRef,
-  PlayerState, ReduceResult, Seat, SituationState,
+  PlayerState, PreparedPlan, ReduceResult, Seat, SituationState,
 } from './types.ts';
 import { runCompulsoryChain } from './compulsory.ts';
 import { executeDayPlan } from './effects.ts';
@@ -265,14 +265,16 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this power.');
         spendAction(local, actor);
         takeFromHand(p, action.cardId);
-        const ref: PermanentRef = { kind: 'power', id: `pw-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: 'up', isToken: false, assignedTo: sit.id, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
+        // Manual ch. 9 "Hidden World creatures": a power Deployed from hand may enter face down; its
+        // card is not announced (C3-5). Replacing its own token copy keeps that copy's (public) face.
+        const ref: PermanentRef = { kind: 'power', id: `pw-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: action.faceDown ? 'down' : 'up', isToken: false, assignedTo: sit.id, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
         if (replaceCopy && occupying) {
           ref.strain = occupying.strain; ref.broken = occupying.broken; ref.used = occupying.used; ref.driveFired = occupying.driveFired; ref.face = occupying.face; ref.attached = occupying.attached ?? [];
           sit.zone.powerSlot = ref;
           emit(local, events, 'PowerCopyReplaced', { situationId: sit.id, cardId: card.id, tokenId: occupying.id });
         } else sit.zone.powerSlot = ref;
         emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
-        emit(local, events, 'PowerDeployed', { situationId: sit.id, definitionId: card.id });
+        emit(local, events, 'PowerDeployed', { situationId: sit.id, powerId: ref.id, face: ref.face, ...(ref.face === 'up' ? { definitionId: card.id } : {}) });
       } else if (type === 'tool') {
         const workbench = local.equipment.some((e) => e.rulesName === 'Covenant Workbench');
         const toolCost = Math.max(0, cost - (workbench ? 1 : 0));
@@ -364,17 +366,17 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         runCompulsoryChain(ctx, local, events, sit.id, 'reconnoitre');
         emit(local, events, 'IntelGained', { situationId: sit.id, intel: count + 1 });
       } else {
-        const item = action.itemId ? findPieceAt(local, sit, action.itemId) : findFaceDownAt(sit);
-        if (!item) return fail(state, 'ILLEGAL_TARGET', 'No face-down item to reveal there.');
-        item.face = 'up';
+        // Manual ch. 9: reveal one face-down item there of your choice: a creature or a prepared Plan (C3-4).
+        const target = revealTargetAt(local, sit, action.itemId);
+        if (!target) return fail(state, 'ILLEGAL_TARGET', 'No face-down item to reveal there.');
         c.effort = (c.effort ?? 0) - 1;
         spendAction(local, actor);
         emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
         emit(local, events, 'EffortSpent', { creatureId: c.id, amount: 1 });
         emit(local, events, 'ReconnoitrePerformed', { personId: c.id, mode: 'reveal' });
+        // Drives resolve before the reveal; an item a Drive already revealed gives no further reveal.
         runCompulsoryChain(ctx, local, events, sit.id, 'reconnoitre');
-        emit(local, events, 'ItemRevealed', { situationId: sit.id, itemId: item.id, rulesName: item.rulesName });
-        runCompulsoryChain(ctx, local, events, sit.id, 'troupeReveal');
+        applyReveal(ctx, local, events, sit, target);
       }
       break;
     }
@@ -556,6 +558,44 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
   return commitEvents(local, events);
 }
 
+export type RevealTarget = { kind: 'piece'; piece: PermanentRef } | { kind: 'plan'; plan: PreparedPlan; seat: Seat };
+
+/** A face-down item at a Situation the Troupe may reveal: a face-down creature there, or a Plan
+ * placed there whose identity is not yet known (either owner's; a World Plan is named by its
+ * public instance handle). Without an id, the first face-down creature, then the first such Plan. */
+export function revealTargetAt(state: GameState, sit: SituationState, itemId?: string): RevealTarget | undefined {
+  const hiddenPlan = (seat: Seat, id?: string): PreparedPlan | undefined => {
+    const p = state.players[seat];
+    const plan = id ? findPreparedPlan(p, id, { viewer: 'troupe', situationId: sit.id }) : p.preparedPlans.find((x) => x.mode === 'placed' && x.situationId === sit.id && !x.knownIdentity);
+    return plan && plan.mode === 'placed' && plan.situationId === sit.id && !plan.knownIdentity ? plan : undefined;
+  };
+  if (itemId) {
+    const piece = findPieceAt(state, sit, itemId);
+    if (piece) return piece.face === 'down' ? { kind: 'piece', piece } : undefined;
+    for (const seat of ['world', 'troupe'] as Seat[]) { const plan = hiddenPlan(seat, itemId); if (plan) return { kind: 'plan', plan, seat }; }
+    return undefined;
+  }
+  const piece = findFaceDownAt(sit);
+  if (piece) return { kind: 'piece', piece };
+  for (const seat of ['world', 'troupe'] as Seat[]) { const plan = hiddenPlan(seat); if (plan) return { kind: 'plan', plan, seat }; }
+  return undefined;
+}
+
+/** Make a Troupe reveal of a chosen item, then resolve its Drives. An item already revealed (for
+ * example by a Drive after the Reconnoitre was paid) gives no further reveal and no retarget. */
+export function applyReveal(ctx: EngineContext, state: GameState, events: GameEvent[], sit: SituationState, target: RevealTarget): void {
+  if (target.kind === 'piece') {
+    if (target.piece.face !== 'down') return;
+    target.piece.face = 'up';
+    emit(state, events, 'ItemRevealed', { situationId: sit.id, itemId: target.piece.id, rulesName: target.piece.rulesName });
+  } else {
+    if (target.plan.knownIdentity) return;
+    target.plan.knownIdentity = true;
+    emit(state, events, 'ItemRevealed', { situationId: sit.id, planId: target.plan.instanceId ?? target.plan.cardId, seat: target.seat });
+  }
+  runCompulsoryChain(ctx, state, events, sit.id, 'troupeReveal');
+}
+
 function findPieceAt(state: GameState, sit: SituationState, id: string): PermanentRef | undefined {
   return sit.zone.support.find((r) => r.id === id) ?? (sit.zone.powerSlot?.id === id ? sit.zone.powerSlot : undefined);
 }
@@ -649,14 +689,15 @@ export function handleChooseDawnRefill(ctx: EngineContext, state: GameState, act
 }
 
 function finishDawn(ctx: EngineContext, state: GameState, events: GameEvent[], advanced: string[], entered: string[]): void {
-  for (const id of advanced) {
-    const sit = state.situations.find((s) => s.id === id);
-    if (sit) resolveArrivals(ctx, state, sit, sit.position, events);
-  }
-  for (const id of entered) {
-    const sit = state.situations.find((s) => s.id === id);
-    if (sit) resolveArrivals(ctx, state, sit, 1, events);
-  }
+  // Manual ch. 11: one shared arrival step for every Situation that advanced or entered, in creation
+  // order; when several arrivals in that step name the same Unique power, the first in creation
+  // order summons it and later ones do nothing (C3-2).
+  const arriving = [...advanced.map((id) => ({ id, entered: false })), ...entered.map((id) => ({ id, entered: true }))]
+    .map((x) => ({ ...x, sit: state.situations.find((s) => s.id === x.id) }))
+    .filter((x): x is { id: string; entered: boolean; sit: SituationState } => Boolean(x.sit))
+    .sort((a, b) => a.sit.creationOrder - b.sit.creationOrder);
+  const stepPowers = new Set<string>();
+  for (const x of arriving) resolveArrivals(ctx, state, x.sit, x.entered ? 1 : x.sit.position, events, stepPowers);
   state.pending.dawn = undefined;
   if (state.recoveryDue) {
     const unbound = (seat: Seat) => state.players[seat].preparedPlans.filter((p) => p.mode === 'unbound');
@@ -698,13 +739,13 @@ function completeDawn(ctx: EngineContext, state: GameState, events: GameEvent[])
     }
     p.dailySteerUsed = false;
     for (const c of p.creatures) { c.used = false; c.stunned = false; }
-    for (const t2 of state.equipment) { t2.used = false; }
+    for (const t2 of state.equipment) { t2.used = false; t2.stunned = false; }
     for (const s2 of state.situations) {
       for (const r of s2.zone.support) { r.used = false; r.stunned = false; }
       if (s2.zone.powerSlot) { s2.zone.powerSlot.used = false; s2.zone.powerSlot.driveFired = false; s2.zone.powerSlot.stunned = false; }
       if (s2.zone.holding) s2.zone.holding.used = false;
     }
-    for (const g of state.covenant.grogs) g.used = false;
+    for (const g of state.covenant.grogs) { g.used = false; g.stunned = false; }
     const before = p.resources.supplies;
     p.resources.supplies = Math.min(12, before + 3);
     p.resources.dayActions = 4;
@@ -811,10 +852,11 @@ export function handleRecoveryPlans(ctx: EngineContext, state: GameState, actor:
 
 // ------------------------------------------------------------------ ARRIVALS
 
-export function resolveArrivals(ctx: EngineContext, state: GameState, sit: SituationState, position: number, events: GameEvent[]): void {
+/** Resolve a Situation's printed arrivals at `position`. `powersResolved` collects the Unique power
+ * names already named in the current arrival step; pass one shared set for the whole Dawn step. */
+export function resolveArrivals(ctx: EngineContext, state: GameState, sit: SituationState, position: number, events: GameEvent[], powersResolved: Set<string> = new Set()): void {
   const def = ctx.data.getSituation(sit.definitionId);
   const entries = def.escalation.filter((e) => (POS[e.position] ?? 0) === position);
-  const powersResolved = new Set<string>();
   for (const entry of entries) {
     if (entry.type === 'musterPoint' && entry.holdingId) {
       if (sit.zone.holding) { emit(state, events, 'ArrivalSuppressed', { situationId: sit.id, reason: 'capacity', kind: 'holding' }); continue; }

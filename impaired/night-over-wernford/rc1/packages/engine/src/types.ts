@@ -265,7 +265,7 @@ export type DayAction =
   | { kind: 'PreparePlan'; cardId: string; situationId: string }
   | { kind: 'ReclaimPlan'; planId: string }
   | { kind: 'PlayDayPlan'; cardId: string; choices?: Record<string, unknown> }
-  | { kind: 'DeployCard'; cardId: string; situationId?: string; targetId?: string }
+  | { kind: 'DeployCard'; cardId: string; situationId?: string; targetId?: string; /** A World power Deployed from hand may enter face down (manual ch. 9). */ faceDown?: boolean }
   | { kind: 'HireGrog'; holdingId: string; choices?: { capability?: string } }
   | { kind: 'Reconnoitre'; creatureId: string; situationId: string; mode: 'intel' | 'reveal'; itemId?: string }
   | { kind: 'Distil'; creatureId: string }
@@ -334,6 +334,8 @@ export interface LegalCommandDescriptor {
   phase: PhaseKind;
   actor: Seat | null;
   enabled: boolean;
+  /** Human-readable reason a listed command is disabled (also mirrored as `disabledReason`). */
+  reason?: string;
   disabledReason?: string;
   rule?: string;
   input?: Record<string, unknown>;

@@ -2,12 +2,13 @@ import type { CardDatabase } from '@rc1/data';
 import type { CreateGameOptions } from './setup.ts';
 import type { SetupResult } from './types.ts';
 import { createGame } from './setup.ts';
-import { legalCommands, reduce } from './reduce.ts';
+import { reduce } from './reduce.ts';
+import { commandTypeKey, legalCommands } from './legal.ts';
 import { project, replayHash } from './project.ts';
 import type { Command, EngineContext, GameState, ReduceResult, Seat } from './types.ts';
 
 export * from './types.ts';
-export { createGame, legalCommands, reduce, project, replayHash };
+export { commandTypeKey, createGame, legalCommands, reduce, project, replayHash };
 export type { CreateGameOptions, SetupResult };
 
 export function makeContext(data: CardDatabase): EngineContext { return { data }; }
