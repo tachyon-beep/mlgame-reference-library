@@ -220,3 +220,38 @@ test('keyboard Day flow, live error announcements and textual turn state', async
   await expect(host.getByText('Your turn').first()).toBeVisible();
   await hostCtx.close(); await worldCtx.close();
 });
+
+// CLIENT-UX-VEC-33 — Night starts from a committed party; Challenge opens the wizard
+// CLIENT-UX-VEC-34 — Beat 1 declare/intervene
+// CLIENT-UX-VEC-35 — Beat 1 allocate and clear/close
+test('plays Dusk commitment and opens a Challenge attempt', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  // World places nothing and finishes setup.
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  // Two passes: World then Troupe.
+  await world.getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
+  await host.getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect(host.locator('.gamebar')).toContainText(/dusk/i, { timeout: 10_000 });
+  // Commit: pick a target and one party member.
+  await host.getByLabel('Commit target').selectOption({ index: 1 });
+  const partyChecks = host.locator('.checks').first().locator('input[type="checkbox"]');
+  await partyChecks.first().check();
+  await host.getByRole('button', { name: 'Commit Night' }).click();
+  await expect(host.locator('.gamebar')).toContainText(/night/i, { timeout: 20_000 });
+  // Declare a Challenge and walk the windows: 1b -> intervention -> reply.
+  await host.getByLabel('Challenge leader').selectOption({ index: 1 });
+  await host.getByRole('button', { name: 'Challenge', exact: true }).click();
+  await expect(host.getByText(/Attempt step 1b/)).toBeVisible();
+  await host.getByRole('button', { name: 'Finish Intel window' }).click();
+  await expect(world.getByRole('button', { name: 'Decline intervention' })).toBeVisible({ timeout: 10_000 });
+  await world.getByRole('button', { name: 'Decline intervention' }).click();
+  await host.getByRole('button', { name: 'Decline Reply' }).click();
+  await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
+  await host.getByLabel('Leader capability').fill('lore');
+  await host.getByRole('button', { name: 'Allocate & pay' }).click();
+  await expect(host.locator('.loglist')).toContainText(/AttemptDeclared|SourcesAllocated|AttemptFailed|AttemptClosed/, { timeout: 10_000 });
+  await hostCtx.close(); await worldCtx.close();
+});

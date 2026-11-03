@@ -324,7 +324,7 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
       {phase.kind === 'dusk' && phase.stage !== 'discard' && seat === 'troupe' && (
         <div className="form">
           <p>Commit an endeavour or decline.</p>
-          <select value={target} onChange={(e) => setTarget(e.target.value)}><option value="">target Situation…</option>{state.situations.filter((s: any) => s.live !== false).map((s: any) => <option key={s.id} value={s.id}>{s.id} — {s.definitionId} @ {s.position}</option>)}</select>
+          <select aria-label="Commit target" value={target} onChange={(e) => setTarget(e.target.value)}><option value="">target Situation…</option>{state.situations.filter((s: any) => s.live !== false).map((s: any) => <option key={s.id} value={s.id}>{s.id} — {s.definitionId} @ {s.position}</option>)}</select>
           <div className="checks">{troupe.creatures.filter((c: any) => (c.effort ?? 0) > 0).map((c: any) => <label key={c.id} className="check"><input type="checkbox" checked={party.includes(c.id)} onChange={(e) => setParty(e.target.checked ? [...party, c.id].slice(0, 3) : party.filter((x) => x !== c.id))} />{c.rulesName} (effort {c.effort})</label>)}</div>
           <div className="checks">{carriedItems.map((c: any) => <label key={c.id} className="check"><input type="checkbox" checked={carried.includes(c.id)} onChange={(e) => setCarried(e.target.checked ? [...carried, c.id].slice(0, 2) : carried.filter((x) => x !== c.id))} />{c.rulesName}</label>)}</div>
           <div className="row"><button className="primary" disabled={!target || party.length < 1} onClick={() => send({ type: 'CommitEndeavour', situationId: target, party, carried })}>Commit Night</button><button onClick={() => send({ type: 'DeclineEndeavour' })}>Decline Night</button></div>
@@ -334,14 +334,14 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
       {phase.kind === 'night' && !attempt && (
         <div className="form">
           <p>Night beats remaining: {state.night?.beatsRemaining}. Stage: {state.night?.stage}.</p>
-          <div className="row"><select value={route} onChange={(e) => setRoute(e.target.value as 'A' | 'B')}><option value="A">Route A</option><option value="B">Route B</option></select>
-            <select value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">leader…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
+          <div className="row"><select aria-label="Challenge route" value={route} onChange={(e) => setRoute(e.target.value as 'A' | 'B')}><option value="A">Route A</option><option value="B">Route B</option></select>
+            <select aria-label="Challenge leader" value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">leader…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
             <button className="primary" disabled={!leader} onClick={() => send({ type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader } })}>Challenge</button>
           </div>
           <div className="row"><select value={anchorTarget} onChange={(e) => setAnchorTarget(e.target.value)}><option value="">anchor target…</option>
               {activeSit && [...(activeSit.zone.powerSlot ? [activeSit.zone.powerSlot] : []), ...activeSit.zone.support].filter((r: any) => r.face === 'up' && r.kind !== 'holding' && data.byId[r.definitionId]?.anchor).map((r: any) => <option key={r.id} value={r.id}>{r.rulesName}</option>)}
             </select><button disabled={!leader || !anchorTarget} onClick={() => send({ type: 'NightAction', action: { kind: 'WorkAnchor', targetId: anchorTarget, leaderId: leader } })}>Work anchor</button></div>
-          <div className="row"><select value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">person…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
+          <div className="row"><select aria-label="Night action person" value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">person…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
             <button onClick={() => send({ type: 'NightAction', action: { kind: 'Regroup', personId: leader } })}>Regroup</button>
             <button onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: leader, mode: 'intel' } })}>Reconnoitre (Intel)</button>
             <button onClick={() => send({ type: 'NightAction', action: { kind: 'Withdraw', personId: leader } })}>Withdraw</button>
@@ -378,7 +378,7 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
           )}
           {attempt.step === 5 && (
             <div className="form">
-              <input value={leaderCap} onChange={(e) => setLeaderCap(e.target.value)} list="caps" placeholder="leader capability" />
+              <input aria-label="Leader capability" value={leaderCap} onChange={(e) => setLeaderCap(e.target.value)} list="caps" placeholder="leader capability" />
               <datalist id="caps">{CAPS.map((c) => <option key={c} value={c} />)}</datalist>
               <select value={assistant} onChange={(e) => setAssistant(e.target.value)}><option value="">assistant…</option>{committed.filter((c: any) => c.id !== attempt.leaderId).map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
               <input value={assistantCap} onChange={(e) => setAssistantCap(e.target.value)} list="caps" placeholder="assistant capability" />

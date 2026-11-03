@@ -12,8 +12,9 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'tablet', use: { ...devices['iPad (gen 7)'], browserName: 'chromium' } },
+    { name: 'desktop', testIgnore: /phone\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'tablet', testIgnore: /phone\.spec\.ts/, use: { ...devices['iPad (gen 7)'], browserName: 'chromium' } },
+    { name: 'phone', testMatch: /phone\.spec\.ts/, use: { ...devices['iPhone 13'], browserName: 'chromium' } },
   ],
   webServer: {
     command: 'npm run build:web && npm run dev:server',
