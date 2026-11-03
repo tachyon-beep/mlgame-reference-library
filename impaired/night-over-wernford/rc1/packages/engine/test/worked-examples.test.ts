@@ -186,3 +186,37 @@ describe('manual Example 4: a break lifts applied suppression', () => {
     expect(s.log.events.some((e) => e.type === 'StageCleared' && e.payload.stage === 'approach')).toBe(true);
   });
 });
+
+describe('manual Example 4: a cancelled intervention still consumes the Hob', () => {
+  it('removes the Ethereal grog at attempt close even though its modifier was cancelled', () => {
+    const fair = db.situations.find((d) => d.name === 'The Midsummer Fair')!;
+    let s = started();
+    const grog: PermanentRef = { kind: 'grog', id: 'hob', definitionId: id('A Supper Set for Nobody'), rulesName: 'Uninvited Guest', controller: 'world', owner: 'world', face: 'up', isToken: true, assignedTo: 's1', boundTo: 's1', used: false };
+    const target: any = {
+      id: 's1', definitionId: fair.id, position: 2, creationOrder: 1, tier: fair.tier, seals: [],
+      holdMarker: 'unused', fundingMarker: 'unused', intel: 0,
+      zone: { powerSlot: null, support: [grog], holding: null }, attached: [], live: true,
+    };
+    s.situations = [target];
+    s.phase = { kind: 'night', beatsLeft: 6, stage: 'approach' };
+    s.night = { targetSituationId: 's1', party: [creature(s, 'Tomas').id, creature(s, 'Caterina').id], carried: [], beatsRemaining: 6, stage: 'approach', stageIndex: 0, outcome: null, started: true, salvaging: false, handPlanPlayed: false };
+    s.activeSeat = 'troupe';
+    s.pending = {};
+    s.players.troupe.creatures.forEach((c) => { c.effort = 2; c.fatigue = null; });
+    s.players.troupe.hand = [id('The Answer Already Sent')];
+    s.players.troupe.resources.supplies = 5;
+    s.players.world.resources.responses = 3;
+    s.players.world.resources.supplies = 10;
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: creature(s, 'Tomas').id } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'worldGrog', sourceId: 'hob', choices: { capability: 'influence' } }, 'world');
+    s = apply(s, { type: 'InvokeReply', planId: id('The Answer Already Sent') }, 'troupe');
+    expect(s.pending.attempt?.intervention?.cancelled).toBe(true);
+    // The cancelled modifier is gone, so the base requirements remain; fail and close the attempt.
+    s = apply(s, { type: 'AllocateSources', leaderCapability: 'lore' }, 'troupe');
+    if (s.pending.attempt?.step === 7) s = apply(s, { type: 'ConcedeOrFail', choice: 'fail' }, 'troupe');
+    expect(s.situations[0]!.zone.support.some((r) => r.id === 'hob')).toBe(false);
+    expect(s.log.events.some((e) => e.type === 'EtherealPieceConsumed')).toBe(true);
+    expect(s.log.events.some((e) => e.type === 'EtherealPieceRemoved')).toBe(true);
+  });
+});

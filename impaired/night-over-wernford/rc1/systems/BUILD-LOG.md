@@ -143,7 +143,8 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 - [x] **Test-quality round 1:** removed tautologies/vacuous guards, added pinned rejection-code assertions for key vectors, strengthened attachment/raise/Potent tests.
 - [x] **External-slot reservation and Boost target:** satisfy Replies reserve the external slot; Push/Vis can target a chosen contributor; client selector added.
 - [x] **Worked-example acceptance tests:** Example 1 five-beat clean line, Example 3 seals across the tight threshold, Example 4 break-lifts-suppression.
-- [ ] Remaining Example 4 scenarios, Unique reserve/copy interaction, broader rejection-code audit, spectator/mobile depth, final acceptance.
+- [x] **Example 4 Ethereal-cancel test** and full acceptance gate (typecheck, data, build, 273 tests, desktop/tablet/phone Playwright).
+- [ ] Remaining Example 4 scenarios, Unique reserve/copy interaction, broader rejection-code audit, spectator/mobile depth.
 
 ## Language consolidation audit
 

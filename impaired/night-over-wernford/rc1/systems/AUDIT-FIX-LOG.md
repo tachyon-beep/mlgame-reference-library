@@ -133,6 +133,14 @@ Remaining in this group: R6 full window/location checks for every intervention/R
 - [x] **Example 4 (break lifts suppression):** a suppressing Choir power breaks on a committed Lore contribution; the suppressed frozen Force counts again and the stage clears.
 - [ ] Remaining example scenarios: cancelled-intervention Ethereal consumption, Lucky Stranger allocation consumption, Regroup/Take My Place, specialist relocation, anchor self-break; Unique reserve interaction; broader rejection-code audit; spectator/mobile depth; final acceptance.
 
+## Round 13 — Example 4 Ethereal consumption and final gate
+
+**Status: full acceptance gate green — 273 unit/vector tests, desktop 21/21, tablet 21/21, phone 2/2; data validation, typecheck and build clean.**
+
+- [x] **Example 4 (cancelled Hob):** a World grog intervention cancelled by the Answer still consumes the Ethereal source; the grog is removed at attempt close and `EtherealPieceConsumed`/`EtherealPieceRemoved` are emitted. Acceptance test added.
+- [x] Final gate executed end-to-end: typecheck, data validation/sync, production client build, 273 unit/vector tests, Playwright desktop/tablet/phone.
+- [ ] Remaining Example 4 scenarios (Lucky Stranger allocation, specialist relocation, anchor self-break, attachment-follow paths), Unique reserve interaction, broader rejection-code audit, spectator/mobile depth. These are tracked residual risks, not known release-blocking client/server crashes.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.
