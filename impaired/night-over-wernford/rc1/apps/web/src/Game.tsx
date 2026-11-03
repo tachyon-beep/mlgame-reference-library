@@ -259,7 +259,7 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
   const world = state.players.world;
   const activeSit = state.situations.find((s: any) => s.id === state.night?.targetSituationId);
   const attempt = state.pending?.attempt;
-  const [cardPick, setCardPick] = useState<string[]>([]);
+  const [cardPick, setCardPick] = useState<number[]>([]);
   const [target, setTarget] = useState('');
   const [party, setParty] = useState<string[]>([]);
   const [carried, setCarried] = useState<string[]>([]);
@@ -429,9 +429,9 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
         <div className="form">
           <p>Discard down to seven cards (yours: {troupe.hand.length}).</p>
           {troupe.hand.map((cardId: string, i: number) => (
-            <label key={cardId + i} className="check"><input type="checkbox" checked={cardPick.includes(cardId)} onChange={(e) => setCardPick(e.target.checked ? [...cardPick, cardId] : cardPick.filter((c) => c !== cardId))} />{cardName(data, cardId)}</label>
+            <label key={`${cardId}-${i}`} className="check"><input type="checkbox" checked={cardPick.includes(i)} onChange={(e) => setCardPick(e.target.checked ? [...cardPick, i] : cardPick.filter((c) => c !== i))} />{cardName(data, cardId)}</label>
           ))}
-          <button onClick={() => { send({ type: 'SubmitDiscards', cardIds: cardPick }); setCardPick([]); }}>Submit discards</button>
+          <button onClick={() => { send({ type: 'SubmitDiscards', cardIds: cardPick.map((i) => troupe.hand[i]) }); setCardPick([]); }}>Submit discards</button>
         </div>
       )}
       {phase.kind === 'dusk' && phase.stage !== 'discard' && seat === 'troupe' && (
@@ -473,7 +473,7 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
                 <option value="">intervention source…</option>
                 {activeSit?.zone?.powerSlot && <option value={`power:${activeSit.zone.powerSlot.id}`}>power: {activeSit.zone.powerSlot.rulesName}</option>}
                 {activeSit?.zone?.support?.filter((r: any) => r.kind === 'specialist' || r.kind === 'grog').map((r: any) => <option key={r.id} value={`${r.kind === 'grog' ? 'worldGrog' : 'specialist'}:${r.id}`}>{r.rulesName}</option>)}
-                {world.preparedPlans?.map((p: any) => <option key={p.cardId} value={`preparedPlan:${p.cardId}`}>prepared Plan: {p.cardId}</option>)}
+                {world.preparedPlans?.map((p: any) => <option key={p.instanceId ?? p.cardId} value={`preparedPlan:${p.instanceId ?? p.cardId}`}>prepared Plan: {p.knownIdentity ? cardName(data, p.cardId) : `marker ${p.marker}`}</option>)}
                 <option value="complicate:complicate">Complicate (+1 clause, 2 Supplies)</option>
               </select>
               {interventionInfo?.stun && <select aria-label="Stun target" value={choiceTargetId} onChange={(e) => setChoiceTargetId(e.target.value)}><option value="">Stun target…</option>{troupe.creatures.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>}
@@ -495,7 +495,7 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
           {attempt.step === 3 && (
             <div className="form">
               <button onClick={() => send({ type: 'DeclineReply' })}>Decline Reply</button>
-              <select value={planPick} onChange={(e) => setPlanPick(e.target.value)}><option value="">prepared Plan…</option>{myPlans.map((p: any) => <option key={p.cardId} value={p.cardId}>{p.cardId}</option>)}</select>
+              <select value={planPick} onChange={(e) => setPlanPick(e.target.value)}><option value="">prepared Plan…</option>{myPlans.map((p: any) => <option key={p.instanceId ?? p.cardId} value={p.instanceId ?? p.cardId}>{cardName(data, p.cardId)}</option>)}</select>
               <button disabled={!planPick} onClick={() => send({ type: 'InvokeReply', planId: planPick })}>Invoke Reply</button>
             </div>
           )}

@@ -132,7 +132,8 @@ Cycle controller (Dawn stages, Day actions/pass, Dusk discard/Intel/commit, Nigh
 ## Code-quality audit (2026-11-03)
 
 - [x] **P0 hardening round 1** — see `systems/AUDIT-FIX-LOG.md`: WS crash guard, seed/invite leaks, setup authority, Ping, atomic persistence, attachment isolation, Negate purity, duplicate Add-X fallback, Stun/Dispere guards, projection redaction fixes, Withdraw contradiction. Suite 246 green.
-- [ ] Per-copy card instances; requirement-model rewrite; typed effect interpreter; client playability; remaining rules gaps.
+- [x] **Per-copy cards round 1** — hand removal and discards remove one copy; prepared Plans have instance ids; duplicate Deploy/Prepare/Discard tests. Full deck/discard identity and host-stored attachments remain.
+- [ ] Requirement-model rewrite; typed effect interpreter; client playability; remaining rules gaps.
 
 ## Language consolidation audit
 

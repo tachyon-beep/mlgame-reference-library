@@ -6,6 +6,7 @@ import type {
 } from './types.ts';
 import { runCompulsoryChain } from './compulsory.ts';
 import { executeDayPlan } from './effects.ts';
+import { findPreparedPlan, takeFromHand } from './cards.ts';
 import { applyAftermathStep4Panels, globalPanelState } from './panelEffects.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
@@ -199,8 +200,8 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       const cost = Math.max(0, Number(card.cost ?? 0) + globalPanelState(ctx, local).planPriceDelta);
       if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the Plan.');
       spendAction(local, actor);
-      p.hand = p.hand.filter((c) => c !== action.cardId);
-      p.preparedPlans.push({ cardId: action.cardId, mode: 'placed', situationId: action.situationId, marker: p.preparedPlans.length + 1, prepaid: true, knownIdentity: false });
+      takeFromHand(p, action.cardId);
+      p.preparedPlans.push({ instanceId: `plan-${++local.tokenCounter}`, cardId: action.cardId, mode: 'placed', situationId: action.situationId, marker: p.preparedPlans.length + 1, prepaid: true, knownIdentity: false });
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
       emit(local, events, 'PlanPrepared', { seat: actor, situationId: action.situationId, marker: p.preparedPlans.length, paid: cost });
       break;
@@ -213,7 +214,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       const cost = Number(card.cost ?? 0);
       if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this Plan.');
       spendAction(local, actor);
-      p.hand = p.hand.filter((c) => c !== action.cardId);
+      takeFromHand(p, action.cardId);
       const effect = executeDayPlan(ctx, local, events, actor, card, action.choices ?? {});
       if (!effect.ok) return fail(state, 'ILLEGAL_COMMAND', effect.error ?? 'Effect failed.');
       p.discard.push(action.cardId);
@@ -223,13 +224,13 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
       break;
     }
     case 'ReclaimPlan': {
-      const plan = p.preparedPlans.find((x) => x.cardId === action.planId);
+      const plan = findPreparedPlan(p, action.planId);
       if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
       spendAction(local, actor);
       p.preparedPlans = p.preparedPlans.filter((x) => x !== plan);
       p.hand.push(plan.cardId);
       emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
-      emit(local, events, 'PlanReclaimed', { seat: actor, cardId: plan.cardId });
+      emit(local, events, 'PlanReclaimed', { seat: actor, marker: plan.marker });
       break;
     }
     case 'DeployCard': {
@@ -249,7 +250,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         if (!occupying && sameNameElsewhere) return fail(state, 'ILLEGAL_COMMAND', 'A power with that name is already in play or reserve.');
         if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this power.');
         spendAction(local, actor);
-        p.hand = p.hand.filter((c) => c !== action.cardId);
+        takeFromHand(p, action.cardId);
         const ref: PermanentRef = { kind: 'power', id: `pw-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: 'up', isToken: false, assignedTo: sit.id, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
         if (replaceCopy && occupying) {
           ref.strain = occupying.strain; ref.broken = occupying.broken; ref.used = occupying.used; ref.driveFired = occupying.driveFired; ref.face = occupying.face; ref.attached = occupying.attached ?? [];
@@ -263,7 +264,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         const toolCost = Math.max(0, cost - (workbench ? 1 : 0));
         if (!payDay(toolCost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this tool.');
         spendAction(local, actor);
-        p.hand = p.hand.filter((c) => c !== action.cardId);
+        takeFromHand(p, action.cardId);
         const ref: PermanentRef = { kind: 'tool', id: `tool-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: 'up', isToken: false };
         local.equipment.push(ref);
         emit(local, events, 'DayActionTaken', { seat: actor, kind: action.kind });
@@ -291,7 +292,7 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         }
         if (!payDay(cost)) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford this attachment.');
         spendAction(local, actor);
-        p.hand = p.hand.filter((c) => c !== action.cardId);
+        takeFromHand(p, action.cardId);
         const ref: PermanentRef = { kind: 'attachedPermanent', id: `att-${++local.tokenCounter}`, definitionId: card.id, rulesName: card.rulesName, controller: actor, owner: actor, face: 'up', isToken: false };
         if (attachedHost) { ref.hostId = attachedHost.id; attachedHost.attached = [...(attachedHost.attached ?? []), ref.id]; }
         else if (hostSituation) ref.hostId = hostSituation.id;
@@ -555,16 +556,17 @@ export function handleSpendIntel(ctx: EngineContext, state: GameState, actor: Se
   const count = local.players.troupe.resources.intelBySituation[sit.id] ?? 0;
   if (count < 1) return fail(state, 'ILLEGAL_COMMAND', 'No Intel at that Situation.');
   const item = findPieceAt(local, sit, itemId);
-  const plan = local.players.troupe.preparedPlans.find((x) => x.cardId === itemId && x.mode === 'placed' && x.situationId === sit.id && !x.knownIdentity);
-  if ((!item || item.face !== 'down') && !plan) return fail(state, 'ILLEGAL_TARGET', 'Choose a face-down item there.');
+  const plan = findPreparedPlan(local.players.troupe, itemId);
+  const planAtSit = plan && plan.mode === 'placed' && plan.situationId === sit.id && !plan.knownIdentity ? plan : undefined;
+  if ((!item || item.face !== 'down') && !planAtSit) return fail(state, 'ILLEGAL_TARGET', 'Choose a face-down item there.');
   local.players.troupe.resources.intelBySituation[sit.id] = count - 1;
   emit(local, events, 'IntelSpent', { situationId: sit.id, remaining: count - 1 });
   if (item && item.face === 'down') {
     item.face = 'up';
     emit(local, events, 'ItemRevealed', { situationId: sit.id, itemId: item.id, rulesName: item.rulesName });
-  } else if (plan) {
-    plan.knownIdentity = true;
-    emit(local, events, 'ItemRevealed', { situationId: sit.id, planId: plan.cardId });
+  } else if (planAtSit) {
+    planAtSit.knownIdentity = true;
+    emit(local, events, 'ItemRevealed', { situationId: sit.id, planId: planAtSit.instanceId ?? planAtSit.cardId });
   }
   runCompulsoryChain(ctx, local, events, sit.id, 'troupeReveal');
   return commitEvents(local, events);
@@ -698,7 +700,7 @@ function finalizeRecovery(ctx: EngineContext, state: GameState, events: GameEven
   for (const seat of ['troupe', 'world'] as Seat[]) {
     const assignments = rec.plans[seat] ?? [];
     for (const a of assignments) {
-      const plan = state.players[seat].preparedPlans.find((p) => p.cardId === a.planId);
+      const plan = findPreparedPlan(state.players[seat], a.planId);
       if (!plan) continue;
       if (a.situationId && state.situations.some((s) => s.id === a.situationId && s.live)) {
         plan.mode = 'placed'; plan.situationId = a.situationId;
@@ -823,10 +825,15 @@ export function handleSubmitDiscards(ctx: EngineContext, state: GameState, actor
   if (local.pending.dusk.submitted[actor]) return fail(state, 'ILLEGAL_COMMAND', 'You already submitted discards.');
   const need = p.hand.length - 7;
   if (need <= 0) return fail(state, 'ILLEGAL_COMMAND', 'You do not need to discard.');
-  const unique = new Set(cardIds);
-  if (unique.size !== cardIds.length || cardIds.length !== need) return fail(state, 'ILLEGAL_COMMAND', `Discard exactly ${need} cards.`);
-  if (!cardIds.every((id) => p.hand.includes(id))) return fail(state, 'ILLEGAL_TARGET', 'Discard cards from your hand only.');
-  p.hand = p.hand.filter((id) => !unique.has(id));
+  if (cardIds.length !== need) return fail(state, 'ILLEGAL_COMMAND', `Discard exactly ${need} cards.`);
+  // cardIds may repeat when a hand has duplicate copies; each entry removes one copy.
+  const hand = [...p.hand];
+  for (const id of cardIds) {
+    const index = hand.indexOf(id);
+    if (index < 0) return fail(state, 'ILLEGAL_TARGET', 'Discard cards from your hand only.');
+    hand.splice(index, 1);
+  }
+  p.hand = hand;
   p.discard.push(...cardIds);
   local.pending.dusk.submitted[actor] = true;
   emit(local, events, 'CardsDiscarded', { seat: actor, count: need });

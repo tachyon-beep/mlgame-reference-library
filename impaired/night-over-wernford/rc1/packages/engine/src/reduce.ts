@@ -173,7 +173,7 @@ export function legalCommands(ctx: EngineContext, state: GameState, seat: Seat):
     list.push({ commandType: 'ChooseDawnRefill', phase, actor: 'world', enabled: seat === 'world', input: { choices: state.queue.slice(0, 2) } });
   } else if (phase === 'dawn' && state.phase.stage === 'recovery' && state.pending.recovery) {
     if (seat === 'world' && !state.pending.recovery.placed) list.push({ commandType: 'PlaceReservedPermanents', phase, actor: 'world', enabled: true, input: { reserved: state.reserve.map((r) => ({ permanentId: r.id, kind: r.kind, definitionId: r.definitionId })), situations: liveSituations(state).map((s) => s.id) } });
-    if (state.pending.recovery.placed && state.pending.recovery.plans[seat] === null) list.push({ commandType: 'RecoveryPlanDestinations', phase, actor: seat, enabled: true, input: { plans: state.players[seat].preparedPlans.filter((p) => p.mode === 'unbound').map((p) => p.cardId), situations: liveSituations(state).map((s) => s.id) } });
+    if (state.pending.recovery.placed && state.pending.recovery.plans[seat] === null) list.push({ commandType: 'RecoveryPlanDestinations', phase, actor: seat, enabled: true, input: { plans: state.players[seat].preparedPlans.filter((p) => p.mode === 'unbound').map((p) => p.instanceId ?? p.cardId), situations: liveSituations(state).map((s) => s.id) } });
   }
   list.push({ commandType: 'ConcedeMatch', phase, actor: seat, enabled: state.meta.status === 'playing' });
   return list;

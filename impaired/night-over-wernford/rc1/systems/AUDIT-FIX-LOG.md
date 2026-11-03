@@ -2,6 +2,21 @@
 
 Tracks the work against `systems/AUDIT-2026-11-03.md`. Newest first.
 
+## Round 2 — per-copy card handling (E1/E3 part)
+
+**Status: green; suite 249.**
+
+- [x] `PreparedPlan` now carries a per-copy `instanceId`, assigned when preparing. Lookups by `instanceId` with a card-id fallback; the client and legal recovery inputs send the instance id.
+- [x] Hand removal uses `takeFromHand` (one copy at a time) for Prepare, Play, Deploy and World hand-Plan intervention; the remaining `filter` sites were replaced.
+- [x] `SubmitDiscards` accepts repeated card ids and removes one copy per entry, so duplicate copies no longer vanish or over-discard.
+- [x] Discard-from-hand effects validate counts by copy instead of `includes`.
+- [x] Dusk discard UI selects by hand index, so duplicate copies are independently selectable.
+- [x] Client prepared-Plan pickers use instance ids and readable names; hidden opponent Plans show a marker, not an identity.
+- [x] `PlanReclaimed` no longer publishes the card id publicly.
+- [x] Tests: duplicate Deploy leaves one copy; duplicate discard removes one; two copies of the same Plan get distinct instances and reclaim by instance leaves the other prepared.
+
+Still outstanding for the audit's full card-instance recommendation: deck/discard identity, attachments stored on hosts, and prepared-Plan/recovery event identity breadth.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.

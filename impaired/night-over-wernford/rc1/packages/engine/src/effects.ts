@@ -1,3 +1,4 @@
+import { findPreparedPlan, takeFromHand } from './cards.ts';
 import type { CardDefinition } from '@rc1/data';
 import type { EngineContext, GameEvent, GameState, PermanentRef, Seat } from './types.ts';
 
@@ -99,9 +100,13 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
       } else {
         const discards = (choices.discardCardIds ?? []) as string[];
         if (discards.length !== count) return { ok: false, error: `Choose exactly ${count} cards to discard.` };
-        const hand = state.players[actor].hand;
-        if (!discards.every((id) => hand.includes(id))) return { ok: false, error: 'Discard from your hand only.' };
-        state.players[actor].hand = hand.filter((id) => !discards.includes(id));
+        const copy = [...state.players[actor].hand];
+        for (const id of discards) {
+          const index = copy.indexOf(id);
+          if (index < 0) return { ok: false, error: 'Discard from your hand only.' };
+          copy.splice(index, 1);
+        }
+        state.players[actor].hand = copy;
         state.players[actor].discard.push(...discards);
         emit(state, events, 'CardsDiscarded', { seat: actor, count });
       }
@@ -115,7 +120,7 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
           item = s.zone.support.find((r) => r.id === targetId && r.face === 'down') ?? (s.zone.powerSlot?.id === targetId && s.zone.powerSlot.face === 'down' ? s.zone.powerSlot : undefined);
           if (item) break;
         }
-        const plan = state.players.troupe.preparedPlans.find((x) => x.cardId === targetId && x.mode === 'placed' && !x.knownIdentity);
+        const plan = findPreparedPlan(state.players.troupe, targetId);
         if (item) { item.face = 'up'; revealed.push(item.id); emit(state, events, 'ItemRevealed', { itemId: item.id, rulesName: item.rulesName }); }
         else if (plan) { plan.knownIdentity = true; revealed.push(plan.cardId); emit(state, events, 'ItemRevealed', { planId: plan.cardId }); }
         else return { ok: false, error: 'Choose a face-down creature or prepared Plan.' };
@@ -151,7 +156,7 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
       emit(state, events, 'PowerRelocated', { powerId: power.id, situationId: destination.id });
     } else if (p.type === 'movePreparedPlan') {
       const planId = String(choices.planId ?? '');
-      const plan = state.players.troupe.preparedPlans.find((x) => x.cardId === planId && x.mode === 'placed');
+      const plan = findPreparedPlan(state.players.troupe, planId);
       if (!plan) return { ok: false, error: 'Choose a placed prepared Plan.' };
       const destination = zoneOf(state, String(choices.situationId ?? ''));
       if (!destination) return { ok: false, error: 'Choose a live destination.' };

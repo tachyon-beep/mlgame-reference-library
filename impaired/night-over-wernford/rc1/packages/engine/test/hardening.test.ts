@@ -158,3 +158,49 @@ describe('hardening invariants', () => {
     if (!result.ok) expect(result.error.code).toBe('ILLEGAL_TARGET');
   });
 });
+
+describe('per-copy card handling', () => {
+  it('removes only one copy of a card from hand on Deploy', () => {
+    let s = started();
+    s = apply(s, { type: 'Pass' }, s.activeSeat!); // active troupe
+    const tool = db.cardsByFamily('tool')[0]!;
+    s.players.troupe.hand = [tool.id, tool.id];
+    s.players.troupe.resources.supplies = 10;
+    s = apply(s, { type: 'DayAction', action: { kind: 'DeployCard', cardId: tool.id } }, 'troupe');
+    expect(s.players.troupe.hand.filter((c) => c === tool.id)).toHaveLength(1);
+    expect(s.equipment.filter((e) => e.definitionId === tool.id)).toHaveLength(1);
+  });
+
+  it('discards one copy at a time when duplicate cards are discarded', () => {
+    const s = started();
+    const template = db.cardsByFamily('tool')[0]!;
+    const others = db.cards.filter((c) => c.id !== template.id).slice(0, 6).map((c) => c.id);
+    s.players.troupe.hand = [template.id, template.id, ...others];
+    s.phase = { kind: 'dusk', stage: 'discard' };
+    s.pending.dusk = { submitted: { troupe: false, world: false } };
+    const next = apply(s, { type: 'SubmitDiscards', cardIds: [template.id] }, 'troupe');
+    expect(next.players.troupe.hand).toHaveLength(7);
+    expect(next.players.troupe.hand.filter((c) => c === template.id)).toHaveLength(1);
+    expect(next.players.troupe.discard.filter((c) => c === template.id)).toHaveLength(1);
+  });
+
+  it('gives each prepared Plan copy an instance identity', () => {
+    let s = started();
+    s = apply(s, { type: 'Pass' }, s.activeSeat!); // active troupe
+    const plan = db.cardsByFamily('troupePlan').find((c) => ['reply','intervention'].includes(String((c.window as any)?.kind)))!;
+    s.players.troupe.hand = [plan.id, plan.id];
+    s.players.troupe.resources.supplies = 10;
+    s = apply(s, { type: 'DayAction', action: { kind: 'PreparePlan', cardId: plan.id, situationId: s.situations[0]!.id } }, 'troupe');
+    if (s.activeSeat === 'world') s = apply(s, { type: 'Pass' }, 'world');
+    s = apply(s, { type: 'DayAction', action: { kind: 'PreparePlan', cardId: plan.id, situationId: s.situations[0]!.id } }, 'troupe');
+    expect(s.players.troupe.preparedPlans).toHaveLength(2);
+    const [first, second] = s.players.troupe.preparedPlans;
+    expect(first!.instanceId).toBeTruthy();
+    expect(second!.instanceId).toBeTruthy();
+    expect(first!.instanceId).not.toBe(second!.instanceId);
+    if (s.activeSeat === 'world') s = apply(s, { type: 'Pass' }, 'world');
+    const reclaimed = apply(s, { type: 'DayAction', action: { kind: 'ReclaimPlan', planId: second!.instanceId! } }, 'troupe');
+    expect(reclaimed.players.troupe.preparedPlans.map((p) => p.instanceId)).toEqual([first!.instanceId]);
+    expect(reclaimed.players.troupe.hand).toContain(plan.id);
+  });
+});

@@ -41,6 +41,8 @@ export interface RecordedPoint {
 }
 
 export interface PreparedPlan {
+  /** Per-copy identity; cardId is the printed definition and is not unique. */
+  instanceId?: string;
   cardId: string;
   mode: 'placed' | 'unbound';
   situationId: string | null;

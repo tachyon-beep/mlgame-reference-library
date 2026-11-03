@@ -7,6 +7,7 @@ import { enterAftermath } from './phases.ts';
 import { runCompulsoryChain } from './compulsory.ts';
 import { resolveArrivals } from './phases.ts';
 import { panelBarredTools, situationKeywords } from './panelEffects.ts';
+import { findPreparedPlan, takeFromHand } from './cards.ts';
 
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
 const clone = <T>(v: T): T => structuredClone(v);
@@ -346,7 +347,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     const opts = (holding?.grogProfile as any)?.options as Clause[] | undefined;
     eff = { addClauses: opts?.length ? [{ capability: opts[0]!.capability, level: 1 }] : [{ capability: 'lore', level: 1 }], prevented: false, negates: false, counterMagic: false, stun: false, cancel: false, satisfy: false, forcedOptions: [], forcedEffects: [], forcedOptionMap: {} };
   } else if (sourceKind === 'preparedPlan') {
-    const plan = world.preparedPlans.find((p) => p.cardId === sourceId);
+    const plan = findPreparedPlan(world, sourceId);
     if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
     applyEffect(plan.cardId); suppliesCost = 0;
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in this build.');
@@ -360,7 +361,7 @@ export function handleDeclareIntervention(ctx: EngineContext, state: GameState, 
     applyEffect(sourceId); suppliesCost = Number(cardOf(ctx, sourceId)?.cost ?? 0) + 1;
     if (!hasSupported(eff)) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in this build.');
     local.night!.handPlanPlayed = true;
-    world.hand = world.hand.filter((c) => c !== sourceId); world.discard.push(sourceId);
+    takeFromHand(world, sourceId); world.discard.push(sourceId);
     emit(local, events, 'PlanInvoked', { planId: sourceId });
     runCompulsoryChain(ctx, local, events, sit.id, 'worldPlanInvoked');
   } else if (sourceKind === 'complicate') {
@@ -495,7 +496,7 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
   const local = clone(state); const events: GameEvent[] = [];
   const a = local.pending.attempt!;
   const troupe = local.players.troupe;
-  const plan = troupe.preparedPlans.find((p) => p.cardId === planId);
+  const plan = findPreparedPlan(troupe, planId);
   if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
   const card = cardOf(ctx, plan.cardId);
   const prims = (card?.behaviour?.primitives ?? []) as any[];
@@ -947,7 +948,7 @@ function handleNightActionReply(ctx: EngineContext, state: GameState, planId: st
   const na = state.pending.nightAction!;
   const local = clone(state); const events: GameEvent[] = [];
   const troupe = local.players.troupe;
-  const plan = troupe.preparedPlans.find((p) => p.cardId === planId);
+  const plan = findPreparedPlan(troupe, planId);
   if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
   const card = cardOf(ctx, plan.cardId);
   const windowText = String((card?.window as any)?.text ?? '').toLowerCase();
