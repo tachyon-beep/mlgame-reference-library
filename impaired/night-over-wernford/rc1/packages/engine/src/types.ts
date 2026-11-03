@@ -168,7 +168,7 @@ export interface AttemptState {
     namedSituationId?: string;
     namedCapability?: string;
   };
-  reply?: { planId: string; cancelled?: boolean; capabilities?: Clause[]; invoked: boolean; mode?: 'contribute'|'cancel'|'satisfy'; satisfiesCapability?: string };
+  reply?: { planId: string; cancelled?: boolean; capabilities?: Clause[]; invoked: boolean; mode?: 'contribute'|'cancel'|'satisfy'; satisfiesCapability?: string; reservesExternal?: boolean };
   frozen?: AttemptSource[];
   outcome?: 'clear'|'fail'|'prevented'|'negated';
 }
@@ -304,7 +304,7 @@ export type Command =
   | { type: 'ResolveForcedChoice'; option: string }
   | { type: 'DeclineReply' }
   | { type: 'InvokeReply'; planId: string; capability?: string; targetId?: string }
-  | { type: 'AllocateSources'; leaderCapability: string; assistantId?: string; assistantCapability?: string; externalId?: string; externalCapability?: string; boost?: 'push' | 'vis'; clauseAnswerCapability?: string }
+  | { type: 'AllocateSources'; leaderCapability: string; assistantId?: string; assistantCapability?: string; externalId?: string; externalCapability?: string; boost?: 'push' | 'vis'; boostTargetId?: string; clauseAnswerCapability?: string }
   | { type: 'ConcedeOrFail'; choice: 'concede' | 'fail' }
   | { type: 'ConcedeMatch' }
   | { type: 'Ping' };

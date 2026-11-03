@@ -273,6 +273,7 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
   const [external, setExternal] = useState('');
   const [externalCap, setExternalCap] = useState('');
   const [boost, setBoost] = useState('');
+  const [boostTarget, setBoostTarget] = useState('');
   const [answerCap, setAnswerCap] = useState('');
   const [planPick, setPlanPick] = useState('');
   const [interventionSource, setInterventionSource] = useState('');
@@ -648,8 +649,9 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
               <select value={external} onChange={(e) => setExternal(e.target.value)}><option value="">external source…</option>{carriedItems.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName || cardName(data, c.definitionId)}</option>)}{attempt.reply?.planId && <option value={attempt.reply.planId}>Reply Plan</option>}</select>
               <input value={externalCap} onChange={(e) => setExternalCap(e.target.value)} list="caps" placeholder="external capability" />
               <select value={boost} onChange={(e) => setBoost(e.target.value)}><option value="">no boost</option><option value="push">push (+1, Fatigue)</option><option value="vis">spend Vis (+1 Magic)</option></select>
+              {boost && <select aria-label="Boost target" value={boostTarget} onChange={(e) => setBoostTarget(e.target.value)}><option value="">boost target…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>}
               <input value={answerCap} onChange={(e) => setAnswerCap(e.target.value)} list="caps" placeholder="clause-answer capability (if required)" />
-              <button className="primary" onClick={() => send({ type: 'AllocateSources', leaderCapability: leaderCap, ...(assistant ? { assistantId: assistant, assistantCapability: assistantCap } : {}), ...(external ? { externalId: external, externalCapability: externalCap } : {}), ...(boost ? { boost } : {}), ...(answerCap ? { clauseAnswerCapability: answerCap } : {}) })}>Allocate & pay</button>
+              <button className="primary" onClick={() => send({ type: 'AllocateSources', leaderCapability: leaderCap, ...(assistant ? { assistantId: assistant, assistantCapability: assistantCap } : {}), ...(external ? { externalId: external, externalCapability: externalCap } : {}), ...(boost ? { boost } : {}), ...(boost && boostTarget ? { boostTargetId: boostTarget } : {}), ...(answerCap ? { clauseAnswerCapability: answerCap } : {}) })}>Allocate & pay</button>
             </div>
           )}
           {attempt.step === 7 && <div className="row"><button onClick={() => send({ type: 'ConcedeOrFail', choice: 'concede' })}>Concede clauses</button><button onClick={() => send({ type: 'ConcedeOrFail', choice: 'fail' })}>Fail attempt</button></div>}

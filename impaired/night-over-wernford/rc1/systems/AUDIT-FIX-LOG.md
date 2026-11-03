@@ -116,6 +116,14 @@ Remaining in this group: R6 full window/location checks for every intervention/R
 - [x] Cards-fix Potent test now asserts declaration success instead of silently returning.
 - [ ] Still open: worked Examples 1/3/4 as full acceptance tests; broader rejection-code audit across all 45 `.ok === false` assertions; projection invariant breadth.
 
+## Round 11 — external slot and Boost targeting
+
+**Status: suite 269 green; build clean.**
+
+- [x] **Satisfy Reply reserves the external slot:** a clause-answer Reply now blocks other external sources; allocation accepts the Reply Plan as the reserved slot without adding a contribution. Test added.
+- [x] **Boost target:** `AllocateSources.boostTargetId` lets the Troupe choose which person receives a Push (or which Magic source gets Vis); client exposes a target selector.
+- [ ] Worked Examples 1/3/4 acceptance tests, Unique reserve/copy interaction, broader rejection-code audit, spectator/mobile depth, final acceptance.
+
 ## Round 1 — P0 hardening
 
 **Status: first hardening batch green.** Baseline before changes: 234 tests. After: **246 tests**, typecheck clean, production client builds.

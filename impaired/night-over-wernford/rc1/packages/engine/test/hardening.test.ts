@@ -380,6 +380,22 @@ describe('windows, locations and reveals', () => {
     }
   });
 
+  it('reserves the external slot for a clause-answer Reply', () => {
+    let s = committed();
+    const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+    const planCard = card('The Last Contingency');
+    s.players.troupe.preparedPlans.push({ instanceId: 'satisfy-plan', cardId: planCard.id, mode: 'placed', situationId: sit.id, marker: 1, prepaid: true, knownIdentity: true });
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: 'A', leaderId: s.night!.party[0]! } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    s = apply(s, { type: 'DeclineIntervention' }, 'world');
+    s = apply(s, { type: 'InvokeReply', planId: 'satisfy-plan' }, 'troupe');
+    const leader = s.players.troupe.creatures.find((c) => c.id === s.pending.attempt!.leaderId)!;
+    const cap = ((db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[])[0]?.capability ?? 'force';
+    const result = attempt(s, { type: 'AllocateSources', leaderCapability: cap, externalId: 'not-the-reply' }, 'troupe');
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error.code).toBe('ILLEGAL_TARGET');
+  });
+
   it('rejects a prepared Reply that is not at the active Situation', () => {
     let s = committed();
     const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;

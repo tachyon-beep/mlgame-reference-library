@@ -725,7 +725,7 @@ export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: S
   }
   if (satisfy) {
     if (preparedPlan) troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== preparedPlan);
-    a.reply = { planId: replyCardId, invoked: true, mode: 'satisfy', capabilities: [] };
+    a.reply = { planId: replyCardId, invoked: true, mode: 'satisfy', capabilities: [], reservesExternal: true };
     emit(local, events, 'PlanInvoked', { planId: replyCardId, external: true });
     emit(local, events, 'ReplyInvoked', { planId: replyCardId, mode: 'satisfy' });
     a.step = 4;
@@ -865,6 +865,10 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     emit(local, events, 'EffortSpent', { creatureId: assistant.id, amount: 1 });
   }
   if (cmd.externalId) {
+    if (a.reply?.reservesExternal && cmd.externalId !== a.reply.planId) return fail(state, 'ILLEGAL_TARGET', 'The Reply Plan reserves the external slot.');
+    if (a.reply?.reservesExternal && cmd.externalId === a.reply.planId) {
+      // Clause-answer Reply: the slot is reserved but contributes no capability.
+    } else {
     const barred = (a.stage === 'approach' && zoneAttachmentNames(local, sit.id).includes('Writ of Personal Attendance')) || panelBarredTools(ctx, local, sit.id, a.stage);
     const externalPiece = local.equipment.find((t2) => t2.id === cmd.externalId) ?? local.covenant.grogs.find((g) => g.id === cmd.externalId);
     if (barred && externalPiece) return fail(state, 'ILLEGAL_TARGET', 'Tools and carried grogs are barred at Approach here.');
@@ -901,11 +905,12 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
       const chosen = cmd.externalCapability ? a.reply.capabilities.find((c) => c.capability === cmd.externalCapability) : a.reply.capabilities[0];
       if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Reply Plan cannot contribute that capability.');
       sources.push({ kind: 'reply', id: cmd.externalId, capability: chosen.capability, level: chosen.level, label: 'Reply Plan' });
-    } else return fail(state, 'ILLEGAL_TARGET', 'No such external source.');
+    } else if (!(a.reply?.reservesExternal && cmd.externalId === a.reply.planId)) return fail(state, 'ILLEGAL_TARGET', 'No such external source.');
+    }
   }
   // Boost: push adds +1 to a person; vis adds +1 to a Magic contribution.
   if (cmd.boost === 'push') {
-    const target = sources.find((s) => s.kind === 'leader' || s.kind === 'assistant');
+    const target = cmd.boostTargetId ? sources.find((s) => s.id === cmd.boostTargetId) : sources.find((s) => s.kind === 'leader' || s.kind === 'assistant');
     if (!target) return fail(state, 'ILLEGAL_COMMAND', 'No person to push.');
     const person = party.find((c) => c.id === target.id);
     if (!person || person.fatigue) return fail(state, 'ILLEGAL_TARGET', 'Push requires an unfatigued person.');
@@ -914,7 +919,7 @@ export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat
     emit(local, events, 'FatigueGained', { creatureId: person.id, source: 'push' });
   } else if (cmd.boost === 'vis') {
     if (local.players.troupe.resources.vis < 1) return fail(state, 'ILLEGAL_COMMAND', 'No Vis to spend.');
-    const target = sources.find((s) => s.capability === 'magic');
+    const target = cmd.boostTargetId ? sources.find((s) => s.id === cmd.boostTargetId && s.capability === 'magic') : sources.find((s) => s.capability === 'magic');
     if (!target) return fail(state, 'ILLEGAL_TARGET', 'Vis boost needs a Magic contribution.');
     local.players.troupe.resources.vis -= 1;
     target.level += 1;
