@@ -383,17 +383,17 @@ describe('M3 Day-only Plan effects', () => {
 });
 
 describe('holding profiles and Hire', () => {
-  it('uses holding upgrades in the hired grog profile', () => {
+  it('stores the printed profile at Hire (Enhancements aggregate later)', () => {
     let s = started();
     // Give the Troupe a turn and a holding with an enhanced profile.
     s = apply(s, { type: 'Pass' }, 'world');
-    const hc = db.cards.find((c) => c.family === 'holding' && c.grogProfile?.options?.length)!;
+    const hc = db.cards.find((c) => c.rulesName === "The Hedge Tutor's Hearth")!;
     s.covenant.holdings.push({ kind: 'holding', id: 'h-upgraded', definitionId: hc.id, rulesName: hc.rulesName, controller: 'troupe', owner: 'troupe', face: 'up', isToken: true, role: 'starting', upgrades: [{ capability: 'lore', level: 2 }] });
     s.players.troupe.resources.supplies = 10;
     s = apply(s, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'h-upgraded' } }, 'troupe');
     const grog = s.covenant.grogs.at(-1)!;
     const lore = grog.capabilities?.find((c) => c.capability === 'lore');
-    expect(lore?.level).toBe(2);
+    expect(lore?.level).toBe(1); // printed profile stored; Enhancements aggregate at allocation
   });
 });
 

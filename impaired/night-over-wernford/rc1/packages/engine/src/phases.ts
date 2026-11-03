@@ -316,11 +316,6 @@ export function handleDayAction(ctx: EngineContext, state: GameState, actor: Sea
         if (!['lockwork','stealth','influence','force','lore','magic'].includes(cap)) return fail(state, 'ILLEGAL_TARGET', 'Choose a valid capability for the Willing Hand.');
         capabilities = [{ capability: cap, level: Number(baseProfile.capabilityChoice.level ?? 1) }];
       }
-      for (const up of holding.upgrades ?? []) {
-        const existing = capabilities.find((c) => c.capability === up.capability);
-        if (existing) existing.level = Math.max(existing.level, up.level);
-        else capabilities.push({ ...up });
-      }
       const ref: PermanentRef = { kind: 'grog', id: `grog-${++local.tokenCounter}`, definitionId: holding.definitionId, rulesName: profileName, controller: actor, owner: actor, face: 'up', isToken: true, used: false, fragile: true, capabilities, sourceHoldingId: holding.id };
       if (actor === 'world') {
         const zoneSit = local.situations.find((s) => s.zone.holding?.id === holding.id);

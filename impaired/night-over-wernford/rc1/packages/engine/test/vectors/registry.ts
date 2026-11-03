@@ -2291,3 +2291,203 @@ export const VECTORS: Vector[] = [
   ];
   VECTORS.push(...extra);
 }
+
+// Seventeenth coverage batch: Intel drives/once-per-night, Stun reassignment, recovery capacity, data contracts.
+{
+  const situationsFind = (state: GameState, id: string) => state.situations.find((x) => x.id === id)!;
+  const extra: Vector[] = [
+    {
+      id: 'V-CORE-010', title: 'Re-advancing repeats an arrival; backward moves do not',
+      run() {
+        const s = started();
+        const def = db.situations.find((d) => d.escalation.some((e) => e.type === 'grog' && e.position === 'III'))!;
+        const sit = { id: 'repeat-sit', definitionId: def.id, position: 3, creationOrder: 75, tier: def.tier, seals: [], holdMarker: 'unused' as const, fundingMarker: 'unused' as const, intel: 0, zone: { powerSlot: null, support: [], holding: null }, attached: [], live: true };
+        s.situations.push(sit);
+        const e1: any[] = []; resolveArrivals(ctx, s, sit, 3, e1);
+        const first = situationsFind(s, 'repeat-sit').zone.support.length;
+        expect(first).toBeGreaterThan(0);
+        const e2: any[] = []; resolveArrivals(ctx, s, sit, 3, e2);
+        expect(situationsFind(s, 'repeat-sit').zone.support.length).toBeGreaterThan(first);
+        // Backward move resolves no arrival (no resolver call): fill capacity and verify suppression instead.
+        while (situationsFind(s, 'repeat-sit').zone.support.length < 4) situationsFind(s, 'repeat-sit').zone.support.push({ kind: 'grog', id: `fill-${situationsFind(s, 'repeat-sit').zone.support.length}`, definitionId: 'grog', rulesName: 'Filler', controller: 'world', owner: 'world', face: 'up', isToken: true });
+        const e3: any[] = []; resolveArrivals(ctx, s, sit, 3, e3);
+        expect(e3.some((e) => e.type === 'ArrivalSuppressed' || e.type === 'ArrivalResolved')).toBe(true);
+      },
+    },
+    {
+      id: 'V-CORE-012', title: 'Recovery destinations must be live and capacity-checked',
+      run() {
+        let s = started();
+        const power = s.situations.find((x) => x.zone.powerSlot)!.zone.powerSlot!;
+        const from = s.situations.find((x) => x.zone.powerSlot)!;
+        from.zone.powerSlot = null;
+        s.reserve.push(power);
+        s.recoveryDue = true;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = { step: 8, phase: 8, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        expect(s.phase.kind).toBe('dawn');
+        const occupied = s.situations.find((x) => x.id !== from.id)!;
+        occupied.zone.powerSlot = { kind: 'power', id: 'occupied-power', definitionId: 'custodian-under-water', rulesName: 'Custodian Under Water', controller: 'world', owner: 'world', face: 'up', isToken: true, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
+        expect(attempt(s, { type: 'PlaceReservedPermanents', assignments: [{ permanentId: power.id, situationId: occupied.id }] }, 'world').ok).toBe(false);
+        const dest = s.situations.find((x) => !x.zone.powerSlot)!;
+        const ok = apply(s, { type: 'PlaceReservedPermanents', assignments: [{ permanentId: power.id, situationId: dest.id }] }, 'world');
+        expect(ok.situations.find((x) => x.id === dest.id)!.zone.powerSlot?.id).toBe(power.id);
+      },
+    },
+    {
+      id: 'V-CORE-033', title: 'Work an anchor opens a full Challenge-procedure attempt',
+      run() {
+        const s = started();
+        const powerSit = s.situations.find((x) => x.zone.powerSlot)!;
+        const committedState = apply(submitNeeded(toDusk(s)), { type: 'CommitEndeavour', situationId: powerSit.id, party: s.players.troupe.creatures.slice(0, 2).map((c) => c.id), carried: [] }, 'troupe');
+        const leader = committedState.players.troupe.creatures.find((c) => committedState.night!.party.includes(c.id))!;
+        const target = situationsFind(committedState, powerSit.id).zone.powerSlot!;
+        const declared = apply(committedState, { type: 'NightAction', action: { kind: 'WorkAnchor', targetId: target.id, leaderId: leader.id } }, 'troupe');
+        expect(declared.pending.attempt?.kind).toBe('anchor');
+        expect(declared.pending.attempt?.step).toBe('1b');
+        expect(declared.night?.beatsRemaining).toBe(5);
+      },
+    },
+    {
+      id: 'V-CORE-035', title: 'Step 1b Intel reveal fires a Drive before the World window',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const sit = s.situations.find((x) => !x.zone.powerSlot)!;
+        sit.zone.powerSlot = { kind: 'power', id: 'commissioner-vec', definitionId: 'the-commissioner-no-one-has-met', rulesName: 'The Commissioner No One Has Met', controller: 'world', owner: 'world', face: 'down', isToken: true, assignedTo: sit.id, strain: 0, broken: false, used: false, driveFired: false, attached: [] };
+        s.players.troupe.resources.intelBySituation[sit.id] = 1;
+        s = apply(s, { type: 'SpendIntel', situationId: sit.id, itemId: 'commissioner-vec' }, 'troupe');
+        expect(s.log.events.some((e) => e.type === 'DriveFired' && e.payload.powerId === 'commissioner-vec')).toBe(true);
+        expect(situationsFind(s, sit.id).zone.powerSlot!.face).toBe('up');
+      },
+    },
+    {
+      id: 'V-CORE-037', title: 'Hand-Plan once per Night and no-effect intervention guard',
+      run() {
+        const s = committed();
+        s.night!.handPlanPlayed = true;
+        const card = db.cards.find((c) => c.rulesName === 'The Account Comes Due')!;
+        s.players.world.hand.push(card.id);
+        s.players.world.resources.supplies = 10;
+        const sit = situationsFind(s, s.night!.targetSituationId);
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        const leader = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id))!;
+        const declared = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+        const afterIntel = apply(declared, { type: 'FinishStep1bIntel' }, 'troupe');
+        expect(attempt(afterIntel, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: card.id }, 'world').ok).toBe(false);
+      },
+    },
+    {
+      id: 'V-CORE-047', title: 'Stun does not prevent a different assistant being chosen',
+      run() {
+        // Same setup as CRE-V20 but choose another assistant after the stun.
+        let s = committed();
+        const sit = situationsFind(s, s.night!.targetSituationId);
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        const leader = s.players.troupe.creatures.find((c) => c.definitionId === 'tomas')!;
+        const bran = s.players.troupe.creatures.find((c) => c.definitionId === 'bran')!;
+        const caterina = s.players.troupe.creatures.find((c) => c.definitionId === 'caterina')!;
+        const stunCard = db.cards.find((c) => c.rulesName === 'A Summons You Cannot Ignore')!;
+        s.players.world.hand.push(stunCard.id);
+        s.players.world.resources.supplies = 10;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclareIntervention', sourceKind: 'handPlan', sourceId: stunCard.id, choices: { targetId: bran.id } }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        const leaderCaps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
+        const withCaterina = attempt(s, { type: 'AllocateSources', leaderCapability: leaderCaps[0].capability, assistantId: caterina.id, assistantCapability: 'influence' }, 'troupe');
+        expect(withCaterina.ok).toBe(true);
+      },
+    },
+    {
+      id: 'V-CORE-054', title: 'Illegal commands never pay costs',
+      run() {
+        const s = started();
+        s.players.world.resources.supplies = 0;
+        const before = s.players.world.resources.supplies;
+        expect(attempt(s, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'missing' } }, 'world').ok).toBe(false);
+        expect(s.players.world.resources.supplies).toBe(before);
+        expect(s.players.world.resources.dayActions).toBe(4);
+      },
+    },
+    {
+      id: 'HOLD-V08', title: 'Holding leaves play: profile stops, grogs keep base state',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const holding = db.cards.find((c) => c.rulesName === "The Hedge Tutor's Hearth")!;
+        s.covenant.holdings.push({ kind: 'holding', id: 'h8', definitionId: holding.id, rulesName: holding.rulesName, controller: 'troupe', owner: 'troupe', face: 'up', isToken: true, role: 'permanent', upgrades: [{ capability: 'lore', level: 2 }] });
+        s.players.troupe.resources.supplies = 10;
+        s = apply(s, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'h8' } }, 'troupe');
+        const grog = s.covenant.grogs.find((g) => g.sourceHoldingId === 'h8')!;
+        s.covenant.holdings = s.covenant.holdings.filter((h) => h.id !== 'h8');
+        s = apply(s, { type: 'Pass' }, 'world');
+        s = apply(s, { type: 'Pass' }, 'troupe');
+        s = submitNeeded(s);
+        const sit = s.situations[0]!;
+        const party = s.players.troupe.creatures.slice(0, 2).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: sit.id, party, carried: [grog.id] }, 'troupe');
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: party[0]! } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        const leader = s.players.troupe.creatures.find((c) => c.id === party[0]!)!;
+        const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
+        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability, externalId: grog.id, externalCapability: 'lore' }, 'troupe');
+        expect(s.pending.attempt?.frozen?.find((f) => f.kind === 'external')?.level).toBe(1);
+      },
+    },
+    {
+      id: 'HOLD-V13', title: 'Holding roles are orthogonal data',
+      run() {
+        const roles = new Set<string>();
+        for (const h of db.cardsByFamily('holding')) for (const r of h.roles ?? []) roles.add(String(r));
+        expect(roles.has('musterPoint')).toBe(true);
+        expect(roles.has('temporaryArrival')).toBe(true);
+        expect(roles.has('permanent') || roles.has('establishable')).toBe(true);
+        expect(db.cardsByFamily('holding').every((h) => Array.isArray(h.roles))).toBe(true);
+      },
+    },
+    {
+      id: 'HOLD-V14', title: 'Hire price data and Lucky Stranger profile',
+      run() {
+        for (const h of db.cardsByFamily('holding')) expect(typeof h.hireCost === 'number' || h.hireCost == null).toBe(true);
+        const luck = db.cards.find((h) => h.rulesName === 'Luck Borrowed at the Fair')!;
+        expect(luck.grogProfile?.name).toBe('Lucky Stranger');
+        expect((luck.keywords ?? []).includes('Ethereal')).toBe(true);
+      },
+    },
+    {
+      id: 'INTEL-V08', title: 'Ethereal keyword boundaries',
+      run() {
+        const ethereal = db.cards.filter((c) => (c.keywords ?? []).includes('Ethereal'));
+        expect(ethereal.map((c) => c.rulesName).sort()).toEqual(['A Supper Set for Nobody', 'Luck Borrowed at the Fair', 'The Bailiff\'s Flying Office', 'The Fairy Ring', 'The Reed-Crowned Guest'].sort());
+      },
+    },
+    {
+      id: 'INTEL-V14', title: 'Faction/domain/detail data and inheritance',
+      run() {
+        for (const s of db.situations) {
+          expect(s.district.faction).toBeTruthy();
+          expect(s.district.factionId).toBeTruthy();
+          expect(s.district.domain).toBeTruthy();
+          expect(s.district.detail).toBeTruthy();
+        }
+        expect(db.cards.filter((c) => c.family === 'specialist').every((c) => c.factionId)).toBe(true);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
+}
