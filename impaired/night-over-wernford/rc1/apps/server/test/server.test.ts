@@ -41,8 +41,11 @@ describe('dev server (M1)', () => {
     expect(started.status).toBe(200);
     expect(started.body.snapshot.phase.kind).toBe('setup');
     expect(started.body.snapshot.situations).toHaveLength(5);
-    expect(started.body.legal.some((d: any) => d.commandType === 'FinishOpeningPlacement')).toBe(true);
-    expect(started.body.legal.some((d: any) => d.commandType === 'PlaceOpeningSpecialist')).toBe(false);
+    // Setup authority belongs to the World seat, not the host/Troupe.
+    expect(started.body.legal.some((d: any) => d.commandType === 'FinishOpeningPlacement')).toBe(false);
+    const worldState = await (await fetch(`http://127.0.0.1:${port}/api/tables/${created.body.gameId}/state?token=${joined.body.token}`)).json();
+    expect(worldState.legal.some((d: any) => d.commandType === 'FinishOpeningPlacement')).toBe(true);
+    expect(worldState.legal.some((d: any) => d.commandType === 'PlaceOpeningSpecialist')).toBe(true);
   });
 
   it('plays setup commands over the socket: place specialist then finish', async () => {

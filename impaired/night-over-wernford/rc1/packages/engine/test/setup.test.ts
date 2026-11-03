@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { CardDatabase } from '@rc1/data';
 import {
-  createGame, legalFor, makeContext, project, reduce, replay, replayHash,
+  createGame, legalCommands, legalFor, makeContext, project, reduce, replay, replayHash,
   type CreateGameOptions, type GameState, type Seat,
 } from '../src/index.ts';
 
@@ -162,5 +162,18 @@ describe('determinism and replay', () => {
     const before = replayHash(base);
     reduce(ctx, base, { type: 'PlaceOpeningSpecialist', situationId: base.situations[0]!.id, profileId: db.cardsByFamily('specialist')[0]!.id, face: 'up' });
     expect(replayHash(base)).toBe(before);
+  });
+});
+
+
+describe('setup command authority', () => {
+  it('offers opening placement and Finish only to the World seat', () => {
+    let s = createGame(ctx, { gameId: 'setup-legal', seed: 'vector-seed-01', players: { troupe: 'T', world: 'W' } }).state;
+    const world = legalCommands(ctx, s, 'world').filter((c) => c.enabled !== false).map((c) => c.commandType);
+    const troupe = legalCommands(ctx, s, 'troupe').filter((c) => c.enabled !== false).map((c) => c.commandType);
+    expect(world).toContain('FinishOpeningPlacement');
+    expect(world).toContain('PlaceOpeningSpecialist');
+    expect(troupe).not.toContain('FinishOpeningPlacement');
+    expect(troupe).not.toContain('PlaceOpeningSpecialist');
   });
 });

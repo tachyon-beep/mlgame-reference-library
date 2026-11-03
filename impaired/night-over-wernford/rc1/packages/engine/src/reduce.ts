@@ -146,7 +146,7 @@ export function legalCommands(ctx: EngineContext, state: GameState, seat: Seat):
     if (seat === 'world' && (state.pending.setup?.placementsLeft ?? 0) > 0) {
       list.push({ commandType: 'PlaceOpeningSpecialist', phase, actor: 'world', enabled: true, rule: 'CORE-002', input: { profiles: ctx.data.cardsByFamily('specialist').map((c) => c.id), situations: state.situations.map((s) => s.id), placementsLeft: state.pending.setup!.placementsLeft } });
     }
-    list.push({ commandType: 'FinishOpeningPlacement', phase, actor: seat, enabled: true, rule: 'CORE-003' });
+    if (seat === 'world') list.push({ commandType: 'FinishOpeningPlacement', phase, actor: 'world', enabled: true, rule: 'CORE-003' });
   } else if (phase === 'day') {
     if (state.activeSeat === seat) {
       list.push({ commandType: 'Pass', phase, actor: seat, enabled: true, rule: 'CORE-030' });
