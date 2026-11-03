@@ -25,7 +25,9 @@ schema) still starts as `node`; tests are not shipped. Smoke-check an image befo
 docker run --rm --entrypoint sh wernford -c 'id -un; test -r /app/packages/data/schema/card.schema.json && echo readable'
 docker run -d --name wernford-smoke -p 127.0.0.1:3299:3000 wernford && sleep 5 \
   && curl -sf http://127.0.0.1:3299/health; docker rm -f wernford-smoke
-``` `docker stop` sends SIGTERM, which closes the server cleanly. Use `--init`
+```
+
+`docker stop` sends SIGTERM, which closes the server cleanly. Use `--init`
 (compose: `init: true`): the server runs as `tsx` → `node`, and the init process forwards signals and reaps
 children, so neither process is left behind as PID 1.
 

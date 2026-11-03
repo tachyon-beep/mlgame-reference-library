@@ -121,8 +121,13 @@ function deferVerification(record: TableRecord): boolean {
 /** Run a deferred replay check (NEW-3) before the record is used. */
 function ensureVerified(record: TableRecord): TableRecord {
   if (record.verifyPending) {
+    try {
+      verifyRecord(record);
+    } catch (err) {
+      // Never serve an unverified finished game: a verification that throws makes the table view-only legacy.
+      markLegacy(record, `deferred verification failed: ${(err as Error).message}`);
+    }
     delete record.verifyPending;
-    verifyRecord(record);
   }
   return record;
 }
