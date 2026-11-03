@@ -46,46 +46,61 @@ function useGameSockets(session: Session): SocketsResult {
   const [connected, setConnected] = useState(false);
   const [deadlineAt, setDeadlineAt] = useState<string | null>(null);
   const sockets = useRef<Record<string, WebSocket>>({});
+  const openSeats = useRef(new Set<string>());
 
   useEffect(() => {
     let closed = false;
+    const retryTimers: ReturnType<typeof setTimeout>[] = [];
     const tokens: Record<string, string> = {
       troupe: session.token,
       world: session.hotseat && session.worldToken ? session.worldToken : session.token,
       observer: session.token,
     };
-    let openCount = 0;
-    for (const seat of seats) {
+    openSeats.current = new Set();
+    function updateConnected() {
+      setConnected(openSeats.current.size === seats.length);
+    }
+    function open(seat: string, attempt = 0): void {
+      if (closed) return;
       const ws = new WebSocket(socketUrl(session.gameId, tokens[seat]!));
       sockets.current[seat] = ws;
-      ws.onopen = () => { openCount += 1; if (openCount === seats.length) setConnected(true); };
-      ws.onclose = () => { if (!closed) setConnected(false); };
-      ws.onerror = () => setError('connection error');
+      ws.onopen = () => { openSeats.current.add(seat); updateConnected(); };
+      ws.onclose = () => {
+        openSeats.current.delete(seat); updateConnected();
+        if (closed) return;
+        const delay = Math.min(8000, 500 * 2 ** Math.min(attempt, 4));
+        retryTimers.push(setTimeout(() => open(seat, attempt + 1), delay));
+      };
+      ws.onerror = () => setError('connection error — reconnecting');
       ws.onmessage = (event) => {
         const data = JSON.parse(event.data);
-        if (data.type === 'welcome') {
+        if (data.type === 'welcome' || data.type === 'events') {
           setDeadlineAt(data.deadlineAt ?? null);
           setStates((prev) => ({ ...prev, [seat]: data.state }));
           setLegal((prev) => ({ ...prev, [seat]: data.legal ?? [] }));
-        }
-        if (data.type === 'events') {
-          setDeadlineAt(data.deadlineAt ?? null);
-          setStates((prev) => ({ ...prev, [seat]: data.state }));
-          setLegal((prev) => ({ ...prev, [seat]: data.legal ?? [] }));
-          setEvents((prev) => {
-            const known = new Set((prev[seat] ?? []).map((e) => e.seq));
-            return { ...prev, [seat]: [...(prev[seat] ?? []), ...(data.events ?? []).filter((e: any) => !known.has(e.seq))] };
-          });
+          if (data.type === 'events') {
+            setEvents((prev) => {
+              const known = new Set((prev[seat] ?? []).map((e) => e.seq));
+              return { ...prev, [seat]: [...(prev[seat] ?? []), ...(data.events ?? []).filter((e: any) => !known.has(e.seq))] };
+            });
+          }
         }
         if (data.type === 'error') setError(`${data.code}: ${data.message}`);
       };
     }
-    return () => { closed = true; for (const seat of seats) sockets.current[seat]?.close(); };
+    for (const seat of seats) open(seat);
+    (window as any).__NOW_CLOSE_SOCKETS__ = () => { for (const seat of seats) sockets.current[seat]?.close(); };
+    return () => {
+      closed = true;
+      delete (window as any).__NOW_CLOSE_SOCKETS__;
+      for (const timer of retryTimers) clearTimeout(timer);
+      for (const seat of seats) sockets.current[seat]?.close();
+    };
   }, [session.gameId, session.token, session.worldToken, session.hotseat, session.seat, seats]);
 
   const sendTo = (seat: string, command: any) => {
     const ws = sockets.current[seat];
-    if (!ws || ws.readyState !== 1) { setError('Not connected.'); return; }
+    if (!ws || ws.readyState !== 1) { setError('Offline — command not sent. Reconnecting…'); return; }
     ws.send(JSON.stringify({ type: 'command', command }));
   };
   return { states, legal, events, connected, deadlineAt, error, sendTo, setError };
@@ -142,7 +157,7 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
         {state && <button onClick={async () => { setReplayError(''); try { const r = await api.replay(session.gameId, viewSeat === 'world' && session.worldToken ? session.worldToken : session.token); setReplay(r); } catch (e) { setReplayError((e as Error).message); } }}>Replay</button>}
         <button onClick={onLeave}>Leave</button>
       </header>
-      {!connected && state && <div className="banner warn">Connection lost — <button onClick={() => location.reload()}>Reconnect</button> actions may fail until reconnected.</div>}
+      {!connected && state && <div className="banner warn" role="status">Reconnecting… actions are read-only until the connection returns. <button onClick={() => location.reload()}>Force reload</button></div>}
       {replayError && <div className="banner error">{replayError}</div>}
       {error && <div className="banner error" role="alert" aria-live="assertive" onClick={() => setError('')}>{error}</div>}
       {replay && (

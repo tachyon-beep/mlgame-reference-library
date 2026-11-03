@@ -42,7 +42,7 @@
 - Timer countdown is shown, but timer-related client vectors are not yet bound.
 - No hot-seat "pass device" cover/hide gesture (seat switching is explicit; DOM privacy holds).
 - Turn/timer countdown, tablet-specific Challenge layout tests, reduced-motion/large-text coverage, fully keyboard-complete Night flow not yet automated.
-- Reconnect is banner + reload; no in-place sequence-gap resync UX.
+- Reconnect now auto-reconnects with backoff and resyncs from the welcome snapshot; full sequence-gap/duplicate-command reconciliation UX is still pending.
 
 ## 4. Server coverage
 

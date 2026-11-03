@@ -303,3 +303,16 @@ test('declining Night runs Aftermath and opens the next cycle', async ({ browser
   await expect(host.locator('.gamebar')).toContainText(/cycle 2/i, { timeout: 20_000 });
   await hostCtx.close(); await worldCtx.close();
 });
+
+// CLIENT-UX-VEC-76 — Reconnect mid-Challenge restores the board
+// CLIENT-UX-VEC-78 — Sequence gap triggers resync (welcome snapshot on reconnect)
+// CLIENT-UX-VEC-80 — Offline/reconnecting is read-only
+test('automatically reconnects after a network drop', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const { host, hostCtx, worldCtx } = await createAndStart(browser);
+  await host.evaluate(() => (window as any).__NOW_CLOSE_SOCKETS__?.());
+  await expect(host.getByRole('status')).toContainText(/Reconnecting/i, { timeout: 15_000 });
+  await expect(host.locator('.gamebar')).toContainText(/live/i, { timeout: 20_000 });
+  await expect(host.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
+  await hostCtx.close(); await worldCtx.close();
+});

@@ -94,6 +94,7 @@ Done so far:
 - [x] Opt-in spectators: table config, `POST /spectate`, observer WebSocket welcome/events with public-only projection and rejected commands.
 - [x] Server test suite covers state/replay auth, spectator projection/command rejection and restart persistence (84 tests total).
 - [x] **Turn timers:** optional per-table `timerSeconds`; server schedules deadlines, broadcasts `deadlineAt`, and auto-submits non-inventive defaults (setup Finish, Day Pass, Dusk decline/discard, Night window defaults, Aftermath end/discharge decisions, Dawn refill/recovery). Client shows a countdown.
+- [x] **Automatic client reconnect:** WebSocket reconnect with exponential backoff, welcome snapshot resync, read-only offline banner, test hook for deterministic reconnect tests.
 - [ ] Seat-token expiry/reclaim, async/multi-device support.
 
 ## M5 — production React client — **STARTED**
