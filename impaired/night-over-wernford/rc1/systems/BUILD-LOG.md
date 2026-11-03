@@ -111,6 +111,7 @@ Done so far:
 - [x] Card database endpoint (`/api/data`) and client card/situation name resolution.
 - [x] Richer Day actions in client: play/prepare/deploy hand cards with smart choices, Hire, Recruit, Steer, Introduce, Seal, Reconnoitre/Rest/Distil, contain/demobilise; Work an Anchor at Night.
 - [x] **Hot-seat mode** in the production client: create both seats on one device, seat-view switcher with per-seat projections (each hand stays private in the DOM), start/play both sides.
+- [x] **Client intervention choice forms:** named Stun/suppression/restriction targets, remote containment power, forced-advance Situation, and capability-to-raise selectors wired to `DeclareIntervention.choices`.
 - [ ] Visual polish/UX spec fidelity, replay viewer, reconnect/replay UI states, accessibility/tablet pass.
 - [x] **Playwright client suite:** desktop + tablet projects run create/join/start, setup specialist, first Day, Gain Supplies, two-pass Dusk, localStorage reconnect, invalid invite, keyboard labelling, spectator public-only board and replay viewer (21 CLIENT-UX-VEC IDs bound: seats/privacy, illegal-command UX, keyboard Day flow, live alerts, spectator, replay).
 - [x] **Client polish:** replay modal, spectator-enabled table creation, connection-lost reconnect banner, turn indicator, aria-live errors, focus-visible styling and labelled controls.

@@ -280,6 +280,10 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
   const [profile, setProfile] = useState('');
   const [anchorTarget, setAnchorTarget] = useState('');
   const [hireCap, setHireCap] = useState('lore');
+  const [choiceTargetId, setChoiceTargetId] = useState('');
+  const [choicePowerId, setChoicePowerId] = useState('');
+  const [choiceCapability, setChoiceCapability] = useState('');
+  const [choiceSituationId, setChoiceSituationId] = useState('');
   const [jsonCmd, setJsonCmd] = useState('');
   const [capPick, setCapPick] = useState<string[]>([]);
   const [sacPick, setSacPick] = useState<string[]>([]);
@@ -293,6 +297,34 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
   const canAct = isActor && (phase.kind !== 'day' || state.activeSeat === seat);
   const activePowers = (state.situations ?? []).flatMap((s: any) => s.zone.powerSlot ? [{ ...s.zone.powerSlot, situationId: s.id }] : []);
   const strains = [...activePowers, ...(state.reserve ?? []).filter((r: any) => r.kind === 'power')].filter((p: any) => (p.strain ?? 0) > 0);
+  const zonePieces = (state.situations ?? []).flatMap((s: any) => [...(s.zone.powerSlot ? [s.zone.powerSlot] : []), ...s.zone.support]);
+  const interventionInfo = (() => {
+    if (!interventionSource) return null;
+    const [kind, id] = interventionSource.split(':');
+    let defId = id;
+    if (kind === 'power' || kind === 'specialist' || kind === 'worldGrog') defId = zonePieces.find((p: any) => p.id === id)?.definitionId ?? id;
+    const card = data.byId[defId];
+    const prims = (card?.behaviour?.primitives ?? []) as any[];
+    const stun = prims.some((p) => p.type === 'stun');
+    const suppress = prims.find((p) => p.type === 'suppressContribution');
+    const restrict = prims.find((p) => p.type === 'restrictRole');
+    const contain = prims.find((p) => p.type === 'containStrain');
+    const forcedAdvance = prims.some((p) => p.type === 'forcedChoice' && JSON.stringify(p).includes('advanceSituation'));
+    const raiseChoice = prims.some((p) => p.type === 'modifyRequirement' && p.operation === 'raise' && !p.capability);
+    return { card, stun, suppress, restrict, contain, forcedAdvance, raiseChoice };
+  })();
+  function interventionChoices(): Record<string, unknown> {
+    const info = interventionInfo;
+    if (!info) return {};
+    const choices: Record<string, unknown> = {};
+    if (info.stun || info.suppress?.scope === 'person') choices.targetId = choiceTargetId || committed[0]?.id || troupe.creatures[0]?.id;
+    if (info.suppress?.scope === 'carriedToolOrGrog') choices.targetId = choiceTargetId || carriedItems[0]?.id;
+    if (info.restrict) { choices.targetId = choiceTargetId || committed[0]?.id; if (info.restrict.capability) choices.capability = choiceCapability || (state.pending?.attempt?.requirements?.[0]?.capability ?? 'lore'); }
+    if (info.contain) choices.powerId = choicePowerId || [...activePowers, ...(state.reserve ?? [])].find((p: any) => (p.strain ?? 0) > 0)?.id;
+    if (info.forcedAdvance) choices.situationId = choiceSituationId || state.situations.find((s: any) => s.live !== false)?.id;
+    if (info.raiseChoice) choices.capability = choiceCapability || (state.pending?.attempt?.requirements?.[0]?.capability ?? 'lore');
+    return choices;
+  }
 
   if (seat === 'observer') return <section className="card"><h2>Observer</h2><p className="muted">You are watching this table. Commands are disabled.</p></section>;
 
@@ -442,9 +474,19 @@ function CommandPanel({ state, legal, session, send, data }: { state: AnyState; 
                 {world.preparedPlans?.map((p: any) => <option key={p.cardId} value={`preparedPlan:${p.cardId}`}>prepared Plan: {p.cardId}</option>)}
                 <option value="complicate:complicate">Complicate (+1 clause, 2 Supplies)</option>
               </select>
+              {interventionInfo?.stun && <select aria-label="Stun target" value={choiceTargetId} onChange={(e) => setChoiceTargetId(e.target.value)}><option value="">Stun target…</option>{troupe.creatures.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>}
+              {interventionInfo?.suppress && <select aria-label={interventionInfo.suppress.scope === 'person' ? 'Suppressed person' : 'Suppressed carried item'} value={choiceTargetId} onChange={(e) => setChoiceTargetId(e.target.value)}>
+                <option value="">{interventionInfo.suppress.scope === 'person' ? 'suppressed person…' : 'suppressed carried item…'}</option>
+                {(interventionInfo.suppress.scope === 'person' ? committed.map((c: any) => ({ id: c.id, name: c.rulesName })) : carriedItems.map((c: any) => ({ id: c.id, name: c.rulesName || cardName(data, c.definitionId) }))).map((o: any) => <option key={o.id} value={o.id}>{o.name}</option>)}
+              </select>}
+              {interventionInfo?.restrict && <><select aria-label="Restricted person" value={choiceTargetId} onChange={(e) => setChoiceTargetId(e.target.value)}><option value="">restricted person…</option>{committed.filter((c: any) => c.id !== attempt?.leaderId).map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
+                <select aria-label="Restricted capability" value={choiceCapability} onChange={(e) => setChoiceCapability(e.target.value)}><option value="">restricted capability…</option>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select></>}
+              {interventionInfo?.contain && <select aria-label="Contain power" value={choicePowerId} onChange={(e) => setChoicePowerId(e.target.value)}><option value="">power to contain…</option>{activePowers.concat((state.reserve ?? []).filter((r: any) => r.kind === 'power')).filter((p: any) => (p.strain ?? 0) > 0).map((p: any) => <option key={p.id} value={p.id}>{p.rulesName} (Strain {p.strain})</option>)}</select>}
+              {interventionInfo?.forcedAdvance && <select aria-label="Advanced Situation" value={choiceSituationId} onChange={(e) => setChoiceSituationId(e.target.value)}><option value="">Situation to advance…</option>{state.situations.filter((s: any) => s.live !== false).map((s: any) => <option key={s.id} value={s.id}>{s.id} — {situationName(data, s.definitionId)} @ {s.position}</option>)}</select>}
+              {interventionInfo?.raiseChoice && <select aria-label="Capability to raise" value={choiceCapability} onChange={(e) => setChoiceCapability(e.target.value)}><option value="">capability to raise…</option>{CAPS.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
               <div className="row"><select value={payment} onChange={(e) => setPayment(e.target.value as 'safe' | 'overdrive')}><option value="safe">safe</option><option value="overdrive">overdrive</option></select>
-                <button disabled={!interventionSource} onClick={() => { const [kind, id] = interventionSource.split(':'); send({ type: 'DeclareIntervention', sourceKind: kind, sourceId: id, payment }); }}>Declare intervention</button></div>
-              <p className="muted">Some interventions require a named target (Stun, suppression, containment); use the advanced command box with a <code>choices</code> object.</p>
+                <button disabled={!interventionSource} onClick={() => { const [kind, id] = interventionSource.split(':'); send({ type: 'DeclareIntervention', sourceKind: kind, sourceId: id, payment, choices: interventionChoices() }); }}>Declare intervention</button></div>
+              <p className="muted">Targeted sources show the required named choices above; other bespoke cases can use the advanced command box.</p>
             </div>
           )}
           {attempt.step === '2b' && <div className="row">{(attempt.intervention?.forcedOptions ?? []).map((o: string) => <button key={o} onClick={() => send({ type: 'ResolveForcedChoice', option: o })}>{o}</button>)}</div>}

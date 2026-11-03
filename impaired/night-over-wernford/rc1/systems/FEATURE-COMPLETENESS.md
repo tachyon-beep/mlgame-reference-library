@@ -37,7 +37,7 @@
 **Implemented**: lobby create/join/spectate, session resume, hot-seat create + seat view switching, setup specialist placement, board with zones/players/resources, Day baseline actions + hand card play/prepare/deploy, Hire/Recruit/Steer/Introduce/Seal/Reconnoitre/Rest/Distil, Dusk discard/commit/decline, Night actions, Challenge step panels (1b/2/2b/3/5/7), Aftermath discharge + decisions, end screen, event log, replay modal, reconnect banner, turn indicator, live errors, phone layout smoke.
 
 **Gaps**
-- Challenge wizard lacks some advanced choice forms (named targets/choices beyond simple defaults) and full price/eligibility lists.
+- Challenge wizard now surfaces required named choices for Stun/suppression/restriction/containment/forced-advance/raise interventions; some eligibility/price details remain summarised rather than enumerated.
 - No dedicated setup wizard screens (steps are represented by the waiting screen + board actions).
 - Timer countdown is shown, but timer-related client vectors are not yet bound.
 - Hot-seat now gates each private view behind a Pass-the-device cover with a manual Hide button; DOM contains no board while covered.
