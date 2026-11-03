@@ -2,9 +2,13 @@ import type { CardDatabase } from '@rc1/data';
 import { makeRng, shuffle } from './rng.ts';
 import {
   handleAftermathChoice, handleChooseDawnRefill, handleCommit, handleConcede, handleDayAction,
-  handleDecline, handleNightAction, handlePass, handleSpendIntel, handleSubmitDiscards, liveSituations,
-  startDawn,
+  handleDecline, handlePass, handleSpendIntel, handleSubmitDiscards, liveSituations,
 } from './phases.ts';
+import {
+  handleAllocate, handleConcedeOrFail, handleDeclareIntervention, handleDeclineIntervention,
+  handleDeclineReply, handleFinishStep1b, handleForcedChoice, handleInvokeReply,
+  handleNightDeclaration, legalChallengeCommands,
+} from './challenge.ts';
 import type {
   Command, CommandError, EngineContext, GameEvent, GameState, LegalCommandDescriptor,
   PermanentRef, ReduceResult, Seat,
@@ -118,7 +122,15 @@ export function reduce(ctx: EngineContext, state: GameState, command: Command, a
     case 'CommitEndeavour': return handleCommit(ctx, state, seat, command.situationId, command.party, command.carried);
     case 'DeclineEndeavour': return handleDecline(ctx, state, seat);
     case 'AftermathChoice': return handleAftermathChoice(ctx, state, seat, command.choice);
-    case 'NightAction': return handleNightAction(ctx, state, seat, command.action);
+    case 'NightAction': return handleNightDeclaration(ctx, state, seat, command);
+    case 'FinishStep1bIntel': return handleFinishStep1b(ctx, state, seat);
+    case 'DeclineIntervention': return handleDeclineIntervention(ctx, state, seat);
+    case 'DeclareIntervention': return handleDeclareIntervention(ctx, state, seat, command.sourceKind, command.sourceId, command.payment);
+    case 'ResolveForcedChoice': return handleForcedChoice(ctx, state, seat, command.option);
+    case 'DeclineReply': return handleDeclineReply(ctx, state, seat);
+    case 'InvokeReply': return handleInvokeReply(ctx, state, seat, command.planId, command.capability);
+    case 'AllocateSources': return handleAllocate(ctx, state, seat, command);
+    case 'ConcedeOrFail': return handleConcedeOrFail(ctx, state, seat, command.choice);
     case 'ConcedeMatch': return handleConcede(state, seat);
     default: return reject(state, { code: 'UNKNOWN_COMMAND', message: 'Unknown command.' });
   }
@@ -145,8 +157,8 @@ export function legalCommands(ctx: EngineContext, state: GameState, seat: Seat):
       list.push({ commandType: 'CommitEndeavour', phase, actor: 'troupe', enabled: seat === 'troupe' });
       list.push({ commandType: 'DeclineEndeavour', phase, actor: 'troupe', enabled: seat === 'troupe' });
     }
-  } else if (phase === 'night') {
-    if (seat === 'troupe') list.push({ commandType: 'NightAction:Withdraw', phase, actor: seat, enabled: true });
+  } else if (phase === 'night' || state.pending.attempt) {
+    for (const commandType of legalChallengeCommands(state, seat)) list.push({ commandType, phase: state.phase.kind, actor: seat, enabled: true });
   } else if (phase === 'aftermath') {
     if (state.aftermath?.step === 1 && seat === 'world') {
       list.push({ commandType: 'AftermathChoice:discharge', phase, actor: 'world', enabled: true });

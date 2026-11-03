@@ -57,10 +57,16 @@ Done so far:
 - [x] End conditions: score ≥10 after award; cycle 10; match concession; refusal to start in setup.
 - [x] Night entry + Withdraw → Aftermath (full Challenge/beats still to come).
 - [x] 10-cycle decline game completes and ends deterministically; replay hash equality; tests now 29 passing.
-- [ ] Full Challenge procedure (steps 1–7, 2b, intervention/Reply, allocation/Cast/Counter-Magic, outcomes).
-- [ ] Night beats (Reconnoitre/Regroup/Work an anchor/Challenge action).
-- [ ] Recovery interactive commands; attachment/unique summoning edge rules.
-- [ ] Hot-seat dev UI for the full cycle.
+- [x] Night beat loop and stage order; Challenge/Work an anchor/Reconnoitre/Regroup/Withdraw declarations consume beats.
+- [x] Challenge steps 1b→7: Intel window, World intervention, forced choice (basic), Troupe Reply, pending effects, allocation/payment, base Cast, Counter-Magic suppression (basic), requirement read, clear/concede/fail.
+- [x] Intervention sources: power (safe/Overdrive), specialist, world grog, prepared Plan, hand Plan, Complicate (subset supported by M2 effect parser; unsupported cards report ILLEGAL_COMMAND rather than silently miscarrying).
+- [x] Allocation: leader + one assistant + one external (carried tool/grog/Reply Plan), push/Vis boost, Magic Cast, counter-magic suppression.
+- [x] Outcomes: stage clear (Secured/Salvaged on Securing), fail, overrun (Fatigue + carried grogs destroyed + World point), withdraw; attempt cleanup discards invoked Plans.
+- [x] Anchor attempts: declared from a face-up creature, clean-match success breaks powers/removes specialists/grogs.
+- [ ] Drives/Strain/break compulsory chain; full card-effect engine (M3).
+- [ ] Reply cancellation/negation/prevention cards beyond basic parser; World Plan/hand Plan complete effect coverage (M3).
+- [ ] Reconnoitre/Regroup Reply windows; recovery command UX; unique summon/attachment edge rules.
+- [ ] Hot-seat dev UI for the full cycle; full 270-vector harness.
 
 ## Next: M2 continued — Night/Challenge
 

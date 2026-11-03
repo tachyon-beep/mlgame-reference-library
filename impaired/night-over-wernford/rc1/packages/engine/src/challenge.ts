@@ -1,0 +1,647 @@
+import type { CardDatabase } from '@rc1/data';
+import type {
+  AttemptSource, AttemptState, Clause, Command, EngineContext, GameEvent, GameState,
+  NightState, PermanentRef, ReduceResult, Seat, SituationState,
+} from './types.ts';
+import { enterAftermath } from './phases.ts';
+
+const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
+const clone = <T>(v: T): T => structuredClone(v);
+
+function emit(state: GameState, events: GameEvent[], type: string, payload: Record<string, unknown> = {}, visibility: GameEvent['visibility'] = 'public'): void {
+  events.push({ type, payload, visibility, seq: state.log.seq + events.length });
+}
+function commit(state: GameState, events: GameEvent[]): ReduceResult {
+  state.log.seq += events.length; state.log.events.push(...events);
+  return { ok: true, state, events };
+}
+function fail(state: GameState, code: 'ILLEGAL_COMMAND'|'WRONG_PHASE'|'NOT_YOUR_TURN'|'ILLEGAL_TARGET', message: string): ReduceResult {
+  return { ok: false, error: { code, message }, state, events: [] };
+}
+function cardOf(ctx: EngineContext, id: string) { return ctx.data.findCard((c) => c.id === id); }
+function committed(state: GameState): PermanentRef[] {
+  if (!state.night) return [];
+  return state.night.party.map((id) => state.players.troupe.creatures.find((c) => c.id === id)).filter((c): c is PermanentRef => Boolean(c));
+}
+function activeSituation(ctx: EngineContext, state: GameState): SituationState | undefined {
+  return state.night ? state.situations.find((s) => s.id === state.night!.targetSituationId && s.live) : undefined;
+}
+function findTarget(state: GameState, id: string): PermanentRef | undefined {
+  for (const s of state.situations) {
+    if (s.zone.powerSlot?.id === id) return s.zone.powerSlot;
+    const r = s.zone.support.find((x) => x.id === id);
+    if (r) return r;
+  }
+  return state.reserve.find((r) => r.id === id);
+}
+
+function currentRequirements(ctx: EngineContext, state: GameState, attempt: AttemptState): Clause[] {
+  const sit = state.situations.find((s) => s.id === attempt.situationId);
+  if (!sit) return [];
+  const def = ctx.data.getSituation(sit.definitionId);
+  const panel = def.positions[sit.position - 1];
+  let clauses: Clause[];
+  if (attempt.kind === 'anchor' && attempt.anchorTargetId) {
+    const target = findTarget(state, attempt.anchorTargetId);
+    clauses = ((target ? cardOf(ctx, target.definitionId)?.anchor : undefined) as Clause[] | undefined)?.map((c) => ({ ...c })) ?? [];
+  } else {
+    clauses = panel ? panel.routes[attempt.stage][attempt.routeId ?? 'A'].capabilities.map((c) => ({ ...c })) : [];
+  }
+  const iv = attempt.intervention;
+  if (iv && !iv.cancelled) {
+    for (const add of iv.addClauses) clauses.push({ ...add });
+    if (iv.raise) {
+      const found = clauses.find((c) => c.capability === iv.raise!.capability);
+      if (found) found.level = Math.min(3, found.level + iv.raise.amount);
+      else clauses.push({ capability: iv.raise.capability, level: Math.min(3, iv.raise.amount) });
+    }
+    if (iv.chosenOption === 'raise-force') {
+      const force = clauses.find((c) => c.capability === 'force');
+      if (force) force.level = Math.min(3, force.level + 1); else clauses.push({ capability: 'force', level: 2 });
+    }
+    if (iv.chosenOption === 'lose-supply') { /* applied when chosen */ }
+  }
+  return clauses;
+}
+
+function effectFromCard(ctx: EngineContext, cardId: string): { addClauses: Clause[]; forcedOptions?: string[]; prevents?: boolean; negates?: boolean; counterMagic?: boolean; capabilities?: Clause[] } {
+  const card = cardOf(ctx, cardId);
+  const addClauses: Clause[] = [];
+  const caps: Clause[] = [];
+  let forcedOptions: string[] | undefined;
+  let prevents = false, negates = false, counterMagic = false;
+  const prims = (card?.behaviour?.primitives ?? []) as any[];
+  for (const p of prims) {
+    if (p.type === 'modifyRequirement' && (p.operation === 'add' || p.operation === 'addAlternative' || p.op === 'add')) {
+      if (p.capability) addClauses.push({ capability: String(p.capability), level: Number(p.level ?? 1) });
+    }
+    if (p.type === 'contribute') {
+      for (const r of p.required ?? []) caps.push({ capability: String(r.capability), level: Number(r.level ?? 1) });
+      for (const o of p.options ?? []) caps.push({ capability: String(o.capability), level: Number(o.level ?? 1) });
+    }
+    if (p.type === 'forcedChoice') forcedOptions = (p.options ?? []).map((o: any) => o.name ?? (o.op === 'adjustSupplies' ? 'lose-supply' : o.op === 'modifyRequirement' ? 'raise-force' : String(o.op ?? 'option')));
+    if (/prevent/i.test(String(p.type))) prevents = true;
+    if (/negate/i.test(String(p.type))) negates = true;
+    if (p.type === 'counterMagic' || /counter.?magic/i.test(JSON.stringify(p))) counterMagic = true;
+    // Text fallbacks (data may carry the effect as prose only).
+    const text = String(p.intervention ?? p.effect ?? '').toLowerCase();
+    for (const cap of ['lockwork','stealth','influence','force','lore','magic']) {
+      const m = text.match(new RegExp(`add ${cap} (\\d)`));
+      if (m) addClauses.push({ capability: cap, level: Number(m[1]) });
+    }
+    if (text.includes('prevent')) prevents = true;
+    if (text.includes('negate')) negates = true;
+    if (text.includes('counter-magic') || text.includes('counter magic')) counterMagic = true;
+    if (text.includes('forced') && !forcedOptions) forcedOptions = ['lose-supply', 'raise-force'];
+  }
+  return { addClauses, ...(forcedOptions ? { forcedOptions } : {}), prevents, negates, counterMagic, capabilities: caps };
+}
+
+function startAttempt(ctx: EngineContext, state: GameState, events: GameEvent[], attempt: AttemptState): void {
+  state.pending.attempt = attempt;
+  state.activeSeat = 'troupe';
+  state.phase = { kind: 'night', beatsLeft: state.night!.beatsRemaining, stage: attempt.stage };
+  emit(state, events, 'AttemptDeclared', { kind: attempt.kind, stage: attempt.stage, routeId: attempt.routeId, leaderId: attempt.leaderId });
+  emit(state, events, 'Step1bIntelOpened', {});
+}
+
+// keep external requirement helper accessible
+export function requirementList(ctx: EngineContext, state: GameState, attempt: AttemptState): Clause[] {
+  return currentRequirements(ctx, state, attempt);
+}
+
+export function handleNightDeclaration(ctx: EngineContext, state: GameState, actor: Seat, action: Command & { type: 'NightAction' }): ReduceResult {
+  if (state.phase.kind !== 'night' || !state.night) return fail(state, 'WRONG_PHASE', 'Not the Night phase.');
+  if (actor !== 'troupe') return fail(state, 'NOT_YOUR_TURN', 'The Troupe acts in the Night.');
+  if (state.pending.attempt) return fail(state, 'ILLEGAL_COMMAND', 'Finish the current attempt first.');
+  const local = clone(state); const events: GameEvent[] = [];
+  const night = local.night!;
+  const sit = activeSituation(ctx, local);
+  if (!sit) return fail(state, 'ILLEGAL_TARGET', 'The committed Situation has departed.');
+  const act = action.action;
+  if (night.beatsRemaining <= 0) return fail(state, 'ILLEGAL_COMMAND', 'No beats remain.');
+  if (act.kind === 'Withdraw') {
+    const person = act.personId ? committed(local).find((c) => c.id === act.personId) : committed(local)[0];
+    if (!person) return fail(state, 'ILLEGAL_TARGET', 'Choose a committed person.');
+    person.fatigue = 'new';
+    night.beatsRemaining -= 1; night.outcome = 'withdrawn';
+    emit(local, events, 'BeatSpent', { beatsRemaining: night.beatsRemaining });
+    emit(local, events, 'FatigueGained', { creatureId: person.id });
+    emit(local, events, 'EndeavourWithdrawn', { situationId: night.targetSituationId });
+    emit(local, events, 'NightEnded', { outcome: 'withdrawn' });
+    enterAftermath(ctx, local, events, false);
+    return commit(local, events);
+  }
+  if (act.kind === 'Reconnoitre' || act.kind === 'Regroup') {
+    const person = local.players.troupe.creatures.find((c) => c.id === act.personId);
+    if (!person) return fail(state, 'ILLEGAL_TARGET', 'Unknown person.');
+    if (act.kind === 'Reconnoitre') {
+      if ((person.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'No available effort.');
+      if (act.mode === 'intel') {
+        local.players.troupe.resources.intelBySituation[sit.id] = Math.min(2, (local.players.troupe.resources.intelBySituation[sit.id] ?? 0) + 1);
+        emit(local, events, 'IntelGained', { situationId: sit.id, intel: local.players.troupe.resources.intelBySituation[sit.id] });
+      } else {
+        const item = act.itemId ? [...sit.zone.support, ...(sit.zone.powerSlot ? [sit.zone.powerSlot] : [])].find((r) => r.id === act.itemId && r.face === 'down') : sit.zone.support.find((r) => r.face === 'down');
+        if (!item) return fail(state, 'ILLEGAL_TARGET', 'No face-down item to reveal.');
+        item.face = 'up';
+        emit(local, events, 'ItemRevealed', { itemId: item.id, rulesName: item.rulesName });
+      }
+      person.effort = (person.effort ?? 0) - 1;
+      emit(local, events, 'ReconnoitrePerformed', { personId: person.id, mode: act.mode });
+    } else {
+      person.effort = Math.min(person.fatigue ? 1 : 2, (person.effort ?? 0) + 1);
+      emit(local, events, 'RegroupPerformed', { personId: person.id, effort: person.effort });
+    }
+    night.beatsRemaining -= 0; // beat spent below
+    night.beatsRemaining -= 1;
+    emit(local, events, 'BeatSpent', { beatsRemaining: night.beatsRemaining });
+    return finishOrContinue(ctx, local, events, null);
+  }
+  if (act.kind === 'Challenge') {
+    const def = ctx.data.getSituation(sit.definitionId);
+    const panel = def.positions[sit.position - 1];
+    if (!panel) return fail(state, 'ILLEGAL_TARGET', 'No panel at that position.');
+    const stage = night.stage;
+    if (panel.routes[stage][act.route].closed) return fail(state, 'ILLEGAL_COMMAND', 'Route is closed.');
+    const leader = committed(local).find((c) => c.id === act.leaderId);
+    if (!leader) return fail(state, 'ILLEGAL_TARGET', 'The leader must be a committed person.');
+    if ((leader.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'The leader needs available effort.');
+    leader.effort = (leader.effort ?? 0) - 1; // reserved then paid at allocation
+    night.beatsRemaining -= 1;
+    emit(local, events, 'BeatSpent', { beatsRemaining: night.beatsRemaining });
+    startAttempt(ctx, local, events, {
+      id: `attempt-${local.tokenCounter++}`, kind: 'challenge', situationId: sit.id, stage, routeId: act.route,
+      leaderId: leader.id, step: '1b', requirements: [],
+    });
+    return commit(local, events);
+  }
+  if (act.kind === 'WorkAnchor') {
+    const target = findTarget(local, act.targetId);
+    if (!target || target.face !== 'up' || target.kind === 'holding') return fail(state, 'ILLEGAL_TARGET', 'Anchor target must be a face-up creature.');
+    if (target.kind === 'power' && target.broken) return fail(state, 'ILLEGAL_TARGET', 'The power is already broken.');
+    if (!cardOf(ctx, target.definitionId)?.anchor) return fail(state, 'ILLEGAL_TARGET', 'That creature has no anchor.');
+    const leader = committed(local).find((c) => c.id === act.leaderId);
+    if (!leader || (leader.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'Leader needs available effort.');
+    leader.effort = (leader.effort ?? 0) - 1;
+    night.beatsRemaining -= 1;
+    emit(local, events, 'BeatSpent', { beatsRemaining: night.beatsRemaining });
+    startAttempt(ctx, local, events, { id: `attempt-${local.tokenCounter++}`, kind: 'anchor', situationId: sit.id, stage: night.stage, anchorTargetId: target.id, leaderId: leader.id, step: '1b', requirements: [] });
+    return commit(local, events);
+  }
+  return fail(state, 'ILLEGAL_COMMAND', 'Unknown Night action.');
+}
+
+export function handleFinishStep1b(ctx: EngineContext, state: GameState, actor: Seat): ReduceResult {
+  const attempt = state.pending.attempt;
+  if (state.phase.kind !== 'night' || !attempt) return fail(state, 'WRONG_PHASE', 'No attempt.');
+  if (attempt.step !== '1b') return fail(state, 'ILLEGAL_COMMAND', 'Not at step 1b.');
+  if (actor !== 'troupe') return fail(state, 'NOT_YOUR_TURN', 'Troupe closes its Intel window.');
+  const local = clone(state); const events: GameEvent[] = [];
+  const a = local.pending.attempt!;
+  a.step = 2;
+  local.activeSeat = 'world';
+  emit(local, events, 'InterventionWindowOpened', {});
+  return commit(local, events);
+}
+
+export function handleDeclineIntervention(ctx: EngineContext, state: GameState, actor: Seat): ReduceResult {
+  if (state.phase.kind !== 'night' || !state.pending.attempt) return fail(state, 'WRONG_PHASE', 'No attempt.');
+  if (actor !== 'world') return fail(state, 'NOT_YOUR_TURN', 'World holds the intervention window.');
+  const local = clone(state); const events: GameEvent[] = [];
+  const a = local.pending.attempt!;
+  if (a.step !== 2) return fail(state, 'ILLEGAL_COMMAND', 'Not at intervention step.');
+  a.step = 3; local.activeSeat = 'troupe';
+  emit(local, events, 'InterventionDeclined', {});
+  emit(local, events, 'ReplyWindowOpened', {});
+  return commit(local, events);
+}
+
+export function handleDeclareIntervention(ctx: EngineContext, state: GameState, actor: Seat, sourceKind: string, sourceId: string, payment?: 'safe' | 'overdrive'): ReduceResult {
+  if (state.phase.kind !== 'night' || !state.pending.attempt) return fail(state, 'WRONG_PHASE', 'No attempt.');
+  if (actor !== 'world') return fail(state, 'NOT_YOUR_TURN', 'World holds the intervention window.');
+  const local = clone(state); const events: GameEvent[] = [];
+  const a = local.pending.attempt!;
+  if (a.step !== 2) return fail(state, 'ILLEGAL_COMMAND', 'Not at intervention step.');
+  const sit = local.situations.find((s) => s.id === a.situationId);
+  if (!sit) return fail(state, 'ILLEGAL_TARGET', 'No active Situation.');
+  const world = local.players.world;
+  if (world.resources.responses < 1) return fail(state, 'ILLEGAL_COMMAND', 'No response available.');
+  let source: PermanentRef | undefined;
+  let cardId: string | undefined;
+  let addClauses: Clause[] = [];
+  let forcedOptions: string[] | undefined;
+  let prevents = false, negates = false, counterMagic = false;
+  let suppliesCost = 0;
+  let strainGain = 0;
+  const applyEffect = (id: string) => {
+    const eff = effectFromCard(ctx, id);
+    addClauses = eff.addClauses; forcedOptions = eff.forcedOptions;
+    if (eff.prevents) prevents = true;
+    if (eff.negates) negates = true;
+    if (eff.counterMagic) counterMagic = true;
+  };
+  if (sourceKind === 'power') {
+    source = sit.zone.powerSlot?.id === sourceId ? sit.zone.powerSlot : undefined;
+    if (!source || source.controller !== 'world' || source.broken || source.used) return fail(state, 'ILLEGAL_TARGET', 'Power is not legal.');
+    cardId = source.definitionId;
+    applyEffect(cardId);
+    if (!addClauses.length && !forcedOptions && !prevents && !negates && !counterMagic) return fail(state, 'ILLEGAL_COMMAND', 'This power has no supported effect in M2.');
+    if (payment === 'overdrive') {
+      if ((source.strain ?? 0) > 1) return fail(state, 'ILLEGAL_COMMAND', 'Overdrive needs Strain 0-1.');
+      suppliesCost = 1; strainGain = 1;
+    } else suppliesCost = 2;
+    source.used = true;
+    if (strainGain) { source.strain = ((source.strain ?? 0) + 1) as 0|1|2|3; emit(local, events, 'StrainChanged', { powerId: source.id, strain: source.strain }); }
+  } else if (sourceKind === 'specialist') {
+    source = sit.zone.support.find((r) => r.id === sourceId && r.kind === 'specialist');
+    if (!source || source.controller !== 'world' || source.used) return fail(state, 'ILLEGAL_TARGET', 'Specialist is not legal.');
+    cardId = source.definitionId; applyEffect(cardId);
+    if (!addClauses.length && !forcedOptions && !prevents && !negates && !counterMagic) return fail(state, 'ILLEGAL_COMMAND', 'This specialist has no supported effect in M2.');
+    suppliesCost = 1; source.used = true;
+  } else if (sourceKind === 'worldGrog') {
+    source = sit.zone.support.find((r) => r.id === sourceId && r.kind === 'grog');
+    if (!source || source.used) return fail(state, 'ILLEGAL_TARGET', 'Grog is not legal.');
+    suppliesCost = 1; source.used = true;
+    const holding = cardOf(ctx, source.definitionId);
+    const opts = (holding?.grogProfile as any)?.options as Clause[] | undefined;
+    addClauses = opts?.length ? [{ capability: opts[0]!.capability, level: 1 }] : [{ capability: 'lore', level: 1 }];
+  } else if (sourceKind === 'preparedPlan') {
+    const plan = world.preparedPlans.find((p) => p.cardId === sourceId);
+    if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
+    cardId = plan.cardId; suppliesCost = 0;
+    applyEffect(cardId);
+    if (!addClauses.length && !forcedOptions && !prevents && !negates && !counterMagic) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in M2.');
+    world.preparedPlans = world.preparedPlans.filter((p) => p !== plan);
+    world.discard.push(plan.cardId);
+    emit(local, events, 'PlanInvoked', { planId: plan.cardId });
+  } else if (sourceKind === 'handPlan') {
+    if (!world.hand.includes(sourceId)) return fail(state, 'ILLEGAL_TARGET', 'No such Plan in hand.');
+    cardId = sourceId; suppliesCost = Number(cardOf(ctx, sourceId)?.cost ?? 0);
+    applyEffect(cardId);
+    if (!addClauses.length && !forcedOptions && !prevents && !negates && !counterMagic) return fail(state, 'ILLEGAL_COMMAND', 'This Plan has no supported effect in M2.');
+    world.hand = world.hand.filter((c) => c !== sourceId); world.discard.push(sourceId);
+    emit(local, events, 'PlanInvoked', { planId: sourceId });
+  } else if (sourceKind === 'complicate') {
+    suppliesCost = 2; addClauses = [];
+  } else return fail(state, 'ILLEGAL_COMMAND', 'Unknown intervention source.');
+  if (world.resources.supplies < suppliesCost) return fail(state, 'ILLEGAL_COMMAND', 'Cannot afford the intervention.');
+  world.resources.supplies -= suppliesCost;
+  world.resources.responses -= 1;
+  if (suppliesCost) emit(local, events, 'SuppliesSpent', { seat: 'world', amount: suppliesCost });
+  emit(local, events, 'ResponseSpent', { seat: 'world', remaining: world.resources.responses });
+  const intervention = { sourceKind, sourceId, ...(cardId ? { definitionId: cardId } : {}), addClauses, forcedOptions, ...(prevents ? { prevents } : {}), ...(negates ? { negates } : {}), ...(counterMagic ? { counterMagic } : {}) } as AttemptState['intervention'];
+  if (sourceKind === 'complicate') {
+    // +1 to the first printed requirement; validate by data at step 4
+    const sit2 = local.situations.find((s) => s.id === a.situationId)!;
+    const def = ctx.data.getSituation(sit2.definitionId);
+    const req = attemptRequirementsStatic(ctx, sit2, a)[0];
+    if (!req) return fail(state, 'ILLEGAL_COMMAND', 'No requirement to complicate.');
+    intervention!.raise = { capability: req.capability, amount: 1 };
+  }
+  a.intervention = intervention;
+  emit(local, events, 'InterventionInvoked', { sourceKind, sourceId, definitionId: cardId, price: { supplies: suppliesCost, responses: 1 } });
+  if (forcedOptions && forcedOptions.length) {
+    a.step = '2b';
+    emit(local, events, 'ForcedChoiceOpened', { options: forcedOptions });
+  } else {
+    a.step = 3; local.activeSeat = 'troupe';
+    emit(local, events, 'ReplyWindowOpened', {});
+  }
+  return commit(local, events);
+}
+
+function attemptRequirementsStatic(ctx: EngineContext, sit: SituationState, attempt: AttemptState): Clause[] {
+  const def = ctx.data.getSituation(sit.definitionId);
+  const panel = def.positions[sit.position - 1];
+  if (!panel) return [];
+  if (attempt.kind === 'anchor' && attempt.anchorTargetId) {
+    const target = findTarget({ situations: [sit] } as unknown as GameState, attempt.anchorTargetId);
+    return ((target ? cardOf(ctx, target.definitionId)?.anchor : undefined) as Clause[] | undefined) ?? [];
+  }
+  return panel.routes[attempt.stage][attempt.routeId ?? 'A'].capabilities;
+}
+
+export function handleForcedChoice(ctx: EngineContext, state: GameState, actor: Seat, option: string): ReduceResult {
+  const attempt = state.pending.attempt;
+  if (state.phase.kind !== 'night' || !attempt || attempt.step !== '2b') return fail(state, 'WRONG_PHASE', 'No forced choice.');
+  if (actor !== 'troupe') return fail(state, 'NOT_YOUR_TURN', 'Troupe chooses forced effects.');
+  const local = clone(state); const events: GameEvent[] = [];
+  const a = local.pending.attempt!;
+  const options = a.intervention?.forcedOptions ?? [];
+  if (!options.includes(option)) return fail(state, 'ILLEGAL_COMMAND', 'Not a printed option.');
+  a.intervention!.chosenOption = option;
+  if (option === 'lose-supply') {
+    if (local.players.troupe.resources.supplies < 1) return fail(state, 'ILLEGAL_COMMAND', 'Cannot lose a Supply.');
+    local.players.troupe.resources.supplies -= 1;
+    emit(local, events, 'SuppliesSpent', { seat: 'troupe', amount: 1 });
+  }
+  emit(local, events, 'ForcedChoiceResolved', { option });
+  a.step = 3; local.activeSeat = 'troupe';
+  emit(local, events, 'ReplyWindowOpened', {});
+  return commit(local, events);
+}
+
+export function handleDeclineReply(ctx: EngineContext, state: GameState, actor: Seat): ReduceResult {
+  if (state.phase.kind !== 'night' || !state.pending.attempt || state.pending.attempt.step !== 3) return fail(state, 'WRONG_PHASE', 'No Reply window.');
+  if (actor !== 'troupe') return fail(state, 'NOT_YOUR_TURN', 'Troupe holds the Reply window.');
+  const local = clone(state); const events: GameEvent[] = [];
+  const a = local.pending.attempt!;
+  emit(local, events, 'ReplyDeclined', {});
+  a.step = 4;
+  applyStep4(ctx, local, events);
+  return commit(local, events);
+}
+
+export function handleInvokeReply(ctx: EngineContext, state: GameState, actor: Seat, planId: string, capability?: string): ReduceResult {
+  if (state.phase.kind !== 'night' || !state.pending.attempt || state.pending.attempt.step !== 3) return fail(state, 'WRONG_PHASE', 'No Reply window.');
+  if (actor !== 'troupe') return fail(state, 'NOT_YOUR_TURN', 'Troupe holds the Reply window.');
+  const local = clone(state); const events: GameEvent[] = [];
+  const a = local.pending.attempt!;
+  const troupe = local.players.troupe;
+  const plan = troupe.preparedPlans.find((p) => p.cardId === planId);
+  if (!plan) return fail(state, 'ILLEGAL_TARGET', 'No such prepared Plan.');
+  const card = cardOf(ctx, plan.cardId);
+  const prims = (card?.behaviour?.primitives ?? []) as any[];
+  const caps: Clause[] = [];
+  for (const p of prims) {
+    if (p.type === 'contribute') {
+      for (const r of p.required ?? []) caps.push({ capability: String(r.capability), level: Number(r.level ?? 1) });
+      for (const o of p.options ?? []) caps.push({ capability: String(o.capability), level: Number(o.level ?? 1) });
+    }
+  }
+  if (!caps.length) return fail(state, 'ILLEGAL_COMMAND', 'This Reply has no supported contribution in M2.');
+  troupe.preparedPlans = troupe.preparedPlans.filter((p) => p !== plan);
+  a.reply = { planId: plan.cardId, invoked: true, capabilities: caps };
+  emit(local, events, 'PlanInvoked', { planId: plan.cardId, external: true });
+  emit(local, events, 'ReplyInvoked', { planId: plan.cardId });
+  a.step = 4;
+  applyStep4(ctx, local, events);
+  return commit(local, events);
+}
+
+function applyStep4(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
+  const a = state.pending.attempt!;
+  emit(state, events, 'InterventionApplied', { ...(a.intervention ?? {}) });
+  if (a.intervention?.prevents) {
+    a.outcome = 'prevented';
+    emit(state, events, 'AttemptPrevented', {});
+    finishAttempt(ctx, state, events);
+    return;
+  }
+  a.step = 5;
+  state.activeSeat = 'troupe';
+  a.requirements = currentRequirements(ctx, state, a);
+  emit(state, events, 'SourcesAllocationOpened', { requirements: a.requirements });
+}
+
+export function handleAllocate(ctx: EngineContext, state: GameState, actor: Seat, cmd: Command & { type: 'AllocateSources' }): ReduceResult {
+  if (state.phase.kind !== 'night' || !state.pending.attempt || state.pending.attempt.step !== 5) return fail(state, 'WRONG_PHASE', 'No allocation window.');
+  if (actor !== 'troupe') return fail(state, 'NOT_YOUR_TURN', 'Troupe allocates.');
+  const local = clone(state); const events: GameEvent[] = [];
+  const a = local.pending.attempt!;
+  const night = local.night!;
+  const sit = local.situations.find((s) => s.id === a.situationId)!;
+  const party = committed(local);
+  const leader = party.find((c) => c.id === a.leaderId)!;
+  const leaderCard = cardOf(ctx, leader.definitionId);
+  const leaderCaps = (leaderCard?.capabilities ?? []) as Clause[];
+  const leaderCap = leaderCaps.find((c) => c.capability === cmd.leaderCapability);
+  if (!leaderCap) return fail(state, 'ILLEGAL_TARGET', 'Leader cannot contribute that capability.');
+  const sources: AttemptSource[] = [{ kind: 'leader', id: leader.id, capability: cmd.leaderCapability, level: leaderCap.level, label: leader.rulesName }];
+  if (cmd.assistantId) {
+    const assistant = party.find((c) => c.id === cmd.assistantId && c.id !== leader.id);
+    if (!assistant || (assistant.effort ?? 0) < 1) return fail(state, 'ILLEGAL_TARGET', 'Assistant needs available effort.');
+    const ac = cardOf(ctx, assistant.definitionId);
+    const acaps = (ac?.capabilities ?? []) as Clause[];
+    const chosen = cmd.assistantCapability ? acaps.find((c) => c.capability === cmd.assistantCapability) : acaps[0];
+    if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Assistant cannot contribute that capability.');
+    assistant.effort = (assistant.effort ?? 0) - 1;
+    sources.push({ kind: 'assistant', id: assistant.id, capability: chosen.capability, level: chosen.level, label: assistant.rulesName });
+    emit(local, events, 'EffortSpent', { creatureId: assistant.id, amount: 1 });
+  }
+  if (cmd.externalId) {
+    const tool = local.equipment.find((t) => t.id === cmd.externalId);
+    const grog = local.covenant.grogs.find((g) => g.id === cmd.externalId);
+    if (tool) {
+      if (!night.carried.includes(tool.id) || tool.used) return fail(state, 'ILLEGAL_TARGET', 'Carried unused tool required.');
+      const caps = (toolCapabilities(ctx, tool) ?? []);
+      const chosen = cmd.externalCapability ? caps.find((c) => c.capability === cmd.externalCapability) : caps[0];
+      if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Tool cannot contribute that capability.');
+      tool.used = true;
+      sources.push({ kind: 'external', id: tool.id, capability: chosen.capability, level: chosen.level, label: tool.rulesName });
+    } else if (grog) {
+      if (!night.carried.includes(grog.id) || grog.used) return fail(state, 'ILLEGAL_TARGET', 'Carried unused grog required.');
+      const caps = grogCapabilities(ctx, grog);
+      const chosen = cmd.externalCapability ? caps.find((c) => c.capability === cmd.externalCapability) : caps[0];
+      if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Grog cannot contribute that capability.');
+      grog.used = true;
+      sources.push({ kind: 'external', id: grog.id, capability: chosen.capability, level: chosen.level, label: grog.rulesName });
+    } else if (a.reply?.capabilities) {
+      if (cmd.externalId !== a.reply.planId) return fail(state, 'ILLEGAL_TARGET', 'External source must be the Reply Plan.');
+      const chosen = cmd.externalCapability ? a.reply.capabilities.find((c) => c.capability === cmd.externalCapability) : a.reply.capabilities[0];
+      if (!chosen) return fail(state, 'ILLEGAL_TARGET', 'Reply Plan cannot contribute that capability.');
+      sources.push({ kind: 'reply', id: cmd.externalId, capability: chosen.capability, level: chosen.level, label: 'Reply Plan' });
+    } else return fail(state, 'ILLEGAL_TARGET', 'No such external source.');
+  }
+  // Boost: push adds +1 to a person; vis adds +1 to a Magic contribution.
+  if (cmd.boost === 'push') {
+    const target = sources.find((s) => s.kind === 'leader' || s.kind === 'assistant');
+    if (!target) return fail(state, 'ILLEGAL_COMMAND', 'No person to push.');
+    const person = party.find((c) => c.id === target.id);
+    if (!person || person.fatigue) return fail(state, 'ILLEGAL_TARGET', 'Push requires an unfatigued person.');
+    person.fatigue = 'new';
+    target.level += 1;
+    emit(local, events, 'FatigueGained', { creatureId: person.id, source: 'push' });
+  } else if (cmd.boost === 'vis') {
+    if (local.players.troupe.resources.vis < 1) return fail(state, 'ILLEGAL_COMMAND', 'No Vis to spend.');
+    const target = sources.find((s) => s.capability === 'magic');
+    if (!target) return fail(state, 'ILLEGAL_TARGET', 'Vis boost needs a Magic contribution.');
+    local.players.troupe.resources.vis -= 1;
+    target.level += 1;
+    emit(local, events, 'VisSpent', { amount: 1 });
+  }
+  // Counter-Magic suppresses all Magic contributions.
+  if (a.intervention?.counterMagic) {
+    for (const s of sources) if (s.capability === 'magic') s.level = 0;
+    emit(local, events, 'ContributionsSuppressed', { reason: 'counterMagic' });
+  }
+  // Base Cast: any person/tool Magic contribution records one Cast.
+  if (sources.some((s) => s.capability === 'magic' && s.kind !== 'reply')) emit(local, events, 'CastRecorded', { base: true });
+  a.frozen = sources;
+  emit(local, events, 'SourcesAllocated', { frozen: sources });
+  if (a.intervention?.negates) {
+    a.outcome = 'negated';
+    emit(local, events, 'AttemptNegated', {});
+    finishAttempt(ctx, state, events);
+    return commit(local, events);
+  }
+  // Step 6/7: evaluate requirements.
+  const requirements = currentRequirements(ctx, local, a);
+  a.requirements = requirements;
+  const unmet = unmetClauses(requirements, sources);
+  emit(local, events, 'RequirementsRead', { requirements, unmet });
+  if (a.kind === 'anchor') {
+    const clean = unmet.length === 0;
+    resolveAnchor(ctx, local, events, a, clean);
+    return commit(local, events);
+  }
+  if (unmet.length === 0) {
+    clearStage(ctx, local, events, a);
+  } else {
+    a.step = 7;
+    local.activeSeat = 'troupe';
+    emit(local, events, 'ConcedeOrFailOpened', { unmet });
+  }
+  return commit(local, events);
+}
+
+function toolCapabilities(ctx: EngineContext, tool: PermanentRef): Clause[] {
+  const card = cardOf(ctx, tool.definitionId);
+  const out: Clause[] = [];
+  for (const p of (card?.behaviour?.primitives ?? []) as any[]) if (p.type === 'toolProfile') for (const c of p.contribution ?? []) out.push({ capability: String(c.capability), level: Number(c.level ?? 1) });
+  return out;
+}
+function grogCapabilities(ctx: EngineContext, grog: PermanentRef): Clause[] {
+  const card = cardOf(ctx, grog.definitionId);
+  const opts = (card?.grogProfile as any)?.options as Clause[] | undefined;
+  return opts?.map((o) => ({ capability: String(o.capability), level: Number(o.level ?? 1) })) ?? [{ capability: 'lore', level: 1 }];
+}
+
+function unmetClauses(requirements: Clause[], sources: AttemptSource[]): Clause[] {
+  const remaining = sources.slice();
+  const unmet: Clause[] = [];
+  for (const req of requirements) {
+    const idx = remaining.findIndex((s) => s.capability === req.capability && s.level >= req.level);
+    if (idx >= 0) remaining.splice(idx, 1);
+    else unmet.push(req);
+  }
+  return unmet;
+}
+
+function clearStage(ctx: EngineContext, state: GameState, events: GameEvent[], attempt: AttemptState): void {
+  const night = state.night!;
+  emit(state, events, 'StageCleared', { stage: attempt.stage });
+  if (attempt.stage === 'securing') {
+    night.outcome = night.salvaging ? 'salvaged' : 'secured';
+    emit(state, events, 'EndeavourEnded', { outcome: night.outcome });
+    attempt.outcome = 'clear';
+    finishAttempt(ctx, state, events);
+    return;
+  }
+  night.stageIndex += 1;
+  night.stage = (['approach','undertaking','securing'] as const)[night.stageIndex] ?? 'securing';
+  attempt.outcome = 'clear';
+  finishAttempt(ctx, state, events);
+}
+
+function resolveAnchor(ctx: EngineContext, state: GameState, events: GameEvent[], attempt: AttemptState, clean: boolean): void {
+  if (!clean) { attempt.outcome = 'fail'; emit(state, events, 'AttemptFailed', { reason: 'anchor' }); finishAttempt(ctx, state, events); return; }
+  const target = findTarget(state, attempt.anchorTargetId!);
+  if (target) {
+    if (target.kind === 'power') {
+      target.strain = 3; target.broken = true; target.face = 'up';
+      const sit = state.situations.find((s) => s.id === attempt.situationId);
+      if (sit && sit.position > 1) { sit.position -= 1; emit(state, events, 'SituationMovedByBreak', { situationId: sit.id, fromPosition: sit.position + 1, toPosition: sit.position }); }
+      emit(state, events, 'PowerBroke', { powerId: target.id, definitionId: target.definitionId });
+    } else {
+      for (const s of state.situations) s.zone.support = s.zone.support.filter((r) => r.id !== target.id);
+      if (!target.isToken) state.players[target.owner].discard.push(target.definitionId);
+      emit(state, events, 'CreatureRemoved', { targetId: target.id });
+    }
+  }
+  attempt.outcome = 'clear';
+  emit(state, events, 'AnchorSucceeded', { clean: true });
+  finishAttempt(ctx, state, events);
+}
+
+export function handleConcedeOrFail(ctx: EngineContext, state: GameState, actor: Seat, choice: 'concede' | 'fail'): ReduceResult {
+  const attempt = state.pending.attempt;
+  if (state.phase.kind !== 'night' || !attempt || attempt.step !== 7) return fail(state, 'WRONG_PHASE', 'No outcome decision.');
+  if (actor !== 'troupe') return fail(state, 'NOT_YOUR_TURN', 'Troupe chooses.');
+  const local = clone(state); const events: GameEvent[] = [];
+  const a = local.pending.attempt!;
+  const requirements = currentRequirements(ctx, local, a);
+  const unmet = unmetClauses(requirements, a.frozen ?? []);
+  if (choice === 'concede') {
+    for (const clause of unmet) {
+      local.players.world.recordedPoints.push({ id: `pt-conc-${local.tokenCounter++}`, source: 'concession', amount: 1, awarded: false, situationId: a.situationId, note: clause.capability });
+    }
+    emit(local, events, 'ClausesConceded', { unmet });
+    emit(local, events, 'StageCleared', { stage: a.stage, conceded: true });
+    local.night!.salvaging = true;
+    if (a.stage === 'securing') {
+      local.night!.outcome = 'salvaged';
+      emit(local, events, 'EndeavourEnded', { outcome: 'salvaged' });
+      a.outcome = 'clear';
+      finishAttempt(ctx, local, events);
+    } else {
+      local.night!.stageIndex += 1;
+      local.night!.stage = (['approach','undertaking','securing'] as const)[local.night!.stageIndex] ?? 'securing';
+      a.outcome = 'clear';
+      finishAttempt(ctx, local, events);
+    }
+  } else {
+    emit(local, events, 'AttemptFailed', { reason: 'clauses' });
+    a.outcome = 'fail';
+    finishAttempt(ctx, local, events);
+  }
+  return commit(local, events);
+}
+
+function finishAttempt(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
+  const a = state.pending.attempt!;
+  const night = state.night!;
+  // Discard invoked Plans.
+  if (a.reply?.invoked) state.players.troupe.discard.push(a.reply.planId);
+  emit(state, events, 'AttemptClosed', { outcome: a.outcome });
+  state.pending.attempt = null;
+  state.phase = { kind: 'night', beatsLeft: night.beatsRemaining, stage: night.stage };
+  if (night.outcome) { endNight(ctx, state, events); return; }
+  if (night.beatsRemaining <= 0) { overrun(ctx, state, events); return; }
+  state.activeSeat = 'troupe';
+  emit(state, events, 'NightActionOpened', { beatsRemaining: night.beatsRemaining });
+}
+
+function finishOrContinue(ctx: EngineContext, state: GameState, events: GameEvent[], _attempt: AttemptState | null): ReduceResult {
+  const night = state.night!;
+  if (night.beatsRemaining <= 0) { overrun(ctx, state, events); }
+  else { state.activeSeat = 'troupe'; emit(state, events, 'NightActionOpened', { beatsRemaining: night.beatsRemaining }); }
+  return commit(state, events);
+}
+
+export function overrun(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
+  const night = state.night!;
+  for (const id of night.party) {
+    const c = state.players.troupe.creatures.find((x) => x.id === id);
+    if (c) { c.fatigue = 'new'; emit(state, events, 'FatigueGained', { creatureId: c.id, source: 'overrun' }); }
+  }
+  for (const id of night.carried) {
+    const grog = state.covenant.grogs.find((g) => g.id === id);
+    if (grog) { state.covenant.grogs = state.covenant.grogs.filter((g) => g.id !== id); emit(state, events, 'CarriedGrogDestroyed', { grogId: id }); }
+  }
+  state.players.world.recordedPoints.push({ id: `pt-overrun-${state.tokenCounter++}`, source: 'overrun', amount: 1, awarded: false });
+  emit(state, events, 'PointRecorded', { seat: 'world', source: 'overrun', amount: 1 });
+  night.outcome = 'overrun';
+  emit(state, events, 'EndeavourEnded', { outcome: 'overrun' });
+  endNight(ctx, state, events);
+}
+
+export function endNight(ctx: EngineContext, state: GameState, events: GameEvent[]): void {
+  emit(state, events, 'NightEnded', { outcome: state.night?.outcome });
+  enterAftermath(ctx, state, events, false);
+}
+
+export function legalChallengeCommands(state: GameState, seat: Seat): string[] {
+  const a = state.pending.attempt;
+  if (!a) {
+    if (state.phase.kind === 'night' && seat === 'troupe') return ['NightAction:Challenge','NightAction:Reconnoitre','NightAction:Regroup','NightAction:WorkAnchor','NightAction:Withdraw'];
+    return [];
+  }
+  if (a.step === '1b' && seat === 'troupe') return ['FinishStep1bIntel','SpendIntel'];
+  if (a.step === 2 && seat === 'world') return ['DeclineIntervention','DeclareIntervention'];
+  if (a.step === '2b' && seat === 'troupe') return ['ResolveForcedChoice'];
+  if (a.step === 3 && seat === 'troupe') return ['DeclineReply','InvokeReply'];
+  if (a.step === 5 && seat === 'troupe') return ['AllocateSources'];
+  if (a.step === 7 && seat === 'troupe') return ['ConcedeOrFail'];
+  return [];
+}

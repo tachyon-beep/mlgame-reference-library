@@ -413,7 +413,7 @@ function findFaceDownAt(sit: SituationState): PermanentRef | undefined {
 
 export function handleSpendIntel(ctx: EngineContext, state: GameState, actor: Seat, situationId: string, itemId: string): ReduceResult {
   if (actor !== 'troupe') return fail(state, 'ILLEGAL_COMMAND', 'Only the Troupe spends Intel.');
-  const windowOk = (state.phase.kind === 'day' && state.activeSeat === 'troupe') || (state.phase.kind === 'dusk' && state.phase.stage === 'intel');
+  const windowOk = (state.phase.kind === 'day' && state.activeSeat === 'troupe') || (state.phase.kind === 'dusk' && state.phase.stage === 'intel') || (state.phase.kind === 'night' && state.pending.attempt?.step === '1b' && state.activeSeat === 'troupe');
   if (!windowOk) return fail(state, 'WRONG_PHASE', 'No Intel window is open.');
   const local = clone(state); const events: GameEvent[] = [];
   const sit = liveSituations(local).find((s) => s.id === situationId);
@@ -616,7 +616,7 @@ export function handleCommit(ctx: EngineContext, state: GameState, actor: Seat, 
     if (!local.equipment.some((t) => t.id === id) && !local.covenant.grogs.some((g) => g.id === id)) return fail(state, 'ILLEGAL_TARGET', 'Carried items must be deployed tools or covenant grogs.');
   }
   local.players.world.resources.responses = 3;
-  local.night = { targetSituationId: situationId, party, carried, beatsRemaining: 6, stage: 'approach', stageIndex: 0, outcome: null, started: true };
+  local.night = { targetSituationId: situationId, party, carried, beatsRemaining: 6, stage: 'approach', stageIndex: 0, outcome: null, started: true, salvaging: false };
   local.phase = { kind: 'night', beatsLeft: 6, stage: 'approach' };
   local.activeSeat = 'troupe';
   local.pending.dusk = undefined;
@@ -624,18 +624,6 @@ export function handleCommit(ctx: EngineContext, state: GameState, actor: Seat, 
   emit(local, events, 'ResponsesGranted', { seat: 'world', count: 3 });
   emit(local, events, 'NightStarted', { situationId, beats: 6 });
   emit(local, events, 'PhaseChanged', { phase: 'night' });
-  return commitEvents(local, events);
-}
-
-export function handleNightAction(ctx: EngineContext, state: GameState, actor: Seat, action: { kind: 'Withdraw'; personId?: string }): ReduceResult {
-  if (state.phase.kind !== 'night') return fail(state, 'WRONG_PHASE', 'Not the Night phase.');
-  if (actor !== 'troupe') return fail(state, 'NOT_YOUR_TURN', 'The Troupe acts in the Night.');
-  const local = clone(state); const events: GameEvent[] = [];
-  if (!local.night) return fail(state, 'ILLEGAL_COMMAND', 'No endeavour.');
-  local.night.outcome = 'withdrawn';
-  emit(local, events, 'EndeavourWithdrawn', { situationId: local.night.targetSituationId });
-  emit(local, events, 'NightEnded', { outcome: 'withdrawn' });
-  enterAftermath(ctx, local, events, false);
   return commitEvents(local, events);
 }
 

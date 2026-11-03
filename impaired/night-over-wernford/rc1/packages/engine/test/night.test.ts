@@ -1,0 +1,152 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import { CardDatabase } from '@rc1/data';
+import { createGame, makeContext, reduce, project, type Command, type CreateGameOptions, type GameState, type Seat } from '../src/index.ts';
+
+let db: CardDatabase;
+let ctx: ReturnType<typeof makeContext>;
+const OPTS: CreateGameOptions = { gameId: 'night-1', seed: 'night-seed-01', players: { troupe: 'Ada', world: 'Bram' } };
+
+beforeAll(() => { db = CardDatabase.load(); ctx = makeContext(db); });
+
+function apply(state: GameState, command: Command, actor?: Seat): GameState {
+  const result = reduce(ctx, state, command, actor);
+  if (!result.ok) throw new Error(`${command.type}: ${result.error.code} ${result.error.message}`);
+  return result.state;
+}
+function started(): GameState {
+  let s = createGame(ctx, OPTS).state;
+  s = apply(s, { type: 'FinishOpeningPlacement' }, 'world');
+  return s;
+}
+function toCommit(targetId?: string, partyDefs = ['tomas', 'bran', 'caterina']): GameState {
+  let s = started();
+  s = apply(s, { type: 'Pass' }, s.activeSeat!);
+  s = apply(s, { type: 'Pass' }, s.activeSeat!);
+  while (s.phase.kind === 'dusk' && s.phase.stage === 'discard') {
+    for (const seat of ['troupe', 'world'] as Seat[]) if (s.players[seat].hand.length > 7) s = apply(s, { type: 'SubmitDiscards', cardIds: s.players[seat].hand.slice(0, s.players[seat].hand.length - 7) }, seat);
+  }
+  const party = s.players.troupe.creatures.filter((c) => partyDefs.includes(c.definitionId)).map((c) => c.id);
+  const target = targetId ?? s.situations[0]!.id;
+  return apply(s, { type: 'CommitEndeavour', situationId: target, party, carried: [] }, 'troupe');
+}
+function crewCaps(id: string) {
+  const c = db.cards.find((x) => x.id === id || `crew-${x.id}` === id)!;
+  return (c.capabilities ?? []) as { capability: string; level: number }[];
+}
+function canCover(id: string, req: { capability: string; level: number }): boolean {
+  return crewCaps(id).some((c) => c.capability === req.capability && c.level >= req.level);
+}
+function findPlan(state: GameState): { route: 'A'|'B'; leaderId: string; leaderCap: string; assistantId: string; assistantCap: string } {
+  const sit = state.situations.find((s) => s.id === state.night!.targetSituationId)!;
+  const def = db.getSituation(sit.definitionId);
+  const panel = def.positions[sit.position - 1]!;
+  const stage = state.night!.stage;
+  const party = state.players.troupe.creatures.filter((c) => state.night!.party.includes(c.id) && (c.effort ?? 0) > 0);
+  for (const route of ['A', 'B'] as const) {
+    if (panel.routes[stage][route].closed) continue;
+    const reqs = panel.routes[stage][route].capabilities;
+    if (reqs.length < 2) continue;
+    for (const leader of party) {
+      for (const assistant of party) {
+        if (leader.id === assistant.id || (assistant.effort ?? 0) < 1) continue;
+        if (canCover(leader.id, reqs[0]!) && canCover(assistant.id, reqs[1]!)) return { route, leaderId: leader.id, leaderCap: reqs[0]!.capability, assistantId: assistant.id, assistantCap: reqs[1]!.capability };
+        if (canCover(leader.id, reqs[1]!) && canCover(assistant.id, reqs[0]!)) return { route, leaderId: leader.id, leaderCap: reqs[1]!.capability, assistantId: assistant.id, assistantCap: reqs[0]!.capability };
+      }
+    }
+  }
+  throw new Error('no legal attempt plan found');
+}
+function challenge(state: GameState, plan: ReturnType<typeof findPlan>): GameState {
+  let s = state;
+  s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: plan.route, leaderId: plan.leaderId } }, 'troupe');
+  s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+  s = apply(s, { type: 'DeclineIntervention' }, 'world');
+  s = apply(s, { type: 'DeclineReply' }, 'troupe');
+  s = apply(s, { type: 'AllocateSources', leaderCapability: plan.leaderCap, assistantId: plan.assistantId, assistantCapability: plan.assistantCap }, 'troupe');
+  return s;
+}
+
+describe('M2 Night and Challenge', () => {
+  it('commits and reaches the first Challenge window', () => {
+    const s = toCommit();
+    expect(s.phase.kind).toBe('night');
+    expect(s.night?.beatsRemaining).toBe(6);
+    const declared = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: findPlan(s).route, leaderId: findPlan(s).leaderId } }, 'troupe');
+    expect(declared.pending.attempt?.step).toBe('1b');
+    expect(declared.night?.beatsRemaining).toBe(5);
+    const afterIntel = apply(declared, { type: 'FinishStep1bIntel' }, 'troupe');
+    expect(afterIntel.pending.attempt?.step).toBe(2);
+    const afterIntervention = apply(afterIntel, { type: 'DeclineIntervention' }, 'world');
+    expect(afterIntervention.pending.attempt?.step).toBe(3);
+    const afterReply = apply(afterIntervention, { type: 'DeclineReply' }, 'troupe');
+    expect(afterReply.pending.attempt?.step).toBe(5);
+  });
+
+  it('clears the first stage, then withdraws into Aftermath', () => {
+    let s = toCommit();
+    const plan = findPlan(s);
+    s = challenge(s, plan);
+    expect(s.log.events.some((e) => e.type === 'StageCleared')).toBe(true);
+    expect(s.phase.kind).toBe('night');
+    expect(s.night?.stage).toBe('undertaking');
+    const withdrawer = s.players.troupe.creatures.find((c) => s.night!.party.includes(c.id) && (c.effort ?? 0) >= 0)!;
+    s = apply(s, { type: 'NightAction', action: { kind: 'Withdraw', personId: withdrawer.id } }, 'troupe');
+    expect(s.meta.cycle).toBe(2);
+    expect(s.phase.kind).toBe('day');
+  });
+
+  it('applies a World power intervention and spends its price', () => {
+    const powerSit = started().situations.find((x) => x.zone.powerSlot)!;
+    let s = toCommit(powerSit.id);
+    const plan = findPlan(s);
+    s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: plan.route, leaderId: plan.leaderId } }, 'troupe');
+    s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+    const powerId = powerSit.zone.powerSlot!.id;
+    const suppliesBefore = s.players.world.resources.supplies;
+    const responsesBefore = s.players.world.resources.responses;
+    s = apply(s, { type: 'DeclareIntervention', sourceKind: 'power', sourceId: powerId, payment: 'safe' }, 'world');
+    expect(s.players.world.resources.supplies).toBe(suppliesBefore - 2);
+    expect(s.players.world.resources.responses).toBe(responsesBefore - 1);
+    expect(s.situations.find((x) => x.id === powerSit.id)!.zone.powerSlot!.used).toBe(true);
+    expect(s.log.events.some((e) => e.type === 'InterventionInvoked')).toBe(true);
+    s = apply(s, { type: 'DeclineReply' }, 'troupe');
+    expect(s.log.events.some((e) => e.type === 'InterventionApplied')).toBe(true);
+    expect(s.pending.attempt?.requirements.length).toBeGreaterThan(0);
+  });
+
+  it('overruns after six failed attempts', () => {
+    let s = toCommit();
+    let guard = 0;
+    while (s.phase.kind === 'night' && s.meta.status === 'playing' && guard++ < 8) {
+      const sit = s.situations.find((x) => x.id === s.night!.targetSituationId)!;
+      const def = db.getSituation(sit.definitionId);
+      const panel = def.positions[sit.position - 1]!;
+      const stage = s.night!.stage;
+      const route = (['A','B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+      const reqs = panel.routes[stage][route].capabilities;
+      const party = s.players.troupe.creatures.filter((c) => s.night!.party.includes(c.id) && (c.effort ?? 0) > 0);
+      if (!party.length) break;
+      const leader = party[0]!;
+      const cap = reqs.find((r) => canCover(leader.id, r))?.capability ?? crewCaps(leader.id)[0]!.capability;
+      s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader.id } }, 'troupe');
+      s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+      s = apply(s, { type: 'DeclineIntervention' }, 'world');
+      s = apply(s, { type: 'DeclineReply' }, 'troupe');
+      s = apply(s, { type: 'AllocateSources', leaderCapability: cap }, 'troupe');
+      if (s.pending.attempt?.step === 7) s = apply(s, { type: 'ConcedeOrFail', choice: 'fail' }, 'troupe');
+    }
+    expect(s.log.events.some((e) => e.type === 'EndeavourEnded' && e.payload.outcome === 'overrun')).toBe(true);
+    expect(s.phase.kind).not.toBe('night');
+  });
+
+  it('projects hidden attempt data safely', () => {
+    const s = toCommit();
+    const plan = findPlan(s);
+    const declared = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route: plan.route, leaderId: plan.leaderId } }, 'troupe');
+    const troupeView = project(declared, 'troupe');
+    const worldView = project(declared, 'world');
+    expect(troupeView.pending.attempt.step).toBe('1b');
+    expect(worldView.pending.attempt.step).toBe('1b');
+    expect(worldView.players.troupe.hand).toEqual([]);
+  });
+});

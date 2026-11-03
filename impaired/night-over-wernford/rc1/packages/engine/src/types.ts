@@ -117,6 +117,32 @@ export interface SituationState {
   departedReason?: 'secured' | 'salvaged' | 'worldConcluded' | 'sacrificed';
 }
 
+export interface Clause { capability: string; level: number }
+
+export interface AttemptSource { kind: 'leader'|'assistant'|'external'|'reply'; id: string; capability: string; level: number; label: string }
+
+export interface AttemptState {
+  id: string;
+  kind: 'challenge' | 'anchor';
+  situationId: string;
+  stage: 'approach' | 'undertaking' | 'securing';
+  routeId?: 'A' | 'B';
+  anchorTargetId?: string;
+  leaderId: string;
+  step: '1b' | 2 | '2b' | 3 | 4 | 5 | 6 | 7;
+  requirements: Clause[];
+  intervention?: {
+    sourceKind: string; sourceId: string; definitionId?: string;
+    addClauses: Clause[]; raise?: { capability: string; amount: number };
+    forcedOptions?: string[]; chosenOption?: string;
+    prevents?: boolean; negates?: boolean; counterMagic?: boolean; cancelled?: boolean; applied?: boolean;
+    paid?: Record<string, number>;
+  };
+  reply?: { planId: string; cancelled?: boolean; capabilities?: Clause[]; invoked: boolean };
+  frozen?: AttemptSource[];
+  outcome?: 'clear'|'fail'|'prevented'|'negated';
+}
+
 export interface NightState {
   targetSituationId: string;
   party: string[];
@@ -126,6 +152,7 @@ export interface NightState {
   stageIndex: number;
   outcome: null | 'secured' | 'salvaged' | 'overrun' | 'withdrawn';
   started: boolean;
+  salvaging: boolean;
 }
 
 export interface AftermathState {
@@ -172,8 +199,8 @@ export interface GameState {
   pending: {
     setup?: { placementsLeft: number };
     dawn?: { advanced: string[]; entered: string[] };
+    attempt?: AttemptState | null;
     dusk?: { submitted: Record<Seat, boolean> };
-    attempt?: null;
     aftermath?: null;
     recovery?: null;
   };
@@ -216,7 +243,20 @@ export type Command =
   | { type: 'CommitEndeavour'; situationId: string; party: string[]; carried: string[] }
   | { type: 'DeclineEndeavour' }
   | { type: 'AftermathChoice'; choice: AftermathChoice }
-  | { type: 'NightAction'; action: { kind: 'Withdraw'; personId?: string } }
+  | { type: 'NightAction'; action:
+      | { kind: 'Challenge'; route: 'A' | 'B'; leaderId: string }
+      | { kind: 'Reconnoitre'; personId: string; mode: 'intel' | 'reveal'; itemId?: string }
+      | { kind: 'Regroup'; personId: string }
+      | { kind: 'WorkAnchor'; targetId: string; leaderId: string; grogPair?: { a: string; b: string } }
+      | { kind: 'Withdraw'; personId?: string } }
+  | { type: 'FinishStep1bIntel' }
+  | { type: 'DeclineIntervention' }
+  | { type: 'DeclareIntervention'; sourceKind: 'power'|'preparedPlan'|'handPlan'|'specialist'|'worldGrog'|'complicate'; sourceId: string; payment?: 'safe'|'overdrive' }
+  | { type: 'ResolveForcedChoice'; option: string }
+  | { type: 'DeclineReply' }
+  | { type: 'InvokeReply'; planId: string; capability?: string }
+  | { type: 'AllocateSources'; leaderCapability: string; assistantId?: string; assistantCapability?: string; externalId?: string; externalCapability?: string; boost?: 'push' | 'vis' }
+  | { type: 'ConcedeOrFail'; choice: 'concede' | 'fail' }
   | { type: 'ConcedeMatch' }
   | { type: 'Ping' };
 
