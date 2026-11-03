@@ -756,9 +756,10 @@ function grogCapabilities(ctx: EngineContext, state: GameState, grog: PermanentR
   if (grog.capabilities?.length) {
     const caps = grog.capabilities.map((c) => ({ ...c }));
     // Enhancements on the source holding benefit its existing grogs.
-    if (grog.sourceHoldingId) {
-      const holding = [...state.covenant.holdings, ...state.situations.flatMap((s) => s.zone.holding ? [s.zone.holding] : [])].find((h) => h.id === grog.sourceHoldingId);
-      for (const up of holding?.upgrades ?? []) {
+    {
+      const holdings = [...state.covenant.holdings, ...state.situations.flatMap((s) => s.zone.holding ? [s.zone.holding] : [])].filter((h) => h.controller === grog.controller && h.definitionId === grog.definitionId);
+      const upgrades = holdings.flatMap((h) => h.upgrades ?? []);
+      for (const up of upgrades) {
         const existing = caps.find((c) => c.capability === up.capability);
         if (existing) existing.level = Math.max(existing.level, up.level);
         else caps.push({ ...up });

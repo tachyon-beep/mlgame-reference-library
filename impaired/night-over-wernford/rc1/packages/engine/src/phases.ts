@@ -1154,7 +1154,7 @@ export function advanceAftermath(ctx: EngineContext, state: GameState, events: G
       const due = dueSituations(ctx, state);
       const target = state.night ? due.find((s) => s.id === state.night!.targetSituationId) : undefined;
       void target;
-      const excluded = am.targetOutcome ? new Set([state.night?.targetSituationId]) : new Set<string>();
+      const excluded = am.targetOutcome === 'secured' || am.targetOutcome === 'salvaged' ? new Set([state.night?.targetSituationId]) : new Set<string>();
       am.capturedWorldConcluded = due.filter((s) => !excluded.has(s.id)).sort((a, b) => a.creationOrder - b.creationOrder).map((s) => s.id);
       emit(state, events, 'CaptureRecorded', { targetOutcome: am.targetOutcome, worldConcluded: am.capturedWorldConcluded });
       emit(state, events, 'AftermathStepCompleted', { step: 2 });

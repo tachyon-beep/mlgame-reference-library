@@ -4,6 +4,7 @@ import {
   type GameState, type Seat,
 } from './harness.ts';
 import { advanceAftermath, resolveArrivals } from '../../src/phases.ts';
+import { project } from '../../src/index.ts';
 
 export interface Vector { id: string; title: string; run: () => void }
 
@@ -1462,4 +1463,151 @@ export const VECTORS: Vector[] = [
     s.aftermath = { step: 3, phase: 3, declined: false, targetOutcome: 'secured', capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
     return s;
   }
+}
+
+// Twelfth coverage batch: overrun capture, cap exclusions, rewards, profiles, visibility.
+{
+  const situationsFind = (state: GameState, id: string) => state.situations.find((x) => x.id === id)!;
+  const extra: Vector[] = [
+    {
+      id: 'AFT-VEC-006', title: 'Overrun target that is due is World-concluded',
+      run() {
+        const s = started();
+        const target = s.situations[0]!;
+        target.position = db.getSituation(target.definitionId).positions.length;
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.night = { targetSituationId: target.id, party: [], carried: [], beatsRemaining: 0, stage: 'approach', stageIndex: 0, outcome: 'overrun', started: true, salvaging: false, handPlanPlayed: false };
+        s.aftermath = { step: 2, phase: 2, declined: false, targetOutcome: 'overrun', capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        const events: any[] = [];
+        advanceAftermath(ctx, s, events);
+        const capture = events.find((e) => e.type === 'CaptureRecorded');
+        expect(capture.payload.worldConcluded).toContain(target.id);
+        expect(events.some((e) => e.type === 'PointRecorded' && e.payload.seat === 'world' && e.payload.source === 'worldConclusion')).toBe(true);
+      },
+    },
+    {
+      id: 'SCORE-VEC-006', title: 'Due overrun target pays conclusion plus uncapped overrun point',
+      run() {
+        const s = started();
+        for (const x of s.situations.slice(1)) x.holdMarker = 'paid';
+        const target = s.situations[0]!;
+        target.position = db.getSituation(target.definitionId).positions.length;
+        target.holdMarker = 'unused';
+        const award = Math.max(0, db.getSituation(target.definitionId).worldAward);
+        s.players.world.recordedPoints.push({ id: 'overrun-point', source: 'overrun', amount: 1, awarded: false });
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.night = { targetSituationId: target.id, party: [], carried: [], beatsRemaining: 0, stage: 'approach', stageIndex: 0, outcome: 'overrun', started: true, salvaging: false, handPlanPlayed: false };
+        s.aftermath = { step: 2, phase: 2, declined: false, targetOutcome: 'overrun', capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        expect(s.players.world.score).toBe(award + 1);
+      },
+    },
+    {
+      id: 'AFT-VEC-011', title: 'Secured reward at a full covenant requires a discard decision',
+      run() {
+        const s = started();
+        const target = s.situations.find((x) => db.getSituation(x.definitionId).securedReward);
+        if (!target) return;
+        target.position = db.getSituation(target.definitionId).positions.length;
+        s.covenant.holdings = [];
+        for (let i = 0; i < 4; i++) {
+          const h = db.cardsByFamily('holding')[i]!;
+          s.covenant.holdings.push({ kind: 'holding', id: `cov-${i}`, definitionId: h.id, rulesName: h.rulesName, controller: 'troupe', owner: 'troupe', face: 'up', isToken: true, role: 'permanent' });
+        }
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.night = { targetSituationId: target.id, party: [], carried: [], beatsRemaining: 0, stage: 'approach', stageIndex: 0, outcome: 'secured', started: true, salvaging: false, handPlanPlayed: false };
+        s.aftermath = { step: 3, phase: 3, declined: false, targetOutcome: 'secured', capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [], decision: null };
+        advanceAftermath(ctx, s, []);
+        expect(s.aftermath?.decision?.kind).toBe('troupeReward');
+        const result = apply(s, { type: 'AftermathChoice', choice: { kind: 'troupeReward', discardHoldingId: 'cov-0' } }, 'troupe');
+        expect(result.log.events.some((e) => e.type === 'RewardHoldingGained' || e.type === 'HoldingGained')).toBe(true);
+      },
+    },
+    {
+      id: 'SCORE-VEC-004', title: 'Cap excludes concessions, overruns and card points',
+      run() {
+        const s = started();
+        for (const x of s.situations) x.holdMarker = 'paid';
+        s.players.world.recordedPoints.push({ id: 'overrun', source: 'overrun', amount: 2, awarded: false }, { id: 'card', source: 'card', amount: 1, awarded: false });
+        s.phase = { kind: 'aftermath', stage: 'start' };
+        s.activeSeat = 'world';
+        s.aftermath = {
+          step: 5, phase: 51, declined: true, targetOutcome: null, capturedWorldConcluded: [], provisionalHoldSituationIds: [], pendingTroupeRewards: [], pendingWorldRewards: [], sacrificed: [],
+          decision: { kind: 'cap', cap: 4, candidates: [{ id: 'c1', amount: 3, source: 'conclusion', situationId: 'x' }, { id: 'c2', amount: 3, source: 'conclusion', situationId: 'y' }] },
+        };
+        const decision: any = s.aftermath.decision;
+        for (const c of decision.candidates) s.players.world.recordedPoints.push({ id: c.id, source: 'worldConclusion', amount: c.amount, awarded: false });
+        const result = apply(s, { type: 'AftermathChoice', choice: { kind: 'cap', pointIds: ['c1'] } }, 'world');
+        expect(result.players.world.score).toBe(3 + 2 + 1);
+      },
+    },
+    {
+      id: 'INTEL-V07', title: 'Visibility/leak matrix across projections',
+      run() {
+        const s = started();
+        const sit = s.situations[0]!;
+        sit.zone.support.push({ kind: 'specialist', id: 'hidden-vec', definitionId: 'bound-savant', rulesName: 'Bound Savant', controller: 'world', owner: 'world', face: 'down', isToken: true });
+        const troupe = project(s, 'troupe') as any;
+        const world = project(s, 'world') as any;
+        const troupePiece = troupe.situations.find((x: any) => x.id === sit.id).zone.support.find((r: any) => r.id === 'hidden-vec');
+        const worldPiece = world.situations.find((x: any) => x.id === sit.id).zone.support.find((r: any) => r.id === 'hidden-vec');
+        expect(troupePiece.rulesName).toBe('Hidden');
+        expect(worldPiece.definitionId).toBe('bound-savant');
+        expect(troupe.players.world.hand).toEqual([]);
+        expect(world.players.troupe.hand).toEqual([]);
+      },
+    },
+    {
+      id: 'SETUP-VEC-005', title: 'Opening specialists: limit and shared capacity',
+      run() {
+        const s = fresh();
+        const specs = db.cardsByFamily('specialist');
+        let state = s;
+        const sit = state.situations[0]!;
+        for (let i = 0; i < 3; i++) state = apply(state, { type: 'PlaceOpeningSpecialist', situationId: sit.id, profileId: specs[i]!.id, face: 'up' }, 'world');
+        expect(attempt(state, { type: 'PlaceOpeningSpecialist', situationId: sit.id, profileId: specs[3]!.id, face: 'up' }, 'world').ok).toBe(false);
+        const s2 = fresh();
+        const sit2 = s2.situations[1]!;
+        sit2.zone.support = Array.from({ length: 4 }, (_, i) => ({ kind: 'specialist', id: `fill-${i}`, definitionId: 'bound-savant', rulesName: 'Bound Savant', controller: 'world', owner: 'world', face: 'up', isToken: true }));
+        expect(attempt(s2, { type: 'PlaceOpeningSpecialist', situationId: sit2.id, profileId: specs[0]!.id, face: 'up' }, 'world').ok).toBe(false);
+      },
+    },
+    {
+      id: 'HOLD-V07', title: 'Applicable profile aggregates same-type holdings at max levels',
+      run() {
+        let s = started();
+        s = apply(s, { type: 'Pass' }, 'world');
+        const holding = db.cards.find((c) => c.rulesName === "The Hedge Tutor's Hearth")!;
+        s.covenant.holdings.push(
+          { kind: 'holding', id: 'h1', definitionId: holding.id, rulesName: holding.rulesName, controller: 'troupe', owner: 'troupe', face: 'up', isToken: true, role: 'permanent', upgrades: [{ capability: 'lore', level: 2 }] },
+          { kind: 'holding', id: 'h2', definitionId: holding.id, rulesName: holding.rulesName, controller: 'troupe', owner: 'troupe', face: 'up', isToken: true, role: 'permanent', upgrades: [{ capability: 'lore', level: 1 }] },
+        );
+        s.players.troupe.resources.supplies = 10;
+        s = apply(s, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'h1' } }, 'troupe');
+        const grog = s.covenant.grogs.find((g) => g.definitionId === holding.id)!;
+        s = apply(s, { type: 'Pass' }, 'world');
+        s = apply(s, { type: 'Pass' }, 'troupe');
+        s = submitNeeded(s);
+        const sit = s.situations[0]!;
+        const party = s.players.troupe.creatures.slice(0, 2).map((c) => c.id);
+        s = apply(s, { type: 'CommitEndeavour', situationId: sit.id, party, carried: [grog.id] }, 'troupe');
+        const def = db.getSituation(sit.definitionId);
+        const panel = def.positions[sit.position - 1]!;
+        const stage = s.night!.stage;
+        const route = (['A', 'B'] as const).find((r) => !panel.routes[stage][r].closed)!;
+        s = apply(s, { type: 'NightAction', action: { kind: 'Challenge', route, leaderId: party[0]! } }, 'troupe');
+        s = apply(s, { type: 'FinishStep1bIntel' }, 'troupe');
+        s = apply(s, { type: 'DeclineIntervention' }, 'world');
+        s = apply(s, { type: 'DeclineReply' }, 'troupe');
+        const leader = s.players.troupe.creatures.find((c) => c.id === party[0]!)!;
+        const caps = (db.cards.find((c) => c.id === leader.definitionId)?.capabilities ?? []) as any[];
+        s = apply(s, { type: 'AllocateSources', leaderCapability: caps[0].capability, externalId: grog.id, externalCapability: 'lore' }, 'troupe');
+        expect(s.pending.attempt?.frozen?.find((f) => f.kind === 'external')?.level).toBe(2);
+      },
+    },
+  ];
+  VECTORS.push(...extra);
 }

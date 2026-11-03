@@ -83,6 +83,7 @@ Done so far:
 - [x] **Willing Hand** capability choice recorded at Hire; **Covenant Workbench** makes tool deployment Cheap 1; **hand-Plan Night rules** (printed cost + Costly 1, once per Night).
 - [x] Lucky Stranger once-per-game card point; existing grogs benefit from holding Enhancements; Secure departure destroys World holdings (departure teardown bug fixed to include the holding slot).
 - [x] Raise-type requirement parsing fixed (raise vs add); raise-choice validation; Standing Arrangements host restriction; Disperse detaches attachments from hosts. INTEL-V12/V13 and raise-focused unit test.
+- [x] Overrun/withdrawn due-target capture fixed; same-type holding upgrades aggregate into grog profiles at max levels; vectors for overrun capture/scoring, cap exclusions, secured reward at full covenant, profile aggregation, visibility and opening-specialist capacity.
 - [ ] Remaining board-wide Cheap/Costly sources.
 - [ ] Effect-primitive coverage report + tests per card family.
 
