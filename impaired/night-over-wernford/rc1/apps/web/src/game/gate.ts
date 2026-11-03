@@ -158,9 +158,11 @@ export function legalExample(legal: LegalDescriptor[] | undefined, commandType: 
 }
 
 /** Build the gate for one viewer: the server's legal descriptors, or the seat rules when none arrived. */
-export function makeGate(state: AnyState, seat: Viewer, legal: LegalDescriptor[] | undefined, connected = true): GateFn {
+export function makeGate(state: AnyState, seat: Viewer, legal: LegalDescriptor[] | undefined, connected = true, busy = false): GateFn {
   return (commandType: string, optionKey?: string) => {
     if (!connected) return no('Reconnecting… actions are read-only.');
+    // One command in flight per seat: no control fires again until the server answers.
+    if (busy) return no('Waiting for the server to confirm your last command…');
     if (seat === 'observer') return no('Observers cannot act.');
     if (LEGAL_IS_AUTHORITATIVE && hasLegal(legal)) {
       const d = findLegal(legal, commandType);

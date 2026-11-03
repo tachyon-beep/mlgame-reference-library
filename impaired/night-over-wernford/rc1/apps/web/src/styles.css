@@ -53,7 +53,9 @@ code { background:#0c0f13; padding:1px 6px; border-radius:5px; }
 .pill.turn { border-color:#2f6a9e; color:var(--accent); }
 :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 button[aria-pressed="true"] { background:#1a3a57; }
-.cover { min-height:70vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+/* Hot-seat gate: an opaque, fixed, full-viewport top layer above every modal (UX-HOTSEAT-02). */
+.cover { position:fixed; inset:0; z-index:1000; background:var(--bg); display:flex; align-items:center; justify-content:center; padding:24px; overflow:auto; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 .coverbox { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px; max-width:520px; text-align:center; display:grid; gap:12px; }
 .coverbox h2 { font-size:20px; text-transform:none; letter-spacing:0; color:var(--ink); }
 @media (prefers-reduced-motion: reduce) {

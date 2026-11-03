@@ -158,6 +158,24 @@ describe('client view-model', () => {
     expect(enhanceTargets(data, s, mill, 'world')[0]!.name).toBe('Mill (Troupe, covenant)');
   });
 
+  it('Enhance targets drop holdings no printed option can apply to (Training: raise Force or Lore from 1–2)', () => {
+    const d: CardData = { ...data, byId: { ...data.byId,
+      'h-guard': { id: 'h-guard', grogProfile: { options: [{ capability: 'force', level: 1 }] } },
+      'h-ghost': { id: 'h-ghost', grogProfile: { options: [{ capability: 'magic', level: 3 }] } },
+    } };
+    const s = baseState();
+    s.covenant.holdings = [
+      { id: 'a', definitionId: 'h-guard', rulesName: 'Gatehouse', controller: 'troupe' },
+      { id: 'b', definitionId: 'h-ghost', rulesName: 'Supper', controller: 'troupe' },
+      { id: 'c', definitionId: 'h-guard', rulesName: 'Gatehouse', controller: 'troupe', upgrades: [{ capability: 'force', level: 3 }] },
+    ];
+    const training = { behaviour: { primitives: [{ type: 'enhanceHolding', target: 'anyHolding', options: [{ op: 'raise', capability: 'choiceForceOrLore', from: [1, 2], by: 1, max: 3 }] }] } };
+    expect(enhanceTargets(d, s, training, 'troupe').map((h) => h.id)).toEqual(['a']);
+    // An addAlternative option accepts a holding whose profile lacks the capability.
+    const addMagic = { behaviour: { primitives: [{ type: 'enhanceHolding', holdingName: 'anyHolding', options: [{ op: 'addAlternative', capability: 'magic', level: 1 }] }] } };
+    expect(enhanceTargets(d, s, addMagic, 'troupe').map((h) => h.id)).toEqual(['a', 'c']);
+  });
+
   it('Standing Arrangements hosts are Failing Market Situations while one is live', () => {
     const d: CardData = { ...data, byId: { ...data.byId, 'sit-b': { id: 'sit-b', name: 'Open Tables', district: { factionId: 'failing-market' } } } };
     const s = baseState();

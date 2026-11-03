@@ -310,6 +310,32 @@ export function carriedMatchingSources(data: CardData, state: AnyState): { id: s
     .map((p: any) => ({ id: p.id, name: p.rulesName || cardName(data, p.definitionId) }));
 }
 
+/** A holding's current capability profile: printed fixed grog options plus earlier upgrades. */
+export function holdingProfile(data: CardData, ref: any): Map<string, number> {
+  const profile = new Map<string, number>();
+  for (const c of ((data.byId[ref?.definitionId]?.grogProfile?.options ?? []) as any[])) profile.set(String(c.capability), Number(c.level ?? 1));
+  for (const u of (ref?.upgrades ?? []) as any[]) profile.set(String(u.capability), Math.max(profile.get(String(u.capability)) ?? 0, Number(u.level)));
+  return profile;
+}
+
+const enhanceChoices = (cap: string): string[] => cap.startsWith('choice') ? cap.replace(/^choice/, '').replace(/Or/g, ',').split(',').map((x) => x.toLowerCase()).filter(Boolean) : [cap];
+
+/**
+ * True when at least one printed enhancement option could apply to this holding (mirrors the
+ * engine's Enhance checks): an `addAlternative` needs a capability the profile does not list yet;
+ * a raise needs a listed capability at an eligible `from` level. No printed options → no filter.
+ */
+export function enhanceableBy(data: CardData, ref: any, options: any[] | undefined): boolean {
+  if (!Array.isArray(options) || options.length === 0) return true;
+  const profile = holdingProfile(data, ref);
+  return options.some((o) => enhanceChoices(String(o.capability)).some((cap) => {
+    const current = profile.get(cap);
+    if (o.op === 'addAlternative') return current === undefined;
+    const from = Array.isArray(o.from) ? (o.from as number[]) : undefined;
+    return current !== undefined && (!from || from.includes(current));
+  }));
+}
+
 /**
  * Enhance targets: the engine lets a Day Plan enhance either controller's holding by instance id
  * (C2-6), so both seats' holdings are offered, labelled by controller. A printed holding name on
@@ -324,6 +350,7 @@ export function enhanceTargets(data: CardData, state: AnyState, card: any, viewe
   ];
   return pool
     .filter(({ ref }) => !required || ref.rulesName === required)
+    .filter(({ ref }) => enhanceableBy(data, ref, prim?.options))
     .map(({ ref, where }) => {
       const owner = ref.controller === viewer ? 'yours' : ref.controller === 'troupe' ? 'Troupe' : ref.controller === 'world' ? 'World' : 'unknown';
       return { id: String(ref.id), name: `${ref.rulesName ?? 'holding'} (${owner}, ${where})` };

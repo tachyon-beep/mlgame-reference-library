@@ -11,6 +11,8 @@ export interface Session {
   worldToken?: string;
   worldReclaimCode?: string;
   hotseat?: boolean;
+  /** The server issued a fresh reclaim code on reclaim (the old one is spent): tell the player. */
+  reclaimRotated?: boolean;
 }
 
 
@@ -63,7 +65,8 @@ export const api = {
   async join(gameId: string, inviteCode: string, name: string): Promise<{ gameId: string; seat: Seat; token: string; reclaimCode?: string }> {
     return call(`/api/tables/${gameId}/join`, { method: 'POST', body: JSON.stringify({ inviteCode, name }) });
   },
-  async reclaim(gameId: string, seat: Seat, reclaimCode: string): Promise<{ gameId: string; seat: Seat; token: string }> {
+  /** Newer servers rotate the reclaim code and return the replacement as `reclaimCode`. */
+  async reclaim(gameId: string, seat: Seat, reclaimCode: string): Promise<{ gameId: string; seat: Seat; token: string; reclaimCode?: string }> {
     return call(`/api/tables/${gameId}/reclaim`, { method: 'POST', body: JSON.stringify({ seat, reclaimCode }) });
   },
   async start(gameId: string, token: string): Promise<unknown> {
@@ -71,9 +74,6 @@ export const api = {
   },
   async table(gameId: string): Promise<TableInfo> {
     return call(`/api/tables/${gameId}`);
-  },
-  async state(gameId: string, token: string): Promise<{ seq: number; state: any; legal: any[] }> {
-    return call(`/api/tables/${gameId}/state?token=${encodeURIComponent(token)}`);
   },
   async replay(gameId: string, token: string): Promise<{ seq: number; events: any[]; finalState: any }> {
     return call(`/api/tables/${gameId}/replay?token=${encodeURIComponent(token)}`);

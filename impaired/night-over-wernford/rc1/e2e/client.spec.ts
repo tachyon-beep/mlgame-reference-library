@@ -1,21 +1,17 @@
 import { test, expect, type Page, type BrowserContext } from '@playwright/test';
 
-// CLIENT-UX-VEC-01 — First-run home and create table
-// CLIENT-UX-VEC-02 — Join via invite
-// CLIENT-UX-VEC-08 — District deal display order and positions
-// CLIENT-UX-VEC-09 — Seed power placement
-// CLIENT-UX-VEC-11 — World opening specialist placement
-// CLIENT-UX-VEC-13 — Starting resources and hands
-// CLIENT-UX-VEC-14 — First Dawn; World acts first
-// CLIENT-UX-VEC-15 — Reconnect during setup/play
-// CLIENT-UX-VEC-17 — Gain Supplies update
-// CLIENT-UX-VEC-20 — Two passes end Day
-// CLIENT-UX-VEC-24 — illegal/no-op UX (no crash on bad JSON command)
-// CLIENT-UX-VEC-27 — Discard UI appears only above hand limit (Day->Dusk smoke)
+// Client vectors are claimed ONLY in test titles (scripts/vector-coverage.mjs counts titles), and only
+// on the test whose assertions exercise them. Contexts opt into the socket-drop test hook below.
+
+async function newContext(browser: any, options: Record<string, unknown> = {}): Promise<BrowserContext> {
+  const ctx: BrowserContext = await browser.newContext(options);
+  await ctx.addInitScript(() => { (window as any).__NOW_TEST__ = true; });
+  return ctx;
+}
 
 async function createAndStart(browser: any, opts: { dev?: boolean } = {}): Promise<{ host: Page; world: Page; hostCtx: BrowserContext; worldCtx: BrowserContext }> {
-  const hostCtx = await browser.newContext();
-  const worldCtx = await browser.newContext();
+  const hostCtx = await newContext(browser);
+  const worldCtx = await newContext(browser);
   const host = await hostCtx.newPage();
   const world = await worldCtx.newPage();
   const home = opts.dev ? '/?dev=1' : '/';
@@ -31,7 +27,7 @@ async function createAndStart(browser: any, opts: { dev?: boolean } = {}): Promi
   expect(invite.length).toBeGreaterThan(3);
 
   await world.goto(home);
-  await world.getByRole('button', { name: 'Join with invite' }).click();
+  await world.getByRole('tab', { name: 'Join with invite' }).click();
   await world.getByLabel('Display name').fill('World Player');
   await world.getByLabel('Game id').fill(gameId);
   await world.getByLabel('Invite code').fill(invite);
@@ -43,23 +39,54 @@ async function createAndStart(browser: any, opts: { dev?: boolean } = {}): Promi
   return { host, world, hostCtx, worldCtx };
 }
 
-test('create, join, start and play through setup into the first Day', async ({ browser }) => {
+test('CLIENT-UX-VEC-01 CLIENT-UX-VEC-02 CLIENT-UX-VEC-08 CLIENT-UX-VEC-09 CLIENT-UX-VEC-11 CLIENT-UX-VEC-13 CLIENT-UX-VEC-14 CLIENT-UX-VEC-17 CLIENT-UX-VEC-20 create, join, start and play through setup into the first Day', async ({ browser }) => {
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
-  // CLIENT-UX-VEC-08/09: five dealt Situations with positions and a visible seed power.
-  await expect(world.locator('.situation').first()).toContainText(/I|II|III/);
-  await expect(world.locator('.situation').filter({ hasText: 'Strain 0' }).first()).toBeVisible();
-  // CLIENT-UX-VEC-11: World places an opening specialist then finishes.
+  const names = await nameIndex(world);
+  // VEC-08: the dealt Situations render in deal order, each with its printed name and position.
+  const dealt = (await seatState(world)).situations.filter((x: any) => x.live !== false);
+  const articles = world.locator('.situations .situation');
+  await expect(articles).toHaveCount(dealt.length);
+  for (let i = 0; i < dealt.length; i++) {
+    await expect(articles.nth(i)).toHaveAttribute('aria-label', names[dealt[i].definitionId]!);
+    await expect(articles.nth(i).locator('.sittop strong')).toHaveText(ROMAN[dealt[i].position]!);
+  }
+  // VEC-09: every seeded power is shown in its Situation's power slot with Strain.
+  const seeded = dealt.filter((x: any) => x.zone.powerSlot);
+  expect(seeded.length).toBeGreaterThan(0);
+  for (const sit of seeded) await expect(world.getByRole('article', { name: names[sit.definitionId], exact: true })).toContainText(/Power.+Strain \d/);
+  // VEC-11: one face-up opening placement lands where the state says, and uses up one placement.
+  const before = await seatState(world);
+  const supportIds = (st: any) => new Set(st.situations.flatMap((x: any) => x.zone.support.map((r: any) => r.id)));
+  const beforeIds = supportIds(before);
   await world.getByRole('button', { name: 'Place face up' }).click();
-  await expect(world.locator('.situation').filter({ hasText: /Bound Savant|Specialist/ }).or(world.getByText(/\(down\)|\?/)).first()).toBeVisible({ timeout: 10_000 });
+  await expect(world.locator('.loglist')).toContainText(/Specialist Placed/, { timeout: 10_000 });
+  const after = await seatState(world);
+  expect(after.pending.setup.placementsLeft).toBe(before.pending.setup.placementsLeft - 1);
+  const placedAt = after.situations.find((x: any) => x.zone.support.some((r: any) => !beforeIds.has(r.id)));
+  const placed = placedAt.zone.support.find((r: any) => !beforeIds.has(r.id));
+  expect(placed.face).toBe('up');
+  await expect(world.getByRole('article', { name: names[placedAt.definitionId], exact: true }).locator('.pill', { hasText: placed.rulesName })).toBeVisible();
   await world.getByRole('button', { name: 'Finish placement' }).click();
   await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
-  // CLIENT-UX-VEC-13/14: resources/hands and World active.
-  await expect(world.locator('.player').filter({ hasText: 'World' })).toContainText('Supplies');
+  // VEC-13/14: both seats' resources and hand counts match the server; World acts first.
   await expect(world.locator('.gamebar')).toContainText('active world');
-  // CLIENT-UX-VEC-17: Gain Supplies updates the visible total.
+  const day = await seatState(world);
+  for (const seat of ['troupe', 'world'] as const) {
+    const p = day.players[seat];
+    const panel = world.locator('.player').filter({ hasText: seat === 'troupe' ? 'Troupe' : 'World' });
+    await expect(panel.locator('span', { hasText: 'Supplies' }).locator('b')).toHaveText(String(p.resources.supplies));
+    await expect(panel).toContainText(`Hand ${p.handCount ?? p.hand.length}`);
+  }
+  await expect(world.locator('.handrow')).toHaveCount(day.players.world.hand.length);
+  // VEC-17: Gain Supplies updates the visible total to the server's new value.
+  const suppliesBefore = day.players.world.resources.supplies;
   await world.getByRole('button', { name: 'Gain Supplies' }).click();
-  await expect(world.locator('.player').filter({ hasText: 'World' })).toContainText('10', { timeout: 10_000 });
-  // CLIENT-UX-VEC-20: two consecutive passes end Day (Gain Supplies left it as the Troupe's turn).
+  await expect(world.locator('.loglist')).toContainText(/Supplies Gained/, { timeout: 10_000 });
+  const suppliesAfter = (await seatState(world)).players.world.resources.supplies;
+  expect(suppliesAfter).toBeGreaterThan(suppliesBefore);
+  await expect(world.locator('.player').filter({ hasText: 'World' }).locator('span', { hasText: 'Supplies' }).locator('b')).toHaveText(String(suppliesAfter));
+  await expect(world.locator('.loglist')).toContainText(`Supplies Gained — World gained ${suppliesAfter - suppliesBefore} Supplies.`);
+  // two consecutive passes end Day (Gain Supplies left it as the Troupe's turn).
   await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
   await host.getByRole('button', { name: 'Pass', exact: true }).click();
   await expect(world.locator('.gamebar')).toContainText('active world', { timeout: 10_000 });
@@ -69,11 +96,21 @@ test('create, join, start and play through setup into the first Day', async ({ b
   await worldCtx.close();
 });
 
-test('reconnects from the persisted session and keeps the board', async ({ browser }) => {
-  const { host, hostCtx, worldCtx } = await createAndStart(browser);
+test('CLIENT-UX-VEC-15 reload during setup restores the board, the setup step and the event log', async ({ browser }) => {
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  // The World places one of its opening specialists, then both tabs reload mid-setup.
+  await world.getByRole('button', { name: 'Place face up' }).click();
+  await expect(world.locator('.loglist')).toContainText(/Specialist Placed/, { timeout: 10_000 });
   await host.reload();
+  await world.reload();
   await expect(host.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
-  await expect(host.locator('.gamebar')).toContainText(/setup|day/i);
+  await expect(host.locator('.gamebar')).toContainText(/setup/i);
+  // The setup step comes from the snapshot: the World still has its placement controls, the Troupe waits.
+  await expect(world.getByRole('button', { name: 'Finish placement' })).toBeVisible({ timeout: 20_000 });
+  await expect(host.getByText(/World is placing/)).toBeVisible();
+  // CLI-P2-1: the event log is seeded from the welcome snapshot, not empty after a reload.
+  await expect(host.locator('.loglist')).toContainText(/Specialist Placed/, { timeout: 10_000 });
+  await expect(world.locator('.loglist')).toContainText(/Specialist Placed/, { timeout: 10_000 });
   await hostCtx.close();
   await worldCtx.close();
 });
@@ -82,7 +119,7 @@ test('rejects a wrong invite without creating a seat', async ({ browser }) => {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   await page.goto('/');
-  await page.getByRole('button', { name: 'Join with invite' }).click();
+  await page.getByRole('tab', { name: 'Join with invite' }).click();
   await page.getByLabel('Game id').fill('00000000-0000-0000-0000-000000000000');
   await page.getByLabel('Invite code').fill('ZZZZZZ');
   await page.getByRole('button', { name: 'Join', exact: true }).click();
@@ -100,10 +137,7 @@ test('is keyboard reachable and labels its inputs', async ({ browser }) => {
   await ctx.close();
 });
 
-// CLIENT-UX-VEC-03 — Seat display is server-authoritative
-// CLIENT-UX-VEC-74 — Spectator sees only public information
-// CLIENT-UX-VEC-81 — Replay view
-test('creates a spectator-enabled table and shows the observer a public-only board', async ({ browser }) => {
+test('CLIENT-UX-VEC-74 creates a spectator-enabled table and shows the observer a public-only board', async ({ browser }) => {
   const hostCtx = await browser.newContext();
   const worldCtx = await browser.newContext();
   const host = await hostCtx.newPage();
@@ -115,7 +149,7 @@ test('creates a spectator-enabled table and shows the observer a public-only boa
   const gameId = (await host.locator('p:has-text("Game id") code').textContent())!.trim();
   const invite = (await host.locator('p:has-text("Invite code") code').textContent())!.trim();
   await world.goto('/');
-  await world.getByRole('button', { name: 'Join with invite' }).click();
+  await world.getByRole('tab', { name: 'Join with invite' }).click();
   await world.getByLabel('Display name').fill('World');
   await world.getByLabel('Game id').fill(gameId);
   await world.getByLabel('Invite code').fill(invite);
@@ -126,42 +160,81 @@ test('creates a spectator-enabled table and shows the observer a public-only boa
   const specCtx = await browser.newContext();
   const spec = await specCtx.newPage();
   await spec.goto('/');
-  await spec.getByRole('button', { name: 'Spectate' }).click();
+  await spec.getByRole('tab', { name: 'Spectate' }).click();
   await spec.getByLabel('Game id').fill(gameId);
   await spec.getByRole('button', { name: 'Watch', exact: true }).click();
   await expect(spec.locator('.situation')).toHaveCount(5, { timeout: 20_000 });
   await expect(spec.getByText('Observer', { exact: false }).first()).toBeVisible();
   await expect(spec.getByRole('button', { name: 'Send' })).toHaveCount(0);
+  await expect(spec.getByRole('button', { name: 'Pass', exact: true })).toHaveCount(0);
+  // The observer's projection carries neither hand.
+  const observed = await seatState(spec);
+  expect(observed.players.troupe.hand).toEqual([]);
+  expect(observed.players.world.hand).toEqual([]);
   await specScreenshot(spec);
   await hostCtx.close(); await worldCtx.close(); await specCtx.close();
 });
 
-test('opens the replay viewer without hand contents', async ({ browser }) => {
-  const { host, hostCtx, worldCtx } = await createAndStart(browser);
+test('CLIENT-UX-VEC-81 opens the replay viewer without hand contents or command controls', async ({ browser }) => {
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  // The World places one specialist face down so the log holds World-private information.
+  await world.getByRole('button', { name: 'Place face down' }).click();
+  await expect(host.locator('.loglist')).toContainText(/face-down specialist/, { timeout: 10_000 });
+  const session = await host.evaluate(() => JSON.parse(sessionStorage.getItem('now.session.v1')!));
+  const replay = await (await host.request.get(`/api/tables/${session.gameId}/replay?token=${session.token}`)).json();
+  // The Troupe's replay projection carries no World-only or server-only event and no hidden identity.
+  expect(replay.events.some((e: any) => e.visibility === 'server' || (typeof e.visibility === 'object' && e.visibility.seat !== 'troupe'))).toBe(false);
+  const worldState = await seatState(world);
+  const hiddenPiece = worldState.situations.flatMap((x: any) => x.zone.support).find((r: any) => r.face === 'down');
+  // (The same definition may also be in play face up elsewhere, so check the hidden piece's own records.)
+  const tokenEvents = replay.events.filter((e: any) => e.payload?.tokenId === hiddenPiece.id);
+  expect(tokenEvents.length).toBeGreaterThan(0);
+  for (const e of tokenEvents) expect(e.payload.definitionId === undefined || e.payload.definitionId === 'hidden').toBe(true);
+  const finalRef = replay.finalState.situations.flatMap((x: any) => x.zone.support).find((r: any) => r.id === hiddenPiece.id);
+  expect(finalRef.definitionId).toBe('hidden');
   await host.getByRole('button', { name: 'Replay', exact: true }).click();
   const dialog = host.getByRole('dialog', { name: 'Replay' });
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText(/events/);
-  const text = await dialog.textContent();
-  expect(text).not.toContain('"hand"');
-  await dialog.getByRole('button', { name: 'Close' }).click();
+  // The viewer renders exactly that projection, and never names the hidden piece or the World's hand.
+  await expect(dialog.locator('.loglist > div')).toHaveCount(replay.events.length);
+  const names = await nameIndex(host);
+  const text = (await dialog.innerText());
+  expect(text).toMatch(/A face-down specialist at /);
+  const troupePublic = JSON.stringify(await seatState(host));
+  for (const id of worldState.players.world.hand) if (!troupePublic.includes(id)) expect(text).not.toContain(names[id]);
+  // Replay is read-only: its only control is Close; Escape closes it and focus returns to Replay.
+  await expect(dialog.getByRole('button')).toHaveCount(1);
+  await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused();
+  await host.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(host.getByRole('button', { name: 'Replay', exact: true })).toBeFocused();
   await hostCtx.close(); await worldCtx.close();
 });
+
+const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V'];
+
+/** Printed names by card / Situation id, as the client renders them. */
+async function nameIndex(page: Page): Promise<Record<string, string>> {
+  return page.evaluate(async () => {
+    const d = await (await fetch('/api/data')).json();
+    const out: Record<string, string> = {};
+    for (const c of d.cards) out[c.id] = c.rulesName ?? c.name;
+    for (const x of d.situations) out[x.id] = x.name ?? x.rulesName;
+    return out;
+  });
+}
 
 async function specScreenshot(page: Page) {
   await page.screenshot({ path: 'test-results/spectator-board.png', fullPage: true });
 }
 
-// CLIENT-UX-VEC-68 — Face-down identity never reaches the wrong viewer
-// CLIENT-UX-VEC-70 — Hand privacy in payload and DOM
-// CLIENT-UX-VEC-71 — Hidden-entry announcements do not leak identity
-// CLIENT-UX-VEC-95 — Private log rows gated
-// CLIENT-UX-VEC-94 — Acting-seat token authorises commands
-test('hidden information stays seat-private', async ({ browser }) => {
+test('CLIENT-UX-VEC-68 CLIENT-UX-VEC-70 CLIENT-UX-VEC-71 hidden information stays seat-private', async ({ browser }) => {
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   // World places one specialist face down during setup.
   await world.getByRole('button', { name: 'Place face down' }).click();
   await expect(host.locator('.situation').filter({ hasText: '?' }).first()).toBeVisible({ timeout: 10_000 });
+  // The hidden-entry announcement names no identity for the opponent.
+  await expect(host.locator('.loglist')).toContainText(/Specialist Placed — A face-down specialist at .+\./, { timeout: 10_000 });
   // Raw projections: the Troupe sees a hidden definition, never the profile; neither hand leaks.
   const troupeState = await seatState(host);
   expect(JSON.stringify(troupeState)).toContain('"definitionId":"hidden"');
@@ -188,11 +261,7 @@ async function sendAdvanced(page: Page, command: unknown): Promise<void> {
   await details.getByRole('button', { name: 'Send JSON command' }).click();
 }
 
-// CLIENT-UX-VEC-83 — Wrong seat / wrong turn
-// CLIENT-UX-VEC-84 — Insufficient resource
-// CLIENT-UX-VEC-85 — Wrong phase
-// CLIENT-UX-VEC-88 — Malformed / unknown command
-test('illegal commands surface a player-facing error and never wedge the UI', async ({ browser }) => {
+test('CLIENT-UX-VEC-83 CLIENT-UX-VEC-85 CLIENT-UX-VEC-88 illegal commands surface a player-facing error and never wedge the UI', async ({ browser }) => {
   test.setTimeout(120_000);
   // The JSON command box is a developer affordance: this test opts into ?dev=1.
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser, { dev: true });
@@ -208,15 +277,17 @@ test('illegal commands surface a player-facing error and never wedge the UI', as
   // Insufficient/illegal target as the active World.
   await sendAdvanced(world, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'missing' } });
   await expect(world.getByRole('alert')).toContainText(/ILLEGAL_TARGET|illegal/i, { timeout: 10_000 });
-  // Malformed JSON is ignored without breaking the board.
+  // An unknown command type reaches the server and comes back as a player-facing error.
+  await sendAdvanced(world, { type: 'Bogus' });
+  await expect(world.getByRole('alert')).toContainText(/UNKNOWN_COMMAND|BAD_REQUEST/, { timeout: 10_000 });
+  // Malformed JSON is refused client-side without breaking the board; the seat can still act.
   await sendAdvanced(world, '{bad json');
   await expect(world.locator('.situation').first()).toBeVisible();
+  await expect(world.getByRole('button', { name: 'Pass', exact: true })).toBeEnabled();
   await hostCtx.close(); await worldCtx.close();
 });
 
-// CLIENT-UX-VEC-96 — Keyboard-complete Day flow
-// CLIENT-UX-VEC-97 — Screen-reader state labels and live announcements
-test('keyboard Day flow, live error announcements and textual turn state', async ({ browser }) => {
+test('CLIENT-UX-VEC-96 CLIENT-UX-VEC-97 keyboard Day flow, live status announcements and textual turn state', async ({ browser }) => {
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   await world.getByRole('button', { name: 'Finish placement' }).click();
   await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
@@ -226,17 +297,14 @@ test('keyboard Day flow, live error announcements and textual turn state', async
   await world.keyboard.press('Enter');
   await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
   await expect(host.getByText('Your turn').first()).toBeVisible();
+  // Phase/turn changes are announced through a polite role=status live region.
+  await expect(host.getByTestId('announcer')).toHaveAttribute('role', 'status');
+  await expect(host.getByTestId('announcer')).toContainText(/Phase day.*your turn/i);
+  await expect(world.getByTestId('announcer')).toContainText(/waiting for troupe/i);
   await hostCtx.close(); await worldCtx.close();
 });
 
-// CLIENT-UX-VEC-33 — Night starts from a committed party; Challenge opens the wizard
-// CLIENT-UX-VEC-101 — Tablet landscape Challenge wizard
-// CLIENT-UX-VEC-34 — Beat 1 declare/intervene
-// CLIENT-UX-VEC-35 — Beat 1 allocate and clear/close
-// CLIENT-UX-VEC-38 — Reply window (decline is a valid response)
-// CLIENT-UX-VEC-54 — Payment controls and allocation
-// CLIENT-UX-VEC-55 — Outcome resolution in the log
-test('plays Dusk commitment and opens a Challenge attempt', async ({ browser }) => {
+test('CLIENT-UX-VEC-33 plays Dusk commitment and opens a Challenge attempt', async ({ browser }) => {
   test.setTimeout(120_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   // World places nothing and finishes setup.
@@ -268,12 +336,15 @@ test('plays Dusk commitment and opens a Challenge attempt', async ({ browser }) 
   await hostCtx.close(); await worldCtx.close();
 });
 
-// CLIENT-UX-VEC-90 — Hot-seat table with two seats on one device
-// CLIENT-UX-VEC-91 — Gate before any private view
-// CLIENT-UX-VEC-92 — No previous-seat residue in DOM or storage
-test('hot-seat switches seats and keeps each hand private', async ({ browser }) => {
+test('CLIENT-UX-VEC-90 CLIENT-UX-VEC-91 CLIENT-UX-VEC-92 CLIENT-UX-VEC-94 hot-seat switches seats and keeps each hand private', async ({ browser }) => {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
+  // Record every command frame with the token of the socket that carried it.
+  const frames: { token: string; command: any }[] = [];
+  page.on('websocket', (ws) => {
+    const token = new URL(ws.url()).searchParams.get('token') ?? '';
+    ws.on('framesent', (f) => { try { const m = JSON.parse(String(f.payload)); if (m.type === 'command') frames.push({ token, command: m.command }); } catch { /* not JSON */ } });
+  });
   await page.goto('/');
   await page.getByLabel('Display name').fill('Hotseat');
   await page.getByLabel('Hot-seat (both seats on this device)').check();
@@ -292,6 +363,12 @@ test('hot-seat switches seats and keeps each hand private', async ({ browser }) 
   await page.getByRole('button', { name: 'Place face up' }).click();
   await page.getByRole('button', { name: 'Finish placement' }).click();
   await expect(page.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  // VEC-94: the World view's commands went out on the World seat's token, never the Troupe's.
+  const hs = await page.evaluate(() => JSON.parse(sessionStorage.getItem('now.session.v1')!));
+  const worldCmds = frames.filter((f) => f.command.type === 'PlaceOpeningSpecialist' || f.command.type === 'FinishOpeningPlacement');
+  expect(worldCmds.length).toBe(2);
+  for (const f of worldCmds) expect(f.token).toBe(hs.worldToken);
+  expect(frames.some((f) => f.token === hs.token)).toBe(false);
   // Troupe view: its own hand is visible, the World's hand is not.
   await page.getByRole('button', { name: 'Troupe view' }).click();
   await expect(page.getByRole('dialog', { name: 'Pass the device' })).toBeVisible();
@@ -305,7 +382,7 @@ test('hot-seat switches seats and keeps each hand private', async ({ browser }) 
   await page.getByRole('button', { name: /Show World board/ }).click();
   const worldState = await seatState(page, 'worldToken');
   expect(worldState.players.troupe.hand).toEqual([]);
-  // CLIENT-UX-VEC-92: no Troupe hand card names in the World view's DOM, and no hand in storage.
+  // no Troupe hand card names in the World view's DOM, and no hand in storage.
   // Keep id/name pairs together so a card with no printed name cannot shift the indices.
   const named: { id: string; name: string }[] = await page.evaluate(async (ids) => {
     const d = await (await fetch('/api/data')).json();
@@ -325,8 +402,7 @@ test('hot-seat switches seats and keeps each hand private', async ({ browser }) 
   await ctx.close();
 });
 
-// CLIENT-UX-VEC-93 — Auto-hide and manual hide
-test('hot-seat board hides on demand and after the idle timeout', async ({ browser }) => {
+test('CLIENT-UX-VEC-93 hot-seat board hides on demand and after the idle timeout', async ({ browser }) => {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   await page.clock.install();
@@ -350,8 +426,7 @@ test('hot-seat board hides on demand and after the idle timeout', async ({ brows
   await ctx.close();
 });
 
-// CLIENT-UX-VEC-67 — Step 8 close / decline path leads to next cycle
-test('declining Night runs Aftermath and opens the next cycle', async ({ browser }) => {
+test('CLIENT-UX-VEC-67 declining Night runs Aftermath and opens the next cycle', async ({ browser }) => {
   test.setTimeout(120_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   await world.getByRole('button', { name: 'Finish placement' }).click();
@@ -367,10 +442,7 @@ test('declining Night runs Aftermath and opens the next cycle', async ({ browser
   await hostCtx.close(); await worldCtx.close();
 });
 
-// CLIENT-UX-VEC-76 — Reconnect mid-Challenge restores the board
-// CLIENT-UX-VEC-78 — Sequence gap triggers resync (welcome snapshot on reconnect)
-// CLIENT-UX-VEC-80 — Offline/reconnecting is read-only
-test('automatically reconnects after a network drop', async ({ browser }) => {
+test('CLIENT-UX-VEC-80 automatically reconnects after a network drop and is read-only while offline', async ({ browser }) => {
   test.setTimeout(120_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   await world.getByRole('button', { name: 'Finish placement' }).click();
@@ -379,8 +451,8 @@ test('automatically reconnects after a network drop', async ({ browser }) => {
   let blocked = true;
   await world.routeWebSocket(/\/socket/, (ws) => { if (blocked) ws.close(); else ws.connectToServer(); });
   await world.evaluate(() => (window as any).__NOW_CLOSE_SOCKETS__?.());
-  await expect(world.getByRole('status')).toContainText(/Reconnecting/i, { timeout: 15_000 });
-  // CLIENT-UX-VEC-80: while offline every control is read-only and nothing is sent.
+  await expect(world.getByRole('status').filter({ hasText: /Reconnecting/ })).toBeVisible({ timeout: 15_000 });
+  // while offline every control is read-only and nothing is sent.
   await expect(world.getByRole('button', { name: 'Pass', exact: true })).toBeDisabled();
   await expect(world.getByRole('button', { name: 'Gain Supplies' })).toBeDisabled();
   await world.getByRole('button', { name: 'Pass', exact: true }).click({ force: true }).catch(() => undefined);
@@ -393,8 +465,7 @@ test('automatically reconnects after a network drop', async ({ browser }) => {
   await hostCtx.close(); await worldCtx.close();
 });
 
-// CLIENT-UX-VEC-102 — Timer expiry applies the server default and updates the client
-test('shows the server timer countdown and auto-advances when time expires', async ({ browser }) => {
+test('CLIENT-UX-VEC-102 shows the server timer countdown and auto-advances when time expires', async ({ browser }) => {
   test.setTimeout(120_000);
   const hostCtx = await browser.newContext();
   const worldCtx = await browser.newContext();
@@ -407,7 +478,7 @@ test('shows the server timer countdown and auto-advances when time expires', asy
   const gameId = (await host.locator('p:has-text("Game id") code').textContent())!.trim();
   const invite = (await host.locator('p:has-text("Invite code") code').textContent())!.trim();
   await world.goto('/');
-  await world.getByRole('button', { name: 'Join with invite' }).click();
+  await world.getByRole('tab', { name: 'Join with invite' }).click();
   await world.getByLabel('Display name').fill('TimerWorld');
   await world.getByLabel('Game id').fill(gameId);
   await world.getByLabel('Invite code').fill(invite);
@@ -420,8 +491,7 @@ test('shows the server timer countdown and auto-advances when time expires', asy
   await hostCtx.close(); await worldCtx.close();
 });
 
-// CLIENT-UX-VEC-99 — Reduced motion
-test('respects reduced-motion preference', async ({ browser }) => {
+test('CLIENT-UX-VEC-99 respects reduced-motion preference', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto('/');
@@ -441,8 +511,7 @@ test('respects reduced-motion preference', async ({ browser }) => {
 });
 
 
-// CLIENT-UX-VEC-82 — Replay reproduces the final board (parity)
-test('replay final board matches the live seat projection', async ({ browser, request }) => {
+test('replay finalState matches the live seat projection (server parity check)', async ({ browser, request }) => {
   const { host, hostCtx, worldCtx } = await createAndStart(browser);
   const session = await host.evaluate(() => JSON.parse(sessionStorage.getItem('now.session.v1')!));
   const live = await (await request.get(`/api/tables/${session.gameId}/state?token=${session.token}`)).json();
@@ -451,20 +520,23 @@ test('replay final board matches the live seat projection', async ({ browser, re
   await hostCtx.close(); await worldCtx.close();
 });
 
-// CLIENT-UX-VEC-103 — Text zoom / large-card readability
-test('remains usable with enlarged text', async ({ browser }) => {
+test('CLIENT-UX-VEC-103 remains usable at 200% text size without horizontal scroll', async ({ browser }) => {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   await page.goto('/');
-  await page.evaluate(() => { document.documentElement.style.fontSize = '20px'; });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; document.body.style.fontSize = '28px'; });
   await expect(page.getByRole('heading', { name: /Night Over Wernford/i })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Create', exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2)).toBe(false);
+  await page.getByLabel('Display name').fill('Zoomed');
+  await page.getByRole('button', { name: 'Create', exact: true }).click();
+  await expect(page.getByText(/Waiting for the table/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2)).toBe(false);
   await ctx.close();
 });
 
 
-// CLIENT-UX-VEC-76 — Reconnect mid-Challenge restores the attempt and its step
-test('reconnects mid-Challenge without losing the attempt step', async ({ browser }) => {
+test('CLIENT-UX-VEC-76 reconnects mid-Challenge without losing the attempt step', async ({ browser }) => {
   test.setTimeout(120_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   await world.getByRole('button', { name: 'Finish placement' }).click();
@@ -483,7 +555,7 @@ test('reconnects mid-Challenge without losing the attempt step', async ({ browse
   await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
   // Drop the connection; the client must resync and still be at step 5.
   await host.evaluate(() => (window as any).__NOW_CLOSE_SOCKETS__?.());
-  await expect(host.getByRole('status')).toContainText(/Reconnecting/i, { timeout: 15_000 });
+  await expect(host.getByRole('status').filter({ hasText: /Reconnecting/ })).toBeVisible({ timeout: 15_000 });
   await expect(host.locator('.gamebar')).toContainText(/live/i, { timeout: 20_000 });
   await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
   await expect(host.getByLabel('Leader capability').locator('option').first()).toHaveAttribute('value', /.+/);
@@ -491,7 +563,6 @@ test('reconnects mid-Challenge without losing the attempt step', async ({ browse
   await hostCtx.close(); await worldCtx.close();
 });
 
-// CLIENT-UX-VEC-29 — World Dusk discard
 test('the World seat can discard at Dusk', async ({ browser }) => {
   test.setTimeout(120_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
@@ -517,8 +588,6 @@ test('the World seat can discard at Dusk', async ({ browser }) => {
   await hostCtx.close(); await worldCtx.close();
 });
 
-// CLIENT-UX-VEC-38 — Night Reply window after Reconnoitre/Regroup without raw JSON
-// CLIENT-UX-VEC-30 — Card and route text is visible
 test('answers a Night Reconnoitre via the Reply prompt', async ({ browser }) => {
   test.setTimeout(120_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
@@ -545,7 +614,6 @@ test('answers a Night Reconnoitre via the Reply prompt', async ({ browser }) => 
   await hostCtx.close(); await worldCtx.close();
 });
 
-// CLIENT-UX-VEC-30/31 — Controls are gated to the acting seat
 test('only the acting seat gets enabled Day controls', async ({ browser }) => {
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   await world.getByRole('button', { name: 'Finish placement' }).click();
@@ -570,7 +638,7 @@ test('raw state and the JSON command box only appear in dev mode', async ({ brow
 });
 
 // D4 — every control is seat-gated
-test('setup and Day controls are shown only to the seat that may use them', async ({ browser }) => {
+test('CLIENT-UX-VEC-24 setup and Day controls are shown only to the seat that may use them', async ({ browser }) => {
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   // Setup belongs to the World: the Troupe gets a waiting note, not buttons.
   await expect(host.getByText(/World is placing/)).toBeVisible();
@@ -625,8 +693,11 @@ test('the Troupe can Disperse a World specialist during the Day', async ({ brows
   await expect(world.locator('.loglist')).toContainText(/Specialist Placed — .+ at .+\./, { timeout: 10_000 });
   await world.getByRole('button', { name: 'Finish placement' }).click();
   await expect(world.locator('.gamebar')).toContainText('active world', { timeout: 20_000 });
+  const suppliesBefore = (await seatState(world)).players.world.resources.supplies;
   await world.getByRole('button', { name: 'Gain Supplies' }).click();
-  await expect(world.locator('.loglist')).toContainText('Supplies Gained — World gained 2 Supplies.', { timeout: 10_000 });
+  await expect(world.locator('.loglist')).toContainText(/Supplies Gained — World gained \d+ Supplies\./, { timeout: 10_000 });
+  const gained = (await seatState(world)).players.world.resources.supplies - suppliesBefore;
+  await expect(world.locator('.loglist')).toContainText(`Supplies Gained — World gained ${gained} Supplies.`);
   await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
   await host.getByLabel('Day person').selectOption({ index: 1 });
   const target = host.getByLabel('Disperse target');
@@ -654,14 +725,107 @@ test('seat tokens are session-scoped and the seat can be reclaimed', async ({ br
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   await page.goto('/');
-  await page.getByRole('button', { name: 'Reclaim seat' }).click();
+  await page.getByRole('tab', { name: 'Reclaim seat' }).click();
   await page.getByLabel('Game id').fill(session.gameId);
-  await page.getByLabel('Seat').selectOption('troupe');
+  await page.getByRole('combobox', { name: /^Seat/ }).selectOption('troupe');
   await page.getByLabel('Reclaim code').fill(code);
   await page.getByRole('button', { name: 'Reclaim', exact: true }).click();
   await expect(page.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
   await expect(page.locator('.gamebar')).toContainText('Playing troupe');
   // The old tab's token was rotated: it says so and stops reconnecting.
   await expect(host.getByText('Seat reclaimed elsewhere')).toBeVisible({ timeout: 20_000 });
-  await hostCtx.close(); await worldCtx.close(); await ctx.close();
+  // The server rotates the reclaim code on every reclaim: the new code is shown and stored, the old one is dead.
+  const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem('now.session.v1')!));
+  const code2: string = stored.reclaimCode;
+  expect(code2).toMatch(/^[A-Z0-9]{6,}$/);
+  expect(code2).not.toBe(code);
+  await expect(page.getByTestId('rotated-reclaim')).toHaveText(code2);
+  await page.getByText('Seat recovery').click();
+  await expect(page.getByTestId('reclaim-troupe')).toHaveText(code2);
+  // A second reclaim from another fresh context uses the code shown after the first.
+  const ctx2 = await browser.newContext();
+  const page2 = await ctx2.newPage();
+  await page2.goto('/');
+  await page2.getByRole('tab', { name: 'Reclaim seat' }).click();
+  await page2.getByLabel('Game id').fill(session.gameId);
+  await page2.getByRole('combobox', { name: /^Seat/ }).selectOption('troupe');
+  // The spent code is refused.
+  await page2.getByLabel('Reclaim code').fill(code);
+  await page2.getByRole('button', { name: 'Reclaim', exact: true }).click();
+  await expect(page2.locator('.error')).toBeVisible();
+  await page2.getByLabel('Reclaim code').fill(code2);
+  await page2.getByRole('button', { name: 'Reclaim', exact: true }).click();
+  await expect(page2.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
+  await expect(page.getByText('Seat reclaimed elsewhere')).toBeVisible({ timeout: 20_000 });
+  await hostCtx.close(); await worldCtx.close(); await ctx.close(); await ctx2.close();
+});
+
+// CLI-P0-2 — the hot-seat cover is a full-viewport top layer: while it is up there is no Replay
+// button, no replay modal and no seat board in the DOM, and hiding closes an open replay.
+test('CLIENT-UX-VEC-91 hot-seat cover leaves no Replay control, replay modal or board in the DOM', async ({ browser }) => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await page.getByLabel('Display name').fill('Hotseat');
+  await page.getByLabel('Hot-seat (both seats on this device)').check();
+  await page.getByRole('button', { name: 'Create', exact: true }).click();
+  await page.getByRole('button', { name: 'Start game' }).click({ timeout: 20_000 });
+  const cover = page.getByRole('dialog', { name: 'Pass the device' });
+  await expect(cover).toBeVisible({ timeout: 20_000 });
+  const assertGated = async () => {
+    await expect(page.getByRole('button', { name: 'Replay', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('dialog', { name: 'Replay' })).toHaveCount(0);
+    await expect(page.locator('.situations, .layout, .loglist, .handrow')).toHaveCount(0);
+    // The cover is fixed, opaque and spans the viewport, above everything else.
+    const box = await cover.evaluate((el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { w: r.width, h: r.height, pos: cs.position, z: Number(cs.zIndex), bg: cs.backgroundColor }; });
+    const vp = page.viewportSize()!;
+    expect(box.pos).toBe('fixed');
+    expect(box.w).toBeGreaterThanOrEqual(vp.width - 1);
+    expect(box.h).toBeGreaterThanOrEqual(vp.height - 1);
+    expect(box.z).toBeGreaterThan(50);
+    expect(box.bg).not.toMatch(/rgba\(.*, 0(\.\d+)?\)$/);
+    // Focus is trapped inside the cover; Escape does not dismiss it.
+    for (let i = 0; i < 5; i++) {
+      await page.keyboard.press('Tab');
+      expect(await cover.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await expect(cover).toBeVisible();
+  };
+  await assertGated();
+  // Reveal, open the Troupe's replay, then hide: the replay closes with the board.
+  await page.getByRole('button', { name: /Show Troupe board/ }).click();
+  await page.getByRole('button', { name: 'Replay', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Replay' })).toBeVisible();
+  // (The modal sits over the header, as the idle auto-hide would find it; dispatch the click directly.)
+  await page.getByRole('button', { name: 'Hide board' }).dispatchEvent('click');
+  await expect(cover).toBeVisible();
+  await assertGated();
+  // The cover can switch which seat is revealed without exposing the current one.
+  await cover.getByRole('button', { name: /Switch to the World/ }).click();
+  await expect(cover.getByRole('button', { name: /Show World board/ })).toBeVisible();
+  await assertGated();
+  await ctx.close();
+});
+
+// CLI-P1-1 regression guard: a double-click must never produce two commands. One command per seat
+// is in flight at a time (controls disable until the server answers). STALE_STATE is NOT
+// auto-resent with a fresh expectedSeq (CLIENT-UX-VEC-77's wording) — that turned this exact
+// double-submit into a double-apply, so it was rejected.
+test('double-clicking a command button applies it exactly once', async ({ browser }) => {
+  const { world, hostCtx, worldCtx } = await createAndStart(browser);
+  const before = await seatState(world);
+  const placeCount = (st: any) => st.log.events.filter((e: any) => e.type === 'SpecialistPlaced').length;
+  // Two synchronous clicks (faster than any re-render), then a real double-click for good measure.
+  await world.getByRole('button', { name: 'Place face up' }).evaluate((el: HTMLElement) => { el.click(); el.click(); });
+  await expect(world.locator('.loglist')).toContainText(/Specialist Placed/, { timeout: 10_000 });
+  await world.waitForTimeout(1500);
+  const after = await seatState(world);
+  expect(placeCount(after)).toBe(placeCount(before) + 1);
+  expect(after.pending.setup.placementsLeft).toBe(before.pending.setup.placementsLeft - 1);
+  await world.getByRole('button', { name: 'Place face up' }).dblclick();
+  await world.waitForTimeout(1500);
+  const after2 = await seatState(world);
+  expect(placeCount(after2)).toBe(placeCount(after) + 1);
+  await hostCtx.close(); await worldCtx.close();
 });

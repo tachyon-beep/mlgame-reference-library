@@ -1,8 +1,5 @@
 import { test, expect } from '@playwright/test';
 
-// CLIENT-UX-VEC-100 — Phone portrait full action loop (lobby + table render)
-// CLIENT-UX-VEC-101 — Tablet landscape Challenge wizard (ported desktop coverage)
-// CLIENT-UX-VEC-103 — Text zoom / small-screen readability
 test('phone portrait lobby and waiting table fit the viewport', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Night Over Wernford/i })).toBeVisible();
@@ -16,8 +13,7 @@ test('phone portrait lobby and waiting table fit the viewport', async ({ page })
   expect(overflow2).toBe(false);
 });
 
-// CLIENT-UX-VEC-100 — Phone portrait full action loop (create/start/setup)
-test('phone portrait can create, start and finish setup', async ({ page }) => {
+test('CLIENT-UX-VEC-100 phone portrait can create, start and finish setup', async ({ page }) => {
   test.setTimeout(60_000);
   await page.goto('/');
   await page.getByLabel('Display name').fill('PhoneHotseat');

@@ -1,20 +1,42 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { socketUrl, type Session } from '../api.ts';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { isDevMode, socketUrl, type Session } from '../api.ts';
 import type { CardData } from './model.ts';
+import { backoffDelay, CommandSlot, mergeEvents, seedLog } from './net.ts';
 
 const CONNECTION_ERRORS = ['connection error — reconnecting', 'Offline — command not sent. Reconnecting…'];
+export const STALE_NOTICE = 'The game moved on before your command arrived — the board has been refreshed. Check it and try again.';
+export const IN_FLIGHT_NOTICE = 'Still waiting for the server to confirm your last command.';
+/** An in-flight command with no reply after this long is abandoned so the controls come back. */
+const IN_FLIGHT_TIMEOUT_MS = 15_000;
 
-export function useCardData(): CardData {
+export interface CardDataResult extends CardData { error: string; retry: () => void }
+
+export function useCardData(): CardDataResult {
   const [data, setData] = useState<CardData>({ cards: [], situations: [], byId: {} });
+  const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    fetch('/api/data').then((r) => r.json()).then((d) => {
+    let stop = false;
+    setError('');
+    fetch('/api/data').then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }).then((d) => {
+      if (stop) return;
       const byId: Record<string, any> = {};
       for (const c of d.cards) byId[c.id] = c;
       for (const s of d.situations) byId[s.id] = s;
       setData({ cards: d.cards, situations: d.situations, byId });
-    }).catch(() => undefined);
-  }, []);
-  return data;
+    }).catch((e: Error) => { if (!stop) setError(`Card data failed to load (${e.message}). Card names may be missing.`); });
+    return () => { stop = true; };
+  }, [attempt]);
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  return { ...data, error, retry };
+}
+
+/** Test/dev hook to drop the sockets: installed only with `?dev=1` or when a test sets `window.__NOW_TEST__`. */
+function socketHookAllowed(): boolean {
+  try { return isDevMode() || Boolean((window as any).__NOW_TEST__); } catch { return false; }
 }
 
 export interface SocketsResult {
@@ -27,6 +49,8 @@ export interface SocketsResult {
   error: string;
   /** The server rotated this seat's token (reclaimed elsewhere): stop reconnecting. */
   reclaimed: boolean;
+  /** Per-seat: a command is in flight, so every command control for that seat is disabled. */
+  inFlight: Record<string, boolean>;
   sendTo: (seat: string, command: any) => void;
   setError: (message: string) => void;
 }
@@ -45,13 +69,25 @@ export function useGameSockets(session: Session): SocketsResult {
   const [reclaimed, setReclaimed] = useState(false);
   const [deadlineAt, setDeadlineAt] = useState<string | null>(null);
   const sockets = useRef<Record<string, WebSocket>>({});
-  const openSeats = useRef(new Set<string>());
   const seqs = useRef<Record<string, number>>({});
+  /** One in-flight command per seat (see CommandSlot), resent only after a no-change reconnect. */
+  const slots = useRef<Record<string, CommandSlot>>({});
+  const slot = (seat: string) => (slots.current[seat] ??= new CommandSlot());
+  const [inFlight, setInFlight] = useState<Record<string, boolean>>({});
+  const timers = useRef<Record<string, ReturnType<typeof setTimeout> | undefined>>({});
+  const syncBusy = useCallback((seat: string) => {
+    const busy = slot(seat).busy;
+    if (!busy && timers.current[seat]) { clearTimeout(timers.current[seat]); timers.current[seat] = undefined; }
+    setInFlight((prev) => (Boolean(prev[seat]) === busy ? prev : { ...prev, [seat]: busy }));
+  }, []);
 
   useEffect(() => {
     let closed = false;
     setReclaimed(false);
+    setConnected(false);
     const retryTimers: ReturnType<typeof setTimeout>[] = [];
+    /** Per-seat consecutive failed attempts; reset when a socket opens. */
+    const attempts: Record<string, number> = {};
     const tokens: Record<string, string> = {
       troupe: session.token,
       world: session.hotseat && session.worldToken ? session.worldToken : session.token,
@@ -60,16 +96,23 @@ export function useGameSockets(session: Session): SocketsResult {
     // Each effect run owns its own open-seat set: a socket from an earlier run that closes late
     // must never mutate the current run's set (it checks `closed` first and returns).
     const openSet = new Set<string>();
-    openSeats.current = openSet;
     function updateConnected() {
       setConnected(openSet.size === seats.length);
     }
-    function open(seat: string, attempt = 0): void {
+    function applySnapshot(seat: string, data: any) {
+      if (typeof data.seq === 'number') seqs.current[seat] = data.seq;
+      else if (typeof data.expectedSeq === 'number') seqs.current[seat] = data.expectedSeq;
+      if ('deadlineAt' in data) setDeadlineAt(data.deadlineAt ?? null);
+      if (data.state !== undefined) setStates((prev) => ({ ...prev, [seat]: data.state }));
+      setLegal((prev) => ({ ...prev, [seat]: Array.isArray(data.legal) ? data.legal : undefined }));
+    }
+    function open(seat: string): void {
       if (closed) return;
       const ws = new WebSocket(socketUrl(session.gameId, tokens[seat]!));
       sockets.current[seat] = ws;
       ws.onopen = () => {
         if (closed) return;
+        attempts[seat] = 0;
         openSet.add(seat); updateConnected();
         // A reconnect clears the transient connection banner (but not a rules error).
         setError((prev) => (CONNECTION_ERRORS.some((m) => prev.startsWith(m)) ? '' : prev));
@@ -78,34 +121,49 @@ export function useGameSockets(session: Session): SocketsResult {
         if (closed) return;
         openSet.delete(seat); updateConnected();
         if (ev.code === 4001) { setReclaimed(true); return; }
-        const delay = Math.min(8000, 500 * 2 ** Math.min(attempt, 4));
-        retryTimers.push(setTimeout(() => open(seat, attempt + 1), delay));
+        const attempt = attempts[seat] ?? 0;
+        attempts[seat] = attempt + 1;
+        retryTimers.push(setTimeout(() => open(seat), backoffDelay(attempt)));
       };
       ws.onerror = () => { if (!closed) setError(CONNECTION_ERRORS[0]!); };
       ws.onmessage = (event) => {
+        if (closed) return;
         let data: any;
         try { data = JSON.parse(event.data); } catch { return; }
-        if (data.type === 'welcome' || data.type === 'events') {
-          if (typeof data.seq === 'number') seqs.current[seat] = data.seq;
-          setDeadlineAt(data.deadlineAt ?? null);
-          setStates((prev) => ({ ...prev, [seat]: data.state }));
-          setLegal((prev) => ({ ...prev, [seat]: Array.isArray(data.legal) ? data.legal : undefined }));
-          if (data.type === 'events') {
-            setEvents((prev) => {
-              const known = new Set((prev[seat] ?? []).map((e) => e.seq));
-              return { ...prev, [seat]: [...(prev[seat] ?? []), ...(data.events ?? []).filter((e: any) => !known.has(e.seq))] };
-            });
-          }
+        const cmd = slot(seat);
+        if (data.type === 'welcome') {
+          applySnapshot(seat, data);
+          setEvents((prev) => ({ ...prev, [seat]: seedLog(prev[seat], data.state) }));
+          // Resend an in-flight command only if nothing happened while we were away.
+          const r = cmd.onWelcome(data.seq);
+          if (r.resend && ws.readyState === 1) ws.send(r.resend);
+          if (r.dropped) setError(STALE_NOTICE);
+          syncBusy(seat);
+          return;
+        }
+        cmd.onMessage(data);
+        syncBusy(seat);
+        if (data.type === 'events') {
+          applySnapshot(seat, data);
+          setEvents((prev) => ({ ...prev, [seat]: mergeEvents(prev[seat] ?? [], data.events ?? []) }));
+          return;
         }
         if (data.type === 'error' && data.code === 'SEAT_RECLAIMED') { setReclaimed(true); return; }
+        if (data.type === 'error' && data.code === 'STALE_STATE') {
+          // Apply the attached snapshot; never auto-retry (see CommandSlot).
+          applySnapshot(seat, data);
+          setError(STALE_NOTICE);
+          return;
+        }
         if (data.type === 'error') setError(`${data.code}: ${data.message}`);
       };
     }
     for (const seat of seats) open(seat);
-    (window as any).__NOW_CLOSE_SOCKETS__ = () => { for (const seat of seats) sockets.current[seat]?.close(); };
+    const hook = socketHookAllowed();
+    if (hook) (window as any).__NOW_CLOSE_SOCKETS__ = () => { for (const seat of seats) sockets.current[seat]?.close(); };
     return () => {
       closed = true;
-      delete (window as any).__NOW_CLOSE_SOCKETS__;
+      if (hook) delete (window as any).__NOW_CLOSE_SOCKETS__;
       for (const timer of retryTimers) clearTimeout(timer);
       for (const seat of seats) sockets.current[seat]?.close();
     };
@@ -114,7 +172,13 @@ export function useGameSockets(session: Session): SocketsResult {
   const sendTo = (seat: string, command: any) => {
     const ws = sockets.current[seat];
     if (!ws || ws.readyState !== 1) { setError(CONNECTION_ERRORS[1]!); return; }
-    ws.send(JSON.stringify({ type: 'command', commandId: crypto.randomUUID(), expectedSeq: seqs.current[seat], command }));
+    const frame = slot(seat).send(command, seqs.current[seat]);
+    if (!frame) { setError(IN_FLIGHT_NOTICE); return; }
+    ws.send(frame);
+    syncBusy(seat);
+    if (timers.current[seat]) clearTimeout(timers.current[seat]);
+    timers.current[seat] = setTimeout(() => { timers.current[seat] = undefined; slot(seat).abandon(); syncBusy(seat); }, IN_FLIGHT_TIMEOUT_MS);
   };
-  return { states, legal, events, connected, deadlineAt, error, reclaimed, sendTo, setError };
+  useEffect(() => () => { for (const t of Object.values(timers.current)) if (t) clearTimeout(t); }, []);
+  return { states, legal, events, connected, deadlineAt, error, reclaimed, inFlight, sendTo, setError };
 }
