@@ -805,9 +805,10 @@ function resolveAnchor(ctx: EngineContext, state: GameState, events: GameEvent[]
   const target = findTarget(state, attempt.anchorTargetId!);
   if (target) {
     if (target.kind === 'power') {
+      const alreadyBroken = target.broken || (target.strain ?? 0) >= 3;
       target.strain = 3; target.broken = true; target.face = 'up';
-      // Clean anchor: the Situation does NOT retreat (CRE-083).
-      emit(state, events, 'PowerBroke', { powerId: target.id, definitionId: target.definitionId, cleanAnchor: true });
+      // Clean anchor: the Situation does NOT retreat (CRE-083); an already-broken target is not broken twice.
+      if (!alreadyBroken) emit(state, events, 'PowerBroke', { powerId: target.id, definitionId: target.definitionId, cleanAnchor: true });
     } else {
       for (const s of state.situations) s.zone.support = s.zone.support.filter((r) => r.id !== target.id);
       if (!target.isToken) state.players[target.owner].discard.push(target.definitionId);

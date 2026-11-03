@@ -59,7 +59,7 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
       const held = actor === 'troupe'
         ? state.covenant.holdings
         : state.situations.flatMap((s) => s.zone.holding ? [s.zone.holding] : []).filter((h) => h.controller === actor);
-      const target = held.find((h) => h.rulesName === String(p.holdingName)) ?? held.find((h) => h.definitionId === (choices.holdingId ? String(choices.holdingId) : '')) ?? (p.holdingName === 'anyHolding' ? held[0] : undefined);
+      const target = held.find((h) => h.id === (choices.holdingId ? String(choices.holdingId) : '')) ?? held.find((h) => h.rulesName === String(p.holdingName)) ?? (p.holdingName === 'anyHolding' ? held[0] : undefined);
       if (!target) return { ok: false, error: 'No matching holding to enhance.' };
       const opts = (p.options ?? []) as any[];
       const wanted = choices.capability ? String(choices.capability) : undefined;
@@ -67,7 +67,7 @@ export function executeDayPlan(ctx: EngineContext, state: GameState, events: Gam
       if (!option) return { ok: false, error: 'No enhancement option.' };
       let capability = String(option.capability);
       if (capability.startsWith('choice')) {
-        const allowed = capability.replace(/^choice/, '').split(/Or/i).map((x) => x.toLowerCase());
+        const allowed = capability.replace(/^choice/, '').replace(/Or/g, ',').split(',').map((x) => x.toLowerCase()).filter(Boolean);
         if (!wanted || !allowed.includes(wanted)) return { ok: false, error: `Choose one of: ${allowed.join(', ')}` };
         capability = wanted;
       }
