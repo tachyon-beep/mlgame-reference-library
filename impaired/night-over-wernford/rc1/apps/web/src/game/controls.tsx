@@ -1,14 +1,26 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import type { Gate, GateFn, LegalDescriptor } from './gate.ts';
 import { intelItemsAt, liveSituations, resolveSituationId, situationLabel, type AnyState, type CardData } from './model.ts';
 
-/** A command button whose enabled state and reason come from a Gate. */
+/** Reasons already shown once for the whole panel (turn, connection, in-flight); not repeated beside every button. */
+const GLOBAL_REASONS = [/^Wait for your turn/, /^Not your turn/, /^Reconnecting/, /^Waiting for the server/, /^Observers cannot act/];
+
+/**
+ * A command button whose enabled state and reason come from a Gate. A disabled button keeps its
+ * reason as a tooltip and, for touch and screen-reader users, as visible inline text linked by
+ * `aria-describedby` (ux-spec §21 "reason in tooltip + inline text").
+ */
 export function CmdButton({ gate, extraDisabled, extraReason, onClick, children, className }: {
   gate: Gate; extraDisabled?: boolean; extraReason?: string; onClick: () => void; children: ReactNode; className?: string;
 }) {
+  const id = useId();
   const disabled = !gate.enabled || Boolean(extraDisabled);
   const reason = !gate.enabled ? gate.reason : extraDisabled ? extraReason : undefined;
-  return <button className={className} disabled={disabled} title={reason} data-reason={reason} onClick={onClick}>{children}</button>;
+  const inline = disabled && reason && !GLOBAL_REASONS.some((r) => r.test(reason));
+  return <>
+    <button className={className} disabled={disabled} title={reason} data-reason={reason} aria-describedby={inline ? id : undefined} onClick={onClick}>{children}</button>
+    {inline && <span id={id} className="muted why">{reason}</span>}
+  </>;
 }
 
 /** A short visible note explaining why a section's controls are unavailable. */
@@ -30,18 +42,21 @@ export interface PanelProps {
   setDayTarget?: (id: string) => void;
 }
 
-/** Live Situation picker labelled with printed names. */
-export function SituationSelect({ state, data, value, onChange, label, situations, placeholder }: {
-  state: AnyState; data: CardData; value: string; onChange: (id: string) => void; label: string; situations?: any[]; placeholder?: string;
+/** Live Situation picker labelled with printed names; `allowed` (from the engine's enumerated payloads) disables the rest. */
+export function SituationSelect({ state, data, value, onChange, label, situations, placeholder, allowed }: {
+  state: AnyState; data: CardData; value: string; onChange: (id: string) => void; label: string; situations?: any[]; placeholder?: string; allowed?: Set<string>;
 }) {
   const list = situations ?? liveSituations(state);
   return (
     <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
       {placeholder !== undefined && <option value="">{placeholder}</option>}
-      {list.map((s: any) => <option key={s.id} value={s.id}>{situationLabel(data, state, s)}</option>)}
+      {list.map((s: any) => { const ok = !allowed || allowed.has(s.id); return <option key={s.id} value={s.id} disabled={!ok}>{situationLabel(data, state, s)}{ok ? '' : ' — not legal'}</option>; })}
     </select>
   );
 }
+
+/** `disabled` for a picker option the engine's enumerated payloads exclude (undefined set = no information). */
+export const notLegal = (allowed: Set<string> | undefined, value: string) => Boolean(allowed && !allowed.has(value));
 
 /** Spend one Intel to reveal a face-down item: Day (own turn), Dusk Intel step, Night step 1b. */
 export function IntelSpender({ state, data, gate, send, defaultSituationId }: PanelProps & { defaultSituationId?: string }) {

@@ -42,16 +42,23 @@ export function commandFrame(p: PendingCommand): string {
  * advances `seq` past the `expectedSeq` it was sent with.
  *
  * On reconnect (`welcome`) it is resent with the SAME commandId only when nothing happened in
- * between (`welcome.seq === expectedSeq`); otherwise it is dropped and the player is told to
- * check the board.
+ * between (`welcome.seq === expectedSeq`); otherwise it is set aside as `dropped` and the player
+ * is told to check the board.
  *
- * STALE_STATE is never auto-retried: the client applies the attached snapshot and shows a notice.
- * (CLIENT-UX-VEC-77 asks for a resend with a fresh expectedSeq; that was rejected because a
- * double-submitted command whose first copy applied would still be "legal" by type and would
- * apply twice.)
+ * STALE_STATE is never retried automatically: the client applies the attached snapshot, keeps the
+ * command as `dropped` and offers a user-confirmed "Retry last action" (CLIENT-UX-VEC-77/79). The
+ * retry (`retry`) resends the SAME commandId with a fresh expectedSeq. The server checks its
+ * seat+commandId+body dedupe *before* expectedSeq, so if the first copy did apply the retry just
+ * returns the original (empty) outcome — it can never apply twice. An automatic retry was removed
+ * earlier because it could act on a board the player had not reviewed; the confirmation is the
+ * "review the board" step.
  */
 export class CommandSlot {
   pending: PendingCommand | undefined;
+  /** The last command that was set aside unconfirmed (stale / seq-advanced welcome); retryable once. */
+  dropped: PendingCommand | undefined;
+  /** True while the in-flight command is a user-confirmed retry. */
+  retrying = false;
 
   get busy(): boolean { return this.pending !== undefined; }
 
@@ -59,8 +66,22 @@ export class CommandSlot {
   send(command: any, expectedSeq: number | undefined, commandId: string = uuid()): string | null {
     if (this.pending) return null;
     this.pending = { commandId, command, expectedSeq };
+    this.dropped = undefined;
+    this.retrying = false;
     return commandFrame(this.pending);
   }
+
+  /** Resend the dropped command with its SAME commandId and a fresh expectedSeq (user-confirmed). */
+  retry(expectedSeq: number | undefined): string | null {
+    if (this.pending || !this.dropped) return null;
+    this.pending = { ...this.dropped, expectedSeq };
+    this.dropped = undefined;
+    this.retrying = true;
+    return commandFrame(this.pending);
+  }
+
+  /** Forget the dropped command (the player dismissed the retry offer). */
+  discard(): void { this.dropped = undefined; }
 
   /** Feed a non-welcome server message. Returns true when it settled the in-flight command. */
   onMessage(data: any): boolean {
@@ -68,6 +89,7 @@ export class CommandSlot {
     if (!p || !data) return false;
     const tagged = typeof data.commandId === 'string';
     if (tagged && data.commandId !== p.commandId) return false;
+    if (data.type === 'error' && data.code === 'STALE_STATE' && !this.retrying) { this.dropped = p; this.pending = undefined; return true; }
     if (data.type === 'error' || (data.type === 'events' && tagged)) { this.pending = undefined; return true; }
     if (data.type === 'events' && typeof data.seq === 'number' && (p.expectedSeq === undefined || data.seq > p.expectedSeq)) { this.pending = undefined; return true; }
     return false;
@@ -79,6 +101,7 @@ export class CommandSlot {
     if (!p) return {};
     if (typeof seq === 'number' && seq === p.expectedSeq) return { resend: commandFrame(p) };
     this.pending = undefined;
+    if (!this.retrying) this.dropped = p;
     return { dropped: true };
   }
 

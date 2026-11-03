@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { CmdButton, IntelSpender, SituationSelect, type PanelProps } from '../controls.tsx';
+import { CmdButton, IntelSpender, SituationSelect, notLegal, type PanelProps } from '../controls.tsx';
+import { legalValues } from '../gate.ts';
 import {
   CAPS, attachmentHosts, cardName, dayPlanNeeds, dispersableTargets, emptyHoldingZones, emptyPowerSlots, enhanceTargets,
   faceDownItemsAt, liveSituations, myPreparedPlans, pieceName, planKey, planLabel, recruitProfiles,
@@ -36,7 +37,7 @@ export function DayPanel(props: PanelProps) {
 }
 
 /** The Day actions for one hand card (Prepare / Play / Deploy), shown in the card's zoom. Returns null when the card has none. */
-export function HandCardActions({ state, seat, data, gate, send, cardId, index, defaultSituationId }: PanelProps & { cardId: string; index: number; defaultSituationId: string }) {
+export function HandCardActions({ state, seat, data, gate, send, legal, cardId, index, defaultSituationId }: PanelProps & { cardId: string; index: number; defaultSituationId: string }) {
   const def = data.byId[cardId];
   const windowKind = def?.window?.kind;
   const family = def?.family;
@@ -52,28 +53,32 @@ export function HandCardActions({ state, seat, data, gate, send, cardId, index, 
   } else if (family === 'worldPower') {
     // Powers are Deployed from hand (manual ch. 3 Deploy, ch. 7), even though they print an intervention window.
     const slots = liveSituations(state).filter((s) => !s.zone.powerSlot || (s.zone.powerSlot.isToken && s.zone.powerSlot.controller === seat && s.zone.powerSlot.rulesName === def?.rulesName));
-    const sitId = slots.some((s) => s.id === sit) ? sit : slots.some((s) => s.id === defaultSituationId) ? defaultSituationId : slots[0]?.id ?? '';
+    const deployAt = legalValues(legal, day('DeployCard'), 'situationId', { cardId });
+    const ok = (id: string) => !notLegal(deployAt, id);
+    const sitId = slots.some((s) => s.id === sit) ? sit : slots.some((s) => s.id === defaultSituationId && ok(s.id)) ? defaultSituationId : (slots.find((s) => ok(s.id)) ?? slots[0])?.id ?? '';
     controls = <>
-      <label className="field"><span>Deploy at (empty power slot)</span><SituationSelect state={state} data={data} situations={slots} label={`Deploy ${cardName(data, cardId)} at`} value={sitId} onChange={setSit} /></label>
+      <label className="field"><span>Deploy at (empty power slot)</span><SituationSelect state={state} data={data} situations={slots} allowed={deployAt} label={`Deploy ${cardName(data, cardId)} at`} value={sitId} onChange={setSit} /></label>
       {/* A World power Deployed from hand may enter face down (manual ch. 9); its identity stays private. */}
       <label className="field"><span>Face</span><select aria-label={`Deploy ${cardName(data, cardId)} face`} value={powerFace} onChange={(e) => setPowerFace(e.target.value as 'up' | 'down')}><option value="up">face up</option><option value="down">face down (hidden)</option></select></label>
-      <CmdButton gate={gate(day('DeployCard'), cardId)} extraDisabled={!sitId} extraReason="No free power slot." onClick={() => act({ kind: 'DeployCard', cardId, situationId: sitId, ...(powerFace === 'down' ? { faceDown: true } : {}) })}>Deploy power</CmdButton>
+      <CmdButton gate={gate(day('DeployCard'), cardId, { cardId, situationId: sitId, faceDown: powerFace === 'down' ? true : undefined })} extraDisabled={!sitId} extraReason="No free power slot." onClick={() => act({ kind: 'DeployCard', cardId, situationId: sitId, ...(powerFace === 'down' ? { faceDown: true } : {}) })}>Deploy power</CmdButton>
     </>;
   } else if (family === 'attachedPermanent') {
-    const hosts = attachmentHosts(data, state, def);
+    const hostIds = legalValues(legal, day('DeployCard'), 'targetId', { cardId });
+    const hosts = attachmentHosts(data, state, def).filter((h) => !notLegal(hostIds, h.id));
     const hostId = hosts.some((h) => h.id === host) ? host : '';
     controls = <>
       <label className="field"><span>Host</span><select aria-label={`Host for ${cardName(data, cardId)}`} value={hostId} onChange={(e) => setHost(e.target.value)}>
         <option value="">host ({String(def?.host ?? 'choose')})…</option>
         {hosts.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}
       </select></label>
-      <CmdButton gate={gate(day('DeployCard'), cardId)} extraDisabled={!hostId} extraReason="Choose a host." onClick={() => act({ kind: 'DeployCard', cardId, targetId: hostId })}>Deploy attachment</CmdButton>
+      <CmdButton gate={gate(day('DeployCard'), cardId, { cardId, targetId: hostId })} extraDisabled={!hostId} extraReason="Choose a host." onClick={() => act({ kind: 'DeployCard', cardId, targetId: hostId })}>Deploy attachment</CmdButton>
     </>;
   } else if (windowKind === 'reply' || windowKind === 'intervention') {
     const sitId = resolveSituationId(state, sit, defaultSituationId);
+    const prepareAt = legalValues(legal, day('PreparePlan'), 'situationId', { cardId });
     controls = <>
-      <label className="field"><span>Prepare at Situation</span><SituationSelect state={state} data={data} label={`Prepare ${cardName(data, cardId)} at`} value={sitId} onChange={setSit} /></label>
-      <CmdButton gate={gate(day('PreparePlan'), cardId)} extraDisabled={!sitId} extraReason="Choose a Situation." onClick={() => act({ kind: 'PreparePlan', cardId, situationId: sitId })}>Prepare here</CmdButton>
+      <label className="field"><span>Prepare at Situation</span><SituationSelect state={state} data={data} allowed={prepareAt} label={`Prepare ${cardName(data, cardId)} at`} value={sitId} onChange={setSit} /></label>
+      <CmdButton gate={gate(day('PreparePlan'), cardId, { cardId, situationId: sitId })} extraDisabled={!sitId} extraReason="Choose a Situation." onClick={() => act({ kind: 'PreparePlan', cardId, situationId: sitId })}>Prepare here</CmdButton>
     </>;
   }
   if (!controls) return null;
@@ -142,11 +147,11 @@ function DayPlanComposer({ state, seat, data, gate, send, cardId, index }: Panel
   );
 }
 
-function WorldActions({ state, data, gate, send, sitId }: PanelProps & { sitId: string }) {
+function WorldActions({ state, data, gate, send, legal, sitId }: PanelProps & { sitId: string }) {
   const act = (action: any) => send({ type: 'DayAction', action });
   const [queuePick, setQueuePick] = useState('');
-  const [sealStage, setSealStage] = useState<'approach' | 'undertaking' | 'securing'>('approach');
-  const [sealRoute, setSealRoute] = useState<'A' | 'B'>('B');
+  const [sealStagePick, setSealStage] = useState<'approach' | 'undertaking' | 'securing'>('approach');
+  const [sealRoutePick, setSealRoute] = useState<'A' | 'B'>('B');
   const [relocatePiece, setRelocatePiece] = useState('');
   const [relocateDest, setRelocateDest] = useState('');
   const [worldHolding, setWorldHolding] = useState('');
@@ -166,20 +171,29 @@ function WorldActions({ state, data, gate, send, sitId }: PanelProps & { sitId: 
   const recruitSits = recruitSituations(state);
   const rSit = recruitSits.some((s) => s.id === recruitSit) ? recruitSit : recruitSits.some((s) => s.id === sitId) ? sitId : recruitSits[0]?.id ?? '';
   const profiles = recruitProfiles(data);
+  // A pick the engine would reject falls back to the first legal value (never a dead default).
+  const sealStages = legalValues(legal, day('SealRoute'), 'stage', { situationId: sitId });
+  const sealStage = notLegal(sealStages, sealStagePick) ? (['approach', 'undertaking', 'securing'] as const).find((st) => !notLegal(sealStages, st)) ?? sealStagePick : sealStagePick;
+  const sealRoutes = legalValues(legal, day('SealRoute'), 'route', { situationId: sitId, stage: sealStage });
+  const sealRoute = notLegal(sealRoutes, sealRoutePick) ? (['B', 'A'] as const).find((r) => !notLegal(sealRoutes, r)) ?? sealRoutePick : sealRoutePick;
+  const relocateDests = relocatePiece ? legalValues(legal, day('RelocatePiece'), 'destinationSituationId', { pieceId: relocatePiece }) : undefined;
+  const recruitProfilesOk = rSit ? legalValues(legal, day('RecruitSpecialist'), 'profileId', { situationId: rSit }) : undefined;
+  const recruitSitsOk = legalValues(legal, day('RecruitSpecialist'), 'situationId');
+  const queueOk = legalValues(legal, day('IntroduceSituation'), 'queueCardId');
   const powers = [...liveSituations(state).flatMap((s) => s.zone.powerSlot ? [{ ...s.zone.powerSlot, at: s.id }] : []), ...(state.reserve ?? []).filter((r: any) => r.kind === 'power').map((r: any) => ({ ...r, at: null }))];
   return (
     <div className="form">
       <div className="row">
-        <CmdButton gate={gate(day('SteerSituation'))} onClick={() => act({ kind: 'SteerSituation', situationId: sitId })}>Steer here</CmdButton>
+        <CmdButton gate={gate(day('SteerSituation'), undefined, { situationId: sitId })} onClick={() => act({ kind: 'SteerSituation', situationId: sitId })}>Steer here</CmdButton>
         <select aria-label="Introduce Situation" value={queueId} onChange={(e) => setQueuePick(e.target.value)}>
-          {queue.map((id) => <option key={id} value={id}>{cardName(data, id)}</option>)}
+          {queue.map((id) => <option key={id} value={id} disabled={notLegal(queueOk, id)}>{cardName(data, id)}</option>)}
         </select>
-        <CmdButton gate={gate(day('IntroduceSituation'))} extraDisabled={!queueId} onClick={() => act({ kind: 'IntroduceSituation', queueCardId: queueId })}>Introduce</CmdButton>
+        <CmdButton gate={gate(day('IntroduceSituation'), undefined, { queueCardId: queueId })} extraDisabled={!queueId} onClick={() => act({ kind: 'IntroduceSituation', queueCardId: queueId })}>Introduce</CmdButton>
       </div>
       <div className="row">
-        <select aria-label="Seal stage" value={sealStage} onChange={(e) => setSealStage(e.target.value as any)}><option value="approach">Approach</option><option value="undertaking">Undertaking</option><option value="securing">Securing</option></select>
-        <select aria-label="Seal route" value={sealRoute} onChange={(e) => setSealRoute(e.target.value as any)}><option value="A">Route A</option><option value="B">Route B</option></select>
-        <CmdButton gate={gate(day('SealRoute'))} onClick={() => act({ kind: 'SealRoute', situationId: sitId, stage: sealStage, route: sealRoute })}>Seal route</CmdButton>
+        <select aria-label="Seal stage" value={sealStage} onChange={(e) => setSealStage(e.target.value as any)}>{(['approach', 'undertaking', 'securing'] as const).map((st) => <option key={st} value={st} disabled={notLegal(sealStages, st)}>{st[0]!.toUpperCase() + st.slice(1)}{notLegal(sealStages, st) ? ' — not sealable' : ''}</option>)}</select>
+        <select aria-label="Seal route" value={sealRoute} onChange={(e) => setSealRoute(e.target.value as any)}>{(['A', 'B'] as const).map((r) => <option key={r} value={r} disabled={notLegal(sealRoutes, r)}>Route {r}</option>)}</select>
+        <CmdButton gate={gate(day('SealRoute'), undefined, { situationId: sitId, stage: sealStage, route: sealRoute })} onClick={() => act({ kind: 'SealRoute', situationId: sitId, stage: sealStage, route: sealRoute })}>Seal route</CmdButton>
       </div>
       {relocatables.length > 0 && (
         <div className="row">
@@ -187,8 +201,8 @@ function WorldActions({ state, data, gate, send, sitId }: PanelProps & { sitId: 
             <option value="">power/specialist…</option>
             {relocatables.map((r: any) => <option key={r.id} value={r.id}>{pieceName(r)}{r.face === 'down' ? ' (face down)' : ''} — {r.at ? situationName(data, state, r.at) : 'reserve'}</option>)}
           </select>
-          <SituationSelect state={state} data={data} label="Relocate destination" value={relocateDest} onChange={setRelocateDest} placeholder="destination…" />
-          <CmdButton gate={gate(day('RelocatePiece'), relocatePiece || undefined)} extraDisabled={!relocatePiece || !relocateDest} extraReason="Choose a piece and destination." onClick={() => act({ kind: 'RelocatePiece', pieceId: relocatePiece, destinationSituationId: relocateDest })}>Relocate</CmdButton>
+          <SituationSelect state={state} data={data} allowed={relocateDests} label="Relocate destination" value={relocateDest} onChange={setRelocateDest} placeholder="destination…" />
+          <CmdButton gate={gate(day('RelocatePiece'), relocatePiece || undefined, { pieceId: relocatePiece, destinationSituationId: relocateDest })} extraDisabled={!relocatePiece || !relocateDest} extraReason="Choose a piece and destination." onClick={() => act({ kind: 'RelocatePiece', pieceId: relocatePiece, destinationSituationId: relocateDest })}>Relocate</CmdButton>
         </div>
       )}
       {worldHoldings.length > 0 && (
@@ -201,16 +215,16 @@ function WorldActions({ state, data, gate, send, sitId }: PanelProps & { sitId: 
         </div>
       )}
       <div className="row">
-        <SituationSelect state={state} data={data} situations={recruitSits} label="Recruit at" value={rSit} onChange={setRecruitSit} placeholder={recruitSits.length ? undefined : 'no World holding with a free place'} />
-        <select aria-label="Recruit profile" value={profile} onChange={(e) => setProfile(e.target.value)}><option value="">specialist…</option>{profiles.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>
+        <SituationSelect state={state} data={data} situations={recruitSits} allowed={recruitSitsOk} label="Recruit at" value={rSit} onChange={setRecruitSit} placeholder={recruitSits.length ? undefined : 'no World holding with a free place'} />
+        <select aria-label="Recruit profile" value={profile} onChange={(e) => setProfile(e.target.value)}><option value="">specialist…</option>{profiles.map((c: any) => <option key={c.id} value={c.id} disabled={notLegal(recruitProfilesOk, c.id)}>{c.rulesName}</option>)}</select>
         <select aria-label="Recruit face" value={recruitFace} onChange={(e) => setRecruitFace(e.target.value as 'down' | 'up')}><option value="down">face down (hidden)</option><option value="up">face up</option></select>
-        <CmdButton gate={gate(day('RecruitSpecialist'))} extraDisabled={!profile || !rSit} extraReason={!rSit ? 'Recruit needs a World holding with a free support place.' : 'Choose a profile.'} onClick={() => act({ kind: 'RecruitSpecialist', situationId: rSit, profileId: profile, faceDown: recruitFace === 'down' })}>Recruit</CmdButton>
+        <CmdButton gate={gate(day('RecruitSpecialist'), undefined, { situationId: rSit, profileId: profile })} extraDisabled={!profile || !rSit} extraReason={!rSit ? 'Recruit needs a World holding with a free support place.' : 'Choose a profile.'} onClick={() => act({ kind: 'RecruitSpecialist', situationId: rSit, profileId: profile, faceDown: recruitFace === 'down' })}>Recruit</CmdButton>
       </div>
       {powers.length > 0 && (
         <details><summary>Contain / Demobilise</summary>
           <div className="row">{powers.map((p: any) => <span key={p.id}>
-            <CmdButton gate={gate(day('ContainPower'))} extraDisabled={!(p.strain > 0)} extraReason="No Strain to contain." onClick={() => act({ kind: 'ContainPower', powerId: p.id })}>Contain {pieceName(p)}</CmdButton>
-            <CmdButton gate={gate(day('DemobilisePower'))} extraDisabled={(p.strain ?? 0) !== 0} extraReason="Only at Strain 0." onClick={() => act({ kind: 'DemobilisePower', powerId: p.id })}>Demobilise {pieceName(p)}</CmdButton>
+            <CmdButton gate={gate(day('ContainPower'), undefined, { powerId: p.id })} extraDisabled={!(p.strain > 0)} extraReason="No Strain to contain." onClick={() => act({ kind: 'ContainPower', powerId: p.id })}>Contain {pieceName(p)}</CmdButton>
+            <CmdButton gate={gate(day('DemobilisePower'), undefined, { powerId: p.id })} extraDisabled={(p.strain ?? 0) !== 0} extraReason="Only at Strain 0." onClick={() => act({ kind: 'DemobilisePower', powerId: p.id })}>Demobilise {pieceName(p)}</CmdButton>
           </span>)}</div>
         </details>
       )}
@@ -219,7 +233,7 @@ function WorldActions({ state, data, gate, send, sitId }: PanelProps & { sitId: 
 }
 
 function TroupeActions(props: PanelProps & { sitId: string }) {
-  const { state, data, gate, send, sitId } = props;
+  const { state, data, gate, send, legal, sitId } = props;
   const act = (action: any) => send({ type: 'DayAction', action });
   const [person, setPerson] = useState('');
   const [reconMode, setReconMode] = useState<'intel' | 'reveal'>('intel');
@@ -238,20 +252,20 @@ function TroupeActions(props: PanelProps & { sitId: string }) {
     <div className="form">
       <div className="row">
         <select aria-label="Day person" value={person} onChange={(e) => setPerson(e.target.value)}><option value="">person…</option>{creatures.map((c) => <option key={c.id} value={c.id}>{c.rulesName} (effort {c.effort ?? 0})</option>)}</select>
-        <CmdButton gate={gate(day('Rest'))} extraDisabled={!person} extraReason="Choose a person." onClick={() => act({ kind: 'Rest', creatureId: person })}>Rest</CmdButton>
-        <CmdButton gate={gate(day('Distil'))} extraDisabled={needsEffort} extraReason="Choose a person with effort." onClick={() => act({ kind: 'Distil', creatureId: person })}>Distil</CmdButton>
+        <CmdButton gate={gate(day('Rest'), undefined, { creatureId: person })} extraDisabled={!person} extraReason="Choose a person." onClick={() => act({ kind: 'Rest', creatureId: person })}>Rest</CmdButton>
+        <CmdButton gate={gate(day('Distil'), undefined, { creatureId: person })} extraDisabled={needsEffort} extraReason="Choose a person with effort." onClick={() => act({ kind: 'Distil', creatureId: person })}>Distil</CmdButton>
       </div>
       <div className="row">
         <select aria-label="Reconnoitre mode" value={reconMode} onChange={(e) => setReconMode(e.target.value as 'intel' | 'reveal')}><option value="intel">gain Intel</option><option value="reveal">reveal a face-down item</option></select>
         {reconMode === 'reveal' && <select aria-label="Reconnoitre reveal target" value={reveal} onChange={(e) => setRevealItem(e.target.value)}><option value="">{revealItems.length ? 'face-down item here…' : 'nothing face down here'}</option>{revealItems.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select>}
-        <CmdButton gate={gate(day('Reconnoitre'))} extraDisabled={needsEffort || (reconMode === 'reveal' && !reveal)} extraReason={needsEffort ? 'Choose a person with effort.' : 'Choose an item to reveal.'} onClick={() => act({ kind: 'Reconnoitre', creatureId: person, situationId: sitId, mode: reconMode, ...(reconMode === 'reveal' ? { itemId: reveal } : {}) })}>Reconnoitre</CmdButton>
+        <CmdButton gate={gate(day('Reconnoitre'), undefined, { creatureId: person, situationId: sitId, mode: reconMode })} extraDisabled={needsEffort || (reconMode === 'reveal' && !reveal)} extraReason={needsEffort ? 'Choose a person with effort.' : 'Choose an item to reveal.'} onClick={() => act({ kind: 'Reconnoitre', creatureId: person, situationId: sitId, mode: reconMode, ...(reconMode === 'reveal' ? { itemId: reveal } : {}) })}>Reconnoitre</CmdButton>
       </div>
       <div className="row">
         <select aria-label="Disperse target" value={disperse} onChange={(e) => setDisperseTarget(e.target.value)}>
           <option value="">{groups.length ? 'World piece…' : 'no World piece to disperse'}</option>
           {groups.map((g) => <optgroup key={g.situationId} label={g.label}>{g.items.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</optgroup>)}
         </select>
-        <CmdButton gate={gate(day('Disperse'))} extraDisabled={needsEffort || !disperse} extraReason={needsEffort ? 'Choose a person with effort.' : 'Choose a World piece.'} onClick={() => act({ kind: 'Disperse', creatureId: person, targetId: disperse })}>Disperse</CmdButton>
+        <CmdButton gate={gate(day('Disperse'), undefined, { creatureId: person, targetId: disperse })} extraDisabled={needsEffort || !disperse} extraReason={needsEffort ? 'Choose a person with effort.' : 'Choose a World piece.'} onClick={() => act({ kind: 'Disperse', creatureId: person, targetId: disperse })}>Disperse</CmdButton>
       </div>
       {held.length > 0 && (
         <div className="row">

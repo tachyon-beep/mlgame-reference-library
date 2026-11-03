@@ -9,8 +9,17 @@
  * (e.g. "Distil costs 2 Supplies.") or a short explanation when no candidate exists.
  *
  * Grouped types (one card, source or Plan per group) also list `input.options`: every group with an
- * accepted payload and its example, so a client can enable individual cards/sources without the
- * engine enumerating every target combination. The probes are pure; nothing here mutates `state`.
+ * accepted payload and its example, so a client can enable individual cards/sources.
+ *
+ * Parameterised types (a creature, Situation, stage/route, destination, profile, leader, capability
+ * …) are additionally *enumerated* (`Spec.dims`): every candidate is probed and the descriptor lists
+ * `input.dims` (the parameter keys a client picks), `input.payloads` (every accepted payload, as the
+ * command's parameters without its `type`/`kind` wrapper) and `input.rejected` (`{ payload, reason }`
+ * with the engine's own message). A client may then offer only legal values per picker and explain
+ * a rejected combination before sending it. `input.payloadsComplete` is false when the probe budget
+ * cut the enumeration short (a client must then not treat a missing value as illegal). Legality per
+ * value comes from `reduce` alone — nothing here duplicates a rule. The probes are pure; nothing here
+ * mutates `state`.
  */
 import { reduce } from './reduce.ts';
 import { effectFromCard } from './challenge.ts';
@@ -22,6 +31,8 @@ const CAPS = ['lockwork', 'stealth', 'influence', 'force', 'lore', 'magic'];
 const STAGES = ['approach', 'undertaking', 'securing'] as const;
 const POS: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
 const PER_GROUP_LIMIT = 80;
+/** Probe budget for one enumerated (`dims`) descriptor. */
+const ENUM_LIMIT = 240;
 
 interface Group { key: string; candidates: Command[] }
 interface Spec {
@@ -34,6 +45,8 @@ interface Spec {
   rule?: string;
   /** Report the per-group options list. */
   listOptions?: boolean;
+  /** Enumerate every candidate and report accepted/rejected payloads; these are the parameter keys a client picks. */
+  dims?: string[];
 }
 
 const one = (key: string, candidates: Command[]): Group[] => [{ key, candidates }];
@@ -161,7 +174,7 @@ function daySpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
   d('GainSupplies', one('gain', [day({ kind: 'GainSupplies' })]));
   d('DrawCard', one('draw', [day({ kind: 'DrawCard' })]));
   const preparable = hand.filter((id) => ['reply', 'intervention'].includes(windowKind(ctx, id)));
-  d('PreparePlan', preparable.map((cardId) => ({ key: cardId, candidates: sits.map((x) => day({ kind: 'PreparePlan', cardId, situationId: x.id })) })), { listOptions: true, input: { situations: sits.map((x) => x.id) }, emptyReason: 'No Plan in hand with a Night window.' });
+  d('PreparePlan', preparable.map((cardId) => ({ key: cardId, candidates: sits.map((x) => day({ kind: 'PreparePlan', cardId, situationId: x.id })) })), { listOptions: true, dims: ['cardId', 'situationId'], input: { situations: sits.map((x) => x.id) }, emptyReason: 'No Plan in hand with a Night window.' });
   d('ReclaimPlan', p.preparedPlans.map((pl) => ({ key: planHandle(pl), candidates: [day({ kind: 'ReclaimPlan', planId: planHandle(pl) })] })), { listOptions: true, emptyReason: 'You have no prepared Plan.' });
   const dayPlans = hand.filter((id) => ['dayOnly', 'dayAction'].includes(windowKind(ctx, id)));
   d('PlayDayPlan', dayPlans.map((cardId) => ({ key: cardId, candidates: dayPlanChoices(ctx, s, seat, cardId).map((choices) => day({ kind: 'PlayDayPlan', cardId, choices })) })), { listOptions: true, emptyReason: 'No Day-only Plan in hand.' });
@@ -174,29 +187,33 @@ function daySpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
     else if (String((c as any).host ?? '').includes('Situation')) candidates = sits.map((x) => day({ kind: 'DeployCard', cardId, targetId: x.id }));
     else candidates = sits.flatMap(zonePieces).filter((r) => r.face === 'up').map((r) => day({ kind: 'DeployCard', cardId, targetId: r.id }));
     return { key: cardId, candidates };
-  }), { listOptions: true, emptyReason: 'No deployable card in hand.' });
+  }), { listOptions: true, dims: ['cardId', 'situationId', 'targetId', 'faceDown'], emptyReason: 'No deployable card in hand.' });
   const ownHoldings = seat === 'troupe' ? s.covenant.holdings.filter((h) => h.controller === 'troupe') : sits.flatMap((x) => x.zone.holding && x.zone.holding.controller === 'world' ? [x.zone.holding] : []);
   d('HireGrog', ownHoldings.map((h) => ({ key: h.id, candidates: [day({ kind: 'HireGrog', holdingId: h.id })] })), { listOptions: true, emptyReason: 'You control no holding to Hire from.' });
   if (seat === 'troupe') {
     const creatures = p.creatures;
     const withEffort = creatures.filter((c) => (c.effort ?? 0) >= 1);
     const scout = withEffort[0];
-    d('Reconnoitre', one('reconnoitre', withEffort.flatMap((c) => sits.flatMap((x) => (['intel', 'reveal'] as const).map((mode) => day({ kind: 'Reconnoitre', creatureId: c.id, situationId: x.id, mode }))))), { emptyReason: 'No creature has available effort.' });
+    // Creatures with effort first; the rest are probed too so a spent pick carries the engine's reason.
+    const byEffort = [...withEffort, ...creatures.filter((c) => !withEffort.includes(c))];
+    d('Reconnoitre', one('reconnoitre', byEffort.flatMap((c) => sits.flatMap((x) => (['intel', 'reveal'] as const).map((mode) => day({ kind: 'Reconnoitre', creatureId: c.id, situationId: x.id, mode }))))), { dims: ['creatureId', 'situationId', 'mode'], emptyReason: 'No creature has available effort.' });
+    // Every creature is probed (Magic holders first) so a non-Magic pick gets the engine's own reason.
     const distillers = withEffort.filter((c) => capsOf(ctx, c).some((x) => x.capability === 'magic'));
-    d('Distil', one('distil', distillers.map((c) => day({ kind: 'Distil', creatureId: c.id }))), { emptyReason: 'No creature with Magic has available effort.' });
-    d('Rest', one('rest', creatures.map((c) => day({ kind: 'Rest', creatureId: c.id }))));
+    const distilOrder = [...distillers, ...creatures.filter((c) => !distillers.includes(c))];
+    d('Distil', one('distil', distilOrder.map((c) => day({ kind: 'Distil', creatureId: c.id }))), { dims: ['creatureId'], emptyReason: 'No creature with Magic has available effort.' });
+    d('Rest', one('rest', creatures.map((c) => day({ kind: 'Rest', creatureId: c.id }))), { dims: ['creatureId'] });
     const dispersible = [...s.situations.flatMap((x) => [...x.zone.support, ...x.attached]), ...s.reserve].filter((r) => r.kind === 'specialist' || r.kind === 'grog' || r.kind === 'attachedPermanent');
-    d('Disperse', one('disperse', dispersible.flatMap((r) => withEffort.map((c) => day({ kind: 'Disperse', targetId: r.id, creatureId: c.id })))), { emptyReason: scout ? 'No World specialist, grog or attachment to Disperse.' : 'No creature has available effort.' });
+    d('Disperse', one('disperse', dispersible.flatMap((r) => byEffort.map((c) => day({ kind: 'Disperse', targetId: r.id, creatureId: c.id })))), { dims: ['creatureId', 'targetId'], emptyReason: scout ? 'No World specialist, grog or attachment to Disperse.' : 'No creature has available effort.' });
   } else {
-    d('SteerSituation', one('steer', sits.filter((x) => x.position > 1).map((x) => day({ kind: 'SteerSituation', situationId: x.id }))), { emptyReason: 'No live Situation above I.' });
-    d('IntroduceSituation', one('introduce', s.queue.slice(0, 2).map((q) => day({ kind: 'IntroduceSituation', queueCardId: q }))), { emptyReason: 'The queue is empty.' });
+    d('SteerSituation', one('steer', sits.map((x) => day({ kind: 'SteerSituation', situationId: x.id }))), { dims: ['situationId'], emptyReason: 'No live Situation above I.' });
+    d('IntroduceSituation', one('introduce', s.queue.slice(0, 2).map((q) => day({ kind: 'IntroduceSituation', queueCardId: q }))), { dims: ['queueCardId'], emptyReason: 'The queue is empty.' });
     const movable = [...s.situations.flatMap(zonePieces), ...s.reserve].filter((r) => (r.kind === 'power' || r.kind === 'specialist') && r.controller === 'world');
-    d('RelocatePiece', movable.map((r) => ({ key: r.id, candidates: sits.map((x) => day({ kind: 'RelocatePiece', pieceId: r.id, destinationSituationId: x.id })) })), { listOptions: true, emptyReason: 'No power or specialist to Relocate.' });
-    d('ContainPower', one('contain', worldPowers(s).filter((r) => (r.strain ?? 0) > 0).map((r) => day({ kind: 'ContainPower', powerId: r.id }))), { emptyReason: 'No power has Strain.' });
-    d('DemobilisePower', one('demobilise', worldPowers(s).filter((r) => r.strain === 0).map((r) => day({ kind: 'DemobilisePower', powerId: r.id }))), { emptyReason: 'No power at Strain 0.' });
+    d('RelocatePiece', movable.map((r) => ({ key: r.id, candidates: sits.map((x) => day({ kind: 'RelocatePiece', pieceId: r.id, destinationSituationId: x.id })) })), { listOptions: true, dims: ['pieceId', 'destinationSituationId'], emptyReason: 'No power or specialist to Relocate.' });
+    d('ContainPower', one('contain', worldPowers(s).map((r) => day({ kind: 'ContainPower', powerId: r.id }))), { dims: ['powerId'], emptyReason: 'No power has Strain.' });
+    d('DemobilisePower', one('demobilise', worldPowers(s).map((r) => day({ kind: 'DemobilisePower', powerId: r.id }))), { dims: ['powerId'], emptyReason: 'No power at Strain 0.' });
     const profiles = ctx.data.cardsByFamily('specialist').filter((c) => c.countsToward !== 'moduleOnly' && !(c as any).moduleOnly);
-    d('RecruitSpecialist', one('recruit', sits.filter((x) => x.zone.holding?.controller === 'world').flatMap((x) => profiles.map((profile) => day({ kind: 'RecruitSpecialist', situationId: x.id, profileId: profile.id, faceDown: false })))), { emptyReason: 'No live Situation has a World holding.', input: { profiles: ctx.data.cardsByFamily('specialist').filter((c) => c.countsToward !== 'moduleOnly').map((c) => c.id) } });
-    d('SealRoute', one('seal', sits.flatMap((x) => STAGES.flatMap((stage) => (['A', 'B'] as const).map((route) => day({ kind: 'SealRoute', situationId: x.id, stage, route }))))), { emptyReason: 'No live Situation.' });
+    d('RecruitSpecialist', one('recruit', sits.filter((x) => x.zone.holding?.controller === 'world').flatMap((x) => profiles.map((profile) => day({ kind: 'RecruitSpecialist', situationId: x.id, profileId: profile.id, faceDown: false })))), { dims: ['situationId', 'profileId'], emptyReason: 'No live Situation has a World holding.', input: { profiles: ctx.data.cardsByFamily('specialist').filter((c) => c.countsToward !== 'moduleOnly').map((c) => c.id) } });
+    d('SealRoute', one('seal', sits.flatMap((x) => STAGES.flatMap((stage) => (['A', 'B'] as const).map((route) => day({ kind: 'SealRoute', situationId: x.id, stage, route }))))), { dims: ['situationId', 'stage', 'route'], emptyReason: 'No live Situation.' });
   }
   if (seat === 'troupe') specs.push(spendIntelSpec(s, sits));
   return specs;
@@ -230,11 +247,11 @@ function nightSpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
     const leaders = crew.map((c) => c.id);
     const anchorTargets = zonePieces(sit).filter((r) => r.face === 'up');
     return [
-      { commandType: 'NightAction:Challenge', groups: one('challenge', cross<{ route: 'A' | 'B'; leaderId: string }>({ route: ['A', 'B'], leaderId: leaders }).map((x) => ({ type: 'NightAction', action: { kind: 'Challenge', ...x } }) as Command)), emptyReason: 'No open route or eligible leader.' },
-      { commandType: 'NightAction:Reconnoitre', groups: one('reconnoitre', s.players.troupe.creatures.filter((c) => (c.effort ?? 0) >= 1).flatMap((c) => (['intel', 'reveal'] as const).map((mode) => ({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: c.id, mode } }) as Command))), emptyReason: 'No person has available effort.' },
-      { commandType: 'NightAction:Regroup', groups: one('regroup', leaders.map((personId) => ({ type: 'NightAction', action: { kind: 'Regroup', personId } }) as Command)) },
-      { commandType: 'NightAction:WorkAnchor', groups: anchorTargets.map((r) => ({ key: r.id, candidates: leaders.map((leaderId) => ({ type: 'NightAction', action: { kind: 'WorkAnchor', targetId: r.id, leaderId, ...(r.kind === 'grog' ? { grogPair: { a: 'lore', b: 'influence' } } : {}) } }) as Command) })), listOptions: true, emptyReason: 'No face-up creature with an anchor here.' },
-      { commandType: 'NightAction:Withdraw', groups: one('withdraw', [...leaders.map((personId) => ({ type: 'NightAction', action: { kind: 'Withdraw', personId } }) as Command), { type: 'NightAction', action: { kind: 'Withdraw' } } as Command]) },
+      { commandType: 'NightAction:Challenge', groups: one('challenge', cross<{ route: 'A' | 'B'; leaderId: string }>({ route: ['A', 'B'], leaderId: leaders }).map((x) => ({ type: 'NightAction', action: { kind: 'Challenge', ...x } }) as Command)), dims: ['route', 'leaderId'], emptyReason: 'No open route or eligible leader.' },
+      { commandType: 'NightAction:Reconnoitre', groups: one('reconnoitre', s.players.troupe.creatures.filter((c) => (c.effort ?? 0) >= 1).flatMap((c) => (['intel', 'reveal'] as const).map((mode) => ({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: c.id, mode } }) as Command))), dims: ['personId', 'mode'], emptyReason: 'No person has available effort.' },
+      { commandType: 'NightAction:Regroup', groups: one('regroup', leaders.map((personId) => ({ type: 'NightAction', action: { kind: 'Regroup', personId } }) as Command)), dims: ['personId'] },
+      { commandType: 'NightAction:WorkAnchor', groups: anchorTargets.map((r) => ({ key: r.id, candidates: leaders.map((leaderId) => ({ type: 'NightAction', action: { kind: 'WorkAnchor', targetId: r.id, leaderId, ...(r.kind === 'grog' ? { grogPair: { a: 'lore', b: 'influence' } } : {}) } }) as Command) })), listOptions: true, dims: ['targetId', 'leaderId'], emptyReason: 'No face-up creature with an anchor here.' },
+      { commandType: 'NightAction:Withdraw', groups: one('withdraw', [...leaders.map((personId) => ({ type: 'NightAction', action: { kind: 'Withdraw', personId } }) as Command), { type: 'NightAction', action: { kind: 'Withdraw' } } as Command]), dims: ['personId'] },
     ];
   }
   if (a.step === '1b') return seat === 'troupe' && sit ? [{ commandType: 'FinishStep1bIntel', groups: one('finish', [{ type: 'FinishStep1bIntel' }]) }, spendIntelSpec(s, [sit])] : [];
@@ -287,9 +304,17 @@ function nightSpecs(ctx: EngineContext, s: GameState, seat: Seat): Spec[] {
     const usable = (id: string) => { const piece = s.equipment.find((t) => t.id === id) ?? s.covenant.grogs.find((g) => g.id === id); return Boolean(piece && !piece.used && !piece.stunned); };
     // A contribution or clause-answer Reply occupies the one external slot.
     const externals = (replyHoldsSlot ? [a.reply!.planId] : (s.night?.carried ?? []).filter(usable)).filter((id) => allocates({ externalId: id }));
+    // Assistant options: none, or each eligible assistant with each printed capability (reduce decides which match).
+    const assistantOpts: Record<string, unknown>[] = [{}, ...assistants.flatMap((id) => {
+      const ref = crew.find((c) => c.id === id);
+      return (ref ? uniq(capsOf(ctx, ref).map((c) => c.capability)) : []).map((assistantCapability) => ({ assistantId: id, assistantCapability }));
+    })];
+    // `leaderCapability: undefined` is the "leader contributes nothing" candidate (DEC-ENGINE-26).
+    const base = cross<{ leaderCapability?: string; clauseAnswerCapability?: string }>({ leaderCapability: [...leaderCaps, undefined], clauseAnswerCapability: uniq(answer) });
     return [{
       commandType: 'AllocateSources',
-      groups: one('allocate', cross<{ leaderCapability?: string; clauseAnswerCapability?: string }>({ leaderCapability: [...leaderCaps, undefined], clauseAnswerCapability: uniq(answer) }).map((x) => ({ type: 'AllocateSources', ...x }) as Command)),
+      dims: ['leaderCapability', 'clauseAnswerCapability', 'assistantId', 'assistantCapability'],
+      groups: one('allocate', base.flatMap((x) => assistantOpts.map((y) => ({ type: 'AllocateSources', ...x, ...y }) as Command))),
       input: { leaderId: a.leaderId, leaderCapabilities: leaderCaps, leaderMayContributeNothing: true, assistants, externals, requirements: a.requirements, clauseAnswer: a.reply?.mode === 'satisfy', ...(a.reply?.mode === 'satisfy' ? { clauseAnswerCapabilities: answerCaps } : {}) },
     }];
   }
@@ -369,24 +394,58 @@ function probe(ctx: EngineContext, state: GameState, command: Command, seat: Sea
   return reduce(ctx, { ...state, log: { seq: state.log.seq, events: [] } }, command, seat);
 }
 
+/** A command's parameters without its `type` / `kind` wrapper (the shape of `input.payloads`). */
+export function payloadOf(command: Command): Record<string, unknown> {
+  const c = command as any;
+  const inner = c.type === 'DayAction' || c.type === 'NightAction' ? c.action : c.type === 'AftermathChoice' ? c.choice : c;
+  const { type: _t, kind: _k, ...rest } = inner;
+  return rest;
+}
+
+/** Inverse of `payloadOf` for a descriptor key (`DayAction:SealRoute` + payload → command). */
+export function commandFromPayload(commandType: string, payload: Record<string, unknown>): Command {
+  const [type, kind] = commandType.split(':');
+  if (type === 'DayAction') return { type, action: { kind, ...payload } } as unknown as Command;
+  if (type === 'NightAction') return { type, action: { kind, ...payload } } as unknown as Command;
+  if (type === 'AftermathChoice') return { type, choice: { kind, ...payload } } as unknown as Command;
+  return { type, ...payload } as unknown as Command;
+}
+
 function evaluate(ctx: EngineContext, state: GameState, seat: Seat, spec: Spec, phase: PhaseKind): LegalCommandDescriptor {
   const options: { key: string; example: Command }[] = [];
+  const payloads: Record<string, unknown>[] = [];
+  const rejected: { payload: Record<string, unknown>; reason: string }[] = [];
+  const enumerate = Boolean(spec.dims);
+  let probes = 0;
+  let complete = true;
   let firstError: string | undefined;
   let ruleError: string | undefined;
   for (const group of spec.groups) {
-    for (const command of group.candidates.slice(0, PER_GROUP_LIMIT)) {
+    let hit = false;
+    for (const command of group.candidates.slice(0, enumerate ? ENUM_LIMIT : PER_GROUP_LIMIT)) {
+      if (enumerate && probes >= ENUM_LIMIT) { complete = false; break; }
+      probes++;
       const r = probe(ctx, state, command, seat);
-      if (r.ok) { options.push({ key: group.key, example: command }); break; }
+      if (r.ok) {
+        if (!hit) options.push({ key: group.key, example: command });
+        hit = true;
+        if (!enumerate) break;
+        payloads.push(payloadOf(command));
+        continue;
+      }
       firstError ??= r.error.message;
       if (r.error.code !== 'ILLEGAL_TARGET') ruleError ??= r.error.message;
+      if (enumerate) rejected.push({ payload: payloadOf(command), reason: r.error.message });
     }
-    if (options.length && !spec.listOptions) break;
+    if (enumerate && group.candidates.length > ENUM_LIMIT) complete = false;
+    if (options.length && !spec.listOptions && !enumerate) break;
   }
   const enabled = options.length > 0;
   const reason = enabled ? undefined : (ruleError ?? firstError ?? spec.emptyReason ?? 'No legal choice.');
   const input: Record<string, unknown> = { ...(spec.input ?? {}) };
   if (enabled) input.example = options[0]!.example;
   if (spec.listOptions) input.options = options;
+  if (enumerate && enabled) Object.assign(input, { dims: spec.dims, payloads, rejected, payloadsComplete: complete });
   return {
     commandType: spec.commandType, phase, actor: seat, enabled,
     ...(reason ? { reason, disabledReason: reason } : {}),
@@ -424,7 +483,7 @@ export function legalCommands(ctx: EngineContext, state: GameState, seat: Seat):
       const firstCrew = state.players.troupe.creatures.find((c) => (c.effort ?? 0) >= 1);
       specs = [
         spendIntelSpec(state, sits),
-        { commandType: 'CommitEndeavour', groups: one('commit', firstCrew ? sits.map((x) => ({ type: 'CommitEndeavour', situationId: x.id, party: [firstCrew.id], carried: [] }) as Command) : []), emptyReason: 'No creature has available effort.', input: { situations: sits.map((x) => x.id), crew: state.players.troupe.creatures.filter((c) => (c.effort ?? 0) >= 1).map((c) => c.id), carriable: [...state.equipment.map((t) => t.id), ...state.covenant.grogs.map((g) => g.id)], maxParty: 3, maxCarried: 2 } },
+        { commandType: 'CommitEndeavour', dims: ['situationId'], groups: one('commit', firstCrew ? sits.map((x) => ({ type: 'CommitEndeavour', situationId: x.id, party: [firstCrew.id], carried: [] }) as Command) : []), emptyReason: 'No creature has available effort.', input: { situations: sits.map((x) => x.id), crew: state.players.troupe.creatures.filter((c) => (c.effort ?? 0) >= 1).map((c) => c.id), carriable: [...state.equipment.map((t) => t.id), ...state.covenant.grogs.map((g) => g.id)], maxParty: 3, maxCarried: 2 } },
         { commandType: 'DeclineEndeavour', groups: one('decline', [{ type: 'DeclineEndeavour' }]) },
       ];
     }

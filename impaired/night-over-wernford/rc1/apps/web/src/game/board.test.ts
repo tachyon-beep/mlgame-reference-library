@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { covenantView, crewView, hasDayAction, hudView, rulesText, situationPanel, windowLabel } from './board.ts';
+import { covenantView, crewView, hasDayAction, hudView, rulesText, situationAccessibleName, situationPanel, windowLabel } from './board.ts';
 import type { CardData } from './model.ts';
 
 const route = (caps: [string, number][], hard: boolean, closed = false) => ({ capabilities: caps.map(([capability, level]) => ({ capability, level })), hard, closed });
@@ -130,5 +130,14 @@ describe('hand tile helpers', () => {
     expect(hasDayAction(data.byId.crewcard)).toBe(false);
     expect(rulesText({ bodyText: 'Body.' })).toBe('Body.');
     expect(rulesText({ contributionText: 'Magic 2', extraText: 'Not a spell.' })).toBe('Contributes Magic 2 when carried.\nNot a spell.');
+  });
+});
+
+describe('situationAccessibleName (UX-A11Y-05)', () => {
+  it('names position, tight, power Strain, support occupancy, seals and Intel; hidden pieces stay face-down', () => {
+    const s = sit({ position: 2, tier: 'minor', seals: [{ stage: 'approach', route: 'A' }], zone: { powerSlot: { id: 'p1', face: 'down', definitionId: 'hidden', rulesName: 'Hidden', strain: 2, used: true }, support: [{ id: 'x', kind: 'specialist', face: 'down', rulesName: 'Hidden' }, { id: 'y', kind: 'grog', face: 'up', rulesName: 'Guard' }], holding: null } });
+    const st = baseState({ situations: [s], players: { troupe: { creatures: [], resources: { intelBySituation: { s1: 1 } }, preparedPlans: [{ mode: 'placed', situationId: 's1' }] }, world: {} } });
+    const name = situationAccessibleName(data, st, s, 'Test Situation');
+    expect(name).toBe('Test Situation, minor Situation, position II of III, Hold at II, unused, power slot: face-down power, Strain 2, used, support 2 of 4 occupied (face-down specialist, Guard), no holding, Intel 1, approach route A sealed, 1 prepared Plan');
   });
 });

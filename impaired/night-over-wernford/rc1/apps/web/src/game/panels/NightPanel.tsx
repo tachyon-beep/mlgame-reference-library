@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { CmdButton, GateNote, IntelSpender, SituationSelect, type PanelProps } from '../controls.tsx';
-import { legalInput } from '../gate.ts';
+import { CmdButton, GateNote, IntelSpender, SituationSelect, notLegal, type PanelProps } from '../controls.tsx';
+import { legalInput, legalValues } from '../gate.ts';
 import {
   CAPS, allocationExternals, attemptReplyOptions, cardName, carriedSourceCapabilities, faceDownItemsAt, liveSituations, nightActionReplyOptions, pieceName,
   planKey, printedCapabilities, routeCapabilities, situationName, stunTargets, zonePieces, carriedMatchingSources, situationKeywords,
@@ -22,8 +22,8 @@ function committedOf(state: any): any[] {
   return (state.night?.party ?? []).map((id: string) => state.players.troupe.creatures.find((c: any) => c.id === id)).filter(Boolean);
 }
 
-function NightDeclaration({ state, seat, data, gate, send }: PanelProps) {
-  const [route, setRoute] = useState<'A' | 'B'>('A');
+function NightDeclaration({ state, seat, data, gate, send, legal }: PanelProps) {
+  const [routePick, setRoute] = useState<'A' | 'B'>('A');
   const [leaderPick, setLeader] = useState('');
   const [personPick, setPerson] = useState('');
   const [reconPick, setRecon] = useState('');
@@ -32,7 +32,6 @@ function NightDeclaration({ state, seat, data, gate, send }: PanelProps) {
   const [pairB, setPairB] = useState('');
   const [reconMode, setReconMode] = useState<'intel' | 'reveal'>('intel');
   const [revealItem, setRevealItem] = useState('');
-  const g = (kind: string) => gate(`NightAction:${kind}`);
   const activeSit = state.situations.find((s: any) => s.id === state.night?.targetSituationId);
   if (seat !== 'troupe') return <div className="form"><p className="muted">The Troupe is declaring its Night action{activeSit ? ` at ${situationName(data, state, activeSit.id)}` : ''}.</p></div>;
   // Each picker offers exactly the people its action may name (manual ch. 4); a stale pick is dropped.
@@ -43,7 +42,12 @@ function NightDeclaration({ state, seat, data, gate, send }: PanelProps) {
   const leader = pick(leaders, leaderPick);
   const person = pick(committedPeople, personPick);
   const recon = pick(reconPeople, reconPick);
-  const options = (list: NightPerson[]) => list.map((p) => <option key={p.id} value={p.id}>{p.name}</option>);
+  const options = (list: NightPerson[], allowed?: Set<string>) => list.map((p) => <option key={p.id} value={p.id} disabled={notLegal(allowed, p.id)}>{p.name}</option>);
+  // Per-value legality from the engine's enumerated payloads (manual ch. 4 routes, seals, leaders).
+  const challengeRoutes = legalValues(legal, 'NightAction:Challenge', 'route', leader ? { leaderId: leader } : {});
+  const route = notLegal(challengeRoutes, routePick) ? (['A', 'B'] as const).find((r) => !notLegal(challengeRoutes, r)) ?? routePick : routePick;
+  const challengeLeaders = legalValues(legal, 'NightAction:Challenge', 'leaderId', { route });
+  const reconOk = legalValues(legal, 'NightAction:Reconnoitre', 'personId');
   const anchorTargets = activeSit ? zonePieces(activeSit).filter((r: any) => r.face === 'up' && r.kind !== 'holding' && (r.kind === 'grog' || data.byId[r.definitionId]?.anchor)) : [];
   const anchorRef = anchorTargets.find((r: any) => r.id === anchorTarget);
   const isGrog = anchorRef?.kind === 'grog';
@@ -65,9 +69,9 @@ function NightDeclaration({ state, seat, data, gate, send }: PanelProps) {
       <p className="muted">Night at {activeSit ? situationName(data, state, activeSit.id) : '—'}. Beats remaining: {state.night?.beatsRemaining}. Stage: {state.night?.stage}.</p>
       {routesText && <p className="muted">{routesText}</p>}
       <div className="row">
-        <select aria-label="Challenge route" value={route} onChange={(e) => setRoute(e.target.value as 'A' | 'B')}><option value="A">Route A</option><option value="B">Route B</option></select>
-        <select aria-label="Challenge leader" value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">{leaders.length ? 'leader…' : 'no eligible leader'}</option>{options(leaders)}</select>
-        <CmdButton className="primary" gate={g('Challenge')} extraDisabled={!leader} extraReason="Choose a leader." onClick={() => send({ type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader } })}>Challenge</CmdButton>
+        <select aria-label="Challenge route" value={route} onChange={(e) => setRoute(e.target.value as 'A' | 'B')}>{(['A', 'B'] as const).map((r) => <option key={r} value={r} disabled={notLegal(challengeRoutes, r)}>Route {r}{notLegal(challengeRoutes, r) ? ' — not open' : ''}</option>)}</select>
+        <select aria-label="Challenge leader" value={leader} onChange={(e) => setLeader(e.target.value)}><option value="">{leaders.length ? 'leader…' : 'no eligible leader'}</option>{options(leaders, challengeLeaders)}</select>
+        <CmdButton className="primary" gate={gate('NightAction:Challenge', undefined, { route, leaderId: leader })} extraDisabled={!leader} extraReason="Choose a leader." onClick={() => send({ type: 'NightAction', action: { kind: 'Challenge', route, leaderId: leader } })}>Challenge</CmdButton>
       </div>
       <div className="row">
         <select aria-label="Anchor target" value={anchorTarget} onChange={(e) => setAnchorTarget(e.target.value)}><option value="">anchor target…</option>
@@ -77,20 +81,20 @@ function NightDeclaration({ state, seat, data, gate, send }: PanelProps) {
           <select aria-label="Grog anchor capability 1" value={pairA} onChange={(e) => setPairA(e.target.value)}><option value="">first capability…</option>{CAPS.map((c) => <option key={c} value={c}>{c} 1</option>)}</select>
           <select aria-label="Grog anchor capability 2" value={pairB} onChange={(e) => setPairB(e.target.value)}><option value="">second capability…</option>{CAPS.filter((c) => c !== pairA).map((c) => <option key={c} value={c}>{c} 1</option>)}</select>
         </>}
-        <CmdButton gate={gate('NightAction:WorkAnchor', anchorTarget || undefined)} extraDisabled={!leader || !anchorTarget || !grogPairOk} extraReason={!leader ? 'Choose a leader.' : !anchorTarget ? 'Choose an anchor target.' : 'Choose two different capabilities.'} onClick={() => send({ type: 'NightAction', action: { kind: 'WorkAnchor', targetId: anchorTarget, leaderId: leader, ...(isGrog ? { grogPair: { a: pairA, b: pairB } } : {}) } })}>Work anchor</CmdButton>
+        <CmdButton gate={gate('NightAction:WorkAnchor', anchorTarget || undefined, { targetId: anchorTarget, leaderId: leader })} extraDisabled={!leader || !anchorTarget || !grogPairOk} extraReason={!leader ? 'Choose a leader.' : !anchorTarget ? 'Choose an anchor target.' : 'Choose two different capabilities.'} onClick={() => send({ type: 'NightAction', action: { kind: 'WorkAnchor', targetId: anchorTarget, leaderId: leader, ...(isGrog ? { grogPair: { a: pairA, b: pairB } } : {}) } })}>Work anchor</CmdButton>
       </div>
       <div className="row">
         <select aria-label="Night action person" value={person} onChange={(e) => setPerson(e.target.value)}><option value="">committed person…</option>{options(committedPeople)}</select>
-        <CmdButton gate={g('Regroup')} extraDisabled={!person} extraReason="Choose a committed person." onClick={() => send({ type: 'NightAction', action: { kind: 'Regroup', personId: person } })}>Regroup</CmdButton>
-        <CmdButton gate={g('Withdraw')} extraDisabled={!person} extraReason="Choose a committed person." onClick={() => send({ type: 'NightAction', action: { kind: 'Withdraw', personId: person } })}>Withdraw</CmdButton>
+        <CmdButton gate={gate('NightAction:Regroup', undefined, { personId: person })} extraDisabled={!person} extraReason="Choose a committed person." onClick={() => send({ type: 'NightAction', action: { kind: 'Regroup', personId: person } })}>Regroup</CmdButton>
+        <CmdButton gate={gate('NightAction:Withdraw', undefined, { personId: person })} extraDisabled={!person} extraReason="Choose a committed person." onClick={() => send({ type: 'NightAction', action: { kind: 'Withdraw', personId: person } })}>Withdraw</CmdButton>
       </div>
       <div className="row">
-        <select aria-label="Reconnoitre person" value={recon} onChange={(e) => setRecon(e.target.value)}><option value="">{reconPeople.length ? 'person (party or home)…' : 'no one has available effort'}</option>{options(reconPeople)}</select>
-        <CmdButton gate={g('Reconnoitre')} extraDisabled={!recon} extraReason="Choose a person to Reconnoitre." onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: recon, mode: 'intel' } })}>Reconnoitre (Intel)</CmdButton>
+        <select aria-label="Reconnoitre person" value={recon} onChange={(e) => setRecon(e.target.value)}><option value="">{reconPeople.length ? 'person (party or home)…' : 'no one has available effort'}</option>{options(reconPeople, reconOk)}</select>
+        <CmdButton gate={gate('NightAction:Reconnoitre', undefined, { personId: recon, mode: 'intel' })} extraDisabled={!recon} extraReason="Choose a person to Reconnoitre." onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: recon, mode: 'intel' } })}>Reconnoitre (Intel)</CmdButton>
       </div>
       <div className="row">
         <select aria-label="Night reveal target" value={reveal} onChange={(e) => { setRevealItem(e.target.value); setReconMode('reveal'); }}><option value="">{revealItems.length ? 'face-down item to reveal…' : 'nothing face down here'}</option>{revealItems.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select>
-        <CmdButton gate={g('Reconnoitre')} extraDisabled={!recon || !reveal || reconMode !== 'reveal'} extraReason={!recon ? 'Choose a person to Reconnoitre.' : 'Choose an item to reveal.'} onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: recon, mode: 'reveal', itemId: reveal } })}>Reconnoitre (reveal)</CmdButton>
+        <CmdButton gate={gate('NightAction:Reconnoitre', undefined, { personId: recon, mode: 'reveal' })} extraDisabled={!recon || !reveal || reconMode !== 'reveal'} extraReason={!recon ? 'Choose a person to Reconnoitre.' : 'Choose an item to reveal.'} onClick={() => send({ type: 'NightAction', action: { kind: 'Reconnoitre', personId: recon, mode: 'reveal', itemId: reveal } })}>Reconnoitre (reveal)</CmdButton>
       </div>
     </div>
   );
@@ -187,7 +191,8 @@ function Allocation({ state, data, gate, send, legal }: PanelProps) {
   const leaderCaps: string[] = Array.isArray(input?.leaderCapabilities) ? input.leaderCapabilities : printedCapabilities(data, leaderRef?.definitionId);
   const [leaderPick, setLeaderCap] = useState('');
   // The engine lists only capabilities matching a current clause; the leader may contribute nothing.
-  const leaderCap = leaderPick === LEADER_NOTHING ? '' : leaderCaps.includes(leaderPick) ? leaderPick : leaderCaps[0] ?? '';
+  const leaderOk = legalValues(legal, 'AllocateSources', 'leaderCapability');
+  const leaderCap = leaderPick === LEADER_NOTHING ? '' : leaderCaps.includes(leaderPick) ? leaderPick : leaderCaps.find((c) => !notLegal(leaderOk, c)) ?? leaderCaps[0] ?? '';
   const [assistant, setAssistant] = useState('');
   const [assistantCap, setAssistantCap] = useState('');
   const [external, setExternal] = useState('');
@@ -207,19 +212,21 @@ function Allocation({ state, data, gate, send, legal }: PanelProps) {
   const assistantCaps = printedCapabilities(data, assistantRef?.definitionId);
   const satisfy = attempt.reply?.mode === 'satisfy' && !attempt.reply?.cancelled;
   // A clause-answer Reply must name a capability clause in the *current* requirements.
+  const assistantCapsOk = assistant ? legalValues(legal, 'AllocateSources', 'assistantCapability', { leaderCapability: leaderCap, assistantId: assistant }) : undefined;
+  const allocParams = { leaderCapability: leaderCap || undefined, assistantId: assistant || undefined, assistantCapability: assistant ? assistantCap : undefined, ...(satisfy ? { clauseAnswerCapability: answerCap } : {}) };
   const requirementCaps: string[] = Array.isArray(input?.clauseAnswerCapabilities) ? [...new Set<string>(input.clauseAnswerCapabilities.map(String))] : Array.isArray(input?.requirements) ? [...new Set<string>(input.requirements.map((c: any) => String(c.capability)))] : routeCapabilities(data, state);
   return (
     <div className="form">
       <div className="row">
         <span>Leader {leaderRef?.rulesName ?? ''}</span>
         <select aria-label="Leader capability" value={leaderCap || LEADER_NOTHING} onChange={(e) => setLeaderCap(e.target.value)}>
-          {leaderCaps.map((c) => <option key={c} value={c}>{c}</option>)}
+          {leaderCaps.map((c) => <option key={c} value={c} disabled={notLegal(leaderOk, c)}>{c}</option>)}
           <option value={LEADER_NOTHING}>contributes nothing</option>
         </select>
       </div>
       <div className="row">
         <select aria-label="Assistant" value={assistant} onChange={(e) => { setAssistant(e.target.value); setAssistantCap(''); }}><option value="">no assistant</option>{assistants.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName} (effort {c.effort ?? 0})</option>)}</select>
-        {assistant && <select aria-label="Assistant capability" value={assistantCap} onChange={(e) => setAssistantCap(e.target.value)}><option value="">capability…</option>{assistantCaps.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
+        {assistant && <select aria-label="Assistant capability" value={assistantCap} onChange={(e) => setAssistantCap(e.target.value)}><option value="">capability…</option>{assistantCaps.map((c) => <option key={c} value={c} disabled={notLegal(assistantCapsOk, c)}>{c}</option>)}</select>}
       </div>
       <div className="row">
         <select aria-label="External source" value={external} onChange={(e) => { setExternal(e.target.value); setExternalCap(''); }}><option value="">{externals.length ? 'no external source' : 'no carried source or Reply Plan'}</option>{externals.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
@@ -230,7 +237,7 @@ function Allocation({ state, data, gate, send, legal }: PanelProps) {
         {boost && <select aria-label="Boost target" value={boostTarget} onChange={(e) => setBoostTarget(e.target.value)}><option value="">boost target…</option>{committed.map((c: any) => <option key={c.id} value={c.id}>{c.rulesName}</option>)}</select>}
       </div>
       {satisfy && <select aria-label="Clause answered by the Reply" value={answerCap} onChange={(e) => setAnswerCap(e.target.value)}><option value="">clause the Reply answers…</option>{requirementCaps.map((c) => <option key={c} value={c}>{c}</option>)}</select>}
-      <CmdButton className="primary" gate={gate('AllocateSources')} extraDisabled={(satisfy && !answerCap) || Boolean(assistant && !assistantCap)} extraReason={satisfy && !answerCap ? 'Choose the clause the Reply answers.' : 'Choose the assistant\'s capability.'} onClick={() => send({ type: 'AllocateSources', ...(leaderCap ? { leaderCapability: leaderCap } : {}), ...(assistant ? { assistantId: assistant, assistantCapability: assistantCap } : {}), ...(external ? { externalId: external, ...(externalCap ? { externalCapability: externalCap } : {}) } : {}), ...(boost ? { boost } : {}), ...(boost && boostTarget ? { boostTargetId: boostTarget } : {}), ...(satisfy && answerCap ? { clauseAnswerCapability: answerCap } : {}) })}>Allocate & pay</CmdButton>
+      <CmdButton className="primary" gate={gate('AllocateSources', undefined, allocParams)} extraDisabled={(satisfy && !answerCap) || Boolean(assistant && !assistantCap)} extraReason={satisfy && !answerCap ? 'Choose the clause the Reply answers.' : 'Choose the assistant\'s capability.'} onClick={() => send({ type: 'AllocateSources', ...(leaderCap ? { leaderCapability: leaderCap } : {}), ...(assistant ? { assistantId: assistant, assistantCapability: assistantCap } : {}), ...(external ? { externalId: external, ...(externalCap ? { externalCapability: externalCap } : {}) } : {}), ...(boost ? { boost } : {}), ...(boost && boostTarget ? { boostTargetId: boostTarget } : {}), ...(satisfy && answerCap ? { clauseAnswerCapability: answerCap } : {}) })}>Allocate & pay</CmdButton>
     </div>
   );
 }

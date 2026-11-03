@@ -3,15 +3,21 @@
  * open Aftermath decisions. The property test drives seeded games through `reduce` (the shared bot
  * from the hidden-information sweep) and checks, in every visited state and for both seats:
  *  - every descriptor listed as enabled carries an example payload the engine accepts;
- *  - every command the bot finds that the engine accepts from a seat is listed as enabled.
+ *  - every command the bot finds that the engine accepts from a seat is listed as enabled;
+ *  - enumerated descriptors (`input.dims`): every listed payload is accepted by the engine, every
+ *    listed rejection is rejected with exactly that reason, and every accepted bot command's
+ *    parameter values (its `dims` projection) appear among the listed payloads.
  */
 import { describe, expect, it } from 'vitest';
 import { commandTypeKey, createGame, legalCommands, reduce, type GameState, type Seat } from '../src/index.ts';
+import { commandFromPayload, payloadOf } from '../src/legal.ts';
 import { apply, candidates, ctx, rng, started } from '@rc1/testkit';
 
 const SEATS: Seat[] = ['troupe', 'world'];
 const listed = (s: GameState, seat: Seat) => legalCommands(ctx, s, seat);
 const enabledTypes = (s: GameState, seat: Seat) => new Set(listed(s, seat).filter((d) => d.enabled).map((d) => d.commandType));
+/** A listed payload covers a command when they agree on every enumerated key the payload sets (the engine ignores keys a card does not use). */
+const covers = (p: Record<string, unknown>, cmd: Record<string, unknown>, dims: string[]) => dims.every((k) => p[k] === undefined || JSON.stringify(p[k]) === JSON.stringify(cmd[k]));
 
 describe('C3-6 legalCommands descriptors', () => {
   it('offers each seat only its own Day actions', () => {
@@ -40,6 +46,27 @@ describe('C3-6 legalCommands descriptors', () => {
     const rest = listed(s, 'troupe').find((d) => d.commandType === 'DayAction:Rest')!;
     expect(rest.enabled).toBe(true);
     expect(reduce(ctx, s, rest.input!.example as any, 'troupe').ok).toBe(true);
+  });
+
+  it('enumerates per-parameter legality: a sealed stage and a non-Magic Distil carry the engine reason', () => {
+    const s = started();
+    const sit = s.situations.find((x) => x.live)!;
+    s.situations.find((x) => x.id === sit.id)!.seals.push({ stage: 'approach', route: 'A' });
+    const seal = listed(s, 'world').find((d) => d.commandType === 'DayAction:SealRoute')!;
+    expect(seal.enabled).toBe(true);
+    expect(seal.input!.dims).toEqual(['situationId', 'stage', 'route']);
+    const payloads = seal.input!.payloads as any[];
+    expect(payloads.some((p) => p.situationId === sit.id && p.stage === 'approach')).toBe(false);
+    const rej = (seal.input!.rejected as any[]).find((x) => x.payload.situationId === sit.id && x.payload.stage === 'approach');
+    expect(rej.reason).toBe('That stage already has a seal.');
+    s.activeSeat = 'troupe';
+    const distil = listed(s, 'troupe').find((d) => d.commandType === 'DayAction:Distil')!;
+    const nonMagic = s.players.troupe.creatures.filter((c) => !(ctx.data.findCard((x) => x.id === c.definitionId)?.capabilities ?? []).some((x: any) => x.capability === 'magic'));
+    expect(nonMagic.length).toBeGreaterThan(0);
+    for (const c of nonMagic) {
+      expect((distil.input?.payloads as any[] | undefined)?.some((p) => p.creatureId === c.id) ?? false).toBe(false);
+      if (distil.enabled) expect((distil.input!.rejected as any[]).find((x) => x.payload.creatureId === c.id)?.reason).toBe('That creature cannot Distil.');
+    }
   });
 
   it('lists an open Aftermath decision only for its owner, with the inputs it needs', () => {
@@ -86,13 +113,31 @@ describe('C3-6 property: legalCommands agrees with reduce on reachable states', 
             if (commandTypeKey(example) !== d.commandType) problems.push(`${where} ${seat} ${d.commandType}: example is ${commandTypeKey(example)}`);
             const r = reduce(ctx, s, example, seat);
             if (!r.ok) problems.push(`${where} ${seat} ${d.commandType}: example rejected (${r.error.message})`);
+            // Enumerated parameters agree with reduce, value by value.
+            if (d.input?.dims) {
+              for (const p of d.input.payloads as Record<string, unknown>[]) {
+                const rp = reduce(ctx, s, commandFromPayload(d.commandType, p), seat);
+                if (!rp.ok) problems.push(`${where} ${seat} ${d.commandType}: listed payload ${JSON.stringify(p)} rejected (${rp.error.message})`);
+              }
+              for (const { payload, reason } of d.input.rejected as { payload: Record<string, unknown>; reason: string }[]) {
+                const rp = reduce(ctx, s, commandFromPayload(d.commandType, payload), seat);
+                if (rp.ok || rp.error.message !== reason) problems.push(`${where} ${seat} ${d.commandType}: rejection ${JSON.stringify(payload)} not reproduced (${rp.ok ? 'accepted' : rp.error.message} vs ${reason})`);
+              }
+            }
           }
+          const byType = new Map(descriptors.map((d) => [d.commandType, d]));
           // Independent candidates from the bot: anything the engine accepts must be listed.
           for (const cand of candidates(probeRand, s).filter((c) => c.seat === seat).slice(0, 120)) {
             if (cand.command.type === 'ConcedeMatch') continue;
             const r = reduce(ctx, s, cand.command, seat);
             const key = commandTypeKey(cand.command);
             if (r.ok && !enabled.has(key)) problems.push(`${where} ${seat}: engine accepts ${JSON.stringify(cand.command).slice(0, 200)} but ${key} is not listed enabled`);
+            const d = byType.get(key);
+            if (r.ok && d?.input?.dims && d.input.payloadsComplete) {
+              const dims = d.input.dims as string[];
+              const got = payloadOf(cand.command);
+              if (!(d.input.payloads as Record<string, unknown>[]).some((p) => covers(p, got, dims))) problems.push(`${where} ${seat}: engine accepts ${JSON.stringify(cand.command).slice(0, 200)} but no listed ${key} payload covers it`);
+            }
           }
         }
         let next: GameState | null = null;

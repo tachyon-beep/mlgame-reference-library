@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CmdButton, GateNote, IntelSpender, SituationSelect, type PanelProps } from '../controls.tsx';
+import { legalValues } from '../gate.ts';
 import { cardName } from '../model.ts';
 
 export function DuskPanel(props: PanelProps) {
@@ -28,18 +29,19 @@ function DiscardPanel({ state, seat, data, gate, send }: PanelProps) {
 }
 
 function CommitPanel(props: PanelProps) {
-  const { state, data, gate, send } = props;
+  const { state, data, gate, send, legal } = props;
   const [target, setTarget] = useState('');
   const [party, setParty] = useState<string[]>([]);
   const [carried, setCarried] = useState<string[]>([]);
   const troupe = state.players.troupe;
   const carriedItems = [...(state.equipment ?? []), ...(state.covenant?.grogs ?? [])];
-  const commit = gate('CommitEndeavour');
+  const commit = gate('CommitEndeavour', undefined, { situationId: target });
+  const commitSits = legalValues(legal, 'CommitEndeavour', 'situationId');
   return (
     <div className="form">
       <p>Spend Intel if you like, then commit an endeavour or decline.</p>
       <IntelSpender {...props} defaultSituationId={target} />
-      <SituationSelect state={state} data={data} label="Commit target" value={target} onChange={setTarget} placeholder="target Situation…" />
+      <SituationSelect state={state} data={data} allowed={commitSits} label="Commit target" value={target} onChange={setTarget} placeholder="target Situation…" />
       <div className="checks" aria-label="Party">{troupe.creatures.filter((c: any) => (c.effort ?? 0) > 0).map((c: any) => <label key={c.id} className="check"><input type="checkbox" checked={party.includes(c.id)} onChange={(e) => setParty(e.target.checked ? [...party, c.id].slice(0, 3) : party.filter((x) => x !== c.id))} />{c.rulesName} (effort {c.effort})</label>)}</div>
       <div className="checks" aria-label="Carried">{carriedItems.map((c: any) => <label key={c.id} className="check"><input type="checkbox" checked={carried.includes(c.id)} onChange={(e) => setCarried(e.target.checked ? [...carried, c.id].slice(0, 2) : carried.filter((x) => x !== c.id))} />carry {c.rulesName}</label>)}</div>
       <div className="row">

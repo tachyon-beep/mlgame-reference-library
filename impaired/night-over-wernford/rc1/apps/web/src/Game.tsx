@@ -4,7 +4,7 @@ import { Board } from './game/Board.tsx';
 import { hudView } from './game/board.ts';
 import { Hand } from './game/Hand.tsx';
 import { CommandPanel } from './game/CommandPanel.tsx';
-import { Dialog } from './game/Dialog.tsx';
+import { Dialog, HotseatHideContext } from './game/Dialog.tsx';
 import { describeEvent } from './game/describe.ts';
 import { EventLog } from './game/EventLog.tsx';
 import { useCardData, useGameSockets } from './game/hooks.ts';
@@ -46,8 +46,17 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
   const deadlineSeconds = sockets.deadlineAt ? Math.max(0, Math.ceil((new Date(sockets.deadlineAt).getTime() - now) / 1000)) : null;
-  const announcement = useAnnouncement(state, viewSeat, deadlineSeconds);
-  const send = (command: any) => sockets.sendTo(viewSeat, command);
+  const announcement = useAnnouncement(gated ? null : state, viewSeat, deadlineSeconds, gated);
+  // CLIENT-UX-VEC-76: after a reconnect, say where play resumed (the Challenge step, if any) until the next command.
+  const [resumed, setResumed] = useState(false);
+  const everConnected = useRef(false);
+  const prevConnected = useRef(false);
+  useEffect(() => {
+    if (connected && !prevConnected.current && everConnected.current) setResumed(true);
+    if (connected) everConnected.current = true;
+    prevConnected.current = connected;
+  }, [connected]);
+  const send = (command: any) => { setResumed(false); sockets.sendTo(viewSeat, command); };
   const hud = state ? hudView(data, state, viewSeat as Viewer) : null;
   const [tab, setTab] = useState<Tab>('board');
   const [dayTarget, setDayTarget] = useState('');
@@ -71,6 +80,15 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
   }, [hud?.mine, viewSeat]);
   // A different hot-seat viewer starts on the board (or on Actions when it is their decision).
   useEffect(() => { setTab(hud?.mine ? 'actions' : 'board'); setDayTarget(''); }, [viewSeat]);
+  /** Skip link target (UX-A11Y-02): the first usable control in the action pane (Actions tab on phones). */
+  const skipToAction = () => {
+    setTab('actions');
+    requestAnimationFrame(() => {
+      const pane = document.getElementById('pane-actions');
+      const first = pane?.querySelector<HTMLElement>('button:not([disabled]), select:not([disabled]), input:not([disabled])');
+      (first ?? pane)?.focus();
+    });
+  };
   const [table, setTable] = useState<TableInfo | null>(null);
   const [starting, setStarting] = useState(false);
   const [replayError, setReplayError] = useState('');
@@ -107,7 +125,9 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
   }
 
   return (
+    <HotseatHideContext.Provider value={session.hotseat && !gated ? hide : null}>
     <div className="game">
+      {!gated && state && <a className="skiplink" href="#pane-actions" onClick={(e) => { e.preventDefault(); skipToAction(); }}>Skip to action</a>}
       <header className="gamebar">
         <div><strong>Night Over Wernford</strong> <span className="muted">RC1.0</span></div>
         <div className="muted">{session.seat === 'observer' ? 'Observer' : `Playing ${session.hotseat ? 'both seats' : session.seat}`} · {connected ? 'live' : 'offline'}</div>
@@ -115,13 +135,13 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
         {session.hotseat && (
           <span className="row" role="group" aria-label="Hot-seat viewer">
             {(['troupe', 'world'] as const).map((s) => <button key={s} aria-pressed={viewSeat === s} onClick={() => switchSeat(s)}>{s === 'troupe' ? 'Troupe' : 'World'} view</button>)}
-            <button onClick={hide}>Hide board</button>
+            <button onClick={hide}>Hide &amp; pass</button>
           </span>
         )}
         <span className="sr-only" role="status" aria-live="polite" data-testid="announcer">{announcement}</span>
         {deadlineSeconds !== null && <span className={'pill ' + (deadlineSeconds <= 10 ? 'turn' : '')}>⏱ {deadlineSeconds}s</span>}
         {state && <span className={'pill ' + (state.activeSeat === viewSeat ? 'turn' : '')}>{state.activeSeat === viewSeat ? 'Your turn' : state.activeSeat ? `Waiting for ${state.activeSeat}` : ''}</span>}
-        {state && !gated && <button onClick={async () => { setReplayError(''); try { const r = await api.replay(session.gameId, viewSeat === 'world' && session.worldToken ? session.worldToken : session.token); setReplay(r); } catch (e) { setReplayError((e as Error).message); } }}>Replay</button>}
+        {state && !gated && session.seat !== 'observer' && <button onClick={async () => { setReplayError(''); try { const r = await api.replay(session.gameId, viewSeat === 'world' && session.worldToken ? session.worldToken : session.token); setReplay(r); } catch (e) { setReplayError((e as Error).message); } }}>Replay</button>}
         {reclaimCodes.length > 0 && state && !gated && (
           <details className="reclaim"><summary>Seat recovery</summary>
             {reclaimCodes.map((r) => <p key={r.seat} className="muted">{r.seat} reclaim code: <code data-testid={`reclaim-${r.seat.toLowerCase()}`}>{r.code}</code></p>)}
@@ -129,7 +149,7 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
           </details>
         )}
         <button onClick={onLeave}>Leave</button>
-        {hud && <div className={'hud' + (hud.mine ? ' mine' : '')} data-testid="hud"><strong>{hud.mine ? '▶ ' : '⌛ '}{hud.headline}</strong>{hud.detail && <span className="muted"> · {hud.detail}</span>}</div>}
+        {hud && !gated && <div className={'hud' + (hud.mine ? ' mine' : '')} data-testid="hud"><strong>{hud.mine ? '▶ ' : '⌛ '}{hud.headline}</strong>{hud.detail && <span className="muted"> · {hud.detail}</span>}</div>}
       </header>
       {data.error && <div className="banner error" role="alert">{data.error} <button onClick={data.retry}>Retry</button></div>}
       {session.reclaimRotated && session.reclaimCode && !rotatedSeen && (
@@ -137,7 +157,20 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
       )}
       {!connected && state && <div className="banner warn" role="status">Reconnecting… actions are read-only until the connection returns. <button onClick={() => location.reload()}>Force reload</button></div>}
       {replayError && <div className="banner error">{replayError}</div>}
+      {resumed && connected && state && !gated && (
+        <div className="banner info" role="status" data-testid="resumed" onClick={() => setResumed(false)}>
+          {state.pending?.attempt ? `Resumed at step ${state.pending.attempt.step} of the Challenge (${state.pending.attempt.stage} stage) — nothing was repeated.` : 'Reconnected — the board is up to date and nothing was repeated.'}
+        </div>
+      )}
       {error && <div className="banner error" role="alert" aria-live="assertive" onClick={() => setError('')}>{error}</div>}
+      {!gated && state && sockets.retryable[viewSeat] && (
+        <div className="banner warn" role="group" aria-label="Unconfirmed action">
+          Your last action was not confirmed before the game moved on. Review the board, then
+          {' '}<button disabled={!connected || Boolean(sockets.inFlight[viewSeat])} onClick={() => sockets.retry(viewSeat)}>Retry last action</button>
+          {' '}<button onClick={() => sockets.discardRetry(viewSeat)}>Dismiss</button>
+          <span className="muted"> A retry can never apply twice: if it already went through, nothing is repeated.</span>
+        </div>
+      )}
       {replay && !gated && (
         <Dialog className="modal" boxClassName="modalbox" label="Replay" onClose={() => setReplay(null)}>
           <div className="row spread"><h2>Replay — {replay.events.length} events</h2><button onClick={() => setReplay(null)}>Close</button></div>
@@ -176,35 +209,52 @@ export function Game({ session, onLeave }: { session: Session; onLeave: () => vo
           <div className="pane pane-board" id="pane-board" {...paneProps('board')}><Board state={state} seat={viewSeat} data={data} /></div>
           <aside className="side">
             <div className="pane pane-hand" id="pane-hand" {...paneProps('hand')}><Hand state={state} seat={viewSeat} data={data} legal={legal} send={send} connected={connected} busy={Boolean(sockets.inFlight[viewSeat])} dayTarget={dayTarget} /></div>
-            <div className="pane pane-actions" id="pane-actions" {...paneProps('actions')}><CommandPanel state={state} legal={legal} seat={viewSeat} send={send} data={data} connected={connected} busy={Boolean(sockets.inFlight[viewSeat])} dayTarget={dayTarget} setDayTarget={setDayTarget} /></div>
+            <div className="pane pane-actions" id="pane-actions" tabIndex={-1} {...paneProps('actions')}><CommandPanel state={state} legal={legal} seat={viewSeat} send={send} data={data} connected={connected} busy={Boolean(sockets.inFlight[viewSeat])} dayTarget={dayTarget} setDayTarget={setDayTarget} /></div>
             <div className="pane pane-log" id="pane-log" {...paneProps('log')}><EventLog events={events} data={data} state={state} /></div>
           </aside>
         </div>
       )}
     </div>
+    </HotseatHideContext.Provider>
   );
 }
 
 /**
- * Text for the polite live region (CLIENT-UX-VEC-97): phase / turn changes, and the turn timer
- * at 30 s and 10 s. Only public information — it stays on while the hot-seat cover is up.
+ * Text for the polite live region (CLIENT-UX-VEC-97): phase / turn changes, Night attempt-step and
+ * Night-action changes (UX-A11Y-04), and the turn timer at 30 s and 10 s. While the hot-seat gate is
+ * up it says only "Handoff required" (UX-HOTSEAT-05) — never the hidden screen's phase or turn.
  */
-function useAnnouncement(state: any, viewSeat: string, deadlineSeconds: number | null): string {
+function useAnnouncement(state: any, viewSeat: string, deadlineSeconds: number | null, gated = false): string {
   const [message, setMessage] = useState('');
   const phase = state ? `${state.phase.kind}${state.phase.stage ? ' ' + state.phase.stage : ''}` : '';
   const turn = state ? (state.activeSeat === viewSeat ? 'your turn' : state.activeSeat ? `waiting for ${state.activeSeat}` : '') : '';
   const cycle = state?.meta?.cycle;
+  const attempt = state?.pending?.attempt;
+  const step = attempt ? attemptStepText(attempt, viewSeat) : state?.pending?.nightAction ? `Reply window open after a ${state.pending.nightAction.kind === 'regroup' ? 'Regroup' : 'Reconnoitre'}.` : '';
+  const seatName = viewSeat === 'world' ? 'World' : 'Troupe';
   useEffect(() => {
+    if (gated) { setMessage(`Handoff required — tap to continue as ${seatName}.`); return; }
     if (!state) return;
-    setMessage(`Phase ${phase}, cycle ${cycle}${turn ? ` — ${turn}` : ''}.`);
-  }, [phase, turn, cycle, Boolean(state)]);
+    setMessage(`Phase ${phase}, cycle ${cycle}${turn ? ` — ${turn}` : ''}.${step ? ` ${step}` : ''}`);
+  }, [phase, turn, cycle, step, gated, seatName, Boolean(state)]);
   const lastMark = useRef<number | null>(null);
   useEffect(() => {
     const mark = deadlineSeconds === null ? null : deadlineSeconds <= 10 ? 10 : deadlineSeconds <= 30 ? 30 : null;
-    if (mark !== null && mark !== lastMark.current) setMessage(`${mark} seconds left on the turn timer.`);
+    if (mark !== null && mark !== lastMark.current && !gated) setMessage(`${mark} seconds left on the turn timer.`);
     lastMark.current = mark;
-  }, [deadlineSeconds]);
+  }, [deadlineSeconds, gated]);
   return message;
+}
+
+const STEP_WHO: Record<string, [string, string]> = {
+  '1b': ['troupe', 'spend Intel or finish'], '2': ['world', 'intervene or decline'], '2b': ['troupe', 'choose the forced effect'],
+  '3': ['troupe', 'reply or decline'], '5': ['troupe', 'allocate sources'], '7': ['troupe', 'concede or fail'],
+};
+/** One sentence for the current Challenge step: which step, stage, and who acts. */
+function attemptStepText(attempt: any, viewSeat: string): string {
+  const who = STEP_WHO[String(attempt.step)];
+  const actor = who ? (who[0] === viewSeat ? `you ${who[1]}` : `the ${who[0] === 'world' ? 'World' : 'Troupe'} must ${who[1]}`) : 'resolving';
+  return `Challenge now at step ${attempt.step}, ${attempt.stage} stage — ${actor}.`;
 }
 
 /** Tracks a CSS media query (focus-mode layout). */

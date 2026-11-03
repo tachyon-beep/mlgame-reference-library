@@ -86,6 +86,33 @@ describe('CommandSlot: one in-flight command per seat (CLI-P1-1)', () => {
     expect(c.onWelcome(15)).toEqual({});
   });
 
+  it('STALE_STATE keeps the command for a user-confirmed retry with the SAME commandId and a fresh expectedSeq', () => {
+    const { c } = sent();
+    expect(c.onMessage({ type: 'error', commandId: 'c1', code: 'STALE_STATE', expectedSeq: 17 })).toBe(true);
+    expect(c.busy).toBe(false);
+    expect(c.dropped?.commandId).toBe('c1');
+    const frame = JSON.parse(c.retry(17)!);
+    expect(frame).toMatchObject({ type: 'command', commandId: 'c1', expectedSeq: 17, command: pass });
+    expect(c.busy).toBe(true);
+    expect(c.dropped).toBeUndefined();
+    // Only one retry: a second STALE_STATE on the retry is not offered again.
+    expect(c.onMessage({ type: 'error', commandId: 'c1', code: 'STALE_STATE', expectedSeq: 18 })).toBe(true);
+    expect(c.dropped).toBeUndefined();
+    expect(c.retry(18)).toBeNull();
+  });
+
+  it('a seq-advanced welcome sets the command aside for retry; a new command or discard forgets it', () => {
+    const { c } = sent();
+    expect(c.onWelcome(20)).toEqual({ dropped: true });
+    expect(c.dropped?.commandId).toBe('c1');
+    c.discard();
+    expect(c.retry(20)).toBeNull();
+    const again = sent();
+    again.c.onWelcome(21);
+    again.c.send(pass, 21, 'c9');
+    expect(again.c.dropped).toBeUndefined();
+  });
+
   it('abandon frees a slot whose reply never came', () => {
     const { c } = sent();
     c.abandon();

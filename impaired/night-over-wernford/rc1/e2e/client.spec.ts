@@ -3,6 +3,9 @@ import { test, expect, type Page, type BrowserContext } from '@playwright/test';
 // Client vectors are claimed ONLY in test titles (scripts/vector-coverage.mjs counts titles), and only
 // on the test whose assertions exercise them. Contexts opt into the socket-drop test hook below.
 
+/** A Situation zone's accessible name starts with its printed name, then its state (UX-A11Y-05). */
+const zoneName = (printed: string) => new RegExp(`^${printed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}, `);
+
 async function newContext(browser: any, options: Record<string, unknown> = {}): Promise<BrowserContext> {
   const ctx: BrowserContext = await browser.newContext(options);
   await ctx.addInitScript(() => { (window as any).__NOW_TEST__ = true; });
@@ -47,13 +50,13 @@ test('CLIENT-UX-VEC-01 CLIENT-UX-VEC-02 CLIENT-UX-VEC-08 CLIENT-UX-VEC-09 CLIENT
   const articles = world.locator('.situations .situation');
   await expect(articles).toHaveCount(dealt.length);
   for (let i = 0; i < dealt.length; i++) {
-    await expect(articles.nth(i)).toHaveAttribute('aria-label', names[dealt[i].definitionId]!);
+    await expect(articles.nth(i)).toHaveAttribute('aria-label', zoneName(names[dealt[i].definitionId]!));
     await expect(articles.nth(i).locator('.sittop strong')).toHaveText(ROMAN[dealt[i].position]!);
   }
   // VEC-09: every seeded power is shown in its Situation's power slot with Strain.
   const seeded = dealt.filter((x: any) => x.zone.powerSlot);
   expect(seeded.length).toBeGreaterThan(0);
-  for (const sit of seeded) await expect(world.getByRole('article', { name: names[sit.definitionId], exact: true })).toContainText(/Power.+Strain \d/);
+  for (const sit of seeded) await expect(world.getByRole('article', { name: zoneName(names[sit.definitionId]!) })).toContainText(/Power.+Strain \d/);
   // VEC-11: one face-up opening placement lands where the state says, and uses up one placement.
   const before = await seatState(world);
   const supportIds = (st: any) => new Set(st.situations.flatMap((x: any) => x.zone.support.map((r: any) => r.id)));
@@ -67,7 +70,7 @@ test('CLIENT-UX-VEC-01 CLIENT-UX-VEC-02 CLIENT-UX-VEC-08 CLIENT-UX-VEC-09 CLIENT
   expect(placed.face).toBe('up');
   // (The zone may already hold a same-named specialist from an escalation arrival: count them all.)
   const sameName = placedAt.zone.support.filter((r: any) => r.rulesName === placed.rulesName).length;
-  await expect(world.getByRole('article', { name: names[placedAt.definitionId], exact: true }).locator('.zonegrid .pill', { hasText: placed.rulesName })).toHaveCount(sameName);
+  await expect(world.getByRole('article', { name: zoneName(names[placedAt.definitionId]!) }).locator('.zonegrid .pill', { hasText: placed.rulesName })).toHaveCount(sameName);
   await world.getByRole('button', { name: 'Finish placement' }).click();
   await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
   // VEC-13/14: both seats' resources and hand counts match the server; World acts first.
@@ -232,6 +235,13 @@ async function specScreenshot(page: Page) {
 
 test('CLIENT-UX-VEC-68 CLIENT-UX-VEC-70 CLIENT-UX-VEC-71 hidden information stays seat-private', async ({ browser }) => {
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  // VEC-70: capture every socket frame each seat receives from here on (a reconnect re-sends the welcome snapshot).
+  const frames: Record<'host' | 'world', string[]> = { host: [], world: [] };
+  for (const [key, page] of [['host', host], ['world', world]] as const) {
+    page.on('websocket', (ws) => ws.on('framereceived', (f) => frames[key].push(String(f.payload))));
+    await page.evaluate(() => (window as any).__NOW_CLOSE_SOCKETS__?.());
+    await expect(page.locator('.gamebar')).toContainText(/live/i, { timeout: 20_000 });
+  }
   // World places one specialist face down during setup.
   await world.getByRole('button', { name: 'Place face down' }).click();
   await expect(host.locator('.situation').filter({ hasText: '?' }).first()).toBeVisible({ timeout: 10_000 });
@@ -246,6 +256,41 @@ test('CLIENT-UX-VEC-68 CLIENT-UX-VEC-70 CLIENT-UX-VEC-71 hidden information stay
   // Private log rows are gated per seat.
   await expect(world.locator('.loglist')).not.toContainText('\"hand\"');
   await expect(world.locator('.loglist')).not.toContainText('troupePlayerToken');
+  // VEC-70 (hands are dealt at the first Day): each viewer's own hand is rendered, the opponent's is
+  // only a count; no frame a viewer received names an opponent hand card that is not public to it;
+  // <title>, URL and browser storage never carry hand card names.
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  const names = await nameIndex(host);
+  const troupeDay = await seatState(host);
+  const worldDay = await seatState(world);
+  const troupeHand: string[] = troupeDay.players.troupe.hand;
+  const worldHand: string[] = worldDay.players.world.hand;
+  expect(troupeDay.players.world.hand).toEqual([]);
+  expect(worldDay.players.troupe.hand).toEqual([]);
+  expect(troupeHand.length).toBeGreaterThan(0);
+  expect(worldHand.length).toBeGreaterThan(0);
+  await expect(host.locator('.handtile')).toHaveCount(troupeHand.length);
+  await expect(host.locator('.player:not(.mine)')).toContainText(`Hand ${worldHand.length}`);
+  expect(frames.host.length).toBeGreaterThan(0);
+  expect(frames.world.length).toBeGreaterThan(0);
+  const privateTo = (hand: string[], viewerPublic: string) => hand.filter((id) => !viewerPublic.includes(`"${id}"`));
+  const troupeView = JSON.stringify(troupeDay);
+  const worldView = JSON.stringify(worldDay);
+  const worldOnly = privateTo(worldHand, troupeView.replace(/"hand":\[[^\]]*\]/g, ''));
+  const troupeOnly = privateTo(troupeHand, worldView.replace(/"hand":\[[^\]]*\]/g, ''));
+  for (const f of frames.host) for (const id of worldOnly) expect(f.includes(`"${id}"`), `troupe frame names World hand card ${id}`).toBe(false);
+  for (const f of frames.world) for (const id of troupeOnly) expect(f.includes(`"${id}"`), `world frame names Troupe hand card ${id}`).toBe(false);
+  for (const [page, hand] of [[host, [...troupeHand, ...worldHand]], [world, [...troupeHand, ...worldHand]]] as const) {
+    const surface = await page.evaluate(() => ({ title: document.title, url: location.href, local: JSON.stringify({ ...localStorage }) }));
+    for (const id of hand) {
+      const name = names[id]!;
+      expect(surface.title).not.toContain(name);
+      expect(surface.url).not.toContain(id);
+      expect(surface.local).not.toContain(name);
+      expect(surface.local).not.toContain(id);
+    }
+  }
   await hostCtx.close(); await worldCtx.close();
 });
 
@@ -284,20 +329,26 @@ test('CLIENT-UX-VEC-83 CLIENT-UX-VEC-85 CLIENT-UX-VEC-88 illegal commands surfac
   // The JSON command box is a developer affordance: this test opts into ?dev=1.
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser, { dev: true });
   // Wrong phase during setup.
+  // UX-ERR-01: player copy (what happened, nothing spent, what next) — never a raw error code.
+  const noRawCode = async (page: Page) => expect(await page.getByRole('alert').innerText()).not.toMatch(/\b[A-Z]+_[A-Z_]+\b/);
   await sendAdvanced(world, { type: 'Pass' });
-  await expect(world.getByRole('alert')).toContainText(/WRONG_PHASE|wrong phase/i, { timeout: 10_000 });
+  await expect(world.getByRole('alert')).toContainText(/different phase: Pass is a Day command\./, { timeout: 10_000 });
+  await noRawCode(world);
   // Finish setup so we are in Day; the Troupe tries to act out of turn.
   await world.getByRole('button', { name: 'Finish placement' }).click();
   await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
   await expect(host.getByRole('button', { name: 'Pass', exact: true })).toBeDisabled();
   await sendAdvanced(host, { type: 'Pass' });
-  await expect(host.getByRole('alert')).toContainText(/NOT_YOUR_TURN|not your turn/i, { timeout: 10_000 });
+  await expect(host.getByRole('alert')).toContainText(/isn't your decision yet/, { timeout: 10_000 });
+  await noRawCode(host);
   // Insufficient/illegal target as the active World.
   await sendAdvanced(world, { type: 'DayAction', action: { kind: 'HireGrog', holdingId: 'missing' } });
-  await expect(world.getByRole('alert')).toContainText(/ILLEGAL_TARGET|illegal/i, { timeout: 10_000 });
+  await expect(world.getByRole('alert')).toContainText(/(can't be chosen|isn't allowed right now): .+ Nothing was spent/, { timeout: 10_000 });
+  await noRawCode(world);
   // An unknown command type reaches the server and comes back as a player-facing error.
   await sendAdvanced(world, { type: 'Bogus' });
-  await expect(world.getByRole('alert')).toContainText(/UNKNOWN_COMMAND|BAD_REQUEST/, { timeout: 10_000 });
+  await expect(world.getByRole('alert')).toContainText(/does not recognise|could not read/, { timeout: 10_000 });
+  await noRawCode(world);
   // Malformed JSON is refused client-side without breaking the board; the seat can still act.
   await sendAdvanced(world, '{bad json');
   await expect(world.locator('.situation').first()).toBeVisible();
@@ -305,20 +356,119 @@ test('CLIENT-UX-VEC-83 CLIENT-UX-VEC-85 CLIENT-UX-VEC-88 illegal commands surfac
   await hostCtx.close(); await worldCtx.close();
 });
 
-test('CLIENT-UX-VEC-96 CLIENT-UX-VEC-97 keyboard Day flow, live status announcements and textual turn state', async ({ browser }) => {
+/** Press Tab until `target` has focus; fails if focus sticks on one element (a keyboard trap) or never arrives. */
+async function tabTo(page: Page, target: ReturnType<Page['getByRole']>, max = 150): Promise<number> {
+  let last = -1;
+  const visited = new Set<number>();
+  for (let i = 0; i < max; i++) {
+    if (await target.evaluate((el) => el === document.activeElement)) return visited.size;
+    await page.keyboard.press('Tab');
+    const id = await page.evaluate(() => { const a = document.activeElement as any; if (!a || a === document.body) return 0; a.__kbd ??= Math.floor(Math.random() * 1e9) + 1; return a.__kbd as number; });
+    if (id) { expect(id, 'Tab moved focus (no keyboard trap)').not.toBe(last); visited.add(id); }
+    last = id;
+  }
+  throw new Error('focus never reached the target by Tab');
+}
+
+/** Reset the sequential-focus starting point to the top of the document (as on a fresh page load). */
+async function focusTop(page: Page): Promise<void> {
+  await page.evaluate(() => { const b = document.body; b.tabIndex = -1; b.focus(); b.removeAttribute('tabindex'); });
+}
+
+/** Keyboard-only: Tab from the top of the page lands on the skip link; Enter jumps into the action pane. */
+async function skipToAction(page: Page): Promise<void> {
+  await focusTop(page);
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to action' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => page.evaluate(() => Boolean(document.getElementById('pane-actions')?.contains(document.activeElement)))).toBe(true);
+}
+
+test('CLIENT-UX-VEC-96 keyboard-only Day flow: skip link, Gain Supplies, pass, dialog focus return, no trap', async ({ browser }) => {
+  test.setTimeout(90_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   await world.getByRole('button', { name: 'Finish placement' }).click();
   await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
   await expect(world.getByText('Your turn').first()).toBeVisible();
-  const pass = world.getByRole('button', { name: 'Pass', exact: true });
-  await pass.focus();
+  const supplies = (await seatState(world)).players.world.resources.supplies;
+  // World (keyboard only): skip link → action pane → Tab to Gain Supplies → Enter.
+  await skipToAction(world);
+  const visited = await tabTo(world, world.getByRole('button', { name: 'Gain Supplies' }));
+  expect(visited).toBeGreaterThanOrEqual(0);
   await world.keyboard.press('Enter');
   await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
-  await expect(host.getByText('Your turn').first()).toBeVisible();
-  // Phase/turn changes are announced through a polite role=status live region.
-  await expect(host.getByTestId('announcer')).toHaveAttribute('role', 'status');
-  await expect(host.getByTestId('announcer')).toContainText(/Phase day.*your turn/i);
-  await expect(world.getByTestId('announcer')).toContainText(/waiting for troupe/i);
+  expect((await seatState(world)).players.world.resources.supplies).toBeGreaterThan(supplies);
+  // Troupe (keyboard only) passes.
+  await skipToAction(host);
+  await tabTo(host, host.getByRole('button', { name: 'Pass', exact: true }));
+  await host.keyboard.press('Enter');
+  await expect(world.locator('.gamebar')).toContainText('active world', { timeout: 10_000 });
+  // World passes with the keyboard too.
+  await skipToAction(world);
+  await tabTo(world, world.getByRole('button', { name: 'Pass', exact: true }));
+  await world.keyboard.press('Enter');
+  // Both seats have passed: the Day ends.
+  await expect(host.locator('.gamebar')).toContainText(/dusk/i, { timeout: 10_000 });
+  // Dialog focus management by keyboard: open Replay, Escape closes it, focus returns to Replay.
+  const replayBtn = world.getByRole('button', { name: 'Replay', exact: true });
+  await focusTop(world);
+  await tabTo(world, replayBtn);
+  await world.keyboard.press('Enter');
+  const dialog = world.getByRole('dialog', { name: 'Replay' });
+  await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused();
+  await world.keyboard.press('Tab');
+  expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  await world.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(replayBtn).toBeFocused();
+  // No keyboard trap anywhere on the table: Tab walks on through the page without sticking.
+  const many = await tabTo(world, world.getByRole('log', { name: /Event log/ }));
+  expect(many).toBeGreaterThan(5);
+  await hostCtx.close(); await worldCtx.close();
+});
+
+test('CLIENT-UX-VEC-97 zone accessible names carry position, Strain, support, Hold, seal and Intel; status and alert regions', async ({ browser }) => {
+  test.setTimeout(90_000);
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser, { dev: true });
+  await world.getByRole('button', { name: 'Finish placement' }).click();
+  await expect(world.locator('.gamebar')).toContainText(/day/i, { timeout: 20_000 });
+  // The World seals a route at its target Situation (the stage/route pickers only offer legal values).
+  await world.getByRole('button', { name: 'Seal route' }).click();
+  await expect(host.locator('.gamebar')).toContainText('active troupe', { timeout: 10_000 });
+  // The Troupe Reconnoitres for Intel at its target Situation.
+  await host.getByLabel('Day person').selectOption({ index: 1 });
+  await host.getByRole('button', { name: 'Reconnoitre', exact: true }).click();
+  await expect(world.locator('.gamebar')).toContainText('active world', { timeout: 10_000 });
+  const st = await seatState(host);
+  const names = await nameIndex(host);
+  const sealed = st.situations.find((x: any) => x.seals.length > 0);
+  const intelSit = Object.entries(st.players.troupe.resources.intelBySituation).find(([, n]) => Number(n) > 0)![0];
+  expect(sealed).toBeTruthy();
+  // N1: per-parameter gating — the sealed stage is no longer offered for a second Seal there.
+  await expect(world.getByLabel('Seal stage').locator(`option[value="${sealed.seals[0].stage}"]`)).toBeDisabled();
+  await expect(world.getByRole('button', { name: 'Seal route' })).toBeEnabled();
+  for (const sit of st.situations.filter((x: any) => x.live !== false)) {
+    const label = (await host.getByRole('article', { name: zoneName(names[sit.definitionId]!) }).getAttribute('aria-label'))!;
+    expect(label).toContain(`position ${ROMAN[sit.position]}`);
+    expect(label).toMatch(/Hold( at [IVX]+, (unused|paid)|: none)/);
+    expect(label).toMatch(sit.zone.powerSlot ? new RegExp(`power slot: .+, Strain ${sit.zone.powerSlot.strain ?? 0}`) : /power slot empty/);
+    expect(label).toContain(`support ${sit.zone.support.length} of 4 occupied`);
+    if (sit.id === sealed.id) expect(label).toContain(`${sealed.seals[0].stage} route ${sealed.seals[0].route} sealed`);
+    if (sit.id === intelSit) expect(label).toMatch(/Intel \d/);
+    // Words, not glyphs alone.
+    expect(label).not.toMatch(/[◆⏰▶🛡◉]/);
+  }
+  // Phase / turn changes go to a polite role=status region; errors to role=alert.
+  await expect(world.getByTestId('announcer')).toHaveAttribute('role', 'status');
+  await expect(world.getByTestId('announcer')).toContainText(/Phase day.*your turn/i);
+  await expect(host.getByTestId('announcer')).toContainText(/waiting for world/i);
+  await world.getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect(host.getByTestId('announcer')).toContainText(/your turn/i, { timeout: 10_000 });
+  // An error arrives through an assertive role=alert region (the out-of-turn World tries to pass).
+  await sendAdvanced(world, { type: 'Pass' });
+  const alert = world.getByRole('alert').filter({ hasText: /isn't your decision yet/ });
+  await expect(alert).toBeVisible({ timeout: 10_000 });
+  await expect(alert).toHaveAttribute('aria-live', 'assertive');
   await hostCtx.close(); await worldCtx.close();
 });
 
@@ -343,8 +493,11 @@ test('CLIENT-UX-VEC-33 plays Dusk commitment and opens a Challenge attempt', asy
   await host.getByLabel('Challenge leader').selectOption({ index: 1 });
   await host.getByRole('button', { name: 'Challenge', exact: true }).click();
   await expect(host.getByText(/Attempt step 1b/)).toBeVisible();
+  // UX-A11Y-04: Challenge step changes are announced in the polite status region.
+  await expect(host.getByTestId('announcer')).toContainText(/Challenge now at step 1b/);
   await host.getByRole('button', { name: 'Finish Intel window' }).click();
   await expect(world.getByRole('button', { name: 'Decline intervention' })).toBeVisible({ timeout: 10_000 });
+  await expect(world.getByTestId('announcer')).toContainText(/Challenge now at step 2.*you intervene or decline/);
   await world.getByRole('button', { name: 'Decline intervention' }).click();
   await host.getByRole('button', { name: 'Decline Reply' }).click();
   await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
@@ -450,7 +603,7 @@ test('CLIENT-UX-VEC-93 hot-seat board hides on demand and after the idle timeout
   await page.getByRole('button', { name: /Show Troupe board/ }).click({ timeout: 20_000 });
   await expect(page.locator('.situations .situation')).toHaveCount(5, { timeout: 20_000 });
   // Manual hide unmounts the board.
-  await page.getByRole('button', { name: 'Hide board' }).click();
+  await page.getByRole('button', { name: 'Hide & pass' }).click();
   await expect(page.getByRole('dialog', { name: 'Pass the device' })).toBeVisible();
   await expect(page.locator('.situations .situation')).toHaveCount(0);
   // Re-reveal, then let 61 s pass without input: the gate returns with no board in the DOM.
@@ -574,7 +727,7 @@ test('CLIENT-UX-VEC-103 remains usable at 200% text size without horizontal scro
 });
 
 
-test('CLIENT-UX-VEC-76 reconnects mid-Challenge without losing the attempt step', async ({ browser }) => {
+test('CLIENT-UX-VEC-76 reconnect at Challenge step 3 resumes the same step with a banner and no re-execution', async ({ browser }) => {
   test.setTimeout(120_000);
   const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
   await world.getByRole('button', { name: 'Finish placement' }).click();
@@ -589,16 +742,31 @@ test('CLIENT-UX-VEC-76 reconnects mid-Challenge without losing the attempt step'
   await host.getByRole('button', { name: 'Challenge', exact: true }).click();
   await host.getByRole('button', { name: 'Finish Intel window' }).click();
   await world.getByRole('button', { name: 'Decline intervention' }).click({ timeout: 10_000 });
-  await host.getByRole('button', { name: 'Decline Reply' }).click();
-  await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
-  const pickedBefore = await expectLeaderPicker(host);
-  // Drop the connection; the client must resync and still be at step 5.
+  // Step 3 (Reply) is open for the Troupe.
+  await expect(host.getByRole('button', { name: 'Decline Reply' })).toBeEnabled({ timeout: 10_000 });
+  const before = await seatState(host);
+  expect(before.pending.attempt.step).toBe(3);
+  // Drop the connection at step 3; the client resyncs from the welcome snapshot.
   await host.evaluate(() => (window as any).__NOW_CLOSE_SOCKETS__?.());
   await expect(host.getByRole('status').filter({ hasText: /Reconnecting/ })).toBeVisible({ timeout: 15_000 });
   await expect(host.locator('.gamebar')).toContainText(/live/i, { timeout: 20_000 });
+  // Banner says where play resumed; the step-3 controls are back and no earlier-step control is offered.
+  await expect(host.getByTestId('resumed')).toContainText('Resumed at step 3');
+  await expect(host.getByText(/Attempt step 3/)).toBeVisible();
+  await expect(host.getByRole('button', { name: 'Decline Reply' })).toBeEnabled();
+  for (const earlier of ['Finish Intel window', 'Challenge', 'Commit Night', 'Allocate & pay']) await expect(host.getByRole('button', { name: earlier, exact: true })).toHaveCount(0);
+  // Same frozen route / leader / intervention outcome; nothing re-executed (log identical).
+  const after = await seatState(host);
+  expect(after.pending.attempt).toMatchObject({ step: 3, stage: before.pending.attempt.stage, routeId: before.pending.attempt.routeId, leaderId: before.pending.attempt.leaderId });
+  expect(after.pending.attempt.intervention ?? null).toEqual(before.pending.attempt.intervention ?? null);
+  expect(after.log.seq).toBe(before.log.seq);
+  await expect(host.locator('.loglist > *')).toHaveCount(Math.min(80, before.log.events.length));
+  // Play continues from step 3; the banner clears on the next command.
+  await host.getByRole('button', { name: 'Decline Reply' }).click();
   await expect(host.getByText(/Attempt step 5/)).toBeVisible({ timeout: 10_000 });
-  // The resynced picker offers the same options and default as before the drop.
-  expect(await expectLeaderPicker(host)).toBe(pickedBefore);
+  await expect(host.getByTestId('resumed')).toHaveCount(0);
+  // The step-5 leader picker offers only matching capabilities plus "contributes nothing".
+  await expectLeaderPicker(host);
   await host.getByRole('button', { name: 'Allocate & pay' }).click();
   await hostCtx.close(); await worldCtx.close();
 });
@@ -693,7 +861,7 @@ test('the board shows each live panel as a route grid and the Troupe crew with e
   const cap = (c: string) => c[0]!.toUpperCase() + c.slice(1);
   for (const sit of st.situations.filter((x: any) => x.live !== false)) {
     const def = defs[sit.definitionId];
-    const article = host.getByRole('article', { name: def.name, exact: true });
+    const article = host.getByRole('article', { name: zoneName(def.name) });
     const grid = article.locator('table.routegrid');
     await expect(grid).toBeVisible();
     await expect(grid.locator('tbody tr')).toHaveCount(3);
@@ -900,8 +1068,11 @@ test('CLIENT-UX-VEC-91 hot-seat cover leaves no Replay control, replay modal or 
   await page.getByRole('button', { name: /Show Troupe board/ }).click();
   await page.getByRole('button', { name: 'Replay', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Replay' })).toBeVisible();
-  // (The modal sits over the header, as the idle auto-hide would find it; dispatch the click directly.)
-  await page.getByRole('button', { name: 'Hide board' }).dispatchEvent('click');
+  // UX-HOTSEAT-03: "Hide & pass" stays reachable while a dialog covers the header — a real click
+  // on the dialog's own control (no synthetic dispatch), and it is keyboard-reachable inside the trap.
+  const replayDialog = page.getByRole('dialog', { name: 'Replay' });
+  await expect(replayDialog.getByRole('button', { name: 'Hide & pass' })).toBeVisible();
+  await replayDialog.getByRole('button', { name: 'Hide & pass' }).click();
   await expect(cover).toBeVisible();
   await assertGated();
   // The cover can switch which seat is revealed without exposing the current one.
@@ -909,6 +1080,81 @@ test('CLIENT-UX-VEC-91 hot-seat cover leaves no Replay control, replay modal or 
   await expect(cover.getByRole('button', { name: /Show World board/ })).toBeVisible();
   await assertGated();
   await ctx.close();
+});
+
+// N4 (CODE-REVIEW-2): STALE_STATE / seq-advanced welcome no longer silently loses the action. The
+// client resyncs and offers ONE user-confirmed retry that resends the SAME commandId with a fresh
+// expectedSeq; the server dedupes seat+commandId+body before expectedSeq, so it never applies twice.
+test('CLIENT-UX-VEC-79 stale state: resync, one confirmed retry with the same commandId, then review — never applied twice', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const { host, world, hostCtx, worldCtx } = await createAndStart(browser);
+  const sent: any[] = [];
+  let staleNext = 0;
+  let dropReplyNext = false;
+  let droppedReplies = 0;
+  await worldCtx.routeWebSocket(/\/socket\?/, (ws) => {
+    const server = ws.connectToServer();
+    ws.onMessage((m) => {
+      let out = m;
+      try {
+        const f = JSON.parse(String(m));
+        if (f.type === 'command') { sent.push(f); if (staleNext > 0) { staleNext--; out = JSON.stringify({ ...f, expectedSeq: 0 }); } }
+      } catch { /* not JSON */ }
+      server.send(out);
+    });
+    server.onMessage((m) => {
+      try {
+        const f = JSON.parse(String(m));
+        if (dropReplyNext && f.type === 'events') { droppedReplies++; return; }
+      } catch { /* not JSON */ }
+      ws.send(m);
+    });
+  });
+  // Re-open the World's socket through the route.
+  await world.evaluate(() => (window as any).__NOW_CLOSE_SOCKETS__?.());
+  await expect(world.locator('.gamebar')).toContainText(/live/i, { timeout: 20_000 });
+  const placed = (st: any) => st.log.events.filter((e: any) => e.type === 'SpecialistPlaced').length;
+  const banner = world.getByRole('group', { name: 'Unconfirmed action' });
+
+  // 1. STALE_STATE: nothing applied, snapshot applied, retry offered; the confirmed retry applies once.
+  const s0 = await seatState(world);
+  staleNext = 1;
+  await world.getByRole('button', { name: 'Place face up' }).click();
+  await expect(world.getByRole('alert')).toContainText(/game moved on/, { timeout: 10_000 });
+  await expect(banner).toBeVisible();
+  expect(placed(await seatState(world))).toBe(placed(s0));
+  await banner.getByRole('button', { name: 'Retry last action' }).click();
+  await expect.poll(async () => placed(await seatState(world)), { timeout: 10_000 }).toBe(placed(s0) + 1);
+  expect(sent).toHaveLength(2);
+  expect(sent[1].commandId).toBe(sent[0].commandId);
+  expect(sent[1].expectedSeq).toBe(s0.log.seq);
+  await expect(banner).toHaveCount(0);
+
+  // 2. The retry is stale too: no second retry is offered — review the board.
+  const s1 = await seatState(world);
+  staleNext = 2;
+  await world.getByRole('button', { name: 'Place face up' }).click();
+  await banner.getByRole('button', { name: 'Retry last action' }).click({ timeout: 10_000 });
+  await expect(world.getByRole('alert')).toContainText(/game moved on/, { timeout: 10_000 });
+  await expect(banner).toHaveCount(0);
+  expect(placed(await seatState(world))).toBe(placed(s1));
+
+  // 3. The command DID apply but its reply was lost with the socket: the seq-advanced welcome sets it
+  // aside; the confirmed retry (same commandId) is answered from the server's dedupe — one apply only.
+  dropReplyNext = true;
+  const n = sent.length;
+  await world.getByRole('button', { name: 'Place face up' }).click();
+  await expect.poll(async () => placed(await seatState(world)), { timeout: 10_000 }).toBe(placed(s1) + 1);
+  await expect.poll(() => droppedReplies, { timeout: 10_000 }).toBeGreaterThan(0);
+  dropReplyNext = false;
+  await world.evaluate(() => (window as any).__NOW_CLOSE_SOCKETS__?.());
+  await expect(banner).toBeVisible({ timeout: 20_000 });
+  await banner.getByRole('button', { name: 'Retry last action' }).click();
+  await expect(world.getByRole('alert')).toContainText(/already been applied/, { timeout: 10_000 });
+  expect(sent[sent.length - 1].commandId).toBe(sent[n].commandId);
+  expect(placed(await seatState(world))).toBe(placed(s1) + 1);
+  await expect(world.locator('.loglist > *').filter({ hasText: /Specialist Placed/ })).toHaveCount(placed(s1) + 1);
+  await hostCtx.close(); await worldCtx.close();
 });
 
 // CLI-P1-1 regression guard: a double-click must never produce two commands. One command per seat

@@ -136,6 +136,37 @@ export function situationPanel(data: CardData, state: AnyState, sit: any): Situa
   };
 }
 
+/**
+ * The Situation zone's full accessible name (UX-A11Y-05 / CLIENT-UX-VEC-97): the printed name,
+ * then position, tight/due/target, power slot (Strain, used, broken), support occupancy, holding,
+ * Intel, seals and prepared-Plan count — the same public facts the card shows visually. Hidden
+ * pieces are named only as "face-down".
+ */
+export function situationAccessibleName(data: CardData, state: AnyState, sit: any, name: string): string {
+  const panel = situationPanel(data, state, sit);
+  const parts: string[] = [name];
+  parts.push(`${sit.tier ?? data.byId[sit.definitionId]?.tier ?? ''} Situation`.trim());
+  parts.push(`position ${ROMAN[Number(sit.position)] ?? sit.position}${panel?.finalLabel ? ` of ${panel.finalLabel}` : ''}`);
+  if (panel?.tight) parts.push('tight');
+  if (panel?.due) parts.push('due');
+  if (panel?.nightTarget) parts.push("tonight's target");
+  if (panel) parts.push(panel.hold.replace(' · ', ', '));
+  const p = sit.zone?.powerSlot;
+  if (p) {
+    const hidden = p.face === 'down' && (p.definitionId === 'hidden' || p.rulesName === 'Hidden');
+    parts.push(`power slot: ${hidden ? 'face-down power' : String(p.rulesName ?? 'power')}${!hidden && p.face === 'down' ? ' (face down)' : ''}, Strain ${p.strain ?? 0}${p.used ? ', used' : ''}${p.broken ? ', broken' : ''}`);
+  } else parts.push('power slot empty');
+  const support = sit.zone?.support ?? [];
+  parts.push(`support ${support.length} of 4 occupied${support.length ? ` (${support.map((r: any) => (r.face === 'down' && r.rulesName === 'Hidden' ? `face-down ${r.kind}` : String(r.rulesName ?? r.kind)) + (r.used ? ' used' : '')).join(', ')})` : ''}`);
+  parts.push(sit.zone?.holding ? `holding: ${sit.zone.holding.rulesName} (${sit.zone.holding.controller})` : 'no holding');
+  const intel = state?.players?.troupe?.resources?.intelBySituation?.[sit.id] ?? 0;
+  if (intel) parts.push(`Intel ${intel}`);
+  for (const seal of sit.seals ?? []) parts.push(`${seal.stage} route ${seal.route} sealed`);
+  const plans = (['troupe', 'world'] as const).reduce((n, s) => n + (state?.players?.[s]?.preparedPlans ?? []).filter((x: any) => x.mode === 'placed' && x.situationId === sit.id).length, 0);
+  if (plans) parts.push(`${plans} prepared Plan${plans === 1 ? '' : 's'}`);
+  return parts.join(', ');
+}
+
 export interface CrewMember {
   id: string; name: string;
   capabilities: { capability: string; level: number }[];

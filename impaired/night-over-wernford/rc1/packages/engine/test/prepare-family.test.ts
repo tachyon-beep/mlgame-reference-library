@@ -21,7 +21,9 @@ describe('PreparePlan accepts only Plans', () => {
     s.players.world.hand.push(power.id);
     s.players.world.resources.supplies = 10;
     const prep = legalCommands(makeContext(db), s, 'world').find((d) => d.commandType === 'DayAction:PreparePlan');
-    const keys = JSON.stringify(prep?.input ?? {});
-    expect(keys.includes(power.id)).toBe(false);
+    // Offered = an option or an accepted payload; the enumerated `rejected` list may name it, with the engine's reason.
+    const offered = JSON.stringify({ options: prep?.input?.options ?? [], payloads: prep?.input?.payloads ?? [], example: prep?.input?.example ?? null });
+    expect(offered.includes(power.id)).toBe(false);
+    for (const r of (prep?.input?.rejected ?? []) as { payload: { cardId: string }; reason: string }[]) if (r.payload.cardId === power.id) expect(r.reason).toMatch(/.+/);
   });
 });
