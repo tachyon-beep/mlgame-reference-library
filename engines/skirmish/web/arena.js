@@ -831,7 +831,16 @@ function render(animate=true){
   if($("moment-type").selectedOptions[0]?.disabled)$("moment-type").value="injury";
   $("ref-name").textContent=refName();$("opp-name").textContent=oppName();
   $("round").textContent=String(s.round).padStart(2,"0");teamReadout(0,s);teamReadout(1,s);
-  $("round-stakes").hidden=s.done||!Number.isInteger(s.round_limit)||s.round!==s.round_limit;
+  const atLimit=Number.isInteger(s.round_limit)&&s.round===s.round_limit;
+  const drawnAtLimit=s.done&&s.reason==="round_limit"&&s.winner===null&&
+    [0,1].every(team=>s.fighters.some(f=>f.team===team&&f.alive));
+  const stakes=$("round-stakes");
+  stakes.hidden=!atLimit||(s.done&&!drawnAtLimit);
+  if(!stakes.hidden){
+    stakes.querySelector("strong").textContent=drawnAtLimit?"Round "+s.round+" ended":"Final round";
+    stakes.querySelector("span").textContent=drawnAtLimit?"Both gangs still had at least one fighter on the board.":
+      "A draw if both gangs have a fighter on the board at round end.";
+  }
   $("phase").textContent=s.recovery?"Recovery":"";
   $("seed").textContent=match.seed==null?"Seed —":"Seed "+match.seed;
   $("result").hidden=!s.done;

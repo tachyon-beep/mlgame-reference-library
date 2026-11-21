@@ -10,7 +10,9 @@ async function run(){
     const slider=page.getByRole("slider",{name:/Decision/});
     const at=n=>page.waitForFunction(i=>document.querySelector("#count").textContent===String(i),n);
     for(const [opponent,seed,side,total,ending] of [
-      ["gym-half",162407559848276,0,110,"Reference wins"],["rookie",272000273,1,122,"Draw · round limit"]
+      ["gym-half",162407559848276,0,110,"Reference wins"],["rookie",272000273,1,122,"Draw · round limit"],
+      ["veteran",2,0,85,"Draw · round limit"],
+      ["veteran",26884122844852,1,112,"Draw · round limit"]
     ]){
       await page.goto(new URL("/?"+new URLSearchParams({opponent,seed,reference_side:side}),base).href);
       await page.getByRole("button",{name:"Start & step"}).click();await at(1);
@@ -35,7 +37,10 @@ async function run(){
         }
         await page.keyboard.press("Escape");
       }
-      await page.locator("#step").click();await at(total);assert.ok(await cue.isHidden());
+      await page.locator("#step").click();await at(total);
+      const draw=ending.startsWith("Draw");
+      assert.equal(await cue.isVisible(),draw);
+      if(draw)assert.match(await cue.innerText(),/Round 18 ended\s+Both gangs still had at least one fighter on the board\./);
       assert.equal(await result.innerText(),ending);
       const replay=await(await page.request.get(replayURL)).json();
       const idx=replay.decisions.findIndex(d=>d.state.round===replay.initial.round_limit)+1;
@@ -44,7 +49,21 @@ async function run(){
       await page.waitForFunction(()=>document.querySelector("#count").textContent==="0"&&document.querySelector("#mode").textContent.toLowerCase().includes("replay"));
       await slider.fill(String(idx-1));assert.ok(await cue.isHidden());
       await slider.fill(String(idx));assert.ok(await cue.isVisible());
-      await slider.fill(String(total));assert.ok(await cue.isHidden());assert.equal(await result.innerText(),ending);
+      await slider.fill(String(total));assert.equal(await cue.isVisible(),draw);assert.equal(await result.innerText(),ending);
+      if(draw){
+        await page.locator("#present").click();
+        assert.equal(await page.locator("#ref-on-board").innerText(),opponent==="rookie"?"2 on board · B1, B2":"1 on board · "+(side?"B1":"A2"));
+        assert.equal(await page.locator("#opp-on-board").innerText(),side?"2 on board · A1, A2":"1 on board · B1");
+        for(const [width,height] of [[1280,720],[390,844]]){
+          await page.setViewportSize({width,height});
+          for(const item of [cue,result,page.locator("#caption")]){
+            const box=await item.boundingBox();
+            assert.ok(box&&box.y>=0&&box.y+box.height<=height+1&&box.x>=0&&box.x+box.width<=width+1);
+          }
+          if(process.argv[3]&&seed===26884122844852)await page.screenshot({path:process.argv[3]+"-"+seed+"-"+width+".png"});
+        }
+        await page.locator("#present").click();
+      }
       console.log(opponent,seed,"final round began at",idx,"and ended at",total,ending);
     }
   }finally{await browser.close()}
