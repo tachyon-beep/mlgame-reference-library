@@ -6,7 +6,7 @@ Swap the opponent model and watch two gangs play a live, simplified Necromunda S
 Watch a live opening
 --------------------
 
-Run ``python3 demo.py --lineup scales`` and open the address it prints. Expand **Compare live openings** and pick **Veteran ×0**. B1 walks to East quay and the game pauses. Where would you send B1 next? Open **Available actions** to see the five choices. Select a destination to trace the route on the board. Press **Step** to see what B1 does. Choose **Veteran ×1** in the same picker and try again from the same position. To keep the policy fixed and see another sampled move, choose **Veteran ×1 · different seed** and press **Step** at East quay.
+Run ``python3 demo.py --lineup scales`` and open the address it prints. Expand **Compare live openings** and pick **Veteran ×0**. B1 walks to East quay and the game pauses. Where would you send B1 next? Open **Available actions** to see the five choices. Select a destination to trace the route on the board. To guess what B1 will do, choose a move, Hold or Aim under **Your prediction**. Press **Step** to compare your pick with the move B1 actually made. Choose **Veteran ×1** in the same picker and try again from the same position. To keep the policy fixed and see another sampled move, choose **Veteran ×1 · different seed** and press **Step** at East quay.
 
 For a second audience question, follow B1 with **Movement trail**. The presenter keeps B1’s last route and decision number on screen while other fighters act. In each seed-11 game, stop after decision nine when A1 climbs the stairs onto West platform. Can B1 shoot A1 from here? Use **Available actions** to check, then press **Step**. At decision ten, return to Match setup and pick the other opening. It starts a new live game at East quay. To play an unfamiliar match afterward, clear the seed and start a new fight.
 
@@ -38,7 +38,7 @@ Run a battle
 
 From the project directory, run ``python3 demo.py`` and open the local address it prints. The default is http://127.0.0.1:8000. If that port is busy, the launcher selects a free port. Python 3.10 or newer is required. The shipped checkpoints and browser assets run locally with the standard library. Use ``--port 8765`` to choose another port.
 
-For a second laptop, extract ``dist/stand-off-demo.zip`` and follow ``START-HERE.txt`` inside its folder. It starts with the same two live openings described above. The Gym edition is ``dist/stand-off-demo-gym.zip``. It includes the initial and trained networks for use with NumPy. Rebuild either archive with ``python3 scripts/bundle_demo.py --output demo.zip`` and optionally ``--include-gym``.
+For a second laptop, extract ``dist/stand-off-demo.zip`` and follow ``START-HERE.txt`` inside its folder. Its start guide walks through the three opening choices above. The Gym edition is ``dist/stand-off-demo-gym.zip``. It includes the initial and trained networks for use with NumPy. Rebuild either archive with ``python3 scripts/bundle_demo.py --output demo.zip`` and optionally ``--include-gym``.
 
 Select an opponent and click **Fight**. Leave the seed blank for a fresh match, enter a number for a repeatable opening, or click **Use last** before swapping the opponent. The presentation board has fixed deployment positions. The seed reproduces the dice and policy draws. Once two models choose different actions, their battles can consume different dice.
 

@@ -271,6 +271,38 @@ function watchingPredictionMatch(){
   return linkedDecision?.predict&&match.id&&match.id===linkedDecision.matchId&&
     String(match.seed)===linkedDecision.seed&&match.referenceSide===linkedDecision.side&&match.opponent===linkedDecision.opponent;
 }
+let predictionMenu;
+function updatePrediction(frame,menu){
+  const preset=watchingPredictionMatch(),picker=$("prediction-picker"),select=$("prediction-action");
+  picker.hidden=!(preset&&match.index===1&&head()===1&&menu?.length&&!match.running&&!busy&&!starting&&!momentSearch);
+  const saved=history.state?.spectatorPrediction;
+  const selected=saved?.matchId===match.id?saved.choice:"";
+  if(!picker.hidden){
+    if(menu!==predictionMenu){
+      const options=menu.map(action=>{
+        const fighter=frame.state.fighters.find(f=>same(f.id,action.fighter));
+        return new Option(fighter.name+" · "+describeAction(action,frame.state),actionKey(action));
+      });
+      select.replaceChildren(new Option("Choose an action (optional)",""),...options);
+      predictionMenu=menu;
+    }
+    select.value=selected||"";
+  }
+  const result=$("prediction-result");
+  const prediction=preset&&match.index===2&&selected&&frame.legal?.find(a=>actionKey(a)===selected);
+  let message="";
+  if(prediction){
+    const before=match.frames[1].state,fighter=before.fighters.find(f=>same(f.id,prediction.fighter));
+    const action=describeAction(prediction,before);
+    message="You predicted "+fighter.name+" would "+action[0].toLowerCase()+action.slice(1)+". "+
+      (selected===actionKey(frame.event)?"That matched.":fighter.name+" chose differently.");
+  }
+  if(result.textContent!==message)result.textContent=message;
+}
+$("prediction-action").onchange=e=>{
+  if($("prediction-picker").hidden||!watchingPredictionMatch()||match.index!==1||head()!==1)return;
+  history.replaceState({...history.state,spectatorPrediction:{matchId:match.id,choice:e.target.value}},"");
+};
 function controls(){
   const state=current()?.state, review=match.index<head(),mode=status();
   $("mode").className="board-readout "+(mode==="Live"?"live":"");
@@ -338,6 +370,7 @@ function controls(){
     ?mode+" · "+(match.running?"Playing":review?"Paused":"End of recording")
     :mode+(match.id?" · "+match.index+" decision"+(match.index===1?"":"s"):"");
   const available=$("available-actions"),following=match.frames[match.index+1],menu=legalAtCursor();
+  updatePrediction(frame,menu);
   available.hidden=!frame||state.done||match.running||!!momentSearch||busy||starting||!menu?.length;
   if(available.hidden){
     available.open=false;if(board.possibleAction)board.locateAction();
@@ -933,7 +966,7 @@ function render(animate=true){
   $("result").hidden=!s.done;
   if(s.done)$("result").textContent=s.winner==null?(s.reason==="round_limit"?"Draw · round limit":"Draw"):names()[s.winner]+" wins";
   $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
-  const prompt=watchingPredictionMatch()&&!match.running&&match.index===1?"Predict B1’s next action, then press Step.":"";
+  const prompt=watchingPredictionMatch()&&!match.running&&match.index===1&&head()===1?"Predict B1’s next action, then press Step.":"";
   $("caption-alternatives").textContent=prompt||holdAlternatives(frame)||aimCaption(frame,match.frames[match.index-1]?.state);
   $("caption-dice").textContent=[shotRolls(ev),recoveryDice(ev,frame?.legal),lastToughnessPoint(ev,s),ammoRolls(ev)].filter(Boolean).join(" ");
   $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";

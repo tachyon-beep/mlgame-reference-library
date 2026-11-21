@@ -190,6 +190,10 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 .caption-meta{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:3px 1em;flex-wrap:wrap}
 #next-actor{padding:6px 15px 0;color:var(--ref);font:600 13px/1.25 var(--mono);overflow-wrap:anywhere}
 #next-actor.opponent{color:var(--opp)}
+.prediction-picker,#prediction-result{margin:4px 0 6px;padding:0 15px;color:var(--white);font:13px/1.4 var(--mono)}
+.prediction-picker select{max-width:100%;padding:3px 4px;border:1px solid #677566;border-radius:4px;color:var(--white);background:#29332c;font:inherit}
+.presenting :is(.prediction-picker,#prediction-result){padding:0;font-size:clamp(13px,1.15vw,18px)}
+#prediction-result:empty{margin:0;padding:0}
 #available-actions{margin-left:auto;font-size:13px}
 #available-actions summary{padding:5px 12px;cursor:pointer;color:var(--white)}
 #available-actions summary:focus-visible,#action-menu:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
