@@ -198,3 +198,10 @@ A fresh run of the released instructions regenerated the six shipped initial/tra
 In the extracted Gym archive, replica 730101 trained for 3,072 games and gained 11.85 percentage points in half-draw score against Reference across 16 held-out layouts (95% interval +5.34 to +18.49). With ×0.5, seed 944720000 and player west, the initial and trained policies took the same first eleven actions. At decision twelve initial A2 aimed and trained A2 shot B1. The probability of choosing the shot rose from 21.4% to 67.1%. The verifier reproduced the 109-decision draw and 41-decision player win, and the browser identified the newly trained player on both deployments. Commands are in the Gym download's START-HERE.txt.
 
 Both rebuilt archives passed byte-parity checks and the full 185-test suite. A packaged browser reproduced the live decision-twelve inspector probabilities for the two custom stages.
+
+Playing the exhibited opponent through the public Gym
+-----------------------------------------------------
+
+The viewer exported scale_25 as the second game's opponent ID. Passing that ID to the packaged Gym rollout originally failed with “Unknown opponent”. Rules v5 Gym now loads each of the five named settings through the same checked policy pack as the viewer. The Gym archive's START-HERE.txt includes a one-command replay of the second game's 60 player decisions and draw.
+
+From a freshly extracted Gym archive, all five saved exhibition games with the player west and their five corresponding east-deployment CLI games reproduced through Gymnasium. All 958 events matched, including dice and injuries. The selected actions and full legal probability vectors agreed at all 492 player decisions. This checks reproduction across interfaces using the same policy weights. The five opponents had different match seeds, so their outcomes in this check cannot measure relative strength.

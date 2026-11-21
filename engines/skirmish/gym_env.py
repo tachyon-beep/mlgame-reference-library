@@ -67,6 +67,9 @@ class GangEnv:
                     from calibrated_lineup import ADDITIONAL_CHECKPOINTS, load_lineup
                     if opponent in ADDITIONAL_CHECKPOINTS:
                         models, _ = load_lineup()
+                    elif isinstance(opponent, str) and opponent.startswith("scale_"):
+                        from scale_lineup import load_lineup as load_scales
+                        models, _ = load_scales()
             except FileNotFoundError as exc:
                 raise ValueError(f"Missing checkpoint for rules v{rules_version}. "
                                  f"Supply opponent_weights in feature_names({rules_version}) order") from exc

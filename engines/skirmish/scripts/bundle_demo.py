@@ -265,6 +265,12 @@ environment before going offline, run
     python3 -m pip install gymnasium==1.4.0 numpy==2.5.5
     python3 -m experiments.external_gym.rollout --opponent reference --seed 4321
 
+To replay a live exhibition in Gymnasium, match the player's replica and
+stage, match seed, player side (west 0, east 1), and opponent ID. For the
+five Veteran settings use scale_0, scale_25, scale_50, scale_75 or scale_100.
+
+    python3 -m experiments.external_gym.rollout --replica 516101 --stage trained --seed 28088854854744 --side 0 --opponent scale_25
+
 To inspect a decision from the viewer, use Inspect decision → Save observation.
 Pass the downloaded filename to the scorer. Each row names one legal action
 with its checkpoint probability. The arrow marks a fresh sample.

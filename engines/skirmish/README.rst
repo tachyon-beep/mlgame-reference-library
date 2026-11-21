@@ -317,6 +317,12 @@ Install ``gymnasium==1.4.0`` in your training environment to use Gymnasium wrapp
                 print(info["reason"], reward)
                 break
 
+To face a shipped Veteran scale in rules v5, use its viewer ID as the Gym opponent. For example, pass ``opponent="scale_25"`` to the environment, or run the external learner directly::
+
+    python3 -m experiments.external_gym.rollout --replica 516101 --stage trained --seed 28088854854744 --side 0 --opponent scale_25
+
+This reproduces the exhibited draw in 60 player decisions. The other available IDs are scale_0, scale_50, scale_75 and scale_100.
+
 To train a new learner against the exact opponent you watched, pass its saved pack to the same environment. For example, this uses replica 516103 of the external Gym trainer as the opposing team::
 
     with gym.make("gymnasium_env:Underhive/StandOff-v0", rules_version=5, side=1,

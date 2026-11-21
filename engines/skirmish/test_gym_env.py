@@ -11,6 +11,19 @@ from policy import choose, load_policies
 
 
 class SingleGangTests(unittest.TestCase):
+    def test_v5_viewer_scale_ids_select_the_same_gym_weights(self):
+        from scale_lineup import load_lineup
+        policies, catalog = load_lineup()
+        for entry in catalog["opponents"]:
+            name = entry["id"]
+            with self.subTest(opponent=name):
+                env = GangEnv(name, rules_version=5)
+                self.assertEqual(env.model, policies[name])
+                self.assertEqual(env.reset(seed=19)[1]["opponent"], name)
+        for name, version in (("scale_35", 5), ("scale_25", 4)):
+            with self.assertRaisesRegex(ValueError, "Unknown opponent"):
+                GangEnv(name, rules_version=version)
+
     def test_checkpoint_path_validates_opponent_source_and_copies_metadata(self):
         path = Path(__file__).parent / "experiments/local_checkpoint_v5/results/candidate.json"
         for conflict in ({"opponent": "veteran"}, {"opponent_weights": [0] * 32}):
