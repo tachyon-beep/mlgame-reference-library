@@ -269,3 +269,10 @@ Seeing where the random draw landed
 -----------------------------------
 
 The inspector ranked actions by probability, while the sampler used their legal menu order. In an optional disclosure, the two comparison columns now show where the same random number lands in each model's distribution. On the height example the trained player's platform interval is approximately 0.578246–0.817908, while NoHeight's barricade interval is 0.313067–0.613094. A shared tick at 0.594284 falls inside both. The diagram uses the unrounded action probabilities and the choices returned by the native samplers. Forced, unsupported and numerically ambiguous comparisons omit the diagram. Use the current ZIP to see it; the presenter on port 8005 retains its earlier build for ongoing games.
+
+An alternative way to set difficulty across a series
+---------------------------------------------------
+
+A fixed selection probability, computed from previous endpoint win counts, determined the opponent once before each game. Full-strength Veteran was selected with probability 214/397 and ×0 otherwise. Against the original Reference on the fixed board the lottery earned 962 wins, 2,362 draws and 772 losses across 4,096 fresh games. Its 23.49% outright-win rate qualified for the 21–29% band (95% interval 22.24–24.76%). The previously qualified ×0.35 policy won 24.49% on the paired fixtures. The lottery-minus-fixed interval was −2.73 to +0.76 percentage points.
+
+The selection ledger retains the actual endpoint for each game. On the first fixture both opponents sampled B1 aiming. The extracted browser displayed Calibrated with a 12.8% chance for Aim and Veteran ×0 with a 14.3% chance. The endpoints had 4.33% and 39.98% observed outright wins in their selected matches. This method controls a series-wide average while retaining a distinct difficulty in each battle. The private report and reproduction commands are in experiments/policy_scale_v5/match_mixture/README.rst.
