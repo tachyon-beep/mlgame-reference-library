@@ -1,8 +1,10 @@
 """Compare fixed-arena spectator outcomes with independent neutral rule procedures."""
 from collections import Counter
+from math import dist
 
 from demo import Match, lineup_for
 from rules.neutral.executable.activation import action_budget, alternate, ready_board
+from rules.neutral.executable.n008x import climb, crawl, ordinary_move
 from rules.neutral.executable.rounds import priority
 from rules.neutral.executable.scenarios import presence_end, presence_result
 from rules.neutral.executable.supply import shot_supply, supply_check, supply_reload
@@ -33,7 +35,44 @@ def ready_by_side(state):
             for seat, side in enumerate(SIDES)}
 
 
-def compare_activation_menu(before, frame, eligible, remaining, spent_once):
+def board_routes(state):
+    """The demo charges one action per edge and measures a crawl in board coordinates."""
+    points = {n["id"]: tuple(n[k] for k in "xyz") for n in state["nodes"]}
+    routes = {node: {} for node in points}
+    for edge in state["edges"]:
+        for start, end in ((edge["a"], edge["b"]), (edge["b"], edge["a"])):
+            assert end not in routes[start]
+            length = dist(points[start], points[end])
+            kind = edge["kind"]
+            assert ordinary_move(movement=4, segments=[(length, 1)], facing=0)["reached_destination"]
+            if kind in ("stairs", "ladder"):
+                height = points[end][2] - points[start][2]
+                assert height and climb(vertical=abs(height), upward=height > 0, route=kind,
+                                        overhang=0, landing_fits_base=True, current_allowance=4)["reaches_landing"]
+            else:
+                assert kind == "walk" and points[end][2] == points[start][2]
+            routes[start][end] = (kind, length)
+    return routes
+
+
+def compare_movement_menu(frame, unit, available, routes, occupied):
+    origin = unit["node"]
+    expected = set()
+    for end, (_, length) in routes[origin].items():
+        if end in occupied:
+            continue
+        if "m.ordinary_move" in available:
+            expected.add(("move", end))
+        if "m.prone_crawl" in available:
+            spent = crawl(movement=4, declared_path_cost=length, posture=posture(unit))
+            if spent["movement_spent"] == length:
+                expected.add(("crawl", end))
+    offers = [(a["kind"], a["target"]) for a in frame["legal"]
+              if a["fighter"] == unit["id"] and a["kind"] in ("move", "crawl")]
+    assert len(offers) == len(set(offers)) and set(offers) == expected
+
+
+def compare_activation_menu(before, frame, eligible, remaining, spent_once, routes):
     moves = frame["legal"]
     actual = frame["event"]
     assert any(all(action[k] == actual[k] for k in ("fighter", "kind", "target")) for action in moves)
@@ -42,10 +81,12 @@ def compare_activation_menu(before, frame, eligible, remaining, spent_once):
         unit = before["fighters"][action["fighter"]]
         offered_by_actor.setdefault(unit["name"], set()).add(action["kind"])
     assert set(offered_by_actor) == eligible
+    occupied = {unit["node"] for unit in before["fighters"] if unit["alive"]}
     for unit in before["fighters"]:
         if unit["name"] not in eligible:
             continue
         allowed = action_budget(posture=posture(unit), remaining=remaining, spent_once=spent_once)
+        compare_movement_menu(frame, unit, allowed["eligible"], routes, occupied)
         offered = offered_by_actor[unit["name"]]
         assert allowed["may_stop"] == ("hold" in offered)
         assert all(ACTION_RULES[k] in allowed["eligible"] for k in offered - {"hold"})
@@ -57,7 +98,7 @@ def compare_activation_menu(before, frame, eligible, remaining, spent_once):
             assert (kind in offered) == expected
 
 
-def compare_activation(before, frame, spent_once, counts):
+def compare_activation(before, frame, spent_once, counts, routes):
     """Carry the once-per-activation history from the preceding observed decision."""
     event, after = frame["event"], frame["state"]
     kind = event["kind"]
@@ -92,7 +133,7 @@ def compare_activation(before, frame, spent_once, counts):
             eligible = {actor["name"]}
             remaining = before["actions_left"]
             assert remaining == 1
-        compare_activation_menu(before, frame, eligible, remaining, spent_once)
+        compare_activation_menu(before, frame, eligible, remaining, spent_once, routes)
         counts["ordinary decisions budget-checked"] += 1
         if kind == "hold":
             assert after["fighters"][actor["id"]]["node"] == actor["node"] == event["from"] == event["to"]
@@ -116,6 +157,14 @@ def compare_activation(before, frame, spent_once, counts):
         if unit["name"] in ready[SIDES[unit["team"]]]:
             ready[SIDES[unit["team"]]].remove(unit["name"])
             counts["ready fighters removed before selection"] += 1
+    for unit in before["fighters"]:
+        destination = unit["node"]
+        if kind in ("move", "crawl") and unit["id"] == actor["id"]:
+            destination = event["target"]
+            route, _ = routes[unit["node"]][destination]
+            assert event["from"] == unit["node"] and event["to"] == destination and event["route"] == route
+            counts[f"{kind} via {route}"] += 1
+        assert after["fighters"][unit["id"]]["node"] == destination
     new_round = before["round"] != after["round"]
     if not new_round:
         assert ready_by_side(after) == ready
@@ -236,13 +285,14 @@ def main():
             for seat in (0, 1):
                 match = Match(tier, seed, models, reference_side=seat, rules_version=5)
                 state = match.initial
+                routes = board_routes(state)
                 spent_once = []
                 compare_round_start(state, None, counts)
                 while not match.game.done:
                     frame = match.advance(None)
                     try:
                         compare(state, frame, counts)
-                        spent_once = compare_activation(state, frame, spent_once, counts)
+                        spent_once = compare_activation(state, frame, spent_once, counts, routes)
                         if frame["state"]["round"] != state["round"]:
                             assert frame["state"]["round"] == state["round"] + 1
                             compare_round_start(frame["state"], state["priority"], counts)
