@@ -206,7 +206,8 @@
     "62": "Gunshroud"
   },
   "m.attack_connector": {
-    "21": "Fire Through Ductway (Basic) / YAQ"
+    "21": "Fire Through Ductway (Basic) / YAQ",
+    "43": "Blast Markers / Misfires"
   },
   "m.automatic_reload": {
     "87": "Plentiful"
@@ -3539,7 +3540,10 @@
     "327": "Reinforcements"
   },
   "m.restricted_access": {
-    "41": "Secure Vault"
+    "17": "Doors / Locked Doors and Door Terminals",
+    "21": "Access Terminal (Basic) / Force Door (Basic)",
+    "41": "Secure Vault",
+    "47": "1. Make Wound Roll"
   },
   "m.ritual_roster_ability_list": {
     "129": "Starting Skills / Witch",
@@ -3806,6 +3810,7 @@
     "390": "Sacrifices"
   },
   "m.scenario_scale_wall": {
+    "23": "Standing Fighters",
     "26": "Scale (Double)",
     "466": "Special Rule: The Wall"
   },

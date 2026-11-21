@@ -2924,7 +2924,8 @@
       "id": "m.attack_connector",
       "label": "Attack across a narrow connector",
       "pages": [
-        21
+        21,
+        43
       ],
       "actor": "t.unit",
       "timing": "As a once-per-activation action.",
@@ -2935,13 +2936,15 @@
       "check": "Hit on D6 of 5 or 6, independent of ranged accuracy and hit modifiers.",
       "effect": "Apply the usual hit consequences on success. A tapered area attack instead automatically hits every unit within 2 inches of the far end.",
       "exceptions": [
-        "For the circular-marker profile the compilation supplies a separate interpretation. Its aiming and scatter procedure is recorded in the compilation notes."
+        "The compilation’s separate circular-marker interpretation permits a fighter or board point within 1 inch of the far end as its centre. A D6 of 5+ keeps the marker there; otherwise use ordinary scatter. The base connector action does not specify a circular-marker procedure."
       ],
       "refs": [
         "m.shot_supply",
         "m.shot_pin",
         "m.impact_wound",
-        "m.area_recipients"
+        "m.area_recipients",
+        "m.area_circle_scatter",
+        "m.area_circle_misfire"
       ],
       "context": "battle_procedure"
     },
@@ -64966,7 +64969,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Install its door at the entrance and a control on the exterior. Use resistance 8 and four reserve points for the door. Force entry requires 11+, and remote access applies −4 to the reasoning check.",
+      "effect": "Install its door at the entrance and a control on the exterior. Use resistance 8 and four reserve points for the door. To open it, forcing requires 11+ and terminal access applies −4 to the reasoning check. Closing it by terminal uses the ordinary −2. A closed door is hit automatically and removed at zero reserve points.",
       "exceptions": [
         "A traversable wall duct cannot lead into this room. In a three-dimensional layout the secured doorway can lead to a second, smaller board representing the interior."
       ],
@@ -64976,11 +64979,15 @@
         "m.door_force",
         "m.door_remote",
         "t.reserve_points",
-        "m.site_connector"
+        "m.site_connector",
+        "m.passage_attack",
+        "m.impact_wound"
       ],
       "pages": [
+        17,
         21,
-        41
+        41,
+        47
       ],
       "context": "conditional_action_or_modifier"
     },
@@ -72778,6 +72785,7 @@
         "t.passage"
       ],
       "pages": [
+        23,
         26,
         466
       ],
