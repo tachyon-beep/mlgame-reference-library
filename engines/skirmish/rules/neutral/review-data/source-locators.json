@@ -4297,7 +4297,7 @@
     "41": "Flooded Passage"
   },
   "m.zone_instability": {
-    "40": "Cult Ritual Chamber"
+    "40": "Cult Ritual Chamber — On a Sector Mechanicus Battlefield…"
   },
   "r.access_binding": {
     "17": "Locked Doors and Door Terminals",
@@ -4472,5 +4472,8 @@
   "t.upright_free": {
     "15": "Active",
     "21": "Standing and Active Fighters"
+  },
+  "m.terrain_module": {
+    "30": "Designer’s Note: Using Industrial Terrain"
   }
 }

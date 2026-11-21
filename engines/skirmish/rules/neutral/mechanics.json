@@ -82720,7 +82720,9 @@
       "choice": null,
       "check": "Test resolve on 2D6.",
       "effect": "On a failure apply the unstable condition immediately.",
-      "exceptions": [],
+      "exceptions": [
+        "During open-board setup, a suitable agreed piece of scenery may stand in for the marked feature. Measure the existing 6-inch range from that feature."
+      ],
       "refs": [
         "t.unstable",
         "m.unstable_activation",
