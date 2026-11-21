@@ -344,3 +344,8 @@ One training arena or four for the Gym player?
 The `matched training study <experiments/external_gym/training_layouts/README.rst>`_ kept the 16-unit Gym network, optimizer, opponents and 3,072-game training budget fixed for each of 12 paired starts. Four boards instead of one changed the half-draw score on the fixed demo by +0.59 percentage points (95% interval −2.25 to +3.45). The upper bound exceeds the registered three-point margin. Keep the existing training recipe; the evidence leaves the choice between one and four unsettled. On 16 unseen Workshop boards the separate estimate was +0.16 points (−2.56 to +2.88).
 
 To watch how the two learned teams can differ, load the study's one.json and four.json successively in the portable Gym viewer as player 162810001:trained. With Veteran ×0.75, Reference west and seed 3628400000, their first ten actions match. On decision 11 the one-board team sends A1 to West stairwell and the four-board team sends A1 to West quay. The spectator replays ended at 39 and 109 decisions respectively. Both trained checkpoints reproduced the turn in clean browser sessions.
+
+Historical recordings in the current viewer
+------------------------------------------
+
+The standard archive at ``578e0fc`` opened three historical games in Chromium. Rules v1 seed 42 ended at decision 41, v2 seed 79 at 33, and v4 seed 82769134 at 75. The browser and CLI agreed on nine observation exports taken near the beginning, middle and end of each recording. All had 48 action slots, with 11, 16 and 28 features respectively for the three rules versions. The v4 fixture came from the exporter at ``bf12744``. Each recording could be stepped through in review mode.
