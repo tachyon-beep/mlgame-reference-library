@@ -33,3 +33,12 @@
 
 .series-status{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .series-status #progress{flex:1;margin:0}
+
+#paired-outcomes{margin:20px 0}
+#paired-outcomes table{border-collapse:collapse;font-size:13px;max-width:100%}
+#paired-outcomes th,#paired-outcomes td{text-align:left;border-bottom:1px solid var(--line);padding:6px 12px 6px 0;overflow-wrap:anywhere}
+#paired-outcomes thead th{font:11px var(--mono);color:var(--muted)}
+#paired-outcomes td:nth-child(2){font-family:var(--mono)}
+#paired-outcomes a{color:var(--lime);text-underline-offset:2px}
+.game-result:target,.fixture-games:has(.game-result:nth-child(1):target) .game-result:nth-child(3),
+.fixture-games:has(.game-result:nth-child(2):target) .game-result:nth-child(4){outline:2px solid var(--lime);outline-offset:1px}

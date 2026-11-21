@@ -25,7 +25,7 @@ async function run() {
       if(imagePrefix)await page.screenshot({path:imagePrefix+"-"+width+".png"});
       assert.ok(await trail.isVisible(),"Selected B1's last route should be visible several other actions later");
       assert.match(await trail.innerText(),route);
-      assert.doesNotMatch(await trail.innerText(),/flat [1-2]/,"Presenter omits route totals");
+      assert.match(await trail.innerText(),/flat [1-2]/,"Presenter includes route totals");
       assert.match(await page.locator("#caption-action").innerText(),/A1 moves to West platform via stairs/);
       for(const el of [trail,picker,page.locator("#step")]){
         const rect=await el.boundingBox();assert.ok(rect&&rect.y>=0&&rect.y+rect.height<=height+1&&rect.x>=0&&rect.x+rect.width<=width+1);
@@ -50,7 +50,13 @@ async function run() {
     for(let i=1;i<72;i++)assert.ok((await page.request.post(replay.replace(/replay$/,"step"),{data:{after:i}})).ok());
     await page.reload();await at(72);
     await picker.selectOption({label:"B1"});await page.locator("#present").click();
-    assert.match(await trail.innerText(),/B1 out of action · Last (?:move|crawl)/);
+    assert.match(await trail.innerText(),/B1 out of action · flat 3 · stairs 1 \| Last (?:move|crawl)/);
+    // A1 has crossed the gate/stairwell edge three times, including a return.
+    await picker.selectOption({label:"A1"});
+    assert.match(await trail.innerText(),/A1 · flat 7 · stairs 1 · ladder 1 \| Last crawl #61/);
+    const fits=await trail.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1);
+    assert.ok(fits,"The full route summary wraps inside the 390px presenter");
+    await picker.selectOption({label:"B1"});
     await page.locator("#present").click();await slider.fill("71");
     assert.doesNotMatch(await trail.innerText(),/out of action/);
     console.log("Both live prediction presets retain their selected fighter’s last route in Presenter; Off, rewind and removal verified on phone and desktop.");

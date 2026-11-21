@@ -54,6 +54,8 @@ For a linear policy, open **Inspect decision → How the actions scored** to com
 
 **Match series** opens a comparison on the same board. Each seed runs four complete games, matching two selected checkpoints against Reference from both deployment sides. The opening selection pairs Rookie with Veteran. In the recorded fixed-board sample, Veteran won more games in 357 of 381 four-seed windows, tied in 17 and won fewer in seven. See the `short-series analysis <experiments/live_routes_v5/README.rst#how-many-games-to-show>`_. Regular can take either opponent slot. Expand **First different decisions** under a seed to see both sampled actions and their outcomes from the same game state for each deployment. For example, recovering alone and asking a teammate for help can produce the same injury outcome. Linear policies and Gym actors use different random samplers, so identical action probabilities can still yield different choices. Follow **Inspect decision N**, then click **Play to decision N** to run the match live and pause on that exact choice. Pause between fixtures or open a result to play that exact seed, opponent and side live. Refreshing the same tab restores completed four-game fixtures when the installed rules and checkpoints match. Click **Resume** to continue at the first unfinished seed.
 
+**Paired outcomes** counts how often each opponent finished better with the same seed and Reference deployment. Each example highlights the two matching fixture links. Try the scales lineup, ×0.25 against ×1, with eight seeds starting at **943721000**. Of 16 pairs, ×1 finished better in six, ×0.25 in one and the results matched in nine. In the ×0.25 example, Reference deploys east. At decision six A2 aims under ×0.25 and walks to West quay under ×1. The games end in a ×0.25 win and a ×1 draw.
+
 Once a seed finishes, **Download results** saves the completed four-game fixtures, the planned seed range, the selected checkpoints and the standings. A partial download records how many planned seeds finished. To replay and check an export with the shipped lineup::
 
     python3 demo.py --verify-series path/to/results.json
@@ -236,6 +238,12 @@ The inspector starts with the most likely unplayed action. If the recorded menu 
 The neural comparison uses straight-line integrated gradients between the two inputs to allocate their score difference. The calculation interpolates feature values, including binary flags, and is specific to the selected pair and interpolation path. The `original integrated-gradients paper <https://proceedings.mlr.press/v70/sundararajan17a.html>`_ describes the method.
 
 The optional Gym archive includes the Gymnasium adapter and trainer. Its ``START-HERE.txt`` walks through a one-game installation check, a full fit into a new directory, held-out evaluation, and loading the resulting weights in the viewer.
+
+To train a distinct team, choose a replica seed and an empty output directory in the extracted Gym archive. This fits one network for 3,072 games. Evaluate its initial and trained stages on held-out layouts, then use it as the fixed player against all five Veteran settings::
+
+    python3 -m experiments.external_gym.run fit --replica-seed 730101 --workers 2 --output my-team
+    python3 -m experiments.external_gym.run evaluate --workers 2 --output my-team
+    python3 demo.py --lineup scales --reference-checkpoint my-team/actors.json --reference-key 730101:trained
 
 The trainer command ``python3 -m experiments.external_gym.run fit --workers 2 --output /tmp/necro-gym-fit`` writes a directly loadable ``actors.json``. Training requires Gymnasium and NumPy. Spectating a saved network needs only NumPy in addition to Python. Format 1 identifies the registered v5 Gym environment, 32 input features and 16 hidden units. The loader checks that environment’s fixed feature order and validates the selected network’s parameter shapes and values. A pack containing several entries lists its ``replica:stage`` options if you omit ``--policy-key``.
 

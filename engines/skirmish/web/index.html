@@ -41,13 +41,13 @@
             <span class="deploy-note" id="deploy-note" hidden>Reference deploys east</span>
             <button type="button" id="present" class="secondary" aria-pressed="false" hidden>Presenter view</button>
           </div>
-          <div id="result" class="result" hidden aria-live="polite"></div>
+          <span id="result" class="result" hidden aria-live="polite"></span>
           <label class="trail-picker" id="trail-picker" hidden>Movement trail
             <select id="trail-fighter" aria-describedby="trail-summary"><option value="">Off</option></select>
           </label>
           <div class="map-key"><span><i class="key-cover"></i>Cover</span><span><i class="key-fighter"></i>Fighter</span></div>
         </div>
-        <p id="trail-summary" class="trail-summary" hidden></p>
+        <p id="trail-summary" class="trail-summary" hidden><span id="trail-text"></span></p>
         <div class="caption-wrap">
           <div class="caption-meta">
             <p id="caption-byline"></p><p id="next-actor" hidden></p>

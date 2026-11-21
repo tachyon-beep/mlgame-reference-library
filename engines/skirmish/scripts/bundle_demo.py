@@ -271,7 +271,22 @@ with its checkpoint probability. The arrow marks a fresh sample.
 
     python3 -m experiments.external_gym.rollout --observation decision.json --show-actions
 
-For a fresh training run, choose a new output directory (my-gym-run below).
+To train your own team from a different initialization, choose a replica seed
+and a new directory. The seed identifies both the initial and trained stages.
+Evaluate the team on held-out layouts, then watch it play the five Veteran
+settings on the fixed presentation board.
+
+    python3 -m experiments.external_gym.run fit --replica-seed 730101 --workers 2 --output my-team
+    python3 -m experiments.external_gym.run evaluate --workers 2 --output my-team
+    python3 demo.py --lineup scales --reference-checkpoint my-team/actors.json --reference-key 730101:trained
+
+For this replica, try Veteran ×0.5 with the player west and seed 944720000.
+At decision 12 trained A2 shoots B1. Launch the same command with
+730101:initial to see A2 aim in the same position. Both teams' previous
+eleven actions agree. Inspect decision shows that the probability of choosing
+the shot changed from 21.4% to 67.1% under the two player checkpoints.
+
+To reproduce the three published teams, keep the default replica seeds:
 Fit saves initial and trained weights together in actors.json and records the
 training run in fit.json. Evaluate reads both files and writes evaluation.json.
 

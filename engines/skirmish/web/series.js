@@ -79,6 +79,35 @@ function summaries(){
     panel.append(heading,metrics,bar,record);return panel;
   });
   $("summaries").replaceChildren(...nodes);
+  pairedOutcomes();
+}
+function pairedOutcomes(){
+  const section=$("paired-outcomes");
+  section.hidden=!series.fixtures.length;
+  if(section.hidden)return;
+  const rank={reference:0,null:1,opponent:2};
+  const groups=[[],[],[]];
+  for(const fixture of series.fixtures){
+    for(const seat of [0,1]){
+      const first=rank[fixture.games[seat].winner],second=rank[fixture.games[seat+2].winner];
+      const group=first>second?0:first===second?1:2;
+      groups[group].push({seed:fixture.seed,seat});
+    }
+  }
+  const labels=[label(series.opponents[0])+" did better","Same result",label(series.opponents[1])+" did better"];
+  section.querySelectorAll("tbody tr").forEach((row,index)=>{
+    const pairs=groups[index],example=pairs[0],link=row.querySelector("a");
+    row.cells[0].textContent=labels[index];
+    row.cells[1].textContent=String(pairs.length);
+    link.hidden=!example;
+    if(example){
+      link.href="#pair-"+example.seed+"-"+example.seat;
+      link.textContent="Seed "+example.seed+" · Ref "+(example.seat===0?"west":"east");
+    }else{
+      link.removeAttribute("href");
+      link.textContent="";
+    }
+  });
 }
 function renderFixture(fixture){
   const row=document.createElement("li");row.className="fixture";
@@ -89,6 +118,7 @@ function renderFixture(fixture){
     const opponent=label(game.opponent), side=game.reference_side===0?"west":"east";
     const result=game.winner==="opponent"?opponent+" wins":game.winner==="reference"?catalog.reference.label+" wins":"Draw";
     const link=document.createElement("a");link.className="game-result";link.target="_blank";link.rel="noopener";
+    if(game.opponent===series.opponents[0])link.id="pair-"+fixture.seed+"-"+game.reference_side;
     link.href="/?"+new URLSearchParams({opponent:game.opponent,seed:fixture.seed,reference_side:game.reference_side,
       series_identity:fixture.series_identity});
     link.setAttribute("aria-label","Watch "+opponent+" against "+catalog.reference.label+" live, seed "+fixture.seed+

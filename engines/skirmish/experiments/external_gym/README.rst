@@ -126,3 +126,17 @@ draw, 0.701762, falls in Hold's interval before training and the East quay
 move's interval afterward. The held-out battles above measure playing strength.
 
 The live adapter matches Gymnasium's float32 observation conversion, legal-slot mask and PCG64 sampling, with the original Reference's independent sampler on the other side. All 768 published Reference fixtures for this replica reproduced their complete trajectories through the adapter, including 35,263 network decisions and 74,147 resolved events. A format-3 replay carries bounded copies of both policies' parameters and verifies without reading experiment weights from disk. The network requires NumPy. The public Gymnasium environment is needed for training and client rollouts.
+
+Train a team with a new initialization
+--------------------------------------
+
+Choose a replica seed and a new output directory. The following run trains one team for 3,072 games and evaluates its initial and trained checkpoints in 1,536 games on 16 held-out Workshop layouts. With Python, NumPy and Gymnasium installed, run::
+
+   python3 -m experiments.external_gym.run run --replica-seed 730101 --workers 2 --output my-team
+   python3 demo.py --lineup scales --reference-checkpoint my-team/actors.json --reference-key 730101:trained
+
+Choose any Veteran scale in Match setup. The custom team occupies the Reference slot. To compare with its initialization, substitute 730101:initial in the viewer command.
+
+Each run accepts one integer seed from 0 through 9007199254740991. For separate training and evaluation, use fit with the seed, then evaluate with the same output directory. Evaluation reads the trained replica ID from fit.json. Its interval measures uncertainty across held-out layouts and match seeds for that particular team pair. Omitting the seed during training runs the registered three-replica experiment.
+
+Repeating the same command in the same software environment reproduces its files. Choose another output directory when changing seeds or producing different results.

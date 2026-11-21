@@ -6,6 +6,7 @@ import argparse
 import atexit
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
 import hashlib
 import json
 import multiprocessing
@@ -53,9 +54,17 @@ def close_envs():
 
 def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
-    tmp.replace(path)
+    payload = (json.dumps(value, indent=2, allow_nan=False) + "\n").encode()
+    if path.exists():
+        if path.read_bytes() != payload:
+            raise ValueError(f"Choose a new output directory; {path.name} contains different results")
+        return
+    temporary = path.with_name(path.name + ".tmp")
+    try:
+        temporary.write_bytes(payload)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def sha(path):
@@ -158,8 +167,15 @@ def jobs(pool, fn, inputs):
     return map(fn, inputs) if pool is None else pool.map(fn, inputs)
 
 
-def fit(out, pool):
-    runs = [Learner(seed) for seed in REPLICAS]
+def fit(out, pool, replicas=REPLICAS):
+    fit_path = out / "fit.json"
+    if fit_path.exists():
+        previous = json.loads(fit_path.read_text())
+        if previous.get("replica_seeds") != list(replicas):
+            raise ValueError("Choose a new output directory for a different set of replica seeds")
+    elif any((out / name).exists() for name in ("actors.json", "evaluation.json")):
+        raise ValueError("Choose a new output directory or restore the matching fit.json")
+    runs = [Learner(seed) for seed in replicas]
     all_counts = Counter()
     for update in range(1, UPDATES + 1):
         batches, owners = [], []
@@ -176,7 +192,7 @@ def fit(out, pool):
         for i, run in enumerate(runs):
             run.update(update, gradients[i], rollouts[i])
         if update % 8 == 0:
-            print(f"Gymnasium fit update {update}/{UPDATES} on all three replicas", flush=True)
+            print(f"Gymnasium fit update {update}/{UPDATES} (replicas: {len(replicas)})", flush=True)
     save(
         out / "fit.json",
         {
@@ -186,8 +202,8 @@ def fit(out, pool):
             "numpy_version": np.__version__,
             "protocol_sha256": sha(HERE / "protocol.rst"),
             "training_counts": dict(all_counts),
-            "replica_seeds": REPLICAS,
-            "trace": {seed: run.trace for seed, run in zip(REPLICAS, runs)},
+            "replica_seeds": replicas,
+            "trace": {seed: run.trace for seed, run in zip(replicas, runs)},
         },
     )
     save(
@@ -200,7 +216,7 @@ def fit(out, pool):
             "registered_environment": ENV_ID,
             "fit_sha256": sha(out / "fit.json"),
             "actors": {
-                s: {"initial": r.initial, "trained": r.actor.export()} for s, r in zip(REPLICAS, runs)
+                s: {"initial": r.initial, "trained": r.actor.export()} for s, r in zip(replicas, runs)
             },
         },
     )
@@ -254,20 +270,27 @@ def paired_effect(delta):
 
 def evaluate(out, pool):
     doc = json.loads((out / "actors.json").read_text())
-    if doc["fit_sha256"] != sha(out / "fit.json") or json.loads((out / "fit.json").read_text())[
-        "protocol_sha256"
-    ] != sha(HERE / "protocol.rst"):
+    fit_record = json.loads((out / "fit.json").read_text())
+    if doc["fit_sha256"] != sha(out / "fit.json") or fit_record["protocol_sha256"] != sha(HERE / "protocol.rst"):
         raise ValueError("Checkpoint, protocol and fit provenance differ")
+    replicas = fit_record.get("replica_seeds")
+    if (not isinstance(replicas, list) or not replicas or
+            any(type(seed) is not int or not 0 <= seed < 2**53 for seed in replicas) or
+            len(set(replicas)) != len(replicas) or set(map(str, replicas)) != set(doc["actors"])):
+        raise ValueError("Recorded replica seeds must be unique, valid, and match the actor pack")
+    registered = tuple(replicas) == REPLICAS
+    if not registered and len(replicas) != 1:
+        raise ValueError("Expected the registered replica cohort or a single custom replica")
     tasks, keys = [], []
     for opp in ("reference", "veteran"):
-        for ri, seed in enumerate(REPLICAS):
+        for ri, seed in enumerate(replicas):
             for si, stage in enumerate(("initial", "trained")):
                 model = load_actor(out / "actors.json", seed, stage)
                 for i in range(EVAL_MAPS):
                     tasks.append((model.params, 720000 + i, 311_000_000 + 1000 * i, opp))
                     keys.append((opp, ri, si, i))
     outcomes = {
-        opp: np.zeros((len(REPLICAS), 2, EVAL_MAPS, EVAL_SEEDS, 2), dtype=np.int8)
+        opp: np.zeros((len(replicas), 2, EVAL_MAPS, EVAL_SEEDS, 2), dtype=np.int8)
         for opp in ("reference", "veteran")
     }
     counts = defaultdict(Counter)
@@ -281,7 +304,7 @@ def evaluate(out, pool):
         "match_seed_base": 311000000,
         "stride_per_layout": 1000,
         "pairs_per_layout": EVAL_SEEDS,
-        "replica_seeds": REPLICAS,
+        "replica_seeds": replicas,
         "raw_order": "Within each replica/stage string: layout then match seed then learner side 0,1. w,d,l from learner perspective.",
         "metrics": {},
     }
@@ -299,30 +322,74 @@ def evaluate(out, pool):
                 ],
             }
     effect = report["metrics"]["reference"]["trained_minus_initial"]
-    report["primary_passed"] = effect["gain"] >= 0.10 and effect["ci95"][0] > 0
+    if registered:
+        report["primary_passed"] = effect["gain"] >= 0.10 and effect["ci95"][0] > 0
+    else:
+        report["uncertainty_scope"] = ("The paired 95% interval conditions on this fixed trained/initial replica "
+                                       "pair and resamples held-out layouts and match seeds, keeping both seats.")
     save(out / "evaluation.json", report)
     for opp, stats in report["metrics"].items():
         print(opp, stats["trained_minus_initial"], flush=True)
-    print("Primary passed:", report["primary_passed"])
+    if registered:
+        print("Primary passed:", report["primary_passed"])
+    else:
+        print(report["uncertainty_scope"])
 
 
-if __name__ == "__main__":
+@contextmanager
+def output_run(out):
+    """Give one fit/evaluation command exclusive use of this result directory."""
+    out.mkdir(parents=True, exist_ok=True)
+    marker = out / ".gym-run.lock"
+    try:
+        owner = marker.open("x")
+    except FileExistsError:
+        raise ValueError(f"Output directory already in use: {out}. Check the process ID in {marker.name}; "
+                         "remove the marker only if that process has stopped.") from None
+    try:
+        with owner:
+            owner.write(f"{os.getpid()}\n")
+        yield
+    finally:
+        marker.unlink()
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("fit", "evaluate", "run"))
     parser.add_argument("--output", type=Path, default=HERE / "results")
     parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
-    args = parser.parse_args()
+    parser.add_argument("--replica-seed", type=int, action="append", metavar="N",
+                        help="fit or run one team with this initialization seed (default: registered three replicas)")
+    args = parser.parse_args(argv)
+    replicas = REPLICAS
+    if args.replica_seed is not None:
+        if args.stage == "evaluate":
+            parser.error("evaluate reads the replica seeds from fit.json")
+        if len(args.replica_seed) != 1 or not 0 <= args.replica_seed[0] < 2**53:
+            parser.error("Specify one --replica-seed between 0 and 9007199254740991")
+        if args.output.resolve() == (HERE / "results").resolve():
+            parser.error("Choose a separate --output directory for a custom replica")
+        replicas = tuple(args.replica_seed)
 
     def run(pool):
         if args.stage in ("fit", "run"):
-            fit(args.output, pool)
+            fit(args.output, pool, replicas)
         if args.stage in ("evaluate", "run"):
             evaluate(args.output, pool)
 
-    if args.workers == 1:
-        run(None)
-    else:
-        with ProcessPoolExecutor(
-            max_workers=args.workers, mp_context=multiprocessing.get_context("spawn")
-        ) as p:
-            run(p)
+    with output_run(args.output):
+        if args.workers == 1:
+            run(None)
+        else:
+            with ProcessPoolExecutor(
+                max_workers=args.workers, mp_context=multiprocessing.get_context("spawn")
+            ) as p:
+                run(p)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except ValueError as problem:
+        raise SystemExit(str(problem)) from None

@@ -177,3 +177,24 @@ Testing the calibrated opponent on fresh layouts
 The one-in-four setting qualified for the average of 64 held-out Workshop layouts against Reference (764 wins in 3,072 games, 24.87%, whole-layout 95% interval 23.01–26.69%). On the fixed board it won 775 of the 3,072 matched games. A second run reproduced the ledger. The `study <experiments/policy_scale_v5/board_transfer/README.rst>`_ records the frozen protocol and commands for both saved games.
 
 Open the two files for seed 934800000 and scrub to decision three. On the fixed board A2 had no legal shot and walked to West quay. On Workshop layout 3685360911 the player policy gave its shot at B1 a 43.22% chance of selection. A2 took it and seriously injured B1. The extracted viewer displayed the expected arenas, actions and opposite winners. That pair illustrates how terrain changes the choices available with both checkpoints fixed. It cannot isolate which action determined the winner.
+
+Finding where the lower scale did better
+----------------------------------------
+
+An eight-seed series beginning at 943721000 returned three wins for Veteran ×0.25 and eight wins for ×1. The standalone Match series page now counts the 16 matched seed-and-deployment pairs. The lower scale finished better once, both settings achieved the same terminal result nine times, and the higher scale finished better six times. Each nonempty count has a link to its first example that highlights the two games sharing that deployment.
+
+The mobile-sized viewer verified all 32 exported games, reopened the paired summary and navigated both live first-difference links. With Reference east on seed 943721000, A2 aimed at decision six under ×0.25 and walked to West quay under ×1. The former game ended in an opponent win and the latter a draw. These counts describe the series the audience played.
+
+Counting repeated ladder crossings in Presenter view
+---------------------------------------------------
+
+On seed 262445509669853, Gym player 516101:trained west against Veteran ×0, A2 crossed the same west ladder at decisions 59, 67, 86 and 87. All four movements occupy one edge on the finished map. Presenter view now shows the selected fighter’s existing traversal counts with its last move. After the 121-decision draw, A2 shows 11 flat movements and four ladder crossings at projector and phone widths. While the trail is selected, the result moves into the summary below the board so it leaves the stair and ladder signs visible. The released viewer verified the draw and a second game ending by elimination at both sizes.
+
+Training a distinct player from the Gym download
+------------------------------------------------
+
+A fresh run of the released instructions regenerated the six shipped initial/trained entries byte for byte. A developer can now supply one initialization seed with --replica-seed and load the resulting team as the player. Evaluation reads the actual trained replica ID. Its 95% interval covers held-out layouts and seeds for that particular initial/trained pair. The default three-replica experiment keeps its registered evaluation.
+
+In the extracted Gym archive, replica 730101 trained for 3,072 games and gained 11.85 percentage points in half-draw score against Reference across 16 held-out layouts (95% interval +5.34 to +18.49). With ×0.5, seed 944720000 and player west, the initial and trained policies took the same first eleven actions. At decision twelve initial A2 aimed and trained A2 shot B1. The probability of choosing the shot rose from 21.4% to 67.1%. The verifier reproduced the 109-decision draw and 41-decision player win, and the browser identified the newly trained player on both deployments. Commands are in the Gym download's START-HERE.txt.
+
+Both rebuilt archives passed byte-parity checks and the full 185-test suite. A packaged browser reproduced the live decision-twelve inspector probabilities for the two custom stages.

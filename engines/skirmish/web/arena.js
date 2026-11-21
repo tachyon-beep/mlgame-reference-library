@@ -998,8 +998,8 @@ function movementTrail(state){
     $("trail-fighter").value=trailFighter;
   }
   const fighter=roster&&state.fighters.find(f=>String(f.id)===trailFighter);
-  const summary=$("trail-summary");
-  summary.hidden=!fighter;
+  const summary=$("trail-text");
+  $("trail-summary").hidden=!fighter;
   if(!fighter){summary.textContent="";return null}
   const counts={walk:0,stairs:0,ladder:0},segments=new Map();
   let latest,sequence;
@@ -1046,7 +1046,10 @@ function render(animate=true){
   document.querySelector(".benchmark").hidden=!!match.imported;
   $("reference-checkpoint").hidden=!!match.imported||!policies?.reference.checkpoint;
   const ev=frame?.event;
-  board.set(s,ev,animate,referenceSide(),movementTrail(s),names());
+  const trail=movementTrail(s);
+  const result=$("result"),anchor=s.done&&trail?$("trail-text"):$("trail-picker");
+  if(result.nextElementSibling!==anchor)anchor.before(result);
+  board.set(s,ev,animate,referenceSide(),trail,names());
   $("deploy-note").hidden=referenceSide()===0;
   document.querySelector(".scoreboard").classList.toggle("swapped",referenceSide()===1);
   $("arena-name").textContent=arenaLabel(s.arena);
@@ -1071,8 +1074,8 @@ function render(animate=true){
   }
   $("phase").textContent=s.recovery?"Recovery":"";
   $("seed").textContent=match.seed==null?"Seed —":"Seed "+match.seed;
-  $("result").hidden=!s.done;
-  if(s.done)$("result").textContent=s.winner==null?(s.reason==="round_limit"?"Draw · round limit":"Draw"):names()[s.winner]+" wins";
+  result.hidden=!s.done;
+  if(s.done)result.textContent=s.winner==null?(s.reason==="round_limit"?"Draw · round limit":"Draw"):names()[s.winner]+" wins";
   $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
   const prompt=watchingPredictionMatch()&&!match.running&&match.index===1&&head()===1?"Predict B1’s next action, then press Step.":"";
   const before=match.frames[match.index-1]?.state;

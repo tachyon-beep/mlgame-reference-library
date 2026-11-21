@@ -34,6 +34,32 @@ async function checkDownload(page,catalog,fixtures,planned,opponents,historical=
     assert.deepEqual(requests,[],"Downloading completed games should need no network requests");
   }finally{page.off("request",observe)}
 }
+async function checkPairedOutcomes(page, fixtures){
+  const expected=[[],[],[]];
+  const rank={reference:0,null:1,opponent:2};
+  for(const fixture of fixtures){
+    for(const seat of [0,1]){
+      const first=rank[fixture.games[seat].winner],second=rank[fixture.games[seat+2].winner];
+      expected[first>second?0:first===second?1:2].push([fixture.seed,seat]);
+    }
+  }
+  const rows=page.locator("#paired-outcomes tbody tr");
+  assert.equal(await rows.count(),3);
+  for(const [index,pairs] of expected.entries()){
+    const row=rows.nth(index);
+    assert.equal(await row.locator("td").first().innerText(),String(pairs.length));
+    const link=row.locator("a");
+    assert.equal(await link.isVisible(),pairs.length>0);
+    if(pairs.length){
+      const [seed,seat]=pairs[0];
+      const anchor=await link.getAttribute("href");
+      assert.equal(await page.locator(anchor).count(),1);
+      const fixtureUrl=new URL(await page.locator(anchor).getAttribute("href"),base);
+      assert.equal(fixtureUrl.searchParams.get("seed"),String(seed));
+      assert.equal(fixtureUrl.searchParams.get("reference_side"),String(seat));
+    }
+  }
+}
 async function refreshFirstFixture(context){
   const page=await context.newPage();
   try{
@@ -127,6 +153,7 @@ async function main(){
     await page.reload();await page.getByRole("button",{name:"Resume"}).waitFor();
     assert.match(await page.locator("#progress").textContent(),/Paused · 1 \/ 3.*Next seed 419/);
     await checkDownload(page,catalog,completed,3,["rookie","veteran"]);
+    await checkPairedOutcomes(page,completed);
     assert.equal(await page.getByLabel("First opponent").inputValue(),"rookie");
     assert.equal(await page.getByLabel("Second opponent").inputValue(),"veteran");
     assert.equal(await page.getByLabel("Number of seeds").inputValue(),"3");
@@ -137,6 +164,7 @@ async function main(){
     assert.equal(await page.locator(".fixture").count(),1);
     await page.getByRole("button",{name:"Resume"}).click();await retryStarted;
     await checkDownload(page,catalog,completed,3,["rookie","veteran"]);
+    await checkPairedOutcomes(page,completed);
     await page.reload();releaseRetry();await retryFinished;
     await page.getByRole("button",{name:"Resume"}).waitFor();
     assert.match(await page.locator("#progress").textContent(),/Paused · 1 \/ 3.*Next seed 419/);
@@ -144,6 +172,7 @@ async function main(){
     await page.reload();await page.getByRole("button",{name:"Complete"}).waitFor();
     assert.match(await page.locator("#progress").textContent(),/Complete · 3 \/ 3.*12 games/);
     await checkDownload(page,catalog,completed,3,["rookie","veteran"]);
+    await checkPairedOutcomes(page,completed);
     assert.equal(peak,1);assert.deepEqual(requests.map(r=>r.seed),[418,419,419,419,419,420]);
     assert.ok(requests.every(r=>r.opponents.join(",")==="rookie,veteran"));
     const games=completed.flatMap(f=>f.games);
