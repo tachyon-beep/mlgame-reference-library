@@ -92,3 +92,36 @@ in the existing format-1 schema.
 The optional second worker changes execution speed only. Choose
 upper_midpoint for the other policy. The protocol SHA-256 and source pack
 SHA-256 are recorded in the summary alongside the outcome and midpoint hashes.
+
+Demonstration note: a route choice on the same opening
+-------------------------------------------------------
+
+Start ``python3 demo.py --lineup midpoints`` and open the two links. If the launcher prints a different port, replace 8000 in each link with that port. Click
+**Play to decision 2** in each. On seed **876430005**, both policies first
+move B1 to the east stairwell. Regular then takes the stairs to the platform.
+The upper midpoint moves the same fighter along the ground to the east
+barricade. Before that choice the board and all three random streams match.
+Regular assigns the ground move 36.2% probability and the midpoint assigns it
+58.9%. Both actions are available to both policies.
+
+* `Watch Regular <http://127.0.0.1:8000/?opponent=regular&seed=876430005&reference_side=0&series_identity=478857c6e48a60d7e8d8538d4aad986eed58e17abc1f190854c1d9baebf073cd&decision=2&choice=%5B2%2C%22move%22%2C%22perch%22%5D>`_
+* `Watch the upper midpoint <http://127.0.0.1:8000/?opponent=upper_midpoint&seed=876430005&reference_side=0&series_identity=478857c6e48a60d7e8d8538d4aad986eed58e17abc1f190854c1d9baebf073cd&decision=2&choice=%5B2%2C%22move%22%2C%22east%22%5D>`_
+
+This descriptive follow-up replayed the original 512 demo seeds from both
+seats. We compared the opponent’s first vertical traversal, recorded as stairs,
+ladder or neither. That category changed in 338 of 1,024 paired games between
+Rookie and the lower midpoint, 370 between the lower midpoint and Regular,
+483 between Regular and the upper midpoint, and 430 between the upper midpoint
+and Veteran. A game with neither traversal can still contain ground movement.
+The example was selected for visibility and these comparisons do not establish
+that a particular route improved the score.
+
+A separate map audit found all 24 Workshop boards distinct from one another,
+the show board, the nine tier-fitting boards, and the 30 tier-calibration boards
+under both physical geometry and v5 movement, visibility and combat tables.
+The comparison allows station relabelling, rotations and reflections. Typed
+movement graphs alone distinguished 22 of the 24 boards, and two boards shared
+a typed movement graph with a tier-fitting board. The show board was familiar
+throughout. Reproduce the descriptive counts and layout checks with::
+
+    python3 -m experiments.midpoint_v5.presentation --output /tmp/midpoint-presentation.json

@@ -11,6 +11,8 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from demo import LINEUPS
 
 
 def fetch(base, path, body=None):
@@ -80,7 +82,7 @@ def main():
     parser.add_argument("--until", required=True, help="ISO 8601 end time including UTC offset")
     parser.add_argument("--interval", type=float, default=60, help="seconds between match starts")
     parser.add_argument("--rules-version", type=int, default=5)
-    parser.add_argument("--lineup", choices=("tiers", "legacy", "gym"), default="tiers")
+    parser.add_argument("--lineup", choices=LINEUPS, default="tiers")
     parser.add_argument("--first-seed", type=int, default=271000000)
     args = parser.parse_args()
     end = datetime.fromisoformat(args.until)

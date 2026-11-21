@@ -50,6 +50,13 @@ For a custom team or opponent, supply the same checkpoint options you used to la
 
 On 64 fresh generated arenas, the same Reference played 3,072 games per opponent with both starting sides represented. Rookie won 6.5%, Regular 24.9% and Veteran 40.7%. Counting draws as half a point, their scores were 38.0%, 54.8% and 67.4%. The stronger tier did not always lead on an individual map. The `generated-arena study <experiments/workshop_v2_tiers/README.rst>`_ includes the paired results and uncertainty.
 
+Two more difficulties without retraining
+----------------------------------------
+
+Run ``python3 demo.py --lineup midpoints`` to play with five opponents on the same fixed arena. Lower midpoint uses the average of Rookie’s and Regular’s weights. Upper midpoint averages Regular and Veteran. Each team uses one set of weights throughout its battle. **Match series** lets you compare any two of the five against Reference from both seats. For a two-decision example, use seed **876430005** with Reference west. Regular takes the stairs and Upper midpoint walks to the barricade after the same first move.
+
+Across 1,024 fixed-board games per opponent, Rookie won 6.0%, Lower midpoint 16.1%, Regular 24.3%, Upper midpoint 36.3% and Veteran 44.4%. Counting draws as half a point, all four adjacent improvements met the registered confidence criterion on the fixed board and on the pooled Workshop layouts. Nine of 24 individual Workshop layouts had at least one reversal in the observed score order. The `midpoint study <experiments/midpoint_v5/README.rst>`_ includes the frozen protocol, checkpoints and complete outcomes.
+
 Three live examples to present
 ------------------------------
 

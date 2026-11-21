@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import math
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -9,6 +11,34 @@ import numpy as np
 
 FEATURE_COUNT = 32
 HIDDEN_UNITS = 16
+# Above this magnitude float64 spacing is at least one, so rounding a dot
+# product before subtracting the competing score can erase a meaningful logit.
+UNIT_SPACING = 2**52
+
+
+def _exact_dot(row, weights, bias=0):
+    return sum((Fraction(float(x)) * weight for x, weight in zip(row, weights) if x and weight), bias)
+
+
+def _extreme_hidden(rows, matrix, bias):
+    columns = [[Fraction(float(w)) for w in column] for column in matrix.T]
+    offsets = [Fraction(float(b)) for b in bias]
+    affine = np.empty((len(rows), len(offsets)))
+    # At ±20 float64 tanh has rounded to ±1. Clamp only after cancellation.
+    for i, row in enumerate(rows):
+        for j, (column, offset) in enumerate(zip(columns, offsets)):
+            value = _exact_dot(row, column, offset)
+            affine[i, j] = float(max(-20, min(20, value)))
+    return np.tanh(affine)
+
+
+def _extreme_centered_scores(hidden, output):
+    weights = [Fraction(float(w)) for w in output]
+    scores = [_exact_dot(row, weights) for row in hidden]
+    best = max(scores)
+    # exp(-750) rounds to zero. Center before narrowing to preserve small gaps
+    # even when two exact scores exceed the largest representable float64.
+    return np.array([float(max(-750, score - best)) for score in scores])
 
 
 class MaskedActor:
@@ -36,17 +66,37 @@ class MaskedActor:
         mask = np.asarray(observation["action_mask"])
         if features.ndim != 2 or features.shape[1] != FEATURE_COUNT or mask.shape != features.shape[:1]:
             raise ValueError("Supply one action-feature row per mask entry")
-        if not np.isfinite(features).all() or not np.all((mask == 0) | (mask == 1)):
-            raise ValueError("Invalid observation")
-        legal = np.flatnonzero(mask)
+        matrix, bias, output = self.params
+        # Validate finite inputs and screen both affine layers in one reduction.
+        # Read the current weights since the training loop updates them in place.
+        magnitudes = np.concatenate((features.ravel(), matrix.ravel(), bias, output))
+        np.abs(magnitudes, out=magnitudes)
+        largest = float(magnitudes.max())
+        legal = mask.nonzero()[0]
+        if not math.isfinite(largest) or np.count_nonzero(mask == 1) != legal.size:
+            raise ValueError("Invalid observation or actor parameters")
         if not legal.size:
             raise ValueError("No legal actions; check termination or reset")
         rows = features[legal]
-        matrix, bias, output = self.params
-        hidden = np.tanh(rows @ matrix + bias)
-        scores = hidden @ output
-        exp = np.exp(scores - scores.max())
-        return legal, rows, hidden, exp / exp.sum()
+        exact_hidden = exact_output = False
+        # With all magnitudes below 2**23, even 32 products plus bias stay below 2**52.
+        if largest >= 2**23:
+            hidden_bound = (float(np.abs(rows).max()) * float(np.abs(matrix).max()) * FEATURE_COUNT
+                            + float(np.abs(bias).max()))
+            exact_hidden = hidden_bound >= UNIT_SPACING
+            exact_output = float(np.abs(output).max()) * HIDDEN_UNITS >= UNIT_SPACING
+        if exact_hidden:
+            hidden = _extreme_hidden(rows, matrix, bias)
+        else:
+            hidden = np.tanh(rows @ matrix + bias)
+        if exact_output:
+            centered = _extreme_centered_scores(hidden, output)
+        else:
+            scores = hidden @ output
+            centered = scores - scores.max()
+        with np.errstate(under="ignore"):
+            exp = np.exp(centered)
+            return legal, rows, hidden, exp / exp.sum()
 
     def probabilities(self, observation):
         legal, _, _, p = self.forward(observation)

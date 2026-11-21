@@ -12,7 +12,7 @@ from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from demo import Handler, LIVE_RULES_VERSION, Server
+from demo import Handler, LINEUPS, LIVE_RULES_VERSION, Server
 
 
 class QuietRequests(Handler):
@@ -23,7 +23,7 @@ class QuietRequests(Handler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rules-version", type=int, default=LIVE_RULES_VERSION)
-    parser.add_argument("--lineup", choices=("tiers", "legacy", "gym"), default="tiers")
+    parser.add_argument("--lineup", choices=LINEUPS, default="tiers")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--policy-key")
     parser.add_argument("--reference-checkpoint", type=Path)

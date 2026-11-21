@@ -11,6 +11,7 @@ FOLDER = "stand-off-demo"
 CORE = (
     "demo.py",
     "calibrated_lineup.py",
+    "midpoint_lineup.py",
     "engine.py",
     "gym_env.py",
     "workshop.py",
@@ -22,6 +23,9 @@ CORE = (
     "experiments/external_gym/__init__.py",
     "experiments/external_gym/actor.py",
     "experiments/local_checkpoint_v5/results/candidate.json",
+    "experiments/midpoint_v5/protocol.rst",
+    "experiments/midpoint_v5/results/midpoints.json",
+    "experiments/midpoint_v5/results/summary.json",
     "experiments/middle_v5/protocol.rst",
     "experiments/middle_v5/results/policies.json",
     "experiments/middle_v5/results/evaluation.json",
@@ -55,6 +59,19 @@ http://127.0.0.1:8000 first and chooses a free port if it is busy. The viewer us
 local assets and runs battles live. Choose Rookie, Regular or Veteran and start a fight.
 For a matched comparison, keep the same seed and Reference side when switching
 opponents. Match series plays both seats. Stop the server with Ctrl+C.
+
+To compare five measured difficulty levels, run
+
+    python3 demo.py --lineup midpoints
+
+Lower midpoint averages Rookie and Regular. Upper midpoint averages Regular
+and Veteran. Both new policies use the same game rules and required no further training. Pick any
+opponent for a live match, or compare two in Match series. On the fixed board,
+opponent wins against Reference ranged from 6.0% for Rookie to 44.4% for Veteran
+in 1,024 games per opponent. Each midpoint fell between its neighbors.
+For a visible example, compare Regular and Upper midpoint on seed 876430005
+with Reference west. Start & step, then Step. B1 takes the stairs with Regular
+and walks to the barricade with Upper midpoint.
 
 To try the optional model trained to win outright, start the viewer with
 

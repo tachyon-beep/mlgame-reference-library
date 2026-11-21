@@ -24,6 +24,7 @@ from spectator_policies import (descriptor, local_checkpoint, model_provenance, 
 
 ROOT = Path(__file__).resolve().parent
 LIVE_RULES_VERSION = AMMO_RULES_VERSION
+LINEUPS = ("tiers", "legacy", "gym", "midpoints")
 EVALUATIONS = {3: "evaluation.json", 4: "evaluation-v4.json", 5: "v5/evaluation.json"}
 MAX_REPLAY_BYTES = 8 * 1024 * 1024
 MAX_REPLAY_DECISIONS = 512
@@ -110,7 +111,7 @@ def _identify_series(models, catalog, lineup):
     identity = json.dumps([rules, descriptors], sort_keys=True, separators=(",", ":"), allow_nan=False)
     catalog["series_identity"] = hashlib.sha256(identity.encode()).hexdigest()
     catalog["lineup"] = lineup
-    if lineup == "tiers" and rules == 5:
+    if lineup in ("tiers", "midpoints") and rules == 5:
         from calibrated_lineup import POLICIES_SHA256
         pack_sha = POLICIES_SHA256
     else:
@@ -123,12 +124,17 @@ def _identify_series(models, catalog, lineup):
             source = row["checkpoint"]
             entry.update(file=source["file"], key=source["key"], checkpoint_sha256=source["file_sha256"])
         elif entry["type"] == "linear":
-            entry["checkpoint_sha256"] = pack_sha
+            entry["checkpoint_sha256"] = row.get("source_pack_sha256", pack_sha)
         policies[key] = entry
     catalog["policy_provenance"] = policies
 
 
 def _installed_lineup(rules_version, lineup):
+    if lineup == "midpoints":
+        if rules_version != 5:
+            raise ValueError("The midpoint lineup requires rules v5")
+        from midpoint_lineup import load_lineup
+        return load_lineup()
     if lineup == "tiers" and rules_version == 5:
         from calibrated_lineup import load_lineup
         return load_lineup()
@@ -465,7 +471,7 @@ def verify_series(document, rules_version=None, lineup=None, *, participants_onl
     rules, name = document.get("rules_version"), document.get("lineup")
     if document.get("arena") != "demo" or type(rules) is not int or rules not in EVALUATIONS:
         raise ValueError("Expected the fixed demo arena and a supported rules version")
-    if name not in ("tiers", "legacy", "gym"):
+    if name not in LINEUPS:
         raise ValueError("Unknown series lineup")
     if (lineup is not None and lineup != name) or (rules_version is not None and rules_version != rules):
         raise ValueError("Selected lineup or rules version differs from the series")
@@ -703,8 +709,8 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, help="Listen on this loopback port (0 chooses a free port; default: try 8000)")
-    parser.add_argument("--lineup", choices=("tiers", "legacy", "gym"),
-                        help="current difficulty checkpoints, original tier pack or external Gymnasium learner")
+    parser.add_argument("--lineup", choices=LINEUPS,
+                        help="three difficulty tiers (default), original pack, external Gym learner or five midpoint-study policies")
     parser.add_argument("--checkpoint", type=Path, metavar="PACK.json",
                         help="add a local linear or Gym actor checkpoint (use --play local for a terminal game)")
     parser.add_argument("--policy-key", help="linear policy name or Gym replica:stage; required for multiple entries")
