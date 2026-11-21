@@ -14,6 +14,13 @@ For the training demonstration, use the Gym archive with NumPy and run ``python3
 
 On the sprint host a persistent Chromium projector is playing release ``23a20f9`` at 1×. Its event log and verified replay files are in ``/tmp/necro-native-projector-0SNhbW/sustained/``. The first match began at 07:38 UTC. The runner stops starting fights at 11:00 UTC and closes by 11:05 UTC. The other endurance logs below cover separate builds and lineups.
 
+Human rules wiki
+----------------
+
+The `Neutral Rules Wiki <https://chatgpt.com/space/page_7fb17566524c81919bfd14a29a80f046>`_ is a separate private reader Page. It opens with turn order, action costs, ending an activation and dice thresholds. New sessions should read the saved Page and this handoff before expanding it. The first entries were checked against the neutral procedures for readiness, alternating activations, action budgets and characteristic checks. Movement and facing are the next reader questions.
+
+Use only abstract conditions, values and outcomes from reviewed neutral records. Compose each explanation and example independently. Keep traceability in the private engineering materials. Exclude extracts, illustrations, setting names, source links, review labels, file attachments and embedded assets from the reader Page. There is no automatic corpus import. Before adding an entry, check its mechanics and review the proposed wording and examples. After writing, read the Page back and compare all changed blocks with the reviewed draft.
+
 Reproduction notes
 ------------------
 
