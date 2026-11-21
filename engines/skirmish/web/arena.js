@@ -766,10 +766,16 @@ function recoveryDice(event,legal){
   return "";
 }
 function lastToughnessPoint(event,state){
-  const injury=event?.injuries?.find(i=>i.result==="flesh_wound"&&i.removed===true&&
-    i.toughness_before===1&&i.toughness_after===0);
+  const injury=event?.injuries?.find(i=>i.result==="flesh_wound");
   const fighter=injury&&state.fighters.find(f=>f.id===injury.fighter);
-  return fighter?fighter.name+" lost their last Toughness point (1 → 0).":"";
+  if(!fighter)return "";
+  if(injury.removed===true&&injury.toughness_before===1&&injury.toughness_after===0)
+    return fighter.name+" lost their last Toughness point (1 → 0).";
+  if(injury.removed===false&&injury.toughness_before===2&&injury.toughness_after===1&&
+      fighter.alive&&fighter.toughness===1&&state.fighters.every(f=>f.team!==fighter.team||f===fighter||f.alive===false)){
+    return names()[fighter.team]+"’s last fighter, "+fighter.name+", has 1 Toughness. One more flesh wound takes "+fighter.name+" out.";
+  }
+  return "";
 }
 function shotRolls(event){
   if(!["shoot","blind_fire"].includes(event?.kind)||!event.rolls?.length)return "";

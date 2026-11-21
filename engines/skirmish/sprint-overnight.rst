@@ -35,3 +35,8 @@ Reading the climb on the board
 ------------------------------
 
 In the different-seed ×1 opening, B1 climbs the eastern ladder at decision two. On a phone, the board highlighted the climb in orange while the LADDER sign pointed across the board to the unused western ladder. The current archives place the sign on the active climb. Following a particular fighter's trail gives that fighter's connector priority. With neither an active climb nor a trail for that connector type, the board uses its ordinary reference sign.
+
+Following the last fighter
+--------------------------
+
+In the three-game rehearsal, seed 223232959553753 put Reference west against Veteran ×0. At decision 65 B1 was the last Veteran fighter. A flesh wound took B1 from two Toughness to one. In the current viewer the caption explains that a further flesh wound would remove B1. Step again. A2 hits but fails to wound, and at decision 68 B1 blind-fires and seriously injures A1. The Veteran policy gave that attack one chance in five. The shot then needed a 5+ to hit. B1 survived until the round-limit draw.
