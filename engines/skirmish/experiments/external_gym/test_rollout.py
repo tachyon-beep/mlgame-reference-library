@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 try:
-    from .rollout import action_label, main
+    from .rollout import action_label, describe_actions, main
 except ModuleNotFoundError as error:
     if error.name != "numpy":
         raise
@@ -67,3 +67,19 @@ class ObservationReportTests(unittest.TestCase):
         self.assertEqual(label("recover", None), "A1 · Recover alone")
         self.assertEqual(label("recover", 1), "A1 · Get assistance from A2")
         self.assertEqual(label("choose_injury", 1), "A1 · Keep die 2")
+        dice = [{"roll": 6, "status": "out of action"}, {"roll": 3, "status": "seriously injured"}]
+        self.assertEqual(action_label({"fighter": 1, "kind": "choose_injury", "target": 1}, {}, dice),
+                         "A2 · Keep die 2 · rolled 3 (seriously injured)")
+        self.assertEqual(action_label({"fighter": 1, "kind": "hold", "target": None}, {}, dice),
+                         "A2 · Hold position")
+
+    def test_action_report_uses_optional_recovery_metadata_without_relabelling_slots(self):
+        observation = {"format": "underhive-observation-v1", "decision": 74, "action_mask": [1, 1],
+                       "actions": [{"fighter": 1, "kind": "choose_injury", "target": i} for i in (0, 1)]}
+        identity = {"replica": 516101, "stage": "trained", "model_sha256": "model", "checkpoint_sha256": "pack"}
+        old = describe_actions(observation, [0.4, 0.6], 0, identity)
+        observation["recovery_dice"] = [{"roll": 6, "status": "out of action"},
+                                        {"roll": 3, "status": "seriously injured"}]
+        new = describe_actions(observation, [0.4, 0.6], 0, identity)
+        self.assertEqual(new, old.replace("Keep die 1", "Keep die 1 · rolled 6 (out of action)")
+                                 .replace("Keep die 2", "Keep die 2 · rolled 3 (seriously injured)"))

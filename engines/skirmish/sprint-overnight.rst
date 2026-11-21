@@ -318,3 +318,12 @@ Guided exhibition opening
 -------------------------
 
 The `Gym exhibition presenter <http://127.0.0.1:8006/>`_ serves the packaged Gym viewer on this host until the sprint cutoff. Its archive SHA-256 is ``6d4f2731fabf3d4a46f038a49a7a314f5f792702879e9e612bfaf20204c9e272``. **Compare live openings** starts a new live match and pauses when B1 arrives at East quay. At ×1 the policy gave East barricade 81.4% and the East gantry ladder 9.0%. On this seed it took the ladder. The mobile browser check verified the first position, each sampled action and prediction retention after refresh on the running presenter.
+
+When a teammate helps and the policy still loses the fighter
+----------------------------------------------------------
+
+One live exhibition game offers a short audience prediction about teamwork. Open the `assisted recovery <http://127.0.0.1:8006/?opponent=scale_75&seed=16597418144678&reference_side=0&series_identity=080405eccd88954c34ec651afd47902b201f98f74cefd7b8619d410b9fda0b2a&decision=66&choice=%5B2%2C%22recover%22%2C3%5D>`_ and select **Play to decision 66**. B2 helps B1. Both dice are visible. Under **Available actions**, predict which die Veteran ×0.75 will keep, then press **Step**.
+
+In this game, keeping the 2 leaves B1 on the board with one Toughness. Keeping the 6 removes B1. The opponent assigned 73.1% to keeping the 2 and 26.9% to keeping the 6. It sampled the 6. Both immediate outcomes were verified by applying the two legal choices to copies of the same pre-choice engine state. The live phone viewer reproduced the actual removal and recorded the spectator's prediction.
+
+The `independent recovery study <experiments/team_support_v5/recovery_choice/README.rst>`_ tested the original Gym team on 140 menus where exactly one die kept the patient on the board. Training raised the probability given to that die from 44.30% to 54.87%. In the first study fixture the portable scorer identified both the roll and its immediate consequence for each option. All 140 menus were checked against verified replays. The result concerns this checkpoint pair's preference on those menus.

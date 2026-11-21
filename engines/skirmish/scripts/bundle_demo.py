@@ -313,6 +313,11 @@ with its checkpoint probability. The arrow marks a fresh sample.
 
     python3 -m experiments.external_gym.rollout --observation decision.json --show-actions
 
+For an assisted recovery, launch python3 demo.py --lineup scales. Choose
+Veteran ×0.75, Reference east and seed 3568180008. Save the observation at
+decision 74. Run the scorer above with --stage initial and --stage trained
+to compare the probabilities assigned to the same two visible dice.
+
 To train your own team from a different initialization, choose a replica seed
 and a new directory. The seed identifies both the initial and trained stages.
 Evaluate the team on held-out layouts, then watch it play the five Veteran

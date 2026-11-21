@@ -404,9 +404,23 @@ def export_observation(game, sequence):
     actions = game.legal_actions()
     node_labels = {a["target"]: game.map.nodes[a["target"]]["label"] for a in actions
                    if a["kind"] in ("move", "crawl")}
-    return {"format": "underhive-observation-v1", "rules_version": game.rules_version,
-            "decision": sequence, "side": game.turn, "feature_names": list(game.feature_names),
-            "actions": actions, "node_labels": node_labels, "features": rows, "action_mask": observation["action_mask"]}
+    exported = {"format": "underhive-observation-v1", "rules_version": game.rules_version,
+                "decision": sequence, "side": game.turn, "feature_names": list(game.feature_names),
+                "actions": actions, "node_labels": node_labels, "features": rows, "action_mask": observation["action_mask"]}
+    if game.recovery and game.recovery["rolls"]:
+        # The helper has already rolled. Describe both options before either is kept.
+        dice = []
+        survives = game.feature_names.index("recovery_survives")
+        for action, row in zip(actions, rows):
+            roll = game.recovery["rolls"][action["target"]]
+            face = game._injury_face(roll)
+            if face == "flesh_wound":
+                status = "pinned" if row[survives] else "out of action after losing last Toughness"
+            else:
+                status = "seriously injured" if face == "serious_injury" else "out of action"
+            dice.append({"roll": roll, "status": status})
+        exported["recovery_dice"] = dice
+    return exported
 
 
 def shot_previews(game, state, legal):

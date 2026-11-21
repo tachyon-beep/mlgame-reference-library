@@ -31,6 +31,8 @@ Run the examples from the repository root with the supplied rules-v5 pack in art
    /tmp/underhive-client/bin/python -m experiments.external_gym.rollout --seed 4321 --opponent veteran --export-opening /tmp/opening.json
    /tmp/underhive-client/bin/python -m experiments.external_gym.rollout --seed 4321 --observation /tmp/opening.json
 
+For a team recovery example, use the five Veteran scales with the original Reference east, seed 3568180008 and Veteran ×0.75. Save the observation at decision 74. Compare ``--stage initial`` and ``--stage trained`` with ``--observation decision.json --show-actions``. Both score the same two dice. The trained checkpoint assigns 55.86% to keeping A2 on the board with a serious injury, and the initial checkpoint assigns 45.66%. The `recovery choice study <../team_support_v5/recovery_choice/README.rst>`_ measures this preference across 140 decisions.
+
 The first rollout starts a live game and writes its opening observation. The second command accepts that ordinary JSON file, samples a slot, and prints all 48 probabilities. The shipped checkpoint contains the trained and initial weights for replicas 516101, 516103 and 516107. To repeat a rollout with the control model use --stage initial. To verify the frozen file add --expected-sha256 80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef.
 
 Inference API

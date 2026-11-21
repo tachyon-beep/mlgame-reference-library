@@ -17,7 +17,7 @@ def fighter_label(fighter):
     return f"fighter {fighter}"
 
 
-def action_label(action, nodes):
+def action_label(action, nodes, recovery_dice=None):
     kind, target = action["kind"], action["target"]
     if kind in ("move", "crawl"):
         verb = f"{kind.capitalize()} to {nodes.get(target, f'node {target}')}"
@@ -27,6 +27,11 @@ def action_label(action, nodes):
         verb = "Recover alone" if target is None else f"Get assistance from {fighter_label(target)}"
     elif kind == "choose_injury":
         verb = f"Keep die {target + 1}"
+        if recovery_dice is not None:
+            if not isinstance(recovery_dice, list) or not 0 <= target < len(recovery_dice):
+                raise ValueError("Missing die in recovery_dice")
+            die = recovery_dice[target]
+            verb += f" · rolled {die['roll']} ({die['status']})"
     else:
         verb = {"stand_up": "Stand up", "hold": "Hold position", "aim": "Aim", "reload": "Reload rifle"}[kind]
     return f"{fighter_label(action['fighter'])} · {verb}"
@@ -49,7 +54,7 @@ def describe_actions(observation, probabilities, slot, identity):
         "Slot  Checkpoint probability  Legal action",
     ]
     for index, action in enumerate(actions):
-        label = action_label(action, nodes)
+        label = action_label(action, nodes, observation.get("recovery_dice"))
         mark = "  ← fresh checkpoint sample" if index == slot else ""
         lines.append(f"{index:>4}  {probabilities[index]:>22.3%}  {label}{mark}")
     lines.append("The pre-action observation does not include the recorded choice.")

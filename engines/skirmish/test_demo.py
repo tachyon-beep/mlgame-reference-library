@@ -217,6 +217,26 @@ class DemoIntegrationTests(unittest.TestCase):
             self.assertEqual(obs["node_labels"]["east"], label)
             destinations = {a["target"] for a in obs["actions"] if a["kind"] in ("crawl", "move")}
             self.assertEqual(set(obs["node_labels"]), destinations)
+            self.assertNotIn("recovery_dice", obs)
+
+    def test_recovery_observation_shows_each_prechoice_roll_and_immediate_status(self):
+        models, _ = lineup_for(5, "scales")
+        match = Match("scale_75", 3568180008, models, rules_version=5, reference_side=1)
+        for _ in range(74):
+            match.advance(None)
+        game = match.before_decision(74)
+        obs = export_observation(game, 74)
+        self.assertEqual(obs["recovery_dice"], [{"roll": 6, "status": "out of action"},
+                                                {"roll": 3, "status": "seriously injured"}])
+        self.assertEqual(obs, replay_observation(match.replay(), 74))
+        self.assertNotIn("recovery_dice", export_observation(match.before_decision(73), 73))
+        for toughness, expected in [(2, "pinned"), (1, "out of action after losing last Toughness")]:
+            game = match.before_decision(74)
+            game.recovery["rolls"][0] = 1
+            game.fighters[game.recovery["fighter"]]["toughness"] = toughness
+            before = game.snapshot()
+            self.assertEqual(export_observation(game, 74)["recovery_dice"][0], {"roll": 1, "status": expected})
+            self.assertEqual(game.snapshot(), before)
 
     def test_archive_comparison_uses_recorded_seat_and_installed_content(self):
         from spectator_policies import model_provenance
