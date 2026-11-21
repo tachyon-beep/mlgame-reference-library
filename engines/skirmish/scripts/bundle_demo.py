@@ -225,6 +225,17 @@ Open Compare before and after training. Choose Before training, then After
 3,072 games. Each checkpoint plays its first decision live from the same
 position, with Reference west. Gymnasium is optional for spectators.
 
+To watch one trained player choose two different routes, run
+
+    python3 demo.py --lineup scales --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained
+
+Select Veteran ×0 and keep Reference west. Enter seed 131736972230440 and
+choose Start & step. A1 reaches West quay. Predict its next route, then Step.
+Repeat on seed 58728128733119, stepping to decision three to reach the quay.
+Both games offer A1 the same five actions at the same probabilities. One
+more Step shows which route A1 takes. In Inspect decision, open How the
+actions scored to compare the played move with the other route.
+
 To compare two checkpoints you supply against the same Reference, run
 
     python3 scale_checkpoint.py experiments/external_gym/results/actors.json --policy-key 516101:trained --scale 0.5 --output gym-half.json
