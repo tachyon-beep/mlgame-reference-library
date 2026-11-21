@@ -1513,12 +1513,14 @@ async function initialize(){
     if(setup.has("series_identity")||setup.has("decision")){
       seriesBinding={identity:setup.get("series_identity")};
       const jump=setup.has("decision"),number=Number(setup.get("decision")),choice=setup.get("choice"),event=setup.get("event");
-      if(!validSeed(seed)||String(Number(seed))!==seed||!opponentById(setup.get("opponent"))||
+      if(!validSeed(seed)||String(Number(seed))!==seed||!setup.get("opponent")||
         !["0","1"].includes(setup.get("reference_side"))||(jump&&(!/^[1-9]\d*$/.test(setup.get("decision"))||
           !Number.isSafeInteger(number)||number>512||(!choice&&!event)))){
-        seriesBinding.error="Invalid series link. Open the game from Match series.";
+        seriesBinding.error="Invalid game link. Reopen the original fixture or decision link.";
       }else if(seriesBinding.identity!==policies.series_identity){
-        seriesBinding.error="The installed checkpoints or rules differ from this series. Run a new series to replay this pairing.";
+        seriesBinding.error="The installed checkpoints or rules differ from this game. Start the viewer with the original lineup and checkpoint options, then reopen this link.";
+      }else if(!opponentById(setup.get("opponent"))){
+        seriesBinding.error="Invalid opponent for this lineup. Reopen the original fixture or decision link.";
       }else if(jump){
         const opponent=setup.get("opponent"),study=pairedOpenings.scales;
         const predict=setup.get("predict")==="1"&&sharedSide===0&&policies.series_identity===study.identity&&

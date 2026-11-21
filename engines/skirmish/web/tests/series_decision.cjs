@@ -95,6 +95,15 @@ async function run(){
       await invalid.goto(bad.href);await invalid.locator("#error").filter({hasText:msg}).waitFor();
       assert.equal(await invalid.locator("#linked-decision").isVisible(),false);
     }
+    const otherLineup=new URL(savedURL);
+    otherLineup.searchParams.set("opponent","Calibrated");
+    otherLineup.searchParams.set("series_identity","other-lineup");
+    otherLineup.searchParams.delete("decision");
+    otherLineup.searchParams.delete("choice");
+    await invalid.goto(otherLineup.href);
+    await invalid.locator("#error").filter({hasText:"Start the viewer with the original lineup and checkpoint options"}).waitFor();
+    assert.ok(await invalid.locator("#fight").isDisabled());
+    assert.ok(await invalid.locator("#step").isDisabled());
     assert.equal(starts,0);
     const drift=new URL(savedURL);drift.searchParams.set("choice",JSON.stringify([3,"hold",null]));
     await invalid.goto(drift.href);await invalid.locator("#linked-decision").click();
