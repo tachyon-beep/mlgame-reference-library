@@ -784,7 +784,17 @@ function displayBreakdown(data,pre,explicit){
     numeric_limit:"Numerical precision prevents a reliable per-feature score breakdown for this decision."
   };
   if(data.status!=="ok"){
+    if(data.status==="numeric_limit"&&data.identical_inputs===true){
+      const p=data.chosen.probability,q=data.alternative?.probability;
+      const rounded=[p,q].every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&percentText(p)===percentText(q);
+      paragraph("The two actions have identical input features."+
+        (rounded?" Both recorded probabilities display as "+percentText(p)+".":""));
+    }
     paragraph(unavailable[data.status]??"Score breakdown unavailable for this decision.");return;
+  }
+  if(!data.terms.length){
+    paragraph("The two actions have identical input features, so this policy gives them equal chances.");
+    return;
   }
   const direction=value=>value>0?"Higher for selected":value<0?"Higher for alternative":"Equal";
   const neural=data.method==="integrated_gradients";
@@ -792,7 +802,6 @@ function displayBreakdown(data,pre,explicit){
     paragraph("Neural log-score difference (selected minus alternative) "+signedScore(data.gap)+" · "+direction(data.gap));
     paragraph("We use integrated gradients to split the log-score difference among the inputs. We follow a straight line from the alternative inputs to the selected inputs, including fractional values between them. Positive contributions favour the selected action. The policy samples at random using the displayed chances.");
   }else paragraph("Net weighted score difference (selected minus alternative) "+signedScore(data.gap)+" · "+direction(data.gap));
-  if(!data.terms.length){paragraph("The two actions have identical input features.");return}
   const table=document.createElement("table");table.className="score-terms";
   table.createCaption().textContent=neural?"Input values and contributions to the neural log-score difference":"Weighted contributions to the score difference";
   const header=table.createTHead().insertRow();

@@ -57,6 +57,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
     assert.equal(await output.locator("table").count(),0);
     await picker.selectOption("");resume();await output.getByText(/^Most likely alternative — A2/).waitFor();
     await page.locator("#decision-position").fill("41");assert.ok(await picker.isHidden());
-    console.log("Verified selected legal alternative, focus, phone layout, rapid reset, seek and archived comparison for #42.");
+    await page.goto(new URL("/?opponent=scale_0&seed=216249992380840&reference_side=0",base).href);
+    await page.getByRole("button",{name:"Start & step"}).click();await at(1);
+    for(let i=2;i<=22;i++){await page.locator("#step").click();await at(i)}
+    await open();await picker.selectOption("1");
+    await output.getByText(/^Your alternative — A1 · Move to West quay/).waitFor();
+    assert.match(await output.innerText(),/identical input features.*equal chances/);
+    assert.doesNotMatch(await output.innerText(),/integrated gradients/i);
+    console.log("Verified identical-input moves and selected legal alternative, focus, phone layout, rapid reset, seek and archived comparison for #42.");
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

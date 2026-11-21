@@ -351,3 +351,8 @@ Historical recordings in the current viewer
 The standard archive at ``578e0fc`` opened three historical games in Chromium. Rules v1 seed 42 ended at decision 41, v2 seed 79 at 33, and v4 seed 82769134 at 75. The browser and CLI agreed on nine observation exports taken near the beginning, middle and end of each recording. All had 48 action slots, with 11, 16 and 28 features respectively for the three rules versions. The v4 fixture came from the exporter at ``bf12744``. Each recording could be stepped through in review mode.
 
 For a developer asking about training cost, the `timed two-board example <experiments/external_gym/README.rst>`_ took about 19 seconds of fit and launch time to show the newly trained team's first action on this prepared desktop. Three single-worker runs produced identical models. The optional evaluation added a median 7.62 seconds.
+
+When two routes look the same to the policy
+------------------------------------------
+
+At decision 22 of Gym exhibition seed 216249992380840, Reference west against Veteran ×0, A1 moves to West stairwell. Open **Inspect decision → How the actions scored** and select West quay as the alternative. The board shows distinct destinations. The model received exactly the same 32 input values for those two actions and assigned each 10.4% probability. The inspector now states that directly. A separate `route input audit <experiments/external_gym/route_inputs/README.rst>`_ checks the original 34-game exhibition.

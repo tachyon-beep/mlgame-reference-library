@@ -220,6 +220,8 @@ class NetworkPolicy:
                 (summed > 0) != (p > q) or (summed < 0) != (p < q) or
                 (gap > 0) != (p > q) or (gap < 0) != (p < q) or
                 abs(gap - observed) > tolerance or abs(summed - gap) > tolerance):
+            if np.array_equal(x, y):
+                return {"status": "numeric_limit", "identical_inputs": True}
             return {"status": "numeric_limit"}
         terms = [dict(feature=name, chosen_value=float(x[k]), alternative_value=float(y[k]),
                       contribution=float(contributions[k]))

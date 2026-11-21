@@ -239,7 +239,35 @@ class ScoreBreakdownTests(unittest.TestCase):
         for args in (([1.],[0.],[1.],25,1), ([1.],[-1.],[1.],0,1000), ([1.],[0.],[1e30]), ([1.,0.],[0.,1.],[1e6,1e6],-1e6,1e6)):
             limited = compare(*args)
             self.assertEqual((limited["status"],limited["gap"],limited["terms"]), ("numeric_limit",None,[]))
+            self.assertNotIn("identical_inputs", limited)
             json.dumps(limited,allow_nan=False)
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy required for the Gym actor")
+    def test_exhibition_equal_inputs_and_recorded_probability_rounding(self):
+        from pathlib import Path
+        from demo import replay_observation
+        pack = Path(__file__).resolve().parent / "experiments/external_gym/results/actors.json"
+        models, _ = lineup_for(5, "scales", reference_checkpoint=pack, reference_key="516101:trained")
+        match = Match("scale_50", 68985817261236, models, rules_version=5)
+        for _ in range(8):
+            match.advance(None)
+        replay = match.replay()
+        obs = replay_observation(replay, 8)
+        self.assertEqual(obs["features"][1], obs["features"][2])
+        result = match.breakdown(8, 1)
+        self.assertEqual(result, replay_breakdown(replay, 8, 1))
+        self.assertEqual(result["chosen"]["action"]["target"], "ramp")
+        self.assertEqual(result["alternative"]["action"]["target"], "quay")
+        p, q = (result[key]["probability"] for key in ("chosen", "alternative"))
+        self.assertEqual(f"{100*p:.1f}", "35.4")
+        self.assertEqual(f"{100*q:.1f}", "35.4")
+        if p != q:  # BLAS kernels can round identical rows differently across slots.
+            self.assertEqual(result["status"], "numeric_limit")
+            self.assertIs(result.get("identical_inputs"), True)
+            self.assertIsNone(result["gap"])
+        else:
+            self.assertEqual((result["status"], result["gap"]), ("ok", 0))
+        self.assertEqual(result["terms"], [])
 
     def test_extreme_finite_weights_and_numerically_lost_or_saturated_differences(self):
         class Position:

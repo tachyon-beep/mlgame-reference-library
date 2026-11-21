@@ -1,0 +1,507 @@
+{
+  "ledger_sha256": "1c52580b73d80f259e0bd4df5bf527a70a3844923bbcf4ad0acfee0fe309675c",
+  "player_model_sha256": "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+  "replay_sha256_matches": 34,
+  "all_decisions": 3039,
+  "counts": {
+    "player_menus": 1537,
+    "selected_moves": 507,
+    "multi_destination_menus": 1086,
+    "equal_input_menus": 427,
+    "selected_equal_input_moves": 103
+  },
+  "games_with_equal_input": 34,
+  "games_with_selected_equal_input_move": 33,
+  "first_multi_destination": {
+    "n": 1,
+    "seed": 216249992380840,
+    "decision": 1
+  },
+  "first_equal_input": {
+    "n": 1,
+    "seed": 216249992380840,
+    "opponent": "scale_0",
+    "player_side": 0,
+    "decision": 1,
+    "first_pair": [
+      {
+        "slot": 1,
+        "fighter": "A1",
+        "origin": "a0",
+        "target": "quay",
+        "label": "West quay",
+        "coordinates": [
+          1.6,
+          3.9,
+          0
+        ],
+        "route": "walk",
+        "probability": 0.15060923367642565,
+        "onward_elevation_routes": {
+          "West gantry": "ladder"
+        }
+      },
+      {
+        "slot": 2,
+        "fighter": "A1",
+        "origin": "a0",
+        "target": "ramp",
+        "label": "West stairwell",
+        "coordinates": [
+          2.1,
+          2.55,
+          0
+        ],
+        "route": "walk",
+        "probability": 0.15060923367642565,
+        "onward_elevation_routes": {
+          "West platform": "stairs"
+        }
+      }
+    ],
+    "row_sha256": "b105e67a9607d6ad573be90d2e76a21486e1b5d45433064efacd50d5641ba47a",
+    "equal_row": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "feature_names": [
+      "bias",
+      "shoot",
+      "hold",
+      "move",
+      "hit_chance",
+      "cover",
+      "height",
+      "closing",
+      "enemy_in_range",
+      "incoming",
+      "crossfire",
+      "aim",
+      "stand_up",
+      "blind_fire",
+      "actor_pinned",
+      "target_pinned",
+      "crawl",
+      "actor_serious",
+      "target_serious",
+      "wound_chance",
+      "recover",
+      "assisted",
+      "choose_injury",
+      "recovery_survives",
+      "recovery_mobile",
+      "ally_aid_position",
+      "aim_shot_opportunity",
+      "move_shot_opportunity",
+      "reload",
+      "actor_out_of_ammo",
+      "target_out_of_ammo",
+      "reload_shot_opportunity"
+    ],
+    "legal_actions": 7,
+    "sampled_action": {
+      "fighter": 1,
+      "kind": "aim",
+      "target": null
+    },
+    "sampled_caption": "A2 takes aim.",
+    "sampled_probability": 0.1500079036862087
+  },
+  "identical_row_pair_counts": {
+    "exact_input_pairs": 440,
+    "exactly_equal_recorded_probabilities": 420,
+    "differing_probability_pairs_with_member_selected": 8
+  },
+  "max_probability_difference_on_identical_rows": 5.551115123125783e-17,
+  "first_lastbit_pair": {
+    "n": 3,
+    "seed": 68985817261236,
+    "opponent": "scale_50",
+    "decision": 8,
+    "slots": [
+      1,
+      2
+    ],
+    "targets": [
+      "quay",
+      "ramp"
+    ],
+    "probabilities": [
+      0.3541274339042371,
+      0.3541274339042372
+    ],
+    "sampled_slot": 2
+  },
+  "by_game": [
+    {
+      "n": 1,
+      "seed": 216249992380840,
+      "opponent": "scale_0",
+      "player_menus": 66,
+      "selected_moves": 22,
+      "multi_destination_menus": 46,
+      "equal_input_menus": 17,
+      "selected_equal_input_moves": 3
+    },
+    {
+      "n": 2,
+      "seed": 28088854854744,
+      "opponent": "scale_25",
+      "player_menus": 60,
+      "selected_moves": 22,
+      "multi_destination_menus": 46,
+      "equal_input_menus": 9,
+      "selected_equal_input_moves": 3
+    },
+    {
+      "n": 3,
+      "seed": 68985817261236,
+      "opponent": "scale_50",
+      "player_menus": 31,
+      "selected_moves": 10,
+      "multi_destination_menus": 27,
+      "equal_input_menus": 14,
+      "selected_equal_input_moves": 3
+    },
+    {
+      "n": 4,
+      "seed": 64269450532251,
+      "opponent": "scale_75",
+      "player_menus": 41,
+      "selected_moves": 14,
+      "multi_destination_menus": 30,
+      "equal_input_menus": 8,
+      "selected_equal_input_moves": 3
+    },
+    {
+      "n": 5,
+      "seed": 202494607406293,
+      "opponent": "scale_100",
+      "player_menus": 33,
+      "selected_moves": 14,
+      "multi_destination_menus": 22,
+      "equal_input_menus": 13,
+      "selected_equal_input_moves": 4
+    },
+    {
+      "n": 6,
+      "seed": 93042450960407,
+      "opponent": "scale_0",
+      "player_menus": 32,
+      "selected_moves": 14,
+      "multi_destination_menus": 29,
+      "equal_input_menus": 19,
+      "selected_equal_input_moves": 5
+    },
+    {
+      "n": 7,
+      "seed": 55806536126431,
+      "opponent": "scale_25",
+      "player_menus": 48,
+      "selected_moves": 18,
+      "multi_destination_menus": 40,
+      "equal_input_menus": 19,
+      "selected_equal_input_moves": 5
+    },
+    {
+      "n": 8,
+      "seed": 251553932361179,
+      "opponent": "scale_50",
+      "player_menus": 26,
+      "selected_moves": 7,
+      "multi_destination_menus": 12,
+      "equal_input_menus": 5,
+      "selected_equal_input_moves": 1
+    },
+    {
+      "n": 9,
+      "seed": 16597418144678,
+      "opponent": "scale_75",
+      "player_menus": 58,
+      "selected_moves": 25,
+      "multi_destination_menus": 40,
+      "equal_input_menus": 12,
+      "selected_equal_input_moves": 5
+    },
+    {
+      "n": 10,
+      "seed": 269238176101636,
+      "opponent": "scale_100",
+      "player_menus": 65,
+      "selected_moves": 22,
+      "multi_destination_menus": 49,
+      "equal_input_menus": 23,
+      "selected_equal_input_moves": 6
+    },
+    {
+      "n": 11,
+      "seed": 225180872601862,
+      "opponent": "scale_0",
+      "player_menus": 61,
+      "selected_moves": 21,
+      "multi_destination_menus": 48,
+      "equal_input_menus": 16,
+      "selected_equal_input_moves": 1
+    },
+    {
+      "n": 12,
+      "seed": 36480573257949,
+      "opponent": "scale_25",
+      "player_menus": 44,
+      "selected_moves": 9,
+      "multi_destination_menus": 22,
+      "equal_input_menus": 10,
+      "selected_equal_input_moves": 2
+    },
+    {
+      "n": 13,
+      "seed": 170772432907933,
+      "opponent": "scale_50",
+      "player_menus": 41,
+      "selected_moves": 8,
+      "multi_destination_menus": 20,
+      "equal_input_menus": 7,
+      "selected_equal_input_moves": 2
+    },
+    {
+      "n": 14,
+      "seed": 152391550895600,
+      "opponent": "scale_75",
+      "player_menus": 67,
+      "selected_moves": 24,
+      "multi_destination_menus": 55,
+      "equal_input_menus": 9,
+      "selected_equal_input_moves": 3
+    },
+    {
+      "n": 15,
+      "seed": 172888498844057,
+      "opponent": "scale_100",
+      "player_menus": 53,
+      "selected_moves": 19,
+      "multi_destination_menus": 35,
+      "equal_input_menus": 12,
+      "selected_equal_input_moves": 3
+    },
+    {
+      "n": 16,
+      "seed": 58677501329625,
+      "opponent": "scale_0",
+      "player_menus": 67,
+      "selected_moves": 34,
+      "multi_destination_menus": 58,
+      "equal_input_menus": 23,
+      "selected_equal_input_moves": 8
+    },
+    {
+      "n": 17,
+      "seed": 126425318460704,
+      "opponent": "scale_25",
+      "player_menus": 27,
+      "selected_moves": 9,
+      "multi_destination_menus": 20,
+      "equal_input_menus": 6,
+      "selected_equal_input_moves": 1
+    },
+    {
+      "n": 18,
+      "seed": 34404847019713,
+      "opponent": "scale_50",
+      "player_menus": 52,
+      "selected_moves": 21,
+      "multi_destination_menus": 39,
+      "equal_input_menus": 11,
+      "selected_equal_input_moves": 5
+    },
+    {
+      "n": 19,
+      "seed": 146350374948188,
+      "opponent": "scale_75",
+      "player_menus": 36,
+      "selected_moves": 12,
+      "multi_destination_menus": 24,
+      "equal_input_menus": 15,
+      "selected_equal_input_moves": 4
+    },
+    {
+      "n": 20,
+      "seed": 242610037634124,
+      "opponent": "scale_100",
+      "player_menus": 29,
+      "selected_moves": 7,
+      "multi_destination_menus": 17,
+      "equal_input_menus": 6,
+      "selected_equal_input_moves": 1
+    },
+    {
+      "n": 21,
+      "seed": 95509159006987,
+      "opponent": "scale_0",
+      "player_menus": 64,
+      "selected_moves": 20,
+      "multi_destination_menus": 54,
+      "equal_input_menus": 36,
+      "selected_equal_input_moves": 3
+    },
+    {
+      "n": 22,
+      "seed": 206999134665665,
+      "opponent": "scale_25",
+      "player_menus": 34,
+      "selected_moves": 10,
+      "multi_destination_menus": 21,
+      "equal_input_menus": 12,
+      "selected_equal_input_moves": 3
+    },
+    {
+      "n": 23,
+      "seed": 209730512250075,
+      "opponent": "scale_50",
+      "player_menus": 54,
+      "selected_moves": 18,
+      "multi_destination_menus": 37,
+      "equal_input_menus": 19,
+      "selected_equal_input_moves": 7
+    },
+    {
+      "n": 24,
+      "seed": 164500247243762,
+      "opponent": "scale_75",
+      "player_menus": 47,
+      "selected_moves": 11,
+      "multi_destination_menus": 35,
+      "equal_input_menus": 8,
+      "selected_equal_input_moves": 1
+    },
+    {
+      "n": 25,
+      "seed": 112832922090284,
+      "opponent": "scale_100",
+      "player_menus": 22,
+      "selected_moves": 3,
+      "multi_destination_menus": 4,
+      "equal_input_menus": 3,
+      "selected_equal_input_moves": 1
+    },
+    {
+      "n": 26,
+      "seed": 265763603841253,
+      "opponent": "scale_0",
+      "player_menus": 64,
+      "selected_moves": 25,
+      "multi_destination_menus": 57,
+      "equal_input_menus": 26,
+      "selected_equal_input_moves": 6
+    },
+    {
+      "n": 27,
+      "seed": 229679033710346,
+      "opponent": "scale_25",
+      "player_menus": 31,
+      "selected_moves": 10,
+      "multi_destination_menus": 28,
+      "equal_input_menus": 16,
+      "selected_equal_input_moves": 3
+    },
+    {
+      "n": 28,
+      "seed": 270136256628411,
+      "opponent": "scale_50",
+      "player_menus": 52,
+      "selected_moves": 13,
+      "multi_destination_menus": 23,
+      "equal_input_menus": 8,
+      "selected_equal_input_moves": 2
+    },
+    {
+      "n": 29,
+      "seed": 71368539006566,
+      "opponent": "scale_75",
+      "player_menus": 15,
+      "selected_moves": 7,
+      "multi_destination_menus": 8,
+      "equal_input_menus": 2,
+      "selected_equal_input_moves": 0
+    },
+    {
+      "n": 30,
+      "seed": 15254815459559,
+      "opponent": "scale_100",
+      "player_menus": 50,
+      "selected_moves": 15,
+      "multi_destination_menus": 30,
+      "equal_input_menus": 11,
+      "selected_equal_input_moves": 3
+    },
+    {
+      "n": 31,
+      "seed": 176453232800294,
+      "opponent": "scale_0",
+      "player_menus": 57,
+      "selected_moves": 15,
+      "multi_destination_menus": 45,
+      "equal_input_menus": 13,
+      "selected_equal_input_moves": 1
+    },
+    {
+      "n": 32,
+      "seed": 137598315858849,
+      "opponent": "scale_25",
+      "player_menus": 30,
+      "selected_moves": 8,
+      "multi_destination_menus": 10,
+      "equal_input_menus": 3,
+      "selected_equal_input_moves": 2
+    },
+    {
+      "n": 33,
+      "seed": 39708870222543,
+      "opponent": "scale_50",
+      "player_menus": 34,
+      "selected_moves": 7,
+      "multi_destination_menus": 21,
+      "equal_input_menus": 11,
+      "selected_equal_input_moves": 2
+    },
+    {
+      "n": 34,
+      "seed": 173797636523720,
+      "opponent": "scale_75",
+      "player_menus": 46,
+      "selected_moves": 13,
+      "multi_destination_menus": 34,
+      "equal_input_menus": 5,
+      "selected_equal_input_moves": 1
+    }
+  ]
+}
