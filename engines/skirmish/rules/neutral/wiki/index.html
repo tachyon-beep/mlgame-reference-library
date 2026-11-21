@@ -37,7 +37,7 @@ article h1{max-width:26ch}article section{min-width:0}article p{max-width:72ch}
 <div id="catalog" class="library">
 <aside class="rail"><h2>Browse by subject</h2><nav aria-label="Subjects" id="subjects"></nav>
 <label>Procedure features<select id="feature"><option value="">All procedures</option><option value="choice">Recorded decision</option><option value="check">Recorded check</option><option value="qualified">Qualified interpretation</option></select></label></aside>
-<section><h1 id="heading">Rule library</h1><p>Look up a procedure during play, or trace the decisions, checks and outcomes used in an experiment.</p>
+<section><h1 id="heading" tabindex="-1">Rule library</h1><p>Look up a procedure during play, or trace the decisions, checks and outcomes used in an experiment.</p>
 <div class="filters"><label>Search rules<input id="query" type="search" placeholder="Rule, item or mechanic ID"></label><label>Topic<select id="topic"></select></label></div>
 <label><input type="checkbox" id="tablesOnly"> Rules with play tables</label>
 <p id="count" role="status"></p><ul id="results" class="results"></ul><nav aria-label="Result pages"><button id="prev">Previous</button><button id="next">Next</button></nav></section></div>
@@ -146,11 +146,29 @@ function tableValue(value,key){
   }
   return scalar(value);
 }
-function route(){
+// Keep the originating link on its own history entry, including duplicate links in tables.
+document.querySelector('main').addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const anchor=event.target.closest('a[href^="#"]');
+  if(!anchor||!byId.has(anchor.hash.slice(1))||anchor.hash===location.hash)return;
+  const scope=anchor.closest('#results,#article');
+  if(scope)history.replaceState({readerFocus:{route:location.hash,href:anchor.hash,index:[...scope.querySelectorAll('a')].indexOf(anchor)}},'');
+});
+function focusView(scope,heading){
+  const saved=history.state?.readerFocus;
+  const prior=saved?.route===location.hash?scope.querySelectorAll('a')[saved.index]:null;
+  if(prior&&prior.hash===saved.href)prior.focus();
+  else heading.focus({preventScroll:true});
+}
+function route(event){
   const r=byId.get(location.hash.slice(1)), a=el('article');
   el('catalog').hidden=!!r;a.hidden=!r;
   document.title=r?r.label+' · Neutral rules wiki':'Neutral rules wiki';
-  if(!r){list();return}
+  if(!r){
+    list();
+    if(event||location.hash||history.state?.readerFocus)focusView(el('results'),el('heading'));
+    return;
+  }
   const name=subjectOf.get(r.context),crumb=node('nav','');
   crumb.className='crumb';crumb.setAttribute('aria-label','Location');
   const home=node('a','Library');home.href='#';
@@ -170,7 +188,8 @@ function route(){
   fact('Trigger',r.timing);
   fact('Review',r.qualified?'Qualified interpretation':'Reviewed procedure');
   box.append(facts);layout.append(procedure,box);
-  a.replaceChildren(crumb,node('h1',r.label),layout);
+  const heading=node('h1',r.label);heading.tabIndex=-1;
+  a.replaceChildren(crumb,heading,layout);
   section('Requirements',r.conditions);section('Decision',r.choice);section('Check',r.check);
   section('Outcome',r.effect);section('Exceptions',r.exceptions);
   if(r.table){
@@ -184,6 +203,7 @@ function route(){
     for(const id of new Set(r.related)){const li=node('li','');li.append(link(byId.get(id)));ul.append(li)}
   }
   window.scrollTo(0,0);
+  focusView(a,heading);
 }
 el('query').oninput=el('topic').onchange=el('feature').onchange=el('tablesOnly').onchange=()=>{page=0;list()};
 el('prev').onclick=()=>{page--;list()};el('next').onclick=()=>{page++;list()};
