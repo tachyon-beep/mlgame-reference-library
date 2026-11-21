@@ -6,6 +6,8 @@ Sprint window: 10:17 am to 10:17 pm AEDT on Saturday 21 November 2026 in Sydney 
 Current handoff
 ---------------
 
+The following sprint is recorded in the `overnight handoff <sprint-overnight.rst>`_.
+
 The 12-hour sprint has ended. Start from the repository or either portable archive. Run ``python3 demo.py --lineup scales`` and use the address it prints. The temporary presenter on port 8000 reached its service timeout. The local URLs in the historical rehearsal notes below refer to earlier sessions.
 
 For a developer audience, start with the two live seed-11 openings described in the README. Then clear the seed for a new match and let someone predict a move. The next open question is whether a first-time human spectator understands and enjoys that transition. Record their prediction and where they lose track before adding another mechanic.
