@@ -124,13 +124,17 @@ export class Board {
       const a=at(n),b=project(n.x,n.y);
       line(a,b,"#18221d",Math.max(3,scale*.14));line({x:a.x-1,y:a.y},{x:b.x-1,y:b.y},"#697463",1);
     }
+    let activeEdge;
+    const joins=(edge,move)=>(same(move.from,edge.a)&&same(move.to,edge.b))||
+      (same(move.from,edge.b)&&same(move.to,edge.a));
     const drawEdge=(e)=>{
       const a=nodes.get(String(e.a)),b=nodes.get(String(e.b)); if(!a||!b)return;
       const p=at(a),q=at(b),d=Math.hypot(q.x-p.x,q.y-p.y);
       if(!d)return;
       const perp={x:-(q.y-p.y)/d,y:(q.x-p.x)/d};
       const beside=(k,offset)=>{const t=pos(p,k,q);return{x:t.x+perp.x*offset,y:t.y+perp.y*offset}};
-      const active=(ev?.kind==="move"||ev?.kind==="crawl")&&((same(ev.from,a.id)&&same(ev.to,b.id))||(same(ev.from,b.id)&&same(ev.to,a.id)));
+      const active=(ev?.kind==="move"||ev?.kind==="crawl")&&joins(e,ev);
+      if(active)activeEdge=e;
       const walk=e.kind!=="stairs"&&e.kind!=="ladder", half=Math.min(8,Math.max(2.5,(walk?.105:.16)*scale));
       const color=active?TEAM[ev.team]||REF:e.kind==="ladder"?"#dbcd79":e.kind==="stairs"?"#a3b19d":"#6e7c69";
       if(walk){
@@ -208,10 +212,15 @@ export class Board {
       return {left:p.x-18,right:p.x+18,top:p.y-33*unit-tagSize-2,bottom:p.y+5};
     });
     for(const kind of ["stairs","ladder"]){
-      // When a fighter's trail is visible, label the connector they used.
-      const taken=this.trail?.latest?.route===kind?this.trail.latest:
-        this.trail&&Array.from(this.trail.segments.values()).find(move=>move.route===kind);
-      const e=taken?{a:taken.from,b:taken.to}:s.edges.find(edge=>edge.kind===kind);
+      const routes=s.edges.filter(edge=>edge.kind===kind);
+      const edgeFor=move=>move&&routes.find(edge=>joins(edge,move));
+      let e=edgeFor(this.trail?.latest);
+      if(!e&&this.trail){
+        for(const move of this.trail.segments.values()){
+          e=edgeFor(move);if(e)break;
+        }
+      }
+      e??=activeEdge?.kind===kind?activeEdge:routes[0];
       if(!e)continue;
       const a=nodes.get(String(e.a)),b=nodes.get(String(e.b)); if(!a||!b)continue;
       const mid=pos(at(a),.5,at(b)),dir=mid.x>w*.5?1:-1;

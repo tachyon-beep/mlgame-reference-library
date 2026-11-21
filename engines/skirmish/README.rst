@@ -24,11 +24,11 @@ The separate `Neutral Rules Wiki <https://chatgpt.com/space/page_7fb17566524c819
 Handoff for a new session
 -------------------------
 
-Start with the `platform handoff <sprint.rst>`_ for the latest verified checkpoint, sprint window and endurance log. The `corpus handoff <rules/neutral/STATUS.md>`_ lists outstanding mechanics and source ambiguities. The `requirements register <requirements.csv>`_ links engineering requirements to evidence, and the `scope register <scope.csv>`_ records decisions about what to build and what to defer.
+Start with the `overnight sprint handoff <sprint-overnight.rst>`_ for the current presenter, sprint window and verified examples. The `previous sprint <sprint.rst>`_ records earlier releases and endurance runs. The `corpus handoff <rules/neutral/STATUS.md>`_ lists outstanding mechanics and source ambiguities. The `requirements register <requirements.csv>`_ links engineering requirements to evidence, and the `scope register <scope.csv>`_ records decisions about what to build and what to defer.
 
 For a new session that should wait for the program owner, paste this prompt::
 
-    Open the private tachyon-beep/necro checkout. Read README.rst, sprint.rst and
+    Open the private tachyon-beep/necro checkout. Read README.rst, sprint-overnight.rst and
     rules/neutral/STATUS.md. Summarize the last verified demo and corpus checkpoints,
     any active jobs, and the next open decision. Stay read-only and wait for my "go"
     before starting agents, training, edits or jobs.

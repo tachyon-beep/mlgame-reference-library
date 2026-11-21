@@ -30,3 +30,8 @@ Open either the `Veteran ×0 opening <http://127.0.0.1:8001/?opponent=scale_0&se
 Immediately after either move, neither side has an in-range unobstructed opponent. Reference’s A2 acts next and can hold, aim or walk to West quay in either position. The route changes position before it changes the shooting menu. To inspect the fork in the current archives, compare the two policies at decision four. Their probability columns mark **Played** and **Would play** for the common draw.
 
 For an audience asking whether one model repeats the same move, keep Veteran ×1 and Reference west. Use seed 834120007 and then 834120128. B1 reaches East quay in both, then takes the barricade in the first and the ladder in the second. The `fixed-policy opening study <experiments/policy_scale_v5/opening_variety/README.rst>`_ counted all five choices in 465 matching positions.
+
+Reading the climb on the board
+------------------------------
+
+In the different-seed ×1 opening, B1 climbs the eastern ladder at decision two. On a phone, the board highlighted the climb in orange while the LADDER sign pointed across the board to the unused western ladder. The current archives place the sign on the active climb. Following a particular fighter's trail gives that fighter's connector priority. With neither an active climb nor a trail for that connector type, the board uses its ordinary reference sign.
