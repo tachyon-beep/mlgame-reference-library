@@ -25,9 +25,9 @@ def require(condition, detail):
         raise ValueError(detail)
 
 
-def play(base, index, first_seed, recent):
-    opponent = ("rookie", "veteran")[index % 2]
-    side = (index // 2) % 2
+def play(base, index, first_seed, recent, opponents):
+    opponent = opponents[index % len(opponents)]
+    side = (index // len(opponents)) % 2
     seed = first_seed + index
     start = fetch(base, "/api/matches", {"opponent": opponent, "reference_side": side, "seed": seed})
     path = "/api/matches/" + start["id"]
@@ -80,6 +80,7 @@ def main():
     parser.add_argument("--until", required=True, help="ISO 8601 end time including UTC offset")
     parser.add_argument("--interval", type=float, default=60, help="seconds between match starts")
     parser.add_argument("--rules-version", type=int, default=5)
+    parser.add_argument("--lineup", choices=("tiers", "legacy", "gym"), default="tiers")
     parser.add_argument("--first-seed", type=int, default=271000000)
     args = parser.parse_args()
     end = datetime.fromisoformat(args.until)
@@ -87,17 +88,20 @@ def main():
         parser.error("Choose a future end time with timezone and a positive interval")
     recent = deque(maxlen=33)
     with args.output.open("x", buffering=1) as log, subprocess.Popen(
-            [sys.executable, "-u", str(ROOT / "demo.py"), "--port", "0", "--rules-version", str(args.rules_version)],
+            [sys.executable, "-u", str(ROOT / "demo.py"), "--port", "0",
+             "--rules-version", str(args.rules_version), "--lineup", args.lineup],
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True) as server:
         try:
             line = server.stdout.readline().strip()
             if not line.startswith("Open http://127.0.0.1:"):
                 raise RuntimeError("Isolated server did not start")
             base = line.split()[1]
+            opponents = [entry["id"] for entry in fetch(base, "/api/policies")["opponents"]]
+            require(opponents, "The selected lineup has no opponents")
             index = 0
             while time.time() < end.timestamp():
                 started = time.monotonic()
-                battle = play(base, index, args.first_seed, recent)
+                battle = play(base, index, args.first_seed, recent, opponents)
                 battle.update(utc=datetime.now(timezone.utc).isoformat(), server_rss_kib=resident_kib(server.pid),
                               seconds=round(time.monotonic()-started, 4), rules_version=args.rules_version)
                 print(json.dumps(battle), file=log)

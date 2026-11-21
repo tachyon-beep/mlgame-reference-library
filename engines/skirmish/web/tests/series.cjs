@@ -3,12 +3,46 @@ const assert=require("node:assert/strict");
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
 const base=process.argv[2];
 if(!base)throw new Error("Pass the local demo URL.");
+async function refreshFirstFixture(context){
+  const page=await context.newPage();
+  try{
+    await page.goto(new URL("/series.html",base).href);
+    await page.getByLabel("Number of seeds").fill("1");
+    await page.getByLabel("Starting seed").fill("");
+    await page.getByLabel("First opponent").selectOption("veteran");
+    const opponents=[await page.getByLabel("First opponent").inputValue(),await page.getByLabel("Second opponent").inputValue()];
+    // Compute the four games on the real server but hold their response until reload.
+    let ready,release;
+    const received=new Promise(resolve=>ready=resolve),gate=new Promise(resolve=>release=resolve);
+    await page.route("**/api/series/fixture",async route=>{
+      const result=await route.fetch();
+      ready(await result.json());
+      await gate;
+      await route.abort();
+    },{times:1});
+    await page.getByRole("button",{name:"Run series"}).click();
+    const fixture=await received;
+    try{await page.reload()}finally{release()}
+    await page.waitForSelector("#run:enabled");
+    assert.equal(await page.locator("#run").textContent(),"Resume","Restore setup before the first fixture has returned");
+    assert.equal(await page.getByLabel("Starting seed").inputValue(),String(fixture.seed));
+    assert.equal(await page.locator(".fixture").count(),0);
+    const retried=page.waitForResponse(r=>r.url().endsWith("/api/series/fixture"));
+    await page.getByRole("button",{name:"Resume"}).click();
+    const response=await retried;
+    assert.deepEqual(response.request().postDataJSON(),{opponents,seed:fixture.seed});
+    assert.deepEqual(await response.json(),fixture);
+    await page.getByRole("button",{name:"Complete"}).waitFor();
+    assert.equal(await page.locator(".game-result").count(),4);
+  }finally{await page.close()}
+}
 async function main(){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   try{
     const context=await browser.newContext({viewport:{width:1366,height:900},reducedMotion:"reduce"});
     const page=await context.newPage(),errors=[],requests=[],completed=[];
     context.on("page",p=>p.on("pageerror",e=>errors.push(e.message)));
+    await refreshFirstFixture(context);
     page.on("pageerror",e=>errors.push(e.message));
     const url=s=>new URL(s,base).href;
     await page.goto(base); await page.getByRole("link",{name:"Match series"}).click();

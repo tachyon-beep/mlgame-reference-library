@@ -94,7 +94,7 @@ function validateFixture(fixture,seed,opponents){
 function clearSaved(){
   try{sessionStorage.removeItem(storageKey)}catch{/* The series can run without tab storage. */}
 }
-function saveCompleted(){
+function saveSeries(){
   const {opponents,total,first,fixtures}=series;
   try{
     sessionStorage.setItem(storageKey,JSON.stringify({
@@ -110,7 +110,7 @@ function validateSetup(opponents,total,first){
     throw new Error("Use a nonnegative whole starting seed so every seed fits within 9007199254740991.");
   }
 }
-function restoreCompleted(){
+function restoreSeries(){
   let saved;
   try{saved=sessionStorage.getItem(storageKey)}catch{return}
   if(saved===null)return;
@@ -120,7 +120,7 @@ function restoreCompleted(){
       throw new Error("The installed checkpoints or rules have changed.");
     }
     validateSetup(opponents,total,first);
-    if(!Array.isArray(fixtures)||!fixtures.length||fixtures.length>total)throw new Error("Invalid completed fixture count.");
+    if(!Array.isArray(fixtures)||fixtures.length>total)throw new Error("Invalid completed fixture count.");
     fixtures.forEach((fixture,i)=>validateFixture(fixture,first+i,opponents));
     series={opponents,total,first,fixtures,busy:false,running:false};
     $("opponent-one").value=opponents[0];$("opponent-two").value=opponents[1];
@@ -143,7 +143,7 @@ async function run(){
     try{
       const fixture=await request("/api/series/fixture",{opponents:active.opponents,seed});
       validateFixture(fixture,seed,active.opponents);
-      active.fixtures.push(fixture);saveCompleted();renderFixture(fixture);summaries();
+      active.fixtures.push(fixture);saveSeries();renderFixture(fixture);summaries();
     }catch(e){
       active.running=false;
       error("Seed "+seed+" could not finish. "+e.message+". Resume to retry this seed.");
@@ -165,6 +165,7 @@ function firstSeries(){
   }
   try{validateSetup(opponents,total,first)}catch(e){return error(e.message)}
   series={opponents,total,first,fixtures:[],busy:false,running:false};
+  saveSeries();
   $("results").hidden=false;summaries();run();
 }
 $("series-form").onsubmit=e=>{
@@ -201,7 +202,7 @@ async function initialize(){
       $(id).replaceChildren(...data.opponents.map(p=>new Option(p.label,p.id)));
       $(id).value=data.opponents[index===0?0:data.opponents.length-1].id;
     }
-    $("progress").textContent="Ready to run.";restoreCompleted();controls();
+    $("progress").textContent="Ready to run.";restoreSeries();controls();
   }catch(e){$("progress").textContent="";error(e.message)}
 }
 initialize();
