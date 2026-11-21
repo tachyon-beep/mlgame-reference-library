@@ -128,8 +128,10 @@ function controls(){
     $("pause").textContent=match.running?"Pause":review?"Play replay":"Play again";
     $("step").disabled=starting||match.running||!review;
   }else{
+    const finished=match.frames.at(-1)?.state.done;
     $("pause").disabled=!match.id||starting||(!review&&state?.done);
-    $("pause").textContent=review?"Return to live":match.running?"Pause":"Resume";
+    if(finished)$("pause").textContent=review?"Return to result":"Match complete";
+    else $("pause").textContent=review?"Return to live":match.running?"Pause":"Resume";
     $("step").disabled=(previewOnly&&!policies?.opponents.length)||busy||starting||match.running||(!review&&state?.done);
   }
   if(momentSearch){
