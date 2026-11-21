@@ -47850,15 +47850,18 @@
       "actor": "t.unit",
       "timing": "As a once-per-activation action.",
       "conditions": [
-        "The terrain module is in use. The upright unit is within 1 inch of the identified control associated with the feature."
+        "The terrain module is in use. Before play the participants identify which visible control belongs to the feature. The control may be built in or a separate piece beside the feature, such as an adjacent passage terminal. The upright unit is within 1 inch of the control."
       ],
-      "choice": "On success the operator may immediately trigger one effect assigned to this control. Alternatively it may shut the mechanism down, or restart it if shut down.",
+      "choice": "On success the operator may immediately trigger one effect of the associated feature. Examples include creating a fuel slick, starting a smoke emission or dropping a suspended hook. Alternatively, shut down the mechanism or restart it if already shut down.",
       "check": "Test reasoning with -2 to the roll.",
       "effect": "During shutdown suspend the feature’s extra rules until the next round’s end phase or earlier reactivation.",
       "exceptions": [],
       "refs": [
         "m.terrain_module",
-        "m.characteristic_check"
+        "m.characteristic_check",
+        "m.terrain_fuel_slick",
+        "m.terrain_smoke_vent",
+        "m.terrain_lift_strike"
       ],
       "context": "optional_environment"
     },
@@ -77867,7 +77870,7 @@
       "actor": "t.unit",
       "timing": "When a ranged attack crosses the working pair of posts and hits a unit.",
       "conditions": [
-        "The paired field feature is active."
+        "The feature consists of two working posts. Their usual placement flanks a corridor or doorway."
       ],
       "choice": null,
       "check": "The recipient counts as having the burnout-type field for this hit. Use its usual protection choice, save and burnout rolls.",
@@ -77941,15 +77944,17 @@
       "id": "m.terrain_fuel_slick",
       "label": "Check for a leak and slipping movement",
       "pages": [
-        33
+        31,
+        33,
+        305
       ],
       "actor": "t.unit",
-      "timing": "In each round’s final phase, then after each qualifying completed move.",
+      "timing": "In each final phase or immediately after successful use of an associated control, then after a qualifying movement.",
       "conditions": [
-        "Check each pipe length or reservoir separately."
+        "Use each enabled fuel pipe length or reservoir separately."
       ],
-      "choice": null,
-      "check": "Roll D6 for each fixture. A 6 creates a slick. When an ordinary repeatable move or double-action rush takes a unit within 3 inches of that fixture, test reflex after the move.",
+      "choice": "An operator who succeeds at the associated panel may select the leak as its immediate effect.",
+      "check": "For automatic activation, roll D6 per fixture. A 6 causes a leak, or 4+ in the designated industrial environment. Panel activation uses the panel’s own reasoning check. When an ordinary repeatable move or double-action rush takes a unit within 3 inches of the leaking fixture, test reflex after completing that move.",
       "effect": "On failure the unit becomes prone and suppressed. For a failed rush, end the movement 1 inch away from opposing units, without entering contact.",
       "exceptions": [
         "The source gives no duration or clearance rule for a slick and does not specify how a subsequent activation roll affects an earlier slick."
@@ -77961,7 +77966,8 @@
         "t.suppressed",
         "m.ordinary_move",
         "t.double_action",
-        "m.field_environment_industrial"
+        "m.field_environment_industrial",
+        "m.panel_use"
       ],
       "context": "optional_environment"
     },
@@ -78191,7 +78197,7 @@
       "conditions": [
         "The unit ends movement within 1 inch of a hatch."
       ],
-      "choice": "The controller may remove it and mark the hatch as its hiding place. In any final phase the unit may return if placement is legal.",
+      "choice": "The controller may remove the unit and mark the hatch where it hides. In any final phase the unit may voluntarily emerge from that marked hatch if placement is legal.",
       "check": null,
       "effect": "A hidden unit cannot act. Ranged attacks may target it only from at most 3 inches. An opponent moving or rushing into base contact with the marked hiding place can engage it; place the hidden unit in contact with the opponent and resolve combat. For voluntary emergence, place clear of friendly bases and obstacles and more than 1 inch from opponents.",
       "exceptions": [
@@ -78202,7 +78208,8 @@
         "t.action",
         "t.contact",
         "t.position",
-        "m.contact_select"
+        "m.contact_select",
+        "m.terrain_hatch_transit"
       ],
       "context": "optional_environment"
     },
@@ -78594,21 +78601,26 @@
       "id": "m.terrain_smoke_vent",
       "label": "Activate a smoke-emitting fixture",
       "pages": [
-        34
+        31,
+        34,
+        305
       ],
       "actor": "t.unit",
-      "timing": "In each round’s final phase.",
+      "timing": "In each final phase or immediately after successful use of an associated control.",
       "conditions": [
-        "Check every designated stack individually."
+        "Check each enabled stack separately. A shut-down stack does not emit."
       ],
-      "choice": null,
-      "check": "Roll D6 per stack. A 6 activates that stack.",
+      "choice": "An operator who succeeds at the associated panel may select smoke emission as its immediate effect.",
+      "check": "For automatic activation roll D6 for each stack. A 6 starts emission, or 4+ in the designated industrial environment. Panel activation uses the panel’s own reasoning check.",
       "effect": "Treat the area within 6 inches of an activated stack as sight-blocking terrain until the following round’s final phase.",
       "exceptions": [],
       "refs": [
         "t.terrain_piece",
         "m.shot_sight",
-        "m.field_environment_industrial"
+        "m.field_environment_industrial",
+        "m.panel_use",
+        "m.terrain_smoke_vent_move",
+        "m.terrain_smoke_vent_hits"
       ],
       "context": "optional_environment"
     },

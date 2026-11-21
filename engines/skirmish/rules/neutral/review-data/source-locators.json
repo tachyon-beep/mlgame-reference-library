@@ -2400,6 +2400,7 @@
   },
   "m.panel_use": {
     "23": "Standing Fighters — Access Terminal (Basic)",
+    "30": "Designer’s Note: Using Industrial Terrain",
     "31": "Control Panels & Consoles"
   },
   "m.panic_escape": {
@@ -4052,7 +4053,9 @@
     "33": "High Pressure Gas"
   },
   "m.terrain_fuel_slick": {
-    "33": "Fuel Slicks"
+    "31": "Control Panels & Consoles",
+    "33": "Fuel Slicks",
+    "305": "Ancient Manufactorum — Effects"
   },
   "m.terrain_fuel_storage_afterburn": {
     "37": "Promethium Cache; On a Sector Mechanicus Battlefield",
@@ -4157,7 +4160,9 @@
     "36": "Ancient Imperium — Ancient Terminal"
   },
   "m.terrain_smoke_vent": {
-    "34": "Belching Smoke"
+    "31": "Control Panels & Consoles",
+    "34": "Belching Smoke",
+    "305": "Ancient Manufactorum — Effects"
   },
   "m.terrain_smoke_vent_hits": {
     "34": "Flammable Fumes"
