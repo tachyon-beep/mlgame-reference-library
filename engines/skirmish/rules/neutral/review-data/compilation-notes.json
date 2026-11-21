@@ -70,6 +70,24 @@
       "source_label": "YAQ",
       "source_heading": "Toxin",
       "explanation": "The note permits an armoured target to save after an incapacitation or removal result; success cancels that result. Reserve points remain intact even if the target is incapacitated. Against an inorganic object such as a door, resolve an ordinary wound check using the profile’s strength. The note’s save timing differs from the ordinary pre-injury procedure on page 47."
+    },
+    {
+      "id": "m.attack_connector",
+      "pages": [
+        21
+      ],
+      "source_heading": "Fire through ductway",
+      "source_label": "YAQ",
+      "explanation": "For a circular area marker choose a fighter within 1 inch of the far opening and centre on it, or choose a board point within that radius. Roll D6: on 5 or 6 the marker stays there; otherwise apply ordinary scatter."
+    },
+    {
+      "id": "m.break_contact",
+      "pages": [
+        22
+      ],
+      "source_heading": "Retreat / Running for cover",
+      "source_label": "YAQ",
+      "explanation": "Resolve the qualifying enemy reactions before moving. If those reactions seriously injure the withdrawing unit, it still moves as upright for this withdrawal. Ordinary voluntary withdrawal permits up to the rolled D6 inches. The separate compulsory escape uses its 2D6-inch upright distance."
     }
   ]
 }

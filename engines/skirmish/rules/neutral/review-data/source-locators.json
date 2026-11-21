@@ -135,6 +135,9 @@
     "15": "Fighter Statuses",
     "16": "Conditions"
   },
+  "m.attack_connector": {
+    "21": "Fire Through Ductway (Basic) / YAQ"
+  },
   "m.automatic_reload": {
     "87": "Plentiful"
   },
@@ -184,7 +187,8 @@
     "340": "Reputation"
   },
   "m.break_contact": {
-    "21": "Retreat (Basic)"
+    "21": "Retreat (Basic)",
+    "22": "YAQ on Retreat / Running for Cover"
   },
   "m.burn_condition_activation": {
     "16": "Blaze",
@@ -294,6 +298,10 @@
   "m.complication_rewards": {
     "268": "Defeating a Horror of the Underhive"
   },
+  "m.consumable_use": {
+    "24": "Use Chem (Simple)",
+    "79": "Side Effects, Duration and Mixing Chems"
+  },
   "m.contact_deflection_trait": {
     "87": "Parry"
   },
@@ -385,7 +393,8 @@
   "m.cross_pit": {
     "21": "Move (Simple)",
     "28": "Leaping Gaps",
-    "29": "Pitfalls"
+    "29": "Pitfalls",
+    "40": "Collapsed Sections"
   },
   "m.crowd_damage": {
     "347": "Special rule: Hive Dwellers"
@@ -509,7 +518,7 @@
     "366": "Victory"
   },
   "m.edge_test": {
-    "29": "Falling Hazards"
+    "29": "Falling Hazards / Railings / Pitfalls"
   },
   "m.editorial_climber": {
     "414": "Clamber"
@@ -525,6 +534,27 @@
   "m.equipment_apply_restraint": {
     "26": "Attack (Basic) — with Magnacles",
     "74": "Magnacles"
+  },
+  "m.equipment_draw_action_profiles": {
+    "70": "Archaeotech Device"
+  },
+  "m.equipment_draw_armour_layer": {
+    "70": "Armoured Undersuit"
+  },
+  "m.equipment_draw_failure": {
+    "70": "Archaeotech Device"
+  },
+  "m.equipment_draw_free_elevation": {
+    "70": "Archaeotech Device"
+  },
+  "m.equipment_draw_identify": {
+    "70": "Archaeotech Device"
+  },
+  "m.equipment_draw_ranged_protection": {
+    "70": "Archaeotech Device"
+  },
+  "m.equipment_draw_secondary_attack": {
+    "70": "Archaeotech Device"
   },
   "m.equipment_escape_restraint": {
     "23": "Break Free (Basic)",
@@ -820,6 +850,11 @@
     "185": "Watch from the Shadows (Eight of Spades)",
     "25": "Shadow (Double)"
   },
+  "m.mission_visit_counter": {
+    "24": "Vandalise (Basic) / Graffiti (Basic)",
+    "181": "Claiming Intrigues",
+    "182": "Wreck the Place / Seed the Rebellion"
+  },
   "m.narrow_approach_deploy": {
     "349": "Deployment"
   },
@@ -859,6 +894,7 @@
     "10": "D66"
   },
   "m.panel_use": {
+    "23": "Standing Fighters — Access Terminal (Basic)",
     "31": "Control Panels & Consoles"
   },
   "m.panic_escape": {
@@ -1417,7 +1453,9 @@
     "85": "Concussion"
   },
   "m.terrain_bonus_delivery": {
-    "36": "Designer’s Note: High Value Targets"
+    "36": "Designer’s Note: High Value Targets",
+    "355": "Special Rule: The Agent",
+    "356": "Special Rule: The Wounded Fighter"
   },
   "m.terrain_claw_climb": {
     "32": "Quick Climbing"
@@ -1477,7 +1515,8 @@
     "88": "Shock"
   },
   "m.terrain_grove_clearance": {
-    "39": "Designer’s Note: Destroying Carnivorous Plants"
+    "39": "Designer’s Note: Destroying Carnivorous Plants",
+    "86": "Defoliate"
   },
   "m.terrain_grove_ranged_burst": {
     "39": "Shardwrack Spines — Spitting Spines",
@@ -1493,6 +1532,17 @@
   },
   "m.terrain_hatch_transit": {
     "34": "Crawlways"
+  },
+  "m.terrain_hazard_geometry": {
+    "32": "On a Sector Mechanicus Battlefield…",
+    "33": "On a Sector Mechanicus Battlefield…",
+    "34": "On a Sector Mechanicus Battlefield…",
+    "35": "On a Sector Mechanicus Battlefield…",
+    "37": "On a Sector Mechanicus Battlefield…",
+    "38": "On a Sector Mechanicus Battlefield…",
+    "40": "On a Sector Mechanicus Battlefield…",
+    "41": "On a Sector Mechanicus Battlefield…",
+    "42": "On a Sector Mechanicus Battlefield…"
   },
   "m.terrain_hazard_target": {
     "31": "Dangerous Industrial Terrain"
@@ -1512,6 +1562,7 @@
     "42": "Unlit Corridors, Unlit Junction and Unlit Crossroad"
   },
   "m.terrain_mobile_lift": {
+    "23": "Jury Rig (Double)",
     "32": "Industrial Claws and Hooks",
     "36": "Abandoned Hardware — Cranes and Servohaulers"
   },
@@ -1580,10 +1631,10 @@
     "34": "Sludge Farm"
   },
   "m.terrain_volatile_stack": {
-    "28": "Dangerous Terrain",
     "37": "Forgotten Ordnance — Fuel Drums and Ammo Crates",
     "63": "Grenades — Frag grenades",
-    "87": "Knockback"
+    "87": "Knockback",
+    "31": "Dangerous Industrial Terrain"
   },
   "m.tile_deploy": {
     "327": "Zone Mortalis"
@@ -1627,12 +1678,37 @@
   "m.timed_hazard_tick": {
     "37": "Unexploded Ordnance"
   },
+  "m.traverse_connector": {
+    "21": "Crawl Through Ductway (Double)",
+    "28": "Ductways"
+  },
   "m.turn_facing": {
     "22": "Changing Facing",
     "27": "Moving Models"
   },
   "m.unit_reference_card": {
     "8": "Models and Fighter Cards"
+  },
+  "m.unknown_device_advancement": {
+    "78": "Xenoculum"
+  },
+  "m.unknown_device_assignment": {
+    "78": "Xenoculum"
+  },
+  "m.unknown_device_backfire": {
+    "78": "Xenoculum"
+  },
+  "m.unknown_device_contact": {
+    "78": "Xenoculum"
+  },
+  "m.unknown_device_morale": {
+    "78": "Xenoculum"
+  },
+  "m.unknown_device_phase": {
+    "78": "Xenoculum"
+  },
+  "m.unknown_device_recovery": {
+    "78": "Xenoculum"
   },
   "m.unstable_activation": {
     "22": "Insanity"
@@ -1748,7 +1824,9 @@
     "6": "Move (M)"
   },
   "t.obstacle": {
-    "28": "Obstacles"
+    "28": "Obstacles",
+    "18": "Obstacles and Structures",
+    "325": "Sector Mechanicus"
   },
   "t.once_action": {
     "20": "Basic Action"
@@ -1815,7 +1893,9 @@
     "9": "Strength (Str)"
   },
   "t.structure": {
-    "28": "Structures"
+    "28": "Structures",
+    "18": "Obstacles and Structures",
+    "325": "Sector Mechanicus"
   },
   "t.unit_rank": {
     "337": "Objectives"

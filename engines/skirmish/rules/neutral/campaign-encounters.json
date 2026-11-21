@@ -32,6 +32,158 @@
           "scenario": "ranked_departures"
         }
       }
+    },
+    {
+      "id": "scenario.quick_raid",
+      "pages": [
+        374,
+        375
+      ],
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.centre_spot_setup",
+        "m.centre_spot_crews",
+        "m.centre_spot_deploy",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.centre_spot_check",
+        "m.centre_spot_exit",
+        "m.centre_spot_points"
+      ],
+      "ending": [
+        "m.witness_result"
+      ],
+      "campaign_rewards": [
+        "m.witness_resources",
+        "m.centre_spot_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    },
+    {
+      "id": "scenario.area_clearance",
+      "pages": [
+        376,
+        377
+      ],
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.quarter_search_setup",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.quarter_search_declare",
+        "m.quarter_search_reveal",
+        "m.quarter_search_recover",
+        "m.quarter_search_destroy",
+        "m.quarter_search_reserves"
+      ],
+      "ending": [
+        "m.quarter_search_result"
+      ],
+      "campaign_rewards": [
+        "m.quarter_search_resources",
+        "m.quarter_search_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    },
+    {
+      "id": "scenario.bystander_collection",
+      "pages": [
+        378,
+        379
+      ],
+      "setup": [
+        "m.guided_roles",
+        "m.guided_setup",
+        "m.guided_placement",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.guided_impact",
+        "m.guided_drift",
+        "m.guided_action",
+        "m.guided_extraction",
+        "m.guided_reserves"
+      ],
+      "ending": [
+        "m.guided_end"
+      ],
+      "campaign_rewards": [
+        "m.guided_resources",
+        "m.guided_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    },
+    {
+      "id": "scenario.recruitment_contest",
+      "pages": [
+        380,
+        381
+      ],
+      "setup": [
+        "m.recruit_setup",
+        "m.recruit_placement",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.scenario_convert_bystander"
+      ],
+      "ending": [
+        "m.recruit_result"
+      ],
+      "campaign_rewards": [
+        "m.recruit_resources",
+        "m.recruit_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    },
+    {
+      "id": "scenario.supply_search",
+      "pages": [
+        382
+      ],
+      "setup": [
+        "m.supply_search_setup",
+        "m.supply_search_placement",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.supply_search_action"
+      ],
+      "ending": [
+        "m.supply_search_result"
+      ],
+      "campaign_rewards": [
+        "m.supply_search_settlement",
+        "m.spreading_area_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
     }
   ]
 }

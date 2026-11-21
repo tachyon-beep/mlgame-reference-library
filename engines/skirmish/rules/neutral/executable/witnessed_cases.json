@@ -542,5 +542,30 @@
     "expected": {
       "standing_delta": 2
     }
+  },
+  {
+    "rule": "m.witness_result",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "present": [
+        1,
+        0
+      ],
+      "points": [
+        2,
+        2
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        true
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "unresolved": "both_sides_qualify"
+    }
   }
 ]

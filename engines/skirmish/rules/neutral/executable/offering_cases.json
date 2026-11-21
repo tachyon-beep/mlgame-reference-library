@@ -1,0 +1,381 @@
+[
+  {
+    "rule": "m.offering_setup",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "eligible_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j"
+      ],
+      "chosen": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j"
+      ],
+      "shuffled_defenders": [
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "defender_d3": 1,
+      "crew_values": [
+        20,
+        125
+      ]
+    },
+    "expected": {
+      "crews": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "v",
+          "w",
+          "x",
+          "y"
+        ]
+      ],
+      "defender_reserve": [
+        "z"
+      ],
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          1,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "rule": "m.scenario_retain_casualty",
+    "pages": [
+      390
+    ],
+    "inputs": {},
+    "expected": {
+      "count_as_casualty": true,
+      "roll_lasting_injury": true,
+      "on_board": true,
+      "face_down": true,
+      "can_act": false,
+      "can_receive_readiness": false
+    }
+  },
+  {
+    "rule": "m.scenario_drag_casualty",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "retained_casualty": true,
+      "allowance": 5,
+      "move": 5,
+      "accepted_start": null
+    },
+    "expected": {
+      "unresolved": "starting_proximity_unspecified"
+    }
+  },
+  {
+    "rule": "m.scenario_drag_casualty",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "retained_casualty": true,
+      "allowance": 5,
+      "move": 5,
+      "accepted_start": true
+    },
+    "expected": {
+      "legal": true,
+      "joint_movement": 5
+    }
+  },
+  {
+    "rule": "m.scenario_drag_casualty",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "retained_casualty": true,
+      "allowance": 5,
+      "move": 5.1,
+      "accepted_start": true
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.scenario_score_casualty",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "attacker": true,
+      "contact": false,
+      "retained_casualty": true,
+      "resistance": 3,
+      "face": 3
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.scenario_score_casualty",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "attacker": true,
+      "contact": true,
+      "retained_casualty": true,
+      "resistance": 3,
+      "face": 3
+    },
+    "expected": {
+      "points": 1,
+      "casualty_stays": true
+    }
+  },
+  {
+    "rule": "m.scenario_score_casualty",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "attacker": true,
+      "contact": true,
+      "retained_casualty": true,
+      "resistance": 3,
+      "face": 4
+    },
+    "expected": {
+      "points": 1,
+      "casualty_stays": false
+    }
+  },
+  {
+    "rule": "m.offering_reserve",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "round_number": 2,
+      "shuffled": [
+        "v",
+        "w"
+      ],
+      "placement_die": 3
+    },
+    "expected": {
+      "entering": [
+        "v"
+      ],
+      "reserve_deck": [
+        "w"
+      ],
+      "placer": "owner",
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.offering_result",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "stage": "round_end",
+      "round_number": 3,
+      "present": [
+        1,
+        0
+      ],
+      "tokens": 1,
+      "earlier_attacker_only": false
+    },
+    "expected": {
+      "ended": false,
+      "attacker_only_round_end_seen": true,
+      "winner": null
+    }
+  },
+  {
+    "rule": "m.offering_result",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "stage": "round_start",
+      "round_number": 4,
+      "present": [
+        1,
+        0
+      ],
+      "tokens": 1,
+      "earlier_attacker_only": true
+    },
+    "expected": {
+      "ended": true,
+      "attacker_only_round_end_seen": true,
+      "winner": 0
+    }
+  },
+  {
+    "rule": "m.offering_result",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "stage": "round_start",
+      "round_number": 4,
+      "present": [
+        0,
+        1
+      ],
+      "tokens": 4,
+      "earlier_attacker_only": false
+    },
+    "expected": {
+      "ended": true,
+      "attacker_only_round_end_seen": false,
+      "winner": 1
+    }
+  },
+  {
+    "rule": "m.offering_result",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "stage": "round_end",
+      "round_number": 9,
+      "present": [
+        0,
+        0
+      ],
+      "tokens": 5,
+      "earlier_attacker_only": false
+    },
+    "expected": {
+      "ended": true,
+      "attacker_only_round_end_seen": false,
+      "winner": 0
+    }
+  },
+  {
+    "rule": "m.offering_result",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "stage": "round_start",
+      "round_number": 1,
+      "present": [
+        1,
+        1
+      ],
+      "tokens": 5,
+      "earlier_attacker_only": false
+    },
+    "expected": {
+      "ended": false,
+      "attacker_only_round_end_seen": false,
+      "winner": null
+    }
+  },
+  {
+    "rule": "m.offering_experience",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "participated": true,
+      "attacker_generated_token": false
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.offering_experience",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "participated": true,
+      "attacker_generated_token": true
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.offering_resources",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "mode": "ordinary",
+      "casualties_inflicted": 3,
+      "won": true
+    },
+    "expected": {
+      "rations": 0,
+      "salvage_rolls_offered": 0
+    }
+  },
+  {
+    "rule": "m.offering_resources",
+    "pages": [
+      390
+    ],
+    "inputs": {
+      "mode": "late",
+      "casualties_inflicted": 3,
+      "won": true
+    },
+    "expected": {
+      "rations": 3,
+      "salvage_rolls_offered": 1
+    }
+  }
+]

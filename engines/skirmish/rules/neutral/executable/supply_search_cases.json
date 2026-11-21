@@ -1,0 +1,368 @@
+[
+  {
+    "rule": "m.supply_search_setup",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "crew_d3": [
+        1,
+        3
+      ],
+      "object_dice": [
+        1,
+        6
+      ],
+      "crew_values": [
+        200,
+        100
+      ]
+    },
+    "expected": {
+      "chosen_sizes": [
+        8,
+        10
+      ],
+      "objects": 7,
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "rule": "m.supply_search_placement",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "priority_side": 1,
+      "placed": 0,
+      "total": 7,
+      "edge_distance": 6,
+      "other_distance": 3
+    },
+    "expected": {
+      "placer": 1,
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.supply_search_placement",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "priority_side": 1,
+      "placed": 1,
+      "total": 7,
+      "edge_distance": 5.99,
+      "other_distance": 3
+    },
+    "expected": {
+      "placer": 0,
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.supply_search_placement",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "priority_side": 1,
+      "placed": 1,
+      "total": 7,
+      "edge_distance": 6,
+      "other_distance": 2.99
+    },
+    "expected": {
+      "placer": 0,
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.supply_search_action",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "distance": 1,
+      "available": true,
+      "face": 1
+    },
+    "expected": {
+      "remove_object": true,
+      "points": 0,
+      "trigger_area_device": true
+    }
+  },
+  {
+    "rule": "m.supply_search_action",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "distance": 1,
+      "available": true,
+      "face": 2
+    },
+    "expected": {
+      "remove_object": true,
+      "points": 0,
+      "trigger_area_device": false
+    }
+  },
+  {
+    "rule": "m.supply_search_action",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "distance": 1,
+      "available": true,
+      "face": 3
+    },
+    "expected": {
+      "remove_object": true,
+      "points": 0,
+      "trigger_area_device": false
+    }
+  },
+  {
+    "rule": "m.supply_search_action",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "distance": 1,
+      "available": true,
+      "face": 4
+    },
+    "expected": {
+      "remove_object": true,
+      "points": 1,
+      "trigger_area_device": false
+    }
+  },
+  {
+    "rule": "m.supply_search_action",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "distance": 1,
+      "available": true,
+      "face": 5
+    },
+    "expected": {
+      "remove_object": true,
+      "points": 1,
+      "trigger_area_device": false
+    }
+  },
+  {
+    "rule": "m.supply_search_action",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "distance": 1,
+      "available": true,
+      "face": 6
+    },
+    "expected": {
+      "remove_object": true,
+      "points": 1,
+      "trigger_area_device": false
+    }
+  },
+  {
+    "rule": "m.supply_search_action",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "distance": 1.01,
+      "available": true
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.supply_search_result",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "objects": 1,
+      "present": [
+        1,
+        1
+      ],
+      "scores": [
+        1,
+        2
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.supply_search_result",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "objects": 1,
+      "present": [
+        0,
+        0
+      ],
+      "scores": [
+        1,
+        1
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "unresolved": "no_sole_remaining_side"
+    }
+  },
+  {
+    "rule": "m.supply_search_result",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "objects": 0,
+      "present": [
+        0,
+        0
+      ],
+      "scores": [
+        2,
+        2
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 0
+    }
+  },
+  {
+    "rule": "m.supply_search_result",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "objects": 1,
+      "present": [
+        1,
+        0
+      ],
+      "scores": [
+        2,
+        3
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 1
+    }
+  },
+  {
+    "rule": "m.supply_search_result",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "objects": 0,
+      "present": [
+        0,
+        0
+      ],
+      "scores": [
+        2,
+        2
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        true,
+        true
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "unresolved": "both_sides_qualify"
+    }
+  },
+  {
+    "rule": "m.supply_search_settlement",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "mode": "ordinary",
+      "points": 2,
+      "casualties": 3,
+      "dice": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "currency": 40,
+      "rations": 0,
+      "salvage_rolls": 0
+    }
+  },
+  {
+    "rule": "m.supply_search_settlement",
+    "pages": [
+      382
+    ],
+    "inputs": {
+      "mode": "late",
+      "points": 2,
+      "casualties": 3,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0,
+      "rations": 3,
+      "salvage_rolls": 2
+    }
+  }
+]

@@ -63,6 +63,8 @@ def verdict(present, points, series_campaign, advantaged):
     if len(advantaged)!=2:
         raise ValueError("Supply two current affiliation-advantage flags")
     a,b=map(_flag,advantaged)
+    if _flag(series_campaign) and a and b:
+        return {"ended":True,"unresolved":"both_sides_qualify"}
     return {"ended":True,"winner":int(b) if _flag(series_campaign) and a!=b else None}
 
 

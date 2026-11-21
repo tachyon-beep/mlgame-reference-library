@@ -71,7 +71,7 @@ t.mission_score,Objective points,Scenario points,330 332 337
 t.mission_structure,Central objective structure,Central structure in the collapse scenario,400
 t.movement_allowance,Movement allowance,Move (M),6 21
 t.objective_container,Objective container,Loot casket,328 332
-t.obstacle,Low obstacle,Obstacle,28 325
+t.obstacle,Low obstacle,Obstacle,18 28 325
 t.once_action,Once-per-activation action,Basic action,20
 t.order_marker,Priority marker,Priority marker,19
 t.partial_cover,Partial cover,Partial cover,12 13
@@ -119,7 +119,7 @@ t.specialist,Specialist,Specialist,143 144
 t.standing_score,Standing score,Reputation,140 150 243
 t.starting_crew,Starting crew,Starting crew,326 327
 t.strength,Strength,Strength (S),6 7 9 47
-t.structure,Structure,Structure,28 325
+t.structure,Structure,Structure,18 28 325
 t.supplier_record,Supplier record,Chem supplier,79
 t.supply_cache,Supply cache,Ammo cache,70 328
 t.supply_check,Supply check,Ammo check,21 44

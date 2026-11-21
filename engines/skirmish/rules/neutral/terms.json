@@ -672,8 +672,9 @@
     {
       "id": "t.obstacle",
       "label": "Low obstacle",
-      "description": "A freestanding piece at most two inches both in height and across.",
+      "description": "A freestanding terrain piece no more than 2 inches high and no more than 2 inches across. It may extend much farther lengthwise.",
       "pages": [
+        18,
         28,
         325
       ]
@@ -1113,8 +1114,9 @@
     {
       "id": "t.structure",
       "label": "Structure",
-      "description": "A terrain feature over two inches both in height and across, potentially supporting other levels.",
+      "description": "A freestanding or connected terrain feature more than 2 inches both high and across. It can support units on several levels, platforms or walkways.",
       "pages": [
+        18,
         28,
         325
       ]

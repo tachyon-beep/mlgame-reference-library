@@ -1,0 +1,687 @@
+[
+  {
+    "rule": "m.conference_setup",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "commander": "x",
+      "shuffled_others": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ],
+      "size_die": 1
+    },
+    "expected": {
+      "crew": [
+        "x",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "initially_ready": [
+        "x"
+      ],
+      "random_cards": 2
+    }
+  },
+  {
+    "rule": "m.conference_deploy",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "is_commander": true,
+      "centre_distance": 6,
+      "commander_distance": null,
+      "previous_distance": null
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.conference_deploy",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "is_commander": true,
+      "centre_distance": 6.1,
+      "commander_distance": null,
+      "previous_distance": null
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.conference_deploy",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "is_commander": false,
+      "centre_distance": null,
+      "commander_distance": 12,
+      "previous_distance": 6
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.conference_deploy",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "is_commander": false,
+      "centre_distance": null,
+      "commander_distance": 11.9,
+      "previous_distance": 6
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.parley_alert",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "ready": false,
+      "survived": true,
+      "direct_contact_attack": true
+    },
+    "expected": {
+      "ready": true
+    }
+  },
+  {
+    "rule": "m.parley_alert",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "ready": false,
+      "survived": true,
+      "quiet": true,
+      "other_shooter": true,
+      "distance": 1
+    },
+    "expected": {
+      "ready": false
+    }
+  },
+  {
+    "rule": "m.parley_alert",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "ready": false,
+      "survived": true,
+      "other_shooter": true,
+      "distance": 12
+    },
+    "expected": {
+      "ready": false,
+      "optional_reasoning_check": true
+    }
+  },
+  {
+    "rule": "m.parley_alert",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "ready": false,
+      "survived": true,
+      "other_shooter": true,
+      "distance": 12,
+      "reasoning": 8,
+      "faces": [
+        3,
+        5
+      ]
+    },
+    "expected": {
+      "ready": true
+    }
+  },
+  {
+    "rule": "m.parley_alert",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "ready": false,
+      "survived": false,
+      "ranged_hit": true
+    },
+    "expected": {
+      "ready": false
+    }
+  },
+  {
+    "rule": "m.parley_reposition",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "ready": true,
+      "move_elected": true
+    },
+    "expected": {
+      "movement_allowance": 0
+    }
+  },
+  {
+    "rule": "m.parley_reposition",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "ready": false,
+      "move_elected": true
+    },
+    "expected": {
+      "movement_allowance": 6
+    }
+  },
+  {
+    "rule": "m.conference_result",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "present": [
+        0,
+        0,
+        1
+      ],
+      "commander_present": [
+        false,
+        false,
+        true
+      ],
+      "commander_incapacitated": [
+        false,
+        false,
+        false
+      ],
+      "round_end": true
+    },
+    "expected": {
+      "ended": true,
+      "winner": 2
+    }
+  },
+  {
+    "rule": "m.conference_result",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "present": [
+        0,
+        0,
+        1
+      ],
+      "commander_present": [
+        false,
+        false,
+        true
+      ],
+      "commander_incapacitated": [
+        false,
+        false,
+        true
+      ],
+      "round_end": true
+    },
+    "expected": {
+      "ended": true,
+      "winner": null
+    }
+  },
+  {
+    "rule": "m.conference_result",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "present": [
+        0,
+        1,
+        1
+      ],
+      "commander_present": [
+        false,
+        false,
+        true
+      ],
+      "commander_incapacitated": [
+        false,
+        false,
+        false
+      ],
+      "round_end": true
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.conference_result",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "present": [
+        0,
+        0,
+        1
+      ],
+      "commander_present": [
+        false,
+        false,
+        true
+      ],
+      "commander_incapacitated": [
+        false,
+        false,
+        false
+      ],
+      "round_end": false
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.conference_experience",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "participated": true,
+      "enemy_removals": 2,
+      "last_commander_on_board": true,
+      "last_commander_die": 4
+    },
+    "expected": {
+      "experience": 7
+    }
+  },
+  {
+    "rule": "m.conference_standing",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "attended": true,
+      "removed_enemy_commander": true,
+      "last_commander_standing": true
+    },
+    "expected": {
+      "standing": 6
+    }
+  },
+  {
+    "rule": "m.arena_setup",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "chosen_deputy": "x",
+      "touches_edge": true,
+      "previous_deputy_distance": null
+    },
+    "expected": {
+      "crew": [
+        "x"
+      ],
+      "chosen_cards_max": 1,
+      "suggested_max_dimensions": [
+        24,
+        24
+      ],
+      "placement_legal": true
+    }
+  },
+  {
+    "rule": "m.arena_setup",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "chosen_deputy": "x",
+      "touches_edge": true,
+      "previous_deputy_distance": 12
+    },
+    "expected": {
+      "crew": [
+        "x"
+      ],
+      "chosen_cards_max": 1,
+      "suggested_max_dimensions": [
+        24,
+        24
+      ],
+      "placement_legal": true
+    }
+  },
+  {
+    "rule": "m.arena_setup",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "chosen_deputy": "x",
+      "touches_edge": true,
+      "previous_deputy_distance": 11.5
+    },
+    "expected": {
+      "crew": [
+        "x"
+      ],
+      "chosen_cards_max": 1,
+      "suggested_max_dimensions": [
+        24,
+        24
+      ],
+      "placement_legal": false
+    }
+  },
+  {
+    "rule": "m.arena_injury",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "faces": [
+        "minor_injury",
+        "incapacitated",
+        "casualty"
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        "ignored",
+        "minor_injury",
+        "casualty"
+      ],
+      "finishing_action_permitted": false
+    }
+  },
+  {
+    "rule": "m.arena_item",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "round_number": 2,
+      "ranged": true,
+      "throwable": false,
+      "cumbersome": false
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.arena_item",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "round_number": 3,
+      "ranged": true,
+      "throwable": false,
+      "cumbersome": false
+    },
+    "expected": {
+      "permitted": true
+    }
+  },
+  {
+    "rule": "m.arena_item",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "round_number": 4,
+      "ranged": true,
+      "throwable": false,
+      "cumbersome": true
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.arena_item",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "round_number": 4,
+      "ranged": false,
+      "throwable": true,
+      "cumbersome": false
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.arena_item",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "round_number": 4,
+      "ranged": false,
+      "throwable": false,
+      "cumbersome": true
+    },
+    "expected": {
+      "permitted": true
+    }
+  },
+  {
+    "rule": "m.arena_item",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "round_number": 5,
+      "ranged": true,
+      "throwable": true,
+      "cumbersome": true
+    },
+    "expected": {
+      "permitted": true
+    }
+  },
+  {
+    "rule": "m.arena_result",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "present": [
+        1,
+        0,
+        0
+      ],
+      "round_end": false,
+      "all_casualties": false
+    },
+    "expected": {
+      "ended": true,
+      "winner": 0
+    }
+  },
+  {
+    "rule": "m.arena_result",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "present": [
+        0,
+        0
+      ],
+      "round_end": false,
+      "all_casualties": true
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.arena_result",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "present": [
+        0,
+        0
+      ],
+      "round_end": true,
+      "all_casualties": true
+    },
+    "expected": {
+      "ended": true,
+      "winner": null
+    }
+  },
+  {
+    "rule": "m.arena_result",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "present": [
+        0,
+        0
+      ],
+      "round_end": true,
+      "all_casualties": false
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.arena_awards",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "participated": true,
+      "enemy_removals": 1,
+      "reached_six": true,
+      "won": true,
+      "currency_dice": [],
+      "opponents": 2,
+      "experience_die": 3,
+      "currency_reading": null
+    },
+    "expected": {
+      "experience": 5,
+      "standing": 7,
+      "unresolved": "currency_roll_grouping"
+    }
+  },
+  {
+    "rule": "m.arena_awards",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "participated": true,
+      "enemy_removals": 1,
+      "reached_six": true,
+      "won": true,
+      "currency_dice": [
+        2
+      ],
+      "opponents": 2,
+      "experience_die": 3,
+      "currency_reading": "single_roll_scaled"
+    },
+    "expected": {
+      "experience": 5,
+      "standing": 7,
+      "currency": 20
+    }
+  },
+  {
+    "rule": "m.arena_awards",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "participated": true,
+      "enemy_removals": 1,
+      "reached_six": true,
+      "won": true,
+      "currency_dice": [
+        2,
+        4
+      ],
+      "opponents": 2,
+      "experience_die": 3,
+      "currency_reading": "roll_per_opponent"
+    },
+    "expected": {
+      "experience": 5,
+      "standing": 7,
+      "currency": 30
+    }
+  },
+  {
+    "rule": "m.multiplayer_moderator",
+    "pages": [
+      392
+    ],
+    "inputs": {
+      "encounter": "conference",
+      "option": "reserve_crew_seeking_commanders"
+    },
+    "expected": {
+      "option": "reserve_crew_seeking_commanders",
+      "requires_moderator": true
+    }
+  },
+  {
+    "rule": "m.multiplayer_moderator",
+    "pages": [
+      393
+    ],
+    "inputs": {
+      "encounter": "arena",
+      "option": "final_phase_add_feature"
+    },
+    "expected": {
+      "option": "final_phase_add_feature",
+      "requires_moderator": true
+    }
+  }
+]
