@@ -212,3 +212,10 @@ A first-time developer rehearses the full Gym download
 An agent used the extracted release and its bundled instructions with a prepared Python environment. It trained a distinct replica (682741), watched it finish all five Veteran games on seed 76384925 with the player west, and verified all 523 recorded decisions. It needed CLI help to discover how to point the Gym rollout at its own pack. The viewer displayed the selected network fingerprint while the rollout only reported the enclosing file fingerprint.
 
 The Gym download now gives the complete custom-team rollout command. Its output distinguishes model_sha256 (the selected network) and checkpoint_sha256 (the pack). Both identify the same bytes loaded for inference or observation scoring. With the current ZIP both fingerprints matched each of the five browser replays, including the 126-decision draw against ×0.5 with 57 player decisions. The initial rehearsal took 2 minutes 33 seconds in this prepared environment. Human onboarding time remains unmeasured.
+
+Training against two difficulty settings or one
+----------------------------------------------
+
+The registered comparison trained 12 matched pairs for 1,536 games per learner. One arm always faced Veteran ×0.5, the other split training games evenly between ×0 and ×1. Held-out half-draw score against ×0.25 and ×0.75 on 16 unseen layouts was 42.44% for midpoint training and 42.06% for endpoint training. The paired difference of −0.38 percentage points (95% interval −2.39 to +1.72) stayed within the prespecified three-point margin. This supports starting with a single setting for this learner, budget and training board bank. Each score includes 6,144 evaluation games.
+
+The packaged browser opened the first registered fixture from each arm on Workshop 3714415780, seed 956040000, against ×0.25 with the learner west. In the same third-decision position, the fixed-arm team sampled A2 holding (10.3%) and the varied-arm team sampled A1 aiming (11.3%). The shared sampling draw was 0.213848. Both games ended in draws. Different sampled openings can coexist with similar aggregate scores.
