@@ -25,6 +25,14 @@ async function run(){
       await table.waitFor();assert.equal(hits.length,n+1);
       return (await resp.json()).same_draw;
     }
+    async function markedActions(played,wouldPlay){
+      const playedCell=table.locator("tbody td:nth-child(2)").filter({hasText:"Played"});
+      const otherCell=table.locator("tbody td:nth-child(3)").filter({hasText:"Would play"});
+      assert.equal(await playedCell.count(),1);
+      assert.equal(await otherCell.count(),wouldPlay?1:0);
+      assert.equal(await playedCell.locator("..").locator("td").first().innerText(),played);
+      if(wouldPlay)assert.equal(await otherCell.locator("..").locator("td").first().innerText(),wouldPlay);
+    }
     const words={dock:"Move to East quay (flat route)",stair:"Move to East stairwell (flat route)",hold:"Hold position"};
     const cases=[
       [11,"linear-half","gym-half",0.20367044742105156,"dock","dock"],
@@ -37,6 +45,7 @@ async function run(){
       assert.equal(draw.status,"sampled");assert.equal(draw.uniform,u);
       assert.equal(await note.innerText(),original+" played B1 · "+words[played]+". For this decision, "+other+" would play B1 · "+words[computed]+" using the same random draw (≈"+u.toFixed(6)+").");
       assert.equal(await note.getAttribute("title"),"Exact random draw "+u);
+      await markedActions("B1 · "+words[played],"B1 · "+words[computed]);
       assert.ok(await note.evaluate(e=>e.scrollWidth<=e.clientWidth+1));await at(1);
       if(seed===11&&original==="linear-half"){
         const bytes=await(await page.request.get(replay)).body();
@@ -45,7 +54,16 @@ async function run(){
         const archived=await compareTo(other);assert.deepEqual(archived,draw);assert.equal(hits.at(-1).method(),"POST");
         assert.ok((await note.innerText()).startsWith("Recorded linear-half played B1"));
         assert.ok((await note.innerText()).includes("Installed gym-half would play B1"));
+        await markedActions("B1 · "+words[played],"B1 · "+words[computed]);
       }
+    }
+    await start("scale_0",238239089369786,4);await compareTo("scale_100");
+    for(const [width,height] of [[390,844],[1280,720]]){
+      await page.setViewportSize({width,height});
+      await markedActions("B1 · Move to East gantry (ladder)","B1 · Move to East barricade (flat route)");
+      assert.match(await table.getByRole("row",{name:/East gantry/}).innerText(),/20\.0%\s+Played/i);
+      assert.match(await table.getByRole("row",{name:/East barricade/}).innerText(),/81\.4%\s+Would play/i);
+      assert.ok(await table.evaluate(e=>e.getBoundingClientRect().right<=innerWidth));
     }
     await start("scale_100",11,2);assert.equal((await compareTo("scale_0")).status,"sampled");
     await compare.selectOption("");
@@ -53,6 +71,7 @@ async function run(){
       const data=await(await route.fetch()).json();delete data.same_draw;await route.fulfill({json:data});
     },{times:1});
     await compareTo("scale_0");assert.equal(await note.count(),0);assert.ok(await table.isVisible());
+    await markedActions("B1 · Move to East barricade (flat route)",null);
     // Exercise display rounding for the largest representable uniform below 1.
     await compare.selectOption("");
     await page.route("**/compare?*",async route=>{
@@ -70,6 +89,7 @@ async function run(){
     assert.ok((await note.innerText()).includes("Veteran ×0.75 would play"));await at(1);
     await start("scale_100",1,6);const forced=await compareTo("scale_0");
     assert.equal(forced.status,"forced");assert.equal(forced.uniform,null);
+    await markedActions("B2 · Hold position","B2 · Hold position");
     assert.match(await note.innerText(),/B2 · Hold position.*B2 · Hold position.*No random draw was needed/);
     if(legacy){
       await page.getByLabel("Open replay").setInputFiles({name:"old.json",mimeType:"application/json",buffer:await fs.readFile(legacy)});await at(0);

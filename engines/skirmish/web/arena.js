@@ -676,7 +676,9 @@ function renderChoices(frame){
     const actorLabel=names()[event.team], comparedLabel=policyName(frame.comparison.policy);
     const headings=match.imported?["Action","Recorded "+actorLabel,"Installed "+comparedLabel]
       :["Action",actorLabel,comparedLabel];
+    const draw=frame.comparison.sameDraw;
     const text=sameDrawText(frame,headings[1],headings[2],pre);
+    const otherPick=text&&(draw.status==="sampled"||draw.status==="forced")?actionKey(draw.alternative_action):null;
     if(text){
       const note=document.createElement("p");note.className="same-draw decision-pick";note.textContent=text;
       if(frame.comparison.sameDraw.status==="sampled")note.title="Exact random draw "+frame.comparison.sameDraw.uniform;
@@ -691,13 +693,15 @@ function renderChoices(frame){
       const row=rows.insertRow();
       const label=row.insertCell();
       label.textContent=fighter(action.fighter)+" · "+describe(action);
-      if(actionKey(action)===actionKey(event)){
-        row.className="selected-action";
-        const mark=document.createElement("em");mark.textContent="Chosen";label.append(" ",mark);
+      const key=actionKey(action),played=key===actionKey(event);
+      if(played)row.className="selected-action";
+      for(const [chance,tag] of [[probability,played?"Played":""],[byAction.get(key),key===otherPick?"Would play":""]]){
+        const cell=row.insertCell();
+        cell.textContent=chance===undefined?"—":percentText(chance);
+        if(tag){
+          const mark=document.createElement("em");mark.textContent=tag;cell.append(" ",mark);
+        }
       }
-      row.insertCell().textContent=percentText(probability);
-      const other=byAction.get(actionKey(action));
-      row.insertCell().textContent=other===undefined?"—":percentText(other);
     }
     el.append(table);
   }else{

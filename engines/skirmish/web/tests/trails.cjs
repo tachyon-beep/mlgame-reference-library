@@ -43,7 +43,7 @@ async function run(){
         await page.getByLabel("Compare policies here").selectOption("rookie");
         await page.locator(".policy-table").waitFor();
         assert.equal(await sampled.textContent(),explanation,"The probability belongs to Veteran after comparing Rookie");
-        assert.equal(await page.locator(".policy-table .selected-action td").nth(1).textContent(),"6.7%");
+        assert.equal(await page.locator(".policy-table .selected-action td").nth(1).textContent(),"6.7% Played");
       }
       assert.equal(await page.locator("#veteran-openings").isVisible(),false);
     }

@@ -147,8 +147,9 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 .policy-table th{font-size:11px;color:#d3dacd;border-bottom:1px solid #697462}
 .policy-table th:first-child,.policy-table td:first-child{text-align:left}
 .policy-table tbody tr:nth-child(odd){background:#2c342e}
-.policy-table tr.selected-action{color:var(--lime);background:#34402c}
-.policy-table em{font:10px var(--mono);text-transform:uppercase;margin-left:4px}
+.policy-table tr.selected-action{color:inherit;font-weight:inherit}
+.policy-table td:has(em){color:var(--lime);background:#34402c}
+.policy-table em{display:block;font:10px var(--mono);white-space:nowrap}
 .policy-table td:nth-child(n+2){font:11px var(--mono)}
 @media(max-width:520px){.fighter-status small{font-size:9px}.fighter-status{padding:2px 4px}.injury-events{padding:6px 9px}.policy-table th,.policy-table td{padding:4px}.round #phase:not(:empty){font-size:8px}}
 .replay-files{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:12px}
