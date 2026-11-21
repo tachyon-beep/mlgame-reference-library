@@ -86,6 +86,17 @@ def choose(
     return {"members": members, "cards": [variants["one_card_per_member"][m] for m in members]}
 
 
+def historical_choose(*, cards_by_member, unavailable, selected=None, count=None, configuration_choices=None):
+    pool = _pool(cards_by_member, unavailable)
+    maximum = len(pool) if count is None else min(_count(count), len(pool))
+    if selected is None:
+        return {"request": "choose_secret_crew", "eligible": list(pool), "maximum": maximum}
+    if len(_unit_ids(selected)) > maximum:
+        raise ValueError("Chosen crew exceeds its cap")
+    return choose(cards_by_member=cards_by_member, unavailable=unavailable, selected=selected,
+                  configuration_choices=configuration_choices)
+
+
 def sample(
     *,
     cards_by_member,
@@ -224,6 +235,7 @@ def settlement(
 RULES = {
     "m.unit_reference_card": reference_card,
     "m.crew_choose": choose,
+    "m.legacy_choose_crew": historical_choose,
     "m.crew_sample": sample,
     "m.card_hand": hand,
     "m.home_cohesion": home_morale,

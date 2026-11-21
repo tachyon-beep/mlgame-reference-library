@@ -278,7 +278,7 @@ def slot_budget(*, weapons, permitted_classes, carrying_harness=False):
 
 
 def loadout(*, rank, cards, item, destination_cards, legal_after, item_available,
-            remove_existing_weapon=False, template_allows_other_ranks=False):
+            remove_existing_weapon=False, template_allows_other_ranks=False, at_recruitment=False):
     available, dest = _unit_ids(cards), _unit_ids(destination_cards)
     if not dest or not set(dest) <= set(available):
         raise ValueError("Identify at least one destination card belonging to this unit")
@@ -286,7 +286,18 @@ def loadout(*, rank, cards, item, destination_cards, legal_after, item_available
         return {"allowed": False}
     if _flag(remove_existing_weapon) or not _flag(item_available) or not _flag(legal_after):
         return {"allowed": False}
-    return {"allowed": True, "assign_item": item, "cards": dest, "consume_inventory_copies": 1}
+    result = {"allowed": True, "assign_item": item, "cards": dest, "consume_inventory_copies": 1}
+    if _flag(at_recruitment):
+        result["equipment_cost"] = 0
+    return result
+
+
+def return_replaced_gear(*, bought_new_gear, old_item, old_item_is_weapon, equipped_gear, elect):
+    gear = _unit_ids(equipped_gear)
+    transfer = (_flag(bought_new_gear) and _flag(elect) and not _flag(old_item_is_weapon)
+                and old_item in gear)
+    return {"add_to_reserve": [old_item] if transfer else [],
+            "equipped_after": [item for item in gear if not transfer or item != old_item]}
 
 
 def card_identity(*, rank, card_values, injuries, upgrades, suitable_models,
@@ -360,7 +371,7 @@ RULES = {
     "m.injury_inventory_recovery": recover_items,
     "m.asset_command_succession": successor, "m.asset_market_visit": market, "m.market_common_purchase": purchase,
     "m.market_template_precedence": template_listing, "m.asset_noncash_benefits": noncash,
-    "m.roster_slot_budget": slot_budget, "m.asset_distribute_item": loadout, "m.asset_parallel_cards": card_identity,
+    "m.roster_slot_budget": slot_budget, "m.asset_distribute_item": loadout, "m.asset_return_old_gear": return_replaced_gear, "m.asset_parallel_cards": card_identity,
     "m.roster_alternate_set": sample_card, "m.asset_freeze_rating": frozen_rating,
     "m.asset_scheduled_end": finish,
 }

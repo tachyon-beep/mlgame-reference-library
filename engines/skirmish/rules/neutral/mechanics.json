@@ -1709,12 +1709,12 @@
     {
       "id": "m.asset_distribute_item",
       "label": "Assign reserve equipment across eligible unit cards",
-      "timing": "During equipment distribution after other holding grants.",
+      "timing": "During postbattle distribution after holding grants, or when equipping a new recruit from inventory.",
       "actor": "t.participant",
       "conditions": [],
       "choice": null,
       "check": null,
-      "effect": "Transfer available reserve equipment or a newly granted item to the chosen eligible unit. Check weapon classes and slot limits for each destination. A commander or deputy can assign one owned item to any or all of its equipment sets. Record each affected card’s new value using its template listing in preference to a conflicting market value.",
+      "effect": "Transfer available reserve equipment or a newly granted item to the chosen eligible unit. Check weapon classes and slot limits for each destination. A commander or deputy can assign one owned item to any or all of its equipment sets. Record each affected card’s new value using its template listing in preference to a conflicting market value. At recruitment, issue eligible items already in reserve for zero additional currency. This includes items obtained at a market outside the template list.",
       "exceptions": [
         "A unit cannot discard a weapon already assigned to a card. The template on page 113 extends multiple sets beyond the ordinary privileged ranks."
       ],
@@ -1722,7 +1722,8 @@
         "m.roster_slot_budget",
         "m.market_template_precedence",
         "m.asset_parallel_cards",
-        "t.reserve_inventory"
+        "t.reserve_inventory",
+        "m.asset_return_old_gear"
       ],
       "pages": [
         96,
@@ -1929,6 +1930,27 @@
         ],
         "both_present": true
       },
+      "context": "asset_control_campaign"
+    },
+    {
+      "id": "m.asset_return_old_gear",
+      "label": "Put replaced personal equipment into reserve",
+      "timing": "When a member purchases new personal equipment.",
+      "actor": "t.participant",
+      "conditions": [
+        "The old gear is currently assigned to that member."
+      ],
+      "choice": "The participant may return previously equipped nonweapon gear to inventory.",
+      "check": null,
+      "effect": "Remove each returned item from the member and add it to roster inventory. Retaining the old item is permitted.",
+      "exceptions": [],
+      "refs": [
+        "m.asset_distribute_item",
+        "t.reserve_inventory"
+      ],
+      "pages": [
+        225
+      ],
       "context": "asset_control_campaign"
     },
     {
@@ -45769,6 +45791,28 @@
         463
       ],
       "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_choose_crew",
+      "label": "Secretly choose a historical crew within its cap",
+      "timing": "At the historical crew selection step, after resolving any random limit.",
+      "actor": "t.participant",
+      "conditions": [
+        "The historical encounter uses chosen selection."
+      ],
+      "choice": "Choose any number of eligible units within the limit and a reference card for each. Keep the choices face down.",
+      "check": null,
+      "effect": "Only the chosen units participate, subject to scenario-specific instructions. An unspecified limit permits any number of eligible members.",
+      "exceptions": [],
+      "refs": [
+        "m.roster_alternate_set",
+        "t.starting_crew",
+        "m.crew_choose"
+      ],
+      "pages": [
+        446
+      ],
+      "context": "historical_area_campaign"
     },
     {
       "id": "m.legacy_chosen_upgrade",

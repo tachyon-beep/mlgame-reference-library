@@ -1,5 +1,9 @@
 # Independent final spot checks
 
+The completed [Amber](review-amber.json), [Birch](review-birch.json) and [Cobalt](review-cobalt.json) reports contain the original draws, assessments and corrective retests. Combined verification passed after Parts III and IX signed off again.
+
+## Reproducing the review
+
 Once all eleven parts have signed off, each of three fresh reviewers runs `python3 rules/neutral/review-data/spot-checks/draw.py` independently and saves their decimal seed and draw. The script verifies the source PDF digest and samples six full pages and twelve separate paragraph pages uniformly without replacement for that reviewer. Overlap across reviewers is allowed.
 
 Inspect each full page directly in the PDF, including numerical cells, sidebars and diagram instructions. For each paragraph page, enumerate prose paragraphs in visual reading order, including sidebars, notes and captions. Count a paragraph split between pages on the page where it starts. Read the continuation if selected. Preserve headings or column positions as location cues without reproducing the text. If a page has no prose paragraphs, record zero and check the page's table, diagram or other content as a full-page sample.

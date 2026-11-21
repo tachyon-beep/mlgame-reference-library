@@ -685,7 +685,8 @@
       "recovery": true,
       "remove_member": false,
       "bar_roster_for_cycle": false,
-      "next_battle_strength_resistance_reserve_bonus": 0
+      "next_battle_strength_resistance_reserve_bonus": 0,
+      "fully_heal": false
     },
     "pages": [
       461
@@ -702,7 +703,8 @@
       "recovery": false,
       "remove_member": false,
       "bar_roster_for_cycle": false,
-      "next_battle_strength_resistance_reserve_bonus": 1
+      "next_battle_strength_resistance_reserve_bonus": 1,
+      "fully_heal": true
     },
     "pages": [
       461
@@ -719,7 +721,8 @@
       "recovery": false,
       "remove_member": true,
       "bar_roster_for_cycle": true,
-      "next_battle_strength_resistance_reserve_bonus": 0
+      "next_battle_strength_resistance_reserve_bonus": 0,
+      "fully_heal": false
     },
     "pages": [
       461
@@ -1498,5 +1501,41 @@
     "expected": {
       "apply_for_cycle": "m.legacy_event_66"
     }
+  },
+  {
+    "rule": "m.legacy_event_55",
+    "inputs": {
+      "face": 2
+    },
+    "expected": {
+      "eligible": true,
+      "cost": 0,
+      "recovery": false,
+      "remove_member": false,
+      "bar_roster_for_cycle": false,
+      "next_battle_strength_resistance_reserve_bonus": 1,
+      "fully_heal": true
+    },
+    "pages": [
+      461
+    ]
+  },
+  {
+    "rule": "m.legacy_event_55",
+    "inputs": {
+      "face": 5
+    },
+    "expected": {
+      "eligible": true,
+      "cost": 0,
+      "recovery": false,
+      "remove_member": false,
+      "bar_roster_for_cycle": false,
+      "next_battle_strength_resistance_reserve_bonus": 1,
+      "fully_heal": true
+    },
+    "pages": [
+      461
+    ]
   }
 ]

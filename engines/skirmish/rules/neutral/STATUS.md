@@ -1,8 +1,14 @@
 # Rules corpus checkpoint · 21 November 2026
 
-## Current migration
+## Migration and independent review complete
 
-The [chapter signoff tracker](review-data/chapters/README.md) is the current source for coverage and pending findings. The historical campaign, boxed rosters and encounters have their own executable records. Run `python3 rules/neutral/validate.py` and `python3 -m rules.neutral.executable check` from the repository root for live counts.
+The [chapter ledgers](review-data/chapters/README.md) account for all 490 physical PDF pages in 8,102 source dispositions. All eleven parts have signed off, and every executable mechanic has a chapter mapping. The corpus has 149 terms, 63 relationships and 2,386 executable mechanics. The validator reports 2,042 unqualified mechanical passes and 344 qualifications for source ambiguities. Every record passed its neutral-wording check. All 11,383 executable fixtures passed, including the checks covering 217 tactical-card entries.
+
+Three fresh reviewers drew 54 source locations independently after chapter signoff. They checked 19 full pages and 35 individual paragraphs. One paragraph draw fell on a page containing only a profile table, so the reviewer inspected all 40 profiles there. The reviewers recorded their seeds, source locations, rule IDs, test inputs and results in the [spot-check reports](review-data/spot-checks/README.md).
+
+The samples reopened Parts III and IX. Page 225 now covers free issue from inventory at recruitment and returning old personal equipment when buying replacements. Page 446 now enforces a maximum for historical chosen crews. Page 461 now directs the caller to restore full health on treatment results 2–5. Both chapters received renewed independent signoff. The reviewers repeated their original checks and the combined report verifier passed.
+
+As a supplementary wording check, a comparison of 91,816 distinct normalized eight-token sequences from the three neutral collections against all 490 extracted source pages found zero exact matches. The provenance and source lookup files retain bibliographic labels for verification.
 
 ## Earlier registry checkpoint at f114396
 

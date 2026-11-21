@@ -7,18 +7,20 @@ The source is the 490-page local PDF, compilation revision 7.03, SHA-256 `2a2a74
 | Front matter | 1–5 | interaction | Signed off as reference material |
 | I | 6–95 | inventory | Signed off |
 | II | 96–136 | interaction | Signed off after corrective retest |
-| III | 137–262 | campaign | Assigned |
+| III | 137–262 | campaign | Signed off after page 225 spot-check repairs |
 | IV | 263–318 | inventory | Signed off after corrective retest |
 | V | 319–324 | interaction | Signed off after corrective retest |
 | VI | 325–405 | interaction | Signed off after corrective retest |
 | VII | 406–418 | inventory | Signed off after corrective retest |
 | VIII | 419–433 | inventory | Signed off after corrective retest |
-| IX | 434–489 | campaign | Signed off after corrective retest |
+| IX | 434–489 | campaign | Signed off after pages 446 and 461 spot-check repairs |
 | X | 490 | interaction | Signed off as revision history |
 
 Part I signoff covers 1,424 source dispositions, 708 distinct references and 30 embedded images. The reviewer independently compared 2,328 weapon profile cells and ran 3,708 matching executable cases after reconciling the secondary procedures on movement, armour, landing and skill selection.
 
 Part II signoff covers 954 source dispositions and 274 corpus IDs. The reviewer ran 2,123 matching executable examples and retested custody direction, the optional visual identification rule and all three conflicting command access entries. Fifteen source qualifications are recorded.
+
+Part III signoff covers 2,027 dispositions across 126 pages, including 34 source qualifications and 225 justified exclusions. The reviewer reconciled the auxiliary and contractor tables, retested source-specific companion powers and verified the voluntary captive-return condition.
 
 Part IV signoff covers 882 source dispositions and 207 distinct references. The reviewer verified the 52 private objectives, 24 assistance results, all 36 environment results and their repeat substitutions, and independently checked the page 272 custom-profile discrepancy.
 
@@ -30,6 +32,6 @@ Part VII signoff covers all 243 recorded dispositions, 64 referenced procedures 
 
 Part VIII signoff covers 217 printed card rows and 258 ledger dispositions, with 470 matching fixture executions including repeated printings. The reviewer retested skill selection and protection modifiers. Seventeen source qualifications remain documented.
 
-Part IX signoff covers 576 source dispositions across 56 historical pages, including 18 source qualifications and 67 justified exclusions. The reviewer checked all six boxed maps against the PDF, including the 40 barricade orientations, ran 183 boxed fixtures and independently tested 1,090 other boundary cases.
+Part IX signoff covers 576 source dispositions across 56 historical pages, including 18 source qualifications and 67 justified exclusions. The reviewer checked all six boxed maps against the PDF, including the 40 barricade orientations, ran 184 boxed fixtures and independently tested 1,090 other boundary cases.
 
-The three fresh random reviews begin after all chapters have signed off. Draw from the PDF, including paragraphs without known corpus IDs, and retain seeds, physical locations, matching rules or justified exclusions, findings and retests. A failed sample reopens its chapter.
+Three fresh reviewers completed their random draws after all eleven signoffs. The samples reopened Parts III and IX. The chapter reviewer rechecked the corrections on pages 225, 446 and 461 with 71 independent probes and 24 registered fixtures. Both original spot reviewers repeated the failed checks after renewed signoff. The [final reports](../spot-checks/README.md) record the draws and outcomes.

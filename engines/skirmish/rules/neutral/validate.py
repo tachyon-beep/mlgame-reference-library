@@ -243,7 +243,10 @@ def check_ledger(mechanics, audit):
         if row["status"] != "historical":
             require((row["status"] in {"partial", "complete"}) == bool(expected),
                     f"Range state {start}")
-        require(row["status"] == "complete" or row["pending"].strip(), f"Missing range limits {start}")
+        if row["status"] == "historical":
+            require(expected and row["review_note"].strip(), f"Missing historical rules or scope at {start}")
+        else:
+            require(row["status"] == "complete" or row["pending"].strip(), f"Missing range limits {start}")
     require(next_page == 491, "Incomplete book inventory")
 
 
@@ -345,6 +348,7 @@ def check_chapter_reviews(ids):
     covered = []
     signed = 0
     pending = 0
+    mapped_ids = set()
     for chapter, start, end, reviewer, status in chapters:
         pages = set(range(int(start), int(end or start) + 1))
         covered.extend(sorted(pages))
@@ -363,6 +367,7 @@ def check_chapter_reviews(ids):
             locations.add(identity)
             seen.add(row['page'])
             targets = set(row.get('ids', ()))
+            mapped_ids.update(targets)
             require(targets <= ids, f"Unknown chapter references at {location}: {targets - ids}")
             if row.get("exclusion"):
                 require(not targets and row["mechanical"] == row["terminology"] == "not_applicable",
@@ -382,6 +387,9 @@ def check_chapter_reviews(ids):
             require(seen == pages, f"Signed chapter {chapter} lacks page evidence for {sorted(pages - seen)}")
             signed += 1
     require(covered == list(range(1, 491)), "Chapter tracker has overlapping or missing pages")
+    if signed == len(chapters):
+        missing = {key for key in ids if key.startswith("m.")} - mapped_ids
+        require(not missing, f"Procedures without a chapter mapping: {sorted(missing)}")
     return signed, len(chapters), pending
 
 

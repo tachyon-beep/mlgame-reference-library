@@ -1564,5 +1564,275 @@
       "salvage_rolls": 1,
       "roster_currency": 15
     }
+  },
+  {
+    "rule": "m.legacy_choose_crew",
+    "pages": [
+      446
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "aa"
+        ],
+        "b": [
+          "bb"
+        ],
+        "c": [
+          "cc"
+        ]
+      },
+      "count": 3,
+      "unavailable": [
+        "c"
+      ],
+      "selected": [
+        "a"
+      ]
+    },
+    "expected": {
+      "members": [
+        "a"
+      ],
+      "cards": [
+        "aa"
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_choose_crew",
+    "pages": [
+      446
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "aa"
+        ],
+        "b": [
+          "bb"
+        ],
+        "c": [
+          "cc"
+        ]
+      },
+      "count": 5,
+      "unavailable": [
+        "c"
+      ],
+      "selected": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "members": [
+        "b",
+        "a"
+      ],
+      "cards": [
+        "bb",
+        "aa"
+      ]
+    }
+  },
+  {
+    "rule": "m.legacy_choose_crew",
+    "pages": [
+      446
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "aa"
+        ],
+        "b": [
+          "bb"
+        ],
+        "c": [
+          "cc"
+        ]
+      },
+      "count": null,
+      "unavailable": [
+        "c"
+      ],
+      "selected": []
+    },
+    "expected": {
+      "members": [],
+      "cards": []
+    }
+  },
+  {
+    "rule": "m.legacy_choose_crew",
+    "pages": [
+      446
+    ],
+    "inputs": {
+      "cards_by_member": {
+        "a": [
+          "aa"
+        ],
+        "b": [
+          "bb"
+        ],
+        "c": [
+          "cc"
+        ]
+      },
+      "count": 0,
+      "unavailable": [
+        "c"
+      ],
+      "selected": []
+    },
+    "expected": {
+      "members": [],
+      "cards": []
+    }
+  },
+  {
+    "rule": "m.asset_return_old_gear",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "bought_new_gear": true,
+      "old_item": "g",
+      "old_item_is_weapon": false,
+      "equipped_gear": [
+        "g",
+        "h"
+      ],
+      "elect": true
+    },
+    "expected": {
+      "add_to_reserve": [
+        "g"
+      ],
+      "equipped_after": [
+        "h"
+      ]
+    }
+  },
+  {
+    "rule": "m.asset_return_old_gear",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "bought_new_gear": true,
+      "old_item": "g",
+      "old_item_is_weapon": true,
+      "equipped_gear": [
+        "g",
+        "h"
+      ],
+      "elect": true
+    },
+    "expected": {
+      "add_to_reserve": [],
+      "equipped_after": [
+        "g",
+        "h"
+      ]
+    }
+  },
+  {
+    "rule": "m.asset_return_old_gear",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "bought_new_gear": false,
+      "old_item": "g",
+      "old_item_is_weapon": false,
+      "equipped_gear": [
+        "g",
+        "h"
+      ],
+      "elect": true
+    },
+    "expected": {
+      "add_to_reserve": [],
+      "equipped_after": [
+        "g",
+        "h"
+      ]
+    }
+  },
+  {
+    "rule": "m.asset_return_old_gear",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "bought_new_gear": true,
+      "old_item": "g",
+      "old_item_is_weapon": false,
+      "equipped_gear": [
+        "g",
+        "h"
+      ],
+      "elect": false
+    },
+    "expected": {
+      "add_to_reserve": [],
+      "equipped_after": [
+        "g",
+        "h"
+      ]
+    }
+  },
+  {
+    "rule": "m.asset_distribute_item",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "rank": "commander",
+      "cards": [
+        "c"
+      ],
+      "item": "outside_listing",
+      "destination_cards": [
+        "c"
+      ],
+      "legal_after": true,
+      "item_available": true,
+      "at_recruitment": true
+    },
+    "expected": {
+      "allowed": true,
+      "assign_item": "outside_listing",
+      "cards": [
+        "c"
+      ],
+      "consume_inventory_copies": 1,
+      "equipment_cost": 0
+    }
+  },
+  {
+    "rule": "m.asset_distribute_item",
+    "pages": [
+      225
+    ],
+    "inputs": {
+      "rank": "commander",
+      "cards": [
+        "c"
+      ],
+      "item": "outside_listing",
+      "destination_cards": [
+        "c"
+      ],
+      "legal_after": false,
+      "item_available": true,
+      "at_recruitment": true
+    },
+    "expected": {
+      "allowed": false
+    }
   }
 ]

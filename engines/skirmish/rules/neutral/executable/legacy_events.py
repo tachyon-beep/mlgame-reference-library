@@ -244,7 +244,7 @@ def event55(*, face, already_barred=False):
     if _flag(already_barred):
         return {"eligible": False}
     value = d6(face)
-    return {"eligible": True, "cost": 0, "recovery": value == 1, "remove_member": value == 6,
+    return {"eligible": True, "cost": 0, "recovery": value == 1, "fully_heal": 2 <= value <= 5, "remove_member": value == 6,
             "bar_roster_for_cycle": value == 6, "next_battle_strength_resistance_reserve_bonus": int(2 <= value <= 5)}
 
 
