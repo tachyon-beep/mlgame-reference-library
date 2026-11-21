@@ -60,7 +60,7 @@ class CustomReplicaTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, patch.object(run, "fit") as fit:
             for seed in (0, 2**53-1):
                 run.main(["fit", "--replica-seed", str(seed), "--output", folder, "--workers", "1"])
-                fit.assert_called_with(Path(folder), None, (seed,))
+                fit.assert_called_with(Path(folder), None, (seed,), None)
 
     def test_evaluation_rejects_unmatched_or_duplicate_recorded_ids(self):
         with tempfile.TemporaryDirectory() as folder:

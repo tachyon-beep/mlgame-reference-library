@@ -33,8 +33,19 @@ ENV_ID = "gymnasium_env:Underhive/StandOff-v0"
 REPLICAS = (516101, 516103, 516107)
 UPDATES, BATCH = 48, 64
 EVAL_MAPS = 16
+FIRST_EVAL_LAYOUT = 720000
 EVAL_SEEDS = 12
 ENVS = {}
+
+
+def check_training_layouts(layouts):
+    if (not isinstance(layouts, (list, tuple)) or not layouts or
+            any(type(seed) is not int or not 0 <= seed < 2**32 for seed in layouts)):
+        raise ValueError("Supply workshop-v1 training layout seeds from 0 to 4294967295")
+    if len(set(layouts)) != len(layouts):
+        raise ValueError("Training layout seeds must be unique")
+    if any(FIRST_EVAL_LAYOUT <= seed < FIRST_EVAL_LAYOUT + EVAL_MAPS for seed in layouts):
+        raise ValueError("Training layouts overlap the held-out evaluation layout IDs")
 
 
 def environment(layout, side, opponent):
@@ -126,8 +137,12 @@ class Learner:
         self.rng = np.random.default_rng(seed + 1)
         self.trace = []
 
-    def assignments(self, replica, update):
-        layouts = np.array([710000 + 3 * replica + (i + update) % 3 for i in range(BATCH)])
+    def assignments(self, replica, update, training_layouts=None):
+        if training_layouts is None:
+            layouts = np.array([710000 + 3 * replica + (i + update) % 3 for i in range(BATCH)])
+        else:
+            start = (update - 1) * BATCH
+            layouts = np.array([training_layouts[(start + i) % len(training_layouts)] for i in range(BATCH)])
         self.rng.shuffle(layouts)
         batches = []
         for i, layout in enumerate(layouts):
@@ -167,12 +182,21 @@ def jobs(pool, fn, inputs):
     return map(fn, inputs) if pool is None else pool.map(fn, inputs)
 
 
-def fit(out, pool, replicas=REPLICAS):
+def fit(out, pool, replicas=REPLICAS, training_layouts=None):
+    if training_layouts is not None:
+        check_training_layouts(training_layouts)
+        training_layouts = list(training_layouts)
+        if out.resolve() == (HERE / "results").resolve():
+            raise ValueError("Choose a separate output directory for custom training layouts")
     fit_path = out / "fit.json"
     if fit_path.exists():
         previous = json.loads(fit_path.read_text())
         if previous.get("replica_seeds") != list(replicas):
             raise ValueError("Choose a new output directory for a different set of replica seeds")
+        if "training_layouts" in previous:
+            check_training_layouts(previous["training_layouts"])
+        if previous.get("training_layouts") != training_layouts:
+            raise ValueError("Choose a new output directory for a different training layout schedule")
     elif any((out / name).exists() for name in ("actors.json", "evaluation.json")):
         raise ValueError("Choose a new output directory or restore the matching fit.json")
     runs = [Learner(seed) for seed in replicas]
@@ -180,7 +204,7 @@ def fit(out, pool, replicas=REPLICAS):
     for update in range(1, UPDATES + 1):
         batches, owners = [], []
         for i, run in enumerate(runs):
-            run_jobs = run.assignments(i, update)
+            run_jobs = run.assignments(i, update, training_layouts)
             batches.extend(run_jobs)
             owners.extend([i] * len(run_jobs))
         gradients = [[] for _ in runs]
@@ -203,6 +227,7 @@ def fit(out, pool, replicas=REPLICAS):
             "protocol_sha256": sha(HERE / "protocol.rst"),
             "training_counts": dict(all_counts),
             "replica_seeds": replicas,
+            **({"training_layouts": training_layouts} if training_layouts is not None else {}),
             "trace": {seed: run.trace for seed, run in zip(replicas, runs)},
         },
     )
@@ -278,16 +303,19 @@ def evaluate(out, pool):
             any(type(seed) is not int or not 0 <= seed < 2**53 for seed in replicas) or
             len(set(replicas)) != len(replicas) or set(map(str, replicas)) != set(doc["actors"])):
         raise ValueError("Recorded replica seeds must be unique, valid, and match the actor pack")
-    registered = tuple(replicas) == REPLICAS
-    if not registered and len(replicas) != 1:
+    if tuple(replicas) != REPLICAS and len(replicas) != 1:
         raise ValueError("Expected the registered replica cohort or a single custom replica")
+    training_layouts = fit_record.get("training_layouts")
+    if "training_layouts" in fit_record:
+        check_training_layouts(training_layouts)
+    registered = tuple(replicas) == REPLICAS and training_layouts is None
     tasks, keys = [], []
     for opp in ("reference", "veteran"):
         for ri, seed in enumerate(replicas):
             for si, stage in enumerate(("initial", "trained")):
                 model = load_actor(out / "actors.json", seed, stage)
                 for i in range(EVAL_MAPS):
-                    tasks.append((model.params, 720000 + i, 311_000_000 + 1000 * i, opp))
+                    tasks.append((model.params, FIRST_EVAL_LAYOUT + i, 311_000_000 + 1000 * i, opp))
                     keys.append((opp, ri, si, i))
     outcomes = {
         opp: np.zeros((len(replicas), 2, EVAL_MAPS, EVAL_SEEDS, 2), dtype=np.int8)
@@ -300,7 +328,7 @@ def evaluate(out, pool):
     report = {
         "checkpoint_sha256": sha(out / "actors.json"),
         "rules_version": 5,
-        "layouts": [720000 + i for i in range(EVAL_MAPS)],
+        "layouts": [FIRST_EVAL_LAYOUT + i for i in range(EVAL_MAPS)],
         "match_seed_base": 311000000,
         "stride_per_layout": 1000,
         "pairs_per_layout": EVAL_SEEDS,
@@ -324,6 +352,13 @@ def evaluate(out, pool):
     effect = report["metrics"]["reference"]["trained_minus_initial"]
     if registered:
         report["primary_passed"] = effect["gain"] >= 0.10 and effect["ci95"][0] > 0
+    elif training_layouts is not None:
+        report["training_layouts"] = training_layouts
+        scope = ("conditions on this fixed trained/initial replica pair and resamples"
+                 if len(replicas) == 1 else "resamples the three trained/initial replica pairs and")
+        report["uncertainty_scope"] = (f"The paired 95% interval {scope} evaluation layout IDs and match seeds, "
+                                       "keeping both seats. Workshop-v1 evaluation layout IDs are held out. "
+                                       "Board geometry may recur across distinct IDs.")
     else:
         report["uncertainty_scope"] = ("The paired 95% interval conditions on this fixed trained/initial replica "
                                        "pair and resamples held-out layouts and match seeds, keeping both seats.")
@@ -361,6 +396,9 @@ def main(argv=None):
     parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--replica-seed", type=int, action="append", metavar="N",
                         help="fit or run one team with this initialization seed (default: registered three replicas)")
+    parser.add_argument("--training-layout", type=int, action="append", metavar="SEED",
+                        help="fit or run on this workshop-v1 layout; repeat to cycle through an ordered bank "
+                             "(default: registered layout schedule)")
     args = parser.parse_args(argv)
     replicas = REPLICAS
     if args.replica_seed is not None:
@@ -371,10 +409,19 @@ def main(argv=None):
         if args.output.resolve() == (HERE / "results").resolve():
             parser.error("Choose a separate --output directory for a custom replica")
         replicas = tuple(args.replica_seed)
+    if args.training_layout is not None:
+        if args.stage == "evaluate":
+            parser.error("evaluate reads training layouts from fit.json")
+        try:
+            check_training_layouts(args.training_layout)
+        except ValueError as exc:
+            parser.error(str(exc))
+        if args.output.resolve() == (HERE / "results").resolve():
+            parser.error("Choose a separate --output directory for custom training layouts")
 
     def run(pool):
         if args.stage in ("fit", "run"):
-            fit(args.output, pool, replicas)
+            fit(args.output, pool, replicas, args.training_layout)
         if args.stage in ("evaluate", "run"):
             evaluate(args.output, pool)
 

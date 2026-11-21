@@ -332,3 +332,8 @@ Following adjacent fighters on a phone
 --------------------------------------
 
 In a fresh match at seed 260614797891687, Reference west against Veteran ×0.5, pause at decision seven. B2 holds on the eastern side. On the opposite side, A2’s name sat across A1’s figure even though the teammates occupied different stations. The phone viewer now shifts a crowded name to the side and draws a short line to its fighter. The same position at projector width keeps the ordinary name placement.
+
+Choosing the training arenas in the portable Gym
+------------------------------------------------
+
+The trainer accepts repeatable ``--training-layout`` arguments. One ID fixes the training board, and several IDs form an ordered bank. A fresh portable run trained replica 687319 for 3,072 games on Workshop-v1 layouts 27 and 19. Its earned checkpoint loaded into the fixed spectator arena and reproduced a 92-decision game. The separate full default fit and evaluation reproduced all three shipped result files byte for byte. See the `training commands <experiments/external_gym/README.rst>`_.

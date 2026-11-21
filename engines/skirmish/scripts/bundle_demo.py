@@ -327,6 +327,12 @@ settings on the fixed presentation board.
     python3 -m experiments.external_gym.run evaluate --workers 2 --output my-team
     python3 demo.py --lineup scales --reference-checkpoint my-team/actors.json --reference-key 730101:trained
 
+To choose the training arena, add --training-layout 27781000 to the fit
+command and use a new output directory. Repeat --training-layout with a
+different Workshop-v1 layout ID for each board in a bank. The fit records
+the IDs in fit.json. Evaluation uses its own reserved IDs, and the live
+viewer still uses the fixed presentation board.
+
 To play the same game in Gymnasium with your newly trained team, supply
 its file and replica ID to the rollout command. Use the opponent, side and
 seed from the viewer. For example:

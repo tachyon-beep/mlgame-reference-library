@@ -142,3 +142,15 @@ Choose any Veteran scale in Match setup. The custom team occupies the Reference 
 Each run accepts one integer seed from 0 through 9007199254740991. For separate training and evaluation, use fit with the seed, then evaluate with the same output directory. Evaluation reads the trained replica ID from fit.json. Its interval measures uncertainty across held-out layouts and match seeds for that particular team pair. Omitting the seed during training runs the registered three-replica experiment.
 
 Repeating the same command in the same software environment reproduces its files. Choose another output directory when changing seeds or producing different results.
+
+
+Choosing a training board or a bank
+-----------------------------------
+
+Use one ``--training-layout`` per Workshop-v1 board. For example, train one team on boards 27 and 19, then evaluate that exact checkpoint::
+
+    python3 -m experiments.external_gym.run fit --replica-seed 687319 --training-layout 27 --training-layout 19 --workers 1 --output my-bank-team
+    python3 -m experiments.external_gym.run evaluate --workers 1 --output my-bank-team
+    python3 demo.py --lineup scales --reference-checkpoint my-bank-team/actors.json --reference-key 687319:trained
+
+A single layout ID keeps the same board for every training episode. A bank cycles through its IDs, with assignments shuffled within each update. Training still uses both deployments and 3,072 games per team. The evaluation reserves layout IDs 720000 through 720015. Different IDs can share geometry. The live viewer uses the fixed demo arena.
