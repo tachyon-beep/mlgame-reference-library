@@ -48,6 +48,8 @@ Additional verified findings
 * The matched Aim experiment replaced unfollowable Aim choices in almost every game. On unseen workshop maps, the measured score change was −0.07 points with a paired 95% interval from −2.96 to +2.86. The live policy keeps its learned action distribution.
 * A presenter mode fits the board, large latest action, policy names and controls on a 1280×720 projector. Browser tests also exercised a narrow phone. The decision inspector exports a Gymnasium-compatible pre-action matrix for independent inference.
 
+The current v5 arena comparison covered six paired training replicas. Whole-board rotations and reflections preserved the policy observations and navigation. Four distinct training layouts changed the held-out score by +0.56 percentage points against one layout (paired 95% interval −2.20 to +3.13). The fixed demonstration board can stay in place. See experiments/layout_count_v5/README.rst for outcomes and reproduction.
+
 Second line of effort
 ---------------------
 
