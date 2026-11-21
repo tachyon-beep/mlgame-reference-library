@@ -15,7 +15,9 @@ async function check(base) {
     assert.ok(reference);
     const provenance = page.locator("#reference-checkpoint");
     await provenance.waitFor({state: "visible"});
-    assert.equal(await page.locator("#veteran-openings").isVisible(),false);
+    const measuredOpening=catalog.lineup==="scales"&&reference.key==="516101:trained"&&
+      catalog.series_identity==="080405eccd88954c34ec651afd47902b201f98f74cefd7b8619d410b9fda0b2a";
+    assert.equal(await page.locator("#veteran-openings").isVisible(),measuredOpening);
     assert.ok((await provenance.textContent()).includes(reference.key));
     assert.ok((await provenance.textContent()).includes(reference.model_sha256.slice(0, 12)));
     for(const opponent of catalog.opponents){

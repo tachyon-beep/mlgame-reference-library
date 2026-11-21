@@ -10,21 +10,31 @@ const setupSide=()=>Number(seatSelect.value);
 const liveMatchKey="underhive.live-match";
 const recoveryKey="underhive.last-decision";
 const trailKey="underhive.trail-fighter";
-const pairedOpenings={
-  scales:{
+const pairedOpenings=[
+  {
+    lineup:"scales",predict:true,
     identity:"48e66c0b48c826ee496ca639aa1e0df965bafa43188e8d853d574c69969867d9",seed:"11",sequence:1,fighter:2,
     summary:"Compare live openings",
     help:"The first two openings share a seed. The two ×1 openings change only the seed. At East quay, predict B1’s next action and press Step.",
     examples:[["scale_0","Veteran ×0","move","dock"],["scale_100","Veteran ×1","move","dock"],
       ["scale_100","Veteran ×1 · different seed","move","dock","834120128"]]
   },
-  gym:{
+  {
+    lineup:"scales",predict:true,playerKey:"516101:trained",
+    identity:"080405eccd88954c34ec651afd47902b201f98f74cefd7b8619d410b9fda0b2a",seed:"3417164000",sequence:1,fighter:2,
+    summary:"Compare live openings",
+    help:"Both games use the same seed and Gym player. At East quay, predict B1’s next action and press Step.",
+    examples:[["scale_0","Veteran ×0","move","dock"],["scale_100","Veteran ×1","move","dock"]]
+  },
+  {
+    lineup:"gym",predict:false,
     identity:"66bd43469221111d4189e47a47a2059a39fad0e74673cce7177aef07b7b15186",seed:"269000061",sequence:1,fighter:3,
     summary:"Compare before and after training",
     help:"Play B2’s first decision live with the same seed and Reference deployment.",
     examples:[["initial","Before training","hold",null],["trained","After 3,072 games","move","dock"]]
   }
-};
+];
+let openingStudy;
 let trailFighter="",trailRoster;
 let policies, preview, timer, generation=0, busy=false, starting=false, cursorRevision=0;
 let importRequest=0, importController, continuing=false, observationRequest;
@@ -385,12 +395,12 @@ function controls(){
   $("mode").className="board-readout "+(mode==="Live"?"live":"");
   $("mode").lastChild.textContent=mode;
   const previewOnly=!match.id&&!match.imported;
-  const gymExample=policies?.lineup==="gym"&&match.id&&!match.running&&match.index===1&&
-    String(match.seed)===pairedOpenings.gym.seed&&match.referenceSide===0;
+  const gymExample=openingStudy?.lineup==="gym"&&match.id&&!match.running&&match.index===1&&
+    String(match.seed)===openingStudy.seed&&match.referenceSide===0;
   const predictionPicker=watchingPredictionMatch()&&!match.running&&!busy&&!starting&&!momentSearch&&
     setupSide()===match.referenceSide&&$("opponent").value===match.opponent&&$("seed-input").value===linkedDecision.seed;
   $("veteran-openings").hidden=(!previewOnly&&!gymExample&&!predictionPicker)||!$("veteran-openings").querySelector("a")||
-    (Object.hasOwn(pairedOpenings,policies?.lineup)&&!!seriesBinding?.error);
+    (!!openingStudy&&!!seriesBinding?.error);
   $("step").textContent=previewOnly?"Start & step":"Step";
   if(match.imported){
     $("pause").disabled=starting||head()===0;
@@ -1665,7 +1675,7 @@ function addPairedOpenings(study){
     link.textContent=label;
     const params=new URLSearchParams({opponent,seed,reference_side:"0",decision:study.sequence,
       choice,series_identity:study.identity});
-    const predict=study===pairedOpenings.scales;
+    const predict=study.predict;
     if(predict)params.set("predict","1");
     link.href="/?"+params;
     link.onclick=async event=>{
@@ -1698,9 +1708,11 @@ async function initialize(){
         nav.append(link);
       }
     }else{
-      const study=Object.hasOwn(pairedOpenings,policies.lineup)?pairedOpenings[policies.lineup]:null;
-      if(study&&study.identity===policies.series_identity&&!policies.reference.checkpoint&&!policies.local_opponent&&
-          !policies.named_opponents?.length)addPairedOpenings(study);
+      if(!policies.local_opponent&&!policies.named_opponents?.length){
+        openingStudy=pairedOpenings.find(study=>study.lineup===policies.lineup&&study.identity===policies.series_identity&&
+          (study.playerKey?study.playerKey===policies.reference.checkpoint?.key:!policies.reference.checkpoint));
+        if(openingStudy)addPairedOpenings(openingStudy);
+      }
     }
     showReferenceCheckpoint($("reference-checkpoint"),policies.reference.checkpoint);
     $("opponent").replaceChildren(...policies.opponents.map(o=>{
@@ -1725,8 +1737,8 @@ async function initialize(){
       }else if(!opponentById(setup.get("opponent"))){
         seriesBinding.error="Invalid opponent for this lineup. Reopen the original fixture or decision link.";
       }else if(jump){
-        const opponent=setup.get("opponent"),study=pairedOpenings.scales;
-        const predict=setup.get("predict")==="1"&&sharedSide===0&&policies.series_identity===study.identity&&
+        const opponent=setup.get("opponent"),study=openingStudy;
+        const predict=setup.get("predict")==="1"&&sharedSide===0&&study?.predict&&
           number===study.sequence&&study.examples.some(([id,,kind,target,exampleSeed=study.seed])=>
             id===opponent&&seed===exampleSeed&&choice===JSON.stringify([study.fighter,kind,target]));
         linkedDecision={number,opponent,side:sharedSide,seed,choice,event,predict,matchId:history.state?.predictionMatchId};

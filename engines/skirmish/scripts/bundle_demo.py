@@ -251,9 +251,10 @@ actions scored to compare the played move with the other route.
 
 With this Gym player, Match setup shows the opponent's win rate over 2,048
 games per setting on this board. Veteran won 3.56% at ×0 and 38.67% at ×1.
-The measured increase from ×0.75 to ×1 was uncertain. To watch the endpoints
-from one opening, use Reference west and seed 3417164000. On decision two,
-B1 aims at ×0 and takes the ladder to East gantry at ×1.
+The measured increase from ×0.75 to ×1 was uncertain. In Compare live
+openings, choose Veteran ×0. When B1 reaches East quay, pick its next action
+and press Step. Repeat with Veteran ×1. Both start with Reference west and
+seed 3417164000. Inspect decision shows how likely the chosen route was.
 
 To compare two checkpoints you supply against the same Reference, run
 

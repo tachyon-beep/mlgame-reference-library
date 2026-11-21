@@ -6,11 +6,11 @@ Saturday 21 November 2026, 10:23:38 pm to Sunday 22 November, 10:23:38 am in Syd
 A short live demo for developers
 --------------------------------
 
-1. Open the `opening presenter <http://127.0.0.1:8003/>`_. Under **Compare live openings**, choose **Veteran ×0**. When B1 reaches East quay, ask the audience to predict its next move and press **Step**. Repeat from **Compare live openings** with **Veteran ×1**. The seed and board are the same. B1 holds under ×0 and walks to the barricade under ×1.
+1. Open the `Gym exhibition presenter <http://127.0.0.1:8006/>`_. Under **Compare live openings**, choose **Veteran ×0**. When B1 reaches East quay, let the audience pick its next action and press **Step**. Repeat from **Compare live openings** with **Veteran ×1**. B1 aims under ×0 and climbs the ladder under ×1. Both games use the same seed, board, Gym player and rules. Match setup shows how often each opponent won against this player across 2,048 games.
 2. Open the `height walkthrough <http://127.0.0.1:8005/?opponent=scale_0&seed=974830023&reference_side=1&series_identity=62d877ad8e12e0bbc39cce967b17eac873df178a93c4e4996f6292ec05dda0c6&decision=4&choice=%5B2%2C%22move%22%2C%22perch%22%5D>`_. Choose **Play to decision 4**. B1 takes the stairs. The decision inspector opens automatically. In **Compare policies here**, select **NoHeight**. B1 would walk to the barricade with the identical draw when the trained network's direct height input is switched off. The counterfactual changes one input, and the two policies still obey the same rules.
 3. For an unfamiliar game, choose a Veteran setting, clear the seed and start a fight. The latest portable viewer lets a spectator pause and pick **Available actions → Predict next action** before pressing Step. Let the audience choose when to pause.
 
-The first two links replay their starting positions by running the policies live on this host. For another laptop use either ZIP for the openings and the Gym ZIP for the height walkthrough. Both contain the commands in START-HERE.txt.
+The first two links replay their starting positions by running the policies live on this host. For another laptop, the Gym ZIP contains both launch commands in START-HERE.txt. The standard ZIP offers its own opening comparison with the stock Reference player.
 
 More presenter examples
 -----------------------
@@ -312,3 +312,9 @@ Measured opponent difficulty for the Gym exhibition player
 The original Gym exhibition scorecard had no held-out outcomes for its player. The two portable viewers now recognize the measured model parameters. Against 516101:trained, linear Veteran's outright wins increased from 73/2,048 at ×0 to 792/2,048 at ×1. The first three adjacent increases cleared the simultaneous interval criterion. The last increase, ×0.75 to ×1, remained uncertain. Different player parameters keep the unmeasured display. See the `paired exhibition study <experiments/external_gym/exhibition_difficulty/README.rst>`_.
 
 For a short live example use the Gym archive's five-scale player command, seed 3417164000 and Reference west. Both endpoint opponents sent B1 to East quay. At decision two, ×0 aimed and ×1 climbed the ladder to East gantry. The rebuilt viewer reproduced both openings. Separately, 80 episodes through the extracted public Gymnasium adapter matched the study ledger on winner, reason and total decisions.
+
+
+Guided exhibition opening
+-------------------------
+
+The `Gym exhibition presenter <http://127.0.0.1:8006/>`_ serves the packaged Gym viewer on this host until the sprint cutoff. Its archive SHA-256 is ``6d4f2731fabf3d4a46f038a49a7a314f5f792702879e9e612bfaf20204c9e272``. **Compare live openings** starts a new live match and pauses when B1 arrives at East quay. At ×1 the policy gave East barricade 81.4% and the East gantry ladder 9.0%. On this seed it took the ladder. The mobile browser check verified the first position, each sampled action and prediction retention after refresh on the running presenter.
