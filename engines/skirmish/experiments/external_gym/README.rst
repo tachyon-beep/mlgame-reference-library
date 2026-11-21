@@ -173,3 +173,14 @@ Launch to action        0.53     0.52     0.50
 All runs used a fresh output directory and the same initialization, layouts and training schedule. Linux pinned the trainer, evaluator and viewer server to logical CPU 0 of an AMD Ryzen 9 7900X3D; Chromium used its normal CPU affinity. Python was 3.14.4, NumPy 2.5.5 and Gymnasium 1.4.0. On Linux the fit and evaluation measurements can be repeated by prefixing the commands above with ``/usr/bin/time -f '%e %U %S %M' taskset -c 0``. The largest recorded peak resident memory for either Python training or evaluation was 42.7 MiB.
 
 Each fit made 158,565 learner decisions and produced the identical actor pack, SHA-256 ``6e6bb4beff576b187d9c4a33e6562388526dfa97aa41ba0c5fbfbd192adc513c``. Each evaluation also reproduced the same bytes. With that team west against Veteran ×0.75 on seed 3568181008, each browser displayed A1 taking aim at decision one.
+
+What did that training change?
+------------------------------
+
+The timed team's saved evaluation compares its starting and trained weights on the same 16 held-out layout IDs and both deployments. Against Reference, it went from 18 wins, 251 draws and 115 losses to 90 wins, 238 draws and 56 losses. With a draw worth half a win, the score rose from 37.37% to 54.43%, a gain of 17.06 points (paired 95% interval +11.07 to +23.31). Against Veteran it rose from 22.79% to 34.24% (+11.46 points, interval +5.99 to +17.19). Each checkpoint played 384 games per opponent. These intervals describe the one trained team across evaluation fixtures. The three timing repeats reproduced the same weights.
+
+To inspect the first changed action in the example fight, use the checkpoint from the two-board fit above::
+
+    python3 demo.py --lineup scales --reference-checkpoint my-bank-team/actors.json --reference-key 687319:trained --add-opponent BeforeFit my-bank-team/actors.json 687319:initial
+
+Choose Veteran ×0.75, Reference west and seed 3568181008. Step to decision 11 and choose **Inspect decision → Compare policies here → BeforeFit**. Both versions gave West quay and West stairwell about 21.8% apiece. Training reduced Hold from 34.3% to 22.1% and raised Aim from 22.2% to 34.2%. Hold comes before the two moves in the legal menu. In **How the draw picked a move**, the same draw of 0.476312 falls in West quay's interval before training and West stairwell's interval afterward. Neither model ranked one of those two routes above the other in this position.
