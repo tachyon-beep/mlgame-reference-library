@@ -313,6 +313,21 @@ function renderChoices(frame){
     }
   }
   const ranked=choices?.length?[...choices].sort((a,b)=>b.probability-a.probability):(legal||[]).map(action=>({action}));
+  const picked=choices?.find(item=>actionKey(item.action)===actionKey(event));
+  if(picked){
+    const summary=document.createElement("p");
+    summary.className="decision-pick";
+    const choice=fighter(picked.action.fighter)+" · "+describe(picked.action);
+    const team=names()[event.team];
+    if(ranked.length===1){
+      summary.textContent=team+" picked "+choice+". It was the only legal action.";
+    }else{
+      const chance=percentText(picked.probability),highest=percentText(ranked[0].probability);
+      summary.textContent=team+" picked "+choice+". It had a "+chance+" chance in this draw."+
+        (chance!==highest?" The highest chance was "+highest+".":"");
+    }
+    el.prepend(summary);
+  }
   const comparison=frame.comparison?.choices;
   if(comparison){
     const table=document.createElement("table");

@@ -24,6 +24,8 @@ Port 8790 serves the original Reference with three clickable Veteran openings an
 
 The portable viewer now fits its transport controls on a 1280×720 projector. The three Veteran opening choices are visible before scrolling at 390×844. Repeated keyboard steps keep focus, and a setup opened before a model replacement prompts the spectator to reload. If the default port is occupied, the launcher prints a free loopback address. Three neutral terrain entries were rechecked against physical pages 34, 37 and 38. The released policy sampler also handles extreme finite checkpoint coefficients in Gym, live play and replay verification.
 
+The live inspector now names the sampled action and its chance. The Veteran stairs example took a 13.9% action, ladder 9.0%, and Hold 6.7%. The first two percentages apply to the second decision after the approach. The terrain objective procedures for page 36 passed 34 cases in a clean checkout. A Gym endurance process restarted at 4:15 pm AEDT on its next unused seed after an external termination. Its completion gap was 134 seconds. Standard and browser monitoring continued through that interruption.
+
 Halt checkpoint, 1:34 pm AEDT
 -----------------------------
 

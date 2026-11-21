@@ -56,6 +56,11 @@ async function main() {
     await page.locator("#decisions summary").click();
     await page.locator(".selected-action").first().waitFor();
     if (process.env.REPLAY_SCREENSHOT) await page.screenshot({path:process.env.REPLAY_SCREENSHOT, fullPage:true});
+    const forced=full.decisions.findIndex(d=>d.choices?.length===1);
+    if(forced>=0){
+      await scrub(forced+1);
+      assert.match(await page.locator(".decision-pick").textContent(),/only legal action/);
+    }
     await open(partial, "Partial replay");
     await page.locator("#speed").selectOption("4");
     await page.getByRole("button", {name:"Play replay",exact:true}).click();
@@ -83,6 +88,7 @@ async function main() {
       await open(v1, "Saved replay"); await scrub(3); await page.locator("#decisions summary").click();
       assert.equal(await page.locator(".choice-heading").textContent(), "Legal actions");
       assert.equal(await page.locator(".choices-list strong").count(), 0);
+      assert.equal(await page.locator(".decision-pick").count(), 0);
     }
     await page.getByRole("button", {name:"New live fight"}).click();
     await page.getByRole("button", {name:"Pause",exact:true}).click();

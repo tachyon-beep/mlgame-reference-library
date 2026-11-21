@@ -14,10 +14,11 @@ async function run(){
     const at=n=>page.waitForFunction(n=>document.querySelector("#count").textContent===String(n),n);
     const step=async n=>{await page.getByRole("button",{name:"Step",exact:true}).click();await at(n)};
     const seek=async n=>{await slider.fill(String(n));await at(n)};
-    for(const [name,seed,caption] of [
-      ["Stairs",641000031,/via stairs/],
-      ["Ladder",641000084,/via ladder/],
-      ["Hold position",641000035,/B1 holds position/]
+    let openingChances;
+    for(const [name,seed,caption,chance,highest] of [
+      ["Stairs",641000031,/via stairs/,"13.9%","77.0%"],
+      ["Ladder",641000084,/via ladder/,"9.0%","81.4%"],
+      ["Hold position",641000035,/B1 holds position/,"6.7%","22.5%"]
     ]){
       await page.goto(new URL("/?opponent=veteran",base).href);
       await page.locator("#veteran-openings summary").click();
@@ -28,8 +29,22 @@ async function run(){
       await at(0);
       await page.getByRole("button",{name:"Start & step",exact:true}).click();
       await at(1);
+      await page.locator("#decisions summary").click();
+      const actions=await page.locator(".choices-list li").evaluateAll(rows=>rows.map(r=>[
+        r.querySelector("span").textContent,r.querySelector("strong").textContent]));
+      if(openingChances)assert.deepEqual(actions,openingChances);else openingChances=actions;
       if(name!=="Hold position")await step(2);
       assert.match(await page.locator("#caption").textContent(),caption);
+      const sampled=page.locator(".decision-pick");
+      const picked=await page.locator(".choices-list .selected-action span").textContent();
+      const explanation="Veteran picked "+picked+". It had a "+chance+" chance in this draw. The highest chance was "+highest+".";
+      assert.equal(await sampled.textContent(),explanation);
+      if(name==="Hold position"){
+        await page.getByLabel("Compare policies here").selectOption("rookie");
+        await page.locator(".policy-table").waitFor();
+        assert.equal(await sampled.textContent(),explanation,"The probability belongs to Veteran after comparing Rookie");
+        assert.equal(await page.locator(".policy-table .selected-action td").nth(1).textContent(),"6.7%");
+      }
       assert.equal(await page.locator("#veteran-openings").isVisible(),false);
     }
     await page.goto(new URL("/?opponent=veteran&seed=269000061",base).href);
