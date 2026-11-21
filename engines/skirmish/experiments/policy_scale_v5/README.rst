@@ -93,6 +93,10 @@ a different Reference fighter surviving in each. Subsequent choices and dice
 also diverged after the opening. These two games illustrate a tactical
 difference. The paired study above measures difficulty.
 
+In the `fixed-board ladder study <ladder/README.rst>`_, either opponent fighter
+used a ladder in 75.7% of ×0 games and 50.0% of ×1 games. The paired comparison
+covered 512 seeds from both seats.
+
 The checkpoint keys are ``0``, ``0.25``, ``0.5``, ``0.75`` and ``1``.
 
 Reproduction
