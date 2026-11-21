@@ -154,3 +154,5 @@ Use one ``--training-layout`` per Workshop-v1 board. For example, train one team
     python3 demo.py --lineup scales --reference-checkpoint my-bank-team/actors.json --reference-key 687319:trained
 
 A single layout ID keeps the same board for every training episode. A bank cycles through its IDs, with assignments shuffled within each update. Training still uses both deployments and 3,072 games per team. The evaluation reserves layout IDs 720000 through 720015. Different IDs can share geometry. The live viewer uses the fixed demo arena.
+
+In the `matched Gym layout-count study <training_layouts/README.rst>`_, one and four boards produced similar average fixed-demo scores. The paired interval was too wide to resolve the three-point practical margin, so the study leaves the registered default schedule in place.

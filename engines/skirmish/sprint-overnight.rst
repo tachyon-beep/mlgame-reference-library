@@ -337,3 +337,10 @@ Choosing the training arenas in the portable Gym
 ------------------------------------------------
 
 The trainer accepts repeatable ``--training-layout`` arguments. One ID fixes the training board, and several IDs form an ordered bank. A fresh portable run trained replica 687319 for 3,072 games on Workshop-v1 layouts 27 and 19. Its earned checkpoint loaded into the fixed spectator arena and reproduced a 92-decision game. The separate full default fit and evaluation reproduced all three shipped result files byte for byte. See the `training commands <experiments/external_gym/README.rst>`_.
+
+One training arena or four for the Gym player?
+---------------------------------------------
+
+The `matched training study <experiments/external_gym/training_layouts/README.rst>`_ kept the 16-unit Gym network, optimizer, opponents and 3,072-game training budget fixed for each of 12 paired starts. Four boards instead of one changed the half-draw score on the fixed demo by +0.59 percentage points (95% interval −2.25 to +3.45). The upper bound exceeds the registered three-point margin. Keep the existing training recipe; the evidence leaves the choice between one and four unsettled. On 16 unseen Workshop boards the separate estimate was +0.16 points (−2.56 to +2.88).
+
+To watch how the two learned teams can differ, load the study's one.json and four.json successively in the portable Gym viewer as player 162810001:trained. With Veteran ×0.75, Reference west and seed 3628400000, their first ten actions match. On decision 11 the one-board team sends A1 to West stairwell and the four-board team sends A1 to West quay. The spectator replays ended at 39 and 109 decisions respectively. Both trained checkpoints reproduced the turn in clean browser sessions.

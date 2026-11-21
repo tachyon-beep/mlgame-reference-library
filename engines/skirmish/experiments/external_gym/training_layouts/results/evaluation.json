@@ -1,0 +1,722 @@
+[
+  {
+    "pair": 0,
+    "arm": "one",
+    "family": "demo",
+    "codes": "llwwlldldlldlldlddddldddldwlddlddlddwddddddlddddldlwdddldldddldlddddldlldldlddddwdwlldlwddlddwddddddddwddldldddldllddddldlddddwddldddwdddddddlddllllddddddddddddldlwlldddddlddldwlwwdlddldllllllldlldlddllddlldldwdldlwdddlddlldddddldwlddddlldddldwlddlldddddld",
+    "counters": {
+      "learner_decisions": 12326,
+      "forced_decisions": 682,
+      "discretionary_decisions": 11644,
+      "decisions_with_padding_masked_out": 12326,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 0,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "dldldwdllldllllddldddlwldldddddllddldddwlldddddddlwddddddddddddwdddldddddldddddllwwwddddldlldldlddllwllldlldldwwdlddllddddddlldldddddlddlwdwddwdddddldddldlwddldddddwwlldwdldwdldddwwdddddldlwldddlddlddldddllldlwdlwldwldddlldwdwwdddldllllllllllwwddddddddddld",
+    "counters": {
+      "learner_decisions": 11958,
+      "forced_decisions": 733,
+      "discretionary_decisions": 11225,
+      "decisions_with_padding_masked_out": 11958,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 0,
+    "arm": "four",
+    "family": "demo",
+    "codes": "wwldwdddwldddlldddlwllldddlldwlldddldddwddwddlldllwwdldlddwllldlddldwddllldllddlwlddlllwlwlldlwdlldddddlddddlddddddlddddwwlwdllwlldldlddlllddldddllddddddddddlddlllldldddddldddddlwddwddllddddlwwwlllddlddddwdlwddwdldddllwdlddlwddlllddldllwdwddlddddlllddllddl",
+    "counters": {
+      "learner_decisions": 11797,
+      "forced_decisions": 637,
+      "discretionary_decisions": 11160,
+      "decisions_with_padding_masked_out": 11797,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 0,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "dllllwddlllwwwldldldddwlldddldwddlddldllddllddddllddddddddddlddddwddddwlwddddlddwdlllldldddwddwwdddddldwllddllllwldwwwdlwddddlwlddddddwdlddldddwldlwdlldldlwdddwdwldlwllllddddwdldlddddddddllwdlwdldlldwlddlddlllllldldddllddlwwdldlddllddwdwlllldwlldddlwlddddl",
+    "counters": {
+      "learner_decisions": 10883,
+      "forced_decisions": 655,
+      "discretionary_decisions": 10228,
+      "decisions_with_padding_masked_out": 10883,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 1,
+    "arm": "one",
+    "family": "demo",
+    "codes": "dlllldddwlwllwldwdwdllddwdllllldwlwllwllllllldlwllwdddwdddwdddlddlllwdddddwdldlddllwdldlwwllldddddwdlldllddldldlldlllddlddllwlwdwdwddlldlwllwldwwldlwdddlwdddlwllllwwddlwlddlldlldwwdldlwldlddwlldwldllldldlwldlllldwdlwddddllwdddwdlldlwlldlwdlldwllwldddllddld",
+    "counters": {
+      "learner_decisions": 10737,
+      "forced_decisions": 668,
+      "discretionary_decisions": 10069,
+      "decisions_with_padding_masked_out": 10737,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 1,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "lldlllddlllddwdddldddwlwdddddlddddddddlddldddldddldlddddddldddldwdlldddldddldlwlwlddlllwwldldlwwwdlddddwwwddllldllwddldlllwdlwldlwlldlddlldddlwdddlldlddwdlldwdddwdlldwddldddddllwwdddldddwwdddwwdldwlllwlldldwllllldlwddlldwdlllddwlddddddddllwllwdldllddwdlldd",
+    "counters": {
+      "learner_decisions": 11304,
+      "forced_decisions": 643,
+      "discretionary_decisions": 10661,
+      "decisions_with_padding_masked_out": 11304,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 1,
+    "arm": "four",
+    "family": "demo",
+    "codes": "ldddwdddlwdlllldddlddwdwddddwdldwlwldddddldldldldwlldddlwdlwdddwwddllldddlwdwldwddwddlldlwwlddllwwdddwddldddddddddlddwwdddlldddlwldlddlldddldlddddddwddldddddlwdllldlwddllddddwldddlddddldddwllwllwwwdlddlddlddddddldlwdwddldllldlwdwldlwlldddllwdwddlddlddddddd",
+    "counters": {
+      "learner_decisions": 11799,
+      "forced_decisions": 674,
+      "discretionary_decisions": 11125,
+      "decisions_with_padding_masked_out": 11799,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 1,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "lddddwdddlddwwddddddddwlddddldldddddddwddddddddldddddwdlddddddwdlwdldllwlddllldddldllllddwlddddldllddllwwllddllllllldldddldldldlllddwwddllddwdwwdwlwlldddlwddlwlwwldlwldlddldwwwddddlwdllllldddldwlwldlldddllwlldlldddllwwllllwldwdlddllllddlllldwlwdlddddldlddl",
+    "counters": {
+      "learner_decisions": 10676,
+      "forced_decisions": 629,
+      "discretionary_decisions": 10047,
+      "decisions_with_padding_masked_out": 10676,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 2,
+    "arm": "one",
+    "family": "demo",
+    "codes": "dllddldwdldddllddddlwllddddwwldldllwwddlddddlllddlwdddddldddddldwdlddlldddddlddlwlddddldddlldldlldddldddldwddddldldldddldddddlldddldlwllwlddwdlddlllddddddldlddldlwdlwddldldddwdlwwddddlwlldddldwddldddldwdddwddwlwlddwdddldlwddlddlwddlldddlddwwddldllddddddddd",
+    "counters": {
+      "learner_decisions": 12089,
+      "forced_decisions": 626,
+      "discretionary_decisions": 11463,
+      "decisions_with_padding_masked_out": 12089,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 2,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "ldllldldwdlldwldddddddwwldddwddddddddddldddldddddlldddddddddwdlwddldddwddddldddddwllwldldwdwddwdddwllllwwddlddlwdldllddlldlwdllldddldlllddddwddwdddddlwlddlllldllllwdldwddddldlwddddlddlddldldllwlldddldwddddllldlldlllwldwddlldlddlddddlldldllllldddldlwddddlld",
+    "counters": {
+      "learner_decisions": 11030,
+      "forced_decisions": 692,
+      "discretionary_decisions": 10338,
+      "decisions_with_padding_masked_out": 11030,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 2,
+    "arm": "four",
+    "family": "demo",
+    "codes": "dllwdddldldddllldddwlldldwdldlldllwldlddldddwdlddddddddddlwwlddlddlllwwddldldwdlwddddldwddlwdddddlddddddlddddddddldldddldlddddwddlddldddllldddldllddddddddddddddlwlldddddlddddwldlwwddllllddldlddddddlddddldlddlddddddwddlldddddwdddddlddddldddwdwdlddddldddlldd",
+    "counters": {
+      "learner_decisions": 12174,
+      "forced_decisions": 593,
+      "discretionary_decisions": 11581,
+      "decisions_with_padding_masked_out": 12174,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 2,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "llldldddwddwdldddddddldwlldlddldddddddldddlddlwdddlddwdddddwdddldwdldlldwddldddwdllddllwlldddddwlldldlldddddldlwdwddddddldlddldlddlddlwldldddddwddddllldddlddldllldddlddlddddddldldlldddddllddddldllldldddlldldlwllddldddldlllldldddddlddldllldddddddldlldddlddd",
+    "counters": {
+      "learner_decisions": 11280,
+      "forced_decisions": 780,
+      "discretionary_decisions": 10500,
+      "decisions_with_padding_masked_out": 11280,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 3,
+    "arm": "one",
+    "family": "demo",
+    "codes": "wllddddldlddlldlddldldldddddlldddlwlwdddwdlwdlllwdldddwdlddldddddwdddllddlddlldwwdwdldlldddwdddddddddwlddlwlldddddwllwdlddwwdlddlddldddldwdddlddwdwddddddwddddwwldwwlwldlllddlddddddddddllddddlwdlddddddlwllwllddlllldlwdldddldddddlwddldwwlddwwddldddllldlddwdd",
+    "counters": {
+      "learner_decisions": 12427,
+      "forced_decisions": 651,
+      "discretionary_decisions": 11776,
+      "decisions_with_padding_masked_out": 12427,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 3,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "ddldllwddwddlllddddddddlddwldddldldddldldwldlddwwldddldddlwlddddddldwdwwdddldddwdwddddldldwdldldllldldddwlldwdldwldllldldwlwldwldddlwlddddlwwdlwdwdddldddldlwldlddldwddldddlddwdddlddwdlllddlddddwwdldlddddlwllllldldlllddldllwldwwldddddlddllddwlllldlldlddwdld",
+    "counters": {
+      "learner_decisions": 11413,
+      "forced_decisions": 681,
+      "discretionary_decisions": 10732,
+      "decisions_with_padding_masked_out": 11413,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 3,
+    "arm": "four",
+    "family": "demo",
+    "codes": "dwddddddlwlddlwddllldlllddwlddlddlwddlddddddddddldddllddlddwddllwwlddwdddldddddddlwdddddddlldddddddldwwdwdwwldddllldddwddwddddlddldddddldlllwldddddddddlddddddddddlwdldddlwdddwdwdddddddddddddlddllwdddldlddlddddddlddwwwldddlddldddllwldldddlldlldldddddldllldl",
+    "counters": {
+      "learner_decisions": 12043,
+      "forced_decisions": 638,
+      "discretionary_decisions": 11405,
+      "decisions_with_padding_masked_out": 12043,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 3,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "dddddldddldldllddddldddlldddwllddlddddlddwddddddddldddlddddddddddddldlldwlddddddlddddddwdddwddlwdldddddddldddldwlddldddddlwdldddwldddddldllldddwdddwlddldlddlldddldddllddddlddddlddldddwddddllddlddllldldddllwddllwwdlddddldldwldlwdddlddlddlddllddlldddlwwdddld",
+    "counters": {
+      "learner_decisions": 11164,
+      "forced_decisions": 695,
+      "discretionary_decisions": 10469,
+      "decisions_with_padding_masked_out": 11164,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 4,
+    "arm": "one",
+    "family": "demo",
+    "codes": "ldddddwldldddllldddddllldddlddllddddddddddldldddlddddwdlddlwdddlldddlldwllddwldlldlllldddlldlldddddddldlddwlddddlllldldldldldddddldlldddllddlddldldldddlddddwddwdlldwwddllwldldddldwddldlddddlllldllddlddwldllllddddllwddlddldlldddlddwdddlldldlddlwdddllddddwld",
+    "counters": {
+      "learner_decisions": 11751,
+      "forced_decisions": 706,
+      "discretionary_decisions": 11045,
+      "decisions_with_padding_masked_out": 11751,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 4,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "ddldldldwlddlldlddwldlllllllldlddlddddldlldldddldddddwdddldddddlddddddldlddddlddldldddlwwdllddlwlldddldlddldlwlddllwldlwlllldlwlldldllddllwddldddddddlldlllwdlllllwdldlldddddlldlldlldddddwdwddldddldddldddddldlwlwdwlddddldldllddlllddddlllldlldldlllddddllldld",
+    "counters": {
+      "learner_decisions": 11026,
+      "forced_decisions": 760,
+      "discretionary_decisions": 10266,
+      "decisions_with_padding_masked_out": 11026,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 4,
+    "arm": "four",
+    "family": "demo",
+    "codes": "dddddddddddddlddwdlddddddddlldllwlwlddwdddddldddlllldlddlldlddlddwdddllddddlwdldlldddllwlllwddlddddldlddddllwldddddlddlldldldllldllddwddddlddlddddddldldddlddlddddddddwdldddddddwddldldlllddddlddddldlddddlldldlwddllddwdlwdldlldldddlwllddldddwdldldlwwlllddddd",
+    "counters": {
+      "learner_decisions": 12363,
+      "forced_decisions": 699,
+      "discretionary_decisions": 11664,
+      "decisions_with_padding_masked_out": 12363,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 4,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "lldllldllllddlddlddldllllllllldldlldldllwddddldlllddwwdldlldddlllddldddddddldwlddlllwllllldwdddwldddwddwllddldlwdldlwlddddldllwldddddlwdldddlwldddlddwdllddwllldddlllldlldlwdllldddldwlddlwllwdddlddwldwddwllwwllwdwdddldldddllddddldddlldddlldlwldldwdldlwdlwld",
+    "counters": {
+      "learner_decisions": 11038,
+      "forced_decisions": 825,
+      "discretionary_decisions": 10213,
+      "decisions_with_padding_masked_out": 11038,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 5,
+    "arm": "one",
+    "family": "demo",
+    "codes": "dlddddddlldldldddddlwldddldlddlwlwdwdldwddllldddwlldddwddddlwddlddllddddlwdwdlllwdddllldllwldlddldddllldlllllldddlwdldlldlllddddwlwlddldwlldwlddlllldldlddwddldldlldwdlldldwldddwdwwwldlldddddllwddlddlwdlddlwlddlwldwdldldddlddlddwwwllddlddlldddddldlllddlwdll",
+    "counters": {
+      "learner_decisions": 11358,
+      "forced_decisions": 703,
+      "discretionary_decisions": 10655,
+      "decisions_with_padding_masked_out": 11358,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 5,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "dlddldlllddllwllddlldwldddlddwdldddddddldddddddllldlddlllwlddddddddlddwwdddddlldddwlldddlldwldldddddldlldldddwldldlldldwddddlwwldlldddllwlldldwldwdddwlldddllddllwddlllllddldddddwddddllddlddwddlwddlddldddlwdwlllllldddddwlllwdddlddddldldlllddwdwlddddllddlldl",
+    "counters": {
+      "learner_decisions": 10920,
+      "forced_decisions": 697,
+      "discretionary_decisions": 10223,
+      "decisions_with_padding_masked_out": 10920,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 5,
+    "arm": "four",
+    "family": "demo",
+    "codes": "dlllwddlwddddlllddddllddwdwlddwlllddwldllddlddlldlwddddddldwwllddlddwddddlddddwdllwdddlldlwwdddddddllllddwdddddddldllddlddllldwlddwlwdddllddwddddlwddddlddddddddllwwdldwldlddddwwlwlddddlwddddllwddlddlddwlddldlwlllwddllldldlddldldldddldwldwdwdddddldllddddlld",
+    "counters": {
+      "learner_decisions": 11854,
+      "forced_decisions": 624,
+      "discretionary_decisions": 11230,
+      "decisions_with_padding_masked_out": 11854,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 5,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "llddllddldwdllddddddddldddldddlldlddddlddddldlddlllllldlddddddwlddddllldddddddlwdddldldddddwddlwllddldwddldlddlldwlldwllwwddddddddlddlwddldwldldlwddldddlddldldwwwldlldlddwldlldwdldwddlddwdwwddlddwdlwddddlldwllllwdwdwdldlwdwlwddldddlllddldlddlwllllldddddddl",
+    "counters": {
+      "learner_decisions": 11218,
+      "forced_decisions": 655,
+      "discretionary_decisions": 10563,
+      "decisions_with_padding_masked_out": 11218,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 6,
+    "arm": "one",
+    "family": "demo",
+    "codes": "dldldddlddlddlldddddllddwldldlllddwdddddlddlddlllddllwdwldwdddddlddlldlllldddddldlldddldwdlldwdddddddldddddldwddddddddddldddddddwdlddwddddddldddwldddddwlddddlddddldwlwddddddldwdlwwdlldwlddldwdwdllwllldddlldddwdddddldddwddddldddddlwdddlldldwddddllwddldddwdd",
+    "counters": {
+      "learner_decisions": 12489,
+      "forced_decisions": 644,
+      "discretionary_decisions": 11845,
+      "decisions_with_padding_masked_out": 12489,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 6,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "lwllllddlddldlldddldddllwddldldldddddddlldllddlddlddldddwwddddwlwdddddlddddldddlwlllddldddddddddlldddlddddddddldddldlllllwdlllwldwldddldddldllwwddlwdlddldlwddwdwddlwldlllddddllddddldllddddddldddddllddddddddwllwldlddwwddllllddwdllddddlllldldlldllwdlddlddldd",
+    "counters": {
+      "learner_decisions": 11538,
+      "forced_decisions": 773,
+      "discretionary_decisions": 10765,
+      "decisions_with_padding_masked_out": 11538,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 6,
+    "arm": "four",
+    "family": "demo",
+    "codes": "dldddlwddldlwlddddddwddlddwldddldldlddldddldddlldddllldwdldwdlddddldwlldwdllddwdlddddllwdldwddlldldllddddddddldddldddwllddlddlwddlddwdllllwddlddlddwdldlddldddwddlldllddwlddwlddddwdlwddwlddddllwdllllllddddllwdwdddddddlldldddlddddldldwwlwdlldlddddldlldddldwd",
+    "counters": {
+      "learner_decisions": 11599,
+      "forced_decisions": 625,
+      "discretionary_decisions": 10974,
+      "decisions_with_padding_masked_out": 11599,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 6,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "ddlddwwddwdwlwdlddllddlldlddldlldddddddllddddldddldwldddllddldwwlddldlddldddddddwlldddddldwdddlwwdlddllwwldddllddddlldddddlwwldlllddllddldddddldlwlwllddwldddldlldlwdllddwddlddldlldlddldddlddlldwldddldddddllddwlllllddwldwlldwwldldddldlldllwwllllllddlwddlldl",
+    "counters": {
+      "learner_decisions": 10739,
+      "forced_decisions": 638,
+      "discretionary_decisions": 10101,
+      "decisions_with_padding_masked_out": 10739,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 7,
+    "arm": "one",
+    "family": "demo",
+    "codes": "wdddlddddddlwldldlwlddldddldlldllwdlwldlldldlldldldllllwdllwlldlllldwllddllwdldlwldddllldllwdldlwdwlwldlllllwwdddwlwlldllddwddddddwdlddlllldddddldldldlddddddlwwlllwwwldllldllddwdldlwdlwlllwddwddwddlwddlllllwddlddwwllldwldlddwdddllwdldlldllllllldlwlwdddwwwl",
+    "counters": {
+      "learner_decisions": 11129,
+      "forced_decisions": 683,
+      "discretionary_decisions": 10446,
+      "decisions_with_padding_masked_out": 11129,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 7,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "wdddldwdlddlwlddddlldlllddddlwlddddddddldlddddddllldlddwldddddldwdwddddllldldldlldwddlllwldwddlddldldlldlwddwdlwlldldwdlddwdlwwldlddwdldddlddlwdlwlddldlwdddllwdlwdwlwlddwlldddllwdwddddldldlldlddwdlddllwdlwlllllllwdlwdlwllllwwddldddldlddlldldwdllllllddddddl",
+    "counters": {
+      "learner_decisions": 10780,
+      "forced_decisions": 605,
+      "discretionary_decisions": 10175,
+      "decisions_with_padding_masked_out": 10780,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 7,
+    "arm": "four",
+    "family": "demo",
+    "codes": "dlddddddlddddwdlwddwdwdldlllddllldldwlldwlwlldwlddlldddwdllddldddldddldddwddllddwwwwllldldlwddddwddlddddldwlddddwdwldddddldddldddwdllwdddddlllldldlddllldldwlddwdwldlwdldlddldlldlwlwddddwddlddddlwlwdlldwldwlldwdldllldwddldlwlddlldddlddwlwdwldlddwdldddddlwdd",
+    "counters": {
+      "learner_decisions": 12328,
+      "forced_decisions": 693,
+      "discretionary_decisions": 11635,
+      "decisions_with_padding_masked_out": 12328,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 7,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "ddddldldldddwdddwdwlddlldlddwlldllddddldlllldwdldldldldddddwllllddwdddddldddwdddllddlwlddlllddlldwllllwdllddddldlwldlldllwllllwddwdldldllwdddddwldlldlddwdlllwllddlwdldldwdlwddddllddddlldlllddlddlddddlwlddldwdllldwdddllllllldwddldddllldlddddwldldddllldddddl",
+    "counters": {
+      "learner_decisions": 11147,
+      "forced_decisions": 804,
+      "discretionary_decisions": 10343,
+      "decisions_with_padding_masked_out": 11147,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 8,
+    "arm": "one",
+    "family": "demo",
+    "codes": "wdlwdddldddddlllddldwldddlllldwlddwlllllddddlldldlldlldldddldddlldddllldldlddddwdldddlllldldldlldddwwddldldllldllldddddldddddddllldddddllldldlddddddddwldldddllwldldddddwllddldlllddddldlwdldddlddllddllldlllddldddlddddldddddddddldddwdlwldlllldlwlldlldlddddld",
+    "counters": {
+      "learner_decisions": 11610,
+      "forced_decisions": 745,
+      "discretionary_decisions": 10865,
+      "decisions_with_padding_masked_out": 11610,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 8,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "lllllldldlldlwdddddlwlwllldwllddddlddddddlddddlldldllddddldddddddddldldlddddddwddwdldldldddlddwllddlddldlldldldddldddllwwdddlwwdddlddlddlllldddllddldldldldddldddldlwlldlwdlddllldddldllldlldddlwdddllddddddldldlldddlddlllwwllddlwdddddlldlllddlldlldwdddldwddd",
+    "counters": {
+      "learner_decisions": 10785,
+      "forced_decisions": 770,
+      "discretionary_decisions": 10015,
+      "decisions_with_padding_masked_out": 10785,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 8,
+    "arm": "four",
+    "family": "demo",
+    "codes": "ldldddllddddlllldddddwdlddllldlwddwdlldldllllllldddldldldddlddldddldwldldlddddddlddddwlddwlldldlllwdllldlllldlddlddlddldddddwlldddddlddllldddlllwddddddldlwdlddldlwlwdddlllddlwlddlldwddldwdldddllllllldllddlldlwdllwlldlddldwdldddldlddldlldldldllldwwlddddlddd",
+    "counters": {
+      "learner_decisions": 11356,
+      "forced_decisions": 668,
+      "discretionary_decisions": 10688,
+      "decisions_with_padding_masked_out": 11356,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 8,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "ddlllddddlddlllldddlddwwdldlldldddlldddddldddddlllddddddddddddlldddlddldldddddddwddldlddddddddllddddlldwlldddllwdldlldlldwdldwdldllddlddllddldldlddddldddllwdddddldddllddlldddddddddlddddldlldddlddddldddddddlwllllldldlddlwllllddwlddddwddllllddlddddlllldddwdd",
+    "counters": {
+      "learner_decisions": 11240,
+      "forced_decisions": 712,
+      "discretionary_decisions": 10528,
+      "decisions_with_padding_masked_out": 11240,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 9,
+    "arm": "one",
+    "family": "demo",
+    "codes": "dlddwddllwdddllddldddldwllwwllllddwddddddddldddddldlddwdddldddlldddldlllldwlllllwdddldwldlwlddwddlwldddddwlddddwwldddwwlwdddddddwllldwlddwddwlwddlllddllddddddddwdwdwwdwdlldwldldldwdwldlldwwdllddwddddddldlllwdddddwdldddddddwldlddwdddwwdlwdlldddlddwdldddlddd",
+    "counters": {
+      "learner_decisions": 12668,
+      "forced_decisions": 642,
+      "discretionary_decisions": 12026,
+      "decisions_with_padding_masked_out": 12668,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 9,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "ldldldddlldwlldlddddwdllldllddddldddddlddwlddldldldlldddddddwdwdwlddddwdwdddldddwddwldlllwllddllddddwldllllllllllwlllwlldldwllwllwddllwlwdlddwlwlddlwdddddddllldlldddwlldddddldddlwwdddllddwlddlwdddlldldlwdwdwwldlddwddllldllldlddlddddlddllddddwdllwldllldlddd",
+    "counters": {
+      "learner_decisions": 11716,
+      "forced_decisions": 792,
+      "discretionary_decisions": 10924,
+      "decisions_with_padding_masked_out": 11716,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 9,
+    "arm": "four",
+    "family": "demo",
+    "codes": "wddddddldldddlllddlddlddddlddllllllwddwdddddddddwdwddddwdddlddllwwwlldlddddlwddddlwdldlldllldlwdwldldldddwdddwdddlddlwdllddldlddddlllwdddwldllldldlwdddlddddllllddddllddlldddlddwlwwdlddlldddddldddlwldwlwdlllwlwlddldlddldwlddldddlddwlddllwldwddllllddllddlwwd",
+    "counters": {
+      "learner_decisions": 11974,
+      "forced_decisions": 639,
+      "discretionary_decisions": 11335,
+      "decisions_with_padding_masked_out": 11974,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 9,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "ddldlldlwlldlllddldddldwdllldddlldddldddldddlddlwdldllddlddddddlddldddlldddldlddwwllddlwllwddldwdldddddlddldwlllwldldddldddwdlldldlldddlddddddlwwwddldwllllddldddwddwlldldddddldwddddwllddldddddddddldldddddwldddlwddlddldldlllldddllddddldddwllldwdllddlldddldl",
+    "counters": {
+      "learner_decisions": 11384,
+      "forced_decisions": 784,
+      "discretionary_decisions": 10600,
+      "decisions_with_padding_masked_out": 11384,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 10,
+    "arm": "one",
+    "family": "demo",
+    "codes": "lldldldllddddldldddlddlddddlddwddlddddddddwllddlwddlddddldlwdwddldlddldldddddlldlldwddldwdlldwdddlddldddddddddddddldddlldlddlddlwdldlwddlwddwldddlllddwddlddlddldlddwdddddddlddddddwdlddddddwdllwddwllddlddlddlddddldlldldldddldddddddwllldwddlddlwddddlldddddll",
+    "counters": {
+      "learner_decisions": 12112,
+      "forced_decisions": 735,
+      "discretionary_decisions": 11377,
+      "decisions_with_padding_masked_out": 12112,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 10,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "ldldddddwldlllwddddddddwlldlllllldllddlldlldddldllldlddlwllldddllddddddddddddddddwdwddlldddwddlwddddldldlwdlldlddlddlddlwddldldldlldwlwdlldlddlwdllddddddlwldldlldddddlddldldldddldwddddddldlwwdlldddlddddldddlllddlldddddlwddldddddddldlldllddlllwllwdldlldddll",
+    "counters": {
+      "learner_decisions": 10722,
+      "forced_decisions": 828,
+      "discretionary_decisions": 9894,
+      "decisions_with_padding_masked_out": 10722,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 10,
+    "arm": "four",
+    "family": "demo",
+    "codes": "dllldldllddwddllddddddddddwdlllllldddldddldlllwdlwlddddddddldddddldwdlldlwddddlwlddwllldlldldlddllddddldddldldddddddddwlddldwlddllwllwdddwdldldlwldlddllddlddlwdwwdddwdddldddldddllddddwllddldllwlddlldldwwlldddwdldllwlddddlldwdlddlldlddlldldwddlddddwllddlwdd",
+    "counters": {
+      "learner_decisions": 11919,
+      "forced_decisions": 637,
+      "discretionary_decisions": 11282,
+      "decisions_with_padding_masked_out": 11919,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 10,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "ddldlldlllddddddddldldlldlldlldddlwddddldldldddlwlddllddldldddwdddwdddwddldldddllldlllwddddllddddwdldllldlddldlddllllldlwllllwwldllwdldldddlwlwddwdlddddlwddlwdlllwldldldwwlddlldldddwdlddwdwddldllddlllddddwdddlllwwdddwlwdllllwwlldddldldddlldddlllwdddlldldld",
+    "counters": {
+      "learner_decisions": 10519,
+      "forced_decisions": 722,
+      "discretionary_decisions": 9797,
+      "decisions_with_padding_masked_out": 10519,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 11,
+    "arm": "one",
+    "family": "demo",
+    "codes": "ldldddwdlldlldddddldddldddldldldddwldldlddwwllldwldwwdwwwdddddwdlddwlldddddldwwdldldwddlddlldlllwlddlddddddddwddwlldldldddwdwdldllwlddlllldldlddwdlldlddddddddwdwldwwdddldwwllldllwwddlwwldddddwwdwwdwddwdldlddddddlwdddddlddldlldddllwlwdwlwldwddddddllllwllddd",
+    "counters": {
+      "learner_decisions": 11600,
+      "forced_decisions": 585,
+      "discretionary_decisions": 11015,
+      "decisions_with_padding_masked_out": 11600,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 11,
+    "arm": "one",
+    "family": "workshop",
+    "codes": "dllllddwlwdwdwdwdlldddddldddlldlldwdllddwlddldlddlddddllddddlwwddddlddwddwdddlddwlwldlwlldddddddwdwdlllwddddlllwllddldllwdldlwdddddddldldldwwddldwldlddddlldlddddwwwldlddldldlwddlldddldldddldddllldlllwlddddldddlllddddldllwlwdwddddwddddddwdddddwwlllwddwddwll",
+    "counters": {
+      "learner_decisions": 10990,
+      "forced_decisions": 532,
+      "discretionary_decisions": 10458,
+      "decisions_with_padding_masked_out": 10990,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 11,
+    "arm": "four",
+    "family": "demo",
+    "codes": "ldddddwlddddddddddldldldddddldwdlddldlwwdlldldllwldlwldwwlllddddwdlwwlllwddllwdwlllwddlddddldwlddlddddldddldlldddlwddwlldlwlddlddlwdlddllldddldddddlwldlldddddddwldwwllddldwwldlwlwldddwwldddddwdllwddlddwddwddlddwlwwdldddddlldlddddwlldddlwwwwdddwddlllddddddd",
+    "counters": {
+      "learner_decisions": 11377,
+      "forced_decisions": 609,
+      "discretionary_decisions": 10768,
+      "decisions_with_padding_masked_out": 11377,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  },
+  {
+    "pair": 11,
+    "arm": "four",
+    "family": "workshop",
+    "codes": "dlldlddlldlwdwlddwdddddllwldllddddddddddwwddlldddllddwdlddddlwddlddlddwddwdldlddwddldllddwdwldwwwdddwddwldldlllddwwdllldwdddllddwlldldlldlwddddldwlddldddllwdwwddwdlwdlddddddwdddldldwlwlwddlddwllldlwlwlddlddwldlllwldldllldlwwwddldwdddldlwwddllwddddlwdwdlwdd",
+    "counters": {
+      "learner_decisions": 11066,
+      "forced_decisions": 572,
+      "discretionary_decisions": 10494,
+      "decisions_with_padding_masked_out": 11066,
+      "invalid_actions": 0,
+      "external_truncations": 0,
+      "complete_games": 256
+    }
+  }
+]
