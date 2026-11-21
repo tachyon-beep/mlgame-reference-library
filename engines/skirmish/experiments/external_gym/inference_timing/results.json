@@ -1,0 +1,829 @@
+{
+  "zip_sha256": "ddf9784d56002162f2e85a00382bee66b4d35ee62d293455abe2aee54f448c6d",
+  "model_sha256": "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+  "pack_sha256": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+  "host": {
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+    "cpu": "AMD Ryzen 9 7900X3D 12-Core Processor",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy": "2.5.5",
+    "gymnasium": "1.4.0",
+    "blas": [
+      "scipy-openblas",
+      "0.3.34.237.2"
+    ],
+    "affinity_logical_cpus": 24,
+    "linux_task_threads": 1,
+    "numerical_thread_limits": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    },
+    "clock_resolution_ns": {
+      "thread_time": 1.0,
+      "perf_counter": 1.0
+    }
+  },
+  "fixtures": [
+    {
+      "seed": 216249992380840,
+      "side": 0,
+      "opponent": "scale_0",
+      "replay_sha256": "8fb98e6241ca569686fcc7ced0235b4393f267b2200d6361fb21970986511dd8",
+      "total_decisions": 115,
+      "player_decisions": 66,
+      "legal_counts": {
+        "1": 2,
+        "2": 7,
+        "3": 12,
+        "4": 12,
+        "5": 10,
+        "6": 6,
+        "7": 3,
+        "8": 4,
+        "9": 7,
+        "10": 1,
+        "11": 1,
+        "13": 1
+      }
+    },
+    {
+      "seed": 28088854854744,
+      "side": 0,
+      "opponent": "scale_25",
+      "replay_sha256": "702003852d72018c08fedbe48c4a0051a227951c39cdeb2e7b741bc0914fdb0c",
+      "total_decisions": 110,
+      "player_decisions": 60,
+      "legal_counts": {
+        "2": 1,
+        "3": 5,
+        "4": 11,
+        "5": 16,
+        "6": 7,
+        "7": 4,
+        "8": 3,
+        "9": 3,
+        "10": 6,
+        "11": 2,
+        "13": 2
+      }
+    },
+    {
+      "seed": 68985817261236,
+      "side": 0,
+      "opponent": "scale_50",
+      "replay_sha256": "f707a9dfb6efe5d7a9c522e8eaec8af77956a6074e599589d3a186514a2ca63a",
+      "total_decisions": 68,
+      "player_decisions": 31,
+      "legal_counts": {
+        "1": 2,
+        "2": 2,
+        "3": 1,
+        "4": 8,
+        "5": 7,
+        "6": 2,
+        "7": 3,
+        "8": 1,
+        "10": 3,
+        "11": 2
+      }
+    },
+    {
+      "seed": 64269450532251,
+      "side": 0,
+      "opponent": "scale_75",
+      "replay_sha256": "9a1491cab5f720935c21f024834571e1ffd9b132a895a2a11db3a241518dc98c",
+      "total_decisions": 84,
+      "player_decisions": 41,
+      "legal_counts": {
+        "1": 2,
+        "2": 1,
+        "3": 5,
+        "4": 10,
+        "5": 11,
+        "6": 7,
+        "7": 1,
+        "8": 2,
+        "9": 2
+      }
+    },
+    {
+      "seed": 202494607406293,
+      "side": 0,
+      "opponent": "scale_100",
+      "replay_sha256": "4f7aaa6279b22543f73ec8aa3a079c0fc5c756175fcd82ad30753f475c9214ef",
+      "total_decisions": 86,
+      "player_decisions": 33,
+      "legal_counts": {
+        "1": 2,
+        "3": 1,
+        "4": 11,
+        "5": 11,
+        "6": 1,
+        "7": 2,
+        "9": 2,
+        "10": 2,
+        "13": 1
+      }
+    }
+  ],
+  "passes": [
+    {
+      "tensor_draw": {
+        "all": {
+          "thread_cpu_us": [
+            15.62,
+            17.813
+          ],
+          "wall_us": [
+            16.411,
+            18.63
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            13.075,
+            13.73415
+          ],
+          "wall_us": [
+            13.8455,
+            14.51615
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            15.659,
+            18.085799999999985
+          ],
+          "wall_us": [
+            16.44,
+            18.914799999999985
+          ]
+        }
+      },
+      "spectator_decision": {
+        "all": {
+          "thread_cpu_us": [
+            41.768,
+            73.3225
+          ],
+          "wall_us": [
+            42.76,
+            74.334
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            26.675,
+            39.30795
+          ],
+          "wall_us": [
+            27.5815,
+            40.49095
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            41.959,
+            73.79169999999996
+          ],
+          "wall_us": [
+            42.91,
+            74.74679999999998
+          ]
+        }
+      },
+      "gym_interaction": {
+        "all": {
+          "thread_cpu_us": [
+            94.096,
+            160.801
+          ],
+          "wall_us": [
+            95.038,
+            161.803
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            81.182,
+            140.3937
+          ],
+          "wall_us": [
+            82.154,
+            141.42819999999998
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            95.439,
+            160.865
+          ],
+          "wall_us": [
+            96.461,
+            161.859
+          ]
+        }
+      }
+    },
+    {
+      "spectator_decision": {
+        "all": {
+          "thread_cpu_us": [
+            40.736,
+            61.7305
+          ],
+          "wall_us": [
+            41.718,
+            62.7175
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            25.002,
+            30.967499999999998
+          ],
+          "wall_us": [
+            25.8535,
+            31.89615
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            41.168,
+            61.92689999999999
+          ],
+          "wall_us": [
+            42.179,
+            62.89389999999999
+          ]
+        }
+      },
+      "gym_interaction": {
+        "all": {
+          "thread_cpu_us": [
+            97.052,
+            164.3725
+          ],
+          "wall_us": [
+            98.264,
+            165.4995
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            89.302,
+            141.7926
+          ],
+          "wall_us": [
+            90.314,
+            142.76875
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            97.052,
+            164.98569999999995
+          ],
+          "wall_us": [
+            98.264,
+            166.08469999999994
+          ]
+        }
+      },
+      "tensor_draw": {
+        "all": {
+          "thread_cpu_us": [
+            15.829,
+            22.447
+          ],
+          "wall_us": [
+            16.631,
+            23.434
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            12.9745,
+            14.363299999999999
+          ],
+          "wall_us": [
+            13.751,
+            15.1443
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            15.859,
+            22.82779999999998
+          ],
+          "wall_us": [
+            16.661,
+            23.906799999999972
+          ]
+        }
+      }
+    },
+    {
+      "gym_interaction": {
+        "all": {
+          "thread_cpu_us": [
+            93.736,
+            158.898
+          ],
+          "wall_us": [
+            94.757,
+            159.965
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            76.959,
+            142.60125
+          ],
+          "wall_us": [
+            77.926,
+            143.53625
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            95.569,
+            160.5651999999999
+          ],
+          "wall_us": [
+            96.591,
+            161.6121999999999
+          ]
+        }
+      },
+      "tensor_draw": {
+        "all": {
+          "thread_cpu_us": [
+            15.95,
+            19.266
+          ],
+          "wall_us": [
+            16.742,
+            20.0875
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            13.1,
+            14.507449999999999
+          ],
+          "wall_us": [
+            13.871,
+            15.321299999999999
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            15.99,
+            19.658799999999978
+          ],
+          "wall_us": [
+            16.781,
+            20.487899999999975
+          ]
+        }
+      },
+      "spectator_decision": {
+        "all": {
+          "thread_cpu_us": [
+            40.505,
+            60.9285
+          ],
+          "wall_us": [
+            41.457,
+            61.9265
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            24.606,
+            26.46585
+          ],
+          "wall_us": [
+            25.467,
+            27.37665
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            40.747,
+            61.18089999999999
+          ],
+          "wall_us": [
+            41.718,
+            62.166899999999984
+          ]
+        }
+      }
+    },
+    {
+      "tensor_draw": {
+        "all": {
+          "thread_cpu_us": [
+            16.0,
+            19.6315
+          ],
+          "wall_us": [
+            16.791,
+            20.789
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            13.3705,
+            13.90715
+          ],
+          "wall_us": [
+            14.136,
+            14.677850000000001
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            16.01,
+            19.77189999999999
+          ],
+          "wall_us": [
+            16.801,
+            21.14979999999998
+          ]
+        }
+      },
+      "spectator_decision": {
+        "all": {
+          "thread_cpu_us": [
+            40.646,
+            63.0335
+          ],
+          "wall_us": [
+            41.608,
+            64.0045
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            25.4375,
+            27.145149999999997
+          ],
+          "wall_us": [
+            26.3295,
+            28.0628
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            40.846,
+            63.109899999999996
+          ],
+          "wall_us": [
+            41.799,
+            64.07289999999999
+          ]
+        }
+      },
+      "gym_interaction": {
+        "all": {
+          "thread_cpu_us": [
+            92.824,
+            158.0455
+          ],
+          "wall_us": [
+            93.815,
+            159.113
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            77.4245,
+            139.9926
+          ],
+          "wall_us": [
+            78.322,
+            140.96475
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            93.304,
+            159.5922999999999
+          ],
+          "wall_us": [
+            94.266,
+            160.65619999999993
+          ]
+        }
+      }
+    },
+    {
+      "spectator_decision": {
+        "all": {
+          "thread_cpu_us": [
+            40.065,
+            63.0975
+          ],
+          "wall_us": [
+            40.997,
+            64.095
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            25.748,
+            30.477649999999997
+          ],
+          "wall_us": [
+            26.665,
+            31.376299999999997
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            40.436,
+            63.63469999999997
+          ],
+          "wall_us": [
+            41.477,
+            64.61179999999997
+          ]
+        }
+      },
+      "gym_interaction": {
+        "all": {
+          "thread_cpu_us": [
+            95.128,
+            166.216
+          ],
+          "wall_us": [
+            96.06,
+            167.2735
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            76.0925,
+            144.1897
+          ],
+          "wall_us": [
+            77.0745,
+            145.11885
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            95.158,
+            166.82879999999997
+          ],
+          "wall_us": [
+            96.181,
+            167.86669999999995
+          ]
+        }
+      },
+      "tensor_draw": {
+        "all": {
+          "thread_cpu_us": [
+            15.85,
+            18.9255
+          ],
+          "wall_us": [
+            16.651,
+            19.7315
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            12.9845,
+            13.784
+          ],
+          "wall_us": [
+            13.766,
+            14.562149999999999
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            15.869,
+            19.06989999999999
+          ],
+          "wall_us": [
+            16.681,
+            19.89589999999999
+          ]
+        }
+      }
+    },
+    {
+      "gym_interaction": {
+        "all": {
+          "thread_cpu_us": [
+            95.578,
+            163.8365
+          ],
+          "wall_us": [
+            96.581,
+            164.9185
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            76.248,
+            145.65475
+          ],
+          "wall_us": [
+            77.1795,
+            146.57125
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            95.76,
+            164.02089999999998
+          ],
+          "wall_us": [
+            96.631,
+            165.06289999999998
+          ]
+        }
+      },
+      "tensor_draw": {
+        "all": {
+          "thread_cpu_us": [
+            15.79,
+            19.0305
+          ],
+          "wall_us": [
+            16.591,
+            20.1475
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            13.029,
+            14.7378
+          ],
+          "wall_us": [
+            13.811,
+            15.51515
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            15.81,
+            19.266899999999985
+          ],
+          "wall_us": [
+            16.601,
+            20.179899999999996
+          ]
+        }
+      },
+      "spectator_decision": {
+        "all": {
+          "thread_cpu_us": [
+            41.237,
+            62.607
+          ],
+          "wall_us": [
+            42.199,
+            63.634
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            25.2425,
+            45.105949999999986
+          ],
+          "wall_us": [
+            26.119,
+            46.47444999999998
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            41.367,
+            62.75979999999999
+          ],
+          "wall_us": [
+            42.289,
+            63.766799999999996
+          ]
+        }
+      }
+    },
+    {
+      "tensor_draw": {
+        "all": {
+          "thread_cpu_us": [
+            15.629,
+            18.865
+          ],
+          "wall_us": [
+            16.421,
+            19.727
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            12.914,
+            13.75165
+          ],
+          "wall_us": [
+            13.686,
+            14.55015
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            15.64,
+            19.37779999999997
+          ],
+          "wall_us": [
+            16.431,
+            20.26379999999997
+          ]
+        }
+      },
+      "spectator_decision": {
+        "all": {
+          "thread_cpu_us": [
+            40.386,
+            63.7045
+          ],
+          "wall_us": [
+            41.307,
+            64.6415
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            24.481,
+            26.60115
+          ],
+          "wall_us": [
+            25.4125,
+            27.50915
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            40.626,
+            63.88489999999999
+          ],
+          "wall_us": [
+            41.558,
+            64.80189999999999
+          ]
+        }
+      },
+      "gym_interaction": {
+        "all": {
+          "thread_cpu_us": [
+            96.32,
+            158.882
+          ],
+          "wall_us": [
+            97.322,
+            159.934
+          ]
+        },
+        "forced": {
+          "thread_cpu_us": [
+            76.248,
+            139.5644
+          ],
+          "wall_us": [
+            77.21,
+            140.5221
+          ]
+        },
+        "unforced": {
+          "thread_cpu_us": [
+            97.042,
+            160.23239999999993
+          ],
+          "wall_us": [
+            98.114,
+            161.28439999999995
+          ]
+        }
+      }
+    }
+  ],
+  "noop": {
+    "thread_cpu_us": [
+      0.561,
+      0.591
+    ],
+    "wall_us": [
+      1.142,
+      1.202
+    ]
+  }
+}
