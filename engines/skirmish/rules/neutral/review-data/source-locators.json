@@ -4062,7 +4062,11 @@
     "336": "Special Rule: Loot Casket"
   },
   "m.terrain_fuel_pipe_breach": {
-    "33": "High Pressure Gas"
+    "31": "Control Panels & Consoles; Dangerous Industrial Terrain",
+    "33": "High Pressure Gas",
+    "43": "Blast Markers",
+    "85": "Blaze",
+    "86": "Flash"
   },
   "m.terrain_fuel_slick": {
     "31": "Control Panels & Consoles",

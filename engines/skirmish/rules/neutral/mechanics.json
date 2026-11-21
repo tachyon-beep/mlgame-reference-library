@@ -77945,7 +77945,11 @@
       "id": "m.terrain_fuel_pipe_breach",
       "label": "Resolve sensory or burning effects from a breached fuel conduit",
       "pages": [
-        33
+        31,
+        33,
+        43,
+        85,
+        86
       ],
       "actor": "t.unit",
       "timing": "After a ranged or contact attack hits the designated pipe or reservoir.",
@@ -77955,14 +77959,20 @@
       "choice": null,
       "check": "Roll D6 plus attacking profile strength. On 9 or more, centre a 5-inch circular marker on the point hit. Each touched unit tests reflex.",
       "effect": "On failure apply sensory disruption. If the triggering profile had the burning property, apply a hit from the fixture’s strength-4, penetration −1, damage-1 burning template profile instead.",
-      "exceptions": [],
+      "exceptions": [
+        "A disabled fixture cannot trigger. The fixture says every touched unit tests, while the ordinary circular marker excludes bases screened by a wall or solid feature. The fixture gives no explicit precedence for an overlapped but screened base.",
+        "Use the single reflex check for the selected branch. A failed check gives either the sensory condition or one hit using the specified profile. Do not place another template."
+      ],
       "refs": [
         "m.flash_effect",
         "m.burn_condition_apply",
         "t.reflex",
         "t.area_marker",
         "t.terrain_piece",
-        "m.impact_wound"
+        "m.impact_wound",
+        "m.panel_use",
+        "m.area_recipients",
+        "m.terrain_hazard_target"
       ],
       "context": "optional_environment"
     },
@@ -78046,7 +78056,9 @@
       "choice": "A ranged attacker may select the vessels as targets using ordinary fighter targeting. Area effects and stray shots can also hit them.",
       "check": "Roll D6 and subtract the attack profile’s penetration value. A result of 4 or higher deflects the hit. At 3 or lower the storage feature detonates.",
       "effect": "Immediately suppress every fighter within 3 inches of a barrel or the vessel. Each takes one strength-5, damage-2 hit with no penetration modifier and the burning property. The vessels can no longer receive hits.",
-      "exceptions": [],
+      "exceptions": [
+        "Measure the immediate effect from any storage piece. A unit in more than one qualifying radius takes one hit. After this single tile-wide event, the former storage regions and spilled area carry the persistent movement-entry effect until battle end."
+      ],
       "refs": [
         "t.terrain_piece",
         "t.penetration",
@@ -78055,7 +78067,9 @@
         "t.suppressed",
         "t.impact",
         "m.impact_wound",
-        "m.impact_damage"
+        "m.impact_damage",
+        "m.burn_condition_apply",
+        "m.terrain_fuel_storage_afterburn"
       ],
       "context": "optional_environment"
     },
