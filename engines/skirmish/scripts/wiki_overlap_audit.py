@@ -134,12 +134,12 @@ def audit(path):
     print("Library SHA-256", digest, flush=True)
     counts = Counter()
     # Even a future mechanic ID containing a flagged name must not reveal it in diagnostics.
-    locations = {key: "record " + str(i) if any(screen.named_markers(key.replace("_", " "))) else key
+    locations = {key: "record " + str(i) if any(screen.named_markers(key)) else key
                  for i, key in enumerate(sorted(expected), 1)}
 
     def check(kind, location, candidate):
         if kind != "embedded JSON":
-            for line, label in sorted(set(screen.named_markers(screen.normalized(candidate).replace("_", " ")))):
+            for line, label in sorted(set(screen.named_markers(screen.normalized(candidate)))):
                 counts[kind, label] += 1
                 print(f"{label} | {kind} {location} | line {line}", flush=True)
         for (offset, length, numeric), pages in sorted(index.matches(candidate).items()):

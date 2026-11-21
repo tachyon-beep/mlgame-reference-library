@@ -35,6 +35,9 @@ WORD = r"[^\W_]+"
 WORDS = re.compile(WORD)
 WRAPPED_WORDS = re.compile(WORD + r"(?:[-‐][^\S\n]*\n[^\S\n]*" + WORD + r")*")
 WRAP = re.compile(r"[-‐][^\S\n]*\n[^\S\n]*")
+# Tight identifier separators, such as a namespace or a dotted field path.
+# Whitespace after punctuation keeps ordinary sentence boundaries intact.
+NAME_JOIN = re.compile(r"(?<=[^\W_])[.:/‐‑‒–—]+(?=[^\W_])")
 # Named products, factions and places. Common game vocabulary stays usable.
 NAMES = re.compile(
     r"\b(?:necromunda(?:n)?|warhammer|games[\s-]+workshop|underhive|hive[\s-]+(?:primus|secundus|mortis)|"
@@ -100,8 +103,9 @@ def source_pages(path):
 
 def named_markers(text):
     """Yield only line numbers and marker classes from normalized candidate text."""
-    for match in NAMES.finditer(text):
-        yield text.count("\n", 0, match.start()) + 1, "product or setting identifier"
+    labels = NAME_JOIN.sub(" ", text.replace("_", " "))
+    for match in NAMES.finditer(labels):
+        yield labels.count("\n", 0, match.start()) + 1, "product or setting identifier"
     previous = None
     for word, line in tokens(text, join_wraps=True):
         if previous is not None:

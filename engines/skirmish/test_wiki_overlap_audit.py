@@ -17,12 +17,12 @@ ARTICLE = {"kind": "article", "id": RULE, "text": "Turn the paper dial.", "label
 CATALOGUE = {"kind": "catalogue", "page": 1, "ids": [RULE], "text": "Library", "labels": ["Search"]}
 
 
-def run_gate(source, rows, renderer_status=0):
+def run_gate(source, rows, renderer_status=0, record_label="Paper clock"):
     """Feed synthetic data at the two I/O boundaries; run the real CLI and diagnostics."""
     with TemporaryDirectory() as directory:
         corpus = Path(directory) / "mechanics.json"
         library = Path(directory) / "index.html"
-        records = [{"id": RULE, "label": "Paper clock"}]
+        records = [{"id": RULE, "label": record_label}]
         corpus.write_text(json.dumps({"mechanics": records}))
         library.write_text('<script type="application/json" id="data">' + json.dumps(records) + '</script>')
         child = Mock(stdout=map(json.dumps, rows))
@@ -40,6 +40,17 @@ def run_gate(source, rows, renderer_status=0):
 
 
 class PublicationAuditTests(unittest.TestCase):
+    def test_name_in_structured_field_and_visible_label_fails_without_echoing_it(self):
+        with patch.object(audit.screen, "NAMES", re.compile(r"\bamber[\s-]+wharf\b")):
+            status, report = run_gate("Sleepy lime ribbons", [
+                dict(ARTICLE, labels=["section::amber::wharf"]), CATALOGUE],
+                record_label="tile_amber.wharf")
+        self.assertEqual(status, 1)
+        self.assertIn(f"product or setting identifier | field {RULE} label[1]", report)
+        self.assertIn(f"product or setting identifier | UI label {RULE}", report)
+        self.assertNotIn("amber", report.casefold())
+        self.assertNotIn("wharf", report.casefold())
+
     def test_only_consecutive_source_windows_extend_a_match(self):
         words = "Copper swans carry violet parcels under quiet yellow lanterns".split()
         candidate = " ".join(words)

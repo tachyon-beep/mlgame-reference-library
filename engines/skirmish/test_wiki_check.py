@@ -3,6 +3,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import hashlib
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -15,6 +16,16 @@ CLEAN = "Turn the violet tile clockwise and move it into the empty circle."
 
 
 class PreflightTests(unittest.TestCase):
+    def test_short_names_in_structured_labels_keep_word_and_sentence_boundaries(self):
+        names = re.compile(r"\b(?:heliotown|amber[\s-]+wharf)\b", re.I)
+        draft = "\n".join(("quiet_heliotown_route", "tile.amber.wharf.path", "amber::wharf",
+                           "amber/wharf", "amber_wharf", "amber–wharf", "prefixheliotownsuffix",
+                           "amber. Wharf", "amber.\nWharf", "amber.wharfbird"))
+        with patch.object(wiki_check, "NAMES", names):
+            _, findings = wiki_check.screen(draft, [(1, CLEAN)])
+        lines = [line for line, kind, _, _ in findings if kind == "product or setting identifier"]
+        self.assertEqual(lines, [1, 2, 3, 4, 5, 6])
+
     def test_short_private_headings_and_citations_are_redacted(self):
         pair = hashlib.sha256(b"marmalade telescopes").hexdigest()
         with patch.object(wiki_check, "PRIVATE_HEADING_PAIRS", {pair}):

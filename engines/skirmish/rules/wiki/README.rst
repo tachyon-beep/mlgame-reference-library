@@ -7,6 +7,13 @@ Read the `offline guide <reader.md>`_ directly in this private checkout. It carr
 
 The corpus inventory was established at commit `ff62561`. The latest Page readback contains 19 section headings in 77 blocks. The register has **34 reader questions**. Eleven are published within the scope stated, four are partly answered and 19 are pending. The 15 questions with published material touch 52 named mechanics. For example, the worked shot uses equal strength and resistance; the rest of the strength comparison is still queued. A reference to a mechanic does not establish full treatment of that record or of its context.
 
+Checking a lesson against its source
+------------------------------------
+
+Find the lesson heading in ``page_headings`` in the coverage register. Open the private `engineering review <../neutral/review.html>`_ and paste a matching ``page_ids`` value into **Search entries**. Each entry has links to the cited pages of the local PDF. A row can cover several headings, so choose the procedure that governs the particular claim.
+
+For example, the two-roll charge exercise uses the `charge entry <../neutral/review.html#m.charge_in>`_ for the bonus distance and the one-inch stop. Its citations open PDF positions 21 and 27. The `engagement entry <../neutral/review.html#m.standing_contact_state>`_ covers why two nearby upright counters can remain unengaged. These links belong in the private review materials.
+
 Choosing the next chapter
 -------------------------
 
@@ -44,6 +51,12 @@ Run this from the project root. It reads the committed mechanics and the working
     with Path("rules/wiki/coverage.csv").open(newline="") as source:
         rows = list(csv.DictReader(source))
 
+    guide = Path("rules/wiki/reader.md").read_text()
+    headings = [line[3:] for line in guide.splitlines() if line.startswith("## ")]
+    registered = {h for row in rows for h in row["page_headings"].split(" | ") if h}
+    assert len(set(headings)) == len(headings)
+    assert set(headings) == registered, set(headings).symmetric_difference(registered)
+
     ids, groups = {}, {}
     assert len({row["order"] for row in rows}) == len(rows)
     for row in rows:
@@ -75,7 +88,7 @@ Use the plain-text preflight above for the reader guide. For the separate search
 
 The normal Playwright installation supplies Chromium. For an existing installation, set ``PLAYWRIGHT_MODULE`` to the Playwright package path and ``CHROMIUM_PATH`` to the browser executable, as for the viewer checks. Use ``--html PATH`` to check another build against the current registered inventory. The browser runs offline. The report gives rule IDs or catalogue page numbers, token positions, match lengths and source page numbers without printing the matched words.
 
-The audit compares consecutive eight-token runs with the pinned 490-page source. It extends each hit to its full consecutive length at a source location. It checks the embedded JSON, individual string values, text visible on every article, and every unfiltered catalogue result page. It also applies the plain-text preflight’s known product and setting names and four verified two-word item headings to individual field values and rendered text. The browser checks document titles, accessible labels, tooltips, image descriptions, placeholders and selectable option labels separately from the body text. Diagnostics identify the field or route and line without repeating the flagged name. The audit verifies the loaded file digest, article headings and IDs, and the IDs returned by pagination. Search-specific result permutations, image contents, other wording shorter than eight tokens and paraphrases fall outside this screen.
+The audit compares consecutive eight-token runs with the pinned 490-page source. It extends each hit to its full consecutive length at a source location. It checks the embedded JSON, individual string values, text visible on every article, and every unfiltered catalogue result page. It also applies the plain-text preflight’s known product and setting names and four verified two-word item headings to individual field values and rendered text. The shared name check also recognizes word boundaries inside identifiers such as underscore labels, dotted field names and namespace paths. The browser checks document titles, accessible labels, tooltips, image descriptions, placeholders and selectable option labels separately from the body text. Diagnostics identify the field or route and line without repeating the flagged name. The audit verifies the loaded file digest, article headings and IDs, and the IDs returned by pagination. Search-specific result permutations, image contents, other wording shorter than eight tokens and paraphrases fall outside this screen.
 
 For library SHA-256 ``5df77b77e440522d3baa7a976e2d382a707d6e659288c0f065ad26e204d2e889``, all 33,651 string values, 2,386 articles and 80 catalogue pages were checked. Twelve matching runs appear in the embedded table data. The rendered articles contain those twelve plus two further eight-number runs created by the displayed cell order. The longest run contains 48 numbers. One run includes a dice expression alongside eleven numbers. No run contained other words. The numbered catalogue pages produced no hits. The short-name and private-heading checks returned zero hits across the fields, articles, catalogue and interface labels.
 
