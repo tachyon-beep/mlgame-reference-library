@@ -6,7 +6,20 @@ const match = {id:null, imported:null, seed:null, opponent:null, referenceSide:0
 let setupSide=new URLSearchParams(location.search).get("reference_side")==="1"?1:0;
 const liveMatchKey="underhive.live-match";
 const trailKey="underhive.trail-fighter";
-const scaleOpeningIdentity="48e66c0b48c826ee496ca639aa1e0df965bafa43188e8d853d574c69969867d9";
+const pairedOpenings={
+  scales:{
+    identity:"48e66c0b48c826ee496ca639aa1e0df965bafa43188e8d853d574c69969867d9",seed:"11",sequence:2,fighter:2,
+    summary:"Compare two live openings",
+    help:"Seed 11, Reference west. B1 first walks to East quay in both games. Choose an opening, then play to decision 2.",
+    examples:[["scale_0","×0 · Hold position","hold",null],["scale_100","×1 · East barricade","move","east"]]
+  },
+  gym:{
+    identity:"66bd43469221111d4189e47a47a2059a39fad0e74673cce7177aef07b7b15186",seed:"269000061",sequence:1,fighter:3,
+    summary:"Compare before and after training",
+    help:"Play B2’s first decision live with the same seed and Reference deployment.",
+    examples:[["initial","Before training","hold",null],["trained","After 3,072 games","move","dock"]]
+  }
+};
 let trailFighter="",trailRoster;
 let policies, preview, timer, generation=0, busy=false, starting=false, cursorRevision=0;
 let importRequest=0, importController, continuing=false, observationRequest;
@@ -186,7 +199,10 @@ function controls(){
   $("mode").className="board-readout "+(mode==="Live"?"live":"");
   $("mode").lastChild.textContent=mode;
   const previewOnly=!match.id&&!match.imported;
-  $("veteran-openings").hidden=!previewOnly||!$("veteran-openings").querySelector("a");
+  const gymExample=policies?.lineup==="gym"&&match.id&&!match.running&&match.index===1&&
+    String(match.seed)===pairedOpenings.gym.seed&&match.referenceSide===0;
+  $("veteran-openings").hidden=(!previewOnly&&!gymExample)||!$("veteran-openings").querySelector("a")||
+    (policies?.lineup==="gym"&&!!seriesBinding?.error);
   $("step").textContent=previewOnly?"Start & step":"Step";
   if(match.imported){
     $("pause").disabled=starting||head()===0;
@@ -1113,7 +1129,7 @@ $("trail-fighter").onchange=e=>{
   render(false);
 };
 $("moment-go").onclick=()=>findMoment();
-$("linked-decision").onclick=async()=>{
+async function playLinkedDecision(){
   if(momentSearch?.linked){cancelMomentSearch();return}
   const link=linkedDecision;
   if(!link||busy||starting||$("linked-decision").hidden)return;
@@ -1139,7 +1155,8 @@ $("linked-decision").onclick=async()=>{
   if($("linked-decision").hidden)return;
   showError(null);
   await findMoment(link);
-};
+}
+$("linked-decision").onclick=playLinkedDecision;
 $("moment-type").onchange=()=>{$("moment-progress").textContent=""};
 $("decision-position").oninput=e=>seek(Number(e.currentTarget.value));
 $("replay-file").onchange=e=>{
@@ -1163,6 +1180,31 @@ $("reuse-seed").onclick=()=>{
   $("seed-input").value=String(match.seed);
   $("seed-input").dispatchEvent(new Event("input"));
 };
+function addPairedOpenings(study){
+  const details=$("veteran-openings"),nav=details.querySelector("nav");
+  $("opponent").after(details);details.querySelector("summary").textContent=study.summary;
+  details.querySelector("p").textContent=study.help;nav.setAttribute("aria-label","Two openings from the same position");
+  for(const [opponent,label,kind,target] of study.examples){
+    const link=document.createElement("a"),choice=JSON.stringify([study.fighter,kind,target]);
+    link.textContent=label;
+    link.href="/?"+new URLSearchParams({opponent,seed:study.seed,reference_side:"0",decision:study.sequence,
+      choice,series_identity:study.identity});
+    if(policies.lineup==="gym")link.onclick=async event=>{
+      if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      if(starting||busy||seriesBinding?.error)return;
+      $("opponent").value=opponent;$("seed-input").value=study.seed;setupSide=0;
+      seriesBinding={identity:study.identity};
+      const sample=linkedDecision={opponent,seed:study.seed,number:study.sequence,choice,expiredMatch:match.id};
+      updateBenchmark();controls();await playLinkedDecision();
+      if(linkedDecision===sample&&match.id&&match.opponent===opponent&&match.index===study.sequence&&
+          JSON.stringify([current().event.fighter,current().event.kind,current().event.target])===choice){
+        history.replaceState(null,"",link.href);
+      }
+    };
+    nav.append(link);
+  }
+}
 async function initialize(){
   const savedId=matchToRestore(), epoch=generation, initialImport=importRequest;
   try{
@@ -1176,21 +1218,10 @@ async function initialize(){
           series_identity:policies.series_identity});
         nav.append(link);
       }
-    }else if(policies.lineup==="scales"&&policies.series_identity===scaleOpeningIdentity&&
-        !policies.reference.checkpoint&&!policies.local_opponent){
-      const details=$("veteran-openings"), nav=details.querySelector("nav");
-      $("opponent").after(details);
-      details.querySelector("summary").textContent="Compare two live openings";
-      details.querySelector("p").textContent="Seed 11, Reference west. B1 first walks to East quay in both games. Choose an opening, then play to decision 2.";
-      nav.setAttribute("aria-label","Two openings from the same position");
-      for(const [opponent,label,kind,target] of [
-        ["scale_0","×0 · Hold position","hold",null],["scale_100","×1 · East barricade","move","east"]
-      ]){
-        const link=document.createElement("a");link.textContent=label;
-        link.href="/?"+new URLSearchParams({opponent,seed:"11",reference_side:"0",decision:"2",
-          choice:JSON.stringify([2,kind,target]),series_identity:scaleOpeningIdentity});
-        nav.append(link);
-      }
+    }else{
+      const study=Object.hasOwn(pairedOpenings,policies.lineup)?pairedOpenings[policies.lineup]:null;
+      if(study&&study.identity===policies.series_identity&&!policies.reference.checkpoint&&!policies.local_opponent&&
+          !policies.named_opponents?.length)addPairedOpenings(study);
     }
     showReferenceCheckpoint($("reference-checkpoint"),policies.reference.checkpoint);
     $("opponent").replaceChildren(...policies.opponents.map(o=>{

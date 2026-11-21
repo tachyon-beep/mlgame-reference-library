@@ -118,4 +118,11 @@ Run the live spectator with NumPy installed. The before/after lineup uses the st
    /tmp/underhive-client/bin/python demo.py --lineup gym --rules-version 5 --play trained --seed 4321 --output /tmp/gym-match.json
    /tmp/underhive-client/bin/python demo.py --verify /tmp/gym-match.json
 
+The first live decision on seed 269000061 changes after training. With Reference
+west, both checkpoints receive identical observations and seven legal choices.
+The initial network assigns B2 holding 15.6% and moving to East quay 12.3%.
+The trained network assigns those choices 12.4% and 15.1%. The same sampler
+draw, 0.701762, falls in Hold's interval before training and the East quay
+move's interval afterward. The held-out battles above measure playing strength.
+
 The live adapter matches Gymnasium's float32 observation conversion, legal-slot mask and PCG64 sampling, with the original Reference's independent sampler on the other side. All 768 published Reference fixtures for this replica reproduced their complete trajectories through the adapter, including 35,263 network decisions and 74,147 resolved events. A format-3 replay carries bounded copies of both policies' parameters and verifies without reading experiment weights from disk. The network requires NumPy. The public Gymnasium environment is needed for training and client rollouts.

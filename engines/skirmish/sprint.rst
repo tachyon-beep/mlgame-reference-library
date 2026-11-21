@@ -8,7 +8,14 @@ Current handoff
 
 The sprint resumed after the afternoon pause. For the current developer demo, run ``python3 demo.py --lineup scales``, open the printed address, expand **Compare two live openings**, and choose **Play to decision 2** on either example. For a fresh match, clear the seed and click **Fight**. The same command works inside ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with.
 
-The five-setting server at http://127.0.0.1:8797 runs release ``9ac7771``, including score explanations, possible routes and the projector’s next-fight control. In a fresh Rookie battle with Reference west, seed 198795132036905, B1 went out at decision 68 while A1 was pinned. The latest checkout shows the 2–1 on-board count immediately in Presenter view. In ×1 seed 29733646757638, decision 49 shows that A1 lost its last point of Toughness. In ×1 seed 6, stop at decision 34 to see the two recovery dice that B1’s assistance offers B2 before its team chooses.
+For the training demonstration, use the Gym archive with NumPy and run ``python3 demo.py --lineup gym``. Open **Compare before and after training** and switch between the two stages. Seed 269000061 gives B2 the same seven opening choices. Initially B2 holds. The trained network moves B2 to East quay.
+
+On the sprint host a persistent Chromium projector is playing release ``23a20f9`` at 1×. Its event log and verified replay files are in ``/tmp/necro-native-projector-0SNhbW/sustained/``. The first match began at 07:38 UTC. The runner stops starting fights at 11:00 UTC and closes by 11:05 UTC. The other endurance logs below cover separate builds and lineups.
+
+Reproduction notes
+------------------
+
+The five-setting server at http://127.0.0.1:8797 runs release ``9ac7771``, including score explanations, possible routes and the projector’s next-fight control. For the Rookie example, launch the default lineup with ``python3 demo.py``. With Reference west and seed 198795132036905, B1 went out at decision 68 while A1 was pinned. The latest checkout shows the 2–1 on-board count immediately in Presenter view. Return to ``--lineup scales`` for the ×1 examples. In seed 29733646757638, decision 49 shows that A1 lost its last point of Toughness. In ×1 seed 6, stop at decision 34 to see the two recovery dice that B1’s assistance offers B2 before its team chooses.
 
 On seed 11 with Reference west, pause Veteran ×1 after decision two and choose **Inspect decision → How the actions scored**. Three feature differences explain the 81.4% barricade choice versus the 9.0% ladder choice. A separate check across 16 complete games compared 1,203 linear score gaps with the log ratios of the recorded probabilities. It also encountered 34 forced actions and 180 neural-network decisions where two-action linear contributions did not apply.
 

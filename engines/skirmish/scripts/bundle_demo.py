@@ -178,6 +178,10 @@ This archive also includes the frozen Gym lineup. With NumPy already available
 
     python3 demo.py --lineup gym
 
+Open Compare before and after training. Choose Before training, then After
+3,072 games. Each checkpoint plays its first decision live from the same
+position, with Reference west.
+
 To compare two checkpoints you supply against the same Reference, run
 
     python3 scale_checkpoint.py experiments/external_gym/results/actors.json --policy-key 516101:trained --scale 0.5 --output gym-half.json

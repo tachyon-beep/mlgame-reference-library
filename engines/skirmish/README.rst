@@ -192,7 +192,7 @@ The trainer command ``python3 -m experiments.external_gym.run fit --workers 2 --
 
 With NumPy installed, run ``python3 demo.py --lineup gym``. This uses a separate network trained through the public Gymnasium interface. Select **Initial weights** or **Trained weights** and keep the match seed to compare them against the same v5 Reference. The external learner's architecture and the game rules stay fixed.
 
-For a first-decision comparison, use seed **269000061** with Reference west. Initial weights make B2 hold position. Trained weights send the same fighter to the East quay. Both runs begin with identical deployment, priority and legal choices. Inspect either decision to compare the full action distributions.
+Expand **Compare before and after training** and choose **Before training** or **After 3,072 games**. Each starts a live match and pauses on the first decision. You can switch stages at that position. The example uses seed **269000061** with Reference west. Initial weights make B2 hold position. Trained weights send the same fighter to the East quay. Both runs begin with identical deployment, priority and legal choices. Inspect either decision to compare the full action distributions.
 
 The displayed network trained for 3,072 games. On 384 held-out battles against Reference it went from 11 to 69 wins, and from 35.7% to 49.6% score including half points for draws. This is one of three independently trained replicas, chosen by its seed ID. The three-replica study estimated a 15.8-point average gain in score on unseen layouts. Network replays embed the parameters of both models. NumPy enables live network games and verification of these files. See ``experiments/external_gym/README.rst`` for reproduction commands.
 
