@@ -13,6 +13,10 @@ positive scales it preserves its preference order in any given position.
 A higher scale makes its preferred actions more likely. Each game used one
 setting throughout, with the same Reference, rules and action sampler.
 
+In the live East quay opening, B1 can hold or advance. A separate
+`paired study <east_quay/README.rst>`_ tests that single decision while
+keeping the same trained policy in both continuations.
+
 Game outcomes
 -------------
 

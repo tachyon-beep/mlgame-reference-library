@@ -116,6 +116,24 @@ After recovery, you may try to rally each panicked counter. Roll two dice with t
 
 At the start of each later action phase, before anyone activates, resolve flagged sides in priority order. Each deployed counter, even one that is down, must meet composure on two dice or leave immediately. A commander who passes its own roll gives friends within 12 inches an automatic pass. A deputy who passes its own roll covers ordinary friends within 6 inches, excluding commanders and other deputies. Measure these distances around solid barriers. For example, a commander with composure 7 rolls 3 and 4. A deputy exactly 12 inches away stays automatically. A counter 1 inch beyond that deputy and 13 from the commander still rolls for itself. The deputy never rolled, so it cannot pass the benefit onward.
 
+## Can a counter move away from an opponent it is touching
+
+Blue and Orange are upright and in close contact. Blue wants to leave the contact and stay in the battle. Blue spends one action slot on the attempt. It can try this action once during its activation. Both counters have a reflex threshold of 4+.
+
+Blue rolls 4 and succeeds. Its distance die shows 3, so it can move up to three inches. Each opponent in contact may attempt its own reflex check to attack Blue in reaction. Orange rolls 4. It may attack, and still has to resolve that attack.
+
+Agree on the timing before play. One available ruling resolves reactions first. Under that ruling Blue can still use its upright movement allowance if a reaction incapacitates it. If Blue had rolled 3 on its own reflex check, it would stay in place. The ordinary rule leaves open whether Orange can still test for a reaction after that failure.
+
+Panic changes the procedure. An upright panicked counter in contact must spend its activation trying to escape. A failed check ends its activation there. On success, each opponent in contact tests for a reaction. Resolve any reactions before the compulsory movement. An upright counter rolls two dice and adds them for that movement.
+
+## When can a whole side leave the battle
+
+Some campaign variants let a player withdraw the whole side. The side must already have failed a required morale test. A player can choose to fail that test, then decide whether to declare withdrawal when an action phase opens. Failing the test and declaring withdrawal are separate choices.
+
+Blue declares withdrawal. Its upright square is free of contact and leaves immediately. Its suppressed circle leaves too. Its triangle is still in contact and must test reflex. With a threshold of 4+, a roll of 4 removes the triangle as a fleeing unit. A roll of 3 leaves it incapacitated on the board. There is no distance roll for the triangle in either case.
+
+Blue also has a counter that was already incapacitated. It stays on the board. Once only incapacitated Blue counters remain, end the battle and resolve the usual closing injury checks for them.
+
 ## Who wins when one side runs out of counters
 
 Try this two-player encounter on the open board. Each player chooses ten available units and may pick two general tactical cards. Compare the values of the two starting crews. Each whole 100 of difference lets the lower-value crew draw one extra random card. A gap of 250 gives that crew up to two extra draws. Use the usual deployment in opposite halves.
