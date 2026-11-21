@@ -11,6 +11,7 @@ FOLDER = "stand-off-demo"
 CORE = (
     "demo.py",
     "calibrated_lineup.py",
+    "calibration.py",
     "midpoint_lineup.py",
     "scale_lineup.py",
     "scale_checkpoint.py",
@@ -102,6 +103,18 @@ B1 to Sump on decision nine. The first calibration, ×0.40, missed the target
 band. On fresh seeds, ×0.35 won 1,019 of 4,096 games against Reference across
 both deployments (24.88%, paired 95% interval 23.56–26.17%). Draws count
 separately. This measurement applies to this Reference and presentation board.
+
+To test that checkpoint yourself against Reference on 2,048 fresh seeds, run
+
+    python3 demo.py --add-opponent Calibrated veteran-035.json --calibrate Calibrated --seed 890361000 --seeds 2048 --target-band 0.21 0.29 --output calibration.json
+
+Each seed plays two games, with Reference once in each deployment. Read the
+opponent wins, draws and losses and the outright win rate in calibration.json.
+Its 95% interval uses a conservative bound on paired seeds. The target is
+confirmed only when the whole interval fits in 21% to 29%. Keep a new seed
+range for testing after you change a checkpoint or choose a new target.
+Open the report's fixture URL on the same local lineup to watch a measured
+game. The registered experiment above used a paired bootstrap interval.
 
 To try the Rookie, Regular and Veteran lineup, run
 

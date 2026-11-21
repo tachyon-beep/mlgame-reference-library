@@ -1011,11 +1011,15 @@ def main():
     mode.add_argument("--play", metavar="OPPONENT", help="play a complete live match in the terminal")
     mode.add_argument("--series", nargs=2, metavar=("OPPONENT_A", "OPPONENT_B"),
                       help="play both opponents against Reference from both seats and export the series as JSON")
-    parser.add_argument("--seed", type=int, help="match seed for --play or first seed for --series")
-    parser.add_argument("--seeds", type=int, metavar="COUNT", help="number of consecutive seeds in --series (default 1)")
+    mode.add_argument("--calibrate", metavar="OPPONENT", help="measure opponent outright wins on the fixed arena "
+                      "from both deployments; requires --seed and --seeds")
+    parser.add_argument("--target-band", nargs=2, type=float, metavar=("LOW", "HIGH"),
+                        help="with --calibrate, compare a 95%% seed-block Hoeffding interval to this probability band")
+    parser.add_argument("--seed", type=int, help="match seed for --play or first seed for --series or --calibrate")
+    parser.add_argument("--seeds", type=int, metavar="COUNT", help="number of consecutive seeds for --calibrate or --series (series default 1)")
     parser.add_argument("--arena", help="layout for --play, e.g. demo or workshop-v1-27")
     parser.add_argument("--reference-side", type=int, choices=(0, 1), help="start Reference on west (0) or east (1)")
-    parser.add_argument("--output", type=Path, metavar="FILE.json", help="write a new replay, observation or series file")
+    parser.add_argument("--output", type=Path, metavar="FILE.json", help="write a new replay, observation, series or calibration file")
     args = parser.parse_args()
     if args.policy_key is not None and args.checkpoint is None:
         parser.error("--policy-key requires --checkpoint")
@@ -1027,16 +1031,22 @@ def main():
         parser.error("--verify uses the weights embedded in the replay")
     if args.observation is not None and not args.verify:
         parser.error("--observation requires --verify REPLAY.json")
-    if args.output and not (args.play or args.series) and args.observation is None:
-        parser.error("--output requires --play, --series or --verify with --observation")
-    if args.seeds is not None and not args.series:
-        parser.error("--seeds requires --series")
-    if args.seed is not None and not (args.play or args.series):
-        parser.error("--seed requires --play or --series")
+    if args.output and not (args.play or args.series or args.calibrate) and args.observation is None:
+        parser.error("--output requires --play, --series, --calibrate or --verify with --observation")
+    if args.calibrate == "":
+        parser.error("--calibrate requires an opponent name")
+    if args.target_band is not None and not args.calibrate:
+        parser.error("--target-band requires --calibrate")
+    if args.calibrate and (args.seed is None or args.seeds is None):
+        parser.error("--calibrate requires both --seed and --seeds")
+    if args.seeds is not None and not (args.series or args.calibrate):
+        parser.error("--seeds requires --series or --calibrate")
+    if args.seed is not None and not (args.play or args.series or args.calibrate):
+        parser.error("--seed requires --play, --series or --calibrate")
     if not args.play and (args.arena is not None or args.reference_side is not None):
-        parser.error("--arena and --reference-side require --play; series use the fixed demo arena and both seats")
-    if args.series and args.port is not None:
-        parser.error("--port is for the viewer server and cannot be used with --series")
+        parser.error("--arena and --reference-side require --play; series and calibration use the fixed demo arena and both seats")
+    if (args.series or args.calibrate) and args.port is not None:
+        parser.error("--port is for the viewer server and cannot be used with --series or --calibrate")
     if args.verify:
         try:
             with args.verify.open("rb") as source:
@@ -1082,11 +1092,31 @@ def main():
         return
     args.rules_version = args.rules_version or LIVE_RULES_VERSION
     args.lineup = args.lineup or "tiers"
-    if args.play or args.series:
+    if args.play or args.series or args.calibrate:
         try:
             models, catalog = lineup_for(args.rules_version, args.lineup, **lineup_options)
         except ValueError as error:
             parser.error(str(error))
+    if args.calibrate:
+        from calibration import evaluate
+        try:
+            if args.output and args.output.exists():
+                raise FileExistsError(f"Output already exists: {args.output}")
+            if args.seeds < 1:
+                raise ValueError("Choose at least one seed")
+            first, last = match_seed(args.seed), match_seed(args.seed + args.seeds - 1)
+            opponent = catalog.get("local_opponent", "local") if args.calibrate == "local" else args.calibrate
+            report = evaluate(models, catalog, opponent, range(first, last + 1), args.target_band)
+            result = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+            if args.output:
+                with args.output.open("x", encoding="utf-8", newline="\n") as stream:
+                    stream.write(result)
+                print(f"Saved calibration for {report['pooled']['games']} games to {args.output}")
+            else:
+                print(result, end="")
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"Could not calibrate opponent: {error}\n")
+        return
     if args.series:
         try:
             if args.output and args.output.exists():

@@ -91,6 +91,12 @@ A developer can also start from a target outcome. We aimed for Veteran to win on
 
 Select **Calibrated** in Match setup. With Reference west, Veteran won 21.92% of the benchmark games; with Reference east it won 27.83%. Keep both deployments when quoting the pooled result. The `recalibration report <experiments/policy_scale_v5/target_win_rate/recalibration/README.rst>`_ gives the selection rule, acceptance test and held-out outcomes.
 
+To test a candidate against a chosen range of outright win rates in either portable archive, keep the weights fixed and choose a fresh seed range and sample size before looking at outcomes::
+
+    python3 demo.py --add-opponent Calibrated veteran-035.json --calibrate Calibrated --seed 890361000 --seeds 2048 --target-band 0.21 0.29 --output calibration.json
+
+The report gives wins, draws and losses for each deployment and both combined. A conservative 95% Hoeffding interval treats both games at a seed as one block and assumes independent seed blocks. A band result of ``inside`` means the entire interval fits, ``outside`` means it is disjoint, and ``inconclusive`` means they partially overlap. On these seeds the opponent won 996 of 4,096 games (24.32%, interval 21.32–27.32%). Start the same viewer lineup and append ``example.viewer_path`` from the report to its address to watch the first measured game.
+
 The same ×0.35 opponent won 34.7% against Rookie, 24.9% against Reference, 21.3% against Regular and 11.8% against Veteran on a fresh set of 512 seeds in both deployments. The differences for Rookie and Veteran were distinguishable from Reference in the paired analysis. The interval for Regular included zero. The `player transfer study <experiments/policy_scale_v5/player_transfer/README.rst>`_ includes the commands to swap the player model.
 
 The policy also changes what a spectator sees early in a fight. With the same weapons and arena, ×1 attempted a shot within twenty decisions in 366 of 512 games (71.5%), compared with 119 of 512 (23.2%) at ×0. The `opening study <experiments/policy_scale_v5/opening_tempo/README.rst>`_ gives examples in both directions.
