@@ -1,0 +1,394 @@
+{
+  "archive_sha256": "022dd864b3c2e50e7b5d5749ca9bb8923dc8d2eb26ad02aad1a982d70fa56e4d",
+  "protocol_sha256": "9ff7fabbd53a41b1bce8a97e964250f482d79a1806f00187ec3fb35c297ea976",
+  "policies": {
+    "reference": {
+      "id": "reference",
+      "label": "Reference",
+      "type": "linear",
+      "model_sha256": "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+      "checkpoint_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c"
+    },
+    "scale_0": {
+      "id": "scale_0",
+      "label": "Veteran \u00d70",
+      "type": "linear",
+      "model_sha256": "3cde888313ada27104fd8f84df2c43b5e20476dc4ca9e1402d93a4f75b13e6e4",
+      "checkpoint_sha256": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e"
+    },
+    "scale_25": {
+      "id": "scale_25",
+      "label": "Veteran \u00d70.25",
+      "type": "linear",
+      "model_sha256": "b2e8b8cce29fefd6d56a8152fa8a5b0b56b805c04ece2add98f2d71936575e7c",
+      "checkpoint_sha256": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e"
+    },
+    "scale_50": {
+      "id": "scale_50",
+      "label": "Veteran \u00d70.5",
+      "type": "linear",
+      "model_sha256": "6bffd01482230abb0a96407e062045e37e3ac464349f93a40b88d45f1087deb9",
+      "checkpoint_sha256": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e"
+    },
+    "scale_75": {
+      "id": "scale_75",
+      "label": "Veteran \u00d70.75",
+      "type": "linear",
+      "model_sha256": "dcbe26b2e5f03a3a55ac4a57a6fbc1d53287ffa7b7448ca46415c0a1c55d4d28",
+      "checkpoint_sha256": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e"
+    },
+    "scale_100": {
+      "id": "scale_100",
+      "label": "Veteran \u00d71",
+      "type": "linear",
+      "model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+      "checkpoint_sha256": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e"
+    }
+  },
+  "horizons": {
+    "1": {
+      "five": {
+        "labels": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "games": 5120,
+        "confusion_counts": [
+          [
+            560.0,
+            0.0,
+            2.0,
+            3.0,
+            459.0
+          ],
+          [
+            500.0,
+            0.0,
+            3.0,
+            2.0,
+            519.0
+          ],
+          [
+            437.0,
+            0.0,
+            3.0,
+            2.0,
+            582.0
+          ],
+          [
+            387.0,
+            0.0,
+            3.0,
+            2.0,
+            632.0
+          ],
+          [
+            335.0,
+            0.0,
+            3.0,
+            2.0,
+            684.0
+          ]
+        ],
+        "accuracy": 0.24394531250000004,
+        "tied_top": 0,
+        "unsupported": 0,
+        "short_games": 0,
+        "prefix_opponent_decisions": 5120,
+        "forced_menus": 0,
+        "interval": [
+          0.2390625000000007,
+          0.2490234375000005
+        ]
+      },
+      "endpoints": {
+        "labels": [
+          0,
+          100
+        ],
+        "games": 2048,
+        "confusion_counts": [
+          [
+            560.0,
+            464.0
+          ],
+          [
+            335.0,
+            689.0
+          ]
+        ],
+        "accuracy": 0.60986328125,
+        "tied_top": 0,
+        "unsupported": 0,
+        "short_games": 0,
+        "prefix_opponent_decisions": 2048,
+        "forced_menus": 0,
+        "interval": [
+          0.59765625,
+          0.62255859375
+        ]
+      }
+    },
+    "2": {
+      "five": {
+        "labels": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "games": 5120,
+        "confusion_counts": [
+          [
+            610.0,
+            218.0,
+            92.0,
+            9.0,
+            95.0
+          ],
+          [
+            506.0,
+            222.0,
+            98.0,
+            6.0,
+            192.0
+          ],
+          [
+            391.0,
+            199.0,
+            99.0,
+            8.0,
+            327.0
+          ],
+          [
+            288.0,
+            179.0,
+            98.0,
+            7.0,
+            452.0
+          ],
+          [
+            191.0,
+            153.0,
+            94.0,
+            7.0,
+            579.0
+          ]
+        ],
+        "accuracy": 0.29628906250000003,
+        "tied_top": 0,
+        "unsupported": 0,
+        "short_games": 0,
+        "prefix_opponent_decisions": 10240,
+        "forced_menus": 0,
+        "interval": [
+          0.28945312500000087,
+          0.3031250000000007
+        ]
+      },
+      "endpoints": {
+        "labels": [
+          0,
+          100
+        ],
+        "games": 2048,
+        "confusion_counts": [
+          [
+            829.0,
+            195.0
+          ],
+          [
+            344.0,
+            680.0
+          ]
+        ],
+        "accuracy": 0.73681640625,
+        "tied_top": 0,
+        "unsupported": 0,
+        "short_games": 0,
+        "prefix_opponent_decisions": 4096,
+        "forced_menus": 0,
+        "interval": [
+          0.720703125,
+          0.7529296875
+        ]
+      }
+    },
+    "4": {
+      "five": {
+        "labels": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "games": 5120,
+        "confusion_counts": [
+          [
+            694.0,
+            70.0,
+            121.0,
+            60.0,
+            79.0
+          ],
+          [
+            513.0,
+            78.0,
+            163.0,
+            97.0,
+            173.0
+          ],
+          [
+            319.0,
+            77.0,
+            177.0,
+            121.0,
+            330.0
+          ],
+          [
+            177.0,
+            48.0,
+            175.0,
+            127.0,
+            497.0
+          ],
+          [
+            86.0,
+            21.0,
+            123.0,
+            127.0,
+            667.0
+          ]
+        ],
+        "accuracy": 0.3404296875,
+        "tied_top": 0,
+        "unsupported": 0,
+        "short_games": 0,
+        "prefix_opponent_decisions": 20480,
+        "forced_menus": 190,
+        "interval": [
+          0.33105468750000144,
+          0.3498046875000013
+        ]
+      },
+      "endpoints": {
+        "labels": [
+          0,
+          100
+        ],
+        "games": 2048,
+        "confusion_counts": [
+          [
+            810.0,
+            214.0
+          ],
+          [
+            154.0,
+            870.0
+          ]
+        ],
+        "accuracy": 0.8203125,
+        "tied_top": 0,
+        "unsupported": 0,
+        "short_games": 0,
+        "prefix_opponent_decisions": 8192,
+        "forced_menus": 70,
+        "interval": [
+          0.802734375,
+          0.83740234375
+        ]
+      }
+    },
+    "8": {
+      "five": {
+        "labels": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "games": 5120,
+        "confusion_counts": [
+          [
+            683.0,
+            220.0,
+            85.0,
+            26.0,
+            10.0
+          ],
+          [
+            355.0,
+            294.0,
+            212.0,
+            100.0,
+            63.0
+          ],
+          [
+            130.0,
+            204.0,
+            278.0,
+            198.0,
+            214.0
+          ],
+          [
+            37.0,
+            75.0,
+            207.0,
+            245.0,
+            460.0
+          ],
+          [
+            6.0,
+            27.0,
+            103.0,
+            215.0,
+            673.0
+          ]
+        ],
+        "accuracy": 0.4244140625,
+        "tied_top": 0,
+        "unsupported": 0,
+        "short_games": 1,
+        "prefix_opponent_decisions": 40959,
+        "forced_menus": 439,
+        "interval": [
+          0.4132812500000011,
+          0.43554687500000144
+        ]
+      },
+      "endpoints": {
+        "labels": [
+          0,
+          100
+        ],
+        "games": 2048,
+        "confusion_counts": [
+          [
+            945.0,
+            79.0
+          ],
+          [
+            58.0,
+            966.0
+          ]
+        ],
+        "accuracy": 0.93310546875,
+        "tied_top": 0,
+        "unsupported": 0,
+        "short_games": 0,
+        "prefix_opponent_decisions": 16384,
+        "forced_menus": 174,
+        "interval": [
+          0.921875,
+          0.94384765625
+        ]
+      }
+    }
+  }
+}

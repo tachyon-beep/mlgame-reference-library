@@ -156,3 +156,10 @@ Reading the ladder movement on the board
 ----------------------------------------
 
 A mid-climb frame on the released board showed A1 sliding along the highlighted ladder in the same upright pose used on a flat route. Both portable viewers now draw alternating hand and foot contacts along the projected ladder while the fighter is moving. On the two-route Gym walkthrough, compare the flat move on seed 131736972230440 at #2 with the ascent on seed 58728128733119 at #4. In the latter match A2 descends the west ladder at #20 and B2 descends the east ladder at #48. Browser checks verified the animated limb positions at 390×844 and 1280×720, the upright fighter IDs, and immediate settled positions for reduced motion. The pinned presenter on port 8004 runs the earlier board; extract the current ZIP for the climbing animation. All 179 tests passed.
+
+How early the five opponents can be identified
+---------------------------------------------
+
+The `opening identification study <experiments/policy_scale_v5/observer/README.rst>`_ used all five settings, 512 fresh seeds and both deployments. A model-aware observer saw the probability that each candidate assigned to each actual opponent action given the current position. After four opponent decisions it identified the correct setting in 34.04% of 5,120 openings (simultaneous 95% interval 33.11–34.98%, chance 20%). When told only the two endpoints were possible it identified the correct one in 82.03% of endpoint openings (80.27–83.74%, chance 50%). Intermediate settings were often mistaken for endpoints. These measurements do not establish that a human can recognize difficulty in four moves.
+
+For a revealing counterexample, run the scales lineup on seed 923690000 against ×0.5 with Reference west. B1 moves to East quay at decision 3 and East barricade at 4. By the eighth opponent choice, at decision 18, the observer has favoured ×1 after each choice. The live browser reproduced the eight events. Its comparison endpoints independently confirmed all 40 candidate probabilities, including the original ×0.5. The compressed ledger and summary reproduced byte for byte from the standard archive.
