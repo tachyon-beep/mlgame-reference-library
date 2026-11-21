@@ -78162,7 +78162,7 @@
       ],
       "choice": null,
       "check": "Roll one D6 per grove. At 4 or more it fires at the closest unit within 12 inches, using ranged accuracy 4+.",
-      "effect": "Use the variable-hit sidearm profile: short range 4 inches with +1 accuracy, long range 12 inches with no adjustment, strength 3, damage 1, no penetration adjustment and one variable-hit die. If several hits result, allocate them to as many eligible models as possible. This attack cannot deplete its ammunition.",
+      "effect": "Use the variable-hit sidearm profile: short range 4 inches with +1 accuracy, long range 12 inches with no adjustment, strength 3, damage 1, no penetration adjustment and one variable-hit die. Keep the first hit on the primary target. Before wound rolls, spread further hits across as many eligible figures as possible. A secondary must be within 3 inches of the primary, in range and sight, and no harder to hit. This attack cannot deplete its ammunition.",
       "exceptions": [],
       "refs": [
         "t.terrain_piece",
@@ -78511,7 +78511,7 @@
       ],
       "choice": null,
       "check": "Resolve the grove’s single contact attack using the specified entangling profile. The terrain rule gives strength 4 and contact accuracy 3+.",
-      "effect": "Use the profile’s one damage, no penetration modifier, contact accuracy adjustment and entangling property. Contact with the attack does not place the attacked unit in the engaged state.",
+      "effect": "Add 1 to the contact hit roll. Use strength 4, one damage and no penetration adjustment. Hits cannot be deflected. A natural 6 gives the target −2 on any reaction attack it otherwise makes. The grove does not engage the target.",
       "exceptions": [
         "Where several models qualify, the text does not specify whether to select one or attack each once, or how to choose a recipient."
       ],
@@ -78521,7 +78521,9 @@
         "t.contact_accuracy",
         "t.attack_profile",
         "t.impact",
-        "t.upright_engaged"
+        "t.upright_engaged",
+        "m.contact_hit",
+        "m.property_entangle_response"
       ],
       "context": "optional_environment"
     },
@@ -78739,7 +78741,7 @@
       "conditions": [],
       "choice": null,
       "check": "Make a reflex check. On failure the unit receives one strength-3, damage-1 hit with the binding property.",
-      "effect": "The terrain paragraph permits an unmodified armour roll. The binding property replaces a successful wound with incapacitation under its own recovery procedure.",
+      "effect": "The terrain permits an unmodified armour roll. On an unprevented successful wound, apply binding instead of reserve loss or an injury roll. Treat the target as incapacitated for the binding recovery procedure. Record the hit for the feature’s separate final-phase check.",
       "exceptions": [
         "The generic binding property says that a successful wound allows no save. The terrain paragraph expressly allows ordinary unmodified armour rolls. The interaction does not specify the save’s ordering."
       ],
@@ -78750,7 +78752,11 @@
         "m.impact_wound",
         "m.impact_save",
         "t.incapacitated",
-        "m.recovery_roll"
+        "m.recovery_roll",
+        "m.binding_hit",
+        "m.binding_recovery",
+        "m.binding_wrap",
+        "m.terrain_snare_attrition"
       ],
       "context": "optional_environment"
     },
