@@ -4171,8 +4171,8 @@
     "34": "Foul Air"
   },
   "m.terrain_snare_attrition": {
-    "38": "Barbed Venomgorse — Wasting Toxin",
-    "7": "Characteristic Checks"
+    "7": "Characteristic Checks",
+    "38": "Barbed Venomgorse — Wasting Toxin"
   },
   "m.terrain_snare_contact": {
     "38": "Barbed Venomgorse — Barbed Snares",

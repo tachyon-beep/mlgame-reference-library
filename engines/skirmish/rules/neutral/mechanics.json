@@ -62708,11 +62708,14 @@
       "choice": null,
       "check": "Roll 2D6 separately for each section of this moving terrain to determine its distance in inches.",
       "effect": "Move toward the closest unit even without sight. Avoid impassable features, ignore other terrain penalties and stop upon coming within 1 inch of another model.",
-      "exceptions": [],
+      "exceptions": [
+        "The passage specifies neither a tie-break for equally near fighters nor a route for a blocked approach. Its stop condition describes coming within range and does not separately address a section that starts there."
+      ],
       "refs": [
         "t.terrain_piece",
         "t.position",
-        "t.unit"
+        "t.unit",
+        "m.terrain_pursuer_attack"
       ],
       "pages": [
         38
@@ -78694,7 +78697,8 @@
         "t.terrain_piece",
         "t.strength",
         "m.characteristic_check",
-        "t.casualty"
+        "t.casualty",
+        "m.terrain_snare_contact"
       ],
       "context": "optional_environment"
     },
@@ -78768,7 +78772,9 @@
         "t.terrain_piece",
         "t.activation",
         "m.profile_direct_condition",
-        "t.protection_item"
+        "t.protection_item",
+        "m.equipment_breathing_protection",
+        "m.equipment_disposable_gas_protection"
       ],
       "context": "optional_environment"
     },
