@@ -16,6 +16,8 @@ async function run(){
     ]){
       await page.goto(new URL("/?"+new URLSearchParams({opponent,seed,reference_side:side}),base).href);
       await page.getByRole("button",{name:"Start & step"}).click();await at(1);
+      assert.equal(await round.innerText(),"01");
+      assert.equal(await page.locator("#round-limit").textContent(),"of 18");
       assert.ok(await cue.isHidden());
       const replayURL=new URL(await page.locator("#replay").getAttribute("href"),base).href;
       const match=replayURL.replace(/\/replay$/,"");
@@ -31,10 +33,21 @@ async function run(){
         await page.setViewportSize({width,height});
         assert.ok(await page.locator("#ref-squad").isVisible());
         await page.locator("#present").click();
-        for(const selector of ["#round-stakes","#round","#step"]){
+        assert.equal(await page.locator("#round-limit").textContent(),"of 18");
+        for(const selector of ["#round-stakes","#round","#round-limit","#step"]){
           const box=await page.locator(selector).boundingBox();
           assert.ok(box&&box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1,selector);
         }
+        const bounds=await page.locator(".scoreboard").evaluate(board=>{
+          const rect=selector=>board.querySelector(selector).getBoundingClientRect();
+          const teams=[rect(".ref"),rect(".opp")].sort((a,b)=>a.left-b.left);
+          return {left:teams[0].right,centerLeft:rect(".round").left,
+            centerRight:rect(".round").right,right:teams[1].left,
+            roundBottom:rect("#round").bottom,limitTop:rect("#round-limit").top,
+            limitBottom:rect("#round-limit").bottom,phaseTop:rect("#phase").top};
+        });
+        assert.ok(bounds.left<=bounds.centerLeft&&bounds.centerRight<=bounds.right);
+        assert.ok(bounds.roundBottom<=bounds.limitTop&&bounds.limitBottom<=bounds.phaseTop);
         await page.keyboard.press("Escape");
       }
       await page.locator("#step").click();await at(total);

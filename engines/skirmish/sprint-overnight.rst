@@ -296,6 +296,8 @@ The exhibition exposed a gap in the handoff between games. Presenter offered the
 
 A separate fresh Gym game illustrates an uneven draw. With Reference west, Veteran ×0 and seed 108602403621635, the final-round cue appeared at decision 104. At decision 108 two Reference fighters and one opponent remained. The result explained why reaching round 18 with both teams present meant a draw. The explanation and both counts were readable at 390×844 and 1280×720. The original phone result covered the ladder sign with movement trails off. Both portable releases now show the result below the board. Packaged browser tests covered this draw, an elimination and rewind, with trails on and off.
 
+For a midgame view, watch exhibition seed 5272822966730 against Veteran ×0.75. At decision 49 both teams still have two fighters. The scoreboard reads **Round 08 of 18**, so a spectator can see the limit before the final-round cue appears. Elimination can end the fight earlier.
+
 Replacing an earlier training checkpoint with a scaled one
 ----------------------------------------------------------
 

@@ -1197,7 +1197,9 @@ function render(animate=true){
   player.hidden=!playerKey;
   player.textContent=playerKey?"Model · "+playerKey:"";
   player.title=playerKey||"";
-  $("round").textContent=String(s.round).padStart(2,"0");teamReadout(0,s);teamReadout(1,s);
+  $("round").textContent=String(s.round).padStart(2,"0");
+  $("round-limit").textContent=Number.isInteger(s.round_limit)&&s.round_limit>0?"of "+s.round_limit:"";
+  teamReadout(0,s);teamReadout(1,s);
   const stakes=$("round-stakes"), message=roundStakes(s);
   stakes.hidden=!message;
   if(message){
