@@ -4035,11 +4035,17 @@
     "33": "Sewage Channel"
   },
   "m.terrain_energy_canister": {
+    "21": "Carry Loot Casket/Ammo Cache (Simple)",
     "33": "Plasma Canisters",
-    "63": "Grenades"
+    "63": "Grenades",
+    "86": "Grenade",
+    "89": "Unstable",
+    "328": "Ammo Cache"
   },
   "m.terrain_energy_pipe_breach": {
+    "31": "Control Panels & Consoles",
     "33": "High Pressure Plasma",
+    "43": "Blast Markers",
     "63": "Grenades"
   },
   "m.terrain_energy_pipe_light": {
@@ -4116,7 +4122,8 @@
     "42": "On a Sector Mechanicus Battlefield…"
   },
   "m.terrain_hazard_target": {
-    "31": "Dangerous Industrial Terrain"
+    "31": "Dangerous Industrial Terrain",
+    "44": "Stray Shots"
   },
   "m.terrain_lift_cargo": {
     "23": "Hook Cargo (Simple)",

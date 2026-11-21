@@ -77796,8 +77796,12 @@
       "id": "m.terrain_energy_canister",
       "label": "Use or move a portable energy supply canister",
       "pages": [
+        21,
         33,
-        63
+        63,
+        86,
+        89,
+        328
       ],
       "actor": "t.unit",
       "timing": "When using a cache, moving a load, or declaring an improvised attack.",
@@ -77808,7 +77812,9 @@
       "check": null,
       "effect": "For the thrown attack apply −2 to the hit roll, resolve the cited grenade profile and remove the used canister. The profile has long range of three times user strength, strength 5, penetration −1, damage 2, supply target 4+, a 3-inch circular marker and the thrown and unstable properties.",
       "exceptions": [
-        "The supply benefit includes combined items with a matching energy component."
+        "The supply benefit includes combined items with a matching energy component.",
+        "The restricted cache names the matching sidearm, longarm, heavy item and combination item. Use the ordinary cache and carry procedures for their own range, eligibility and exhaustion. A used board token is removed regardless of whether its attack hits.",
+        "The ordinary thrown procedure rolls no supply die during the attack. The linked instability property requires the supply symbol on that die; the printed entries supply no substitute trigger."
       ],
       "refs": [
         "m.supply_cache_use",
@@ -77816,7 +77822,8 @@
         "t.supply_cache",
         "t.attack_profile",
         "t.area_marker",
-        "m.profile_throw_range"
+        "m.profile_throw_range",
+        "m.profile_catalogue_throw_overheat"
       ],
       "context": "optional_environment"
     },
@@ -77824,7 +77831,9 @@
       "id": "m.terrain_energy_pipe_breach",
       "label": "Resolve a breach of a high-energy conduit",
       "pages": [
+        31,
         33,
+        43,
         63
       ],
       "actor": "t.unit",
@@ -77836,7 +77845,8 @@
       "check": "Roll D6 plus the attack profile’s strength. On 9 or more, centre a 5-inch circular marker on the point hit.",
       "effect": "Each unit touched by that marker tests reflex. On failure it receives a hit from the cited energy-grenade profile (strength 5, penetration −1, damage 2).",
       "exceptions": [
-        "The fixture’s 5-inch marker selects recipients; the grenade profile lists its own 3-inch marker for ordinary grenade use."
+        "The fixture’s 5-inch marker selects recipients; the grenade profile lists its own 3-inch marker for ordinary grenade use.",
+        "A shut-down conduit cannot rupture. The fixture says each touched unit tests. The ordinary circular marker excludes bases screened from its centre by a wall or solid feature. The fixture text does not state which condition takes precedence for a screened but touched base."
       ],
       "refs": [
         "t.terrain_piece",
@@ -77844,7 +77854,11 @@
         "m.area_recipients",
         "t.reflex",
         "m.impact_wound",
-        "t.attack_profile"
+        "t.attack_profile",
+        "m.terrain_hazard_target",
+        "m.panel_use",
+        "m.characteristic_check",
+        "m.profile_catalogue_throw_overheat"
       ],
       "context": "optional_environment"
     },
@@ -78294,7 +78308,8 @@
       "id": "m.terrain_hazard_target",
       "label": "Resolve an attack on a hazardous fixture",
       "pages": [
-        31
+        31,
+        44
       ],
       "actor": "t.unit",
       "timing": "On declaring a contact or ranged attack, or after a ranged attack misses a unit screened by this fixture.",
@@ -78304,7 +78319,9 @@
       "choice": "For a deliberate attack select a point on the fixture and target it as an opposing unit.",
       "check": "For a miss against a unit using it as cover, apply the stray-shot procedure to the fixture.",
       "effect": "For a stray hit use the point on the fixture nearest the originally targeted unit. On any hit skip wound and protection checks against the fixture and resolve its listed effect.",
-      "exceptions": [],
+      "exceptions": [
+        "The fixture rule calls for a stray check when it grants cover. The ordinary stray procedure checks intervening pieces in a one-inch corridor or engaging the target. The terrain text does not specify how to reconcile a covering fixture outside that set."
+      ],
       "refs": [
         "t.terrain_piece",
         "m.shot_stray",
