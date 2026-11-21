@@ -1,0 +1,194 @@
+[
+  {
+    "seed": 3409217000,
+    "reference_side": 0,
+    "opponent": "regular",
+    "replay_sha256": "faebd5e4929e8e9534659cfc3421d813317d81e5080ab9fe8cc84d19b414d487"
+  },
+  {
+    "seed": 3409217000,
+    "reference_side": 0,
+    "opponent": "Scaled",
+    "replay_sha256": "24854a868cb5cae35a008813143a3cff7b552b7973978e48c612baf7ff009b2a"
+  },
+  {
+    "seed": 3409217000,
+    "reference_side": 1,
+    "opponent": "regular",
+    "replay_sha256": "5b0f8807e8aad5db8f3aa1791c5b26ae7b09fea6e35fbbd8db4c83962c92c53b"
+  },
+  {
+    "seed": 3409217000,
+    "reference_side": 1,
+    "opponent": "Scaled",
+    "replay_sha256": "decd6b0b9d75da3a239c85b5ac8ba08fa407d0076b1a415bebb744fe8dcbf02c"
+  },
+  {
+    "seed": 3409217001,
+    "reference_side": 0,
+    "opponent": "regular",
+    "replay_sha256": "371bff3f0838219962e5c8669ccfc34963b74af0a691fd847ec975d9a241e614"
+  },
+  {
+    "seed": 3409217001,
+    "reference_side": 0,
+    "opponent": "Scaled",
+    "replay_sha256": "1a696e76e28bd769251bcc613c9163cd3f4eb00d334f99667d208466eed99272"
+  },
+  {
+    "seed": 3409217001,
+    "reference_side": 1,
+    "opponent": "regular",
+    "replay_sha256": "32bcb08db8d679a615b7632e19f3f783cb61197edb99cc8f06b6efe94e584a16"
+  },
+  {
+    "seed": 3409217001,
+    "reference_side": 1,
+    "opponent": "Scaled",
+    "replay_sha256": "0a8c3ddb1a524e7815908f8dcfd7c691da83af4068c7e2d07a7fa3fc135c1b30"
+  },
+  {
+    "seed": 3409217002,
+    "reference_side": 0,
+    "opponent": "regular",
+    "replay_sha256": "75f72006d4efe25d2b30e85bc32d11d1374b5aba576ad31b12f3267675f1baaa"
+  },
+  {
+    "seed": 3409217002,
+    "reference_side": 0,
+    "opponent": "Scaled",
+    "replay_sha256": "42ee126b01485a3a55120b2daf2b93b585f35b55a5b79c82f826dfaa9df3f69a"
+  },
+  {
+    "seed": 3409217002,
+    "reference_side": 1,
+    "opponent": "regular",
+    "replay_sha256": "2f9e9ab865d5c662eb08bb3cd4de457fdc7742d1a11e30d9dc653fd62810c458"
+  },
+  {
+    "seed": 3409217002,
+    "reference_side": 1,
+    "opponent": "Scaled",
+    "replay_sha256": "f10997dd2cdd7bc7fc7071069b8ec229065598a8066022f78e2df18d796bc4b7"
+  },
+  {
+    "seed": 3409217003,
+    "reference_side": 0,
+    "opponent": "regular",
+    "replay_sha256": "09f410218f6f538aac669e2843acf85904a8758b25d8b79275e062239fa265c2"
+  },
+  {
+    "seed": 3409217003,
+    "reference_side": 0,
+    "opponent": "Scaled",
+    "replay_sha256": "9577112e92b42a35525dd314d7276233038c0ae66defd7beea5f5eda4509f950"
+  },
+  {
+    "seed": 3409217003,
+    "reference_side": 1,
+    "opponent": "regular",
+    "replay_sha256": "16444c2ce8ba182f00b47d5f26a0791f57c549e3920e799f8d400364e57e6bca"
+  },
+  {
+    "seed": 3409217003,
+    "reference_side": 1,
+    "opponent": "Scaled",
+    "replay_sha256": "7dfacf6a70c73e62a403c15d3384c956b801dc8121859350f08b47ca9d0cd709"
+  },
+  {
+    "seed": 3409217004,
+    "reference_side": 0,
+    "opponent": "regular",
+    "replay_sha256": "174a44f8af46969573aca19ea40565f218bf69d77a5621808e1a5b8633e3b3a2"
+  },
+  {
+    "seed": 3409217004,
+    "reference_side": 0,
+    "opponent": "Scaled",
+    "replay_sha256": "220fa9390f6cdd8a11aaad2927513153c86261df40034605db329ca65315bdb1"
+  },
+  {
+    "seed": 3409217004,
+    "reference_side": 1,
+    "opponent": "regular",
+    "replay_sha256": "97c02ecb6eed17a258ab1a333af0914cf31b7fff25ec8eb9b08e56917a11f0b1"
+  },
+  {
+    "seed": 3409217004,
+    "reference_side": 1,
+    "opponent": "Scaled",
+    "replay_sha256": "af0f71f126a885f271463752bcc33597ae640b84a93f39da35dcb508be7bba92"
+  },
+  {
+    "seed": 3409217005,
+    "reference_side": 0,
+    "opponent": "regular",
+    "replay_sha256": "60a4ec380e31e658815512570965d7764e57175c223e8b7ee0ecb646b53118b3"
+  },
+  {
+    "seed": 3409217005,
+    "reference_side": 0,
+    "opponent": "Scaled",
+    "replay_sha256": "de41518cb77660a0ea41ef4b073c138170c235f19e3565edf5f1c33078f3e90d"
+  },
+  {
+    "seed": 3409217005,
+    "reference_side": 1,
+    "opponent": "regular",
+    "replay_sha256": "3e2e35fcc8256b454312b4ef38f943e9a7345ebf869b1bd39a827cc3c6db5706"
+  },
+  {
+    "seed": 3409217005,
+    "reference_side": 1,
+    "opponent": "Scaled",
+    "replay_sha256": "5dca37e2b522b6a8f26dd2c36d678f88804af59b56017994f8eb1e77d74643bd"
+  },
+  {
+    "seed": 3409217006,
+    "reference_side": 0,
+    "opponent": "regular",
+    "replay_sha256": "e6190830cc0d978b0e8a0dfa22e69e4274b1588f29d9fd46f2aad6c1ef21d07a"
+  },
+  {
+    "seed": 3409217006,
+    "reference_side": 0,
+    "opponent": "Scaled",
+    "replay_sha256": "b44cef35bb0a61c9c492124db26d057d1b58d8b75b86c16665142e57a9e6da38"
+  },
+  {
+    "seed": 3409217006,
+    "reference_side": 1,
+    "opponent": "regular",
+    "replay_sha256": "3f99081438ff09659e27f528c2fe9f7d45e64d5d98b924e58b5d7413a22e7aea"
+  },
+  {
+    "seed": 3409217006,
+    "reference_side": 1,
+    "opponent": "Scaled",
+    "replay_sha256": "dce692b3bb9e24c50406727cef7f373bfd9c7e93d44a3ef7d675f3a17c3071d9"
+  },
+  {
+    "seed": 3409217007,
+    "reference_side": 0,
+    "opponent": "regular",
+    "replay_sha256": "03840e7bbd949480324bb3d538b934f00b67725ae3ba21dc0b67a3b20d2061e4"
+  },
+  {
+    "seed": 3409217007,
+    "reference_side": 0,
+    "opponent": "Scaled",
+    "replay_sha256": "094644c9e4de9e221aed7de6f6bd35611bf67f766dbc0aa08408d240adb1ee14"
+  },
+  {
+    "seed": 3409217007,
+    "reference_side": 1,
+    "opponent": "regular",
+    "replay_sha256": "2ae5d95c8d0194564fce9d43590e25f71590873281ce8ebb5e9af2d4873aa65c"
+  },
+  {
+    "seed": 3409217007,
+    "reference_side": 1,
+    "opponent": "Scaled",
+    "replay_sha256": "752847c1d072283498e7c07fc22a0f928d9f83ba09c0b06475246c69f7883506"
+  }
+]

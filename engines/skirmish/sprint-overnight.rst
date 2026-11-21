@@ -295,3 +295,8 @@ Saving a finished fight from Presenter
 The exhibition exposed a gap in the handoff between games. Presenter offered the next opponent but hid the replay download. A completed live result now shows **Save replay** beside the new-fight control. This uses the existing replay export. On a phone, tapping it kept the result open and downloaded the exact 80 decisions in the independently fetched record. Reviewing a removal and starting the next game both hid the link again.
 
 A separate fresh Gym game illustrates an uneven draw. With Reference west, Veteran ×0 and seed 108602403621635, the final-round cue appeared at decision 104. At decision 108 two Reference fighters and one opponent remained. The result explained why reaching round 18 with both teams present meant a draw. The explanation and both counts were readable at 390×844 and 1280×720.
+
+Replacing an earlier training checkpoint with a scaled one
+----------------------------------------------------------
+
+In 4,096 fresh games of the `paired substitution study <experiments/policy_scale_v5/regular_substitution/README.rst>`_, Veteran ×0.35 and the update-11 Regular checkpoint met the registered five-percentage-point equivalence margin for all three outcome frequencies against Reference. Draws were the closest to the boundary (scaled minus Regular +1.42 percentage points, simultaneous interval −2.05 to +4.88). The portable viewer played both policies from seed 3409217000 with Reference west. Their first 17 actions matched; at decision 18, B1 shot at A1 under Regular and aimed under scaled Veteran. The calibration example in START-HERE.txt launches this comparison.

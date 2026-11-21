@@ -108,6 +108,12 @@ band. On fresh seeds, ×0.35 won 1,019 of 4,096 games against Reference across
 both deployments (24.88%, paired 95% interval 23.56–26.17%). Draws count
 separately. This measurement applies to this Reference and presentation board.
 
+To compare two ways to set difficulty, keep this lineup and choose Regular,
+then Calibrated. Use Reference west and seed 3409217000 for both. At decision
+18 Regular shoots and Calibrated aims. Across 1,024 seeds and both deployments,
+the two settings had equivalent win, draw and loss rates within the study’s
+five-percentage-point margin on this board against Reference.
+
 To test that checkpoint yourself against Reference on 2,048 fresh seeds, run
 
     python3 demo.py --add-opponent Calibrated veteran-035.json --calibrate Calibrated --seed 890361000 --seeds 2048 --target-band 0.21 0.29 --output calibration.json
