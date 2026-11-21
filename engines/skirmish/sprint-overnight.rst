@@ -300,3 +300,8 @@ Replacing an earlier training checkpoint with a scaled one
 ----------------------------------------------------------
 
 In 4,096 fresh games of the `paired substitution study <experiments/policy_scale_v5/regular_substitution/README.rst>`_, Veteran ×0.35 and the update-11 Regular checkpoint met the registered five-percentage-point equivalence margin for all three outcome frequencies against Reference. Draws were the closest to the boundary (scaled minus Regular +1.42 percentage points, simultaneous interval −2.05 to +4.88). The portable viewer played both policies from seed 3409217000 with Reference west. Their first 17 actions matched; at decision 18, B1 shot at A1 under Regular and aimed under scaled Veteran. The calibration example in START-HERE.txt launches this comparison.
+
+Which probability did the model control?
+---------------------------------------
+
+Open **Inspect decision** on Regular's shot at decision 18 of seed 3409217000, Reference west. The team policy had a 34.2% chance of selecting that shot. Once fired, the shot had a 50% chance to hit. B1 rolled a 3 and needed 4 or higher. The inspector reads the hit chance from the legal shooting option recorded before the roll. At decision 75 of seed 1 in the same lineup, Regular selected blind fire with 18.3% probability. The two-stage roll gave the shot an 8.3% chance to hit. The updated standard viewer reproduced both examples and the ordinary shot from an imported replay.

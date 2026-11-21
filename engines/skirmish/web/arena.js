@@ -673,6 +673,14 @@ function assistanceReachCaption(frame,before){
   return mover.name+" is now in range to help "+ally.name+" at recovery.";
 }
 const shotPercent=new Intl.NumberFormat("en",{style:"percent",maximumFractionDigits:1});
+function shotHitChance(shots,action){
+  if(!Array.isArray(shots))return "";
+  const matches=shots.filter(shot=>shot&&actionKey(shot)===actionKey(action));
+  if(matches.length!==1)return "";
+  const shot=matches[0],chance=shot.hit_probability;
+  if(action.hit_target!==undefined&&shot.hit_target!==action.hit_target)return "";
+  return Number.isFinite(chance)&&chance>=0&&chance<=1?shotPercent.format(chance):"";
+}
 const locatable=a=>["move","crawl","shoot","blind_fire"].includes(a.kind);
 function postureCue(fighter,actions,state){
   if(state.phase==="End"&&same(state.recovery?.fighter,fighter.id))return "End phase · Recovery";
@@ -702,9 +710,7 @@ function renderAvailable(menu,state,shots){
     for(const action of actions){
       const option=document.createElement("li"),label=describeAction(action,state);
       if(locatable(action)){
-        const shot=shots?.find(s=>actionKey(s)===actionKey(action));
-        const odds=shot&&Number.isFinite(shot.hit_probability)&&shot.hit_probability>=0&&shot.hit_probability<=1
-          ?shotPercent.format(shot.hit_probability)+" to hit":"";
+        const chance=shotHitChance(shots,action),odds=chance?chance+" to hit":"";
         const locate=document.createElement("button");locate.type="button";
         const name=document.createElement("span");name.textContent=label;locate.append(name);
         if(odds)locate.append(" · "+odds);
@@ -910,12 +916,24 @@ function renderChoices(frame){
     summary.className="decision-pick";
     const choice=fighter(picked.action.fighter)+" · "+describe(picked.action);
     const team=names()[event.team];
-    if(ranked.length===1){
+    const shot=event.kind==="shoot"||event.kind==="blind_fire";
+    if(ranked.length===1&&(!shot||legal?.length===1&&actionKey(legal[0])===actionKey(event))){
       summary.textContent=team+" picked "+choice+". It was the only legal action.";
     }else{
-      const chance=percentText(picked.probability),highest=percentText(ranked[0].probability);
-      summary.textContent=team+" picked "+choice+". Its chance in this draw was "+chance+"."+
-        (chance!==highest?" The highest chance was "+highest+".":"");
+      const chance=percentText(picked.probability);
+      if(shot){
+        summary.textContent=team+" picked "+choice+".";
+        if(choices.length===legal?.length&&Number.isFinite(picked.probability)&&picked.probability>=0&&picked.probability<=1)
+          summary.textContent+=" The policy’s chance of choosing this shot was "+chance+".";
+      }else summary.textContent=team+" picked "+choice+". Its chance in this draw was "+chance+".";
+    }
+    if(ranked.length>1&&Number.isFinite(picked.probability)&&Number.isFinite(ranked[0].probability)&&
+       percentText(picked.probability)!==percentText(ranked[0].probability)){
+      summary.textContent+=(shot?" The highest action-selection probability was ":" The highest chance was ")+percentText(ranked[0].probability)+".";
+    }
+    if(shot){
+      const hit=shotHitChance(frame.shots,event);
+      if(hit)summary.textContent+=" Once fired, the shot’s chance to hit was "+hit+".";
     }
     el.prepend(summary);
   }

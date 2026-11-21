@@ -110,7 +110,9 @@ separately. This measurement applies to this Reference and presentation board.
 
 To compare two ways to set difficulty, keep this lineup and choose Regular,
 then Calibrated. Use Reference west and seed 3409217000 for both. At decision
-18 Regular shoots and Calibrated aims. Across 1,024 seeds and both deployments,
+18 Regular shoots and Calibrated aims. Open Inspect decision on the shot to see
+Regular’s 34.2% chance of choosing it and its 50% chance to hit.
+Across 1,024 seeds and both deployments,
 the two settings had equivalent win, draw and loss rates within the study’s
 five-percentage-point margin on this board against Reference.
 
