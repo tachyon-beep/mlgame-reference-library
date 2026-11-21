@@ -294,7 +294,7 @@ Saving a finished fight from Presenter
 
 The exhibition exposed a gap in the handoff between games. Presenter offered the next opponent but hid the replay download. A completed live result now shows **Save replay** beside the new-fight control. This uses the existing replay export. On a phone, tapping it kept the result open and downloaded the exact 80 decisions in the independently fetched record. Reviewing a removal and starting the next game both hid the link again.
 
-A separate fresh Gym game illustrates an uneven draw. With Reference west, Veteran ×0 and seed 108602403621635, the final-round cue appeared at decision 104. At decision 108 two Reference fighters and one opponent remained. The result explained why reaching round 18 with both teams present meant a draw. The explanation and both counts were readable at 390×844 and 1280×720.
+A separate fresh Gym game illustrates an uneven draw. With Reference west, Veteran ×0 and seed 108602403621635, the final-round cue appeared at decision 104. At decision 108 two Reference fighters and one opponent remained. The result explained why reaching round 18 with both teams present meant a draw. The explanation and both counts were readable at 390×844 and 1280×720. The original phone result covered the ladder sign with movement trails off. Both portable releases now show the result below the board. Packaged browser tests covered this draw, an elimination and rewind, with trails on and off.
 
 Replacing an earlier training checkpoint with a scaled one
 ----------------------------------------------------------

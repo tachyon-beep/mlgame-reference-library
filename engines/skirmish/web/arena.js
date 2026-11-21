@@ -1102,7 +1102,7 @@ function movementTrail(state){
   }
   const fighter=roster&&state.fighters.find(f=>String(f.id)===trailFighter);
   const summary=$("trail-text");
-  $("trail-summary").hidden=!fighter;
+  $("trail-summary").hidden=!fighter&&!state.done;
   if(!fighter){summary.textContent="";return null}
   const counts={walk:0,stairs:0,ladder:0},segments=new Map();
   let latest,sequence;
@@ -1150,8 +1150,7 @@ function render(animate=true){
   $("reference-checkpoint").hidden=!!match.imported||!policies?.reference.checkpoint;
   const ev=frame?.event;
   const trail=movementTrail(s);
-  const result=$("result"),anchor=s.done&&trail?$("trail-text"):$("trail-picker");
-  if(result.nextElementSibling!==anchor)anchor.before(result);
+  const result=$("result");
   board.set(s,ev,animate,referenceSide(),trail,names());
   $("deploy-note").hidden=referenceSide()===0;
   document.querySelector(".scoreboard").classList.toggle("swapped",referenceSide()===1);
