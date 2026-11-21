@@ -8,6 +8,8 @@ Current handoff
 
 The sprint resumed after the afternoon pause. For the current developer demo, run ``python3 demo.py --lineup scales``, open the printed address, expand **Compare two live openings**, and choose **Play to decision 2** on either example. For a fresh match, clear the seed and click **Fight**. The same command works inside ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with.
 
+The projector stays in presentation mode between battles. After a completed live game, the button names the next opponent and requests a fresh server-generated seed. In one five-game rehearsal from Reference east, the policies cycled from ×0 through ×1 and back to ×0. All five finished games had distinct seeds and match IDs across 380 played decisions. The transition requires a click at the result.
+
 To rehearse a route prediction, use the scales lineup, ×0.5 with Reference west, and seed 49837377325882. After **Start & step**, open **Available actions**. Select B1’s East stairwell move to locate it, then open the menu again and locate East quay. B1 stays at East gate until **Step**. It then moves to East quay. The dashed line shows the possible route selected by the spectator.
 
 The live five-setting rehearsal at http://127.0.0.1:8796 includes **Available actions**. The `paired ladder study <experiments/policy_scale_v5/ladder/README.rst>`_ counted a visible route difference on the fixed board. The opponent used a ladder in 775 of 1,024 games at ×0 and 512 of 1,024 at ×1. For a two-decision example enter 913760245 with Reference west. B2 takes the ladder at ×0 and the flat approach at ×1. On 913760267 the ×1 fighter takes the ladder.

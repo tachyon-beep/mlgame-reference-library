@@ -3,7 +3,7 @@ import {Board,arenaLabel,actionLabel,injuryFace,showReferenceCheckpoint} from ".
 const $ = id => document.getElementById(id);
 const board = new Board($("board"));
 const match = {id:null, imported:null, seed:null, opponent:null, referenceSide:0, frames:[], index:0, running:false};
-const setupSide=new URLSearchParams(location.search).get("reference_side")==="1"?1:0;
+let setupSide=new URLSearchParams(location.search).get("reference_side")==="1"?1:0;
 const liveMatchKey="underhive.live-match";
 const trailKey="underhive.trail-fighter";
 const scaleOpeningIdentity="48e66c0b48c826ee496ca639aa1e0df965bafa43188e8d853d574c69969867d9";
@@ -174,6 +174,11 @@ function status(){
   if(state?.done)return"Final";
   return match.running?"Live":"Paused";
 }
+function nextOpponent(){
+  if(!match.id||match.imported||match.index!==head()||!current()?.state.done)return null;
+  const lineup=policies?.opponents||[],index=lineup.findIndex(p=>p.id===match.opponent);
+  return index<0?null:lineup[(index+1)%lineup.length];
+}
 function controls(){
   const state=current()?.state, review=match.index<head(),mode=status();
   $("mode").className="board-readout "+(mode==="Live"?"live":"");
@@ -195,6 +200,12 @@ function controls(){
   if(momentSearch){
     $("pause").disabled=momentSearch.cancelled;
     $("pause").textContent="Pause search";
+  }
+  const next=nextOpponent(),nextFight=$("next-fight");
+  nextFight.hidden=!next;
+  if(next){
+    nextFight.textContent=(starting?"Starting fight vs ":"New live fight vs ")+next.label;
+    nextFight.disabled=starting||busy||!!seriesBinding?.error;
   }
   $("replay-file").disabled=starting;
   $("continue-live").hidden=!match.imported?.canContinue;
@@ -754,10 +765,10 @@ async function advance(){
     if(epoch===generation){busy=false;controls();schedule()}
   }
 }
-async function start(autoplay=true){
+async function start(autoplay=true,next=null){
   if(starting)return;
   if(seriesBinding?.error){showError(seriesBinding.error);return}
-  const text=$("seed-input").value.trim();
+  const text=next?"":$("seed-input").value.trim();
   if(text&&!validSeed(text)){
     $("seed-input").setAttribute("aria-invalid","true");
     showError("Use a whole-number seed from 0 to 9007199254740991, or leave it blank.");
@@ -768,15 +779,24 @@ async function start(autoplay=true){
   cancelImport();
   replayMessage("");
   stop();busy=false;starting=true;controls();showError(null);
-  const opponent=$("opponent").value;
+  const opponent=next?.id??$("opponent").value;
   try{
-    const request={opponent,reference_side:setupSide,
+    const request={opponent,reference_side:next?match.referenceSide:setupSide,
       series_identity:seriesBinding?.identity??policies.series_identity,
       policies:{reference:policies.policy_provenance.reference,[opponent]:policies.policy_provenance[opponent]}};
     if(text)request.seed=Number(text);
     const data=await api("/api/matches",request);if(epoch!==generation)return;
     Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent??opponent,referenceSide:data.reference_side??0,
       rulesVersion:data.state.rules_version??policies.rules_version,frames:[{state:data.state,nextLegal:data.next_legal}],index:0,running:autoplay&&!data.state.done});
+    if(next){
+      linkedDecision=null;seriesBinding=null;setupSide=match.referenceSide;
+      $("opponent").value=opponent;$("seed-input").value="";
+      $("seed-help").textContent="Reuse a seed to compare policies from the same opening.";
+      const url=new URL(location.href);
+      for(const key of ["seed","decision","choice","event","series_identity"])url.searchParams.delete(key);
+      url.searchParams.set("opponent",opponent);url.searchParams.set("reference_side",String(setupSide));
+      history.replaceState(null,"",url);updateBenchmark();
+    }
     rememberMatch(data.id);
     $("decisions").open=false;connect(true);render(false);
     return data.id;
@@ -889,6 +909,15 @@ async function openReplay(file){
   }
 }
 $("fight").onclick=()=>start();
+$("next-fight").onclick=async()=>{
+  const next=nextOpponent();
+  if(!next||starting||busy||!document.body.classList.contains("presenting"))return;
+  const id=await start(true,next);
+  if(document.body.classList.contains("presenting")){
+    if(id===match.id)$("pause").focus({preventScroll:true});
+    else if(!id&&!$("next-fight").disabled)$("next-fight").focus({preventScroll:true});
+  }
+};
 $("continue-live").onclick=continueReplay;
 function cancelObservation(){
   observationRequest?.controller.abort();
