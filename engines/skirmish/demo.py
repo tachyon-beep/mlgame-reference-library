@@ -984,7 +984,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, help="Listen on this loopback port (0 chooses a free port; default: try 8000)")
     parser.add_argument("--lineup", choices=LINEUPS,
-                        help="three difficulty tiers (default), original pack, external Gym learner or five midpoint-study policies")
+                        help="tiers (default): three difficulties; scales: five settings of one Veteran policy; "
+                             "midpoints: five study policies; gym: external learner; legacy: original pack")
     parser.add_argument("--checkpoint", type=Path, metavar="PACK.json",
                         help="add a local linear or Gym actor checkpoint (use --play local for a terminal game)")
     parser.add_argument("--policy-key", help="linear policy name or Gym replica:stage; required for multiple entries")

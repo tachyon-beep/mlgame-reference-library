@@ -69,6 +69,36 @@ async function run(){
         assert.equal(game.decisions[1].legal.length,5);
         const picked=game.decisions[1].choices.find(row=>row.action.kind===(i?"move":"hold")&&row.action.target===(i?"east":null));
         assert.ok(Math.abs(picked.probability-(i===0?0.2:0.8142389449783607))<1e-8);
+        for(let n=3;n<=10;n++){
+          await page.locator("#step").click();await page.waitForFunction(i=>document.querySelector("#count").textContent===String(i),n);
+        }
+        assert.equal(await page.locator("#caption-action").innerText(),i?"B1 fires at A1: pinned, no wound.":"B1 takes aim.");
+        assert.doesNotMatch(await page.locator("#caption-alternatives").innerText(),/Predict B1/);
+        assert.ok(await openings.isVisible(),"Both presets remain reachable after the second audience question");
+        const played=await(await page.request.get(replayURL)).json();
+        const twin=await(await page.request.post(url("/api/matches"),{data:{opponent:game.opponent,seed:11,reference_side:0}})).json();
+        for(let n=0;n<10;n++)assert.ok((await page.request.post(url("/api/matches/"+twin.id+"/step"),{data:{after:n}})).ok());
+        assert.deepEqual(await(await page.request.get(url("/api/matches/"+twin.id+"/replay"))).json(),played);
+        if(i){
+          await page.getByLabel("Match seed").fill("12");assert.ok(await openings.isHidden());
+          await page.getByLabel("Match seed").fill("11");assert.ok(await openings.isVisible());
+          await page.locator("#reference-side").selectOption("1");assert.ok(await openings.isHidden());
+          await page.locator("#reference-side").selectOption("0");assert.ok(await openings.isVisible());
+          await picker.selectOption("scale_25");assert.ok(await openings.isHidden());
+          await picker.selectOption("scale_100");assert.ok(await openings.isVisible());
+          await page.locator("#pause").click();assert.ok(await openings.isHidden());await page.locator("#pause").click();
+          const total=100,seen=(await(await page.request.get(replayURL)).json()).decisions.length;
+          for(let n=seen;n<total;n++)assert.ok((await page.request.post(replayURL.replace(/replay$/,"step"),{data:{after:n}})).ok());
+          await page.reload();await page.waitForFunction(()=>document.querySelector("#count").textContent==="100");
+          assert.ok(await openings.isVisible(),"Preset still available from a restored result");
+          if(!await openings.evaluate(d=>d.open))await openings.locator("summary").click();
+          await openings.locator("a").first().tap();
+          await page.waitForFunction(()=>document.querySelector("#count").textContent==="1"&&document.querySelector("#mode").textContent==="Paused");
+          assert.equal(await page.locator("#opponent").inputValue(),"scale_0");
+          await page.getByLabel("Open replay").setInputFiles({name:"played.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(played))});
+          await page.waitForFunction(()=>document.querySelector("#mode").textContent==="Partial replay");
+          assert.ok(await openings.isHidden());
+        }
       }
       const historic=new URL(examples[1]);historic.searchParams.delete("predict");
       historic.searchParams.set("decision","2");historic.searchParams.set("choice",'[2,"move","east"]');
@@ -79,6 +109,13 @@ async function run(){
       await page.waitForFunction(()=>document.querySelector("#count").textContent==="1"&&document.querySelector("#mode").textContent==="Paused");
       assert.match(await page.locator("#caption-alternatives").innerText(),/Predict B1/);
       assert.ok(!await page.locator("#decisions").evaluate(e=>e.open));
+      // A separate ordinary fight with identical seed, sides and opponent did not use the preset.
+      const startedAgain=page.waitForResponse(r=>r.url()===url("/api/matches")&&r.status()===201);
+      await page.locator("#fight").click();await startedAgain;
+      await page.locator("#pause").click();await page.locator("#step").click();
+      await page.waitForFunction(()=>Number(document.querySelector("#count").textContent)>=1);
+      assert.ok(await openings.isHidden());
+      assert.doesNotMatch(await page.locator("#caption-alternatives").innerText(),/Predict B1/);
       await page.setViewportSize({width:1280,height:720});
       await page.goto(base);await page.waitForSelector("#fight:enabled");
     }

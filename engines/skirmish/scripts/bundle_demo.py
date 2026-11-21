@@ -62,7 +62,9 @@ Extract the whole archive. Open a terminal in the stand-off-demo folder and run
 Open the printed address in a browser on the same laptop. Expand Compare two
 live openings and choose Veteran ×0. B1 walks to East quay. Where would you
 send B1 next? Open Available actions to see the choices, then press Step.
-Choose Veteran ×1 to play the other policy from that same position.
+Choose Veteran ×1 to play the other policy from that same position. If you
+continue to decision ten, the same picker is available while paused in Match
+setup. Each choice starts a new game at the shared opening.
 
 Both games run live. The board, fighters and rules are identical. Only the
 opposing policy’s weights change. In Inspect decision, compare the chances

@@ -223,9 +223,9 @@ function earlierElimination(){
   }
   return null;
 }
-function atPredictionOpening(){
-  return linkedDecision?.predict&&match.id&&String(match.seed)===linkedDecision.seed&&
-    match.referenceSide===0&&match.opponent===linkedDecision.opponent&&match.index>=1&&match.index<=2;
+function watchingPredictionMatch(){
+  return linkedDecision?.predict&&match.id&&match.id===linkedDecision.matchId&&
+    String(match.seed)===linkedDecision.seed&&match.referenceSide===linkedDecision.side&&match.opponent===linkedDecision.opponent;
 }
 function controls(){
   const state=current()?.state, review=match.index<head(),mode=status();
@@ -234,7 +234,9 @@ function controls(){
   const previewOnly=!match.id&&!match.imported;
   const gymExample=policies?.lineup==="gym"&&match.id&&!match.running&&match.index===1&&
     String(match.seed)===pairedOpenings.gym.seed&&match.referenceSide===0;
-  $("veteran-openings").hidden=(!previewOnly&&!gymExample&&!(atPredictionOpening()&&!match.running))||!$("veteran-openings").querySelector("a")||
+  const predictionPicker=watchingPredictionMatch()&&!match.running&&!busy&&!starting&&!momentSearch&&
+    setupSide()===match.referenceSide&&$("opponent").value===match.opponent&&$("seed-input").value===linkedDecision.seed;
+  $("veteran-openings").hidden=(!previewOnly&&!gymExample&&!predictionPicker)||!$("veteran-openings").querySelector("a")||
     (Object.hasOwn(pairedOpenings,policies?.lineup)&&!!seriesBinding?.error);
   $("step").textContent=previewOnly?"Start & step":"Step";
   if(match.imported){
@@ -274,7 +276,7 @@ function controls(){
   $("fresh-setup").hidden=!seriesBinding?.error;
   const link=$("linked-decision");
   link.hidden=!linkedDecision||setupSide()!==linkedDecision.side||$("opponent").value!==linkedDecision.opponent||$("seed-input").value!==linkedDecision.seed||
-    (atPredictionOpening()&&match.id!==linkedDecision.expiredMatch);
+    (watchingPredictionMatch()&&match.index>=1&&match.index<=2);
   if(!link.hidden){
     link.textContent=momentSearch?.linked?"Pause fast-forward":"Play to decision "+linkedDecision.number;
     link.disabled=starting||(momentSearch?.linked?momentSearch.cancelled:busy);
@@ -859,7 +861,7 @@ function render(animate=true){
   $("result").hidden=!s.done;
   if(s.done)$("result").textContent=s.winner==null?(s.reason==="round_limit"?"Draw · round limit":"Draw"):names()[s.winner]+" wins";
   $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
-  const prompt=atPredictionOpening()&&!match.running&&match.index===1?"Predict B1’s next action, then press Step.":"";
+  const prompt=watchingPredictionMatch()&&!match.running&&match.index===1?"Predict B1’s next action, then press Step.":"";
   $("caption-alternatives").textContent=prompt||holdAlternatives(frame)||aimCaption(frame,match.frames[match.index-1]?.state);
   $("caption-dice").textContent=[shotRolls(ev),recoveryDice(ev),lastToughnessPoint(ev,s),ammoRolls(ev)].filter(Boolean).join(" ");
   $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";
@@ -930,6 +932,10 @@ async function findMoment(linked=null){
       linkedDecision=null;
       controls();
       return;
+    }
+    if(linked?.predict){
+      linked.matchId=match.id;
+      history.replaceState({...history.state,predictionMatchId:match.id},"");
     }
     if(linked)render(false);
     $("decisions").open=!linked?.predict;
@@ -1287,7 +1293,7 @@ async function playLinkedDecision(){
   if($("linked-decision").hidden)return;
   showError(null);
   await findMoment(link);
-  if(link.predict&&atPredictionOpening()&&match.index===1)$("step").focus();
+  if(link.predict&&watchingPredictionMatch()&&match.index===1)$("step").focus();
 }
 $("linked-decision").onclick=playLinkedDecision;
 $("moment-type").onchange=()=>{$("moment-progress").textContent=""};
@@ -1341,7 +1347,7 @@ function addPairedOpenings(study){
       updateBenchmark();controls();await playLinkedDecision();
       if(linkedDecision===sample&&match.id&&match.opponent===opponent&&match.index===study.sequence&&
           JSON.stringify([current().event.fighter,current().event.kind,current().event.target])===choice){
-        history.replaceState(null,"",link.href);
+        history.replaceState(predict?{predictionMatchId:match.id}:null,"",link.href);
       }
     };
     nav.append(link);
@@ -1390,7 +1396,7 @@ async function initialize(){
         const predict=setup.get("predict")==="1"&&sharedSide===0&&policies.series_identity===study.identity&&
           number===study.sequence&&seed===study.seed&&study.examples.some(([id,,kind,target])=>
             id===opponent&&choice===JSON.stringify([study.fighter,kind,target]));
-        linkedDecision={number,opponent,side:sharedSide,seed,choice,event,predict};
+        linkedDecision={number,opponent,side:sharedSide,seed,choice,event,predict,matchId:history.state?.predictionMatchId};
       }
       if(seriesBinding.error)showError(seriesBinding.error);
     }else if(setup.has("opponent")&&seed!==null){

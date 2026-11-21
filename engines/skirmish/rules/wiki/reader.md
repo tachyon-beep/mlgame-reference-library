@@ -116,6 +116,16 @@ After recovery, you may try to rally each panicked counter. Roll two dice with t
 
 At the start of each later action phase, before anyone activates, resolve flagged sides in priority order. Each deployed counter, even one that is down, must meet composure on two dice or leave immediately. A commander who passes its own roll gives friends within 12 inches an automatic pass. A deputy who passes its own roll covers ordinary friends within 6 inches, excluding commanders and other deputies. Measure these distances around solid barriers. For example, a commander with composure 7 rolls 3 and 4. A deputy exactly 12 inches away stays automatically. A counter 1 inch beyond that deputy and 13 from the commander still rolls for itself. The deputy never rolled, so it cannot pass the benefit onward.
 
+## When does a charge reach the other counter
+
+Put Blue and Orange upright on open ground, with a gap of five and a half inches between the nearest edges of their bases. Blue has a movement allowance of four inches, both action slots, and no enemy in contact. Declare the charge before measuring. Use the shortest available route.
+
+Roll a six-sided die. Halve the result and round up for the extra inches. On a 3, Blue gains two inches. Its six-inch allowance is enough to touch Orange. Both are now engaged. Blue may immediately make a close attack without spending another slot.
+
+Reset the counters. This time Blue rolls 1 and has five inches available. That falls short of contact. Blue advances four and a half inches, where the bases are exactly one inch apart. The clearance rule stops the move there. Both counters remain unengaged, and Blue receives no free attack.
+
+If Orange starts suppressed, reaching its base stands it up immediately. Falling short leaves it down. An incapacitated counter stays down even when touched. In these examples the board is clear and neither unit has a special rule that extends engagement beyond base contact.
+
 ## Can a counter move away from an opponent it is touching
 
 Blue and Orange are upright and in close contact. Blue wants to leave the contact and stay in the battle. Blue spends one action slot on the attempt. It can try this action once during its activation. Both counters have a reflex threshold of 4+.
