@@ -772,6 +772,11 @@ function shotRolls(event){
   if(event.improbable)parts.push("Improbable shot "+rolls.shift()+" (needs 6)");
   if(rolls.length)parts.push("Hit roll "+rolls.shift()+" (needs "+(event.improbable?4:event.hit_target)+"+)");
   if(rolls.length)parts.push("Wound roll "+rolls.shift()+" (needs "+(event.wound_target??4)+"+)");
+  const injury=event.injuries?.find(i=>i.source==="shot"&&i.fighter===event.target);
+  if(injury?.chosen===0&&injury.rolls?.length===1){
+    const die=injury.rolls[0];
+    if(Number.isInteger(die)&&die>=1&&die<=6)parts.push("Injury die "+die);
+  }
   return parts.join(" · ")+".";
 }
 function refreshFeed(){

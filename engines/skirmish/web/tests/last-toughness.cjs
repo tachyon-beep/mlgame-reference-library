@@ -18,7 +18,7 @@ async function run(){
     }
     const replay=await through(29733646757638,49);
     const expected="A1 lost their last Toughness point (1 → 0).";
-    assert.match(await dice.innerText(),/Hit roll 4.*Wound roll 3/);
+    assert.match(await dice.innerText(),/Hit roll 4.*Wound roll 3 .* · Injury die 1\./);
     assert.ok((await dice.innerText()).includes(expected));
     assert.match(await dice.innerText(),/Ammo check 1/);
     for(const [width,height] of [[1280,720],[390,844]]){
@@ -40,6 +40,18 @@ async function run(){
       await route.fulfill({json:data});
     });
     await page.reload();await at(83);await noExplanation();
+    const blindShot=await through(126993041228380,78);
+    assert.equal(await dice.innerText(),"Hit roll 5 (needs 5+) · Wound roll 6 (needs 4+) · Injury die 5.");
+    await slider.fill("17");assert.match(await dice.innerText(),/Injury die 1\./);
+    await slider.fill("33");assert.doesNotMatch(await dice.innerText(),/Injury die/);
+    await slider.fill("77");assert.equal(await dice.innerText(),"Required recovery roll · 6.");
+    await page.route(blindShot.replace(/\/replay$/,""),async route=>{
+      const response=await route.fetch(),data=await response.json();
+      delete data.decisions[77].event.injuries;
+      await route.fulfill({json:data});
+    });
+    await page.reload();await at(78);
+    assert.equal(await dice.innerText(),"Hit roll 5 (needs 5+) · Wound roll 6 (needs 4+).");
     console.log("Verified last Toughness point for shot and recovery, suppressed for nonfatal, direct and incomplete records, including imported playhead and both presenter sizes.");
   }finally{await browser.close()}
 }
