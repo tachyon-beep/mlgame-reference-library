@@ -281,3 +281,10 @@ Finding the start of an exchange
 --------------------------------
 
 In the first natural exhibition game, A2 fired at decision 17 and pinned B1 without a wound. B1 blind-fired and missed at 24. Find a moment previously offered the first shot injury, which occurred at 72. The new Shot attempt option stops at 17, then 24, and leaves the original injury search available. Both searches played the fixture live; importing the saved prefix and finding the two shots again used no live step requests.
+
+Recovering an exported game after the live cache fills
+------------------------------------------------------
+
+One presenter tab completed 34 fresh games in 81 minutes 8 seconds at normal speed on the fixed arena. Gym checkpoint 516101:trained played west while the opponent cycled through the five Veteran settings. The pinned Gym archive from ``cfb44b4`` served all 33 handoffs and 3,039 decisions. The service exited successfully, peaked at 555 MiB and used zero swap. The current Gym archive independently verified all 34 exports. The `match ledger <experiments/projector_pacing/gym-retention.csv>`_ contains the seeds, outcomes and SHA-256 hashes of the exported JSON.
+
+The first live ID was still present at game 32. On creating game 33 it returned HTTP 404. Its saved export reopened at decision zero in a fresh packaged browser, where pressing End on the decision slider reached the original Reference win at 115/115 without requesting a live step. For a game you want to revisit after a long exhibition, save the replay while the game is open. To play this example live, use seed 216249992380840, the Gym player above and Veteran ×0.
