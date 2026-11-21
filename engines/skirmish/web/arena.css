@@ -173,6 +173,9 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 .stage-tools .deploy-note{position:static}
 #present{min-height:28px;padding:4px 8px;background:#202922f2;border-color:#627061;font:11px var(--mono)}
 #caption-byline,#presenter-error{display:none}
+.caption-meta{display:flex;align-items:baseline;justify-content:space-between;gap:3px 1em;flex-wrap:wrap}
+#next-actor{padding:6px 15px 0;color:var(--ref);font:600 13px/1.25 var(--mono);overflow-wrap:anywhere}
+#next-actor.opponent{color:var(--opp)}
 body.presenting{min-height:0}
 .presenting main{width:100%;max-width:none;padding:0}
 .presenting :is(.masthead,.page-heading,.side,footer,.squad,.map-key,.replay-files,.timeline,.injury-events,.replay-message,.trail-summary,#moments,#decisions){display:none}
@@ -192,6 +195,7 @@ body.presenting{min-height:0}
 .presenting .caption-wrap{flex:none;padding:clamp(10px,2vh,24px) clamp(16px,3.2vw,60px);background:#242e26;border-block:1px solid #52604f}
 .presenting #caption-byline{display:block;margin-bottom:3px;font:600 clamp(12px,1.1vw,18px) var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ref)}
 .presenting #caption-byline.opponent{color:var(--opp)}
+.presenting #next-actor{padding:0 0 3px;font-size:clamp(13px,1.15vw,19px)}
 .presenting .live-caption{min-height:0;border:0;padding:0;background:none;font-size:clamp(23px,2.7vw,48px);line-height:1.15;font-weight:670;letter-spacing:-.025em}
 .presenting #caption-dice:not(:empty){display:block;margin-top:5px;font:clamp(13px,1.25vw,20px)/1.3 var(--mono);color:#d6dfd2;letter-spacing:normal}
 .presenting .transport{flex:none;border:0;padding:clamp(8px,1.5vh,16px) clamp(16px,3.2vw,60px);gap:10px}

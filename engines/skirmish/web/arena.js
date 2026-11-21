@@ -49,6 +49,15 @@ function oppName(){
 }
 const referenceSide=()=>current()?match.referenceSide:setupSide;
 const names=()=>referenceSide()===0?[refName(),oppName()]:[oppName(),refName()];
+function nextActor(state){
+  if(!state||state.done||![0,1].includes(state.turn))return "";
+  const team=state.fighters.filter(f=>f.team===state.turn&&f.alive);
+  const patient=state.recovery;
+  const eligible=patient?team.filter(f=>f.id===patient.fighter):
+    state.active!=null?team.filter(f=>f.id===state.active):team.filter(f=>f.ready);
+  const label=patient?(patient.rolls.length?"Next recovery die choice":"Next recovery"):"Next";
+  return [label,names()[state.turn],eligible.length===1?eligible[0].name:null].filter(Boolean).join(" · ");
+}
 const catalog=()=>[policies.reference,...policies.opponents];
 const policyName=id=>catalog().find(p=>p.id===id)?.label??id;
 const validSeed=text=>/^\d+$/.test(text)&&Number.isSafeInteger(Number(text));
@@ -555,6 +564,9 @@ function render(animate=true){
   $("caption-dice").textContent=[shotRolls(ev),ammoRolls(ev)].filter(Boolean).join(" ");
   $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";
   $("caption-byline").classList.toggle("opponent",ev?.team!==undefined&&ev.team!==referenceSide());
+  const next=$("next-actor");
+  next.textContent=nextActor(frame?.state);next.hidden=!next.textContent;
+  next.classList.toggle("opponent",s.turn!==referenceSide());
   describeInjuries(s,ev);
   $("replay").hidden=!match.id;if(match.id)$("replay").href="/api/matches/"+encodeURIComponent(match.id)+"/replay";
   renderChoices(frame);refreshFeed();controls();

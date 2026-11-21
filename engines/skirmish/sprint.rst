@@ -8,6 +8,8 @@ Current handoff
 
 The sprint resumed after the afternoon pause. To reproduce the current presentation from any checkout, run ``python3 demo.py``, open the address printed by that process, select **Try Veteran’s openings**, and use **Start & step**. The release is also in ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with. Port numbers below identify historical rehearsals.
 
+To see whose move comes next, select Regular with Reference west and use seed 216985041207786. At decision four B1 moves and still has an action. At five it holds and Reference's A1 gets the turn. The cue names a fighter only when the state determines who can act. The browser also checks pending recovery and an assisted recovery die choice. The cue matched the engine's legal fighter sets over all 1,325 snapshots in 20 complete matches across rules v1–v5 and both seats.
+
 In the Veteran game below, A1 takes aim at decisions four and nine. The fourth decision spends its final action and the bonus expires immediately. On the ninth it keeps the bonus. The caption now distinguishes the two outcomes from the recorded state. The earlier paired study of filtering unusable Aim choices is in ``experiments/aim-counterfactual-v5.rst``.
 
 In fresh game 162407559848276, B1 was the last fighter on its side. Its final recovery roll cost it the game at decision 110. During round 18 the viewer now explains what survival is worth. If both gangs still have a fighter on the board at round end, they draw. To watch the same stakes in a standard live game, run ``python3 demo.py``, select Veteran with Reference west, and enter seed 122887074044867. Both gangs survive in that game.
