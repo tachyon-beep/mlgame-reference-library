@@ -78002,7 +78002,8 @@
       "label": "Resolve movement into a burned storage footprint",
       "pages": [
         37,
-        85
+        85,
+        87
       ],
       "actor": "t.unit",
       "timing": "Whenever a fighter moves into the burning area after the storage feature has detonated.",
@@ -78011,7 +78012,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Resolve a strength-5, damage-2 hit with no penetration modifier and the burning property. The area covers the former barrel and vessel locations and the spilled-fuel area.",
+      "effect": "Resolve a strength-5, damage-2 hit with no penetration modifier and the burning property. The area covers the former barrel and vessel locations and the spilled-fuel area. After resolving the hit, a surviving recipient becomes burning on 4+ on D6, or 2+ if coated. Entry itself does not automatically suppress the mover.",
       "exceptions": [
         "On three-dimensional terrain define the storage footprint clearly. The rule triggers on entry and does not add an automatic end-phase hit."
       ],
@@ -78020,7 +78021,12 @@
         "t.position",
         "t.impact",
         "m.impact_damage",
-        "t.condition"
+        "t.condition",
+        "m.terrain_fuel_storage_breach",
+        "m.impact_wound",
+        "m.impact_save",
+        "m.burn_condition_apply",
+        "m.profile_coating_condition"
       ],
       "context": "optional_environment"
     },
@@ -78057,6 +78063,7 @@
       "id": "m.terrain_fuel_supply",
       "label": "Modify ammunition availability near a fuel fixture",
       "pages": [
+        31,
         33,
         87,
         88
@@ -78064,7 +78071,8 @@
       "actor": "t.unit",
       "timing": "While the carrier is within 3 inches of the pipe or reservoir.",
       "conditions": [
-        "The attack profile’s supply and burning properties determine the benefit."
+        "The attack profile’s supply and burning properties determine the benefit.",
+        "The fixture’s additional rules are active."
       ],
       "choice": null,
       "check": null,
@@ -78076,7 +78084,8 @@
         "m.automatic_reload",
         "m.supply_reload",
         "t.attack_profile",
-        "t.terrain_piece"
+        "t.terrain_piece",
+        "m.panel_use"
       ],
       "context": "optional_environment"
     },

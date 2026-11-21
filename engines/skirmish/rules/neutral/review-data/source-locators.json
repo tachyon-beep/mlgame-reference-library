@@ -4071,7 +4071,8 @@
   },
   "m.terrain_fuel_storage_afterburn": {
     "37": "Promethium Cache; On a Sector Mechanicus Battlefield",
-    "85": "Blaze"
+    "85": "Blaze",
+    "87": "Gunk"
   },
   "m.terrain_fuel_storage_breach": {
     "37": "Promethium Cache",
@@ -4079,6 +4080,7 @@
     "85": "Blaze"
   },
   "m.terrain_fuel_supply": {
+    "31": "Control Panels & Consoles",
     "33": "Free Fuel",
     "87": "Plentiful",
     "88": "Scarce"
