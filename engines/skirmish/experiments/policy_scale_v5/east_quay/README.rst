@@ -15,7 +15,7 @@ That is **4.93 percentage points more early shots** after advancing (paired 95% 
 A live example for a presenter
 ------------------------------
 
-Run ``python3 demo.py --lineup scales``, open **Compare two live openings**, and choose **Veteran ×1**. The first move brings B1 to East quay. From there Veteran assigns 81.42% to moving to the barricade and 2.61% to holding. Step once to see the sampled move. In this native seed-11 match, B1 fires at A1 on decision 10. The match eventually draws after 100 decisions.
+Run ``python3 demo.py --lineup scales``, open **Compare live openings**, and choose **Veteran ×1**. The first move brings B1 to East quay. From there Veteran assigns 81.42% to moving to the barricade and 2.61% to holding. Step once to see the sampled move. In this native seed-11 match, B1 fires at A1 on decision 10. The match eventually draws after 100 decisions.
 
 Ask what would happen if the *same* Veteran held once. With only that second action changed and the native random streams retained, B1 reaches the barricade later, on decision 10, and Veteran wins after 73 decisions. That alternative comes from the offline intervention. Choosing ×0 in the viewer would change the policy for the rest of the game. The single seed also shows why seeing an earlier shot does not settle who will win.
 

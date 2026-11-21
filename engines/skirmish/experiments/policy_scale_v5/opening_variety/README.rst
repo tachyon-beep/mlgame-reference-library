@@ -21,7 +21,7 @@ Walk back to East gate         15        3.2%          3.3%     834120023
 Hold                           13        2.8%          2.6%     834121519
 ==========================  =====  ==========  ============  ===========
 
-For a live audience, run ``python3 demo.py --lineup scales``. Select Veteran ×1, leave Reference west, and enter the barricade seed. Click **Start & step** to reach the quay. Invite a prediction, then press Step. Repeat with the ladder seed, keeping both models and the setup. This time B1 climbs. The examples are the first qualifying seeds for their respective actions. Chromium reproduced all five examples, including their recorded action probabilities.
+For a live audience, run ``python3 demo.py --lineup scales``. Select Veteran ×1, leave Reference west, and enter the barricade seed. Click **Start & step** to reach the quay. Invite a prediction, then press Step. Repeat with the ladder seed, keeping both models and the setup. This time B1 climbs. The scales picker also pairs the original seed-11 **Veteran ×1** opening with **Veteran ×1 · different seed**. Both pause at the quay for a prediction. The table examples are the first qualifying seeds for their respective actions. Chromium reproduced all five examples, including their recorded action probabilities.
 
 The `protocol <protocol.rst>`_ was committed before the cohort run. The `seed ledger <results/openings.csv>`_ contains every qualifying seed and the zero-based slot of B1's chosen action. The `summary <results/summary.json>`_ gives the action in each slot. Reproduce from the repository root with the standard Python interpreter::
 

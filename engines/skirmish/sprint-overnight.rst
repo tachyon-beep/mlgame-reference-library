@@ -3,7 +3,7 @@ Overnight developer demo sprint
 
 Saturday 21 November 2026, 10:23:38 pm to Sunday 22 November, 10:23:38 am in Sydney (AEDT). The private baseline is ``f03c4b0``. The earlier sprint and its final pacing ledger are in `sprint.rst <sprint.rst>`_.
 
-Open the `sprint presenter <http://127.0.0.1:8000/>`_ on this host or launch ``python3 demo.py --lineup scales`` locally. The temporary service ``necro-sprint2-presenter-f03c4b0.service`` runs the extracted release, binds to loopback, and expires at the sprint deadline. It serves the five opponent settings from that baseline.
+Open the `three-opening presenter <http://127.0.0.1:8002/>`_ on this host or launch ``python3 demo.py --lineup scales`` locally. Expand **Compare live openings**. The first two choices vary the weights using seed 11. The last two keep Veteran ×1 fixed and change the seed. All three games pause at East quay for a prediction. The service ``necro-sprint2-openings.service`` serves the verified standard archive (SHA-256 e47f8ab4e28da7fa98ce0f672b70eaed9ec20663aeed0dd1dc75e0261af62602) on loopback until the deadline. The earlier presenter on port 8000 serves f03c4b0.
 
 First spectator observations
 ----------------------------

@@ -12,9 +12,10 @@ const trailKey="underhive.trail-fighter";
 const pairedOpenings={
   scales:{
     identity:"48e66c0b48c826ee496ca639aa1e0df965bafa43188e8d853d574c69969867d9",seed:"11",sequence:1,fighter:2,
-    summary:"Compare two live openings",
-    help:"Start either policy at East quay. Predict B1’s next action, then press Step.",
-    examples:[["scale_0","Veteran ×0","move","dock"],["scale_100","Veteran ×1","move","dock"]]
+    summary:"Compare live openings",
+    help:"The first two openings share a seed. The two ×1 openings change only the seed. At East quay, predict B1’s next action and press Step.",
+    examples:[["scale_0","Veteran ×0","move","dock"],["scale_100","Veteran ×1","move","dock"],
+      ["scale_100","Veteran ×1 · different seed","move","dock","834120128"]]
   },
   gym:{
     identity:"66bd43469221111d4189e47a47a2059a39fad0e74673cce7177aef07b7b15186",seed:"269000061",sequence:1,fighter:3,
@@ -1350,11 +1351,11 @@ $("reuse-seed").onclick=()=>{
 function addPairedOpenings(study){
   const details=$("veteran-openings"),nav=details.querySelector("nav");
   $("opponent").after(details);details.querySelector("summary").textContent=study.summary;
-  details.querySelector("p").textContent=study.help;nav.setAttribute("aria-label","Two openings from the same position");
-  for(const [opponent,label,kind,target] of study.examples){
+  details.querySelector("p").textContent=study.help;nav.setAttribute("aria-label","Openings from the same position");
+  for(const [opponent,label,kind,target,seed=study.seed] of study.examples){
     const link=document.createElement("a"),choice=JSON.stringify([study.fighter,kind,target]);
     link.textContent=label;
-    const params=new URLSearchParams({opponent,seed:study.seed,reference_side:"0",decision:study.sequence,
+    const params=new URLSearchParams({opponent,seed,reference_side:"0",decision:study.sequence,
       choice,series_identity:study.identity});
     const predict=study===pairedOpenings.scales;
     if(predict)params.set("predict","1");
@@ -1363,9 +1364,9 @@ function addPairedOpenings(study){
       if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
       event.preventDefault();
       if(starting||busy||seriesBinding?.error)return;
-      $("opponent").value=opponent;$("seed-input").value=study.seed;seatSelect.value="0";
+      $("opponent").value=opponent;$("seed-input").value=seed;seatSelect.value="0";
       seriesBinding={identity:study.identity};
-      const sample=linkedDecision={opponent,side:0,seed:study.seed,number:study.sequence,choice,predict,expiredMatch:match.id};
+      const sample=linkedDecision={opponent,side:0,seed,number:study.sequence,choice,predict,expiredMatch:match.id};
       updateBenchmark();controls();await playLinkedDecision();
       if(linkedDecision===sample&&match.id&&match.opponent===opponent&&match.index===study.sequence&&
           JSON.stringify([current().event.fighter,current().event.kind,current().event.target])===choice){
@@ -1416,8 +1417,8 @@ async function initialize(){
       }else if(jump){
         const opponent=setup.get("opponent"),study=pairedOpenings.scales;
         const predict=setup.get("predict")==="1"&&sharedSide===0&&policies.series_identity===study.identity&&
-          number===study.sequence&&seed===study.seed&&study.examples.some(([id,,kind,target])=>
-            id===opponent&&choice===JSON.stringify([study.fighter,kind,target]));
+          number===study.sequence&&study.examples.some(([id,,kind,target,exampleSeed=study.seed])=>
+            id===opponent&&seed===exampleSeed&&choice===JSON.stringify([study.fighter,kind,target]));
         linkedDecision={number,opponent,side:sharedSide,seed,choice,event,predict,matchId:history.state?.predictionMatchId};
       }
       if(seriesBinding.error)showError(seriesBinding.error);
