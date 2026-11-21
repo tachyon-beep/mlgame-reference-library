@@ -1,7 +1,7 @@
 Neutral rules corpus
 ====================
 
-Start with `terms.json <terms.json>`_. Its 135 concepts supply the preferred vocabulary for `relationships.json <relationships.json>`_ (57 typed relationships) and `mechanics.json <mechanics.json>`_ (476 procedures). Each file contains an object with one array named for its collection. IDs are stable across label edits. The `source concordance <source-concordance.csv>`_ maps every concept back to a short lookup cue and pages in the local book. Source labels belong in that concordance.
+Start with `terms.json <terms.json>`_. Its 135 concepts supply the preferred vocabulary for `relationships.json <relationships.json>`_ (57 typed relationships) and `mechanics.json <mechanics.json>`_ (557 procedures). Each file contains an object with one array named for its collection. IDs are stable across label edits. The `source concordance <source-concordance.csv>`_ maps every concept back to a short lookup cue and pages in the local book. Source labels belong in that concordance.
 
 For example, an incapacitated unit still occupies the board. Casualty removal takes it off the board. Campaign injury absence prevents participation in a later battle. Flight is another way to leave and can count as a casualty for scenario purposes. These concepts have different effects on recovery eligibility, scoring and roster availability.
 
@@ -24,19 +24,20 @@ Open the `offline review <review.html>`_ to navigate entries and their PDF pages
 Scope and verification
 ----------------------
 
-`coverage.csv <coverage.csv>`_ accounts for all 490 pages across 85 contiguous ranges. The 77 ranges of current play material each have some extraction. Across these ranges 213 distinct pages are directly cited by mechanics. A citation establishes evidence for the individual entry. The pending column names work remaining in that range, including individual scenario configurations, profile and price rows, skill effects and card exceptions. Historical ranges and bibliographic pages have their own dispositions.
+`coverage.csv <coverage.csv>`_ accounts for all 490 pages across 85 contiguous ranges. The 77 ranges of current play material each have some extraction. The 22 ability listings on pages 52–54 have all been checked, with source uncertainties marked in their records. Mechanics cite 232 distinct pages, including historical page 466, which the current action summary on page 26 explicitly references for one encounter. A citation establishes evidence for the individual entry. The pending column names work remaining in that range, including individual scenario configurations, profile and price rows, skill effects and card exceptions. A citation into a historical range preserves that range’s historical disposition. Bibliographic pages are indexed separately.
 
-Every mechanic has two findings in `rule-audit.csv <rule-audit.csv>`_. The mechanical review checks the complete operation within its stated scope, including roll direction, timing, thresholds, actor or recipient, exceptions and state changes. The expression review checks the labels against the glossary, removes setting names and fiction, and checks that descriptions and examples use original wording. The record digest binds both findings to the exact reviewed JSON object. Of 476 entries, 447 pass both checks and 29 carry a mechanical source qualification. All 476 passed the expression review. The ledger distinguishes the two sets. Review text and lookups live outside the neutral entries.
+Every mechanic has two findings in `rule-audit.csv <rule-audit.csv>`_. The mechanical review checks the complete operation within its stated scope, including roll direction, timing, thresholds, actor or recipient, exceptions and state changes. The expression review checks the labels against the glossary, removes setting names and fiction, and checks that descriptions and examples use original wording. The record digest binds both findings to the exact reviewed JSON object. Of 557 entries, 515 pass both checks and 42 carry a mechanical source qualification. All 557 passed the expression review. The ledger distinguishes the two sets. Review text and lookups live outside the neutral entries.
 
 The supplementary source checks cover `28 sampled entries <review-data/sample-audit.csv>`_ and `12 movement and activation entries <review-data/movement-sample.csv>`_. The `compilation notes <review-data/compilation-notes.json>`_ preserve four clarifications labelled YAQ by the source. The offline reviewer attaches each to the relevant mechanic and identifies its origin.
 
 For maintenance, identify the glossary concept before writing a rule. Reuse its ID for the same state or quantity. Introduce a new concept when substitution would change an actor, permissible action, check, timing or outcome. Record its source lookup and reconcile affected records before reviewing them. Check both review questions again after changing a mechanic.
 
-Run the dependency-free verification from the project directory::
+After an edit, regenerate the reviewer and source index from the project directory, then run the dependency-free verification::
 
+    python3 rules/neutral/build_review.py
     python3 rules/neutral/validate.py
 
-The validator checks the PDF fingerprint, preferred-term uniqueness, ID and role integrity, reference endpoints, page coverage, glossary concordance, audit digests and worked battle arithmetic. The check for textual overlap during preparation also compared the active descriptions against all pages of the source. The individual expression reviews cover shorter names and labels that phrase matching can miss.
+The validator checks that the published reviewer and its page index match the reviewed data. It also checks the PDF fingerprint, preferred-term uniqueness, ID and role integrity, reference endpoints, page coverage, glossary concordance, audit digests and worked battle arithmetic. The check for textual overlap during preparation also compared the active descriptions against all pages of the source. The individual expression reviews cover shorter names and labels that phrase matching can miss.
 
 Source and boundaries
 ---------------------

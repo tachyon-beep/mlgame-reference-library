@@ -108,10 +108,13 @@ def publish(filename, content):
     ready.replace(path)
 
 
-if __name__ == "__main__":
-    groups = read_collections()
+def review_files(groups):
     locator_path = HERE / "review-data" / "source-locators.json"
     locators = json.loads(locator_path.read_text(encoding="utf-8")) if locator_path.exists() else {}
+    records = {key: record for group in groups.values() for key, record in group.items()}
+    for key, pages in locators.items():
+        if key not in records or not set(pages) <= {str(p) for p in records[key]["pages"]}:
+            raise ValueError(f"Source heading has no corresponding entry and page: {key}")
     with (HERE / "rule-audit.csv").open(encoding="utf-8", newline="") as audit:
         uncertainties = {r["id"]: r["mechanical_note"] for r in csv.DictReader(audit)
                          if r["mechanical"] == "source_ambiguity"}
@@ -119,8 +122,10 @@ if __name__ == "__main__":
     path = HERE / "review-data" / "compilation-notes.json"
     if path.exists():
         for note in json.loads(path.read_text(encoding="utf-8"))["notes"]:
-            notes.setdefault(note["id"], []).append(note)
-    publish("review.html", render(groups, locators, uncertainties, notes))
+            key = note["id"]
+            if key not in records or not note["pages"] or not set(note["pages"]) <= set(records[key]["pages"]):
+                raise ValueError(f"Compilation note has no corresponding entry and page: {key}")
+            notes.setdefault(key, []).append(note)
     with StringIO(newline="") as dst:
         writer = csv.writer(dst, lineterminator="\n")
         writer.writerow(("entry_id", "pdf_page", "section_heading", "source_href"))
@@ -128,5 +133,11 @@ if __name__ == "__main__":
             for key, record in sorted(group.items()):
                 for page in record["pages"]:
                     writer.writerow((key, page, locators.get(key, {}).get(str(page), ""), f"{PDF}#page={page}"))
-        publish("source-index.csv", dst.getvalue())
+        return {"source-index.csv": dst.getvalue(), "review.html": render(groups, locators, uncertainties, notes)}
+
+
+if __name__ == "__main__":
+    groups = read_collections()
+    for filename, contents in review_files(groups).items():
+        publish(filename, contents)
     print(", ".join(f"{len(groups[key])} {key}" for key in SECTIONS))

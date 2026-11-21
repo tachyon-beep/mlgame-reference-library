@@ -1,4 +1,85 @@
 {
+  "m.ability_add_burning_trait": {
+    "52": "Flame Blast"
+  },
+  "m.ability_area_panic": {
+    "53": "Psychic Scream"
+  },
+  "m.ability_block_activation": {
+    "53": "Mind Lock"
+  },
+  "m.ability_compel_shot": {
+    "53": "Mind Control"
+  },
+  "m.ability_contact_profile": {
+    "52": "Hammerhand",
+    "87": "Pulverise"
+  },
+  "m.ability_contact_reroll": {
+    "54": "Zealot"
+  },
+  "m.ability_displace_single": {
+    "52": "Assail"
+  },
+  "m.ability_enhance_contact": {
+    "52": "Warp Strength"
+  },
+  "m.ability_force_supply_check": {
+    "52": "Weapon Jinx"
+  },
+  "m.ability_ignore_elevation": {
+    "53": "Levitation"
+  },
+  "m.ability_improve_mobility": {
+    "52": "Quikcening"
+  },
+  "m.ability_induce_panic": {
+    "54": "Terrify"
+  },
+  "m.ability_maintain": {
+    "26": "Maintain Control (Simple)",
+    "50": "Maintain Control (Simple) / Using Wyrd Powers"
+  },
+  "m.ability_nearby_action_cap": {
+    "52": "Freeze Time"
+  },
+  "m.ability_prepare": {
+    "26": "Concentrate (Basic)",
+    "50": "Concentrate (Basic)"
+  },
+  "m.ability_protected_save": {
+    "53": "Premonition"
+  },
+  "m.ability_proximity_instability": {
+    "53": "Maddening Visions"
+  },
+  "m.ability_radial_push": {
+    "53": "Force Blast"
+  },
+  "m.ability_ranged_profile": {
+    "53": "Psychic Shockwave",
+    "85": "Concussion",
+    "87": "Pulverise",
+    "88": "Reckless"
+  },
+  "m.ability_resolve_impact": {
+    "53": "Psychic Assault"
+  },
+  "m.ability_resolve_retry": {
+    "51": "Sanctioned Psyker"
+  },
+  "m.ability_share_ratings": {
+    "54": "Unbreakable Will"
+  },
+  "m.ability_template_profile": {
+    "52": "Scouring"
+  },
+  "m.ability_user_bounty": {
+    "51": "Unsanctioned Psykers"
+  },
+  "m.ability_user_sale": {
+    "51": "Unsanctioned Psykers"
+  },
   "m.action_budget": {
     "20": "Types of Action"
   },
@@ -33,6 +114,8 @@
     "89": "Web"
   },
   "m.border_objective": {
+    "25": "Defile Relic (Double)",
+    "334": "Gang Relics / Defile the Relic",
     "340": "Defiling a Relic"
   },
   "m.break_contact": {
@@ -56,6 +139,12 @@
   },
   "m.card_hand": {
     "326": "Tactics Cards"
+  },
+  "m.card_place_carried_hazard": {
+    "24": "Set (X) Trap",
+    "420": "Frag Trap",
+    "422": "Melta Trap",
+    "430": "Gas Trap"
   },
   "m.characteristic_check": {
     "6": "Characteristics Checks"
@@ -165,6 +254,15 @@
     "28": "Impassable Terrain and Solid Terrain Features",
     "325": "Sector Mechanicus"
   },
+  "m.device_door": {
+    "26": "Destroy Door (Double)",
+    "354": "Special Rule: The Automata"
+  },
+  "m.device_start": {
+    "26": "Power Up (Simple)",
+    "354": "Special Rule: The Automata / Arbitrating the Scenario",
+    "417": "Mining Automata — Powered Down"
+  },
   "m.dice_direction": {
     "10": "Scatter Dice"
   },
@@ -179,6 +277,10 @@
   },
   "m.dice_three": {
     "10": "Dice — D3"
+  },
+  "m.direct_actions": {
+    "23": "Order (Double)",
+    "93": "Overseer — Order (Double)"
   },
   "m.distance": {
     "14": "Measuring Distances / Walls and Solid Terrain Features / Take-Backs and Changing One’s Mind"
@@ -221,6 +323,38 @@
     "21": "Charge (Double)",
     "27": "The 1\" Rule"
   },
+  "m.equipment_ability_accumulator": {
+    "24": "Tap Psi-Grub (Basic)",
+    "75": "Psi-Grub"
+  },
+  "m.equipment_apply_restraint": {
+    "26": "Attack (Basic) — with Magnacles",
+    "74": "Magnacles"
+  },
+  "m.equipment_escape_restraint": {
+    "23": "Break Free (Basic)",
+    "74": "Magnacles"
+  },
+  "m.equipment_incapacitated_radius": {
+    "24": "Ignite Etheric Lantern (Double)",
+    "74": "Malefic Artefact — Etheric Lantern"
+  },
+  "m.equipment_limit_nearby_actions": {
+    "24": "Unleash the Void (Double)",
+    "74": "Malefic Artefact — Void Gate"
+  },
+  "m.equipment_scan_enemy": {
+    "24": "Scan (Simple)",
+    "70": "Archaeotech Device — Viewer"
+  },
+  "m.equipment_single_use_area_table": {
+    "24": "Can of Worms (Basic)",
+    "77": "Threadneedle Worms"
+  },
+  "m.equipment_terrain_cutter": {
+    "24": "Laser Cut (Double)",
+    "70": "Archaeotech Device — Cutting Beam"
+  },
   "m.exit_board": {
     "405": "Special Rule: Blasting Of"
   },
@@ -261,6 +395,10 @@
   "m.fall": {
     "29": "Falling",
     "48": "Falling"
+  },
+  "m.field_cache_search": {
+    "23": "Scavenge (Double)",
+    "313": "Old Cache — Effects"
   },
   "m.finish_injured": {
     "21": "Coup de Grace (Simple)"
@@ -363,6 +501,27 @@
   },
   "m.market_template_precedence": {
     "225": "The Trading Post"
+  },
+  "m.mission_centre_charge": {
+    "24": "Plant Bomb (Double)",
+    "182": "Blow It Up! (Four of Diamonds)"
+  },
+  "m.mission_contact_collection": {
+    "26": "Shakedown (Double)",
+    "183": "Collect a Debt (Seven of Diamonds)"
+  },
+  "m.mission_place_evidence": {
+    "21": "Coup de Grace (Simple)",
+    "26": "Plant Evidence (Basic)",
+    "184": "Stitch Them Up! (Ace of Spades)"
+  },
+  "m.mission_record_commander": {
+    "25": "Mark the Impure (Double)",
+    "186": "Mark the Impure (Ten of Spades)"
+  },
+  "m.mission_shadow_target": {
+    "25": "Shadow (Double)",
+    "185": "Watch from the Shadows (Eight of Spades)"
   },
   "m.ordinary_move": {
     "21": "Move (Simple)",
@@ -472,6 +631,9 @@
   "m.raid_result": {
     "338": "Victory"
   },
+  "m.random_visible_recipient": {
+    "88": "Reckless"
+  },
   "m.ready_board": {
     "19": "Ready Fighters",
     "327": "Sentries"
@@ -493,7 +655,8 @@
     "10": "Re-rolling and Rolling Off"
   },
   "m.rescue_assisted": {
-    "343": "Free Captive (Basic)"
+    "25": "Free Captive (Basic)",
+    "343": "Captive Fighters — Free Captive (Basic)"
   },
   "m.rescue_escape": {
     "343": "Taking Flight"
@@ -529,9 +692,66 @@
   "m.sabotage_target": {
     "341": "Destroying the Target"
   },
+  "m.scenario_arm_timer": {
+    "25": "Plant Bomb (Double)",
+    "367": "Bombs / Rewards (Campaigns Only) — Experience"
+  },
+  "m.scenario_board_transport": {
+    "25": "Embark/Disembark (Simple)",
+    "350": "Special Rule: The Caravan"
+  },
+  "m.scenario_collect_transport_cargo": {
+    "25": "Loot Caravan (Simple)",
+    "350": "Special Rule: The Caravan"
+  },
+  "m.scenario_convert_bystander": {
+    "25": "Coerce (Basic) Action",
+    "380": "Coerce (Basic) Action / Don’t Believe Their Lies"
+  },
+  "m.scenario_debris_crossing": {
+    "26": "Row (Double)",
+    "370": "The Toxic River"
+  },
+  "m.scenario_disarm_timer": {
+    "25": "Disarm Bomb (Double)",
+    "367": "Bombs / Rewards (Campaigns Only) — Experience"
+  },
+  "m.scenario_drag_casualty": {
+    "25": "Drag (Double) Action",
+    "390": "Sacrifices"
+  },
+  "m.scenario_harvest_deposit": {
+    "25": "Harvest Ghast (Double)",
+    "352": "Special Rule: Harvesting Spook"
+  },
+  "m.scenario_harvest_exposure": {
+    "352": "Special Rule: Harvesting Spook / Wyrd Powers"
+  },
+  "m.scenario_raid_timer_check": {
+    "25": "Disarm Bomb (Double)",
+    "63": "Booby Traps — Frag Trap",
+    "71": "Booby Traps — Frag, Gas and Melta",
+    "367": "Bombs / Ending the Battle"
+  },
+  "m.scenario_retain_casualty": {
+    "25": "Drag (Double) Action",
+    "390": "Sacrifices"
+  },
+  "m.scenario_scale_wall": {
+    "26": "Scale (Double)",
+    "466": "Special Rule: The Wall"
+  },
+  "m.scenario_score_casualty": {
+    "25": "Blood Ritual (Double) Action",
+    "390": "Sacrifices / Rewards — Experience"
+  },
   "m.settle_rule_dispute": {
     "8": "Designer’s Note: The Golden Rule",
     "10": "Re-rolling and Rolling Off"
+  },
+  "m.setup_objective_sites": {
+    "25": "Hacking (Double)",
+    "184": "Corrupt the Machine (King of Diamonds)"
   },
   "m.shot_aim": {
     "21": "Aim (Basic)"
@@ -600,6 +820,10 @@
     "19": "Bottle Tests",
     "49": "Bottle Tests"
   },
+  "m.signal_arc": {
+    "23": "Comms (Double)",
+    "93": "Non-Verbal Communication — Comms (Double)"
+  },
   "m.site_access_controls": {
     "17": "Locked Doors and Door Terminals",
     "325": "Zone Mortalis"
@@ -608,12 +832,33 @@
     "28": "Ductways",
     "325": "Zone Mortalis"
   },
+  "m.site_interact": {
+    "25": "Hacking (Double)",
+    "184": "Corrupt the Machine (King of Diamonds)"
+  },
+  "m.skill_contact_impact": {
+    "26": "Headbutt (Basic)",
+    "91": "Headbutt"
+  },
+  "m.skill_mobile_shot": {
+    "23": "Run and Gun (Double)",
+    "95": "Hip Shooting"
+  },
+  "m.skill_record_restraint": {
+    "21": "Coup de Grace (Simple)",
+    "23": "Restrain (Simple)",
+    "93": "Restraint Protocols"
+  },
   "m.standing_contact_state": {
     "15": "Engaged",
     "28": "Close Combat Across Barricades"
   },
   "m.station_recovery": {
     "36": "Medicae Station"
+  },
+  "m.straight_transit": {
+    "24": "Grapnel (Double)",
+    "73": "Grapnel-Launcher — Grapnel (Double)"
   },
   "m.supply_check": {
     "9": "Ammo (Ammo)",
@@ -643,6 +888,27 @@
   "m.terrain_bonus_delivery": {
     "36": "Designer’s Note: High Value Targets"
   },
+  "m.terrain_claw_climb": {
+    "32": "Quick Climbing"
+  },
+  "m.terrain_compactor_cycle": {
+    "23": "Cycle Waste Compactor (Basic)",
+    "35": "Waste Compactor — Cycle Waste Compactor (Basic)"
+  },
+  "m.terrain_drain_current": {
+    "33": "Sewage Channel"
+  },
+  "m.terrain_energy_canister": {
+    "33": "Plasma Canisters",
+    "63": "Grenades"
+  },
+  "m.terrain_energy_pipe_breach": {
+    "33": "High Pressure Plasma",
+    "63": "Grenades"
+  },
+  "m.terrain_energy_pipe_light": {
+    "33": "Harsh Glow"
+  },
   "m.terrain_field_gate": {
     "36": "Abandoned Hardware — Force Barriers",
     "68": "Refractor Field"
@@ -650,6 +916,12 @@
   "m.terrain_fixed_cargo": {
     "37": "Forgotten Ordnance — Munitorum Containers",
     "328": "Loot Caskets"
+  },
+  "m.terrain_fuel_pipe_breach": {
+    "33": "High Pressure Gas"
+  },
+  "m.terrain_fuel_slick": {
+    "33": "Fuel Slicks"
   },
   "m.terrain_fuel_storage_afterburn": {
     "37": "Promethium Cache; On a Sector Mechanicus Battlefield",
@@ -660,6 +932,19 @@
     "44": "Flame Templates; Stray Shots",
     "85": "Blaze"
   },
+  "m.terrain_fuel_supply": {
+    "33": "Free Fuel",
+    "87": "Plentiful",
+    "88": "Scarce"
+  },
+  "m.terrain_furnace_crossing": {
+    "32": "Furnace Floor"
+  },
+  "m.terrain_generator_switch": {
+    "23": "Deactivate Generators (Basic)",
+    "32": "Malfunctioning Generatorium",
+    "88": "Shock"
+  },
   "m.terrain_grove_clearance": {
     "39": "Designer’s Note: Destroying Carnivorous Plants"
   },
@@ -667,6 +952,29 @@
     "39": "Shardwrack Spines — Spitting Spines",
     "55": "Pistols — Autopistol",
     "88": "Rapid Fire (X)"
+  },
+  "m.terrain_hatch_cover": {
+    "23": "Cower (Simple)",
+    "34": "Service Hatches — Improvised Cover"
+  },
+  "m.terrain_hatch_hide": {
+    "34": "Hiding Place"
+  },
+  "m.terrain_hatch_transit": {
+    "34": "Crawlways"
+  },
+  "m.terrain_hazard_target": {
+    "31": "Dangerous Industrial Terrain"
+  },
+  "m.terrain_lift_cargo": {
+    "23": "Hook Cargo (Simple)",
+    "31": "Control Panels & Consoles",
+    "32": "Industrial Claws and Hooks — Hauling Cargo"
+  },
+  "m.terrain_lift_strike": {
+    "23": "Trigger Claw (Basic)",
+    "31": "Control Panels & Consoles",
+    "32": "Industrial Claws and Hooks — Death From Above"
   },
   "m.terrain_local_darkness": {
     "42": "Unlit Corridors, Unlit Junction and Unlit Crossroad",
@@ -678,6 +986,11 @@
   },
   "m.terrain_open_board": {
     "325": "Sector Mechanicus"
+  },
+  "m.terrain_platform_charge": {
+    "23": "Activate Device (Basic)",
+    "31": "Archaeotech Device",
+    "88": "Shock"
   },
   "m.terrain_pursuer_attack": {
     "38": "Grapple Weed — Viscous Tongues",
@@ -693,6 +1006,15 @@
   },
   "m.terrain_single_use_terminal": {
     "36": "Ancient Imperium — Ancient Terminal"
+  },
+  "m.terrain_smoke_vent": {
+    "34": "Belching Smoke"
+  },
+  "m.terrain_smoke_vent_hits": {
+    "34": "Flammable Fumes"
+  },
+  "m.terrain_smoke_vent_move": {
+    "34": "Foul Air"
   },
   "m.terrain_snare_attrition": {
     "7": "Characteristic Checks",
@@ -710,8 +1032,21 @@
     "38": "Fungus Sprawl",
     "86": "Gas"
   },
+  "m.terrain_trap_pit_escape": {
+    "34": "Sludge Farm",
+    "35": "Waste Compactor"
+  },
+  "m.terrain_turbine_pull": {
+    "35": "Ventilation Tunnel"
+  },
+  "m.terrain_turbine_scatter": {
+    "35": "Ventilation Tunnel"
+  },
   "m.terrain_uncontested_salvage": {
     "36": "Ancient Imperium — Mechanicus Arcana"
+  },
+  "m.terrain_vat_salvage": {
+    "34": "Sludge Farm"
   },
   "m.terrain_volatile_stack": {
     "28": "Dangerous Terrain",
@@ -744,6 +1079,9 @@
   },
   "m.unstable_activation": {
     "22": "Insanity"
+  },
+  "m.upgrade_injury_face": {
+    "87": "Pulverise"
   },
   "m.water_casualty": {
     "41": "Flooded Passage"

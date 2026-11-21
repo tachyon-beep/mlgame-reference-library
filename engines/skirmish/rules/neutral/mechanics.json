@@ -1,6 +1,51 @@
 {
   "mechanics": [
     {
+      "id": "m.ability_add_burning_trait",
+      "label": "Temporarily add a condition property to one item",
+      "timing": "On resolving a one-slot, once-per-activation continuous ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": "Select one carried item with the contact-attack trait.",
+      "check": null,
+      "effect": "While maintained, the selected item gains the property that can apply the burning condition.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.ability_maintain",
+        "m.burn_condition_apply",
+        "t.trait"
+      ],
+      "pages": [
+        52
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_area_panic",
+      "label": "Test nearby enemies for panic",
+      "timing": "On resolving a one-slot, once-per-activation ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": null,
+      "check": "Each enemy within 3 inches immediately makes a panic test with −1 on its roll.",
+      "effect": "Each failing unit gains panic and immediately makes the compulsory move toward shelter.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.panic_move",
+        "m.panic_trigger"
+      ],
+      "pages": [
+        53
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
       "id": "m.ability_attempt",
       "label": "Activate a rated ability",
       "pages": [
@@ -25,13 +70,241 @@
       "context": "special_ability_or_condition"
     },
     {
+      "id": "m.ability_block_activation",
+      "label": "Prevent individual and group activation",
+      "timing": "On resolving a one-slot, once-per-activation ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": "Choose an enemy within 18 inches that has yet to activate this round.",
+      "check": null,
+      "effect": "Until the end of the round the target cannot activate, including as a participant in group activation.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.group_nominate",
+        "m.alternate"
+      ],
+      "pages": [
+        53
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_compel_shot",
+      "label": "Compel a unit to make an immediate ranged attack",
+      "timing": "On resolving a one-slot, once-per-activation ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": "Choose an enemy within 9 inches. Choose an eligible target from that enemy’s side.",
+      "check": null,
+      "effect": "The selected enemy immediately performs an ordinary shooting action against that target, even if it has activated this round.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.shot_declare",
+        "m.shot_range"
+      ],
+      "pages": [
+        53
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_contact_profile",
+      "label": "Gain a temporary contact item",
+      "timing": "After resolving this one-slot, once-per-activation continuous ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user knows the ability."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "While maintained treat the user as carrying an engagement-only contact profile with strength equal to the user’s strength plus 2, penetration −1 and damage 2. It can upgrade an injury die. Neither an accuracy modifier nor a supply target is listed.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.ability_maintain",
+        "m.upgrade_injury_face",
+        "t.strength"
+      ],
+      "pages": [
+        52,
+        87
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_contact_reroll",
+      "label": "Repeat selected contact hit rolls",
+      "timing": "While this two-slot continuous ability is active.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "Another unit from the user’s side within 9 inches makes a contact attack action or a charge."
+      ],
+      "choice": "Once per turn, choose whether to reroll any hit dice showing 1 for the qualifying action.",
+      "check": null,
+      "effect": "Replace the selected hit rolls with their rerolls.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.ability_maintain",
+        "m.charge_in",
+        "m.contact_hit"
+      ],
+      "pages": [
+        54
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_displace_single",
+      "label": "Displace the target of a successful hit",
+      "timing": "On resolving a one-slot, once-per-activation ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": "Choose a visible enemy within 12 inches.",
+      "check": "Make a ranged attack.",
+      "effect": "On a hit move the target D3 inches in any direction. An initially upright target becomes prone and suppressed after moving. Stop on touching terrain or an upright unit and apply a strength 3, damage 1 hit to the moving target. Any other unit contacted takes the same hit and becomes prone and suppressed.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.shot_sight",
+        "m.shot_roll",
+        "m.impact_wound",
+        "m.dice_three"
+      ],
+      "pages": [
+        52
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_enhance_contact",
+      "label": "Increase strength and contact damage",
+      "timing": "On resolving a one-slot, repeatable continuous ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "While maintained, add 2 to the user’s strength and 1 to the damage of each contact attack it makes.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.ability_maintain",
+        "t.strength",
+        "t.damage"
+      ],
+      "pages": [
+        52
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_force_supply_check",
+      "label": "Require an immediate supply check",
+      "timing": "On resolving a one-slot, repeatable ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": "Choose an enemy within 18 inches and one of its weapons.",
+      "check": null,
+      "effect": "The chosen enemy immediately makes a supply check for that weapon.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.supply_check"
+      ],
+      "pages": [
+        52
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_ignore_elevation",
+      "label": "Bypass ordinary elevation costs",
+      "timing": "On resolving a one-slot, once-per-activation continuous ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "While maintained, add 3 inches to movement. Ignore traversable terrain and change levels freely. The user cannot fall or become suppressed.",
+      "exceptions": [
+        "Walls and impassable features still block movement. The final base position cannot overlap an obstacle or another unit. Use ordinary sight and cover."
+      ],
+      "refs": [
+        "m.ability_attempt",
+        "m.ability_maintain",
+        "m.climb",
+        "m.shot_sight",
+        "m.shot_cover"
+      ],
+      "pages": [
+        53
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_improve_mobility",
+      "label": "Increase movement and improve three checks",
+      "timing": "On resolving a one-slot, once-per-activation continuous ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "While maintained, add 3 inches to movement. Improve the user’s contact accuracy, ranged accuracy and reflex targets by one step each, to a best target of 2+.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.ability_maintain",
+        "t.reflex",
+        "t.contact_accuracy",
+        "t.ranged_accuracy"
+      ],
+      "pages": [
+        52
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_induce_panic",
+      "label": "Force a penalized panic test",
+      "timing": "On resolving this two-slot ability.",
+      "actor": "t.ability_user",
+      "conditions": [],
+      "choice": "Choose one enemy within 18 inches.",
+      "check": "Subtract 3 from the target’s panic test roll.",
+      "effect": "On failure the target gains panic.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.panic_trigger"
+      ],
+      "pages": [
+        54
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
       "id": "m.ability_maintain",
       "label": "Maintain a continuous effect",
       "pages": [
         26,
         50
       ],
-      "actor": "t.unit",
+      "actor": "t.ability_user",
       "timing": "At the start of the originating unit’s next activation.",
       "conditions": [
         "The unit has a continuous effect active."
@@ -48,13 +321,35 @@
       "context": "special_ability_or_condition"
     },
     {
+      "id": "m.ability_nearby_action_cap",
+      "label": "Limit nearby units to one action",
+      "timing": "On resolving a two-slot ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "In the following round, a unit within 6 inches of the user when activated may take only one action. Apply this to units from any side.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.action_budget",
+        "t.activation"
+      ],
+      "pages": [
+        52
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
       "id": "m.ability_prepare",
       "label": "Prepare a resolve check",
       "pages": [
         26,
         50
       ],
-      "actor": "t.unit",
+      "actor": "t.ability_user",
       "timing": "As a once-per-activation action before another action.",
       "conditions": [],
       "choice": null,
@@ -65,6 +360,101 @@
         "m.characteristic_check",
         "m.ability_attempt",
         "t.resolve"
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_protected_save",
+      "label": "Grant a protection check unaffected by penetration",
+      "timing": "On resolving a one-slot, repeatable continuous ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "While maintained the user has a 4+ save. The attack’s penetration does not modify this save.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.ability_maintain",
+        "m.impact_save",
+        "t.penetration"
+      ],
+      "pages": [
+        53
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_proximity_instability",
+      "label": "Trigger instability near the user",
+      "timing": "On resolving a one-slot, once-per-activation continuous ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": null,
+      "check": "Each enemy ending its turn within 3 inches checks resolve.",
+      "effect": "Apply this check until the end phase of the current round. On a failed check the enemy gains the unstable condition.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.ability_maintain",
+        "m.unstable_activation",
+        "t.resolve"
+      ],
+      "pages": [
+        53
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_radial_push",
+      "label": "Displace nearby enemies away from the user",
+      "timing": "On resolving a one-slot, once-per-activation ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Push each enemy within 3 inches directly away by D3+1 inches. If the push would carry a unit off a platform or into a pit, stop at the edge and test reflex. Success leaves the target prone at the edge. Failure makes it fall. A wall or other impassable obstruction instead suppresses the unit and causes a hit with strength equal to the rolled push distance.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.fall",
+        "m.cross_pit",
+        "m.dice_three"
+      ],
+      "pages": [
+        53
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_ranged_profile",
+      "label": "Resolve a ranged ability profile",
+      "timing": "When resolving this one-slot, once-per-activation ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user knows the ability."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Use short reach 12 inches with +1 accuracy and long reach 24 inches with no accuracy adjustment. The profile has strength 4, penetration −1, damage 2 and no listed supply target. Apply random visible targeting, temporary reflex reduction on a hit and the injury-die upgrade property.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.random_visible_recipient",
+        "m.temporary_reflex_reduction",
+        "m.upgrade_injury_face"
+      ],
+      "pages": [
+        53,
+        85,
+        87,
+        88
       ],
       "context": "special_ability_or_condition"
     },
@@ -93,6 +483,50 @@
       "context": "special_ability_or_condition"
     },
     {
+      "id": "m.ability_resolve_impact",
+      "label": "Resolve a mental check and suppression",
+      "timing": "On resolving a one-slot, once-per-activation ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has this ability."
+      ],
+      "choice": "Choose one enemy within 18 inches.",
+      "check": "The target immediately tests resolve.",
+      "effect": "Suppress the target on either outcome. On failure also subtract one reserve point. If this reduces reserve to zero, apply one injury die.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.injury_outcome",
+        "t.reserve_points",
+        "t.resolve"
+      ],
+      "pages": [
+        53
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_resolve_retry",
+      "label": "Repeat a failed resolve check",
+      "timing": "After failing any resolve check.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user has the profile permitting this retry and has yet to use it in this battle."
+      ],
+      "choice": "Choose whether to use the retry.",
+      "check": null,
+      "effect": "Roll the failed check again. Spend this permission for the battle.",
+      "exceptions": [],
+      "refs": [
+        "m.characteristic_check",
+        "t.resolve"
+      ],
+      "pages": [
+        51
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
       "id": "m.ability_risk",
       "label": "Resolve a control failure or surge",
       "pages": [
@@ -114,6 +548,93 @@
         "m.unstable_activation",
         "m.impact_wound",
         "t.unstable"
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_share_ratings",
+      "label": "Share mental ratings with nearby allies",
+      "timing": "While this once-per-activation continuous ability is active.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "Another unit from the user’s side within 9 inches makes a panic or resolve test."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Use the ability user’s corresponding characteristic value for that unit’s test.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.ability_maintain",
+        "t.resolve",
+        "t.composure"
+      ],
+      "pages": [
+        54
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_template_profile",
+      "label": "Gain a temporary template item",
+      "timing": "After resolving this one-slot, once-per-activation ability.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The user knows the ability."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Treat the user as carrying a tapered-template profile while the effect is maintained. Its strength is 2 and damage is 1, with the burning property. No accuracy adjustment, penetration or supply target is listed.",
+      "exceptions": [],
+      "refs": [
+        "m.ability_attempt",
+        "m.ability_maintain",
+        "m.area_taper_place",
+        "m.burn_condition_apply"
+      ],
+      "pages": [
+        52
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_user_bounty",
+      "label": "Award a profile bounty",
+      "timing": "At battle end.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "A unit with the bounty-bearing ability profile was removed as a casualty."
+      ],
+      "choice": null,
+      "check": "Roll D3.",
+      "effect": "Credit the opposing side with ten currency units per point rolled.",
+      "exceptions": [],
+      "refs": [
+        "t.casualty",
+        "m.dice_three"
+      ],
+      "pages": [
+        51
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_user_sale",
+      "label": "Value a captured ability user",
+      "timing": "When selling a captured unit.",
+      "actor": "t.ability_user",
+      "conditions": [
+        "The captive has the bounty-bearing ability profile and is sold to the designated buyer."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Use the full unit value as the sale price. A captured hired unit may be sold immediately without first attempting the rescue scenario.",
+      "exceptions": [],
+      "refs": [
+        "m.custody_check"
+      ],
+      "pages": [
+        51
       ],
       "context": "special_ability_or_condition"
     },
@@ -472,6 +993,7 @@
       "id": "m.area_defense_buff",
       "label": "Grant temporary nearby protection",
       "pages": [
+        47,
         52
       ],
       "actor": "t.unit",
@@ -479,11 +1001,14 @@
       "conditions": [],
       "choice": null,
       "check": null,
-      "effect": "Through the current end phase, improve saves by 1 for the user and friendly units within 3 inches. A unit without an existing save receives a 6+ save.",
-      "exceptions": [],
+      "effect": "Until the end phase of the current round, the user and other units from its side within 3 inches receive +1 to save rolls. A unit without a save gains a 6+ save.",
+      "exceptions": [
+        "The general saving rule excludes field protection from positive modifiers."
+      ],
       "refs": [
         "m.ability_attempt",
-        "m.impact_save"
+        "m.impact_save",
+        "m.field_select"
       ],
       "context": "special_ability_or_condition"
     },
@@ -933,6 +1458,7 @@
         "t.unit_experience"
       ],
       "pages": [
+        25,
         334,
         340
       ],
@@ -2230,6 +2756,34 @@
         425
       ],
       "context": "specific_tactical_card"
+    },
+    {
+      "id": "m.card_place_carried_hazard",
+      "label": "Set the hazard assigned by a tactical card",
+      "pages": [
+        24,
+        420,
+        422,
+        430
+      ],
+      "actor": "t.unit",
+      "timing": "At battle setup, then during the designated carrier’s activation.",
+      "conditions": [
+        "The side plays one of the three hazard cards at setup and assigns it to a unit. When using the action the carrier is upright and free of engagement."
+      ],
+      "choice": "Once this game spend both action slots. Place the matching marker within 1 inch of the carrier, then optionally move the carrier up to D6 inches.",
+      "check": null,
+      "effect": "Leave that marker on the board. If the carrier is removed as a casualty before setting it, roll D6. On 1 resolve the triggered hazard centred on its base. On 2–3 place its marker where the carrier stood. On 4–6 discard the card.",
+      "exceptions": [
+        "Two card setup lines use the first variant’s item name. Their titles, action and outcome consistently identify each card’s own marker."
+      ],
+      "refs": [
+        "t.tactical_card",
+        "t.double_action",
+        "t.proximity_marker",
+        "m.container_hazard_proximity"
+      ],
+      "context": "conditional_action_or_modifier"
     },
     {
       "id": "m.card_priority_override",
@@ -3933,6 +4487,7 @@
         "t.unit"
       ],
       "pages": [
+        26,
         354
       ],
       "context": "scenario_or_entity_procedure"
@@ -3962,23 +4517,27 @@
     {
       "id": "m.device_start",
       "label": "Take temporary control of an inactive device",
-      "timing": "During a unit’s activation.",
+      "timing": "Set the initial state at battle start. An operator may attempt activation during its own activation.",
       "actor": "t.unit",
       "conditions": [
-        "The scenario has an inactive controllable device within 1 inch."
+        "The scenario uses a controllable device. It starts inactive unless the moderator chooses another state.",
+        "For ordinary activation, an operator from either side must be within 1 inch of the inactive device."
       ],
       "choice": "Spend one repeatable action.",
-      "check": "Test the operator’s intelligence.",
+      "check": "Test the operator’s reasoning.",
       "effect": "Success powers up the device, readies it at once and assigns it to the operator’s side until shutdown.",
       "exceptions": [
-        "In the moderated variant, one or more devices start active and defend the objective while independent. A unit must touch a device and pass its intelligence check to gain control for one round. The moderator may vary their profiles and equipment."
+        "In the moderated vault variant, one or more devices start active and defend the objective while independent. A unit must touch a device and pass its reasoning check to gain control for one round. The moderator may vary the devices’ profiles and equipment."
       ],
       "refs": [
         "r.device_control",
         "t.activation",
-        "t.campaign_manager"
+        "t.campaign_manager",
+        "t.reasoning",
+        "m.device_shutdown"
       ],
       "pages": [
+        26,
         354,
         417
       ],
@@ -4091,7 +4650,7 @@
       "timing": "During activation",
       "actor": "t.unit",
       "conditions": [
-        "The acting unit holds the command-action skill."
+        "The acting unit is upright, free of engagement and has the command-action skill."
       ],
       "choice": "Spend both action slots to designate a friendly unit within 6 inches.",
       "check": null,
@@ -4101,10 +4660,12 @@
         "t.skill_modifier",
         "t.readiness",
         "t.double_action",
-        "m.action_budget"
+        "m.action_budget",
+        "t.upright_free"
       ],
       "pages": [
-        23
+        23,
+        93
       ],
       "context": "conditional_action_or_modifier"
     },
@@ -4515,6 +5076,215 @@
         "m.charge_in"
       ],
       "context": "battle_procedure"
+    },
+    {
+      "id": "m.equipment_ability_accumulator",
+      "label": "Spend stored ability uses or suffer an overload",
+      "pages": [
+        24,
+        75
+      ],
+      "actor": "t.unit",
+      "timing": "After resolving an ability used by or targeting the item bearer, and when the bearer attempts to manifest an ability.",
+      "conditions": [
+        "The unit has the accumulating item."
+      ],
+      "choice": "After an ability resolves, add one counter if the bearer used it or was its target. With at least one counter the bearer may spend a once-per-activation action when manifesting an ability.",
+      "check": "For this action roll D6 against the counter total.",
+      "effect": "If the roll is at most the total, remove all counters and immediately use a known ability without testing resolve. Otherwise there is no effect. If the total ever reaches six, immediately remove the item and all counters and roll one injury die for the bearer.",
+      "exceptions": [],
+      "refs": [
+        "t.once_action",
+        "t.ability_user",
+        "t.injury_die",
+        "m.ability_attempt",
+        "m.injury_outcome"
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.equipment_apply_restraint",
+      "label": "Restrain a contacted opponent",
+      "actor": "t.unit",
+      "timing": "During the equipped unit’s activation.",
+      "conditions": [
+        "The actor is standing and engaged, carries the restraint item, and touches the enemy’s base."
+      ],
+      "choice": "Take a once-per-activation action to apply the item.",
+      "check": "The target tests reflex.",
+      "effect": "A pass prevents restraint. On failure the target stays in place, cannot move or attack at range, and suffers −2 to hit with contact attacks. It may try the item’s release action later.",
+      "exceptions": [],
+      "refs": [
+        "t.unit_loadout",
+        "t.upright_engaged",
+        "t.once_action",
+        "t.reflex",
+        "t.contact_accuracy"
+      ],
+      "pages": [
+        26,
+        74
+      ],
+      "context": "conditional_action_or_modifier"
+    },
+    {
+      "id": "m.equipment_escape_restraint",
+      "label": "Escape a movement-restricting attachment",
+      "pages": [
+        23,
+        74
+      ],
+      "actor": "t.unit",
+      "timing": "When an affected unit activates.",
+      "conditions": [
+        "An equipped enemy may first attempt to apply the attachment to a target in base contact using a once-per-activation attack. A failed reflex check by the target attaches it."
+      ],
+      "choice": "Spend both action slots to attempt release.",
+      "check": "Sum 2D6. For this test add 2 to the trapped unit’s strength for each friendly unit in base contact with it.",
+      "effect": "A total at most the adjusted strength frees the target. Otherwise it remains trapped. While trapped it cannot move or attack at range; apply −2 to its contact hit rolls.",
+      "exceptions": [
+        "The p.23 heading calls the escape a once-per-activation action, but the instruction beneath it and the equipment description both require a double action."
+      ],
+      "refs": [
+        "t.double_action",
+        "t.strength",
+        "t.reflex",
+        "m.contact_hit",
+        "m.dice_read_expression"
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.equipment_incapacitated_radius",
+      "label": "Test incapacitated units near an activated device",
+      "pages": [
+        24,
+        74
+      ],
+      "actor": "t.unit",
+      "timing": "During activation.",
+      "conditions": [
+        "The standing unit carries the relevant device and can activate it."
+      ],
+      "choice": "Spend both action slots.",
+      "check": "Each incapacitated unit within 12 inches tests its own resistance.",
+      "effect": "Remove each unit that fails as a casualty. The recipient set includes units from any side.",
+      "exceptions": [
+        "A later recipient of a transferred device must pass a reasoning check on first attempting activation. Failure postpones the next attempt until its next game."
+      ],
+      "refs": [
+        "t.double_action",
+        "t.incapacitated",
+        "t.resistance",
+        "t.casualty",
+        "m.characteristic_check"
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.equipment_limit_nearby_actions",
+      "label": "Restrict the action allowance of other nearby units",
+      "pages": [
+        24,
+        74
+      ],
+      "actor": "t.unit",
+      "timing": "During activation.",
+      "conditions": [
+        "The standing unit carries the relevant device and can activate it."
+      ],
+      "choice": "Spend both action slots.",
+      "check": null,
+      "effect": "Each other unit within 6 inches may take only a single action during its activation.",
+      "exceptions": [
+        "The source gives neither an expiry point nor a rule for reevaluating distance after movement. A transferred device has the usual first-use reasoning check for its new bearer; on failure they must wait until their next game to try again."
+      ],
+      "refs": [
+        "t.double_action",
+        "t.activation",
+        "m.action_budget",
+        "m.characteristic_check"
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.equipment_scan_enemy",
+      "label": "Mark an enemy with a viewing device",
+      "pages": [
+        24,
+        70
+      ],
+      "actor": "t.unit",
+      "timing": "During activation of the equipped unit.",
+      "conditions": [
+        "The standing unit carries this viewing device."
+      ],
+      "choice": "Spend one repeatable action and choose an enemy within 18 inches.",
+      "check": null,
+      "effect": "Place a revealed marker on that enemy. If the device bearer serves as a patrol guard, roll D6 when the guard activates; on 6 raise the alarm immediately.",
+      "exceptions": [
+        "The guard roll is a separate effect and does not require a previous scan of that enemy."
+      ],
+      "refs": [
+        "t.repeatable_action",
+        "t.concealment_marker",
+        "t.patrol_guard",
+        "t.alarm_state",
+        "m.dark_range"
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.equipment_single_use_area_table",
+      "label": "Resolve a single-use area-effect item",
+      "pages": [
+        24,
+        77
+      ],
+      "actor": "t.unit",
+      "timing": "During activation.",
+      "conditions": [
+        "The standing unit has the unused item."
+      ],
+      "choice": "Spend a once-per-activation action and expend the item.",
+      "check": "Roll D6.",
+      "effect": "On 1 roll an injury die for the user. On 2–3 place a 5-inch circular marker within D6 inches of the user and roll an injury die per model under it. On 4–5 place the first marker in the same way, then two more 5-inch markers each touching the first; roll one injury die per model under any marker. On 6 roll an injury die for every enemy on the board, converting casualty-removal results to incapacitation.",
+      "exceptions": [
+        "Remove the spent item from the unit record and from side inventory."
+      ],
+      "refs": [
+        "t.once_action",
+        "t.injury_die",
+        "t.area_marker",
+        "t.incapacitated",
+        "t.reserve_inventory",
+        "m.injury_outcome"
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.equipment_terrain_cutter",
+      "label": "Apply an automatic hit to a nearby damageable feature",
+      "pages": [
+        24,
+        70
+      ],
+      "actor": "t.unit",
+      "timing": "During activation.",
+      "conditions": [
+        "The standing unit carries the cutting device."
+      ],
+      "choice": "Spend both action slots and pick a door, loot container or other damageable terrain within 1 inch.",
+      "check": null,
+      "effect": "Apply one automatic strength-8, damage-3 hit to the chosen feature.",
+      "exceptions": [],
+      "refs": [
+        "t.double_action",
+        "t.terrain_piece",
+        "t.objective_container",
+        "t.impact"
+      ],
+      "context": "equipment_or_profile_property"
     },
     {
       "id": "m.event_expiry_override",
@@ -5109,6 +5879,34 @@
         68
       ],
       "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.field_cache_search",
+      "label": "Search for a container during a cache event",
+      "pages": [
+        23,
+        313
+      ],
+      "actor": "t.unit",
+      "timing": "During activation while the specified cache event applies.",
+      "conditions": [
+        "The acting unit is standing."
+      ],
+      "choice": "Spend both action slots.",
+      "check": "Roll D6 and add one for each other friendly unit within 6 inches.",
+      "effect": "On a total of 6 or more, place a loot container touching the user’s base.",
+      "exceptions": [
+        "The abandoned-factory environment lowers the threshold to 4. In the environment with destabilizing mental effects, an unsuccessful search requires a resolve check, with failure giving the user the unstable condition."
+      ],
+      "refs": [
+        "t.environment_event",
+        "t.double_action",
+        "t.objective_container",
+        "t.resolve",
+        "t.unstable",
+        "m.characteristic_check"
+      ],
+      "context": "optional_environment"
     },
     {
       "id": "m.field_displace",
@@ -6807,6 +7605,33 @@
       "context": "two_market_campaign"
     },
     {
+      "id": "m.mission_centre_charge",
+      "label": "Complete a carrier-specific objective at the board centre",
+      "pages": [
+        24,
+        182
+      ],
+      "actor": "t.unit",
+      "timing": "When holding the private centre-placement objective, then during play and at battle end.",
+      "conditions": [
+        "Assign one crew member as carrier."
+      ],
+      "choice": "The standing carrier may spend both action slots within 6 inches of the centre to plant the charge.",
+      "check": null,
+      "effect": "After a successful placement it discharges at battle end. Remove every unit within 6 inches of the board centre as a casualty and allow the side to claim four standing. Use the opposing-classification 3D6 test when applicable.",
+      "exceptions": [
+        "If the carrier is removed as a casualty before planting, replace that piece with the fragmentation hazard marker."
+      ],
+      "refs": [
+        "t.double_action",
+        "t.mission_score",
+        "t.proximity_marker",
+        "t.standing_score",
+        "m.mission_conflict"
+      ],
+      "context": "roster_or_campaign_procedure"
+    },
+    {
       "id": "m.mission_conflict",
       "label": "Test a conflicting objective claim",
       "pages": [
@@ -6832,6 +7657,31 @@
       "context": "two_market_campaign"
     },
     {
+      "id": "m.mission_contact_collection",
+      "label": "Claim a contact objective in place of attacking",
+      "actor": "t.unit",
+      "timing": "During the unit’s activation.",
+      "conditions": [
+        "The side holds the collection assignment and this standing unit is engaged with an enemy."
+      ],
+      "choice": "Use a double action in place of the ordinary contact attack.",
+      "check": null,
+      "effect": "One use enables the side to claim 100 currency. A mismatched classification uses a single D6.",
+      "exceptions": [],
+      "refs": [
+        "m.mission_deal",
+        "m.mission_conflict",
+        "t.upright_engaged",
+        "t.double_action",
+        "t.currency"
+      ],
+      "pages": [
+        26,
+        183
+      ],
+      "context": "two_market_campaign"
+    },
+    {
       "id": "m.mission_deal",
       "label": "Deal classified side objectives",
       "pages": [
@@ -6851,6 +7701,91 @@
         "t.hidden_assignment",
         "t.classification_series",
         "m.mission_conflict"
+      ],
+      "context": "two_market_campaign"
+    },
+    {
+      "id": "m.mission_place_evidence",
+      "label": "Record a claim beside a disabled opponent",
+      "actor": "t.unit",
+      "timing": "During the unit’s activation.",
+      "conditions": [
+        "The side holds the evidence assignment. The acting unit is standing within 1 inch of an incapacitated enemy."
+      ],
+      "choice": "Substitute a once-per-activation action for the ordinary finishing action.",
+      "check": null,
+      "effect": "Record one use for the side. After two uses the side may claim 100 currency. A mismatched classification uses a 2D6 test.",
+      "exceptions": [
+        "The action list groups this entry under standing units in contact. The card itself calls for a standing actor and an incapacitated enemy within 1 inch. The ordinary finishing action requires freedom from engagement and a target within the forward arc. The texts do not settle all eligibility interactions."
+      ],
+      "refs": [
+        "m.mission_deal",
+        "m.mission_conflict",
+        "m.finish_injured",
+        "t.once_action",
+        "t.incapacitated",
+        "t.currency"
+      ],
+      "pages": [
+        21,
+        26,
+        184
+      ],
+      "context": "two_market_campaign"
+    },
+    {
+      "id": "m.mission_record_commander",
+      "label": "Record an opposing commander and extract the recorder",
+      "actor": "t.unit",
+      "timing": "At the start of an activation, then at the start of a later activation of the same unit.",
+      "conditions": [
+        "The side holds the commander-recording assignment. The first activation begins within 6 inches of the opposing commander."
+      ],
+      "choice": "Spend a double action to record the commander.",
+      "check": null,
+      "effect": "If this unit starts a later activation within 1 inch of any board edge, it may leave with the record. This exit causes no casualty. After this extraction the side may claim at battle end for two standing.",
+      "exceptions": [
+        "The mismatched-classification test for this assignment uses one D6."
+      ],
+      "refs": [
+        "m.mission_deal",
+        "m.mission_conflict",
+        "t.commander",
+        "t.battlefield_exit",
+        "t.standing_score",
+        "t.double_action"
+      ],
+      "pages": [
+        25,
+        186
+      ],
+      "context": "two_market_campaign"
+    },
+    {
+      "id": "m.mission_shadow_target",
+      "label": "Follow a designated opponent",
+      "actor": "t.unit",
+      "timing": "Choose the subject during the readiness step of any priority phase. During the remaining battle the assignment enables the following action.",
+      "conditions": [
+        "The side holds the tracking assignment. Randomly select the subject from the opposing crew. A follower must be within 12 inches of that subject."
+      ],
+      "choice": "Spend a double action to track it.",
+      "check": null,
+      "effect": "The follower takes no other action this turn. When the subject moves, move the follower to keep within 12 inches, stopping if impassable terrain or an enemy obstructs it. At battle end the side may claim if one of its units is still tracking an opposing unit.",
+      "exceptions": [
+        "The card grants 50 currency and a chosen deception-category skill for one participant in the battle. Its mismatched-classification test uses 3D6."
+      ],
+      "refs": [
+        "m.mission_deal",
+        "m.mission_conflict",
+        "t.hidden_assignment",
+        "t.skill_modifier",
+        "t.currency",
+        "t.double_action"
+      ],
+      "pages": [
+        25,
+        185
       ],
       "context": "two_market_campaign"
     },
@@ -8132,6 +9067,27 @@
       "context": "scenario_or_entity_procedure"
     },
     {
+      "id": "m.random_visible_recipient",
+      "label": "Randomize the attack recipient",
+      "timing": "Before attacking with the affected item.",
+      "actor": "t.unit",
+      "conditions": [
+        "The profile requires random targeting."
+      ],
+      "choice": null,
+      "check": "Randomly select among all eligible units within the attacker’s line of sight.",
+      "effect": "Use the selected recipient in place of ordinary target priority.",
+      "exceptions": [],
+      "refs": [
+        "m.shot_sight",
+        "m.shot_priority"
+      ],
+      "pages": [
+        88
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
       "id": "m.ready_board",
       "label": "Restore activation eligibility",
       "pages": [
@@ -8394,7 +9350,7 @@
       "timing": "During an attacker’s activation in the rescue encounter.",
       "actor": "t.unit",
       "conditions": [
-        "The acting attacker is free and a detainee is within 1 inch."
+        "The acting attacker is not itself a captive. A detainee is within 1 inch."
       ],
       "choice": "Spend one once-per-activation action.",
       "check": "Roll a D6.",
@@ -8406,6 +9362,7 @@
         "t.unit_experience"
       ],
       "pages": [
+        25,
         343
       ],
       "context": "scenario_or_entity_procedure"
@@ -9296,6 +10253,337 @@
       "context": "changing_resource_campaign"
     },
     {
+      "id": "m.scenario_arm_timer",
+      "label": "Arm a marked raid objective",
+      "actor": "t.unit",
+      "timing": "After both crews deploy, designate the sites. A unit may arm a site during its activation.",
+      "conditions": [
+        "The attacking side places three markers. Each is at least 16 inches from its deployment area and at least 12 inches from every other marker. The acting attacker touches a designated site."
+      ],
+      "choice": "Use a double action to arm the site.",
+      "check": null,
+      "effect": "Mark the site armed with its counter at 1. A site that defenders previously disarmed can be armed again in the same way. An attacker who successfully arms or rearms a site earns 1 experience in a campaign.",
+      "exceptions": [],
+      "refs": [
+        "t.terrain_piece",
+        "t.double_action",
+        "t.starting_crew",
+        "t.unit_experience",
+        "t.mission_score"
+      ],
+      "pages": [
+        25,
+        367
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_board_transport",
+      "label": "Get onto or leave a scenario transport",
+      "actor": "t.unit",
+      "timing": "During an activation in a scenario that enables boarding a vehicle.",
+      "conditions": [],
+      "choice": "Spend one repeatable action to board or disembark.",
+      "check": null,
+      "effect": "Place the unit aboard the transport or move it off. In the moving-cargo encounter, riders travel with the transport and have partial cover.",
+      "exceptions": [
+        "The boarding rule specifies no numeric reach. The 1-inch condition is attached to the separate cargo-taking action."
+      ],
+      "refs": [
+        "t.repeatable_action",
+        "t.terrain_piece",
+        "t.partial_cover"
+      ],
+      "pages": [
+        25,
+        350
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_collect_transport_cargo",
+      "label": "Take cargo from a moving objective",
+      "actor": "t.unit",
+      "timing": "During an attacking unit’s activation in the moving-cargo encounter.",
+      "conditions": [
+        "The unit is upright, free of engagement and within 1 inch of the cargo transport."
+      ],
+      "choice": "Spend a repeatable action.",
+      "check": null,
+      "effect": "Record one cargo marker on this unit for each use. Its markers count toward the raid’s return. Discard them all if that carrier is taken out of action.",
+      "exceptions": [],
+      "refs": [
+        "t.upright_free",
+        "t.repeatable_action",
+        "t.mission_score",
+        "t.casualty"
+      ],
+      "pages": [
+        25,
+        350
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_convert_bystander",
+      "label": "Recruit or turn an unaffiliated scenario unit",
+      "actor": "t.unit",
+      "timing": "During an activation in the side-recruitment encounter.",
+      "conditions": [
+        "The actor is within 3 inches of a recruitable scenario unit."
+      ],
+      "choice": "Spend a once-per-activation action and select that unit.",
+      "check": "Test the actor’s command. Failure has no effect.",
+      "effect": "On success with an uncommitted target, mark it as belonging to the actor’s side. It is a member for all purposes and becomes ready at the start of the next round.",
+      "exceptions": [
+        "For an opposing recruit, a successful command check instead prompts a resolve check for the target, adding 1 per friendly unit within 3 inches of it. A pass permits an immediate free ranged attack on the actor. On failure the recruit switches sides and loses any readiness marker. It can change sides repeatedly."
+      ],
+      "refs": [
+        "t.once_action",
+        "t.command",
+        "t.resolve",
+        "t.readiness",
+        "m.characteristic_check",
+        "m.shot_declare"
+      ],
+      "pages": [
+        25,
+        380
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_debris_crossing",
+      "label": "Cross the scenario river on floating terrain",
+      "actor": "t.unit",
+      "timing": "During activation in the bridge encounter. Test balance at its end and on a prone-status change.",
+      "conditions": [
+        "Both participants have agreed to add floating debris. Units cannot enter the river voluntarily."
+      ],
+      "choice": "Leap between pieces or stand on one and spend a double action to move it up to the unit’s strength in inches.",
+      "check": null,
+      "effect": "A unit using either method tests reflex at activation end while on debris. A unit that becomes suppressed or prone on a piece also tests reflex. Failure drops it into the river. Any unit that falls into this river is immediately taken out of action.",
+      "exceptions": [],
+      "refs": [
+        "t.terrain_piece",
+        "t.double_action",
+        "t.strength",
+        "t.reflex",
+        "m.characteristic_check",
+        "t.casualty"
+      ],
+      "pages": [
+        26,
+        370
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_disarm_timer",
+      "label": "Deactivate an armed raid objective",
+      "actor": "t.unit",
+      "timing": "During a defending unit’s activation in the marked-site raid.",
+      "conditions": [
+        "The defender’s base touches an armed site."
+      ],
+      "choice": "Spend a double action.",
+      "check": "Test reasoning.",
+      "effect": "On a pass, deactivate the site and reset its counter to 1. It must be armed again by an attacker before it can trigger. In a campaign, give the successful defender D3 experience. A failed double immediately triggers the site. Other failures leave it armed.",
+      "exceptions": [],
+      "refs": [
+        "t.terrain_piece",
+        "t.double_action",
+        "t.reasoning",
+        "t.unit_experience",
+        "m.characteristic_check"
+      ],
+      "pages": [
+        25,
+        367
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_drag_casualty",
+      "label": "Move a retained casualty with the acting unit",
+      "actor": "t.unit",
+      "timing": "During an activation in the casualty-collection scenario.",
+      "conditions": [
+        "A downed casualty remains on the board under this scenario’s removal exception."
+      ],
+      "choice": "Use a double action to drag the casualty.",
+      "check": null,
+      "effect": "Move the actor and the casualty together up to the actor’s movement allowance.",
+      "exceptions": [
+        "No numerical starting distance for the drag is specified. The separate scoring action does require contact."
+      ],
+      "refs": [
+        "t.casualty",
+        "t.movement_allowance",
+        "t.double_action"
+      ],
+      "pages": [
+        25,
+        390
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_harvest_deposit",
+      "label": "Collect a resource from a deposit",
+      "actor": "t.unit",
+      "timing": "During an activation in the resource-harvest encounter.",
+      "conditions": [
+        "The upright, unengaged actor’s base touches the deposit. The feature’s whole footprint counts."
+      ],
+      "choice": "Take a double action.",
+      "check": "Test the actor’s reasoning.",
+      "effect": "If successful, record one resource marker on this unit and roll a D6. A 6+ exhausts the deposit and removes it. Losing the carrier as a casualty discards its resource markers. Each attempted harvest also exposes the actor to the resource, including failed attempts.",
+      "exceptions": [],
+      "refs": [
+        "t.upright_free",
+        "t.double_action",
+        "t.reasoning",
+        "t.terrain_piece",
+        "t.mission_score",
+        "t.casualty"
+      ],
+      "pages": [
+        25,
+        352
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_harvest_exposure",
+      "label": "Resolve exposure after a harvest attempt",
+      "actor": "t.unit",
+      "timing": "Immediately after any attempt at harvesting in the resource-harvest encounter.",
+      "conditions": [],
+      "choice": "The harvester may choose exposure even if its resistance check succeeds.",
+      "check": "Test resistance, adding 2 for the designated breathing equipment. On failure or voluntary exposure roll one D6.",
+      "effect": "On 1–3 the opposing participant immediately controls another activation of the harvester. On 4–5 it gains the unlicensed ability-user status and one randomly selected scenario power for the battle. On 6 it gains the same ability package and adds 2 to every dice roll for the rest of the battle.",
+      "exceptions": [
+        "The 4–5 and 6 entries say their result has no effect on a unit that already uses abilities and knows a power. A unit can acquire at most one power from the scenario’s D6 power table."
+      ],
+      "refs": [
+        "m.characteristic_check",
+        "t.resistance",
+        "t.ability_user",
+        "t.ability_effect",
+        "t.activation"
+      ],
+      "pages": [
+        352
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_raid_timer_check",
+      "label": "Advance or trigger an armed raid marker",
+      "actor": "t.side",
+      "timing": "During the final phase of the marked-site raid.",
+      "conditions": [
+        "Resolve each armed marker separately."
+      ],
+      "choice": null,
+      "check": "The attacker rolls one D6 and adds the marker’s current counter.",
+      "effect": "On a total below 7, increment this counter by one. At 7 or above resolve the single-use marker with a 5-inch circular area, strength 6, damage D3, neutral penetration and the displacement trait. The same effect resolves immediately after disarming fails on a double.",
+      "exceptions": [
+        "The scenario ends when all three sites have triggered. The printed text keeps planted devices on the board until battle end."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.area_marker",
+        "t.impact",
+        "t.mission_score",
+        "m.area_recipients",
+        "m.impact_damage"
+      ],
+      "pages": [
+        25,
+        63,
+        71,
+        367
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_retain_casualty",
+      "label": "Leave a removed unit available as an objective",
+      "actor": "t.unit",
+      "timing": "When a unit is taken out of action in the casualty-collection scenario.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Resolve the normal lasting injury roll. Leave the unit on the board face down, turning it over if needed. It counts as a casualty and can never gain readiness or act while in this state.",
+      "exceptions": [],
+      "refs": [
+        "t.casualty",
+        "t.readiness",
+        "t.mission_score",
+        "m.injury_persistent_roll"
+      ],
+      "pages": [
+        25,
+        390
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_scale_wall",
+      "label": "Ascend a scenario wall in two activations",
+      "actor": "t.unit",
+      "timing": "At the start of the attacker’s activation in the settlement-assault encounter.",
+      "conditions": [
+        "The linked historical settlement-assault encounter is enabled with three-dimensional open terrain. The attacker begins its activation touching the wall."
+      ],
+      "choice": "Spend a double action to scale the wall.",
+      "check": null,
+      "effect": "Place that attacker on top after its second consecutive scaling action. It must satisfy the starting-contact condition for each action.",
+      "exceptions": [
+        "The walled-tile version offers locked doors or a passage-creating card to bypass the barrier. The open-board version also permits a breach through the gateway."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.double_action",
+        "t.activation",
+        "t.board_tile",
+        "t.passage"
+      ],
+      "pages": [
+        26,
+        466
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.scenario_score_casualty",
+      "label": "Score from contact with a retained casualty",
+      "actor": "t.unit",
+      "timing": "During an attacking unit’s activation in the casualty-collection scenario.",
+      "conditions": [
+        "The attacker’s base touches the downed casualty."
+      ],
+      "choice": "Spend a double action.",
+      "check": null,
+      "effect": "Give the attacking side one scoring token. Immediately test the casualty’s resistance. Success leaves it on the board, while failure removes it. In either listed campaign format, an attacking unit that generates a token earns 1 experience.",
+      "exceptions": [],
+      "refs": [
+        "t.double_action",
+        "t.mission_score",
+        "t.casualty",
+        "t.resistance",
+        "t.unit_experience",
+        "m.characteristic_check"
+      ],
+      "pages": [
+        25,
+        390
+      ],
+      "context": "scenario_or_entity_procedure"
+    },
+    {
       "id": "m.settle_rule_dispute",
       "label": "Resolve an unclear ruling between participants",
       "pages": [
@@ -9335,7 +10623,8 @@
         "m.site_interact"
       ],
       "pages": [
-        25
+        25,
+        184
       ],
       "context": "conditional_action_or_modifier"
     },
@@ -9806,7 +11095,7 @@
       "timing": "During activation",
       "actor": "t.unit",
       "conditions": [
-        "The signalling unit has the designated communication skill."
+        "The signalling unit is upright, free of engagement and has the designated communication skill."
       ],
       "choice": "Spend both action slots and select an ally within 6 inches.",
       "check": "The recipient checks composure on 2D6.",
@@ -9816,11 +11105,13 @@
         "t.skill_modifier",
         "t.facing_arc",
         "t.composure",
-        "m.characteristic_check"
+        "m.characteristic_check",
+        "t.upright_free"
       ],
       "pages": [
         7,
-        23
+        23,
+        93
       ],
       "context": "conditional_action_or_modifier"
     },
@@ -9837,7 +11128,7 @@
       ],
       "choice": "Select an eligible enemy.",
       "check": "Resolve the ability check.",
-      "effect": "The target’s activation this round permits only one ordinary move.",
+      "effect": "When the target activates this round it may make only one ordinary move and may take no other action.",
       "exceptions": [],
       "refs": [
         "m.ordinary_move",
@@ -9906,7 +11197,7 @@
       ],
       "choice": "Spend both action slots.",
       "check": "Test reasoning on 2D6.",
-      "effect": "A pass adds one success. At three successful interactions the side may claim its assignment.",
+      "effect": "A successful check adds one to the side’s count. At three successes it may claim 150 currency. The card belongs to classification two. A claim by the opposite classification uses a base of 2D6 for its classification check.",
       "exceptions": [
         "The text sets a total of three successes and names three sites, without expressly requiring a different site on each success."
       ],
@@ -9914,11 +11205,14 @@
         "m.setup_objective_sites",
         "m.characteristic_check",
         "t.double_action",
-        "t.hidden_assignment"
+        "t.hidden_assignment",
+        "m.mission_conflict",
+        "t.currency"
       ],
       "pages": [
         7,
-        25
+        25,
+        184
       ],
       "context": "conditional_action_or_modifier"
     },
@@ -9966,6 +11260,85 @@
       "context": "profile_property"
     },
     {
+      "id": "m.skill_contact_impact",
+      "label": "Resolve a skill-based contact impact",
+      "actor": "t.unit",
+      "timing": "During activation with the counter-risk contact skill.",
+      "conditions": [
+        "The actor is upright and engaged."
+      ],
+      "choice": "Spend a once-per-activation action and pick an engaged enemy.",
+      "check": "Roll two D6 separately against the target’s resistance.",
+      "effect": "If either die reaches or exceeds resistance, apply one hit to the target with the actor’s strength increased by 2 and damage 2. If both dice fall short, the actor instead suffers one hit at its own unmodified strength and damage 1.",
+      "exceptions": [],
+      "refs": [
+        "t.upright_engaged",
+        "t.once_action",
+        "t.skill_modifier",
+        "t.resistance",
+        "t.strength",
+        "t.impact"
+      ],
+      "pages": [
+        26,
+        91
+      ],
+      "context": "conditional_action_or_modifier"
+    },
+    {
+      "id": "m.skill_mobile_shot",
+      "label": "Move twice the movement allowance and then attack",
+      "pages": [
+        23,
+        95
+      ],
+      "actor": "t.unit",
+      "timing": "During activation.",
+      "conditions": [
+        "The unit has the designated skill, is upright and is free of engagement."
+      ],
+      "choice": "Spend both action slots. Move up to twice the unit’s movement allowance, then make a ranged attack with an eligible item.",
+      "check": null,
+      "effect": "Apply an additional −1 to the hit roll for the attack.",
+      "exceptions": [
+        "A cumbersome attack item cannot be used for this action."
+      ],
+      "refs": [
+        "t.skill_modifier",
+        "t.double_action",
+        "t.movement_allowance",
+        "m.shot_roll"
+      ],
+      "context": "conditional_action_or_modifier"
+    },
+    {
+      "id": "m.skill_record_restraint",
+      "label": "Record a restraint in place of a finishing action",
+      "pages": [
+        21,
+        23,
+        93
+      ],
+      "actor": "t.unit",
+      "timing": "When a unit with the restraint skill could perform its finishing action against an enemy.",
+      "conditions": [
+        "Meet the finishing action’s normal eligibility."
+      ],
+      "choice": "Use the repeatable restraint action in its place.",
+      "check": null,
+      "effect": "Record the restrained enemy. At battle wrap-up add one to the roll to determine enemy capture for each enemy restrained.",
+      "exceptions": [
+        "The restraint record grants a roll modifier. The action does not specify immediate capture, removal or a separate immobilization effect."
+      ],
+      "refs": [
+        "t.skill_modifier",
+        "t.repeatable_action",
+        "m.finish_injured",
+        "m.custody_check"
+      ],
+      "context": "conditional_action_or_modifier"
+    },
+    {
       "id": "m.skill_repeat_shot",
       "label": "Change the shot action class",
       "pages": [
@@ -10005,6 +11378,32 @@
       "refs": [
         "m.ordinary_move",
         "t.skill_modifier"
+      ],
+      "context": "profile_property"
+    },
+    {
+      "id": "m.skill_stand_offer",
+      "label": "Offer a free stand on activation",
+      "timing": "When activating a unit with this skill.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit is suppressed."
+      ],
+      "choice": "After the check, choose whether to stand.",
+      "check": "Test reflex on a D6 using applicable modifiers.",
+      "effect": "Success offers the ordinary stand action at zero slot cost. Failure leaves its ordinary one-slot cost in effect.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "t.suppressed",
+        "t.reflex",
+        "m.characteristic_check",
+        "m.suppressed_stand"
+      ],
+      "pages": [
+        7,
+        22,
+        90
       ],
       "context": "profile_property"
     },
@@ -10092,7 +11491,7 @@
       "timing": "During activation",
       "actor": "t.unit",
       "conditions": [
-        "The unit has the direct-movement device."
+        "The acting unit is upright, free of engagement and equipped with the direct-movement device."
       ],
       "choice": "Spend both action slots and move up to 12 inches along one straight segment in any direction.",
       "check": null,
@@ -10101,10 +11500,12 @@
       "refs": [
         "t.position",
         "t.double_action",
-        "t.terrain_piece"
+        "t.terrain_piece",
+        "t.upright_free"
       ],
       "pages": [
-        24
+        24,
+        73
       ],
       "context": "conditional_action_or_modifier"
     },
@@ -10445,6 +11846,163 @@
       "context": "optional_environment"
     },
     {
+      "id": "m.terrain_claw_climb",
+      "label": "Use a suspended lifting point to climb",
+      "pages": [
+        32
+      ],
+      "actor": "t.unit",
+      "timing": "During an activation.",
+      "conditions": [
+        "The unit is within 3 inches of the vertical line from the suspended fitting, or its point of attachment, to ground level."
+      ],
+      "choice": "Spend a repeatable action to climb up or down.",
+      "check": null,
+      "effect": "Resolve the climb using the ordinary elevation procedure.",
+      "exceptions": [
+        "The fixture supplies access to the climb. The text gives no separate movement rate."
+      ],
+      "refs": [
+        "m.climb",
+        "t.terrain_piece",
+        "t.repeatable_action"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_compactor_cycle",
+      "label": "Activate a compactor from outside its hazard area",
+      "pages": [
+        23,
+        35
+      ],
+      "actor": "t.unit",
+      "timing": "During activation.",
+      "conditions": [
+        "The unit is upright, free of engagement, outside the compactor and within 1 inch of its control."
+      ],
+      "choice": "Spend a once-per-activation action.",
+      "check": "Test reasoning.",
+      "effect": "On success remove every unit inside the compactor as a casualty. In a campaign assign the critical persistent-injury outcome directly to each casualty, without rolling.",
+      "exceptions": [
+        "The summary prints 61–62. The feature description explicitly identifies 61–65 as the critical outcome. No numerical injury roll is made.",
+        "For open-board setup an adjacent access terminal may substitute when this feature lacks a control console."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.once_action",
+        "t.casualty",
+        "m.characteristic_check",
+        "m.injury_critical_care"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_drain_current",
+      "label": "Test footing in a fast current",
+      "pages": [
+        33
+      ],
+      "actor": "t.unit",
+      "timing": "Upon moving into the channel for any reason or on starting an activation within it.",
+      "conditions": [
+        "The unit enters or starts inside the channel."
+      ],
+      "choice": null,
+      "check": "Roll D6 plus the unit’s strength. A total of 7 or more maintains footing.",
+      "effect": "On a lower total the unit becomes prone and suppressed. The text also directs immediate casualty removal for a unit that began its activation already prone and suppressed in the channel, with exactly one persistent-injury roll during campaign play.",
+      "exceptions": [
+        "The removal clause follows the failed-check sentence without expressly saying whether an already-suppressed starter can resist removal with a successful test."
+      ],
+      "refs": [
+        "t.strength",
+        "t.prone",
+        "t.suppressed",
+        "t.casualty",
+        "m.injury_persistent_roll"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_energy_canister",
+      "label": "Use or move a portable energy supply canister",
+      "pages": [
+        33,
+        63
+      ],
+      "actor": "t.unit",
+      "timing": "When using a cache, moving a load, or declaring an improvised attack.",
+      "conditions": [
+        "The designated canister is on the board."
+      ],
+      "choice": "Use it as a cache for the matching energy-profile family, move it as a portable objective container, or use it as a thrown attack while in base contact.",
+      "check": null,
+      "effect": "For the thrown attack apply −2 to the hit roll, resolve the cited grenade profile and remove the used canister. The profile has long range of three times user strength, strength 5, penetration −1, damage 2, supply target 4+, a 3-inch circular marker and the thrown and unstable properties.",
+      "exceptions": [
+        "The supply benefit includes combined items with a matching energy component."
+      ],
+      "refs": [
+        "m.supply_cache_use",
+        "m.container_carry",
+        "t.supply_cache",
+        "t.attack_profile",
+        "t.area_marker",
+        "m.profile_throw_range"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_energy_pipe_breach",
+      "label": "Resolve a breach of a high-energy conduit",
+      "pages": [
+        33,
+        63
+      ],
+      "actor": "t.unit",
+      "timing": "After a ranged or contact attack hits the designated pipe or generator.",
+      "conditions": [
+        "The fixture is classed as dangerous industrial terrain."
+      ],
+      "choice": null,
+      "check": "Roll D6 plus the attack profile’s strength. On 9 or more, centre a 5-inch circular marker on the point hit.",
+      "effect": "Each unit touched by that marker tests reflex. On failure it receives a hit from the cited energy-grenade profile (strength 5, penetration −1, damage 2).",
+      "exceptions": [
+        "The fixture’s 5-inch marker selects recipients; the grenade profile lists its own 3-inch marker for ordinary grenade use."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.area_marker",
+        "m.area_recipients",
+        "t.reflex",
+        "m.impact_wound",
+        "t.attack_profile"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_energy_pipe_light",
+      "label": "Apply conduit illumination and optical interference",
+      "pages": [
+        33
+      ],
+      "actor": "t.unit",
+      "timing": "When resolving visibility in darkness or targeting a unit near the fixture.",
+      "conditions": [
+        "The fixture is an energised pipe or its matching generator."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "In a darkness scenario the fixture illuminates everything within 6 inches. In any battle, the two specified optical aids (the sight and wearable low-light optics) give no targeting benefit against a unit within 3 inches of the fixture.",
+      "exceptions": [],
+      "refs": [
+        "m.dark_conceal",
+        "m.dark_range",
+        "m.attachment_cover_optic",
+        "t.terrain_piece"
+      ],
+      "context": "optional_environment"
+    },
+    {
       "id": "m.terrain_field_gate",
       "label": "Use a field between paired posts",
       "pages": [
@@ -10492,6 +12050,59 @@
         "m.container_open_access",
         "m.container_open_force",
         "m.container_open_result"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_fuel_pipe_breach",
+      "label": "Resolve sensory or burning effects from a breached fuel conduit",
+      "pages": [
+        33
+      ],
+      "actor": "t.unit",
+      "timing": "After a ranged or contact attack hits the designated pipe or reservoir.",
+      "conditions": [
+        "The fixture is classed as dangerous industrial terrain."
+      ],
+      "choice": null,
+      "check": "Roll D6 plus attacking profile strength. On 9 or more, centre a 5-inch circular marker on the point hit. Each touched unit tests reflex.",
+      "effect": "On failure apply sensory disruption. If the triggering profile had the burning property, apply a hit from the fixture’s strength-4, penetration −1, damage-1 burning template profile instead.",
+      "exceptions": [],
+      "refs": [
+        "m.flash_effect",
+        "m.burn_condition_apply",
+        "t.reflex",
+        "t.area_marker",
+        "t.terrain_piece",
+        "m.impact_wound"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_fuel_slick",
+      "label": "Check for a leak and slipping movement",
+      "pages": [
+        33
+      ],
+      "actor": "t.unit",
+      "timing": "In each round’s final phase, then after each qualifying completed move.",
+      "conditions": [
+        "Check each pipe length or reservoir separately."
+      ],
+      "choice": null,
+      "check": "Roll D6 for each fixture. A 6 creates a slick. When an ordinary repeatable move or double-action rush takes a unit within 3 inches of that fixture, test reflex after the move.",
+      "effect": "On failure the unit becomes prone and suppressed. For a failed rush, end the movement 1 inch away from opposing units, without entering contact.",
+      "exceptions": [
+        "The source gives no duration or clearance rule for a slick and does not specify how a subsequent activation roll affects an earlier slick."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.reflex",
+        "t.prone",
+        "t.suppressed",
+        "m.ordinary_move",
+        "t.double_action",
+        "m.field_environment_industrial"
       ],
       "context": "optional_environment"
     },
@@ -10552,6 +12163,85 @@
       "context": "optional_environment"
     },
     {
+      "id": "m.terrain_fuel_supply",
+      "label": "Modify ammunition availability near a fuel fixture",
+      "pages": [
+        33,
+        87,
+        88
+      ],
+      "actor": "t.unit",
+      "timing": "While the carrier is within 3 inches of the pipe or reservoir.",
+      "conditions": [
+        "The attack profile’s supply and burning properties determine the benefit."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "A burning profile that ordinarily forbids reloading loses that restriction while in range. A qualifying profile without the restriction instead gains automatic reload, with the normal reload action cost.",
+      "exceptions": [
+        "The second sentence says a profile without the restriction gains the automatic reload property; it does not repeat the first sentence’s burning qualifier. The source leaves its application to unrelated profiles unclear."
+      ],
+      "refs": [
+        "m.automatic_reload",
+        "m.supply_reload",
+        "t.attack_profile",
+        "t.terrain_piece"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_furnace_crossing",
+      "label": "Apply a heated pit’s fall and sight modifiers",
+      "pages": [
+        32
+      ],
+      "actor": "t.unit",
+      "timing": "When a unit falls into a heated pit or makes a ranged attack across it.",
+      "conditions": [
+        "The feature is designated as a heated pit."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Use ordinary pit rules. For a campaign fall, assign the critical persistent injury result (61–65) directly. Apply an additional −1 to hit to every ranged attack made across the feature.",
+      "exceptions": [],
+      "refs": [
+        "m.cross_pit",
+        "m.injury_persistent_table",
+        "m.injury_critical_care",
+        "m.shot_cover"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_generator_switch",
+      "label": "Temporarily disable paired generators",
+      "pages": [
+        23,
+        32,
+        88
+      ],
+      "actor": "t.unit",
+      "timing": "During activation at the control of this terrain feature.",
+      "conditions": [
+        "The standing operator is within 1 inch of the control."
+      ],
+      "choice": "Spend a once-per-activation action.",
+      "check": "Test reasoning.",
+      "effect": "A pass disables the generators until this round ends. While active, moving between two generators or ending an action within 1 inch of one suppresses the affected unit, ends its activation and inflicts D3 hits at strength 4, penetration 0 and damage 1, with automatic wounding on a natural 6 to hit. The generators on the tile obstruct sight. For open-board setup place generators in pairs. There is no maximum number.",
+      "exceptions": [
+        "On an open board an adjacent control can substitute for a missing console."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.once_action",
+        "t.suppressed",
+        "m.characteristic_check",
+        "m.impact_wound",
+        "m.dice_three"
+      ],
+      "context": "optional_environment"
+    },
+    {
       "id": "m.terrain_grove_clearance",
       "label": "Optionally remove a damaged grove",
       "pages": [
@@ -10600,6 +12290,162 @@
         "m.shot_variable_hits",
         "m.shot_split",
         "t.depleted"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_hatch_cover",
+      "label": "Take temporary partial cover at a hatch",
+      "pages": [
+        23,
+        34
+      ],
+      "actor": "t.unit",
+      "timing": "During activation.",
+      "conditions": [
+        "The standing unit is within 1 inch of an eligible hatch."
+      ],
+      "choice": "Spend one repeatable action.",
+      "check": null,
+      "effect": "Give the user partial cover. Any movement of the user, including involuntary movement, removes this benefit.",
+      "exceptions": [],
+      "refs": [
+        "t.terrain_piece",
+        "t.repeatable_action",
+        "t.partial_cover",
+        "m.shot_cover"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_hatch_hide",
+      "label": "Hide and re-emerge at a service hatch",
+      "pages": [
+        34
+      ],
+      "actor": "t.unit",
+      "timing": "At the end of movement, while hidden, or during any final phase.",
+      "conditions": [
+        "The unit ends movement within 1 inch of a hatch."
+      ],
+      "choice": "The controller may remove it and mark the hatch as its hiding place. In any final phase the unit may return if placement is legal.",
+      "check": null,
+      "effect": "A hidden unit cannot act. Ranged attacks may target it only from at most 3 inches. An opponent moving or rushing into base contact with the marked hiding place can engage it; place the hidden unit in contact with the opponent and resolve combat. For voluntary emergence, place clear of friendly bases and obstacles and more than 1 inch from opponents.",
+      "exceptions": [
+        "The text gives no numeric maximum distance from the hatch for voluntary emergence."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.action",
+        "t.contact",
+        "t.position",
+        "m.contact_select"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_hatch_transit",
+      "label": "Travel between service hatches",
+      "pages": [
+        34
+      ],
+      "actor": "t.unit",
+      "timing": "At the end of an ordinary repeatable move, then in the following round’s final phase.",
+      "conditions": [
+        "The unit ends that move within 1 inch of a designated hatch."
+      ],
+      "choice": "The controller may remove the unit from the board to travel.",
+      "check": "Test the absent unit’s reasoning in the following round’s final phase.",
+      "effect": "On success the controller must place the unit upright within 1 inch of another hatch, more than 1 inch from opponents and without overlapping a friendly base or obstacle. On failure the opponent may place it within 1 inch of any hatch, including the entry hatch, or keep it off-board. If left off, test again in the next final phase and use the successful re-entry procedure if the test passes.",
+      "exceptions": [
+        "The failed-test placement does not restate the posture, enemy-distance and overlap restrictions. No fallback is given for a success when there is no legal exit."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.reasoning",
+        "m.ordinary_move",
+        "t.position",
+        "m.characteristic_check"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_hazard_target",
+      "label": "Resolve an attack on a hazardous fixture",
+      "pages": [
+        31
+      ],
+      "actor": "t.unit",
+      "timing": "On declaring a contact or ranged attack, or after a ranged attack misses a unit screened by this fixture.",
+      "conditions": [
+        "The selected fixture is designated as a dangerous attackable feature."
+      ],
+      "choice": "For a deliberate attack select a point on the fixture and target it as an opposing unit.",
+      "check": "For a miss against a unit using it as cover, apply the stray-shot procedure to the fixture.",
+      "effect": "For a stray hit use the point on the fixture nearest the originally targeted unit. On any hit skip wound and protection checks against the fixture and resolve its listed effect.",
+      "exceptions": [],
+      "refs": [
+        "t.terrain_piece",
+        "m.shot_stray",
+        "m.shot_cover",
+        "m.impact_wound",
+        "m.impact_save"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_lift_cargo",
+      "label": "Change the elevation of a unit or carried object with a hook",
+      "pages": [
+        23,
+        31,
+        32
+      ],
+      "actor": "t.unit",
+      "timing": "When operating a lifting hook during activation.",
+      "conditions": [
+        "For the direct action the standing operator is within 3 inches of the hook."
+      ],
+      "choice": "Spend one repeatable action and choose an incapacitated unit, a loot container or another comparable portable object.",
+      "check": null,
+      "effect": "Lift or lower it to a point within 3 inches of the hook that has room for the piece.",
+      "exceptions": [
+        "A successful linked panel operation can trigger a hook effect. A shut-down feature supplies no special hook effects."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.repeatable_action",
+        "t.incapacitated",
+        "t.objective_container",
+        "m.panel_use"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_lift_strike",
+      "label": "Select a lower-level target for a lifting hook",
+      "pages": [
+        23,
+        31,
+        32
+      ],
+      "actor": "t.unit",
+      "timing": "When operating a lifting hook during activation.",
+      "conditions": [
+        "For the direct action the unit is standing and within 3 inches of the hook."
+      ],
+      "choice": "Spend a once-per-activation action to choose an enemy on a lower level than the user and within 3 inches of the vertical running from the hook or its attachment down to ground level.",
+      "check": "The target tests reflexes.",
+      "effect": "On failure resolve one strength-5, damage-1 hit. On success the target avoids the hit.",
+      "exceptions": [
+        "A successful linked panel operation can trigger this effect immediately. A shut-down feature supplies no hook effects until reactivated."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.once_action",
+        "t.reflex",
+        "m.panel_use",
+        "m.impact_wound"
       ],
       "context": "optional_environment"
     },
@@ -10696,6 +12542,34 @@
         325
       ],
       "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.terrain_platform_charge",
+      "label": "Activate a charging platform",
+      "pages": [
+        23,
+        31,
+        88
+      ],
+      "actor": "t.unit",
+      "timing": "During activation.",
+      "conditions": [
+        "The unit is upright, free of engagement and within 1 inch of the linked control."
+      ],
+      "choice": "Spend a once-per-activation action.",
+      "check": "Test reasoning.",
+      "effect": "On success, all attack items carried by any unit standing at least partly on the platform gain the property that a natural 6 to hit wounds automatically. The grant lasts until battle end. On failure, suppress each standing occupant and resolve D6 hits against that unit at strength 2, penetration 0, damage 1 with the same property.",
+      "exceptions": [
+        "On an open board with no platform or equivalent surface, use units within 3 inches of the feature as the recipients. An adjacent control can substitute for a missing console."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.once_action",
+        "t.suppressed",
+        "m.characteristic_check",
+        "m.impact_wound"
+      ],
+      "context": "optional_environment"
     },
     {
       "id": "m.terrain_pursuer_attack",
@@ -10804,6 +12678,76 @@
       "context": "optional_environment"
     },
     {
+      "id": "m.terrain_smoke_vent",
+      "label": "Activate a smoke-emitting fixture",
+      "pages": [
+        34
+      ],
+      "actor": "t.unit",
+      "timing": "In each round’s final phase.",
+      "conditions": [
+        "Check every designated stack individually."
+      ],
+      "choice": null,
+      "check": "Roll D6 per stack. A 6 activates that stack.",
+      "effect": "Treat the area within 6 inches of an activated stack as sight-blocking terrain until the following round’s final phase.",
+      "exceptions": [],
+      "refs": [
+        "t.terrain_piece",
+        "m.shot_sight",
+        "m.field_environment_industrial"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_smoke_vent_hits",
+      "label": "Modify burning hits near an active vent",
+      "pages": [
+        34
+      ],
+      "actor": "t.unit",
+      "timing": "When the target is hit.",
+      "conditions": [
+        "The fixture is emitting smoke. The attack has the burning property and the target is within 6 inches of the fixture."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Increase the strength of the hit by 1.",
+      "exceptions": [],
+      "refs": [
+        "t.terrain_piece",
+        "t.strength",
+        "m.burn_condition_apply",
+        "m.impact_wound"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_smoke_vent_move",
+      "label": "Limit ordinary movement near an active vent",
+      "pages": [
+        34
+      ],
+      "actor": "t.unit",
+      "timing": "During the unit’s turn.",
+      "conditions": [
+        "The fixture is emitting smoke and the affected unit is within 6 inches."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "While within 6 inches of an active vent the unit may take at most one ordinary repeatable move in its turn.",
+      "exceptions": [
+        "A unit equipped with the specified breathing protection is exempt."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.repeatable_action",
+        "m.ordinary_move",
+        "t.protection_item"
+      ],
+      "context": "optional_environment"
+    },
+    {
       "id": "m.terrain_snare_attrition",
       "label": "Check strength after exposure to snaring vegetation",
       "pages": [
@@ -10904,6 +12848,81 @@
       "context": "optional_environment"
     },
     {
+      "id": "m.terrain_trap_pit_escape",
+      "label": "Escape a trapping vat or a compaction pit",
+      "pages": [
+        34,
+        35
+      ],
+      "actor": "t.unit",
+      "timing": "On falling into the pit and on the trapped unit’s next activation.",
+      "conditions": [
+        "The vat or compaction pit uses the ordinary pit rules with a replacement fall result."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "After the fall, leave the unit in the fixture prone and suppressed and end its activation immediately. At its next activation it must spend two repeatable moves to climb out. At the end of that activation place it prone and suppressed at the edge.",
+      "exceptions": [
+        "The vats printed on the flat tile are below floor level and leave sight lines open."
+      ],
+      "refs": [
+        "m.cross_pit",
+        "t.prone",
+        "t.suppressed",
+        "t.repeatable_action",
+        "m.ordinary_move",
+        "m.shot_sight"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_turbine_pull",
+      "label": "Resolve suction and entry into a turbine",
+      "pages": [
+        35
+      ],
+      "actor": "t.unit",
+      "timing": "At the end of an activation within 6 inches of the turbine, or whenever a unit moves into the turbine.",
+      "conditions": [
+        "The turbine fixture is in use."
+      ],
+      "choice": null,
+      "check": "At activation end roll D6 plus the unit’s strength. A total of 7 or more resists the pull.",
+      "effect": "On a lower total move the unit D3 inches toward the turbine centre. Any unit that moves into the turbine is immediately removed as a casualty. In a campaign roll D3 times for persistent injury.",
+      "exceptions": [],
+      "refs": [
+        "t.terrain_piece",
+        "t.strength",
+        "t.casualty",
+        "m.injury_persistent_roll"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_turbine_scatter",
+      "label": "Redirect a scattering area marker toward a turbine",
+      "pages": [
+        35
+      ],
+      "actor": "t.unit",
+      "timing": "When an area marker scatters.",
+      "conditions": [
+        "The circular marker’s centre is within 6 inches of the turbine."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Use the direction from the marker centre toward the turbine centre instead of rolling the scatter direction die.",
+      "exceptions": [
+        "The fixture changes the direction only. It supplies no replacement scatter distance."
+      ],
+      "refs": [
+        "t.terrain_piece",
+        "t.area_marker",
+        "m.area_circle_scatter"
+      ],
+      "context": "optional_environment"
+    },
+    {
       "id": "m.terrain_uncontested_salvage",
       "label": "Collect uncontested salvage at battle end",
       "pages": [
@@ -10923,6 +12942,28 @@
         "t.terrain_piece",
         "t.side",
         "t.currency"
+      ],
+      "context": "optional_environment"
+    },
+    {
+      "id": "m.terrain_vat_salvage",
+      "label": "Credit salvage when a unit climbs out of a vat",
+      "pages": [
+        34
+      ],
+      "actor": "t.unit",
+      "timing": "Determine the amount when a unit falls into the designated vat; credit it immediately after the unit climbs out.",
+      "conditions": [
+        "The fall occurred in the salvage-bearing vat."
+      ],
+      "choice": null,
+      "check": "Roll two D3 and multiply the results.",
+      "effect": "Add that amount of currency to the unit’s side inventory upon exit.",
+      "exceptions": [],
+      "refs": [
+        "t.currency",
+        "t.reserve_inventory",
+        "m.cross_pit"
       ],
       "context": "optional_environment"
     },
@@ -11262,6 +13303,27 @@
         "m.rolloff"
       ],
       "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.upgrade_injury_face",
+      "label": "Upgrade a single injury die",
+      "timing": "After an injury roll for an attack.",
+      "actor": "t.unit",
+      "conditions": [
+        "The attack used a profile with this property."
+      ],
+      "choice": "The attacker may roll for an upgrade.",
+      "check": "Roll D6. Succeed on a natural 6 or a result at least equal to the target’s resistance.",
+      "effect": "On success the attacker may change one minor injury die to incapacitation.",
+      "exceptions": [],
+      "refs": [
+        "m.injury_outcome",
+        "t.resistance"
+      ],
+      "pages": [
+        87
+      ],
+      "context": "equipment_or_profile_property"
     },
     {
       "id": "m.upgrade_price_table",

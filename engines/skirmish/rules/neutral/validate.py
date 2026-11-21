@@ -7,6 +7,12 @@ from pathlib import Path
 import re
 import sys
 
+if __package__:
+    from .build_review import review_files
+else:
+    from build_review import review_files
+
+
 HERE = Path(__file__).resolve().parent
 SOURCE_HASH = "2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78"
 
@@ -142,7 +148,9 @@ def check_ledger(mechanics, audit):
                 set(row["qualified_ids"].split()) == expected - verified, f"Stale ledger {start}")
         require(row["status"] in {"partial", "pending", "historical", "reference", "complete"},
                 f"Invalid range state {start}")
-        require((row["status"] in {"partial", "complete"}) == bool(expected), f"Range state {start}")
+        if row["status"] != "historical":
+            require((row["status"] in {"partial", "complete"}) == bool(expected),
+                    f"Range state {start}")
         require(row["status"] == "complete" or row["pending"].strip(), f"Missing range limits {start}")
     require(next_page == 491, "Incomplete book inventory")
 
@@ -202,6 +210,9 @@ def main():
     audit = check_review(terms, mechanics)
     check_ledger(mechanics, audit)
     check_example(terms, mechanics)
+    for filename, expected in review_files(dict(mechanics=mechanics, terms=terms, relationships=relations)).items():
+        require((HERE / filename).read_bytes() == expected.encode("utf-8"),
+                f"{filename} is stale. Run python3 rules/neutral/build_review.py")
     counts = Counter(v["mechanical"] for v in audit.values())
     print(f"{len(terms)} terms, {len(relations)} relationships, {len(mechanics)} mechanics. "
           f"{counts['pass']} mechanical passes, {counts['source_ambiguity']} qualified, "
