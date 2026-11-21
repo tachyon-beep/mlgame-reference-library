@@ -78212,9 +78212,10 @@
       ],
       "choice": "The controller may remove the unit from the board to travel.",
       "check": "Test the absent unit’s reasoning in the following round’s final phase.",
-      "effect": "On success the controller must place the unit upright within 1 inch of another hatch, more than 1 inch from opponents and without overlapping a friendly base or obstacle. On failure the opponent may place it within 1 inch of any hatch, including the entry hatch, or keep it off-board. If left off, test again in the next final phase and use the successful re-entry procedure if the test passes.",
+      "effect": "On success the controller must place the unit upright within 1 inch of another hatch, more than 1 inch from opponents and without overlapping a friendly base or obstacle. On failure the opponent may place it within 1 inch of any hatch, including the entry hatch, or keep it off-board. If the opponent leaves the unit off-board, it must test again in the next final phase. A successful retry permits the controller to place the unit using the same successful-exit restrictions.",
       "exceptions": [
-        "The failed-test placement does not restate the posture, enemy-distance and overlap restrictions. No fallback is given for a success when there is no legal exit."
+        "The failed-test placement does not restate the posture, enemy-distance and overlap restrictions. No fallback is given for a success when there is no legal exit.",
+        "The first success requires placement. Placement after a successful retry is optional. The source gives no further disposition or timing if the retry fails or the controller declines placement after it succeeds."
       ],
       "refs": [
         "t.terrain_piece",
