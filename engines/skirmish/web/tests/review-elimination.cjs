@@ -37,6 +37,7 @@ async function run() {
       await page.keyboard.press("Enter");
       await at(78);
       assert.ok(await result.isHidden());
+      assert.match(await page.locator("#round-stakes").innerText(),/Reference has no fighters on the board\. The result is decided at round end\./);
       assert.match(await page.locator("#caption").innerText(),/B1 lost their last Toughness point/);
       assert.equal(await review.innerText(),"Return to result");
       assert.ok(await review.evaluate(el=>el===document.activeElement));
@@ -44,6 +45,7 @@ async function run() {
       await at(80);
       assert.match(await page.locator("#caption").innerText(),/A2 holds position/);
       assert.equal(await result.innerText(),"Veteran wins");
+      assert.ok(await page.locator("#round-stakes").isHidden());
       assert.ok(await page.locator("body.presenting").isVisible());
       assert.equal(requests.length,before);
     }

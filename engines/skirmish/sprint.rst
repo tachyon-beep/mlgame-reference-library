@@ -6,6 +6,17 @@ Sprint window: 10:17 am to 10:17 pm AEDT on Saturday 21 November 2026 in Sydney 
 Current handoff
 ---------------
 
+The 12-hour sprint has ended. Start from the repository or either portable archive. Run ``python3 demo.py --lineup scales`` and use the address it prints. The temporary presenter on port 8000 reached its service timeout. The local URLs in the historical rehearsal notes below refer to earlier sessions.
+
+For a developer audience, start with the two live seed-11 openings described in the README. Then clear the seed for a new match and let someone predict a move. The next open question is whether a first-time human spectator understands and enjoys that transition. Record their prediction and where they lose track before adding another mechanic.
+
+The final `projector ledger <experiments/projector_pacing/games.csv>`_ covers 32 verified matches and 3,002 decisions. Nineteen games reached a first shot by decision 20. Three additional games started and were interrupted. The last projector service ended with systemd result ``oom-kill`` at 09:11 UTC. Its last partial game reached an attested decision 38. The five policy settings had unequal sample sizes and Reference played west throughout. Use the `registered difficulty study <experiments/policy_scale_v5/README.rst>`_ for matched seeds and both seats.
+
+Across the recorded endurance segments, 880 standard-library games, 435 Gym games, 139 browser lineup games and 41 Reference-east scale browser games completed. The final standard-library and Gym records are from 09:07 UTC. The two browser jobs recorded selector timeouts at 09:12 UTC. No further completed records were found. The rehearsal did not establish uninterrupted service through cutoff. At closeout the rehearsal runners were absent and the presenter had expired. The remaining untracked rulebook manuscript and its chapter review belong to the separate editorial effort.
+
+Historical sprint notes
+-----------------------
+
 The sprint resumed after the afternoon pause. For the current developer demo, run ``python3 demo.py --lineup scales``, open the printed address, expand **Compare two live openings**, and pick **Veteran ×0** or **Veteran ×1**. Both pause when B1 reaches East quay. Invite a prediction, then press **Step**. When paused in a preset game, return to Match setup and choose either opening to start it again. This also works at decision ten and after the result. For a fresh match, clear the seed and click **Fight**. The same command works inside ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with. Through the sprint cutoff the `current local presenter <http://127.0.0.1:8000/>`_ serves the verified standard archive from ``2cebc01``. Its temporary user service is ``necro-live-demo-2cebc01.service``. A session on another machine can start the same archive with the command above.
 
 In the scales lineup, seed 147782336070936 with Reference west gives two different reasons to watch Aim. At decision 1, A2 can only hold or move after aiming. At decision 78, A1 can shoot B1 with the remaining action. Aim raised the hit chance from 50% to 66.7%. The policy assigned 55.1% to taking that shot. Step once to see B1 pinned without a wound. The caption uses the legal menu available at the time.
@@ -35,6 +46,8 @@ Use only abstract conditions, values and outcomes from reviewed neutral records.
 
 Live examples for presenters
 ----------------------------
+
+To show why a game can continue after the last opposing fighter goes out, run the tiers lineup and choose Veteran, seed 84598063490963, Reference east. At decision 78 Reference is empty. Its opponent still acts before the result at decision 80. The current viewer explains that the result is decided at round end. In the 32 complete headed matches through 09:06:41 UTC, four of 13 eliminations had one to three decisions between the losing side becoming empty and the result. The other nine settled immediately. These matches all had Reference west.
 
 To show a compulsory roll deciding a game, use ×0.5 seed 218587824812614 with Reference west. A2 crawls at 36, B1 misses at 38, and A2 rolls 6 during recovery at 39. Its recorded menu contained only the solo recovery, so the current caption identifies the required roll. A separate viewer followed a link at decision 7, played to the result, and reproduced the complete projector export.
 

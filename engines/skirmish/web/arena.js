@@ -830,6 +830,20 @@ function movementTrail(state){
   }
   return {fighter,segments,latest};
 }
+function roundStakes(state){
+  const present=[0,1].map(team=>state.fighters.some(f=>f.team===team&&f.alive));
+  const atLimit=Number.isInteger(state.round_limit)&&state.round===state.round_limit;
+  if(state.done){
+    if(atLimit&&state.reason==="round_limit"&&state.winner===null&&present.every(Boolean))
+      return ["Round "+state.round+" ended","Both gangs still had at least one fighter on the board."];
+    return null;
+  }
+  const empty=present.indexOf(false);
+  if(empty>=0&&present.includes(true))
+    return ["Round "+state.round,names()[empty]+" has no fighters on the board. The result is decided at round end."];
+  if(atLimit)return ["Final round","A draw if both gangs have a fighter on the board at round end."];
+  return null;
+}
 function render(animate=true){
   const frame=current(),s=frame?.state||preview;if(!s){controls();return}
   $("setup-heading").textContent=match.imported?"Next match setup":"Match setup";
@@ -849,15 +863,11 @@ function render(animate=true){
   if($("moment-type").selectedOptions[0]?.disabled)$("moment-type").value="injury";
   $("ref-name").textContent=refName();$("opp-name").textContent=oppName();
   $("round").textContent=String(s.round).padStart(2,"0");teamReadout(0,s);teamReadout(1,s);
-  const atLimit=Number.isInteger(s.round_limit)&&s.round===s.round_limit;
-  const drawnAtLimit=s.done&&s.reason==="round_limit"&&s.winner===null&&
-    [0,1].every(team=>s.fighters.some(f=>f.team===team&&f.alive));
-  const stakes=$("round-stakes");
-  stakes.hidden=!atLimit||(s.done&&!drawnAtLimit);
-  if(!stakes.hidden){
-    stakes.querySelector("strong").textContent=drawnAtLimit?"Round "+s.round+" ended":"Final round";
-    stakes.querySelector("span").textContent=drawnAtLimit?"Both gangs still had at least one fighter on the board.":
-      "A draw if both gangs have a fighter on the board at round end.";
+  const stakes=$("round-stakes"), message=roundStakes(s);
+  stakes.hidden=!message;
+  if(message){
+    stakes.querySelector("strong").textContent=message[0];
+    stakes.querySelector("span").textContent=message[1];
   }
   $("phase").textContent=s.recovery?"Recovery":"";
   $("seed").textContent=match.seed==null?"Seed —":"Seed "+match.seed;
