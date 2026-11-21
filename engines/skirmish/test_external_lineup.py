@@ -75,6 +75,32 @@ class NetworkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "requires rules v5"):
             self.models["trained"].distribution(Game(rules_version=4))
 
+    def test_training_stage_benchmark_identifies_models_including_named_aliases(self):
+        from demo import lineup_for
+
+        actors = lineup.RESULTS / "actors.json"
+        midpoint = lineup.RESULTS.parent / "training_stages/results/midpoint.json"
+        aliases = [("Middle", midpoint, "516101:trained"), ("Copy", actors, "516101:initial"),
+                   ("Halfway", actors, "516103:trained")]
+        options = dict(reference_checkpoint=actors, add_opponents=aliases)
+        _, catalog = lineup_for(5, "gym", reference_key="516101:trained", **options)
+        study = catalog["study"]
+        self.assertEqual((study["kind"], study["arena"], study["held_out_seeds"], study["counts_perspective"]),
+                         ("training_stages", "demo", 2048, "reference"))
+        rows = {row["id"]: row for row in catalog["opponents"]}
+        fields = ("training_stage", "training_games", "games", "wins", "draws", "losses")
+        for key, expected in [
+            ("initial", ("initial", 0, 4096, 938, 3082, 76)),
+            ("Copy", ("initial", 0, 4096, 938, 3082, 76)),
+            ("Middle", ("midpoint", 1536, 4096, 780, 2937, 379)),
+            ("trained", ("final", 3072, 4096, 611, 2874, 611)),
+        ]:
+            self.assertEqual(tuple(rows[key][field] for field in fields), expected)
+        self.assertTrue(set(fields).isdisjoint(rows["Halfway"]))
+        _, other = lineup_for(5, "gym", reference_key="516101:initial", **options)
+        self.assertNotIn("study", other)
+        self.assertTrue(all(set(fields).isdisjoint(row) for row in other["opponents"]))
+
     @unittest.skipUnless(HAS_GYM, "Gymnasium required for public API trajectory comparison")
     def test_public_gym_actions_probabilities_rng_and_full_trajectories(self):
         import gymnasium as gym

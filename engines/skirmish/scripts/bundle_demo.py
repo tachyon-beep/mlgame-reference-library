@@ -59,6 +59,7 @@ GYM = (
     "experiments/external_gym/results/fit.json",
     "experiments/external_gym/height_input/results/ablated.json",
     "experiments/external_gym/training_stages/results/midpoint.json",
+    "experiments/external_gym/training_stages/results/evaluation/summary.json",
 )
 
 START = """Stand-Off offline demo
@@ -264,8 +265,9 @@ fixed and change the opponent's saved weights. Launch this optional setup:
     python3 demo.py --lineup gym --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained --add-opponent Halfway experiments/external_gym/training_stages/results/midpoint.json 516101:trained
 
 Select Initial weights, Halfway or Trained weights. They represent 0, 1,536
-and 3,072 training games. On 2,048 matched seeds played from both sides,
-these opponents won 1.86%, 9.25% and 14.92% outright against this player.
+and 3,072 training games. Match setup shows each checkpoint's training age
+and game counts. On 2,048 matched seeds played from both sides, these
+opponents won 1.86%, 9.25% and 14.92% outright against this player.
 With seed 3678500000 and Reference west, follow B2 at decision 22. Initial
 walks to East loading bay. Halfway and Trained take the ladder to East gantry.
 

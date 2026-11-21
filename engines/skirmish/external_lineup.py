@@ -19,6 +19,7 @@ TYPE = "numpy_tanh_v1"
 REPLICA_SEED = 516101
 CHECKPOINT_SHA256 = "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef"
 EVALUATION_SHA256 = "c1a0274de17157903222becc5e42d8f6e97aea5827be86a15c6304119f44e55d"
+STAGES_SHA256 = "790845203046b7a62c6df61915c1020d14dd9b45948ab9f60753588be6aff962"
 REFERENCE_PACK_SHA256 = "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af"
 PARAMETER_DIGESTS = {
     "initial": "b45f381a2393ef62e8c3c35b2bd6ab99fbe585c3ef9afbe4ce9ed1fbdef45453",
@@ -248,6 +249,33 @@ def _read_checked(path, expected):
     if hashlib.sha256(source).hexdigest() != expected:
         raise ValueError(f"{path.name} differs from the frozen Gym lineup")
     return json.loads(source)
+
+
+def apply_training_stage_benchmark(catalog):
+    """Attach fixed-demo counts for the same pair of network parameter digests."""
+    policies = catalog["policy_provenance"]
+    reference = policies["reference"]
+    if (catalog["lineup"] != "gym" or catalog["rules_version"] != 5 or reference["type"] != TYPE
+            or reference["model_sha256"] != PARAMETER_DIGESTS["trained"]):
+        return
+    report = _read_checked(RESULTS.parent / "training_stages/results/evaluation/summary.json", STAGES_SHA256)
+    if reference["model_sha256"] != report["model_sha256"]["final"]:
+        raise ValueError("The stage benchmark requires the final checkpoint as Reference")
+    stages = {digest: stage for stage, digest in report["model_sha256"].items()}
+    training_games = {"initial": 0, "midpoint": 1536, "final": 3072}
+    for row in catalog["opponents"]:
+        model = policies[row["id"]]
+        stage = stages.get(model["model_sha256"])
+        if stage is None or model["type"] != TYPE:
+            continue
+        counts = report["stages"][stage]
+        row.update(training_stage=stage, training_games=training_games[stage], games=counts["games"],
+                   wins=counts["losses"], draws=counts["draws"], losses=counts["wins"])
+    catalog["study"] = {
+        "kind": "training_stages", "arena": "demo", "arena_family": "Fixed demo arena",
+        "replica_seed": REPLICA_SEED, "training_games_per_replica": training_games["final"],
+        "held_out_seeds": report["verified_mirror_pairs"], "counts_perspective": "reference",
+    }
 
 
 def load_lineup():

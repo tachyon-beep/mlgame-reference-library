@@ -139,6 +139,9 @@ def lineup_for(rules_version, lineup, checkpoint=None, policy_key=None, *, refer
     if reference_checkpoint is not None and lineup == "scales":
         from scale_lineup import apply_exhibition_benchmark
         apply_exhibition_benchmark(catalog)
+    elif reference_checkpoint is not None and lineup == "gym":
+        from external_lineup import apply_training_stage_benchmark
+        apply_training_stage_benchmark(catalog)
     return models, catalog
 
 

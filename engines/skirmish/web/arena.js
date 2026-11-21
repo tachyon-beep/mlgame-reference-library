@@ -236,12 +236,16 @@ function updateBenchmark(){
   const study=policies.study;
   const provenance=$("learner-provenance");
   const local=o.checkpoint;
-  const guest=!local&&policies.lineup==="gym"&&study;
+  const measuredStage=study?.kind==="training_stages"&&Number.isInteger(o.training_games);
+  const guest=!local&&policies.lineup==="gym"&&Number.isInteger(study?.training_games_per_replica)&&!measuredStage;
   const scaled=policies.lineup==="scales"&&Number.isFinite(o.weight_scale)&&o.weight_parent;
   const updates=Number.isInteger(o.training_update)&&Number.isInteger(policies.reference.training_update);
-  provenance.hidden=!local&&!guest&&!scaled&&!updates&&!o.weight_parents;
+  provenance.hidden=!local&&!guest&&!measuredStage&&!scaled&&!updates&&!o.weight_parents;
   provenance.title=local?"File SHA-256: "+local.file_sha256+" · Model SHA-256: "+local.model_sha256:"";
-  if(local){
+  if(measuredStage){
+    provenance.textContent="Matches replica "+study.replica_seed+" after "+o.training_games.toLocaleString("en-US")+" training games."+
+      (local?" "+local.file+" · "+local.key+" · model "+local.model_sha256.slice(0,12):"");
+  }else if(local){
     provenance.textContent=local.file+" · "+local.key+" · model "+local.model_sha256.slice(0,12);
   }else if(guest){
     const stage=o.id==="initial"?"before training":"after "+study.training_games_per_replica.toLocaleString("en-US")+" training games";
@@ -259,7 +263,7 @@ function updateBenchmark(){
       policies.reference.training_update+" from the same run.";
   }
   const layoutLabel=study?.arena_family?study.arena_family+" layouts":"layouts";
-  if(n&&scaled&&Number.isInteger(study?.held_out_seeds)){
+  if(n&&Number.isInteger(study?.held_out_seeds)){
     $("sample").textContent="in "+n.toLocaleString("en-US")+" held-out games · "+study.arena_family+
       " · "+study.held_out_seeds.toLocaleString("en-US")+" seeds, both deployments";
   }else{
