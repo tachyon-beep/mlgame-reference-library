@@ -58,10 +58,20 @@ def deal(
     raise ValueError("not enough physical cards for outstanding draws")
 
 
-def resolution(*, already_discarded, trigger_met, revealed, fully_resolved, persistent_effect=False):
+def resolution(
+    *, already_discarded, trigger_met, revealed, fully_resolved, persistent_effect=False,
+    objective=None, elect_reveal=None
+):
     if _flag(already_discarded):
         return {"active": False, "reveal_now": False, "discard": False}
-    open_ = _flag(revealed) or _flag(trigger_met)
+    open_ = _flag(revealed)
+    if not open_ and _flag(trigger_met):
+        if objective in ("m.private_waive_wounds", "m.private_added_reserves"):
+            if elect_reveal is None:
+                return {"active": True, "reveal_now": False, "discard": False, "request": "elect_reveal"}
+            open_ = _flag(elect_reveal)
+        else:
+            open_ = True
     discard = open_ and _flag(fully_resolved) and not _flag(persistent_effect)
     return {"active": not discard, "reveal_now": open_ and not revealed, "discard": discard}
 
@@ -99,6 +109,10 @@ def _tactic(ok, chosen=False):
     return {"completed": bool(ok), "tactic": "chosen" if ok and chosen else "random" if ok else None}
 
 
+def _optional_tactic(completed, elect_draw):
+    return {"completed": completed, "tactic": "random" if completed and _flag(elect_draw) else None}
+
+
 def assign(pool, drawn):
     ids = _unit_ids(pool)
     if not ids:
@@ -116,7 +130,7 @@ def _per_xp(eligible, faces, sides):
     return {"unit_xp": {u: (_d3 if sides == 3 else d6)(faces[u]) for u in ids}}
 
 
-def s1(*, acting_unit, prior_unit, streak, in_enemy_zone, successful_double, reward_faces=None):
+def zone_streak(*, acting_unit, prior_unit, streak, in_enemy_zone, successful_double, reward_faces=None):
     n = (
         (_count(streak) if acting_unit == prior_unit else 0) + 1
         if _flag(in_enemy_zone) and _flag(successful_double)
@@ -125,7 +139,7 @@ def s1(*, acting_unit, prior_unit, streak, in_enemy_zone, successful_double, rew
     return {"streak": n, "unit": acting_unit, **_standing(n >= 3, reward_faces, add=1)}
 
 
-def s2(*, stage, count, in_enemy_zone=False, successful_double=False, reward_faces=None):
+def zone_total(*, stage, count, in_enemy_zone=False, successful_double=False, reward_faces=None):
     if stage == "action":
         return {"count": _count(count) + int(_flag(in_enemy_zone) and _flag(successful_double))}
     if stage == "battle_end":
@@ -133,7 +147,7 @@ def s2(*, stage, count, in_enemy_zone=False, successful_double=False, reward_fac
     raise ValueError("unknown stage")
 
 
-def s3(
+def improved_item(
     *,
     stage,
     crew=None,
@@ -159,7 +173,7 @@ def s3(
     }
 
 
-def s4(*, board_format, doors_destroyed=0, centre_gap=None, wounds_lost=0, reward_faces=None):
+def terrain_damage(*, board_format, doors_destroyed=0, centre_gap=None, wounds_lost=0, reward_faces=None):
     if board_format == "walled":
         return _standing(_count(doors_destroyed) >= 3, reward_faces)
     if board_format != "open":
@@ -175,11 +189,11 @@ def s4(*, board_format, doors_destroyed=0, centre_gap=None, wounds_lost=0, rewar
     }
 
 
-def s5(*, casualties_excluding_fled, reward_faces=None):
+def five_casualties(*, casualties_excluding_fled, reward_faces=None):
     return _standing(_count(casualties_excluding_fled) >= 5, reward_faces, add=1)
 
 
-def s6(
+def place_token(
     *,
     stage,
     enemy_crew=None,
@@ -188,6 +202,7 @@ def s6(
     successful_basic=False,
     placed=False,
     ever_incapacitated_or_removed=False,
+    bonus_requires_placement=None,
     reward_faces=None,
 ):
     if stage == "setup":
@@ -195,11 +210,15 @@ def s6(
     if stage == "action":
         return _standing(_flag(base_contact_with_assigned) and _flag(successful_basic), reward_faces)
     if stage == "battle_end":
-        return _standing(_flag(placed) and not _flag(ever_incapacitated_or_removed), reward_faces)
+        if _flag(ever_incapacitated_or_removed):
+            return _standing(False, reward_faces)
+        if not _flag(placed) and bonus_requires_placement is None:
+            return {"unresolved": "supplement_without_placement"}
+        return _standing(placed or not _flag(bonus_requires_placement), reward_faces)
     raise ValueError("unknown stage")
 
 
-def s7(*, site_kind, own_zone_distance, enemy_distances=None, enemies_on_tile=None, reward_faces=None):
+def hold_site(*, site_kind, own_zone_distance, enemy_distances=None, enemies_on_tile=None, reward_faces=None):
     if site_kind == "feature":
         empty = all(_distance(v) > 6 for v in enemy_distances)
     elif site_kind == "tile":
@@ -209,17 +228,17 @@ def s7(*, site_kind, own_zone_distance, enemy_distances=None, enemies_on_tile=No
     return _standing(_distance(own_zone_distance) >= 12 and empty, reward_faces)
 
 
-def s8(*, own_in_enemy_zone, reward_faces=None):
+def four_in_zone(*, own_in_enemy_zone, reward_faces=None):
     return _standing(_count(own_in_enemy_zone) >= 4, reward_faces, 6)
 
 
-def s9(*, own_unit_removed_enemy_senior, enemy_seniors_on_board, reward_faces=None):
+def remove_seniors(*, own_unit_removed_enemy_senior, enemy_seniors_on_board, reward_faces=None):
     return _standing(
         _flag(own_unit_removed_enemy_senior) and _count(enemy_seniors_on_board) == 0, reward_faces, 6
     )
 
 
-def s10(
+def caused_falls(
     *,
     stage,
     own_action_caused_pit=False,
@@ -235,11 +254,11 @@ def s10(
     raise ValueError("unknown stage")
 
 
-def s11(*, enemy_removed_unarmed, enemy_senior, reward_faces=None):
+def unarmed_removal(*, enemy_removed_unarmed, enemy_senior, reward_faces=None):
     return _standing(_flag(enemy_removed_unarmed), reward_faces, 6 if _flag(enemy_senior) else 3)
 
 
-def s12(*, enemy_trainees, line_values, removed_by_own, matched_lowest=None, reward_faces=None):
+def clear_trainees(*, enemy_trainees, line_values, removed_by_own, matched_lowest=None, reward_faces=None):
     trainees = set(_unit_ids(enemy_trainees))
     removed = set(_unit_ids(removed_by_own))
     if trainees:
@@ -265,12 +284,12 @@ def s12(*, enemy_trainees, line_values, removed_by_own, matched_lowest=None, rew
     return _standing(targets <= removed, reward_faces, 6)
 
 
-def s13(*, won, rounds, reward_faces=None):
+def fast_win(*, won, rounds, reward_faces=None):
     n = _count(rounds)
     return _standing(_flag(won) and n <= 10, reward_faces, 6, 2 if n <= 5 else 1)
 
 
-def h1(
+def random_enemy(
     *,
     stage,
     enemy_crew=None,
@@ -288,7 +307,7 @@ def h1(
     raise ValueError("unknown stage")
 
 
-def h2(
+def protect_junior(
     *,
     stage,
     trainees=None,
@@ -309,7 +328,7 @@ def h2(
     raise ValueError("unknown stage")
 
 
-def h3(
+def hidden_object(
     *,
     board_format,
     unsearched,
@@ -333,7 +352,7 @@ def h3(
     return {"searched": True, "found": found, **_currency(found, reward_faces, count=2)}
 
 
-def h4(*, contact_hits, enemy_commander, attacker_commander, elect_waive, reward_faces=None):
+def waive_wounds(*, contact_hits, enemy_commander, attacker_commander, elect_waive, reward_faces=None):
     ok = _count(contact_hits) > 0 and _flag(enemy_commander) and _flag(elect_waive)
     return {
         "end_attack_before_wounds": ok,
@@ -341,39 +360,56 @@ def h4(*, contact_hits, enemy_commander, attacker_commander, elect_waive, reward
     }
 
 
-def h5(*, distinct_enemies_panicked_by_own, reward_faces=None):
+def panic_total(*, distinct_enemies_panicked_by_own, reward_faces=None):
     n = _count(distinct_enemies_panicked_by_own)
     return _currency(n >= 2, reward_faces, 6 if n >= 3 else 3)
 
 
-def h6(*, stage, ordinary_cover_modifier=None, won=False, own_casualties=0, reward_faces=None):
+def exposed_crew(
+    *,
+    stage,
+    ordinary_cover_modifier=None,
+    other_hit_modifier=None,
+    reduce_other_penalties=None,
+    won=False,
+    own_casualties=0,
+    reward_faces=None,
+):
     if stage == "coverage":
         if type(ordinary_cover_modifier) is not int or ordinary_cover_modifier > 0:
             raise ValueError("supply a nonpositive modifier")
         return {"cover_modifier": min(0, ordinary_cover_modifier + 1)}
+    if stage == "other_penalty":
+        if type(other_hit_modifier) is not int or other_hit_modifier >= 0:
+            raise ValueError("supply a negative hit modifier")
+        if reduce_other_penalties is None:
+            return {"unresolved": "penalty_outside_cover"}
+        return {"hit_modifier": other_hit_modifier + int(_flag(reduce_other_penalties))}
     if stage == "battle_end":
         return _currency(_flag(won), reward_faces, count=3 if _count(own_casualties) == 0 else 2)
     raise ValueError("unknown stage")
 
 
-def h7(*, base_contact_enemy, completed_basic, enemy_senior, reward_faces=None):
+def collect_in_contact(*, base_contact_enemy, completed_basic, enemy_senior, reward_faces=None):
     return _currency(
         _flag(base_contact_enemy) and _flag(completed_basic), reward_faces, 6 if _flag(enemy_senior) else 3
     )
 
 
-def h8(*, enemy_removed_under_falling_unit, enemy_senior, reward_faces=None):
+def falling_recipient(*, enemy_removed_under_falling_unit, enemy_senior, reward_faces=None):
     return _currency(
         _flag(enemy_removed_under_falling_unit), reward_faces, count=3 if _flag(enemy_senior) else 2
     )
 
 
-def h9(*, injury_faces, reward_faces=None):
+def injury_pool(*, injury_faces, reward_faces=None):
     faces = [d6(f) for f in injury_faces]
     return _currency(len(faces) >= 3 and 6 in faces, reward_faces)
 
 
-def h10(*, enemy_removed, enemy_saw_actor, enemy_saw_recipient, contact_item, reward_faces=None):
+def unwitnessed_removal(
+    *, enemy_removed, enemy_saw_actor, enemy_saw_recipient, contact_item, reward_faces=None
+):
     return _currency(
         _flag(enemy_removed) and not _flag(enemy_saw_actor) and not _flag(enemy_saw_recipient),
         reward_faces,
@@ -381,13 +417,13 @@ def h10(*, enemy_removed, enemy_saw_actor, enemy_saw_recipient, contact_item, re
     )
 
 
-def h11(*, qualifying_weapons_fired, wounds_caused, reward_faces=None):
+def unsuccessful_volley(*, qualifying_weapons_fired, wounds_caused, reward_faces=None):
     return _currency(
         _count(qualifying_weapons_fired) >= 5 and _count(wounds_caused) == 0, reward_faces, count=2
     )
 
 
-def h12(
+def follow_target(
     *,
     stage,
     enemy_crew=None,
@@ -409,7 +445,7 @@ def h12(
     raise ValueError("unknown stage")
 
 
-def h13(*, casualties, reward_faces):
+def treatment_income(*, casualties, reward_faces):
     if set(casualties) != set(reward_faces):
         raise ValueError("provide face or null for each casualty")
     total = 0
@@ -422,7 +458,7 @@ def h13(*, casualties, reward_faces):
     return {"currency": total}
 
 
-def c1(
+def limited_command(
     *,
     stage,
     visible_friendly=None,
@@ -444,7 +480,7 @@ def c1(
     raise ValueError("unknown stage")
 
 
-def c2(
+def injured_start(
     *,
     stage,
     crew=None,
@@ -472,7 +508,7 @@ def c2(
     raise ValueError("unknown stage")
 
 
-def c3(*, stage, noncrew=None, face=None, drawn=None, lost=False):
+def added_reserves(*, stage, noncrew=None, face=None, drawn=None, lost=False):
     if stage == "battle_end":
         return {"suppress_all_game_experience": _flag(lost)}
     if stage != "round_start":
@@ -489,7 +525,7 @@ def c3(*, stage, noncrew=None, face=None, drawn=None, lost=False):
     return {"place_in_own_zone_and_add_to_crew": chosen}
 
 
-def c4(*, stage, incoming_ranged_damage=None, surviving_crew=None, reward_faces=None):
+def reserve_supply(*, stage, incoming_ranged_damage=None, surviving_crew=None, reward_faces=None):
     if stage == "play":
         return {"may_retry_failed_supply": True, "ranged_hit_damage": _count(incoming_ranged_damage) + 1}
     if stage == "battle_end":
@@ -497,7 +533,9 @@ def c4(*, stage, incoming_ranged_damage=None, surviving_crew=None, reward_faces=
     raise ValueError("unknown stage")
 
 
-def c5(*, stage, composure=None, won=False, own_casualties=0, eligible_members=None, reward_faces=None):
+def reduced_composure(
+    *, stage, composure=None, won=False, own_casualties=0, eligible_members=None, reward_faces=None
+):
     if stage == "play":
         return {"composure_target": min(12, _count(composure) + 2)}
     if stage == "battle_end":
@@ -507,7 +545,7 @@ def c5(*, stage, composure=None, won=False, own_casualties=0, eligible_members=N
     raise ValueError("unknown stage")
 
 
-def c6(*, stage, surviving_crew=None, reward_faces=None):
+def opposing_priority(*, stage, surviving_crew=None, reward_faces=None):
     if stage == "predeployment":
         return {
             "deploy_entire_side_first": True,
@@ -519,7 +557,7 @@ def c6(*, stage, surviving_crew=None, reward_faces=None):
     raise ValueError("unknown stage")
 
 
-def c7(
+def reverse_line(
     *,
     stage,
     first_line_casualty=False,
@@ -548,11 +586,11 @@ def once_per_unit(*, unit, qualifies, already_awarded):
     return {"unit_xp": int(new), "awarded": paid + [unit] if new else paid}
 
 
-def c8(*, unit, successful_finisher, already_awarded):
+def finish_once(*, unit, successful_finisher, already_awarded):
     return once_per_unit(unit=unit, qualifies=successful_finisher, already_awarded=already_awarded)
 
 
-def c9(*, stage, rank, removed=False, reward_faces=None):
+def block_group(*, stage, rank, removed=False, reward_faces=None):
     if rank not in ("commander", "deputy"):
         return {"eligible": False}
     if stage == "first_senior_activation":
@@ -562,7 +600,7 @@ def c9(*, stage, rank, removed=False, reward_faces=None):
     raise ValueError("unknown stage")
 
 
-def c10(
+def crowded_contact(
     *,
     stage,
     models_contacted=0,
@@ -574,6 +612,8 @@ def c10(
     if stage == "contact":
         return _xp(_count(models_contacted) >= 2, reward_faces)
     if stage == "end_activation":
+        if _flag(revealed_this_activation) and _count(enemies_contacted) == 0:
+            return {"unresolved": "no_enemies_contacted_for_supplement"}
         return _xp(
             _flag(revealed_this_activation)
             and _count(enemies_contacted) > 0
@@ -583,16 +623,18 @@ def c10(
     raise ValueError("unknown stage")
 
 
-def c11(*, unit, rallied, already_awarded):
+def rally_once(*, unit, rallied, already_awarded):
     return once_per_unit(unit=unit, qualifies=rallied, already_awarded=already_awarded)
 
 
-def c12(*, unit, cleared_pit, survived_damaging_fall, survived_potentially_damaging_hazard, already_awarded):
+def hazard_once(
+    *, unit, cleared_pit, survived_damaging_fall, survived_potentially_damaging_hazard, already_awarded
+):
     ok = any(_flag(x) for x in (cleared_pit, survived_damaging_fall, survived_potentially_damaging_hazard))
     return once_per_unit(unit=unit, qualifies=ok, already_awarded=already_awarded)
 
 
-def c13(*, stage, injury_pairs=None, alive_crew=None, reward_faces=None):
+def ignore_minor(*, stage, injury_pairs=None, alive_crew=None, reward_faces=None):
     if stage == "minor":
         return {"ignore_minor_injury_effects": True}
     if stage == "persistent":
@@ -605,11 +647,11 @@ def c13(*, stage, injury_pairs=None, alive_crew=None, reward_faces=None):
     raise ValueError("unknown stage")
 
 
-def d1(*, distinct_enemy_incapacitated_or_removed_this_round):
+def round_casualties(*, distinct_enemy_incapacitated_or_removed_this_round):
     return _tactic(_count(distinct_enemy_incapacitated_or_removed_this_round) >= 4)
 
 
-def d2(*, enemy_contact_casualty, visible_to_own_allies, nearest_own_ally_gap=None):
+def isolated_contact(*, enemy_contact_casualty, visible_to_own_allies, nearest_own_ally_gap=None):
     return _tactic(
         _flag(enemy_contact_casualty)
         and not _flag(visible_to_own_allies)
@@ -617,7 +659,7 @@ def d2(*, enemy_contact_casualty, visible_to_own_allies, nearest_own_ally_gap=No
     )
 
 
-def d3(*, enemy_crew, incapacitated, removed, reserves):
+def half_absent(*, enemy_crew, incapacitated, removed, reserves):
     crew = set(_unit_ids(enemy_crew))
     affected = set(_unit_ids(incapacitated)) | set(_unit_ids(removed)) | set(_unit_ids(reserves))
     if not affected <= crew:
@@ -625,12 +667,12 @@ def d3(*, enemy_crew, incapacitated, removed, reserves):
     return _tactic(bool(crew) and len(affected) * 2 >= len(crew))
 
 
-def d4(*, resolve_rating, faces, roll_modifier=0):
+def failed_resolve(*, resolve_rating, faces, roll_modifier=0):
     result = characteristic("t.resolve", resolve_rating, faces, roll_modifier=roll_modifier)
     return _tactic(not result["passed"] and result["total"] >= 10)
 
 
-def d5(
+def three_sites(
     *,
     stage,
     site_ids=None,
@@ -661,7 +703,9 @@ def d5(
     return {"successful_sites": sorted(done), **_tactic(done == all_sites)}
 
 
-def d6card(*, stage, qualifying_removal, previous_qualifying, face=None, repeat_reading=None):
+def cumulative_search(
+    *, stage, qualifying_removal, previous_qualifying, face=None, repeat_reading=None, elect_draw=True
+):
     if not _flag(qualifying_removal):
         return _tactic(False)
     if stage not in ("first", "later"):
@@ -670,10 +714,10 @@ def d6card(*, stage, qualifying_removal, previous_qualifying, face=None, repeat_
         return {"unresolved": "later_attempt_not_explicit"}
     if stage == "later" and not _flag(repeat_reading):
         return _tactic(False)
-    return _tactic(d6(face) + _count(previous_qualifying) >= 6)
+    return _optional_tactic(d6(face) + _count(previous_qualifying) >= 6, elect_draw)
 
 
-def d7(*, enemy_on_board, enemy_prone, empty_counts=None):
+def all_prone(*, enemy_on_board, enemy_prone, empty_counts=None):
     board = set(_unit_ids(enemy_on_board))
     prone = set(_unit_ids(enemy_prone))
     if not prone <= board:
@@ -683,7 +727,7 @@ def d7(*, enemy_on_board, enemy_prone, empty_counts=None):
     return _tactic((bool(board) or _flag(empty_counts)) and board == prone)
 
 
-def d8(
+def record_and_exit(
     *,
     stage,
     gap_to_commander=None,
@@ -700,8 +744,16 @@ def d8(
     raise ValueError("unknown stage")
 
 
-def d9(
-    *, stage, crew=None, drawn=None, count=0, assigned_carrier=False, completed_double=False, centre_gap=None
+def centre_counter(
+    *,
+    stage,
+    crew=None,
+    drawn=None,
+    count=0,
+    assigned_carrier=False,
+    completed_double=False,
+    centre_gap=None,
+    elect_draw=True,
 ):
     if stage == "setup":
         return assign(crew, drawn)
@@ -709,30 +761,35 @@ def d9(
     if stage == "casualty":
         return {"trigger_area_hazard_at_carrier": _flag(assigned_carrier) and n < 3}
     if stage == "action":
+        if n >= 3:
+            return {"count": n, "completed": True, "tactic": None}
         total = n + int(_flag(assigned_carrier) and _flag(completed_double) and _distance(centre_gap) <= 6)
-        return {"count": total, **_tactic(total >= 3)}
+        return {"count": total, **_optional_tactic(total == 3, elect_draw)}
     raise ValueError("unknown stage")
 
 
-def d10(*, base_contact, rank, completed_basic, resolve_rating, faces, reward_faces=None):
-    ok = _flag(base_contact) and rank in ("line", "trainee") and _flag(completed_basic)
+def induce_exit(
+    *, base_contact, rank, completed_basic, resolve_rating, faces, reward_faces=None, trainee_exits=None
+):
+    ok = _flag(base_contact) and rank in ("line", "specialist", "trainee") and _flag(completed_basic)
     if not ok:
         return _tactic(False)
     success = not characteristic("t.resolve", resolve_rating, faces)["passed"]
-    return {
-        "remove_without_casualty": success,
-        **_tactic(success),
-        **(
-            {"opposing_currency": 10 * _sum(reward_faces, 1, 3)}
-            if success and reward_faces is not None
-            else {"request": "opposing_currency_d3"}
-            if success
-            else {}
-        ),
-    }
+    if not success:
+        return {"remove_without_casualty": False, **_tactic(False)}
+    result = _tactic(True)
+    if rank == "trainee" and trainee_exits is None:
+        result["unresolved"] = "withdrawal_of_bribed_trainee"
+    else:
+        result["remove_without_casualty"] = rank != "trainee" or _flag(trainee_exits)
+    if reward_faces is None:
+        result["request"] = "opposing_currency_d3"
+    else:
+        result["opposing_currency"] = 10 * _sum(reward_faces, 1, 3)
+    return result
 
 
-def d11(*, stage, crew=None, drawn=None, assigned_in_enemy_zone=False, elect_exit=False):
+def courier_round(*, stage, crew=None, drawn=None, assigned_in_enemy_zone=False, elect_exit=False):
     if stage == "setup":
         return assign(crew, drawn)
     if stage == "round_end":
@@ -741,7 +798,7 @@ def d11(*, stage, crew=None, drawn=None, assigned_in_enemy_zone=False, elect_exi
     raise ValueError("unknown stage")
 
 
-def d12(*, stage, zone_gap=None, incapacitated_gaps=None):
+def three_incapacitated(*, stage, zone_gap=None, incapacitated_gaps=None):
     if stage == "setup":
         return {"valid": _distance(zone_gap) >= 12}
     if stage == "battle":
@@ -749,7 +806,7 @@ def d12(*, stage, zone_gap=None, incapacitated_gaps=None):
     raise ValueError("unknown stage")
 
 
-def d13(
+def selected_casualty(
     *,
     stage,
     crew=None,
@@ -768,10 +825,66 @@ def d13(
 
 
 HANDLERS = {
-    "spades": (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13),
-    "hearts": (h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13),
-    "clubs": (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13),
-    "diamonds": (d1, d2, d3, d4, d5, d6card, d7, d8, d9, d10, d11, d12, d13),
+    "spades": (
+        zone_streak,
+        zone_total,
+        improved_item,
+        terrain_damage,
+        five_casualties,
+        place_token,
+        hold_site,
+        four_in_zone,
+        remove_seniors,
+        caused_falls,
+        unarmed_removal,
+        clear_trainees,
+        fast_win,
+    ),
+    "hearts": (
+        random_enemy,
+        protect_junior,
+        hidden_object,
+        waive_wounds,
+        panic_total,
+        exposed_crew,
+        collect_in_contact,
+        falling_recipient,
+        injury_pool,
+        unwitnessed_removal,
+        unsuccessful_volley,
+        follow_target,
+        treatment_income,
+    ),
+    "clubs": (
+        limited_command,
+        injured_start,
+        added_reserves,
+        reserve_supply,
+        reduced_composure,
+        opposing_priority,
+        reverse_line,
+        finish_once,
+        block_group,
+        crowded_contact,
+        rally_once,
+        hazard_once,
+        ignore_minor,
+    ),
+    "diamonds": (
+        round_casualties,
+        isolated_contact,
+        half_absent,
+        failed_resolve,
+        three_sites,
+        cumulative_search,
+        all_prone,
+        record_and_exit,
+        centre_counter,
+        induce_exit,
+        courier_round,
+        three_incapacitated,
+        selected_casualty,
+    ),
 }
 RULES = {id_for(s, i): fn for s, fns in HANDLERS.items() for i, fn in enumerate(fns, 1)}
 RULES["m.campaign_private_draw"] = deal

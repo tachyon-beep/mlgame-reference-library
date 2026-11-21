@@ -2754,5 +2754,52 @@
       138,
       152
     ]
+  },
+  {
+    "rule": "m.market_template_precedence",
+    "pages": [
+      151,
+      225
+    ],
+    "inputs": {
+      "roster_listing": {
+        "offer": {
+          "credits": 5,
+          "item_id": "sidearm"
+        },
+        "permitted_by_listing": true
+      },
+      "market_listing": {
+        "quoted_price": 10
+      }
+    },
+    "expected": {
+      "listing": {
+        "credits": 5,
+        "item_id": "sidearm"
+      },
+      "unit_card_item_value": 5
+    }
+  },
+  {
+    "rule": "m.market_template_precedence",
+    "pages": [
+      151,
+      225
+    ],
+    "inputs": {
+      "roster_listing": null,
+      "market_listing": {
+        "price": "2d6_times_10",
+        "quoted_price": 60
+      }
+    },
+    "expected": {
+      "listing": {
+        "price": "2d6_times_10",
+        "quoted_price": 60
+      },
+      "unit_card_item_value": 60
+    }
   }
 ]

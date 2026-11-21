@@ -1,0 +1,888 @@
+{
+  "scope_review": {
+    "audit": "Independent whole-book scope and edge-case review",
+    "checked_utc": "2026-11-21T02:25:26.430571+00:00",
+    "provenance": {
+      "pdf": "rules/necromunda_Official-Rules.pdf",
+      "edition": "7.03",
+      "sha256": "2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78",
+      "canonical_hashes": {
+        "coverage.csv": "6f82f31f71eb255a8c7c5d85435de436750a4c635e52660c56ea0a176b077aa9",
+        "mechanics.json": "3041da5d772ba468ec3f0fdbcded560ecfaba606a8471b5a74e104781bb628ca",
+        "source-index.csv": "0742e58ac34b11f6c77f7703de66d8966c43c3c42c19f2ac1231a30d9cbd2c69"
+      },
+      "method": "Re-read selected original PDF page streams and character maps. Independently selected thresholds, tie states and costs, called the registered public procedures, and compared projected outputs with source-derived expectations. Searched all ledger spans and indexed references for structural drift.",
+      "direct_pdf_pages": [
+        1,
+        2,
+        19,
+        26,
+        49,
+        133,
+        198,
+        199,
+        201,
+        243,
+        297,
+        298,
+        302,
+        303,
+        320,
+        327,
+        337,
+        407,
+        425,
+        434,
+        466,
+        481,
+        490
+      ],
+      "decoded_page_hashes": {
+        "1": "e7564844d2d491d8c394b8b2748401ee518542f58031b6152b3c3ecb5f48487e",
+        "2": "d4f40d250081786612b58f1bb8cc2f35f91f94e3ed406e3e0713765c5f7e0dc7",
+        "19": "4fb4615faafb8ed91543541d4227233ea932ba0414a2f38ce7bebee60ec3364a",
+        "26": "101f38aa1ccbef99c032ed88f9d274b671e947bdd5406cebf5647ff7a67f6510",
+        "49": "0b7c2e291863d37710ed6ac979c9fc2f2f5aecb2a74a78264d0df4d4042d0dc1",
+        "133": "342b5449d8f21789f4f5892f203dbeb0ecee11c39f7d3e55c13e6a9b31c9c515",
+        "198": "9829c42855e3ff099ddfac18d76d199d2a377b3754c1b3f0343bba7a7d67a599",
+        "199": "c04df6c93407be379387a90fedcfec18596c04d2f0abf5c23c154fffcd2ca240",
+        "201": "ca697fee6f843758463bb70f6cdf06d11b09b80f56f083277255cc2409d73a0f",
+        "243": "ad5094e03b19e34984d6ed1ef4fe1ece45252d1c2a0e13abc9c9d066676f1a1e",
+        "297": "19e2dda37ba5e2b59ae356977d0cbee0241cb8b487f78fa8e40469e245719e94",
+        "298": "8baef1d94bc0c949f2cb34702c3cd09f91c835e8ff57e3a3bfabbed00f88986e",
+        "302": "cc8047f51b92a05698db8571e1df94cc908839531eacca2f266b799a035e3b9b",
+        "303": "4366cc8a19dc19001989ac4ae38df3b195fe67d3475d4fcd2764af8a6c148df0",
+        "320": "6978398a4a944f0ba8c6fa1539c34a7918d24a042baff97c119efd69befe288d",
+        "327": "ce0b0aa0252ddc9f9383554696841d0c0e3ea81921c0214418dcf1446c274db1",
+        "337": "80bfc08cd2cf20758cb189da623267da473adc2806df0f18819f1cef5df019b0",
+        "407": "f4c57281765b618b54ae11d8585371caa7f9990d5909a8092dd3beb3162dd568",
+        "425": "8584e9906c35b0a4645c1a1d2b41207dc5e76c93b95146e00b743e4ff58d3168",
+        "434": "2392a034cbd0223ae8c6edb261a14a6b6a6d6c22a8527faa2c798d42c9f4d749",
+        "466": "56071eab7c7e2b343b9fafb8a3a3f4abbabb85f6c75853a7844edbc174ac0dc6",
+        "481": "7ed025bc35604433961eb29f13a80a08fe45eb7fddbe44425a8340f0d1fae64b",
+        "490": "28747670cc2ed82bdf45bec483d21531f88a46cf42c90d2f3956500ea8911a2f"
+      }
+    },
+    "coverage": {
+      "page_count": 490,
+      "missing_pages": [],
+      "overlapping_pages": [],
+      "active_pages_without_mechanic": [],
+      "ledger_to_source_index_differences": [],
+      "sections": [
+        {
+          "section": "Front",
+          "first": 1,
+          "last": 5,
+          "spans": 2,
+          "statuses": {
+            "reference": 2
+          }
+        },
+        {
+          "section": "I",
+          "first": 6,
+          "last": 95,
+          "spans": 31,
+          "statuses": {
+            "complete": 31
+          }
+        },
+        {
+          "section": "II",
+          "first": 96,
+          "last": 136,
+          "spans": 7,
+          "statuses": {
+            "complete": 7
+          }
+        },
+        {
+          "section": "III",
+          "first": 137,
+          "last": 262,
+          "spans": 16,
+          "statuses": {
+            "complete": 16
+          }
+        },
+        {
+          "section": "IV",
+          "first": 263,
+          "last": 318,
+          "spans": 7,
+          "statuses": {
+            "complete": 7
+          }
+        },
+        {
+          "section": "V",
+          "first": 319,
+          "last": 324,
+          "spans": 2,
+          "statuses": {
+            "complete": 2
+          }
+        },
+        {
+          "section": "VI",
+          "first": 325,
+          "last": 405,
+          "spans": 15,
+          "statuses": {
+            "complete": 15
+          }
+        },
+        {
+          "section": "VII",
+          "first": 406,
+          "last": 418,
+          "spans": 5,
+          "statuses": {
+            "complete": 5
+          }
+        },
+        {
+          "section": "VIII",
+          "first": 419,
+          "last": 433,
+          "spans": 3,
+          "statuses": {
+            "complete": 3
+          }
+        },
+        {
+          "section": "IX",
+          "first": 434,
+          "last": 489,
+          "spans": 5,
+          "statuses": {
+            "historical": 5
+          }
+        },
+        {
+          "section": "X",
+          "first": 490,
+          "last": 490,
+          "spans": 1,
+          "statuses": {
+            "reference": 1
+          }
+        }
+      ],
+      "historical_rule_references": {
+        "m.scenario_scale_wall": [
+          26,
+          466
+        ]
+      },
+      "qualification": "A complete page index and matching ID sets check the ledger against known records. Checking every printed clause against this release was outside this independent sample."
+    },
+    "historical_checks": [
+      {
+        "pages": [
+          26,
+          466
+        ],
+        "rules": [
+          "m.scenario_scale_wall"
+        ],
+        "finding": "The active page 26 conditional action directs the reader to the historical scenario for its application. The active record limits itself to the conditional climb.",
+        "disposition": "retain_scoped_cross_reference"
+      },
+      {
+        "pages": [
+          327,
+          434,
+          481
+        ],
+        "rules": [
+          "m.patrol_move"
+        ],
+        "finding": "Page 434 marks the old section outdated. Legacy tied sentry movement only rotates the sentry; the active rule also directs the defender to take a move action.",
+        "disposition": "historical_only_for_legacy_form"
+      },
+      {
+        "pages": [
+          1,
+          2,
+          490
+        ],
+        "rules": [],
+        "finding": "The cover/edition history and release log identify the supplied revision. The final page catalogs version changes.",
+        "disposition": "bibliographic_only"
+      }
+    ],
+    "findings": [
+      {
+        "id": "scope-001",
+        "severity": "material",
+        "pages": [
+          297,
+          298,
+          302,
+          303
+        ],
+        "rules": [
+          "m.partnership_group_slot",
+          "m.delegate_importer_party",
+          "m.delegate_workshop_party"
+        ],
+        "scope": "Alternative partner groups by partner family",
+        "evidence": "The optional importer crew on page 297 has four members in the page 302 table. The companion workshop offer on page 298 has five on page 303. Both take one crew slot.",
+        "at_discovery": "A scalar count of five covered both groups; the record precondition restricted the offer to the substitute-equipment partner.",
+        "observed": {
+          "parameters": {
+            "workshop": 5,
+            "importers": 4
+          },
+          "conditions": [
+            "The side has an active importer or workshop partnership."
+          ]
+        },
+        "disposition": "corrected_in_canonical",
+        "action": "Use partner-keyed counts and make the activation condition encompass either partner."
+      },
+      {
+        "id": "scope-002",
+        "severity": "documentation",
+        "pages": [
+          6,
+          7,
+          8,
+          55
+        ],
+        "rules": [],
+        "scope": "Coverage ledger completion semantics",
+        "evidence": "The pending field in completed rows sometimes narrates finished checks. Page 55 records the 29 rows checked, while other complete spans leave that field empty.",
+        "observed": {
+          "complete_spans_with_nonempty_pending": 49,
+          "start_pages": [
+            6,
+            9,
+            11,
+            15,
+            17,
+            19,
+            21,
+            23,
+            27,
+            30,
+            36,
+            43,
+            45,
+            47,
+            49,
+            50,
+            52,
+            55,
+            56,
+            62,
+            63,
+            66,
+            70,
+            71,
+            74,
+            78,
+            79,
+            82,
+            83,
+            85,
+            90,
+            96,
+            97,
+            109,
+            117,
+            122,
+            125,
+            131,
+            319,
+            322,
+            325,
+            326,
+            327,
+            328,
+            329,
+            331,
+            337,
+            338,
+            344
+          ]
+        },
+        "disposition": "clarify_metadata",
+        "action": "Separate completed review notes from open work, or specify that this column also contains closure notes. Do not reopen coverage based solely on nonempty prose."
+      },
+      {
+        "id": "scope-003",
+        "severity": "scope_boundary",
+        "pages": [
+          19
+        ],
+        "rules": [
+          "m.priority_multiple"
+        ],
+        "scope": "Source-reviewed English versus executable coverage",
+        "evidence": "Page 19 includes priority ranking for three or more participants, with a roll-off solely within each tied subgroup. The source-index and English record represent it.",
+        "observed": {
+          "canonical_mechanics": 2208,
+          "registered_procedures": 1773,
+          "unregistered_count": 435,
+          "multiplayer_priority_registered": false
+        },
+        "disposition": "classification_only",
+        "action": "Use distinct counts and status fields for source review and executable coverage. The page ledger alone cannot certify executable parity."
+      }
+    ],
+    "computational_source_comparisons": [
+      {
+        "part": "I",
+        "pages": [
+          19
+        ],
+        "rule": "m.priority_duel",
+        "inputs": {
+          "previous_holder": null,
+          "pairs": [
+            [
+              4,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        "expected_fields": {
+          "holder": "B",
+          "pairs_used": 2
+        },
+        "observed": {
+          "holder": "B",
+          "pairs_used": 2
+        },
+        "status": "pass",
+        "source_boundary": "Opening tie consumes another pair."
+      },
+      {
+        "part": "I",
+        "pages": [
+          19
+        ],
+        "rule": "m.priority_duel",
+        "inputs": {
+          "previous_holder": "A",
+          "pairs": [
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        "expected_fields": {
+          "holder": "B",
+          "pairs_used": 1
+        },
+        "observed": {
+          "holder": "B",
+          "pairs_used": 1
+        },
+        "status": "pass",
+        "source_boundary": "A later tie passes priority to the other side."
+      },
+      {
+        "part": "I",
+        "pages": [
+          49
+        ],
+        "rule": "m.side_morale_test",
+        "inputs": {
+          "starting_size": 6,
+          "incapacitated": 1,
+          "casualties": 1,
+          "previously_failed": false,
+          "die": 4
+        },
+        "expected_fields": {
+          "failed": false
+        },
+        "observed": {
+          "total": 6,
+          "failed": false,
+          "dice_used": 1
+        },
+        "status": "pass",
+        "source_boundary": "Two losses are added to the die. Equality with the original six is sufficient to avoid failure."
+      },
+      {
+        "part": "I",
+        "pages": [
+          49
+        ],
+        "rule": "m.side_morale_test",
+        "inputs": {
+          "starting_size": 6,
+          "incapacitated": 1,
+          "casualties": 1,
+          "previously_failed": false,
+          "die": 5
+        },
+        "expected_fields": {
+          "failed": true
+        },
+        "observed": {
+          "total": 7,
+          "failed": true,
+          "dice_used": 1
+        },
+        "status": "pass",
+        "source_boundary": "Two losses are added to the die. Equality with the original six is sufficient to avoid failure."
+      },
+      {
+        "part": "II",
+        "pages": [
+          133
+        ],
+        "rule": "m.roster_template_support_cap",
+        "inputs": {
+          "standing": 9
+        },
+        "expected_fields": {
+          "capacity": 1
+        },
+        "observed": {
+          "capacity": 1
+        },
+        "status": "pass",
+        "source_boundary": "This roster uses a second support place at ten."
+      },
+      {
+        "part": "II",
+        "pages": [
+          133
+        ],
+        "rule": "m.roster_template_support_cap",
+        "inputs": {
+          "standing": 10
+        },
+        "expected_fields": {
+          "capacity": 2
+        },
+        "observed": {
+          "capacity": 2
+        },
+        "status": "pass",
+        "source_boundary": "This roster uses a second support place at ten."
+      },
+      {
+        "part": "III",
+        "pages": [
+          243
+        ],
+        "rule": "m.campaign_support_capacity",
+        "inputs": {
+          "standing": 9,
+          "counted_members": {},
+          "type_limits": {}
+        },
+        "expected_fields": {
+          "capacity": 2
+        },
+        "observed": {
+          "capacity": 2,
+          "remove_at_least": 0,
+          "type_removal_minimums": {}
+        },
+        "status": "pass",
+        "source_boundary": "Ordinary capacity has its second place at five, distinguishing the page 133 override."
+      },
+      {
+        "part": "III",
+        "pages": [
+          199
+        ],
+        "rule": "m.scarcity_weekly_advantage",
+        "inputs": {
+          "previous": "two",
+          "wins_one": 3,
+          "wins_two": 3
+        },
+        "expected_fields": {
+          "advantage": "two"
+        },
+        "observed": {
+          "advantage": "two"
+        },
+        "status": "pass",
+        "source_boundary": "At a tied weekly tally the incumbent keeps its benefit."
+      },
+      {
+        "part": "IV",
+        "pages": [
+          298
+        ],
+        "rule": "m.partnership_discount_substitute",
+        "inputs": {
+          "price": 120,
+          "rarity": 11,
+          "contact_trait": true
+        },
+        "expected_fields": {
+          "price": 95,
+          "rarity": 9,
+          "restricted_rating": 9,
+          "added_trait": "contact_risk"
+        },
+        "observed": {
+          "price": 95,
+          "rarity": 9,
+          "restricted_rating": 9,
+          "added_trait": "contact_risk"
+        },
+        "status": "pass",
+        "source_boundary": "The numerical example fixes the five-credit downward rounding. The contact property selects the contact-risk drawback."
+      },
+      {
+        "part": "V",
+        "pages": [
+          243,
+          320
+        ],
+        "rule": "m.campaign_support_capacity",
+        "inputs": {
+          "standing": 4,
+          "counted_members": {
+            "health": 2
+          },
+          "type_limits": {
+            "health": 2
+          },
+          "event_standing_loss": true
+        },
+        "expected_fields": {
+          "capacity": 1,
+          "remove_at_least": 0
+        },
+        "observed": {
+          "capacity": 1,
+          "remove_at_least": 0,
+          "type_removal_minimums": {}
+        },
+        "status": "pass",
+        "source_boundary": "At an event using standing as tiebreak, already purchased support survives a between-game standing loss."
+      },
+      {
+        "part": "VI",
+        "pages": [
+          327
+        ],
+        "rule": "m.patrol_move",
+        "inputs": {
+          "attacker_die": 3,
+          "defender_die": 3,
+          "scatter_facing": "east",
+          "final_facing": "north"
+        },
+        "expected_fields": {
+          "mover": "defender",
+          "move_actions": 1,
+          "move_required": true,
+          "initial_random_facing": "east",
+          "chosen_final_facing": "north"
+        },
+        "observed": {
+          "mover": "defender",
+          "move_actions": 1,
+          "move_required": true,
+          "initial_random_facing": "east",
+          "chosen_final_facing": "north",
+          "door_operations": []
+        },
+        "status": "pass",
+        "source_boundary": "Current sentry tie changes facing and requires the defender to take one move action. Page 481 legacy tie has different behavior."
+      },
+      {
+        "part": "VI",
+        "pages": [
+          337
+        ],
+        "rule": "m.presence_result",
+        "inputs": {
+          "on_board": [
+            1,
+            0
+          ]
+        },
+        "expected_fields": {
+          "winner": 0,
+          "status": "win"
+        },
+        "observed": {
+          "status": "win",
+          "winner": 0
+        },
+        "status": "pass",
+        "source_boundary": "At battle end the surviving side wins; simultaneous absence is expressly a draw."
+      },
+      {
+        "part": "VI",
+        "pages": [
+          337
+        ],
+        "rule": "m.presence_result",
+        "inputs": {
+          "on_board": [
+            0,
+            0
+          ]
+        },
+        "expected_fields": {
+          "winner": null,
+          "status": "draw"
+        },
+        "observed": {
+          "status": "draw",
+          "winner": null
+        },
+        "status": "pass",
+        "source_boundary": "At battle end the surviving side wins; simultaneous absence is expressly a draw."
+      },
+      {
+        "part": "VII",
+        "pages": [
+          407
+        ],
+        "rule": "m.proximity_trigger",
+        "inputs": {
+          "gap": 6,
+          "face": 6
+        },
+        "expected_fields": {
+          "attacks": true
+        },
+        "observed": {
+          "attacks": true,
+          "count": 1,
+          "contact_accuracy": 4,
+          "strength": 6,
+          "penetration": -2,
+          "damage": 3,
+          "reach": 6,
+          "displacement": true
+        },
+        "status": "pass",
+        "source_boundary": "Inside six inclusive, test strict superiority to distance with an automatic natural six."
+      },
+      {
+        "part": "VII",
+        "pages": [
+          407
+        ],
+        "rule": "m.proximity_trigger",
+        "inputs": {
+          "gap": 5,
+          "face": 5
+        },
+        "expected_fields": {
+          "attacks": false
+        },
+        "observed": {
+          "attacks": false
+        },
+        "status": "pass",
+        "source_boundary": "Inside six inclusive, test strict superiority to distance with an automatic natural six."
+      },
+      {
+        "part": "VII",
+        "pages": [
+          407
+        ],
+        "rule": "m.proximity_trigger",
+        "inputs": {
+          "gap": 6.01,
+          "face": null
+        },
+        "expected_fields": {
+          "attacks": false
+        },
+        "observed": {
+          "attacks": false
+        },
+        "status": "pass",
+        "source_boundary": "Inside six inclusive, test strict superiority to distance with an automatic natural six."
+      },
+      {
+        "part": "VIII",
+        "pages": [
+          425
+        ],
+        "rule": "m.compensation_draw",
+        "inputs": {
+          "own_rating": 400,
+          "opposing_rating": 799,
+          "regular_draws": 3,
+          "elect": true
+        },
+        "expected_fields": {
+          "eligible": false,
+          "compensation_draws": 0,
+          "ordinary_draws": 3
+        },
+        "observed": {
+          "eligible": false,
+          "ordinary_draws": 3,
+          "compensation_draws": 0
+        },
+        "status": "pass",
+        "source_boundary": "The compensation option begins at a gap of 400 and costs two normal draws."
+      },
+      {
+        "part": "VIII",
+        "pages": [
+          425
+        ],
+        "rule": "m.compensation_draw",
+        "inputs": {
+          "own_rating": 400,
+          "opposing_rating": 800,
+          "regular_draws": 2,
+          "elect": true
+        },
+        "expected_fields": {
+          "eligible": true,
+          "compensation_draws": 1,
+          "ordinary_draws": 0
+        },
+        "observed": {
+          "eligible": true,
+          "ordinary_draws": 0,
+          "compensation_draws": 1
+        },
+        "status": "pass",
+        "source_boundary": "The compensation option begins at a gap of 400 and costs two normal draws."
+      },
+      {
+        "part": "VIII",
+        "pages": [
+          425
+        ],
+        "rule": "m.compensation_draw",
+        "inputs": {
+          "own_rating": 400,
+          "opposing_rating": 800,
+          "regular_draws": 1,
+          "elect": true
+        },
+        "expected_fields": {
+          "eligible": false,
+          "compensation_draws": 0,
+          "ordinary_draws": 1
+        },
+        "observed": {
+          "eligible": false,
+          "ordinary_draws": 1,
+          "compensation_draws": 0
+        },
+        "status": "pass",
+        "source_boundary": "The compensation option begins at a gap of 400 and costs two normal draws."
+      }
+    ],
+    "summary": {
+      "edge_probes": 19,
+      "matched": 19,
+      "parts_with_computational_probes": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI",
+        "VII",
+        "VIII"
+      ]
+    }
+  },
+  "corrections": [
+    {
+      "rules": [
+        "m.partnership_group_slot"
+      ],
+      "pages": [
+        297,
+        298,
+        302,
+        303
+      ],
+      "result": "Corrected the eligible partnerships, separate triggers and member counts. One crew position covers four or five units according to the partner."
+    },
+    {
+      "rules": [
+        "m.campaign_link_distance",
+        "m.companion_skill_access"
+      ],
+      "pages": [
+        255,
+        259,
+        261
+      ],
+      "result": "Recorded alternative rally radii and the inconsistent skill-table die heading. Added executable tests at eight inches for both rally readings."
+    },
+    {
+      "rules": [
+        "m.hire_departure_pulse"
+      ],
+      "pages": [
+        240,
+        257
+      ],
+      "result": "Distinguished a casualty affecting the emitting hire from a casualty affecting a nearby owner. Added inside, outside and unmeasured owner-distance tests."
+    },
+    {
+      "rules": [
+        "m.holding_item",
+        "m.holding_recruit"
+      ],
+      "pages": [
+        153,
+        187
+      ],
+      "result": "Separated the two support-recruit eligibility regimes and added callable award, distribution, withdrawal and composition checks."
+    },
+    {
+      "rules": [
+        "m.market_template_precedence",
+        "m.market_list_225",
+        "m.market_list_230"
+      ],
+      "pages": [
+        100,
+        151,
+        225,
+        230
+      ],
+      "result": "Accepted the founding offer and resolved quote structures. Connected 28 ordinary price rows and all 30 restricted-market ammunition rows to the associated profile or required host."
+    },
+    {
+      "rules": [
+        "m.container_open_access",
+        "m.equipment_draw_identify",
+        "m.equipment_mobile_token_autonomous_move",
+        "m.status_item_access",
+        "m.status_item_sale",
+        "m.status_item_support_marker",
+        "m.unknown_device_advancement",
+        "m.unknown_device_assignment",
+        "m.protection_directional_plates"
+      ],
+      "result": "Applied glossary terms to rank, rating, posture and equipment descriptions."
+    },
+    {
+      "file": "coverage.csv",
+      "result": "Moved completion and source-qualification notes from the pending field to review_note for 49 completed ranges. Page search still displays these notes."
+    }
+  ],
+  "limits": [
+    "The review samples cited procedures. Its 19 passing boundary checks do not establish independent re-verification of every English mechanic.",
+    "Use the executable coverage command for rule-level implementation status. Historical material is indexed separately with a specific cross-edition reference."
+  ]
+}

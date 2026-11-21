@@ -231,7 +231,11 @@ def template_listing(*, roster_listing, market_listing):
     source = roster_listing if roster_listing is not None else market_listing
     if source is None:
         return {"available_listing": False}
-    return {"listing": dict(source), "unit_card_item_value": _count(source["price"])}
+    listing = source.get("offer", source)
+    for field in ("quoted_price", "credits", "price"):
+        if field in listing:
+            return {"listing": dict(listing), "unit_card_item_value": _count(listing[field])}
+    raise ValueError("Provide a founding offer or a resolved market quotation")
 
 
 def noncash(*, held_grants):

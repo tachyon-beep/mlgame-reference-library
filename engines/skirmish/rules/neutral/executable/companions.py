@@ -21,9 +21,16 @@ def include(owner_in_crew, elect):
     return {"deploy":taken,"may_exceed_crew_limit":taken,"activate_with_owner":taken}
 
 
-def distance(key, inches, broken, nerve_passed=None):
+def distance(key, inches, broken, nerve_passed=None, extended_rally=None):
     radius=PROFILES[key]["owner_radius"]
-    if _distance(inches)<=radius:
+    inches = _distance(inches)
+    broken = _flag(broken)
+    if broken and 3 < inches <= radius:
+        if extended_rally is None:
+            return {"request": "choose_rally_reading", "literal_radius": 3, "profile_radius": radius}
+        if not _flag(extended_rally):
+            return {"broken": True, "panic_destination": "owner"}
+    if inches<=radius:
         return {"broken":False,"automatic_rally":_flag(broken)}
     if nerve_passed is None and not broken:
         return {"request":"nerve_check","radius":radius}

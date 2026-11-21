@@ -1,0 +1,919 @@
+[
+  {
+    "rule": "m.companion_profile_prestige",
+    "pages": [
+      256
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": null,
+        "t.strength": 2,
+        "t.resistance": 2,
+        "t.reserve_points": 1,
+        "t.reflex": 2,
+        "t.attack_count": 1,
+        "t.command": 7,
+        "t.composure": 7,
+        "t.resolve": 8,
+        "t.reasoning": 8
+      },
+      "price": 0,
+      "listed_limit": 1,
+      "eligible_roster_or_role": "commander",
+      "availability": "rare_15",
+      "primary": "mobility",
+      "secondary": "concealment",
+      "owner_radius": 3,
+      "attacks": [],
+      "unarmed_only": true,
+      "extra": {
+        "flight": true,
+        "personal_save": 3,
+        "area_hit_minimum": 4
+      }
+    }
+  },
+  {
+    "rule": "m.companion_profile_sensor",
+    "pages": [
+      257
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 5,
+        "t.strength": 3,
+        "t.resistance": 3,
+        "t.reserve_points": 1,
+        "t.reflex": 3,
+        "t.attack_count": 1,
+        "t.command": 7,
+        "t.composure": 5,
+        "t.resolve": 6,
+        "t.reasoning": 4
+      },
+      "price": 100,
+      "listed_limit": 1,
+      "eligible_roster_or_role": "roster_099",
+      "availability": "rare_11",
+      "primary": "concealment",
+      "secondary": "mobility",
+      "owner_radius": 3,
+      "attacks": [
+        {
+          "range": "reach_2",
+          "strength": "strength+1",
+          "penetration": 0,
+          "damage": 1,
+          "ammo_target": null,
+          "properties": [
+            "electrical",
+            "extended_contact"
+          ]
+        }
+      ],
+      "unarmed_only": false,
+      "extra": {
+        "flight": true,
+        "sentry_spot_modifier": 1,
+        "pulse_strength": 1,
+        "pulse_radius": "D6"
+      }
+    }
+  },
+  {
+    "rule": "m.companion_profile_ritual_guard",
+    "pages": [
+      257
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": null,
+        "t.strength": 2,
+        "t.resistance": 2,
+        "t.reserve_points": 1,
+        "t.reflex": 2,
+        "t.attack_count": 1,
+        "t.command": 7,
+        "t.composure": 7,
+        "t.resolve": 6,
+        "t.reasoning": 7
+      },
+      "price": 25,
+      "listed_limit": 2,
+      "eligible_roster_or_role": "roster_125",
+      "availability": "common",
+      "primary": "concealment",
+      "secondary": "contact",
+      "owner_radius": 3,
+      "attacks": [],
+      "unarmed_only": true,
+      "extra": {
+        "full_rate_climb": true,
+        "personal_save": 3,
+        "area_hit_minimum": 4
+      }
+    }
+  },
+  {
+    "rule": "m.companion_profile_guard",
+    "pages": [
+      258
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": null,
+        "t.strength": 3,
+        "t.resistance": 3,
+        "t.reserve_points": 1,
+        "t.reflex": 4,
+        "t.attack_count": 1,
+        "t.command": 7,
+        "t.composure": 6,
+        "t.resolve": 8,
+        "t.reasoning": 8
+      },
+      "price": 100,
+      "listed_limit": 3,
+      "eligible_roster_or_role": "roster_105",
+      "availability": "rare_10",
+      "primary": "contact",
+      "secondary": "resolve",
+      "owner_radius": 3,
+      "attacks": [
+        {
+          "range": "contact",
+          "strength": "strength",
+          "penetration": -2,
+          "damage": 1,
+          "ammo_target": null,
+          "properties": [
+            "disarm"
+          ]
+        }
+      ],
+      "unarmed_only": false,
+      "extra": {
+        "sentry_spot_modifier": 1,
+        "protect_finisher": true
+      }
+    }
+  },
+  {
+    "rule": "m.companion_profile_climbing_guard",
+    "pages": [
+      258
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 5,
+        "t.strength": 2,
+        "t.resistance": 2,
+        "t.reserve_points": 1,
+        "t.reflex": 2,
+        "t.attack_count": 1,
+        "t.command": 7,
+        "t.composure": 8,
+        "t.resolve": 8,
+        "t.reasoning": 8
+      },
+      "price": 75,
+      "listed_limit": 3,
+      "eligible_roster_or_role": "roster_107",
+      "availability": "rare_10",
+      "primary": "concealment",
+      "secondary": "mobility",
+      "owner_radius": 3,
+      "attacks": [
+        {
+          "range": "contact",
+          "strength": null,
+          "penetration": 0,
+          "damage": 1,
+          "ammo_target": null,
+          "properties": [
+            "toxin"
+          ]
+        },
+        {
+          "range": "template",
+          "strength": 2,
+          "penetration": 0,
+          "damage": null,
+          "ammo_target": 6,
+          "properties": [
+            "limited_supply",
+            "binding"
+          ]
+        }
+      ],
+      "unarmed_only": false,
+      "extra": {
+        "full_rate_climb": true,
+        "charge_deterrence": true,
+        "capture_immune": true
+      }
+    }
+  },
+  {
+    "rule": "m.companion_profile_capture_bird",
+    "pages": [
+      259
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 8,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": null,
+        "t.strength": 2,
+        "t.resistance": 3,
+        "t.reserve_points": 1,
+        "t.reflex": 3,
+        "t.attack_count": 2,
+        "t.command": 9,
+        "t.composure": 7,
+        "t.resolve": 9,
+        "t.reasoning": 9
+      },
+      "price": 90,
+      "listed_limit": 2,
+      "eligible_roster_or_role": "all",
+      "availability": "restricted_11",
+      "primary": "mobility",
+      "secondary": "contact",
+      "owner_radius": 9,
+      "attacks": [
+        {
+          "range": "contact",
+          "strength": 3,
+          "penetration": -1,
+          "damage": 1,
+          "ammo_target": null,
+          "properties": [
+            "disarm",
+            "entangle"
+          ]
+        }
+      ],
+      "unarmed_only": false,
+      "extra": {
+        "flight": true
+      }
+    }
+  },
+  {
+    "rule": "m.companion_profile_power_linked_feline",
+    "pages": [
+      259
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 7,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 4,
+        "t.strength": 2,
+        "t.resistance": 2,
+        "t.reserve_points": 1,
+        "t.reflex": 2,
+        "t.attack_count": 1,
+        "t.command": 9,
+        "t.composure": 6,
+        "t.resolve": 6,
+        "t.reasoning": 7
+      },
+      "price": 120,
+      "listed_limit": 1,
+      "eligible_roster_or_role": "all",
+      "availability": "restricted_14",
+      "primary": "mobility",
+      "secondary": "concealment",
+      "owner_radius": 3,
+      "attacks": [
+        {
+          "range": "contact",
+          "strength": 2,
+          "penetration": 0,
+          "damage": 1,
+          "ammo_target": null,
+          "properties": []
+        }
+      ],
+      "unarmed_only": false,
+      "extra": {
+        "powers": [
+          "m.major_displace",
+          "ranged_item_gains_ignition_while_maintained",
+          "all_units_within_12_one_action_remainder_of_round",
+          "m.ability_force_supply_check",
+          "m.ability_induce_panic",
+          "m.ability_improve_mobility"
+        ]
+      }
+    }
+  },
+  {
+    "rule": "m.companion_profile_altered_guard",
+    "pages": [
+      260
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": null,
+        "t.strength": 3,
+        "t.resistance": 3,
+        "t.reserve_points": 1,
+        "t.reflex": 4,
+        "t.attack_count": 1,
+        "t.command": 8,
+        "t.composure": 6,
+        "t.resolve": 8,
+        "t.reasoning": 8
+      },
+      "price": 100,
+      "listed_limit": 1,
+      "eligible_roster_or_role": "all",
+      "availability": "restricted_10",
+      "primary": "contact",
+      "secondary": "resolve",
+      "owner_radius": 3,
+      "attacks": [
+        {
+          "range": "contact",
+          "strength": "strength",
+          "penetration": -1,
+          "damage": 1,
+          "ammo_target": null,
+          "properties": [
+            "rending"
+          ]
+        }
+      ],
+      "unarmed_only": false,
+      "extra": {}
+    }
+  },
+  {
+    "rule": "m.companion_profile_hazard_guard",
+    "pages": [
+      260
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": null,
+        "t.strength": 3,
+        "t.resistance": 3,
+        "t.reserve_points": 1,
+        "t.reflex": 3,
+        "t.attack_count": 1,
+        "t.command": 10,
+        "t.composure": 8,
+        "t.resolve": 10,
+        "t.reasoning": 9
+      },
+      "price": null,
+      "listed_limit": null,
+      "eligible_roster_or_role": null,
+      "availability": null,
+      "primary": "concealment",
+      "secondary": "mobility",
+      "owner_radius": 3,
+      "attacks": [
+        {
+          "range": "contact",
+          "strength": 3,
+          "penetration": 0,
+          "damage": 1,
+          "ammo_target": null,
+          "properties": [
+            "rear_bonus"
+          ]
+        }
+      ],
+      "unarmed_only": false,
+      "extra": {
+        "self_save": 4,
+        "incoming_ranged_modifier": -1,
+        "eligible_for_stray": false
+      }
+    }
+  },
+  {
+    "rule": "m.companion_profile_fall_feline",
+    "pages": [
+      261
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 7,
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": null,
+        "t.strength": 3,
+        "t.resistance": 3,
+        "t.reserve_points": 1,
+        "t.reflex": 2,
+        "t.attack_count": 2,
+        "t.command": 7,
+        "t.composure": 8,
+        "t.resolve": 7,
+        "t.reasoning": 8
+      },
+      "price": 120,
+      "listed_limit": 2,
+      "eligible_roster_or_role": "roster_101",
+      "availability": "rare_12",
+      "primary": "mobility",
+      "secondary": "concealment",
+      "owner_radius": 9,
+      "attacks": [
+        {
+          "range": "contact",
+          "strength": "strength",
+          "penetration": -1,
+          "damage": 2,
+          "ammo_target": null,
+          "properties": [
+            "injury_upgrade"
+          ]
+        }
+      ],
+      "unarmed_only": false,
+      "extra": {
+        "fall_impact_strength_modifier": -2
+      }
+    }
+  },
+  {
+    "rule": "m.companion_profile_hybrid_guard",
+    "pages": [
+      261
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 5,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": null,
+        "t.strength": 2,
+        "t.resistance": 2,
+        "t.reserve_points": 1,
+        "t.reflex": 2,
+        "t.attack_count": 1,
+        "t.command": 7,
+        "t.composure": 7,
+        "t.resolve": 6,
+        "t.reasoning": 7
+      },
+      "price": 25,
+      "listed_limit": 3,
+      "eligible_roster_or_role": "roster_132",
+      "availability": "common",
+      "primary": "concealment",
+      "secondary": "mobility",
+      "owner_radius": 3,
+      "attacks": [],
+      "unarmed_only": true,
+      "extra": {
+        "full_rate_climb": true,
+        "personal_save": 3,
+        "area_hit_minimum": 4,
+        "fall_skill": "m.skill_reduce_fall_distance"
+      }
+    }
+  },
+  {
+    "rule": "m.companion_profile_charging_bird",
+    "pages": [
+      262
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 6,
+        "t.strength": 3,
+        "t.resistance": 2,
+        "t.reserve_points": 1,
+        "t.reflex": 3,
+        "t.attack_count": 2,
+        "t.command": 8,
+        "t.composure": 7,
+        "t.resolve": 8,
+        "t.reasoning": 9
+      },
+      "price": 90,
+      "listed_limit": 2,
+      "eligible_roster_or_role": "roster_097",
+      "availability": "rare_12",
+      "primary": "resolve",
+      "secondary": "mobility",
+      "owner_radius": 3,
+      "attacks": [
+        {
+          "range": "contact",
+          "strength": "strength",
+          "penetration": -1,
+          "damage": 2,
+          "ammo_target": null,
+          "properties": [
+            "rending"
+          ]
+        }
+      ],
+      "unarmed_only": false,
+      "extra": {
+        "flight": true
+      }
+    }
+  },
+  {
+    "rule": "m.companion_profile_counter_guard",
+    "pages": [
+      262
+    ],
+    "inputs": {},
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 4,
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": null,
+        "t.strength": 4,
+        "t.resistance": 4,
+        "t.reserve_points": 2,
+        "t.reflex": 6,
+        "t.attack_count": 2,
+        "t.command": 8,
+        "t.composure": 6,
+        "t.resolve": 7,
+        "t.reasoning": 11
+      },
+      "price": 130,
+      "listed_limit": 1,
+      "eligible_roster_or_role": "roster_103",
+      "availability": "rare_11",
+      "primary": "physical",
+      "secondary": "resolve",
+      "owner_radius": 3,
+      "attacks": [
+        {
+          "range": "contact",
+          "strength": "strength",
+          "penetration": -1,
+          "damage": 1,
+          "ammo_target": null,
+          "properties": [
+            "rending"
+          ]
+        }
+      ],
+      "unarmed_only": false,
+      "extra": {
+        "save": 5
+      }
+    }
+  },
+  {
+    "rule": "m.campaign_link_deploy",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "owner_in_crew": true,
+      "elect": true
+    },
+    "expected": {
+      "deploy": true,
+      "may_exceed_crew_limit": true,
+      "activate_with_owner": true
+    }
+  },
+  {
+    "rule": "m.campaign_link_exit",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "owner_removed": true,
+      "companion_removed": false
+    },
+    "expected": {
+      "remove_companion": true,
+      "companion_counts_for_morale": false
+    }
+  },
+  {
+    "rule": "m.campaign_link_distance",
+    "pages": [
+      255,
+      259
+    ],
+    "inputs": {
+      "key": "capture_bird",
+      "inches": 8,
+      "broken": true
+    },
+    "expected": {
+      "request": "choose_rally_reading",
+      "literal_radius": 3,
+      "profile_radius": 9
+    }
+  },
+  {
+    "rule": "m.campaign_link_distance",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "guard",
+      "inches": 4,
+      "broken": true
+    },
+    "expected": {
+      "broken": true,
+      "panic_destination": "owner"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "hazard_guard",
+      "group": "concealment",
+      "die": 2
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.concealment.3"
+    }
+  },
+  {
+    "rule": "m.companion_owner_dodge",
+    "pages": [
+      257
+    ],
+    "inputs": {
+      "inches": 3,
+      "already_avoided": false,
+      "hit": true,
+      "elect": true,
+      "resolve": 8,
+      "faces": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "ignore_hit_on_owner": true,
+      "other_area_targets_unchanged": true,
+      "avoidance_used": true
+    }
+  },
+  {
+    "rule": "m.companion_prestige",
+    "pages": [
+      256
+    ],
+    "inputs": {
+      "event": "attach",
+      "rarity_score": 15,
+      "standing": 12,
+      "faces": [
+        3,
+        5
+      ]
+    },
+    "expected": {
+      "attach": true
+    }
+  },
+  {
+    "rule": "m.companion_prestige",
+    "pages": [
+      256
+    ],
+    "inputs": {
+      "event": "standing_loss",
+      "lost": 7,
+      "faces": [
+        6
+      ]
+    },
+    "expected": {
+      "abandon": false
+    }
+  },
+  {
+    "rule": "m.companion_sensor",
+    "pages": [
+      257
+    ],
+    "inputs": {
+      "inches": 3,
+      "faces": [
+        3,
+        1,
+        5
+      ],
+      "discard_index": 1
+    },
+    "expected": {
+      "extra_die": true,
+      "reasoning_faces": [
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "rule": "m.companion_power_retry",
+    "pages": [
+      257
+    ],
+    "inputs": {
+      "owner_uses_powers": true,
+      "failed": true,
+      "used_this_round": true
+    },
+    "expected": {
+      "may_reroll": false
+    }
+  },
+  {
+    "rule": "m.companion_share_fear",
+    "pages": [
+      258
+    ],
+    "inputs": {
+      "state": "t.upright_free",
+      "inches": 3
+    },
+    "expected": {
+      "owner_has_charge_gate": true,
+      "may_be_captured": false
+    }
+  },
+  {
+    "rule": "m.companion_repeat_grapple",
+    "pages": [
+      259
+    ],
+    "inputs": {
+      "prior_hit_same_target": true,
+      "later_activation_or_reaction": true
+    },
+    "expected": {
+      "automatic_hit": true,
+      "disarm_and_entangle_face": 6
+    }
+  },
+  {
+    "rule": "m.companion_feline_target",
+    "pages": [
+      259
+    ],
+    "inputs": {
+      "kind": "ranged",
+      "closest": false
+    },
+    "expected": {
+      "permitted": false,
+      "hit_modifier": -1
+    }
+  },
+  {
+    "rule": "m.companion_feline_power",
+    "pages": [
+      259
+    ],
+    "inputs": {
+      "face": 3
+    },
+    "expected": "all_units_within_12_one_action_remainder_of_round"
+  },
+  {
+    "rule": "m.companion_guard_glitch",
+    "pages": [
+      260
+    ],
+    "inputs": {
+      "event": "removed",
+      "already_activated": false
+    },
+    "expected": {
+      "defer_until_activation_complete": true
+    }
+  },
+  {
+    "rule": "m.companion_environment_guard",
+    "pages": [
+      260
+    ],
+    "inputs": {
+      "event": "owner_environment_damage",
+      "companions": [
+        "x"
+      ],
+      "sacrificed": "x"
+    },
+    "expected": {
+      "ignore_damage": true,
+      "delete_from_roster": "x"
+    }
+  },
+  {
+    "rule": "m.companion_bird_orders",
+    "pages": [
+      262
+    ],
+    "inputs": {
+      "event": "companion_activation_end",
+      "owner_state": "t.suppressed",
+      "resolve": 7,
+      "faces": [
+        4,
+        4
+      ],
+      "engaged": true
+    },
+    "expected": {
+      "free_action": "retreat_toward_owner"
+    }
+  },
+  {
+    "rule": "m.companion_interrupt_charge",
+    "pages": [
+      262
+    ],
+    "inputs": {
+      "owner_engaged_by_charge": true,
+      "state": "t.upright_free",
+      "used": false,
+      "choose": true,
+      "reaches": true
+    },
+    "expected": {
+      "interrupt_after_move_before_attacks": true,
+      "charge_attacker": true,
+      "attack": true
+    }
+  },
+  {
+    "rule": "m.campaign_link_distance",
+    "pages": [
+      255,
+      259
+    ],
+    "inputs": {
+      "key": "capture_bird",
+      "inches": 8,
+      "broken": true,
+      "extended_rally": true
+    },
+    "expected": {
+      "broken": false,
+      "automatic_rally": true
+    }
+  },
+  {
+    "rule": "m.campaign_link_distance",
+    "pages": [
+      255,
+      259
+    ],
+    "inputs": {
+      "key": "capture_bird",
+      "inches": 8,
+      "broken": true,
+      "extended_rally": false
+    },
+    "expected": {
+      "broken": true,
+      "panic_destination": "owner"
+    }
+  }
+]

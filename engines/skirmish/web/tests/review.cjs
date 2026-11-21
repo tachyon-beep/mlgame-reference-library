@@ -40,9 +40,11 @@ async function run() {
       const ids = entries.filter(e => e.pages.includes(number)).map(e => e.id).sort();
       await search.fill(query);
       assert.ok(await panel.isVisible());
+      const pageSpan = range.pdf_first === range.pdf_last ? "p. " + range.pdf_first :
+        "pp. " + range.pdf_first + "–" + range.pdf_last;
       assert.equal(await page.locator("#page-scope").textContent(),
-        range.scope + " (" + range.status + ", pp. " + range.pdf_first + "–" + range.pdf_last + ")");
-      assert.equal(await page.locator("#page-note").textContent(), range.pending);
+        range.scope + " (" + range.status + ", " + pageSpan + ")");
+      assert.equal(await page.locator("#page-note").textContent(), range.pending || range.review_note || "");
       const source = panel.getByRole("link", {name:"Open PDF page " + number, exact:true});
       assert.equal(await source.evaluate(a => a.href), pdfUrl + "#page=" + number);
       assert.deepEqual(await visibleIds(), ids);
@@ -89,6 +91,22 @@ async function run() {
     assert.equal(await checkbox.isChecked(), qualified.has("m.terrain_hazard_target"));
     assert.ok(await page.locator('[id="m.terrain_hazard_target"]').isVisible());
     await checkbox.uncheck();
+    // On a phone, resolving estimated off-screen article heights can move a
+    // distant fragment completely below the viewport even though it is in the DOM.
+    const phone = await browser.newPage({offline:true, viewport:{width:390,height:844}, isMobile:true});
+    const checkFragment = id => phone.waitForFunction(key => {
+      const heading = document.getElementById(key).querySelector("h3").getBoundingClientRect();
+      return location.hash === "#" + key && heading.top >= -1 && heading.bottom <= innerHeight;
+    }, id);
+    await phone.goto(reviewUrl + "#m.charge_in");
+    await checkFragment("m.charge_in");
+    await phone.locator("#rule-search").fill("p. 37");
+    await phone.locator("#ambiguity-only").check();
+    await phone.locator('[id="m.terrain_volatile_stack"] a[href="#m.terrain_hazard_target"]').click();
+    await checkFragment("m.terrain_hazard_target");
+    await phone.emulateMedia({media:"print"});
+    assert.equal(await phone.locator("article").first().evaluate(el => getComputedStyle(el).contentVisibility), "visible");
+    await phone.close();
     // Follow the panel link in this real browser, preserving its physical PDF page.
     await checkPage(28, "p. 028");
     await Promise.all([

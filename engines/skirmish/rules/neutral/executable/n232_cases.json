@@ -1,0 +1,4360 @@
+[
+  {
+    "rule": "m.hire_individual_234_01",
+    "inputs": {
+      "roster": "roster_125"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 280,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 3,
+          "ranged_accuracy": null,
+          "strength": 5,
+          "resistance": 5,
+          "reserve_points": 4,
+          "reflex": 5,
+          "attack_count": 4,
+          "command": null,
+          "composure": null,
+          "resolve": null,
+          "reasoning": null
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_companion_wound_damage",
+            "tabletop_profile": {
+              "ranges": [
+                null,
+                "engagement"
+              ],
+              "hit_modifiers": [
+                0,
+                0
+              ],
+              "strength": "user",
+              "penetration": -1,
+              "damage": 1,
+              "supply_target": null,
+              "properties": [
+                "m.contact_select",
+                "m.profile_six_wound_damage"
+              ]
+            }
+          },
+          {
+            "tabletop_profile": {
+              "ranges": [
+                "engagement",
+                2
+              ],
+              "hit_modifiers": [
+                0,
+                0
+              ],
+              "strength": "user_plus_one",
+              "penetration": -2,
+              "damage": 2,
+              "supply_target": null,
+              "properties": [
+                "m.impact_displacement_trait",
+                "m.contact_select",
+                "m.upgrade_injury_face",
+                "m.profile_extended_contact"
+              ]
+            }
+          },
+          {
+            "rule": "m.protection_directional_plates",
+            "mode": "heavy_3_front_4_elsewhere",
+            "additional": [
+              "m.protection_heavy_charge"
+            ]
+          }
+        ],
+        "skill_slots": [
+          "skill.resolve.3",
+          "skill.resolve.5",
+          "skill.resolve.6"
+        ],
+        "skill_effects": [
+          "m.skill_charge_gate",
+          "m.skill_reduce_injury_pool",
+          "m.skill_prepare_recovery"
+        ],
+        "class_two": true,
+        "availability": "only_altered_or_pair",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [
+          "m.hire_action_whitelist"
+        ]
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_individual_234_02",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 120,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 6,
+          "ranged_accuracy": 4,
+          "strength": 4,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 1,
+          "command": 7,
+          "composure": 7,
+          "resolve": 8,
+          "reasoning": 8
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_burst",
+            "quantity": 2,
+            "limited_supply_sets": 2,
+            "available_modes": [
+              "standard",
+              "strength"
+            ]
+          },
+          {
+            "rule": "m.equipment_market_document"
+          }
+        ],
+        "skill_slots": [
+          "skill.ranged.2",
+          "skill.command.2"
+        ],
+        "skill_effects": [
+          "m.skill_paired_sidearms",
+          "m.skill_composure_rescue"
+        ],
+        "class_two": true,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_individual_234_03",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 130,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 4,
+          "ranged_accuracy": 5,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 1,
+          "command": 7,
+          "composure": 7,
+          "resolve": 8,
+          "reasoning": 8
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_burst",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_strength_scaled_direct_injury"
+          },
+          {
+            "rule": "m.profile_catalogue_direct_injury"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          }
+        ],
+        "skill_slots": [
+          "skill.contact.2",
+          "skill.contact.4"
+        ],
+        "skill_effects": [
+          "m.skill_reply_to_misses",
+          "m.skill_contact_deflect"
+        ],
+        "class_two": true,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_individual_234_04",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 150,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 5,
+          "ranged_accuracy": 4,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 1,
+          "command": 7,
+          "composure": 6,
+          "resolve": 8,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_long_burst_options",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_strength_scaled_direct_injury"
+          },
+          {
+            "rule": "m.profile_catalogue_defensive_basic"
+          },
+          {
+            "rule": "m.profile_catalogue_throw_coating"
+          },
+          {
+            "rule": "m.protection_fixed_targets",
+            "mode": "five_plus"
+          }
+        ],
+        "skill_slots": [
+          "skill.concealment.1",
+          "skill.resolve.4"
+        ],
+        "skill_effects": [
+          "m.skill_rear_strength",
+          "m.skill_waive_suppression"
+        ],
+        "class_two": true,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_individual_234_05",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 105,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 4,
+          "ranged_accuracy": 3,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 1,
+          "reflex": 4,
+          "attack_count": 1,
+          "command": 8,
+          "composure": 8,
+          "resolve": 8,
+          "reasoning": 6
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_spread_supply",
+            "available_modes": [
+              "spread",
+              "long-band displacement"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_throw_small_displacement",
+            "mode": "standard"
+          }
+        ],
+        "skill_slots": [
+          "skill.concealment.1",
+          "skill.concealment.3",
+          "skill.concealment.4"
+        ],
+        "skill_effects": [
+          "m.skill_rear_strength",
+          "m.skill_open_target_penalty",
+          "m.skill_deferred_deployment"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_individual_235_01",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 125,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 2,
+          "ranged_accuracy": 6,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 5,
+          "attack_count": 2,
+          "command": 8,
+          "composure": 7,
+          "resolve": 9,
+          "reasoning": 9
+        },
+        "equipment": [
+          {
+            "tabletop_profile": {
+              "ranges": [
+                null,
+                "engagement"
+              ],
+              "hit_modifiers": [
+                0,
+                0
+              ],
+              "strength": "user_plus_one",
+              "penetration": -1,
+              "damage": 2,
+              "supply_target": null,
+              "properties": [
+                "m.contact_select"
+              ]
+            }
+          },
+          {
+            "rule": "m.profile_catalogue_strength_scaled_direct_injury"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.equipment_low_light_goggles"
+          }
+        ],
+        "skill_slots": [
+          "skill.contact.1",
+          "skill.concealment.3"
+        ],
+        "skill_effects": [
+          "m.skill_contact_crowd",
+          "m.skill_open_target_penalty"
+        ],
+        "class_two": true,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      235
+    ]
+  },
+  {
+    "rule": "m.hire_individual_235_02",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 115,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 5,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 5,
+          "attack_count": 2,
+          "command": 8,
+          "composure": 6,
+          "resolve": 9,
+          "reasoning": 8
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_burst",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_deflect_auto"
+          },
+          {
+            "rule": "m.profile_catalogue_strength_scaled_direct_injury"
+          }
+        ],
+        "skill_slots": [
+          "skill.concealment.1",
+          "skill.resolve.5"
+        ],
+        "skill_effects": [
+          "m.skill_rear_strength",
+          "m.skill_reduce_injury_pool"
+        ],
+        "class_two": true,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      235
+    ]
+  },
+  {
+    "rule": "m.hire_individual_235_03",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 90,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 4,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 1,
+          "reflex": 3,
+          "attack_count": 1,
+          "command": 8,
+          "composure": 7,
+          "resolve": 8,
+          "reasoning": 8
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_directional_plates",
+            "mode": "five_front_six_elsewhere"
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          },
+          {
+            "rule": "m.profile_catalogue_sidearm_variable_strength",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_reach_reaction_restriction"
+          }
+        ],
+        "skill_slots": [
+          "skill.mobility.3",
+          "skill.concealment.2"
+        ],
+        "skill_effects": [
+          "m.skill_avoid_wound",
+          "m.skill_retreat_reflex",
+          "m.skill_custody_escape_bonus"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      235
+    ]
+  },
+  {
+    "rule": "m.hire_individual_235_04",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 105,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 4,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 3,
+          "attack_count": 2,
+          "command": 6,
+          "composure": 5,
+          "resolve": 7,
+          "reasoning": 6
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          }
+        ],
+        "skill_slots": [],
+        "skill_effects": [],
+        "class_two": true,
+        "availability": "ordinary",
+        "ability_user_status": "unlicensed",
+        "abilities": [
+          "m.ability_ranged_profile"
+        ],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      235
+    ]
+  },
+  {
+    "rule": "m.hire_individual_235_05",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 100,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 4,
+          "ranged_accuracy": 6,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 3,
+          "attack_count": 2,
+          "command": 7,
+          "composure": 6,
+          "resolve": 8,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_unique_two_inch_reach",
+            "tabletop_profile": {
+              "ranges": [
+                "engagement",
+                2
+              ],
+              "hit_modifiers": [
+                -1,
+                0
+              ],
+              "strength": "user_plus_one",
+              "penetration": 0,
+              "damage": 1,
+              "supply_target": null,
+              "properties": [
+                "m.contact_select",
+                "m.profile_extended_contact"
+              ]
+            }
+          },
+          {
+            "rule": "m.variant_headgear_save",
+            "mode": "intermediate",
+            "additional": [
+              "m.variant_headgear_target"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_single_contact_wound_bonus"
+          }
+        ],
+        "skill_slots": [
+          "skill.momentum.2",
+          "skill.contact.5"
+        ],
+        "skill_effects": [
+          "m.skill_follow_finisher",
+          "m.skill_contact_evade_hit"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      235
+    ]
+  },
+  {
+    "rule": "m.hire_individual_236_01",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 200,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 5,
+          "ranged_accuracy": 3,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 3,
+          "attack_count": 2,
+          "command": 7,
+          "composure": 7,
+          "resolve": 6,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.equipment_disposable_gas_protection"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.profile_catalogue_repeat_or_surge"
+          },
+          {
+            "rule": "m.profile_catalogue_sidearm_variable_strength",
+            "mode": "standard"
+          }
+        ],
+        "skill_slots": [
+          "skill.mobility.2",
+          "skill.concealment.2",
+          "skill.concealment.4"
+        ],
+        "skill_effects": [
+          "m.skill_climb",
+          "m.skill_retreat_reflex",
+          "m.skill_custody_escape_bonus",
+          "m.skill_deferred_deployment"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [
+          "m.hire_shared_renewal"
+        ]
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      236
+    ]
+  },
+  {
+    "rule": "m.hire_individual_236_02",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 145,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 2,
+          "ranged_accuracy": 5,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 1,
+          "command": 8,
+          "composure": 7,
+          "resolve": 8,
+          "reasoning": 9
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_sidearm_variable_strength",
+            "mode": "standard",
+            "quantity": 2,
+            "additional": [
+              "m.status_item_quality_weapon",
+              "m.status_item_finished_weapon"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_spread_supply",
+            "available_modes": [
+              "solid",
+              "spread"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_defensive_basic"
+          }
+        ],
+        "skill_slots": [
+          "skill.contact.6",
+          "skill.contact.5"
+        ],
+        "skill_effects": [
+          "m.skill_repeat_contact",
+          "m.skill_contact_evade_hit"
+        ],
+        "class_two": true,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      236
+    ]
+  },
+  {
+    "rule": "m.hire_individual_237_01",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 165,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 4,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 3,
+          "attack_count": 2,
+          "command": 6,
+          "composure": 5,
+          "resolve": 7,
+          "reasoning": 6
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_sidearm_variable_strength",
+            "available_modes": [
+              "standard",
+              "increased strength"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_fixed_targets",
+            "mode": "five_plus"
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          },
+          {
+            "rule": "m.equipment_low_light_goggles"
+          }
+        ],
+        "skill_slots": [
+          "skill.physical.4",
+          "skill.resolve.5"
+        ],
+        "skill_effects": [
+          "m.skill_contact_impact",
+          "m.skill_reduce_injury_pool"
+        ],
+        "class_two": true,
+        "availability": "ordinary",
+        "ability_user_status": "unlicensed",
+        "abilities": [
+          "m.ability_displace_single",
+          "m.ability_ignore_elevation",
+          "m.ability_proximity_instability"
+        ],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      237
+    ]
+  },
+  {
+    "rule": "m.hire_individual_237_02",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 305,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 4,
+          "ranged_accuracy": 3,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 3,
+          "reflex": 2,
+          "attack_count": 2,
+          "command": 7,
+          "composure": 7,
+          "resolve": 6,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_throw_small_displacement",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_fixed_targets",
+            "mode": "five_plus"
+          },
+          {
+            "rule": "m.equipment_low_light_goggles"
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          },
+          {
+            "rule": "m.profile_catalogue_long_high_damage_options",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_spread_supply",
+            "available_modes": [
+              "solid",
+              "spread",
+              "long-band displacement"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          }
+        ],
+        "skill_slots": [
+          "skill.ranged.3",
+          "skill.resolve.5"
+        ],
+        "skill_effects": [
+          "m.skill_mobile_shot",
+          "m.skill_reduce_injury_pool"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      237
+    ]
+  },
+  {
+    "rule": "m.hire_individual_237_03",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 250,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 2,
+          "ranged_accuracy": 6,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 3,
+          "reflex": 3,
+          "attack_count": 3,
+          "command": 7,
+          "composure": 7,
+          "resolve": 6,
+          "reasoning": 6
+        },
+        "equipment": [
+          {
+            "rule": "m.equipment_enhance_direct_profile"
+          },
+          {
+            "rule": "m.field_displace"
+          },
+          {
+            "rule": "m.protection_fixed_targets",
+            "mode": "five_plus"
+          },
+          {
+            "rule": "m.equipment_low_light_goggles"
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          },
+          {
+            "rule": "m.profile_catalogue_defensive_injury"
+          },
+          {
+            "rule": "m.profile_catalogue_direct_injury"
+          }
+        ],
+        "skill_slots": [
+          "skill.contact.2",
+          "skill.resolve.2",
+          "skill.contact.6"
+        ],
+        "skill_effects": [
+          "m.skill_reply_to_misses",
+          "m.skill_long_followup",
+          "m.skill_repeat_contact"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [
+          "m.hire_specialist_pair_cap",
+          "m.hire_partner_redirect"
+        ]
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      237
+    ]
+  },
+  {
+    "rule": "m.hire_individual_237_04",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 250,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 6,
+          "ranged_accuracy": 2,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 3,
+          "attack_count": 1,
+          "command": 7,
+          "composure": 7,
+          "resolve": 6,
+          "reasoning": 6
+        },
+        "equipment": [
+          {
+            "rule": "m.equipment_enhance_direct_profile"
+          },
+          {
+            "rule": "m.protection_fixed_targets",
+            "mode": "five_plus"
+          },
+          {
+            "rule": "m.equipment_low_light_goggles"
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          },
+          {
+            "rule": "m.profile_catalogue_long_direct_injury",
+            "mode": "standard",
+            "additional": [
+              "m.attachment_cover_optic"
+            ],
+            "tabletop_profile": {
+              "ranges": [
+                24,
+                48
+              ],
+              "hit_modifiers": [
+                0,
+                1
+              ],
+              "strength": null,
+              "penetration": -2,
+              "damage": null,
+              "supply_target": 6,
+              "properties": [
+                "m.supply_reload",
+                "m.alarm_noise",
+                "m.profile_reserve_bypassing_injury"
+              ]
+            }
+          },
+          {
+            "rule": "m.profile_catalogue_injection",
+            "mode": "standard"
+          }
+        ],
+        "skill_slots": [
+          "skill.concealment.4",
+          "skill.ranged.5",
+          "skill.ranged.6"
+        ],
+        "skill_effects": [
+          "m.skill_deferred_deployment",
+          "m.skill_natural_six_save",
+          "m.skill_cover_accuracy"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [
+          "m.hire_specialist_pair_cap",
+          "m.hire_partner_reply"
+        ]
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      237
+    ]
+  },
+  {
+    "rule": "m.hire_individual_238_01",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 290,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 3,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 3,
+          "attack_count": 2,
+          "command": 6,
+          "composure": 5,
+          "resolve": 6,
+          "reasoning": 5
+        },
+        "equipment": [
+          {
+            "rule": "m.attachment_cover_optic"
+          },
+          {
+            "rule": "m.protection_fixed_targets",
+            "mode": "four_plus"
+          },
+          {
+            "rule": "m.profile_catalogue_unique_injector",
+            "tabletop_profile": {
+              "ranges": [
+                4,
+                9
+              ],
+              "hit_modifiers": [
+                2,
+                0
+              ],
+              "strength": null,
+              "penetration": -1,
+              "damage": null,
+              "supply_target": 4,
+              "properties": [
+                "m.profile_single_contact_attack",
+                "m.alarm_noise",
+                "m.profile_reserve_bypassing_injury"
+              ]
+            }
+          },
+          {
+            "rule": "m.profile_catalogue_direct_injury"
+          }
+        ],
+        "skill_slots": [
+          "skill.contact.3",
+          "skill.concealment.2",
+          "skill.resolve.4"
+        ],
+        "skill_effects": [
+          "m.skill_contact_strip_items",
+          "m.skill_retreat_reflex",
+          "m.skill_custody_escape_bonus",
+          "m.skill_waive_suppression"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      238
+    ]
+  },
+  {
+    "rule": "m.hire_individual_238_02",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 275,
+        "ratings": {
+          "movement_allowance": 6,
+          "contact_accuracy": 2,
+          "ranged_accuracy": 5,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 3,
+          "attack_count": 2,
+          "command": 7,
+          "composure": 7,
+          "resolve": 6,
+          "reasoning": 6
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_fixed_targets",
+            "mode": "four_plus"
+          },
+          {
+            "rule": "m.profile_catalogue_powered_strength_disarm"
+          },
+          {
+            "rule": "m.profile_catalogue_direct_injury"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_sidearm_variable_output"
+          }
+        ],
+        "skill_slots": [
+          "skill.resolve.1",
+          "skill.contact.1",
+          "skill.resolve.5"
+        ],
+        "skill_effects": [
+          "m.skill_charge_extra_die",
+          "m.skill_contact_crowd",
+          "m.skill_reduce_injury_pool"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      238
+    ]
+  },
+  {
+    "rule": "m.hire_individual_238_03",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 225,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 4,
+          "strength": 3,
+          "resistance": 4,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 2,
+          "command": 7,
+          "composure": 6,
+          "resolve": 7,
+          "reasoning": 8
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_armoured_underlayer",
+            "mode": "undersuit"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.profile_catalogue_throw_small_displacement",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_spread_supply",
+            "available_modes": [
+              "solid",
+              "spread"
+            ]
+          }
+        ],
+        "skill_slots": [
+          "skill.logistics.4",
+          "skill.command.4",
+          "skill.command.5"
+        ],
+        "skill_effects": [
+          "m.skill_assist_retry_removal",
+          "m.skill_nearby_experience",
+          "m.direct_actions"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      238
+    ]
+  },
+  {
+    "rule": "m.hire_individual_238_04",
+    "inputs": {
+      "roster": "roster_125"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 205,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 2,
+          "ranged_accuracy": 6,
+          "strength": 4,
+          "resistance": 4,
+          "reserve_points": 3,
+          "reflex": 3,
+          "attack_count": 3,
+          "command": 7,
+          "composure": 5,
+          "resolve": 8,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_paired_contact_zero_reserve"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.variant_headgear_save",
+            "mode": "senior",
+            "additional": [
+              "m.variant_headgear_target"
+            ]
+          },
+          {
+            "rule": "m.protection_directional_plates",
+            "mode": "five_front_six_elsewhere_area_five"
+          },
+          {
+            "rule": "m.equipment_group_movement_emblem"
+          }
+        ],
+        "skill_slots": [
+          "skill.momentum.1",
+          "skill.momentum.5",
+          "skill.momentum.6"
+        ],
+        "skill_effects": [
+          "m.skill_contact_minor_repair",
+          "m.skill_single_contact_strike",
+          "m.skill_contact_speed_growth"
+        ],
+        "class_two": true,
+        "availability": "only_altered_or_pair",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      238
+    ]
+  },
+  {
+    "rule": "m.hire_individual_238_05",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 270,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 4,
+          "strength": 3,
+          "resistance": 4,
+          "reserve_points": 2,
+          "reflex": 5,
+          "attack_count": 1,
+          "command": 5,
+          "composure": 7,
+          "resolve": 5,
+          "reasoning": 5
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_armoured_underlayer",
+            "mode": "undersuit"
+          },
+          {
+            "rule": "m.injury_buffer"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_throw_small_displacement",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_directional_plates",
+            "mode": "five_front_six_elsewhere"
+          },
+          {
+            "rule": "m.profile_catalogue_supply",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.recovery_kit"
+          },
+          {
+            "rule": "m.equipment_low_light_goggles"
+          }
+        ],
+        "skill_slots": [
+          "skill.physical.6",
+          "skill.resolve.4",
+          "skill.resolve.5"
+        ],
+        "skill_effects": [
+          "m.skill_unarmed_defense",
+          "m.skill_waive_suppression",
+          "m.skill_reduce_injury_pool"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      238
+    ]
+  },
+  {
+    "rule": "m.hire_individual_238_06",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 290,
+        "ratings": {
+          "movement_allowance": 6,
+          "contact_accuracy": 5,
+          "ranged_accuracy": 4,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 2,
+          "command": 8,
+          "composure": 7,
+          "resolve": 8,
+          "reasoning": 10
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_armoured_underlayer",
+            "mode": "body_layer"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.equipment_platform_descent",
+            "mode": "combined",
+            "additional": [
+              "m.straight_transit",
+              "m.equipment_safe_vertical_drop"
+            ],
+            "single_composite_item": true
+          },
+          {
+            "rule": "m.profile_catalogue_pull_through_target"
+          },
+          {
+            "rule": "m.profile_catalogue_burst",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          }
+        ],
+        "skill_slots": [
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.4",
+          "skill.mobility.6"
+        ],
+        "skill_effects": [
+          "m.skill_reduce_fall_distance",
+          "m.skill_keep_fall_posture",
+          "m.skill_climb",
+          "m.skill_reduce_gap_distance",
+          "m.skill_second_move"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      238
+    ]
+  },
+  {
+    "rule": "m.hire_individual_239_01",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 235,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 4,
+          "strength": 4,
+          "resistance": 4,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 1,
+          "command": 5,
+          "composure": 6,
+          "resolve": 6,
+          "reasoning": 6
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_boosted_contact_deflect_damage"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.profile_catalogue_sidearm_variable_output"
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_spread_supply",
+            "available_modes": [
+              "solid",
+              "spread"
+            ]
+          }
+        ],
+        "skill_slots": [
+          "skill.resolve.1",
+          "skill.physical.1",
+          "skill.resolve.3"
+        ],
+        "skill_effects": [
+          "m.skill_charge_extra_die",
+          "m.skill_charge_contact_bonus",
+          "m.skill_charge_gate"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      239
+    ]
+  },
+  {
+    "rule": "m.hire_individual_239_02",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 280,
+        "ratings": {
+          "movement_allowance": 3,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 4,
+          "strength": 3,
+          "resistance": 4,
+          "reserve_points": 3,
+          "reflex": 5,
+          "attack_count": 1,
+          "command": 5,
+          "composure": 7,
+          "resolve": 5,
+          "reasoning": 5
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_armoured_underlayer",
+            "mode": "undersuit"
+          },
+          {
+            "rule": "m.profile_catalogue_long_high_damage_options",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.profile_catalogue_throw_small_displacement",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_powered_two_damage_contact"
+          }
+        ],
+        "skill_slots": [
+          "skill.contact.1",
+          "skill.physical.6",
+          "skill.resolve.4"
+        ],
+        "skill_effects": [
+          "m.skill_contact_crowd",
+          "m.skill_unarmed_defense",
+          "m.skill_waive_suppression"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      239
+    ]
+  },
+  {
+    "rule": "m.hire_individual_239_03",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 310,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 4,
+          "strength": 4,
+          "resistance": 3,
+          "reserve_points": 3,
+          "reflex": 3,
+          "attack_count": 3,
+          "command": 7,
+          "composure": 6,
+          "resolve": 5,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_supply",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_innate_damage",
+            "tabletop_profile": {
+              "ranges": [
+                null,
+                "engagement"
+              ],
+              "hit_modifiers": [
+                0,
+                0
+              ],
+              "strength": "user_plus_one",
+              "penetration": -2,
+              "damage": 3,
+              "supply_target": null,
+              "properties": [
+                "m.contact_select",
+                "m.profile_six_wound_damage"
+              ]
+            }
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "hardened",
+            "additional": [
+              "m.protection_ranged_penetration_limit"
+            ]
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          }
+        ],
+        "skill_slots": [
+          "skill.physical.3",
+          "skill.resolve.3",
+          "skill.physical.5",
+          "skill.mobility.5"
+        ],
+        "skill_effects": [
+          "m.skill_contact_nominated_die",
+          "m.skill_charge_gate",
+          "m.skill_contact_relocate",
+          "m.skill_relocation_collision",
+          "m.skill_stand_offer"
+        ],
+        "class_two": true,
+        "availability": "ordinary",
+        "ability_user_status": "unlicensed",
+        "abilities": [
+          "m.ability_radial_push",
+          "m.single_move_limit",
+          "m.ability_compel_shot"
+        ],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      239
+    ]
+  },
+  {
+    "rule": "m.hire_individual_239_04",
+    "inputs": {
+      "roster": "roster_097"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 210,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 6,
+          "strength": 4,
+          "resistance": 3,
+          "reserve_points": 3,
+          "reflex": 3,
+          "attack_count": 3,
+          "command": 7,
+          "composure": 7,
+          "resolve": 6,
+          "reasoning": 9
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_fixed_targets",
+            "mode": "four_plus"
+          },
+          {
+            "rule": "m.equipment_temporary_round_boost"
+          },
+          {
+            "rule": "m.profile_catalogue_twohand_strong"
+          }
+        ],
+        "skill_slots": [
+          "skill.contact.2",
+          "skill.resolve.3",
+          "skill.command.2",
+          "skill.contact.6"
+        ],
+        "skill_effects": [
+          "m.skill_reply_to_misses",
+          "m.skill_charge_gate",
+          "m.skill_composure_rescue",
+          "m.skill_repeat_contact"
+        ],
+        "class_two": false,
+        "availability": "roster_097",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [
+          "m.group_nominate"
+        ],
+        "group_activation_as": "deputy"
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      239
+    ]
+  },
+  {
+    "rule": "m.hire_individual_240_01",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 340,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 2,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 3,
+          "reflex": 2,
+          "attack_count": 3,
+          "command": 7,
+          "composure": 5,
+          "resolve": 6,
+          "reasoning": 6
+        },
+        "equipment": [
+          {
+            "quantity": 2,
+            "tabletop_profile": {
+              "ranges": [
+                8,
+                12
+              ],
+              "hit_modifiers": [
+                1,
+                0
+              ],
+              "strength": 4,
+              "penetration": -1,
+              "damage": 1,
+              "supply_target": 2,
+              "properties": [
+                "m.automatic_reload",
+                "m.profile_single_contact_attack",
+                "m.status_item_quality_weapon"
+              ]
+            }
+          },
+          {
+            "tabletop_profile": {
+              "ranges": [
+                null,
+                "engagement"
+              ],
+              "hit_modifiers": [
+                0,
+                1
+              ],
+              "strength": "user",
+              "penetration": -2,
+              "damage": 1,
+              "supply_target": null,
+              "properties": [
+                "m.contact_select",
+                "m.contact_deflection_trait"
+              ]
+            }
+          },
+          {
+            "rule": "m.equipment_disposable_gas_protection"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.equipment_access_bonus"
+          }
+        ],
+        "skill_slots": [
+          "skill.contact.2",
+          "skill.ranged.2",
+          "skill.command.2",
+          "skill.mobility.5",
+          "skill.contact.5"
+        ],
+        "skill_effects": [
+          "m.skill_reply_to_misses",
+          "m.skill_paired_sidearms",
+          "m.skill_composure_rescue",
+          "m.skill_stand_offer",
+          "m.skill_contact_evade_hit"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [
+          "m.hire_shared_renewal",
+          "m.hire_personal_protection"
+        ]
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      240
+    ]
+  },
+  {
+    "rule": "m.hire_individual_240_02",
+    "inputs": {
+      "roster": "roster_101"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 240,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 3,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 3,
+          "reflex": 3,
+          "attack_count": 2,
+          "command": 6,
+          "composure": 5,
+          "resolve": 6,
+          "reasoning": 6
+        },
+        "equipment": [
+          {
+            "rule": "m.equipment_enhance_direct_profile"
+          },
+          {
+            "rule": "m.protection_fixed_targets",
+            "mode": "five_plus"
+          },
+          {
+            "rule": "m.profile_catalogue_long_replenished_accuracy",
+            "mode": "standard",
+            "additional": [
+              "m.attachment_cover_optic"
+            ]
+          },
+          {
+            "rule": "m.profile_catalogue_burst",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_strength_scaled_direct_injury"
+          },
+          {
+            "rule": "m.profile_catalogue_direct_injury",
+            "quantity": "plural_unspecified"
+          }
+        ],
+        "skill_slots": [
+          "skill.concealment.4",
+          "skill.ranged.5",
+          "skill.contact.5"
+        ],
+        "skill_effects": [
+          "m.skill_deferred_deployment",
+          "m.skill_natural_six_save",
+          "m.skill_contact_evade_hit"
+        ],
+        "class_two": false,
+        "availability": "roster_101",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      240
+    ]
+  },
+  {
+    "rule": "m.hire_individual_240_03",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 220,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 4,
+          "strength": 3,
+          "resistance": 4,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 2,
+          "command": 7,
+          "composure": 4,
+          "resolve": 7,
+          "reasoning": 4
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_armoured_underlayer",
+            "mode": "undersuit"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_directional_plates",
+            "mode": "five_front_six_elsewhere"
+          },
+          {
+            "rule": "m.profile_catalogue_nine_inch_displacement",
+            "mode": "standard"
+          }
+        ],
+        "skill_slots": [
+          "skill.physical.4",
+          "skill.command.2",
+          "skill.logistics.5"
+        ],
+        "skill_effects": [
+          "m.skill_contact_impact",
+          "m.skill_composure_rescue",
+          "m.skill_supply_retry_nearby"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [],
+        "affiliation_description_only": "roster_103"
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      240
+    ]
+  },
+  {
+    "rule": "m.hire_individual_240_04",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 330,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 4,
+          "ranged_accuracy": 5,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 1,
+          "reflex": 3,
+          "attack_count": 2,
+          "command": 7,
+          "composure": 7,
+          "resolve": 6,
+          "reasoning": 6
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.field_burnout"
+          },
+          {
+            "rule": "m.profile_catalogue_supply",
+            "mode": "standard"
+          }
+        ],
+        "skill_slots": [
+          "skill.concealment.2"
+        ],
+        "skill_effects": [
+          "m.skill_retreat_reflex",
+          "m.skill_custody_escape_bonus"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": "licensed",
+        "abilities": [
+          "m.ability_contact_profile",
+          "m.ability_template_profile",
+          "m.ability_displace_single"
+        ],
+        "additional_rules": [
+          "m.hire_departure_pulse"
+        ]
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      240
+    ]
+  },
+  {
+    "rule": "m.hire_individual_241_01",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 250,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 5,
+          "ranged_accuracy": 5,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 1,
+          "command": 6,
+          "composure": 7,
+          "resolve": 5,
+          "reasoning": 5
+        },
+        "equipment": [],
+        "skill_slots": [
+          "skill.resolve.3"
+        ],
+        "skill_effects": [
+          "m.skill_charge_gate"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": "licensed",
+        "abilities": [
+          "m.ability_protected_save",
+          "m.ability_block_activation",
+          "m.ability_radial_push"
+        ],
+        "additional_rules": [
+          "m.hire_flight_path",
+          "m.hire_designate_enemy",
+          "m.hire_specialist_pair_cap"
+        ]
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      241
+    ]
+  },
+  {
+    "rule": "m.hire_individual_241_02",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 315,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 4,
+          "ranged_accuracy": 5,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 1,
+          "command": 7,
+          "composure": 7,
+          "resolve": 8,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_throw_large_displacement"
+          },
+          {
+            "rule": "m.profile_catalogue_marker_displacement"
+          },
+          {
+            "rule": "m.profile_catalogue_marker_short_property"
+          },
+          {
+            "rule": "m.profile_catalogue_throw_one_use_large_area"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          }
+        ],
+        "skill_slots": [
+          "skill.concealment.3",
+          "skill.concealment.5"
+        ],
+        "skill_effects": [
+          "m.skill_open_target_penalty",
+          "m.skill_short_target_only"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [
+          "m.hire_place_three_markers",
+          "m.hire_specialist_pair_cap"
+        ]
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      241
+    ]
+  },
+  {
+    "rule": "m.hire_individual_241_03",
+    "inputs": {
+      "roster": "roster_105"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 360,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 2,
+          "ranged_accuracy": 3,
+          "strength": 3,
+          "resistance": 4,
+          "reserve_points": 3,
+          "reflex": 3,
+          "attack_count": 3,
+          "command": 4,
+          "composure": 5,
+          "resolve": 4,
+          "reasoning": 5
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_fixed_targets",
+            "mode": "five_plus"
+          },
+          {
+            "rule": "m.profile_catalogue_throw_small_displacement",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.equipment_low_light_goggles"
+          },
+          {
+            "rule": "m.profile_catalogue_powered_two_damage_contact"
+          },
+          {
+            "rule": "m.profile_catalogue_sidearm_variable_output"
+          },
+          {
+            "included_unit": "m.hire_individual_241_04"
+          }
+        ],
+        "skill_slots": [
+          "skill.resolve.3",
+          "skill.command.3",
+          "skill.resolve.4"
+        ],
+        "skill_effects": [
+          "m.skill_charge_gate",
+          "m.skill_side_morale_bonus",
+          "m.skill_waive_suppression"
+        ],
+        "class_two": false,
+        "availability": "roster_105",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      241
+    ]
+  },
+  {
+    "rule": "m.hire_individual_241_04",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "included_companion",
+        "base_price": null,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": null,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 2,
+          "command": 7,
+          "composure": 6,
+          "resolve": 8,
+          "reasoning": 9
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_innate_disarm",
+            "tabletop_profile": {
+              "ranges": [
+                null,
+                "engagement"
+              ],
+              "hit_modifiers": [
+                0,
+                0
+              ],
+              "strength": "user",
+              "penetration": -2,
+              "damage": 1,
+              "supply_target": null,
+              "properties": [
+                "m.contact_select",
+                "m.reaction_equipment_trait"
+              ]
+            }
+          }
+        ],
+        "skill_slots": [
+          "skill.contact.1"
+        ],
+        "skill_effects": [
+          "m.skill_contact_crowd"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [
+          "m.hire_owner_guard"
+        ]
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      241,
+      258
+    ]
+  },
+  {
+    "rule": "m.hire_individual_242_01",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 285,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 5,
+          "ranged_accuracy": 5,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 3,
+          "attack_count": 1,
+          "command": 7,
+          "composure": 7,
+          "resolve": 6,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.equipment_breathing_protection"
+          }
+        ],
+        "skill_slots": [
+          "skill.resolve.3"
+        ],
+        "skill_effects": [
+          "m.skill_charge_gate"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": "unlicensed",
+        "abilities": [
+          "m.ability_template_profile",
+          "m.ability_ignore_elevation",
+          "m.ability_proximity_instability"
+        ],
+        "additional_rules": [
+          "m.hire_specialist_pair_cap"
+        ],
+        "printed_positions": [
+          1,
+          2
+        ]
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_individual_242_03",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 305,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 3,
+          "strength": 4,
+          "resistance": 4,
+          "reserve_points": 3,
+          "reflex": 3,
+          "attack_count": 3,
+          "command": 7,
+          "composure": 5,
+          "resolve": 6,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_patrol_long_high_damage"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_directional_plates",
+            "mode": "heavy_3_front_4_elsewhere",
+            "additional": [
+              "m.protection_heavy_charge"
+            ]
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          },
+          {
+            "rule": "m.equipment_temporary_round_boost"
+          }
+        ],
+        "skill_slots": [
+          "skill.physical.3",
+          "skill.resolve.3",
+          "skill.physical.5",
+          "skill.mobility.5"
+        ],
+        "skill_effects": [
+          "m.skill_contact_nominated_die",
+          "m.skill_charge_gate",
+          "m.skill_contact_relocate",
+          "m.skill_relocation_collision",
+          "m.skill_stand_offer"
+        ],
+        "class_two": true,
+        "availability": "exclude_altered_or_pair",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_individual_242_04",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 230,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 4,
+          "ranged_accuracy": 2,
+          "strength": 3,
+          "resistance": 4,
+          "reserve_points": 2,
+          "reflex": 3,
+          "attack_count": 1,
+          "command": 7,
+          "composure": 5,
+          "resolve": 7,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.profile_catalogue_long_replenished_accuracy",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.attachment_cover_optic"
+          },
+          {
+            "rule": "m.equipment_low_light_goggles"
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          }
+        ],
+        "skill_slots": [
+          "skill.concealment.4",
+          "skill.ranged.4",
+          "skill.concealment.6"
+        ],
+        "skill_effects": [
+          "m.skill_deferred_deployment",
+          "m.skill_ignore_target_priority",
+          "m.skill_first_critical_hit",
+          "m.skill_interrupt_visible_action"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_individual_242_05",
+    "inputs": {
+      "roster": "roster_099"
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 230,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 3,
+          "strength": 3,
+          "resistance": 3,
+          "reserve_points": 2,
+          "reflex": 3,
+          "attack_count": 2,
+          "command": 7,
+          "composure": 5,
+          "resolve": 6,
+          "reasoning": 6
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.profile_catalogue_throw_small_displacement",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.equipment_low_light_goggles"
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          },
+          {
+            "rule": "m.profile_catalogue_direct_injury"
+          },
+          {
+            "rule": "m.profile_catalogue_sidearm_variable_strength",
+            "mode": "standard"
+          }
+        ],
+        "skill_slots": [
+          "skill.contact.2",
+          "skill.resolve.3",
+          "skill.contact.4"
+        ],
+        "skill_effects": [
+          "m.skill_reply_to_misses",
+          "m.skill_charge_gate",
+          "m.skill_contact_deflect"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [],
+        "affiliation_description_only": "roster_101"
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_individual_234_01",
+    "inputs": {
+      "roster": "roster_097",
+      "altered_roster": false,
+      "classification_rules": true,
+      "roster_class": 2
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 280,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 3,
+          "ranged_accuracy": null,
+          "strength": 5,
+          "resistance": 5,
+          "reserve_points": 4,
+          "reflex": 5,
+          "attack_count": 4,
+          "command": null,
+          "composure": null,
+          "resolve": null,
+          "reasoning": null
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_companion_wound_damage",
+            "tabletop_profile": {
+              "ranges": [
+                null,
+                "engagement"
+              ],
+              "hit_modifiers": [
+                0,
+                0
+              ],
+              "strength": "user",
+              "penetration": -1,
+              "damage": 1,
+              "supply_target": null,
+              "properties": [
+                "m.contact_select",
+                "m.profile_six_wound_damage"
+              ]
+            }
+          },
+          {
+            "tabletop_profile": {
+              "ranges": [
+                "engagement",
+                2
+              ],
+              "hit_modifiers": [
+                0,
+                0
+              ],
+              "strength": "user_plus_one",
+              "penetration": -2,
+              "damage": 2,
+              "supply_target": null,
+              "properties": [
+                "m.impact_displacement_trait",
+                "m.contact_select",
+                "m.upgrade_injury_face",
+                "m.profile_extended_contact"
+              ]
+            }
+          },
+          {
+            "rule": "m.protection_directional_plates",
+            "mode": "heavy_3_front_4_elsewhere",
+            "additional": [
+              "m.protection_heavy_charge"
+            ]
+          }
+        ],
+        "skill_slots": [
+          "skill.resolve.3",
+          "skill.resolve.5",
+          "skill.resolve.6"
+        ],
+        "skill_effects": [
+          "m.skill_charge_gate",
+          "m.skill_reduce_injury_pool",
+          "m.skill_prepare_recovery"
+        ],
+        "class_two": true,
+        "availability": "only_altered_or_pair",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [
+          "m.hire_action_whitelist"
+        ]
+      },
+      "eligible_under_profile_and_class": false
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_individual_234_01",
+    "inputs": {
+      "roster": "roster_097",
+      "altered_roster": true,
+      "classification_rules": true,
+      "roster_class": 2
+    },
+    "expected": {
+      "profile": {
+        "contract": "ordinary",
+        "base_price": 280,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 3,
+          "ranged_accuracy": null,
+          "strength": 5,
+          "resistance": 5,
+          "reserve_points": 4,
+          "reflex": 5,
+          "attack_count": 4,
+          "command": null,
+          "composure": null,
+          "resolve": null,
+          "reasoning": null
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_companion_wound_damage",
+            "tabletop_profile": {
+              "ranges": [
+                null,
+                "engagement"
+              ],
+              "hit_modifiers": [
+                0,
+                0
+              ],
+              "strength": "user",
+              "penetration": -1,
+              "damage": 1,
+              "supply_target": null,
+              "properties": [
+                "m.contact_select",
+                "m.profile_six_wound_damage"
+              ]
+            }
+          },
+          {
+            "tabletop_profile": {
+              "ranges": [
+                "engagement",
+                2
+              ],
+              "hit_modifiers": [
+                0,
+                0
+              ],
+              "strength": "user_plus_one",
+              "penetration": -2,
+              "damage": 2,
+              "supply_target": null,
+              "properties": [
+                "m.impact_displacement_trait",
+                "m.contact_select",
+                "m.upgrade_injury_face",
+                "m.profile_extended_contact"
+              ]
+            }
+          },
+          {
+            "rule": "m.protection_directional_plates",
+            "mode": "heavy_3_front_4_elsewhere",
+            "additional": [
+              "m.protection_heavy_charge"
+            ]
+          }
+        ],
+        "skill_slots": [
+          "skill.resolve.3",
+          "skill.resolve.5",
+          "skill.resolve.6"
+        ],
+        "skill_effects": [
+          "m.skill_charge_gate",
+          "m.skill_reduce_injury_pool",
+          "m.skill_prepare_recovery"
+        ],
+        "class_two": true,
+        "availability": "only_altered_or_pair",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [
+          "m.hire_action_whitelist"
+        ]
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_individual_242_03",
+    "inputs": {
+      "roster": "roster_125",
+      "altered_roster": false,
+      "classification_rules": true,
+      "roster_class": 2
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 305,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 3,
+          "strength": 4,
+          "resistance": 4,
+          "reserve_points": 3,
+          "reflex": 3,
+          "attack_count": 3,
+          "command": 7,
+          "composure": 5,
+          "resolve": 6,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_patrol_long_high_damage"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_directional_plates",
+            "mode": "heavy_3_front_4_elsewhere",
+            "additional": [
+              "m.protection_heavy_charge"
+            ]
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          },
+          {
+            "rule": "m.equipment_temporary_round_boost"
+          }
+        ],
+        "skill_slots": [
+          "skill.physical.3",
+          "skill.resolve.3",
+          "skill.physical.5",
+          "skill.mobility.5"
+        ],
+        "skill_effects": [
+          "m.skill_contact_nominated_die",
+          "m.skill_charge_gate",
+          "m.skill_contact_relocate",
+          "m.skill_relocation_collision",
+          "m.skill_stand_offer"
+        ],
+        "class_two": true,
+        "availability": "exclude_altered_or_pair",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": false
+    },
+    "pages": [
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_individual_242_03",
+    "inputs": {
+      "roster": "roster_099",
+      "altered_roster": false,
+      "classification_rules": true,
+      "roster_class": 2
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 305,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 3,
+          "strength": 4,
+          "resistance": 4,
+          "reserve_points": 3,
+          "reflex": 3,
+          "attack_count": 3,
+          "command": 7,
+          "composure": 5,
+          "resolve": 6,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_patrol_long_high_damage"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_directional_plates",
+            "mode": "heavy_3_front_4_elsewhere",
+            "additional": [
+              "m.protection_heavy_charge"
+            ]
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          },
+          {
+            "rule": "m.equipment_temporary_round_boost"
+          }
+        ],
+        "skill_slots": [
+          "skill.physical.3",
+          "skill.resolve.3",
+          "skill.physical.5",
+          "skill.mobility.5"
+        ],
+        "skill_effects": [
+          "m.skill_contact_nominated_die",
+          "m.skill_charge_gate",
+          "m.skill_contact_relocate",
+          "m.skill_relocation_collision",
+          "m.skill_stand_offer"
+        ],
+        "class_two": true,
+        "availability": "exclude_altered_or_pair",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": true
+    },
+    "pages": [
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_individual_242_03",
+    "inputs": {
+      "roster": "roster_099",
+      "altered_roster": false,
+      "classification_rules": true,
+      "roster_class": 1
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 305,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 3,
+          "strength": 4,
+          "resistance": 4,
+          "reserve_points": 3,
+          "reflex": 3,
+          "attack_count": 3,
+          "command": 7,
+          "composure": 5,
+          "resolve": 6,
+          "reasoning": 7
+        },
+        "equipment": [
+          {
+            "rule": "m.profile_catalogue_patrol_long_high_damage"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_directional_plates",
+            "mode": "heavy_3_front_4_elsewhere",
+            "additional": [
+              "m.protection_heavy_charge"
+            ]
+          },
+          {
+            "rule": "m.equipment_breathing_protection"
+          },
+          {
+            "rule": "m.equipment_temporary_round_boost"
+          }
+        ],
+        "skill_slots": [
+          "skill.physical.3",
+          "skill.resolve.3",
+          "skill.physical.5",
+          "skill.mobility.5"
+        ],
+        "skill_effects": [
+          "m.skill_contact_nominated_die",
+          "m.skill_charge_gate",
+          "m.skill_contact_relocate",
+          "m.skill_relocation_collision",
+          "m.skill_stand_offer"
+        ],
+        "class_two": true,
+        "availability": "exclude_altered_or_pair",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": false
+    },
+    "pages": [
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_individual_238_03",
+    "inputs": {
+      "roster": "roster_125",
+      "altered_roster": false,
+      "classification_rules": true,
+      "roster_class": 2
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 225,
+        "ratings": {
+          "movement_allowance": 4,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 4,
+          "strength": 3,
+          "resistance": 4,
+          "reserve_points": 2,
+          "reflex": 4,
+          "attack_count": 2,
+          "command": 7,
+          "composure": 6,
+          "resolve": 7,
+          "reasoning": 8
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_armoured_underlayer",
+            "mode": "undersuit"
+          },
+          {
+            "rule": "m.profile_catalogue_rear_contact_penetration",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.protection_area_layers",
+            "mode": "ordinary"
+          },
+          {
+            "rule": "m.profile_catalogue_throw_small_displacement",
+            "mode": "standard"
+          },
+          {
+            "rule": "m.profile_catalogue_mixed_spread_supply",
+            "available_modes": [
+              "solid",
+              "spread"
+            ]
+          }
+        ],
+        "skill_slots": [
+          "skill.logistics.4",
+          "skill.command.4",
+          "skill.command.5"
+        ],
+        "skill_effects": [
+          "m.skill_assist_retry_removal",
+          "m.skill_nearby_experience",
+          "m.direct_actions"
+        ],
+        "class_two": false,
+        "availability": "ordinary",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": []
+      },
+      "eligible_under_profile_and_class": false
+    },
+    "pages": [
+      238
+    ]
+  },
+  {
+    "rule": "m.hire_individual_239_04",
+    "inputs": {
+      "roster": "roster_099",
+      "altered_roster": false,
+      "classification_rules": true,
+      "roster_class": 1
+    },
+    "expected": {
+      "profile": {
+        "contract": "specialist",
+        "base_price": 210,
+        "ratings": {
+          "movement_allowance": 5,
+          "contact_accuracy": 3,
+          "ranged_accuracy": 6,
+          "strength": 4,
+          "resistance": 3,
+          "reserve_points": 3,
+          "reflex": 3,
+          "attack_count": 3,
+          "command": 7,
+          "composure": 7,
+          "resolve": 6,
+          "reasoning": 9
+        },
+        "equipment": [
+          {
+            "rule": "m.protection_fixed_targets",
+            "mode": "four_plus"
+          },
+          {
+            "rule": "m.equipment_temporary_round_boost"
+          },
+          {
+            "rule": "m.profile_catalogue_twohand_strong"
+          }
+        ],
+        "skill_slots": [
+          "skill.contact.2",
+          "skill.resolve.3",
+          "skill.command.2",
+          "skill.contact.6"
+        ],
+        "skill_effects": [
+          "m.skill_reply_to_misses",
+          "m.skill_charge_gate",
+          "m.skill_composure_rescue",
+          "m.skill_repeat_contact"
+        ],
+        "class_two": false,
+        "availability": "roster_097",
+        "ability_user_status": null,
+        "abilities": [],
+        "additional_rules": [
+          "m.group_nominate"
+        ],
+        "group_activation_as": "deputy"
+      },
+      "eligible_under_profile_and_class": false
+    },
+    "pages": [
+      239
+    ]
+  },
+  {
+    "rule": "m.hire_contract_duration",
+    "inputs": {
+      "campaign": true,
+      "value": 160,
+      "casualty": true,
+      "specialist": true
+    },
+    "expected": {
+      "one_battle_contract": true,
+      "permanent_roster_member": false,
+      "fill_unit_record": true,
+      "rating_value": 160,
+      "experience": false,
+      "advancement_purchase": false,
+      "further_equipment": false,
+      "lasting_roll": false,
+      "removed_for_battle": true,
+      "specialist_casualty_code": "12_to_26"
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "inputs": {
+      "specialist": false,
+      "current_count": 0,
+      "profile_index": 1,
+      "items": [
+        {
+          "price": 30,
+          "category": "basic",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": true,
+          "from_standard_market": true
+        },
+        {
+          "price": 30,
+          "category": "contact",
+          "common": false,
+          "rarity": 7,
+          "cumbersome": false,
+          "from_standard_market": true
+        }
+      ],
+      "included_protection": null
+    },
+    "expected": {
+      "permitted": true,
+      "base_price": 30,
+      "equipment_value": 60,
+      "weapon_slots": 3,
+      "included_protection": null,
+      "ratings": {
+        "movement_allowance": 5,
+        "contact_accuracy": 4,
+        "ranged_accuracy": 4,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 1,
+        "reflex": 4,
+        "attack_count": 1,
+        "command": 8,
+        "composure": 8,
+        "resolve": 8,
+        "reasoning": 8
+      }
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "inputs": {
+      "specialist": true,
+      "current_count": 0,
+      "profile_index": 1,
+      "items": [
+        {
+          "price": 100,
+          "category": "heavy",
+          "common": false,
+          "rarity": 10,
+          "cumbersome": true,
+          "from_standard_market": true
+        },
+        {
+          "price": 50,
+          "category": "equipment",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": false,
+          "from_standard_market": true
+        }
+      ],
+      "included_protection": "area_layer"
+    },
+    "expected": {
+      "permitted": true,
+      "base_price": 80,
+      "equipment_value": 150,
+      "weapon_slots": 2,
+      "included_protection": "area_layer",
+      "ratings": {
+        "movement_allowance": 5,
+        "contact_accuracy": 3,
+        "ranged_accuracy": 3,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 2,
+        "reflex": 3,
+        "attack_count": 1,
+        "command": 7,
+        "composure": 5,
+        "resolve": 6,
+        "reasoning": 6
+      }
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "inputs": {
+      "specialist": true,
+      "current_count": 0,
+      "profile_index": 2,
+      "items": [],
+      "included_protection": "area_layer"
+    },
+    "expected": {
+      "permitted": true,
+      "base_price": 80,
+      "equipment_value": 0,
+      "weapon_slots": 0,
+      "included_protection": "area_layer",
+      "ratings": {
+        "movement_allowance": 3,
+        "contact_accuracy": 3,
+        "ranged_accuracy": 4,
+        "strength": 3,
+        "resistance": 4,
+        "reserve_points": 2,
+        "reflex": 5,
+        "attack_count": 1,
+        "command": 5,
+        "composure": 7,
+        "resolve": 5,
+        "reasoning": 5
+      }
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "inputs": {
+      "specialist": true,
+      "current_count": 0,
+      "profile_index": 3,
+      "items": [],
+      "included_protection": "area_layer"
+    },
+    "expected": {
+      "permitted": true,
+      "base_price": 80,
+      "equipment_value": 0,
+      "weapon_slots": 0,
+      "included_protection": "area_layer",
+      "ratings": {
+        "movement_allowance": 4,
+        "contact_accuracy": 3,
+        "ranged_accuracy": 4,
+        "strength": 3,
+        "resistance": 4,
+        "reserve_points": 1,
+        "reflex": 4,
+        "attack_count": 2,
+        "command": 7,
+        "composure": 6,
+        "resolve": 7,
+        "reasoning": 8
+      }
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "inputs": {
+      "specialist": false,
+      "current_count": 5,
+      "profile_index": 1,
+      "items": [],
+      "included_protection": null
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "concurrent_cap"
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "inputs": {
+      "specialist": true,
+      "current_count": 1,
+      "profile_index": 1,
+      "items": [],
+      "included_protection": "fixed_five"
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "concurrent_cap"
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "inputs": {
+      "specialist": false,
+      "current_count": 0,
+      "profile_index": 1,
+      "items": [
+        {
+          "price": 5,
+          "category": "special",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": false,
+          "from_standard_market": true
+        }
+      ],
+      "included_protection": null
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "weapon_category"
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "inputs": {
+      "specialist": false,
+      "current_count": 0,
+      "profile_index": 1,
+      "items": [
+        {
+          "price": 5,
+          "category": "basic",
+          "common": false,
+          "rarity": 8,
+          "cumbersome": false,
+          "from_standard_market": true
+        }
+      ],
+      "included_protection": null
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "rarity"
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "inputs": {
+      "specialist": false,
+      "current_count": 0,
+      "profile_index": 1,
+      "items": [
+        {
+          "price": 65,
+          "category": "basic",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": false,
+          "from_standard_market": true
+        }
+      ],
+      "included_protection": null
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "equipment_limit"
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "inputs": {
+      "specialist": true,
+      "current_count": 0,
+      "profile_index": 1,
+      "items": [
+        {
+          "price": 0,
+          "category": "heavy",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": true,
+          "from_standard_market": true
+        },
+        {
+          "price": 0,
+          "category": "heavy",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": true,
+          "from_standard_market": true
+        }
+      ],
+      "included_protection": "fixed_five"
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "weapon_slots"
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "inputs": {
+      "specialist": true,
+      "current_count": 0,
+      "profile_index": 1,
+      "items": [
+        {
+          "price": 0,
+          "category": "sidearm",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": false,
+          "from_standard_market": true
+        },
+        {
+          "price": 0,
+          "category": "sidearm",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": false,
+          "from_standard_market": true
+        },
+        {
+          "price": 0,
+          "category": "sidearm",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": false,
+          "from_standard_market": true
+        },
+        {
+          "price": 0,
+          "category": "sidearm",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": false,
+          "from_standard_market": true
+        },
+        {
+          "price": 0,
+          "category": "sidearm",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": false,
+          "from_standard_market": true
+        },
+        {
+          "price": 0,
+          "category": "sidearm",
+          "common": true,
+          "rarity": 7,
+          "cumbersome": false,
+          "from_standard_market": true
+        }
+      ],
+      "included_protection": "fixed_five"
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "weapon_slots"
+    },
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_skills",
+    "inputs": {
+      "method": "three_random",
+      "selections": [
+        {
+          "group": "contact",
+          "faces": [
+            6
+          ]
+        },
+        {
+          "group": "contact",
+          "faces": [
+            6,
+            4
+          ]
+        },
+        {
+          "group": "mobility",
+          "faces": [
+            4
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "skills": [
+        "skill.contact.6",
+        "skill.contact.4",
+        "skill.mobility.4"
+      ]
+    },
+    "pages": [
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_skills",
+    "inputs": {
+      "method": "mixed",
+      "selections": [
+        {
+          "group": "contact",
+          "faces": [
+            6
+          ]
+        },
+        {
+          "group": "ranged",
+          "chosen_face": 4
+        }
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "skills": [
+        "skill.contact.6",
+        "skill.ranged.4"
+      ]
+    },
+    "pages": [
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_skills",
+    "inputs": {
+      "method": "mixed",
+      "selections": [
+        {
+          "group": "command",
+          "faces": [
+            1
+          ]
+        },
+        {
+          "group": "ranged",
+          "chosen_face": 4
+        }
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "skill_group"
+    },
+    "pages": [
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_capture_fee",
+    "inputs": {
+      "event": "recognize",
+      "captured": true,
+      "die": 2
+    },
+    "expected": {
+      "mark": false
+    },
+    "pages": [
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_capture_fee",
+    "inputs": {
+      "event": "recognize",
+      "captured": true,
+      "die": 3
+    },
+    "expected": {
+      "mark": true
+    },
+    "pages": [
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_capture_fee",
+    "inputs": {
+      "event": "sale",
+      "marked": true,
+      "sold": true,
+      "die": 5
+    },
+    "expected": {
+      "payment_to_hire": 50
+    },
+    "pages": [
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_death_fee",
+    "inputs": {
+      "deleted_enemy_values": [
+        105
+      ]
+    },
+    "expected": {
+      "currency_gained": 55
+    },
+    "pages": [
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_contract_renew",
+    "inputs": {
+      "death_fee_used": true,
+      "capture_fee_used": true
+    },
+    "expected": {
+      "free_offer": false,
+      "serves_next_battle": false
+    },
+    "pages": [
+      233
+    ]
+  },
+  {
+    "rule": "m.hire_action_whitelist",
+    "inputs": {
+      "action": "finish"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_action_whitelist",
+    "inputs": {
+      "action": "shoot"
+    },
+    "expected": {
+      "allowed": false
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_action_whitelist",
+    "inputs": {
+      "action": "move"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_action_whitelist",
+    "inputs": {
+      "rating": "resolve"
+    },
+    "expected": {
+      "automatic": true
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_action_whitelist",
+    "inputs": {
+      "rating": "reasoning"
+    },
+    "expected": {
+      "automatic": false
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_action_whitelist",
+    "inputs": {
+      "rating": "reflex"
+    },
+    "expected": {
+      "automatic": null
+    },
+    "pages": [
+      234
+    ]
+  },
+  {
+    "rule": "m.hire_specialist_pair_cap",
+    "inputs": {
+      "ordinary_count": 5,
+      "specialist_ids": [
+        "m.hire_individual_237_03",
+        "m.hire_individual_237_04"
+      ]
+    },
+    "expected": {
+      "allowed": true
+    },
+    "pages": [
+      232,
+      233,
+      237,
+      241,
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_specialist_pair_cap",
+    "inputs": {
+      "ordinary_count": 5,
+      "specialist_ids": [
+        "m.hire_individual_241_02",
+        "missing_partner_241_02"
+      ]
+    },
+    "expected": {
+      "allowed": true
+    },
+    "pages": [
+      232,
+      233,
+      237,
+      241,
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_specialist_pair_cap",
+    "inputs": {
+      "ordinary_count": 5,
+      "specialist_ids": [
+        "m.hire_individual_242_01",
+        "m.hire_individual_238_03"
+      ]
+    },
+    "expected": {
+      "allowed": true
+    },
+    "pages": [
+      232,
+      233,
+      237,
+      241,
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_specialist_pair_cap",
+    "inputs": {
+      "ordinary_count": 5,
+      "specialist_ids": [
+        "m.hire_individual_238_02",
+        "m.hire_individual_238_03"
+      ]
+    },
+    "expected": {
+      "allowed": false
+    },
+    "pages": [
+      232,
+      233,
+      237,
+      241,
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_specialist_pair_cap",
+    "inputs": {
+      "ordinary_count": 5,
+      "specialist_ids": [
+        "m.hire_individual_242_01",
+        "m.hire_individual_241_01",
+        "m.hire_individual_238_02"
+      ]
+    },
+    "expected": {
+      "allowed": false
+    },
+    "pages": [
+      232,
+      233,
+      237,
+      241,
+      242
+    ]
+  },
+  {
+    "rule": "m.hire_shared_renewal",
+    "inputs": {
+      "event": "contract",
+      "hired_together": true
+    },
+    "expected": {
+      "ordinary_partner_price": 100,
+      "ordinary_partner_uses_fee_rules": true
+    },
+    "pages": [
+      233,
+      236,
+      240
+    ]
+  },
+  {
+    "rule": "m.hire_shared_renewal",
+    "inputs": {
+      "event": "renewal",
+      "hired_together": true,
+      "death_fee_used": true,
+      "face": 4
+    },
+    "expected": {
+      "shared_roll": true,
+      "free_offer": true,
+      "serves_next_battle": true
+    },
+    "pages": [
+      233,
+      236,
+      240
+    ]
+  },
+  {
+    "rule": "m.hire_shared_renewal",
+    "inputs": {
+      "event": "market",
+      "hired_together": false,
+      "participated": true,
+      "standard_market": true,
+      "seeking_rare": true
+    },
+    "expected": {
+      "roll_bonus": 1
+    },
+    "pages": [
+      233,
+      236,
+      240
+    ]
+  },
+  {
+    "rule": "m.hire_partner_redirect",
+    "inputs": {
+      "ranged_hit": true,
+      "protected_is_partner": true,
+      "distance": 2,
+      "transfer": true
+    },
+    "expected": {
+      "redirect_hit_and_all_effects": true
+    },
+    "pages": [
+      237
+    ]
+  },
+  {
+    "rule": "m.hire_partner_redirect",
+    "inputs": {
+      "ranged_hit": true,
+      "protected_is_partner": true,
+      "distance": 2.1,
+      "transfer": true
+    },
+    "expected": {
+      "redirect_hit_and_all_effects": false
+    },
+    "pages": [
+      237
+    ]
+  },
+  {
+    "rule": "m.hire_partner_reply",
+    "inputs": {
+      "partner_hit_and_wounded": true,
+      "enemy_basic_fight": true,
+      "in_arc": true,
+      "visible": true,
+      "prone": false,
+      "ready": true,
+      "elect": true
+    },
+    "expected": {
+      "basic_shots_at_attacker": 1,
+      "ready_after": true
+    },
+    "pages": [
+      237
+    ]
+  },
+  {
+    "rule": "m.hire_partner_reply",
+    "inputs": {
+      "partner_hit_and_wounded": true,
+      "enemy_basic_fight": true,
+      "in_arc": true,
+      "visible": true,
+      "prone": false,
+      "ready": false,
+      "elect": true
+    },
+    "expected": {
+      "basic_shots_at_attacker": 1,
+      "ready_after": false
+    },
+    "pages": [
+      237
+    ]
+  },
+  {
+    "rule": "m.hire_partner_reply",
+    "inputs": {
+      "partner_hit_and_wounded": true,
+      "enemy_basic_fight": true,
+      "in_arc": true,
+      "visible": true,
+      "prone": true,
+      "ready": true,
+      "elect": true
+    },
+    "expected": {
+      "basic_shots_at_attacker": 0,
+      "ready_after": true
+    },
+    "pages": [
+      237
+    ]
+  },
+  {
+    "rule": "m.hire_personal_protection",
+    "inputs": {
+      "event": "save",
+      "die": 3
+    },
+    "expected": {
+      "saved": true
+    },
+    "pages": [
+      240
+    ]
+  },
+  {
+    "rule": "m.hire_personal_protection",
+    "inputs": {
+      "event": "area_hit",
+      "die": 3,
+      "covered": true
+    },
+    "expected": {
+      "hit": false
+    },
+    "pages": [
+      240
+    ]
+  },
+  {
+    "rule": "m.hire_personal_protection",
+    "inputs": {
+      "event": "area_hit",
+      "die": 4,
+      "covered": true
+    },
+    "expected": {
+      "hit": true
+    },
+    "pages": [
+      240
+    ]
+  },
+  {
+    "rule": "m.hire_departure_pulse",
+    "inputs": {
+      "casualty": true,
+      "die": 2,
+      "enemy_distances": {
+        "a": 2,
+        "b": 2.1,
+        "c": 1
+      }
+    },
+    "expected": {
+      "radius": 2,
+      "automatic_hits": [
+        "a",
+        "c"
+      ],
+      "strength": 1,
+      "property": "m.profile_forced_suppression"
+    },
+    "pages": [
+      240
+    ]
+  },
+  {
+    "rule": "m.hire_flight_path",
+    "inputs": {
+      "blocked_by_wall_or_impassable": false,
+      "endpoint_on_obstacle_or_unit": true
+    },
+    "expected": {
+      "permitted": false,
+      "fall_possible": false,
+      "unrestricted_level_changes": true
+    },
+    "pages": [
+      241
+    ]
+  },
+  {
+    "rule": "m.hire_designate_enemy",
+    "inputs": {
+      "target_role": "specialist"
+    },
+    "expected": {
+      "must_include_and_deploy_at_start": true,
+      "shooting_hit_modifier": 1,
+      "disabled_skills": [
+        "skill.concealment.4",
+        "skill.concealment.5"
+      ]
+    },
+    "pages": [
+      241
+    ]
+  },
+  {
+    "rule": "m.hire_designate_enemy",
+    "inputs": {
+      "target_role": "line"
+    },
+    "expected": {
+      "must_include_and_deploy_at_start": false,
+      "shooting_hit_modifier": 0,
+      "disabled_skills": []
+    },
+    "pages": [
+      241
+    ]
+  },
+  {
+    "rule": "m.hire_place_three_markers",
+    "inputs": {
+      "before_fighter_deployment": true,
+      "board_set": true,
+      "chosen": [
+        "fragment",
+        "fragment",
+        "short_property"
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "markers": [
+        "m.profile_catalogue_marker_displacement",
+        "m.profile_catalogue_marker_displacement",
+        "m.profile_catalogue_marker_short_property"
+      ]
+    },
+    "pages": [
+      63,
+      71,
+      241
+    ]
+  },
+  {
+    "rule": "m.hire_place_three_markers",
+    "inputs": {
+      "before_fighter_deployment": true,
+      "board_set": true,
+      "chosen": [
+        "fragment",
+        "fragment",
+        "fragment",
+        "fragment"
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      63,
+      71,
+      241
+    ]
+  },
+  {
+    "rule": "m.hire_owner_guard",
+    "inputs": {
+      "event": "spot",
+      "owner_is_sentry": true,
+      "sentries_rules": true,
+      "spotting_face": 1,
+      "target": 2
+    },
+    "expected": {
+      "special_spot": true,
+      "ignore_arc": true,
+      "modifier": 1,
+      "spotted": false
+    },
+    "pages": [
+      241,
+      258
+    ]
+  },
+  {
+    "rule": "m.hire_owner_guard",
+    "inputs": {
+      "event": "finish",
+      "companion_posture": "t.upright_engaged",
+      "owner_distance": 3
+    },
+    "expected": {
+      "enemy_finish_owner_forbidden": true
+    },
+    "pages": [
+      241,
+      258
+    ]
+  },
+  {
+    "rule": "m.hire_owner_guard",
+    "inputs": {
+      "event": "finish",
+      "companion_posture": "t.suppressed",
+      "owner_distance": 3
+    },
+    "expected": {
+      "enemy_finish_owner_forbidden": false
+    },
+    "pages": [
+      241,
+      258
+    ]
+  },
+  {
+    "rule": "m.hire_departure_pulse",
+    "pages": [
+      257
+    ],
+    "inputs": {
+      "casualty": true,
+      "enemy_distances": {
+        "a": 2,
+        "b": 2.1
+      },
+      "die": 2,
+      "source": "companion",
+      "owner_distance": 3
+    },
+    "expected": {
+      "radius": 2,
+      "automatic_hits": [
+        "a"
+      ],
+      "strength": 1,
+      "property": "m.profile_forced_suppression"
+    }
+  },
+  {
+    "rule": "m.hire_departure_pulse",
+    "pages": [
+      257
+    ],
+    "inputs": {
+      "casualty": true,
+      "enemy_distances": {
+        "a": 2,
+        "b": 2.1
+      },
+      "die": 2,
+      "source": "companion",
+      "owner_distance": 3.01
+    },
+    "expected": {
+      "automatic_hits": []
+    }
+  },
+  {
+    "rule": "m.hire_departure_pulse",
+    "pages": [
+      257
+    ],
+    "inputs": {
+      "casualty": true,
+      "enemy_distances": {
+        "a": 2,
+        "b": 2.1
+      },
+      "die": 2,
+      "source": "companion",
+      "owner_distance": null
+    },
+    "expected": {
+      "request": "measure_owner_distance"
+    }
+  }
+]

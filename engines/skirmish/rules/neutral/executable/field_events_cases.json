@@ -1,0 +1,2935 @@
+[
+  {
+    "rule": "m.field_environment_abyss",
+    "pages": [
+      305
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "setup",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "require_supported_ground": true,
+          "aim_for_connected_walkways": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_abyss",
+    "pages": [
+      305
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "fall_into_abyss",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "check": "t.reflex",
+          "pass": "reserve_next_round",
+          "fail": "remove"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_sea",
+    "pages": [
+      305
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "setup",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "require_supported_ground": true,
+          "aim_for_connected_walkways": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_sea",
+    "pages": [
+      305
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "fall_into_sea",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "damage": 0,
+          "place_at_fall_point": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_sea",
+    "pages": [
+      305
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "activate_in_sea",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "actions": 0,
+          "check": "t.strength",
+          "fail": "remove",
+          "pass_swim_limit": "movement",
+          "exit": "nearest_edge_if_reached"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_vegetation",
+    "pages": [
+      306
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "setup",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "desired_plant_areas_min": 6
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_vegetation",
+    "pages": [
+      306
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "plant_attack",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "strength_modifier": 1,
+          "added_reach": 3
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_vegetation",
+    "pages": [
+      306
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "round_end",
+      "facts": {
+        "plant_destruction_enabled": true
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "heal_each_damaged_plant": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_vegetation",
+    "pages": [
+      306
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "long_range_shot",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "hit_modifier": -1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_unstable_mind",
+    "pages": [
+      306
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "failed_resolve_or_composure",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "impairment_markers": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_unstable_mind",
+    "pages": [
+      306
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "engaged_or_finisher_lasting_result",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "rolls": 2,
+          "choose": "higher"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_unstable_mind",
+    "pages": [
+      306
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "enemy_contact_weapon_or_finisher_removal",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "extra_experience": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_unstable_structure",
+    "pages": [
+      306
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "place_area_before_hits",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_at_least": 5,
+          "add_same_marker": 1,
+          "touching_in_scatter_direction": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_unstable_structure",
+    "pages": [
+      306
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "newly_prone_on_raised_terrain",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "test_fall": true,
+          "any_edge_distance": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_unstable_structure",
+    "pages": [
+      306
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "structure_with_resistance_and_wounds",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "resistance_modifier": -2,
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_blackout",
+    "pages": [
+      308
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "event_start",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "darkness": true,
+          "terrain_special_effects": false,
+          "doors": "force_only"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_swarm",
+    "pages": [
+      308
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "round_end_each_unit",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "attacked_on_d6_max": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_swarm",
+    "pages": [
+      308
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "round_end_each_unit",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "attacked_on_d6_max": 2
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_swarm",
+    "pages": [
+      308
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "attacked",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "check": "t.strength",
+          "failure_upright": "prone",
+          "failure_prone": "save_or_minor",
+          "failure_incapacitated": "save_or_remove"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_swarm",
+    "pages": [
+      308
+    ],
+    "inputs": {
+      "environment": "unstable_mind",
+      "window": "attacked",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "check": "t.strength",
+          "failure_upright": "prone",
+          "failure_prone": "save_or_minor",
+          "failure_incapacitated": "save_or_remove"
+        },
+        {
+          "check": "t.resolve",
+          "fail": "impairment"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_swarm",
+    "pages": [
+      308
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "fixture_activated",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "attack_all_within": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_wind",
+    "pages": [
+      308
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "shoot",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "long_hit_modifier": -1,
+          "always_scatter": true,
+          "cancel_gas_smoke_min": 4
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_wind",
+    "pages": [
+      308
+    ],
+    "inputs": {
+      "environment": "abyss",
+      "window": "shoot",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "long_hit_modifier": -2,
+          "always_scatter": true,
+          "cancel_gas_smoke_min": 3
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_wind",
+    "pages": [
+      308
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "newly_prone_within_half_inch_of_edge",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "reroll_successful_reflex": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_wind",
+    "pages": [
+      308
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "plant_attack",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "replace_extra_reach": 6
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_wind",
+    "pages": [
+      308
+    ],
+    "inputs": {
+      "environment": "unstable_structure",
+      "window": "environment_adds_marker",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "replace_extra_count": 2
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_obscuration",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "cloud_applies",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "short_hit_modifier": -1,
+          "long_hit_modifier": -2,
+          "always_scatter": true,
+          "stray_width": 2
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_obscuration",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "abyss",
+      "window": "shoot",
+      "facts": {
+        "at_highest": true,
+        "shooting_down": false
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "ignore_cloud": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_obscuration",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "sea",
+      "window": "shoot",
+      "facts": {
+        "at_or_in_sea": true,
+        "shooting_up": false
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "ignore_cloud": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_obscuration",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "fixture_activated",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "clear_radius": 3,
+          "until": "round_end"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_rain",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "event_start",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_bands": [
+            [
+              1,
+              2,
+              "non_field_save_one_worse"
+            ],
+            [
+              3,
+              4,
+              "resistance_minus_one_and_reveal"
+            ],
+            [
+              5,
+              6,
+              "extinguish_plus_two"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_rain",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "unstable_mind",
+      "window": "resolve_check",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "penalty": 2
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_rain",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "sea",
+      "window": "event_start",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_bands": [
+            [
+              1,
+              2,
+              "non_field_save_one_worse"
+            ],
+            [
+              3,
+              4,
+              "resistance_minus_one_and_reveal"
+            ],
+            [
+              5,
+              6,
+              "extinguish_plus_two"
+            ]
+          ]
+        },
+        {
+          "remove_sea_level_terrain": true,
+          "place_occupants_in_sea": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_rain",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "before_discard",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "heal_all_plant_damage": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_spores",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "activation_end",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_max": 1,
+          "on_trigger": "random_spore_effect"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_spores",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "random_spore_effect",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_bands": [
+            [
+              1,
+              2,
+              "choking"
+            ],
+            [
+              3,
+              4,
+              "fear"
+            ],
+            [
+              5,
+              6,
+              "smoke"
+            ]
+          ],
+          "centre": "triggering_unit"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_spores",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "area",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "diameter": 5,
+          "smoke_radius_bonus": 2
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_spores",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "fixture_activated",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_max": 1,
+          "random_effect_each_within": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_spores",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "abyss",
+      "window": "area",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "non_smoke_targets": "trigger_only",
+          "smoke_radius": 1.5
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_converted_units",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "recovery_incapacitated_or_removed",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "convert": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_converted_units",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "battle_end_converted_original_member",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "recovery": true,
+          "other_adverse_effects": false
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_converted_units",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "unit_removed",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "replace_removal_with_conversion": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_converted_units",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "unstable_structure",
+      "window": "after_area_fire_before_marker_removed",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_min": 4,
+          "place_d3_touching": "shooter"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_converted_units",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "vent_hatch_duct_exit",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_min": 5,
+          "place_then_convert": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_converted_profile",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "spawn",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "ratings": [
+            "2D6",
+            5,
+            6,
+            3,
+            3,
+            1,
+            6,
+            1,
+            12,
+            4,
+            6,
+            12
+          ],
+          "attack_options": [
+            "club",
+            "unarmed"
+          ],
+          "actions": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_converted_profile",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "check_or_injury",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "auto_pass_composure": true,
+          "ignore_suppression": true,
+          "only_removal_face": "incapacitated"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_converted_profile",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "incapacitated_recovery",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "stand": true,
+          "other_actions": 0
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_converted_profile",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "finisher_while_incapacitated",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "remove": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_converted_profile",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "burning",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "automatic_panic": false,
+          "may_extinguish": false
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_converted_profile",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "move",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "inches": "2D6",
+          "contact": "charge_and_attack"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_converted_profile",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "final_phase",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "replace_enemies_removed_by_unit": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_thin_air",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "effects_apply",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "move_actions_max_without_mask": 1,
+          "ignition_strength_modifier": -1,
+          "minimum_strength": 1,
+          "apply_burning": false
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_thin_air",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "abyss",
+      "window": "at_abyss_level_or_within_half_inch_edge",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "ignore_effects": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_thin_air",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "plant_attack",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "reach": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_thin_air",
+    "pages": [
+      310
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "fixture_activated",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "clear_radius": 3,
+          "until": "round_end"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_paralysis",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "near_liquid_end_move_or_passage",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_max": 1,
+          "on_trigger": "attacked"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_paralysis",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "attacked",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "check": "t.resistance",
+          "pass": "continue",
+          "fail": "paralysed"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_paralysis",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "next_final_phase_if_paralysed",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "assisted": "incapacitate",
+          "unassisted": "remove"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_paralysis",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "sea",
+      "window": "fall_into_sea",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "attacked": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_paralysis",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "plant_terrain",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "counts_as_liquid": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_paralysis",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "unstable_mind",
+      "window": "passed_resistance",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "check": "t.resolve",
+          "fail": "impairment"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_roaming_animals",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "event_start",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "count": "D3+3",
+          "placement": "alternate_priority_first",
+          "minimum_from_units": 1,
+          "outside_deployment": true,
+          "profile": "m.companion_profile_hazard_guard"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_roaming_animals",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "each_end_phase_before_discard",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "charge_radius": 8,
+          "otherwise_scatter_distance": "2D6",
+          "ignore_levels": true,
+          "stop_at_impassable": true,
+          "after_all_add": "D3"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_roaming_animals",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "delivery_controller_within_12",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "reasoning_modifier": -3
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_roaming_animals",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "owner_activates_companion_within_6",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "must_charge_animal": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_roaming_animals",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "unstable_structure",
+      "window": "after_area_fire",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_min": 4,
+          "shooter_place_touching": "D3"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_roaming_animals",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "fixture_activated",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "alternate_touching_fixture": "D3"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_roaming_animals",
+    "pages": [
+      311
+    ],
+    "inputs": {
+      "environment": "sea",
+      "window": "fall_into_sea",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "alternate_in_sea": "D3",
+          "minimum_from_victim": 6,
+          "animals_ignore_water": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_fixed_predators",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "after_deployment_before_activation",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "count": 3,
+          "outside_deployment": true,
+          "minimum_apart_and_from_units": 12,
+          "alternate_priority_first": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_fixed_predators",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "marker_destroyed",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "destroyer_may_replace": true,
+          "normal_limits": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_fixed_predators",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "fixture_activated",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "hatches_are_hazards_until_round_end": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_fixed_predators",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "abyss",
+      "window": "unit_over_marker",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "maximum_effective_range": 6
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_fixed_predators",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "unstable_structure",
+      "window": "after_area_attack",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_min": 5,
+          "new_hazard_centred_on_one_marker": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_isolation",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "activation",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "rule": "m.isolation_event"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_isolation",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "long_range_without_named_optics",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "hit_modifier": -1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_isolation",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "isolation_test",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "others_required_within_eight": 2
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_isolation",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "unstable_mind",
+      "window": "hazard_table",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "roll_count": 2,
+          "choose": "lower"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_isolation",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "sea",
+      "window": "activate_in_sea",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "roll_hazard": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_contamination",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "before_priority_each_unit",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "d6_max": 1,
+          "apply": "contamination"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_contamination",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "contaminated",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "movement_modifier": -1,
+          "minimum_move": 1,
+          "charge_extra_die": false,
+          "reflex_target_modifier": 1,
+          "ignition_threshold": 2
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_contamination",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "fixture_activated",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "test_within": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_contamination",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "sea",
+      "window": "fall_into_sea",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "automatically_contaminate": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_contamination",
+    "pages": [
+      312
+    ],
+    "inputs": {
+      "environment": "unstable_structure",
+      "window": "area_marker_touch",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "test": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_disorientation",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "activate_without_visible_unit",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "check": "t.reasoning",
+          "fail": "lost"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_disorientation",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "lost",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "placer": "opponent",
+          "max_distance": 12,
+          "exclude_impassable": true,
+          "exclude_within_one_of_unit": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_disorientation",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "unstable_mind",
+      "window": "lost",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "placer": "opponent",
+          "max_distance": 12,
+          "exclude_impassable": true,
+          "exclude_within_one_of_unit": true
+        },
+        {
+          "impairment": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_disorientation",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "lost_near_plant",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "alternative_destination_within_any_plant": 6
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_disorientation",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "abyss",
+      "window": "abyss_would_remove",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "replace_removal_with": "lost"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_cache",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "search_action",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "slots": 2,
+          "rule": "m.field_cache_search"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_cache",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "supply_check",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "reroll_failed": true,
+          "reload_thrown": true,
+          "duration": "battle"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_cache",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "unstable_structure",
+      "window": "grenade_scatter_hit",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "misfire": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_static",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "energy_attack",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "grant_instability": true,
+          "if_already_unstable": "overload_on_supply_symbol"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_static",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "move_into_contact",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "hits_per_unit": 1,
+          "strength": 1,
+          "damage": 1,
+          "before_followup": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_static",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "abyss",
+      "window": "move_into_contact",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "hits_per_unit": "D3",
+          "strength": 1,
+          "damage": 1,
+          "before_followup": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_static",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "move_during_activation_in_darkness",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "reveal": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_static",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "fixture_activated",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "hit_each_within": 1,
+          "strength": 1,
+          "damage": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_static",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "plant_attack",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "extra_hits": "D3",
+          "strength": 1,
+          "damage": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_dread",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "nerve_test",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "penalty": 2
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_dread",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "contract_or_support_panics",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "remove_as_casualty": true,
+          "lasting_rolls": 0
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_dread",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "unstable_mind",
+      "window": "failed_nerve",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "impairment": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_dread",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "activation_start_or_end_within_three_of_plant",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "nerve_test": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_dread",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "abyss",
+      "window": "failed_nerve_within_half_inch_of_edge",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "check": "t.resolve",
+          "fail": "jump_into_abyss"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_compulsion",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "round_end_each_side",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "random_upright": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_compulsion",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "unstable_mind",
+      "window": "round_end_each_side",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "random_upright": 2,
+          "in_draw_order": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_compulsion",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "selected",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "check": "t.resolve",
+          "fail": "compelled"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_compulsion",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "compelled",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "target": "nearest_unit",
+          "engaged": "random_contact_weapon",
+          "free": "random_ranged_weapon"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_compulsion",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "abyss",
+      "window": "compelled",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "jump_or_move_closest": "abyss"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_compulsion",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "sea",
+      "window": "compelled",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "jump_or_move_closest": "sea"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_ambushers",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "priority_upright_free",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "attack_on_d6_max": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_ambushers",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "priority_upright_free",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "attack_on_d6_max": 2
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_ambushers",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "sea",
+      "window": "attack",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "accuracy": 5,
+          "range_band": "long",
+          "ignore_cover": true,
+          "ranges": [
+            9,
+            18
+          ],
+          "long_modifier": -1,
+          "strength": 2,
+          "penetration": 1,
+          "damage": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_ambushers",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "attack",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "accuracy": 5,
+          "range_band": "long",
+          "ignore_cover": true,
+          "weapon": "salvaged_automatic_rifle"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_ambushers",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "unstable_mind",
+      "window": "first_attack",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "replace_attack": true,
+          "check": "t.resolve",
+          "fail_hit": [
+            5,
+            2
+          ],
+          "pass": "impairment"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_ambushers",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "target_discards_readiness",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "roll_weapon_firepower": true,
+          "check_supply_on_symbol": true,
+          "protect_within": 6
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_environment_generate",
+    "pages": [
+      305
+    ],
+    "inputs": {
+      "face": 2,
+      "walled": true
+    },
+    "expected": {
+      "reroll": true
+    }
+  },
+  {
+    "rule": "m.field_environment_industrial",
+    "pages": [
+      305
+    ],
+    "inputs": {
+      "no_scenario_currency": true,
+      "victor_face": 4
+    },
+    "expected": {
+      "winner_currency": 40
+    }
+  },
+  {
+    "rule": "m.field_event_campaign_injury",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "removed_by_environment": true
+    },
+    "expected": {
+      "lasting_rolls": 1
+    }
+  },
+  {
+    "rule": "m.field_event_collapse",
+    "pages": [
+      315
+    ],
+    "inputs": {
+      "unit_ids": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "suppress": [
+        "a",
+        "b"
+      ],
+      "new_environment_now": true,
+      "discard_now": true,
+      "check_ledge_falls": true
+    }
+  },
+  {
+    "rule": "m.field_cache_search",
+    "pages": [
+      313
+    ],
+    "inputs": {
+      "face": 2,
+      "allies_within_six": 2,
+      "environment": "industrial"
+    },
+    "expected": {
+      "place_touching_container": true,
+      "resolve_check_on_failure": false
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 1,
+      "units": 1
+    },
+    "expected": {
+      "event": "swarm",
+      "rule": "m.field_event_swarm"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 1,
+      "units": 2
+    },
+    "expected": {
+      "event": "swarm",
+      "rule": "m.field_event_swarm"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 1,
+      "units": 3
+    },
+    "expected": {
+      "event": "wind",
+      "rule": "m.field_event_wind"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 1,
+      "units": 4
+    },
+    "expected": {
+      "event": "wind",
+      "rule": "m.field_event_wind"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 1,
+      "units": 5
+    },
+    "expected": {
+      "event": "obscuration",
+      "rule": "m.field_event_obscuration"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 1,
+      "units": 6
+    },
+    "expected": {
+      "event": "obscuration",
+      "rule": "m.field_event_obscuration"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 2,
+      "units": 1
+    },
+    "expected": {
+      "event": "rain",
+      "rule": "m.field_event_rain"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 2,
+      "units": 2
+    },
+    "expected": {
+      "event": "rain",
+      "rule": "m.field_event_rain"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 2,
+      "units": 3
+    },
+    "expected": {
+      "event": "spores",
+      "rule": "m.field_event_spores"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 2,
+      "units": 4
+    },
+    "expected": {
+      "event": "spores",
+      "rule": "m.field_event_spores"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 2,
+      "units": 5
+    },
+    "expected": {
+      "event": "converted_units",
+      "rule": "m.field_event_converted_units"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 2,
+      "units": 6
+    },
+    "expected": {
+      "event": "converted_units",
+      "rule": "m.field_event_converted_units"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 3,
+      "units": 1
+    },
+    "expected": {
+      "event": "thin_air",
+      "rule": "m.field_event_thin_air"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 3,
+      "units": 2
+    },
+    "expected": {
+      "event": "thin_air",
+      "rule": "m.field_event_thin_air"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 3,
+      "units": 3
+    },
+    "expected": {
+      "event": "paralysis",
+      "rule": "m.field_event_paralysis"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 3,
+      "units": 4
+    },
+    "expected": {
+      "event": "paralysis",
+      "rule": "m.field_event_paralysis"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 3,
+      "units": 5
+    },
+    "expected": {
+      "event": "roaming_animals",
+      "rule": "m.field_event_roaming_animals"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 3,
+      "units": 6
+    },
+    "expected": {
+      "event": "roaming_animals",
+      "rule": "m.field_event_roaming_animals"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 4,
+      "units": 1
+    },
+    "expected": {
+      "event": "fixed_predators",
+      "rule": "m.field_event_fixed_predators"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 4,
+      "units": 2
+    },
+    "expected": {
+      "event": "fixed_predators",
+      "rule": "m.field_event_fixed_predators"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 4,
+      "units": 3
+    },
+    "expected": {
+      "event": "isolation",
+      "rule": "m.field_event_isolation"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 4,
+      "units": 4
+    },
+    "expected": {
+      "event": "isolation",
+      "rule": "m.field_event_isolation"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 4,
+      "units": 5
+    },
+    "expected": {
+      "event": "contamination",
+      "rule": "m.field_event_contamination"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 4,
+      "units": 6
+    },
+    "expected": {
+      "event": "contamination",
+      "rule": "m.field_event_contamination"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 5,
+      "units": 1
+    },
+    "expected": {
+      "event": "disorientation",
+      "rule": "m.field_event_disorientation"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 5,
+      "units": 2
+    },
+    "expected": {
+      "event": "disorientation",
+      "rule": "m.field_event_disorientation"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 5,
+      "units": 3
+    },
+    "expected": {
+      "event": "cache",
+      "rule": "m.field_event_cache"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 5,
+      "units": 4
+    },
+    "expected": {
+      "event": "cache",
+      "rule": "m.field_event_cache"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 5,
+      "units": 5
+    },
+    "expected": {
+      "event": "static",
+      "rule": "m.field_event_static"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 5,
+      "units": 6
+    },
+    "expected": {
+      "event": "static",
+      "rule": "m.field_event_static"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 6,
+      "units": 1
+    },
+    "expected": {
+      "event": "dread",
+      "rule": "m.field_event_dread"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 6,
+      "units": 2
+    },
+    "expected": {
+      "event": "dread",
+      "rule": "m.field_event_dread"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 6,
+      "units": 3
+    },
+    "expected": {
+      "event": "compulsion",
+      "rule": "m.field_event_compulsion"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 6,
+      "units": 4
+    },
+    "expected": {
+      "event": "compulsion",
+      "rule": "m.field_event_compulsion"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 6,
+      "units": 5
+    },
+    "expected": {
+      "event": "ambushers",
+      "rule": "m.field_event_ambushers"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 6,
+      "units": 6
+    },
+    "expected": {
+      "event": "ambushers",
+      "rule": "m.field_event_ambushers"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 1,
+      "units": 1,
+      "previous": "swarm"
+    },
+    "expected": {
+      "event": "blackout",
+      "rule": "m.field_event_blackout"
+    }
+  },
+  {
+    "rule": "m.field_event_generate",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "tens": 2,
+      "units": 1,
+      "previous": "rain"
+    },
+    "expected": {
+      "event": "collapse",
+      "rule": "m.field_event_collapse"
+    }
+  },
+  {
+    "rule": "m.field_event_discard",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "event": "swarm",
+      "completed_rounds": 2,
+      "face": 4
+    },
+    "expected": {
+      "remove_generated_effects": false,
+      "generate_replacement_immediately": false
+    }
+  },
+  {
+    "rule": "m.field_event_discard",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "event": "swarm",
+      "completed_rounds": 2,
+      "face": 5
+    },
+    "expected": {
+      "remove_generated_effects": true,
+      "generate_replacement_immediately": true
+    }
+  },
+  {
+    "rule": "m.field_event_discard",
+    "pages": [
+      307
+    ],
+    "inputs": {
+      "event": "swarm",
+      "completed_rounds": 3,
+      "face": null
+    },
+    "expected": {
+      "remove_generated_effects": true,
+      "generate_replacement_immediately": true
+    }
+  },
+  {
+    "rule": "m.field_event_rain",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "end_phase_before_discard_check",
+      "facts": {
+        "will_discard": false
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "heal_all_plant_damage": true
+        }
+      ]
+    }
+  }
+]

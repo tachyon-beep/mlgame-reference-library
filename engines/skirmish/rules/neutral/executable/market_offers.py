@@ -23,3 +23,36 @@ def quotation(rows):
 
 
 RULES = {r["id"]:quotation(r["parameters"]["offers"]) for r in _records() if r["id"].startswith("m.market_list_")}
+
+
+def implant_grade(family, improved):
+    from .cachebattle import _flag
+    first = {"reasoning": 5, "control": 7}[family]
+    offer = RULES["m.market_list_228"](row=first + int(_flag(improved)))
+    return {"item": offer["item"], "price": offer["quoted_price"], "rarity": offer["effective_score"]}
+
+
+def attachment_category(category, explicit_exception=False):
+    from .cachebattle import _flag
+    restricted = category in {"imported_weapons", "altered_weapons"}
+    return {"blocked_by_category": restricted and not _flag(explicit_exception)}
+
+
+def accessory_listing(row, host_class, installed_rows=(), compatible_light_weapon=False):
+    from .cachebattle import _flag
+    if type(row) is not int or row not in range(48, 55):
+        raise ValueError("Use an attachment row from page 226")
+    quote = RULES["m.market_list_226"]
+    offer = quote(row)
+    ranged = host_class in {"sidearm", "basic", "special", "heavy"}
+    allowed = offer["compatible_with"]
+    compatible = (host_class in allowed or ("any_ranged" in allowed and ranged)
+                  or ("compatible_light_weapon" in allowed and _flag(compatible_light_weapon)))
+    if any(type(other) is not int or other not in range(48, 55) for other in installed_rows):
+        raise ValueError("Use page 226 attachment rows for installed items")
+    conflict = offer.get("exclusive_optic", False) and any(quote(other).get("exclusive_optic") for other in installed_rows)
+    return {"compatible_host": compatible, "exclusive_conflict": conflict, "may_attach": compatible and not conflict}
+
+
+RULES.update({"m.market_implant_tiers": implant_grade, "m.market_no_attachment_categories": attachment_category,
+              "m.attachment_attachment_market": accessory_listing})

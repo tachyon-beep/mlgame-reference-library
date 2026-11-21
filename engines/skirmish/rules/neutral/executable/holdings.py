@@ -68,6 +68,35 @@ def holding_income(side, reserve, holdings):
     return {"income": earned, "reserve": _count(reserve, "reserve") + earned}
 
 
+def item_grant(event, location=None, eligible_recipients=(), recipient=None):
+    """Track one awarded item by its current location."""
+    if event == "post_battle_duties" and location is None:
+        return {"location": "reserve", "assign_during": "next_post_battle_step"}
+    if event == "loss_of_control":
+        return {"location": None, "withdraw_from": location}
+    if event == "distribution" and location == "reserve":
+        if recipient is None:
+            return {"location": location, "eligible_recipients": list(eligible_recipients)}
+        if recipient in eligible_recipients:
+            return {"location": recipient}
+    return {"location": location, "applied": False}
+
+
+def recruit_grant(holding, role, value, composition_permits=None):
+    if holding not in ("territory", "enterprise") or role not in ("roster", "contract", "support"):
+        raise ValueError("Supply a holding family and recruit role")
+    if holding == "enterprise":
+        if composition_permits is None:
+            return {"request": "check_roster_composition"}
+        if not _flag(composition_permits, "composition_permits"):
+            return {"recruited": False}
+    value = _count(value, "recruit value")
+    return {"recruited": True, "fee": 0, "rating_added": value, "wealth_added": value,
+            "supply_extra_kit_from_reserve_or_purchase": role == "roster",
+            "contract_ends_on_loss": role == "contract",
+            "waive_support_cap_and_standing": holding == "territory" and role == "support"}
+
+
 def holding_benefits(ordinary, enhancements, eligible, still_held=True):
     """Map categories (e.g. 'income', 'standing') to all active benefits of that category."""
     if not _flag(still_held, "still_held"):
@@ -322,6 +351,8 @@ def bank_salvage(balance, earned, spend, procedure=None):
 
 
 RULES = {
+    "m.holding_item": item_grant,
+    "m.holding_recruit": recruit_grant,
     "m.holding_protected": protected_holding,
     "m.campaign_contested_stake": contested_stake,
     "m.campaign_holding_income": holding_income,

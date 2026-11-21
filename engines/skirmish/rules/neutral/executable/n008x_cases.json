@@ -1,0 +1,2785 @@
+[
+  {
+    "rule": "m.ordinary_move",
+    "inputs": {
+      "movement": 5,
+      "segments": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "facing": -45
+    },
+    "expected": {
+      "segment_distances": [
+        2,
+        1.5
+      ],
+      "distance": 3.5,
+      "remaining": 0,
+      "reached_destination": false,
+      "facing": 315
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.ordinary_move",
+    "inputs": {
+      "movement": 7,
+      "segments": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "facing": -45
+    },
+    "expected": {
+      "segment_distances": [
+        1,
+        2
+      ],
+      "distance": 3,
+      "remaining": 2,
+      "reached_destination": true,
+      "facing": 315
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.ordinary_move",
+    "inputs": {
+      "movement": 2,
+      "segments": [],
+      "facing": -45
+    },
+    "expected": {
+      "segment_distances": [],
+      "distance": 0,
+      "remaining": 2,
+      "reached_destination": true,
+      "facing": 315
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.ordinary_move",
+    "inputs": {
+      "movement": 0,
+      "segments": [
+        [
+          1,
+          1
+        ]
+      ],
+      "facing": -45
+    },
+    "expected": {
+      "segment_distances": [
+        0.0
+      ],
+      "distance": 0.0,
+      "remaining": 0,
+      "reached_destination": false,
+      "facing": 315
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.directed_move",
+    "inputs": {
+      "start_center": [
+        0,
+        0
+      ],
+      "reference_center": [
+        9,
+        12
+      ],
+      "direction": "toward",
+      "distance": 10,
+      "first_blocking_contact": null
+    },
+    "expected": {
+      "distance": 10,
+      "end_center": [
+        6.0,
+        8.0
+      ]
+    },
+    "pages": [
+      27
+    ]
+  },
+  {
+    "rule": "m.directed_move",
+    "inputs": {
+      "start_center": [
+        0,
+        0
+      ],
+      "reference_center": [
+        9,
+        12
+      ],
+      "direction": "away",
+      "distance": 10,
+      "first_blocking_contact": 2.5
+    },
+    "expected": {
+      "distance": 2.5,
+      "end_center": [
+        -1.5,
+        -2.0
+      ]
+    },
+    "pages": [
+      27
+    ]
+  },
+  {
+    "rule": "m.directed_move",
+    "inputs": {
+      "start_center": [
+        0,
+        0
+      ],
+      "reference_center": [
+        9,
+        12
+      ],
+      "direction": "toward",
+      "distance": 10,
+      "first_blocking_contact": 0
+    },
+    "expected": {
+      "distance": 0,
+      "end_center": [
+        0.0,
+        0.0
+      ]
+    },
+    "pages": [
+      27
+    ]
+  },
+  {
+    "rule": "m.enemy_spacing",
+    "inputs": {
+      "mode": "ordinary",
+      "minimum_gap": 1,
+      "enemy_incapacitated": false,
+      "mover_incapacitated": false,
+      "ends_in_enemy_contact": false,
+      "effects_resolved": true
+    },
+    "expected": {
+      "decision": "allowed"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.enemy_spacing",
+    "inputs": {
+      "mode": "ordinary",
+      "minimum_gap": 0.99,
+      "enemy_incapacitated": false,
+      "mover_incapacitated": false,
+      "ends_in_enemy_contact": false,
+      "effects_resolved": true
+    },
+    "expected": {
+      "decision": "stop_one_inch_away"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.enemy_spacing",
+    "inputs": {
+      "mode": "ordinary",
+      "minimum_gap": 0,
+      "enemy_incapacitated": true,
+      "mover_incapacitated": false,
+      "ends_in_enemy_contact": false,
+      "effects_resolved": true
+    },
+    "expected": {
+      "decision": "allowed"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.enemy_spacing",
+    "inputs": {
+      "mode": "charge",
+      "minimum_gap": 0.2,
+      "enemy_incapacitated": false,
+      "mover_incapacitated": false,
+      "ends_in_enemy_contact": true,
+      "effects_resolved": true
+    },
+    "expected": {
+      "decision": "allowed"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.enemy_spacing",
+    "inputs": {
+      "mode": "charge",
+      "minimum_gap": 0.2,
+      "enemy_incapacitated": false,
+      "mover_incapacitated": false,
+      "ends_in_enemy_contact": false,
+      "effects_resolved": true
+    },
+    "expected": {
+      "decision": "stop_one_inch_away"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.enemy_spacing",
+    "inputs": {
+      "mode": "involuntary",
+      "minimum_gap": 0,
+      "enemy_incapacitated": false,
+      "mover_incapacitated": false,
+      "ends_in_enemy_contact": false,
+      "effects_resolved": false
+    },
+    "expected": {
+      "decision": "resolve_move_and_effects_first"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.enemy_spacing",
+    "inputs": {
+      "mode": "involuntary",
+      "minimum_gap": 0,
+      "enemy_incapacitated": false,
+      "mover_incapacitated": false,
+      "ends_in_enemy_contact": false,
+      "effects_resolved": true
+    },
+    "expected": {
+      "decision": "restore_one_inch_by_shortest_route"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.enemy_spacing",
+    "inputs": {
+      "mode": "involuntary",
+      "minimum_gap": 0.6,
+      "enemy_incapacitated": false,
+      "mover_incapacitated": true,
+      "ends_in_enemy_contact": false,
+      "effects_resolved": true
+    },
+    "expected": {
+      "decision": "no_correction"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.enemy_spacing",
+    "inputs": {
+      "mode": "involuntary",
+      "minimum_gap": 0.6,
+      "enemy_incapacitated": true,
+      "mover_incapacitated": false,
+      "ends_in_enemy_contact": false,
+      "effects_resolved": true
+    },
+    "expected": {
+      "decision": "no_correction"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.enemy_spacing",
+    "inputs": {
+      "mode": "involuntary",
+      "minimum_gap": 1,
+      "enemy_incapacitated": false,
+      "mover_incapacitated": false,
+      "ends_in_enemy_contact": false,
+      "effects_resolved": true
+    },
+    "expected": {
+      "decision": "no_correction"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.charge_in",
+    "inputs": {
+      "movement": 4,
+      "bonus_d3": 2,
+      "shortest_route_cost": 6,
+      "first_clearance_cost": 5,
+      "contact_at_destination": true,
+      "engaged_at_end": true,
+      "injured_enemy_in_arc_within_one": false
+    },
+    "expected": {
+      "allowance": 6,
+      "movement_spent": 6,
+      "touched_target": true,
+      "optional_free_action": "m.contact_select"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.charge_in",
+    "inputs": {
+      "movement": 4,
+      "bonus_d3": 2,
+      "shortest_route_cost": 7,
+      "first_clearance_cost": 5.5,
+      "contact_at_destination": true,
+      "engaged_at_end": false,
+      "injured_enemy_in_arc_within_one": false
+    },
+    "expected": {
+      "allowance": 6,
+      "movement_spent": 5.5,
+      "touched_target": false,
+      "optional_free_action": null
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.charge_in",
+    "inputs": {
+      "movement": 4,
+      "bonus_d3": 1,
+      "shortest_route_cost": 8,
+      "first_clearance_cost": 7,
+      "contact_at_destination": true,
+      "engaged_at_end": false,
+      "injured_enemy_in_arc_within_one": false
+    },
+    "expected": {
+      "allowance": 5,
+      "movement_spent": 5,
+      "touched_target": false,
+      "optional_free_action": null
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.charge_in",
+    "inputs": {
+      "movement": 4,
+      "bonus_d3": 1,
+      "shortest_route_cost": 5,
+      "first_clearance_cost": null,
+      "contact_at_destination": false,
+      "engaged_at_end": false,
+      "injured_enemy_in_arc_within_one": true
+    },
+    "expected": {
+      "allowance": 5,
+      "movement_spent": 5,
+      "touched_target": false,
+      "optional_free_action": "m.finish_injured"
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.charge_in",
+    "inputs": {
+      "movement": 4,
+      "bonus_d3": 3,
+      "shortest_route_cost": 4,
+      "first_clearance_cost": null,
+      "contact_at_destination": false,
+      "engaged_at_end": false,
+      "injured_enemy_in_arc_within_one": false
+    },
+    "expected": {
+      "allowance": 7,
+      "movement_spent": 4,
+      "touched_target": false,
+      "optional_free_action": null
+    },
+    "pages": [
+      21,
+      27
+    ]
+  },
+  {
+    "rule": "m.finish_injured",
+    "inputs": {
+      "engaged": false,
+      "enemy_incapacitated": true,
+      "target_gap": 1,
+      "target_in_forward_arc": true
+    },
+    "expected": {
+      "remove_target": true
+    },
+    "pages": [
+      21
+    ]
+  },
+  {
+    "rule": "m.finish_injured",
+    "inputs": {
+      "engaged": true,
+      "enemy_incapacitated": true,
+      "target_gap": 0,
+      "target_in_forward_arc": true
+    },
+    "expected": {
+      "remove_target": false
+    },
+    "pages": [
+      21
+    ]
+  },
+  {
+    "rule": "m.finish_injured",
+    "inputs": {
+      "engaged": false,
+      "enemy_incapacitated": true,
+      "target_gap": 1.01,
+      "target_in_forward_arc": true
+    },
+    "expected": {
+      "remove_target": false
+    },
+    "pages": [
+      21
+    ]
+  },
+  {
+    "rule": "m.finish_injured",
+    "inputs": {
+      "engaged": false,
+      "enemy_incapacitated": false,
+      "target_gap": 0.5,
+      "target_in_forward_arc": true
+    },
+    "expected": {
+      "remove_target": false
+    },
+    "pages": [
+      21
+    ]
+  },
+  {
+    "rule": "m.finish_injured",
+    "inputs": {
+      "engaged": false,
+      "enemy_incapacitated": true,
+      "target_gap": 0.5,
+      "target_in_forward_arc": false
+    },
+    "expected": {
+      "remove_target": false
+    },
+    "pages": [
+      21
+    ]
+  },
+  {
+    "rule": "m.move_to_cover",
+    "inputs": {
+      "movement": 5,
+      "declared_path_cost": 4
+    },
+    "expected": {
+      "movement_spent": 2.5,
+      "posture": "t.suppressed",
+      "check_nearby_edges": true
+    },
+    "pages": [
+      21
+    ]
+  },
+  {
+    "rule": "m.prone_crawl",
+    "inputs": {
+      "movement": 5,
+      "declared_path_cost": 4,
+      "posture": "t.incapacitated"
+    },
+    "expected": {
+      "movement_spent": 2.5,
+      "posture": "t.incapacitated"
+    },
+    "pages": [
+      20,
+      22
+    ]
+  },
+  {
+    "rule": "m.prone_crawl",
+    "inputs": {
+      "movement": 5,
+      "declared_path_cost": 4,
+      "posture": "t.suppressed"
+    },
+    "expected": {
+      "movement_spent": 2.5,
+      "posture": "t.suppressed"
+    },
+    "pages": [
+      20,
+      22
+    ]
+  },
+  {
+    "rule": "m.move_to_cover",
+    "inputs": {
+      "movement": 4,
+      "declared_path_cost": 1
+    },
+    "expected": {
+      "movement_spent": 1,
+      "posture": "t.suppressed",
+      "check_nearby_edges": true
+    },
+    "pages": [
+      21
+    ]
+  },
+  {
+    "rule": "m.prone_crawl",
+    "inputs": {
+      "movement": 4,
+      "declared_path_cost": 1,
+      "posture": "t.incapacitated"
+    },
+    "expected": {
+      "movement_spent": 1,
+      "posture": "t.incapacitated"
+    },
+    "pages": [
+      20,
+      22
+    ]
+  },
+  {
+    "rule": "m.prone_crawl",
+    "inputs": {
+      "movement": 4,
+      "declared_path_cost": 1,
+      "posture": "t.suppressed"
+    },
+    "expected": {
+      "movement_spent": 1,
+      "posture": "t.suppressed"
+    },
+    "pages": [
+      20,
+      22
+    ]
+  },
+  {
+    "rule": "m.move_to_cover",
+    "inputs": {
+      "movement": 4,
+      "declared_path_cost": 0
+    },
+    "expected": {
+      "movement_spent": 0,
+      "posture": "t.suppressed",
+      "check_nearby_edges": true
+    },
+    "pages": [
+      21
+    ]
+  },
+  {
+    "rule": "m.prone_crawl",
+    "inputs": {
+      "movement": 4,
+      "declared_path_cost": 0,
+      "posture": "t.incapacitated"
+    },
+    "expected": {
+      "movement_spent": 0,
+      "posture": "t.incapacitated"
+    },
+    "pages": [
+      20,
+      22
+    ]
+  },
+  {
+    "rule": "m.prone_crawl",
+    "inputs": {
+      "movement": 4,
+      "declared_path_cost": 0,
+      "posture": "t.suppressed"
+    },
+    "expected": {
+      "movement_spent": 0,
+      "posture": "t.suppressed"
+    },
+    "pages": [
+      20,
+      22
+    ]
+  },
+  {
+    "rule": "m.turn_facing",
+    "inputs": {
+      "timing": "after_move",
+      "standing": false,
+      "desired_facing": 450
+    },
+    "expected": {
+      "allowed": false,
+      "facing": null
+    },
+    "pages": [
+      22,
+      27
+    ]
+  },
+  {
+    "rule": "m.turn_facing",
+    "inputs": {
+      "timing": "after_move",
+      "standing": true,
+      "desired_facing": 450
+    },
+    "expected": {
+      "allowed": true,
+      "facing": 90
+    },
+    "pages": [
+      22,
+      27
+    ]
+  },
+  {
+    "rule": "m.turn_facing",
+    "inputs": {
+      "timing": "activation_before_actions",
+      "standing": true,
+      "desired_facing": 450
+    },
+    "expected": {
+      "allowed": true,
+      "facing": 90
+    },
+    "pages": [
+      22,
+      27
+    ]
+  },
+  {
+    "rule": "m.turn_facing",
+    "inputs": {
+      "timing": "activation_before_actions",
+      "standing": false,
+      "desired_facing": 450
+    },
+    "expected": {
+      "allowed": false,
+      "facing": null
+    },
+    "pages": [
+      22,
+      27
+    ]
+  },
+  {
+    "rule": "m.rough_move",
+    "inputs": {
+      "kind": "clear",
+      "length": 2,
+      "obstacle_height": null,
+      "ends_on_top": false
+    },
+    "expected": {
+      "crossable": true,
+      "cost": 2,
+      "crossing_check": null
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.rough_move",
+    "inputs": {
+      "kind": "difficult",
+      "length": 1.5,
+      "obstacle_height": null,
+      "ends_on_top": false
+    },
+    "expected": {
+      "crossable": true,
+      "cost": 3.0,
+      "crossing_check": null
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.rough_move",
+    "inputs": {
+      "kind": "dangerous",
+      "length": 1.5,
+      "obstacle_height": null,
+      "ends_on_top": false
+    },
+    "expected": {
+      "crossable": true,
+      "cost": 3.0,
+      "crossing_check": "m.danger_cross"
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.rough_move",
+    "inputs": {
+      "kind": "obstacle",
+      "length": 1.5,
+      "obstacle_height": 2,
+      "ends_on_top": false
+    },
+    "expected": {
+      "crossable": true,
+      "cost": 3.5,
+      "crossing_check": null
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.rough_move",
+    "inputs": {
+      "kind": "obstacle",
+      "length": 1.5,
+      "obstacle_height": 1,
+      "ends_on_top": true
+    },
+    "expected": {
+      "crossable": false,
+      "cost": null,
+      "crossing_check": null
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.rough_move",
+    "inputs": {
+      "kind": "impassable",
+      "length": 1,
+      "obstacle_height": null,
+      "ends_on_top": false
+    },
+    "expected": {
+      "crossable": false,
+      "cost": null,
+      "crossing_check": null
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.danger_cross",
+    "inputs": {
+      "reflex": 4,
+      "die": 4,
+      "campaign": false
+    },
+    "expected": {
+      "crossed": true,
+      "removed": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      7,
+      28
+    ]
+  },
+  {
+    "rule": "m.danger_cross",
+    "inputs": {
+      "reflex": 4,
+      "die": 3,
+      "campaign": true
+    },
+    "expected": {
+      "crossed": false,
+      "removed": true,
+      "persistent_rolls": 1
+    },
+    "pages": [
+      7,
+      28
+    ]
+  },
+  {
+    "rule": "m.danger_cross",
+    "inputs": {
+      "reflex": 4,
+      "die": 3,
+      "campaign": false
+    },
+    "expected": {
+      "crossed": false,
+      "removed": true,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      7,
+      28
+    ]
+  },
+  {
+    "rule": "m.climb",
+    "inputs": {
+      "vertical": 0.5,
+      "upward": true,
+      "route": "surface",
+      "overhang": 0,
+      "landing_fits_base": true,
+      "current_allowance": 0,
+      "immediate_next_allowance": 0
+    },
+    "expected": {
+      "reaches_landing": true,
+      "stay_at_declaration_point": false,
+      "cost_this_action": 0,
+      "cost_immediate_next_action": 0
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.climb",
+    "inputs": {
+      "vertical": 0.5,
+      "upward": false,
+      "route": "surface",
+      "overhang": 0,
+      "landing_fits_base": true,
+      "current_allowance": 1,
+      "immediate_next_allowance": 0
+    },
+    "expected": {
+      "reaches_landing": true,
+      "stay_at_declaration_point": false,
+      "cost_this_action": 1.0,
+      "cost_immediate_next_action": 0
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.climb",
+    "inputs": {
+      "vertical": 0.6,
+      "upward": true,
+      "route": "surface",
+      "overhang": 0,
+      "landing_fits_base": true,
+      "current_allowance": 2,
+      "immediate_next_allowance": 0
+    },
+    "expected": {
+      "reaches_landing": true,
+      "stay_at_declaration_point": false,
+      "cost_this_action": 1.2,
+      "cost_immediate_next_action": 0
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.climb",
+    "inputs": {
+      "vertical": 3,
+      "upward": true,
+      "route": "surface",
+      "overhang": 1,
+      "landing_fits_base": true,
+      "current_allowance": 4,
+      "immediate_next_allowance": 2
+    },
+    "expected": {
+      "reaches_landing": true,
+      "stay_at_declaration_point": false,
+      "cost_this_action": 4,
+      "cost_immediate_next_action": 2
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.climb",
+    "inputs": {
+      "vertical": 3,
+      "upward": true,
+      "route": "surface",
+      "overhang": 1.01,
+      "landing_fits_base": true,
+      "current_allowance": 4,
+      "immediate_next_allowance": 2
+    },
+    "expected": {
+      "reaches_landing": false,
+      "stay_at_declaration_point": true,
+      "cost_this_action": 0,
+      "cost_immediate_next_action": 0
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.climb",
+    "inputs": {
+      "vertical": 3,
+      "upward": false,
+      "route": "surface",
+      "overhang": 1,
+      "landing_fits_base": true,
+      "current_allowance": 4,
+      "immediate_next_allowance": 1
+    },
+    "expected": {
+      "reaches_landing": false,
+      "stay_at_declaration_point": true,
+      "cost_this_action": 0,
+      "cost_immediate_next_action": 0
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.climb",
+    "inputs": {
+      "vertical": 3,
+      "upward": true,
+      "route": "surface",
+      "overhang": 1,
+      "landing_fits_base": false,
+      "current_allowance": 4,
+      "immediate_next_allowance": 2
+    },
+    "expected": {
+      "reaches_landing": false,
+      "stay_at_declaration_point": true,
+      "cost_this_action": 0,
+      "cost_immediate_next_action": 0
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.climb",
+    "inputs": {
+      "vertical": 3,
+      "upward": true,
+      "route": "ladder",
+      "overhang": 0,
+      "landing_fits_base": true,
+      "current_allowance": 3,
+      "immediate_next_allowance": 0
+    },
+    "expected": {
+      "reaches_landing": true,
+      "stay_at_declaration_point": false,
+      "cost_this_action": 3,
+      "cost_immediate_next_action": 0
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.climb",
+    "inputs": {
+      "vertical": 3,
+      "upward": false,
+      "route": "stairs",
+      "overhang": 0,
+      "landing_fits_base": true,
+      "current_allowance": 3,
+      "immediate_next_allowance": 0
+    },
+    "expected": {
+      "reaches_landing": true,
+      "stay_at_declaration_point": false,
+      "cost_this_action": 3,
+      "cost_immediate_next_action": 0
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.jump_down",
+    "inputs": {
+      "height": 2,
+      "reflex": 4,
+      "die": 4
+    },
+    "expected": {
+      "roll_modifier": 0,
+      "fall": false
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.jump_down",
+    "inputs": {
+      "height": 2.01,
+      "reflex": 4,
+      "die": 4
+    },
+    "expected": {
+      "roll_modifier": -1,
+      "fall": true
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.jump_down",
+    "inputs": {
+      "height": 4,
+      "reflex": 4,
+      "die": 5
+    },
+    "expected": {
+      "roll_modifier": -1,
+      "fall": false
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.jump_down",
+    "inputs": {
+      "height": 4.01,
+      "reflex": 4,
+      "die": 5
+    },
+    "expected": {
+      "roll_modifier": -2,
+      "fall": true
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.jump_down",
+    "inputs": {
+      "height": 8,
+      "reflex": 4,
+      "die": 6
+    },
+    "expected": {
+      "roll_modifier": -3,
+      "fall": true
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.cross_gap",
+    "inputs": {
+      "width": 1,
+      "base_width": 1,
+      "remaining": 1,
+      "reflex": 4,
+      "die": null
+    },
+    "expected": {
+      "result": "continue",
+      "movement_spent": 1
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.cross_pit",
+    "inputs": {
+      "width": 1,
+      "base_width": 1,
+      "remaining": 1,
+      "reflex": 4,
+      "die": null,
+      "campaign": false
+    },
+    "expected": {
+      "result": "continue",
+      "movement_spent": 1,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      21,
+      28,
+      29,
+      40
+    ]
+  },
+  {
+    "rule": "m.cross_pit",
+    "inputs": {
+      "width": 1,
+      "base_width": 1,
+      "remaining": 1,
+      "reflex": 4,
+      "die": null,
+      "campaign": true
+    },
+    "expected": {
+      "result": "continue",
+      "movement_spent": 1,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      21,
+      28,
+      29,
+      40
+    ]
+  },
+  {
+    "rule": "m.cross_gap",
+    "inputs": {
+      "width": 1,
+      "base_width": 0.9,
+      "remaining": 0.99,
+      "reflex": 4,
+      "die": null
+    },
+    "expected": {
+      "result": "insufficient_movement",
+      "movement_spent": 0
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.cross_pit",
+    "inputs": {
+      "width": 1,
+      "base_width": 0.9,
+      "remaining": 0.99,
+      "reflex": 4,
+      "die": null,
+      "campaign": false
+    },
+    "expected": {
+      "result": "insufficient_movement",
+      "movement_spent": 0,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      21,
+      28,
+      29,
+      40
+    ]
+  },
+  {
+    "rule": "m.cross_pit",
+    "inputs": {
+      "width": 1,
+      "base_width": 0.9,
+      "remaining": 0.99,
+      "reflex": 4,
+      "die": null,
+      "campaign": true
+    },
+    "expected": {
+      "result": "insufficient_movement",
+      "movement_spent": 0,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      21,
+      28,
+      29,
+      40
+    ]
+  },
+  {
+    "rule": "m.cross_gap",
+    "inputs": {
+      "width": 1,
+      "base_width": 0.9,
+      "remaining": 1,
+      "reflex": 4,
+      "die": 4
+    },
+    "expected": {
+      "result": "continue",
+      "movement_spent": 1
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.cross_pit",
+    "inputs": {
+      "width": 1,
+      "base_width": 0.9,
+      "remaining": 1,
+      "reflex": 4,
+      "die": 4,
+      "campaign": false
+    },
+    "expected": {
+      "result": "continue",
+      "movement_spent": 1,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      21,
+      28,
+      29,
+      40
+    ]
+  },
+  {
+    "rule": "m.cross_pit",
+    "inputs": {
+      "width": 1,
+      "base_width": 0.9,
+      "remaining": 1,
+      "reflex": 4,
+      "die": 4,
+      "campaign": true
+    },
+    "expected": {
+      "result": "continue",
+      "movement_spent": 1,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      21,
+      28,
+      29,
+      40
+    ]
+  },
+  {
+    "rule": "m.cross_gap",
+    "inputs": {
+      "width": 1,
+      "base_width": 0.9,
+      "remaining": 1,
+      "reflex": 4,
+      "die": 3
+    },
+    "expected": {
+      "result": "fall_to_next_level",
+      "movement_spent": 0
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.cross_pit",
+    "inputs": {
+      "width": 1,
+      "base_width": 0.9,
+      "remaining": 1,
+      "reflex": 4,
+      "die": 3,
+      "campaign": false
+    },
+    "expected": {
+      "result": "removed",
+      "movement_spent": 0,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      21,
+      28,
+      29,
+      40
+    ]
+  },
+  {
+    "rule": "m.cross_pit",
+    "inputs": {
+      "width": 1,
+      "base_width": 0.9,
+      "remaining": 1,
+      "reflex": 4,
+      "die": 3,
+      "campaign": true
+    },
+    "expected": {
+      "result": "removed",
+      "movement_spent": 0,
+      "persistent_rolls": 1
+    },
+    "pages": [
+      21,
+      28,
+      29,
+      40
+    ]
+  },
+  {
+    "rule": "m.edge_test",
+    "inputs": {
+      "standing_to_prone": true,
+      "edge": "platform",
+      "distance": 0.5,
+      "nearest_edge_railing_height": 0.5,
+      "campaign": true,
+      "reflex": 4,
+      "die": 3
+    },
+    "expected": {
+      "check_required": true,
+      "roll_modifier": 1,
+      "fall": false,
+      "removed": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.edge_test",
+    "inputs": {
+      "standing_to_prone": true,
+      "edge": "platform",
+      "distance": 0.5,
+      "nearest_edge_railing_height": 0.49,
+      "campaign": true,
+      "reflex": 4,
+      "die": 3
+    },
+    "expected": {
+      "check_required": true,
+      "roll_modifier": 0,
+      "fall": true,
+      "removed": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.edge_test",
+    "inputs": {
+      "standing_to_prone": true,
+      "edge": "platform",
+      "distance": 0.5,
+      "nearest_edge_railing_height": 1,
+      "campaign": false,
+      "reflex": 2,
+      "die": 1
+    },
+    "expected": {
+      "check_required": true,
+      "roll_modifier": 1,
+      "fall": true,
+      "removed": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.edge_test",
+    "inputs": {
+      "standing_to_prone": true,
+      "edge": "pit",
+      "distance": 0.5,
+      "nearest_edge_railing_height": 1,
+      "campaign": true,
+      "reflex": 4,
+      "die": 3
+    },
+    "expected": {
+      "check_required": true,
+      "roll_modifier": 0,
+      "fall": true,
+      "removed": true,
+      "persistent_rolls": 1
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.edge_test",
+    "inputs": {
+      "standing_to_prone": true,
+      "edge": "pit",
+      "distance": 0.5,
+      "nearest_edge_railing_height": 0.5,
+      "campaign": true,
+      "reflex": 4,
+      "die": 4
+    },
+    "expected": {
+      "check_required": true,
+      "roll_modifier": 0,
+      "fall": false,
+      "removed": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.edge_test",
+    "inputs": {
+      "standing_to_prone": true,
+      "edge": "pit",
+      "distance": 0.5,
+      "nearest_edge_railing_height": 0.5,
+      "campaign": false,
+      "reflex": 1,
+      "die": 1
+    },
+    "expected": {
+      "check_required": true,
+      "roll_modifier": 0,
+      "fall": true,
+      "removed": true,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.edge_test",
+    "inputs": {
+      "standing_to_prone": true,
+      "edge": "platform",
+      "distance": 0.51,
+      "nearest_edge_railing_height": 1,
+      "campaign": false,
+      "reflex": null,
+      "die": null
+    },
+    "expected": {
+      "check_required": false,
+      "roll_modifier": 0,
+      "fall": false,
+      "removed": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.edge_test",
+    "inputs": {
+      "standing_to_prone": false,
+      "edge": "pit",
+      "distance": 0,
+      "nearest_edge_railing_height": 0,
+      "campaign": false,
+      "reflex": null,
+      "die": null
+    },
+    "expected": {
+      "check_required": false,
+      "roll_modifier": 0,
+      "fall": false,
+      "removed": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.fall",
+    "inputs": {
+      "height": 2.99,
+      "landed_on": "enemy",
+      "faller_incapacitated_after_hits": false,
+      "other_incapacitated_after_hits": false,
+      "next_edge_gap": null,
+      "reflex": 4,
+      "next_edge_die": null
+    },
+    "expected": {
+      "end_activation": true,
+      "suppress_faller": true,
+      "hit_faller": null,
+      "suppress_underlying": true,
+      "hit_underlying": null,
+      "clear_base_overlap_by_shortest_route": true,
+      "restore_one_inch_after_hits": true,
+      "check_next_edge": false,
+      "fall_again": false
+    },
+    "pages": [
+      29,
+      48
+    ]
+  },
+  {
+    "rule": "m.fall",
+    "inputs": {
+      "height": 3,
+      "landed_on": "none",
+      "faller_incapacitated_after_hits": false,
+      "other_incapacitated_after_hits": false,
+      "next_edge_gap": null,
+      "reflex": 4,
+      "next_edge_die": null
+    },
+    "expected": {
+      "end_activation": true,
+      "suppress_faller": true,
+      "hit_faller": {
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "suppress_underlying": false,
+      "hit_underlying": null,
+      "clear_base_overlap_by_shortest_route": false,
+      "restore_one_inch_after_hits": false,
+      "check_next_edge": false,
+      "fall_again": false
+    },
+    "pages": [
+      29,
+      48
+    ]
+  },
+  {
+    "rule": "m.fall",
+    "inputs": {
+      "height": 5,
+      "landed_on": "enemy",
+      "faller_incapacitated_after_hits": true,
+      "other_incapacitated_after_hits": false,
+      "next_edge_gap": 0.5,
+      "reflex": 4,
+      "next_edge_die": 4
+    },
+    "expected": {
+      "end_activation": true,
+      "suppress_faller": true,
+      "hit_faller": {
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "suppress_underlying": true,
+      "hit_underlying": {
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "clear_base_overlap_by_shortest_route": true,
+      "restore_one_inch_after_hits": false,
+      "check_next_edge": true,
+      "fall_again": false
+    },
+    "pages": [
+      29,
+      48
+    ]
+  },
+  {
+    "rule": "m.fall",
+    "inputs": {
+      "height": 5.01,
+      "landed_on": "friendly",
+      "faller_incapacitated_after_hits": false,
+      "other_incapacitated_after_hits": false,
+      "next_edge_gap": 0.5,
+      "reflex": 4,
+      "next_edge_die": 3
+    },
+    "expected": {
+      "end_activation": true,
+      "suppress_faller": true,
+      "hit_faller": {
+        "strength": 5,
+        "penetration": -1,
+        "damage": 1
+      },
+      "suppress_underlying": true,
+      "hit_underlying": {
+        "strength": 5,
+        "penetration": -1,
+        "damage": 1
+      },
+      "clear_base_overlap_by_shortest_route": true,
+      "restore_one_inch_after_hits": false,
+      "check_next_edge": true,
+      "fall_again": true
+    },
+    "pages": [
+      29,
+      48
+    ]
+  },
+  {
+    "rule": "m.fall",
+    "inputs": {
+      "height": 7,
+      "landed_on": "enemy",
+      "faller_incapacitated_after_hits": false,
+      "other_incapacitated_after_hits": true,
+      "next_edge_gap": 0.51,
+      "reflex": 4,
+      "next_edge_die": null
+    },
+    "expected": {
+      "end_activation": true,
+      "suppress_faller": true,
+      "hit_faller": {
+        "strength": 5,
+        "penetration": -1,
+        "damage": 1
+      },
+      "suppress_underlying": true,
+      "hit_underlying": {
+        "strength": 5,
+        "penetration": -1,
+        "damage": 1
+      },
+      "clear_base_overlap_by_shortest_route": true,
+      "restore_one_inch_after_hits": false,
+      "check_next_edge": false,
+      "fall_again": false
+    },
+    "pages": [
+      29,
+      48
+    ]
+  },
+  {
+    "rule": "m.fall",
+    "inputs": {
+      "height": 7.01,
+      "landed_on": "enemy",
+      "faller_incapacitated_after_hits": false,
+      "other_incapacitated_after_hits": false,
+      "next_edge_gap": null,
+      "reflex": 4,
+      "next_edge_die": null
+    },
+    "expected": {
+      "end_activation": true,
+      "suppress_faller": true,
+      "hit_faller": {
+        "strength": 7,
+        "penetration": -2,
+        "damage": 2
+      },
+      "suppress_underlying": true,
+      "hit_underlying": {
+        "strength": 7,
+        "penetration": -2,
+        "damage": 2
+      },
+      "clear_base_overlap_by_shortest_route": true,
+      "restore_one_inch_after_hits": true,
+      "check_next_edge": false,
+      "fall_again": false
+    },
+    "pages": [
+      29,
+      48
+    ]
+  },
+  {
+    "rule": "m.fall",
+    "inputs": {
+      "height": 9,
+      "landed_on": "none",
+      "faller_incapacitated_after_hits": false,
+      "other_incapacitated_after_hits": false,
+      "next_edge_gap": null,
+      "reflex": 4,
+      "next_edge_die": null
+    },
+    "expected": {
+      "end_activation": true,
+      "suppress_faller": true,
+      "hit_faller": {
+        "strength": 7,
+        "penetration": -2,
+        "damage": 2
+      },
+      "suppress_underlying": false,
+      "hit_underlying": null,
+      "clear_base_overlap_by_shortest_route": false,
+      "restore_one_inch_after_hits": false,
+      "check_next_edge": false,
+      "fall_again": false
+    },
+    "pages": [
+      29,
+      48
+    ]
+  },
+  {
+    "rule": "m.fall",
+    "inputs": {
+      "height": 9.01,
+      "landed_on": "enemy",
+      "faller_incapacitated_after_hits": false,
+      "other_incapacitated_after_hits": false,
+      "next_edge_gap": 0.5,
+      "reflex": 4,
+      "next_edge_die": 2
+    },
+    "expected": {
+      "end_activation": true,
+      "suppress_faller": true,
+      "hit_faller": {
+        "strength": 9,
+        "penetration": -3,
+        "damage": 3
+      },
+      "suppress_underlying": true,
+      "hit_underlying": {
+        "strength": 9,
+        "penetration": -3,
+        "damage": 3
+      },
+      "clear_base_overlap_by_shortest_route": true,
+      "restore_one_inch_after_hits": true,
+      "check_next_edge": true,
+      "fall_again": true
+    },
+    "pages": [
+      29,
+      48
+    ]
+  },
+  {
+    "rule": "m.fall",
+    "inputs": {
+      "height": 20,
+      "landed_on": "friendly",
+      "faller_incapacitated_after_hits": false,
+      "other_incapacitated_after_hits": false,
+      "next_edge_gap": null,
+      "reflex": 4,
+      "next_edge_die": null
+    },
+    "expected": {
+      "end_activation": true,
+      "suppress_faller": true,
+      "hit_faller": {
+        "strength": 9,
+        "penetration": -3,
+        "damage": 3
+      },
+      "suppress_underlying": true,
+      "hit_underlying": {
+        "strength": 9,
+        "penetration": -3,
+        "damage": 3
+      },
+      "clear_base_overlap_by_shortest_route": true,
+      "restore_one_inch_after_hits": false,
+      "check_next_edge": false,
+      "fall_again": false
+    },
+    "pages": [
+      29,
+      48
+    ]
+  },
+  {
+    "rule": "m.pit_floor_shift",
+    "inputs": {
+      "circular_attack": false,
+      "final_center_on_collapse_tile": true,
+      "occupants": [
+        {
+          "unit": "u"
+        }
+      ],
+      "campaign": true,
+      "adjudicated_failing_faces": null
+    },
+    "expected": {
+      "needs_failure_ruling": false,
+      "units": []
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.pit_floor_shift",
+    "inputs": {
+      "circular_attack": true,
+      "final_center_on_collapse_tile": false,
+      "occupants": [
+        {
+          "unit": "u"
+        }
+      ],
+      "campaign": true,
+      "adjudicated_failing_faces": null
+    },
+    "expected": {
+      "needs_failure_ruling": false,
+      "units": []
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.pit_floor_shift",
+    "inputs": {
+      "circular_attack": true,
+      "final_center_on_collapse_tile": true,
+      "occupants": [
+        {
+          "unit": "u"
+        }
+      ],
+      "campaign": true,
+      "adjudicated_failing_faces": null
+    },
+    "expected": {
+      "needs_failure_ruling": true,
+      "units": []
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.pit_floor_shift",
+    "inputs": {
+      "circular_attack": true,
+      "final_center_on_collapse_tile": true,
+      "occupants": [],
+      "campaign": true,
+      "adjudicated_failing_faces": null
+    },
+    "expected": {
+      "needs_failure_ruling": false,
+      "units": []
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.pit_floor_shift",
+    "inputs": {
+      "circular_attack": true,
+      "final_center_on_collapse_tile": true,
+      "occupants": [
+        {
+          "unit": "a",
+          "die": 2,
+          "shift_d3": 3,
+          "enters_nearest_pit": true
+        },
+        {
+          "unit": "b",
+          "die": 6
+        },
+        {
+          "unit": "c",
+          "die": 1,
+          "shift_d3": 1,
+          "enters_nearest_pit": false
+        }
+      ],
+      "campaign": true,
+      "adjudicated_failing_faces": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "needs_failure_ruling": false,
+      "units": [
+        {
+          "unit": "a",
+          "toward_nearest_pit_inches": 3,
+          "removed": true,
+          "persistent_rolls": 1
+        },
+        {
+          "unit": "b",
+          "toward_nearest_pit_inches": 0,
+          "removed": false,
+          "persistent_rolls": 0
+        },
+        {
+          "unit": "c",
+          "toward_nearest_pit_inches": 1,
+          "removed": false,
+          "persistent_rolls": 0
+        }
+      ]
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.pit_floor_shift",
+    "inputs": {
+      "circular_attack": true,
+      "final_center_on_collapse_tile": true,
+      "occupants": [
+        {
+          "unit": "a",
+          "die": 2,
+          "shift_d3": 3,
+          "enters_nearest_pit": true
+        },
+        {
+          "unit": "b",
+          "die": 6
+        },
+        {
+          "unit": "c",
+          "die": 1,
+          "shift_d3": 1,
+          "enters_nearest_pit": false
+        }
+      ],
+      "campaign": false,
+      "adjudicated_failing_faces": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "needs_failure_ruling": false,
+      "units": [
+        {
+          "unit": "a",
+          "toward_nearest_pit_inches": 3,
+          "removed": true,
+          "persistent_rolls": 0
+        },
+        {
+          "unit": "b",
+          "toward_nearest_pit_inches": 0,
+          "removed": false,
+          "persistent_rolls": 0
+        },
+        {
+          "unit": "c",
+          "toward_nearest_pit_inches": 1,
+          "removed": false,
+          "persistent_rolls": 0
+        }
+      ]
+    },
+    "pages": [
+      29
+    ]
+  },
+  {
+    "rule": "m.barricade_contact",
+    "inputs": {
+      "community_option": true,
+      "touching_opposite_sides": true,
+      "enemy_gap": 0.5
+    },
+    "expected": {
+      "engaged_across_barrier": true,
+      "contact_hit_modifier": -1
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.barricade_contact",
+    "inputs": {
+      "community_option": false,
+      "touching_opposite_sides": true,
+      "enemy_gap": 0.5
+    },
+    "expected": {
+      "engaged_across_barrier": false,
+      "contact_hit_modifier": 0
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.barricade_contact",
+    "inputs": {
+      "community_option": true,
+      "touching_opposite_sides": false,
+      "enemy_gap": 0.5
+    },
+    "expected": {
+      "engaged_across_barrier": false,
+      "contact_hit_modifier": 0
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.barricade_contact",
+    "inputs": {
+      "community_option": true,
+      "touching_opposite_sides": true,
+      "enemy_gap": 0.51
+    },
+    "expected": {
+      "engaged_across_barrier": false,
+      "contact_hit_modifier": 0
+    },
+    "pages": [
+      28
+    ]
+  },
+  {
+    "rule": "m.site_connector",
+    "inputs": {
+      "length": 2,
+      "spans_wall_width": 2,
+      "spans_other_impassable": false
+    },
+    "expected": {
+      "place_entrances": true
+    },
+    "pages": [
+      28,
+      325
+    ]
+  },
+  {
+    "rule": "m.site_connector",
+    "inputs": {
+      "length": 2,
+      "spans_wall_width": 0.9,
+      "spans_other_impassable": false
+    },
+    "expected": {
+      "place_entrances": false
+    },
+    "pages": [
+      28,
+      325
+    ]
+  },
+  {
+    "rule": "m.site_connector",
+    "inputs": {
+      "length": 2,
+      "spans_wall_width": null,
+      "spans_other_impassable": true
+    },
+    "expected": {
+      "place_entrances": true
+    },
+    "pages": [
+      28,
+      325
+    ]
+  },
+  {
+    "rule": "m.site_connector",
+    "inputs": {
+      "length": 2.01,
+      "spans_wall_width": 2,
+      "spans_other_impassable": false
+    },
+    "expected": {
+      "place_entrances": false
+    },
+    "pages": [
+      28,
+      325
+    ]
+  },
+  {
+    "rule": "m.traverse_connector",
+    "inputs": {
+      "upright_free": true,
+      "entry_gap": 1,
+      "exit_gap": 1,
+      "nearest_enemy_gap": null,
+      "overlaps_friendly": false,
+      "overlaps_obstacle": false
+    },
+    "expected": {
+      "may_place_at_selected_exit": true
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.traverse_connector",
+    "inputs": {
+      "upright_free": true,
+      "entry_gap": 1,
+      "exit_gap": 1,
+      "nearest_enemy_gap": 1,
+      "overlaps_friendly": false,
+      "overlaps_obstacle": false
+    },
+    "expected": {
+      "may_place_at_selected_exit": false
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.traverse_connector",
+    "inputs": {
+      "upright_free": true,
+      "entry_gap": 1,
+      "exit_gap": 1,
+      "nearest_enemy_gap": 1.01,
+      "overlaps_friendly": false,
+      "overlaps_obstacle": false
+    },
+    "expected": {
+      "may_place_at_selected_exit": true
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.traverse_connector",
+    "inputs": {
+      "upright_free": true,
+      "entry_gap": 1.01,
+      "exit_gap": 1,
+      "nearest_enemy_gap": null,
+      "overlaps_friendly": false,
+      "overlaps_obstacle": false
+    },
+    "expected": {
+      "may_place_at_selected_exit": false
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.traverse_connector",
+    "inputs": {
+      "upright_free": true,
+      "entry_gap": 1,
+      "exit_gap": 1.01,
+      "nearest_enemy_gap": null,
+      "overlaps_friendly": false,
+      "overlaps_obstacle": false
+    },
+    "expected": {
+      "may_place_at_selected_exit": false
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.traverse_connector",
+    "inputs": {
+      "upright_free": true,
+      "entry_gap": 1,
+      "exit_gap": 1,
+      "nearest_enemy_gap": null,
+      "overlaps_friendly": true,
+      "overlaps_obstacle": false
+    },
+    "expected": {
+      "may_place_at_selected_exit": false
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.traverse_connector",
+    "inputs": {
+      "upright_free": true,
+      "entry_gap": 1,
+      "exit_gap": 1,
+      "nearest_enemy_gap": null,
+      "overlaps_friendly": false,
+      "overlaps_obstacle": true
+    },
+    "expected": {
+      "may_place_at_selected_exit": false
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.traverse_connector",
+    "inputs": {
+      "upright_free": false,
+      "entry_gap": 1,
+      "exit_gap": 1,
+      "nearest_enemy_gap": null,
+      "overlaps_friendly": false,
+      "overlaps_obstacle": false
+    },
+    "expected": {
+      "may_place_at_selected_exit": false
+    },
+    "pages": [
+      21,
+      28
+    ]
+  },
+  {
+    "rule": "m.standing_contact_state",
+    "inputs": {
+      "touches_opponent": true,
+      "rule_grants_engagement": false,
+      "barrier_convention_engages": false
+    },
+    "expected": {
+      "posture": "t.upright_engaged"
+    },
+    "pages": [
+      15,
+      28
+    ]
+  },
+  {
+    "rule": "m.standing_contact_state",
+    "inputs": {
+      "touches_opponent": false,
+      "rule_grants_engagement": true,
+      "barrier_convention_engages": false
+    },
+    "expected": {
+      "posture": "t.upright_engaged"
+    },
+    "pages": [
+      15,
+      28
+    ]
+  },
+  {
+    "rule": "m.standing_contact_state",
+    "inputs": {
+      "touches_opponent": false,
+      "rule_grants_engagement": false,
+      "barrier_convention_engages": true
+    },
+    "expected": {
+      "posture": "t.upright_engaged"
+    },
+    "pages": [
+      15,
+      28
+    ]
+  },
+  {
+    "rule": "m.standing_contact_state",
+    "inputs": {
+      "touches_opponent": false,
+      "rule_grants_engagement": false,
+      "barrier_convention_engages": false
+    },
+    "expected": {
+      "posture": "t.upright_free"
+    },
+    "pages": [
+      15,
+      28
+    ]
+  },
+  {
+    "rule": "m.suppressed_contact",
+    "inputs": {
+      "suppressed": true,
+      "enemy_base_touches": true
+    },
+    "expected": {
+      "posture_change": "t.upright_engaged",
+      "actions_spent": 0
+    },
+    "pages": [
+      15
+    ]
+  },
+  {
+    "rule": "m.suppressed_contact",
+    "inputs": {
+      "suppressed": false,
+      "enemy_base_touches": true
+    },
+    "expected": {
+      "posture_change": null,
+      "actions_spent": 0
+    },
+    "pages": [
+      15
+    ]
+  },
+  {
+    "rule": "m.suppressed_contact",
+    "inputs": {
+      "suppressed": true,
+      "enemy_base_touches": false
+    },
+    "expected": {
+      "posture_change": null,
+      "actions_spent": 0
+    },
+    "pages": [
+      15
+    ]
+  },
+  {
+    "rule": "m.designate_impassable",
+    "inputs": {
+      "board": "walled",
+      "feature": "wall",
+      "designated_impassable": false,
+      "designated_solid": false
+    },
+    "expected": {
+      "blocks_ordinary_movement": true,
+      "blocks_sight_and_measurement": true
+    },
+    "pages": [
+      17,
+      18,
+      28,
+      325
+    ]
+  },
+  {
+    "rule": "m.designate_impassable",
+    "inputs": {
+      "board": "walled",
+      "feature": "open_door",
+      "designated_impassable": false,
+      "designated_solid": false
+    },
+    "expected": {
+      "blocks_ordinary_movement": false,
+      "blocks_sight_and_measurement": false
+    },
+    "pages": [
+      17,
+      18,
+      28,
+      325
+    ]
+  },
+  {
+    "rule": "m.designate_impassable",
+    "inputs": {
+      "board": "open",
+      "feature": "closed_door",
+      "designated_impassable": false,
+      "designated_solid": false
+    },
+    "expected": {
+      "blocks_ordinary_movement": true,
+      "blocks_sight_and_measurement": true
+    },
+    "pages": [
+      17,
+      18,
+      28,
+      325
+    ]
+  },
+  {
+    "rule": "m.designate_impassable",
+    "inputs": {
+      "board": "open",
+      "feature": "other",
+      "designated_impassable": true,
+      "designated_solid": false
+    },
+    "expected": {
+      "blocks_ordinary_movement": true,
+      "blocks_sight_and_measurement": true
+    },
+    "pages": [
+      17,
+      18,
+      28,
+      325
+    ]
+  },
+  {
+    "rule": "m.designate_impassable",
+    "inputs": {
+      "board": "open",
+      "feature": "other",
+      "designated_impassable": false,
+      "designated_solid": true
+    },
+    "expected": {
+      "blocks_ordinary_movement": false,
+      "blocks_sight_and_measurement": true
+    },
+    "pages": [
+      17,
+      18,
+      28,
+      325
+    ]
+  },
+  {
+    "rule": "m.designate_impassable",
+    "inputs": {
+      "board": "open",
+      "feature": "other",
+      "designated_impassable": false,
+      "designated_solid": false
+    },
+    "expected": {
+      "blocks_ordinary_movement": false,
+      "blocks_sight_and_measurement": false
+    },
+    "pages": [
+      17,
+      18,
+      28,
+      325
+    ]
+  },
+  {
+    "rule": "m.break_contact",
+    "inputs": {
+      "reflex": 4,
+      "die": 5,
+      "requested_distance": 8,
+      "maximum_d6": 6,
+      "engaged_enemies": [
+        {
+          "unit": "a",
+          "reflex": 4,
+          "die": 4
+        },
+        {
+          "unit": "b",
+          "reflex": 4,
+          "die": 3
+        }
+      ],
+      "community_timing": false,
+      "incapacitated_by_reaction": false,
+      "allow_reaction_on_failed_withdrawal": null
+    },
+    "expected": {
+      "passed": true,
+      "withdrawal_allowance_used": 6,
+      "reaction_eligible": [
+        "a"
+      ],
+      "needs_failed_withdrawal_ruling": false,
+      "reaction_order": "unspecified",
+      "use_standing_move_despite_injury": false
+    },
+    "pages": [
+      21,
+      22
+    ]
+  },
+  {
+    "rule": "m.break_contact",
+    "inputs": {
+      "reflex": 4,
+      "die": 4,
+      "requested_distance": 1,
+      "maximum_d6": 3,
+      "engaged_enemies": [
+        {
+          "unit": "a",
+          "reflex": 4,
+          "die": 4
+        },
+        {
+          "unit": "b",
+          "reflex": 4,
+          "die": 3
+        }
+      ],
+      "community_timing": true,
+      "incapacitated_by_reaction": true,
+      "allow_reaction_on_failed_withdrawal": null
+    },
+    "expected": {
+      "passed": true,
+      "withdrawal_allowance_used": 1,
+      "reaction_eligible": [
+        "a"
+      ],
+      "needs_failed_withdrawal_ruling": false,
+      "reaction_order": "before_withdrawal",
+      "use_standing_move_despite_injury": true
+    },
+    "pages": [
+      21,
+      22
+    ]
+  },
+  {
+    "rule": "m.break_contact",
+    "inputs": {
+      "reflex": 4,
+      "die": 3,
+      "requested_distance": 1,
+      "maximum_d6": null,
+      "engaged_enemies": [
+        {
+          "unit": "a",
+          "reflex": 4,
+          "die": 4
+        },
+        {
+          "unit": "b",
+          "reflex": 4,
+          "die": 3
+        }
+      ],
+      "community_timing": false,
+      "incapacitated_by_reaction": false,
+      "allow_reaction_on_failed_withdrawal": null
+    },
+    "expected": {
+      "passed": false,
+      "withdrawal_allowance_used": 0,
+      "reaction_eligible": [],
+      "needs_failed_withdrawal_ruling": true,
+      "reaction_order": "unspecified",
+      "use_standing_move_despite_injury": false
+    },
+    "pages": [
+      21,
+      22
+    ]
+  },
+  {
+    "rule": "m.break_contact",
+    "inputs": {
+      "reflex": 4,
+      "die": 3,
+      "requested_distance": 1,
+      "maximum_d6": null,
+      "engaged_enemies": [
+        {
+          "unit": "a",
+          "reflex": 4,
+          "die": 4
+        },
+        {
+          "unit": "b",
+          "reflex": 4,
+          "die": 3
+        }
+      ],
+      "community_timing": false,
+      "incapacitated_by_reaction": false,
+      "allow_reaction_on_failed_withdrawal": false
+    },
+    "expected": {
+      "passed": false,
+      "withdrawal_allowance_used": 0,
+      "reaction_eligible": [],
+      "needs_failed_withdrawal_ruling": false,
+      "reaction_order": "unspecified",
+      "use_standing_move_despite_injury": false
+    },
+    "pages": [
+      21,
+      22
+    ]
+  },
+  {
+    "rule": "m.break_contact",
+    "inputs": {
+      "reflex": 4,
+      "die": 3,
+      "requested_distance": 1,
+      "maximum_d6": null,
+      "engaged_enemies": [
+        {
+          "unit": "a",
+          "reflex": 4,
+          "die": 4
+        },
+        {
+          "unit": "b",
+          "reflex": 4,
+          "die": 3
+        }
+      ],
+      "community_timing": false,
+      "incapacitated_by_reaction": false,
+      "allow_reaction_on_failed_withdrawal": true
+    },
+    "expected": {
+      "passed": false,
+      "withdrawal_allowance_used": 0,
+      "reaction_eligible": [
+        "a"
+      ],
+      "needs_failed_withdrawal_ruling": false,
+      "reaction_order": "unspecified",
+      "use_standing_move_despite_injury": false
+    },
+    "pages": [
+      21,
+      22
+    ]
+  },
+  {
+    "rule": "m.fall",
+    "inputs": {
+      "height": 4,
+      "landed_on": "enemy"
+    },
+    "expected": {
+      "end_activation": true,
+      "suppress_faller": true,
+      "hit_faller": {
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "suppress_underlying": true,
+      "hit_underlying": {
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "clear_base_overlap_by_shortest_route": true,
+      "restore_one_inch_after_hits": null,
+      "check_next_edge": false,
+      "fall_again": false
+    },
+    "pages": [
+      29,
+      48
+    ]
+  }
+]

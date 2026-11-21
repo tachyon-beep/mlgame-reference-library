@@ -1,0 +1,2702 @@
+[
+  {
+    "rule": "m.campaign_private_draw",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "stage": "order",
+      "agree": [
+        true,
+        true
+      ],
+      "ratings": [
+        150,
+        100
+      ]
+    },
+    "expected": {
+      "enabled": true,
+      "order": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.campaign_private_draw",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "stage": "order",
+      "agree": [
+        true,
+        true
+      ],
+      "ratings": [
+        100,
+        100
+      ],
+      "rolloff": [
+        [
+          2,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    "expected": {
+      "enabled": true,
+      "order": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.campaign_private_draw",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "stage": "order",
+      "agree": [
+        true,
+        true
+      ],
+      "ratings": [
+        100,
+        100
+      ]
+    },
+    "expected": {
+      "request": "roll_off_pair"
+    }
+  },
+  {
+    "rule": "m.campaign_private_draw",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "stage": "order",
+      "agree": [
+        true,
+        false
+      ],
+      "ratings": [
+        100,
+        200
+      ]
+    },
+    "expected": {
+      "enabled": false
+    }
+  },
+  {
+    "rule": "m.campaign_private_draw",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "stage": "order",
+      "agree": [
+        true,
+        true
+      ],
+      "ratings": [
+        100,
+        200
+      ],
+      "alliance_blocks": true
+    },
+    "expected": {
+      "enabled": false
+    }
+  },
+  {
+    "rule": "m.campaign_private_draw",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "stage": "draw",
+      "shuffled": [
+        "joker.2",
+        "spades.6",
+        "joker.1",
+        "clubs.11",
+        "diamonds.5",
+        "spades.1",
+        "spades.2",
+        "spades.3",
+        "spades.4",
+        "spades.5",
+        "spades.7",
+        "spades.8",
+        "spades.9",
+        "spades.10",
+        "spades.11",
+        "spades.12",
+        "spades.13",
+        "hearts.1",
+        "hearts.2",
+        "hearts.3",
+        "hearts.4",
+        "hearts.5",
+        "hearts.6",
+        "hearts.7",
+        "hearts.8",
+        "hearts.9",
+        "hearts.10",
+        "hearts.11",
+        "hearts.12",
+        "hearts.13",
+        "clubs.1",
+        "clubs.2",
+        "clubs.3",
+        "clubs.4",
+        "clubs.5",
+        "clubs.6",
+        "clubs.7",
+        "clubs.8",
+        "clubs.9",
+        "clubs.10",
+        "clubs.12",
+        "clubs.13",
+        "diamonds.1",
+        "diamonds.2",
+        "diamonds.3",
+        "diamonds.4",
+        "diamonds.6",
+        "diamonds.7",
+        "diamonds.8",
+        "diamonds.9",
+        "diamonds.10",
+        "diamonds.11",
+        "diamonds.12",
+        "diamonds.13"
+      ]
+    },
+    "expected": {
+      "private_hand": [
+        "spades.6",
+        "clubs.11",
+        "diamonds.5"
+      ],
+      "public_wildcards": [
+        "joker.2",
+        "joker.1"
+      ],
+      "remaining": [
+        "spades.1",
+        "spades.2",
+        "spades.3",
+        "spades.4",
+        "spades.5",
+        "spades.7",
+        "spades.8",
+        "spades.9",
+        "spades.10",
+        "spades.11",
+        "spades.12",
+        "spades.13",
+        "hearts.1",
+        "hearts.2",
+        "hearts.3",
+        "hearts.4",
+        "hearts.5",
+        "hearts.6",
+        "hearts.7",
+        "hearts.8",
+        "hearts.9",
+        "hearts.10",
+        "hearts.11",
+        "hearts.12",
+        "hearts.13",
+        "clubs.1",
+        "clubs.2",
+        "clubs.3",
+        "clubs.4",
+        "clubs.5",
+        "clubs.6",
+        "clubs.7",
+        "clubs.8",
+        "clubs.9",
+        "clubs.10",
+        "clubs.12",
+        "clubs.13",
+        "diamonds.1",
+        "diamonds.2",
+        "diamonds.3",
+        "diamonds.4",
+        "diamonds.6",
+        "diamonds.7",
+        "diamonds.8",
+        "diamonds.9",
+        "diamonds.10",
+        "diamonds.11",
+        "diamonds.12",
+        "diamonds.13"
+      ]
+    }
+  },
+  {
+    "rule": "m.campaign_private_draw",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "stage": "draw",
+      "remaining": [
+        "spades.1",
+        "spades.2",
+        "spades.3",
+        "spades.4",
+        "spades.5",
+        "spades.7",
+        "spades.8",
+        "spades.9",
+        "spades.10",
+        "spades.11",
+        "spades.12",
+        "spades.13",
+        "hearts.1",
+        "hearts.2",
+        "hearts.3",
+        "hearts.4",
+        "hearts.5",
+        "hearts.6",
+        "hearts.7",
+        "hearts.8",
+        "hearts.9",
+        "hearts.10",
+        "hearts.11",
+        "hearts.12",
+        "hearts.13",
+        "clubs.1",
+        "clubs.2",
+        "clubs.3",
+        "clubs.4",
+        "clubs.5",
+        "clubs.6",
+        "clubs.7",
+        "clubs.8",
+        "clubs.9",
+        "clubs.10",
+        "clubs.12",
+        "clubs.13",
+        "diamonds.1",
+        "diamonds.2",
+        "diamonds.3",
+        "diamonds.4",
+        "diamonds.6",
+        "diamonds.7",
+        "diamonds.8",
+        "diamonds.9",
+        "diamonds.10",
+        "diamonds.11",
+        "diamonds.12",
+        "diamonds.13"
+      ],
+      "shuffled": [
+        "diamonds.13",
+        "diamonds.12",
+        "diamonds.11",
+        "diamonds.10",
+        "diamonds.9",
+        "diamonds.8",
+        "diamonds.7",
+        "diamonds.6",
+        "diamonds.4",
+        "diamonds.3",
+        "diamonds.2",
+        "diamonds.1",
+        "clubs.13",
+        "clubs.12",
+        "clubs.10",
+        "clubs.9",
+        "clubs.8",
+        "clubs.7",
+        "clubs.6",
+        "clubs.5",
+        "clubs.4",
+        "clubs.3",
+        "clubs.2",
+        "clubs.1",
+        "hearts.13",
+        "hearts.12",
+        "hearts.11",
+        "hearts.10",
+        "hearts.9",
+        "hearts.8",
+        "hearts.7",
+        "hearts.6",
+        "hearts.5",
+        "hearts.4",
+        "hearts.3",
+        "hearts.2",
+        "hearts.1",
+        "spades.13",
+        "spades.12",
+        "spades.11",
+        "spades.10",
+        "spades.9",
+        "spades.8",
+        "spades.7",
+        "spades.5",
+        "spades.4",
+        "spades.3",
+        "spades.2",
+        "spades.1"
+      ]
+    },
+    "expected": {
+      "private_hand": [
+        "diamonds.13"
+      ],
+      "public_wildcards": [],
+      "remaining": [
+        "diamonds.12",
+        "diamonds.11",
+        "diamonds.10",
+        "diamonds.9",
+        "diamonds.8",
+        "diamonds.7",
+        "diamonds.6",
+        "diamonds.4",
+        "diamonds.3",
+        "diamonds.2",
+        "diamonds.1",
+        "clubs.13",
+        "clubs.12",
+        "clubs.10",
+        "clubs.9",
+        "clubs.8",
+        "clubs.7",
+        "clubs.6",
+        "clubs.5",
+        "clubs.4",
+        "clubs.3",
+        "clubs.2",
+        "clubs.1",
+        "hearts.13",
+        "hearts.12",
+        "hearts.11",
+        "hearts.10",
+        "hearts.9",
+        "hearts.8",
+        "hearts.7",
+        "hearts.6",
+        "hearts.5",
+        "hearts.4",
+        "hearts.3",
+        "hearts.2",
+        "hearts.1",
+        "spades.13",
+        "spades.12",
+        "spades.11",
+        "spades.10",
+        "spades.9",
+        "spades.8",
+        "spades.7",
+        "spades.5",
+        "spades.4",
+        "spades.3",
+        "spades.2",
+        "spades.1"
+      ]
+    }
+  },
+  {
+    "rule": "m.campaign_private_resolution",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "already_discarded": false,
+      "trigger_met": true,
+      "revealed": false,
+      "fully_resolved": false,
+      "persistent_effect": false
+    },
+    "expected": {
+      "active": true,
+      "reveal_now": true,
+      "discard": false
+    }
+  },
+  {
+    "rule": "m.campaign_private_resolution",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "already_discarded": false,
+      "trigger_met": false,
+      "revealed": true,
+      "fully_resolved": true,
+      "persistent_effect": false
+    },
+    "expected": {
+      "active": false,
+      "reveal_now": false,
+      "discard": true
+    }
+  },
+  {
+    "rule": "m.campaign_private_resolution",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "already_discarded": false,
+      "trigger_met": true,
+      "revealed": false,
+      "fully_resolved": true,
+      "persistent_effect": true
+    },
+    "expected": {
+      "active": true,
+      "reveal_now": true,
+      "discard": false
+    }
+  },
+  {
+    "rule": "m.campaign_private_resolution",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "already_discarded": true,
+      "trigger_met": true,
+      "revealed": true,
+      "fully_resolved": true,
+      "persistent_effect": false
+    },
+    "expected": {
+      "active": false,
+      "reveal_now": false,
+      "discard": false
+    }
+  },
+  {
+    "rule": "m.private_zone_streak",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "acting_unit": "u",
+      "prior_unit": "v",
+      "streak": 2,
+      "in_enemy_zone": true,
+      "successful_double": true,
+      "reward_faces": [
+        2
+      ]
+    },
+    "expected": {
+      "streak": 1,
+      "unit": "u",
+      "completed": false
+    }
+  },
+  {
+    "rule": "m.private_zone_streak",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "acting_unit": "u",
+      "prior_unit": "u",
+      "streak": 2,
+      "in_enemy_zone": true,
+      "successful_double": true,
+      "reward_faces": [
+        2
+      ]
+    },
+    "expected": {
+      "streak": 3,
+      "unit": "u",
+      "completed": true,
+      "standing": 3
+    }
+  },
+  {
+    "rule": "m.private_zone_total",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "stage": "action",
+      "count": 2,
+      "in_enemy_zone": true,
+      "successful_double": true
+    },
+    "expected": {
+      "count": 3
+    }
+  },
+  {
+    "rule": "m.private_zone_total",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "count": 3,
+      "reward_faces": [
+        2
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 2
+    }
+  },
+  {
+    "rule": "m.private_improved_item",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "stage": "setup",
+      "crew": [
+        "u",
+        "v"
+      ],
+      "drawn": "u",
+      "selected_item": "i",
+      "strength": 3,
+      "damage": 1
+    },
+    "expected": {
+      "assigned": "u",
+      "improved_item": "i",
+      "strength": 4,
+      "damage": 2
+    }
+  },
+  {
+    "rule": "m.private_improved_item",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "won": false
+    },
+    "expected": {
+      "completed": false
+    }
+  },
+  {
+    "rule": "m.private_terrain_damage",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "board_format": "walled",
+      "doors_destroyed": 2
+    },
+    "expected": {
+      "completed": false
+    }
+  },
+  {
+    "rule": "m.private_terrain_damage",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "board_format": "walled",
+      "doors_destroyed": 3,
+      "reward_faces": [
+        1
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 1
+    }
+  },
+  {
+    "rule": "m.private_terrain_damage",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "board_format": "open",
+      "centre_gap": 6,
+      "wounds_lost": 8,
+      "reward_faces": [
+        3
+      ]
+    },
+    "expected": {
+      "target_eligible": true,
+      "resistance": 8,
+      "reserve": 8,
+      "automatic_hits": true,
+      "stays_on_board": true,
+      "completed": true,
+      "standing": 3
+    }
+  },
+  {
+    "rule": "m.private_five_casualties",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "casualties_excluding_fled": 5,
+      "reward_faces": [
+        3
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 4
+    }
+  },
+  {
+    "rule": "m.private_place_token",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "stage": "setup",
+      "enemy_crew": [
+        "x",
+        "y"
+      ],
+      "drawn": "y"
+    },
+    "expected": {
+      "assigned": "y"
+    }
+  },
+  {
+    "rule": "m.private_place_token",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "stage": "action",
+      "base_contact_with_assigned": true,
+      "successful_basic": true,
+      "reward_faces": [
+        1
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 1
+    }
+  },
+  {
+    "rule": "m.private_place_token",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "placed": true,
+      "ever_incapacitated_or_removed": false,
+      "reward_faces": [
+        3
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 3
+    }
+  },
+  {
+    "rule": "m.private_hold_site",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "site_kind": "feature",
+      "own_zone_distance": 12,
+      "enemy_distances": [
+        6
+      ]
+    },
+    "expected": {
+      "completed": false
+    }
+  },
+  {
+    "rule": "m.private_hold_site",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "site_kind": "tile",
+      "own_zone_distance": 12,
+      "enemies_on_tile": 0,
+      "reward_faces": [
+        2
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 2
+    }
+  },
+  {
+    "rule": "m.private_four_in_zone",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "own_in_enemy_zone": 4,
+      "reward_faces": [
+        6
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 6
+    }
+  },
+  {
+    "rule": "m.private_remove_seniors",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "own_unit_removed_enemy_senior": true,
+      "enemy_seniors_on_board": 0,
+      "reward_faces": [
+        4
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 4
+    }
+  },
+  {
+    "rule": "m.private_remove_seniors",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "own_unit_removed_enemy_senior": false,
+      "enemy_seniors_on_board": 0
+    },
+    "expected": {
+      "completed": false
+    }
+  },
+  {
+    "rule": "m.private_caused_falls",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "stage": "initial",
+      "own_action_caused_pit": true,
+      "reward_faces": [
+        3
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 3
+    }
+  },
+  {
+    "rule": "m.private_caused_falls",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "revealed": true,
+      "qualifying_enemies": 3,
+      "reward_faces": [
+        2
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 2
+    }
+  },
+  {
+    "rule": "m.private_unarmed_removal",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "enemy_removed_unarmed": true,
+      "enemy_senior": true,
+      "reward_faces": [
+        5
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 5
+    }
+  },
+  {
+    "rule": "m.private_clear_trainees",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "enemy_trainees": [
+        "t"
+      ],
+      "line_values": {},
+      "removed_by_own": [
+        "t"
+      ],
+      "reward_faces": [
+        3
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 3
+    }
+  },
+  {
+    "rule": "m.private_clear_trainees",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "enemy_trainees": [],
+      "line_values": {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+        "d": 3
+      },
+      "removed_by_own": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "unresolved": "tie_for_third_lowest",
+      "mandatory": [
+        "a",
+        "b"
+      ],
+      "equal_at_cutoff": [
+        "c",
+        "d"
+      ]
+    }
+  },
+  {
+    "rule": "m.private_clear_trainees",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "enemy_trainees": [],
+      "line_values": {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+        "d": 3
+      },
+      "removed_by_own": [
+        "a",
+        "b",
+        "c"
+      ],
+      "matched_lowest": [
+        "a",
+        "b",
+        "c"
+      ],
+      "reward_faces": [
+        2
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 2
+    }
+  },
+  {
+    "rule": "m.private_fast_win",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "won": true,
+      "rounds": 5,
+      "reward_faces": [
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 7
+    }
+  },
+  {
+    "rule": "m.private_fast_win",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "won": true,
+      "rounds": 10,
+      "reward_faces": [
+        4
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 4
+    }
+  },
+  {
+    "rule": "m.private_fast_win",
+    "pages": [
+      275
+    ],
+    "inputs": {
+      "won": true,
+      "rounds": 11
+    },
+    "expected": {
+      "completed": false
+    }
+  },
+  {
+    "rule": "m.private_random_enemy",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "stage": "setup",
+      "enemy_crew": [
+        "a",
+        "b"
+      ],
+      "drawn": "a"
+    },
+    "expected": {
+      "assigned": "a"
+    }
+  },
+  {
+    "rule": "m.private_random_enemy",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "selected_removed": true,
+      "contact_item_or_finisher": true,
+      "reward_faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "currency": 70
+    }
+  },
+  {
+    "rule": "m.private_protect_junior",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "stage": "setup",
+      "trainees": [],
+      "line_members": [
+        "x"
+      ],
+      "drawn": "x"
+    },
+    "expected": {
+      "assigned": "x"
+    }
+  },
+  {
+    "rule": "m.private_protect_junior",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "suffered_wound": false,
+      "inflicted_wound": false
+    },
+    "expected": {
+      "completed": true,
+      "currency": 10
+    }
+  },
+  {
+    "rule": "m.private_protect_junior",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "suffered_wound": false,
+      "inflicted_wound": true,
+      "reward_faces": [
+        5
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "currency": 50
+    }
+  },
+  {
+    "rule": "m.private_hidden_object",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "board_format": "walled",
+      "unsearched": true,
+      "completed_double": true,
+      "duct_distance": 3,
+      "face": 4
+    },
+    "expected": {
+      "searched": true,
+      "found": false,
+      "completed": false
+    }
+  },
+  {
+    "rule": "m.private_hidden_object",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "board_format": "open",
+      "unsearched": true,
+      "completed_double": true,
+      "on_upper_level": true,
+      "feature_roughly_12_or_less": true,
+      "last_unsearched": true,
+      "reward_faces": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "searched": true,
+      "found": true,
+      "completed": true,
+      "currency": 60
+    }
+  },
+  {
+    "rule": "m.private_waive_wounds",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "contact_hits": 2,
+      "enemy_commander": true,
+      "attacker_commander": true,
+      "elect_waive": true,
+      "reward_faces": [
+        3,
+        6
+      ]
+    },
+    "expected": {
+      "end_attack_before_wounds": true,
+      "completed": true,
+      "currency": 90
+    }
+  },
+  {
+    "rule": "m.private_panic_total",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "distinct_enemies_panicked_by_own": 2,
+      "reward_faces": [
+        3
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "currency": 30
+    }
+  },
+  {
+    "rule": "m.private_panic_total",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "distinct_enemies_panicked_by_own": 3,
+      "reward_faces": [
+        6
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "currency": 60
+    }
+  },
+  {
+    "rule": "m.private_exposed_crew",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "stage": "coverage",
+      "ordinary_cover_modifier": -2
+    },
+    "expected": {
+      "cover_modifier": -1
+    }
+  },
+  {
+    "rule": "m.private_exposed_crew",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "stage": "coverage",
+      "ordinary_cover_modifier": -1
+    },
+    "expected": {
+      "cover_modifier": 0
+    }
+  },
+  {
+    "rule": "m.private_exposed_crew",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "won": true,
+      "own_casualties": 0,
+      "reward_faces": [
+        2,
+        3,
+        6
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "currency": 110
+    }
+  },
+  {
+    "rule": "m.private_collect_in_contact",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "base_contact_enemy": true,
+      "completed_basic": true,
+      "enemy_senior": false,
+      "reward_faces": [
+        3
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "currency": 30
+    }
+  },
+  {
+    "rule": "m.private_falling_recipient",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "enemy_removed_under_falling_unit": true,
+      "enemy_senior": true,
+      "reward_faces": [
+        2,
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "currency": 120
+    }
+  },
+  {
+    "rule": "m.private_injury_pool",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "injury_faces": [
+        6,
+        2
+      ],
+      "reward_faces": null
+    },
+    "expected": {
+      "completed": false
+    }
+  },
+  {
+    "rule": "m.private_injury_pool",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "injury_faces": [
+        1,
+        6,
+        2
+      ],
+      "reward_faces": [
+        5
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "currency": 50
+    }
+  },
+  {
+    "rule": "m.private_unwitnessed_removal",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "enemy_removed": true,
+      "enemy_saw_actor": false,
+      "enemy_saw_recipient": true,
+      "contact_item": true
+    },
+    "expected": {
+      "completed": false
+    }
+  },
+  {
+    "rule": "m.private_unwitnessed_removal",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "enemy_removed": true,
+      "enemy_saw_actor": false,
+      "enemy_saw_recipient": false,
+      "contact_item": true,
+      "reward_faces": [
+        5
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "currency": 50
+    }
+  },
+  {
+    "rule": "m.private_unsuccessful_volley",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "qualifying_weapons_fired": 5,
+      "wounds_caused": 0,
+      "reward_faces": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "currency": 50
+    }
+  },
+  {
+    "rule": "m.private_follow_target",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "stage": "setup",
+      "enemy_crew": [
+        "t"
+      ],
+      "drawn": "t"
+    },
+    "expected": {
+      "assigned": "t"
+    }
+  },
+  {
+    "rule": "m.private_follow_target",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "stage": "action",
+      "gap": 12,
+      "completed_double": true
+    },
+    "expected": {
+      "shadowing": true,
+      "other_actions_this_turn": 0
+    }
+  },
+  {
+    "rule": "m.private_follow_target",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "stage": "follow",
+      "shadowing": true,
+      "obstructed": true
+    },
+    "expected": {
+      "follow_to_remain_within_12": false
+    }
+  },
+  {
+    "rule": "m.private_follow_target",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "shadowing": true,
+      "reward_faces": [
+        5
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 5
+    }
+  },
+  {
+    "rule": "m.private_treatment_income",
+    "pages": [
+      277
+    ],
+    "inputs": {
+      "casualties": {
+        "a": "survived",
+        "b": "medical_result",
+        "c": "immediate_death_66"
+      },
+      "reward_faces": {
+        "a": 2,
+        "b": 5,
+        "c": null
+      }
+    },
+    "expected": {
+      "currency": 70
+    }
+  },
+  {
+    "rule": "m.private_limited_command",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "play",
+      "visible_friendly": false,
+      "command": 12,
+      "composure": 8
+    },
+    "expected": {
+      "command_aura_inches": 6,
+      "command_target": 12,
+      "composure_target": 9
+    }
+  },
+  {
+    "rule": "m.private_limited_command",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "won": true,
+      "participants": [
+        "a",
+        "b"
+      ],
+      "reward_faces": {
+        "a": 1,
+        "b": 3
+      }
+    },
+    "expected": {
+      "unit_xp": {
+        "a": 1,
+        "b": 3
+      }
+    }
+  },
+  {
+    "rule": "m.private_injured_start",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "setup",
+      "crew": [
+        "u"
+      ],
+      "drawn": "u",
+      "movement": 5,
+      "contact_target": 3,
+      "ranged_target": 4,
+      "strength": 3
+    },
+    "expected": {
+      "assigned": "u",
+      "movement": 4,
+      "contact_target": 4,
+      "ranged_target": 5,
+      "strength": 2
+    }
+  },
+  {
+    "rule": "m.private_injured_start",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "ever_incapacitated_or_removed": true
+    },
+    "expected": {
+      "completed": false
+    }
+  },
+  {
+    "rule": "m.private_added_reserves",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "round_start",
+      "noncrew": [
+        "a",
+        "b",
+        "c"
+      ],
+      "face": 2,
+      "drawn": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "place_in_own_zone_and_add_to_crew": [
+        "b",
+        "a"
+      ]
+    }
+  },
+  {
+    "rule": "m.private_added_reserves",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "round_start",
+      "noncrew": [
+        "a"
+      ],
+      "face": 2
+    },
+    "expected": {
+      "unresolved": "short_random_pool",
+      "required": 2,
+      "available": [
+        "a"
+      ]
+    }
+  },
+  {
+    "rule": "m.private_added_reserves",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "lost": true
+    },
+    "expected": {
+      "suppress_all_game_experience": true
+    }
+  },
+  {
+    "rule": "m.private_reserve_supply",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "play",
+      "incoming_ranged_damage": 2
+    },
+    "expected": {
+      "may_retry_failed_supply": true,
+      "ranged_hit_damage": 3
+    }
+  },
+  {
+    "rule": "m.private_reserve_supply",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "surviving_crew": [
+        "u"
+      ],
+      "reward_faces": {
+        "u": 2
+      }
+    },
+    "expected": {
+      "unit_xp": {
+        "u": 2
+      }
+    }
+  },
+  {
+    "rule": "m.private_reduced_composure",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "play",
+      "composure": 11
+    },
+    "expected": {
+      "composure_target": 12
+    }
+  },
+  {
+    "rule": "m.private_reduced_composure",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "won": true,
+      "own_casualties": 0,
+      "eligible_members": [
+        "u"
+      ],
+      "reward_faces": {
+        "u": 5
+      }
+    },
+    "expected": {
+      "unit_xp": {
+        "u": 5
+      }
+    }
+  },
+  {
+    "rule": "m.private_opposing_priority",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "predeployment"
+    },
+    "expected": {
+      "deploy_entire_side_first": true,
+      "opponent_first_priority": true,
+      "opponent_later_priority_modifier": 1
+    }
+  },
+  {
+    "rule": "m.private_opposing_priority",
+    "pages": [
+      278
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "surviving_crew": [
+        "u"
+      ],
+      "reward_faces": {
+        "u": 3
+      }
+    },
+    "expected": {
+      "unit_xp": {
+        "u": 3
+      }
+    }
+  },
+  {
+    "rule": "m.private_reverse_line",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "stage": "casualty",
+      "first_line_casualty": true,
+      "starting_reserve": 2
+    },
+    "expected": {
+      "replace_casualty": true,
+      "clear_all_effects": true,
+      "reserve": 2,
+      "control": "opponent",
+      "persistent_roll": false
+    }
+  },
+  {
+    "rule": "m.private_reverse_line",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "stage": "remove_replacement",
+      "removed_by_original_side": true,
+      "reward_faces": [
+        6
+      ]
+    },
+    "expected": {
+      "persistent_roll": false,
+      "completed": true,
+      "unit_xp": 6
+    }
+  },
+  {
+    "rule": "m.private_finish_once",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "unit": "u",
+      "successful_finisher": true,
+      "already_awarded": []
+    },
+    "expected": {
+      "unit_xp": 1,
+      "awarded": [
+        "u"
+      ]
+    }
+  },
+  {
+    "rule": "m.private_finish_once",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "unit": "u",
+      "successful_finisher": true,
+      "already_awarded": [
+        "u"
+      ]
+    },
+    "expected": {
+      "unit_xp": 0,
+      "awarded": [
+        "u"
+      ]
+    }
+  },
+  {
+    "rule": "m.private_block_group",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "stage": "first_senior_activation",
+      "rank": "deputy"
+    },
+    "expected": {
+      "eligible": true,
+      "can_group_activate": false
+    }
+  },
+  {
+    "rule": "m.private_block_group",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "rank": "commander",
+      "removed": false,
+      "reward_faces": [
+        5
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "unit_xp": 5
+    }
+  },
+  {
+    "rule": "m.private_crowded_contact",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "stage": "contact",
+      "models_contacted": 2,
+      "reward_faces": [
+        2
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "unit_xp": 2
+    }
+  },
+  {
+    "rule": "m.private_crowded_contact",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "stage": "end_activation",
+      "revealed_this_activation": true,
+      "enemies_contacted": 1,
+      "all_removed_this_activation": true,
+      "reward_faces": [
+        3
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "unit_xp": 3
+    }
+  },
+  {
+    "rule": "m.private_rally_once",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "unit": "y",
+      "rallied": true,
+      "already_awarded": [
+        "x"
+      ]
+    },
+    "expected": {
+      "unit_xp": 1,
+      "awarded": [
+        "x",
+        "y"
+      ]
+    }
+  },
+  {
+    "rule": "m.private_hazard_once",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "unit": "y",
+      "cleared_pit": false,
+      "survived_damaging_fall": false,
+      "survived_potentially_damaging_hazard": true,
+      "already_awarded": [
+        "y"
+      ]
+    },
+    "expected": {
+      "unit_xp": 0,
+      "awarded": [
+        "y"
+      ]
+    }
+  },
+  {
+    "rule": "m.private_ignore_minor",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "stage": "minor"
+    },
+    "expected": {
+      "ignore_minor_injury_effects": true
+    }
+  },
+  {
+    "rule": "m.private_ignore_minor",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "stage": "persistent",
+      "injury_pairs": [
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "persistent_result": 61
+    }
+  },
+  {
+    "rule": "m.private_ignore_minor",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "alive_crew": [
+        "y"
+      ],
+      "reward_faces": {
+        "y": 2
+      }
+    },
+    "expected": {
+      "unit_xp": {
+        "y": 2
+      }
+    }
+  },
+  {
+    "rule": "m.private_round_casualties",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "distinct_enemy_incapacitated_or_removed_this_round": 4
+    },
+    "expected": {
+      "completed": true,
+      "tactic": "random"
+    }
+  },
+  {
+    "rule": "m.private_isolated_contact",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "enemy_contact_casualty": true,
+      "visible_to_own_allies": false,
+      "nearest_own_ally_gap": 12
+    },
+    "expected": {
+      "completed": false,
+      "tactic": null
+    }
+  },
+  {
+    "rule": "m.private_isolated_contact",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "enemy_contact_casualty": true,
+      "visible_to_own_allies": false,
+      "nearest_own_ally_gap": 12.1
+    },
+    "expected": {
+      "completed": true,
+      "tactic": "random"
+    }
+  },
+  {
+    "rule": "m.private_half_absent",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "enemy_crew": [
+        "x",
+        "y",
+        "z"
+      ],
+      "incapacitated": [
+        "x"
+      ],
+      "removed": [],
+      "reserves": [
+        "z"
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "tactic": "random"
+    }
+  },
+  {
+    "rule": "m.private_failed_resolve",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "resolve_rating": 11,
+      "faces": [
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "tactic": "random"
+    }
+  },
+  {
+    "rule": "m.private_failed_resolve",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "resolve_rating": 10,
+      "faces": [
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "completed": false,
+      "tactic": null
+    }
+  },
+  {
+    "rule": "m.private_three_sites",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "stage": "setup",
+      "site_ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "zone_gaps": [
+        6,
+        7,
+        8
+      ],
+      "pair_gaps": [
+        8,
+        8,
+        8
+      ]
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "rule": "m.private_three_sites",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "stage": "action",
+      "site_ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "successful_sites": [
+        "a",
+        "b"
+      ],
+      "site": "b",
+      "gap": 1,
+      "completed_double": true,
+      "reasoning": 6,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "successful_sites": [
+        "a",
+        "b"
+      ],
+      "completed": false,
+      "tactic": null
+    }
+  },
+  {
+    "rule": "m.private_three_sites",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "stage": "action",
+      "site_ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "successful_sites": [
+        "a",
+        "b"
+      ],
+      "site": "c",
+      "gap": 1,
+      "completed_double": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "successful_sites": [
+        "a",
+        "b",
+        "c"
+      ],
+      "completed": true,
+      "tactic": "random"
+    }
+  },
+  {
+    "rule": "m.private_cumulative_search",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "stage": "first",
+      "qualifying_removal": true,
+      "previous_qualifying": 0,
+      "face": 5
+    },
+    "expected": {
+      "completed": false,
+      "tactic": null
+    }
+  },
+  {
+    "rule": "m.private_cumulative_search",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "stage": "later",
+      "qualifying_removal": true,
+      "previous_qualifying": 1,
+      "face": 5
+    },
+    "expected": {
+      "unresolved": "later_attempt_not_explicit"
+    }
+  },
+  {
+    "rule": "m.private_cumulative_search",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "stage": "later",
+      "qualifying_removal": true,
+      "previous_qualifying": 1,
+      "face": 5,
+      "repeat_reading": true
+    },
+    "expected": {
+      "completed": true,
+      "tactic": "random"
+    }
+  },
+  {
+    "rule": "m.private_all_prone",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "enemy_on_board": [
+        "x",
+        "y"
+      ],
+      "enemy_prone": [
+        "x",
+        "y"
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "tactic": "random"
+    }
+  },
+  {
+    "rule": "m.private_all_prone",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "enemy_on_board": [],
+      "enemy_prone": []
+    },
+    "expected": {
+      "unresolved": "no_enemy_on_board"
+    }
+  },
+  {
+    "rule": "m.private_record_and_exit",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "record",
+      "gap_to_commander": 6,
+      "completed_double": true
+    },
+    "expected": {
+      "recorded": true
+    }
+  },
+  {
+    "rule": "m.private_record_and_exit",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "exit",
+      "recorded": true,
+      "starts_activation_in_own_zone": true,
+      "elect_exit": true
+    },
+    "expected": {
+      "remove_without_casualty": true,
+      "completed": true,
+      "tactic": "random"
+    }
+  },
+  {
+    "rule": "m.private_centre_counter",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "casualty",
+      "assigned_carrier": true,
+      "count": 2
+    },
+    "expected": {
+      "trigger_area_hazard_at_carrier": true
+    }
+  },
+  {
+    "rule": "m.private_centre_counter",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "action",
+      "assigned_carrier": true,
+      "count": 2,
+      "completed_double": true,
+      "centre_gap": 6
+    },
+    "expected": {
+      "count": 3,
+      "completed": true,
+      "tactic": "random"
+    }
+  },
+  {
+    "rule": "m.private_centre_counter",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "casualty",
+      "assigned_carrier": true,
+      "count": 3
+    },
+    "expected": {
+      "trigger_area_hazard_at_carrier": false
+    }
+  },
+  {
+    "rule": "m.private_induce_exit",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "base_contact": true,
+      "rank": "deputy",
+      "completed_basic": true,
+      "resolve_rating": 6,
+      "faces": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "completed": false,
+      "tactic": null
+    }
+  },
+  {
+    "rule": "m.private_induce_exit",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "base_contact": true,
+      "rank": "trainee",
+      "completed_basic": true,
+      "resolve_rating": 6,
+      "faces": [
+        2,
+        3
+      ],
+      "reward_faces": [
+        2
+      ],
+      "trainee_exits": true
+    },
+    "expected": {
+      "remove_without_casualty": true,
+      "completed": true,
+      "tactic": "random",
+      "opposing_currency": 20
+    }
+  },
+  {
+    "rule": "m.private_courier_round",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "setup",
+      "crew": [
+        "a",
+        "b"
+      ],
+      "drawn": "b"
+    },
+    "expected": {
+      "assigned": "b"
+    }
+  },
+  {
+    "rule": "m.private_courier_round",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "round_end",
+      "assigned_in_enemy_zone": true,
+      "elect_exit": true
+    },
+    "expected": {
+      "remove_without_casualty": true,
+      "completed": true,
+      "tactic": "random"
+    }
+  },
+  {
+    "rule": "m.private_three_incapacitated",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "setup",
+      "zone_gap": 12
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "rule": "m.private_three_incapacitated",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "battle",
+      "incapacitated_gaps": [
+        6,
+        4,
+        6,
+        7
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "tactic": "random"
+    }
+  },
+  {
+    "rule": "m.private_selected_casualty",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "setup",
+      "crew": [
+        "a"
+      ],
+      "drawn": "a"
+    },
+    "expected": {
+      "assigned": "a"
+    }
+  },
+  {
+    "rule": "m.private_selected_casualty",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "casualty",
+      "assigned_removed_by_contact_item": true,
+      "assigned_senior": true,
+      "elect_choose": true
+    },
+    "expected": {
+      "completed": true,
+      "tactic": "chosen"
+    }
+  },
+  {
+    "rule": "m.private_crowded_contact",
+    "pages": [
+      279
+    ],
+    "inputs": {
+      "stage": "end_activation",
+      "revealed_this_activation": true,
+      "enemies_contacted": 0,
+      "all_removed_this_activation": true
+    },
+    "expected": {
+      "unresolved": "no_enemies_contacted_for_supplement"
+    }
+  },
+  {
+    "rule": "m.private_induce_exit",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "base_contact": true,
+      "rank": "specialist",
+      "completed_basic": true,
+      "resolve_rating": 6,
+      "faces": [
+        1,
+        1
+      ],
+      "reward_faces": [
+        3
+      ]
+    },
+    "expected": {
+      "remove_without_casualty": true,
+      "completed": true,
+      "tactic": "random",
+      "opposing_currency": 30
+    }
+  },
+  {
+    "rule": "m.private_induce_exit",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "base_contact": true,
+      "rank": "trainee",
+      "completed_basic": true,
+      "resolve_rating": 6,
+      "faces": [
+        2,
+        3
+      ],
+      "reward_faces": [
+        2
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "tactic": "random",
+      "unresolved": "withdrawal_of_bribed_trainee",
+      "opposing_currency": 20
+    }
+  },
+  {
+    "rule": "m.private_induce_exit",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "base_contact": true,
+      "rank": "trainee",
+      "completed_basic": true,
+      "resolve_rating": 6,
+      "faces": [
+        2,
+        3
+      ],
+      "reward_faces": [
+        2
+      ],
+      "trainee_exits": false
+    },
+    "expected": {
+      "completed": true,
+      "tactic": "random",
+      "remove_without_casualty": false,
+      "opposing_currency": 20
+    }
+  },
+  {
+    "rule": "m.private_centre_counter",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "action",
+      "count": 2,
+      "assigned_carrier": true,
+      "completed_double": true,
+      "centre_gap": 6,
+      "elect_draw": false
+    },
+    "expected": {
+      "count": 3,
+      "completed": true,
+      "tactic": null
+    }
+  },
+  {
+    "rule": "m.private_centre_counter",
+    "pages": [
+      281
+    ],
+    "inputs": {
+      "stage": "action",
+      "count": 3,
+      "assigned_carrier": true,
+      "completed_double": true,
+      "centre_gap": 6
+    },
+    "expected": {
+      "count": 3,
+      "completed": true,
+      "tactic": null
+    }
+  },
+  {
+    "rule": "m.private_cumulative_search",
+    "pages": [
+      280
+    ],
+    "inputs": {
+      "stage": "first",
+      "qualifying_removal": true,
+      "previous_qualifying": 0,
+      "face": 6,
+      "elect_draw": false
+    },
+    "expected": {
+      "completed": true,
+      "tactic": null
+    }
+  },
+  {
+    "rule": "m.private_place_token",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "placed": false,
+      "ever_incapacitated_or_removed": false
+    },
+    "expected": {
+      "unresolved": "supplement_without_placement"
+    }
+  },
+  {
+    "rule": "m.private_place_token",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "placed": false,
+      "ever_incapacitated_or_removed": false,
+      "bonus_requires_placement": false,
+      "reward_faces": [
+        2
+      ]
+    },
+    "expected": {
+      "completed": true,
+      "standing": 2
+    }
+  },
+  {
+    "rule": "m.private_place_token",
+    "pages": [
+      274
+    ],
+    "inputs": {
+      "stage": "battle_end",
+      "placed": false,
+      "ever_incapacitated_or_removed": false,
+      "bonus_requires_placement": true
+    },
+    "expected": {
+      "completed": false
+    }
+  },
+  {
+    "rule": "m.private_exposed_crew",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "stage": "other_penalty",
+      "other_hit_modifier": -2
+    },
+    "expected": {
+      "unresolved": "penalty_outside_cover"
+    }
+  },
+  {
+    "rule": "m.private_exposed_crew",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "stage": "other_penalty",
+      "other_hit_modifier": -2,
+      "reduce_other_penalties": true
+    },
+    "expected": {
+      "hit_modifier": -1
+    }
+  },
+  {
+    "rule": "m.private_exposed_crew",
+    "pages": [
+      276
+    ],
+    "inputs": {
+      "stage": "other_penalty",
+      "other_hit_modifier": -2,
+      "reduce_other_penalties": false
+    },
+    "expected": {
+      "hit_modifier": -2
+    }
+  },
+  {
+    "rule": "m.campaign_private_resolution",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "already_discarded": false,
+      "trigger_met": true,
+      "revealed": false,
+      "fully_resolved": false,
+      "objective": "m.private_waive_wounds"
+    },
+    "expected": {
+      "active": true,
+      "reveal_now": false,
+      "discard": false,
+      "request": "elect_reveal"
+    }
+  },
+  {
+    "rule": "m.campaign_private_resolution",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "already_discarded": false,
+      "trigger_met": true,
+      "revealed": false,
+      "fully_resolved": false,
+      "objective": "m.private_added_reserves",
+      "elect_reveal": false
+    },
+    "expected": {
+      "active": true,
+      "reveal_now": false,
+      "discard": false
+    }
+  },
+  {
+    "rule": "m.campaign_private_resolution",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "already_discarded": false,
+      "trigger_met": true,
+      "revealed": false,
+      "fully_resolved": false,
+      "objective": "m.private_added_reserves",
+      "elect_reveal": true
+    },
+    "expected": {
+      "active": true,
+      "reveal_now": true,
+      "discard": false
+    }
+  },
+  {
+    "rule": "m.campaign_private_resolution",
+    "pages": [
+      273
+    ],
+    "inputs": {
+      "already_discarded": false,
+      "trigger_met": true,
+      "revealed": false,
+      "fully_resolved": false,
+      "objective": "m.private_improved_item",
+      "elect_reveal": false
+    },
+    "expected": {
+      "active": true,
+      "reveal_now": true,
+      "discard": false
+    }
+  }
+]

@@ -1921,5 +1921,153 @@
       "total": 12,
       "capture": null
     }
+  },
+  {
+    "rule": "m.holding_item",
+    "pages": [
+      153,
+      187
+    ],
+    "inputs": {
+      "event": "post_battle_duties"
+    },
+    "expected": {
+      "location": "reserve",
+      "assign_during": "next_post_battle_step"
+    }
+  },
+  {
+    "rule": "m.holding_item",
+    "pages": [
+      153,
+      187
+    ],
+    "inputs": {
+      "event": "distribution",
+      "location": "reserve",
+      "eligible_recipients": [
+        "u1"
+      ],
+      "recipient": "u1"
+    },
+    "expected": {
+      "location": "u1"
+    }
+  },
+  {
+    "rule": "m.holding_item",
+    "pages": [
+      153,
+      187
+    ],
+    "inputs": {
+      "event": "distribution",
+      "location": "reserve",
+      "eligible_recipients": [
+        "u1"
+      ],
+      "recipient": "u2"
+    },
+    "expected": {
+      "location": "reserve",
+      "applied": false
+    }
+  },
+  {
+    "rule": "m.holding_item",
+    "pages": [
+      153,
+      187
+    ],
+    "inputs": {
+      "event": "loss_of_control",
+      "location": "u1"
+    },
+    "expected": {
+      "location": null,
+      "withdraw_from": "u1"
+    }
+  },
+  {
+    "rule": "m.holding_recruit",
+    "pages": [
+      153,
+      187
+    ],
+    "inputs": {
+      "holding": "territory",
+      "role": "support",
+      "value": 40,
+      "composition_permits": null
+    },
+    "expected": {
+      "recruited": true,
+      "fee": 0,
+      "rating_added": 40,
+      "wealth_added": 40,
+      "supply_extra_kit_from_reserve_or_purchase": false,
+      "contract_ends_on_loss": false,
+      "waive_support_cap_and_standing": true
+    }
+  },
+  {
+    "rule": "m.holding_recruit",
+    "pages": [
+      153,
+      187
+    ],
+    "inputs": {
+      "holding": "enterprise",
+      "role": "support",
+      "value": 40,
+      "composition_permits": false
+    },
+    "expected": {
+      "recruited": false
+    }
+  },
+  {
+    "rule": "m.holding_recruit",
+    "pages": [
+      153,
+      187
+    ],
+    "inputs": {
+      "holding": "enterprise",
+      "role": "roster",
+      "value": 40,
+      "composition_permits": true
+    },
+    "expected": {
+      "recruited": true,
+      "fee": 0,
+      "rating_added": 40,
+      "wealth_added": 40,
+      "supply_extra_kit_from_reserve_or_purchase": true,
+      "contract_ends_on_loss": false,
+      "waive_support_cap_and_standing": false
+    }
+  },
+  {
+    "rule": "m.holding_recruit",
+    "pages": [
+      153,
+      187
+    ],
+    "inputs": {
+      "holding": "territory",
+      "role": "contract",
+      "value": 40,
+      "composition_permits": null
+    },
+    "expected": {
+      "recruited": true,
+      "fee": 0,
+      "rating_added": 40,
+      "wealth_added": 40,
+      "supply_extra_kit_from_reserve_or_purchase": false,
+      "contract_ends_on_loss": true,
+      "waive_support_cap_and_standing": false
+    }
   }
 ]

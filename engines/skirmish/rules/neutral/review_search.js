@@ -57,4 +57,16 @@ document.addEventListener("click", event => {
     filterEntries();
   }
 });
+// The native jump uses estimated heights for distant entries. Align the target
+// once its surrounding articles have been laid out at the current screen width.
+function alignFragmentAfterLayout() {
+  const hash = location.hash;
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (location.hash === hash) target.scrollIntoView();
+  }));
+}
+window.addEventListener("hashchange", alignFragmentAfterLayout);
+window.addEventListener("load", alignFragmentAfterLayout);
 document.querySelector("#search-tools").hidden = false;

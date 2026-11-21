@@ -125,6 +125,52 @@
     "20": "Activate Fighters",
     "49": "End Phase"
   },
+  "m.alternative_commander_gift": {
+    "297": "Cold Traders — Xenos Artefacts"
+  },
+  "m.alternative_contingent": {
+    "297": "Cold Traders — Void-born Bounty Hunters / Imperial Imposters — Uphive Ambassadors",
+    "299": "Narco Lords — Narco Scum / Fallen Houses — Rebel Lords",
+    "300": "Psi-Syndica — Mind-locked Wyrd",
+    "301": "Recidivist Representatives — Master Charlatan / Editor’s Suggestion: Recidivist Gang Ratings"
+  },
+  "m.alternative_investigation": {
+    "297": "Cold Traders — Imperial Entanglements"
+  },
+  "m.alternative_mandated_scenario": {
+    "297": "Cold Traders — Press Ganged / Imperial Imposters — Noble Ambitions",
+    "299": "Narco Lords — Courier Work"
+  },
+  "m.alternative_opposition": {
+    "299": "Fallen Houses — For the Cause / Ancient Oaths / Fallen Houses — Rebellion"
+  },
+  "m.alternative_partner_offer": {
+    "295": "Criminal Alliances — Making an Alliance / Designer’s Note: Using Alliances",
+    "296": "Benefits and Drawbacks / Testing the Alliance",
+    "297": "Criminal Allies — Cold Traders / Imperial Imposters",
+    "298": "Rogue Factoria",
+    "299": "Narco Lords / Fallen Houses",
+    "300": "Psi-Syndica"
+  },
+  "m.alternative_partner_tithe": {
+    "299": "Narco Lords — Payment Due / Fallen Houses — Ancient Oaths"
+  },
+  "m.alternative_power_grant": {
+    "300": "Psi-Syndica — Psychic Awakening"
+  },
+  "m.alternative_power_risk": {
+    "300": "Psi-Syndica — Psykanarium Attention / Psi-Syndica — Dark Dreams"
+  },
+  "m.alternative_trade_access": {
+    "299": "Narco Lords — Abundant Supply",
+    "297": "Cold Traders — Xenos Artefacts"
+  },
+  "m.alternative_weekly_protection": {
+    "297": "Imperial Imposters — Guilt by Association / Imperial Imposters — An Honourable Word"
+  },
+  "m.alternative_workshop": {
+    "298": "Rogue Factoria — Hedge Armourers"
+  },
   "m.ambush_limit": {
     "339": "Surprise Attack"
   },
@@ -271,6 +317,13 @@
     "117": "Effects of Being an Outlaw Gang",
     "118": "Effects of Being a Law-Abiding Gang"
   },
+  "m.campaign_partner_contract": {
+    "295": "Designer’s Note: Using Alliances / Making an Alliance",
+    "282": "Making an Alliance / Benefits and Drawbacks / Designer’s Note: Using Alliances"
+  },
+  "m.campaign_partner_test": {
+    "282": "Testing the Alliance Table"
+  },
   "m.campaign_phase_clock": {
     "138": "Set Start & End Dates",
     "141": "Running the Campaign / The Occupation Phase"
@@ -281,6 +334,9 @@
   },
   "m.campaign_preassigned_variant": {
     "141": "Campaign Variants / Old Kingdoms"
+  },
+  "m.campaign_private_draw": {
+    "282": "Making an Alliance"
   },
   "m.campaign_rating_wealth": {
     "140": "Gang Rating / Wealth",
@@ -1040,6 +1096,117 @@
   "m.collapse_victory": {
     "400": "Victory"
   },
+  "m.commercial_captive_levy": {
+    "286": "Slaves for the Pit"
+  },
+  "m.commercial_capture_bonus": {
+    "290": "Water Harvest"
+  },
+  "m.commercial_critical_conversion": {
+    "292": "“This One’s still Moving”"
+  },
+  "m.commercial_critical_levy": {
+    "285": "Meat for the Grinders"
+  },
+  "m.commercial_currency_levy": {
+    "283": "Water Levies",
+    "284": "Power Tap",
+    "287": "Collecting Tolls"
+  },
+  "m.commercial_darkness": {
+    "291": "Light In Dark Places"
+  },
+  "m.commercial_dead_equipment": {
+    "288": "Militia Surplus"
+  },
+  "m.commercial_defence_duty": {
+    "283": "Guard Duty",
+    "284": "Guard Duty",
+    "285": "Guard Duty",
+    "286": "Guard Duty",
+    "287": "Guard Duty",
+    "288": "Guard Duty"
+  },
+  "m.commercial_delegation_290": {
+    "290": "Nautican Syphoning Delegation"
+  },
+  "m.commercial_delegation_291": {
+    "291": "Pyromantic Conclave"
+  },
+  "m.commercial_delegation_292": {
+    "292": "Corpse Harvesting Party"
+  },
+  "m.commercial_delegation_293": {
+    "293": "Slaver Entourage"
+  },
+  "m.commercial_delegation_294": {
+    "294": "Toll Collectors"
+  },
+  "m.commercial_exit_flash": {
+    "291": "Light In Dark Places"
+  },
+  "m.commercial_immediate_redemption": {
+    "290": "Water Harvest"
+  },
+  "m.commercial_injury_retry": {
+    "285": "Extra Corpse-starch Rations"
+  },
+  "m.commercial_junior_reward": {
+    "293": "A Promising Fighter"
+  },
+  "m.commercial_market_discount": {
+    "288": "Guns, Guns, Guns"
+  },
+  "m.commercial_package_283": {
+    "283": "Water Guild"
+  },
+  "m.commercial_package_284": {
+    "284": "Promethium Guild"
+  },
+  "m.commercial_package_285": {
+    "285": "Corpse Guild"
+  },
+  "m.commercial_package_286": {
+    "286": "Slave Guild"
+  },
+  "m.commercial_package_287": {
+    "287": "Guild of Coin"
+  },
+  "m.commercial_package_288": {
+    "288": "Iron Guild"
+  },
+  "m.commercial_primary_skill": {
+    "286": "Weapon Training"
+  },
+  "m.commercial_rating_option": {
+    "289": "Editor’s Suggestion: Guilder Gang Ratings"
+  },
+  "m.commercial_recovery_support": {
+    "283": "Pure Water Supply"
+  },
+  "m.commercial_representatives": {
+    "289": "Guild Representatives / A Band Apart / Indentured Fighters"
+  },
+  "m.commercial_reverse_roles": {
+    "294": "Highways and Byways"
+  },
+  "m.commercial_reward_die": {
+    "287": "Tollways"
+  },
+  "m.commercial_shield": {
+    "289": "Bodyguard"
+  },
+  "m.commercial_supply": {
+    "284": "Helmawr’s Radiance"
+  },
+  "m.commercial_support": {
+    "283": "Nautican Syphoning Delegation",
+    "284": "Pyromantic Conclave",
+    "285": "Corpse Harvesting Party",
+    "286": "Slaver Entourage",
+    "287": "Toll Collectors",
+    "288": "Wandering Scum"
+  },
   "m.compensation_deck_build": {
     "326": "Underdog Tactics Cards — Number / Name",
     "425": "Underdog Tactics — Welcome Stranger"
@@ -1333,6 +1500,28 @@
   "m.default_containers": {
     "325": "Battlefield Set-Up — Zone Mortalis / Sector Mechanicus",
     "328": "Loot Caskets"
+  },
+  "m.delegate_ability_envoy": {
+    "304": "Mind-locked Wyrd (Psi-Syndicate) — Profile / Equipment / Skills / Special Rules"
+  },
+  "m.delegate_dissident_envoy": {
+    "304": "Rebel Lord (Fallen Houses) — Profile / Equipment / Skills"
+  },
+  "m.delegate_group_injury": {
+    "302": "Smuggler Shore Party — A Band Apart",
+    "303": "Factoria Work Gangs — A Band Apart"
+  },
+  "m.delegate_importer_party": {
+    "302": "Smuggler Shore Party (Cold Traders) — Profile / Composition / Equipment / Skills"
+  },
+  "m.delegate_optional_valuation": {
+    "301": "Editor’s Suggestion: Recidivist Gang Ratings"
+  },
+  "m.delegate_sponsor_envoy": {
+    "301": "Master Charlatan (Imperial Imposters) — Profile / Equipment / Skills"
+  },
+  "m.delegate_workshop_party": {
+    "303": "Factoria Work Gangs (Rogue Factoria) — Profile / Composition / Equipment / Skills"
   },
   "m.deploy_halves": {
     "327": "Sector Mechanicus"
@@ -1703,13 +1892,103 @@
     "23": "Scavenge (Double)",
     "313": "Old Cache — Effects"
   },
+  "m.field_converted_profile": {
+    "310": "Brainleaf Zombies"
+  },
   "m.field_displace": {
     "68": "Displacer Field"
+  },
+  "m.field_environment_abyss": {
+    "305": "Stygian Depths"
   },
   "m.field_environment_generate": {
     "305": "Generating an Environment",
     "306": "Dome Jungle / Warp-Tainted / Unstable Dome",
     "325": "Badzones Battlefields"
+  },
+  "m.field_environment_industrial": {
+    "305": "Ancient Manufactorum"
+  },
+  "m.field_environment_sea": {
+    "305": "Sump Sea"
+  },
+  "m.field_environment_unstable_mind": {
+    "306": "Warp-tainted"
+  },
+  "m.field_environment_unstable_structure": {
+    "306": "Unstable Dome"
+  },
+  "m.field_environment_vegetation": {
+    "306": "Dome Jungle"
+  },
+  "m.field_event_ambushers": {
+    "314": "Mutie Tribe"
+  },
+  "m.field_event_blackout": {
+    "308": "Shutdown"
+  },
+  "m.field_event_cache": {
+    "313": "Old Cache"
+  },
+  "m.field_event_campaign_injury": {
+    "307": "Designer’s Note: Miraculous Escapes"
+  },
+  "m.field_event_collapse": {
+    "315": "Dome Collapse"
+  },
+  "m.field_event_compulsion": {
+    "314": "Witch’s Lair"
+  },
+  "m.field_event_contamination": {
+    "312": "Gunk Tank"
+  },
+  "m.field_event_converted_units": {
+    "310": "Brainleaf Outbreak"
+  },
+  "m.field_event_discard": {
+    "307": "Generating Events"
+  },
+  "m.field_event_disorientation": {
+    "313": "Labyrinth"
+  },
+  "m.field_event_dread": {
+    "314": "I’ve Got a Bad Feeling About This…"
+  },
+  "m.field_event_fixed_predators": {
+    "312": "Lair of the Beast"
+  },
+  "m.field_event_generate": {
+    "307": "Generating Events"
+  },
+  "m.field_event_isolation": {
+    "312": "Things in the Dark"
+  },
+  "m.field_event_obscuration": {
+    "309": "Choking Clouds"
+  },
+  "m.field_event_paralysis": {
+    "311": "Sludge Jellies"
+  },
+  "m.field_event_rain": {
+    "309": "Toxic Downpour"
+  },
+  "m.field_event_roaming_animals": {
+    "311": "Giant Rats"
+  },
+  "m.field_event_spores": {
+    "309": "Spore Clouds"
+  },
+  "m.field_event_static": {
+    "313": "Static Storm"
+  },
+  "m.field_event_swarm": {
+    "308": "Critter Swarm"
+  },
+  "m.field_event_thin_air": {
+    "310": "Bad Air"
+  },
+  "m.field_event_wind": {
+    "308": "Howling Winds"
   },
   "m.field_flash": {
     "68": "Conversion Field"
@@ -1810,6 +2089,120 @@
   },
   "m.hire_contract_skills": {
     "233": "Skills"
+  },
+  "m.hire_individual_234_01": {
+    "234": "Abomination of Badzone 12, Outlaw Hive Scum"
+  },
+  "m.hire_individual_234_02": {
+    "234": "Cor ‘Two-guns’ Coran, Outlaw Hive Scum"
+  },
+  "m.hire_individual_234_03": {
+    "234": "Estus Jet, Hive Scum"
+  },
+  "m.hire_individual_234_04": {
+    "234": "Gaen ‘the Gunk Queen’ Gorvos, Outlaw Hive Scum"
+  },
+  "m.hire_individual_234_05": {
+    "234": "Grub Targeson, Hive Scum"
+  },
+  "m.hire_individual_235_01": {
+    "235": "Jonny Razor, Outlaw Hive Scum"
+  },
+  "m.hire_individual_235_02": {
+    "235": "Jorth Slither, Outlaw Hive Scum"
+  },
+  "m.hire_individual_235_03": {
+    "235": "Mad Dog Mono, Hive Scum"
+  },
+  "m.hire_individual_235_04": {
+    "235": "Psyreena Skar, Outlaw Hive Scum"
+  },
+  "m.hire_individual_235_05": {
+    "235": "Queen Lorsha, Hive Scum"
+  },
+  "m.hire_individual_236_01": {
+    "236": "Scabs, Hive Scum"
+  },
+  "m.hire_individual_236_02": {
+    "236": "Vunder Gorvos, Outlaw Hive Scum"
+  },
+  "m.hire_individual_237_01": {
+    "237": "Alice Shivver, Outlaw Bounty Hunter"
+  },
+  "m.hire_individual_237_02": {
+    "237": "Apollus Kage, Bounty Hunter"
+  },
+  "m.hire_individual_237_03": {
+    "237": "Aramista Dae Catallus"
+  },
+  "m.hire_individual_237_04": {
+    "237": "Arbelesta Raen Catallus"
+  },
+  "m.hire_individual_238_01": {
+    "238": "Baertrum Arturos"
+  },
+  "m.hire_individual_238_02": {
+    "238": "Belladonna, Noble Bounty Huntress"
+  },
+  "m.hire_individual_238_03": {
+    "238": "The Deserter, Human Bounty Hunter"
+  },
+  "m.hire_individual_238_04": {
+    "238": "Eightfold Harvest Lord, Outlaw Bounty Hunter"
+  },
+  "m.hire_individual_238_05": {
+    "238": "Eyros Slagmyst, Enhanced Bounty Hunter"
+  },
+  "m.hire_individual_238_06": {
+    "238": "Freikstorn Strix, Bounty Hunter"
+  },
+  "m.hire_individual_239_01": {
+    "239": "Gor Half-Horn, Beastman Bounty Hunter"
+  },
+  "m.hire_individual_239_02": {
+    "239": "Grendl Grendlsen, Squat Bounty Hunter"
+  },
+  "m.hire_individual_239_03": {
+    "239": "The Hermaphage Magos, Outlaw Bounty Hunter"
+  },
+  "m.hire_individual_239_04": {
+    "239": "The Headsman, House Cawdor Executioner"
+  },
+  "m.hire_individual_240_01": {
+    "240": "Kal Jericho, Underhive Bounty Hunter"
+  },
+  "m.hire_individual_240_02": {
+    "240": "Kria Kytoro, Escher Bounty Hunter"
+  },
+  "m.hire_individual_240_03": {
+    "240": "Krotos Hark, Goliath Bounty Hunter"
+  },
+  "m.hire_individual_240_04": {
+    "240": "Mortanna Shroud, Sanctionned Psyker"
+  },
+  "m.hire_individual_241_01": {
+    "241": "Ortruum 8-8"
+  },
+  "m.hire_individual_241_02": {
+    "241": "Rex Spires, Bounty Hunter"
+  },
+  "m.hire_individual_241_03": {
+    "241": "Slate Merdena, Orlock Boss"
+  },
+  "m.hire_individual_241_04": {
+    "241": "Macula, Cyber-Mastiff"
+  },
+  "m.hire_individual_242_01": {
+    "242": "Thaetos 23-2, Wyrolock Bounty Hunter"
+  },
+  "m.hire_individual_242_03": {
+    "242": "Vandoth the Fallen, Outlaw Bounty Hunter"
+  },
+  "m.hire_individual_242_04": {
+    "242": "Yar Umbra, Void-Born Bounty Hunter"
+  },
+  "m.hire_individual_242_05": {
+    "242": "Yolanda Skorn, Escher Bounty Hunter"
   },
   "m.holding_card_income": {
     "156": "Gambling Den (Delaque)"
@@ -2027,22 +2420,28 @@
     "48": "Nerve Tests"
   },
   "m.partnership_discount_substitute": {
-    "298": "Bargain Ordnance"
+    "298": "Rogue Factoria — Bargain Ordnance"
   },
   "m.partnership_group_command": {
-    "303": "A Band Apart"
+    "303": "Factoria Work Gangs — A Band Apart",
+    "302": "Smuggler Shore Party — A Band Apart"
   },
   "m.partnership_group_morale": {
-    "303": "Indentured Fighters"
+    "303": "Factoria Work Gangs — Indentured Fighters",
+    "302": "Smuggler Shore Party — Indentured Fighters"
   },
   "m.partnership_group_slot": {
-    "298": "Factoria Work Gangs"
+    "298": "Rogue Factoria — Factoria Work Gangs / Eye of the Omnissiah / Factoria Workers",
+    "303": "Factoria Work Gangs — Composition"
   },
   "m.partnership_group_transfer": {
-    "303": "Bodyguard"
+    "303": "Factoria Work Gangs — Bodyguard",
+    "302": "Smuggler Shore Party — Bodyguard"
   },
   "m.partnership_week_window": {
-    "296": "Testing the Alliance Table"
+    "296": "Benefits and Drawbacks / Testing the Alliance / Testing the Alliance Table",
+    "295": "Making an Alliance",
+    "282": "Testing the Alliance"
   },
   "m.passage_attack": {
     "17": "Doors"
@@ -2135,6 +2534,162 @@
   },
   "m.priority_multiple": {
     "19": "Priority in Multi-player Games"
+  },
+  "m.private_added_reserves": {
+    "278": "3: WANDERING WATCHMEN"
+  },
+  "m.private_all_prone": {
+    "281": "7: SUPPRESSION ORDER"
+  },
+  "m.private_block_group": {
+    "279": "9: BAD DAY"
+  },
+  "m.private_caused_falls": {
+    "275": "10: MEAT FOR THE MACHINE"
+  },
+  "m.private_centre_counter": {
+    "281": "9: A LITTLE SURPRISE"
+  },
+  "m.private_clear_trainees": {
+    "275": "QUEEN: JUVE CULL"
+  },
+  "m.private_collect_in_contact": {
+    "277": "7: RECOVERY JOB"
+  },
+  "m.private_courier_round": {
+    "281": "JACK: GUILDER PACKET"
+  },
+  "m.private_crowded_contact": {
+    "279": "10: ACT OF DEFIANCE"
+  },
+  "m.private_cumulative_search": {
+    "280": "6: COLD TRADE"
+  },
+  "m.private_exposed_crew": {
+    "276": "6: SPYRER STYLE"
+  },
+  "m.private_failed_resolve": {
+    "280": "4: MIND SLAVERS"
+  },
+  "m.private_falling_recipient": {
+    "277": "8: DEATH FROM ABOVE"
+  },
+  "m.private_fast_win": {
+    "275": "KING: SWIFT VICTORY"
+  },
+  "m.private_finish_once": {
+    "279": "8: A BIT OF PAYBACK"
+  },
+  "m.private_five_casualties": {
+    "274": "5: SHOW OF FORCE"
+  },
+  "m.private_follow_target": {
+    "277": "QUEEN: SHADOWING"
+  },
+  "m.private_four_in_zone": {
+    "275": "8: RIGHT OF WAY"
+  },
+  "m.private_half_absent": {
+    "280": "3: DEATHLY SILENCE"
+  },
+  "m.private_hazard_once": {
+    "279": "QUEEN: HAZARD PAY"
+  },
+  "m.private_hidden_object": {
+    "276": "3: LOST HEIRLOOM"
+  },
+  "m.private_hold_site": {
+    "275": "7: DANGEROUS GROUND"
+  },
+  "m.private_ignore_minor": {
+    "279": "KING: CHEMICAL SOLUTIONS"
+  },
+  "m.private_improved_item": {
+    "274": "3: SUPERIOR TOOLS"
+  },
+  "m.private_induce_exit": {
+    "281": "10: THE PAYOFF"
+  },
+  "m.private_injured_start": {
+    "278": "2: FAILED ASSASSINATION"
+  },
+  "m.private_injury_pool": {
+    "277": "9: A SUITABLE SPECTACLE"
+  },
+  "m.private_isolated_contact": {
+    "280": "2: STRANGERS IN THE HIVE"
+  },
+  "m.private_limited_command": {
+    "278": "ACE: VOX FAILURE"
+  },
+  "m.private_opposing_priority": {
+    "278": "6: HOUSE SPIES"
+  },
+  "m.private_panic_total": {
+    "276": "5: CRUEL AND UNUSUAL"
+  },
+  "m.private_place_token": {
+    "274": "6: THE STITCH UP"
+  },
+  "m.private_protect_junior": {
+    "276": "2: NOBLE NEPHEW"
+  },
+  "m.private_rally_once": {
+    "279": "JACK: GRIM RESOLVE"
+  },
+  "m.private_random_enemy": {
+    "276": "ACE: EXTREME DISPLEASURE"
+  },
+  "m.private_record_and_exit": {
+    "281": "8: OFFICIAL SECRETS"
+  },
+  "m.private_reduced_composure": {
+    "278": "5: OUT OF FAVOUR"
+  },
+  "m.private_remove_seniors": {
+    "275": "9: DECAPITATING STRIKE"
+  },
+  "m.private_reserve_supply": {
+    "278": "4: LOADED FOR SUMP SPIDER"
+  },
+  "m.private_reverse_line": {
+    "279": "7: DOPPELGANGER"
+  },
+  "m.private_round_casualties": {
+    "280": "ACE: OUTLAW VENDETTA"
+  },
+  "m.private_selected_casualty": {
+    "281": "KING: BAD BLOOD"
+  },
+  "m.private_terrain_damage": {
+    "274": "4: SCORCHED EARTH"
+  },
+  "m.private_three_incapacitated": {
+    "281": "QUEEN: DARK OFFERING"
+  },
+  "m.private_three_sites": {
+    "280": "5: SCRAP CODE"
+  },
+  "m.private_treatment_income": {
+    "277": "KING: WORK FOR THE DOCS"
+  },
+  "m.private_unarmed_removal": {
+    "275": "JACK: CONTEMPTUOUS TAKEDOWN"
+  },
+  "m.private_unsuccessful_volley": {
+    "277": "JACK: MAKE SOME NOISE"
+  },
+  "m.private_unwitnessed_removal": {
+    "277": "10: NO WITNESSES"
+  },
+  "m.private_waive_wounds": {
+    "276": "4: A WARNING"
+  },
+  "m.private_zone_streak": {
+    "274": "ACE: SPUDWRENCHING"
+  },
+  "m.private_zone_total": {
+    "274": "2: SPREADING UNREST"
   },
   "m.profile_ability_defense_bypass": {
     "87": "Hexagrammatic"
@@ -3148,6 +3703,9 @@
   },
   "m.sample_defense": {
     "66": "Flak"
+  },
+  "m.scarcity_event_bar_hires": {
+    "282": "Making an Alliance"
   },
   "m.scarcity_holding_11": {
     "215": "Hab Level"

@@ -1,7 +1,7 @@
 """Temporary tabletop contracts and individual unit records. Entries use page and printed position."""
 from copy import deepcopy
 from .ambush import _count
-from .cachebattle import _flag
+from .cachebattle import _distance, _flag
 from .checks import _records
 from .holdings import hire_renew
 from .rounds import d6
@@ -181,9 +181,16 @@ def luck(*, event, die, covered=False):
     raise ValueError("Unknown protection event")
 
 
-def pulse(*, casualty, enemy_distances, die=None):
+def pulse(*, casualty, enemy_distances, die=None, source="hire", owner_distance=None):
+    if source not in ("hire", "companion"):
+        raise ValueError("Supply hire or companion as the pulse source")
     if not _flag(casualty):
         return {"automatic_hits":[]}
+    if source == "companion":
+        if owner_distance is None:
+            return {"request": "measure_owner_distance"}
+        if _distance(owner_distance) > 3:
+            return {"automatic_hits": []}
     if die is None:
         return {"request":"radius_d6"}
     radius=d6(die)

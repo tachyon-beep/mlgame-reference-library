@@ -111,6 +111,15 @@ def check_campaign_catalogues(mechanics):
         offers = mechanics[f"m.market_list_{page}"]["parameters"]["offers"]
         require([r["row"] for r in offers]==list(range(1,size+1)), f"Missing market rows {page}")
         require(len({r["item"] for r in offers})==size, f"Repeated item key on {page}")
+        refs = mechanics[f"m.market_list_{page}"]["refs"]
+        for offer in offers:
+            for field in ("profile", "requires_host_profile"):
+                if field in offer:
+                    target = offer[field]
+                    require(target.startswith("m.profile_catalogue_") and target in mechanics and target in refs,
+                            f"Unknown market profile on {page} row {offer['row']}")
+            if page == 230 and offer["category"] == "ammunition":
+                require("requires_host_profile" in offer, f"Missing ammunition host on page 230 row {offer['row']}")
 
 
 def check_collections():

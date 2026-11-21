@@ -15,7 +15,8 @@
       "item": "automatic_rifle",
       "category": "basic",
       "quoted_price": 15,
-      "effective_score": null
+      "effective_score": null,
+      "profile": "m.profile_catalogue_long_burst_options"
     }
   },
   {
@@ -34,7 +35,8 @@
       "item": "bolt_rifle",
       "category": "basic",
       "quoted_price": 55,
-      "effective_score": 8
+      "effective_score": 8,
+      "profile": "m.profile_catalogue_long_high_damage_options"
     }
   },
   {
@@ -53,7 +55,8 @@
       "item": "close_scatter_kit",
       "category": "basic",
       "quoted_price": 70,
-      "effective_score": 7
+      "effective_score": 7,
+      "profile": "m.profile_catalogue_mixed_area_eight_modes"
     }
   },
   {
@@ -72,7 +75,8 @@
       "item": "close_scatter_ignition",
       "category": "basic",
       "quoted_price": 30,
-      "effective_score": 8
+      "effective_score": 8,
+      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes"
     }
   },
   {
@@ -91,7 +95,8 @@
       "item": "light_rifle",
       "category": "basic",
       "quoted_price": 15,
-      "effective_score": null
+      "effective_score": null,
+      "profile": "m.profile_catalogue_long_easy_supply"
     }
   },
   {
@@ -110,7 +115,8 @@
       "item": "salvaged_automatic_rifle",
       "category": "basic",
       "quoted_price": 10,
-      "effective_score": null
+      "effective_score": null,
+      "profile": "m.profile_catalogue_long_reduced_supply_burst"
     }
   },
   {
@@ -129,7 +135,8 @@
       "item": "short_scattergun",
       "category": "basic",
       "quoted_price": 15,
-      "effective_score": null
+      "effective_score": null,
+      "profile": "m.profile_catalogue_compact_multi_hit"
     }
   },
   {
@@ -148,7 +155,8 @@
       "item": "scattergun_kit",
       "category": "basic",
       "quoted_price": 30,
-      "effective_score": null
+      "effective_score": null,
+      "profile": "m.profile_catalogue_mixed_spread_supply"
     }
   },
   {
@@ -167,7 +175,8 @@
       "item": "scatter_tracking",
       "category": "basic",
       "quoted_price": 20,
-      "effective_score": 9
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
     }
   },
   {
@@ -186,7 +195,8 @@
       "item": "scatter_ignition",
       "category": "basic",
       "quoted_price": 15,
-      "effective_score": 8
+      "effective_score": 8,
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
     }
   },
   {
@@ -205,7 +215,8 @@
       "item": "thrown_blades",
       "category": "basic",
       "quoted_price": 10,
-      "effective_score": null
+      "effective_score": null,
+      "profile": "m.profile_catalogue_strength_scaled_direct_injury"
     }
   },
   {
@@ -224,7 +235,8 @@
       "item": "automatic_sidearm",
       "category": "sidearm",
       "quoted_price": 10,
-      "effective_score": null
+      "effective_score": null,
+      "profile": "m.profile_catalogue_burst"
     }
   },
   {
@@ -243,7 +255,8 @@
       "item": "sidearm_fragment_load",
       "category": "sidearm",
       "quoted_price": 10,
-      "effective_score": 8
+      "effective_score": 8,
+      "requires_host_profile": "m.profile_catalogue_burst"
     }
   },
   {
@@ -262,7 +275,8 @@
       "item": "sidearm_stopping_load",
       "category": "sidearm",
       "quoted_price": 10,
-      "effective_score": 8
+      "effective_score": 8,
+      "requires_host_profile": "m.profile_catalogue_burst"
     }
   },
   {
@@ -281,7 +295,8 @@
       "item": "bolt_sidearm",
       "category": "sidearm",
       "quoted_price": 45,
-      "effective_score": 8
+      "effective_score": 8,
+      "profile": "m.profile_catalogue_high_damage"
     }
   },
   {
@@ -300,7 +315,8 @@
       "item": "paired_auto_flame",
       "category": "sidearm",
       "quoted_price": 65,
-      "effective_score": 10
+      "effective_score": 10,
+      "profile": "m.profile_catalogue_dual"
     }
   },
   {
@@ -319,7 +335,8 @@
       "item": "paired_auto_plasma",
       "category": "sidearm",
       "quoted_price": 50,
-      "effective_score": 10
+      "effective_score": 10,
+      "profile": "m.profile_catalogue_dual"
     }
   },
   {
@@ -338,7 +355,8 @@
       "item": "paired_bolt_flame",
       "category": "sidearm",
       "quoted_price": 110,
-      "effective_score": 11
+      "effective_score": 11,
+      "profile": "m.profile_catalogue_dual"
     }
   },
   {
@@ -357,7 +375,8 @@
       "item": "paired_bolt_plasma",
       "category": "sidearm",
       "quoted_price": 80,
-      "effective_score": 11
+      "effective_score": 11,
+      "profile": "m.profile_catalogue_dual"
     }
   },
   {
@@ -376,7 +395,8 @@
       "item": "paired_light_plasma",
       "category": "sidearm",
       "quoted_price": 40,
-      "effective_score": 8
+      "effective_score": 8,
+      "profile": "m.profile_catalogue_dual"
     }
   },
   {
@@ -395,7 +415,8 @@
       "item": "flame_sidearm",
       "category": "sidearm",
       "quoted_price": 75,
-      "effective_score": 8
+      "effective_score": 8,
+      "profile": "m.profile_catalogue_burning"
     }
   },
   {
@@ -414,7 +435,8 @@
       "item": "light_sidearm",
       "category": "sidearm",
       "quoted_price": 10,
-      "effective_score": null
+      "effective_score": null,
+      "profile": "m.profile_catalogue_supply"
     }
   },
   {
@@ -433,7 +455,8 @@
       "item": "toxin_sidearm",
       "category": "sidearm",
       "quoted_price": 30,
-      "effective_score": 9
+      "effective_score": 9,
+      "profile": "m.profile_catalogue_injection"
     }
   },
   {
@@ -452,7 +475,8 @@
       "item": "plasma_sidearm",
       "category": "sidearm",
       "quoted_price": 50,
-      "effective_score": 9
+      "effective_score": 9,
+      "profile": "m.profile_catalogue_sidearm_variable_output"
     }
   },
   {
@@ -471,7 +495,8 @@
       "item": "salvaged_auto_sidearm",
       "category": "sidearm",
       "quoted_price": 5,
-      "effective_score": null
+      "effective_score": null,
+      "profile": "m.profile_catalogue_sidearm_reduced_supply_burst"
     }
   },
   {
@@ -490,7 +515,8 @@
       "item": "light_slug_sidearm",
       "category": "sidearm",
       "quoted_price": 5,
-      "effective_score": null
+      "effective_score": null,
+      "profile": "m.profile_catalogue_sidearm_variable_strength"
     }
   },
   {
@@ -509,7 +535,8 @@
       "item": "expanding_slug",
       "category": "sidearm",
       "quoted_price": 5,
-      "effective_score": 7
+      "effective_score": 7,
+      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength"
     }
   },
   {
@@ -528,7 +555,8 @@
       "item": "restraint_sidearm",
       "category": "sidearm",
       "quoted_price": 90,
-      "effective_score": 9
+      "effective_score": 9,
+      "profile": "m.profile_catalogue_sidearm_silent_binding"
     }
   },
   {
@@ -4174,7 +4202,8 @@
       "item": "toxin_sidearm_darts",
       "category": "ammunition",
       "quoted_price": 10,
-      "effective_score": null
+      "effective_score": null,
+      "requires_host_profile": "m.profile_catalogue_injection"
     }
   },
   {
@@ -4193,7 +4222,8 @@
       "item": "toxin_rifle_darts",
       "category": "ammunition",
       "quoted_price": 10,
-      "effective_score": null
+      "effective_score": null,
+      "requires_host_profile": "m.profile_catalogue_nine_inch_direct_injury"
     }
   },
   {
@@ -4212,7 +4242,8 @@
       "item": "light_rifle_focus",
       "category": "ammunition",
       "quoted_price": 30,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_long_easy_supply"
     }
   },
   {
@@ -4231,7 +4262,8 @@
       "item": "precision_light_focus",
       "category": "ammunition",
       "quoted_price": 30,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_long_replenished_accuracy"
     }
   },
   {
@@ -4250,7 +4282,8 @@
       "item": "light_carbine_focus",
       "category": "ammunition",
       "quoted_price": 30,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_mid_easy_supply_repeat"
     }
   },
   {
@@ -4269,7 +4302,8 @@
       "item": "short_carbine_focus",
       "category": "ammunition",
       "quoted_price": 30,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_repeating_supply"
     }
   },
   {
@@ -4288,7 +4322,8 @@
       "item": "light_sidearm_focus",
       "category": "ammunition",
       "quoted_price": 30,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_supply"
     }
   },
   {
@@ -4307,7 +4342,8 @@
       "item": "suppression_focus",
       "category": "ammunition",
       "quoted_price": 30,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_mixed_supply_bands"
     }
   },
   {
@@ -4326,7 +4362,8 @@
       "item": "scatter_gas",
       "category": "ammunition",
       "quoted_price": 25,
-      "effective_score": 11
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
     }
   },
   {
@@ -4345,7 +4382,8 @@
       "item": "scatter_shatter",
       "category": "ammunition",
       "quoted_price": 15,
-      "effective_score": 9
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
     }
   },
   {
@@ -4364,7 +4402,8 @@
       "item": "close_scatter_gas",
       "category": "ammunition",
       "quoted_price": 25,
-      "effective_score": 11
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes"
     }
   },
   {
@@ -4383,7 +4422,8 @@
       "item": "close_scatter_shatter",
       "category": "ammunition",
       "quoted_price": 15,
-      "effective_score": 9
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes"
     }
   },
   {
@@ -4402,7 +4442,8 @@
       "item": "short_scatter_gas",
       "category": "ammunition",
       "quoted_price": 25,
-      "effective_score": 11
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_compact_multi_hit"
     }
   },
   {
@@ -4421,7 +4462,8 @@
       "item": "short_scatter_shatter",
       "category": "ammunition",
       "quoted_price": 15,
-      "effective_score": 9
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_compact_multi_hit"
     }
   },
   {
@@ -4440,7 +4482,8 @@
       "item": "bolt_sidearm_gas",
       "category": "ammunition",
       "quoted_price": 25,
-      "effective_score": 11
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_high_damage"
     }
   },
   {
@@ -4459,7 +4502,8 @@
       "item": "bolt_sidearm_shatter",
       "category": "ammunition",
       "quoted_price": 15,
-      "effective_score": 9
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_high_damage"
     }
   },
   {
@@ -4478,7 +4522,8 @@
       "item": "bolt_rifle_gas",
       "category": "ammunition",
       "quoted_price": 25,
-      "effective_score": 11
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_long_high_damage_options"
     }
   },
   {
@@ -4497,7 +4542,8 @@
       "item": "bolt_rifle_shatter",
       "category": "ammunition",
       "quoted_price": 15,
-      "effective_score": 9
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_long_high_damage_options"
     }
   },
   {
@@ -4516,7 +4562,8 @@
       "item": "automatic_static",
       "category": "ammunition",
       "quoted_price": 10,
-      "effective_score": 9
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_long_burst_options"
     }
   },
   {
@@ -4535,7 +4582,8 @@
       "item": "automatic_unstable",
       "category": "ammunition",
       "quoted_price": 15,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_long_burst_options"
     }
   },
   {
@@ -4554,7 +4602,8 @@
       "item": "cannon_static",
       "category": "ammunition",
       "quoted_price": 10,
-      "effective_score": 9
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_nine_inch_displacement"
     }
   },
   {
@@ -4573,7 +4622,8 @@
       "item": "cannon_unstable",
       "category": "ammunition",
       "quoted_price": 15,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_nine_inch_displacement"
     }
   },
   {
@@ -4592,7 +4642,8 @@
       "item": "auto_sidearm_static",
       "category": "ammunition",
       "quoted_price": 10,
-      "effective_score": 9
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_burst"
     }
   },
   {
@@ -4611,7 +4662,8 @@
       "item": "auto_sidearm_unstable",
       "category": "ammunition",
       "quoted_price": 15,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_burst"
     }
   },
   {
@@ -4630,7 +4682,8 @@
       "item": "slug_sidearm_static",
       "category": "ammunition",
       "quoted_price": 10,
-      "effective_score": 9
+      "effective_score": 9,
+      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength"
     }
   },
   {
@@ -4649,7 +4702,8 @@
       "item": "slug_sidearm_unstable",
       "category": "ammunition",
       "quoted_price": 15,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength"
     }
   },
   {
@@ -4668,7 +4722,8 @@
       "item": "precision_static",
       "category": "ammunition",
       "quoted_price": 10,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy"
     }
   },
   {
@@ -4687,7 +4742,8 @@
       "item": "precision_unstable",
       "category": "ammunition",
       "quoted_price": 20,
-      "effective_score": 11
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy"
     }
   },
   {
@@ -4706,7 +4762,8 @@
       "item": "heavy_auto_static",
       "category": "ammunition",
       "quoted_price": 10,
-      "effective_score": 10
+      "effective_score": 10,
+      "requires_host_profile": "m.profile_catalogue_long_repeater_options"
     }
   },
   {
@@ -4725,7 +4782,8 @@
       "item": "heavy_auto_unstable",
       "category": "ammunition",
       "quoted_price": 20,
-      "effective_score": 11
+      "effective_score": 11,
+      "requires_host_profile": "m.profile_catalogue_long_repeater_options"
     }
   },
   {
@@ -5524,6 +5582,145 @@
       "category": "personal",
       "quoted_price": 80,
       "effective_score": 12
+    }
+  },
+  {
+    "rule": "m.market_implant_tiers",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "family": "reasoning",
+      "improved": true
+    },
+    "expected": {
+      "item": "advanced_reasoning_implant",
+      "price": 30,
+      "rarity": 12
+    }
+  },
+  {
+    "rule": "m.market_implant_tiers",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "family": "control",
+      "improved": false
+    },
+    "expected": {
+      "item": "control_implant",
+      "price": 20,
+      "rarity": 11
+    }
+  },
+  {
+    "rule": "m.market_implant_tiers",
+    "pages": [
+      228
+    ],
+    "inputs": {
+      "family": "control",
+      "improved": true
+    },
+    "expected": {
+      "item": "advanced_control_implant",
+      "price": 45,
+      "rarity": 12
+    }
+  },
+  {
+    "rule": "m.market_no_attachment_categories",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "category": "imported_weapons",
+      "explicit_exception": false
+    },
+    "expected": {
+      "blocked_by_category": true
+    }
+  },
+  {
+    "rule": "m.market_no_attachment_categories",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "category": "altered_weapons",
+      "explicit_exception": true
+    },
+    "expected": {
+      "blocked_by_category": false
+    }
+  },
+  {
+    "rule": "m.market_no_attachment_categories",
+    "pages": [
+      229
+    ],
+    "inputs": {
+      "category": "central_authority_weapons",
+      "explicit_exception": false
+    },
+    "expected": {
+      "blocked_by_category": false
+    }
+  },
+  {
+    "rule": "m.attachment_attachment_market",
+    "pages": [
+      62,
+      226
+    ],
+    "inputs": {
+      "row": 50,
+      "host_class": "sidearm",
+      "installed_rows": [
+        52
+      ]
+    },
+    "expected": {
+      "compatible_host": true,
+      "exclusive_conflict": true,
+      "may_attach": false
+    }
+  },
+  {
+    "rule": "m.attachment_attachment_market",
+    "pages": [
+      62,
+      226
+    ],
+    "inputs": {
+      "row": 53,
+      "host_class": "sidearm",
+      "installed_rows": []
+    },
+    "expected": {
+      "compatible_host": false,
+      "exclusive_conflict": false,
+      "may_attach": false
+    }
+  },
+  {
+    "rule": "m.attachment_attachment_market",
+    "pages": [
+      62,
+      226
+    ],
+    "inputs": {
+      "row": 54,
+      "host_class": "special",
+      "installed_rows": [
+        51
+      ]
+    },
+    "expected": {
+      "compatible_host": true,
+      "exclusive_conflict": false,
+      "may_attach": true
     }
   }
 ]
