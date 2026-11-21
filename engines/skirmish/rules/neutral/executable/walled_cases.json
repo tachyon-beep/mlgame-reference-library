@@ -445,5 +445,32 @@
     "expected": {
       "standing_delta": 1
     }
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "pages": [
+      336
+    ],
+    "inputs": {
+      "crew_values": [
+        300,
+        500
+      ],
+      "scenario": "guarded_supplies"
+    },
+    "expected": {
+      "chosen": [
+        2,
+        0
+      ],
+      "mandatory_random": [
+        0,
+        2
+      ],
+      "optional_random_max": [
+        2,
+        0
+      ]
+    }
   }
 ]

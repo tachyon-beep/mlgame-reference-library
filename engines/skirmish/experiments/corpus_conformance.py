@@ -2,6 +2,8 @@
 from collections import Counter
 
 from demo import Match, lineup_for
+from rules.neutral.executable.scenarios import presence_end, presence_result
+from rules.neutral.executable.supply import shot_supply, supply_check, supply_reload
 from rules.neutral.executable.impact import (
     INCAPACITATED, SUPPRESSED, UPRIGHT_FREE, impact_damage, impact_wound,
     recovery_roll, shot_pin, shot_roll,
@@ -19,6 +21,26 @@ def posture(unit):
 def compare(before, frame, counts):
     event = frame["event"]
     after = frame["state"]["fighters"]
+    if event["kind"] in ("shoot", "blind_fire", "reload"):
+        actor = before["fighters"][event["fighter"]]
+        ammo = event["ammo"]
+        profiles = {"rifle": "depleted" if actor["out_of_ammo"] else "ready"}
+        assert ammo["target"] == 4
+        if event["kind"] == "reload":
+            result = supply_reload(profiles, "rifle", posture(actor), 4, [ammo["check"]])
+            assert result["eligible"] and ammo["firepower"] is None
+            counts["reloads"] += 1
+        elif shot_supply(True, ammo["firepower"])["alert"]:
+            result = supply_check(profiles, "rifle", 4, [ammo["check"]])
+            assert result["attack_continues"]
+            counts["supply alerts"] += 1
+            counts["depleting shots"] += int(not result["passed"])
+        else:
+            assert profiles["rifle"] == "ready" and ammo["check"] is None
+            result = {"profiles": profiles, "passed": None}
+        depleted = result["profiles"]["rifle"] == "depleted"
+        assert ammo["passed"] == result["passed"]
+        assert depleted == ammo["out_of_ammo"] == after[actor["id"]]["out_of_ammo"]
     if event["kind"] in ("shoot", "blind_fire"):
         unit = before["fighters"][event["target"]]
         faces = event["rolls"]
@@ -79,6 +101,15 @@ def main():
                         raise RuntimeError(f"seed={seed}, tier={tier}, reference={seat}, decision={frame['sequence']}") from exc
                     state = frame["state"]
                     counts["decisions"] += 1
+                board = [sum(f["alive"] for f in state["fighters"] if f["team"] == side) for side in (0, 1)]
+                verdict = presence_result(on_board=board)
+                if presence_end(round_end=True, on_board=board)["ended"]:
+                    assert state["reason"] == "elimination" and state["winner"] == verdict["winner"]
+                    counts["source endings"] += 1
+                else:
+                    assert verdict["status"] == "ongoing" and state["round"] == 18
+                    assert state["reason"] == "round_limit" and state["winner"] is None
+                    counts["demo cap endings"] += 1
                 counts["battles"] += 1
     for metric, number in sorted(counts.items()):
         print(f"{metric}: {number}")

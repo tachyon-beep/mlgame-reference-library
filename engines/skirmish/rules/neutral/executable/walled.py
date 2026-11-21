@@ -12,7 +12,7 @@ def board_setup(tile_count):
 
 def card_allowance(crew_values, scenario):
     a, b = _counts(crew_values, sides=2)
-    if scenario not in ("ranked_departures", "central_ambush"):
+    if scenario not in ("ranked_departures", "central_ambush", "raider", "guarded_supplies"):
         raise ValueError("Unknown encounter")
     return {"chosen": [2, 2 if scenario == "ranked_departures" else 0],
             "mandatory_random": [0, 0 if scenario == "ranked_departures" else 2],
@@ -21,7 +21,7 @@ def card_allowance(crew_values, scenario):
 
 def income(points, scenario, dice):
     a, b = _counts(points, sides=2)
-    if scenario not in ("ranked_departures", "central_ambush"):
+    if scenario not in ("ranked_departures", "central_ambush", "raider"):
         raise ValueError("Unknown encounter")
     if not isinstance(dice, list) or len(dice) != 2:
         raise ValueError("Supply each side's dice in score order")

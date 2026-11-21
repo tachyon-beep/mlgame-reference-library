@@ -182,8 +182,13 @@
   "m.collapse_victory": {
     "400": "Victory"
   },
+  "m.compensation_deck_build": {
+    "326": "Underdog Tactics Cards — Number / Name",
+    "425": "Underdog Tactics — Welcome Stranger"
+  },
   "m.compensation_draw": {
-    "326": "Underdog Tactics Cards"
+    "326": "Underdog Tactics Cards",
+    "425": "Underdog Tactics"
   },
   "m.complication_arrival": {
     "267": "Deploying Horror of the Underhive"
@@ -270,6 +275,10 @@
   },
   "m.danger_cross": {
     "28": "Dangerous Terrain"
+  },
+  "m.default_containers": {
+    "325": "Battlefield Set-Up — Zone Mortalis / Sector Mechanicus",
+    "328": "Loot Caskets"
   },
   "m.deploy_halves": {
     "327": "Sector Mechanicus"
@@ -381,6 +390,59 @@
     "24": "Laser Cut (Double)",
     "70": "Archaeotech Device — Cutting Beam"
   },
+  "m.event_base_skill": {
+    "319": "Leaders and Champions"
+  },
+  "m.event_board_format": {
+    "321": "Zone Mortalis vs Sector Mechanicus"
+  },
+  "m.event_crew_policy": {
+    "321": "Scenarios"
+  },
+  "m.event_example_advances": {
+    "324": "Fighter Attributes"
+  },
+  "m.event_example_market": {
+    "324": "Equipment"
+  },
+  "m.event_example_roster": {
+    "324": "Example Rules Packs"
+  },
+  "m.event_fixed_rating": {
+    "320": "Gang Attributes"
+  },
+  "m.event_home_assignment": {
+    "321": "Home Turf and Rescuing Captives",
+    "343": "Home Turf Advantage"
+  },
+  "m.event_map_ranking": {
+    "323": "Map-Based Events"
+  },
+  "m.event_moderated_play": {
+    "321": "Arbitrated Games and Campaign Events"
+  },
+  "m.event_optional_points": {
+    "322": "Scoring"
+  },
+  "m.event_rare_equipment": {
+    "319": "Equipment"
+  },
+  "m.event_register_members": {
+    "96": "House Gangs",
+    "319": "Founding a Gang",
+    "320": "Hired Guns and Hangers-on"
+  },
+  "m.event_rescue_assignment": {
+    "321": "Home Turf and Rescuing Captives",
+    "343": "The Target"
+  },
+  "m.event_team_draw": {
+    "323": "House War"
+  },
+  "m.event_top_tie": {
+    "323": "Tiebreakers",
+    "320": "Wealth"
+  },
   "m.exit_board": {
     "405": "Special Rule: Blasting Of"
   },
@@ -425,6 +487,11 @@
   "m.field_cache_search": {
     "23": "Scavenge (Double)",
     "313": "Old Cache — Effects"
+  },
+  "m.field_environment_generate": {
+    "305": "Generating an Environment",
+    "306": "Dome Jungle / Warp-Tainted / Unstable Dome",
+    "325": "Badzones Battlefields"
   },
   "m.finish_injured": {
     "21": "Coup de Grace (Simple)"
@@ -733,6 +800,10 @@
   "m.sabotage_target": {
     "341": "Destroying the Target"
   },
+  "m.scarcity_reward_override": {
+    "325": "Designer’s Note: Campaign Rewards",
+    "329": "Campaign Rewards in Uprising Campaigns versus Other Campaigns"
+  },
   "m.scenario_arm_timer": {
     "25": "Plant Bomb (Double)",
     "367": "Bombs / Rewards (Campaigns Only) — Experience"
@@ -740,6 +811,10 @@
   "m.scenario_board_transport": {
     "25": "Embark/Disembark (Simple)",
     "350": "Special Rule: The Caravan"
+  },
+  "m.scenario_campaign_settlement": {
+    "149": "Assign/Reassign Territory / Receive Rewards",
+    "325": "Designer’s Note: Campaign Rewards"
   },
   "m.scenario_collect_transport_cargo": {
     "25": "Loot Caravan (Simple)",
@@ -1030,7 +1105,7 @@
     "36": "Abandoned Hardware — Cranes and Servohaulers"
   },
   "m.terrain_open_board": {
-    "325": "Sector Mechanicus"
+    "325": "Battlefield Set-Up — Sector Mechanicus"
   },
   "m.terrain_platform_charge": {
     "23": "Activate Device (Basic)",
@@ -1098,6 +1173,9 @@
     "37": "Forgotten Ordnance — Fuel Drums and Ammo Crates",
     "63": "Grenades — Frag grenades",
     "87": "Knockback"
+  },
+  "m.tile_place": {
+    "325": "Battlefield Set-Up — Zone Mortalis"
   },
   "m.tile_ranked_cards": {
     "330": "Tactics Cards",

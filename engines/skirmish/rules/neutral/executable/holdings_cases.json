@@ -1848,5 +1848,78 @@
       201,
       209
     ]
+  },
+  {
+    "rule": "m.custody_check",
+    "pages": [
+      146
+    ],
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {},
+      "capture_bonus_hire": false,
+      "dice": [
+        6,
+        6
+      ],
+      "drawn_unit": null,
+      "bound_enemy_ids": [
+        "u7"
+      ]
+    },
+    "expected": {
+      "request": "random_draw",
+      "pool": [
+        "u7"
+      ]
+    }
+  },
+  {
+    "rule": "m.custody_check",
+    "pages": [
+      146
+    ],
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {},
+      "capture_bonus_hire": false,
+      "dice": [
+        6,
+        6
+      ],
+      "drawn_unit": "u7",
+      "bound_enemy_ids": [
+        "u7"
+      ]
+    },
+    "expected": {
+      "rolled": true,
+      "total": 13,
+      "capture": "u7"
+    }
+  },
+  {
+    "rule": "m.custody_check",
+    "pages": [
+      146
+    ],
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {},
+      "capture_bonus_hire": false,
+      "dice": [
+        5,
+        6
+      ],
+      "drawn_unit": null,
+      "bound_enemy_ids": [
+        "u7"
+      ]
+    },
+    "expected": {
+      "rolled": true,
+      "total": 12,
+      "capture": null
+    }
   }
 ]

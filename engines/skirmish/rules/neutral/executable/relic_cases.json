@@ -1,0 +1,1003 @@
+[
+  {
+    "rule": "m.relic_layout",
+    "inputs": {
+      "placed_tiles": [],
+      "proposed_tile": "c"
+    },
+    "expected": {
+      "permitted": true,
+      "actor": 1,
+      "centre": "c",
+      "placed_tiles": [
+        "c"
+      ],
+      "complete": false
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_layout",
+    "inputs": {
+      "placed_tiles": [
+        "c",
+        "n"
+      ],
+      "proposed_tile": "q",
+      "adjacent_to_centre": false,
+      "existing_edge_contact": 12
+    },
+    "expected": {
+      "permitted": false,
+      "actor": 1
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_layout",
+    "inputs": {
+      "placed_tiles": [
+        "c",
+        "n",
+        "s",
+        "e",
+        "w",
+        "a"
+      ],
+      "proposed_tile": "b",
+      "adjacent_to_centre": true,
+      "existing_edge_contact": 6
+    },
+    "expected": {
+      "permitted": true,
+      "actor": 1,
+      "centre": "c",
+      "placed_tiles": [
+        "c",
+        "n",
+        "s",
+        "e",
+        "w",
+        "a",
+        "b"
+      ],
+      "complete": true
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_layout",
+    "inputs": {
+      "placed_tiles": [
+        "c"
+      ],
+      "proposed_tile": "n",
+      "adjacent_to_centre": true,
+      "existing_edge_contact": 5.99
+    },
+    "expected": {
+      "permitted": false,
+      "actor": 0
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_crews",
+    "inputs": {
+      "available_attackers": [
+        "u",
+        "v",
+        "w"
+      ],
+      "chosen_attackers": [
+        "v",
+        "w"
+      ],
+      "available_defenders": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      "withheld": [
+        "c"
+      ],
+      "shuffled": [
+        "d",
+        "a",
+        "b",
+        "g",
+        "e",
+        "f"
+      ]
+    },
+    "expected": {
+      "attackers": [
+        "v",
+        "w"
+      ],
+      "patrol": [
+        "d",
+        "a",
+        "b",
+        "g",
+        "e"
+      ],
+      "reserve_members": [
+        "c",
+        "f"
+      ],
+      "stealth": true,
+      "home_advantage_side": 1
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_crews",
+    "inputs": {
+      "available_attackers": [
+        "u",
+        "v",
+        "w"
+      ],
+      "chosen_attackers": [
+        "v",
+        "w"
+      ],
+      "available_defenders": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      "withheld": [
+        "c",
+        "d",
+        "f"
+      ],
+      "shuffled": [
+        "a",
+        "b",
+        "g",
+        "e"
+      ]
+    },
+    "expected": {
+      "unresolved": "fewer_than_five_patrol_candidates"
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_cards",
+    "inputs": {
+      "roster_ratings": [
+        500,
+        699
+      ]
+    },
+    "expected": {
+      "attacker_chosen_max": 3,
+      "defender_random": 2,
+      "optional_random_max": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_cards",
+    "inputs": {
+      "roster_ratings": [
+        600,
+        400
+      ]
+    },
+    "expected": {
+      "attacker_chosen_max": 3,
+      "defender_random": 2,
+      "optional_random_max": [
+        0,
+        2
+      ]
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_cards",
+    "inputs": {
+      "roster_ratings": [
+        601,
+        600
+      ]
+    },
+    "expected": {
+      "attacker_chosen_max": 3,
+      "defender_random": 2,
+      "optional_random_max": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_card_gate",
+    "inputs": {
+      "side": 0,
+      "alarm_raised": false
+    },
+    "expected": {
+      "scenario_allows_play": true
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_card_gate",
+    "inputs": {
+      "side": 1,
+      "alarm_raised": false
+    },
+    "expected": {
+      "scenario_allows_play": false
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_card_gate",
+    "inputs": {
+      "side": 1,
+      "alarm_raised": true
+    },
+    "expected": {
+      "scenario_allows_play": true
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_defender_deploy",
+    "inputs": {
+      "patrol_uses_legal_locations": true,
+      "agreed_reference_distance": null
+    },
+    "expected": {
+      "permitted": null,
+      "unresolved": "objective_measurement_reference"
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_defender_deploy",
+    "inputs": {
+      "patrol_uses_legal_locations": true,
+      "agreed_reference_distance": 6
+    },
+    "expected": {
+      "permitted": true,
+      "reference": "supplied_by_participants"
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_defender_deploy",
+    "inputs": {
+      "patrol_uses_legal_locations": true,
+      "agreed_reference_distance": 6.01
+    },
+    "expected": {
+      "permitted": false,
+      "reference": "supplied_by_participants"
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_defender_deploy",
+    "inputs": {
+      "patrol_uses_legal_locations": false,
+      "agreed_reference_distance": null
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "illegal_patrol_position"
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_attacker_deploy",
+    "inputs": {
+      "crew": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "outermost_edge_distances": {
+        "a": 4,
+        "b": 3,
+        "c": 2,
+        "d": 4
+      },
+      "friendly_pairs": [
+        [
+          "a",
+          "b",
+          4
+        ],
+        [
+          "c",
+          "d",
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "outside_edge_band": [],
+      "without_nearby_ally": []
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_attacker_deploy",
+    "inputs": {
+      "crew": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "outermost_edge_distances": {
+        "a": 4.01,
+        "b": 3,
+        "c": 2,
+        "d": 4
+      },
+      "friendly_pairs": [
+        [
+          "a",
+          "b",
+          4.001
+        ],
+        [
+          "c",
+          "d",
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "outside_edge_band": [
+        "a"
+      ],
+      "without_nearby_ally": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.border_objective",
+    "inputs": {
+      "side_owns_marker": true,
+      "distance": 6,
+      "disabled": false,
+      "rating": "t.command",
+      "operation": "bonus"
+    },
+    "expected": {
+      "roll_modifier": 2
+    },
+    "pages": [
+      334,
+      340
+    ]
+  },
+  {
+    "rule": "m.border_objective",
+    "inputs": {
+      "side_owns_marker": true,
+      "distance": 6,
+      "disabled": false,
+      "rating": "t.composure",
+      "operation": "bonus"
+    },
+    "expected": {
+      "roll_modifier": 2
+    },
+    "pages": [
+      334,
+      340
+    ]
+  },
+  {
+    "rule": "m.border_objective",
+    "inputs": {
+      "side_owns_marker": true,
+      "distance": 6.01,
+      "disabled": false,
+      "rating": "t.command",
+      "operation": "bonus"
+    },
+    "expected": {
+      "roll_modifier": 0
+    },
+    "pages": [
+      334,
+      340
+    ]
+  },
+  {
+    "rule": "m.border_objective",
+    "inputs": {
+      "side_owns_marker": true,
+      "distance": 1,
+      "disabled": true,
+      "rating": "t.command",
+      "operation": "bonus"
+    },
+    "expected": {
+      "roll_modifier": 0
+    },
+    "pages": [
+      334,
+      340
+    ]
+  },
+  {
+    "rule": "m.border_objective",
+    "inputs": {
+      "side_owns_marker": false,
+      "distance": 0,
+      "disabled": false,
+      "rating": "t.composure",
+      "operation": "bonus"
+    },
+    "expected": {
+      "roll_modifier": 0
+    },
+    "pages": [
+      334,
+      340
+    ]
+  },
+  {
+    "rule": "m.border_objective",
+    "inputs": {
+      "side_owns_marker": true,
+      "distance": 2,
+      "disabled": false,
+      "rating": "t.reasoning",
+      "operation": "bonus"
+    },
+    "expected": {
+      "roll_modifier": 0
+    },
+    "pages": [
+      334,
+      340
+    ]
+  },
+  {
+    "rule": "m.border_objective",
+    "inputs": {
+      "side_owns_marker": false,
+      "distance": 1,
+      "slots": 2,
+      "disabled": false,
+      "operation": "disable",
+      "campaign": true,
+      "experience_d3": 3
+    },
+    "expected": {
+      "permitted": true,
+      "disabled": true,
+      "slots_spent": 2,
+      "experience": 3
+    },
+    "pages": [
+      25,
+      334,
+      340
+    ]
+  },
+  {
+    "rule": "m.border_objective",
+    "inputs": {
+      "side_owns_marker": false,
+      "distance": 0.2,
+      "slots": 1,
+      "disabled": false,
+      "operation": "disable",
+      "campaign": false,
+      "experience_d3": null
+    },
+    "expected": {
+      "permitted": false,
+      "disabled": false,
+      "slots_spent": 0,
+      "experience": 0
+    },
+    "pages": [
+      25,
+      334,
+      340
+    ]
+  },
+  {
+    "rule": "m.border_objective",
+    "inputs": {
+      "side_owns_marker": true,
+      "distance": 0.1,
+      "slots": 2,
+      "disabled": false,
+      "operation": "disable",
+      "campaign": false,
+      "experience_d3": null
+    },
+    "expected": {
+      "permitted": false,
+      "disabled": false,
+      "slots_spent": 0,
+      "experience": 0
+    },
+    "pages": [
+      25,
+      334,
+      340
+    ]
+  },
+  {
+    "rule": "m.border_objective",
+    "inputs": {
+      "side_owns_marker": false,
+      "distance": 0.5,
+      "slots": 2,
+      "disabled": true,
+      "operation": "disable",
+      "campaign": true,
+      "experience_d3": null
+    },
+    "expected": {
+      "permitted": false,
+      "disabled": true,
+      "slots_spent": 0,
+      "experience": 0
+    },
+    "pages": [
+      25,
+      334,
+      340
+    ]
+  },
+  {
+    "rule": "m.border_objective",
+    "inputs": {
+      "side_owns_marker": false,
+      "distance": 1.1,
+      "slots": 2,
+      "disabled": false,
+      "operation": "disable",
+      "campaign": false,
+      "experience_d3": null
+    },
+    "expected": {
+      "permitted": false,
+      "disabled": false,
+      "slots_spent": 0,
+      "experience": 0
+    },
+    "pages": [
+      25,
+      334,
+      340
+    ]
+  },
+  {
+    "rule": "m.relic_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        0
+      ],
+      "incapacitated": [
+        0,
+        0
+      ],
+      "disabled": true,
+      "defender_voluntarily_fled": false
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "disabled": true
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "incapacitated": [
+        0,
+        1
+      ],
+      "disabled": false,
+      "defender_voluntarily_fled": false
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1,
+      "disabled": false
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "incapacitated": [
+        0,
+        2
+      ],
+      "disabled": false,
+      "defender_voluntarily_fled": false
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null,
+      "disabled": false
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "incapacitated": [
+        0,
+        0
+      ],
+      "disabled": true,
+      "defender_voluntarily_fled": false
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null,
+      "disabled": true
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "incapacitated": [
+        0,
+        0
+      ],
+      "disabled": false,
+      "defender_voluntarily_fled": false
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null,
+      "disabled": false
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        2,
+        1
+      ],
+      "incapacitated": [
+        2,
+        1
+      ],
+      "disabled": false,
+      "defender_voluntarily_fled": false
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_end",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        2,
+        0
+      ],
+      "incapacitated": [
+        0,
+        0
+      ],
+      "disabled": false,
+      "defender_voluntarily_fled": false
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_end",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        0,
+        0
+      ],
+      "incapacitated": [
+        0,
+        0
+      ],
+      "disabled": false,
+      "defender_voluntarily_fled": true
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "disabled": true,
+      "credited_disabler": "attacking_commander"
+    },
+    "pages": [
+      334
+    ]
+  },
+  {
+    "rule": "m.relic_income",
+    "inputs": {
+      "disabled": true,
+      "faces": [
+        6,
+        3
+      ]
+    },
+    "expected": {
+      "currency": [
+        60,
+        30
+      ]
+    },
+    "pages": [
+      335
+    ]
+  },
+  {
+    "rule": "m.relic_income",
+    "inputs": {
+      "disabled": false,
+      "faces": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "currency": [
+        20,
+        50
+      ]
+    },
+    "pages": [
+      335
+    ]
+  },
+  {
+    "rule": "m.relic_experience",
+    "inputs": {
+      "participated": true,
+      "commander": false,
+      "outcome": "win"
+    },
+    "expected": {
+      "experience": 1,
+      "command_bonus": 0
+    },
+    "pages": [
+      334,
+      335
+    ]
+  },
+  {
+    "rule": "m.relic_experience",
+    "inputs": {
+      "participated": false,
+      "commander": true,
+      "outcome": "win"
+    },
+    "expected": {
+      "known_experience": 0,
+      "possible_command_bonus": 1,
+      "unresolved": "objective_points_undefined"
+    },
+    "pages": [
+      334,
+      335
+    ]
+  },
+  {
+    "rule": "m.relic_experience",
+    "inputs": {
+      "participated": true,
+      "commander": true,
+      "outcome": "win"
+    },
+    "expected": {
+      "known_experience": 1,
+      "possible_command_bonus": 1,
+      "unresolved": "objective_points_undefined"
+    },
+    "pages": [
+      334,
+      335
+    ]
+  },
+  {
+    "rule": "m.relic_experience",
+    "inputs": {
+      "participated": true,
+      "commander": true,
+      "outcome": "draw"
+    },
+    "expected": {
+      "experience": 1,
+      "command_bonus": 0
+    },
+    "pages": [
+      334,
+      335
+    ]
+  },
+  {
+    "rule": "m.relic_standing",
+    "inputs": {
+      "disabled": true,
+      "first_meetings": [
+        true,
+        true
+      ],
+      "morale_failed": [
+        true,
+        true
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        2,
+        -2
+      ]
+    },
+    "pages": [
+      335
+    ]
+  },
+  {
+    "rule": "m.relic_standing",
+    "inputs": {
+      "disabled": true,
+      "first_meetings": [
+        false,
+        false
+      ],
+      "morale_failed": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        2,
+        -3
+      ]
+    },
+    "pages": [
+      335
+    ]
+  },
+  {
+    "rule": "m.relic_standing",
+    "inputs": {
+      "disabled": false,
+      "first_meetings": [
+        true,
+        true
+      ],
+      "morale_failed": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      335
+    ]
+  }
+]

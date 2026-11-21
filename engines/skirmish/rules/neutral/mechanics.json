@@ -723,12 +723,16 @@
       "choice": null,
       "check": null,
       "effect": "Raise the general alarm.",
-      "exceptions": [],
+      "exceptions": [
+        "An active disguise prevents this observation from raising the general alarm and prevents targeting the bearer with either attack. The source leaves the local marker handling open."
+      ],
       "refs": [
         "m.patrol_mark",
-        "t.alarm_state"
+        "t.alarm_state",
+        "m.disguise_device"
       ],
       "pages": [
+        72,
         328
       ],
       "context": "scenario_setup_or_enabled_module"
@@ -836,7 +840,7 @@
     {
       "id": "m.ambush_limit",
       "label": "Check first-round action capacity",
-      "timing": "Whenever a unit activates in round 1 of the centre ambush.",
+      "timing": "When a unit of either side activates in round one of the five-tile or open-board ambush.",
       "actor": "t.unit",
       "conditions": [
         "Either side can be affected."
@@ -851,6 +855,7 @@
         "m.ambush_start"
       ],
       "pages": [
+        331,
         339
       ],
       "context": "scenario_or_entity_procedure"
@@ -1412,7 +1417,8 @@
         "m.impact_save",
         "m.prone_crawl",
         "m.terrain_snare_contact",
-        "m.recovery_roll"
+        "m.recovery_roll",
+        "t.binding_condition"
       ],
       "context": "equipment_or_profile_property"
     },
@@ -1436,7 +1442,8 @@
         "m.recovery_roll",
         "m.recovery_outcome",
         "m.injury_persistent_roll",
-        "t.minor_injury"
+        "t.minor_injury",
+        "t.binding_condition"
       ],
       "context": "equipment_or_profile_property"
     },
@@ -1460,7 +1467,8 @@
         "m.injury_wrap_check",
         "m.custody_check",
         "m.campaign_wrap_order",
-        "t.condition"
+        "t.condition",
+        "t.binding_condition"
       ],
       "context": "roster_or_campaign_procedure"
     },
@@ -1482,7 +1490,9 @@
         "t.composure",
         "t.command",
         "t.double_action",
-        "t.unit_experience"
+        "t.unit_experience",
+        "r.marker_beneficiaries",
+        "t.defended_marker"
       ],
       "pages": [
         25,
@@ -1562,7 +1572,8 @@
         "m.edge_test",
         "m.fall",
         "t.suppressed",
-        "t.incapacitated"
+        "t.incapacitated",
+        "t.burning_condition"
       ],
       "context": "special_ability_or_condition"
     },
@@ -1588,7 +1599,8 @@
         "t.condition",
         "t.passage",
         "m.impact_damage",
-        "m.terrain_fuel_storage_afterburn"
+        "m.terrain_fuel_storage_afterburn",
+        "t.burning_condition"
       ],
       "context": "equipment_or_profile_property"
     },
@@ -1611,7 +1623,8 @@
         "t.upright_free",
         "t.suppressed",
         "t.incapacitated",
-        "m.distance"
+        "m.distance",
+        "t.burning_condition"
       ],
       "context": "special_ability_or_condition"
     },
@@ -3197,6 +3210,297 @@
       "context": "scenario_or_entity_procedure"
     },
     {
+      "id": "m.collection_cards",
+      "label": "Allocate the collection encounter’s cards",
+      "timing": "At pre-battle card selection.",
+      "actor": "t.participant",
+      "conditions": [],
+      "choice": "Each participant may choose three cards. The lower-value side may also use its additional random draws.",
+      "check": null,
+      "effect": "Compare the currency values of the two starting crews. Give the lower side the option of one random card per complete 100 currency of difference.",
+      "exceptions": [],
+      "refs": [
+        "m.card_hand",
+        "t.starting_crew",
+        "t.tactical_card",
+        "t.currency"
+      ],
+      "pages": [
+        332
+      ],
+      "context": "seven_tile_collection_encounter",
+      "parameters": {
+        "chosen_per_side": 3,
+        "difference_per_random_draw": 100
+      }
+    },
+    {
+      "id": "m.collection_crew_cap",
+      "label": "Determine the chosen crew limit",
+      "timing": "Before selecting the collection encounter’s starting crews.",
+      "actor": "t.participant",
+      "conditions": [],
+      "choice": "Select available members under the chosen-crew procedure, subject to the rolled ceiling.",
+      "check": "Add two D6.",
+      "effect": "Set the maximum to five for totals 2–3, six for 4–5, seven for 6–8, eight for 9–10, and nine for 11–12.",
+      "exceptions": [
+        "The table gives the limit for a roll. The text does not expressly prescribe a shared roll or separate rolls per participant."
+      ],
+      "refs": [
+        "m.crew_choose",
+        "t.starting_crew"
+      ],
+      "pages": [
+        326,
+        332
+      ],
+      "context": "seven_tile_collection_encounter",
+      "parameters": {
+        "bands": [
+          [
+            2,
+            3,
+            5
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            6,
+            8,
+            7
+          ],
+          [
+            9,
+            10,
+            8
+          ],
+          [
+            11,
+            12,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "id": "m.collection_deploy",
+      "label": "Deploy from the two empty collection tiles",
+      "timing": "After the fifth objective container has been placed.",
+      "actor": "t.participant",
+      "conditions": [],
+      "choice": "The winner of a fresh roll-off chooses one of the two numbered tiles without a container and deploys first. The other participant uses the remaining tile.",
+      "check": "Make a new roll-off after object placement.",
+      "effect": "Each participant deploys its whole starting crew on its own selected tile, within three inches of the board edge. If the two tiles are adjacent, units of opposing sides must be more than six inches apart.",
+      "exceptions": [],
+      "refs": [
+        "m.collection_place_containers",
+        "m.rolloff",
+        "t.board_tile",
+        "t.starting_crew",
+        "m.distance"
+      ],
+      "pages": [
+        332
+      ],
+      "context": "seven_tile_collection_encounter",
+      "parameters": {
+        "unoccupied_start_tiles": 2,
+        "maximum_edge_distance_in": 3,
+        "excluded_enemy_distance_when_adjacent_in": 6
+      }
+    },
+    {
+      "id": "m.collection_experience",
+      "label": "Award collection experience",
+      "timing": "At campaign reward settlement after the collection encounter.",
+      "actor": "t.unit",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Give each participating unit one experience. The commander on the side with more objective points receives one additional experience, including when absent. No commander gains the point if scores are equal.",
+      "exceptions": [
+        "The source withholds the commander award on a draw without specifying how to treat a drawn container result alongside unequal points. Both readings are recorded."
+      ],
+      "refs": [
+        "m.container_score",
+        "m.container_end",
+        "m.container_victory",
+        "t.commander",
+        "t.mission_score",
+        "t.unit_experience"
+      ],
+      "pages": [
+        332
+      ],
+      "context": "seven_tile_collection_encounter",
+      "parameters": {
+        "participation_award": 1,
+        "commander_point_lead_award": 1
+      }
+    },
+    {
+      "id": "m.collection_income",
+      "label": "Pay for secured containers",
+      "timing": "At campaign reward settlement after the collection encounter.",
+      "actor": "t.side",
+      "conditions": [
+        "The campaign uses ordinary currency rewards."
+      ],
+      "choice": null,
+      "check": "Roll one D6 for each secured container.",
+      "effect": "Add ten times the sum of those dice to the side’s reserve. Use the final secured count after any withdrawal award.",
+      "exceptions": [
+        "The changing-resource campaign’s late phase replaces scenario currency with its special reward procedure."
+      ],
+      "refs": [
+        "m.container_score",
+        "m.container_victory",
+        "m.scarcity_reward_override",
+        "t.reserve_inventory",
+        "t.currency"
+      ],
+      "pages": [
+        325,
+        329,
+        332
+      ],
+      "context": "seven_tile_collection_encounter",
+      "parameters": {
+        "dice_per_secured_container": 1,
+        "currency_per_face": 10
+      }
+    },
+    {
+      "id": "m.collection_layout",
+      "label": "Build the seven-tile collection board",
+      "timing": "During battlefield setup for the collection encounter.",
+      "actor": "t.participant",
+      "conditions": [],
+      "choice": "Choose tile positions under the ordinary walled-board placement procedure.",
+      "check": "Determine the first participant by a roll-off.",
+      "effect": "Place one central tile. Alternate the six remaining placements so each participant places three of them. Each added tile must be adjacent to the centre and obey the ordinary edge-contact rule.",
+      "exceptions": [],
+      "refs": [
+        "t.board_tile",
+        "m.rolloff",
+        "m.tile_place"
+      ],
+      "pages": [
+        325,
+        332
+      ],
+      "context": "seven_tile_collection_encounter",
+      "parameters": {
+        "tiles": 7,
+        "central_tiles": 1,
+        "outer_tiles_per_participant": 3,
+        "minimum_edge_contact_in": 6
+      }
+    },
+    {
+      "id": "m.collection_place_containers",
+      "label": "Place collection objectives",
+      "timing": "After laying out the seven tiles and before choosing starting territory.",
+      "actor": "t.participant",
+      "conditions": [],
+      "choice": "The roll-off winner chooses a position on the central tile. Alternate placing the remaining containers.",
+      "check": "Roll off for the first placement.",
+      "effect": "Place five containers, each on a different tile. Each position must be reachable from the rest of the map. Keep each new container at least six inches from every previously placed one.",
+      "exceptions": [],
+      "refs": [
+        "m.collection_layout",
+        "m.rolloff",
+        "t.board_tile",
+        "t.objective_container",
+        "m.distance"
+      ],
+      "pages": [
+        332
+      ],
+      "context": "seven_tile_collection_encounter",
+      "parameters": {
+        "required_containers": 5,
+        "maximum_per_tile": 1,
+        "minimum_separation_in": 6,
+        "first_tile": "centre"
+      }
+    },
+    {
+      "id": "m.collection_standing",
+      "label": "Award collection standing",
+      "timing": "At campaign reward settlement after the collection encounter.",
+      "actor": "t.side",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Add two standing for a strictly larger final collection. Add one if this was the side’s first battle against this opponent. Deduct one if the side failed its side morale test.",
+      "exceptions": [
+        "Apply the campaign-specific floor and gain/loss order when committing the adjustment."
+      ],
+      "refs": [
+        "m.container_victory",
+        "m.campaign_standing_change",
+        "t.standing_score",
+        "t.side_morale"
+      ],
+      "pages": [
+        332
+      ],
+      "context": "seven_tile_collection_encounter",
+      "parameters": {
+        "more_containers": 2,
+        "first_meeting": 1,
+        "side_morale_failure": -1
+      }
+    },
+    {
+      "label": "Build the separate compensation deck",
+      "actor": "t.participant",
+      "timing": "When preparing the cards for an eligible lower-rated side.",
+      "conditions": [
+        "Use the special compensation-card list."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Shuffle 13 cards separately from the ordinary tactical cards. Include one of each of the first eleven listed profiles and two copies of the final temporary-hire profile. Keep both copies in the pool so each can be drawn and used.",
+      "exceptions": [
+        "The numbers identify list entries. A replacement draw uses the shuffled deck."
+      ],
+      "parameters": {
+        "profiles_in_list_order": [
+          "reward after casualty to opposing command unit",
+          "extra experience for causing an opposing casualty",
+          "temporary market item",
+          "temporary training",
+          "clear injury absence",
+          "start with a minor injury",
+          "income per friendly casualty",
+          "income if an ally survives",
+          "standing for an opposing command casualty",
+          "experience for surviving",
+          "waive treatment fee",
+          "free temporary hire",
+          "free temporary hire"
+        ]
+      },
+      "refs": [
+        "m.compensation_draw",
+        "m.card_deck",
+        "t.tactical_card",
+        "t.temporary_hire",
+        "m.card_outcome_income"
+      ],
+      "context": "scenario_or_entity_procedure",
+      "id": "m.compensation_deck_build",
+      "pages": [
+        326,
+        425
+      ]
+    },
+    {
       "id": "m.compensation_draw",
       "label": "Exchange two regular draws",
       "timing": "When taking regular tactical draws.",
@@ -3214,7 +3518,8 @@
         "m.card_hand",
         "t.roster",
         "t.tactical_card",
-        "t.roster_value"
+        "t.roster_value",
+        "m.compensation_deck_build"
       ],
       "pages": [
         326,
@@ -4153,6 +4458,253 @@
       "context": "scenario_or_entity_procedure"
     },
     {
+      "id": "m.cross_ambush_end",
+      "label": "Add the empty-side bonus and compare objective points",
+      "timing": "At round end in the central ambush or raider encounter.",
+      "actor": "t.battle",
+      "conditions": [
+        "At least one side has no units on the board."
+      ],
+      "choice": null,
+      "check": "Roll a D3 for the side opposite the empty side.",
+      "effect": "End the battle and add the bonus to that side’s objective points. The side with more points after the bonus wins. Equal final totals give a draw.",
+      "exceptions": [
+        "With both sides empty the battle ends, but the text does not identify a unique recipient for the bonus. Preserve that unresolved allocation."
+      ],
+      "refs": [
+        "m.cross_ambush_points",
+        "m.container_end",
+        "m.tile_score_end",
+        "t.round",
+        "t.mission_score"
+      ],
+      "pages": [
+        331,
+        333
+      ],
+      "parameters": {
+        "bonus_die_sides": 3,
+        "empty_side_threshold": 0
+      },
+      "context": "walled_points_encounter"
+    },
+    {
+      "id": "m.cross_ambush_first_group",
+      "label": "Place the first group of defenders",
+      "timing": "Before attacker deployment in the five-tile encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participant is the defender."
+      ],
+      "choice": "Partition the entire defending crew into groups, each with at least two members. Select one group and one member of that group.",
+      "check": null,
+      "effect": "Deploy the selected unit at the centre of the central tile. Deploy every other member of its group within 2 inches of that unit.",
+      "exceptions": [],
+      "refs": [
+        "m.cross_ambush_setup",
+        "t.starting_crew",
+        "m.distance",
+        "t.position"
+      ],
+      "pages": [
+        331
+      ],
+      "parameters": {
+        "min_units_per_group": 2,
+        "first_group_radius_in": 2
+      },
+      "context": "central_ambush_scenario"
+    },
+    {
+      "id": "m.cross_ambush_later_group",
+      "label": "Resolve placement for one remaining defender group",
+      "timing": "After the entire attacking crew has deployed.",
+      "actor": "t.participant",
+      "conditions": [
+        "At least one of the defender’s original groups still needs deployment."
+      ],
+      "choice": "Nominate one group before rolling.",
+      "check": "Roll a single D6 for the nominated group.",
+      "effect": "On 1–5 place its members within 2 inches of defenders already deployed on the central tile. On 6 they may deploy anywhere, provided every placed unit is more than 2 inches from every enemy. Repeat for remaining groups.",
+      "exceptions": [],
+      "refs": [
+        "m.cross_ambush_outer",
+        "m.cross_ambush_first_group",
+        "m.distance",
+        "t.position"
+      ],
+      "pages": [
+        331
+      ],
+      "parameters": {
+        "central_faces": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "dispersed_faces": [
+          6
+        ],
+        "central_radius_in": 2,
+        "enemy_exclusion_in": 2
+      },
+      "context": "central_ambush_scenario"
+    },
+    {
+      "id": "m.cross_ambush_outer",
+      "label": "Place the ambushing crew",
+      "timing": "After the first defending group and before any remaining defending groups.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participant is the attacker."
+      ],
+      "choice": "Select positions for the whole attacking crew on the outer tiles.",
+      "check": null,
+      "effect": "Each chosen position must be within 6 inches of a battlefield edge and on an outer tile.",
+      "exceptions": [],
+      "refs": [
+        "m.cross_ambush_first_group",
+        "t.starting_crew",
+        "t.board_tile",
+        "m.distance"
+      ],
+      "pages": [
+        331
+      ],
+      "parameters": {
+        "edge_band_in": 6
+      },
+      "context": "central_ambush_scenario"
+    },
+    {
+      "id": "m.cross_ambush_points",
+      "label": "Score opposing casualties in the central ambush",
+      "timing": "When an opposing unit becomes a casualty for the purposes of the five-tile encounter.",
+      "actor": "t.side",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Increase the running total by 3 for an opposing commander, 2 for an opposing deputy and 1 for any other opposing casualty.",
+      "exceptions": [
+        "The casualty predicate determines whether a departure qualifies. Ordinary flight after a failed side morale test counts as a casualty for scenario purposes unless the scenario overrides it. A different departure counts only if its own rule provides equivalent treatment."
+      ],
+      "refs": [
+        "m.tile_score",
+        "m.flight_checks",
+        "t.casualty",
+        "t.battlefield_exit",
+        "t.mission_score"
+      ],
+      "pages": [
+        20,
+        330,
+        331
+      ],
+      "parameters": {
+        "points_by_rank": {
+          "commander": 3,
+          "deputy": 2,
+          "other": 1
+        }
+      },
+      "context": "central_ambush_scenario"
+    },
+    {
+      "id": "m.cross_ambush_priority",
+      "label": "Set opening priority from dispersed defenders",
+      "timing": "After setup, in place of the ordinary first-round priority contest.",
+      "actor": "t.participant",
+      "conditions": [
+        "This is round one of the five-tile ambush."
+      ],
+      "choice": null,
+      "check": "The defender adds the number of defenders set up outside their deployment zone to one D6.",
+      "effect": "On a total of at least 7 give priority to the defender. Otherwise give it to the attacker. Use ordinary priority after the first round.",
+      "exceptions": [
+        "The placement clauses describe position relative to the central defenders but do not give a separate geometric boundary for the term deployment zone. Supply the count from the deployment adjudication."
+      ],
+      "refs": [
+        "m.cross_ambush_later_group",
+        "m.priority_duel",
+        "t.order_marker",
+        "t.round"
+      ],
+      "pages": [
+        19,
+        331
+      ],
+      "parameters": {
+        "die_sides": 6,
+        "defender_min_total": 7,
+        "bonus_per_outside_defender": 1
+      },
+      "context": "central_ambush_scenario"
+    },
+    {
+      "id": "m.cross_ambush_roles",
+      "label": "Assign attacker and defender by play mode",
+      "timing": "When assigning sides in the central ambush, raider, guarded-supply or defended-objective encounter.",
+      "actor": "t.participant",
+      "conditions": [],
+      "choice": "In independent play the roll-off winner selects either role.",
+      "check": "In independent play each participant rolls D6, repeating tied rolls.",
+      "effect": "In a campaign assign the attack to the participant who selected this encounter. In independent play assign the selected role to the winner of the roll-off and the opposite role to the opponent.",
+      "exceptions": [],
+      "refs": [
+        "t.side",
+        "t.campaign",
+        "t.scenario"
+      ],
+      "pages": [
+        10,
+        331,
+        333,
+        334,
+        336
+      ],
+      "parameters": {
+        "independent_roll_die_sides": 6,
+        "roles": [
+          "attacker",
+          "defender"
+        ]
+      },
+      "context": "walled_encounter"
+    },
+    {
+      "id": "m.cross_ambush_setup",
+      "label": "Set up a five-tile cross and select crews",
+      "timing": "During setup of the five-tile ambush.",
+      "actor": "t.participant",
+      "conditions": [],
+      "choice": "The defender may place every barricade. Each participant chooses a crew of ten eligible units under the normal chosen-crew method.",
+      "check": null,
+      "effect": "The defender lays the centre tile. Alternate placement of four further tiles, two per side, each touching the centre on a different side to form a cross.",
+      "exceptions": [
+        "The source specifies alternation and totals without separately naming which participant places the first outer tile."
+      ],
+      "refs": [
+        "m.cross_ambush_roles",
+        "m.tile_place",
+        "m.crew_choose",
+        "t.starting_crew",
+        "t.board_tile"
+      ],
+      "pages": [
+        325,
+        326,
+        331
+      ],
+      "parameters": {
+        "tile_count": 5,
+        "outer_tiles_per_side": 2,
+        "chosen_units_per_side": 10
+      },
+      "context": "central_ambush_scenario"
+    },
+    {
       "id": "m.cross_gap",
       "label": "Cross a gap",
       "pages": [
@@ -4496,10 +5048,12 @@
       "conditions": [
         "The scenario gives no special placement for containers."
       ],
-      "choice": "Place one container per participant, each more than 6 inches from every edge.",
+      "choice": "Each participant selects a position more than 6 inches from every board edge.",
       "check": "Roll off for first placement.",
-      "effect": "Place the two chosen objects on the board.",
-      "exceptions": [],
+      "effect": "Beginning with the roll-off winner, each participant places one container at its selected position.",
+      "exceptions": [
+        "The general description gives a minimum of two containers on a battlefield. Scenarios may specify their own placements or additional containers."
+      ],
       "refs": [
         "t.objective_container",
         "t.scenario"
@@ -4805,6 +5359,35 @@
         "t.position"
       ],
       "context": "battle_procedure"
+    },
+    {
+      "id": "m.disguise_device",
+      "label": "Protect the bearer while its disguise is active",
+      "timing": "While the unit’s disguise device is active, through its first expiry event.",
+      "actor": "t.unit",
+      "conditions": [
+        "The bearer is equipped with the active device."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "The bearer is ineligible as the target of ranged attacks, contact attacks and opposing abilities. Being detected by a patrol does not cause a general alarm. End these effects when the bearer makes a ranged or contact attack, uses an ability on an enemy, or reaches the final phase of round two. After expiry the device grants no further benefit.",
+      "exceptions": [
+        "Protection from a targeted attack does not determine secondary or incidental hits. The source does not specify how the detector’s local ready marker is handled."
+      ],
+      "refs": [
+        "m.patrol_detect",
+        "m.patrol_mark",
+        "m.patrol_respond",
+        "m.alarm_marker",
+        "t.ability_effect",
+        "t.round"
+      ],
+      "pages": [
+        72,
+        327,
+        328
+      ],
+      "context": "equipment_or_profile_property"
     },
     {
       "id": "m.distance",
@@ -5404,6 +5987,167 @@
       "context": "equipment_or_profile_property"
     },
     {
+      "id": "m.event_base_skill",
+      "label": "Record an ordinary starting skill or ability",
+      "pages": [
+        319
+      ],
+      "actor": "t.participant",
+      "timing": "At independent roster founding, before allocating additional free skills.",
+      "conditions": [
+        "The unit is a commander or deputy."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Apply the roster template’s usual free starting skill, or its ability alternative where the template uses one. Record the choice on that unit’s card.",
+      "exceptions": [
+        "This is the standard founding benefit. It also applies when the participants omit the optional pool of extra skills."
+      ],
+      "refs": [
+        "t.commander",
+        "t.deputy",
+        "t.founding_list",
+        "t.skill_modifier",
+        "t.ability_effect",
+        "m.event_extra_skills"
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_board_format",
+      "label": "Choose the terrain format for an independent game or event",
+      "pages": [
+        321
+      ],
+      "actor": "t.participant",
+      "timing": "When selecting the independent game’s board or setting the event schedule.",
+      "conditions": [
+        "Either supported terrain format may be used."
+      ],
+      "choice": "Participants may select a walled board or an open terrain board. The organizer may choose one format or schedule different formats on separate days.",
+      "check": null,
+      "effect": "Apply the setup procedure for the selected format to that game.",
+      "exceptions": [
+        "A compact board with a lower funding limit is suggested where space is limited. A walled format is also suggested for four or more games in one day; assigning each format its own day is an optional two-day schedule."
+      ],
+      "refs": [
+        "t.board",
+        "t.event_format",
+        "m.tile_place",
+        "m.terrain_open_board",
+        "m.event_founding_limit"
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_crew_policy",
+      "label": "Set crew-size policy for independent scenarios",
+      "pages": [
+        321
+      ],
+      "actor": "t.participant",
+      "timing": "When selecting a scenario or agreeing crew sizes before an independent game or event.",
+      "conditions": [
+        "Any scenario is eligible for independent play."
+      ],
+      "choice": "For a single game the guidance recommends allowing both participants to field their whole founded rosters, including waiving a scenario’s recommended size when necessary. If headcount matters, the participants can agree closer roster-size bounds at founding.",
+      "check": null,
+      "effect": "For a multi-game event the organizer may retain different crew limits across the selected scenarios. When a limit is retained, select the crew under that scenario’s own rules.",
+      "exceptions": [
+        "The entire-roster approach and the example of a six-unit event crew are guidance, not universal limits."
+      ],
+      "refs": [
+        "t.starting_crew",
+        "t.roster",
+        "t.scenario",
+        "m.crew_choose",
+        "m.crew_sample",
+        "m.event_founding_limit"
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_example_advances",
+      "label": "Allocate starting skills and rating increases",
+      "actor": "t.participant",
+      "timing": "At creation of an example event roster.",
+      "conditions": [
+        "Use the selected example event pack."
+      ],
+      "choice": "In either pack, choose up to five extra primary skills to distribute in addition to the usual free commander and deputy starting skills.",
+      "check": null,
+      "effect": "For the one-day pack cap each unit at one total skill, except the commander at two. Up to two distinct units may each receive one rating increase. For the two-day pack cap ordinary units at one total skill, deputies at two and the commander at three. Up to three distinct units may each receive one rating increase.",
+      "exceptions": [],
+      "refs": [
+        "m.event_example_roster",
+        "m.skill_access_draw"
+      ],
+      "pages": [
+        324
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_example_market",
+      "label": "Extend roster equipment eligibility",
+      "actor": "t.participant",
+      "timing": "When equipping an example event roster.",
+      "conditions": [
+        "Use the selected example event pack."
+      ],
+      "choice": "Buy normal list equipment and optionally purchase eligible listed market items at their listed cost.",
+      "check": null,
+      "effect": "Include all common market items. The maximum rarity for extra market purchases is 9 in the one-day pack and 11 in the two-day pack. Distribute these items among the units.",
+      "exceptions": [],
+      "refs": [
+        "m.event_example_roster",
+        "t.founding_list"
+      ],
+      "pages": [
+        324
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_example_roster",
+      "label": "Apply an example event roster budget",
+      "actor": "t.participant",
+      "timing": "At roster creation.",
+      "conditions": [
+        "The organiser has adopted one of the example event packs."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Use the ordinary roster list, enforce the pack budget and roster-size bounds, and optionally designate up to the listed number of line members as specialists. Hired units do not count toward the minimum. Hired units and support personnel count toward the maximum. Each support member requires a model and unit card. Start with the listed reputation, zero wealth and the corresponding support cap.",
+      "exceptions": [],
+      "refs": [
+        "m.roster_budget",
+        "t.founding_list"
+      ],
+      "pages": [
+        324
+      ],
+      "context": "standalone_event",
+      "parameters": {
+        "one_day": {
+          "budget": 1250,
+          "min_units": 8,
+          "max_units": 12,
+          "specialist_cap": 3,
+          "reputation": 5,
+          "support_cap": 1
+        },
+        "two_day": {
+          "budget": 1750,
+          "min_units": 10,
+          "max_units": 20,
+          "specialist_cap": 4,
+          "reputation": 15,
+          "support_cap": 3
+        }
+      }
+    },
+    {
       "id": "m.event_expiry_override",
       "label": "Expire the environmental event",
       "timing": "After an event has applied for one round in the hostile-environment crossing scenario.",
@@ -5472,6 +6216,33 @@
       "context": "standalone_event"
     },
     {
+      "id": "m.event_fixed_rating",
+      "label": "Keep the independent roster rating fixed",
+      "pages": [
+        320
+      ],
+      "actor": "t.participant",
+      "timing": "At independent roster setup and throughout the game or event.",
+      "conditions": [
+        "The roster is used for independent play."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Set the roster rating in advance and keep that rating fixed across the format. Track scenario rewards separately when the format uses them.",
+      "exceptions": [
+        "Free starting skill additions and free statistic increases do not raise this rating."
+      ],
+      "refs": [
+        "t.roster_value",
+        "t.roster",
+        "t.event_format",
+        "m.event_extra_stats",
+        "m.event_extra_skills",
+        "m.event_top_tie"
+      ],
+      "context": "standalone_event"
+    },
+    {
       "id": "m.event_founding_limit",
       "label": "Set independent-game parameters",
       "timing": "Before independent roster creation",
@@ -5481,7 +6252,7 @@
       ],
       "choice": "Set the budget, optional size bounds and any rare-item access ceiling in advance.",
       "check": null,
-      "effect": "Agree a common funding limit. The suggested range is 1,250–2,000 currency. If a minimum and maximum headcount are used, temporary hires and support count toward the maximum only.",
+      "effect": "Agree a common funding limit. The suggested range is 1,250–2,000 currency. Both temporary hires and support personnel can join at founding. Exclude both from any minimum crew count and include both in any maximum, whether one or both bounds are used.",
       "exceptions": [
         "The suggested size interval is 10–20 with ten ordinary roster members before hiring support. Larger budgets and other agreed values are allowed."
       ],
@@ -5493,6 +6264,101 @@
       "pages": [
         319,
         320
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_home_assignment",
+      "label": "Determine the home side in an independent game",
+      "pages": [
+        321,
+        343
+      ],
+      "actor": "t.participant",
+      "timing": "During setup for an independent scenario with a home-side advantage.",
+      "conditions": [
+        "The scenario makes the home advantage applicable."
+      ],
+      "choice": null,
+      "check": "The independent-play guidance calls for a participant roll-off to determine which side has the home advantage.",
+      "effect": "Apply the relevant home-side effects to that side.",
+      "exceptions": [
+        "Some scenarios assign the benefit to a particular role; the standalone guidance gives no general precedence rule for overlapping assignments."
+      ],
+      "refs": [
+        "t.scenario",
+        "t.side",
+        "m.rolloff",
+        "m.home_cohesion",
+        "m.home_rally"
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_map_ranking",
+      "label": "Determine a team event by territory",
+      "actor": "t.campaign_manager",
+      "timing": "When running the optional map-based event.",
+      "conditions": [
+        "Teams each control an area on a shared map."
+      ],
+      "choice": "The organiser may allow teams to enter together and pair them using team-level performance.",
+      "check": null,
+      "effect": "Increase or reduce team territory according to member results. At closure the team with the largest territory wins. The source suggests registered teams of three or more and does not set a transfer quantity per game.",
+      "exceptions": [],
+      "refs": [
+        "m.event_pairing",
+        "t.event_format"
+      ],
+      "pages": [
+        323
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_moderated_play",
+      "label": "Allow a moderator to control scenario elements",
+      "pages": [
+        321
+      ],
+      "actor": "t.participant",
+      "timing": "When agreeing how to run an independent game.",
+      "conditions": [
+        "The group elects to use moderated play."
+      ],
+      "choice": "Groups of three or more are encouraged to use the moderated rules for independent play.",
+      "check": null,
+      "effect": "The moderator may control selected game elements such as terrain effects or additional units.",
+      "exceptions": [
+        "The text encourages this format for larger groups; it does not establish an eligibility threshold or require a moderator for every such game."
+      ],
+      "refs": [
+        "t.campaign_manager",
+        "t.terrain_piece",
+        "t.scenario",
+        "t.external_unit",
+        "t.event_format"
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_optional_points",
+      "label": "Award optional event bonuses",
+      "actor": "t.campaign_manager",
+      "timing": "When scoring a finished game.",
+      "conditions": [
+        "The organiser enabled one or more of these example bonuses."
+      ],
+      "choice": "Choose thresholds in the event rules.",
+      "check": null,
+      "effect": "One suggested scheme awards the winner one extra event point for a margin of at least five scenario points, or the losing side one extra event point for a margin of exactly one. A separate suggested bonus awards one event point per enemy unit taken captive during wrap-up.",
+      "exceptions": [],
+      "refs": [
+        "m.event_scoring",
+        "m.custody_check"
+      ],
+      "pages": [
+        322
       ],
       "context": "standalone_event"
     },
@@ -5515,6 +6381,91 @@
       ],
       "pages": [
         322
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_rare_equipment",
+      "label": "Permit a capped rare-item purchase at founding",
+      "pages": [
+        319
+      ],
+      "actor": "t.participant",
+      "timing": "Before independent roster creation, then when purchasing and assigning equipment.",
+      "conditions": [
+        "The participants or event organizer may open an additional market equipment pool."
+      ],
+      "choice": "Participants agree the rarity ceiling before play. For an event, the organizer specifies it in the event rules.",
+      "check": null,
+      "effect": "Select ordinary equipment from the side’s own list. If market access is enabled, a side may purchase eligible entries at their listed prices, hold them in reserve, then assign them to units being recruited. Enforce each unit’s normal permitted equipment types and carrying limits.",
+      "exceptions": [
+        "A ceiling of rarity 10 is the printed example. The group can choose another ceiling or omit these purchases."
+      ],
+      "refs": [
+        "t.market_offer",
+        "t.reserve_inventory",
+        "t.founding_list",
+        "t.unit_loadout",
+        "m.roster_slot_budget",
+        "m.roster_budget",
+        "m.event_founding_limit"
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_register_members",
+      "label": "Register and represent every independent roster member",
+      "pages": [
+        96,
+        319,
+        320
+      ],
+      "actor": "t.participant",
+      "timing": "When registering a side for independent play.",
+      "conditions": [
+        "The side uses its selected founding list."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Enforce the ordinary composition restrictions of the selected list. Create an individual record for each roster member, temporary hire and support member. Record the unit’s profile and equipment, and provide an appropriate playing piece for each.",
+      "exceptions": [
+        "The representation requirement includes support members expected to spend little time on the board."
+      ],
+      "refs": [
+        "t.founding_list",
+        "t.roster",
+        "t.unit_loadout",
+        "t.temporary_hire",
+        "t.support_member",
+        "m.roster_line_ratio"
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_rescue_assignment",
+      "label": "Assign rescue roles and a detainee for independent play",
+      "pages": [
+        321,
+        343
+      ],
+      "actor": "t.participant",
+      "timing": "During setup for an independent rescue scenario.",
+      "conditions": [
+        "The game is being set up without campaign custody records."
+      ],
+      "choice": "The general independent-play guidance permits the rescuing participant either to select one of their own units as detainee or to draw one at random.",
+      "check": "Roll off to assign the rescue and holding sides. In the specific rescue encounter, the winner chooses whether to attack or defend.",
+      "effect": "In that encounter the attacking side is the rescuing side. Its encounter-specific setup calls for a random detainee from its own roster. The defender receives the home-side advantage.",
+      "exceptions": [
+        "The general guidance offers player selection or a random draw. The encounter specifies a random draw. Record which setup convention the participants adopt."
+      ],
+      "refs": [
+        "t.custody_record",
+        "t.roster",
+        "t.scenario",
+        "m.rolloff",
+        "m.rescue_setup",
+        "m.home_cohesion"
       ],
       "context": "standalone_event"
     },
@@ -5587,6 +6538,50 @@
       ],
       "pages": [
         320
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_team_draw",
+      "label": "Group participants by roster type",
+      "actor": "t.campaign_manager",
+      "timing": "When organising an optional campaign event.",
+      "conditions": [
+        "The organiser selects the suggested roster-type team format."
+      ],
+      "choice": "Assign participants using the same roster type to the same team.",
+      "check": null,
+      "effect": "Draw opponents from different teams. The organiser may construct pairings manually to meet this condition.",
+      "exceptions": [],
+      "refs": [
+        "m.event_pairing",
+        "t.event_format"
+      ],
+      "pages": [
+        323
+      ],
+      "context": "standalone_event"
+    },
+    {
+      "id": "m.event_top_tie",
+      "label": "Separate tied leaders by roster results",
+      "actor": "t.campaign_manager",
+      "timing": "After event points are tallied.",
+      "conditions": [
+        "The event uses the suggested tie procedure. "
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Update post-game records alongside capture checks. For a tie at the top, rank by higher reputation first and then by higher accumulated wealth. Wealth for this comparison starts at zero and grows through scenario rewards. Lower-ranked ties may stand.",
+      "exceptions": [],
+      "refs": [
+        "m.event_scoring",
+        "m.custody_check",
+        "m.roster_budget"
+      ],
+      "pages": [
+        320,
+        323
       ],
       "context": "standalone_event"
     },
@@ -6061,7 +7056,8 @@
       "check": "Roll D6. Results 1–6 designate an industrial, elevated, flooded, vegetated, anomaly or unstable environment, in order.",
       "effect": "Assign one environment using its six-entry list. Its setup requirements and effects apply to this battlefield, and it may alter later temporary events.",
       "exceptions": [
-        "Redraw the elevated and flooded environments in the enclosed tile-based board format."
+        "Redraw the elevated and flooded environments in the enclosed tile-based board format.",
+        "Players may represent the environment through board setup or its abstract effects. The suggested specialty tiles and scenery are optional."
       ],
       "refs": [
         "t.environment_mode",
@@ -6070,7 +7066,8 @@
       ],
       "pages": [
         305,
-        306
+        306,
+        325
       ],
       "context": "optional_environment"
     },
@@ -6418,6 +7415,144 @@
         }
       },
       "context": "battle_procedure"
+    },
+    {
+      "id": "m.guarded_experience",
+      "label": "Award experience for the guarded encounter",
+      "actor": "t.unit",
+      "timing": "After the encounter in a campaign.",
+      "conditions": [
+        "The five-container guarded encounter is in use."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Each participating unit earns one experience. If attackers opened at least two supply containers, their commander earns one additional experience even if absent.",
+      "exceptions": [],
+      "refs": [
+        "t.commander",
+        "t.unit_experience",
+        "m.container_fixed"
+      ],
+      "pages": [
+        336
+      ],
+      "context": "walled_guarded_encounter"
+    },
+    {
+      "id": "m.guarded_income",
+      "label": "Pay per supply-bearing container",
+      "actor": "t.side",
+      "timing": "After this encounter in a campaign with currency rewards.",
+      "conditions": [
+        "The five-container guarded encounter is in use."
+      ],
+      "choice": null,
+      "check": "For each qualifying container roll one D6 for the attacker or two D6 for the defender.",
+      "effect": "Multiply each sum by ten. The attacker earns payments for opened supplies and the defender for unopened supplies. When the defender voluntarily withdraws, award remaining supply payments to the attacker without opening a hazard.",
+      "exceptions": [],
+      "refs": [
+        "m.guarded_result",
+        "m.container_fixed",
+        "m.scarcity_reward_override",
+        "t.currency"
+      ],
+      "pages": [
+        336
+      ],
+      "context": "walled_guarded_encounter"
+    },
+    {
+      "id": "m.guarded_place",
+      "label": "Conceal the contents of five guarded containers",
+      "actor": "t.participant",
+      "timing": "During defender deployment.",
+      "conditions": [
+        "The five-container guarded encounter is in use."
+      ],
+      "choice": "Assign three supply contents, one empty and one hazardous, hidden from the attacker.",
+      "check": null,
+      "effect": "Place all five closed containers in the defender’s zone, each at least four inches from the board edge. Keep the assignment secret until opening.",
+      "exceptions": [],
+      "refs": [
+        "m.container_fixed",
+        "m.tile_deploy",
+        "t.objective_container"
+      ],
+      "pages": [
+        336
+      ],
+      "context": "walled_guarded_encounter"
+    },
+    {
+      "id": "m.guarded_result",
+      "label": "Determine control of the guarded supplies",
+      "actor": "t.side",
+      "timing": "At round end when a side has no units present, or when a side voluntarily fails morale and leaves.",
+      "conditions": [
+        "The five-container guarded encounter is in use."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Voluntary withdrawal awards the opponent victory. When the defender withdraws the attacker earns the remaining container rewards without triggering hazards. A defender winning by withdrawal earns the ordinary unopened-container rewards. Otherwise compare opened supply containers with the unopened containers still on the board. The attacker needs strictly more, and the defender wins a tie.",
+      "exceptions": [],
+      "refs": [
+        "m.container_fixed",
+        "m.guarded_income",
+        "t.side_morale",
+        "t.mission_score"
+      ],
+      "pages": [
+        336
+      ],
+      "context": "walled_guarded_encounter"
+    },
+    {
+      "id": "m.guarded_setup",
+      "label": "Prepare opposed crews on six tiles",
+      "actor": "t.participant",
+      "timing": "Before battle.",
+      "conditions": [
+        "The five-container guarded encounter is in use."
+      ],
+      "choice": "In a campaign the scenario chooser attacks. In standalone play the roll-off winner chooses their role.",
+      "check": "Roll a D6 for defender crew size.",
+      "effect": "Use the ordinary six-tile board and deployment procedures. Choose ten attackers, randomly draw D6 + 3 defenders and apply the asymmetric card allowance.",
+      "exceptions": [],
+      "refs": [
+        "m.rolloff",
+        "m.tile_place",
+        "m.tile_deploy",
+        "m.crew_choose",
+        "m.crew_sample",
+        "m.tile_ranked_cards",
+        "m.cross_ambush_roles"
+      ],
+      "pages": [
+        336
+      ],
+      "context": "walled_guarded_encounter"
+    },
+    {
+      "id": "m.guarded_standing",
+      "label": "Award standing for opened supplies and the hazard",
+      "actor": "t.side",
+      "timing": "After the encounter in a campaign.",
+      "conditions": [
+        "The five-container guarded encounter is in use."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "For each supply container opened, add one standing to the attacker and subtract one from the defender. The attacker loses one for opening the hazard. For each side separately, add one for a first meeting and subtract one for failed collective morale.",
+      "exceptions": [],
+      "refs": [
+        "t.standing_score",
+        "m.container_fixed",
+        "m.side_morale_test"
+      ],
+      "pages": [
+        336
+      ],
+      "context": "walled_guarded_encounter"
     },
     {
       "id": "m.guardian_block",
@@ -8442,19 +9577,24 @@
         "At least one opposing unit lies within the sampled detection distance of a patrol unit."
       ],
       "choice": null,
-      "check": "Roll 2D6 for detection distance in inches. For a potential detection roll D6, subtracting 1 if the target is prone. A target within 3 inches or in the open needs 2+. Beyond 3 inches partial cover needs 4+ and full cover needs 6+.",
+      "check": "After the move, roll one 2D6 detection distance. Consider attackers within that distance of any patrol unit. For each candidate observation check D6 with −1 for a prone target. Within 3 inches or in the open requires 2+. Beyond 3 inches the threshold is 4+ in partial cover and 6+ in full cover.",
       "effect": "On success, the observing patrol unit detects the target.",
       "exceptions": [
-        "The eligibility sentence requires the vision arc, but the 2+ entries explicitly ignore facing. The text does not settle which instruction takes precedence outside the arc."
+        "The eligibility sentence requires the vision arc, but the 2+ entries explicitly ignore facing. The text does not settle which instruction takes precedence outside the arc.",
+        "For a target within two inches of the luminous terrain feature, increase the range total by one for that target only. A guard with the detection accessory can check outside its arc, adds one to its detection D6 and still fails on a natural one."
       ],
       "refs": [
         "r.guard_alert",
         "m.patrol_move",
         "m.distance",
         "m.shot_sight",
-        "t.cover_grade"
+        "t.cover_grade",
+        "m.terrain_spore_detection",
+        "t.patrol_sensor"
       ],
       "pages": [
+        38,
+        71,
         327
       ],
       "context": "scenario_setup_or_enabled_module"
@@ -8471,13 +9611,16 @@
       "check": "Shuffle the remaining patrol cards and draw one.",
       "effect": "Activate the drawn unit and return the card after its activation. A patrol unit can act several times in a round.",
       "exceptions": [
-        "Keep the card out if this unit detects an attacker. After the final attacking activation, resolve one further patrol activation and then close the action phase."
+        "Keep the card out if this unit detects an attacker. After the final attacking activation, resolve one further patrol activation and then close the action phase.",
+        "A guard with the viewing device tests its own D6 when activated. On a six raise the general alarm immediately."
       ],
       "refs": [
         "m.patrol_pool",
-        "t.activation"
+        "t.activation",
+        "m.equipment_scan_enemy"
       ],
       "pages": [
+        70,
         327,
         328
       ],
@@ -8495,15 +9638,18 @@
       "check": null,
       "effect": "Give the observer a ready marker and withhold its card from the patrol pool. This marks a local alert.",
       "exceptions": [
-        "The general alarm checks that marker when the defender is next due to activate. The source gives no extra alarm check merely because the phase is ending."
+        "The general alarm checks that marker when the defender is next due to activate. The source gives no extra alarm check merely because the phase is ending.",
+        "An active disguise prevents this observation from raising the general alarm and prevents targeting the bearer with either attack. The source leaves the local marker handling open."
       ],
       "refs": [
         "m.patrol_contact",
         "m.patrol_detect",
         "m.patrol_draw",
-        "t.alarm_state"
+        "t.alarm_state",
+        "m.disguise_device"
       ],
       "pages": [
+        72,
         328
       ],
       "context": "scenario_setup_or_enabled_module"
@@ -8570,16 +9716,20 @@
         "The patrol unit just entered local alert."
       ],
       "choice": "An engaged observer may respond in contact. An unengaged observer that passes its reflex test may immediately shoot the opponent it detected.",
-      "check": "Only the unengaged branch requires an reflex check.",
+      "check": "Only the unengaged branch requires a reflex check.",
       "effect": "Resolve the chosen response immediately.",
-      "exceptions": [],
+      "exceptions": [
+        "An active disguise prevents this observation from raising the general alarm and prevents targeting the bearer with either attack. The source leaves the local marker handling open."
+      ],
       "refs": [
         "m.patrol_mark",
         "m.contact_reaction",
         "m.characteristic_check",
-        "m.shot_declare"
+        "m.shot_declare",
+        "m.disguise_device"
       ],
       "pages": [
+        72,
         328
       ],
       "context": "scenario_setup_or_enabled_module"
@@ -8733,7 +9883,7 @@
       "actor": "t.participant",
       "timing": "Before round one in the two-side board-presence scenario.",
       "conditions": [],
-      "choice": "Both sides choose their starting ten and select two eligible general tactical cards each.",
+      "choice": "Both sides choose ten available units for their starting crews. Each participant may select two eligible general tactical cards.",
       "check": null,
       "effect": "Use the ordinary open board and its deployment procedure. Compare total value of the two starting crews. The lower-value side may draw one extra random tactical card per full 100 difference.",
       "exceptions": [
@@ -9456,6 +10606,316 @@
         36
       ],
       "context": "conditional_action_or_modifier"
+    },
+    {
+      "id": "m.relic_attacker_deploy",
+      "label": "Deploy mutually supported attackers along the edges",
+      "timing": "After defender deployment in the single defended-marker encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participant controls the attacker."
+      ],
+      "choice": "Each attacker may use any edge.",
+      "check": null,
+      "effect": "Place the entire base of each attacker within 4 inches of a chosen edge. Each must also lie within 4 inches of another member of its own crew.",
+      "exceptions": [
+        "Members may use different edges. The proximity requirement concerns one other crew member per attacker."
+      ],
+      "refs": [
+        "m.relic_defender_deploy",
+        "t.position",
+        "t.starting_crew",
+        "m.distance",
+        "t.defended_marker"
+      ],
+      "pages": [
+        334
+      ],
+      "parameters": {
+        "edge_band_in": 4,
+        "other_friendly_range_in": 4,
+        "minimum_other_friends": 1
+      },
+      "context": "single_defended_marker_encounter"
+    },
+    {
+      "id": "m.relic_card_gate",
+      "label": "Unlock defending tactical cards on alarm",
+      "timing": "At any proposed tactical card play in the single defended-marker encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participant has a card with its own play window."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Until the alarm has been raised the defender cannot play tactical cards. On alarm the embargo ends. The attacker follows the ordinary card timing.",
+      "exceptions": [
+        "Ending the embargo does not itself reopen a card window that has passed."
+      ],
+      "refs": [
+        "m.relic_cards",
+        "m.alarm_transition",
+        "t.alarm_state",
+        "t.tactical_card"
+      ],
+      "pages": [
+        328,
+        334
+      ],
+      "parameters": {
+        "before_alarm_allowed": {
+          "attacker": true,
+          "defender": false
+        }
+      },
+      "context": "single_defended_marker_encounter"
+    },
+    {
+      "id": "m.relic_cards",
+      "label": "Allocate the single-marker encounter hand",
+      "timing": "During setup of the single defended-marker encounter.",
+      "actor": "t.participant",
+      "conditions": [],
+      "choice": "The attacker may choose up to three ordinary tactical cards.",
+      "check": "The defender draws two at random.",
+      "effect": "Compare entire roster ratings. For every complete 100 currency by which the lower side trails, that side may draw one additional random card.",
+      "exceptions": [
+        "Use the roster values even if the two starting crew values would give a different result."
+      ],
+      "refs": [
+        "m.card_hand",
+        "m.relic_card_gate",
+        "t.roster_value",
+        "t.tactical_card"
+      ],
+      "pages": [
+        326,
+        334
+      ],
+      "parameters": {
+        "attacker_chosen_max": 3,
+        "defender_random": 2,
+        "roster_difference_unit": 100
+      },
+      "context": "single_defended_marker_encounter"
+    },
+    {
+      "id": "m.relic_crews",
+      "label": "Choose attackers and sample the defender patrol",
+      "timing": "Before deployment in the single defended-marker encounter.",
+      "actor": "t.participant",
+      "conditions": [],
+      "choice": "Choose any eligible attacking units. The defender may temporarily withhold units from patrol selection.",
+      "check": "Shuffle eligible non-withheld defenders and draw five.",
+      "effect": "Use those five as the initial patrol. Return withheld members to the remaining eligible cards and reserve the remainder. Enable ordinary patrol detection and alarm play. The defender receives the two home-side test benefits.",
+      "exceptions": [
+        "The printed return instruction repeats a phrase. Return each withheld unit once. If fewer than five cards remain available after withholding, the encounter gives no short-draw instruction."
+      ],
+      "refs": [
+        "m.crew_choose",
+        "m.crew_sample",
+        "m.patrol_pool",
+        "m.alarm_transition",
+        "m.home_cohesion",
+        "m.home_rally",
+        "m.tile_defender_reserves",
+        "m.tile_defender_reentry",
+        "t.reserve_pool"
+      ],
+      "pages": [
+        326,
+        327,
+        328,
+        334
+      ],
+      "parameters": {
+        "patrol_count": 5,
+        "attacker_count_cap": null,
+        "home_side": "defender"
+      },
+      "context": "single_defended_marker_encounter"
+    },
+    {
+      "id": "m.relic_defender_deploy",
+      "label": "Deploy patrol and defended marker",
+      "timing": "Before any attacker deployment in the single defended-marker encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participant controls the defender."
+      ],
+      "choice": "Place the selected patrol anywhere on the battlefield subject to ordinary legal placement. Place one objective marker.",
+      "check": null,
+      "effect": "The printed limit for the marker is 6 inches, but the measurement reference is described only as the battlefield. Leave its reference unresolved until the participants supply one.",
+      "exceptions": [
+        "Default prohibitions on placement in wholly sealed areas still apply. No reference to the centre or a particular edge is specified."
+      ],
+      "refs": [
+        "m.relic_crews",
+        "m.tile_deploy",
+        "m.border_objective",
+        "m.distance",
+        "t.defended_marker"
+      ],
+      "pages": [
+        327,
+        334
+      ],
+      "parameters": {
+        "marker_reference_limit_in": 6,
+        "reference": null
+      },
+      "context": "single_defended_marker_encounter"
+    },
+    {
+      "id": "m.relic_end",
+      "label": "Resolve the single defended-marker encounter",
+      "timing": "On voluntary defending withdrawal or at round end if either side has no units on the board.",
+      "actor": "t.battle",
+      "conditions": [],
+      "choice": null,
+      "check": "For the ordinary ending count all on-board units to test termination, then exclude incapacitated units when testing victory.",
+      "effect": "A defender with a qualifying unit wins if its marker is intact. An attacker with a qualifying unit wins if that marker was disabled. Any other ordinary ending is a draw.",
+      "exceptions": [
+        "If the defender voluntarily fails side morale and flees, the attacker wins automatically. Credit the attacking commander with disabling the marker. An ordinary flight after a failed check does not by itself enable this override."
+      ],
+      "refs": [
+        "m.border_objective",
+        "m.withdraw_declare",
+        "m.presence_end",
+        "t.incapacitated",
+        "t.commander",
+        "t.battle",
+        "t.defended_marker"
+      ],
+      "pages": [
+        334
+      ],
+      "parameters": {
+        "test_at": "end_round",
+        "min_qualifying_presence": 1,
+        "withdrawal_credit": "attacking_commander"
+      },
+      "context": "single_defended_marker_encounter"
+    },
+    {
+      "id": "m.relic_experience",
+      "label": "Credit participation and qualify an unspecified command bonus",
+      "timing": "After this encounter in a campaign.",
+      "actor": "t.unit",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Add one experience if the unit participated. For a draw award neither commander a bonus. Otherwise the text gives one additional experience to the higher point scorer’s commander even if absent, but this encounter supplies no point schedule. Leave that recipient unresolved.",
+      "exceptions": [
+        "The D3 for disabling a marker is a separate event under the shared marker rule. A battle win alone does not supply the missing point ranking."
+      ],
+      "refs": [
+        "m.relic_end",
+        "m.border_objective",
+        "t.unit_experience",
+        "t.commander",
+        "t.mission_score"
+      ],
+      "pages": [
+        334,
+        335
+      ],
+      "parameters": {
+        "participation": 1,
+        "possible_command_bonus": 1,
+        "points_schedule": null
+      },
+      "context": "single_defended_marker_encounter"
+    },
+    {
+      "id": "m.relic_income",
+      "label": "Pay both sides according to defended marker state",
+      "timing": "After this encounter in a campaign.",
+      "actor": "t.participant",
+      "conditions": [],
+      "choice": null,
+      "check": "If the marker was disabled, roll D6 for the attacker and D3 for the defender. If intact, roll D3 for the attacker and D6 for the defender.",
+      "effect": "Multiply each side’s own die by ten and add that currency to its reserve.",
+      "exceptions": [
+        "The marker outcome determines the dice even when the battle ends in a draw."
+      ],
+      "refs": [
+        "m.relic_end",
+        "t.currency",
+        "t.reserve_inventory",
+        "t.defended_marker"
+      ],
+      "pages": [
+        335
+      ],
+      "parameters": {
+        "multiplier": 10,
+        "dice_if_disabled": [
+          6,
+          3
+        ],
+        "dice_if_intact": [
+          3,
+          6
+        ]
+      },
+      "context": "single_defended_marker_encounter"
+    },
+    {
+      "id": "m.relic_layout",
+      "label": "Assemble the defended-marker board",
+      "timing": "During setup of the single defended-marker encounter.",
+      "actor": "t.participant",
+      "conditions": [],
+      "choice": "Use the scenario selector as attacker in a campaign. For an independent game the roll-off winner chooses its role.",
+      "check": null,
+      "effect": "The defender places the central tile. Alternate six more placements, three per participant. Each tile must be adjacent to the original centre tile as well as meeting the ordinary minimum contact with an existing tile.",
+      "exceptions": [],
+      "refs": [
+        "m.cross_ambush_roles",
+        "m.collection_layout",
+        "m.tile_place",
+        "t.board_tile"
+      ],
+      "pages": [
+        325,
+        334
+      ],
+      "parameters": {
+        "total_tiles": 7,
+        "outer_tiles_per_side": 3,
+        "minimum_shared_edge_in": 6
+      },
+      "context": "single_defended_marker_encounter"
+    },
+    {
+      "id": "m.relic_standing",
+      "label": "Apply defended-marker standing changes",
+      "timing": "After this encounter in a campaign.",
+      "actor": "t.side",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Give each side 1 standing for a first meeting with the opponent. If the marker was disabled add 2 to the attacker and subtract 2 from the defender. For each side that failed side morale subtract 1 more from its own standing.",
+      "exceptions": [],
+      "refs": [
+        "m.relic_end",
+        "t.standing_score",
+        "t.side_morale",
+        "t.defended_marker"
+      ],
+      "pages": [
+        335
+      ],
+      "parameters": {
+        "first_meeting_bonus": 1,
+        "disabled_marker_delta": [
+          2,
+          -2
+        ],
+        "failed_morale_delta": -1
+      },
+      "context": "single_defended_marker_encounter"
     },
     {
       "id": "m.repair_implant_fit",
@@ -10391,14 +11851,15 @@
       "check": null,
       "effect": "Ignore scenario currency awards. Each side gains one ration per enemy unit it removed as casualties. The winning side gains one salvage roll. Each claimed loot marker or loot container earns its claiming side a further salvage roll.",
       "exceptions": [
-        "The override is phase-specific. Scenario experience and standing have no general replacement here. In the two-market campaign route scenario standing to the side’s classification."
+        "The replacement applies to this campaign phase. The scenario’s experience and standing awards retain their ordinary treatment."
       ],
       "refs": [
         "m.scarcity_open_late_phase",
         "t.weekly_supply",
         "r.salvage_balance",
         "t.scenario",
-        "t.objective_container"
+        "t.objective_container",
+        "m.scenario_campaign_settlement"
       ],
       "pages": [
         325,
@@ -10523,6 +11984,34 @@
         350
       ],
       "context": "scenario_or_entity_procedure"
+    },
+    {
+      "label": "Settle earned scenario rewards for the campaign in play",
+      "actor": "t.side",
+      "timing": "At battle end, when the campaign resolves the scenario rewards.",
+      "conditions": [
+        "The battle uses a scenario with campaign rewards."
+      ],
+      "choice": null,
+      "check": "Check each reward against the side’s and its units’ results in that scenario.",
+      "effect": "Record each earned award on the roster. In the asset-control campaign use the listed scenario awards and resolve the staked holding for the winner. In the two-market campaign award normal standing to the track for the side’s classification. In the late phase of the changing-resource campaign use the currency-replacement procedure.",
+      "exceptions": [
+        "The asset-control procedure also resolves draws and previously unclaimed holdings. Only a scenario or campaign instruction can establish which rewards apply."
+      ],
+      "refs": [
+        "t.scenario",
+        "t.roster",
+        "t.standing_score",
+        "m.scarcity_reward_override",
+        "m.campaign_contested_stake",
+        "m.campaign_wrap_order"
+      ],
+      "context": "roster_or_campaign_procedure",
+      "id": "m.scenario_campaign_settlement",
+      "pages": [
+        149,
+        325
+      ]
     },
     {
       "id": "m.scenario_collect_transport_cargo",
@@ -14403,7 +15892,7 @@
       ],
       "choice": "Use a roughly 48-inch square board or vary its size. Agree which features hinder movement, are hazardous or are impassable.",
       "check": null,
-      "effect": "Place structures, then small obstacles. In each pass the defender takes the first placement, or the roll-off winner takes it when neither side defends. Alternate until a participant stops. The other can place one last piece in that pass.",
+      "effect": "Place structures anywhere on the board, then place small obstacles anywhere on it in a second pass. For each pass begin with the defender, or the roll-off winner when no side defends. Alternate placements. When one participant stops, the other may place one final piece in that pass.",
       "exceptions": [
         "Small obstacles measure at most 2 inches both vertically and across. The printed structure definition requires more than 2 inches in both dimensions and leaves mixed dimensions unspecified."
       ],
@@ -14871,6 +16360,65 @@
       "context": "optional_environment"
     },
     {
+      "id": "m.tile_defender_reentry",
+      "label": "Place a defender reserve near an edge",
+      "pages": [
+        327,
+        333,
+        334
+      ],
+      "actor": "t.participant",
+      "timing": "When placing a defender drawn by the start-of-closure reserve procedure.",
+      "conditions": [
+        "A defending reserve is due to enter."
+      ],
+      "choice": "The controller chooses a legal position.",
+      "check": null,
+      "effect": "Set up within 1 inch of any board edge. Every attacker must be more than 12 inches away. Apply ordinary board placement restrictions.",
+      "exceptions": [],
+      "refs": [
+        "m.tile_defender_reserves",
+        "m.tile_deploy",
+        "t.position",
+        "t.reserve_pool"
+      ],
+      "parameters": {
+        "edge_max_in": 1,
+        "attacker_exclusion_in": 12
+      },
+      "context": "walled_points_encounter"
+    },
+    {
+      "id": "m.tile_defender_reserves",
+      "label": "Draw recurring defender reserves at the start of closure",
+      "pages": [
+        327,
+        333,
+        334
+      ],
+      "actor": "t.participant",
+      "timing": "At the beginning of each final phase in either encounter that specifies this defender arrival.",
+      "conditions": [
+        "The defending side has a reserve deck."
+      ],
+      "choice": null,
+      "check": "Roll D3 for the number of arrivals.",
+      "effect": "Draw available cards from the defender’s randomized reserve deck. The defender places the arriving units using the special edge constraints.",
+      "exceptions": [
+        "This timing and fixed placer replace the usual end-of-phase arrival and roll for placement authority."
+      ],
+      "refs": [
+        "t.reserve_pool",
+        "m.reserve_deploy",
+        "m.tile_defender_reentry"
+      ],
+      "parameters": {
+        "count_die_sides": 3,
+        "first_round": 1
+      },
+      "context": "walled_points_encounter"
+    },
+    {
       "id": "m.tile_deploy",
       "label": "Deploy in opposing tile zones",
       "timing": "When a walled encounter delegates deployment to the standard procedure.",
@@ -14903,7 +16451,7 @@
       "conditions": [
         "The scenario calls for a walled tile board."
       ],
-      "choice": "Choose the next tile and where it meets the existing board.",
+      "choice": "Choose a walled tile with 12-inch sides and its position on the board.",
       "check": null,
       "effect": "The defender places the first tile, or the roll-off winner does if neither side defends. Alternate until the scenario’s tile maximum is reached. After the first tile, at least 6 inches of one edge must touch an existing tile.",
       "exceptions": [
@@ -14911,7 +16459,8 @@
       ],
       "refs": [
         "r.tile_adjacent",
-        "t.scenario"
+        "t.scenario",
+        "t.board_tile"
       ],
       "pages": [
         325
@@ -14963,17 +16512,154 @@
       "context": "scenario_setup_or_enabled_module"
     },
     {
+      "id": "m.tile_raider_casualty_points",
+      "label": "Score opposing casualties under the selected objective",
+      "pages": [
+        20,
+        333
+      ],
+      "actor": "t.side",
+      "timing": "When an opposing unit is taken out of action.",
+      "conditions": [
+        "The six-tile variable-objective encounter is in play."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Give the scoring side 1 point for the casualty. In the rank branch, the attacker adds another 1 for a defending deputy or 2 for its commander. In the designation branch, removing the nominee adds 1 for the attacker, increased to 2 if a finishing action caused removal. In the exit branch, the casualty award is unchanged.",
+      "exceptions": [
+        "After the attacker fails side morale, it gains no more points from these objectives. Defender scoring continues.",
+        "A departure that counts as a casualty only for side morale does not score casualty points. Ordinary failed-composure flight has scenario casualty equivalence unless overridden. The end-of-round bonus is a separate instruction."
+      ],
+      "refs": [
+        "m.tile_raider_objective",
+        "m.tile_raider_qualified_exit",
+        "m.finish_injured",
+        "m.flight_checks",
+        "m.side_morale_test",
+        "t.mission_score"
+      ],
+      "parameters": {
+        "casualty": 1,
+        "deputy_bonus": 1,
+        "commander_bonus": 2,
+        "nominee_bonus": 1,
+        "finished_nominee_bonus": 2
+      },
+      "context": "walled_points_encounter"
+    },
+    {
+      "id": "m.tile_raider_objective",
+      "label": "Determine the attacking side’s additional objective",
+      "pages": [
+        333
+      ],
+      "actor": "t.side",
+      "timing": "When determining the attacker’s objective; make any target designation after deployment.",
+      "conditions": [
+        "The side is attacking in the six-tile variable-objective encounter."
+      ],
+      "choice": "In the designation branch, choose one member of the defending starting crew.",
+      "check": "Roll D3 once for this objective.",
+      "effect": "A 1 adds rank-dependent casualty points. A 2 rewards removing the designated defender. A 3 allows individually qualified attackers to score by leaving near a short edge.",
+      "exceptions": [],
+      "refs": [
+        "t.starting_crew",
+        "m.tile_raider_casualty_points",
+        "m.tile_raider_qualified_exit"
+      ],
+      "parameters": {
+        "1": "rank_bonus",
+        "2": "designated_target",
+        "3": "qualified_exit"
+      },
+      "context": "walled_points_encounter"
+    },
+    {
+      "id": "m.tile_raider_qualified_exit",
+      "label": "Extract an individually qualified attacker",
+      "pages": [
+        333
+      ],
+      "actor": "t.unit",
+      "timing": "At the end of an action in the short-edge objective branch.",
+      "conditions": [
+        "This attacking unit has inflicted severe injury on an enemy at some time in this battle.",
+        "Its distance to either short board edge is no more than 1 inch."
+      ],
+      "choice": "Take the qualifying exit.",
+      "check": null,
+      "effect": "Remove this unit from play and add one attacking point if the side still scores objectives. From this point, count the unit as out of action for its side’s morale tests.",
+      "exceptions": [
+        "Another unit’s prior injury does not qualify this unit. The removal equivalence is limited to morale."
+      ],
+      "refs": [
+        "m.tile_raider_objective",
+        "m.tile_raider_casualty_points",
+        "m.side_morale_test",
+        "t.battlefield_exit",
+        "t.incapacitated"
+      ],
+      "parameters": {
+        "short_edge_max_in": 1,
+        "points": 1
+      },
+      "context": "walled_points_encounter"
+    },
+    {
+      "id": "m.tile_raider_setup",
+      "label": "Choose and draw crews on a six-tile board",
+      "pages": [
+        325,
+        326,
+        327,
+        333
+      ],
+      "actor": "t.participant",
+      "timing": "Before deployment in the six-tile variable-objective encounter.",
+      "conditions": [
+        "Use the ordinary attacker/defender role assignment."
+      ],
+      "choice": "The attacker chooses six eligible units.",
+      "check": "Roll D3+2 for defender size and draw that many eligible units at random.",
+      "effect": "Build the usual six-tile walled board and use its ordinary deployment procedure. The undealt defending unit cards form the reserve deck. The defender receives home advantage. Use the role-dependent card allocation.",
+      "exceptions": [],
+      "refs": [
+        "m.cross_ambush_roles",
+        "m.tile_place",
+        "m.tile_place_doors",
+        "m.tile_place_obstacles",
+        "m.default_containers",
+        "m.crew_choose",
+        "m.crew_sample",
+        "m.tile_deploy",
+        "m.home_cohesion",
+        "m.home_rally",
+        "m.tile_ranked_cards",
+        "m.defender_withdraw_override",
+        "m.tile_defender_reserves"
+      ],
+      "parameters": {
+        "tiles": 6,
+        "chosen_attackers": 6,
+        "defending_size_die_sides": 3,
+        "defending_size_add": 2
+      },
+      "context": "walled_points_encounter"
+    },
+    {
       "id": "m.tile_ranked_cards",
       "label": "Allocate cards by encounter role and crew value",
       "pages": [
         330,
-        331
+        331,
+        333,
+        336
       ],
       "actor": "t.participant",
       "timing": "After the two starting crews are known, before deployment.",
       "choice": "Each side may take additional random draws up to its entitlement.",
       "check": null,
-      "effect": "In the ranked-departure encounter each side chooses two cards. In the central ambush the attacker chooses two and the defender draws two at random. In either encounter the cheaper starting crew can draw one additional random card per full 100 currency of difference in crew values.",
+      "effect": "In ranked departures each side chooses two cards. In the central ambush, raider and guarded-supply encounters the attacker chooses two and the defender draws two at random. In each encounter the cheaper starting crew may draw one additional random card per full 100 currency of difference.",
       "refs": [
         "m.card_deck",
         "m.card_hand",
@@ -14991,10 +16677,11 @@
       "label": "Award experience for participation and command",
       "pages": [
         330,
-        331
+        331,
+        333
       ],
       "actor": "t.unit",
-      "timing": "After either points encounter in a campaign.",
+      "timing": "After a covered points encounter in campaign play.",
       "choice": null,
       "check": null,
       "effect": "Each participating unit gains one experience. The commander of the side with more points gains one additional experience even if absent. Equal scores give no command award.",
@@ -15014,13 +16701,14 @@
       "label": "Pay currency by encounter and point rank",
       "pages": [
         330,
-        331
+        331,
+        333
       ],
       "actor": "t.side",
-      "timing": "After either points encounter in a campaign using currency rewards.",
+      "timing": "After a covered points encounter in a campaign using currency rewards.",
       "choice": null,
       "check": "Roll each side’s payment independently.",
-      "effect": "In ranked departures the high scorer gains ten times the sum of two D6, and on a tie each side gains ten times one D6. In the central ambush use ten times one D6 for the high scorer and ten times one D3 per side on a tie. In both encounters the lower scorer receives five times one D3.",
+      "effect": "Ranked departures pays the higher score ten times 2D6, or each side ten times D6 on a tie. The central ambush and raider encounters pay the higher score ten times D6, or each side ten times D3 on a tie. In all three, a lower score earns five times D3.",
       "refs": [
         "m.tile_score_end",
         "m.scarcity_reward_override",
@@ -15062,10 +16750,11 @@
       "label": "Combine score, first meeting and morale standing awards",
       "pages": [
         330,
-        331
+        331,
+        333
       ],
       "actor": "t.side",
-      "timing": "After either points encounter in a campaign.",
+      "timing": "After a covered points encounter in campaign play.",
       "choice": null,
       "check": null,
       "effect": "Add two standing for strictly more points than the opponent. Each side adds one on its first battle against this opponent and subtracts one if it failed collective morale. Apply all qualifying adjustments.",

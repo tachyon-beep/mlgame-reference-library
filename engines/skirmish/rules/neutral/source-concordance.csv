@@ -13,8 +13,10 @@ t.attack_count,Attack count,Attacks (A),6 45
 t.attack_profile,Attack profile,Weapon profile,9 44
 t.battle,Battle,Battle,19 337
 t.battlefield_exit,Scenario exit,Escape via a battlefield edge,366 400
+t.binding_condition,Binding condition,Webbed,16 49 89
 t.board,Board,Battlefield,14 325
 t.board_tile,Walled tile,Zone Mortalis tile,13 17 325 327
+t.burning_condition,Burning condition,Blaze,16 85
 t.campaign,Campaign,Campaign,137 140
 t.campaign_absence,Injury absence,In Recovery,145 149
 t.campaign_influence,Weekly advantage,Ascendant side in the campaign week,198 199 201
@@ -36,6 +38,7 @@ t.currency,Currency,Credits,8 140 150
 t.custody_marker,Battle custody,Bound captive in the rescue scenario,343
 t.custody_record,Custody record,Captured By,146
 t.damage,Damage,Damage (D),9 47 48
+t.defended_marker,Defended marker,Gang relic,25 334 340
 t.depleted,Depleted item,Out of Ammo,16 44 85
 t.deputy,Deputy,Champion,20 337
 t.double_action,Double action,Double action,20
@@ -71,6 +74,7 @@ t.participant,Participant,Player,6 19
 t.partnership,External partnership,Alliance,282
 t.passage,Door,Door,17
 t.patrol_guard,Patrol unit,Sentry,327 328
+t.patrol_sensor,Patrol detection accessory,Bio-scanner,71 327
 t.penetration,Penetration,Armour Piercing (AP),9 47
 t.persistent_outcome,Lasting injury result,Lasting injury,145 149
 t.persistent_variant,Injury replacement,Mutation replacing a lasting injury,121

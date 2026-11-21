@@ -10,6 +10,7 @@ The result gives side A priority and reports three consumed pairs. Each procedur
     python3 -m rules.neutral.executable describe m.recovery_roll
     python3 -m rules.neutral.executable describe m.campaign_line_upgrade
     python3 -m rules.neutral.executable list
+    python3 -m rules.neutral.executable encounter scenario.guarded_supplies
     python3 -m rules.neutral.executable coverage
     python3 -m rules.neutral.executable check
     python3 -m rules.neutral.executable replay

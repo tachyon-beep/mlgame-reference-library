@@ -630,6 +630,31 @@
       ]
     },
     {
+      "id": "r.marker_beneficiaries",
+      "description": "One intact marker belongs to one defending side and may benefit any number of its units within the stated radius.",
+      "roles": [
+        {
+          "role": "objective",
+          "term": "t.defended_marker",
+          "cardinality": "1"
+        },
+        {
+          "role": "owner",
+          "term": "t.side",
+          "cardinality": "1"
+        },
+        {
+          "role": "eligible_recipient",
+          "term": "t.unit",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        334,
+        340
+      ]
+    },
+    {
       "id": "r.objective_damage_credit",
       "description": "Each side separately records the damage it dealt to the same structure for the escape victory test.",
       "roles": [

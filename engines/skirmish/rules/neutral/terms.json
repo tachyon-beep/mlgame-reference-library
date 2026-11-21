@@ -124,6 +124,16 @@
       ]
     },
     {
+      "id": "t.binding_condition",
+      "label": "Binding condition",
+      "description": "An additional unit condition that prevents movement and actions. The unit counts as incapacitated and resolves recovery under the binding procedure.",
+      "pages": [
+        16,
+        49,
+        89
+      ]
+    },
+    {
       "id": "t.board",
       "label": "Board",
       "description": "The bounded surface and terrain occupied by deployed units.",
@@ -141,6 +151,15 @@
         17,
         325,
         327
+      ]
+    },
+    {
+      "id": "t.burning_condition",
+      "label": "Burning condition",
+      "description": "An additional unit condition that triggers a hit at activation and can require compulsory movement. A clearance check determines whether it persists.",
+      "pages": [
+        16,
+        85
       ]
     },
     {
@@ -335,6 +354,16 @@
         9,
         47,
         48
+      ]
+    },
+    {
+      "id": "t.defended_marker",
+      "label": "Defended marker",
+      "description": "A side-owned objective that improves nearby friendly command and composure checks until an enemy disables it.",
+      "pages": [
+        25,
+        334,
+        340
       ]
     },
     {
@@ -655,6 +684,15 @@
       "pages": [
         327,
         328
+      ]
+    },
+    {
+      "id": "t.patrol_sensor",
+      "label": "Patrol detection accessory",
+      "description": "Equipment that lets a patrol guard check for attackers outside its forward arc and modifies the check used to confirm detection.",
+      "pages": [
+        71,
+        327
       ]
     },
     {

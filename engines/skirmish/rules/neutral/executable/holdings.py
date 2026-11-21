@@ -209,14 +209,19 @@ def partnership_week(prior_tests_this_week, die):
     return _partnership_test(prior_tests_this_week, die, "week")
 
 
-def custody_check(sole_side_present, removed, capture_bonus_hire, dice=None, drawn_unit=None):
+def custody_check(sole_side_present, removed, capture_bonus_hire, dice=None, drawn_unit=None, bound_enemy_ids=None):
     """Map each opposing casualty ID to its D66 outcome list, including wrap-up removals."""
     if not _flag(sole_side_present, "sole_side_present"):
         return {"capture": None, "rolled": False}
     if dice is None:
         return {"request": "two_d6"}
-    total = _roll(dice, 2) + len(removed) + int(_flag(capture_bonus_hire, "capture_bonus_hire"))
-    pool = []
+    from .binding import wrap
+    binding = wrap([] if bound_enemy_ids is None else bound_enemy_ids)
+    if set(binding["additional_candidates"]).intersection(removed):
+        raise ValueError("A unit still bound on the board cannot also be a removed casualty")
+    total = (_roll(dice, 2) + len(removed) + binding["custody_modifier"]
+             + int(_flag(capture_bonus_hire, "capture_bonus_hire")))
+    pool = binding["additional_candidates"]
     for unit, outcomes in removed.items():
         for result in outcomes:
             if type(result) is not int or not 1 <= result // 10 <= 6 or not 1 <= result % 10 <= 6:

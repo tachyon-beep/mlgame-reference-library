@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MODULES = ("rounds", "checks", "tables", "skills", "activation", "supply", "holdings", "impact", "progression",
-           "scenarios", "lasting", "binding", "burning", "panic", "walled")
+           "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence")
 
 
 def registry():
@@ -49,6 +49,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("list")
+    sub.add_parser("encounter").add_argument("encounter_id")
     sub.add_parser("coverage")
     sub.add_parser("replay")
     sub.add_parser("check")
@@ -63,6 +64,18 @@ def main():
         audits = {r["id"]: r for r in csv.DictReader(stream)}
     if args.command == "list":
         out = sorted(rules)
+    elif args.command == "encounter":
+        scenarios = json.loads((HERE.parent / "walled-encounters.json").read_text())["encounters"]
+        record = next((row for row in scenarios if row["id"] == args.encounter_id), None)
+        if record is None:
+            parser.error("Unknown encounter. Choose " + ", ".join(row["id"] for row in scenarios))
+        out = {"id": record["id"], "pages": record["pages"]}
+        for phase in ("setup", "during_battle", "ending", "campaign_rewards"):
+            out[phase] = [{"rule": key, "label": entries[key]["label"], "executable": key in rules,
+                           "arguments": record["arguments"].get(key, {}),
+                           "source_qualification": (audits[key]["mechanical_note"]
+                                                    if audits[key]["mechanical"] != "pass" else None)}
+                          for key in record[phase]]
     elif args.command == "coverage":
         from .tables import TABLES
         out = {key: ("decision_table" if key in TABLES else "python_procedure" if key in rules

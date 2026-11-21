@@ -155,6 +155,27 @@ def check_ledger(mechanics, audit):
     require(next_page == 491, "Incomplete book inventory")
 
 
+def check_encounters(mechanics):
+    seen = set()
+    covered = []
+    for encounter in load("walled-encounters")["encounters"]:
+        key = encounter["id"]
+        require(key.startswith("scenario.") and key not in seen, f"Invalid encounter ID {key}")
+        seen.add(key)
+        pages = encounter["pages"]
+        covered.extend(pages)
+        local = set()
+        for phase in ("setup", "during_battle", "ending", "campaign_rewards"):
+            ids = encounter[phase]
+            require(ids and len(ids) == len(set(ids)), f"Empty or duplicate phase entries in {key}")
+            for rule in ids:
+                require(rule in mechanics and set(mechanics[rule]["pages"]).intersection(pages),
+                        f"Missing encounter evidence for {rule} in {key}")
+            local.update(ids)
+        require(set(encounter["arguments"]) <= local, f"Unused rule arguments in {key}")
+    require(len(seen) == 6 and covered == list(range(330, 337)), "Incomplete walled encounter set")
+
+
 def check_example(terms, mechanics):
     example = load("battle-slice")
     all_ids = set(terms) | set(mechanics)
@@ -210,6 +231,7 @@ def main():
     audit = check_review(terms, mechanics)
     check_ledger(mechanics, audit)
     check_example(terms, mechanics)
+    check_encounters(mechanics)
     for filename, expected in review_files(dict(mechanics=mechanics, terms=terms, relationships=relations)).items():
         require((HERE / filename).read_bytes() == expected.encode("utf-8"),
                 f"{filename} is stale. Run python3 rules/neutral/build_review.py")
