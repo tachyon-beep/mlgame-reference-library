@@ -359,3 +359,10 @@ At decision 22 of Gym exhibition seed 216249992380840, Reference west against Ve
 
 
 For the audience question “Did choosing the stairwell help?”, the `paired continuation study <experiments/external_gym/route_inputs/continuation/README.rst>`_ forces each first walk, then resumes the same two team policies. A1 can immediately take the stairs from the stairwell or the ladder from the quay. In 4,096 paired random futures the routes produced different final results 1,012 times. Their average west-team scores were 60.39% and 60.27%, counting draws as half a point. The difference was +0.12 percentage points (paired 95% interval −0.67 to +0.93) at this one decision.
+
+Returning to a live fight after measuring difficulty
+---------------------------------------------------
+
+In a fresh exhibition game, pause, pick a next move and select a fighter’s trail. Open **Match series**, compare two opponents, then choose **Live arena** or use browser Back. The fight returns to the decision you left. If you were reviewing an earlier frame, move the slider back to the latest decision to reveal your pending prediction. Opening a named series fixture still sets up that specific game.
+
+To see why the results cards count winning seeds, compare Veteran ×0.25 and ×0.5 for four seeds starting at 984630000. Against the exhibition Gym player, each opponent won 2 of 8 games. Both won twice on seed 984630003 and earned zero wins on the other three openings. Against the standard Reference player, ×0.25 won 0 of 8 and ×0.5 won 4 of 8 across three seeds. These are outcomes of those four openings; the larger held-out exhibition benchmark measures difficulty against the Gym player.

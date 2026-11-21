@@ -4,6 +4,20 @@ const $=id=>document.getElementById(id);
 const storageKey="underhive.match-series.v1";
 let catalog, series, importing=false;
 
+// Only the series entry reached from a live fight offers a trip back to it.
+try{
+  const departure=sessionStorage.getItem("underhive.series-departure");
+  sessionStorage.removeItem("underhive.series-departure");
+  if(departure&&document.referrer===departure)
+    history.replaceState({...history.state,fromLiveArena:true},"");
+}catch{}
+$("live-arena").onclick=event=>{
+  if(history.state?.fromLiveArena&&history.length>1&&event.button===0&&
+      !event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
+    event.preventDefault();history.back();
+  }
+};
+
 const label=id=>catalog.opponents.find(policy=>policy.id===id)?.label||id;
 const nextSeed=()=>series.first+series.fixtures.length;
 const complete=()=>series.fixtures.length===series.total;
@@ -76,7 +90,16 @@ function summaries(){
       const segment=document.createElement("i");segment.style.width=(games?100*count/games:0)+"%";bar.append(segment);
       const item=document.createElement("span");item.textContent=count+" "+(count===1?one:many);record.append(item);
     }
-    panel.append(heading,metrics,bar,record);return panel;
+    panel.append(heading,metrics,bar,record);
+    const completed=series.fixtures.length;
+    if(completed){
+      const winningSeeds=series.fixtures.filter(fixture=>
+        fixture.games.some(game=>game.opponent===opponent&&game.winner==="opponent")).length;
+      const openings=document.createElement("small");openings.className="summary-total";
+      openings.textContent="Wins on "+winningSeeds+" of "+completed+" opening "+(completed===1?"seed":"seeds");
+      panel.append(openings);
+    }
+    return panel;
   });
   $("summaries").replaceChildren(...nodes);
   pairedOutcomes();

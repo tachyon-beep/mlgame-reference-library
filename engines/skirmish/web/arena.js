@@ -141,6 +141,7 @@ function savedDecision(id){
 }
 window.addEventListener("pagehide",()=>{
   if(!match.id)return;
+  if(history.state?.seriesVisit?.id===match.id)saveSeriesVisit();
   try{
     if(sessionStorage.getItem(liveMatchKey)!==match.id)return;
     const params=decisionParams();
@@ -163,6 +164,10 @@ function reportExpiry(params){
     "This live match has expired. Start a fresh fight.",params);
 }
 function rememberMatch(id){
+  if(history.state?.seriesVisit&&history.state.seriesVisit.id!==id){
+    const {seriesVisit,...rest}=history.state;
+    history.replaceState(rest,"");
+  }
   try{
     if(!id||id!==sessionStorage.getItem(liveMatchKey))sessionStorage.removeItem(recoveryKey);
     if(id)sessionStorage.setItem(liveMatchKey,id);
@@ -328,6 +333,20 @@ function watchingPredictionMatch(){
     String(match.seed)===linkedDecision.seed&&match.referenceSide===linkedDecision.side&&match.opponent===linkedDecision.opponent;
 }
 let predictionMenu,livePredictionMenu,livePrediction;
+function saveSeriesVisit(){
+  // A live step can reach the server before its reply arrives in this tab.
+  // A reviewed frame stays fixed; the live head follows the returned recording.
+  const visit={id:match.id,index:match.index===head()?null:match.index,prediction:livePrediction,trail:trailFighter,
+    actionsOpen:$("available-actions").open,seriesIdentity:policies.series_identity};
+  history.replaceState({...history.state,seriesVisit:visit},"");
+}
+$("match-series").onclick=event=>{
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||
+      !match.id||match.imported||match.expired||starting||!current())return;
+  stop();
+  saveSeriesVisit();
+  try{sessionStorage.setItem("underhive.series-departure",location.origin+location.pathname+location.search)}catch{}
+};
 function predictionLabel(action,state){
   const fighter=state.fighters.find(f=>same(f.id,action.fighter));
   return (fighter?.name??action.fighter)+" · "+describeAction(action,state);
@@ -1438,11 +1457,21 @@ function recordedFrames(data){
   frames.at(-1).nextLegal=data.next_legal;frames.at(-1).nextShots=data.next_shots;
   return frames;
 }
-function showLiveRecord(data,referenceKey){
+function showLiveRecord(data,referenceKey,visit=null){
   const frames=recordedFrames(data);
   cancelObservation();clearTimeout(timer);resetMoments();busy=false;
   Object.assign(match,{id:data.id,expired:false,imported:null,seed:data.seed,opponent:data.opponent,referenceSide:data.reference_side??0,
     rulesVersion:data.rules_version,referenceKey,frames,index:frames.length-1,running:false});
+  if(visit&&visit.seriesIdentity===policies.series_identity&&visit.id===data.id){
+    if(Number.isInteger(visit.index)&&visit.index>=0&&visit.index<frames.length)match.index=visit.index;
+    trailFighter=visit.trail;
+    const pick=visit.prediction;
+    if(pick?.id===data.id&&Number.isInteger(pick.index)&&pick.index>=0&&pick.index<frames.length){
+      const menu=frames[pick.index+1]?.legal??frames[pick.index].nextLegal;
+      if(menu?.some(a=>actionKey(a)===pick.choice))livePrediction=pick;
+    }
+    $("available-actions").open=visit.actionsOpen===true;
+  }
   if(opponentById(data.opponent))$("opponent").value=data.opponent;
   if(history.state?.nextReferenceSide==null)seatSelect.value=String(match.referenceSide);
   rememberMatch(data.id);updateBenchmark();render(false);
@@ -1705,7 +1734,8 @@ function addPairedOpenings(study){
   }
 }
 async function initialize(){
-  const savedId=matchToRestore(), epoch=generation, initialImport=importRequest;
+  const visit=performance.getEntriesByType("navigation")[0]?.type==="back_forward"?history.state?.seriesVisit:null;
+  const savedId=visit?.id??matchToRestore(), epoch=generation, initialImport=importRequest;
   try{
     [policies,preview]=await Promise.all([api("/api/policies"),api("/api/arena")]);
     if(policies.rules_version===5&&["tiers","midpoints"].includes(policies.lineup)&&!policies.reference.checkpoint){
@@ -1758,17 +1788,17 @@ async function initialize(){
       $("seed-help").textContent="This setup link uses the currently installed lineup. It contains no checkpoint identity.";
     }
     updateBenchmark();connect(true);render(false);
-    if(savedId&&generation===epoch&&importRequest===initialImport)await restoreLive(savedId,epoch,initialImport);
+    if(savedId&&generation===epoch&&importRequest===initialImport)await restoreLive(savedId,epoch,initialImport,visit);
   }catch(e){connect(false);showError("Could not load the arena. "+e.message+". Refresh to retry.")}
 }
-async function restoreLive(id,epoch,initialImport){
+async function restoreLive(id,epoch,initialImport,visit){
   const stillCurrent=()=>generation===epoch&&importRequest===initialImport;
   try{
     const data=await api("/api/matches/"+encodeURIComponent(id));
     if(!stillCurrent())return;
     if(data.id!==id)throw new Error("Unexpected live match returned");
     try{trailFighter=sessionStorage.getItem(trailKey)??""}catch{}
-    showLiveRecord(data,policies.reference.checkpoint?.key);
+    showLiveRecord(data,policies.reference.checkpoint?.key,visit);
   }catch(e){
     if(!stillCurrent())return;
     if(e.status===404){
