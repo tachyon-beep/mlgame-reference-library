@@ -170,3 +170,10 @@ Checking the standard release on Python 3.10
 The standard ZIP from ``cfb44b4`` ran on Linux CPython 3.10.22 with site packages disabled. Both Python 3.10.22 and 3.14.4 played the observer fixture (seed 923690000, Veteran ×0.5, Reference west). Each interpreter verified both replay files. All 109 actions, events, resulting states and legal menus agreed. The largest absolute difference between their recorded action probabilities was 2.23e−16 or less.
 
 The packaged scaler and calibration command on 3.10 reproduced the newer interpreter's full ×0.35 test on seeds 890361000–890363047: 996 wins, 2,435 draws and 665 losses, with the interval inside the 21–29% band. A Chromium session served by the extracted 3.10 runtime exercised live and imported linear score comparisons and recovered a paused match after actual cache eviction. The optional Gym network uses separate NumPy dependencies.
+
+Testing the calibrated opponent on fresh layouts
+-----------------------------------------------
+
+The one-in-four setting qualified for the average of 64 held-out Workshop layouts against Reference (764 wins in 3,072 games, 24.87%, whole-layout 95% interval 23.01–26.69%). On the fixed board it won 775 of the 3,072 matched games. A second run reproduced the ledger. The `study <experiments/policy_scale_v5/board_transfer/README.rst>`_ records the frozen protocol and commands for both saved games.
+
+Open the two files for seed 934800000 and scrub to decision three. On the fixed board A2 had no legal shot and walked to West quay. On Workshop layout 3685360911 the player policy gave its shot at B1 a 43.22% chance of selection. A2 took it and seriously injured B1. The extracted viewer displayed the expected arenas, actions and opposite winners. That pair illustrates how terrain changes the choices available with both checkpoints fixed. It cannot isolate which action determined the winner.
