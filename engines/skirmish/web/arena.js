@@ -111,7 +111,8 @@ async function api(path,body,signal){return (await apiResponse(path,body,signal)
 function teamReadout(side, state){
   const team=state.fighters.filter(f=>f.team===side);
   const role=side===referenceSide()?"ref":"opp";
-  $(role+"-on-board").textContent=team.filter(f=>f.alive).length+" on board";
+  const surviving=team.filter(f=>f.alive).map(f=>f.name??String(f.id));
+  $(role+"-on-board").textContent=surviving.length+" on board"+(surviving.length?" · "+surviving.join(", "):"");
   const el=$(role+"-squad");
   el.replaceChildren();
   for(const fighter of team){
@@ -763,7 +764,7 @@ function render(animate=true){
   document.querySelector(".benchmark").hidden=!!match.imported;
   $("reference-checkpoint").hidden=!!match.imported||!policies?.reference.checkpoint;
   const ev=frame?.event;
-  board.set(s,ev,animate,referenceSide(),movementTrail(s));
+  board.set(s,ev,animate,referenceSide(),movementTrail(s),names());
   $("deploy-note").hidden=referenceSide()===0;
   document.querySelector(".scoreboard").classList.toggle("swapped",referenceSide()===1);
   $("arena-name").textContent=arenaLabel(s.arena);
@@ -1208,7 +1209,7 @@ $("replay-file").onchange=e=>{
 $("speed").onchange=()=>schedule();
 $("opponent").onchange=()=>{
   if(momentSearch?.linked)cancelMomentSearch();
-  updateBenchmark();controls();
+  updateBenchmark();if(!current())render(false);else controls();
 };
 $("compare-policy").onfocus=()=>{if(match.running)stop()};
 $("compare-policy").onchange=compareCurrent;

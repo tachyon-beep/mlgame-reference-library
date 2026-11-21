@@ -57,30 +57,33 @@ START = """Stand-Off offline demo
 
 Extract the whole archive. Open a terminal in the stand-off-demo folder and run
 
-    python3 demo.py
-
-Open the printed address in a browser on the same laptop. The launcher tries
-http://127.0.0.1:8000 first and chooses a free port if it is busy. The viewer uses
-local assets and runs battles live. Choose Rookie, Regular or Veteran and start a fight.
-For a matched comparison, keep the same seed and Reference side when switching
-opponents. Match series plays both seats. Stop the server with Ctrl+C.
-
-To watch five difficulties made from a single trained Veteran, run
-
     python3 demo.py --lineup scales
 
-The five settings multiply the same weights by 0, 0.25, 0.5, 0.75 or 1.
-They won 4.1%, 17.4%, 30.0%, 39.8% and 42.9% of their fixed-board
-games against Reference. Each setting had 1,024 games across both seats.
-The five-step result applies to the presentation arena. On the pooled
-Workshop layouts the last increase was uncertain.
-Open Compare two live openings and pick Veteran ×0. B1 moves to East quay
-and waits for you. Open Available actions, predict B1’s next move and press
-Step. Choose Veteran ×1 to try the other policy from the same position.
-After the reveal, Inspect decision shows the chance each policy gave the
-chosen action. On ×1, How the actions scored shows what cover, distance
-and elevation contributed to the choice between the top two routes. In Presenter view, a finished battle offers a new live fight
-against the next opponent on a fresh seed.
+Open the printed address in a browser on the same laptop. Expand Compare two
+live openings and choose Veteran ×0. B1 walks to East quay. Where would you
+send B1 next? Open Available actions to see the choices, then press Step.
+Choose Veteran ×1 to play the other policy from that same position.
+
+Both games run live. The board, fighters and rules are identical. Only the
+opposing policy’s weights change. In Inspect decision, compare the chances
+the two policies gave the same action. At ×1, How the actions scored shows
+which measured features favoured one route over the other.
+
+For an unfamiliar game, clear the seed and start a new fight. Presenter view
+offers another fresh fight when this one ends. Keep the same seed and Reference
+side to compare two policies from the same opening. Match series uses both
+deployments. Stop the server with Ctrl+C. The launcher first tries port 8000
+and chooses a free port if it is busy.
+
+The five Veteran settings multiply its weights by 0, 0.25, 0.5, 0.75 or 1.
+They won 4.1%, 17.4%, 30.0%, 39.8% and 42.9% of their fixed-board games
+against Reference. Each setting played 1,024 games across both seats. The
+five-step result applies to the presentation arena. On the pooled Workshop
+layouts the last increase was uncertain.
+
+To try the Rookie, Regular and Veteran lineup, run
+
+    python3 demo.py
 
 To try the same method on an existing checkpoint, scale one entry into a new file.
 

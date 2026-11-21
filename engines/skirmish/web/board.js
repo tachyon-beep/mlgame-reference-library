@@ -11,7 +11,7 @@ export class Board {
     this.observer = new ResizeObserver(() => this.draw(performance.now()));
     this.observer.observe(canvas);
   }
-  set(state, event = null, animate = true, referenceSide = 0, trail = null) {
+  set(state, event = null, animate = true, referenceSide = 0, trail = null, teamNames = ["West team","East team"]) {
     this.state = state;
     this.possibleMove = null;
     this.event = event;
@@ -19,13 +19,15 @@ export class Board {
     this.trail = trail;
     this.start = performance.now();
     this.duration = animate && !this.reducedMotion.matches ? 460 : 0;
-    const living = state.fighters.filter(f => f.alive).map(f => {
+    const positions=[[],[]];
+    for(const f of state.fighters.filter(f=>f.alive)){
       const node = state.nodes.find(n => same(n.id, f.node));
       const posture=f.seriously_injured?", seriously injured":f.pinned?", pinned":"";
-      return (f.name || f.id) + posture + (f.out_of_ammo?", empty rifle":"") + " at " + (node?.label || f.node);
-    });
+      positions[f.team].push((f.name??f.id)+posture+(f.out_of_ammo?", empty rifle":"")+" at "+(node?.label??f.node));
+    }
+    const rosters=positions.map((members,i)=>teamNames[i]+" has "+(members.join(" and ")||"no fighters on the board"));
     const deployment=referenceSide===1?"Reference deploys east. ":"Reference deploys west. ";
-    this.boardLabel=arenaLabel(state.arena)+". "+deployment+living.join(". ")+(event?". "+event.text:"");
+    this.boardLabel=arenaLabel(state.arena)+". "+deployment+rosters.join(". ")+(event?". "+event.text:"");
     this.canvas.setAttribute("aria-label",this.boardLabel);
     if(trail)this.canvas.setAttribute("aria-describedby","trail-summary");
     else this.canvas.removeAttribute("aria-describedby");

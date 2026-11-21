@@ -9,7 +9,13 @@ async function counts(page, reference, opponent) {
   for (const [count, selector] of expected) {
     const label = page.locator(selector);
     assert.ok(await label.isVisible(), selector);
-    assert.equal(await label.textContent(), count + " on board");
+    const members=await page.locator(selector.replace("-on-board","-squad")+" .fighter-status:not(.out) b").allTextContents();
+    assert.equal(members.length,count);
+    assert.equal(await label.textContent(),count+" on board"+(count?" · "+members.join(", "):""));
+    const owner=await page.locator(selector.replace("-on-board","-name")).innerText();
+    const canvas=await page.getByRole("img",{name:/Fixed demo arena/}).getAttribute("aria-label");
+    const roster=canvas.split(owner+" has ")[1].split(". ")[0];
+    assert.deepEqual(roster.match(/\b[AB][12]\b/g)||[],members);
   }
 }
 
@@ -37,6 +43,7 @@ async function exercise(browser, referenceSide) {
     await at(1);
     await page.locator("#present").click();
     await counts(page, 2, 2);
+    assert.equal(await page.locator("#ref-on-board").innerText(), "2 on board · " + (referenceSide ? "B1, B2" : "A1, A2"));
     for (let i = 2; i <= end; i++) {
       await page.locator("#step").click();
       await at(i);

@@ -12,6 +12,8 @@ To rehearse a late turning point, launch the default lineup, choose Veteran, and
 
 For an opening that feels different under a policy swap, enter 417082001 with Reference west in the scales lineup. At ×1 the opponent shoots at decision eight. At ×0 it does not shoot in the first twenty. Seed 417082004 goes the other way. The predeclared opening study used 256 separate seed blocks and both seats. Its full-minus-zero difference in the frequency of an early shot was 48.2 percentage points (95% interval 43.6 to 53.1).
 
+In Presenter view each policy name shows its surviving fighters. To check a side swap, use Veteran with seed 26884122844852 and Reference east. After decision 89 the scoreboard reads “Reference · 1 on board · B1” and “Veteran · 2 on board · A1, A2”. The accessible board description includes each survivor’s team, position and condition. Both portable archives now introduce the same scales opening as the README.
+
 For the mixed-model comparison, use the named-checkpoint launch in README.rst, seed 1024 and Reference west. After the first move, **Compare policies here** reuses the acting model’s draw for the comparison checkpoint. Linear-half moves B1 to East quay and gym-half holds under either model’s first draw. In 12 complete games, the inspector reconstructed 1,156 draws exactly and identified 50 forced decisions that consumed no draw.
 
 For the training demonstration, use the Gym archive with NumPy and run ``python3 demo.py --lineup gym``. Open **Compare before and after training** and switch between the two stages. Seed 269000061 gives B2 the same seven opening choices. Initially B2 holds. The trained network moves B2 to East quay.

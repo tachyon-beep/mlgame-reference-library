@@ -17,6 +17,8 @@ This non-commercial tech demo asks a practical question for game developers. Can
 
 The second aim is a reusable library of game mechanics for machine-learning experiments. The neutral corpus describes terms, relationships and rules in plain language, with page links into the supplied rulebook so a reviewer can check an interpretation. The longer-term question is whether researchers can use the same mechanics to compare algorithms across games. The live gym implements a selected battle scenario. The corpus also covers rules outside that scenario. Keep this repository private because it contains the source PDF.
 
+The separate `Neutral Rules Wiki <https://chatgpt.com/space/page_7fb17566524c81919bfd14a29a80f046>`_ is the human reader’s introduction. Its counter exercises cover taking turns, moving, shooting, injury and recovery. The private corpus keeps the source links for engineering review.
+
 Handoff for a new session
 -------------------------
 
@@ -34,7 +36,7 @@ Run a battle
 
 From the project directory, run ``python3 demo.py`` and open the local address it prints. The default is http://127.0.0.1:8000. If that port is busy, the launcher selects a free port. Python 3.10 or newer is required. The shipped checkpoints and browser assets run locally with the standard library. Use ``--port 8765`` to choose another port.
 
-For a second laptop, extract ``dist/stand-off-demo.zip`` and run ``python3 demo.py`` inside its folder. The Gym edition is ``dist/stand-off-demo-gym.zip``. It includes the initial and trained networks for use with NumPy. Rebuild either archive with ``python3 scripts/bundle_demo.py --output demo.zip`` and optionally ``--include-gym``.
+For a second laptop, extract ``dist/stand-off-demo.zip`` and follow ``START-HERE.txt`` inside its folder. It starts with the same two live openings described above. The Gym edition is ``dist/stand-off-demo-gym.zip``. It includes the initial and trained networks for use with NumPy. Rebuild either archive with ``python3 scripts/bundle_demo.py --output demo.zip`` and optionally ``--include-gym``.
 
 Select an opponent and click **Fight**. Leave the seed blank for a fresh match, enter a number for a repeatable opening, or click **Use last** before swapping the opponent. The presentation board has fixed deployment positions. The seed reproduces the dice and policy draws. Once two models choose different actions, their battles can consume different dice.
 
