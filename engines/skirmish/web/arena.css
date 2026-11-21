@@ -202,7 +202,8 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 .presenting #available-actions{font-size:clamp(14px,1.2vw,20px)}
 body.presenting{min-height:0}
 .presenting main{width:100%;max-width:none;padding:0}
-.presenting :is(.masthead,.page-heading,.side,footer,.squad,.map-key,.replay-files,.timeline,.injury-events,.replay-message,.trail-summary,#moments,#decisions){display:none}
+.presenting :is(.masthead,.page-heading,.side,footer,.squad,.map-key,.replay-files,.timeline,.injury-events,.replay-message,.trail-totals,#moments,#decisions){display:none}
+.presenting .trail-summary{flex:none;font-size:clamp(13px,1.2vw,19px);line-height:1.3}
 .presenting .layout{display:block}
 .presenting .board-panel{display:flex;flex-direction:column;height:100vh;height:100dvh;border:0;border-radius:0}
 .presenting .scoreboard{flex:none;align-items:center;padding:clamp(12px,2.5vh,28px) clamp(16px,3.2vw,60px);background:#1d2520}

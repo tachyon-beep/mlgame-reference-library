@@ -35,7 +35,7 @@ async function run(){
       if(openingChances)assert.deepEqual(actions,openingChances);else openingChances=actions;
       if(name!=="Hold position")await step(2);
       assert.match(await page.locator("#caption").textContent(),caption);
-      const sampled=page.locator(".decision-pick");
+      const sampled=page.locator(".decision-pick:not(.same-draw)");
       const picked=await page.locator(".choices-list .selected-action span").textContent();
       const explanation="Veteran picked "+picked+". Its chance in this draw was "+chance+". The highest chance was "+highest+".";
       assert.equal(await sampled.textContent(),explanation);

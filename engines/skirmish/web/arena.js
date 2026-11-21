@@ -815,9 +815,14 @@ function movementTrail(state){
   const routeNames={walk:"flat",stairs:"stairs",ladder:"ladder"};
   const totals=Object.entries(counts).filter(([,n])=>n).map(([kind,n])=>routeNames[kind]+" "+n).join(" · ");
   const place=id=>state.nodes.find(n=>same(n.id,id))?.label??id;
-  summary.textContent=latest
-    ?fighter.name+" · "+totals+" | Last "+(latest.kind==="crawl"?"crawl":"move")+" #"+sequence+" · "+place(latest.from)+" → "+place(latest.to)+" ("+routeNames[latest.route]+")"
-    :fighter.name+" at "+place(fighter.node)+" · No moves yet.";
+  const who=fighter.name+(fighter.alive?"":" out of action");
+  if(latest){
+    const detail=document.createElement("span");detail.className="trail-totals";detail.textContent=totals+" | ";
+    const last="Last "+(latest.kind==="crawl"?"crawl":"move")+" #"+sequence+" · "+place(latest.from)+" → "+place(latest.to)+" ("+routeNames[latest.route]+")";
+    summary.replaceChildren(who+" · ",detail,last);
+  }else{
+    summary.textContent=who+(fighter.alive?" at "+place(fighter.node):"")+" · No moves yet.";
+  }
   return {fighter,segments,latest};
 }
 function render(animate=true){
