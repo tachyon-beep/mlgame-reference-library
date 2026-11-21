@@ -3,6 +3,21 @@
 
 Sprint window: 10:17 am to 10:17 pm AEDT on Saturday 21 November 2026 in Sydney (12 hours, ending at 11:17 UTC). The fixed presentation arena, reproducible live matches and common policy interface are the release baseline.
 
+Halt checkpoint, 1:34 pm AEDT
+-----------------------------
+
+The platform sprint paused early at John's request on 21 November. The local demo servers and the three endurance runs stopped. The historical port listings and planned finish times below describe the sprint before the halt.
+
+The default simulation recorded 334 completed matches, the Gym lineup recorded 70, and Chromium recorded 47. The planned evening endurance check remains incomplete. The two offline bundles passed clean-extraction playback and replay verification, the full test environment passed 90 tests, and the requirements register checked 48 entries.
+
+The viewer accepts local linear policy packs. To reproduce the presentation from this checkout::
+
+    python3 demo.py --checkpoint experiments/local_checkpoint_v5/results/candidate.json
+
+Against the same Reference on the fixed demo board, the optional candidate won 1,387 of 2,048 games and Veteran won 893. Candidate losses increased from 157 to 392. The signed-off protocol, weights, paired intervals, held-out maps, and two contrasting example seeds are in experiments/local_checkpoint_v5/. A clean training and evaluation rerun reproduced all three result files byte for byte. The spectator and replay verifier agreed on 1,917 decisions across 24 sampled games.
+
+The arena audit counted 288 distinct physical layouts and 172 distinct movement graphs across the audited datasets. The fixed demo arena and published difficulty tiers remain available in the normal launcher. The independent corpus handoff lives under rules/neutral/.
+
 Verified releases
 -----------------
 
