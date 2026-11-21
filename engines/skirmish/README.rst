@@ -219,6 +219,14 @@ To play a specific checkpoint from the external Gym trainer against the installe
 
 This adds **Local Gym actor** to the ordinary lineup. The setup shows the file, replica and stage, and leaves the held-out figures blank. Use ``516103:initial`` to watch the same replica before training. For a terminal game append ``--play local --seed 42 --output actor-fight.json``. Replay verification needs NumPy and the saved replay file. Continuing a partial match also requires the original actor pack and selected entry.
 
+To inspect a decision made by the trained neural player, launch the Gym archive with NumPy installed::
+
+    python3 demo.py --lineup scales --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained
+
+Choose Veteran ×0, Reference west and seed **131736972230440**. At decision two, A1 takes West barricade (29.1%). The most likely alternative was the ladder to West gantry (21.9%). Under **Inspect decision → How the actions scored**, compare the two actual input rows. Cover contributes +0.442 to the barricade’s score advantage, elevation contributes −0.270 and closing distance contributes +0.112. At decision eight the sampled move had lower odds than Aim. These contributions describe the difference in neural scores for the specified pair. Sampling still decides which action plays.
+
+The neural comparison uses straight-line integrated gradients between the two inputs to allocate their score difference. The calculation interpolates feature values, including binary flags, and is specific to the selected pair and interpolation path. The `original integrated-gradients paper <https://proceedings.mlr.press/v70/sundararajan17a.html>`_ describes the method.
+
 The optional Gym archive includes the Gymnasium adapter and trainer. Its ``START-HERE.txt`` walks through a one-game installation check, a full fit into a new directory, held-out evaluation, and loading the resulting weights in the viewer.
 
 The trainer command ``python3 -m experiments.external_gym.run fit --workers 2 --output /tmp/necro-gym-fit`` writes a directly loadable ``actors.json``. Training requires Gymnasium and NumPy. Spectating a saved network needs only NumPy in addition to Python. Format 1 identifies the registered v5 Gym environment, 32 input features and 16 hidden units. The loader checks that environment’s fixed feature order and validates the selected network’s parameter shapes and values. A pack containing several entries lists its ``replica:stage`` options if you omit ``--policy-key``.

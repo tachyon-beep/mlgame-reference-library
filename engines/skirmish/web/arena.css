@@ -116,6 +116,8 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 #score-details p{margin:4px 0}
 .score-terms{width:100%;border-collapse:collapse;margin:6px 0}
 .score-terms caption,.score-terms th,.score-terms td{text-align:left;padding:4px}
+.neural-terms{overflow-x:auto;max-width:100%}
+.neural-terms td:not(:first-child){white-space:nowrap;font-family:var(--mono)}
 .score-terms caption{color:var(--muted)}
 .score-terms tbody tr{border-top:1px solid var(--line)}
 .score-terms td:nth-child(2){white-space:nowrap;font-family:var(--mono)}

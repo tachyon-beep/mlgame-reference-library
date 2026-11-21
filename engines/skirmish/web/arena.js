@@ -650,22 +650,34 @@ function displayBreakdown(data,pre){
     paragraph(unavailable[data.status]??"Score breakdown unavailable for this decision.");return;
   }
   const direction=value=>value>0?"Higher for selected":value<0?"Higher for alternative":"Equal";
-  paragraph("Net weighted score difference (selected minus alternative) "+signedScore(data.gap)+" · "+direction(data.gap));
+  const neural=data.method==="integrated_gradients";
+  if(neural){
+    paragraph("Neural log-score difference (selected minus alternative) "+signedScore(data.gap)+" · "+direction(data.gap));
+    paragraph("We use integrated gradients to split the log-score difference among the inputs. We follow a straight line from the alternative inputs to the selected inputs, including fractional values between them. Positive contributions favour the selected action. The policy samples at random using the displayed chances.");
+  }else paragraph("Net weighted score difference (selected minus alternative) "+signedScore(data.gap)+" · "+direction(data.gap));
   if(!data.terms.length){paragraph("The two actions have identical input features.");return}
   const table=document.createElement("table");table.className="score-terms";
-  table.createCaption().textContent="Weighted contributions to the score difference";
+  table.createCaption().textContent=neural?"Input values and contributions to the neural log-score difference":"Weighted contributions to the score difference";
   const header=table.createTHead().insertRow();
-  for(const label of ["Feature","Contribution","Direction"]){
+  for(const label of neural?["Feature","Selected input","Alternative input","Contribution"]:["Feature","Contribution","Direction"]){
     const cell=document.createElement("th");cell.scope="col";cell.textContent=label;header.append(cell);
   }
   const body=table.createTBody();
   for(const term of data.terms){
     const row=body.insertRow(),feature=term.feature;
     row.insertCell().textContent=scoreFeatures[feature]??(feature[0].toUpperCase()+feature.slice(1).replaceAll("_"," "));
+    if(neural){
+      row.insertCell().textContent=term.chosen_value;
+      row.insertCell().textContent=term.alternative_value;
+    }
     row.insertCell().textContent=signedScore(term.contribution);
-    row.insertCell().textContent=direction(term.contribution);
+    if(!neural)row.insertCell().textContent=direction(term.contribution);
   }
-  area.append(table);
+  if(neural){
+    const region=document.createElement("div");region.className="neural-terms";region.tabIndex=0;
+    region.setAttribute("role","region");region.setAttribute("aria-label","Neural score contributions");
+    region.append(table);area.append(region);
+  }else area.append(table);
 }
 function closeBreakdown(){
   breakdownRequest?.abort();breakdownRequest=null;

@@ -111,3 +111,12 @@ Identifying the player during a live game
 ----------------------------------------
 
 With Reference west against Veteran ×0.5, seed 15166056097032 opened with A1 aiming under both the Rookie and Veteran player checkpoints. The two models assigned that choice 13.4% and 9.5% respectively, but the old Presenter looked identical. Custom live player games now show the checkpoint key under Reference on the scoreboard. The setup still holds the full fingerprint. An imported replay omits the local key; it must be established again if the game continues live. The checks covered both deployments, phone and desktop, long keys, refresh and stale continuation metadata. To reproduce the comparison, run the scales lineup with ``--reference-checkpoint experiments/middle_v5/results/policies.json --reference-key rookie``, then with ``--reference-key veteran``.
+
+What the trained Gym player scored
+----------------------------------
+
+The 30-minute Gym rehearsal began on release ``a6c5e24`` with seed 131736972230440. Reference west used Gym actor ``516101:trained`` and Veteran ×0 played east. The full 116-decision first game drew at the round limit, and its live export matched an independent headless replay exactly. Its earlier inspector showed the selected and alternative probabilities. The current archives add the two input values and their straight-line integrated-gradients contributions when the recorded network and numerical precision support them.
+
+At decision two, A1 chose West barricade over the West gantry alternative (29.07% vs 21.88%). Cover (+0.442) and closing (+0.112) favoured the sampled route. Elevation (−0.270) favoured the alternative. Their sum is +0.284 log-score units. At eight, A1 went to West stairwell (9.09%) while Aim had 17.87%; the table sums to −0.675. The signs and units describe how the two scores compare under this particular feature interpolation. The stochastic action uses the whole legal menu.
+
+An independent 48-node quadrature in a cleanly extracted Gym archive reproduced the feature contributions for all 68 eligible Reference decisions in the actual live export (largest absolute term difference below 3.34e−16). Two of those comparisons had identical rows, and two further decisions had only one legal action. Chromium exercised #2 and #8 from live play and replay import at 390px; 179 tests passed. The README gives the exact live launch command.

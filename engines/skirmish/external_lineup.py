@@ -133,6 +133,19 @@ def from_descriptor(document):
     return NetworkPolicy(np, actor, seed, stage, document["checkpoint_sha256"], checksum)
 
 
+def _tanh_slope(a, b):
+    """Mean sech² along a hidden-unit segment, stable near equality and saturation."""
+    if a < 0 < b or b < 0 < a:
+        return (math.tanh(b) - math.tanh(a)) / (b - a)
+    lo, hi = sorted((abs(a), abs(b)))
+    width = hi - lo
+    near = math.exp(-2 * lo)
+    if width == 0:
+        return 4 * near / (1 + near)**2
+    # tanh(t) = (1-exp(-2t))/(1+exp(-2t)) on the nonnegative half-line.
+    return 2 * near * (-math.expm1(-2 * width) / width) / ((1 + near) * (1 + math.exp(-2 * hi)))
+
+
 class NetworkPolicy:
     rules_version = 5
 
@@ -159,7 +172,7 @@ class NetworkPolicy:
             "parameters": self._actor.export(),
         }
 
-    def _score(self, game):
+    def _evaluate(self, game):
         if game.rules_version != self.rules_version:
             raise ValueError("The Gym network lineup requires rules v5")
         actions = game.legal_actions()
@@ -171,9 +184,51 @@ class NetworkPolicy:
         features[: len(actions)] = [game.features(action) for action in actions]
         mask = self._np.zeros(SLOTS, dtype=self._np.int8)
         mask[: len(actions)] = 1
-        _, _, _, probabilities = self._actor.forward({"features": features, "action_mask": mask})
+        return actions, self._actor.forward({"features": features, "action_mask": mask})
+
+    def _score(self, game):
+        actions, (_, _, _, probabilities) = self._evaluate(game)
         choices = [{"action": action, "probability": float(p)} for action, p in zip(actions, probabilities)]
         return actions, probabilities, choices
+
+    def score_contrast(self, game, chosen, alternative):
+        """Integrated gradients of the row score from the alternative to the chosen row."""
+        np = self._np
+        actions, (_, rows, hidden, probabilities) = self._evaluate(game)
+        i, j = (actions.index(entry["action"]) for entry in (chosen, alternative))
+        p, q = float(probabilities[i]), float(probabilities[j])
+        if p == 0 or q == 0 or p != chosen["probability"] or q != alternative["probability"]:
+            return {"status": "numeric_limit"}
+        matrix, bias, output = self._actor.params
+        # Above this threshold actor.forward may switch to exact affine arithmetic.
+        # A regular floating-point path cannot explain those fallback scores reliably.
+        if any(np.max(np.abs(arr)) >= 2**23 for arr in (rows, matrix, bias, output)):
+            return {"status": "numeric_limit"}
+        x, y = rows[i], rows[j]
+        delta = x - y
+        z = rows @ matrix + bias
+        slopes = np.array([_tanh_slope(float(a), float(b)) for a, b in zip(z[i], z[j])])
+        coefficients = slopes * output
+        contributions = delta * (matrix @ coefficients)
+        gap = float((hidden[i] - hidden[j]) @ output)
+        observed = math.log(p) - math.log(q)
+        tolerance = 1e-12 * max(1., abs(gap))
+        # Bound the scale of cancellation inside and across feature contributions.
+        magnitude = float(abs(delta) @ (abs(matrix) @ abs(coefficients)))
+        summed = math.fsum(contributions)
+        # Endpoint rounding also affects the integrated slope. Since
+        # |d(log sech²)/dz| <= 2, large affine cancellation can invalidate terms
+        # even when their signed sum happens to agree with the score difference.
+        affine_scale = float(np.max(np.maximum(abs(x), abs(y)) @ abs(matrix) + abs(bias)))
+        if (math.ulp(1.) * 32 * (1 + 2 * affine_scale) * magnitude > tolerance or
+                (summed > 0) != (p > q) or (summed < 0) != (p < q) or
+                (gap > 0) != (p > q) or (gap < 0) != (p < q) or
+                abs(gap - observed) > tolerance or abs(summed - gap) > tolerance):
+            return {"status": "numeric_limit"}
+        terms = [dict(feature=name, chosen_value=float(x[k]), alternative_value=float(y[k]),
+                      contribution=float(contributions[k]))
+                 for k, name in enumerate(game.feature_names) if delta[k] != 0]
+        return {"status": "ok", "method": "integrated_gradients", "gap": gap, "terms": terms}
 
     def distribution(self, game):
         return self._score(game)[2]

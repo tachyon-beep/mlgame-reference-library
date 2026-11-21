@@ -56,9 +56,9 @@ async function run(){
     await page.route("**/breakdown",async route=>{const response=await route.fetch();seen();await gate;await route.fulfill({response}).catch(()=>{})},{times:1});
     await scores.click();await caught;await slider.fill("2");resume();
     assert.ok(await detail.isHidden());await scores.click();await table.waitFor();assert.match(await detail.innerText(),/\+2.205/);
-    for(const [path,n,status,text] of [[old,1,"unknown_model","no policy weights"],[net,3,"nonlinear","neural network"],[extreme,1,"numeric_limit","Numerical precision"]]){
+    for(const [path,n,status,text] of [[old,1,"unknown_model","no policy weights"],[net,3,"ok","Neural log-score difference"],[extreme,1,"numeric_limit","Numerical precision"]]){
       if(!path)continue;await archive(await fs.readFile(path),n);await ask(status);
-      assert.ok((await detail.innerText()).includes(text));assert.equal(await table.count(),0);
+      assert.ok((await detail.innerText()).includes(text));assert.equal(await table.count(),status==="ok"?1:0);
       if(status==="unknown_model")assert.ok(!(await detail.innerText()).includes("%"));
     }
     console.log("Verified weighted scores against exact selected/alternative actions, ties, forced decisions, archives, unloaded/failed/stale requests, keyboard and narrow layout.");

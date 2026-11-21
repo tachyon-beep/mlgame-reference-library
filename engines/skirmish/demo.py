@@ -347,6 +347,8 @@ def score_breakdown(game, model, action, choices, sequence, reference_side, oppo
     if alternative is None:
         return {**result, "status": "only_action"}
     result["alternative"] = {**alternative, "action": alternative["action"].copy()}
+    if result["model"]["type"] == "numpy_tanh_v1":
+        return {**result, **model.score_contrast(game, result["chosen"], result["alternative"])}
     if result["model"]["type"] != "linear":
         return {**result, "status": "nonlinear"}
 

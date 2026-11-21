@@ -124,18 +124,91 @@ class ScoreBreakdownTests(unittest.TestCase):
         self.assertEqual(old_result["terms"], [])
 
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy required for the Gym actor")
-    def test_nonlinear_actor_retains_probabilities_without_a_linear_breakdown(self):
-        gym, _ = lineup_for(5, "gym")
-        match = Match("trained", 11, gym, rules_version=5)
-        frame = match.advance(None)
-        result = match.breakdown(1)
-        self.assertEqual(result, replay_breakdown(match.replay(), 1))
-        self.assertEqual(result["model"]["type"], "numpy_tanh_v1")
-        self.assertEqual(result["status"], "nonlinear")
-        self.assertIn(result["chosen"], frame["choices"])
-        self.assertIn(result["alternative"], frame["choices"])
-        self.assertIsNone(result["gap"])
-        self.assertEqual(result["terms"], [])
+    def test_verified_gym_contrast_agrees_with_integration_and_recorded_odds(self):
+        import numpy as np
+        from demo import replay_observation
+        from pathlib import Path
+        pack = Path(__file__).resolve().parent / "experiments/external_gym/results/actors.json"
+        models, _ = lineup_for(5, "scales", reference_checkpoint=pack, reference_key="516101:trained")
+        match = Match("scale_0", 131736972230440, models, rules_version=5)
+        for _ in range(8):
+            match.advance(None)
+        replay = match.replay()
+        before = json.dumps(replay)
+        matrix, bias, output = map(np.asarray, replay["models"][0]["parameters"])
+        points, weights = np.polynomial.legendre.leggauss(64)
+        for seq, target, alt, expected in ((2,"west","north",.2840645653485194),
+                                         (8,"ramp",None,-.6754315014939916)):
+            result = match.breakdown(seq)
+            self.assertEqual(result, replay_breakdown(replay, seq))
+            self.assertEqual((result["status"],result["method"]), ("ok","integrated_gradients"))
+            self.assertEqual(result["chosen"]["action"]["target"],target)
+            self.assertEqual(result["alternative"]["action"]["target"],alt)
+            self.assertAlmostEqual(result["gap"], expected, places=13)
+            self.assertAlmostEqual(result["gap"], math.log(result["chosen"]["probability"]) -
+                                   math.log(result["alternative"]["probability"]), places=13)
+            obs = replay_observation(replay, seq)
+            y, x = (np.asarray(obs["features"][obs["actions"].index(result[key]["action"])])
+                    for key in ("alternative","chosen"))
+            path = y + (points[:,None]+1)/2*(x-y)
+            gradients = ((1-np.tanh(path @ matrix + bias)**2)*output) @ matrix.T
+            numerical = (x-y)*(weights @ gradients)/2
+            terms = {t["feature"]: t for t in result["terms"]}
+            self.assertEqual(set(terms), {f for f,a,b in zip(obs["feature_names"],x,y) if a != b})
+            for i, feature in enumerate(obs["feature_names"]):
+                if feature in terms:
+                    self.assertNotIn("weight",terms[feature])
+                    self.assertAlmostEqual(terms[feature]["contribution"],numerical[i], places=13)
+            self.assertTrue(any(t["contribution"] > 0 for t in terms.values()))
+            self.assertTrue(any(t["contribution"] < 0 for t in terms.values()))
+        self.assertEqual(json.dumps(match.replay()),before)
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy required for the Gym actor")
+    def test_gym_identical_quantized_rows_zero_hidden_difference_and_numeric_limits(self):
+        import numpy as np
+        from experiments.external_gym.actor import MaskedActor
+        from external_lineup import NetworkPolicy
+        from engine import feature_names
+
+        def compare(chosen, other, w, bias=0, out=1):
+            rows = [chosen+[0.]*(32-len(chosen)), other+[0.]*(32-len(other))]
+            actions = [dict(fighter=i,kind="hold",target=None) for i in (0,1)]
+            class Position:
+                turn, rules_version = 0,5
+                feature_names = feature_names_list
+                def legal_actions(self):
+                    return actions
+                def features(self, a):
+                    return rows[a["fighter"]]
+            matrix = np.zeros((32,16))
+            matrix[:len(w),0] = w
+            offsets = np.zeros(16)
+            offsets[0] = bias
+            outputs = np.zeros(16)
+            outputs[0] = out
+            actor = NetworkPolicy(np, MaskedActor((matrix,offsets,outputs)), 1, "trained", "0"*64,"1"*64)
+            game = Position()
+            return score_breakdown(game, actor, actions[0], actor.distribution(game), 1, 0, "test")
+
+        feature_names_list = feature_names(5)
+        same = compare([1+1e-9], [1.], [2.])
+        self.assertEqual((same["status"],same["gap"],same["terms"]), ("ok",0,[]))
+        # The path holds one hidden unit at z=1 while two opposing coordinates vary.
+        tied = compare([1.,0.], [0.,1.], [1.,1.])
+        self.assertEqual(tied["status"],"ok")
+        expected = 1/math.cosh(1.)**2
+        self.assertAlmostEqual(tied["terms"][0]["contribution"], expected)
+        self.assertAlmostEqual(tied["terms"][1]["contribution"], -expected)
+        # Close affine endpoints around z=1 retain the small coordinate's gradient.
+        near = compare([1.,1e-12], [1.,0.], [1.,1.])
+        self.assertEqual(near["status"], "ok")
+        self.assertTrue(math.isclose(near["terms"][0]["contribution"],
+                                    float(np.float32(1e-12))*expected, rel_tol=2e-12))
+        # At saturation float64 tanh and softmax tie while true gradients are nonzero.
+        for args in (([1.],[0.],[1.],25,1), ([1.],[-1.],[1.],0,1000), ([1.],[0.],[1e30]), ([1.,0.],[0.,1.],[1e6,1e6],-1e6,1e6)):
+            limited = compare(*args)
+            self.assertEqual((limited["status"],limited["gap"],limited["terms"]), ("numeric_limit",None,[]))
+            json.dumps(limited,allow_nan=False)
 
     def test_extreme_finite_weights_and_numerically_lost_or_saturated_differences(self):
         class Position:
