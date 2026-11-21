@@ -105,6 +105,14 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 .fighter-status.active,.fighter-status.aimed{border-color:#a5b68b;color:var(--lime)}
 .fighter-status.out{color:#a9aaa3;border-color:#444c44}.fighter-status.out b{text-decoration:line-through}
 .choice-heading{font-family:var(--mono);font-size:11px;color:var(--white);margin:9px 0 5px}
+#breakdown{margin:9px 0}
+#score-details{line-height:1.45;overflow-wrap:anywhere}
+#score-details p{margin:4px 0}
+.score-terms{width:100%;border-collapse:collapse;margin:6px 0}
+.score-terms caption,.score-terms th,.score-terms td{text-align:left;padding:4px}
+.score-terms caption{color:var(--muted)}
+.score-terms tbody tr{border-top:1px solid var(--line)}
+.score-terms td:nth-child(2){white-space:nowrap;font-family:var(--mono)}
 .decision-pick{color:var(--white);font-size:14px;line-height:1.45;margin:8px 0}
 .choice-note{color:#f1d18d}
 .choices-list{list-style:none;margin:0;padding:0}

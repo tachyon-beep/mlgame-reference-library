@@ -76,13 +76,18 @@ The five-step result applies to the presentation arena. On the pooled
 Workshop layouts the last increase was uncertain.
 Try seed 11 with Reference west. Both ×0 and ×1 move B1 to East quay first.
 At decision two ×0 holds and ×1 walks to East barricade. Inspect the decision
-to see the probability of that move rise from 20.0% to 81.4%.
+to see the probability of that move rise from 20.0% to 81.4%. For ×1,
+choose How the actions scored to see what cover, distance and elevation
+contributed. In Presenter view, a finished battle offers a new live fight
+against the next opponent on a fresh seed.
 
 To try the same method on an existing checkpoint, scale one entry into a new file.
 
     python3 scale_checkpoint.py experiments/local_checkpoint_v5/results/candidate.json --scale 0.5 --output half-candidate.json
-    python3 demo.py --checkpoint half-candidate.json
+    python3 demo.py --add-opponent Full experiments/local_checkpoint_v5/results/candidate.json --add-opponent Half half-candidate.json
 
+Choose Full and Half from the same opponent picker. Keep seed 11 and
+Reference west for both games to compare their second decisions.
 Use --policy-key to select an entry from a pack containing several models.
 Scaling a linear policy needs only Python. The Gym actor format needs NumPy.
 Measure the new matchup with Match series before assigning it a difficulty label.

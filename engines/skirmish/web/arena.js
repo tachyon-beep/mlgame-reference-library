@@ -10,7 +10,7 @@ const scaleOpeningIdentity="48e66c0b48c826ee496ca639aa1e0df965bafa43188e8d853d57
 let trailFighter="",trailRoster;
 let policies, preview, timer, generation=0, busy=false, starting=false, cursorRevision=0;
 let importRequest=0, importController, continuing=false, observationRequest;
-let momentSearch, linkedDecision, seriesBinding;
+let momentSearch, linkedDecision, seriesBinding, breakdownFrame, breakdownRequest;
 const current=()=>match.frames[match.index];
 const head=()=>match.frames.length-1;
 const same=(a,b)=>String(a)===String(b);
@@ -400,7 +400,96 @@ $("available-actions").ontoggle=()=>{
     controls();
   }
 };
+const scoreFeatures={
+  bias:"Constant",hit_chance:"Chance to hit",height:"Elevation",closing:"Closing distance to nearest enemy",
+  enemy_in_range:"Opponents in range and sight",incoming:"Incoming hit chance",crossfire:"Shared line of fire",
+  actor_pinned:"Fighter pinned",target_pinned:"Target pinned",actor_serious:"Fighter seriously injured",
+  target_serious:"Target seriously injured",wound_chance:"Chance to wound",choose_injury:"Choose a recovery die",
+  recovery_survives:"Recovery keeps fighter on board",recovery_mobile:"Recovery restores mobility",
+  ally_aid_position:"Position to assist an ally",aim_shot_opportunity:"Shot opportunity after aiming",
+  move_shot_opportunity:"Shot opportunity after moving",reload_shot_opportunity:"Shot opportunity after reloading",
+  actor_out_of_ammo:"Fighter has an empty rifle",target_out_of_ammo:"Target has an empty rifle"
+};
+function signedScore(value){
+  if(value===0)return "0.000";
+  const magnitude=Math.abs(value);
+  return (value>0?"+":"−")+(magnitude<0.0005||magnitude>=1e6?magnitude.toExponential(2):magnitude.toFixed(3));
+}
+function displayBreakdown(data,pre){
+  const area=$("score-details");area.replaceChildren();
+  function paragraph(text){
+    const row=document.createElement("p");row.textContent=text;area.append(row);
+  }
+  function describe(item){
+    const f=pre.fighters.find(f=>same(f.id,item.action.fighter));
+    const chance=item.probability==null?"":" · "+percentText(item.probability)+" chance";
+    return (f?.name??item.action.fighter)+" · "+describeAction(item.action,pre)+chance;
+  }
+  paragraph("Selected — "+describe(data.chosen));
+  if(data.alternative)paragraph("Most likely alternative — "+describe(data.alternative));
+  const unavailable={
+    only_action:"This was the only legal action.",
+    unknown_model:"This recording has no policy weights or selection probabilities for this decision.",
+    nonlinear:"This neural network does not have additive per-feature score contributions.",
+    numeric_limit:"Numerical precision prevents a reliable per-feature score breakdown for this decision."
+  };
+  if(data.status!=="ok"){
+    paragraph(unavailable[data.status]??"Score breakdown unavailable for this decision.");return;
+  }
+  const direction=value=>value>0?"Higher for selected":value<0?"Higher for alternative":"Equal";
+  paragraph("Net weighted score difference (selected minus alternative) "+signedScore(data.gap)+" · "+direction(data.gap));
+  if(!data.terms.length){paragraph("The two actions have identical input features.");return}
+  const table=document.createElement("table");table.className="score-terms";
+  table.createCaption().textContent="Weighted contributions to the score difference";
+  const header=table.createTHead().insertRow();
+  for(const label of ["Feature","Contribution","Direction"]){
+    const cell=document.createElement("th");cell.scope="col";cell.textContent=label;header.append(cell);
+  }
+  const body=table.createTBody();
+  for(const term of data.terms){
+    const row=body.insertRow(),feature=term.feature;
+    row.insertCell().textContent=scoreFeatures[feature]??(feature[0].toUpperCase()+feature.slice(1).replaceAll("_"," "));
+    row.insertCell().textContent=signedScore(term.contribution);
+    row.insertCell().textContent=direction(term.contribution);
+  }
+  area.append(table);
+}
+function closeBreakdown(){
+  breakdownRequest?.abort();breakdownRequest=null;
+  $("score-toggle").setAttribute("aria-expanded","false");
+  $("score-details").hidden=true;$("score-details").replaceChildren();
+}
+async function loadBreakdown(){
+  const frame=current(),sequence=match.index;
+  if(!$("decisions").open||$("score-details").hidden||!frame?.event||breakdownRequest)return;
+  stop();
+  const pre=match.frames[sequence-1].state;
+  if(frame.scoreBreakdown){displayBreakdown(frame.scoreBreakdown,pre);return}
+  const controller=breakdownRequest=new AbortController();
+  $("score-details").textContent="Loading scores…";
+  try{
+    const archived=match.imported;
+    const source=archived?"/api/replays":"/api/matches/"+encodeURIComponent(match.id);
+    const data=await api(source+"/decisions/"+sequence+"/breakdown",archived?.source,
+      AbortSignal.any([controller.signal,AbortSignal.timeout(60000)]));
+    if(controller!==breakdownRequest||current()!==frame||$("score-details").hidden)return;
+    if(data.sequence!==sequence||data.side!==frame.event.team||actionKey(data.chosen.action)!==actionKey(frame.event))
+      throw new Error("Unexpected recorded decision");
+    frame.scoreBreakdown=data;displayBreakdown(data,pre);
+  }catch(e){
+    if(controller!==breakdownRequest||current()!==frame||$("score-details").hidden)return;
+    const area=$("score-details");area.textContent="Could not load scores. "+e.message+" ";
+    const retry=document.createElement("button");retry.type="button";retry.className="secondary";
+    retry.textContent="Retry score breakdown";retry.onclick=loadBreakdown;area.append(retry);
+  }finally{if(breakdownRequest===controller)breakdownRequest=null}
+}
+$("score-toggle").onclick=()=>{
+  if(!$("score-details").hidden){closeBreakdown();return}
+  $("score-details").hidden=false;$("score-toggle").setAttribute("aria-expanded","true");loadBreakdown();
+};
+$("decisions").ontoggle=()=>{if(!$("decisions").open)closeBreakdown()};
 function renderChoices(frame){
+  if(frame!==breakdownFrame){closeBreakdown();breakdownFrame=frame}
   const el=$("choice-content");el.replaceChildren();
   const observation=$("observation");
   observation.hidden=(!match.id&&!match.imported?.source)||!frame?.event;
@@ -458,7 +547,7 @@ function renderChoices(frame){
       summary.textContent=team+" picked "+choice+". It was the only legal action.";
     }else{
       const chance=percentText(picked.probability),highest=percentText(ranked[0].probability);
-      summary.textContent=team+" picked "+choice+". It had a "+chance+" chance in this draw."+
+      summary.textContent=team+" picked "+choice+". Its chance in this draw was "+chance+"."+
         (chance!==highest?" The highest chance was "+highest+".":"");
     }
     el.prepend(summary);

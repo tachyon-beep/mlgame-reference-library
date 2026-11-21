@@ -37,7 +37,7 @@ async function run(){
       assert.match(await page.locator("#caption").textContent(),caption);
       const sampled=page.locator(".decision-pick");
       const picked=await page.locator(".choices-list .selected-action span").textContent();
-      const explanation="Veteran picked "+picked+". It had a "+chance+" chance in this draw. The highest chance was "+highest+".";
+      const explanation="Veteran picked "+picked+". Its chance in this draw was "+chance+". The highest chance was "+highest+".";
       assert.equal(await sampled.textContent(),explanation);
       if(name==="Hold position"){
         await page.getByLabel("Compare policies here").selectOption("rookie");

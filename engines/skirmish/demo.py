@@ -9,6 +9,7 @@ import secrets
 from array import array
 from collections import OrderedDict
 from dataclasses import dataclass
+from fractions import Fraction
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -277,6 +278,59 @@ class Match:
         game = self.before_decision(sequence)
         return {"sequence": sequence, "policy": policy_id, "choices": probabilities(game, models[policy_id])}
 
+    def breakdown(self, sequence):
+        game = self.before_decision(sequence)
+        with self.lock:
+            record = self.history[sequence - 1]
+        return score_breakdown(game, self.models[game.turn], record["action"], record["choices"],
+                               sequence, self.reference_side, self.opponent)
+
+
+def score_breakdown(game, model, action, choices, sequence, reference_side, opponent):
+    """Describe a recorded draw versus its most probable unpicked legal action."""
+    policy = "reference" if game.turn == reference_side else opponent
+    result = dict(sequence=sequence, side=game.turn, policy=policy, model=model_provenance(model),
+                  chosen={"action": action.copy(), "probability": None}, alternative=None,
+                  status="unknown_model", gap=None, terms=[])
+    if model is None or choices is None:
+        return result
+    result["chosen"]["probability"] = next(c["probability"] for c in choices if c["action"] == action)
+    alternative = max((c for c in choices if c["action"] != action), key=lambda c: c["probability"], default=None)
+    if alternative is None:
+        return {**result, "status": "only_action"}
+    result["alternative"] = {**alternative, "action": alternative["action"].copy()}
+    if result["model"]["type"] != "linear":
+        return {**result, "status": "nonlinear"}
+
+    chosen_row, other_row = game.features(action), game.features(alternative["action"])
+    terms = []
+    total = Fraction(0)
+    try:
+        for feature, chosen, other, weight in zip(game.feature_names, chosen_row, other_row, model, strict=True):
+            if chosen == other:
+                continue
+            # Work from the raw engine inputs. A common offset can overflow the
+            # individual scores, and opposing terms can cancel across features.
+            term = Fraction(weight) * (Fraction(chosen) - Fraction(other))
+            total += term
+            terms.append(dict(feature=feature, chosen_value=chosen, alternative_value=other,
+                              weight=weight, contribution=float(term)))
+        gap = float(total)
+        display_sum = math.fsum(t["contribution"] for t in terms)
+        chosen_p, other_p = result["chosen"]["probability"], alternative["probability"]
+        # Check the actual sampler output as well. Straight dot products can
+        # round small distinctions away before softmax, even when both are finite.
+        observed_gap = math.log(chosen_p) - math.log(other_p)
+        same_order = (total > 0) == (chosen_p > other_p) and (total < 0) == (chosen_p < other_p)
+        if (same_order
+                and math.isclose(gap, observed_gap, rel_tol=1e-12, abs_tol=1e-12)
+                and math.isclose(gap, display_sum, rel_tol=1e-12, abs_tol=1e-12)):
+            return {**result, "status": "ok", "gap": gap, "terms": terms}
+    except (OverflowError, ValueError):
+        # An unrepresentable contribution, or a probability rounded to zero.
+        pass
+    return {**result, "status": "numeric_limit"}
+
 
 def export_observation(game, sequence):
     observation = action_observation(game)
@@ -379,7 +433,7 @@ def _verified_prefix(replay, *, keep_history, decision_at=None, capture=None):
             if action is None:
                 raise ValueError(f"Decision {i}: illegal action")
         if i == decision_at:
-            decision_result = capture(game, models[side], choices)
+            decision_result = capture(game, models[side], choices, action)
         event = game.step(action)
         if not same_json(event, record["event"]):
             raise ValueError(f"Decision {i}: different outcome")
@@ -419,7 +473,14 @@ def _verified_decision(replay, sequence, capture):
 
 
 def replay_observation(replay, sequence):
-    return _verified_decision(replay, sequence, lambda game, model, choices: export_observation(game, sequence))
+    return _verified_decision(replay, sequence, lambda game, model, choices, action: export_observation(game, sequence))
+
+
+def replay_breakdown(replay, sequence):
+    def capture(game, model, choices, action):
+        return score_breakdown(game, model, action, choices, sequence, replay.get("reference_side", 0), replay["opponent"])
+
+    return _verified_decision(replay, sequence, capture)
 
 
 def inspect_replay(replay):
@@ -685,7 +746,7 @@ class Server(ThreadingHTTPServer):
         if expected_sha != installed["model_sha256"]:
             raise ApiError(409, "The selected installed model changed. Refresh the arena and reopen the replay.")
 
-        def compare(game, actor, recorded_choices):
+        def compare(game, actor, recorded_choices, action):
             if actor is None or not recorded_choices:
                 raise ValueError("This replay has no recorded policy identity or probabilities")
             if game.rules_version != self.rules_version:
@@ -775,9 +836,11 @@ class Handler(BaseHTTPRequestHandler):
                 match = self.server.match(parts[2])
                 return self.respond(match.replay(), filename=f"stand-off-{match.seed}.json")
             if (len(parts) == 6 and parts[:2] == ["api", "matches"]
-                    and parts[3] == "decisions" and parts[5] in ("compare", "observation")):
+                    and parts[3] == "decisions" and parts[5] in ("compare", "observation", "breakdown")):
                 match = self.server.match(parts[2])
                 sequence = int(parts[4])
+                if parts[5] == "breakdown":
+                    return self.respond(match.breakdown(sequence))
                 if parts[5] == "observation":
                     return self.respond(export_observation(match.before_decision(sequence), sequence),
                                         filename=f"decision-{match.seed}-{sequence}.json")
@@ -796,9 +859,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(_verify_series_fixtures(document, self.server.models, catalog))
             if parts == ["api", "series", "fixture"]:
                 return self.respond(self.server.series_fixture(self.request_body(limit=MAX_SERIES_BYTES)))
-            if len(parts) == 5 and parts[:3] == ["api", "replays", "decisions"] and parts[4] in ("compare", "observation"):
+            if (len(parts) == 5 and parts[:3] == ["api", "replays", "decisions"]
+                    and parts[4] in ("compare", "observation", "breakdown")):
                 sequence = int(parts[3])
                 replay = self.request_body(limit=MAX_REPLAY_BYTES)
+                if parts[4] == "breakdown":
+                    return self.respond(replay_breakdown(replay, sequence))
                 if parts[4] == "compare":
                     query = parse_qs(url.query)
                     policy = query.get("policy", [""])[0]

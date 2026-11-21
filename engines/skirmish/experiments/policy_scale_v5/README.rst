@@ -74,6 +74,28 @@ barricade and 2.6% on Hold, and B1 advances. This opening was selected by
 comparing the first two actions in ascending seed order. The final result
 played no part in its selection.
 
+Why did the barricade score higher?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+At decision two on seed 11, inspect Veteran ×1's sampled move to East
+barricade alongside the next most probable move, East gantry. The model
+assigned 81.4% to the barricade and 9.0% to the gantry.
+
+==========================  ===================  ===============  =====================
+Feature                     East barricade       East gantry      Score difference
+==========================  ===================  ===============  =====================
+Destination in cover        Yes                  No               +2.222
+Links closer to enemy       1                    0                +0.497
+Elevation                   0                    1                −0.513
+==========================  ===================  ===============  =====================
+
+The linear policy scores each legal action by multiplying its feature values
+by the learned weights and adding the products. Both actions are moves, so
+that part cancels. The barricade's net advantage of 2.205 score units makes
+it about 9.07 times as likely to be sampled as the gantry. The five-action
+menu determines each move's percentage. These numbers tell you what changed
+the scores. B1 can still take either route.
+
 Follow B1 past the opening
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
