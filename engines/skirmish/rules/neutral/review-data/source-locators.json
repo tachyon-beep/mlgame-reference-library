@@ -2450,6 +2450,7 @@
     "17": "Doors"
   },
   "m.passing_hazard_hit": {
+    "7": "Characteristics Checks (continued from p6)",
     "39": "Walls of Spines"
   },
   "m.patrol_base_assault": {
@@ -4252,10 +4253,14 @@
     "337": "Victory"
   },
   "m.timed_hazard_reduce": {
+    "7": "Characteristics Checks (continued from p6)",
+    "23": "Disarm (Double)",
     "37": "Unexploded Ordnance"
   },
   "m.timed_hazard_resolve": {
-    "37": "Unexploded Ordnance"
+    "7": "Characteristics Checks (continued from p6)",
+    "37": "Unexploded Ordnance",
+    "47": "Injury Dice"
   },
   "m.timed_hazard_tick": {
     "37": "Unexploded Ordnance"
