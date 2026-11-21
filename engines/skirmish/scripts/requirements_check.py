@@ -28,10 +28,15 @@ def source_pages(citation):
     return pages
 
 
-def evidence(rows):
-    tests, files = {}, set()
+def mechanic_ids():
     corpus = ROOT / "rules" / "neutral" / "mechanics.json"
-    mechanics = {record["id"] for record in json.loads(corpus.read_text(encoding="utf-8"))["mechanics"]}
+    return {record["id"] for record in json.loads(corpus.read_text(encoding="utf-8"))["mechanics"]}
+
+
+def evidence(rows, mechanics=None):
+    tests, files = {}, set()
+    if mechanics is None:
+        mechanics = mechanic_ids()
     loader = unittest.TestLoader()
     for row in rows:
         links = row["Neutral mechanics"].split()
@@ -56,7 +61,9 @@ def evidence(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="*", metavar="ID", help="e.g. R25 or D15; omit to check all evidence")
-    parser.add_argument("--page", type=int, help="look up engineering requirements and demo adaptations citing this PDF page")
+    lookup = parser.add_mutually_exclusive_group()
+    lookup.add_argument("--page", type=int, help="look up requirements and demo adaptations citing this PDF page")
+    lookup.add_argument("--mechanic", metavar="ID", help="look up requirements that explicitly reference a neutral mechanic")
     parser.add_argument("--run", action="store_true", help="execute the matching Python acceptance tests")
     args = parser.parse_args()
     rows = read_register()
@@ -70,13 +77,25 @@ def main():
         if not rows:
             print(f"No engineering requirement or demo adaptation cites PDF page {args.page} in this register.")
             return 0
+    mechanics = mechanic_ids()
+    if args.mechanic is not None:
+        if args.ids:
+            parser.error("Use --mechanic with a single neutral rule ID and no requirement IDs")
+        if args.mechanic not in mechanics:
+            parser.error(f"Unknown neutral mechanic: {args.mechanic}")
+        rows = [row for row in rows if args.mechanic in row["Neutral mechanics"].split()]
+        if not rows:
+            print(f"No engineering requirement in this register explicitly references {args.mechanic}.")
+            print(f'{(ROOT / "rules/neutral/review.html").as_uri()}#{args.mechanic}')
+            return 0
+    detailed = bool(args.ids) or args.page is not None or args.mechanic is not None
     try:
         if args.ids:
             rows = [by_id[key] for key in dict.fromkeys(i.upper() for i in args.ids)]
-        tests, files = evidence(rows)
+        tests, files = evidence(rows, mechanics)
     except (KeyError, ValueError) as error:
         parser.error(str(error))
-    if args.ids or args.page is not None:
+    if detailed:
         for row in rows:
             print(f'{row["ID"]}   {row["Source"]}\n{row["Requirement"]}\n'
                   f'Acceptance example\n{row["Acceptance example"]}\n')
@@ -86,7 +105,7 @@ def main():
             for key in row["Neutral mechanics"].split():
                 print(f'{(ROOT / "rules/neutral/review.html").as_uri()}#{key}')
     print(f"Verified references for {len(rows)} requirements, {len(tests)} Python tests and {len(files)} evidence files.")
-    if args.ids or args.page is not None:
+    if detailed:
         for entry in [*tests, *files]:
             print(entry)
     if args.run and tests:
