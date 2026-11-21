@@ -538,6 +538,7 @@ function render(animate=true){
   if($("moment-type").selectedOptions[0]?.disabled)$("moment-type").value="injury";
   $("ref-name").textContent=refName();$("opp-name").textContent=oppName();
   $("round").textContent=String(s.round).padStart(2,"0");teamReadout(0,s);teamReadout(1,s);
+  $("round-stakes").hidden=s.done||!Number.isInteger(s.round_limit)||s.round!==s.round_limit;
   $("phase").textContent=s.recovery?"Recovery":"";
   $("seed").textContent=match.seed==null?"Seed —":"Seed "+match.seed;
   $("result").hidden=!s.done;

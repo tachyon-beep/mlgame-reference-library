@@ -8,6 +8,8 @@ Current handoff
 
 The sprint resumed after the afternoon pause. To reproduce the current presentation from any checkout, run ``python3 demo.py``, open the address printed by that process, select **Try Veteran’s openings**, and use **Start & step**. The release is also in ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with. Port numbers below identify historical rehearsals.
 
+In fresh game 162407559848276, B1 was the last fighter on its side. Its final recovery roll cost it the game at decision 110. During round 18 the viewer now explains what survival is worth. If both gangs still have a fighter on the board at round end, they draw. To watch the same stakes in a standard live game, run ``python3 demo.py``, select Veteran with Reference west, and enter seed 122887074044867. Both gangs survive in that game.
+
 In fresh game 36175994386224, A1 held on the first decision despite having Move and Aim available. The board caption now shows the alternatives that fighter actually had when it held. To see both an optional and a forced Hold, open http://127.0.0.1:8794, leave linear-half selected, enter seed 11, and step to decisions two and five. The explanation comes directly from the pre-action menu.
 
 A developer can load two named checkpoints against the same Reference with repeatable ``--add-opponent NAME PATH [KEY]``. Both the old single-checkpoint CLI and the named comparison reproduced all 799 decisions from the eight-game mixed-model rehearsal on seeds 11 and 12. From Reference west on seed 11, the half-strength linear model first sends B1 to East quay. The half-strength Gym network instead sends B1 to East stairwell. These two seeds demonstrate a choice and are too few to rate the opponents.
