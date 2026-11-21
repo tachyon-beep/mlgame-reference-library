@@ -259,3 +259,13 @@ CPU time for a neural player decision
 -------------------------------------
 
 The first complete five-game exhibition cycle supplied 231 player decisions and 463 total game decisions. Across seven measured runs on one Ryzen 9 7900X3D CPU thread, median and 95th-percentile thread times were 15.83/19.03 microseconds for sampling an action from ready Gym tensors, 40.65/63.03 for the spectator to build features and return an action with its complete probability menu, and 95.13/160.80 for sampling an action and completing one public Gym step. The last operation includes any intervening opponent decisions and constructing the next observation. These are warm CPU measurements specific to the shipped network, inputs and host. The report verifies the choices, probabilities and trajectories and provides the reproduction command.
+
+An offline handoff on the minimum Python version
+------------------------------------------------
+
+The standard ZIP from f537175 ran on CPython 3.10.22 with site packages disabled, bytecode writes disabled, and the terminal in a different directory from the extracted viewer. Both the extraction and export paths contained spaces and a Unicode character. A fresh blank-seed fight (249405746799214) ended after 82 decisions with Veteran ×0.75 winning from the east seat. Chromium saved the replay outside the extracted tree. The packaged CLI verified it, and a fresh browser tab reopened the file and reached decision 82. All 96 browser HTTP requests stayed on the isolated loopback server; all 39 extracted files retained their original hashes. Training and neural inference have additional dependencies in the Gym ZIP.
+
+Seeing where the random draw landed
+-----------------------------------
+
+The inspector ranked actions by probability, while the sampler used their legal menu order. In an optional disclosure, the two comparison columns now show where the same random number lands in each model's distribution. On the height example the trained player's platform interval is approximately 0.578246–0.817908, while NoHeight's barricade interval is 0.313067–0.613094. A shared tick at 0.594284 falls inside both. The diagram uses the unrounded action probabilities and the choices returned by the native samplers. Forced, unsupported and numerically ambiguous comparisons omit the diagram. Use the current ZIP to see it; the presenter on port 8005 retains its earlier build for ongoing games.

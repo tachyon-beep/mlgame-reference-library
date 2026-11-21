@@ -552,6 +552,46 @@ function sameDrawText(frame,actor,other,state){
   }
   return "";
 }
+function sampledInterval(legal,choices,chosen,uniform){
+  if(!Array.isArray(choices)||choices.length!==legal.length)return null;
+  const selected=actionKey(chosen);
+  let total=0,interval;
+  for(const [i,entry] of choices.entries()){
+    const p=entry.probability,key=actionKey(legal[i]);
+    if(!entry.action||actionKey(entry.action)!==key||!Number.isFinite(p)||p<0||p>1)return null;
+    if(key===selected)interval={low:total,high:total+p,slot:i+1};
+    total+=p;
+  }
+  if(!interval||Math.abs(total-1)>8*Number.EPSILON*legal.length)return null;
+  // Leave one displayed unit on either side: rounded boundaries and the native
+  // linear sampler's successive subtractions can differ near a cut point.
+  if(!(uniform-interval.low>1e-6&&interval.high-uniform>1e-6))return null;
+  return interval;
+}
+function drawExplanation(frame,headings,state){
+  const {sameDraw:draw,choices}=frame.comparison,legal=frame.legal;
+  if(draw?.status!=="sampled"||!Array.isArray(legal)||legal.length<2||
+     new Set(legal.map(actionKey)).size!==legal.length)return null;
+  const selected=[draw.original_action,draw.alternative_action];
+  const ranges=[frame.choices,choices].map((items,i)=>sampledInterval(legal,items,selected[i],draw.uniform));
+  if(ranges.some(r=>!r))return null;
+  const panel=document.createElement("details");panel.className="draw-explanation";
+  const summary=document.createElement("summary");summary.textContent="How the draw picked a move";
+  const note=document.createElement("p");
+  note.textContent="Add the action chances in legal order, starting at 0. Each highlighted range uses the unrounded probabilities. The white tick marks the shared draw (≈"+draw.uniform.toFixed(6)+"). The labels show the choices returned by the two samplers.";
+  panel.append(summary,note);
+  for(const [i,{low,high,slot}] of ranges.entries()){
+    const label=document.createElement("p");
+    label.textContent=headings[i+1]+" · "+predictionLabel(selected[i],state)+" · action "+slot+" of "+legal.length+
+      " · ≈"+low.toFixed(6)+" to "+high.toFixed(6);
+    const axis=document.createElement("div");axis.className="draw-axis";axis.setAttribute("aria-hidden","true");
+    const band=document.createElement("div");band.className="draw-band";
+    band.style.setProperty("--low",100*low+"%");band.style.setProperty("--high",100*Math.min(1,high)+"%");
+    band.style.setProperty("--draw",100*draw.uniform+"%");
+    axis.append("0",band,"1");panel.append(label,axis);
+  }
+  return panel;
+}
 function percentText(value){
   const percent=100*value;
   return percent>0&&percent<.1?"<0.1%":percent.toFixed(1)+"%";
@@ -896,6 +936,8 @@ function renderChoices(frame){
       const note=document.createElement("p");note.className="same-draw decision-pick";note.textContent=text;
       if(frame.comparison.sameDraw.status==="sampled")note.title="Exact random draw "+frame.comparison.sameDraw.uniform;
       el.append(note);
+      const explanation=drawExplanation(frame,headings,pre);
+      if(explanation)el.append(explanation);
     }
     for(const value of headings){
       const th=document.createElement("th");th.scope="col";th.textContent=value;header.append(th);

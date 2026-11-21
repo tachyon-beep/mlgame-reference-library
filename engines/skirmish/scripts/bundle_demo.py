@@ -264,6 +264,9 @@ then step to decision 4. B1 takes the stairs to East platform. Open Inspect
 decision and choose NoHeight in Compare policies here. With the same draw,
 B1 would walk to East barricade. The two networks assign the platform move
 24.0% and 19.4% respectively. Every other model input stays available.
+Open How the draw picked a move. The same white tick falls inside the stairs
+range for Reference and inside the barricade range for NoHeight. The ranges
+follow the game's legal action order.
 
 Train your own copy of the Gym actor
 -----------------------------------

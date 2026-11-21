@@ -257,3 +257,11 @@ body:not(.presenting) :is(#next-fight,#review-elimination),.presenting .transpor
   .presenting .transport{gap:6px}
   .presenting .transport button{font-size:14px;padding:5px 10px}
 }
+
+.draw-explanation{margin:6px 0;font-size:13px}
+.draw-explanation summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.draw-explanation p{margin:7px 0 3px;overflow-wrap:anywhere}
+.draw-axis{display:flex;align-items:center;gap:6px;color:var(--muted);font:11px var(--mono)}
+.draw-band{position:relative;flex:1;height:9px;background:#3e4840;border-radius:2px}
+.draw-band::before{content:"";position:absolute;inset:0 calc(100% - var(--high)) 0 var(--low);background:var(--ref)}
+.draw-band::after{content:"";position:absolute;left:var(--draw);top:-2px;bottom:-2px;width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 0 1px #1b251e}
