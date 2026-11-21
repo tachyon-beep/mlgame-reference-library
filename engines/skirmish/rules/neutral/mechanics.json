@@ -78336,7 +78336,7 @@
       "check": "The target tests reflexes.",
       "effect": "On failure resolve one strength-5, damage-1 hit. On success the target avoids the hit.",
       "exceptions": [
-        "A successful linked panel operation can trigger this effect immediately. A shut-down feature supplies no hook effects until reactivated."
+        "A successful linked panel operation within 1 inch of the panel may trigger the hook effect immediately. Page 23 also states the operator’s 3-inch distance from the hook in the panel listing. The source does not specify whether panel use waives that operator-to-hook limit. The target must still be below the operator and within 3 inches of the vertical line. A shut-down feature supplies no hook effects until reactivated."
       ],
       "refs": [
         "t.terrain_piece",
