@@ -84,6 +84,13 @@ For a two-decision live comparison, expand **Compare live openings** and choose 
 
 On the fixed board the five settings won 4.1%, 17.4%, 30.0%, 39.8% and 42.9% of their games against Reference (1,024 games each, both deployments). All four adjacent increases in score, counting a draw as half a win, passed the registered criterion. Across 24 Workshop layouts the first three increases passed. The last increase, from ×0.75 to ×1, was too uncertain to establish a fifth level there. The `confidence-scale study <experiments/policy_scale_v5/README.rst>`_ includes all 8,960 outcomes and the loadable policy pack.
 
+A developer can also start from a target outcome. We aimed for Veteran to win one game in four against Reference, averaging both deployments. The first setting, ×0.40, missed the registered criterion. A single recalibration to ×0.35 won 1,019 of 4,096 fresh games (24.88%, paired 95% interval 23.56–26.17%). To use it from the repository or extracted standard archive::
+
+    python3 scale_checkpoint.py experiments/middle_v5/results/policies.json --policy-key veteran --scale 0.35 --output veteran-035.json
+    python3 demo.py --add-opponent Calibrated veteran-035.json
+
+Select **Calibrated** in Match setup. With Reference west, Veteran won 21.92% of the benchmark games; with Reference east it won 27.83%. Keep both deployments when quoting the pooled result. The `recalibration report <experiments/policy_scale_v5/target_win_rate/recalibration/README.rst>`_ gives the selection rule, acceptance test and held-out outcomes.
+
 The policy also changes what a spectator sees early in a fight. With the same weapons and arena, ×1 attempted a shot within twenty decisions in 366 of 512 games (71.5%), compared with 119 of 512 (23.2%) at ×0. The `opening study <experiments/policy_scale_v5/opening_tempo/README.rst>`_ gives examples in both directions.
 
 For a game that already samples legal actions from softmax scores, there is a smaller implementation. Keep one checkpoint, multiply its legal-action scores by the chosen setting immediately before softmax, and sample as usual. A multiplier of 0 makes all legal actions equally likely. A positive multiplier is an inverse temperature: ×0.5 is temperature 2. Positive scaling preserves the ordering, so a game that always selects its highest-scoring action would keep making the same choice. The exported checkpoint files here give each setting a stable identity for matches, replays and studies.

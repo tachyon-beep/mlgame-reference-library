@@ -1,0 +1,107 @@
+{
+  "outcome_perspective": "scaled Veteran",
+  "by_scale": {
+    "0.35": {
+      "pooled": {
+        "games": 4096,
+        "wins": 1019,
+        "draws": 2406,
+        "losses": 671,
+        "win_rate": 0.248779296875
+      },
+      "reference_west": {
+        "games": 2048,
+        "wins": 449,
+        "draws": 1220,
+        "losses": 379,
+        "win_rate": 0.21923828125
+      },
+      "reference_east": {
+        "games": 2048,
+        "wins": 570,
+        "draws": 1186,
+        "losses": 292,
+        "win_rate": 0.2783203125
+      }
+    },
+    "0.40": {
+      "pooled": {
+        "games": 4096,
+        "wins": 1108,
+        "draws": 2362,
+        "losses": 626,
+        "win_rate": 0.2705078125
+      },
+      "reference_west": {
+        "games": 2048,
+        "wins": 487,
+        "draws": 1213,
+        "losses": 348,
+        "win_rate": 0.23779296875
+      },
+      "reference_east": {
+        "games": 2048,
+        "wins": 621,
+        "draws": 1149,
+        "losses": 278,
+        "win_rate": 0.30322265625
+      }
+    }
+  },
+  "target": 0.25,
+  "acceptance_band": [
+    0.21,
+    0.29
+  ],
+  "tested_scale": "0.35",
+  "bootstrap_seed": 856244096,
+  "bootstrap_replicates": 20000,
+  "paired_95_percent_interval": [
+    0.235595703125,
+    0.26171875
+  ],
+  "passed": true,
+  "protocol_sha256": "aebf976fb3e37eeebf69a5a30b4937626507124084beb4f67f92c5e016ff4f54",
+  "total_games": 8192,
+  "total_decisions": 773650,
+  "ledger_sha256": "8b2040ca2cb3b182abeff25e1fd316fc5bc93579e521cb791b278ef76dfa2ee2",
+  "checkpoint_derivations": {
+    "0.35": {
+      "key": "veteran",
+      "rules_version": 5,
+      "scale": 0.35,
+      "source_file_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+      "source_model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+      "output_file_sha256": "0d4f5e86a750afc7929efb4a2370bdc48761a6e72f285983b1c903e360918f07",
+      "output_model_sha256": "051025f101b3092c94b0825e5015e7fbdcaa9546d87b77ce6b766dd7ecb47ae0"
+    },
+    "0.40": {
+      "key": "veteran",
+      "rules_version": 5,
+      "scale": 0.4,
+      "source_file_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+      "source_model_sha256": "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+      "output_file_sha256": "48b8865e9fb938bb8f76da15c3e6687dd5087ccd8af6f94aaf00374a1844a8af",
+      "output_model_sha256": "c66175083f9c0627d7807f055cf578738ff2036a0184d58b57bb7c0a2436ed52"
+    }
+  },
+  "reference_model_sha256": "0a665b8e27de626409afaae1614ad1076aa0ee24b844354131842dcb820c7ae6",
+  "source_sha256": {
+    "artifacts/v5/policies.json": "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af",
+    "calibrated_lineup.py": "853cb32d88841641124df70da2884267a610afde45c5fdde8ebe75367c4586d6",
+    "engine.py": "0a065d0d22d839d8c03f9fff643a438099ba1ec2cd05f3b127de9671053a842b",
+    "experiments/middle_v5/results/policies.json": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+    "experiments/policy_scale_v5/results/summary.json": "f025be8c2263e5f99159bee261030275b606394124021f9336c3bc20e104caf9",
+    "experiments/policy_scale_v5/target_win_rate/protocol.rst": "686b096318d49437b0640bf3ef3ff41fe0c41110b78a2876167073b5b9097e9b",
+    "experiments/policy_scale_v5/target_win_rate/recalibration/protocol.rst": "aebf976fb3e37eeebf69a5a30b4937626507124084beb4f67f92c5e016ff4f54",
+    "experiments/policy_scale_v5/target_win_rate/recalibration/run.py": "df8f6701812a85cd2a4381dd8d45f45d92ccd7b4d0a203aa8b455ec9027ecd1c",
+    "experiments/policy_scale_v5/target_win_rate/results/summary.json": "ddf9c45706046f20e19cf2ebcca1353dfabb7ab076f1127c12e51672f415aeab",
+    "experiments/policy_scale_v5/target_win_rate/run.py": "68bfd3f847f7ab16412d4fe43148a4a934a4a32384e1270834cb5b637a3a77bc",
+    "experiments/workshop_v2_tiers/validate_tiers.py": "1de32631b6d830e09c8567cb04c73e72d806402fd91667a5c3f96b16ff8050b5",
+    "policy.py": "5f449ced8ed72ffc7980af0ca3ea26cc4068d760058dcc5a9f0074224faac181",
+    "policy_packs.py": "82397d8542157dd3e12c789755e9027ca6b61c750bb3e2954b2064ea9a586c7f",
+    "scale_checkpoint.py": "77607fd3aa81dd0d3c4c6f768b91d67071d71d8fa54e2405b2d8e072699c9aac",
+    "spectator_policies.py": "e08bffdc5d0b74e7d33d8d8652c581f5e0f59ec5193b48a7cf01ee3f92dfc43f",
+    "workshop.py": "9cef75918e78283bf823a2ee7596f8d4fc5a7191a1d07e5d6c761cbda425aca7"
+  }
+}
