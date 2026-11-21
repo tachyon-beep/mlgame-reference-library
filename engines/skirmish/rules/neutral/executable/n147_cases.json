@@ -1613,7 +1613,10 @@
       "rating_changes": {}
     },
     "pages": [
-      150
+      7,
+      150,
+      176,
+      210
     ]
   },
   {
@@ -1642,13 +1645,17 @@
       "chosen": null
     },
     "expected": {
-      "id": "t",
-      "rank": "commander",
-      "access_rank": "commander",
-      "rating_changes": {}
+      "request": "choose_advancement_comparison",
+      "candidates": [
+        "s",
+        "t"
+      ]
     },
     "pages": [
-      150
+      7,
+      150,
+      176,
+      210
     ]
   },
   {
@@ -1671,7 +1678,10 @@
       "rating_changes": {}
     },
     "pages": [
-      150
+      7,
+      150,
+      176,
+      210
     ]
   },
   {
@@ -1706,7 +1716,10 @@
       "rating_changes": {}
     },
     "pages": [
-      150
+      7,
+      150,
+      176,
+      210
     ]
   },
   {
@@ -1741,7 +1754,10 @@
       ]
     },
     "pages": [
-      150
+      7,
+      150,
+      176,
+      210
     ]
   },
   {
@@ -1753,7 +1769,10 @@
       "unresolved": "no_eligible_successor"
     },
     "pages": [
-      150
+      7,
+      150,
+      176,
+      210
     ]
   },
   {
@@ -2800,6 +2819,701 @@
         "quoted_price": 60
       },
       "unit_card_item_value": 60
+    }
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "inputs": {
+      "candidates": [
+        {
+          "id": "s",
+          "rank": "specialist",
+          "command_target": 7,
+          "advancements": 2
+        },
+        {
+          "id": "t",
+          "rank": "trainee",
+          "command_target": 7,
+          "advancements": 3
+        },
+        {
+          "id": "l",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 8
+        }
+      ],
+      "advancement_order": "most"
+    },
+    "expected": {
+      "id": "t",
+      "rank": "commander",
+      "access_rank": "commander",
+      "rating_changes": {}
+    },
+    "pages": [
+      7,
+      150,
+      176,
+      210
+    ]
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "inputs": {
+      "candidates": [
+        {
+          "id": "s",
+          "rank": "specialist",
+          "command_target": 7,
+          "advancements": 2
+        },
+        {
+          "id": "t",
+          "rank": "trainee",
+          "command_target": 7,
+          "advancements": 3
+        },
+        {
+          "id": "l",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 8
+        }
+      ],
+      "advancement_order": "fewest"
+    },
+    "expected": {
+      "id": "s",
+      "rank": "commander",
+      "access_rank": "commander",
+      "rating_changes": {}
+    },
+    "pages": [
+      7,
+      150,
+      176,
+      210
+    ]
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "inputs": {
+      "candidates": [
+        {
+          "id": "s",
+          "rank": "specialist",
+          "command_target": 7,
+          "advancements": 2
+        },
+        {
+          "id": "t",
+          "rank": "trainee",
+          "command_target": 7,
+          "advancements": 3
+        },
+        {
+          "id": "l",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 8
+        }
+      ],
+      "chosen": "s"
+    },
+    "expected": {
+      "request": "choose_advancement_comparison",
+      "candidates": [
+        "s",
+        "t"
+      ]
+    },
+    "pages": [
+      7,
+      150,
+      176,
+      210
+    ]
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "inputs": {
+      "candidates": [
+        {
+          "id": "a",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 1
+        },
+        {
+          "id": "b",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 3
+        },
+        {
+          "id": "c",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 3
+        },
+        {
+          "id": "d",
+          "rank": "line",
+          "command_target": 7,
+          "advancements": 8
+        }
+      ],
+      "advancement_order": "most"
+    },
+    "expected": {
+      "request": "select_successor",
+      "eligible": [
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      7,
+      150,
+      176,
+      210
+    ]
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "inputs": {
+      "candidates": [
+        {
+          "id": "a",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 1
+        },
+        {
+          "id": "b",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 3
+        },
+        {
+          "id": "c",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 3
+        },
+        {
+          "id": "d",
+          "rank": "line",
+          "command_target": 7,
+          "advancements": 8
+        }
+      ],
+      "advancement_order": "most",
+      "chosen": "c"
+    },
+    "expected": {
+      "id": "c",
+      "rank": "commander",
+      "access_rank": "commander",
+      "rating_changes": {}
+    },
+    "pages": [
+      7,
+      150,
+      176,
+      210
+    ]
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "inputs": {
+      "candidates": [
+        {
+          "id": "a",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 1
+        },
+        {
+          "id": "b",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 3
+        },
+        {
+          "id": "c",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 3
+        },
+        {
+          "id": "d",
+          "rank": "line",
+          "command_target": 7,
+          "advancements": 8
+        }
+      ],
+      "advancement_order": "fewest"
+    },
+    "expected": {
+      "id": "a",
+      "rank": "commander",
+      "access_rank": "commander",
+      "rating_changes": {}
+    },
+    "pages": [
+      7,
+      150,
+      176,
+      210
+    ]
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "inputs": {
+      "candidates": [
+        {
+          "id": "a",
+          "rank": "line",
+          "command_target": 6,
+          "advancements": 1
+        },
+        {
+          "id": "d",
+          "rank": "line",
+          "command_target": 7,
+          "advancements": 8
+        }
+      ]
+    },
+    "expected": {
+      "id": "a",
+      "rank": "commander",
+      "access_rank": "commander",
+      "rating_changes": {}
+    },
+    "pages": [
+      7,
+      150,
+      176,
+      210
+    ]
+  },
+  {
+    "rule": "m.roster_slot_budget",
+    "pages": [
+      77,
+      96
+    ],
+    "inputs": {
+      "weapons": [
+        {
+          "class": "contact",
+          "double_slot": false
+        },
+        {
+          "class": "contact",
+          "double_slot": false
+        },
+        {
+          "class": "contact",
+          "double_slot": false
+        },
+        {
+          "class": "contact",
+          "double_slot": false
+        }
+      ],
+      "permitted_classes": [
+        "contact"
+      ],
+      "carrying_harness": true
+    },
+    "expected": {
+      "used": 4,
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.roster_slot_budget",
+    "pages": [
+      77,
+      96
+    ],
+    "inputs": {
+      "weapons": [
+        {
+          "class": "contact",
+          "double_slot": false
+        },
+        {
+          "class": "contact",
+          "double_slot": false
+        },
+        {
+          "class": "contact",
+          "double_slot": false
+        },
+        {
+          "class": "contact",
+          "double_slot": false
+        },
+        {
+          "class": "contact",
+          "double_slot": false
+        }
+      ],
+      "permitted_classes": [
+        "contact"
+      ],
+      "carrying_harness": true
+    },
+    "expected": {
+      "used": 5,
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.asset_distribute_item",
+    "pages": [
+      151
+    ],
+    "inputs": {
+      "rank": "t.commander",
+      "cards": [
+        "a",
+        "b"
+      ],
+      "item": "x",
+      "destination_cards": [
+        "a",
+        "b"
+      ],
+      "legal_after": true,
+      "item_available": true
+    },
+    "expected": {
+      "allowed": true,
+      "assign_item": "x",
+      "cards": [
+        "a",
+        "b"
+      ],
+      "consume_inventory_copies": 1
+    }
+  },
+  {
+    "rule": "m.asset_parallel_cards",
+    "pages": [
+      151
+    ],
+    "inputs": {
+      "rank": "t.commander",
+      "card_values": {
+        "a": 100,
+        "b": 110
+      },
+      "injuries": [
+        "z"
+      ],
+      "upgrades": [],
+      "suitable_models": true
+    },
+    "expected": {
+      "permitted": true,
+      "suitable_models_available": true,
+      "extra_card_cost": 0,
+      "roster_entries": 1,
+      "unit_value": 110,
+      "shared_records": {
+        "a": {
+          "injuries": [
+            "z"
+          ],
+          "upgrades": []
+        },
+        "b": {
+          "injuries": [
+            "z"
+          ],
+          "upgrades": []
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.campaign_post_duty",
+    "pages": [
+      149
+    ],
+    "inputs": {
+      "rank": "t.commander",
+      "in_recovery": false,
+      "captive": false,
+      "duties_taken": 0,
+      "duty": "trade"
+    },
+    "expected": {
+      "permitted": true,
+      "trade_contribution": 2
+    }
+  },
+  {
+    "rule": "m.asset_distribute_item",
+    "pages": [
+      151
+    ],
+    "inputs": {
+      "rank": "t.deputy",
+      "cards": [
+        "a",
+        "b"
+      ],
+      "item": "x",
+      "destination_cards": [
+        "a",
+        "b"
+      ],
+      "legal_after": true,
+      "item_available": true
+    },
+    "expected": {
+      "allowed": true,
+      "assign_item": "x",
+      "cards": [
+        "a",
+        "b"
+      ],
+      "consume_inventory_copies": 1
+    }
+  },
+  {
+    "rule": "m.asset_parallel_cards",
+    "pages": [
+      151
+    ],
+    "inputs": {
+      "rank": "t.deputy",
+      "card_values": {
+        "a": 100,
+        "b": 110
+      },
+      "injuries": [
+        "z"
+      ],
+      "upgrades": [],
+      "suitable_models": true
+    },
+    "expected": {
+      "permitted": true,
+      "suitable_models_available": true,
+      "extra_card_cost": 0,
+      "roster_entries": 1,
+      "unit_value": 110,
+      "shared_records": {
+        "a": {
+          "injuries": [
+            "z"
+          ],
+          "upgrades": []
+        },
+        "b": {
+          "injuries": [
+            "z"
+          ],
+          "upgrades": []
+        }
+      }
+    }
+  },
+  {
+    "rule": "m.campaign_post_duty",
+    "pages": [
+      149
+    ],
+    "inputs": {
+      "rank": "t.deputy",
+      "in_recovery": false,
+      "captive": false,
+      "duties_taken": 0,
+      "duty": "trade"
+    },
+    "expected": {
+      "permitted": true,
+      "trade_contribution": 1
+    }
+  },
+  {
+    "rule": "m.asset_distribute_item",
+    "pages": [
+      151
+    ],
+    "inputs": {
+      "rank": "t.line_member",
+      "cards": [
+        "a",
+        "b"
+      ],
+      "item": "x",
+      "destination_cards": [
+        "a",
+        "b"
+      ],
+      "legal_after": true,
+      "item_available": true
+    },
+    "expected": {
+      "allowed": false
+    }
+  },
+  {
+    "rule": "m.asset_parallel_cards",
+    "pages": [
+      151
+    ],
+    "inputs": {
+      "rank": "t.line_member",
+      "card_values": {
+        "a": 100,
+        "b": 110
+      },
+      "injuries": [
+        "z"
+      ],
+      "upgrades": [],
+      "suitable_models": true
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.campaign_post_duty",
+    "pages": [
+      149
+    ],
+    "inputs": {
+      "rank": "t.line_member",
+      "in_recovery": false,
+      "captive": false,
+      "duties_taken": 0,
+      "duty": "trade"
+    },
+    "expected": {
+      "permitted": false,
+      "trade_contribution": 0
+    }
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "pages": [
+      150
+    ],
+    "inputs": {
+      "candidates": [
+        {
+          "id": "unit",
+          "rank": "t.deputy",
+          "command_target": 7,
+          "advancements": 0
+        }
+      ]
+    },
+    "expected": {
+      "id": "unit",
+      "rank": "commander",
+      "access_rank": "commander",
+      "rating_changes": {}
+    }
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "pages": [
+      150
+    ],
+    "inputs": {
+      "candidates": [
+        {
+          "id": "unit",
+          "rank": "t.line_member",
+          "command_target": 7,
+          "advancements": 0
+        }
+      ]
+    },
+    "expected": {
+      "id": "unit",
+      "rank": "commander",
+      "access_rank": "commander",
+      "rating_changes": {}
+    }
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "pages": [
+      150
+    ],
+    "inputs": {
+      "candidates": [
+        {
+          "id": "unit",
+          "rank": "line member",
+          "command_target": 7,
+          "advancements": 0
+        }
+      ]
+    },
+    "expected": {
+      "id": "unit",
+      "rank": "commander",
+      "access_rank": "commander",
+      "rating_changes": {}
+    }
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "pages": [
+      150
+    ],
+    "inputs": {
+      "candidates": [
+        {
+          "id": "unit",
+          "rank": "t.specialist",
+          "command_target": 7,
+          "advancements": 0
+        }
+      ]
+    },
+    "expected": {
+      "id": "unit",
+      "rank": "commander",
+      "access_rank": "commander",
+      "rating_changes": {}
+    }
+  },
+  {
+    "rule": "m.asset_command_succession",
+    "pages": [
+      150
+    ],
+    "inputs": {
+      "candidates": [
+        {
+          "id": "unit",
+          "rank": "t.trainee",
+          "command_target": 7,
+          "advancements": 0
+        }
+      ]
+    },
+    "expected": {
+      "id": "unit",
+      "rank": "commander",
+      "access_rank": "commander",
+      "rating_changes": {}
     }
   }
 ]

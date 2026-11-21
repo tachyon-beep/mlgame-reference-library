@@ -1,9 +1,10 @@
 """Temporary tabletop contracts and individual unit records. Entries use page and printed position."""
 from copy import deepcopy
-from .ambush import _count
+from .ambush import _count, _unit_ids
 from .cachebattle import _distance, _flag
 from .checks import _records
 from .holdings import hire_renew
+from .personal_gear import carry_limit
 from .rounds import d6
 from .skill_data import groups
 
@@ -37,6 +38,7 @@ def loadout(*, specialist, current_count, profile_index, items, included_protect
     if not specialist and included_protection is not None:
         return {"permitted":False,"reason":"no_included_protection"}
     price=slots=heavy=0
+    harness = False
     for item in items:
         price+=_count(item["price"])
         if not _flag(item["from_standard_market"]):
@@ -47,13 +49,14 @@ def loadout(*, specialist, current_count, profile_index, items, included_protect
         if cat not in ("sidearm","contact","basic","special","heavy","other_weapon","equipment"):
             raise ValueError("Supply an equipment category")
         if cat=="equipment":
+            harness |= item.get("item_id") == "m.equipment_increase_carry_capacity"
             continue
         if not specialist and cat not in ("sidearm","contact","basic"):
             return {"permitted":False,"reason":"weapon_category"}
         bulky=_flag(item["cumbersome"])
         slots+=2 if bulky else 1
         heavy+=int(bulky)
-    if heavy>1 or slots>(5 if specialist else 3):
+    if heavy>1 or slots>carry_limit(specialist, harness):
         return {"permitted":False,"reason":"weapon_slots"}
     if price>(150 if specialist else 60):
         return {"permitted":False,"reason":"equipment_limit"}
@@ -61,25 +64,36 @@ def loadout(*, specialist, current_count, profile_index, items, included_protect
             "included_protection":included_protection,"ratings":dict(zip(RATINGS,GENERIC[key][profile_index-1]))}
 
 
-def contract_skills(*, method, selections):
+def contract_skills(*, method, selections, existing_skills=None):
+    """Return newly granted skill IDs. Existing card skills also block duplicates."""
     modes={"three_random":["random"]*3,"mixed":["random","chosen"]}
     if method not in modes or len(selections)!=len(modes[method]):
         raise ValueError("Supply one record for every skill pick")
-    owned=[]
     catalog=groups()
+    existing = set(_unit_ids([] if existing_skills is None else existing_skills))
+    if existing - {slot["id"] for slots in catalog.values() for slot in slots}:
+        raise ValueError("Supply existing skill IDs from the skill catalogue")
+    owned=[]
     for mode,sel in zip(modes[method],selections):
         group=sel["group"]
         if group not in PERMITTED_SKILLS:
             return {"permitted":False,"reason":"skill_group"}
         if mode=="chosen":
-            skill=catalog[group][d6(sel["chosen_face"])-1]["id"]
-            if skill in owned:
+            if "chosen_skill" in sel:
+                skill = sel["chosen_skill"]
+                if skill not in {slot["id"] for slot in catalog[group]}:
+                    return {"permitted":False,"reason":"skill_group"}
+                if "chosen_face" in sel and catalog[group][d6(sel["chosen_face"])-1]["id"] != skill:
+                    raise ValueError("Chosen skill and table position disagree")
+            else:
+                skill=catalog[group][d6(sel["chosen_face"])-1]["id"]
+            if skill in existing or skill in owned:
                 return {"permitted":False,"reason":"duplicate_choice"}
         else:
             skill=None
             for face in sel["faces"]:
                 candidate=catalog[group][d6(face)-1]["id"]
-                if candidate not in owned:
+                if candidate not in existing and candidate not in owned:
                     skill=candidate
                     break
             if skill is None:

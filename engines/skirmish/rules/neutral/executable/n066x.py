@@ -176,11 +176,13 @@ def ability_mantle(*, event, face=None, resolve=None, resolve_faces=None):
     raise ValueError("Unknown mantle event")
 
 
-def field_select(*, choice, available_field=None, forbidden=False, hits=1, multiple_hit_reading=None):
+def field_select(*, choice, available_field=None, forbidden=False, hits=1, multiple_hit_reading=None,
+                 armor_save_permitted=True):
     if choice not in ("ordinary","field") or available_field not in (None,"displace","flash","burnout"):
         raise ValueError("Select ordinary or an equipped field option")
     n=_count(hits)
-    if _flag(forbidden) or not n:
+    ordinary_allowed = _flag(armor_save_permitted)
+    if _flag(forbidden) or not n or (choice == "ordinary" and not ordinary_allowed):
         return {"checks":0}
     if choice=="ordinary":
         return {"checks":n,"procedure":"m.impact_save"}

@@ -5,6 +5,7 @@ legal game measurements after accounting for walls and solid structures.
 Missing distances give no proximity benefit. All supplied lists retain order.
 """
 from .checks import characteristic
+from .tables import RULES as SKILL_TABLES
 
 
 ROUND_STEPS = ("priority", "ready", "flight", "activations", "side_morale", "recovery", "rally")
@@ -28,13 +29,17 @@ def _ids(values):
     return values
 
 
-def ready_board(*, on_board, withheld=None):
-    """Supply deployed IDs of every posture. Withheld IDs have a scenario override."""
+def ready_board(*, on_board, withheld=None, skip_next_round=None):
+    """Restore deployed units' readiness and consume one-round disruption flags."""
     eligible = _ids(on_board)
     exemptions = set(_ids([] if withheld is None else withheld))
     if not exemptions.issubset(eligible):
         raise ValueError("withheld units must be deployed")
-    return {"ready": [unit for unit in eligible if unit not in exemptions]}
+    pending = set(_ids([] if skip_next_round is None else skip_next_round))
+    result = {"ready": [unit for unit in eligible if unit not in exemptions and unit not in pending]}
+    if skip_next_round is not None:
+        result["skip_next_round"] = []
+    return result
 
 
 def alternate(*, ready_by_side, side_order, turn, selected=None):
@@ -82,7 +87,15 @@ ACTION_MENUS = {
 }
 
 
-def action_budget(*, posture, remaining=2, spent_once=None, proposed=None, panicked=False):
+def shot_action_kind(action_class):
+    kinds = {"t.once_action": "once", "t.repeatable_action": "repeat", "t.double_action": "double"}
+    if action_class not in kinds:
+        raise ValueError("Supply a firing action class from the glossary")
+    return kinds[action_class]
+
+
+def action_budget(*, posture, remaining=2, spent_once=None, proposed=None, panicked=False,
+                  shoot_action_class=None, has_repeat_contact_skill=False):
     """Check one declaration using the posture AFTER the preceding action resolves.
 
     Supply no proposal to see the available actions, each still subject to its
@@ -93,6 +106,12 @@ def action_budget(*, posture, remaining=2, spent_once=None, proposed=None, panic
         raise ValueError("supply one ordinary posture and zero to two remaining slots")
     spent = _ids([] if spent_once is None else spent_once).copy()
     menu = {"m.panic_move": "double"} if panicked else ACTION_MENUS[posture]
+    repeat_contact = SKILL_TABLES["m.skill_repeat_contact"](
+        has_skill=has_repeat_contact_skill, ordinary_contact_action="m.contact_select" in menu)
+    if repeat_contact["applies"]:
+        menu = {**menu, "m.contact_select": "repeat"}
+    if shoot_action_class is not None and "m.shot_declare" in menu:
+        menu = {**menu, "m.shot_declare": shot_action_kind(shoot_action_class)}
     options = [name for name, kind in menu.items() if (2 if kind == "double" else 1) <= remaining
                and (kind != "once" or name not in spent)]
     may_stop = not panicked or remaining == 0

@@ -2781,5 +2781,65 @@
       29,
       48
     ]
+  },
+  {
+    "rule": "m.finish_injured",
+    "inputs": {
+      "engaged": false,
+      "enemy_incapacitated": true,
+      "target_gap": 1,
+      "target_in_forward_arc": true,
+      "has_follow_finisher_skill": true,
+      "move_after_inches": 2
+    },
+    "expected": {
+      "remove_target": true,
+      "post_finish_move_limit": 2,
+      "post_finish_move_inches": 2
+    },
+    "pages": [
+      21,
+      94
+    ]
+  },
+  {
+    "rule": "m.finish_injured",
+    "inputs": {
+      "engaged": false,
+      "enemy_incapacitated": true,
+      "target_gap": 1,
+      "target_in_forward_arc": true,
+      "has_follow_finisher_skill": true,
+      "move_after_inches": 0
+    },
+    "expected": {
+      "remove_target": true,
+      "post_finish_move_limit": 2,
+      "post_finish_move_inches": 0
+    },
+    "pages": [
+      21,
+      94
+    ]
+  },
+  {
+    "rule": "m.finish_injured",
+    "inputs": {
+      "engaged": false,
+      "enemy_incapacitated": true,
+      "target_gap": 1,
+      "target_in_forward_arc": false,
+      "has_follow_finisher_skill": true,
+      "move_after_inches": 0
+    },
+    "expected": {
+      "remove_target": false,
+      "post_finish_move_limit": 0,
+      "post_finish_move_inches": 0
+    },
+    "pages": [
+      21,
+      94
+    ]
   }
 ]

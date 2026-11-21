@@ -6,8 +6,10 @@ or roster template substitutes a different sequence or permission.
 """
 from .ambush import _count, _unit_ids
 from .cachebattle import _flag, _side
+from .founding_tables import ordinary_role
 from .holdings import _roll
 from .n137 import valuations
+from .personal_gear import carry_limit
 from .rounds import d6
 
 _PRE = ("challenge", "advancements_then_hires", "scenario", "board", "crew", "announce_benefits", "cards", "deploy")
@@ -160,6 +162,7 @@ def reward(*, reserve_items, earned_equipment):
 
 def duties(*, rank, in_recovery, captive, duties_taken, duty, available_specials=None,
            explicitly_blocked=None, template_permits_sale=True):
+    rank = ordinary_role(rank)
     default = {"trade", "sell_captives", "medical_escort"}
     available = default | set(_unit_ids(available_specials or []))
     permitted = (rank in {"commander", "deputy"} and not _flag(in_recovery) and not _flag(captive)
@@ -179,15 +182,30 @@ def recover_items(*, removal, items, armour, friendly_present_at_end, died_durin
     return {"delete_member": True, "reserve": recovered, "lost": [i for i in items if i not in recovered]}
 
 
-def successor(*, candidates, chosen=None):
-    tiers = {"deputy": 0, "specialist": 1, "trainee": 1, "line": 2}
+def successor(*, candidates, chosen=None, advancement_order=None):
+    """Use rank tier and best command first. The three campaign texts leave the
+    advancement comparison direction unspecified. Request it only when needed.
+    """
+    if advancement_order not in (None, "most", "fewest"):
+        raise ValueError("Select most or fewest advancements")
+    tiers = {"deputy": 0, "specialist": 1, "trainee": 1, "line member": 2}
     _unit_ids([row["id"] for row in candidates])
-    ranked = [(tiers[x["rank"]], _count(x["command_target"]), -_count(x["advancements"]), x["id"])
-              for x in candidates if x["rank"] in tiers]
-    if not ranked:
+    eligible = [row for row in candidates if ordinary_role(row["rank"]) in tiers]
+    if not eligible:
         return {"unresolved": "no_eligible_successor"}
-    best = min(ranked)[:3]
-    tied = [x[-1] for x in ranked if x[:3] == best]
+
+    def priority(row):
+        return tiers[ordinary_role(row["rank"])], _count(row["command_target"])
+
+    best = min(priority(row) for row in eligible)
+    finalists = [row for row in eligible if priority(row) == best]
+    counts = {_count(row["advancements"]) for row in finalists}
+    if len(counts) > 1:
+        if advancement_order is None:
+            return {"request": "choose_advancement_comparison", "candidates": [r["id"] for r in finalists]}
+        target = max(counts) if advancement_order == "most" else min(counts)
+        finalists = [row for row in finalists if row["advancements"] == target]
+    tied = [r["id"] for r in finalists]
     if len(tied) > 1 and chosen is None:
         return {"request": "select_successor", "eligible": tied}
     result = tied[0] if chosen is None else chosen
@@ -253,10 +271,10 @@ def noncash(*, held_grants):
     return grants
 
 
-def slot_budget(*, weapons, permitted_classes):
+def slot_budget(*, weapons, permitted_classes, carrying_harness=False):
     slots = sum(2 if _flag(item["double_slot"]) else 1 for item in weapons)
     permitted = all(item["class"] in permitted_classes for item in weapons)
-    return {"used": slots, "legal": permitted and slots <= 3}
+    return {"used": slots, "legal": permitted and slots <= carry_limit(False, carrying_harness)}
 
 
 def loadout(*, rank, cards, item, destination_cards, legal_after, item_available,
@@ -264,7 +282,7 @@ def loadout(*, rank, cards, item, destination_cards, legal_after, item_available
     available, dest = _unit_ids(cards), _unit_ids(destination_cards)
     if not dest or not set(dest) <= set(available):
         raise ValueError("Identify at least one destination card belonging to this unit")
-    if len(available) > 1 and rank not in {"commander", "deputy"} and not _flag(template_allows_other_ranks):
+    if len(available) > 1 and ordinary_role(rank) not in {"commander", "deputy"} and not _flag(template_allows_other_ranks):
         return {"allowed": False}
     if _flag(remove_existing_weapon) or not _flag(item_available) or not _flag(legal_after):
         return {"allowed": False}
@@ -273,7 +291,7 @@ def loadout(*, rank, cards, item, destination_cards, legal_after, item_available
 
 def card_identity(*, rank, card_values, injuries, upgrades, suitable_models,
                   template_allows_other_ranks=False):
-    if (not card_values or len(card_values) > 1 and rank not in {"commander", "deputy"}
+    if (not card_values or len(card_values) > 1 and ordinary_role(rank) not in {"commander", "deputy"}
             and not _flag(template_allows_other_ranks)):
         return {"permitted": False}
     return {"permitted": True, "suitable_models_available": _flag(suitable_models), "extra_card_cost": 0,

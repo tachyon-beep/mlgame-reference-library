@@ -1,7 +1,8 @@
 """Range and supply procedures for tabletop attacks.
 
 A profile-state mapping uses a unique profile identifier as each key. Values are
-ready, depleted, restricted_empty, spent or jammed. A spent entry records stock
+ready, depleted, restricted_empty, exhausted_for_battle, spent or jammed. An
+exhausted thrown-item type stays unavailable until the next battle. A spent entry records stock
 deleted from the unit's roster until repurchased. A jam lasts for the battle.
 Keep the mapping returned by each check for subsequent attacks and reloads.
 
@@ -14,10 +15,11 @@ belong to the caller. Distances are inches and rolls are supplied D6 faces.
 from math import isfinite
 
 from .rounds import d6
+from .skills import critical_damage
 from .tables import RULES as TABLE_RULES
 
 
-_STATES = {"ready", "depleted", "restricted_empty", "spent", "jammed"}
+_STATES = {"ready", "depleted", "restricted_empty", "exhausted_for_battle", "spent", "jammed"}
 _STOCK = {"ordinary", "restricted", "expendable", "abundant"}
 
 
@@ -206,11 +208,13 @@ def shot_variable_hits(profiles, selected, rating, hit, supply_faces, supply_tar
             "failed_checks": failures, "jammed": failures >= 2, "profiles": updated}
 
 
-def shot_split(original, total_hits, candidates, allocation):
+def shot_split(original, total_hits, candidates, allocation, critical_skill_face=None, circular_area=False):
     """p88. Validate a player's complete allocation before resolving any wounds.
 
     Each proposed secondary recipient supplies its gap from the original (inches),
     range, sight, and a flag comparing its hit difficulty to the original's.
+    For a unit using the critical-hit skill, supply its original hit die to
+    return the damage multiplier for each hit in allocation order.
     """
     _integer(total_hits, "number of scored hits", 1)
     if not isinstance(original, str) or not original or not isinstance(candidates, dict):
@@ -233,16 +237,42 @@ def shot_split(original, total_hits, candidates, allocation):
     if legal:
         for key in allocation:
             counts[key] = counts.get(key, 0) + 1
-    return {"legal": legal, "hits_by_target": counts}
+    result = {"legal": legal, "hits_by_target": counts}
+    if critical_skill_face is not None:
+        _flag(circular_area)
+        d6(critical_skill_face)
+        result["ordered_hits"] = [
+            {"target": target, **critical_damage(critical_skill_face, circular_area, True, index)}
+            for index, target in enumerate(allocation, start=1)
+        ] if legal else []
+    return result
 
 
-def profile_throw_range(strength, range_factor, supply_target, check_die, modifier=0):
-    """pp63,86. A use of this item type always tests supply after resolution."""
+def thrown_supply(supply_target, check_die, modifier=0, cache_event=False, reroll_die=None,
+                  single_use=False):
+    """Resolve the carried type after use under pages 63, 86, 88 and 313."""
+    _flag(cache_event)
+    _flag(single_use)
+    if single_use:
+        if check_die is not None or reroll_die is not None:
+            raise ValueError("A single-use profile depletes automatically")
+        return None, "exhausted_for_battle"
+    total, passed = _check(supply_target, [check_die], False, modifier)
+    if reroll_die is not None:
+        if passed or not cache_event:
+            raise ValueError("The cache event permits one reroll of a failed supply check")
+        total, passed = _check(supply_target, [reroll_die], False, modifier)
+    return total, "ready" if passed else ("depleted" if cache_event else "exhausted_for_battle")
+
+
+def profile_throw_range(strength, range_factor, supply_target, check_die=None, modifier=0,
+                        cache_event=False, reroll_die=None, single_use=False):
+    """Use the bearer's strength for range, then settle supply after the attack."""
     _integer(strength, "unit strength", 1)
     _integer(range_factor, "range factor", 1)
-    total, passed = _check(supply_target, [check_die], False, modifier)
+    total, state = thrown_supply(supply_target, check_die, modifier, cache_event, reroll_die, single_use)
     return {"short_max_in": None, "long_max_in": strength * range_factor, "supply_dice_used": 0,
-            "post_attack_total": total, "type_available": passed, "lost_for_battle": not passed}
+            "post_attack_total": total, "type_available": state == "ready", "lost_for_battle": state == "exhausted_for_battle"}
 
 
 RULES = {

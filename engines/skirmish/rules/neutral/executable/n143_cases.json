@@ -2046,5 +2046,191 @@
       146,
       172
     ]
+  },
+  {
+    "rule": "m.market_chosen_upgrade",
+    "pages": [
+      204
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "chosen_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "group": "logistics",
+      "tier": "primary",
+      "campaign": "scarcity",
+      "owned": [],
+      "chosen_face": 2
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.commander",
+      "experience": 11,
+      "value": 130,
+      "advancements": 1,
+      "skill": "skill.logistics.2",
+      "effects": [
+        "m.skill_bonus_salvage_duty"
+      ],
+      "dice_used": 0
+    }
+  },
+  {
+    "rule": "m.market_chosen_upgrade",
+    "pages": [
+      204
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "random_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "group": "logistics",
+      "tier": "primary",
+      "campaign": "scarcity",
+      "owned": [
+        "skill.logistics.2"
+      ],
+      "faces": [
+        2,
+        6
+      ]
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.commander",
+      "experience": 14,
+      "value": 130,
+      "advancements": 1,
+      "skill": "skill.logistics.6",
+      "effects": [
+        "m.skill_salvage_result_adjustment"
+      ],
+      "dice_used": 2
+    }
+  },
+  {
+    "rule": "m.market_chosen_upgrade",
+    "pages": [
+      169,
+      170
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "chosen_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "group": "logistics",
+      "tier": "primary",
+      "campaign": "two_market",
+      "owned": [],
+      "chosen_face": 6
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.commander",
+      "experience": 11,
+      "value": 130,
+      "advancements": 1,
+      "skill": "skill.logistics.6",
+      "effects": [
+        "m.skill_rare_visit_bonus",
+        "m.skill_single_purchase_discount"
+      ],
+      "dice_used": 0
+    }
+  },
+  {
+    "rule": "m.market_chosen_upgrade",
+    "pages": [
+      169,
+      170
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "random_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "group": "logistics",
+      "tier": "primary",
+      "campaign": "two_market",
+      "owned": [],
+      "faces": [
+        2
+      ]
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.commander",
+      "experience": 14,
+      "value": 130,
+      "advancements": 1,
+      "skill": "skill.logistics.2",
+      "effects": [
+        "m.skill_bonus_market_duty"
+      ],
+      "dice_used": 1
+    }
+  },
+  {
+    "rule": "m.qualified_line_purchase",
+    "inputs": {
+      "campaign": "scarcity",
+      "profile_eligible": true,
+      "purchase": {
+        "choice": "chosen_primary_skill",
+        "experience": 20,
+        "value": 110,
+        "advancements": 0,
+        "group": "logistics",
+        "tier": "primary",
+        "owned": [],
+        "chosen_face": 2
+      }
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 11,
+      "value": 130,
+      "advancements": 1,
+      "skill": "skill.logistics.2",
+      "effects": [
+        "m.skill_bonus_salvage_duty"
+      ],
+      "dice_used": 0
+    },
+    "pages": [
+      204
+    ]
+  },
+  {
+    "rule": "m.qualified_line_purchase",
+    "inputs": {
+      "campaign": "scarcity",
+      "profile_eligible": false,
+      "purchase": {
+        "choice": "chosen_primary_skill",
+        "experience": 20,
+        "value": 110,
+        "advancements": 0,
+        "group": "logistics",
+        "tier": "primary",
+        "owned": [],
+        "chosen_face": 2
+      }
+    },
+    "expected": {
+      "applied": false,
+      "use_rule": "m.line_upgrade_reset"
+    },
+    "pages": [
+      204
+    ]
   }
 ]

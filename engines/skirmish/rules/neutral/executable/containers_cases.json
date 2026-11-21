@@ -938,5 +938,505 @@
       "remove_cache": false,
       "request": "unmodified_supply_check_face"
     }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "approach",
+      "gap": 2.01,
+      "moving": true,
+      "face": 6
+    },
+    "expected": {
+      "triggered": false,
+      "remove_marker": false,
+      "movement": "resume"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "approach",
+      "gap": 2,
+      "moving": true
+    },
+    "expected": {
+      "request": "proximity_d6",
+      "movement": "paused"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "approach",
+      "gap": 2,
+      "moving": true,
+      "face": 1
+    },
+    "expected": {
+      "triggered": false,
+      "remove_marker": true,
+      "movement": "resume"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "approach",
+      "gap": 2,
+      "moving": true,
+      "face": 2
+    },
+    "expected": {
+      "triggered": false,
+      "remove_marker": false,
+      "movement": "resume"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "approach",
+      "gap": 2,
+      "moving": true,
+      "face": 3
+    },
+    "expected": {
+      "triggered": false,
+      "remove_marker": false,
+      "movement": "resume"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "created_beside_opener",
+      "gap": 1
+    },
+    "expected": {
+      "unresolved": "whether_creation_beside_opener_counts_as_approach"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "created_beside_opener",
+      "gap": 1,
+      "creation_counts_as_approach": false
+    },
+    "expected": {
+      "triggered": false,
+      "remove_marker": false,
+      "movement": "none"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "created_beside_opener",
+      "gap": 1,
+      "creation_counts_as_approach": true,
+      "face": 1
+    },
+    "expected": {
+      "triggered": false,
+      "remove_marker": true,
+      "movement": "none"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "guarded_reveal",
+      "face": 1
+    },
+    "expected": {
+      "triggered": true,
+      "remove_marker": true,
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": 3,
+        "damage": 1,
+        "penetration": 0,
+        "displacement": "m.impact_displacement_trait"
+      },
+      "request": "observed_bases",
+      "movement": "none"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "approach",
+      "gap": 2,
+      "moving": true,
+      "face": 4
+    },
+    "expected": {
+      "triggered": true,
+      "remove_marker": true,
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": 3,
+        "damage": 1,
+        "penetration": 0,
+        "displacement": "m.impact_displacement_trait"
+      },
+      "request": "observed_bases",
+      "movement": "paused"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "approach",
+      "gap": 2,
+      "moving": true,
+      "face": 5,
+      "observed_bases": []
+    },
+    "expected": {
+      "triggered": true,
+      "remove_marker": true,
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": 3,
+        "damage": 1,
+        "penetration": 0,
+        "displacement": "m.impact_displacement_trait"
+      },
+      "area": {
+        "origin": "centre",
+        "recipients": [],
+        "per_recipient": [
+          "m.shot_pin",
+          "m.impact_wound",
+          "m.impact_save",
+          "m.impact_damage"
+        ]
+      },
+      "movement": "resume"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "approach",
+      "gap": 2,
+      "moving": true,
+      "face": 6,
+      "observed_bases": [
+        {
+          "id": "friend",
+          "overlapped": true,
+          "screened_from_origin": false
+        },
+        {
+          "id": "enemy",
+          "overlapped": true,
+          "screened_from_origin": false
+        },
+        {
+          "id": "screened",
+          "overlapped": true,
+          "screened_from_origin": true
+        },
+        {
+          "id": "far",
+          "overlapped": false,
+          "screened_from_origin": false
+        }
+      ]
+    },
+    "expected": {
+      "triggered": true,
+      "remove_marker": true,
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": 3,
+        "damage": 1,
+        "penetration": 0,
+        "displacement": "m.impact_displacement_trait"
+      },
+      "area": {
+        "origin": "centre",
+        "recipients": [
+          "friend",
+          "enemy"
+        ],
+        "per_recipient": [
+          "m.shot_pin",
+          "m.impact_wound",
+          "m.impact_save",
+          "m.impact_damage"
+        ]
+      },
+      "request": "mover_pinned_or_injured",
+      "movement": "paused"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "approach",
+      "gap": 2,
+      "moving": true,
+      "face": 4,
+      "observed_bases": [
+        {
+          "id": "friend",
+          "overlapped": true,
+          "screened_from_origin": false
+        },
+        {
+          "id": "enemy",
+          "overlapped": true,
+          "screened_from_origin": false
+        },
+        {
+          "id": "screened",
+          "overlapped": true,
+          "screened_from_origin": true
+        },
+        {
+          "id": "far",
+          "overlapped": false,
+          "screened_from_origin": false
+        }
+      ],
+      "mover_pinned_or_injured": true
+    },
+    "expected": {
+      "triggered": true,
+      "remove_marker": true,
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": 3,
+        "damage": 1,
+        "penetration": 0,
+        "displacement": "m.impact_displacement_trait"
+      },
+      "area": {
+        "origin": "centre",
+        "recipients": [
+          "friend",
+          "enemy"
+        ],
+        "per_recipient": [
+          "m.shot_pin",
+          "m.impact_wound",
+          "m.impact_save",
+          "m.impact_damage"
+        ]
+      },
+      "movement": "end"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "approach",
+      "gap": 2,
+      "moving": true,
+      "face": 4,
+      "observed_bases": [
+        {
+          "id": "friend",
+          "overlapped": true,
+          "screened_from_origin": false
+        },
+        {
+          "id": "enemy",
+          "overlapped": true,
+          "screened_from_origin": false
+        },
+        {
+          "id": "screened",
+          "overlapped": true,
+          "screened_from_origin": true
+        },
+        {
+          "id": "far",
+          "overlapped": false,
+          "screened_from_origin": false
+        }
+      ],
+      "mover_pinned_or_injured": false
+    },
+    "expected": {
+      "triggered": true,
+      "remove_marker": true,
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": 3,
+        "damage": 1,
+        "penetration": 0,
+        "displacement": "m.impact_displacement_trait"
+      },
+      "area": {
+        "origin": "centre",
+        "recipients": [
+          "friend",
+          "enemy"
+        ],
+        "per_recipient": [
+          "m.shot_pin",
+          "m.impact_wound",
+          "m.impact_save",
+          "m.impact_damage"
+        ]
+      },
+      "movement": "resume"
+    }
+  },
+  {
+    "rule": "m.container_hazard_proximity",
+    "pages": [
+      63,
+      71,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "guarded_reveal",
+      "observed_bases": [
+        {
+          "id": "friend",
+          "overlapped": true,
+          "screened_from_origin": false
+        },
+        {
+          "id": "enemy",
+          "overlapped": true,
+          "screened_from_origin": false
+        },
+        {
+          "id": "screened",
+          "overlapped": true,
+          "screened_from_origin": true
+        },
+        {
+          "id": "far",
+          "overlapped": false,
+          "screened_from_origin": false
+        }
+      ]
+    },
+    "expected": {
+      "triggered": true,
+      "remove_marker": true,
+      "centre": "hazard_marker",
+      "profile": {
+        "diameter_inches": 5,
+        "strength": 3,
+        "damage": 1,
+        "penetration": 0,
+        "displacement": "m.impact_displacement_trait"
+      },
+      "area": {
+        "origin": "centre",
+        "recipients": [
+          "friend",
+          "enemy"
+        ],
+        "per_recipient": [
+          "m.shot_pin",
+          "m.impact_wound",
+          "m.impact_save",
+          "m.impact_damage"
+        ]
+      },
+      "movement": "none"
+    }
   }
 ]

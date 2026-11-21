@@ -1095,5 +1095,267 @@
       20,
       49
     ]
+  },
+  {
+    "rule": "m.ready_board",
+    "inputs": {
+      "on_board": [
+        "first",
+        "second",
+        "guard"
+      ],
+      "withheld": [
+        "guard"
+      ],
+      "skip_next_round": [
+        "second",
+        "left_board"
+      ]
+    },
+    "expected": {
+      "ready": [
+        "first"
+      ],
+      "skip_next_round": []
+    },
+    "pages": [
+      19,
+      86,
+      327
+    ]
+  },
+  {
+    "rule": "m.ready_board",
+    "inputs": {
+      "on_board": [
+        "first",
+        "second",
+        "guard"
+      ],
+      "withheld": [
+        "guard"
+      ],
+      "skip_next_round": []
+    },
+    "expected": {
+      "ready": [
+        "first",
+        "second"
+      ],
+      "skip_next_round": []
+    },
+    "pages": [
+      19,
+      86,
+      327
+    ]
+  },
+  {
+    "rule": "m.action_budget",
+    "inputs": {
+      "posture": "t.upright_free",
+      "remaining": 1,
+      "spent_once": [
+        "m.shot_declare"
+      ],
+      "proposed": "m.shot_declare",
+      "shoot_action_class": "t.repeatable_action"
+    },
+    "expected": {
+      "accepted": true,
+      "remaining": 0,
+      "spent_once": [
+        "m.shot_declare"
+      ],
+      "eligible": [
+        "m.ordinary_move",
+        "m.move_to_cover",
+        "m.shot_declare",
+        "m.shot_aim",
+        "m.attack_connector",
+        "m.supply_reload",
+        "m.finish_injured",
+        "m.door_state",
+        "m.door_remote",
+        "m.door_force",
+        "m.container_open_force",
+        "m.container_open_access",
+        "m.container_carry"
+      ],
+      "may_stop": true
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.action_budget",
+    "inputs": {
+      "posture": "t.upright_free",
+      "remaining": 1,
+      "spent_once": [
+        "m.shot_declare"
+      ],
+      "proposed": "m.shot_declare",
+      "shoot_action_class": "t.once_action"
+    },
+    "expected": {
+      "accepted": false,
+      "remaining": 1,
+      "spent_once": [
+        "m.shot_declare"
+      ],
+      "eligible": [
+        "m.ordinary_move",
+        "m.move_to_cover",
+        "m.shot_aim",
+        "m.attack_connector",
+        "m.supply_reload",
+        "m.finish_injured",
+        "m.door_state",
+        "m.door_remote",
+        "m.door_force",
+        "m.container_open_force",
+        "m.container_open_access",
+        "m.container_carry"
+      ],
+      "may_stop": true
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.action_budget",
+    "inputs": {
+      "posture": "t.upright_free",
+      "remaining": 1,
+      "spent_once": [
+        "m.shot_declare"
+      ],
+      "proposed": "m.shot_declare",
+      "shoot_action_class": "t.double_action"
+    },
+    "expected": {
+      "accepted": false,
+      "remaining": 1,
+      "spent_once": [
+        "m.shot_declare"
+      ],
+      "eligible": [
+        "m.ordinary_move",
+        "m.move_to_cover",
+        "m.shot_aim",
+        "m.attack_connector",
+        "m.supply_reload",
+        "m.finish_injured",
+        "m.door_state",
+        "m.door_remote",
+        "m.door_force",
+        "m.container_open_force",
+        "m.container_open_access",
+        "m.container_carry"
+      ],
+      "may_stop": true
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.action_budget",
+    "pages": [
+      20,
+      91
+    ],
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "remaining": 2,
+      "proposed": "m.contact_select",
+      "has_repeat_contact_skill": true,
+      "spent_once": []
+    },
+    "expected": {
+      "accepted": true,
+      "remaining": 1,
+      "spent_once": [],
+      "eligible": [
+        "m.contact_select",
+        "m.break_contact"
+      ],
+      "may_stop": true
+    }
+  },
+  {
+    "rule": "m.action_budget",
+    "pages": [
+      20,
+      91
+    ],
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "remaining": 1,
+      "proposed": "m.contact_select",
+      "has_repeat_contact_skill": true,
+      "spent_once": []
+    },
+    "expected": {
+      "accepted": true,
+      "remaining": 0,
+      "spent_once": [],
+      "eligible": [
+        "m.contact_select",
+        "m.break_contact"
+      ],
+      "may_stop": true
+    }
+  },
+  {
+    "rule": "m.action_budget",
+    "pages": [
+      20,
+      91
+    ],
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "remaining": 0,
+      "proposed": "m.contact_select",
+      "has_repeat_contact_skill": true,
+      "spent_once": []
+    },
+    "expected": {
+      "accepted": false,
+      "remaining": 0,
+      "spent_once": [],
+      "eligible": [],
+      "may_stop": true
+    }
+  },
+  {
+    "rule": "m.action_budget",
+    "pages": [
+      20,
+      91
+    ],
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "remaining": 1,
+      "proposed": "m.contact_select",
+      "has_repeat_contact_skill": false,
+      "spent_once": [
+        "m.contact_select"
+      ]
+    },
+    "expected": {
+      "accepted": false,
+      "remaining": 1,
+      "spent_once": [
+        "m.contact_select"
+      ],
+      "eligible": [
+        "m.break_contact"
+      ],
+      "may_stop": true
+    }
   }
 ]

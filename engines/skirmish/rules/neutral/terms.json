@@ -3,7 +3,7 @@
     {
       "id": "t.ability_effect",
       "label": "Ability effect",
-      "description": "A profile-specific effect produced by a unit's successful focus check.",
+      "description": "The outcome specified by an ability profile when the acting unit passes its resolve check and the opposing side does not cancel it.",
       "pages": [
         50,
         52

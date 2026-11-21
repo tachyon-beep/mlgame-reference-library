@@ -453,14 +453,18 @@ def silence(
     faces=None,
     rating_id=None,
     affected_profile=False,
+    complication_family=None,
 ):
     if stage == "ability":
         return {"use_ability": False}
     if stage == "profile":
-        delta = 2 if _flag(affected_profile) else 0
+        if complication_family not in (None, "ability_user", "custom_creature"):
+            raise ValueError("Supply a family from the independent-unit classification")
+        affected = _flag(affected_profile) or complication_family == "ability_user"
+        strength, resistance = _count(strength), _count(resistance)
         return {
-            "strength": max(1, _count(strength) - delta),
-            "resistance": max(1, _count(resistance) - delta),
+            "strength": max(1, strength - 2) if affected else strength,
+            "resistance": max(1, resistance - 2) if affected else resistance,
         }
     if stage == "check" and rating_id in ("t.command", "t.composure"):
         return characteristic(rating_id, target_rating, faces, roll_modifier=-2)

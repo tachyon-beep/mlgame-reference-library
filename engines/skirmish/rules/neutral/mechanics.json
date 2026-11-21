@@ -673,7 +673,8 @@
       "id": "m.action_budget",
       "label": "Spend the activation allowance",
       "pages": [
-        20
+        20,
+        91
       ],
       "actor": "t.unit",
       "timing": "When selected to act.",
@@ -682,7 +683,8 @@
       "check": null,
       "effect": "A repeatable action costs one slot each time. Each distinct once-per-activation action costs one slot. A double action requires and consumes two slots.",
       "exceptions": [
-        "Posture, engagement and marked conditions restrict the menu. Extra and free actions require a specific rule."
+        "Posture, engagement and marked conditions restrict the menu. Extra and free actions require a specific rule.",
+        "A unit with the repeat-contact skill can spend a second slot on another ordinary contact attack if still eligible after the first."
       ],
       "refs": [
         "t.action",
@@ -692,7 +694,8 @@
         "t.once_action",
         "t.slot",
         "t.condition",
-        "r.posture_options"
+        "r.posture_options",
+        "m.skill_repeat_contact"
       ],
       "context": "battle_procedure"
     },
@@ -1347,16 +1350,19 @@
       "check": "A successful hit leaves the centre where placed. On a miss roll the direction die and D6 distance in inches. Use the small arrow even on a direction die face marked as a hit.",
       "effect": "Move the centre that distance along the arrow, stopping if the centre reaches a wall, structure or impassable terrain.",
       "exceptions": [
-        "A marked-hit direction face paired with distance 1 triggers the misfire procedure."
+        "A marked-hit direction face paired with distance 1 triggers the misfire procedure.",
+        "When the cache event applies in the unstable-structure environment, a thrown item misfires on any marked direction face, regardless of distance."
       ],
       "refs": [
         "t.area_marker",
         "m.area_circle_misfire",
-        "m.area_recipients"
+        "m.area_recipients",
+        "m.field_event_cache"
       ],
       "pages": [
         10,
-        43
+        43,
+        313
       ],
       "context": "equipment_or_profile_property"
     },
@@ -1372,7 +1378,8 @@
       "check": null,
       "effect": "Partial cover gives +1 and full cover gives +2 to the ordinary save. Use 7+ as the initial target when the unit lacks armour and apply the attack profile’s penetration modifier.",
       "exceptions": [
-        "Alternate field checks cannot receive this bonus."
+        "Alternate field checks cannot receive this bonus.",
+        "If the profile forbids all saves, cover cannot restore an ordinary or field check."
       ],
       "refs": [
         "t.cover_grade",
@@ -1436,7 +1443,7 @@
       "timing": "Instead of nominating a target for this profile",
       "actor": "t.unit",
       "conditions": [],
-      "choice": "Place the narrow end against the attacker’s base with the whole template in its vision arc.",
+      "choice": "Place the narrow end against the attacker’s base with the whole template in its forward arc.",
       "check": null,
       "effect": "Automatically hit every covered base that has a clear path to the attacker, including friendly bases.",
       "exceptions": [
@@ -1659,7 +1666,7 @@
       "timing": "After deleting a dead or voluntarily retired commander.",
       "actor": "t.participant",
       "conditions": [],
-      "choice": null,
+      "choice": "If different advancement counts could decide between candidates tied on command, agree whether the highest or lowest count takes priority. Choose among candidates still tied.",
       "check": null,
       "effect": "First consider deputies. If none remain, pool specialists and trainees together. If neither exists, consider line members. Within the highest eligible tier select the best command rating. Break rating ties by advancements, then let the controller choose among any still tied. Change the selected member’s rank and future equipment and skill access to commander. Keep the existing characteristics.",
       "exceptions": [
@@ -1692,7 +1699,10 @@
           ]
         ],
         "command_order": "lowest_target",
-        "advancement_order": "greatest_count"
+        "advancement_order": [
+          "most",
+          "fewest"
+        ]
       },
       "context": "asset_control_campaign"
     },
@@ -2846,7 +2856,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Set strength to 4, penetration to −1 and the ammunition check target to 4+. Remove the reliable replenishment property.",
+      "effect": "Set strength to 4, penetration to −1 and the supply check target to 4+. Remove the reliable replenishment property.",
       "exceptions": [],
       "refs": [
         "m.attachment_exclusion",
@@ -2936,7 +2946,7 @@
       "check": "Hit on D6 of 5 or 6, independent of ranged accuracy and hit modifiers.",
       "effect": "Apply the usual hit consequences on success. A tapered area attack instead automatically hits every unit within 2 inches of the far end.",
       "exceptions": [
-        "The compilation’s separate circular-marker interpretation permits a fighter or board point within 1 inch of the far end as its centre. A D6 of 5+ keeps the marker there; otherwise use ordinary scatter. The base connector action does not specify a circular-marker procedure."
+        "The compilation’s separate circular-marker interpretation permits a unit or board point within 1 inch of the far end as its centre. A D6 of 5+ keeps the marker there; otherwise use ordinary scatter. The base connector action does not specify a circular-marker procedure."
       ],
       "refs": [
         "m.shot_supply",
@@ -8075,7 +8085,8 @@
         "m.campaign_stat_caps",
         "m.upgrade_price_table",
         "m.qualified_line_purchase",
-        "m.specialist_access"
+        "m.specialist_access",
+        "m.skill_access_draw"
       ],
       "pages": [
         143,
@@ -8244,7 +8255,7 @@
       ],
       "choice": "Select the activating unit.",
       "check": null,
-      "effect": "Its vision arc spans 360 degrees for the rest of the battle. Ordinary line-of-sight restrictions still apply.",
+      "effect": "Its effective arc spans 360 degrees for the rest of the battle. Ordinary line-of-sight restrictions still apply.",
       "exceptions": [],
       "refs": [
         "t.tactical_card",
@@ -8313,7 +8324,7 @@
     },
     {
       "id": "m.card_arc_save",
-      "label": "Improve saves within an assigned defender’s vision arc",
+      "label": "Improve saves within an assigned defender’s forward arc",
       "pages": [
         423
       ],
@@ -8324,7 +8335,7 @@
       ],
       "choice": "Attach the card to a unit.",
       "check": null,
-      "effect": "For the battle improve armour saves by one for the assignee and friendly units touching it when the attack originates in the assignee’s vision arc. The best resulting save is 2+.",
+      "effect": "For the battle improve armour saves by one for the assignee and friendly units touching it when the attack originates in the assignee’s forward arc. The best resulting save is 2+.",
       "exceptions": [],
       "refs": [
         "m.card_hand",
@@ -8478,7 +8489,7 @@
       "check": null,
       "effect": "Until the final phase, a friendly unit can charge with a once-per-activation action costing one slot. A unit taking this option worsens its contact accuracy by one step until that phase.",
       "exceptions": [
-        "The penalty applies to the fighter that performed the discounted action, not to everyone when the card is played."
+        "The penalty applies to the unit that performed the discounted action, not to everyone when the card is played."
       ],
       "refs": [
         "t.tactical_card",
@@ -8671,7 +8682,7 @@
         426
       ],
       "actor": "t.participant",
-      "timing": "When a friendly fighter becomes a casualty.",
+      "timing": "When a friendly unit becomes a casualty.",
       "conditions": [
         "The player holds this card from restricted deck roster_097."
       ],
@@ -8956,7 +8967,7 @@
       ],
       "choice": null,
       "check": "For the rest of the battle add two to the commander’s composure-check rolls.",
-      "effect": "If the commander becomes a casualty, each friendly fighter must immediately test composure; failure gives that fighter panic.",
+      "effect": "If the commander becomes a casualty, each friendly unit must immediately test composure; failure gives that unit panic.",
       "exceptions": [
         "The plus-two modifies the commander’s own rolls, not the allies’ immediate tests."
       ],
@@ -9048,11 +9059,11 @@
         427
       ],
       "actor": "t.participant",
-      "timing": "When a friendly fighter uses an item with the contact property to remove an opposing fighter as a casualty.",
+      "timing": "When a friendly unit uses an item with the contact property to remove an opposing unit as a casualty.",
       "conditions": [
         "The player holds this card from restricted deck roster_122."
       ],
-      "choice": "Attach the card to that fighter’s record.",
+      "choice": "Attach the card to that unit’s record.",
       "check": null,
       "effect": "Improve its contact accuracy by one step through battle end.",
       "exceptions": [
@@ -9107,7 +9118,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Until this round’s final phase, friendly fighters’ contact-trait items gain the property that adds one damage on an unmodified wound roll of six.",
+      "effect": "Until this round’s final phase, friendly units’ contact-trait items gain the property that adds one damage on an unmodified wound roll of six.",
       "exceptions": [
         "Other weapon categories do not gain the property."
       ],
@@ -9444,7 +9455,7 @@
         "The player holds this card from restricted deck roster_097."
       ],
       "choice": "Play the card.",
-      "check": "Roll D3 and draw that many randomly from fighters outside the current crew.",
+      "check": "Roll D3 and draw that many randomly from units outside the current crew.",
       "effect": "Add the drawn units even if this exceeds the encounter crew cap.",
       "exceptions": [
         "The card gives no placement method or rule for an insufficient pool."
@@ -9947,7 +9958,7 @@
       ],
       "choice": "Play it against the equipment that made the completed attack.",
       "check": null,
-      "effect": "Give that equipment the same depleted state as a failed ammunition check. The completed attack has already resolved.",
+      "effect": "Give that equipment the same depleted state as a failed supply check. The completed attack has already resolved.",
       "exceptions": [],
       "refs": [
         "m.card_hand",
@@ -10055,7 +10066,7 @@
       ],
       "choice": "Select an enemy unit.",
       "check": null,
-      "effect": "Immediately resolve one ordinary ammunition check for each of its ranged items.",
+      "effect": "Immediately resolve one ordinary supply check for each of its ranged items.",
       "exceptions": [],
       "refs": [
         "t.tactical_card",
@@ -10127,7 +10138,7 @@
         "The player holds this card from restricted deck roster_122."
       ],
       "choice": null,
-      "check": "Count enemy fighters engaged with that unit.",
+      "check": "Count enemy units engaged with that unit.",
       "effect": "Add the count to its attack characteristic for that activation.",
       "exceptions": [
         "Count only its own engaged opponents."
@@ -10260,7 +10271,7 @@
       ],
       "choice": "For a random-selection crew, elect to increase the printed draw size.",
       "check": "Roll D3.",
-      "effect": "Add the result to the number of fighters to draw during crew selection.",
+      "effect": "Add the result to the number of units to draw during crew selection.",
       "exceptions": [
         "The bonus is not available to chosen-crew selection. It does not permit selecting specific units from a random crew."
       ],
@@ -10427,13 +10438,13 @@
         426
       ],
       "actor": "t.participant",
-      "timing": "When a fighter fails a composure check.",
+      "timing": "When a unit fails a composure check.",
       "conditions": [
         "The player holds this card from restricted deck roster_097."
       ],
       "choice": "Replace the ordinary failure consequence.",
       "check": null,
-      "effect": "Immediately charge the nearest enemy. If no enemy is within charge range, the fighter becomes suppressed.",
+      "effect": "Immediately charge the nearest enemy. If no enemy is within charge range, the unit becomes suppressed.",
       "exceptions": [
         "The card does not require readiness or specify how to choose among tied nearest enemies."
       ],
@@ -10457,13 +10468,13 @@
         427
       ],
       "actor": "t.participant",
-      "timing": "Immediately after a friendly fighter completes the repeatable finishing action.",
+      "timing": "Immediately after a friendly unit completes the repeatable finishing action.",
       "conditions": [
         "The player holds this card from restricted deck roster_122."
       ],
       "choice": null,
       "check": "Read the defeated enemy’s wound characteristic.",
-      "effect": "Remove up to that many existing minor injuries from the acting fighter.",
+      "effect": "Remove up to that many existing minor injuries from the acting unit.",
       "exceptions": [
         "Use the enemy’s characteristic rather than the damage just dealt; an excess cannot create negative injury markers."
       ],
@@ -11739,18 +11750,18 @@
     },
     {
       "id": "m.card_outside_arc_ranged_bonus",
-      "label": "Increase a ranged hit roll from outside the target’s vision arc",
+      "label": "Increase a ranged hit roll from outside the target’s forward arc",
       "pages": [
         428
       ],
       "actor": "t.participant",
-      "timing": "Instead of activating a fighter.",
+      "timing": "Instead of activating a unit.",
       "conditions": [
         "The player holds this card from restricted deck roster_099."
       ],
       "choice": null,
       "check": null,
-      "effect": "For the rest of the round add two to ranged hit rolls made by a shooter outside its target’s vision arc.",
+      "effect": "For the rest of the round add two to ranged hit rolls made by a shooter outside its target’s forward arc.",
       "exceptions": [
         "The wording says any ranged attacks and does not state that the shooter must be friendly."
       ],
@@ -11826,7 +11837,7 @@
       "conditions": [
         "The participant plays the corresponding general tactical card."
       ],
-      "choice": "Select a broken unit from either side.",
+      "choice": "Select a panicked unit from either side.",
       "check": null,
       "effect": "If touching another unit it makes contact attacks. Otherwise it immediately shoots the nearest visible unit, regardless of side.",
       "exceptions": [],
@@ -11834,7 +11845,8 @@
         "m.card_hand",
         "t.withdrawal_condition",
         "t.contact",
-        "t.shot"
+        "t.shot",
+        "m.contact_sequence"
       ],
       "context": "specific_tactical_card"
     },
@@ -12202,7 +12214,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Until round end, all ranged weapons used by friendly fighters gain the burning property.",
+      "effect": "Until round end, all ranged weapons used by friendly units gain the burning property.",
       "exceptions": [
         "No existing condition on the user is required."
       ],
@@ -12225,13 +12237,13 @@
         427
       ],
       "actor": "t.participant",
-      "timing": "When an upright, unengaged friendly fighter is hit by a ranged attack.",
+      "timing": "When an upright, unengaged friendly unit is hit by a ranged attack.",
       "conditions": [
         "The player holds this card from restricted deck roster_122."
       ],
       "choice": "The target may take one immediate repeatable movement action.",
       "check": null,
-      "effect": "The hit does not suppress the fighter. The movement is allowed even without readiness.",
+      "effect": "The hit does not suppress the unit. The movement is allowed even without readiness.",
       "exceptions": [
         "Other consequences of the hit still apply. Declining movement does not reinstate suppression."
       ],
@@ -12402,11 +12414,11 @@
         427
       ],
       "actor": "t.participant",
-      "timing": "Instead of activating one of your fighters.",
+      "timing": "Instead of activating one of your units.",
       "conditions": [
         "The player holds this card from restricted deck roster_122."
       ],
-      "choice": "Choose a ready enemy within nine inches and visible to a friendly fighter.",
+      "choice": "Choose a ready enemy within nine inches and visible to a friendly unit.",
       "check": "The target tests composure.",
       "effect": "On failure remove its readiness and require an immediate repeatable Move using the panic-movement instructions. On success neither change occurs.",
       "exceptions": [
@@ -12602,7 +12614,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "For the rest of the battle, the side may use each fighter’s ordinary ranged accuracy for blind shooting or a shot through a duct connection.",
+      "effect": "For the rest of the battle, the side may use each unit’s ordinary ranged accuracy for blind shooting or a shot through a duct connection.",
       "exceptions": [
         "The card says to use the normal characteristic. The ordinary blind-shot entry expresses a penalty on the hit roll; the card does not expressly reconcile these wordings. It does not waive unrelated hit modifiers."
       ],
@@ -13387,7 +13399,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Friendly fighters count as having low-light optics for the round. Those already equipped may instead ignore cover for a basic shooting action targeting an upright, unengaged enemy.",
+      "effect": "Friendly units count as having low-light optics for the round. Those already equipped may instead ignore cover for a basic shooting action targeting an upright, unengaged enemy.",
       "exceptions": [
         "The alternate benefit does not apply if the shooting action is repeatable or costs two slots for any reason."
       ],
@@ -13411,7 +13423,7 @@
         428
       ],
       "actor": "t.participant",
-      "timing": "When activating a fighter.",
+      "timing": "When activating a unit.",
       "conditions": [
         "The player holds this card from restricted deck roster_099."
       ],
@@ -13470,7 +13482,7 @@
       "conditions": [
         "The player holds this card from restricted deck roster_099."
       ],
-      "choice": "Choose one friendly fighter.",
+      "choice": "Choose one friendly unit.",
       "check": null,
       "effect": "For the round enemies cannot target that unit with attacks. It and enemy units may move within one inch of each other.",
       "exceptions": [
@@ -13621,7 +13633,7 @@
       ],
       "choice": "Choose a friendly commander or deputy.",
       "check": null,
-      "effect": "For this round a fighter can receive the ordinary command-based flight-test benefit while it can see the chosen senior unit. For the same round the senior unit gains no cover benefit.",
+      "effect": "For this round a unit can receive the ordinary command-based flight-test benefit while it can see the chosen senior unit. For the same round the senior unit gains no cover benefit.",
       "exceptions": [
         "Retain the ordinary requirement that the chosen senior unit passes its own composure check and ordinary recipient-rank restrictions. The card gives sight in place of an explicit numerical range."
       ],
@@ -14623,13 +14635,13 @@
         118
       ],
       "actor": "t.side",
-      "timing": "When a side using the classification module hires a support member, combat auxiliary, temporary fighter or named specialist.",
+      "timing": "When a side using the classification module hires a support member, combat auxiliary, temporary unit or named specialist.",
       "conditions": [],
       "choice": null,
       "check": null,
-      "effect": "Classification one may hire members from these categories without the classification-two marker. Classification two is limited to matching hires. Ordinary contracted fighters hired by a classification-two side automatically gain its marker.",
+      "effect": "Classification one may hire members from these categories without the classification-two marker. Classification two is limited to matching hires. Ordinary contracted units hired by a classification-two side automatically gain its marker.",
       "exceptions": [
-        "A named specialist must already have the matching marker to join a classification-two side. The automatic marker for ordinary contracted fighters does not remove that requirement."
+        "A named specialist must already have the matching marker to join a classification-two side. The automatic marker for ordinary contracted units does not remove that requirement."
       ],
       "refs": [
         "m.classification_module_entry",
@@ -17840,7 +17852,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Against that fighter, omit subsequent hit rolls. For disarm and entanglement resolve these as natural sixes.",
+      "effect": "Against that unit, omit subsequent hit rolls. For disarm and entanglement resolve these as natural sixes.",
       "exceptions": [],
       "refs": [
         "m.companion_profile_capture_bird"
@@ -19517,7 +19529,7 @@
       "conditions": [],
       "choice": null,
       "check": null,
-      "effect": "The member can neither join nor initiate a group activation, including when its rank normally allows leadership of a group. It counts as carrying the sentry sensor, allowing detection outside the vision arc and adding one to the detection die; a natural one still fails.",
+      "effect": "The member can neither join nor initiate a group activation, including when its rank normally allows leadership of a group. It counts as carrying the sentry sensor, allowing detection outside the forward arc and adding one to the detection die; a natural one still fails.",
       "exceptions": [],
       "refs": [
         "m.conflict_altered_injury",
@@ -20171,7 +20183,7 @@
     {
       "id": "m.contact_deflection_trait",
       "label": "Reroll a successful opposing contact hit",
-      "timing": "After a contact attack against a defender equipped with the deflection property.",
+      "timing": "After a contact attack against a defender with a deflection item or the deflection skill.",
       "actor": "t.participant",
       "conditions": [
         "The opposing attack has at least one eligible hit."
@@ -20180,7 +20192,8 @@
       "check": null,
       "effect": "One deflection item permits one hit reroll. Two such items permit two. Use the replacement faces when resolving the attack.",
       "exceptions": [
-        "An entangling hit prohibits this reroll. A powered-profile hit may only be deflected by an opposing powered profile. A hit die cannot be rerolled twice."
+        "An entangling hit prohibits this reroll. A powered-profile hit may only be deflected by an opposing powered profile. A hit die cannot be rerolled twice.",
+        "A defender with the deflection skill can reroll one additional eligible hit, even when carrying no deflection items."
       ],
       "refs": [
         "m.reroll",
@@ -20191,7 +20204,8 @@
       "pages": [
         10,
         86,
-        87
+        87,
+        91
       ],
       "context": "profile_property",
       "parameters": {
@@ -20205,8 +20219,12 @@
       "id": "m.contact_dice",
       "label": "Allocate attack dice",
       "pages": [
+        44,
         45,
-        88
+        87,
+        88,
+        91,
+        92
       ],
       "actor": "t.participant",
       "timing": "After selecting contact equipment.",
@@ -20215,13 +20233,19 @@
       "check": null,
       "effect": "Use the attack rating, +1 for two qualifying items, +1 for charging. A sidearm accepts at most one die; put extras on a contact weapon or resolve them unarmed if none is available.",
       "exceptions": [
-        "Ignore sidearm range accuracy in contact."
+        "Ignore sidearm range accuracy in contact.",
+        "Resolve supply separately for each sidearm used, regardless of its hit result. Apply the selected profile’s normal supply and single-use rules.",
+        "A paired profile supplies the two-item bonus and doubles the attack rating on a charge. The charge-die skill adds one further die when resolving the charge attack.",
+        "A skilled reacting unit can gain one die per opposing attack that ultimately missed, including a hit lost to deflection. Follow the linked skill for misses against multiple recipients."
       ],
       "refs": [
         "r.contact_pair",
         "m.contact_hit",
         "t.attack_count",
-        "m.profile_paired_contact_rating"
+        "m.profile_paired_contact_rating",
+        "m.shot_supply",
+        "m.skill_charge_extra_die",
+        "m.skill_reply_to_misses"
       ],
       "context": "battle_procedure"
     },
@@ -20257,18 +20281,26 @@
       "label": "Take a free contact follow-up",
       "pages": [
         21,
-        45
+        45,
+        92,
+        94
       ],
       "actor": "t.unit",
       "timing": "After contact attacks and reactions.",
       "conditions": [],
-      "choice": "If all original opponents are now prone and incapacitated, one may be removed with a free finishing action. Alternatively move up to 2 inches if each original opponent is incapacitated or removed.",
+      "choice": "When all original opponents are now incapacitated, an upright, unengaged initiator may finish one of them within 1 inch and in its forward arc. Alternatively, a surviving initiator may move up to 2 inches when every original opponent is incapacitated or removed as a casualty.",
       "check": null,
       "effect": "Apply the chosen follow-up once.",
-      "exceptions": [],
+      "exceptions": [
+        "The extended follow-up skill raises the end-of-contact movement limit to four inches. The post-finisher skill permits a consolidation after a successful finishing action."
+      ],
       "refs": [
         "m.finish_injured",
-        "m.enemy_spacing"
+        "m.enemy_spacing",
+        "t.removed",
+        "t.incapacitated",
+        "m.skill_long_followup",
+        "m.skill_follow_finisher"
       ],
       "context": "battle_procedure"
     },
@@ -20277,7 +20309,9 @@
       "label": "Resolve a contact hit",
       "pages": [
         45,
-        46
+        46,
+        86,
+        91
       ],
       "actor": "t.unit",
       "timing": "For each assigned attack die.",
@@ -20285,14 +20319,19 @@
       "choice": null,
       "check": "Test contact accuracy on D6. Add one for each eligible assist the attacker elects to claim. A helper must engage the target and no other unit of the target’s side. Subtract one per enemy other than the target engaging the attacker and no other unit of the attacker’s side. Include any facing penalty.",
       "effect": "Score one hit per success. Keep separate items and targets identifiable and resolve each hit.",
-      "exceptions": [],
+      "exceptions": [
+        "While reflex disruption lasts, the unit may only attack in reaction. Resolve each such hit die on its unmodified face: six hits.",
+        "An attacker with the crowd skill ignores interference. A helper with this skill can assist against its engaged target despite other engagements."
+      ],
       "refs": [
         "m.characteristic_check",
         "m.impact_wound",
         "m.contact_reaction",
         "m.impact_save",
         "m.impact_damage",
-        "m.panic_nearby"
+        "m.panic_nearby",
+        "m.flash_effect",
+        "m.skill_contact_crowd"
       ],
       "context": "battle_procedure"
     },
@@ -20366,7 +20405,7 @@
         133
       ],
       "actor": "t.participant",
-      "timing": "When awarding or spending experience for a native contact fighter.",
+      "timing": "When awarding or spending experience for a native contact unit.",
       "conditions": [],
       "choice": null,
       "check": null,
@@ -20385,13 +20424,13 @@
         132
       ],
       "actor": "t.participant",
-      "timing": "At founding and whenever another fighter joins the native contact roster.",
+      "timing": "At founding and whenever another unit joins the native contact roster.",
       "conditions": [],
       "choice": "At founding choose either the later-form ability commander or the early-form handling commander.",
       "check": null,
       "effect": "Require exactly one commander. At all times the number of regular line members must at least equal the combined number of the commander, deputies and heavy line members. Leave support staff out of the count. In a campaign at most two deputies may start on the roster. More may join later.",
       "exceptions": [
-        "Unless a specific entry overrides the rank rules, both commander types use the ordinary commander rules and deputies use ordinary deputy rules. In a coordinated activation the commander can nominate two additional fighters and a deputy one."
+        "Unless a specific entry overrides the rank rules, both commander types use the ordinary commander rules and deputies use ordinary deputy rules. In a coordinated activation the commander can nominate two additional units and a deputy one."
       ],
       "refs": [
         "t.commander",
@@ -20801,14 +20840,15 @@
       "id": "m.contact_roster_hiring",
       "label": "Apply native contract permissions and retain the inconsistent hunter attribution",
       "pages": [
-        133
+        133,
+        233
       ],
       "actor": "t.side",
       "timing": "When considering hires for the native contact side.",
       "conditions": [],
       "choice": null,
       "check": null,
-      "effect": "Named characters and ordinary short-term fighters may be hired on the usual terms. Support staff may be hired according to the native standing table.",
+      "effect": "Named characters and ordinary short-term units may be hired on the usual terms. Support staff may be hired according to the native standing table.",
       "exceptions": [
         "The following hunter sentence names the separate ritual roster for the casualty, capture and continuing-contract provisions. This paragraph does not expressly assign that sentence to the native contact roster. The general contract rules for named hunters apply according to their own scope."
       ],
@@ -20831,7 +20871,7 @@
       "actor": "t.participant",
       "timing": "When equipping a member of the native contact roster, and when distributing campaign acquisitions.",
       "conditions": [],
-      "choice": "A new recruit may draw from inventory. When given new gear a fighter may return carried gear to that inventory.",
+      "choice": "A new recruit may draw from inventory. When given new gear a unit may return carried gear to that inventory.",
       "check": null,
       "effect": "Generally each member may use gear. Respect the member’s own item categories. Use three weapon slots per set with starred entries counting twice. Limit each individual item to one dagger-marked attachment. Market purchases and holding awards enter shared inventory and may be issued in any post-battle sequence. Commanders and deputies may own more weapons in distinct legal sets. For regular and heavy line members the distribution rule bars a new weapon that would raise the number carried above three.",
       "exceptions": [
@@ -21114,7 +21154,8 @@
       "check": null,
       "effect": "First consider deputies. Only when there are none, consider all regular line members together, including specialists. Select the best command rating within the eligible group, then break ties using advancements. Change an early-form successor into the handling commander and a later-form successor into the ability commander. Use commander access for future equipment and skills and keep the existing characteristics.",
       "exceptions": [
-        "No candidate from the heavy line role is listed. The native succession paragraph does not grant a new starting skill or equipment package upon promotion."
+        "No candidate from the heavy line role is listed. The native succession paragraph does not grant a new starting skill or equipment package upon promotion.",
+        "The source uses advancements to break a tie in command rating without specifying whether more or fewer advancements take precedence."
       ],
       "refs": [
         "m.asset_command_succession",
@@ -21158,9 +21199,11 @@
       "label": "Select contact attacks",
       "pages": [
         45,
+        86,
         87,
         88,
-        89
+        89,
+        91
       ],
       "actor": "t.unit",
       "timing": "At the start of a contact exchange.",
@@ -21170,12 +21213,17 @@
       "choice": "The attacker may turn now, applying −1 to each hit roll. Choose up to two items that carry the contact or sidearm property, or use unarmed attacks.",
       "check": null,
       "effect": "Use no more than one item if using a cumbersome one. An unarmed hit uses the user’s unmodified strength, penetration zero and damage one.",
-      "exceptions": [],
+      "exceptions": [
+        "The one-handed-use skill permits a second eligible item alongside a cumbersome one. Each cumbersome item still uses two carrying slots.",
+        "If the opposing attack triggered the unarmed-reaction restriction, use the unarmed profile for reactions in this combat. The carried items stay on the roster."
+      ],
       "refs": [
         "r.contact_pair",
         "m.contact_dice",
         "m.profile_cumbersome_use",
-        "m.skill_heavy_grip"
+        "m.skill_heavy_grip",
+        "m.reaction_equipment_trait",
+        "m.skill_contact_strip_items"
       ],
       "context": "battle_procedure"
     },
@@ -21191,7 +21239,10 @@
       "check": null,
       "effect": "Resolve accuracy and hits for the declared attacks. After those hits, each enemy still upright and engaged with the initiator may react. Only after the replies resolve can the original attacker take an eligible free finishing action or move.",
       "exceptions": [
-        "A reaction uses only the steps from optional turning through hit resolution. It generates neither a fresh reaction step nor its own follow-up. A skill or card may grant a contact attack outside the ordinary action sequence."
+        "A reaction uses only the steps from optional turning through hit resolution. It generates neither a fresh reaction step nor its own follow-up. A skill or card may grant a contact attack outside the ordinary action sequence.",
+        "An engaged panicked unit ordinarily makes only replies, with −2 to hit. Turning adds its own penalty. A specific card may compel the unit to attack outside its activation.",
+        "While reflex disruption lasts, the unit may only attack in reaction. Resolve each such hit die on its unmodified face: six hits.",
+        "A recipient with the injury-pool skill modifies its injury dice during hit resolution."
       ],
       "refs": [
         "m.contact_select",
@@ -21200,13 +21251,21 @@
         "m.impact_wound",
         "m.contact_reaction",
         "m.contact_followup",
-        "m.charge_in"
+        "m.charge_in",
+        "m.panic_move",
+        "m.card_panic_attack",
+        "m.flash_effect",
+        "m.skill_reduce_injury_pool"
       ],
       "context": "battle_procedure",
       "pages": [
         45,
         46,
-        47
+        47,
+        48,
+        86,
+        92,
+        419
       ]
     },
     {
@@ -22427,7 +22486,8 @@
       "check": null,
       "effect": "When a number is given, select that many. Without a number, the participant may select up to the entire eligible roster.",
       "exceptions": [
-        "A scenario can supply a different selection procedure."
+        "A scenario can supply a different selection procedure.",
+        "If the required count exceeds the number of eligible units, the general entry gives no reduced count. Use an applicable scenario rule or have the participants resolve the shortfall."
       ],
       "refs": [
         "t.roster",
@@ -22454,7 +22514,8 @@
       "check": "Shuffle one card per eligible unit and deal the requested count.",
       "effect": "The dealt units and configurations form the starting crew.",
       "exceptions": [
-        "Exclude units unable to participate before shuffling."
+        "Exclude units unable to participate before shuffling.",
+        "If the required count exceeds the number of eligible units, the general entry gives no reduced count. Use an applicable scenario rule or have the participants resolve the shortfall."
       ],
       "refs": [
         "t.roster",
@@ -23152,7 +23213,7 @@
       ],
       "choice": "In referee-controlled play the referee chooses one of the three responses in place of rolling.",
       "check": "Otherwise roll a separate D6 for this bystander.",
-      "effect": "On 1–2 take one ranged action with the encounter’s designated sidearm against the nearest fighter. On 3–4 do nothing. On 5–6 gain panic, applying the normal panic procedures, including the final-phase composure check to rally.",
+      "effect": "On 1–2 take one ranged action with the encounter’s designated sidearm against the nearest unit. On 3–4 do nothing. On 5–6 gain panic, applying the normal panic procedures, including the final-phase composure check to rally.",
       "exceptions": [
         "The nearest target need not have caused the triggering event. The table gives no tiebreak for equally near targets and gives no sidearm statistics in the encounter entry."
       ],
@@ -23472,7 +23533,7 @@
       "conditions": [],
       "choice": "Combine menu entries at will within the temporary budget. For variable-price hires use the amount from the relevant unit listing. Recruit ordinary line units from the side’s appropriate list.",
       "check": null,
-      "effect": "Random tactical draws cost 100 each, maximum five. Chosen tactical cards cost 200 each, maximum two. One random secondary objective costs 100; one chosen secondary objective costs 200. Temporary support has no listed quantity cap. Temporary line units have a cap of three, trainees have no listed quantity cap, and the limits for a unique named-profile hire, an independent contract hunter and generic temporary fighters are one, one and five respectively. Optional equipment purchases must be for benefit-funded hires. Lose all unspent funds.",
+      "effect": "Random tactical draws cost 100 each, maximum five. Chosen tactical cards cost 200 each, maximum two. One random secondary objective costs 100; one chosen secondary objective costs 200. Temporary support has no listed quantity cap. Temporary line units have a cap of three, trainees have no listed quantity cap, and the limits for a unique named-profile hire, an independent contract hunter and generic temporary units are one, one and five respectively. Optional equipment purchases must be for benefit-funded hires. Lose all unspent funds.",
       "exceptions": [
         "Page 318’s footnote requires normal composition for the trainee row, while the paragraph immediately below expressly exempts those trainees. Report the conflict when the two readings yield different legal purchases. A lack of quantity limit never waives the currency budget."
       ],
@@ -23599,7 +23660,7 @@
       "conditions": [],
       "choice": "The manager may enable this cap for unrestricted chosen selection.",
       "check": null,
-      "effect": "Use a limit of 15 counted fighters for ratings 1,001–2,000, 20 for 2,001–3,000, and 25 for 3,001 or more. Exclude temporary hired specialists and all units provided by the gap-compensation benefit from this maximum; their addition can exceed it.",
+      "effect": "Use a limit of 15 counted units for ratings 1,001–2,000, 20 for 2,001–3,000, and 25 for 3,001 or more. Exclude temporary hired specialists and all units provided by the gap-compensation benefit from this maximum; their addition can exceed it.",
       "exceptions": [
         "The printed table begins at 1,001 and gives no cap for a lower rating. The introductory scope is unrestricted chosen selection. A scenario with its own crew size keeps that requirement."
       ],
@@ -27915,7 +27976,10 @@
       "id": "m.equipment_deploy_mobile_token",
       "label": "Place a mobile profile token and resolve its first move",
       "pages": [
-        71
+        71,
+        86,
+        88,
+        313
       ],
       "actor": "t.unit",
       "timing": "During the equipped operator’s activation, at most once per turn.",
@@ -27925,14 +27989,19 @@
       "choice": "Spend a once-per-activation action and select one carried thrown-item profile. Place the token in base contact with its operator.",
       "check": "Make the ordinary supply check for the assigned profile. Test the operator’s reasoning to determine direction.",
       "effect": "On a pass the controller chooses direction; on failure use the scatter die. In either case move up to 6 inches, applying the token’s terrain and endpoint rules. The supply check can exhaust that kind of carried item independently of available tokens.",
-      "exceptions": [],
+      "exceptions": [
+        "A failed ordinary check exhausts the assigned type for the battle. During the designated cache event it can instead be reloaded. A single-use type remains limited to one use. The token already placed still resolves normally."
+      ],
       "refs": [
         "t.once_action",
         "t.reasoning",
         "m.characteristic_check",
         "m.supply_check",
         "m.equipment_mobile_token_route",
-        "m.equipment_mobile_token_endpoint"
+        "m.equipment_mobile_token_endpoint",
+        "m.profile_throw_range",
+        "m.field_event_cache",
+        "m.profile_single_use"
       ],
       "context": "equipment_or_profile_property"
     },
@@ -28945,6 +29014,18 @@
       "id": "m.event_base_skill",
       "label": "Record an ordinary starting skill or ability",
       "pages": [
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
         319
       ],
       "actor": "t.participant",
@@ -28952,7 +29033,7 @@
       "conditions": [
         "The unit is a commander or deputy."
       ],
-      "choice": null,
+      "choice": "For an ordinary affiliation, choose one numbered skill from a group with primary access for the recruit’s role.",
       "check": null,
       "effect": "Apply the roster template’s usual free starting skill, or its ability alternative where the template uses one. Record the choice on that unit’s card.",
       "exceptions": [
@@ -28964,7 +29045,13 @@
         "t.founding_list",
         "t.skill_modifier",
         "t.ability_effect",
-        "m.event_extra_skills"
+        "m.event_extra_skills",
+        "m.roster_standard_a_skills",
+        "m.roster_standard_b_skills",
+        "m.roster_standard_c_skills",
+        "m.roster_standard_d_skills",
+        "m.roster_standard_e_skills",
+        "m.roster_standard_f_skills"
       ],
       "context": "standalone_event"
     },
@@ -29092,7 +29179,7 @@
           "min_units": 8,
           "max_units": 12,
           "specialist_cap": 3,
-          "reputation": 5,
+          "standing_score": 5,
           "support_cap": 1
         },
         "two_day": {
@@ -29100,7 +29187,7 @@
           "min_units": 10,
           "max_units": 20,
           "specialist_cap": 4,
-          "reputation": 15,
+          "standing_score": 15,
           "support_cap": 3
         }
       }
@@ -29159,16 +29246,18 @@
       "conditions": [
         "The group adopts the suggested free statistic increases."
       ],
-      "choice": null,
+      "choice": "Choose a distinct roster member and rating for each increase. When using ordinary campaign caps, apply the profile type’s relevant limit and the improvement direction for that rating.",
       "check": null,
       "effect": "Allow floor(number of extra skills / 2) free statistic increases. Assign at most one to a unit and leave roster rating unchanged. Ordinary line units can receive an increase.",
       "exceptions": [],
       "refs": [
         "m.event_extra_skills",
         "t.roster_value",
-        "t.profile"
+        "t.profile",
+        "m.campaign_stat_caps"
       ],
       "pages": [
+        144,
         320
       ],
       "context": "standalone_event"
@@ -30129,10 +30218,10 @@
         "A scenario requests the ordinary major independent target; one of the catalogue profiles may substitute. No moderator is controlling it."
       ],
       "choice": null,
-      "check": "Check base contact first. Otherwise find the nearest fighter. If there is no visible enemy, determine the closest enemy without requiring visibility.",
-      "effect": "Fight contacted units. With no contacts, charge a nearest fighter when in range or move toward it. If no enemy is visible use the explicit move toward the closest enemy.",
+      "check": "Check base contact first. Otherwise find the nearest unit. If there is no visible enemy, determine the closest enemy without requiring visibility.",
+      "effect": "Fight contacted units. With no contacts, charge a nearest unit when in range or move toward it. If no enemy is visible use the explicit move toward the closest enemy.",
       "exceptions": [
-        "Under moderator control this automatic direction rule does not apply. There is no tie rule for equally near fighters. If used as a separately generated campaign complication, that module specifies its own controller and activation."
+        "Under moderator control this automatic direction rule does not apply. There is no tie rule for equally near units. If used as a separately generated campaign complication, that module specifies its own controller and activation."
       ],
       "refs": [
         "m.complication_control",
@@ -32445,17 +32534,20 @@
       "effect": "Use the field’s own trigger and target if selected. Its target is unaffected by the attack’s penetration modifier and by positive save bonuses. A successful field check ignores the hit and applies the device-specific consequence.",
       "exceptions": [
         "Do not also check ordinary protection for the same hit. A profile that forbids a save overrides protection.",
-        "Page 47 counts saves per hit while the field introduction on page 68 uses an attack as its unit. They leave the field-check count for a multi-hit attack unresolved."
+        "Page 47 counts saves per hit while the field introduction on page 68 uses an attack as its unit. They leave the field-check count for a multi-hit attack unresolved.",
+        "A restriction specific to ordinary armour disables that choice. Under the distinction on page 68, the separate field choice remains available unless the effect also prohibits it."
       ],
       "refs": [
         "t.field_device",
         "r.protection_choice",
-        "m.impact_save"
+        "m.impact_save",
+        "m.skill_natural_six_save"
       ],
       "pages": [
         44,
         47,
-        68
+        68,
+        95
       ],
       "context": "equipment_or_profile_property"
     },
@@ -32800,7 +32892,8 @@
       "id": "m.finish_injured",
       "label": "Remove an incapacitated opponent",
       "pages": [
-        21
+        21,
+        94
       ],
       "actor": "t.unit",
       "timing": "During an activation or permitted free follow-up.",
@@ -32810,12 +32903,15 @@
       "choice": "Choose one such enemy for a repeatable action.",
       "check": null,
       "effect": "Remove the target immediately.",
-      "exceptions": [],
+      "exceptions": [
+        "The post-finisher skill permits an optional move of up to two inches after the finishing action. For an end-of-contact consolidation, apply any applicable distance modifier."
+      ],
       "refs": [
         "t.incapacitated",
         "m.contact_followup",
         "t.casualty",
-        "m.panic_nearby"
+        "m.panic_nearby",
+        "m.skill_follow_finisher"
       ],
       "context": "battle_procedure"
     },
@@ -33384,9 +33480,10 @@
       "actor": "t.participant",
       "pages": [
         110,
-        126
+        126,
+        150
       ],
-      "timing": "When this roster’s commander is killed.",
+      "timing": "When this roster’s commander dies or retires.",
       "conditions": [
         "This side uses the flexible founding list."
       ],
@@ -33394,14 +33491,16 @@
       "check": null,
       "effect": "The indicated succession procedure first considers the other roster’s deputy type, then its line type including specialists. Within the eligible tier select the best command rating, use advancements to break ties, then let the controller decide a remaining tie. Promote the successor, update future equipment and skill access and retain existing characteristics.",
       "exceptions": [
-        "The referring rule does not map the other roster’s named ranks to this roster. Its exact eligible successor pool needs a ruling. The destination also covers retirement, while this pointer explicitly names death. The destination does not state which direction to compare advancements."
+        "The referring rule does not map the other roster’s named ranks to this roster. Its exact eligible successor pool needs a ruling. The destination also covers retirement, while this pointer explicitly names death. The destination does not state which direction to compare advancements.",
+        "On retirement use the ordinary campaign succession procedure. Captivity and injury absence do not trigger a promotion."
       ],
       "refs": [
         "m.flexible_roster_ranks",
         "t.commander",
         "t.deputy",
         "t.line_member",
-        "t.specialist"
+        "t.specialist",
+        "m.asset_command_succession"
       ]
     },
     {
@@ -33770,7 +33869,7 @@
       "conditions": [],
       "choice": null,
       "check": "For each marker farther than 2 inches from all defenders, roll a direction die and 2D6 for distance.",
-      "effect": "Move in the indicated direction up to the rolled distance. Stop on contact with impassable terrain or at the one-inch boundary around any fighter. A marker within 2 inches of any defender does not drift.",
+      "effect": "Move in the indicated direction up to the rolled distance. Stop on contact with impassable terrain or at the one-inch boundary around any unit. A marker within 2 inches of any defender does not drift.",
       "exceptions": [],
       "refs": [
         "m.guided_placement",
@@ -34537,16 +34636,20 @@
       "check": null,
       "effect": "The ordinary contract allows up to five concurrent members, each costing 30 currency with up to 60 of equipment, common entries or rarity at most 7, three carried slots and restricted item types. The specialist contract allows one concurrent member, base cost 80, a choice of three profiles and one of two included protection items, up to 150 in additional purchases, common entries or rarity at most 10 and five carried slots.",
       "exceptions": [
-        "Both contracts allow at most one cumbersome weapon, consuming two carrying slots. The ordinary contract permits sidearms, contact items and the basic ranged category; the specialist contract imposes no weapon-category restriction."
+        "Both contracts allow at most one cumbersome weapon, consuming two carrying slots. The ordinary contract permits sidearms, contact items and the basic ranged category; the specialist contract imposes no weapon-category restriction.",
+        "A specialist with the carrying harness has six slots. The limit of one cumbersome weapon still applies."
       ],
       "refs": [
         "t.temporary_hire",
         "t.market_offer",
         "t.unit_loadout",
         "t.protection_item",
-        "m.hire_specialist_pair_cap"
+        "m.hire_specialist_pair_cap",
+        "m.equipment_increase_carry_capacity"
       ],
       "pages": [
+        77,
+        228,
         232,
         233
       ],
@@ -38221,7 +38324,7 @@
       "timing": "Immediately after an enemy’s basic contact fight hits and wounds 237/03.",
       "actor": "t.participant",
       "conditions": [
-        "237/04 is not prone and sees that attacker inside its vision arc."
+        "237/04 is not prone and sees that attacker inside its forward arc."
       ],
       "choice": "237/04 may make one basic shooting action against that attacker.",
       "check": null,
@@ -38264,7 +38367,7 @@
         241
       ],
       "label": "Place a specialist hire’s pre-battle hazard markers",
-      "timing": "During pre-battle setup, after the board is set and before fighters deploy.",
+      "timing": "During pre-battle setup, after the board is set and before units deploy.",
       "actor": "t.participant",
       "conditions": [],
       "choice": "Choose zero through three markers in any mix of its two listed types.",
@@ -39256,7 +39359,7 @@
         "Both sides use the ordinary board layout and deployment for the chosen format."
       ],
       "choice": "Choose up to two general cards per participant, then optionally choose additional cards on the lower-value side.",
-      "check": "Each participant rolls D3+7 and deals that many eligible units at random. Compare the sides’ total fighter values.",
+      "check": "Each participant rolls D3+7 and deals that many eligible units at random. Compare the sides’ total unit values.",
       "effect": "Allow one extra selected card for each complete 100 of difference in favour of the opposing side.",
       "exceptions": [
         "The page gives no count for a tiled board and leaves the comparison population less specific than encounters that explicitly use starting-crew values. Supply the agreed layout and actual compared totals."
@@ -39316,17 +39419,20 @@
       "check": null,
       "effect": "Spend one reserve point per damage point while points remain. Roll one injury die for the point that reaches zero and another for every unabsorbed point. If already at zero, every damage point produces a die. Apply each injury result.",
       "exceptions": [
-        "A nonnumeric damage profile that causes direct injury bypasses reserve loss."
+        "A nonnumeric damage profile that causes direct injury bypasses reserve loss.",
+        "After determining the ordinary injury pool, apply the defender’s injury-dice skill when present. For a damage-one attack its controller chooses which of two dice to retain. Otherwise reduce the injury pool by one."
       ],
       "refs": [
         "t.reserve_points",
         "t.injury_die",
         "m.injury_outcome",
-        "t.damage"
+        "t.damage",
+        "m.skill_reduce_injury_pool"
       ],
       "pages": [
         47,
-        48
+        48,
+        92
       ],
       "context": "battle_procedure"
     },
@@ -39775,7 +39881,7 @@
       ],
       "choice": "Choose host pieces and a host profile. The ordinary bystander rules are one suggestion.",
       "check": null,
-      "effect": "Place at least three hosts per opposing fighter. The organizer runs the host force. Up to three independent units can appear from those hosts.",
+      "effect": "Place at least three hosts per opposing unit. The organizer runs the host force. Up to three independent units can appear from those hosts.",
       "exceptions": [],
       "refs": [
         "t.campaign_manager",
@@ -39789,7 +39895,7 @@
       ],
       "context": "concealed_independent_unit_encounter",
       "parameters": {
-        "minimum_hosts_per_opposing_fighter": 3,
+        "minimum_hosts_per_opposing_unit": 3,
         "maximum_reveals": 3
       }
     },
@@ -40152,12 +40258,12 @@
     {
       "id": "m.injured_search_contact",
       "label": "Resolve an independent unit’s contact and retreat",
-      "timing": "When an external unit ends its movement touching a fighter.",
+      "timing": "When an external unit ends its movement touching a unit.",
       "actor": "t.external_unit",
       "conditions": [],
       "choice": null,
       "check": "After resolving the mandatory unarmed once-per-activation contact attack, roll a D3.",
-      "effect": "Move the external unit the rolled distance directly away from that fighter. The target cannot make reaction attacks.",
+      "effect": "Move the external unit the rolled distance directly away from that unit. The target cannot make reaction attacks.",
       "exceptions": [],
       "refs": [
         "t.contact",
@@ -40238,7 +40344,7 @@
       "conditions": [],
       "choice": null,
       "check": null,
-      "effect": "Award one experience to every participating unit. Award another one to the fighter that personally removed the injured objective as a casualty.",
+      "effect": "Award one experience to every participating unit. Award another one to the unit that personally removed the injured objective as a casualty.",
       "exceptions": [],
       "refs": [
         "t.unit_experience",
@@ -40291,7 +40397,7 @@
       ],
       "choice": "The organizer may control the external units or supply alternatives, place them anywhere on the board, and conceal their identities behind position tokens. Alternatively the organizer may play the defender and optionally use the roster pattern referenced on page 125.",
       "check": null,
-      "effect": "For concealed units keep the position public and reveal the identity when the unit comes within 3 inches of a fighter. Ordinary control, placement and profiles apply where their options are unused.",
+      "effect": "For concealed units keep the position public and reveal the identity when the unit comes within 3 inches of a unit. Ordinary control, placement and profiles apply where their options are unused.",
       "exceptions": [],
       "refs": [
         "t.campaign_manager",
@@ -40317,7 +40423,7 @@
       "conditions": [],
       "choice": null,
       "check": "The priority holder rolls D6+3 for the number of independent units.",
-      "effect": "Starting with the priority holder, alternate placements one unit at a time. Each placement must be at least 12 inches from every fighter, including the injured objective.",
+      "effect": "Starting with the priority holder, alternate placements one unit at a time. Each placement must be at least 12 inches from every unit, including the injured objective.",
       "exceptions": [
         "The organizer variant may replace this placement method."
       ],
@@ -40333,7 +40439,7 @@
       "context": "injured_unit_recovery_encounter",
       "parameters": {
         "count": "D6+3",
-        "minimum_fighter_distance_in": 12
+        "minimum_unit_distance_in": 12
       }
     },
     {
@@ -41036,7 +41142,7 @@
         "The site remains under defending control."
       ],
       "choice": null,
-      "check": "Count on-board fighters from each side within three inches of the site point or feature centre.",
+      "check": "Count on-board units from each side within three inches of the site point or feature centre.",
       "effect": "A strict attacking majority transfers the site to the attacker. Record the attacking participants in that capture for individual rewards. Otherwise the current owner stays in control.",
       "exceptions": [
         "The defender cannot retake a captured site. No posture filter is specified and an equal headcount does not transfer control."
@@ -42187,7 +42293,8 @@
         "The member is a commander, deputy, trainee or specialist with sufficient experience. A different profile can explicitly authorize a line member."
       ],
       "exceptions": [
-        "A trainee ignores the repeat surcharge. Apply the caps for the current profile type. Only a specialist can purchase promotion to deputy coupled with a random primary skill."
+        "A trainee ignores the repeat surcharge. Apply the caps for the current profile type. Only a specialist can purchase promotion to deputy coupled with a random primary skill.",
+        "Under the scarcity campaign, logistics slots two and six grant the corresponding salvage effects."
       ],
       "refs": [
         "m.qualified_line_purchase",
@@ -42202,6 +42309,7 @@
       "timing": "At pre-battle advancement in the two-market or faction-conflict campaign.",
       "effect": "Spend the listed experience and apply the improvement, add one to recorded advancements and add the listed amount to unit value and thus to the side rating. For a rating add two to the base experience price for every previous purchase of that same rating.",
       "pages": [
+        94,
         168,
         169,
         170,
@@ -48142,7 +48250,7 @@
       "effect": "The parties from the importer and workshop partners cost no recruitment fee and count as one crew slot each. If accepted, include all four importer members or all five workshop members even under random crew selection. The importer is required for its partner-imposed encounter; the workshop is required in the three stated encounters or when the roster includes substitute kit. A side can decline a compulsory group by testing the partnership.",
       "exceptions": [
         "When crew selection includes a carrier of a substitute weapon, the opponent may take a contract hunter without paying its fee. A carrier sold to the regular captive purchaser brings its full value.",
-        "Page 298 describes a possible excess of two or three fighters. The explicit page 303 composition gives four additional fighters when all five members occupy one place."
+        "Page 298 describes a possible excess of two or three units. The explicit page 303 composition gives four additional units when all five members occupy one place."
       ],
       "refs": [
         "t.starting_crew",
@@ -48427,7 +48535,7 @@
       "check": "After the move, roll one 2D6 detection distance. Consider attackers within that distance of any patrol unit. For each candidate observation check D6 with −1 for a prone target. Within 3 inches or in the open requires 2+. Beyond 3 inches the threshold is 4+ in partial cover and 6+ in full cover.",
       "effect": "On success, the observing patrol unit detects the target.",
       "exceptions": [
-        "The eligibility sentence requires the vision arc, but the 2+ entries explicitly ignore facing. The text does not settle which instruction takes precedence outside the arc.",
+        "The eligibility sentence requires the forward arc, but the 2+ entries explicitly ignore facing. The text does not settle which instruction takes precedence outside the arc.",
         "For a target within two inches of the luminous terrain feature, increase the range total by one for that target only. A guard with the detection accessory can check outside its arc, adds one to its detection D6 and still fails on a natural one."
       ],
       "refs": [
@@ -49425,7 +49533,7 @@
       "exceptions": [
         "An ordinary morale-flight removal precludes further participation by its separate rule. Removing conditions during a transition does not erase injuries, casualties or other state outside the condition list.",
         "Four new objectives are added after each transition. Preserve objectives aboard the retained platform. The paragraph gives no separate disposition for an old marker outside the platform.",
-        "The text directs the attacker to deploy any of their eligible fighters without clarifying whether a subset may intentionally be left out. A partial set of placements is reported for adjudication."
+        "The text directs the attacker to deploy any of their eligible units without clarifying whether a subset may intentionally be left out. A partial set of placements is reported for adjudication."
       ],
       "refs": [
         "m.platform_transition",
@@ -50923,7 +51031,7 @@
       "check": null,
       "effect": "On a win each friendly member gains D3 extra experience. Replace this by D6 each if the winning side had no casualties.",
       "exceptions": [
-        "Use the reward’s stated recipient scope; the card does not expressly resolve whether each fighter includes off-crew members."
+        "Use the reward’s stated recipient scope; the card does not expressly resolve whether each unit includes off-crew members."
       ],
       "refs": [
         "m.campaign_private_draw",
@@ -61110,12 +61218,16 @@
       "choice": null,
       "check": "Roll D6 against the target’s resistance. A roll at least equal to resistance, or an unmodified 6, succeeds.",
       "effect": "On success roll for injury directly, preserving the target’s reserve. On failure end the hit. Skip suppression, the ordinary wound check and the save.",
-      "exceptions": [],
+      "exceptions": [
+        "If the profile replaces injury with panic, take the modified panic test only when the resistance roll would cause an injury.",
+        "The optional clarification resolves an attack on an inorganic target using the ordinary wound procedure."
+      ],
       "refs": [
         "m.shot_pin",
         "m.impact_wound",
         "m.impact_save",
-        "m.impact_direct_injury"
+        "m.impact_direct_injury",
+        "m.property_panic_instead_of_injury"
       ],
       "pages": [
         47,
@@ -61519,17 +61631,21 @@
       "check": "Use the unit’s strength rating times the profile’s factor in inches as long range. There is no short band.",
       "effect": "Resolve the attack without a supply die. Immediately afterward make a supply check. On failure this unit loses use of this item type for the rest of the battle and cannot reload it.",
       "exceptions": [
-        "The designated cache event permits failed supply checks to be rerolled and permits these items to be reloaded like other weapons on failure."
+        "The designated cache event permits failed supply checks to be rerolled and permits these items to be reloaded like other weapons on failure.",
+        "The single-use property exhausts its profile automatically. Its once-per-game limit still applies during the cache event."
       ],
       "refs": [
         "t.attack_profile",
         "m.shot_range",
         "m.shot_supply",
-        "m.supply_check"
+        "m.supply_check",
+        "m.profile_single_use",
+        "m.field_event_cache"
       ],
       "pages": [
         63,
         86,
+        88,
         313
       ],
       "context": "equipment_or_profile_property"
@@ -61712,7 +61828,7 @@
       "actor": "t.unit",
       "timing": "When an attack originates against a bearer with a facing, before the attack can make it prone or suppressed.",
       "conditions": [
-        "The bearer has this frontal protection item and a vision arc."
+        "The bearer has this frontal protection item and a forward arc."
       ],
       "choice": null,
       "check": "Check the origin against the bearer’s forward 90-degree arc. If uncertain, compare the centre of the attacker’s base against the arc. For a circular attack use its marker centre as the origin.",
@@ -61742,7 +61858,7 @@
         "The attack has reached the injury step."
       ],
       "choice": null,
-      "check": "The opposing participant makes the target’s panic test, applying −2 to the roll.",
+      "check": "Make the target’s panic test with a −2 modifier and its normal bonuses for nearby eligible allies. Apply any immunity to panic tests.",
       "effect": "Instead of rolling injury dice, immediately apply panic and the compulsory shelter movement on failure. Passing avoids this panic effect.",
       "exceptions": [],
       "refs": [
@@ -61782,14 +61898,14 @@
     },
     {
       "id": "m.property_rear_strength",
-      "label": "Adjust attack strength from outside a target’s vision arc",
+      "label": "Adjust attack strength from outside a target’s forward arc",
       "pages": [
         85
       ],
       "actor": "t.unit",
       "timing": "When resolving an attack with the rear-angle property.",
       "conditions": [
-        "The attacker is outside the target’s vision arc."
+        "The attacker is outside the target’s forward arc."
       ],
       "choice": null,
       "check": null,
@@ -62712,7 +62828,7 @@
       "check": "Roll 2D6 separately for each section of this moving terrain to determine its distance in inches.",
       "effect": "Move toward the closest unit even without sight. Avoid impassable features, ignore other terrain penalties and stop upon coming within 1 inch of another model.",
       "exceptions": [
-        "The passage specifies neither a tie-break for equally near fighters nor a route for a blocked approach. Its stop condition describes coming within range and does not separately address a section that starts there."
+        "The passage specifies neither a tie-break for equally near units nor a route for a blocked approach. Its stop condition describes coming within range and does not separately address a section that starts there."
       ],
       "refs": [
         "t.terrain_piece",
@@ -63351,7 +63467,12 @@
       "effect": "After declaration, measure range and resolve accuracy. Include the supply roll for a rated profile even if accuracy is skipped. For each resulting hit, resolve suppression first, then resolve that hit against its recipient.",
       "exceptions": [
         "A circular area effect can select a point and then uses scatter on a miss. A tapered area effect places its footprint instead of declaring an enemy and automatically hits eligible covered units. In both cases the attacker chooses the order in which to resolve the affected units.",
-        "When a rule grants an attack outside the usual activation or replaces a step, use that permission and the applicable replacement procedure."
+        "When a rule grants an attack outside the usual activation or replaces a step, use that permission and the applicable replacement procedure.",
+        "A thrown profile skips the ordinary supply die. Settle its supply once after the whole attack, including on a miss. A single-use thrown profile depletes automatically.",
+        "For a sight-blocking cloud, place the obstruction at the resolved impact point. Units there suffer neither a hit nor its suppression or injury effects.",
+        "A reflex-disruption hit replaces its wound roll with a reflex test. A direct-injury hit also skips suppression and protection. If panic replaces injury, apply it only after a successful direct-injury check.",
+        "A recipient with the injury-pool skill modifies its injury dice during hit resolution.",
+        "Apply a qualifying critical damage multiplier and any ordinary-armour prohibition separately to each hit. For variable hits, only the first hit gains the critical damage increase."
       ],
       "refs": [
         "m.shot_declare",
@@ -63365,13 +63486,27 @@
         "m.area_circle_declare",
         "m.area_taper_place",
         "m.area_recipients",
-        "m.attack_connector"
+        "m.attack_connector",
+        "m.profile_throw_range",
+        "m.profile_single_use",
+        "m.profile_sight_blocking_cloud",
+        "m.flash_effect",
+        "m.profile_direct_condition",
+        "m.property_panic_instead_of_injury",
+        "m.skill_reduce_injury_pool",
+        "m.skill_first_critical_hit",
+        "m.skill_natural_six_save"
       ],
       "context": "battle_procedure",
       "pages": [
         43,
         44,
-        47
+        47,
+        63,
+        86,
+        88,
+        92,
+        95
       ]
     },
     {
@@ -63894,7 +64029,7 @@
       ],
       "choice": "When charging, its commander may roll D6 for extra movement in place of D3.",
       "check": null,
-      "effect": "During a basic contact action with an extended-reach item the deputy has a 360-degree vision arc. A line member rolls one additional attack die for contact attacks made during a charge and uses specialist advancement during a campaign. A trainee may be held out of ordinary setup, then placed before round one outside all enemy sight and more than 6 inches from each enemy. If both sides use this deployment, alternate placing units, starting with the roll-off winner.",
+      "effect": "During a basic contact action with an extended-reach item the deputy has a 360-degree effective arc. A line member rolls one additional attack die for contact attacks made during a charge and uses specialist advancement during a campaign. A trainee may be held out of ordinary setup, then placed before round one outside all enemy sight and more than 6 inches from each enemy. If both sides use this deployment, alternate placing units, starting with the roll-off winner.",
       "exceptions": [],
       "refs": [
         "m.charge_in",
@@ -64029,6 +64164,7 @@
       "label": "Restore activation eligibility",
       "pages": [
         19,
+        86,
         327
       ],
       "actor": "t.side",
@@ -64038,12 +64174,14 @@
       "check": null,
       "effect": "Give a ready marker to each friendly unit on the board, including prone or otherwise affected units.",
       "exceptions": [
-        "A scenario can override the readiness step for designated units."
+        "A scenario can override the readiness step for designated units.",
+        "A unit disrupted while already lacking a ready marker skips this grant once. Its attack restriction lasts until its next activation."
       ],
       "refs": [
         "t.readiness",
         "r.turn_owner",
-        "m.patrol_pool"
+        "m.patrol_pool",
+        "m.flash_effect"
       ],
       "context": "battle_procedure"
     },
@@ -65005,7 +65143,7 @@
       "check": null,
       "effect": "Treat this deputy as an ability user. For selection, its six-entry roster ability group is primary. For purchasing additional powers, page 129 instructs using the secondary-skill procedure. Use the indexed effect below.",
       "exceptions": [
-        "No initial number of powers or free starting power is specified here. The text also does not name the user’s sanctioned or unsanctioned status skill."
+        "No initial number of powers or free starting power is specified here. The source leaves the user’s status skill unspecified. See the two categories in the ability-user profile rule."
       ],
       "refs": [
         "m.ability_attempt",
@@ -65087,7 +65225,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Named hires and ordinary short-term auxiliary fighters use their usual hiring rules. A named contract hunter uses the normal capture, casualty, bounty and retention procedures. Support staff limits by standing are 1 below 5, 2 at 5–9, 3 at 10–14, 4 at 15–19, 5 at 20–24, then one more per further five.",
+      "effect": "Named hires and ordinary short-term auxiliary units use their usual hiring rules. A named contract hunter uses the normal capture, casualty, bounty and retention procedures. Support staff limits by standing are 1 below 5, 2 at 5–9, 3 at 10–14, 4 at 15–19, 5 at 20–24, then one more per further five.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_capture_fee",
@@ -65850,7 +65988,9 @@
       "choice": "If still tied after the advancement tiebreak, the controlling participant selects the successor.",
       "check": null,
       "effect": "Consider ordinary deputies first. If none remain, consider ordinary line members including specialists. Exclude the special deputy. From the eligible group select the best command rating and use advancements to break a tie. Change the role to commander, update access to skills and equipment and retain all attributes. Apply the roster’s command skill.",
-      "exceptions": [],
+      "exceptions": [
+        "The source uses advancements to break a tie in command rating without specifying whether more or fewer advancements take precedence."
+      ],
       "refs": [
         "m.ritual_roster_hierarchy",
         "m.asset_command_succession"
@@ -68536,19 +68676,58 @@
       "actor": "t.participant",
       "context": "roster_construction",
       "pages": [
-        96
+        62,
+        77,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        151
       ],
       "timing": "At ordinary roster founding.",
       "conditions": [
-        "Use the selected play mode’s spending cap."
+        "Use the selected play mode’s spending cap.",
+        "For a complete ordinary founding roster, apply the line-member ratio and the applicable deputy cap.",
+        "To verify a named loadout, identify its recruit, any surrendered starting items, and the actual host of each attachment."
       ],
       "choice": "Choose one of six ordinary affiliations and recruit from its list. Select the allowed item types and account for equipment included on each profile.",
       "check": null,
       "effect": "At campaign founding buy from the chosen list. Independent games may also permit selected market items. Any unit can receive ordinary gear. Starting gear can be exchanged for gear purchased from the list. Put the surrendered gear into shared inventory where others can use it.",
-      "exceptions": [],
+      "exceptions": [
+        "Only one mutually exclusive accessory may be assigned to the same host item. Two different copies of a host can each take one.",
+        "Across each ordinary founding roster, one line member may receive one specialist ranged weapon. Line members cannot receive heavy ranged weapons. Specialist weapons bought for other permitted roles do not consume this allowance.",
+        "For a newly recruited trainee each item must cost at most 20 currency units and belong to a permitted category, including any purchase allowed from the independent market.",
+        "A carrying harness equipped in a set raises that set’s ordinary carrying limit to four. A marked two-slot item still counts twice.",
+        "An item issued to another recruit cannot be returned for this purchase. A receiving item must belong to the same recruit and equipment set as its attachment."
+      ],
       "refs": [
         "m.roster_budget",
-        "m.roster_slot_budget"
+        "m.roster_slot_budget",
+        "m.roster_standard_a_profiles",
+        "m.roster_a_founding_prices",
+        "m.roster_standard_b_profiles",
+        "m.roster_b_founding_prices",
+        "m.roster_standard_c_profiles",
+        "m.roster_c_founding_prices",
+        "m.roster_standard_d_profiles",
+        "m.roster_d_founding_prices",
+        "m.roster_standard_e_profiles",
+        "m.roster_e_founding_prices",
+        "m.roster_standard_f_profiles",
+        "m.roster_f_founding_prices",
+        "r.accessory_host",
+        "m.roster_line_ratio",
+        "m.roster_deputies",
+        "m.equipment_increase_carry_capacity"
       ]
     },
     {
@@ -68563,13 +68742,16 @@
       "check": null,
       "effect": "Count an ordinary weapon as one slot and a double-slot entry as two. Reject a set above three slots or an item outside its unit role’s allowed types.",
       "exceptions": [
-        "For the ordinary template commanders and deputies can own extra items across legal sets. The template on page 113 extends this privilege to every unit."
+        "For the ordinary template commanders and deputies can own extra items across legal sets. The template on page 113 extends this privilege to every unit.",
+        "A carrying harness increases the ordinary limit to four."
       ],
       "refs": [
         "r.unit_loadout_membership",
-        "t.founding_list"
+        "t.founding_list",
+        "m.equipment_increase_carry_capacity"
       ],
       "pages": [
+        77,
         96,
         109,
         113,
@@ -68592,7 +68774,7 @@
       ],
       "choice": "Select one of its four starting roles and pay its listed recruitment cost.",
       "check": null,
-      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 credits until the trainee has gained a first advancement in campaign play.",
+      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 currency units until the trainee has gained a first advancement in campaign play.",
       "exceptions": [
         "Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.",
         "The entry for this line role explicitly lists armour, grenades and ordinary gear as eligible."
@@ -68652,7 +68834,7 @@
               "sidearm",
               "contact"
             ],
-            "wargear_categories": [
+            "equipment_categories": [
               "thrown",
               "protection",
               "personal equipment"
@@ -68761,7 +68943,7 @@
       ],
       "choice": "Select one of its four starting roles and pay its listed recruitment cost.",
       "check": null,
-      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 credits until the trainee has gained a first advancement in campaign play.",
+      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 currency units until the trainee has gained a first advancement in campaign play.",
       "exceptions": [
         "Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.",
         "The line role’s entry makes additional specialist equipment available as further line members are added."
@@ -68821,7 +69003,7 @@
               "sidearm",
               "contact"
             ],
-            "wargear_categories": [
+            "equipment_categories": [
               "thrown",
               "protection",
               "personal equipment"
@@ -68930,7 +69112,7 @@
       ],
       "choice": "Select one of its four starting roles and pay its listed recruitment cost.",
       "check": null,
-      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 credits until the trainee has gained a first advancement in campaign play.",
+      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 currency units until the trainee has gained a first advancement in campaign play.",
       "exceptions": [
         "Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.",
         "The line role’s entry makes additional specialist equipment available as further line members are added."
@@ -68990,7 +69172,7 @@
               "sidearm",
               "contact"
             ],
-            "wargear_categories": [
+            "equipment_categories": [
               "thrown",
               "protection",
               "personal equipment"
@@ -69099,7 +69281,7 @@
       ],
       "choice": "Select one of its four starting roles and pay its listed recruitment cost.",
       "check": null,
-      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 credits until the trainee has gained a first advancement in campaign play.",
+      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 currency units until the trainee has gained a first advancement in campaign play.",
       "exceptions": [
         "Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.",
         "The line role’s entry makes additional specialist equipment available as further line members are added."
@@ -69159,7 +69341,7 @@
               "sidearm",
               "contact"
             ],
-            "wargear_categories": [
+            "equipment_categories": [
               "thrown",
               "protection",
               "personal equipment"
@@ -69268,7 +69450,7 @@
       ],
       "choice": "Select one of its four starting roles and pay its listed recruitment cost.",
       "check": null,
-      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 credits until the trainee has gained a first advancement in campaign play.",
+      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 currency units until the trainee has gained a first advancement in campaign play.",
       "exceptions": [
         "Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.",
         "The line role’s entry makes additional specialist equipment available as further line members are added."
@@ -69328,7 +69510,7 @@
               "sidearm",
               "contact"
             ],
-            "wargear_categories": [
+            "equipment_categories": [
               "thrown",
               "protection",
               "personal equipment"
@@ -69437,7 +69619,7 @@
       ],
       "choice": "Select one of its four starting roles and pay its listed recruitment cost.",
       "check": null,
-      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 credits until the trainee has gained a first advancement in campaign play.",
+      "effect": "Apply the role’s twelve printed attributes and starting protection. Commanders and deputies have no weapon-type restriction and select one free skill from their primary groups. Trainees can use sidearms or contact weapons. No individual item given at recruitment may cost more than 20 currency units until the trainee has gained a first advancement in campaign play.",
       "exceptions": [
         "Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.",
         "The line role’s entry makes additional specialist equipment available as further line members are added."
@@ -69497,7 +69679,7 @@
               "sidearm",
               "contact"
             ],
-            "wargear_categories": [
+            "equipment_categories": [
               "thrown",
               "protection",
               "personal equipment"
@@ -70968,8 +71150,10 @@
       ],
       "choice": null,
       "check": "Subtract two from all units’ command and composure check rolls.",
-      "effect": "No unit may use an ability of the psychic type. The two specified groups of independent entities and possessed host profiles lose two strength and two resistance, each with a minimum of one.",
-      "exceptions": [],
+      "effect": "Units cannot use the focus abilities governed by the ability-attempt procedure. Reduce strength and resistance by two each, to a minimum of one, for designated entities and their host profiles. The host family is the first family in the independent-unit table on page 268.",
+      "exceptions": [
+        "The second family on that table does not qualify solely by being an independent unit."
+      ],
       "refs": [
         "m.scarcity_week_event",
         "m.ability_attempt",
@@ -70977,10 +71161,13 @@
         "t.command",
         "t.composure",
         "t.strength",
-        "t.resistance"
+        "t.resistance",
+        "t.ability_effect"
       ],
       "pages": [
-        221
+        221,
+        267,
+        268
       ],
       "parameters": {
         "d66": 64,
@@ -73008,14 +73195,18 @@
       "choice": "Select both in the same action against the same target.",
       "check": null,
       "effect": "Resolve the two attacks completely in sequence. Apply −1 to each hit check.",
-      "exceptions": [],
+      "exceptions": [
+        "With the paired-sidearm skill, both attacks lose the pairing penalty and may have different eligible recipients."
+      ],
       "refs": [
         "m.shot_declare",
-        "m.shot_roll"
+        "m.shot_roll",
+        "m.skill_paired_sidearms"
       ],
       "pages": [
         43,
-        44
+        44,
+        95
       ],
       "context": "battle_procedure"
     },
@@ -73061,16 +73252,19 @@
       "effect": "A passing check permits the more distant choice. Without permission the nearest eligible target retains priority.",
       "exceptions": [
         "The nearest may be skipped without a check if incapacitated or harder to hit than a farther candidate.",
-        "Engagement with an ally of the attacker does not by itself make the enemy ineligible."
+        "Engagement with an ally of the attacker does not by itself make the enemy ineligible.",
+        "A unit with the target-priority exemption skill may select any eligible opponent without testing composure."
       ],
       "refs": [
         "t.composure",
         "m.shot_sight",
-        "m.shot_hidden"
+        "m.shot_hidden",
+        "m.skill_ignore_target_priority"
       ],
       "pages": [
         7,
-        43
+        43,
+        95
       ],
       "context": "battle_procedure"
     },
@@ -73111,7 +73305,8 @@
       "effect": "A total meeting or exceeding the target scores a hit. On failure test any eligible intervening recipients.",
       "exceptions": [
         "If the modified target is impossible on D6, use the exceptional hit check.",
-        "Preparation, prone fire and paired profiles modify the hit roll when used."
+        "Preparation, prone fire and paired profiles modify the hit roll when used.",
+        "A qualifying optic or the cover-accuracy skill removes the partial-cover penalty and sets the full-cover penalty to −1. The skill also removes the upright engaged-target penalty. The optional accessory clarification applies the cover replacement once when both are present."
       ],
       "refs": [
         "t.shot",
@@ -73121,13 +73316,17 @@
         "m.shot_unlikely",
         "m.shot_supply",
         "t.ranged_accuracy",
-        "t.range_band"
+        "t.range_band",
+        "m.attachment_cover_optic",
+        "m.skill_cover_accuracy"
       ],
       "pages": [
         7,
         9,
         43,
-        44
+        44,
+        62,
+        95
       ],
       "context": "battle_procedure"
     },
@@ -73146,7 +73345,7 @@
         "Unless a rule permits sight through them, walls on a walled board and solid features on an open board block sight. Solid floors and ceilings between levels count.",
         "Prone units normally do not obstruct sight.",
         "Players roll off to settle an unresolved line-of-sight dispute.",
-        "A prone unit normally has no facing or vision arc. An action that grants an arc, such as suppressed fire, can override this."
+        "A prone unit normally has no facing or forward arc. An action that grants an arc, such as suppressed fire, can override this."
       ],
       "refs": [
         "t.shot",
@@ -73198,14 +73397,17 @@
       "check": null,
       "effect": "Lock all allocations before resolving the hits.",
       "exceptions": [
-        "Additional recipients must be in range and sight and no harder to hit than the initial recipient."
+        "Additional recipients must be in range and sight and no harder to hit than the initial recipient.",
+        "For a qualifying critical hit from the first-hit damage skill, double damage only on the first hit assigned to the original recipient."
       ],
       "refs": [
         "r.shot_impacts",
-        "m.impact_wound"
+        "m.impact_wound",
+        "m.skill_first_critical_hit"
       ],
       "pages": [
-        88
+        88,
+        95
       ],
       "context": "battle_procedure"
     },
@@ -74148,7 +74350,8 @@
       "timing": "During an upright engaged unit’s activation.",
       "actor": "t.unit",
       "conditions": [
-        "The actor has the forced-relocation skill."
+        "The actor has the forced-relocation skill.",
+        "The initiating unit is upright and engaged."
       ],
       "choice": "Spend one once-per-activation action. Select an enemy engaged in base contact with the actor, or an incapacitated enemy within 1 inch.",
       "check": "The target tests reflex. On failure roll D3 for distance in inches.",
@@ -74211,7 +74414,7 @@
       ],
       "choice": null,
       "check": "Use a natural hit face of 6 for an item newly gaining the property, or 5–6 if the item already had it.",
-      "effect": "Grant the property for that item. On the required face the struck unit uses unarmed reactions for this combat.",
+      "effect": "Grant the reaction restriction to the selected contact item. If the final unmodified die shows a qualifying face, the target must make its reactions in this combat unarmed.",
       "exceptions": [
         "The effect does not delete carried equipment or block reactions completely."
       ],
@@ -74924,7 +75127,7 @@
       "actor": "t.unit",
       "conditions": [
         "The unit has this skill.",
-        "The attacker is outside the target’s vision arc."
+        "The attacker is outside the target’s forward arc."
       ],
       "choice": null,
       "check": null,
@@ -75040,7 +75243,7 @@
       ],
       "choice": "Against damage 1 the bearer’s controller chooses which of two dice to discard.",
       "check": null,
-      "effect": "For a damage-1 attack roll two injury dice and apply the one its controller retains. For another injury roll, roll one fewer injury die than usual.",
+      "effect": "For a damage-1 attack roll two injury dice and apply the die the defending unit’s controller retains. For another injury roll, roll one fewer injury die than usual.",
       "exceptions": [
         "The general reduction has no stated minimum pool size. The damage-1 exception applies only to an attack of that damage rating."
       ],
@@ -76034,7 +76237,7 @@
         "The tracking marker is in use."
       ],
       "choice": null,
-      "check": "For sentry detection allow targets outside the vision arc and add 1 to the detection roll. A natural 1 still fails.",
+      "check": "For sentry detection allow targets outside the forward arc and add 1 to the detection roll. A natural 1 still fails.",
       "effect": "Aim adds 2 to later shooting hit rolls in the same activation in place of its usual 1. This stacks with other equipment and skills.",
       "exceptions": [],
       "refs": [
@@ -76046,6 +76249,8 @@
       "id": "m.status_item_marker_shot",
       "label": "Resolve an attached marker’s independent shot at the owner’s target",
       "pages": [
+        43,
+        44,
         55,
         84
       ],
@@ -76058,7 +76263,9 @@
       "choice": "Use the owner’s target. If the owner has no ranged weapon, the owner may select an enemy the marker sees using target priority from the owner’s position.",
       "check": "Roll one separate hit die at 5+ and one ammunition die. Measure range, sight and cover from the marker. Apply no aim, gear or skill modifiers belonging to the owner.",
       "effect": "Use its compact sidearm profile. Its owner never obstructs the shot and cannot take its stray hits. Short range ends at 4 inches (+1), long range at 12 inches (no modifier). Use strength 2, damage 1, no penetration modifier, ammunition 4+, one rapid-fire die and the nonreloadable-supply property.",
-      "exceptions": [],
+      "exceptions": [
+        "A declared shot beyond 12 inches misses. Resolve the marker’s supply die and any resulting supply check."
+      ],
       "refs": [
         "m.shot_priority",
         "m.shot_cover",
@@ -76335,7 +76542,8 @@
         "t.depleted",
         "m.profile_independent_supply",
         "m.automatic_reload",
-        "m.supply_cache_use"
+        "m.supply_cache_use",
+        "m.profile_throw_range"
       ],
       "pages": [
         20,
@@ -76343,6 +76551,7 @@
         22,
         44,
         85,
+        86,
         88
       ],
       "context": "battle_procedure"
@@ -77325,7 +77534,7 @@
         "The priority holder makes the first placement."
       ],
       "choice": "Take turns placing one unopened site until every participant has placed two.",
-      "check": "A proposed position must be more than ten inches from every fighter and more than four inches from every previously placed site.",
+      "check": "A proposed position must be more than ten inches from every unit and more than four inches from every previously placed site.",
       "effect": "Add a marker or container representing one random retrieval, with the same restrictions for each participant’s second placement.",
       "exceptions": [
         "Only the first participant is named for ordering. For more than two participants supply the subsequent turn order used at the table. Distances exactly ten and four fail the respective exclusions."
@@ -78016,7 +78225,7 @@
         87
       ],
       "actor": "t.unit",
-      "timing": "Whenever a fighter moves into the burning area after the storage feature has detonated.",
+      "timing": "Whenever a unit moves into the burning area after the storage feature has detonated.",
       "conditions": [
         "The burning footprint persists for the rest of the battle."
       ],
@@ -78053,9 +78262,9 @@
       "conditions": [
         "The storage feature has not already detonated."
       ],
-      "choice": "A ranged attacker may select the vessels as targets using ordinary fighter targeting. Area effects and stray shots can also hit them.",
+      "choice": "A ranged attacker may select the vessels as targets using ordinary unit targeting. Area effects and stray shots can also hit them.",
       "check": "Roll D6 and subtract the attack profile’s penetration value. A result of 4 or higher deflects the hit. At 3 or lower the storage feature detonates.",
-      "effect": "Immediately suppress every fighter within 3 inches of a barrel or the vessel. Each takes one strength-5, damage-2 hit with no penetration modifier and the burning property. The vessels can no longer receive hits.",
+      "effect": "Immediately suppress every unit within 3 inches of a barrel or the vessel. Each takes one strength-5, damage-2 hit with no penetration modifier and the burning property. The vessels can no longer receive hits.",
       "exceptions": [
         "Measure the immediate effect from any storage piece. A unit in more than one qualifying radius takes one hit. After this single tile-wide event, the former storage regions and spilled area carry the persistent movement-entry effect until battle end."
       ],
@@ -78452,7 +78661,7 @@
       ],
       "choice": "A standing operator may spend both action slots to operate the device.",
       "check": "Test the unit’s reasoning.",
-      "effect": "On success move the terrain piece up to 10 inches. The operator may accompany it. A hauler can travel on ramps but cannot climb ladders. If it goes off a ledge, resolve damage to it and to affected units as for a falling fighter.",
+      "effect": "On success move the terrain piece up to 10 inches. The operator may accompany it. A hauler can travel on ramps but cannot climb ladders. If it goes off a ledge, resolve damage to it and to affected units as for a falling unit.",
       "exceptions": [
         "Instead of moving the device, a successful operator may use its claw if fitted. Use the claw procedure on page 32."
       ],
@@ -81924,10 +82133,11 @@
       ],
       "choice": "The bearer may enter the temporary state.",
       "check": "Roll D6 on each entry. A 4+ prevents further uses this battle.",
-      "effect": "Until the bearer’s next activation, ignore terrain, falling effects and all attacks except psychic powers. The bearer cannot attack or interact with the environment while in this state.",
+      "effect": "Until the bearer’s next activation, disregard terrain, falling effects and attacks against the bearer. Attacks from abilities still apply. The bearer cannot attack or interact with its surroundings during this interval.",
       "exceptions": [],
       "refs": [
-        "t.unit"
+        "t.unit",
+        "t.ability_effect"
       ],
       "pages": [
         78
@@ -82214,10 +82424,10 @@
       "conditions": [],
       "choice": null,
       "check": "For an ordinary finish compare the two counts inside the entry area.",
-      "effect": "End when one side has no fighters left under the scenario’s end test. The side with more entries wins, and equal entries including zero give a draw. A side whose opponent voluntarily withdraws wins immediately regardless of entries.",
+      "effect": "End when one side has no units left under the scenario’s end test. The side with more entries wins, and equal entries including zero give a draw. A side whose opponent voluntarily withdraws wins immediately regardless of entries.",
       "exceptions": [
         "Page 354 describes units inside the area as off-board but includes them in the empty-board sentence. If treating them as absent versus present changes whether the encounter ends, the timing remains unresolved unless participants supply an interpretation.",
-        "During temporary control the device acts as a member of the controlling side, but the text does not say explicitly whether an auxiliary counts as that side’s fighter for the end test. Supply the applicable counted crew state."
+        "During temporary control the device acts as a member of the controlling side, but the text does not say explicitly whether an auxiliary counts as that side’s unit for the end test. Supply the applicable counted crew state."
       ],
       "refs": [
         "m.vault_enter",

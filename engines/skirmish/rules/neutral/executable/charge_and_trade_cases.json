@@ -1,0 +1,213 @@
+[
+  {
+    "rule": "m.skill_available_member_income",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "reserve": 10,
+      "in_custody": true,
+      "injury_absence": false,
+      "face": 4
+    },
+    "expected": {
+      "income": 0,
+      "reserve": 10
+    }
+  },
+  {
+    "rule": "m.skill_available_member_income",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "reserve": 10,
+      "in_custody": false,
+      "injury_absence": true,
+      "face": 4
+    },
+    "expected": {
+      "income": 0,
+      "reserve": 10
+    }
+  },
+  {
+    "rule": "m.skill_available_member_income",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "reserve": 10,
+      "in_custody": false,
+      "injury_absence": false,
+      "face": 4
+    },
+    "expected": {
+      "income": 20,
+      "reserve": 30
+    }
+  },
+  {
+    "rule": "m.skill_charge_variable_attacks",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "ordinary_charge_dice": 2,
+      "face": 1
+    },
+    "expected": {
+      "attack_dice": 3,
+      "hit_modifier_for_all": -1
+    }
+  },
+  {
+    "rule": "m.skill_charge_variable_attacks",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "ordinary_charge_dice": 2,
+      "face": 6
+    },
+    "expected": {
+      "attack_dice": 5,
+      "hit_modifier_for_all": -1
+    }
+  },
+  {
+    "rule": "m.skill_single_contact_strike",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "elect": true,
+      "sidearm": true
+    },
+    "expected": {
+      "use_ordinary_pool": true
+    }
+  },
+  {
+    "rule": "m.skill_single_contact_strike",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "elect": true,
+      "sidearm": false,
+      "hit": true,
+      "strength": 3,
+      "damage": 2
+    },
+    "expected": {
+      "hits": 1,
+      "strength": 6,
+      "damage": 4,
+      "armour_save_allowed": false
+    }
+  },
+  {
+    "rule": "m.skill_rare_visit_bonus",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "availability_total": 7,
+      "scarcity_variant": false
+    },
+    "expected": {
+      "availability_total": 8
+    }
+  },
+  {
+    "rule": "m.skill_rare_visit_bonus",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "availability_total": 7,
+      "scarcity_variant": true
+    },
+    "expected": {
+      "availability_total": 7
+    }
+  },
+  {
+    "rule": "m.skill_single_purchase_discount",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "prices": [
+        50,
+        50
+      ],
+      "selected_index": 1,
+      "previously_used": false
+    },
+    "expected": {
+      "prices": [
+        50,
+        30
+      ],
+      "discount_used": true
+    }
+  },
+  {
+    "rule": "m.skill_single_purchase_discount",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "prices": [
+        50,
+        50
+      ],
+      "selected_index": 1,
+      "previously_used": true
+    },
+    "expected": {
+      "prices": [
+        50,
+        50
+      ],
+      "discount_used": true
+    }
+  },
+  {
+    "rule": "m.skill_single_purchase_discount",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "prices": [
+        10
+      ],
+      "selected_index": 0
+    },
+    "expected": {
+      "request": "agree_minimum_price",
+      "listed_price": 10
+    }
+  },
+  {
+    "rule": "m.skill_single_purchase_discount",
+    "pages": [
+      94
+    ],
+    "inputs": {
+      "prices": [
+        10
+      ],
+      "selected_index": 0,
+      "minimum_price": 0
+    },
+    "expected": {
+      "prices": [
+        0
+      ],
+      "discount_used": true
+    }
+  }
+]

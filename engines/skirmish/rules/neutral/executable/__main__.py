@@ -9,8 +9,8 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MODULES = ("terrain_nest", "terrain_cycles", "terrain_setup", "terrain_fields", "terrain_salvage", "terrain_water", "terrain_recovery", "terrain_geometry", "terrain_lifts", "terrain_objectives", "containers", "panel_controls", "hatches", "doors", "rounds", "checks", "tables", "skills", "activation", "supply", "holdings", "impact", "progression",
-           "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence", "open_patrol", "open338", "open339", "open340", "holdout", "n345", "n347", "n349", "moving_cargo", "harvest", "n354", "n355", "n356", "leader_encounter", "crossing", "n358", "n361", "n363", "bridge", "series_selection", "witnessed", "n367", "n368", "n369", "recruitment", "supply_search", "n374", "n375", "n377", "offering", "multiplayer", "surrounded", "n383", "n385", "n388", "collapse", "retirement", "independent", "n396", "n398", "n401", "compensation", "general_cards", "n417", "later_cards", "n408", "n413", "n421", "roster_cards", "card_deck", "n426", "n429", "n316", "territories", "enterprise_cycle", "n137", "n143", "enterprises", "n147", "n181", "scarcity_cycle", "n173", "conflict_variants", "n212", "market_offers", "assistance", "complications", "n195", "n218", "n232", "companions", "field_events", "alternative_partners", "n273", "n243", "n282", "profile_catalogue", "founding_tables", "n301", "n008x", "n066x", "round_extensions", "dice", "measurement", "event_formats")
+MODULES = ("terrain_storage", "terrain_supplies", "terrain_energy", "terrain_nest", "terrain_platforms", "terrain_groves", "terrain_clocks", "terrain_cycles", "terrain_setup", "terrain_visibility", "terrain_access", "terrain_fields", "terrain_turns", "terrain_salvage", "terrain_water", "terrain_recovery", "terrain_geometry", "terrain_lifts", "terrain_objectives", "panel_controls", "hatches", "containers", "doors", "rounds", "checks", "tables", "skills", "activation", "supply", "holdings", "impact", "progression",
+           "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence", "open_patrol", "open338", "open339", "open340", "holdout", "n345", "n347", "n349", "moving_cargo", "harvest", "n354", "n355", "n356", "leader_encounter", "crossing", "n358", "n361", "n363", "bridge", "series_selection", "witnessed", "n367", "n368", "n369", "recruitment", "supply_search", "n374", "n375", "n377", "offering", "multiplayer", "surrounded", "n383", "n385", "n388", "collapse", "retirement", "independent", "n396", "n398", "n401", "compensation", "general_cards", "n417", "later_cards", "n408", "n413", "n421", "roster_cards", "card_deck", "n426", "n429", "n316", "territories", "enterprise_cycle", "n137", "n143", "enterprises", "n147", "n181", "scarcity_cycle", "n173", "conflict_variants", "n212", "market_offers", "assistance", "complications", "n195", "n218", "n232", "companions", "field_events", "alternative_partners", "n273", "n243", "n282", "profile_catalogue", "founding_tables", "n301", "n008x", "n066x", "round_extensions", "dice", "measurement", "event_formats", "unknown_devices", "impairment_items", "prestige_goods", "combat_core", "accessories", "roster_extensions", "charge_and_trade", "drawn_equipment", "personal_gear", "consumable_tables", "special_gear", "combat_properties", "rank_equipment", "gear71", "skill_extensions", "combat_followups", "darkness", "crew_admin")
 
 
 def registry():
@@ -29,7 +29,17 @@ def fixtures():
         yield from json.loads((HERE / f"{name}_cases.json").read_text())
 
 
+def review_fields(audit):
+    return {"mechanical_review": audit["mechanical"], "mechanical_note": audit["mechanical_note"],
+            "neutrality_review": audit["neutrality"], "neutrality_note": audit["neutrality_note"],
+            "source_qualification": audit["mechanical_note"] if audit["mechanical"] != "pass" else None}
+
+
 def describe(key, fn, entry, audit):
+    result = {"rule": key, "procedure": entry, "executable": fn is not None,
+              "prose_revision": audit["record_sha256"], **review_fields(audit)}
+    if fn is None:
+        return {**result, "inputs": None, "decision_table": None, "module_revision": None, "examples": []}
     inputs = {}
     for name, parameter in inspect.signature(fn).parameters.items():
         inputs[name] = ({"required": True} if parameter.default is inspect.Parameter.empty
@@ -38,9 +48,7 @@ def describe(key, fn, entry, audit):
     table = TABLES.get(key)
     if table:
         inputs = {name: {"required": True, "type": kind} for name, kind in table["inputs"].items()}
-    return {"rule": key, "procedure": entry, "inputs": inputs, "decision_table": table, "mechanical_review": audit["mechanical"],
-            "source_qualification": audit["mechanical_note"] if audit["mechanical"] != "pass" else None,
-            "prose_revision": audit["record_sha256"],
+    return {**result, "inputs": inputs, "decision_table": table,
             "module_revision": sha256(Path(inspect.getfile(fn)).read_bytes()).hexdigest(),
             "examples": [row for row in fixtures() if row["rule"] == key]}
 
@@ -57,7 +65,9 @@ def main():
     territory.add_argument("suit", choices=("diamonds","spades"))
     territory.add_argument("rank", type=int, choices=range(1,14))
     territory.add_argument("--roster")
-    sub.add_parser("coverage")
+    coverage = sub.add_parser("coverage")
+    coverage.add_argument("--pending", action="store_true",
+                          help="List English-only mechanics in source order with pages and review notes")
     sub.add_parser("replay")
     sub.add_parser("check")
     sub.add_parser("describe").add_argument("rule")
@@ -75,14 +85,14 @@ def main():
         row = entries["m.campaign_holding_card_key"]["parameters"]["by_suit"][args.suit][args.rank-1]
         key = row["benefit_rule"]
         out = {**row, "suit": args.suit, "pages": entries[key]["pages"],
-               "mechanic": entries[key], **rules[key](roster=args.roster)}
+               "mechanic": entries[key], **review_fields(audits[key]), **rules[key](roster=args.roster)}
     elif args.command == "card":
         index = json.loads((HERE.parent / "tactical-cards.json").read_text())["cards"]
         card = next((row for row in index if (row["page"], row["row"]) == (args.page, args.row)), None)
         if card is None:
             parser.error("No card at that printed page and row")
         key = card["rule"]
-        out = {**card, "mechanic": entries[key], "mechanical_review": audits[key]["mechanical"],
+        out = {**card, "mechanic": entries[key], **review_fields(audits[key]),
                "examples": [case for case in fixtures() if case["rule"] == key and args.page in case["pages"]]}
     elif args.command == "encounter":
         scenarios = [row for name in ("walled-encounters", "open-encounters", "narrative-encounters", "environment-encounters", "campaign-encounters",
@@ -95,13 +105,17 @@ def main():
         for phase in ("setup", "during_battle", "ending", "campaign_rewards"):
             out[phase] = [{"rule": key, "label": entries[key]["label"], "executable": key in rules,
                            "arguments": record["arguments"].get(key, {}),
-                           "source_qualification": (audits[key]["mechanical_note"]
-                                                    if audits[key]["mechanical"] != "pass" else None)}
+                           **review_fields(audits[key])}
                           for key in record[phase]]
     elif args.command == "coverage":
         from .tables import TABLES
-        out = {key: ("decision_table" if key in TABLES else "python_procedure" if key in rules
-                     else "english_only") for key in sorted(entries)}
+        if args.pending:
+            out = [{"rule": key, "label": entries[key]["label"], "pages": entries[key]["pages"],
+                    "references": entries[key]["refs"], **review_fields(audits[key])}
+                   for key in sorted(entries.keys() - rules.keys(), key=lambda k: (min(entries[k]["pages"]), k))]
+        else:
+            out = {key: ("decision_table" if key in TABLES else "python_procedure" if key in rules
+                         else "english_only") for key in sorted(entries)}
     elif args.command == "replay":
         from .replay import replay
         out = replay()
@@ -133,19 +147,20 @@ def main():
                 raise ValueError(f"No matching case for card copy {card['id']}")
         out = {"executables": len(rules), "passing_cases": count, "english_entries": len(entries),
                "card_rows_checked": len(cards)}
+    elif args.command == "describe":
+        if args.rule not in entries:
+            parser.error(f"Unknown rule {args.rule}")
+        out = describe(args.rule, rules.get(args.rule), entries[args.rule], audits[args.rule])
     else:
         if args.rule not in rules:
             parser.error(f"No executable registered for {args.rule}")
-        if args.command == "describe":
-            out = describe(args.rule, rules[args.rule], entries[args.rule], audits[args.rule])
-        else:
-            try:
-                inputs = json.loads(args.inputs)
-                if not isinstance(inputs, dict):
-                    raise ValueError("Supply a JSON object")
-                out = rules[args.rule](**inputs)
-            except (TypeError, ValueError, KeyError) as error:
-                parser.error(str(error))
+        try:
+            inputs = json.loads(args.inputs)
+            if not isinstance(inputs, dict):
+                raise ValueError("Supply a JSON object")
+            out = rules[args.rule](**inputs)
+        except (TypeError, ValueError, KeyError) as error:
+            parser.error(str(error))
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 

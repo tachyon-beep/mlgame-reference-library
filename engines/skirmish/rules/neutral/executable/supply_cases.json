@@ -1567,5 +1567,320 @@
       63,
       86
     ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "type_a": "exhausted_for_battle",
+        "type_b": "ready"
+      },
+      "selected": "type_a",
+      "posture": "t.upright_free",
+      "supply_target": 4,
+      "dice": [],
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": false,
+      "slot_cost": 0,
+      "passed": null,
+      "profiles": {
+        "type_a": "exhausted_for_battle",
+        "type_b": "ready"
+      }
+    },
+    "pages": [
+      86
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "type_a": "exhausted_for_battle",
+        "type_b": "ready"
+      },
+      "selected": "type_a",
+      "posture": "t.upright_free",
+      "supply_target": 4,
+      "dice": [],
+      "ignore_restriction": true
+    },
+    "expected": {
+      "eligible": false,
+      "slot_cost": 0,
+      "passed": null,
+      "profiles": {
+        "type_a": "exhausted_for_battle",
+        "type_b": "ready"
+      }
+    },
+    "pages": [
+      86
+    ]
+  },
+  {
+    "rule": "m.profile_throw_range",
+    "inputs": {
+      "strength": 4,
+      "range_factor": 2,
+      "supply_target": 4,
+      "check_die": 2,
+      "cache_event": true
+    },
+    "expected": {
+      "short_max_in": null,
+      "long_max_in": 8,
+      "supply_dice_used": 0,
+      "post_attack_total": 2,
+      "type_available": false,
+      "lost_for_battle": false
+    },
+    "pages": [
+      86,
+      313
+    ]
+  },
+  {
+    "rule": "m.profile_throw_range",
+    "inputs": {
+      "strength": 4,
+      "range_factor": 2,
+      "supply_target": 4,
+      "check_die": 1,
+      "cache_event": true,
+      "reroll_die": 4
+    },
+    "expected": {
+      "short_max_in": null,
+      "long_max_in": 8,
+      "supply_dice_used": 0,
+      "post_attack_total": 4,
+      "type_available": true,
+      "lost_for_battle": false
+    },
+    "pages": [
+      86,
+      313
+    ]
+  },
+  {
+    "rule": "m.profile_throw_range",
+    "inputs": {
+      "strength": 4,
+      "range_factor": 2,
+      "supply_target": 4,
+      "check_die": 1,
+      "cache_event": true,
+      "reroll_die": 3
+    },
+    "expected": {
+      "short_max_in": null,
+      "long_max_in": 8,
+      "supply_dice_used": 0,
+      "post_attack_total": 3,
+      "type_available": false,
+      "lost_for_battle": false
+    },
+    "pages": [
+      86,
+      313
+    ]
+  },
+  {
+    "rule": "m.profile_throw_range",
+    "inputs": {
+      "strength": 4,
+      "range_factor": 2,
+      "supply_target": null,
+      "single_use": true,
+      "cache_event": true
+    },
+    "expected": {
+      "short_max_in": null,
+      "long_max_in": 8,
+      "supply_dice_used": 0,
+      "post_attack_total": null,
+      "type_available": false,
+      "lost_for_battle": true
+    },
+    "pages": [
+      63,
+      88,
+      313
+    ]
+  },
+  {
+    "rule": "m.shot_split",
+    "pages": [
+      88,
+      95
+    ],
+    "inputs": {
+      "original": "A",
+      "total_hits": 3,
+      "candidates": {
+        "B": {
+          "gap_in": 3,
+          "in_sight": true,
+          "in_range": true,
+          "no_harder": true
+        }
+      },
+      "allocation": [
+        "A",
+        "B",
+        "A"
+      ],
+      "critical_skill_face": 6,
+      "circular_area": false
+    },
+    "expected": {
+      "legal": true,
+      "hits_by_target": {
+        "A": 2,
+        "B": 1
+      },
+      "ordered_hits": [
+        {
+          "target": "A",
+          "damage_multiplier": 2
+        },
+        {
+          "target": "B",
+          "damage_multiplier": 1
+        },
+        {
+          "target": "A",
+          "damage_multiplier": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.shot_split",
+    "pages": [
+      88,
+      95
+    ],
+    "inputs": {
+      "original": "A",
+      "total_hits": 3,
+      "candidates": {
+        "B": {
+          "gap_in": 3,
+          "in_sight": true,
+          "in_range": true,
+          "no_harder": true
+        }
+      },
+      "allocation": [
+        "A",
+        "B",
+        "A"
+      ],
+      "critical_skill_face": 5,
+      "circular_area": false
+    },
+    "expected": {
+      "legal": true,
+      "hits_by_target": {
+        "A": 2,
+        "B": 1
+      },
+      "ordered_hits": [
+        {
+          "target": "A",
+          "damage_multiplier": 1
+        },
+        {
+          "target": "B",
+          "damage_multiplier": 1
+        },
+        {
+          "target": "A",
+          "damage_multiplier": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.shot_split",
+    "pages": [
+      88,
+      95
+    ],
+    "inputs": {
+      "original": "A",
+      "total_hits": 3,
+      "candidates": {
+        "B": {
+          "gap_in": 3,
+          "in_sight": true,
+          "in_range": true,
+          "no_harder": true
+        }
+      },
+      "allocation": [
+        "A",
+        "B",
+        "A"
+      ],
+      "critical_skill_face": 6,
+      "circular_area": true
+    },
+    "expected": {
+      "legal": true,
+      "hits_by_target": {
+        "A": 2,
+        "B": 1
+      },
+      "ordered_hits": [
+        {
+          "target": "A",
+          "damage_multiplier": 1
+        },
+        {
+          "target": "B",
+          "damage_multiplier": 1
+        },
+        {
+          "target": "A",
+          "damage_multiplier": 1
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.shot_split",
+    "pages": [
+      88,
+      95
+    ],
+    "inputs": {
+      "original": "A",
+      "total_hits": 3,
+      "candidates": {
+        "B": {
+          "gap_in": 3,
+          "in_sight": true,
+          "in_range": true,
+          "no_harder": true
+        }
+      },
+      "allocation": [
+        "B",
+        "A",
+        "A"
+      ],
+      "critical_skill_face": 6,
+      "circular_area": false
+    },
+    "expected": {
+      "legal": false,
+      "hits_by_target": {},
+      "ordered_hits": []
+    }
   }
 ]

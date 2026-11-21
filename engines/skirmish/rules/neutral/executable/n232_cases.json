@@ -4356,5 +4356,419 @@
     "expected": {
       "request": "measure_owner_distance"
     }
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "pages": [
+      77,
+      228,
+      233
+    ],
+    "inputs": {
+      "specialist": true,
+      "current_count": 0,
+      "profile_index": 1,
+      "items": [
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 40,
+          "from_standard_market": true,
+          "common": false,
+          "rarity": 9,
+          "category": "equipment",
+          "item_id": "m.equipment_increase_carry_capacity"
+        }
+      ],
+      "included_protection": "area_layer"
+    },
+    "expected": {
+      "permitted": true,
+      "base_price": 80,
+      "equipment_value": 70,
+      "weapon_slots": 6,
+      "included_protection": "area_layer",
+      "ratings": {
+        "movement_allowance": 5,
+        "contact_accuracy": 3,
+        "ranged_accuracy": 3,
+        "strength": 3,
+        "resistance": 3,
+        "reserve_points": 2,
+        "reflex": 3,
+        "attack_count": 1,
+        "command": 7,
+        "composure": 5,
+        "resolve": 6,
+        "reasoning": 6
+      }
+    }
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "pages": [
+      77,
+      228,
+      233
+    ],
+    "inputs": {
+      "specialist": true,
+      "current_count": 0,
+      "profile_index": 1,
+      "items": [
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 40,
+          "from_standard_market": true,
+          "common": false,
+          "rarity": 9,
+          "category": "equipment",
+          "item_id": "m.equipment_increase_carry_capacity"
+        }
+      ],
+      "included_protection": "area_layer"
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "weapon_slots"
+    }
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "pages": [
+      77,
+      228,
+      233
+    ],
+    "inputs": {
+      "specialist": true,
+      "current_count": 0,
+      "profile_index": 1,
+      "items": [
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": true,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": true,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 40,
+          "from_standard_market": true,
+          "common": false,
+          "rarity": 9,
+          "category": "equipment",
+          "item_id": "m.equipment_increase_carry_capacity"
+        }
+      ],
+      "included_protection": "area_layer"
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "weapon_slots"
+    }
+  },
+  {
+    "rule": "m.hire_contract_loadout",
+    "pages": [
+      77,
+      228,
+      233
+    ],
+    "inputs": {
+      "specialist": false,
+      "current_count": 0,
+      "profile_index": 1,
+      "items": [
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 5,
+          "from_standard_market": true,
+          "common": true,
+          "cumbersome": false,
+          "category": "contact"
+        },
+        {
+          "price": 40,
+          "from_standard_market": true,
+          "common": false,
+          "rarity": 9,
+          "category": "equipment",
+          "item_id": "m.equipment_increase_carry_capacity"
+        }
+      ],
+      "included_protection": null
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "rarity"
+    }
+  },
+  {
+    "rule": "m.hire_contract_skills",
+    "pages": [
+      233
+    ],
+    "inputs": {
+      "method": "mixed",
+      "selections": [
+        {
+          "group": "contact",
+          "faces": [
+            1,
+            2
+          ]
+        },
+        {
+          "group": "contact",
+          "chosen_skill": "skill.contact.3"
+        }
+      ],
+      "existing_skills": [
+        "skill.contact.1"
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "skills": [
+        "skill.contact.2",
+        "skill.contact.3"
+      ]
+    }
+  },
+  {
+    "rule": "m.hire_contract_skills",
+    "pages": [
+      233
+    ],
+    "inputs": {
+      "method": "mixed",
+      "selections": [
+        {
+          "group": "contact",
+          "faces": [
+            2
+          ]
+        },
+        {
+          "group": "contact",
+          "chosen_skill": "skill.contact.1"
+        }
+      ],
+      "existing_skills": [
+        "skill.contact.1"
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "duplicate_choice"
+    }
+  },
+  {
+    "rule": "m.hire_contract_skills",
+    "pages": [
+      233
+    ],
+    "inputs": {
+      "method": "mixed",
+      "selections": [
+        {
+          "group": "contact",
+          "faces": [
+            2
+          ]
+        },
+        {
+          "group": "contact",
+          "chosen_skill": "skill.contact.2"
+        }
+      ],
+      "existing_skills": [
+        "skill.contact.1"
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "duplicate_choice"
+    }
+  },
+  {
+    "rule": "m.hire_contract_skills",
+    "pages": [
+      233
+    ],
+    "inputs": {
+      "method": "mixed",
+      "selections": [
+        {
+          "group": "contact",
+          "faces": [
+            2
+          ]
+        },
+        {
+          "group": "contact",
+          "chosen_skill": "skill.ranged.3"
+        }
+      ],
+      "existing_skills": [
+        "skill.contact.1"
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "reason": "skill_group"
+    }
+  },
+  {
+    "rule": "m.hire_contract_skills",
+    "pages": [
+      233
+    ],
+    "inputs": {
+      "method": "mixed",
+      "selections": [
+        {
+          "group": "contact",
+          "faces": [
+            1
+          ]
+        },
+        {
+          "group": "contact",
+          "chosen_skill": "skill.contact.3"
+        }
+      ],
+      "existing_skills": [
+        "skill.contact.1"
+      ]
+    },
+    "expected": {
+      "request": "d6_in_declared_group",
+      "group": "contact",
+      "already_selected": []
+    }
   }
 ]

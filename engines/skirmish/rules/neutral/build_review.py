@@ -156,13 +156,18 @@ def review_files(groups):
             if key not in records or not note["pages"] or not set(note["pages"]) <= set(records[key]["pages"]):
                 raise ValueError(f"Compilation note has no corresponding entry and page: {key}")
             notes.setdefault(key, []).append(note)
+    with (HERE / "source-concordance.csv").open(encoding="utf-8", newline="") as concordance:
+        term_cues = {row["term_id"]: row["source_lookup"] for row in csv.DictReader(concordance)}
     with StringIO(newline="") as dst:
         writer = csv.writer(dst, lineterminator="\n")
-        writer.writerow(("entry_id", "pdf_page", "section_heading", "source_href"))
+        writer.writerow(("entry_id", "pdf_page", "section_heading", "source_href", "printed_page", "term_lookup_cues"))
         for group in groups.values():
             for key, record in sorted(group.items()):
                 for page in record["pages"]:
-                    writer.writerow((key, page, locators.get(key, {}).get(str(page), ""), f"{PDF}#page={page}"))
+                    cue_terms = [key] if key in term_cues else [role["term"] for role in record.get("roles", [])]
+                    cues = list(dict.fromkeys(term_cues[term] for term in cue_terms))
+                    writer.writerow((key, page, locators.get(key, {}).get(str(page), ""), f"{PDF}#page={page}",
+                                     page, " | ".join(cues)))
         with (HERE / "coverage.csv").open(encoding="utf-8", newline="") as ledger:
             coverage = [dict(first=int(row["pdf_first"]), last=int(row["pdf_last"]),
                              scope=row["scope"], status=row["status"], note=row["pending"] or row.get("review_note", ""))

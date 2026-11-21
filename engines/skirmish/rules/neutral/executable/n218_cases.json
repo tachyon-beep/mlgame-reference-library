@@ -2959,5 +2959,39 @@
       ],
       "choosing_side": 1
     }
+  },
+  {
+    "rule": "m.scarcity_event_suppress_abilities",
+    "inputs": {
+      "stage": "profile",
+      "strength": 2,
+      "resistance": 4,
+      "complication_family": "ability_user"
+    },
+    "expected": {
+      "strength": 1,
+      "resistance": 2
+    },
+    "pages": [
+      221,
+      268
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_suppress_abilities",
+    "inputs": {
+      "stage": "profile",
+      "strength": 2,
+      "resistance": 4,
+      "complication_family": "custom_creature"
+    },
+    "expected": {
+      "strength": 2,
+      "resistance": 4
+    },
+    "pages": [
+      221,
+      268
+    ]
   }
 ]

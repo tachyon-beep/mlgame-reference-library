@@ -9,6 +9,9 @@ provided by the calling sequence. No procedure changes its inputs.
 import json
 from pathlib import Path
 
+from .skill_data import groups
+from .skills import acquire
+
 
 def _price_rows():
     corpus = json.loads((Path(__file__).resolve().parents[1] / "mechanics.json").read_text())
@@ -88,29 +91,50 @@ def upgrade_price(choice, role, previous_purchases=0):
 
 
 def _acquire_skill(choice, skill_set, owned, chosen_skill, dice):
-    """Caller supplies the declared set, its role-specific tier, and six neutral skill identifiers."""
+    """Accept a named group or its six canonical slot IDs in printed order."""
     if not isinstance(skill_set, dict):
-        raise ValueError("Supply the declared skill set with its tier and six skills")
+        raise ValueError("Supply the declared skill set and its tier")
     tier = skill_set["tier"]
-    slots = skill_set["skills"]
     if tier not in {"primary", "secondary", "other"}:
         raise ValueError("Invalid access tier")
-    if not isinstance(slots, list) or len(slots) != 6 or len(set(slots)) != 6:
-        raise ValueError("A skill set needs six distinct skills in die-face order")
     required = "secondary" if choice == "random_secondary_skill" else "primary"
     if choice != "random_skill_any_set" and tier != required:
         return {"applied": False, "reason": "ineligible_set"}
-    if choice == "chosen_primary_skill":
-        if chosen_skill not in slots or chosen_skill in owned:
-            return {"applied": False, "reason": "ineligible_skill"}
-        return {"skill": chosen_skill}
-    if not set(slots).difference(owned):
-        return {"applied": False, "reason": "no_new_skill_in_set"}
-    for index, die in enumerate(dice, start=1):
-        selected = slots[_face(die) - 1]
-        if selected not in owned:
-            return {"skill": selected, "dice_used": index}
-    return {"applied": False, "reason": "needs_skill_roll"}
+
+    catalog = groups()
+    group = skill_set.get("group")
+    supplied = skill_set.get("skills")
+    if supplied is not None:
+        if not isinstance(supplied, list) or len(supplied) != 6:
+            raise ValueError("A declared set needs six slot IDs in printed order")
+        match = next((name for name, rows in catalog.items()
+                      if supplied == [row["id"] for row in rows]), None)
+        if group is not None and group != match:
+            return {"applied": False, "reason": "ineligible_set"}
+        group = match
+    if group not in catalog:
+        return {"applied": False, "reason": "ineligible_set"}
+    ids = [row["id"] for row in catalog[group]]
+    chosen = choice == "chosen_primary_skill"
+    if chosen and chosen_skill not in ids:
+        return {"applied": False, "reason": "ineligible_skill"}
+    result = acquire(group, [group], "asset_control", owned,
+                     faces=None if chosen else dice,
+                     chosen_face=ids.index(chosen_skill)+1 if chosen else None)
+    if not result.get("applied"):
+        if "request" in result:
+            return {"applied": False, "reason": "needs_skill_roll"}
+        reason = "ineligible_skill" if result["reason"] == "ineligible_selection" else "no_new_skill_in_set"
+        return {"applied": False, "reason": reason}
+    return {"skill": result["skill"], "effects": result["effects"],
+            **({} if chosen else {"dice_used": result["dice_used"]})}
+
+
+def awarded_upgrade(role, choice, experience, value, advancements, quote, change):
+    """Commit one fully resolved purchase using its applicable experience and value costs."""
+    return {"applied": True, "role": "t.deputy" if choice == _PROMOTE else role,
+            "experience": experience - quote["experience_cost"],
+            "value": value + quote["value_increase"], "advancements": advancements + 1, **change}
 
 
 def purchase_upgrade(role, choice, experience, value, advancements, previous_purchases=0,
@@ -134,9 +158,7 @@ def purchase_upgrade(role, choice, experience, value, advancements, previous_pur
         change = _acquire_skill(choice, skill_set, owned_skills or [], chosen_skill, dice or [])
         if "reason" in change:
             return change
-    return {"applied": True, "role": "t.deputy" if choice == _PROMOTE else role,
-            "experience": experience - quote["experience_cost"],
-            "value": value + quote["value_increase"], "advancements": advancements + 1, **change}
+    return awarded_upgrade(role, choice, experience, value, advancements, quote, change)
 
 
 def _line_upgrade(reset_balance, experience, value, dice, ratings, base_ratings,

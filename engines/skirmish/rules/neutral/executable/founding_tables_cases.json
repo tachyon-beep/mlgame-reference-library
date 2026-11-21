@@ -11559,7 +11559,7 @@
           "sidearm",
           "contact"
         ],
-        "wargear_categories": [
+        "equipment_categories": [
           "thrown",
           "protection",
           "personal equipment"
@@ -12089,7 +12089,7 @@
           "sidearm",
           "contact"
         ],
-        "wargear_categories": [
+        "equipment_categories": [
           "thrown",
           "protection",
           "personal equipment"
@@ -12619,7 +12619,7 @@
           "sidearm",
           "contact"
         ],
-        "wargear_categories": [
+        "equipment_categories": [
           "thrown",
           "protection",
           "personal equipment"
@@ -13149,7 +13149,7 @@
           "sidearm",
           "contact"
         ],
-        "wargear_categories": [
+        "equipment_categories": [
           "thrown",
           "protection",
           "personal equipment"
@@ -13679,7 +13679,7 @@
           "sidearm",
           "contact"
         ],
-        "wargear_categories": [
+        "equipment_categories": [
           "thrown",
           "protection",
           "personal equipment"
@@ -14209,7 +14209,7 @@
           "sidearm",
           "contact"
         ],
-        "wargear_categories": [
+        "equipment_categories": [
           "thrown",
           "protection",
           "personal equipment"
@@ -15363,5 +15363,1159 @@
     "pages": [
       98
     ]
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "double_band_area_choice",
+      "funds": 1000,
+      "owner_role": "t.trainee"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "double_band_area_choice",
+        "rule": "m.profile_catalogue_double_band_area_choice",
+        "included_modes": [
+          "area",
+          "penetrating"
+        ],
+        "credits": 125,
+        "source_row": 18,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted",
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      97
+    ]
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "double_band_area_choice",
+      "funds": 1000,
+      "owner_role": "t.line_member"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "double_band_area_choice",
+        "rule": "m.profile_catalogue_double_band_area_choice",
+        "included_modes": [
+          "area",
+          "penetrating"
+        ],
+        "credits": 125,
+        "source_row": 18,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      97
+    ]
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "double_band_area_choice",
+      "funds": 1000,
+      "owner_role": "t.deputy"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "double_band_area_choice",
+        "rule": "m.profile_catalogue_double_band_area_choice",
+        "included_modes": [
+          "area",
+          "penetrating"
+        ],
+        "credits": 125,
+        "source_row": 18,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 875
+    },
+    "pages": [
+      97
+    ]
+  },
+  {
+    "rule": "m.roster_b_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "strong_burning_template",
+      "funds": 1000,
+      "owner_role": "t.trainee"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "strong_burning_template",
+        "rule": "m.profile_catalogue_strong_burning_template",
+        "credits": 195,
+        "source_row": 22,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted",
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      99
+    ]
+  },
+  {
+    "rule": "m.roster_b_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "strong_burning_template",
+      "funds": 1000,
+      "owner_role": "t.line_member"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "strong_burning_template",
+        "rule": "m.profile_catalogue_strong_burning_template",
+        "credits": 195,
+        "source_row": 22,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      99
+    ]
+  },
+  {
+    "rule": "m.roster_b_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "strong_burning_template",
+      "funds": 1000,
+      "owner_role": "t.deputy"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "strong_burning_template",
+        "rule": "m.profile_catalogue_strong_burning_template",
+        "credits": 195,
+        "source_row": 22,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 805
+    },
+    "pages": [
+      99
+    ]
+  },
+  {
+    "rule": "m.roster_c_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "long_repeater_options",
+      "funds": 1000,
+      "owner_role": "t.trainee"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "long_repeater_options",
+        "rule": "m.profile_catalogue_long_repeater_options",
+        "credits": 130,
+        "source_row": 23,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted",
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      101
+    ]
+  },
+  {
+    "rule": "m.roster_c_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "long_repeater_options",
+      "funds": 1000,
+      "owner_role": "t.line_member"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "long_repeater_options",
+        "rule": "m.profile_catalogue_long_repeater_options",
+        "credits": 130,
+        "source_row": 23,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      101
+    ]
+  },
+  {
+    "rule": "m.roster_c_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "long_repeater_options",
+      "funds": 1000,
+      "owner_role": "t.deputy"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "long_repeater_options",
+        "rule": "m.profile_catalogue_long_repeater_options",
+        "credits": 130,
+        "source_row": 23,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 870
+    },
+    "pages": [
+      101
+    ]
+  },
+  {
+    "rule": "m.roster_d_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "short_critical_modes",
+      "funds": 1000,
+      "owner_role": "t.trainee"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "short_critical_modes",
+        "rule": "m.profile_catalogue_short_critical_modes",
+        "credits": 70,
+        "source_row": 25,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted",
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      103
+    ]
+  },
+  {
+    "rule": "m.roster_d_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "short_critical_modes",
+      "funds": 1000,
+      "owner_role": "t.line_member"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "short_critical_modes",
+        "rule": "m.profile_catalogue_short_critical_modes",
+        "credits": 70,
+        "source_row": 25,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      103
+    ]
+  },
+  {
+    "rule": "m.roster_d_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "short_critical_modes",
+      "funds": 1000,
+      "owner_role": "t.deputy"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "short_critical_modes",
+        "rule": "m.profile_catalogue_short_critical_modes",
+        "credits": 70,
+        "source_row": 25,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 930
+    },
+    "pages": [
+      103
+    ]
+  },
+  {
+    "rule": "m.roster_e_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "pull_through_target",
+      "funds": 1000,
+      "owner_role": "t.trainee"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "pull_through_target",
+        "rule": "m.profile_catalogue_pull_through_target",
+        "credits": 110,
+        "source_row": 23,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted",
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      105
+    ]
+  },
+  {
+    "rule": "m.roster_e_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "pull_through_target",
+      "funds": 1000,
+      "owner_role": "t.line_member"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "pull_through_target",
+        "rule": "m.profile_catalogue_pull_through_target",
+        "credits": 110,
+        "source_row": 23,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      105
+    ]
+  },
+  {
+    "rule": "m.roster_e_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "pull_through_target",
+      "funds": 1000,
+      "owner_role": "t.deputy"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "pull_through_target",
+        "rule": "m.profile_catalogue_pull_through_target",
+        "credits": 110,
+        "source_row": 23,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 890
+    },
+    "pages": [
+      105
+    ]
+  },
+  {
+    "rule": "m.roster_f_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "repeat_or_area_surge",
+      "funds": 1000,
+      "owner_role": "t.trainee"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "repeat_or_area_surge",
+        "rule": "m.profile_catalogue_repeat_or_area_surge",
+        "credits": 130,
+        "source_row": 20,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted",
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      107
+    ]
+  },
+  {
+    "rule": "m.roster_f_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "repeat_or_area_surge",
+      "funds": 1000,
+      "owner_role": "t.line_member"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "repeat_or_area_surge",
+        "rule": "m.profile_catalogue_repeat_or_area_surge",
+        "credits": 130,
+        "source_row": 20,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      107
+    ]
+  },
+  {
+    "rule": "m.roster_f_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "repeat_or_area_surge",
+      "funds": 1000,
+      "owner_role": "t.deputy"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "repeat_or_area_surge",
+        "rule": "m.profile_catalogue_repeat_or_area_surge",
+        "credits": 130,
+        "source_row": 20,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 870
+    },
+    "pages": [
+      107
+    ]
+  },
+  {
+    "rule": "m.roster_standard_a_skills",
+    "inputs": {
+      "role": "t.commander",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "unavailable"
+    },
+    "pages": [
+      98
+    ]
+  },
+  {
+    "rule": "m.roster_standard_a_skills",
+    "inputs": {
+      "role": "t.deputy",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "secondary"
+    },
+    "pages": [
+      98
+    ]
+  },
+  {
+    "rule": "m.roster_standard_a_skills",
+    "inputs": {
+      "role": "t.trainee",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "secondary"
+    },
+    "pages": [
+      98
+    ]
+  },
+  {
+    "rule": "m.roster_standard_a_skills",
+    "inputs": {
+      "role": "t.specialist",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "secondary"
+    },
+    "pages": [
+      98
+    ]
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "double_band_area_choice",
+      "funds": 1000,
+      "owner_role": "t.specialist"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "double_band_area_choice",
+        "rule": "m.profile_catalogue_double_band_area_choice",
+        "included_modes": [
+          "area",
+          "penetrating"
+        ],
+        "credits": 125,
+        "source_row": 18,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      98
+    ]
+  },
+  {
+    "rule": "m.roster_standard_b_skills",
+    "inputs": {
+      "role": "t.commander",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "primary"
+    },
+    "pages": [
+      100
+    ]
+  },
+  {
+    "rule": "m.roster_standard_b_skills",
+    "inputs": {
+      "role": "t.deputy",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "secondary"
+    },
+    "pages": [
+      100
+    ]
+  },
+  {
+    "rule": "m.roster_standard_b_skills",
+    "inputs": {
+      "role": "t.trainee",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "secondary"
+    },
+    "pages": [
+      100
+    ]
+  },
+  {
+    "rule": "m.roster_standard_b_skills",
+    "inputs": {
+      "role": "t.specialist",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "secondary"
+    },
+    "pages": [
+      100
+    ]
+  },
+  {
+    "rule": "m.roster_b_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "strong_burning_template",
+      "funds": 1000,
+      "owner_role": "t.specialist"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "strong_burning_template",
+        "rule": "m.profile_catalogue_strong_burning_template",
+        "credits": 195,
+        "source_row": 22,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      100
+    ]
+  },
+  {
+    "rule": "m.roster_standard_c_skills",
+    "inputs": {
+      "role": "t.commander",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "primary"
+    },
+    "pages": [
+      102
+    ]
+  },
+  {
+    "rule": "m.roster_standard_c_skills",
+    "inputs": {
+      "role": "t.deputy",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "primary"
+    },
+    "pages": [
+      102
+    ]
+  },
+  {
+    "rule": "m.roster_standard_c_skills",
+    "inputs": {
+      "role": "t.trainee",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "primary"
+    },
+    "pages": [
+      102
+    ]
+  },
+  {
+    "rule": "m.roster_standard_c_skills",
+    "inputs": {
+      "role": "t.specialist",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "primary"
+    },
+    "pages": [
+      102
+    ]
+  },
+  {
+    "rule": "m.roster_c_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "long_repeater_options",
+      "funds": 1000,
+      "owner_role": "t.specialist"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "long_repeater_options",
+        "rule": "m.profile_catalogue_long_repeater_options",
+        "credits": 130,
+        "source_row": 23,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      102
+    ]
+  },
+  {
+    "rule": "m.roster_standard_d_skills",
+    "inputs": {
+      "role": "t.commander",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "unavailable"
+    },
+    "pages": [
+      104
+    ]
+  },
+  {
+    "rule": "m.roster_standard_d_skills",
+    "inputs": {
+      "role": "t.deputy",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "unavailable"
+    },
+    "pages": [
+      104
+    ]
+  },
+  {
+    "rule": "m.roster_standard_d_skills",
+    "inputs": {
+      "role": "t.trainee",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "secondary"
+    },
+    "pages": [
+      104
+    ]
+  },
+  {
+    "rule": "m.roster_standard_d_skills",
+    "inputs": {
+      "role": "t.specialist",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "unavailable"
+    },
+    "pages": [
+      104
+    ]
+  },
+  {
+    "rule": "m.roster_d_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "short_critical_modes",
+      "funds": 1000,
+      "owner_role": "t.specialist"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "short_critical_modes",
+        "rule": "m.profile_catalogue_short_critical_modes",
+        "credits": 70,
+        "source_row": 25,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      104
+    ]
+  },
+  {
+    "rule": "m.roster_standard_e_skills",
+    "inputs": {
+      "role": "t.commander",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "unavailable"
+    },
+    "pages": [
+      106
+    ]
+  },
+  {
+    "rule": "m.roster_standard_e_skills",
+    "inputs": {
+      "role": "t.deputy",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "unavailable"
+    },
+    "pages": [
+      106
+    ]
+  },
+  {
+    "rule": "m.roster_standard_e_skills",
+    "inputs": {
+      "role": "t.trainee",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "unavailable"
+    },
+    "pages": [
+      106
+    ]
+  },
+  {
+    "rule": "m.roster_standard_e_skills",
+    "inputs": {
+      "role": "t.specialist",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "unavailable"
+    },
+    "pages": [
+      106
+    ]
+  },
+  {
+    "rule": "m.roster_e_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "pull_through_target",
+      "funds": 1000,
+      "owner_role": "t.specialist"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "pull_through_target",
+        "rule": "m.profile_catalogue_pull_through_target",
+        "credits": 110,
+        "source_row": 23,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      106
+    ]
+  },
+  {
+    "rule": "m.roster_standard_f_skills",
+    "inputs": {
+      "role": "t.commander",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "secondary"
+    },
+    "pages": [
+      108
+    ]
+  },
+  {
+    "rule": "m.roster_standard_f_skills",
+    "inputs": {
+      "role": "t.deputy",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "unavailable"
+    },
+    "pages": [
+      108
+    ]
+  },
+  {
+    "rule": "m.roster_standard_f_skills",
+    "inputs": {
+      "role": "t.trainee",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "primary"
+    },
+    "pages": [
+      108
+    ]
+  },
+  {
+    "rule": "m.roster_standard_f_skills",
+    "inputs": {
+      "role": "t.specialist",
+      "group": "mobility"
+    },
+    "expected": {
+      "access": "unavailable"
+    },
+    "pages": [
+      108
+    ]
+  },
+  {
+    "rule": "m.roster_f_founding_prices",
+    "inputs": {
+      "category": "heavy ranged",
+      "item_id": "repeat_or_area_surge",
+      "funds": 1000,
+      "owner_role": "t.specialist"
+    },
+    "expected": {
+      "offer": {
+        "item_id": "repeat_or_area_surge",
+        "rule": "m.profile_catalogue_repeat_or_area_surge",
+        "credits": 130,
+        "source_row": 20,
+        "weapon_slots": 2
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "line_category_restricted"
+      ],
+      "remaining_funds": 1000
+    },
+    "pages": [
+      108
+    ]
+  },
+  {
+    "rule": "m.ritual_roster_prices",
+    "pages": [
+      130
+    ],
+    "inputs": {
+      "category": "personal equipment",
+      "item_id": "group_command_emblem",
+      "funds": 80,
+      "already_owned": 0,
+      "quantity": 2
+    },
+    "expected": {
+      "offer": {
+        "item_id": "group_command_emblem",
+        "rule": "m.equipment_group_command_emblem",
+        "credits": 40,
+        "source_row": 37,
+        "max_per_roster": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "limit_reached"
+      ],
+      "remaining_funds": 80
+    }
+  },
+  {
+    "rule": "m.ritual_roster_prices",
+    "pages": [
+      130
+    ],
+    "inputs": {
+      "category": "personal equipment",
+      "item_id": "group_command_emblem",
+      "funds": 80,
+      "already_owned": 1,
+      "quantity": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "group_command_emblem",
+        "rule": "m.equipment_group_command_emblem",
+        "credits": 40,
+        "source_row": 37,
+        "max_per_roster": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "limit_reached"
+      ],
+      "remaining_funds": 80
+    }
+  },
+  {
+    "rule": "m.ritual_roster_prices",
+    "pages": [
+      130
+    ],
+    "inputs": {
+      "category": "personal equipment",
+      "item_id": "group_command_emblem",
+      "funds": 80,
+      "already_owned": 0,
+      "quantity": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "group_command_emblem",
+        "rule": "m.equipment_group_command_emblem",
+        "credits": 40,
+        "source_row": 37,
+        "max_per_roster": 1
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 40
+    }
+  },
+  {
+    "rule": "m.contact_roster_founding_prices",
+    "pages": [
+      136
+    ],
+    "inputs": {
+      "category": "personal equipment",
+      "item_id": "group_command_emblem",
+      "funds": 80,
+      "already_owned": 0,
+      "quantity": 2
+    },
+    "expected": {
+      "offer": {
+        "item_id": "group_command_emblem",
+        "rule": "m.equipment_group_command_emblem",
+        "source_row": 38,
+        "credits": 40,
+        "max_per_side": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "limit_reached"
+      ],
+      "remaining_funds": 80
+    }
+  },
+  {
+    "rule": "m.contact_roster_founding_prices",
+    "pages": [
+      136
+    ],
+    "inputs": {
+      "category": "personal equipment",
+      "item_id": "group_command_emblem",
+      "funds": 80,
+      "already_owned": 1,
+      "quantity": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "group_command_emblem",
+        "rule": "m.equipment_group_command_emblem",
+        "source_row": 38,
+        "credits": 40,
+        "max_per_side": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "limit_reached"
+      ],
+      "remaining_funds": 80
+    }
+  },
+  {
+    "rule": "m.contact_roster_founding_prices",
+    "pages": [
+      136
+    ],
+    "inputs": {
+      "category": "personal equipment",
+      "item_id": "group_command_emblem",
+      "funds": 80,
+      "already_owned": 0,
+      "quantity": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "group_command_emblem",
+        "rule": "m.equipment_group_command_emblem",
+        "source_row": 38,
+        "credits": 40,
+        "max_per_side": 1
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 40
+    }
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "pages": [
+      98
+    ],
+    "inputs": {
+      "category": "contact",
+      "item_id": "strength_suppress_reaction",
+      "funds": 19,
+      "quantity": 2
+    },
+    "expected": {
+      "offer": {
+        "item_id": "strength_suppress_reaction",
+        "rule": "m.profile_catalogue_strength_suppress_reaction",
+        "credits": 10,
+        "source_row": 5,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "insufficient_funds"
+      ],
+      "remaining_funds": 19
+    }
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "pages": [
+      98
+    ],
+    "inputs": {
+      "category": "contact",
+      "item_id": "strength_suppress_reaction",
+      "funds": 20,
+      "quantity": 2
+    },
+    "expected": {
+      "offer": {
+        "item_id": "strength_suppress_reaction",
+        "rule": "m.profile_catalogue_strength_suppress_reaction",
+        "credits": 10,
+        "source_row": 5,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 0
+    }
   }
 ]

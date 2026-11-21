@@ -12,6 +12,7 @@ from .checks import characteristic
 from .impact import INCAPACITATED, POSTURES, UPRIGHT_ENGAGED, UPRIGHT_FREE
 from .rounds import d6
 
+PANIC_REACTION_MODIFIER = -2
 
 def _distance(value):
     if type(value) not in (int, float) or not isfinite(value) or value < 0:
@@ -98,7 +99,7 @@ def panic_move(*, posture, movement, endpoints, dice=None):
         raise ValueError("unknown posture")
     if posture == UPRIGHT_ENGAGED:
         return {"next": "m.panic_escape", "permitted_attack": "reaction_only",
-                "reaction_hit_modifier": -2}
+                "reaction_hit_modifier": PANIC_REACTION_MODIFIER}
     if posture == UPRIGHT_FREE:
         if not isinstance(dice, list) or len(dice) != 2:
             raise ValueError("an upright moving unit requires two D6 faces")

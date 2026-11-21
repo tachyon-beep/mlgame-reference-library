@@ -10,8 +10,10 @@ from .activation import _ids
 from .ambush import _count
 from .cachebattle import _flag
 from .checks import _records
+from .founding_tables import RULES as founding_tables, ordinary_role
+from .skill_data import groups
 from .round_extensions import rolloff
-from .progression import support_capacity, alternate_support_limit
+from .progression import support_capacity, alternate_support_limit, stat_cap
 
 
 SKILL_LIMITS = {"commander": 2, "deputy": 1, "trainee": 1, "specialist": 1}
@@ -51,16 +53,28 @@ def register_members(*, template_composition_legal, members):
     return {"legal": _flag(template_composition_legal) and not missing, "missing": missing}
 
 
-def base_skill(*, rank, choice=None, legal_starting_choices=None):
+def base_skill(*, rank, choice=None, legal_starting_choices=None, affiliation=None):
     """The roster template supplies its starting skill or ability choices."""
+    rank = ordinary_role(rank)
     if rank not in ("commander", "deputy"):
         return {"eligible": False}
     eligible = _ids(legal_starting_choices or [])
+    if affiliation is not None:
+        if affiliation not in tuple("abcdef"):
+            raise ValueError("Choose one of the six ordinary affiliations")
+        access = founding_tables[f"m.roster_standard_{affiliation}_skills"]
+        options = {slot["id"]: slot["refs"] for group, slots in groups().items()
+                   if group not in ("patrol", "momentum") and access(rank, group)["access"] == "primary"
+                   for slot in slots}
+        eligible = list(options) if legal_starting_choices is None else [key for key in eligible if key in options]
     if choice is None:
         return {"eligible": True, "request": "choose_starting_skill_or_ability", "choices": eligible}
     if choice not in eligible:
         return {"eligible": True, "accepted": False}
-    return {"eligible": True, "accepted": True, "record_on_card": choice, "price": 0}
+    result = {"eligible": True, "accepted": True, "record_on_card": choice, "price": 0}
+    if affiliation is not None:
+        result["effects"] = list(options[choice])
+    return result
 
 
 def rare_equipment(*, source, price, access_limit=None, rarity=None, can_equip=True, assign_now=True):
@@ -91,11 +105,34 @@ def _allocations(allocations, ranks, limits):
     return pool, over
 
 
-def extra_skills(*, budget, ranks, allocations, agreed_specialist_limit):
+def extra_skills(*, budget, ranks, allocations, agreed_specialist_limit, affiliation=None,
+                 existing_skills=None):
+    """With an ordinary affiliation, allocate concrete slot IDs using each unit's printed access."""
     amount = _count(budget)
     for ceiling, primary, secondary in SKILL_POOLS:
         if ceiling is None or amount <= ceiling:
             break
+    ranks = {unit: ordinary_role(rank) for unit, rank in ranks.items()}
+    if affiliation is not None:
+        access = founding_tables[f"m.roster_standard_{affiliation}_skills"]
+        slots = {slot["id"]: group for group, rows in groups().items() for slot in rows}
+        tiers = {}
+        for unit, selected in allocations.items():
+            known = set((existing_skills or {}).get(unit, []))
+            tiers[unit] = []
+            for key in selected:
+                group = slots.get(key)
+                if (ranks[unit] not in SKILL_LIMITS or group is None or group in ("momentum", "patrol")
+                        or key in known):
+                    return {"legal": False, "ineligible_skill": key, "unit": unit}
+                tier = access(ranks[unit], group)["access"]
+                if tier not in ("primary", "secondary"):
+                    return {"legal": False, "ineligible_skill": key, "unit": unit}
+                known.add(key)
+                tiers[unit].append(tier)
+        allocations = tiers
+    elif existing_skills is not None:
+        raise ValueError("Supply the affiliation and selected slots to check existing skills")
     pool, over = _allocations(allocations, ranks, SKILL_LIMITS)
     specialists = sum(r == "specialist" for r in ranks.values())
     legal = (not over and pool["primary"] <= primary and pool["secondary"] <= secondary
@@ -104,11 +141,25 @@ def extra_skills(*, budget, ranks, allocations, agreed_specialist_limit):
             "over_unit_limit": over, "rating_change": 0}
 
 
-def extra_stats(*, extra_skill_count, recipients, roster_ids):
+def extra_stats(*, extra_skill_count, recipients, roster_ids, campaign_capped_choices=None):
+    """Optionally resolve named rating changes under the ordinary campaign caps."""
     _ids(roster_ids)
     limit = _count(extra_skill_count) // 2
     legal = len(recipients) <= limit and len(set(recipients)) == len(recipients) and set(recipients) <= set(roster_ids)
-    return {"legal": legal, "limit": limit, "rating_change": 0}
+    result = {"legal": legal, "limit": limit, "rating_change": 0}
+    if campaign_capped_choices is None:
+        return result
+    if set(campaign_capped_choices) != set(recipients):
+        raise ValueError("Supply one rating choice for each recipient")
+    updates = {}
+    if legal:
+        for unit in recipients:
+            choice = campaign_capped_choices[unit]
+            change = stat_cap(**choice)
+            if not change["allowed"]:
+                return {**result, "legal": False, "changes": {}, "at_cap": unit}
+            updates[unit] = {choice["rating"]: change["improved"]}
+    return {**result, "changes": updates}
 
 
 def fixed_rating(*, predetermined_rating, scenario_wealth=0, previous_wealth=0):
@@ -128,7 +179,7 @@ def standing(*, starting_standings, capacity_schedule="ordinary", cap_by_standin
         limit = _count(cap_by_standing[str(score)])
     elif capacity_schedule in PACK_ADVANCES:
         pack = _pack(capacity_schedule)
-        if pack["reputation"] != score:
+        if pack["standing_score"] != score:
             raise ValueError("example pack fixes its own starting standing")
         limit = pack["support_cap"]
     elif capacity_schedule == "ordinary":
@@ -165,7 +216,7 @@ def example_roster(*, pack, spent, listed, hires, support, designated_specialist
         legal = other_limits and (alternate if support_minimum_reading == "pack_excludes_hires_only" else normal)
     answer = {"legal": legal, "budget": limits["budget"], "minimum": minimum, "maximum": limits["max_units"],
               "support_cap": limits["support_cap"], "specialist_cap": limits["specialist_cap"],
-              "starting_standing": limits["reputation"], "starting_wealth": 0,
+              "starting_standing": limits["standing_score"], "starting_wealth": 0,
               "unspent_lost_if_founded": result["unspent_lost_if_founded"]}
     if legal is None:
         answer["request"] = "support_minimum_reading"
@@ -180,12 +231,18 @@ def example_market(*, pack, source, price, rarity=None, can_equip=True):
 def example_advances(*, pack, ranks, existing_skills, allocations, increase_recipients):
     """Packed skill caps apply to the total, including the starting free skills."""
     commander, deputy, increases = PACK_ADVANCES[pack]
+    ranks = {unit: ordinary_role(rank) for unit, rank in ranks.items()}
     if set(existing_skills) != set(ranks):
         raise ValueError("supply current skill counts for every unit")
     caps = {rank: 1 for rank in ranks.values()}
     caps.update(commander=commander, deputy=deputy)
     pool, _ = _allocations(allocations, ranks, caps)
-    over = [u for u, rank in ranks.items() if _count(existing_skills[u]) + len(allocations.get(u, [])) > caps[rank]]
+    over = []
+    for unit, rank in ranks.items():
+        current = existing_skills[unit]
+        count = len(_ids(current)) if isinstance(current, list) else _count(current)
+        if count + len(allocations.get(unit, [])) > caps[rank]:
+            over.append(unit)
     stats = extra_stats(extra_skill_count=2*increases, recipients=increase_recipients, roster_ids=list(ranks))
     return {"legal": not over and pool["primary"] <= 5 and not pool["secondary"] and stats["legal"],
             "primary_limit": 5, "increase_limit": increases, "over_unit_limit": over, "rating_change": 0}

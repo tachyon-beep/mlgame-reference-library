@@ -1642,5 +1642,57 @@
     "pages": [
       82
     ]
+  },
+  {
+    "rule": "m.field_select",
+    "pages": [
+      68,
+      95
+    ],
+    "inputs": {
+      "choice": "ordinary",
+      "available_field": "flash",
+      "armor_save_permitted": false,
+      "forbidden": false
+    },
+    "expected": {
+      "checks": 0
+    }
+  },
+  {
+    "rule": "m.field_select",
+    "pages": [
+      68,
+      95
+    ],
+    "inputs": {
+      "choice": "field",
+      "available_field": "flash",
+      "armor_save_permitted": false,
+      "forbidden": false
+    },
+    "expected": {
+      "checks": 1,
+      "procedure": "m.field_flash",
+      "ordinary_save_in_addition": false,
+      "penetration_modifier": 0,
+      "positive_save_bonus": 0
+    }
+  },
+  {
+    "rule": "m.field_select",
+    "pages": [
+      68,
+      95
+    ],
+    "inputs": {
+      "choice": "field",
+      "available_field": "flash",
+      "armor_save_permitted": false,
+      "forbidden": true
+    },
+    "expected": {
+      "checks": 0
+    }
   }
 ]

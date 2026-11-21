@@ -13,7 +13,7 @@ from .holdings import _draw
 from .binding import wrap as binding_wrap
 from .impact import INCAPACITATED, POSTURES, SUPPRESSED, UPRIGHT_ENGAGED, UPRIGHT_FREE
 from .lasting import persistent_table, persistent_bounds
-from .progression import purchase_upgrade, upgrade_price
+from .progression import awarded_upgrade, purchase_upgrade, upgrade_price
 from .rounds import d6
 from .scenarios import _d3
 from .skill_data import groups
@@ -21,25 +21,23 @@ from .skills import acquire
 
 
 def market_purchase(*, role, choice, experience, value, advancements, previous_purchases=0, current=None, base=None,
-                    group=None, tier=None, owned=None, unusable=None, chosen_face=None, faces=None):
-    quote=upgrade_price(choice,role,previous_purchases)
-    if not quote["eligible"] or _count(experience)<quote["experience_cost"] or choice.startswith("t."):
-        return purchase_upgrade(role,choice,experience,value,advancements,previous_purchases,current,base)
-    if group not in groups() or tier not in ("primary","secondary","other"):
+                    group=None, tier=None, owned=None, unusable=None, chosen_face=None, faces=None, campaign="two_market"):
+    if campaign not in ("two_market", "scarcity"):
+        raise ValueError("Choose the two-market or scarcity campaign")
+    quote = upgrade_price(choice, role, previous_purchases)
+    if not quote["eligible"] or _count(experience) < quote["experience_cost"] or choice.startswith("t."):
+        return purchase_upgrade(role, choice, experience, value, advancements, previous_purchases, current, base)
+    if group not in groups() or tier not in ("primary", "secondary", "other"):
         raise ValueError("Supply a roster-eligible group and access tier")
-    if choice!="random_skill_any_set" and tier!=("secondary" if choice=="random_secondary_skill" else "primary"):
-        return {"applied":False,"reason":"ineligible_set"}
-    if (chosen_face is not None) != (choice=="chosen_primary_skill"):
+    required = "secondary" if choice == "random_secondary_skill" else "primary"
+    if choice != "random_skill_any_set" and tier != required:
+        return {"applied": False, "reason": "ineligible_set"}
+    if (chosen_face is not None) != (choice == "chosen_primary_skill"):
         raise ValueError("Supply a chosen face only for a selected skill")
-    selection=acquire(group,[group],"two_market",owned or [],faces,chosen_face,unusable)
-    if not selection.get("applied"):return selection
-    slots=[row["id"] for row in groups()[group]]
-    final_face=slots.index(selection["skill"])+1
-    chosen=choice=="chosen_primary_skill"
-    update=purchase_upgrade(role,choice,experience,value,advancements,previous_purchases,
-                            skill_set={"tier":tier,"skills":slots},owned_skills=owned,
-                            chosen_skill=selection["skill"] if chosen else None,dice=None if chosen else [final_face])
-    return {**update,"effects":selection["effects"],"dice_used":selection["dice_used"]}
+    selection = acquire(group, [group], campaign, owned or [], faces, chosen_face, unusable)
+    if not selection.get("applied"):
+        return selection
+    return awarded_upgrade(role, choice, experience, _count(value), _count(advancements), quote, selection)
 
 
 def specialist(*, unit_role):
@@ -205,16 +203,18 @@ def close(*, declared, remaining):
 
 def qualified_line_purchase(*, campaign, profile_eligible, purchase):
     """An external profile grants chosen advancement; never confer a rank through this override."""
-    if campaign not in ("asset_control", "two_market"):
+    if campaign not in ("asset_control", "two_market", "scarcity"):
         raise ValueError("Supply the campaign procedure")
     if not _flag(profile_eligible):
-        rule = "m.line_upgrade_reset" if campaign == "two_market" else "m.campaign_line_upgrade"
+        rule = "m.campaign_line_upgrade" if campaign == "asset_control" else "m.line_upgrade_reset"
         return {"applied": False, "use_rule": rule}
     if purchase["choice"] == "specialist_to_deputy_plus_random_primary_skill":
         return {"applied": False, "reason": "promotion_requires_specialist"}
     # Both roles pay the standard repeat price. Actual skill access comes from the caller's profile.
-    resolver = market_purchase if campaign == "two_market" else purchase_upgrade
-    result = resolver(role="t.deputy", **purchase)
+    if campaign == "asset_control":
+        result = purchase_upgrade(role="t.deputy", **purchase)
+    else:
+        result = market_purchase(role="t.deputy", campaign=campaign, **purchase)
     if result.get("applied"):
         result["role"] = "t.line_member"
     return result

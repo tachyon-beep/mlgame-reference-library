@@ -1,0 +1,377 @@
+[
+  {
+    "rule": "m.variant_headgear_save",
+    "pages": [
+      47,
+      69
+    ],
+    "inputs": {
+      "profile": 1,
+      "selected": "armour",
+      "die": 5,
+      "armour_target": 4,
+      "penetration": -2
+    },
+    "expected": {
+      "required": 5,
+      "roll_available": true,
+      "saved": true
+    }
+  },
+  {
+    "rule": "m.variant_headgear_save",
+    "pages": [
+      47,
+      69
+    ],
+    "inputs": {
+      "profile": 4,
+      "selected": "independent",
+      "die": 6,
+      "armour_target": 4,
+      "penetration": -2
+    },
+    "expected": {
+      "required": 6,
+      "roll_available": true,
+      "saved": true
+    }
+  },
+  {
+    "rule": "m.variant_headgear_recovery",
+    "pages": [
+      69
+    ],
+    "inputs": {
+      "code": 51,
+      "face": 5
+    },
+    "expected": {
+      "apply_rating_loss": true,
+      "injury_absence": true
+    }
+  },
+  {
+    "rule": "m.variant_headgear_recovery",
+    "pages": [
+      69
+    ],
+    "inputs": {
+      "code": 51,
+      "face": 6
+    },
+    "expected": {
+      "apply_rating_loss": false,
+      "injury_absence": true
+    }
+  },
+  {
+    "rule": "m.variant_headgear_charge",
+    "pages": [
+      69
+    ],
+    "inputs": {
+      "profile": 1,
+      "would_attack_bearer": true,
+      "resolve": 7,
+      "dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "charge_continues": true,
+      "activation_ends_before_moving": false
+    }
+  },
+  {
+    "rule": "m.variant_headgear_charge",
+    "pages": [
+      69
+    ],
+    "inputs": {
+      "profile": 2,
+      "would_attack_bearer": true,
+      "resolve": 7,
+      "dice": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "charge_continues": false,
+      "activation_ends_before_moving": true
+    }
+  },
+  {
+    "rule": "m.variant_headgear_target",
+    "pages": [
+      69
+    ],
+    "inputs": {
+      "profile": 4,
+      "targets_enemy_wearer": true,
+      "action": "basic_contact",
+      "resolve": 8,
+      "dice": [
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "perform_action": false,
+      "action_spent_without_effect": true
+    }
+  },
+  {
+    "rule": "m.variant_headgear_target",
+    "pages": [
+      69
+    ],
+    "inputs": {
+      "profile": 4,
+      "targets_enemy_wearer": true,
+      "action": "move",
+      "resolve": 8,
+      "dice": [
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "perform_action": true,
+      "action_spent_without_effect": false
+    }
+  },
+  {
+    "rule": "m.sample_defense",
+    "pages": [
+      66
+    ],
+    "inputs": {
+      "attack_shape": "template"
+    },
+    "expected": {
+      "armour_target": 5
+    }
+  },
+  {
+    "rule": "m.sample_defense",
+    "pages": [
+      66
+    ],
+    "inputs": {
+      "attack_shape": "circle"
+    },
+    "expected": {
+      "armour_target": 5
+    }
+  },
+  {
+    "rule": "m.sample_defense",
+    "pages": [
+      66
+    ],
+    "inputs": {
+      "attack_shape": "direct"
+    },
+    "expected": {
+      "armour_target": 6
+    }
+  },
+  {
+    "rule": "m.supply_cache_deploy",
+    "pages": [
+      70
+    ],
+    "inputs": {
+      "defending": true,
+      "elected": true,
+      "friendly_gap": 1,
+      "availability_face": 4
+    },
+    "expected": {
+      "available": false,
+      "placed": false,
+      "delete_from_inventory": false
+    }
+  },
+  {
+    "rule": "m.supply_cache_deploy",
+    "pages": [
+      70
+    ],
+    "inputs": {
+      "defending": true,
+      "elected": true,
+      "friendly_gap": 1,
+      "availability_face": 5
+    },
+    "expected": {
+      "available": true,
+      "placed": true,
+      "delete_from_inventory": true
+    }
+  },
+  {
+    "rule": "m.equipment_permanent_dose_command",
+    "pages": [
+      73,
+      79
+    ],
+    "inputs": {
+      "event": "assign_controller",
+      "officer_rank": "deputy"
+    },
+    "expected": {
+      "eligible": true,
+      "controllers_for_all_wearers": 1
+    }
+  },
+  {
+    "rule": "m.equipment_permanent_dose_command",
+    "pages": [
+      73,
+      79
+    ],
+    "inputs": {
+      "event": "controller_group",
+      "officer_rank": "commander",
+      "nominees": [
+        "a",
+        "b"
+      ],
+      "eligible_ready_wearers": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "permitted": true
+    }
+  },
+  {
+    "rule": "m.equipment_permanent_dose_command",
+    "pages": [
+      73,
+      79
+    ],
+    "inputs": {
+      "event": "controller_group",
+      "officer_rank": "deputy",
+      "nominees": [
+        "a",
+        "b"
+      ],
+      "eligible_ready_wearers": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.equipment_single_use_area_table",
+    "pages": [
+      24,
+      77
+    ],
+    "inputs": {
+      "face": 1,
+      "user": "u"
+    },
+    "expected": {
+      "consume_item": true,
+      "required_dice_for": [
+        "u"
+      ],
+      "injury_faces": {}
+    }
+  },
+  {
+    "rule": "m.equipment_single_use_area_table",
+    "pages": [
+      24,
+      77
+    ],
+    "inputs": {
+      "face": 4,
+      "user": "a",
+      "placement_face": 3,
+      "marker_gaps": [
+        2,
+        4,
+        1
+      ],
+      "touches_first": [
+        true,
+        true
+      ],
+      "covered_by_marker": [
+        [
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        []
+      ],
+      "injury_faces": {
+        "b": 6
+      }
+    },
+    "expected": {
+      "consume_item": true,
+      "required_dice_for": [
+        "c"
+      ],
+      "injury_faces": {
+        "b": 6
+      }
+    }
+  },
+  {
+    "rule": "m.equipment_single_use_area_table",
+    "pages": [
+      24,
+      77
+    ],
+    "inputs": {
+      "face": 6,
+      "user": "a",
+      "enemies": [
+        "e"
+      ],
+      "injury_faces": {
+        "e": 6
+      }
+    },
+    "expected": {
+      "consume_item": true,
+      "required_dice_for": [],
+      "injury_faces": {
+        "e": 5
+      }
+    }
+  },
+  {
+    "rule": "m.equipment_open_remove_door",
+    "pages": [
+      74
+    ],
+    "inputs": {
+      "strength": 3,
+      "elect": true,
+      "opened": true
+    },
+    "expected": {
+      "effective_strength": 7,
+      "remove_door_if_opened": true
+    }
+  }
+]

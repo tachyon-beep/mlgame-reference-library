@@ -3,6 +3,7 @@
 from .ambush import _count, _distance
 from .cachebattle import _flag
 from .checks import characteristic
+from .combat_core import area_recipients
 from .guarded import reveal
 from .impact import UPRIGHT_FREE
 from .n008x import ordinary_move
@@ -74,6 +75,40 @@ def contents(*, forced=False, face=None, currency_face=None, guarded=False, atta
     return {"result": result, "replace_with": "supply_cache"}
 
 
+def hazard_proximity(*, event, gap=None, moving=False, face=None, creation_counts_as_approach=None,
+                     observed_bases=None, mover_pinned_or_injured=None):
+    """Resolve one fragment marker. Area overlaps and effects on the mover come from the board."""
+    movement = "resume" if _flag(moving) else "none"
+    if event not in ("approach", "created_beside_opener", "guarded_reveal"):
+        raise ValueError("Expected approach, creation beside the opener or a guarded reveal")
+    if event != "guarded_reveal":
+        unchanged = {"triggered": False, "remove_marker": False, "movement": movement}
+        if _distance(gap) > 2:
+            return unchanged
+        if event == "created_beside_opener":
+            if creation_counts_as_approach is None:
+                return {"unresolved": "whether_creation_beside_opener_counts_as_approach"}
+            if not _flag(creation_counts_as_approach):
+                return unchanged
+        if face is None:
+            return {"request": "proximity_d6", "movement": "paused" if moving else "none"}
+        roll = d6(face)
+        if roll <= 3:
+            return {**unchanged, "remove_marker": roll == 1}
+
+    result = {"triggered": True, "remove_marker": True, "centre": "hazard_marker",
+              "profile": {"diameter_inches": 5, "strength": 3, "damage": 1, "penetration": 0,
+                          "displacement": "m.impact_displacement_trait"}}
+    if observed_bases is None:
+        return {**result, "request": "observed_bases", "movement": "paused" if moving else "none"}
+    result["area"] = area_recipients("circle", observed_bases)
+    if moving and mover_pinned_or_injured is None and result["area"]["recipients"]:
+        return {**result, "request": "mover_pinned_or_injured", "movement": "paused"}
+    if moving and result["area"]["recipients"] and _flag(mover_pinned_or_injured):
+        movement = "end"
+    return {**result, "movement": movement}
+
+
 def carry(*, posture, gap, object_kind, movement, segments, facing):
     if object_kind not in ("container", "supply_cache") or posture != UPRIGHT_FREE or _distance(gap) > 1:
         return {"legal": False}
@@ -100,5 +135,6 @@ RULES = {
     "m.container_open_force": open_force,
     "m.container_open_result": contents,
     "m.container_carry": carry,
+    "m.container_hazard_proximity": hazard_proximity,
     "m.supply_cache_use": cache_use,
 }

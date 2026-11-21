@@ -13,6 +13,7 @@ from .cachebattle import _flag
 from .checks import characteristic
 from .rounds import d6
 from .scenarios import _d3
+from .tables import RULES as SKILL_TABLES
 
 
 def _reflex(rating, die, modifier=0):
@@ -99,15 +100,27 @@ def enemy_spacing(
     return {"decision": "allowed" if legal else "stop_one_inch_away"}
 
 
-def finish_injured(*, engaged, enemy_incapacitated, target_gap, target_in_forward_arc):
-    return {
-        "remove_target": (
-            not _flag(engaged)
-            and _flag(enemy_incapacitated)
-            and _distance(target_gap) <= 1
-            and _flag(target_in_forward_arc)
-        )
-    }
+def post_finish_move(completed, has_skill, inches, end_combat_long_followup=False):
+    """p94 permits a consolidation after a finish. p92 can extend an end-of-combat move."""
+    skill = SKILL_TABLES["m.skill_follow_finisher"](has_skill=has_skill, completed_finisher=completed,
+                                                  elects_move=True)
+    maximum = skill.get("max_inches", 0)
+    if maximum and end_combat_long_followup:
+        maximum = SKILL_TABLES["m.skill_long_followup"](has_skill=True, followup_move=True)["max_inches"]
+    move = _distance(inches)
+    if move > maximum:
+        raise ValueError("Unavailable movement after the finishing action")
+    return {"post_finish_move_limit": maximum, "post_finish_move_inches": move}
+
+
+def finish_injured(*, engaged, enemy_incapacitated, target_gap, target_in_forward_arc,
+                   has_follow_finisher_skill=False, move_after_inches=0):
+    remove = (not _flag(engaged) and _flag(enemy_incapacitated)
+              and _distance(target_gap) <= 1 and _flag(target_in_forward_arc))
+    result = {"remove_target": remove}
+    if _flag(has_follow_finisher_skill) or move_after_inches:
+        result.update(post_finish_move(remove, has_follow_finisher_skill, move_after_inches))
+    return result
 
 
 def charge(

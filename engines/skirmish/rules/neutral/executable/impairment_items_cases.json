@@ -1,0 +1,305 @@
+[
+  {
+    "rule": "m.dose_movement_table",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "modifiers",
+      "markers": 0
+    },
+    "expected": {
+      "ranged_hit": 0,
+      "contact_hit": 0,
+      "composure_roll": 0,
+      "composure_automatic": false
+    }
+  },
+  {
+    "rule": "m.dose_movement_table",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "modifiers",
+      "markers": 1
+    },
+    "expected": {
+      "ranged_hit": -1,
+      "contact_hit": 0,
+      "composure_roll": 1,
+      "composure_automatic": false
+    }
+  },
+  {
+    "rule": "m.dose_movement_table",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "modifiers",
+      "markers": 2
+    },
+    "expected": {
+      "ranged_hit": -2,
+      "contact_hit": 0,
+      "composure_roll": 2,
+      "composure_automatic": false
+    }
+  },
+  {
+    "rule": "m.dose_movement_table",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "modifiers",
+      "markers": 3
+    },
+    "expected": {
+      "ranged_hit": -3,
+      "contact_hit": -1,
+      "composure_roll": 3,
+      "composure_automatic": false
+    }
+  },
+  {
+    "rule": "m.dose_movement_table",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "use",
+      "markers": 2,
+      "minor_injuries": 1,
+      "face": 3
+    },
+    "expected": {
+      "permitted": true,
+      "markers": 3,
+      "minor_injuries": 0,
+      "discard_item": true
+    }
+  },
+  {
+    "rule": "m.dose_movement_table",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "use",
+      "markers": 2,
+      "minor_injuries": 1,
+      "face": 4
+    },
+    "expected": {
+      "permitted": true,
+      "markers": 3,
+      "minor_injuries": 0,
+      "discard_item": false
+    }
+  },
+  {
+    "rule": "m.dose_movement_table",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "battle_end",
+      "markers": 4
+    },
+    "expected": {
+      "markers": 0
+    }
+  },
+  {
+    "rule": "m.dose_target_table",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "event": "modifiers",
+      "markers": 0
+    },
+    "expected": {
+      "ranged_hit": 0,
+      "contact_hit": 0,
+      "composure_roll": 0,
+      "composure_automatic": false
+    }
+  },
+  {
+    "rule": "m.dose_target_table",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "event": "modifiers",
+      "markers": 1
+    },
+    "expected": {
+      "ranged_hit": -1,
+      "contact_hit": 0,
+      "composure_roll": 2,
+      "composure_automatic": false
+    }
+  },
+  {
+    "rule": "m.dose_target_table",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "event": "modifiers",
+      "markers": 2
+    },
+    "expected": {
+      "ranged_hit": -1,
+      "contact_hit": 0,
+      "composure_roll": 3,
+      "composure_automatic": false
+    }
+  },
+  {
+    "rule": "m.dose_target_table",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "event": "modifiers",
+      "markers": 3
+    },
+    "expected": {
+      "ranged_hit": -2,
+      "contact_hit": 0,
+      "composure_roll": 0,
+      "composure_automatic": true
+    }
+  },
+  {
+    "rule": "m.dose_target_table",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "event": "use",
+      "markers": 2,
+      "minor_injuries": 1,
+      "face": 2
+    },
+    "expected": {
+      "permitted": true,
+      "markers": 3,
+      "minor_injuries": 0,
+      "discard_item": true
+    }
+  },
+  {
+    "rule": "m.dose_target_table",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "event": "use",
+      "markers": 2,
+      "minor_injuries": 1,
+      "face": 3
+    },
+    "expected": {
+      "permitted": true,
+      "markers": 3,
+      "minor_injuries": 0,
+      "discard_item": false
+    }
+  },
+  {
+    "rule": "m.dose_target_table",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "event": "battle_end",
+      "markers": 4
+    },
+    "expected": {
+      "markers": 0
+    }
+  },
+  {
+    "rule": "m.dose_movement_table",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "ordinary_move",
+      "markers": 2,
+      "second_consecutive": true,
+      "reflex": 4,
+      "face": 3
+    },
+    "expected": {
+      "become_prone": true
+    }
+  },
+  {
+    "rule": "m.dose_movement_table",
+    "pages": [
+      76
+    ],
+    "inputs": {
+      "event": "ordinary_move",
+      "markers": 4,
+      "face": 3,
+      "degrees": 90
+    },
+    "expected": {
+      "inches": 3,
+      "direction": {
+        "marked": false,
+        "direction_degrees": 90
+      }
+    }
+  },
+  {
+    "rule": "m.dose_target_table",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "event": "choose_target",
+      "markers": 2,
+      "intended": "enemy",
+      "distances": {
+        "ally": 6,
+        "other": 6.01
+      },
+      "random_draw": null
+    },
+    "expected": {
+      "request": "random_target",
+      "pool": [
+        "enemy",
+        "ally"
+      ]
+    }
+  },
+  {
+    "rule": "m.dose_target_table",
+    "pages": [
+      77
+    ],
+    "inputs": {
+      "event": "choose_target",
+      "markers": 2,
+      "intended": "enemy",
+      "distances": {
+        "ally": 6,
+        "other": 6.01
+      },
+      "random_draw": "ally"
+    },
+    "expected": {
+      "target": "ally"
+    }
+  }
+]

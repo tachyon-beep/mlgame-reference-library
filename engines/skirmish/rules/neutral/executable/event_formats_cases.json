@@ -3555,5 +3555,764 @@
     "pages": [
       323
     ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.physical.1",
+      "affiliation": "a"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.physical.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_contact_bonus"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.resolve.1",
+      "affiliation": "a"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.physical.1",
+      "affiliation": "a"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.physical.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_contact_bonus"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.mobility.1",
+      "affiliation": "a"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.mobility.1",
+      "affiliation": "b"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.mobility.1",
+      "price": 0,
+      "effects": [
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.ranged.1",
+      "affiliation": "b"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.concealment.1",
+      "affiliation": "b"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.concealment.1",
+      "price": 0,
+      "effects": [
+        "m.skill_rear_strength"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.mobility.1",
+      "affiliation": "b"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.mobility.1",
+      "affiliation": "c"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.mobility.1",
+      "price": 0,
+      "effects": [
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.concealment.1",
+      "affiliation": "c"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.mobility.1",
+      "affiliation": "c"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.mobility.1",
+      "price": 0,
+      "effects": [
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.concealment.1",
+      "affiliation": "c"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.physical.1",
+      "affiliation": "d"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.physical.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_contact_bonus"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.contact.1",
+      "affiliation": "d"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.physical.1",
+      "affiliation": "d"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.physical.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_contact_bonus"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.contact.1",
+      "affiliation": "d"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.resolve.1",
+      "affiliation": "e"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.resolve.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_extra_die"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.physical.1",
+      "affiliation": "e"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.resolve.1",
+      "affiliation": "e"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.resolve.1",
+      "price": 0,
+      "effects": [
+        "m.skill_charge_extra_die"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.physical.1",
+      "affiliation": "e"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.command.1",
+      "affiliation": "f"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.command.1",
+      "price": 0,
+      "effects": [
+        "m.skill_group_capacity"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.commander",
+      "choice": "skill.mobility.1",
+      "affiliation": "f"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.ranged.1",
+      "affiliation": "f"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": true,
+      "record_on_card": "skill.ranged.1",
+      "price": 0,
+      "effects": [
+        "m.skill_repeat_shot"
+      ]
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_base_skill",
+    "inputs": {
+      "rank": "t.deputy",
+      "choice": "skill.contact.1",
+      "affiliation": "f"
+    },
+    "expected": {
+      "eligible": true,
+      "accepted": false
+    },
+    "pages": [
+      319
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1300,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.physical.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": []
+      }
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "secondary_limit": 0,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1500,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.resolve.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": []
+      }
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 6,
+      "secondary_limit": 0,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1501,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.resolve.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": []
+      }
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "secondary_limit": 1,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1300,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.physical.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": [
+          "skill.physical.1"
+        ]
+      }
+    },
+    "expected": {
+      "legal": false,
+      "ineligible_skill": "skill.physical.1",
+      "unit": "lead"
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1300,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.physical.1",
+          "skill.physical.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": []
+      }
+    },
+    "expected": {
+      "legal": false,
+      "ineligible_skill": "skill.physical.1",
+      "unit": "lead"
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_skills",
+    "inputs": {
+      "budget": 1501,
+      "affiliation": "a",
+      "ranks": {
+        "lead": "t.commander"
+      },
+      "allocations": {
+        "lead": [
+          "skill.mobility.1"
+        ]
+      },
+      "agreed_specialist_limit": 0,
+      "existing_skills": {
+        "lead": []
+      }
+    },
+    "expected": {
+      "legal": false,
+      "ineligible_skill": "skill.mobility.1",
+      "unit": "lead"
+    },
+    "pages": [
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "inputs": {
+      "extra_skill_count": 5,
+      "recipients": [
+        "line",
+        "lead"
+      ],
+      "roster_ids": [
+        "lead",
+        "line"
+      ],
+      "campaign_capped_choices": {
+        "line": {
+          "rating": "t.ranged_accuracy",
+          "current": 4,
+          "base": 4
+        },
+        "lead": {
+          "rating": "t.strength",
+          "current": 4,
+          "base": 3
+        }
+      }
+    },
+    "expected": {
+      "legal": true,
+      "limit": 2,
+      "rating_change": 0,
+      "changes": {
+        "line": {
+          "t.ranged_accuracy": 3
+        },
+        "lead": {
+          "t.strength": 5
+        }
+      }
+    },
+    "pages": [
+      144,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "inputs": {
+      "extra_skill_count": 5,
+      "recipients": [
+        "line",
+        "lead"
+      ],
+      "roster_ids": [
+        "lead",
+        "line"
+      ],
+      "campaign_capped_choices": {
+        "line": {
+          "rating": "t.ranged_accuracy",
+          "current": 4,
+          "base": 4
+        },
+        "lead": {
+          "rating": "t.strength",
+          "current": 5,
+          "base": 3
+        }
+      }
+    },
+    "expected": {
+      "legal": false,
+      "limit": 2,
+      "rating_change": 0,
+      "changes": {},
+      "at_cap": "lead"
+    },
+    "pages": [
+      144,
+      320
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "one_day",
+      "ranks": {
+        "lead": "t.commander",
+        "second": "t.deputy"
+      },
+      "existing_skills": {
+        "lead": [
+          "skill.command.1"
+        ],
+        "second": [
+          "skill.contact.1"
+        ]
+      },
+      "allocations": {
+        "lead": [
+          "primary",
+          "primary"
+        ],
+        "second": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "lead",
+        "second"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 2,
+      "over_unit_limit": [
+        "lead",
+        "second"
+      ],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "lead": "t.commander",
+        "second": "t.deputy"
+      },
+      "existing_skills": {
+        "lead": [
+          "skill.command.1"
+        ],
+        "second": [
+          "skill.contact.1"
+        ]
+      },
+      "allocations": {
+        "lead": [
+          "primary",
+          "primary"
+        ],
+        "second": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "lead",
+        "second"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
   }
 ]

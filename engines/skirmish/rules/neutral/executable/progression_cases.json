@@ -702,16 +702,16 @@
       "skill_set": {
         "tier": "primary",
         "skills": [
-          "avoid",
-          "brace",
-          "concentrate",
-          "detect",
-          "endure",
-          "focus"
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
         ]
       },
       "owned_skills": [
-        "brace"
+        "skill.mobility.2"
       ],
       "dice": [
         2,
@@ -724,7 +724,10 @@
       "experience": 0,
       "value": 135,
       "advancements": 4,
-      "skill": "focus",
+      "skill": "skill.mobility.6",
+      "effects": [
+        "m.skill_second_move"
+      ],
       "dice_used": 2
     },
     "pages": [
@@ -743,16 +746,16 @@
       "skill_set": {
         "tier": "primary",
         "skills": [
-          "avoid",
-          "brace",
-          "concentrate",
-          "detect",
-          "endure",
-          "focus"
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
         ]
       },
       "owned_skills": [
-        "brace"
+        "skill.mobility.2"
       ],
       "dice": [
         2
@@ -778,12 +781,12 @@
       "skill_set": {
         "tier": "other",
         "skills": [
-          "avoid",
-          "brace",
-          "concentrate",
-          "detect",
-          "endure",
-          "focus"
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
         ]
       },
       "dice": [
@@ -796,7 +799,11 @@
       "experience": 0,
       "value": 145,
       "advancements": 4,
-      "skill": "avoid",
+      "skill": "skill.mobility.1",
+      "effects": [
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture"
+      ],
       "dice_used": 1
     },
     "pages": [
@@ -815,12 +822,12 @@
       "skill_set": {
         "tier": "secondary",
         "skills": [
-          "avoid",
-          "brace",
-          "concentrate",
-          "detect",
-          "endure",
-          "focus"
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
         ]
       },
       "dice": [
@@ -833,7 +840,10 @@
       "experience": 0,
       "value": 130,
       "advancements": 4,
-      "skill": "endure",
+      "skill": "skill.mobility.5",
+      "effects": [
+        "m.skill_stand_offer"
+      ],
       "dice_used": 1
     },
     "pages": [
@@ -852,15 +862,15 @@
       "skill_set": {
         "tier": "primary",
         "skills": [
-          "avoid",
-          "brace",
-          "concentrate",
-          "detect",
-          "endure",
-          "focus"
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
         ]
       },
-      "chosen_skill": "detect"
+      "chosen_skill": "skill.mobility.4"
     },
     "expected": {
       "applied": true,
@@ -868,7 +878,10 @@
       "experience": 0,
       "value": 115,
       "advancements": 4,
-      "skill": "detect"
+      "skill": "skill.mobility.4",
+      "effects": [
+        "m.skill_reduce_gap_distance"
+      ]
     },
     "pages": [
       143,
@@ -886,17 +899,17 @@
       "skill_set": {
         "tier": "primary",
         "skills": [
-          "avoid",
-          "brace",
-          "concentrate",
-          "detect",
-          "endure",
-          "focus"
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
         ]
       },
-      "chosen_skill": "detect",
+      "chosen_skill": "skill.mobility.4",
       "owned_skills": [
-        "detect"
+        "skill.mobility.4"
       ]
     },
     "expected": {
@@ -919,12 +932,12 @@
       "skill_set": {
         "tier": "primary",
         "skills": [
-          "avoid",
-          "brace",
-          "concentrate",
-          "detect",
-          "endure",
-          "focus"
+          "skill.mobility.1",
+          "skill.mobility.2",
+          "skill.mobility.3",
+          "skill.mobility.4",
+          "skill.mobility.5",
+          "skill.mobility.6"
         ]
       },
       "dice": [
@@ -2171,5 +2184,127 @@
     "pages": [
       150
     ]
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "pages": [
+      143,
+      144
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "chosen_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "chosen_skill": "skill.concealment.2",
+      "skill_set": {
+        "tier": "primary",
+        "skills": [
+          "x1",
+          "x2",
+          "x3",
+          "x4",
+          "x5",
+          "x6"
+        ]
+      }
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_set"
+    }
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "pages": [
+      143,
+      144
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "chosen_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "chosen_skill": "skill.concealment.2",
+      "skill_set": {
+        "tier": "primary",
+        "skills": [
+          "skill.mobility.6",
+          "skill.mobility.5",
+          "skill.mobility.4",
+          "skill.mobility.3",
+          "skill.mobility.2",
+          "skill.mobility.1"
+        ]
+      }
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_set"
+    }
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "pages": [
+      143,
+      144
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "chosen_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "chosen_skill": "skill.concealment.2",
+      "skill_set": {
+        "tier": "primary",
+        "group": "mobility",
+        "skills": [
+          "skill.concealment.1",
+          "skill.concealment.2",
+          "skill.concealment.3",
+          "skill.concealment.4",
+          "skill.concealment.5",
+          "skill.concealment.6"
+        ]
+      }
+    },
+    "expected": {
+      "applied": false,
+      "reason": "ineligible_set"
+    }
+  },
+  {
+    "rule": "m.campaign_upgrade",
+    "pages": [
+      143,
+      144
+    ],
+    "inputs": {
+      "role": "t.commander",
+      "choice": "chosen_primary_skill",
+      "experience": 20,
+      "value": 110,
+      "advancements": 0,
+      "chosen_skill": "skill.concealment.2",
+      "skill_set": {
+        "tier": "primary",
+        "group": "concealment"
+      }
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.commander",
+      "experience": 11,
+      "value": 130,
+      "advancements": 1,
+      "skill": "skill.concealment.2",
+      "effects": [
+        "m.skill_retreat_reflex",
+        "m.skill_custody_escape_bonus"
+      ]
+    }
   }
 ]

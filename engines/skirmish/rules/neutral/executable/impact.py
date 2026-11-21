@@ -51,11 +51,15 @@ def shot_unlikely(accuracy, gate_die, confirmation_die=None):
 
 
 def shot_roll(accuracy, target_posture, cover, long_band, band_modifier,
-              other_modifier, hit_die, confirmation_die=None):
+              other_modifier, hit_die, confirmation_die=None,
+              cover_modifier=None, engagement_modifier=None):
     """pp7,9,43–44. One declared, eligible and in-range direct attack.
 
     The named inputs account for cover, range and the target's posture. The caller
     sums remaining modifiers such as preparation or prone fire in other_modifier.
+    A skill or eligible optic can supply the final cover modifier. A skill can
+    also replace the engaged-target modifier. Keep the observed cover grade for
+    target eligibility even when an effect cancels its accuracy penalty.
     Supply, hit multiplicity and stray-hit checks are separate events.
     """
     _integer(accuracy, "ranged accuracy target", 1)
@@ -69,8 +73,16 @@ def shot_roll(accuracy, target_posture, cover, long_band, band_modifier,
     is_prone = target_posture in (SUPPRESSED, INCAPACITATED)
     if is_prone and cover != "open":
         raise ValueError("A prone unit in cover is ineligible for an ordinary direct attack")
-    modifier = band_modifier + other_modifier + cover_adjustments[cover]
-    if target_posture == UPRIGHT_ENGAGED or (is_prone and long_band):
+    if cover_modifier is None:
+        cover_modifier = cover_adjustments[cover]
+    if engagement_modifier is None:
+        engagement_modifier = -1
+    _integer(cover_modifier, "final cover modifier")
+    _integer(engagement_modifier, "final engagement modifier")
+    modifier = band_modifier + other_modifier + cover_modifier
+    if target_posture == UPRIGHT_ENGAGED:
+        modifier += engagement_modifier
+    if is_prone and long_band:
         modifier -= 1
     required = accuracy - modifier
     if required > 6:
@@ -152,21 +164,34 @@ def injury_outcome(posture, resistance, dice):
             "minor_faces": minor, "removed": removed}
 
 
-def impact_damage(reserve, damage, posture, resistance, injury_dice):
-    """pp47–48. One unsaved numeric-damage hit on a unit still in play."""
+def impact_damage(reserve, damage, posture, resistance, injury_dice,
+                  has_injury_pool_skill=False, keep_index=None):
+    """pp47–48,92. Apply one unsaved numeric-damage hit. A skilled recipient
+    uses the adjusted raw die pool; for damage one it chooses a die to retain.
+    """
     _integer(reserve, "reserve before damage", 0)
     _integer(damage, "numeric damage", 0)
     _posture(posture)
-    _integer(resistance, "resistance before damage", 1)
+    _integer(resistance, "resistance before injury", 1)
+    _check_flags(has_injury_pool_skill=has_injury_pool_skill)
     after = max(0, reserve - damage)
     required = max(0, damage - max(reserve - 1, 0))
-    if not isinstance(injury_dice, list) or len(injury_dice) != required:
-        raise ValueError(f"This damage requires {required} injury dice")
-    if required:
-        state = injury_outcome(posture, resistance, injury_dice)
+    if not isinstance(injury_dice, list):
+        raise ValueError("Supply the rolled injury dice as a list")
+    if has_injury_pool_skill:
+        from .skill_extensions import reduce_injury_pool
+        pool = reduce_injury_pool(ordinary_dice=required, attack_damage=damage,
+                                  faces=injury_dice, keep_index=keep_index)
+        retained = pool["retained_faces"]
+    else:
+        if len(injury_dice) != required:
+            raise ValueError(f"This damage requires {required} injury dice")
+        retained = injury_dice
+    if retained:
+        state = injury_outcome(posture, resistance, retained)
     else:
         state = {"posture": posture, "resistance": resistance, "minor_faces": 0, "removed": False}
-    return {"reserve": after, "injury_dice_used": required, **state}
+    return {"reserve": after, "injury_dice_used": len(injury_dice), **state}
 
 
 def impact_direct_injury(reserve, posture, resistance, injury_dice):

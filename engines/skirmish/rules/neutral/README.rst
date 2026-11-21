@@ -1,7 +1,7 @@
 Neutral rules corpus
 ====================
 
-Start with `terms.json <terms.json>`_. Its concepts supply the preferred vocabulary for `relationships.json <relationships.json>`_ and `mechanics.json <mechanics.json>`_. Each file contains an object with one array named for its collection. IDs are stable across label edits. The `source concordance <source-concordance.csv>`_ maps every concept back to a short lookup cue and pages in the local book. Source labels belong in that concordance.
+Start with `terms.json <terms.json>`_. Its concepts supply the preferred vocabulary for `relationships.json <relationships.json>`_ and `mechanics.json <mechanics.json>`_. Each file contains an object with one array named for its collection. IDs are stable across label edits. The `source concordance <source-concordance.csv>`_ maps every concept back to a short lookup cue and pages in the local book. The generated `source index <source-index.csv>`_ pairs each citation with its printed page, PDF position and direct page link. For a term it includes the concordance lookup cue. For a relationship it includes the cues for its role endpoints. These cues identify concepts across the book and can differ from the heading on the cited page.
 
 For example, an incapacitated unit still occupies the board. Casualty removal takes it off the board. Campaign injury absence prevents participation in a later battle. Flight is another way to leave and can count as a casualty for scenario purposes. These concepts have different effects on recovery eligibility, scoring and roster availability.
 
@@ -59,6 +59,8 @@ Scope and verification
 Every mechanic has two findings in `rule-audit.csv <rule-audit.csv>`_. The mechanical review checks the complete operation within its stated scope, including roll direction, timing, thresholds, actor or recipient, exceptions and state changes. The expression review checks the labels against the glossary, removes setting names and fiction, and checks that descriptions and examples use original wording. The record digest binds both findings to the exact reviewed JSON object. Run the validator for the current number of passes and qualified records. The ledger distinguishes the two sets. Review text and lookups live outside the neutral entries.
 
 The `whole-book review <review-data/whole-book-review.json>`_ records an independent check of the 490-page inventory, direct comparisons across all eight active parts, the individual boundary probes and corrections. The snapshot hashes identify the versions examined before corrections.
+
+The `integration source review <review-data/integration-source-review.json>`_ records the final combat, roster, skills and equipment checks, the terminology scan, and the tested corpus hashes. The registry covers all 2,208 inventoried English mechanics. Individual audit records identify where a source qualification or participant decision affects a result.
 
 The supplementary source checks cover `28 sampled entries <review-data/sample-audit.csv>`_ and `12 movement and activation entries <review-data/movement-sample.csv>`_. The `compilation notes <review-data/compilation-notes.json>`_ contain 8 entries for clarifications labelled YAQ by the source. The offline reviewer attaches each to the relevant mechanic and identifies its origin.
 

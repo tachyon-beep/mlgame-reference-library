@@ -204,6 +204,10 @@
       "m.card_extra_action",
       "m.card_empty_weapon"
     ],
+    "chosen_card_copies": [
+      "card.p419.r03",
+      "card.p419.r01"
+    ],
     "card_choices": "Both sides select these eligible general cards and keep them unplayed. Equal crew values give no extra draws."
   },
   "worked_play": [

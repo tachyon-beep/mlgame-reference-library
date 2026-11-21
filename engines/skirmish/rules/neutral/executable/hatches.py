@@ -7,6 +7,7 @@ A scenario-specific reserve such as p361 uses its own entry procedure.
 from .ambush import _count
 from .cachebattle import _distance, _flag
 from .checks import characteristic
+from .combat_core import shot_cover, shot_cover_tile
 from .impact import UPRIGHT_ENGAGED, UPRIGHT_FREE
 
 
@@ -21,8 +22,33 @@ def _clear(nearest_enemy_gap, overlaps_friendly, overlaps_obstacle):
             and not _flag(overlaps_friendly) and not _flag(overlaps_obstacle))
 
 
-def hatch_cover(*, stage, posture=None, hatch_gap=None, has_cover=False, moved=None):
-    """Apply the repeatable action or retain its benefit after a tabletop event."""
+def hatch_cover(*, stage, posture=None, hatch_gap=None, has_cover=False, moved=None,
+                attacker=None, angled_between=None, geometry=None, fraction=None):
+    """Angle the hatch against one attacker, or track the repeatable action's benefit.
+
+    Physical cover uses the agreed geometry observed from that attacker after
+    angling the hatch. The fraction is obscured model for three-dimensional
+    terrain or reachable base on a flat tile. Other terrain still applies.
+    """
+    if stage == "angle":
+        if not isinstance(attacker, str) or not attacker:
+            raise ValueError("Identify the attacker whose sight line is being assessed")
+        if _distance(hatch_gap) != 0:
+            return {"attacker": attacker, "can_angle": False}
+        result = {"attacker": attacker, "can_angle": True}
+        if angled_between is None:
+            return {**result, "request": "hatch_between_unit_and_this_attacker"}
+        if not _flag(angled_between):
+            return {**result, "angled_between": False}
+        if geometry is None:
+            return {**result, "request": "attacker_view_or_flat_tile_geometry"}
+        if geometry not in ("three_dimensional", "flat_tile"):
+            raise ValueError("Choose three_dimensional or flat_tile geometry")
+        if fraction is None:
+            measure = "obscured_model_fraction" if geometry == "three_dimensional" else "reachable_base_fraction"
+            return {**result, "request": measure}
+        cover = shot_cover(fraction) if geometry == "three_dimensional" else shot_cover_tile(fraction)
+        return {**result, "angled_between": True, **cover}
     if stage == "take":
         legal = posture in (UPRIGHT_FREE, UPRIGHT_ENGAGED) and _distance(hatch_gap) <= 1
         return {"legal": legal, "hatch_partial_cover": legal or _flag(has_cover)}

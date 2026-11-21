@@ -1,0 +1,404 @@
+[
+  {
+    "rule": "m.unknown_device_assignment",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "purchase",
+      "operator": "a",
+      "face": 1
+    },
+    "expected": {
+      "operator": "a",
+      "profile": "m.unknown_device_backfire",
+      "authorized": true
+    }
+  },
+  {
+    "rule": "m.unknown_device_assignment",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "purchase",
+      "operator": "a",
+      "face": 2
+    },
+    "expected": {
+      "operator": "a",
+      "profile": "m.unknown_device_contact",
+      "authorized": true
+    }
+  },
+  {
+    "rule": "m.unknown_device_assignment",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "purchase",
+      "operator": "a",
+      "face": 3
+    },
+    "expected": {
+      "operator": "a",
+      "profile": "m.unknown_device_phase",
+      "authorized": true
+    }
+  },
+  {
+    "rule": "m.unknown_device_assignment",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "purchase",
+      "operator": "a",
+      "face": 4
+    },
+    "expected": {
+      "operator": "a",
+      "profile": "m.unknown_device_morale",
+      "authorized": true
+    }
+  },
+  {
+    "rule": "m.unknown_device_assignment",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "purchase",
+      "operator": "a",
+      "face": 5
+    },
+    "expected": {
+      "operator": "a",
+      "profile": "m.unknown_device_recovery",
+      "authorized": true
+    }
+  },
+  {
+    "rule": "m.unknown_device_assignment",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "purchase",
+      "operator": "a",
+      "face": 6
+    },
+    "expected": {
+      "operator": "a",
+      "profile": "m.unknown_device_advancement",
+      "authorized": true
+    }
+  },
+  {
+    "rule": "m.unknown_device_assignment",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "transfer",
+      "operator": "b",
+      "profile": "m.unknown_device_phase"
+    },
+    "expected": {
+      "operator": "b",
+      "profile": "m.unknown_device_phase",
+      "authorized": false
+    }
+  },
+  {
+    "rule": "m.unknown_device_assignment",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "attempt",
+      "operator": "b",
+      "profile": "m.unknown_device_phase",
+      "dice": [
+        1,
+        1
+      ],
+      "reasoning": 8
+    },
+    "expected": {
+      "operator": "b",
+      "profile": "m.unknown_device_phase",
+      "authorized": false,
+      "retry": "next_game"
+    }
+  },
+  {
+    "rule": "m.unknown_device_assignment",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "attempt",
+      "operator": "b",
+      "profile": "m.unknown_device_phase",
+      "dice": [
+        4,
+        5
+      ],
+      "reasoning": 8
+    },
+    "expected": {
+      "operator": "b",
+      "profile": "m.unknown_device_phase",
+      "authorized": true,
+      "retry": null
+    }
+  },
+  {
+    "rule": "m.unknown_device_assignment",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "attempt",
+      "operator": "b",
+      "profile": "m.unknown_device_phase",
+      "failed_this_game": true
+    },
+    "expected": {
+      "operator": "b",
+      "profile": "m.unknown_device_phase",
+      "authorized": false,
+      "retry": "next_game"
+    }
+  },
+  {
+    "rule": "m.unknown_device_backfire",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "face": 1
+    },
+    "expected": {
+      "automatic_hits": 1,
+      "strength": 3,
+      "damage": 1,
+      "device_usable": false
+    }
+  },
+  {
+    "rule": "m.unknown_device_backfire",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "face": 4
+    },
+    "expected": {
+      "automatic_hits": 2,
+      "strength": 3,
+      "damage": 1,
+      "device_usable": false
+    }
+  },
+  {
+    "rule": "m.unknown_device_backfire",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "face": 5
+    },
+    "expected": {
+      "automatic_hits": 3,
+      "strength": 3,
+      "damage": 1,
+      "device_usable": false
+    }
+  },
+  {
+    "rule": "m.unknown_device_contact",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "attack": "unarmed",
+      "bearer_strength": 3
+    },
+    "expected": {
+      "strength": 5,
+      "damage": 2,
+      "property": "m.profile_powered_contact_hit"
+    }
+  },
+  {
+    "rule": "m.unknown_device_contact",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "attack": "ranged"
+    },
+    "expected": {
+      "hit_modifier": -2
+    }
+  },
+  {
+    "rule": "m.unknown_device_phase",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "elect": true,
+      "face": 3,
+      "exhausted": false
+    },
+    "expected": {
+      "phased_until_next_activation": true,
+      "exhausted_this_battle": false,
+      "ignore_terrain_and_falls": true,
+      "ignore_attacks_except_ability_effects": true,
+      "may_attack_or_interact": false
+    }
+  },
+  {
+    "rule": "m.unknown_device_phase",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "elect": true,
+      "face": 4,
+      "exhausted": false
+    },
+    "expected": {
+      "phased_until_next_activation": true,
+      "exhausted_this_battle": true,
+      "ignore_terrain_and_falls": true,
+      "ignore_attacks_except_ability_effects": true,
+      "may_attack_or_interact": false
+    }
+  },
+  {
+    "rule": "m.unknown_device_phase",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "elect": true,
+      "face": null,
+      "exhausted": true
+    },
+    "expected": {
+      "phased_until_next_activation": false,
+      "exhausted_this_battle": true,
+      "ignore_terrain_and_falls": false,
+      "ignore_attacks_except_ability_effects": false,
+      "may_attack_or_interact": true
+    }
+  },
+  {
+    "rule": "m.unknown_device_morale",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "bearer": "a",
+      "distances": {
+        "a": 0,
+        "b": 6,
+        "c": 6.1,
+        "d": 2
+      },
+      "panic_passed": {
+        "b": false
+      }
+    },
+    "expected": {
+      "check_pending": [
+        "d"
+      ],
+      "become_panicked": [
+        "b"
+      ]
+    }
+  },
+  {
+    "rule": "m.unknown_device_recovery",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "assist"
+    },
+    "expected": {
+      "roll_injury_dice": 4,
+      "choose_results": 1
+    }
+  },
+  {
+    "rule": "m.unknown_device_recovery",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "self"
+    },
+    "expected": {
+      "roll_injury_dice": 3,
+      "choose_results": 1
+    }
+  },
+  {
+    "rule": "m.unknown_device_recovery",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "post_battle",
+      "crew": [
+        "a"
+      ],
+      "escort": "a"
+    },
+    "expected": {
+      "free_escort": "a",
+      "escort_used": true
+    }
+  },
+  {
+    "rule": "m.unknown_device_advancement",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "experience",
+      "award": 2
+    },
+    "expected": {
+      "experience_gained": 3
+    }
+  },
+  {
+    "rule": "m.unknown_device_advancement",
+    "pages": [
+      78
+    ],
+    "inputs": {
+      "event": "reasoning",
+      "reasoning": 9,
+      "dice": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "total": 9,
+      "threshold": 9,
+      "passed": true,
+      "dice_used": 2
+    }
+  }
+]

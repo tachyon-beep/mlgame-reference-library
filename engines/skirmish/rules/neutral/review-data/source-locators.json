@@ -100,7 +100,8 @@
     "51": "Unsanctioned Psykers"
   },
   "m.action_budget": {
-    "20": "Types of Action"
+    "20": "Types of Action",
+    "91": "Rain of Blows"
   },
   "m.alarm_late": {
     "328": "Raising the Alarm"
@@ -176,6 +177,9 @@
   },
   "m.ambush_start": {
     "339": "Surprise Attack"
+  },
+  "m.area_cover_save": {
+    "47": "Positive Save Modifiers"
   },
   "m.area_taper_place": {
     "44": "Flame Templates / Blast Markers, Flame Templates and Cover",
@@ -1289,11 +1293,15 @@
     "135": "Aberrants (Gangers) — Equipment"
   },
   "m.contact_deflection_trait": {
-    "87": "Parry"
+    "87": "Parry / Power",
+    "91": "Parry"
   },
   "m.contact_dice": {
     "45": "3. Determine Attack Dice / 4. Declare Targets",
-    "88": "Sidearm"
+    "88": "Sidearm",
+    "87": "Paired",
+    "91": "Counter-Attack",
+    "92": "Berserker"
   },
   "m.contact_finish_panic": {
     "45": "8. Consolidate or Coup de Grace — YAQ",
@@ -1305,7 +1313,8 @@
   },
   "m.contact_hit": {
     "45": "5. Make Hit Roll(s)",
-    "46": "Interference"
+    "46": "Interference",
+    "91": "Combat Master"
   },
   "m.contact_reaction": {
     "45": "7. Reaction Attacks"
@@ -1356,7 +1365,9 @@
     "45": "2. Pick Weapons",
     "87": "Melee",
     "88": "Sidearm",
-    "89": "Unwieldy"
+    "89": "Unwieldy",
+    "86": "Disarm",
+    "91": "Bulging Biceps / Disarm"
   },
   "m.contact_sequence": {
     "45": "Close Combat",
@@ -1999,7 +2010,9 @@
     "68": "Displacer Field"
   },
   "m.field_select": {
-    "68": "Field Armour"
+    "68": "Field Armour",
+    "47": "Make a Save Roll",
+    "95": "Precision Shot"
   },
   "m.finish_injured": {
     "21": "Coup de Grace (Simple)"
@@ -2084,7 +2097,9 @@
   },
   "m.hire_contract_loadout": {
     "232": "Hive Scum",
-    "233": "Equipment"
+    "233": "Equipment",
+    "228": "Suspensor harness",
+    "77": "Suspensor Harness"
   },
   "m.hire_contract_renew": {
     "233": "“We’ll Get Our Bit...”"
@@ -3642,7 +3657,12 @@
     "96": "House Gangs"
   },
   "m.roster_select_founders": {
-    "96": "House Gangs"
+    "96": "House Gangs",
+    "77": "Suspensor Harness"
+  },
+  "m.roster_slot_budget": {
+    "77": "Suspensor Harness",
+    "96": "Gang Composition"
   },
   "m.roster_standard_a_profiles": {
     "97": "House Cawdor Gangs — Fighters"
@@ -3847,14 +3867,16 @@
   },
   "m.shot_pair": {
     "43": "Twin Guns Blazing (-1)",
-    "44": "Twin Guns Blazing"
+    "44": "Twin Guns Blazing",
+    "95": "Gunfighter"
   },
   "m.shot_pin": {
     "15": "Pinned",
     "43": "4. Target Is Pinned"
   },
   "m.shot_priority": {
-    "43": "Target Priority"
+    "43": "Target Priority",
+    "95": "Marksman"
   },
   "m.shot_range": {
     "14": "Measuring Distances / Walls and Solid Terrain Features",
@@ -3875,7 +3897,8 @@
     "13": "Line of Sight and Cover on Card Zone Mortalis Tiles — Line of Sight"
   },
   "m.shot_split": {
-    "88": "Rapid Fire (X)"
+    "88": "Rapid Fire (X)",
+    "95": "Marksman"
   },
   "m.shot_stray": {
     "44": "Stray Shots"
@@ -4149,6 +4172,9 @@
     "23": "Jury Rig (Double)",
     "32": "Industrial Claws and Hooks",
     "36": "Abandoned Hardware — Cranes and Servohaulers"
+  },
+  "m.terrain_module": {
+    "30": "Designer’s Note: Using Industrial Terrain"
   },
   "m.terrain_open_board": {
     "325": "Battlefield Set-Up — Sector Mechanicus"
@@ -4514,8 +4540,5 @@
   "t.upright_free": {
     "15": "Active",
     "21": "Standing and Active Fighters"
-  },
-  "m.terrain_module": {
-    "30": "Designer’s Note: Using Industrial Terrain"
   }
 }

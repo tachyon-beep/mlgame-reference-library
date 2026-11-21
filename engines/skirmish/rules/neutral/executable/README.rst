@@ -5,13 +5,16 @@ From the repository root, give the runner a mechanic ID and a JSON object. The t
 
     python3 -m rules.neutral.executable run m.priority_duel '{"previous_holder":null,"pairs":[[4,4],[6,6],[5,2]]}'
 
-The result gives side A priority and reports three consumed pairs. Each procedure accepts its own named inputs. The runner's description includes the source-linked English entry, input names, default values, fixtures, review qualification and revision hashes::
+The result gives side A priority and reports three consumed pairs. Use `describe` to read any English mechanic and its mechanical and neutral-terminology review notes. For an executable mechanic the record also includes named inputs, default values, fixtures and a module revision hash. An English-only record has `executable` set to false and `inputs` set to null. Card, territory and encounter lookups include both review results for their associated mechanics.
+
+Example commands::
 
     python3 -m rules.neutral.executable describe m.recovery_roll
     python3 -m rules.neutral.executable describe m.campaign_line_upgrade
     python3 -m rules.neutral.executable list
     python3 -m rules.neutral.executable encounter scenario.guarded_supplies
     python3 -m rules.neutral.executable coverage
+    python3 -m rules.neutral.executable coverage --pending
     python3 -m rules.neutral.executable check
     python3 -m rules.neutral.executable replay
 

@@ -63,6 +63,32 @@ def embedded_ids(value):
         yield value
 
 
+def check_skill_catalogue(mechanics):
+    catalogue = load("skill-sets")
+    groups = catalogue["groups"]
+    require(set(groups) == {"mobility", "physical", "contact", "concealment", "resolve", "command",
+                            "patrol", "momentum", "logistics", "ranged"}, "Incomplete campaign skill table")
+    require(set(catalogue["extended_groups"]) == {"patrol", "momentum"}, "Incorrect extended skill groups")
+    require(catalogue["lookup_pages"] == [90, 144, 170, 205], "Incorrect skill lookup pages")
+    replacements = {}
+    for group, slots in groups.items():
+        require([slot["face"] for slot in slots] == list(range(1, 7)), f"Incomplete skill group {group}")
+        for slot in slots:
+            key = slot["id"]
+            require(key == f"skill.{group}.{slot['face']}", f"Incorrect skill slot ID {key}")
+            effects = slot["refs"]
+            if "scarcity_replaces_refs" in slot:
+                replacements[key] = slot["scarcity_replaces_refs"]
+                effects = effects + replacements[key]
+            require(slot["refs"] and len(effects) == len(set(effects)), f"Empty or repeated skill effect in {key}")
+            for effect in effects:
+                require(effect in mechanics and slot["effect_page"] in mechanics[effect]["pages"],
+                        f"Uncorroborated skill effect or source page in {key}: {effect}")
+    require(replacements == {"skill.logistics.2": ["m.skill_bonus_salvage_duty"],
+                             "skill.logistics.6": ["m.skill_salvage_result_adjustment"]},
+            "Scarcity substitutions differ from page 94")
+
+
 def check_profile_catalogue(mechanics):
     fields = {"source_row", "short_range_inches", "long_range_inches", "short_hit_modifier",
               "long_hit_modifier", "strength", "penetration", "damage", "ammo_target", "properties"}
@@ -174,6 +200,7 @@ def check_collections():
             alias_ids.add(alias)
     require(set(terms) | set(relations) <= reachable, "Term or relationship has no connection")
     check_profile_catalogue(mechanics)
+    check_skill_catalogue(mechanics)
     check_campaign_catalogues(mechanics)
     return terms, relations, mechanics
 

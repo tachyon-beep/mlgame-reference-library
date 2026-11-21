@@ -1179,5 +1179,196 @@
       "ready": false,
       "refresh": "next_round"
     }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0.01,
+      "attacker": "west"
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west"
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "request": "hatch_between_unit_and_this_attacker"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "east",
+      "angled_between": false
+    },
+    "expected": {
+      "attacker": "east",
+      "can_angle": true,
+      "angled_between": false
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "request": "attacker_view_or_flat_tile_geometry"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "flat_tile"
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "request": "reachable_base_fraction"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "three_dimensional"
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "request": "obscured_model_fraction"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "three_dimensional",
+      "fraction": 0
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "angled_between": true,
+      "cover": "open"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "three_dimensional",
+      "fraction": 0.4
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "angled_between": true,
+      "cover": "partial"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "three_dimensional",
+      "fraction": 0.5
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "angled_between": true,
+      "cover": "full"
+    }
+  },
+  {
+    "rule": "m.terrain_hatch_cover",
+    "pages": [
+      23,
+      34
+    ],
+    "inputs": {
+      "stage": "angle",
+      "hatch_gap": 0,
+      "attacker": "west",
+      "angled_between": true,
+      "geometry": "flat_tile",
+      "fraction": 0.5
+    },
+    "expected": {
+      "attacker": "west",
+      "can_angle": true,
+      "angled_between": true,
+      "cover": "partial"
+    }
   }
 ]

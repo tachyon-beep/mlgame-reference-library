@@ -2,7 +2,8 @@
 
 Round priority, checks, range, supply, hits, injuries, recovery, side morale,
 departure points and the victory decision call registered rules. This fixture
-supplies the named activations and direct movement along an open lane. Both
+supplies the chosen units and the open lane. Alternation, movement allowance
+and the two action costs are resolved by their registered procedures. Both
 crews have ordinary line members, so nobody grants an automatic flight pass.
 No cards are played. This replay reads the example as a sequence of checkpoints.
 """
@@ -13,7 +14,6 @@ from math import dist
 from pathlib import Path
 
 from .impact import INCAPACITATED, SUPPRESSED, UPRIGHT_FREE
-from .rounds import d6
 
 
 @dataclass
@@ -64,6 +64,7 @@ def replay():
     crew_size = len(setup["unit_numbers"])
     points = dict.fromkeys(sides, 0)
     priority = None
+    turn = None
     checkpoints = []
 
     def board_counts():
@@ -73,9 +74,10 @@ def replay():
         return sum(u.ready for u in units.values())
 
     def new_round(dice):
-        nonlocal priority
+        nonlocal priority, turn
         result = rules["m.priority_duel"](previous_holder=priority, pairs=[[dice[side] for side in sides]])
         priority = result["holder"]
+        turn = priority
         deployed = [key for key, unit in units.items() if unit.departure is None]
         ready = set(rules["m.ready_board"](on_board=deployed)["ready"])
         for key, unit in units.items():
@@ -83,9 +85,13 @@ def replay():
         return priority
 
     def activate(unit_id):
+        nonlocal turn
         unit = units[unit_id]
-        _expect(f"{unit_id} ready to activate", unit.ready, True)
-        _expect(f"{unit_id} deployed", unit.departure, None)
+        ready = {side: [key for key, member in units.items()
+                        if member.side == side and member.ready and member.departure is None]
+                 for side in sides}
+        selection = rules["m.alternate"](ready_by_side=ready, side_order=sides, turn=turn, selected=unit_id)
+        turn = selection["next_side"]
         unit.ready = False
 
     def remove(unit, reason):
@@ -106,13 +112,25 @@ def replay():
             previously_failed=previously_failed, die=die)
 
     deployment_faces = steps[0]["dice"]
-    first_side = max(sides, key=lambda side: d6(deployment_faces[side]))
-    _expect("deployment roll is decisive", deployment_faces["A"] != deployment_faces["B"], True)
+    first_side = rules["m.rolloff"](sides=sides, rounds=[deployment_faces])["winner"]
     _expect("first deployment", first_side, "A")
     _expect("crew size per side", board_counts(), [10, 10])
-    _expect("scenario crew selection", crew_size, params["m.presence_setup"]["chosen_units"])
-    _expect("crew values", crew_size * setup["unit_value"], setup["crew_value_per_side"])
-    _expect("chosen cards", len(setup["cards_per_side"]), params["m.presence_setup"]["chosen_general_cards"])
+    crew_values = [count * setup["unit_value"] for count in board_counts()]
+    _expect("crew values", crew_values, [setup["crew_value_per_side"]] * len(sides))
+    scenario = rules["m.presence_setup"](crew_values=crew_values)
+    deck = rules["m.card_deck"](board="open", eligible_roster_decks=[])["cards"]
+    catalogue = json.loads((directory / "tactical-cards.json").read_text())["cards"]
+    effects = {card["id"]: card["rule"] for card in catalogue}
+    for index, side in enumerate(sides):
+        members = [key for key, unit in units.items() if unit.side == side]
+        crew = rules["m.crew_choose"](cards_by_member={key: [key] for key in members},
+                                     unavailable=[], selected=members, count=scenario["chosen_units_per_side"])
+        _expect("each deployed member has a crew card", crew["cards"], members)
+        hand = rules["m.card_hand"](deck=deck, selection_method="choose", count=scenario["chosen"][index],
+                                    chosen=setup["chosen_card_copies"])["hand"]
+        _expect("chosen scenario effects", [effects[copy] for copy in hand], setup["cards_per_side"])
+        _expect("no extra draws", (scenario["mandatory_random"][index], scenario["optional_random_max"][index]),
+                (0, 0))
     clearance = min(abs(unit.x - board["divider_x_in"]) - diameter / 2 for unit in units.values())
     _expect("deployment clearance", clearance >= 12, True)
     opening_gap = units["A1"].gap(units["B1"], diameter)
@@ -134,10 +152,23 @@ def replay():
         injury_face = injury_by_target[target_id]
         attacker, target = units[attacker_id], units[target_id]
         activate(attacker_id)
-        attacker.x += profile["t.movement_allowance"]
+        move = rules["m.action_budget"](posture=attacker.posture, proposed="m.ordinary_move")
+        _expect("movement action accepted", move["accepted"], True)
+        path = rules["m.ordinary_move"](movement=profile["t.movement_allowance"],
+                                       segments=[[5, 1]], facing=0)
+        _expect("declared move complete", path["reached_destination"], True)
+        attacker.x += path["distance"]
         gap = attacker.gap(target, diameter)
         opposing = [other for other in units.values() if other.side != attacker.side and other.departure is None]
         _expect("same visible firing lane", attacker.y, target.y)
+        sight = rules["m.shot_sight"](substantive_part_visible=True, in_forward_arc=target.x > attacker.x,
+                                     observer_posture=attacker.posture)
+        declaration = rules["m.shot_declare"](
+            posture=attacker.posture, slots=move["remaining"], used_shoot=False, item=weapon_id,
+            profile=weapon_id, target=target_id, carried_usable_profiles={weapon_id: [weapon_id]},
+            eligible_targets=[target_id] if sight["in_shooting_arc_and_sight"] else [])
+        _expect("eligible declared shot consumes last slot",
+                (declaration["allowed"], declaration["slots_remaining"]), (True, 0))
         _expect("closest enemy footprint", gap, min(attacker.gap(other, diameter) for other in opposing))
         _expect("post-movement gap", gap, 23)
         band = rules["m.shot_range"](distance_in=gap, short_max_in=weapon["short_max_in"],

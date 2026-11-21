@@ -1,0 +1,313 @@
+[
+  {
+    "rule": "m.dark_conceal",
+    "inputs": {
+      "darkness": true,
+      "revealed": true
+    },
+    "expected": {
+      "concealed": false
+    },
+    "pages": [
+      75,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_conceal",
+    "inputs": {
+      "darkness": true,
+      "burning": true
+    },
+    "expected": {
+      "concealed": false
+    },
+    "pages": [
+      75,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_conceal",
+    "inputs": {
+      "darkness": true,
+      "burnout_field": true
+    },
+    "expected": {
+      "concealed": false
+    },
+    "pages": [
+      75,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_conceal",
+    "inputs": {
+      "darkness": true,
+      "constant_light": true
+    },
+    "expected": {
+      "concealed": false
+    },
+    "pages": [
+      75,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_conceal",
+    "inputs": {
+      "darkness": true,
+      "illuminated": true
+    },
+    "expected": {
+      "concealed": false
+    },
+    "pages": [
+      75,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_conceal",
+    "inputs": {
+      "darkness": true
+    },
+    "expected": {
+      "concealed": true
+    },
+    "pages": [
+      75,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_range",
+    "inputs": {
+      "action": "ranged",
+      "inches": 12,
+      "concealed": true,
+      "ordinary_legal": true,
+      "enhanced_ranged_sight": true
+    },
+    "expected": {
+      "target_eligible": true,
+      "darkness_limit": 12
+    },
+    "pages": [
+      62,
+      75,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_range",
+    "inputs": {
+      "action": "ranged",
+      "inches": 12.1,
+      "concealed": true,
+      "ordinary_legal": true,
+      "enhanced_ranged_sight": true
+    },
+    "expected": {
+      "target_eligible": false,
+      "darkness_limit": 12
+    },
+    "pages": [
+      62,
+      75,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_range",
+    "inputs": {
+      "action": "charge",
+      "inches": 4,
+      "concealed": true,
+      "ordinary_legal": true,
+      "enhanced_ranged_sight": true
+    },
+    "expected": {
+      "target_eligible": false,
+      "darkness_limit": 3
+    },
+    "pages": [
+      62,
+      75,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_range",
+    "inputs": {
+      "action": "charge",
+      "inches": 4,
+      "concealed": false,
+      "ordinary_legal": true,
+      "enhanced_ranged_sight": false
+    },
+    "expected": {
+      "target_eligible": true,
+      "darkness_limit": null
+    },
+    "pages": [
+      62,
+      75,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_range",
+    "inputs": {
+      "action": "ranged",
+      "inches": 2,
+      "concealed": true,
+      "ordinary_legal": false,
+      "enhanced_ranged_sight": false
+    },
+    "expected": {
+      "target_eligible": false,
+      "darkness_limit": 3
+    },
+    "pages": [
+      62,
+      75,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_reveal",
+    "inputs": {
+      "concealed": true,
+      "attack": "contact",
+      "silent": false,
+      "powered": true
+    },
+    "expected": {
+      "replace_concealment_with_revealed": true
+    },
+    "pages": [
+      88,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_reveal",
+    "inputs": {
+      "concealed": true,
+      "attack": "ranged",
+      "silent": true,
+      "powered": false
+    },
+    "expected": {
+      "replace_concealment_with_revealed": false
+    },
+    "pages": [
+      88,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_reveal",
+    "inputs": {
+      "concealed": true,
+      "attack": "ranged",
+      "silent": false,
+      "powered": false
+    },
+    "expected": {
+      "replace_concealment_with_revealed": true
+    },
+    "pages": [
+      88,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_restore",
+    "inputs": {
+      "darkness": true,
+      "revealed": true,
+      "burning": true
+    },
+    "expected": {
+      "restore_concealment": false
+    },
+    "pages": [
+      75,
+      86,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_restore",
+    "inputs": {
+      "darkness": true,
+      "revealed": true,
+      "burning": false
+    },
+    "expected": {
+      "restore_concealment": true
+    },
+    "pages": [
+      75,
+      86,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_light_area",
+    "inputs": {
+      "event": "attack",
+      "circular": true,
+      "hit": [
+        "a"
+      ],
+      "touched": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "revealed": [
+        "a",
+        "b"
+      ],
+      "leave_marker": true
+    },
+    "pages": [
+      86,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_light_area",
+    "inputs": {
+      "event": "end_phase",
+      "face": 3
+    },
+    "expected": {
+      "remove_marker": false
+    },
+    "pages": [
+      86,
+      328
+    ]
+  },
+  {
+    "rule": "m.dark_light_area",
+    "inputs": {
+      "event": "end_phase",
+      "face": 4
+    },
+    "expected": {
+      "remove_marker": true
+    },
+    "pages": [
+      86,
+      328
+    ]
+  }
+]
