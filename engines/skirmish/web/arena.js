@@ -521,15 +521,37 @@ function describeInjuries(state,event){
     container.append(prompt);
   }
 }
+function edgeBetween(state,a,b){
+  return state.edges.find(e=>(same(e.a,a)&&same(e.b,b))||(same(e.b,a)&&same(e.a,b)));
+}
 function describeAction(action,state){
   if(action.kind==="move"||action.kind==="crawl"){
     const from=state.fighters.find(f=>same(f.id,action.fighter))?.node;
     const target=state.nodes.find(n=>same(n.id,action.target))?.label??action.target;
-    const edge=state.edges.find(e=>(same(e.a,from)&&same(e.b,action.target))||(same(e.b,from)&&same(e.a,action.target)));
+    const edge=edgeBetween(state,from,action.target);
     return actionLabel(action,target,edge?.kind);
   }
   const target=state.fighters.find(f=>same(f.id,action.target))?.name??action.target;
   return actionLabel(action,target,null,state.recovery?.rolls?.[action.target]);
+}
+function assistanceReachCaption(frame,before){
+  const event=frame?.event,after=frame?.state;
+  if(event?.kind!=="move"||!before||![3,4,5].includes(before.rules_version)||
+      before.rules_version!==after.rules_version||after.done||before.turn!==event.team||
+      before.phase!=="Action"||!Array.isArray(before.nodes)||!Array.isArray(before.edges))return "";
+  const old=before.fighters.find(f=>f.id===event.fighter),mover=after.fighters.find(f=>f.id===event.fighter);
+  const standing=f=>f?.alive===true&&f.pinned===false&&f.seriously_injured===false&&f.team===event.team;
+  if(!standing(old)||!standing(mover)||!mover.name||old.node!==event.from||mover.node!==event.to||
+      event.target!==event.to||!edgeBetween(before,event.from,event.to))return "";
+  const ally=before.fighters.find(f=>f.team===event.team&&f.id!==event.fighter&&f.alive===true&&f.seriously_injured===true);
+  if(!ally?.name||!after.fighters.some(f=>f.id===ally.id&&f.team===ally.team&&f.node===ally.node&&
+      f.alive===true&&f.seriously_injured===true))return "";
+  // The v3–v5 recovery rule uses connected stations at the same elevation.
+  const height=id=>before.nodes.find(n=>n.id===id)?.z;
+  const from=height(event.from),to=height(event.to),patient=height(ally.node);
+  if(![from,to,patient].every(Number.isFinite)||to!==patient||!edgeBetween(before,event.to,ally.node)||
+      (from===patient&&edgeBetween(before,event.from,ally.node)))return "";
+  return mover.name+" is now in range to help "+ally.name+" at recovery.";
 }
 const shotPercent=new Intl.NumberFormat("en",{style:"percent",maximumFractionDigits:1});
 const locatable=a=>["move","crawl","shoot","blind_fire"].includes(a.kind);
@@ -967,7 +989,8 @@ function render(animate=true){
   if(s.done)$("result").textContent=s.winner==null?(s.reason==="round_limit"?"Draw · round limit":"Draw"):names()[s.winner]+" wins";
   $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
   const prompt=watchingPredictionMatch()&&!match.running&&match.index===1&&head()===1?"Predict B1’s next action, then press Step.":"";
-  $("caption-alternatives").textContent=prompt||holdAlternatives(frame)||aimCaption(frame,match.frames[match.index-1]?.state);
+  const before=match.frames[match.index-1]?.state;
+  $("caption-alternatives").textContent=prompt||holdAlternatives(frame)||aimCaption(frame,before)||assistanceReachCaption(frame,before);
   $("caption-dice").textContent=[shotRolls(ev),recoveryDice(ev,frame?.legal),lastToughnessPoint(ev,s),ammoRolls(ev)].filter(Boolean).join(" ");
   $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";
   $("caption-byline").classList.toggle("opponent",ev?.team!==undefined&&ev.team!==referenceSide());
