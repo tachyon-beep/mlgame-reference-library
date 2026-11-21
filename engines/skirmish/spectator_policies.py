@@ -1,12 +1,11 @@
 """Sample live policies and rebuild their portable replay descriptors."""
 import hashlib
 import json
-import math
 import random
 from pathlib import Path
 
 from engine import feature_names
-from policy import decision, distribution
+from policy import decision, distribution, finite_weight
 
 
 def local_checkpoint(path, key, rules, *, key_option="--policy-key"):
@@ -58,24 +57,14 @@ def _linear_checkpoint(data, key, rules, key_option):
     weights = entry.get("weights") if isinstance(entry, dict) else None
     if not isinstance(weights, list) or len(weights) != len(data["features"]):
         raise ValueError("The selected checkpoint needs one weight per feature")
-    if any(type(w) not in (int, float) for w in weights):
-        raise ValueError("Checkpoint weights must be finite numbers")
-    try:
-        model = tuple(float(w) for w in weights)
-        # Each feature lies within [-1, 1]. Bound the resulting weighted sum.
-        if not math.isfinite(math.fsum(abs(w) for w in model)):
-            raise ValueError("Checkpoint weights must yield finite model scores")
-    except OverflowError as error:
-        raise ValueError("Checkpoint weights exceed the supported floating-point range") from error
-    validate_model(model, rules)
-    return key, model
+    validate_model(weights, rules)
+    return key, tuple(float(w) for w in weights)
 
 
 def validate_model(model, rules):
     if isinstance(model, (tuple, list)):
-        if len(model) != len(feature_names(rules)) or any(
-                type(w) not in (int, float) or not math.isfinite(w) for w in model):
-            raise ValueError(f"Invalid linear weights for rules v{rules}")
+        if len(model) != len(feature_names(rules)) or not all(map(finite_weight, model)):
+            raise ValueError(f"Invalid linear weights for rules v{rules}: expected finite floating-point values")
     elif model.rules_version != rules:
         raise ValueError(f"Network requires rules v{model.rules_version}")
 

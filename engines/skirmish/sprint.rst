@@ -22,6 +22,8 @@ Both the native training API and Gymnasium can load the same opponent checkpoint
 
 Port 8790 serves the original Reference with three clickable Veteran openings and series downloads. The same B1 action menu produced the stairs, ladder and hold openings from a clean portable archive; the full replays verified across 328 decisions. A real browser series export with a Gym Reference and linear opponent reproduced all four games from the Gym archive. A changed decision count identified the affected seed, opponent and seat. The maximum 24-seed download, ending on seed 9007199254740991, reproduced all 96 games with the two Gym opponents. All 112 platform tests passed. The engineering requirement lookup now links the original PDF pages directly; all 35 references matched the physical page numbers.
 
+The portable viewer now fits its transport controls on a 1280×720 projector. The three Veteran opening choices are visible before scrolling at 390×844. Repeated keyboard steps keep focus, and a setup opened before a model replacement prompts the spectator to reload. If the default port is occupied, the launcher prints a free loopback address. Three neutral terrain entries were rechecked against physical pages 34, 37 and 38. The released policy sampler also handles extreme finite checkpoint coefficients in Gym, live play and replay verification.
+
 Halt checkpoint, 1:34 pm AEDT
 -----------------------------
 

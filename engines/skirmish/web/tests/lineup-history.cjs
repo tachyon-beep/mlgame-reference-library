@@ -77,7 +77,16 @@ async function check(){
     await page.goto(manual.href);await page.locator("#seed-help").filter({hasText:"currently installed lineup"}).waitFor();
     const normal=page.waitForResponse(r=>r.url().endsWith("/api/matches")&&r.request().method()==="POST");
     await page.click("#step");const ordinary=await normal;
-    assert.ok(ordinary.ok());assert.equal(Object.hasOwn(ordinary.request().postDataJSON(),"series_identity"),false);
+    assert.ok(ordinary.ok());assert.equal(ordinary.request().postDataJSON().series_identity,b.series_identity);
+    await page.goto(manual.href);
+    await page.waitForSelector("#fight:enabled");
+    await page.route("**/api/matches",async route=>{
+      const reply=await route.fetch({url:first+"/api/matches"});
+      await route.fulfill({response:reply});
+    },{times:1});
+    await page.click("#fight");
+    await page.locator("#error").filter({hasText:"lineup changed after setup opened"}).waitFor();
+    assert.equal(await page.locator("#replay").isVisible(),false);
     console.log("Historical replay identified both original seats across three lineups. Exact links rejected replaced Reference before and during launch. Unsigned setup links still run.");
   }finally{await browser.close()}
 }

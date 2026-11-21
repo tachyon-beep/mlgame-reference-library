@@ -25,7 +25,7 @@ Open http://127.0.0.1:8000, leave Reference in the west, enter seed **3970000002
 Run a battle
 ------------
 
-From the project directory, run ``python3 demo.py`` and open http://127.0.0.1:8000. Python 3.10 or newer is required. The shipped checkpoints and browser assets run locally with the standard library. Use ``--port 8765`` to choose another port.
+From the project directory, run ``python3 demo.py`` and open the local address it prints. The default is http://127.0.0.1:8000. If that port is busy, the launcher selects a free port. Python 3.10 or newer is required. The shipped checkpoints and browser assets run locally with the standard library. Use ``--port 8765`` to choose another port.
 
 For a second laptop, extract ``dist/stand-off-demo.zip`` and run ``python3 demo.py`` inside its folder. The Gym edition is ``dist/stand-off-demo-gym.zip``. It includes the initial and trained networks for use with NumPy. Rebuild either archive with ``python3 scripts/bundle_demo.py --output demo.zip`` and optionally ``--include-gym``.
 

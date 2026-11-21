@@ -614,8 +614,9 @@ async function start(autoplay=true){
   stop();busy=false;starting=true;controls();showError(null);
   const opponent=$("opponent").value;
   try{
-    const request={opponent,reference_side:setupSide};
-    if(seriesBinding)request.series_identity=seriesBinding.identity;
+    const request={opponent,reference_side:setupSide,
+      series_identity:seriesBinding?.identity??policies.series_identity,
+      policies:{reference:policies.policy_provenance.reference,[opponent]:policies.policy_provenance[opponent]}};
     if(text)request.seed=Number(text);
     const data=await api("/api/matches",request);if(epoch!==generation)return;
     Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent??opponent,referenceSide:data.reference_side??0,
@@ -624,8 +625,11 @@ async function start(autoplay=true){
     $("decisions").open=false;connect(true);render(false);
     return data.id;
   }catch(e){if(epoch===generation){
-    if(e.status===409&&seriesBinding){seriesBinding.error=e.message;linkedDecision=null}
-    connect(e.status===409);showError("Could not start the match. "+e.message);
+    if(e.status===409){
+      seriesBinding={identity:policies.series_identity,error:seriesBinding?e.message:"The installed lineup changed after setup opened. Open a fresh match setup."};
+      linkedDecision=null;
+    }
+    connect(e.status===409);showError("Could not start the match. "+(seriesBinding?.error??e.message));
   }}
   finally{if(epoch===generation){starting=false;controls();schedule(640)}}
 }
@@ -737,12 +741,17 @@ $("pause").onclick=()=>{
   if(match.running){stop();return}
   match.running=true;controls();schedule(0);
 };
-$("step").onclick=async()=>{
+$("step").onclick=async event=>{
+  const button=event.currentTarget;
+  const keepFocus=event.detail===0&&document.activeElement===button;
   if(!match.id&&!match.imported){
     const id=await start(false);
-    if(!id||match.id!==id)return;
+    if(id&&match.id===id)await advance();
+  }else{
+    await advance();
   }
-  await advance();
+  // Chromium blurs disabled buttons while the live decision is being fetched.
+  if(keepFocus&&!button.disabled&&document.activeElement===document.body)button.focus({preventScroll:true});
 };
 let readingPosition=0;
 function setPresenter(enabled){

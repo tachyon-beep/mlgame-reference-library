@@ -50,7 +50,8 @@ Extract the whole archive. Open a terminal in the stand-off-demo folder and run
 
     python3 demo.py
 
-Open http://127.0.0.1:8000 in a browser on the same laptop. The viewer uses
+Open the printed address in a browser on the same laptop. The launcher tries
+http://127.0.0.1:8000 first and chooses a free port if it is busy. The viewer uses
 local assets and runs battles live. Choose Rookie, Regular or Veteran and start a fight.
 For a matched comparison, keep the same seed and Reference side when switching
 opponents. Match series plays both seats. Stop the server with Ctrl+C.

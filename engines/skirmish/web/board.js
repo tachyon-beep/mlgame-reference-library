@@ -36,6 +36,8 @@ export class Board {
     const TEAM=this.referenceSide===1?[OPP,REF]:[REF,OPP];
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h || !s.nodes.length) return;
+    const presenting=document.body.classList.contains("presenting");
+    const labelSize=presenting&&w>=800?16:w>=450?12:11;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)) {
       canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
@@ -174,7 +176,12 @@ export class Board {
     }
 
     // Give each distinct vertical route one label, even if its flight spans multiple edges.
-    const labels=[];
+    const unit=Math.min(1.2,Math.max(.82,scale/43));
+    const tagSize=Math.max(12,labelSize);
+    const occupied=s.fighters.filter(f=>f.alive).map(f=>{
+      const p=at(nodes.get(String(f.node)));
+      return {left:p.x-18,right:p.x+18,top:p.y-33*unit-tagSize-2,bottom:p.y+5};
+    });
     for(const kind of ["stairs","ladder"]){
       // When a fighter's trail is visible, label the connector they used.
       const taken=this.trail?.latest?.route===kind?this.trail.latest:
@@ -183,15 +190,22 @@ export class Board {
       if(!e)continue;
       const a=nodes.get(String(e.a)),b=nodes.get(String(e.b)); if(!a||!b)continue;
       const mid=pos(at(a),.5,at(b)),dir=mid.x>w*.5?1:-1;
-      const fs=w<450?8:10;c.font=fs+"px monospace";
+      c.font=labelSize+"px monospace";
       const str=kind.toUpperCase(),tw=c.measureText(str).width+10;
-      let x=Math.max(6,Math.min(w-tw-6,mid.x+(dir>0?9:-tw-9))),y=Math.max(46,Math.min(at(a).y,at(b).y)-42);
-      if(labels.some(t=>Math.abs(y-t.y)<18 && x<t.x+t.tw&&t.x<x+tw)) y-=18;
-      labels.push({x,y,tw});
+      const labelHeight=labelSize+5;
+      const baseY=Math.max(46,Math.min(at(a).y,at(b).y)-42-labelHeight);
+      // Keep route signs off fighter IDs and previously placed signs.
+      const candidates=[0,-1,1,-2,2].flatMap(row=>[dir,-dir].map(side=>({
+        side,x:Math.max(6,Math.min(w-tw-6,mid.x+(side>0?9:-tw-9))),
+        y:Math.max(46,Math.min(h-labelHeight-6,baseY+row*(labelHeight+4)))
+      })));
+      const {x,y,side}=candidates.find(p=>!occupied.some(b=>
+        p.x<b.right&&b.left<p.x+tw&&p.y<b.bottom&&b.top<p.y+labelHeight))||candidates[0];
+      occupied.push({left:x-3,right:x+tw+3,top:y-2,bottom:y+labelHeight+2});
       const ink=kind==="ladder"?"#e4d78e":"#d1dac3";
-      line(mid,{x:dir>0?x:x+tw,y:y+7},ink,.8);
-      c.fillStyle="#273025";c.fillRect(x,y,tw,14);c.strokeStyle="#75806b";c.lineWidth=.7;c.strokeRect(x,y,tw,14);
-      c.fillStyle=ink;c.textAlign="left";c.fillText(str,x+5,y+10);
+      line(mid,{x:side>0?x:x+tw,y:y+labelHeight/2},ink,.8);
+      c.fillStyle="#273025";c.fillRect(x,y,tw,labelHeight);c.strokeStyle="#75806b";c.lineWidth=.7;c.strokeRect(x,y,tw,labelHeight);
+      c.fillStyle=ink;c.textAlign="left";c.fillText(str,x+5,y+labelSize+1);
     }
     const progress=this.duration?Math.min(1,(now-this.start)/this.duration):1;
     const eased=1-(1-progress)**2;
@@ -207,7 +221,6 @@ export class Board {
       actors.push({f,i,p,actor,removed});
     }
     actors.sort((l,r)=>l.p.y-r.p.y);
-    const unit=Math.min(1.2,Math.max(.82,scale/43));
     for(const {f,i,p,actor,removed} of actors){
       c.save();c.translate(p.x,p.y);c.scale(unit,unit);
       if(removed)c.globalAlpha=1-progress;
@@ -235,7 +248,7 @@ export class Board {
       const name=f.name??((f.team===0?"A":"B")+(s.fighters.slice(0,i+1).filter(g=>g.team===f.team).length));
       const tag=name+(f.seriously_injured?" ✚":f.pinned?" ↓":aimed?" ◎":"");
       const ty=prone?-11:-33;
-      c.font="bold 10px monospace";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#1b251f";c.strokeText(tag,0,ty);c.fillStyle=f.seriously_injured?"#ffaaa0":f.pinned?"#f7d37d":ink;c.fillText(tag,0,ty);
+      c.font="bold "+(tagSize/unit)+"px monospace";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#1b251f";c.strokeText(tag,0,ty);c.fillStyle=f.seriously_injured?"#ffaaa0":f.pinned?"#f7d37d":ink;c.fillText(tag,0,ty);
       c.restore();
     }
     if(ev?.kind==="shoot"||ev?.kind==="blind_fire"){

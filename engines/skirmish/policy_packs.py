@@ -1,11 +1,10 @@
 """Resolve policy weights by rules version while preserving original scientific checkpoints."""
 
 import json
-import math
 from pathlib import Path
 
 from engine import feature_names
-from policy import ARTIFACTS, load_policies as load_legacy
+from policy import ARTIFACTS, finite_weight, load_policies as load_legacy
 
 
 def policy_path(rules_version):
@@ -30,9 +29,7 @@ def load_policies(path=None, *, rules_version=3):
     models = {}
     for name, row in data["policies"].items():
         weights = tuple(row["weights"])
-        if len(weights) != len(features) or not all(
-            type(w) in (int, float) and math.isfinite(w) for w in weights
-        ):
-            raise ValueError(f"Invalid weights for {name}")
+        if len(weights) != len(features) or not all(map(finite_weight, weights)):
+            raise ValueError(f"Invalid weights for {name}: expected finite floating-point values")
         models[name] = weights
     return models

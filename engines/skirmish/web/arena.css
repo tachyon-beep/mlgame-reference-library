@@ -67,7 +67,7 @@ h2{font-size:20px;font-weight:650;letter-spacing:-.04em}
 #log p{margin-top:3px}
 footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;padding:12px 1px 22px}
 [hidden]{display:none!important}
-@media(min-width:1100px) and (max-height:780px){.page-heading{padding:18px 0 15px}.stage{height:clamp(320px,54vh,440px)}}
+@media(min-width:1100px) and (max-height:780px){.page-heading{padding:16px 0 12px}.stage{height:clamp(300px,51vh,420px)}}
 @media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.side>h2,.input-label,#opponent,.benchmark,.fight,.error{grid-column:1}.feed{grid-column:2;grid-row:1 / span 7;margin:0;padding:0 0 0 14px;border:0;border-left:1px solid var(--line)}.stage{height:clamp(300px,59vw,430px)}}
 @media(max-width:520px){.mast-inner{height:48px;gap:8px}.brand{font-size:13px;gap:7px}.brand-detail{font-size:10px;padding-left:8px}.connection{font-size:9px}.page-heading{padding:18px 0 13px}.arena-id{font-size:9px}.scoreboard{padding:11px 10px}.team-title{font-size:14px}.round{padding:0 9px}.side{grid-template-columns:1fr;padding:15px}.feed{grid-column:1;grid-row:auto;border:0;border-top:1px solid var(--line);margin-top:14px;padding:12px 0 0}.stage{height:290px}.transport{padding:9px;gap:5px}.speed{margin-left:2px}.replay{font-size:10px}.board-readout{top:8px;left:8px;font-size:8px}.map-key{bottom:5px;right:5px}.result{top:20%}}
 .live-caption{padding:9px 15px;border-top:1px solid var(--line);background:#252d27;font-size:13px;line-height:1.4;min-height:38px}
@@ -84,10 +84,13 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 .seed-row input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}.seed-row input[aria-invalid=true]{border-color:var(--opp)}
 .seed-row button{font-size:11px;white-space:nowrap}
 #seed-help{font-size:11px;color:var(--muted);line-height:1.35;margin:6px 0 0}
-#veteran-openings{margin-top:8px;font-size:12px;color:var(--white)}
-#veteran-openings summary{cursor:pointer}
+.arena-meta{max-width:52%;text-align:right}
+.arena-meta .arena-id{max-width:none}
+#veteran-openings{margin:2px 0 0 auto;max-width:290px;font-size:14px;color:var(--white)}
+#veteran-openings summary{width:fit-content;margin-left:auto;padding:5px 0;cursor:pointer}
+#veteran-openings summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 #veteran-openings p{margin:8px 0;color:var(--muted)}
-#veteran-openings nav{display:flex;flex-wrap:wrap;gap:12px}
+#veteran-openings nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 12px}
 #veteran-openings a{color:var(--lime);padding:4px 0}
 .squad{flex-wrap:wrap;gap:5px}
 .fighter-status{font:10px var(--mono);display:inline-flex;gap:4px;align-items:center;border:1px solid #505b51;border-radius:3px;padding:2px 4px;color:#c5d0c4}

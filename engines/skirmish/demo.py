@@ -1,5 +1,6 @@
 """Run the local live spectator server or verify an exported match."""
 import argparse
+import errno
 import hashlib
 import json
 import math
@@ -430,7 +431,7 @@ def _series_equal(left, right):
 def _series_policies(recorded, opponents, catalog):
     ids = ["reference", *opponents]
     if not isinstance(recorded, dict) or set(recorded) != set(ids):
-        raise ValueError("Expected the Reference and both selected opponent identities")
+        raise ValueError("Expected identities for the Reference and each selected opponent")
     unrecorded = []
     for key in ids:
         observed = recorded[key]
@@ -550,14 +551,17 @@ class Server(ThreadingHTTPServer):
             raise ApiError(HTTPStatus.CONFLICT,
                            "This series belongs to a different lineup. Start a new series with the current lineup.")
 
-    def series_fixture(self, data):
-        self.check_series_identity(data)
-        opponents = _fixture_opponents(data.get("opponents"), self.models)
+    def check_selected_policies(self, data, opponents):
         if "policies" in data:
             try:
                 _series_policies(data["policies"], opponents, self.catalog)
             except ValueError as error:
                 raise ApiError(HTTPStatus.CONFLICT, str(error)) from error
+
+    def series_fixture(self, data):
+        self.check_series_identity(data)
+        opponents = _fixture_opponents(data.get("opponents"), self.models)
+        self.check_selected_policies(data, opponents)
         fixture = play_fixture(self.models, opponents, data.get("seed"), self.rules_version)
         return {**fixture, "series_identity": self.catalog["series_identity"]}
 
@@ -566,6 +570,7 @@ class Server(ThreadingHTTPServer):
         opponent = data.get("opponent")
         if opponent not in [p["id"] for p in self.catalog["opponents"]]:
             raise ValueError("Select a listed opponent")
+        self.check_selected_policies(data, [opponent])
         seed = match_seed(data["seed"]) if "seed" in data else secrets.randbits(48)
         match = Match(opponent, seed, self.models, reference_side=data.get("reference_side", 0),
                       rules_version=self.rules_version)
@@ -697,7 +702,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, help="Listen on this loopback port (0 chooses a free port; default: try 8000)")
     parser.add_argument("--lineup", choices=("tiers", "legacy", "gym"),
                         help="current difficulty checkpoints, original tier pack or external Gymnasium learner")
     parser.add_argument("--checkpoint", type=Path, metavar="PACK.json",
@@ -814,9 +819,19 @@ def main():
         except (OSError, ValueError) as error:
             parser.exit(1, f"Could not finish match or save replay: {error}\n")
         return
+    port = 8000 if args.port is None else args.port
+    if not 0 <= port <= 65535:
+        parser.error("Choose a port between 0 and 65535")
     try:
-        server = Server(("127.0.0.1", args.port), args.rules_version, args.lineup, **lineup_options)
-    except ValueError as error:
+        try:
+            server = Server(("127.0.0.1", port), args.rules_version, args.lineup, **lineup_options)
+        except OSError as error:
+            if error.errno != errno.EADDRINUSE:
+                raise
+            if args.port is not None:
+                parser.error(f"Port {port} is already in use. Use --port 0 to choose a free port.")
+            server = Server(("127.0.0.1", 0), args.rules_version, args.lineup, **lineup_options)
+    except (ValueError, OSError) as error:
         parser.error(str(error))
     with server:
         print(f"Open http://127.0.0.1:{server.server_port}", flush=True)

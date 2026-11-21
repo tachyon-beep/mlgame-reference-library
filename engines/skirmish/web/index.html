@@ -17,7 +17,13 @@
   </div></header>
   <main>
     <header class="page-heading"><div><p class="eyebrow">Necromunda · Skirmish</p><h1>Stand-Off<span>.</span></h1></div>
-      <div class="arena-id"><span class="floor-mark" aria-hidden="true">▱</span><span id="arena-name">Fixed demo arena</span><span class="rules-id" id="rules-version"></span></div>
+      <div class="arena-meta"><div class="arena-id"><span class="floor-mark" aria-hidden="true">▱</span><span id="arena-name">Fixed demo arena</span><span class="rules-id" id="rules-version"></span></div>
+        <details id="veteran-openings" hidden>
+          <summary>Try Veteran’s openings</summary>
+          <p>Choose an opening, then use Start &amp; step to watch B1.</p>
+          <nav aria-label="Veteran opening examples"></nav>
+        </details>
+      </div>
     </header>
 
     <div class="layout">
@@ -106,11 +112,6 @@
             <button type="button" id="reuse-seed" class="secondary" disabled>Use last</button>
           </div>
           <p id="seed-help">Reuse a seed to compare policies from the same opening.</p>
-          <details id="veteran-openings" hidden>
-            <summary>Try Veteran’s openings</summary>
-            <p>Choose an opening, then use Start &amp; step to watch B1.</p>
-            <nav aria-label="Veteran opening examples"></nav>
-          </details>
         </div>
         <div class="benchmark">
           <p id="learner-provenance" hidden></p>
