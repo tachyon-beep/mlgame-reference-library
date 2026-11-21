@@ -1,0 +1,597 @@
+[
+  {
+    "rule": "m.terrain_fixed_cargo",
+    "pages": [
+      37,
+      328
+    ],
+    "inputs": {
+      "event": "carry",
+      "opened": true
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_fixed_cargo",
+    "pages": [
+      37,
+      328
+    ],
+    "inputs": {
+      "event": "loot"
+    },
+    "expected": {
+      "legal": false,
+      "opening_actions": [
+        "m.container_open_access",
+        "m.container_open_force"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_fixed_cargo",
+    "pages": [
+      37,
+      328
+    ],
+    "inputs": {
+      "event": "loot",
+      "opened": true,
+      "looted_this_turn": true
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_fixed_cargo",
+    "pages": [
+      37,
+      328
+    ],
+    "inputs": {
+      "event": "loot",
+      "opened": true
+    },
+    "expected": {
+      "request": "contents_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_fixed_cargo",
+    "pages": [
+      37,
+      328
+    ],
+    "inputs": {
+      "event": "loot",
+      "opened": true,
+      "face": 2
+    },
+    "expected": {
+      "result": 2,
+      "request": "currency_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_fixed_cargo",
+    "pages": [
+      21,
+      37,
+      328
+    ],
+    "inputs": {
+      "event": "loot",
+      "opened": true,
+      "face": 2,
+      "forced_opening_loot": true
+    },
+    "expected": {
+      "legal": true,
+      "looted_this_turn": true,
+      "contents": {
+        "result": 1,
+        "replace_with": "hazard",
+        "next": "m.container_hazard_proximity",
+        "unresolved": "whether_creation_beside_opener_counts_as_approach"
+      },
+      "unresolved": "ordinary_table_replaces_marker_but_fixed_piece_allows_repeat_looting"
+    }
+  },
+  {
+    "rule": "m.terrain_fixed_cargo",
+    "pages": [
+      37,
+      328
+    ],
+    "inputs": {
+      "event": "loot",
+      "opened": true,
+      "face": 3,
+      "currency_face": 4
+    },
+    "expected": {
+      "legal": true,
+      "looted_this_turn": true,
+      "contents": {
+        "result": 3,
+        "currency_to_looting_side": 4,
+        "replacement": "unspecified"
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_fixed_cargo",
+    "pages": [
+      37,
+      328
+    ],
+    "inputs": {
+      "event": "loot",
+      "opened": true,
+      "looted_this_turn": false,
+      "face": 6
+    },
+    "expected": {
+      "legal": true,
+      "looted_this_turn": true,
+      "contents": {
+        "result": 6,
+        "replace_with": "supply_cache"
+      },
+      "unresolved": "ordinary_table_replaces_marker_but_fixed_piece_allows_repeat_looting"
+    }
+  },
+  {
+    "rule": "m.terrain_fixed_cargo",
+    "pages": [
+      37,
+      328,
+      336
+    ],
+    "inputs": {
+      "event": "loot",
+      "opened": true,
+      "guarded_objective": true,
+      "face": 2
+    },
+    "expected": {
+      "next": "m.container_fixed"
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37
+    ],
+    "inputs": {
+      "opened": false
+    },
+    "expected": {
+      "legal": false,
+      "opening_actions": [
+        "m.container_open_access",
+        "m.container_open_force"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37
+    ],
+    "inputs": {
+      "opened": true
+    },
+    "expected": {
+      "request": "contents_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      37,
+      328,
+      336
+    ],
+    "inputs": {
+      "opened": true,
+      "guarded_objective": true,
+      "face": 6
+    },
+    "expected": {
+      "next": "m.container_fixed"
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37
+    ],
+    "inputs": {
+      "opened": true,
+      "forced": true,
+      "face": 1
+    },
+    "expected": {
+      "result": 1,
+      "recipient": "opener",
+      "save_allowed": false,
+      "request": "injury_die"
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37,
+      47
+    ],
+    "inputs": {
+      "opened": true,
+      "forced": true,
+      "face": 2,
+      "posture": "t.upright_free",
+      "resistance": 2,
+      "injury_face": 2
+    },
+    "expected": {
+      "result": 1,
+      "recipient": "opener",
+      "save_allowed": false,
+      "injury": {
+        "posture": "t.upright_free",
+        "resistance": 1,
+        "minor_faces": 1,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      37,
+      47
+    ],
+    "inputs": {
+      "opened": true,
+      "face": 1,
+      "posture": "t.upright_free",
+      "resistance": 3,
+      "injury_face": 5
+    },
+    "expected": {
+      "result": 1,
+      "recipient": "opener",
+      "save_allowed": false,
+      "injury": {
+        "posture": "t.incapacitated",
+        "resistance": 3,
+        "minor_faces": 0,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      37,
+      47
+    ],
+    "inputs": {
+      "opened": true,
+      "face": 1,
+      "posture": "t.upright_free",
+      "resistance": 3,
+      "injury_face": 6
+    },
+    "expected": {
+      "result": 1,
+      "recipient": "opener",
+      "save_allowed": false,
+      "injury": {
+        "posture": null,
+        "resistance": 3,
+        "minor_faces": 0,
+        "removed": true
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37,
+      83,
+      228
+    ],
+    "inputs": {
+      "opened": true,
+      "face": 2,
+      "forced": false
+    },
+    "expected": {
+      "result": 2,
+      "recipient": "looter",
+      "item": "formal_outfit",
+      "income_rule": "m.status_item_income"
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37,
+      83,
+      228
+    ],
+    "inputs": {
+      "opened": true,
+      "face": 3,
+      "forced": false
+    },
+    "expected": {
+      "result": 3,
+      "recipient": "looter",
+      "item": "formal_outfit",
+      "income_rule": "m.status_item_income"
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37,
+      83,
+      228
+    ],
+    "inputs": {
+      "opened": true,
+      "face": 4,
+      "forced": true
+    },
+    "expected": {
+      "result": 3,
+      "recipient": "looter",
+      "item": "formal_outfit",
+      "income_rule": "m.status_item_income"
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      37,
+      228
+    ],
+    "inputs": {
+      "opened": true,
+      "face": 4
+    },
+    "expected": {
+      "recipient": "looter",
+      "choice_from": "m.market_list_228",
+      "category": "personal",
+      "result": 4,
+      "request": "choose_personal_equipment"
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37,
+      228
+    ],
+    "inputs": {
+      "opened": true,
+      "face": 5,
+      "forced": false,
+      "item": "medical_kit"
+    },
+    "expected": {
+      "recipient": "looter",
+      "choice_from": "m.market_list_228",
+      "category": "personal",
+      "result": 5,
+      "legal_choice": true,
+      "item": "medical_kit"
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37,
+      228
+    ],
+    "inputs": {
+      "opened": true,
+      "face": 6,
+      "forced": true,
+      "item": "climbing_line"
+    },
+    "expected": {
+      "recipient": "looter",
+      "choice_from": "m.market_list_228",
+      "category": "personal",
+      "result": 5,
+      "legal_choice": true,
+      "item": "climbing_line"
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37,
+      228
+    ],
+    "inputs": {
+      "opened": true,
+      "face": 4,
+      "forced": false,
+      "item": "formal_outfit"
+    },
+    "expected": {
+      "recipient": "looter",
+      "choice_from": "m.market_list_228",
+      "category": "personal",
+      "result": 4,
+      "legal_choice": false
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37,
+      228
+    ],
+    "inputs": {
+      "opened": true,
+      "face": 4,
+      "forced": false,
+      "item": "concealing_cloak"
+    },
+    "expected": {
+      "recipient": "looter",
+      "choice_from": "m.market_list_228",
+      "category": "personal",
+      "result": 4,
+      "legal_choice": false
+    }
+  },
+  {
+    "rule": "m.terrain_rare_chest",
+    "pages": [
+      21,
+      37
+    ],
+    "inputs": {
+      "opened": true,
+      "face": 6
+    },
+    "expected": {
+      "result": 6,
+      "unresolved": "replacement_table_has_no_six"
+    }
+  },
+  {
+    "rule": "m.terrain_vat_salvage",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "event": "fall",
+      "reserve": 40
+    },
+    "expected": {
+      "reserve": 40,
+      "request": "two_d3_from_d6_faces"
+    }
+  },
+  {
+    "rule": "m.terrain_vat_salvage",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "event": "fall",
+      "reserve": 40,
+      "faces": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "reserve": 40,
+      "pending": 1
+    }
+  },
+  {
+    "rule": "m.terrain_vat_salvage",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "event": "fall",
+      "reserve": 40,
+      "faces": [
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "reserve": 40,
+      "pending": 6
+    }
+  },
+  {
+    "rule": "m.terrain_vat_salvage",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "event": "fall",
+      "reserve": 40,
+      "faces": [
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "reserve": 40,
+      "pending": 9
+    }
+  },
+  {
+    "rule": "m.terrain_vat_salvage",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "event": "still_trapped",
+      "reserve": 40,
+      "pending": 6
+    },
+    "expected": {
+      "reserve": 40,
+      "pending": 6
+    }
+  },
+  {
+    "rule": "m.terrain_vat_salvage",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "event": "climbed_out",
+      "reserve": 40,
+      "pending": 6
+    },
+    "expected": {
+      "reserve": 46,
+      "pending": 0
+    }
+  },
+  {
+    "rule": "m.terrain_vat_salvage",
+    "pages": [
+      34
+    ],
+    "inputs": {
+      "event": "climbed_out",
+      "reserve": 46,
+      "pending": 0
+    },
+    "expected": {
+      "reserve": 46,
+      "pending": 0
+    }
+  }
+]

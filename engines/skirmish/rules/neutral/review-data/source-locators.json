@@ -4043,8 +4043,10 @@
     "68": "Refractor Field"
   },
   "m.terrain_fixed_cargo": {
-    "328": "Loot Caskets",
-    "37": "Forgotten Ordnance — Munitorum Containers"
+    "21": "Smash Open Loot Casket (Basic)",
+    "37": "Forgotten Ordnance — Munitorum Containers",
+    "328": "Opening Loot Caskets",
+    "336": "Special Rule: Loot Casket"
   },
   "m.terrain_fuel_pipe_breach": {
     "33": "High Pressure Gas"
@@ -4140,8 +4142,13 @@
     "86": "Entangle"
   },
   "m.terrain_rare_chest": {
+    "21": "Smash Open Loot Casket (Basic)",
     "37": "Forgotten Ordnance — Treasure Casket",
-    "83": "Uphive Raiments"
+    "47": "Injury Dice",
+    "83": "Uphive Raiments",
+    "228": "Personal Equipment",
+    "328": "Opening Loot Caskets",
+    "336": "Special Rule: Loot Casket"
   },
   "m.terrain_resolve_landmark": {
     "36": "Ancient Imperium — Holy Imperialis"

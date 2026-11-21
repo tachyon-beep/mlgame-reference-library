@@ -77885,8 +77885,10 @@
       "id": "m.terrain_fixed_cargo",
       "label": "Loot a fixed container repeatedly",
       "pages": [
+        21,
         37,
-        328
+        328,
+        336
       ],
       "actor": "t.participant",
       "timing": "After a fixed cargo container has been opened.",
@@ -77897,14 +77899,16 @@
       "check": "Make a fresh roll on the ordinary contents table each time it is looted.",
       "effect": "Apply the rolled content effect. Use the normal container rules subject to the repeated-looting and immobility exceptions.",
       "exceptions": [
-        "The terrain piece cannot be moved. The text uses “turn” and does not grant one loot per activation."
+        "The terrain piece cannot be moved. The text uses “turn” and does not grant one loot per activation.",
+        "When rolling contents for a forced opening, subtract 1, to a minimum of 1. The ordinary hazard and supply-cache outcomes replace the container; the source does not explain placement alongside the repeated-looting rule. For a preassigned guarded scenario objective, reveal its assigned contents instead."
       ],
       "refs": [
         "t.terrain_piece",
         "t.objective_container",
         "m.container_open_access",
         "m.container_open_force",
-        "m.container_open_result"
+        "m.container_open_result",
+        "m.container_fixed"
       ],
       "context": "optional_environment"
     },
@@ -78504,8 +78508,13 @@
       "id": "m.terrain_rare_chest",
       "label": "Determine a rare chest’s contents",
       "pages": [
+        21,
         37,
-        83
+        47,
+        83,
+        228,
+        328,
+        336
       ],
       "actor": "t.participant",
       "timing": "When this special container opens.",
@@ -78513,10 +78522,11 @@
         "Use the ordinary rules for accessing the container."
       ],
       "choice": null,
-      "check": "Roll on its replacement D6 table.",
+      "check": "Roll on the replacement D6 table. For a forced opening subtract 1, to a minimum of 1.",
       "effect": "On 1 the opener resolves one injury die with no save. On 2–3 the looter gains the prestige garment that yields D3 × 10 currency at the income step while its bearer is outside campaign recovery. On 4–5 the looter immediately gains one personal-equipment item from the market, chosen by the controlling participant.",
       "exceptions": [
-        "The printed replacement table has no entry for 6. No outcome is specified for that face."
+        "The printed replacement table has no entry for 6. No outcome is specified for that face.",
+        "For a preassigned guarded scenario objective, reveal its assigned contents instead."
       ],
       "refs": [
         "t.objective_container",
@@ -78525,7 +78535,10 @@
         "t.campaign_absence",
         "t.currency",
         "m.container_open_access",
-        "m.container_open_force"
+        "m.container_open_force",
+        "m.status_item_income",
+        "m.market_list_228",
+        "m.container_fixed"
       ],
       "context": "optional_environment"
     },
@@ -78867,7 +78880,8 @@
       "refs": [
         "t.currency",
         "t.reserve_inventory",
-        "m.cross_pit"
+        "m.cross_pit",
+        "m.terrain_trap_pit_escape"
       ],
       "context": "optional_environment"
     },
