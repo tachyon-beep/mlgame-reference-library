@@ -14,7 +14,7 @@ Select an opponent and click **Fight**. Leave the seed blank for a fresh match, 
 
 Pause or single-step to see each fighter's stance. Click a previous decision in the action feed to see the policy's action probabilities before it acted, with its sampled choice marked. **Save replay** exports the match so far. The file includes the rules version, model weights, legal choices, probabilities, rolls and resulting states. Verify it with ``python3 demo.py --verify path/to/replay.json``. Historical matches retain the observation schema and rules that produced them. The server retains the 32 most recently used matches in memory.
 
-**Match series** opens a comparison on the same board. Each seed runs four complete games, matching two selected checkpoints against Reference from both deployment sides. The opening selection pairs Rookie with Veteran. Regular can take either opponent slot. Pause between fixtures or open a result to play that exact seed, opponent and side live.
+**Match series** opens a comparison on the same board. Each seed runs four complete games, matching two selected checkpoints against Reference from both deployment sides. The opening selection pairs Rookie with Veteran. Regular can take either opponent slot. Pause between fixtures or open a result to play that exact seed, opponent and side live. Refreshing the same tab restores completed four-game fixtures when the installed rules and checkpoints match. Click **Resume** to continue at the first unfinished seed.
 
 Three live examples to present
 ------------------------------

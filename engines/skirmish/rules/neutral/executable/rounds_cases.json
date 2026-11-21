@@ -1,0 +1,276 @@
+[
+  {
+    "rule": "m.priority_duel",
+    "pages": [
+      19
+    ],
+    "inputs": {
+      "previous_holder": null,
+      "pairs": [
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    "expected": {
+      "holder": "B",
+      "pairs_used": 1
+    }
+  },
+  {
+    "rule": "m.priority_duel",
+    "pages": [
+      19
+    ],
+    "inputs": {
+      "previous_holder": null,
+      "pairs": [
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    "expected": {
+      "holder": "A",
+      "pairs_used": 3
+    }
+  },
+  {
+    "rule": "m.priority_duel",
+    "pages": [
+      19
+    ],
+    "inputs": {
+      "previous_holder": "A",
+      "pairs": [
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "expected": {
+      "holder": "B",
+      "pairs_used": 1
+    }
+  },
+  {
+    "rule": "m.priority_duel",
+    "pages": [
+      19
+    ],
+    "inputs": {
+      "previous_holder": "B",
+      "pairs": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "holder": "A",
+      "pairs_used": 1
+    }
+  },
+  {
+    "rule": "m.priority_duel",
+    "pages": [
+      19
+    ],
+    "inputs": {
+      "previous_holder": null,
+      "pairs": [
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "expected": {
+      "request": "priority_pair",
+      "pairs_used": 1
+    }
+  },
+  {
+    "rule": "m.side_morale_test",
+    "pages": [
+      19,
+      49
+    ],
+    "inputs": {
+      "starting_size": 10,
+      "incapacitated": 1,
+      "casualties": 4,
+      "previously_failed": false,
+      "die": 5
+    },
+    "expected": {
+      "failed": false,
+      "total": 10,
+      "dice_used": 1
+    }
+  },
+  {
+    "rule": "m.side_morale_test",
+    "pages": [
+      19,
+      49
+    ],
+    "inputs": {
+      "starting_size": 10,
+      "incapacitated": 1,
+      "casualties": 4,
+      "previously_failed": false,
+      "die": 6
+    },
+    "expected": {
+      "failed": true,
+      "total": 11,
+      "dice_used": 1
+    }
+  },
+  {
+    "rule": "m.side_morale_test",
+    "pages": [
+      19,
+      49
+    ],
+    "inputs": {
+      "starting_size": 10,
+      "incapacitated": 0,
+      "casualties": 0,
+      "previously_failed": true,
+      "die": null
+    },
+    "expected": {
+      "failed": true,
+      "dice_used": 0
+    }
+  },
+  {
+    "rule": "m.side_morale_test",
+    "pages": [
+      19,
+      49
+    ],
+    "inputs": {
+      "starting_size": 2,
+      "incapacitated": 1,
+      "casualties": 0,
+      "previously_failed": false,
+      "die": null
+    },
+    "expected": {
+      "request": "d6",
+      "dice_used": 0
+    }
+  },
+  {
+    "rule": "m.skill_stand_offer",
+    "pages": [
+      7,
+      22,
+      90
+    ],
+    "inputs": {
+      "suppressed": false,
+      "reflex_target": 4,
+      "die": null,
+      "modifier": 0
+    },
+    "expected": {
+      "applies": false,
+      "dice_used": 0
+    }
+  },
+  {
+    "rule": "m.skill_stand_offer",
+    "pages": [
+      7,
+      22,
+      90
+    ],
+    "inputs": {
+      "suppressed": true,
+      "reflex_target": 4,
+      "die": 3,
+      "modifier": 0
+    },
+    "expected": {
+      "applies": true,
+      "dice_used": 1,
+      "stand_cost": 1
+    }
+  },
+  {
+    "rule": "m.skill_stand_offer",
+    "pages": [
+      7,
+      22,
+      90
+    ],
+    "inputs": {
+      "suppressed": true,
+      "reflex_target": 4,
+      "die": 3,
+      "modifier": 1
+    },
+    "expected": {
+      "applies": true,
+      "dice_used": 1,
+      "stand_cost": 0
+    }
+  },
+  {
+    "rule": "m.skill_avoid_wound",
+    "inputs": {
+      "area_attack": true,
+      "die": 5
+    },
+    "expected": {
+      "next": "ordinary_resolution"
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_avoid_wound",
+    "inputs": {
+      "area_attack": false,
+      "die": 6
+    },
+    "expected": {
+      "next": "end_attack"
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_avoid_wound",
+    "inputs": {
+      "area_attack": true,
+      "die": 6
+    },
+    "expected": {
+      "next": "choose_position_then_test_coverage",
+      "max_move_inches": 2,
+      "enemy_clearance_inches": 1
+    },
+    "pages": [
+      90
+    ]
+  }
+]

@@ -1,0 +1,107 @@
+"""Run neutral rule procedures independently of any simulator."""
+import argparse
+import csv
+from copy import deepcopy
+from hashlib import sha256
+from importlib import import_module
+import inspect
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+MODULES = ("rounds", "checks", "tables", "impact", "progression", "scenarios")
+
+
+def registry():
+    result = {}
+    for name in MODULES:
+        module = import_module(f".{name}", __package__)
+        for key, fn in module.RULES.items():
+            if key in result:
+                raise ValueError(f"Duplicate executable ID {key}")
+            result[key] = fn
+    return result
+
+
+def fixtures():
+    for name in MODULES:
+        yield from json.loads((HERE / f"{name}_cases.json").read_text())
+
+
+def describe(key, fn, entry, audit):
+    inputs = {}
+    for name, parameter in inspect.signature(fn).parameters.items():
+        inputs[name] = ({"required": True} if parameter.default is inspect.Parameter.empty
+                        else {"required": False, "default": parameter.default})
+    from .tables import TABLES
+    table = TABLES.get(key)
+    if table:
+        inputs = {name: {"required": True, "type": kind} for name, kind in table["inputs"].items()}
+    return {"rule": key, "procedure": entry, "inputs": inputs, "decision_table": table, "mechanical_review": audit["mechanical"],
+            "source_qualification": audit["mechanical_note"] if audit["mechanical"] != "pass" else None,
+            "prose_revision": audit["record_sha256"],
+            "module_revision": sha256(Path(inspect.getfile(fn)).read_bytes()).hexdigest(),
+            "examples": [row for row in fixtures() if row["rule"] == key]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("list")
+    sub.add_parser("coverage")
+    sub.add_parser("replay")
+    sub.add_parser("check")
+    sub.add_parser("describe").add_argument("rule")
+    run = sub.add_parser("run")
+    run.add_argument("rule")
+    run.add_argument("inputs", help="JSON object of named inputs")
+    args = parser.parse_args()
+    rules = registry()
+    entries = {r["id"]: r for r in json.loads((HERE.parent / "mechanics.json").read_text())["mechanics"]}
+    with (HERE.parent / "rule-audit.csv").open(newline="") as stream:
+        audits = {r["id"]: r for r in csv.DictReader(stream)}
+    if args.command == "list":
+        out = sorted(rules)
+    elif args.command == "coverage":
+        from .tables import TABLES
+        out = {key: ("decision_table" if key in TABLES else "python_procedure" if key in rules
+                     else "english_only") for key in sorted(entries)}
+    elif args.command == "replay":
+        from .replay import replay
+        out = replay()
+    elif args.command == "check":
+        covered = set()
+        count = 0
+        for case in fixtures():
+            key = case["rule"]
+            if not case["pages"] or not set(case["pages"]) <= set(entries[key]["pages"]):
+                raise ValueError(f"Case lacks matching source pages: {key}")
+            before = deepcopy(case["inputs"])
+            actual = rules[key](**case["inputs"])
+            if before != case["inputs"]:
+                raise ValueError(f"{key} mutated the supplied inputs")
+            if json.dumps(actual, sort_keys=True) != json.dumps(case["expected"], sort_keys=True):
+                raise ValueError(f"{key} {case['inputs']} returned {actual}, expected {case['expected']}")
+            covered.add(key)
+            count += 1
+        if covered != rules.keys():
+            raise ValueError(f"Missing cases for {sorted(rules.keys()-covered)}")
+        out = {"executables": len(rules), "passing_cases": count, "english_entries": len(entries)}
+    else:
+        if args.rule not in rules:
+            parser.error(f"No executable registered for {args.rule}")
+        if args.command == "describe":
+            out = describe(args.rule, rules[args.rule], entries[args.rule], audits[args.rule])
+        else:
+            try:
+                inputs = json.loads(args.inputs)
+                if not isinstance(inputs, dict):
+                    raise ValueError("Supply a JSON object")
+                out = rules[args.rule](**inputs)
+            except (TypeError, ValueError, KeyError) as error:
+                parser.error(str(error))
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

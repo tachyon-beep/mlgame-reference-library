@@ -336,6 +336,9 @@ class Server(ThreadingHTTPServer):
     def __init__(self, address, rules_version=LIVE_RULES_VERSION, lineup="tiers"):
         self.rules_version = rules_version
         self.models, self.catalog = lineup_for(rules_version, lineup)
+        checkpoints = {key: descriptor(model) for key, model in self.models.items()}
+        identity = json.dumps([rules_version, checkpoints], sort_keys=True, separators=(",", ":"), allow_nan=False)
+        self.catalog["series_identity"] = hashlib.sha256(identity.encode("utf-8")).hexdigest()
         # Keep each running viewer paired with the engine loaded by that server.
         # Later iterations can start on another port without changing an open demo.
         self.assets = load_viewer(ROOT / "web")
@@ -451,8 +454,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.command == "POST":
             if parts == ["api", "series", "fixture"]:
                 data = self.request_body()
-                return self.respond(play_fixture(self.server.models, data.get("opponents"), data.get("seed"),
-                                                 self.server.rules_version))
+                fixture = play_fixture(self.server.models, data.get("opponents"), data.get("seed"),
+                                       self.server.rules_version)
+                return self.respond({**fixture, "series_identity": self.server.catalog["series_identity"]})
             if len(parts) == 3 and parts[:2] == ["api", "replays"] and parts[2] in ("inspect", "continue"):
                 continuation = parts[2] == "continue"
                 return self.respond(self.server.replay_request(self.request_body(limit=MAX_REPLAY_BYTES),

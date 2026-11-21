@@ -1,0 +1,1042 @@
+[
+  {
+    "rule": "m.tile_score",
+    "inputs": {
+      "current_score": 7,
+      "opposing_rank": "commander",
+      "departure": "flight"
+    },
+    "expected": {
+      "added_points": 3,
+      "score": 10
+    },
+    "pages": [
+      330
+    ]
+  },
+  {
+    "rule": "m.tile_score",
+    "inputs": {
+      "current_score": 7,
+      "opposing_rank": "deputy",
+      "departure": "casualty"
+    },
+    "expected": {
+      "added_points": 2,
+      "score": 9
+    },
+    "pages": [
+      330
+    ]
+  },
+  {
+    "rule": "m.tile_score",
+    "inputs": {
+      "current_score": 7,
+      "opposing_rank": "line_member",
+      "departure": "casualty"
+    },
+    "expected": {
+      "added_points": 1,
+      "score": 8
+    },
+    "pages": [
+      330
+    ]
+  },
+  {
+    "rule": "m.tile_score",
+    "inputs": {
+      "current_score": 7,
+      "opposing_rank": "commander",
+      "departure": "extraction"
+    },
+    "expected": {
+      "added_points": 0,
+      "score": 7
+    },
+    "pages": [
+      330
+    ]
+  },
+  {
+    "rule": "m.tile_score_end",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        0,
+        2
+      ],
+      "points": [
+        9,
+        4
+      ]
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      330
+    ]
+  },
+  {
+    "rule": "m.tile_score_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "points": [
+        9,
+        4
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      330
+    ]
+  },
+  {
+    "rule": "m.tile_score_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        2,
+        0
+      ],
+      "points": [
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      330
+    ]
+  },
+  {
+    "rule": "m.tile_score_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        2
+      ],
+      "points": [
+        0,
+        12
+      ]
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      330
+    ]
+  },
+  {
+    "rule": "m.container_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        4,
+        1
+      ],
+      "points": [
+        6,
+        9
+      ],
+      "bonus_d3": null
+    },
+    "expected": {
+      "ended": false,
+      "points": [
+        6,
+        9
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.container_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        4,
+        0
+      ],
+      "points": [
+        6,
+        9
+      ],
+      "bonus_d3": 3
+    },
+    "expected": {
+      "ended": true,
+      "points": [
+        9,
+        9
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.container_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        4
+      ],
+      "points": [
+        6,
+        9
+      ],
+      "bonus_d3": 1
+    },
+    "expected": {
+      "ended": true,
+      "points": [
+        6,
+        10
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.container_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "points": [
+        6,
+        9
+      ],
+      "bonus_d3": null
+    },
+    "expected": {
+      "ended": true,
+      "points": [
+        6,
+        9
+      ],
+      "unresolved": "bonus_recipient"
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.container_victory",
+    "inputs": {
+      "secured": [
+        2,
+        1
+      ],
+      "unclaimed": 1,
+      "voluntarily_withdrew": null
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "secured": [
+        2,
+        1
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.container_victory",
+    "inputs": {
+      "secured": [
+        1,
+        1
+      ],
+      "unclaimed": 3,
+      "voluntarily_withdrew": null
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null,
+      "secured": [
+        1,
+        1
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.container_victory",
+    "inputs": {
+      "secured": [
+        2,
+        1
+      ],
+      "unclaimed": 2,
+      "voluntarily_withdrew": 0
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1,
+      "secured": [
+        2,
+        3
+      ]
+    },
+    "pages": [
+      332
+    ]
+  },
+  {
+    "rule": "m.raid_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        2,
+        0
+      ],
+      "claimed": 1,
+      "remaining": 3
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1,
+      "claimed": 1,
+      "currency_transfer": 0
+    },
+    "pages": [
+      338
+    ]
+  },
+  {
+    "rule": "m.raid_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        2,
+        0
+      ],
+      "claimed": 2,
+      "remaining": 1,
+      "defender_funds": 29,
+      "reward_d3": [
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "claimed": 2,
+      "currency_transfer": 29
+    },
+    "pages": [
+      338
+    ]
+  },
+  {
+    "rule": "m.raid_result",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        2,
+        0
+      ],
+      "claimed": 1,
+      "remaining": 3,
+      "defender_withdrew": true,
+      "claim_remaining": true,
+      "defender_funds": 100,
+      "reward_d3": [
+        2,
+        3,
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "claimed": 4,
+      "currency_transfer": 80
+    },
+    "pages": [
+      338
+    ]
+  },
+  {
+    "rule": "m.raid_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        2,
+        0
+      ],
+      "claimed": 1,
+      "remaining": 3,
+      "defender_withdrew": true
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "claimed": 1,
+      "currency_transfer": 0
+    },
+    "pages": [
+      338
+    ]
+  },
+  {
+    "rule": "m.ambush_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        3,
+        0
+      ],
+      "defender_casualties": 4,
+      "defender_extractions": 2
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        3,
+        0
+      ],
+      "defender_casualties": 2,
+      "defender_extractions": 2
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        3,
+        0
+      ],
+      "defender_casualties": 0,
+      "defender_extractions": 3
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.sabotage_score",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "destroyed": true,
+      "attacking_crew": 5,
+      "attacker_casualties": 2
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      341
+    ]
+  },
+  {
+    "rule": "m.sabotage_score",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "destroyed": true,
+      "attacking_crew": 4,
+      "attacker_casualties": 2
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      341
+    ]
+  },
+  {
+    "rule": "m.sabotage_score",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "destroyed": true,
+      "attacking_crew": 5,
+      "attacker_casualties": 4
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      341
+    ]
+  },
+  {
+    "rule": "m.sabotage_score",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        2
+      ],
+      "destroyed": false,
+      "attacking_crew": 5,
+      "attacker_casualties": 0
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      341
+    ]
+  },
+  {
+    "rule": "m.rescue_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        0
+      ],
+      "detained": 3,
+      "freed": 3,
+      "extracted": 3,
+      "defender_withdrew": false
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "freed": 3
+    },
+    "pages": [
+      343
+    ]
+  },
+  {
+    "rule": "m.rescue_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        0
+      ],
+      "detained": 3,
+      "freed": 3,
+      "extracted": 0,
+      "defender_withdrew": false
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1,
+      "freed": 3
+    },
+    "pages": [
+      343
+    ]
+  },
+  {
+    "rule": "m.rescue_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        0
+      ],
+      "detained": 3,
+      "freed": 2,
+      "extracted": 1,
+      "defender_withdrew": false
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null,
+      "freed": 2
+    },
+    "pages": [
+      343
+    ]
+  },
+  {
+    "rule": "m.rescue_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        0
+      ],
+      "detained": 1,
+      "freed": 0,
+      "extracted": 0,
+      "defender_withdrew": true
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "freed": 1
+    },
+    "pages": [
+      343
+    ]
+  },
+  {
+    "rule": "m.rescue_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        0
+      ],
+      "detained": 3,
+      "freed": 1,
+      "extracted": 0,
+      "defender_withdrew": true
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0,
+      "freed": null,
+      "unresolved": "release_of_multiple_detainees"
+    },
+    "pages": [
+      343
+    ]
+  },
+  {
+    "rule": "m.collapse_end",
+    "inputs": {
+      "full_board_lost": true,
+      "round_start": false,
+      "on_board": [
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "ended": true
+    },
+    "pages": [
+      400
+    ]
+  },
+  {
+    "rule": "m.collapse_end",
+    "inputs": {
+      "full_board_lost": false,
+      "round_start": true,
+      "on_board": [
+        0,
+        1,
+        0
+      ]
+    },
+    "expected": {
+      "ended": true
+    },
+    "pages": [
+      400
+    ]
+  },
+  {
+    "rule": "m.collapse_end",
+    "inputs": {
+      "full_board_lost": false,
+      "round_start": false,
+      "on_board": [
+        1,
+        0
+      ]
+    },
+    "expected": {
+      "ended": false
+    },
+    "pages": [
+      400
+    ]
+  },
+  {
+    "rule": "m.collapse_end",
+    "inputs": {
+      "full_board_lost": false,
+      "round_start": true,
+      "on_board": [
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "ended": false
+    },
+    "pages": [
+      400
+    ]
+  },
+  {
+    "rule": "m.external_end",
+    "inputs": {
+      "round_number": 7,
+      "boundary": "end",
+      "on_board": [
+        2,
+        0,
+        0
+      ],
+      "pursuit_removals": [
+        1,
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      395
+    ]
+  },
+  {
+    "rule": "m.external_end",
+    "inputs": {
+      "round_number": 8,
+      "boundary": "start",
+      "on_board": [
+        2,
+        0,
+        0
+      ],
+      "pursuit_removals": [
+        1,
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      395
+    ]
+  },
+  {
+    "rule": "m.external_end",
+    "inputs": {
+      "round_number": 9,
+      "boundary": "end",
+      "on_board": [
+        0,
+        2,
+        0
+      ],
+      "pursuit_removals": [
+        6,
+        1,
+        8
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      395
+    ]
+  },
+  {
+    "rule": "m.external_end",
+    "inputs": {
+      "round_number": 9,
+      "boundary": "end",
+      "on_board": [
+        0,
+        2,
+        1
+      ],
+      "pursuit_removals": [
+        6,
+        1,
+        8
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 2
+    },
+    "pages": [
+      395
+    ]
+  },
+  {
+    "rule": "m.external_end",
+    "inputs": {
+      "round_number": 9,
+      "boundary": "end",
+      "on_board": [
+        0,
+        2,
+        1
+      ],
+      "pursuit_removals": [
+        6,
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "status": "unresolved",
+      "winner": null,
+      "reason": "equal_pursuit_removals",
+      "tied_sides": [
+        0,
+        2
+      ]
+    },
+    "pages": [
+      395
+    ]
+  },
+  {
+    "rule": "m.presence_points",
+    "inputs": {
+      "current_score": 2,
+      "opposing_rank": "commander",
+      "departure": "casualty"
+    },
+    "expected": {
+      "added_points": 3,
+      "score": 5
+    },
+    "pages": [
+      337
+    ]
+  },
+  {
+    "rule": "m.presence_points",
+    "inputs": {
+      "current_score": 2,
+      "opposing_rank": "deputy",
+      "departure": "flight"
+    },
+    "expected": {
+      "added_points": 2,
+      "score": 4
+    },
+    "pages": [
+      337
+    ]
+  },
+  {
+    "rule": "m.presence_points",
+    "inputs": {
+      "current_score": 2,
+      "opposing_rank": "line_member",
+      "departure": "flight"
+    },
+    "expected": {
+      "added_points": 1,
+      "score": 3
+    },
+    "pages": [
+      337
+    ]
+  },
+  {
+    "rule": "m.presence_points",
+    "inputs": {
+      "current_score": 2,
+      "opposing_rank": "deputy",
+      "departure": "extraction"
+    },
+    "expected": {
+      "added_points": 0,
+      "score": 2
+    },
+    "pages": [
+      337
+    ]
+  },
+  {
+    "rule": "m.presence_end",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        3,
+        0
+      ]
+    },
+    "expected": {
+      "ended": false
+    },
+    "pages": [
+      337
+    ]
+  },
+  {
+    "rule": "m.presence_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        4,
+        2
+      ]
+    },
+    "expected": {
+      "ended": false
+    },
+    "pages": [
+      337
+    ]
+  },
+  {
+    "rule": "m.presence_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        3
+      ]
+    },
+    "expected": {
+      "ended": true
+    },
+    "pages": [
+      337
+    ]
+  },
+  {
+    "rule": "m.presence_end",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "ended": true
+    },
+    "pages": [
+      337
+    ]
+  },
+  {
+    "rule": "m.presence_result",
+    "inputs": {
+      "on_board": [
+        2,
+        0
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      337
+    ]
+  },
+  {
+    "rule": "m.presence_result",
+    "inputs": {
+      "on_board": [
+        0,
+        1
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      337
+    ]
+  },
+  {
+    "rule": "m.presence_result",
+    "inputs": {
+      "on_board": [
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      337
+    ]
+  },
+  {
+    "rule": "m.presence_result",
+    "inputs": {
+      "on_board": [
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      337
+    ]
+  }
+]

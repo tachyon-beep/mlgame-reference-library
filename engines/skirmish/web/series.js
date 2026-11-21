@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id);
+const storageKey="underhive.match-series.v1";
 let catalog, series;
 
 const label=id=>catalog.opponents.find(policy=>policy.id===id)?.label||id;
@@ -79,13 +80,55 @@ async function request(path,body){
   return result;
 }
 function validateFixture(fixture,seed,opponents){
+  if(fixture.series_identity!==catalog.series_identity)throw new Error("Installed checkpoints or rules changed during the series");
   if(fixture.rules_version!==catalog.rules_version)throw new Error("Rules version changed during the series");
   if(fixture.seed!==seed||!Array.isArray(fixture.games)||fixture.games.length!==4)throw new Error("Incomplete seed results");
   for(const [i,game] of fixture.games.entries()){
     if(game.opponent!==opponents[Math.floor(i/2)]||game.reference_side!==i%2||
-       ![null,"reference","opponent"].includes(game.winner)||!Number.isInteger(game.rounds)||!Number.isInteger(game.decisions)){
+       ![null,"reference","opponent"].includes(game.winner)||!Number.isSafeInteger(game.rounds)||game.rounds<1||
+       !Number.isSafeInteger(game.decisions)||game.decisions<1||typeof game.reason!=="string"||!game.reason){
       throw new Error("Unexpected game in seed results");
     }
+  }
+}
+function clearSaved(){
+  try{sessionStorage.removeItem(storageKey)}catch{/* The series can run without tab storage. */}
+}
+function saveCompleted(){
+  const {opponents,total,first,fixtures}=series;
+  try{
+    sessionStorage.setItem(storageKey,JSON.stringify({
+      series_identity:catalog.series_identity,rules_version:catalog.rules_version,opponents,total,first,fixtures
+    }));
+  }catch{/* Keep the completed fixtures in memory when storage is unavailable. */}
+}
+function validateSetup(opponents,total,first){
+  if(!Array.isArray(opponents)||opponents.length!==2||!opponents.every(id=>catalog.opponents.some(p=>p.id===id))||
+      opponents[0]===opponents[1])throw new Error("Choose two different installed opponents.");
+  if(!Number.isInteger(total)||total<1||total>24)throw new Error("Choose 1 to 24 seeds.");
+  if(!Number.isSafeInteger(first)||first<0||first>Number.MAX_SAFE_INTEGER-(total-1)){
+    throw new Error("Use a nonnegative whole starting seed so every seed fits within 9007199254740991.");
+  }
+}
+function restoreCompleted(){
+  let saved;
+  try{saved=sessionStorage.getItem(storageKey)}catch{return}
+  if(saved===null)return;
+  try{
+    const {series_identity,rules_version,opponents,total,first,fixtures}=JSON.parse(saved);
+    if(series_identity!==catalog.series_identity||rules_version!==catalog.rules_version){
+      throw new Error("The installed checkpoints or rules have changed.");
+    }
+    validateSetup(opponents,total,first);
+    if(!Array.isArray(fixtures)||!fixtures.length||fixtures.length>total)throw new Error("Invalid completed fixture count.");
+    fixtures.forEach((fixture,i)=>validateFixture(fixture,first+i,opponents));
+    series={opponents,total,first,fixtures,busy:false,running:false};
+    $("opponent-one").value=opponents[0];$("opponent-two").value=opponents[1];
+    $("first-seed").value=first;$("seed-count").value=total;
+    fixtures.forEach(renderFixture);summaries();$("results").hidden=false;
+  }catch(e){
+    clearSaved();
+    error("Could not restore the saved series. "+(e instanceof SyntaxError?"Invalid saved data.":e.message));
   }
 }
 async function run(){
@@ -100,7 +143,7 @@ async function run(){
     try{
       const fixture=await request("/api/series/fixture",{opponents:active.opponents,seed});
       validateFixture(fixture,seed,active.opponents);
-      active.fixtures.push(fixture);renderFixture(fixture);summaries();
+      active.fixtures.push(fixture);saveCompleted();renderFixture(fixture);summaries();
     }catch(e){
       active.running=false;
       error("Seed "+seed+" could not finish. "+e.message+". Resume to retry this seed.");
@@ -116,11 +159,11 @@ function firstSeries(){
   const opponents=[$("opponent-one").value,$("opponent-two").value];
   const countText=$("seed-count").value.trim(),total=Number(countText);
   const firstText=$("first-seed").value.trim(),first=firstText?Number(firstText):freshSeed();
-  if(opponents[0]===opponents[1])return error("Choose two different opponents.");
-  if(!/^\d+$/.test(countText)||total<1||total>24)return error("Choose 1 to 24 seeds.");
-  if((firstText&&!/^\d+$/.test(firstText))||!Number.isSafeInteger(first)||first>Number.MAX_SAFE_INTEGER-(total-1)){
+  if(!/^\d+$/.test(countText))return error("Choose 1 to 24 seeds.");
+  if(firstText&&!/^\d+$/.test(firstText)){
     return error("Use a nonnegative whole starting seed so every seed fits within 9007199254740991.");
   }
+  try{validateSetup(opponents,total,first)}catch(e){return error(e.message)}
   series={opponents,total,first,fixtures:[],busy:false,running:false};
   $("results").hidden=false;summaries();run();
 }
@@ -133,7 +176,7 @@ $("series-form").onsubmit=e=>{
 };
 $("reset").onclick=()=>{
   if(!series||series.running||series.busy)return;
-  series=null;$("fixtures").replaceChildren();$("results").hidden=true;error("");
+  clearSaved();series=null;$("fixtures").replaceChildren();$("results").hidden=true;error("");
   $("progress").textContent="Ready to run.";controls();
 };
 function keepDistinct(changed,other){
@@ -145,6 +188,9 @@ async function initialize(){
   try{
     const data=await request("/api/policies");
     if(!data.reference||data.opponents.length<2)throw new Error("Two installed opponents are required.");
+    if(typeof data.series_identity!=="string"||!data.series_identity||!Number.isInteger(data.rules_version)){
+      throw new Error("The server could not identify the installed series checkpoints and rules.");
+    }
     catalog=data;
     if(catalog.rules_version)$("rules-version").textContent="Rules v"+catalog.rules_version;
     if(catalog.lineup==="gym"&&catalog.study){
@@ -155,7 +201,7 @@ async function initialize(){
       $(id).replaceChildren(...data.opponents.map(p=>new Option(p.label,p.id)));
       $(id).value=data.opponents[index===0?0:data.opponents.length-1].id;
     }
-    $("progress").textContent="Ready to run.";controls();
+    $("progress").textContent="Ready to run.";restoreCompleted();controls();
   }catch(e){$("progress").textContent="";error(e.message)}
 }
 initialize();

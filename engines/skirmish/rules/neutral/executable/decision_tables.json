@@ -1,0 +1,495 @@
+{
+  "version": 1,
+  "rules": {
+    "m.skill_repeat_shot": {
+      "inputs": {
+        "has_skill": "boolean",
+        "item_has_cumbersome_trait": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "item_has_cumbersome_trait": false
+          },
+          "emit": {
+            "applies": true,
+            "action_class": "t.repeatable_action",
+            "slot_cost": 1
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.automatic_reload": {
+      "inputs": {
+        "eligible_reload_declared": "boolean",
+        "has_abundant_supply": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "eligible_reload_declared": true,
+            "has_abundant_supply": true
+          },
+          "emit": {
+            "applies": true,
+            "depleted": false,
+            "slot_cost": 1,
+            "dice_used": 0
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.home_rally": {
+      "inputs": {
+        "home_advantage": "boolean",
+        "rally_check": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "home_advantage": true,
+            "rally_check": true
+          },
+          "emit": {
+            "applies": true,
+            "roll_modifier": 1
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_second_move": {
+      "inputs": {
+        "has_skill": "boolean",
+        "taking_second_ordinary_move": "boolean",
+        "elects_bonus": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "taking_second_ordinary_move": true,
+            "elects_bonus": true
+          },
+          "emit": {
+            "applies": true,
+            "movement_multiplier": 2
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_climb": {
+      "inputs": {
+        "has_skill": "boolean",
+        "ordinary_climb": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "ordinary_climb": true
+          },
+          "emit": {
+            "applies": true,
+            "cost_per_vertical_inch": 1
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_charge_contact_bonus": {
+      "inputs": {
+        "has_skill": "boolean",
+        "charge_followup": "boolean",
+        "contact_trait": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "charge_followup": true,
+            "contact_trait": true
+          },
+          "emit": {
+            "applies": true,
+            "strength_modifier": 1,
+            "grant_displacement_trait": true
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_heavy_grip": {
+      "inputs": {
+        "has_skill": "boolean",
+        "cumbersome": "boolean",
+        "use_single_hand": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "cumbersome": true,
+            "use_single_hand": true
+          },
+          "emit": {
+            "applies": true,
+            "hands_required": 1,
+            "carried_slots": 2
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_unarmed_defense": {
+      "inputs": {
+        "has_skill": "boolean",
+        "unarmed": "boolean",
+        "contact_attack": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "unarmed": true,
+            "contact_attack": true
+          },
+          "emit": {
+            "applies": true,
+            "resistance_modifier": 2
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_repeat_contact": {
+      "inputs": {
+        "has_skill": "boolean",
+        "ordinary_contact_action": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "ordinary_contact_action": true
+          },
+          "emit": {
+            "applies": true,
+            "action_class": "t.repeatable_action",
+            "slot_cost": 1
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_short_target_only": {
+      "inputs": {
+        "has_skill": "boolean",
+        "prone": "boolean",
+        "has_short_band": "boolean",
+        "beyond_short": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "prone": true,
+            "has_short_band": true,
+            "beyond_short": true
+          },
+          "emit": {
+            "applies": true,
+            "eligible_target": false
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_charge_extra_die": {
+      "inputs": {
+        "has_skill": "boolean",
+        "charge_followup": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "charge_followup": true
+          },
+          "emit": {
+            "applies": true,
+            "extra_attack_dice": 1
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_long_followup": {
+      "inputs": {
+        "has_skill": "boolean",
+        "followup_move": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "followup_move": true
+          },
+          "emit": {
+            "applies": true,
+            "max_inches": 4
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_waive_suppression": {
+      "inputs": {
+        "has_skill": "boolean",
+        "would_suppress": "boolean",
+        "composure_passed": "boolean",
+        "declines_suppression": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "would_suppress": true,
+            "composure_passed": true,
+            "declines_suppression": true
+          },
+          "emit": {
+            "applies": true,
+            "prevent_suppression": true
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_group_capacity": {
+      "inputs": {
+        "has_skill": "boolean",
+        "leading_group": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "leading_group": true
+          },
+          "emit": {
+            "applies": true,
+            "extra_nomination_capacity": 1
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_follow_finisher": {
+      "inputs": {
+        "has_skill": "boolean",
+        "completed_finisher": "boolean",
+        "elects_move": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "completed_finisher": true,
+            "elects_move": true
+          },
+          "emit": {
+            "applies": true,
+            "max_inches": 2
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_engaged_panic": {
+      "inputs": {
+        "has_skill": "boolean",
+        "panic_check": "boolean",
+        "engaged_enemy": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "panic_check": true,
+            "engaged_enemy": true
+          },
+          "emit": {
+            "applies": true,
+            "passed": true,
+            "dice_used": 0
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_aim_reasoning": {
+      "inputs": {
+        "has_skill": "boolean",
+        "preparing_shot": "boolean",
+        "reasoning_passed": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "preparing_shot": true,
+            "reasoning_passed": true
+          },
+          "emit": {
+            "applies": true,
+            "additional_hit_modifier": 1
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_paired_sidearms": {
+      "inputs": {
+        "has_skill": "boolean",
+        "paired_sidearms": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "paired_sidearms": true
+          },
+          "emit": {
+            "applies": true,
+            "pair_modifier": 0,
+            "different_targets_permitted": true
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_natural_six_save": {
+      "inputs": {
+        "has_skill": "boolean",
+        "ranged_attack": "boolean",
+        "natural_six": "boolean",
+        "circular_trait": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "ranged_attack": true,
+            "natural_six": true,
+            "circular_trait": false
+          },
+          "emit": {
+            "applies": true,
+            "armor_save_permitted": false
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    }
+  }
+}

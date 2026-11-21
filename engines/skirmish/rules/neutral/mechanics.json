@@ -50,12 +50,13 @@
       "label": "Activate a rated ability",
       "pages": [
         26,
-        50
+        50,
+        51
       ],
-      "actor": "t.unit",
+      "actor": "t.ability_user",
       "timing": "When an eligible unit takes a known ability action.",
       "conditions": [],
-      "choice": "Select an ability. Its profile sets the action cost.",
+      "choice": "During a normal activation, choose one or more known abilities within the available action allowance. Each profile specifies a repeatable, once-per-activation or double action.",
       "check": "Test resolve on 2D6.",
       "effect": "On success resolve its effect immediately unless countered. A failed check spends the action.",
       "exceptions": [
@@ -65,7 +66,8 @@
         "t.ability_effect",
         "m.ability_react",
         "m.ability_risk",
-        "t.ability_user"
+        "t.ability_user",
+        "m.action_budget"
       ],
       "context": "special_ability_or_condition"
     },
@@ -464,10 +466,10 @@
       "pages": [
         50
       ],
-      "actor": "t.unit",
-      "timing": "After an opposing activation or maintenance succeeds.",
+      "actor": "t.ability_user",
+      "timing": "Immediately after an opposing ability or its maintenance passes the resolve check.",
       "conditions": [
-        "A counter-capable enemy is within 18 inches and is upright and free or prone and suppressed. The effect is open to a counter."
+        "The responding ability user opposes the originator and lies within 18 inches of it. The responder is upright and free of engagement, or prone and suppressed. The successful effect is open to a counter."
       ],
       "choice": "The eligible unit may attempt to cancel the effect.",
       "check": "Roll 2D6 against the successful resolve-check total.",
@@ -530,17 +532,19 @@
       "id": "m.ability_risk",
       "label": "Resolve a control failure or surge",
       "pages": [
+        26,
         50,
         51
       ],
-      "actor": "t.unit",
+      "actor": "t.ability_user",
       "timing": "On a qualifying extreme pair when activating an ability or attempting to counter.",
       "conditions": [],
       "choice": null,
       "check": "Sum 2D6.",
-      "effect": "2–3: units under a 5-inch circle centered on the user test resolve or lose one reserve point; remove the user. 4–5: redirect the effect to the user regardless of range; for a beneficial power instead suppress and apply a strength 6, damage 2 hit ignoring protection. 6–8: mark unstable behavior. 9–10: the user may immediately attempt the same ability for free (or any of its own after a counter); then suppress it and apply a strength 4, damage 1 hit ignoring protection. 11–12: add 3 to movement, strength, resistance and attack count; set contact accuracy to 2+, unarmed damage to 2 and penetration to -1. Remove the user at the end of the following round or if it rolls this result again.",
+      "effect": "2–3: Each unit touched by a 5-inch circle centred on the user tests resolve and loses one reserve point on failure. Then remove the user as a casualty. 4–5: Redirect the power to its user regardless of range. For a beneficial power, cancel its normal effects, suppress the user and inflict a strength-6, damage-2 hit that ignores armour saves. 6–8: Give the user the unstable condition and apply its activation procedure. 9–10: The user may immediately attempt the same power again at no action cost, or one of its own powers if responding to the opposing power. After resolving the power, suppress the user and apply a strength-4, damage-1 hit that ignores armour saves. 11–12: Increase movement, strength, resistance and attack count by 3 each. Set contact accuracy to 2+ and unarmed attacks to damage 2 and penetration −1. Remove the user as a casualty during the following round’s final phase or immediately if it gets this result again.",
       "exceptions": [
-        "An extra ability attempt on 9–10 can itself trigger a risk roll."
+        "A free attempt from the 9–10 result may trigger another risk roll.",
+        "For a power check, the detailed activation rule specifies a failed double 1 or a successful double 6. The risk table introduction lists either extreme pair without stating that condition. The source leaves a modified check with the opposite outcome unresolved."
       ],
       "refs": [
         "t.ability_effect",
@@ -615,6 +619,27 @@
       ],
       "pages": [
         51
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.ability_user_profile_status",
+      "label": "Record an ability user’s status on its profile",
+      "pages": [
+        51
+      ],
+      "actor": "t.ability_user",
+      "timing": "When recording the ability user’s profile.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Every ability user has one of two status skills, independent of which abilities it knows. The first status permits the once-per-battle resolve retry. The other status makes the user eligible for the removal bounty and special captive valuation.",
+      "exceptions": [],
+      "refs": [
+        "t.profile",
+        "m.ability_resolve_retry",
+        "m.ability_user_bounty",
+        "m.ability_user_sale"
       ],
       "context": "special_ability_or_condition"
     },
@@ -786,7 +811,8 @@
       "label": "Select and spend an activation",
       "pages": [
         19,
-        20
+        20,
+        49
       ],
       "actor": "t.participant",
       "timing": "During the action phase after flight checks.",
@@ -797,7 +823,8 @@
       "check": null,
       "effect": "Consume its marker and resolve its activation. Alternate sides while possible. A side with remaining ready units finishes them in its chosen order. End this phase when none remain.",
       "exceptions": [
-        "Explicit special effects may grant another activation."
+        "Explicit special effects may grant another activation.",
+        "The final-phase introduction describes the transition in terms of units wishing to activate. The detailed activation sequence requires selecting remaining ready units, which may take zero actions when none are compulsory."
       ],
       "refs": [
         "t.order_marker",
@@ -3443,6 +3470,33 @@
       "context": "battle_procedure"
     },
     {
+      "id": "m.contact_finish_panic",
+      "label": "Combine panic checks for an immediate contact finish under the optional ruling",
+      "actor": "t.unit",
+      "timing": "When contact attacks incapacitate a unit and the free finishing action immediately removes it.",
+      "conditions": [
+        "The group uses the compilation’s community ruling.",
+        "The observer qualifies for the ordinary nearby-ally panic test."
+      ],
+      "choice": null,
+      "check": "Resolve one ordinary nearby panic test for each eligible observer for these paired events.",
+      "effect": "Treat the immediate incapacitation and finishing removal of that same ally as a single trigger for that observer.",
+      "exceptions": [
+        "Under the underlying rule each event independently triggers its own nearby panic test. The optional combination is limited to this immediate finishing sequence."
+      ],
+      "refs": [
+        "m.contact_followup",
+        "m.finish_injured",
+        "m.panic_nearby",
+        "m.panic_trigger"
+      ],
+      "context": "conditional_action_or_modifier",
+      "pages": [
+        45,
+        48
+      ]
+    },
+    {
       "id": "m.contact_followup",
       "label": "Take a free contact follow-up",
       "pages": [
@@ -3473,7 +3527,7 @@
       "timing": "For each assigned attack die.",
       "conditions": [],
       "choice": null,
-      "check": "Test contact accuracy on D6. Add one per friendly helper engaging only the target among that side. Subtract one for each other enemy engaging the attacker and no other unit on the attacker’s side. Include any facing penalty.",
+      "check": "Test contact accuracy on D6. Add one for each eligible assist the attacker elects to claim. A helper must engage the target and no other unit of the target’s side. Subtract one per enemy other than the target engaging the attacker and no other unit of the attacker’s side. Include any facing penalty.",
       "effect": "Score one hit per success. Keep separate items and targets identifiable and resolve each hit.",
       "exceptions": [],
       "refs": [
@@ -3524,13 +3578,43 @@
       ],
       "choice": "Optionally turn now at -1 to all hit rolls. Select up to two contact-capable items or attack unarmed.",
       "check": null,
-      "effect": "Use no more than one item if using a cumbersome one. An unarmed hit uses base strength, penetration zero and damage one.",
+      "effect": "Use no more than one item if using a cumbersome one. An unarmed hit uses the user’s unmodified strength, penetration zero and damage one.",
       "exceptions": [],
       "refs": [
         "r.contact_pair",
         "m.contact_dice"
       ],
       "context": "battle_procedure"
+    },
+    {
+      "id": "m.contact_sequence",
+      "label": "Resolve a contact attack and its replies in order",
+      "actor": "t.unit",
+      "timing": "When a contact action, charge follow-up, reaction or explicit special rule grants contact attacks.",
+      "conditions": [
+        "For an ordinary contact action the initiator is upright and engaged with an enemy."
+      ],
+      "choice": "Decide whether to turn, select the equipment, determine the attack dice and their allocation, then declare the engaged enemies in arc and distribute the attacks before rolling.",
+      "check": null,
+      "effect": "Resolve accuracy and hits for the declared attacks. After those hits, each enemy still upright and engaged with the initiator may react. Only after the replies resolve can the original attacker take an eligible free finishing action or move.",
+      "exceptions": [
+        "A reaction uses only the steps from optional turning through hit resolution. It generates neither a fresh reaction step nor its own follow-up. A skill or card may grant a contact attack outside the ordinary action sequence."
+      ],
+      "refs": [
+        "m.contact_select",
+        "m.contact_dice",
+        "m.contact_hit",
+        "m.impact_wound",
+        "m.contact_reaction",
+        "m.contact_followup",
+        "m.charge_in"
+      ],
+      "context": "battle_procedure",
+      "pages": [
+        45,
+        46,
+        47
+      ]
     },
     {
       "id": "m.container_carry",
@@ -6857,7 +6941,7 @@
         "The recipient has an applicable save or a positive modifier that creates one."
       ],
       "choice": "Select at most one available protection source per hit.",
-      "check": "Roll D6 against its save target, applying the profile’s penetration modifier and applicable bonuses.",
+      "check": "For ordinary protection, roll D6 against its save threshold using the profile’s penetration and applicable positive modifiers. A chosen field instead uses its own check and timing.",
       "effect": "A successful save cancels the wound or direct injury. An unsaved result proceeds to damage or direct injury.",
       "exceptions": [
         "If the required result exceeds 6 after modification, no save is possible.",
@@ -6872,7 +6956,8 @@
       ],
       "pages": [
         9,
-        47
+        47,
+        68
       ],
       "context": "battle_procedure"
     },
@@ -7102,14 +7187,15 @@
     {
       "id": "m.injury_outcome",
       "label": "Resolve each injury face",
-      "timing": "When resolving attack injury dice",
+      "timing": "When an effect calls for the ordinary injury-die outcomes.",
       "actor": "t.unit",
       "conditions": [],
       "choice": null,
       "check": "Use D6 1–2 for minor injury, 3–5 for severe injury and 6 for removal.",
       "effect": "Each minor face reduces resistance by one. Remove the unit if resistance reaches zero. A severe face sets the unit prone and incapacitated. A removal face takes the unit off the board immediately.",
       "exceptions": [
-        "Recovery uses its own result-selection and posture rules.",
+        "For ordinary injury pools, resolve every face. For a recovery pool, select one face and use the recovery-specific posture and removal rules.",
+        "Incapacitation inflicted in contact can allow a finishing action if that action’s requirements are met.",
         "Removal by injury in a campaign triggers the persistent injury procedure."
       ],
       "refs": [
@@ -7120,7 +7206,8 @@
         "m.recovery_outcome",
         "t.minor_injury",
         "t.casualty",
-        "m.injury_persistent_roll"
+        "m.injury_persistent_roll",
+        "m.finish_injured"
       ],
       "pages": [
         47,
@@ -7156,14 +7243,14 @@
     {
       "id": "m.injury_persistent_roll",
       "label": "Roll for each removal result",
-      "timing": "When an opposing unit is removed as a casualty in this campaign",
+      "timing": "Immediately when a unit is taken out of action during a campaign battle, whatever caused its removal.",
       "actor": "t.participant",
       "conditions": [
-        "The asset-control campaign lasting-injury procedure applies."
+        "The battle uses campaign lasting injuries."
       ],
       "choice": null,
-      "check": "The opposing participant rolls two D6 in sequence. Read the first as tens and the second as units.",
-      "effect": "Apply one result from the lasting injury table to that unit for each removal result, including multiple such faces on the same injury roll.",
+      "check": "Roll a two-place D6 table key. In the asset-control campaign, the opposing participant rolls the tens die and then the units die.",
+      "effect": "Apply the corresponding lasting outcome. In the asset-control campaign, multiple removal faces in one injury roll produce separate lookups, all of which apply.",
       "exceptions": [],
       "refs": [
         "r.injury_recipient",
@@ -7172,6 +7259,7 @@
         "m.paired_dice_index"
       ],
       "pages": [
+        48,
         145
       ],
       "context": "roster_or_campaign_procedure"
@@ -7202,6 +7290,7 @@
         "t.ranged_accuracy"
       ],
       "pages": [
+        48,
         145
       ],
       "context": "roster_or_campaign_procedure"
@@ -9086,6 +9175,42 @@
         88
       ],
       "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.ranged_sequence",
+      "label": "Resolve a ranged attack in order",
+      "actor": "t.unit",
+      "timing": "When an ordinary action, another rule or a granted opportunity calls for a ranged attack.",
+      "conditions": [
+        "The attack has been authorized by its action, card, skill or other rule."
+      ],
+      "choice": "Declare the item, its profile when applicable and the eligible target before checking range.",
+      "check": null,
+      "effect": "After declaration, measure range and resolve accuracy. Include the supply roll for a rated profile even if accuracy is skipped. For each resulting hit, resolve suppression first, then resolve that hit against its recipient.",
+      "exceptions": [
+        "A circular area effect can select a point and then uses scatter on a miss. A tapered area effect places its footprint instead of declaring an enemy and automatically hits eligible covered units. In both cases the attacker chooses the order in which to resolve the affected units.",
+        "When a rule grants an attack outside the usual activation or replaces a step, use that permission and the applicable replacement procedure."
+      ],
+      "refs": [
+        "m.shot_declare",
+        "m.shot_priority",
+        "m.shot_range",
+        "m.shot_roll",
+        "m.shot_supply",
+        "m.shot_stray",
+        "m.shot_pin",
+        "m.impact_wound",
+        "m.area_circle_declare",
+        "m.area_taper_place",
+        "m.area_recipients",
+        "m.attack_connector"
+      ],
+      "context": "battle_procedure",
+      "pages": [
+        43,
+        44,
+        47
+      ]
     },
     {
       "id": "m.ready_board",
@@ -11241,6 +11366,103 @@
       "context": "campaign_progression"
     },
     {
+      "id": "m.skill_aim_reasoning",
+      "label": "Improve a prepared shot with a reasoning check",
+      "timing": "When performing the ordinary preparation action for a ranged shot.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The unit prepares the shot."
+      ],
+      "choice": null,
+      "check": "Test reasoning.",
+      "effect": "On success add one further point to the hit modifier from preparation. On failure retain the usual preparation effect.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.shot_aim",
+        "t.reasoning",
+        "m.characteristic_check"
+      ],
+      "pages": [
+        94
+      ],
+      "context": "profile_property"
+    },
+    {
+      "id": "m.skill_avoid_wound",
+      "label": "Avoid a wound or move clear of an area",
+      "timing": "On suffering a wound from a ranged or contact attack, before the save. The area branch rechecks whether the unit is hit.",
+      "actor": "t.unit",
+      "conditions": [
+        "The recipient has this avoidance skill."
+      ],
+      "choice": "For a successful area check, choose a legal move of up to 2 inches before checking the marker again.",
+      "check": "Roll D6. Only a 6 activates the benefit.",
+      "effect": "For an ordinary attack, success cancels its remaining effects. On failure continue with protection or the wound as applicable.",
+      "exceptions": [
+        "For circular and tapered area attacks a 6 allows movement and a new coverage check. It does not itself cancel the attack. The move must keep 1 inch of clearance from enemy units."
+      ],
+      "refs": [
+        "t.skill_modifier",
+        "t.area_marker",
+        "m.area_recipients",
+        "m.impact_save",
+        "m.impact_wound",
+        "m.enemy_spacing"
+      ],
+      "pages": [
+        90
+      ],
+      "context": "profile_property"
+    },
+    {
+      "id": "m.skill_charge_contact_bonus",
+      "label": "Enhance a contact item on a charge",
+      "timing": "When resolving attacks granted by charging.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The attack uses an item carrying the contact trait."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Add one strength to that attack and give its item the displacement-on-hit trait.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.charge_in",
+        "t.strength"
+      ],
+      "pages": [
+        91
+      ],
+      "context": "profile_property"
+    },
+    {
+      "id": "m.skill_charge_extra_die",
+      "label": "Add a contact die after charging",
+      "timing": "When assembling the dice for contact attacks granted by a charge.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The contact attack is part of the charge."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Add one attack die to the pool in addition to the ordinary charge bonus.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.charge_in",
+        "m.contact_dice"
+      ],
+      "pages": [
+        92
+      ],
+      "context": "profile_property"
+    },
+    {
       "id": "m.skill_climb",
       "label": "Remove ordinary climb surcharge",
       "pages": [
@@ -11286,6 +11508,119 @@
       "context": "conditional_action_or_modifier"
     },
     {
+      "id": "m.skill_engaged_panic",
+      "label": "Pass local panic checks in engagement",
+      "timing": "When the bearer is required to test for local panic.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "At least one opponent is engaged with the bearer."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Automatically pass the panic check without rolling.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.panic_nearby",
+        "t.contact"
+      ],
+      "pages": [
+        94
+      ],
+      "context": "profile_property"
+    },
+    {
+      "id": "m.skill_follow_finisher",
+      "label": "Allow movement after a finishing action",
+      "timing": "Immediately after the unit finishes an incapacitated opponent.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The finishing action has resolved."
+      ],
+      "choice": "May take the follow-up move.",
+      "check": null,
+      "effect": "Permit an additional follow-up move of up to two inches in any direction.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.finish_injured",
+        "m.contact_followup"
+      ],
+      "pages": [
+        94
+      ],
+      "context": "profile_property"
+    },
+    {
+      "id": "m.skill_group_capacity",
+      "label": "Increase group activation capacity",
+      "timing": "When a unit initiates a group activation.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The initiator can already lead a group."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Increase its limit of additional participants by one. The normal readiness, distance and nomination rules still apply.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.group_nominate"
+      ],
+      "pages": [
+        93
+      ],
+      "context": "profile_property"
+    },
+    {
+      "id": "m.skill_heavy_grip",
+      "label": "Change wielding capacity for a cumbersome item",
+      "timing": "When equipping a cumbersome item for use.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The bearer elects to wield it in one hand."
+      ],
+      "choice": "May use one hand.",
+      "check": null,
+      "effect": "Allow one-handed use. The item continues to occupy two carried-item slots.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.roster_slot_budget",
+        "m.contact_select"
+      ],
+      "pages": [
+        91
+      ],
+      "context": "profile_property"
+    },
+    {
+      "id": "m.skill_long_followup",
+      "label": "Extend a contact follow-up move",
+      "timing": "When choosing movement after a contact exchange.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The ordinary follow-up move is available and chosen."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Set the maximum follow-up distance to four inches.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.contact_followup"
+      ],
+      "pages": [
+        92
+      ],
+      "context": "profile_property"
+    },
+    {
       "id": "m.skill_mobile_shot",
       "label": "Move twice the movement allowance and then attack",
       "pages": [
@@ -11310,6 +11645,52 @@
         "m.shot_roll"
       ],
       "context": "conditional_action_or_modifier"
+    },
+    {
+      "id": "m.skill_natural_six_save",
+      "label": "Bypass armor on a natural six",
+      "timing": "When resolving a ranged hit.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The hit die showed an unmodified six and the item lacks the circular-area trait."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Disallow the armor save for that shot.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.shot_roll",
+        "m.impact_save"
+      ],
+      "pages": [
+        95
+      ],
+      "context": "profile_property"
+    },
+    {
+      "id": "m.skill_paired_sidearms",
+      "label": "Remove the paired-item penalty and allow different targets",
+      "timing": "When using the paired sidearm option.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The attack qualifies for the ordinary paired procedure."
+      ],
+      "choice": "The bearer may allocate the two items to different eligible opposing units.",
+      "check": null,
+      "effect": "Remove the paired-attack minus-one modifier from both hit rolls. All other applicable modifiers remain.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.shot_pair",
+        "m.shot_roll"
+      ],
+      "pages": [
+        95
+      ],
+      "context": "profile_property"
     },
     {
       "id": "m.skill_record_restraint",
@@ -11337,6 +11718,30 @@
         "m.custody_check"
       ],
       "context": "conditional_action_or_modifier"
+    },
+    {
+      "id": "m.skill_repeat_contact",
+      "label": "Permit repeated contact actions",
+      "timing": "When allocating action slots.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The unit is taking its ordinary contact attack action."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Classify the contact attack as repeatable at one slot per use.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "t.repeatable_action",
+        "m.action_budget",
+        "m.contact_select"
+      ],
+      "pages": [
+        91
+      ],
+      "context": "profile_property"
     },
     {
       "id": "m.skill_repeat_shot",
@@ -11382,6 +11787,30 @@
       "context": "profile_property"
     },
     {
+      "id": "m.skill_short_target_only",
+      "label": "Restrict targeting of a prone unit",
+      "timing": "When an opponent selects this unit as a ranged target.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The unit is prone and the item has a short range band."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Block targeting beyond the short band. An item without a short band bypasses this restriction. Other targeting restrictions still apply.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.shot_hidden",
+        "m.shot_range",
+        "t.prone"
+      ],
+      "pages": [
+        92
+      ],
+      "context": "profile_property"
+    },
+    {
       "id": "m.skill_stand_offer",
       "label": "Offer a free stand on activation",
       "timing": "When activating a unit with this skill.",
@@ -11404,6 +11833,53 @@
         7,
         22,
         90
+      ],
+      "context": "profile_property"
+    },
+    {
+      "id": "m.skill_unarmed_defense",
+      "label": "Increase resistance against an unarmed contact attack",
+      "timing": "When another unit resolves an attack against the bearer.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "The attack is unarmed and made in contact."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Use resistance plus two for this attack only.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.impact_wound",
+        "t.resistance"
+      ],
+      "pages": [
+        91
+      ],
+      "context": "profile_property"
+    },
+    {
+      "id": "m.skill_waive_suppression",
+      "label": "Permit a unit to decline suppression",
+      "timing": "When a ranged hit would suppress the bearer.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has this skill.",
+        "Suppression would apply."
+      ],
+      "choice": "On a successful check the bearer may decline suppression.",
+      "check": "Test composure.",
+      "effect": "If the check succeeds and the option is taken, keep the current posture. Resolve the rest of the hit normally.",
+      "exceptions": [],
+      "refs": [
+        "t.skill_modifier",
+        "m.shot_pin",
+        "t.composure",
+        "m.characteristic_check"
+      ],
+      "pages": [
+        92
       ],
       "context": "profile_property"
     },

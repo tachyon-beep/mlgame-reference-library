@@ -13,7 +13,8 @@ async function main(){
     const url=s=>new URL(s,base).href;
     await page.goto(base); await page.getByRole("link",{name:"Match series"}).click();
     await page.getByRole("button",{name:"Run series"}).waitFor();
-    const serverRules=(await(await page.request.get(url("/api/policies"))).json()).rules_version;
+    const catalog=await(await page.request.get(url("/api/policies"))).json(),serverRules=catalog.rules_version;
+    const storageKey="underhive.match-series.v1";
     await page.waitForFunction(v=>document.querySelector("#rules-version").textContent==="Rules v"+v,serverRules);
     await page.getByLabel("Number of seeds").fill("25");await page.getByRole("button",{name:"Run series"}).click();
     assert.match(await page.getByRole("alert").textContent(),/1 to 24/);
@@ -23,18 +24,30 @@ async function main(){
     await page.getByLabel("First opponent").selectOption("veteran");
     assert.equal(await page.getByLabel("Second opponent").inputValue(),"rookie");
     await page.getByLabel("First opponent").selectOption("rookie");
+    assert.notEqual(await page.getByLabel("Second opponent").inputValue(),"rookie");
+    await page.getByLabel("Second opponent").selectOption("veteran");
     assert.equal(await page.getByLabel("Second opponent").inputValue(),"veteran");
-    let inflight=0,peak=0,release,seen;
+    let inflight=0,peak=0,release,seen,holdRetry,releaseRetry,finishRetry;
     const block=new Promise(resolve=>release=resolve);
     const started=new Promise(resolve=>seen=resolve);
+    const retryStarted=new Promise(resolve=>holdRetry=resolve);
+    const retryBlock=new Promise(resolve=>releaseRetry=resolve);
+    const retryFinished=new Promise(resolve=>finishRetry=resolve);
     await page.route("**/api/series/fixture",async route=>{
       inflight++;peak=Math.max(inflight,peak);
       try{
         const body=route.request().postDataJSON();requests.push(body);
         if(requests.length===1){seen();await block}
         if(requests.length===2){await route.fulfill({status:503,contentType:"application/json",body:'{"error":"Temporary test failure"}'});return}
+        if(requests.length===4){
+          holdRetry();await retryBlock;
+          try{await route.abort()}finally{finishRetry()}
+          return;
+        }
         const response=await route.fetch();
-        const data=await response.json();completed.push(data);
+        const data=await response.json();
+        if(requests.length===3){await route.fulfill({json:{...data,series_identity:"different-checkpoints"}});return}
+        assert.equal(data.series_identity,catalog.series_identity);completed.push(data);
         await route.fulfill({response});
       }finally{inflight--}
     });
@@ -42,10 +55,24 @@ async function main(){
     await page.getByRole("button",{name:"Pause",exact:true}).click();release();
     await page.getByRole("button",{name:"Resume"}).waitFor();
     assert.equal(await page.locator(".fixture").count(),1);
+    await page.reload();await page.getByRole("button",{name:"Resume"}).waitFor();
+    assert.match(await page.locator("#progress").textContent(),/Paused · 1 \/ 3.*Next seed 419/);
+    assert.equal(await page.getByLabel("First opponent").inputValue(),"rookie");
+    assert.equal(await page.getByLabel("Second opponent").inputValue(),"veteran");
+    assert.equal(await page.getByLabel("Number of seeds").inputValue(),"3");
+    assert.equal(await page.getByLabel("Starting seed").inputValue(),"418");
     await page.getByRole("button",{name:"Resume"}).click();await page.getByText(/Temporary test failure/).waitFor();
     assert.equal(await page.locator(".fixture").count(),1);
+    await page.getByRole("button",{name:"Resume"}).click();await page.getByRole("alert").filter({hasText:/checkpoints or rules changed/}).waitFor();
+    assert.equal(await page.locator(".fixture").count(),1);
+    await page.getByRole("button",{name:"Resume"}).click();await retryStarted;
+    await page.reload();releaseRetry();await retryFinished;
+    await page.getByRole("button",{name:"Resume"}).waitFor();
+    assert.match(await page.locator("#progress").textContent(),/Paused · 1 \/ 3.*Next seed 419/);
     await page.getByRole("button",{name:"Resume"}).click();await page.getByRole("button",{name:"Complete"}).waitFor();
-    assert.equal(peak,1);assert.deepEqual(requests.map(r=>r.seed),[418,419,419,420]);
+    await page.reload();await page.getByRole("button",{name:"Complete"}).waitFor();
+    assert.match(await page.locator("#progress").textContent(),/Complete · 3 \/ 3.*12 games/);
+    assert.equal(peak,1);assert.deepEqual(requests.map(r=>r.seed),[418,419,419,419,419,420]);
     assert.ok(requests.every(r=>r.opponents.join(",")==="rookie,veteran"));
     const games=completed.flatMap(f=>f.games);
     for(const id of ["rookie","veteran"]){
@@ -112,10 +139,31 @@ async function main(){
     await archive.close();
     await page.setViewportSize({width:375,height:812});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    await page.getByRole("button",{name:"New setup"}).click();await page.getByLabel("Starting seed").fill("");await page.getByLabel("Number of seeds").fill("1");
+    const snapshot=JSON.parse(await page.evaluate(key=>sessionStorage.getItem(key),storageKey));
+    const swapped=route=>route.fulfill({json:{...catalog,series_identity:"replacement-with-same-opponent-ids"}});
+    await page.route("**/api/policies",swapped);
+    await page.reload();await page.getByText(/installed checkpoints or rules have changed/).waitFor();
+    assert.equal(await page.locator(".fixture").count(),0);
+    await page.unroute("**/api/policies",swapped);
+    for(const broken of ["{",{...snapshot,opponents:["unknown","veteran"]},{...snapshot,total:1},
+      {...snapshot,first:-1},{...snapshot,fixtures:[snapshot.fixtures[1]]},{...snapshot,rules_version:999},
+      {...snapshot,fixtures:[{...snapshot.fixtures[0],series_identity:"other-pack"}]},
+      {...snapshot,fixtures:[{...snapshot.fixtures[0],games:[]}]}]){
+      await page.evaluate(([key,val])=>sessionStorage.setItem(key,typeof val==="string"?val:JSON.stringify(val)),[storageKey,broken]);
+      await page.reload();await page.getByText(/Could not restore the saved series/).waitFor();
+      assert.equal(await page.locator(".fixture").count(),0);
+      assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),storageKey),null);
+    }
+    await page.evaluate(([key,val])=>sessionStorage.setItem(key,JSON.stringify(val)),[storageKey,snapshot]);
+    await page.reload();await page.getByRole("button",{name:"New setup"}).click();
+    await page.reload();await page.getByRole("button",{name:"Run series"}).waitFor();
+    assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),storageKey),null);
+    await page.addInitScript(()=>Object.defineProperty(window,"sessionStorage",{get(){throw new DOMException("Storage disabled","SecurityError")}}));
+    await page.reload();await page.getByLabel("Starting seed").fill("");await page.getByLabel("Number of seeds").fill("1");
     await page.getByRole("button",{name:"Run series"}).click();await page.getByRole("button",{name:"Complete"}).waitFor();
     const fresh=requests.at(-1).seed;assert.ok(Number.isSafeInteger(fresh)&&fresh>=0);assert.notEqual(fresh,seed);
-    assert.deepEqual(errors,[]);console.log("Series browser checks passed for paired seeds "+completed[0].seed+"–"+completed[2].seed+", swapped live/replay winner and random-seed reset.");
+    assert.deepEqual(errors,[]);console.log("Series browser checks passed for paired seeds "+completed[0].seed+"–"+completed[2].seed+
+      ", partial, in-flight and completed refresh, changed checkpoints, invalid or blocked storage, explicit reset and swapped live/replay winner.");
   }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

@@ -5,6 +5,11 @@
   "m.ability_area_panic": {
     "53": "Psychic Scream"
   },
+  "m.ability_attempt": {
+    "26": "Wyrd Power (X)",
+    "50": "Psychic Powers / Using Wyrd Powers",
+    "51": "Perils of the Warp"
+  },
   "m.ability_block_activation": {
     "53": "Mind Lock"
   },
@@ -62,11 +67,19 @@
     "87": "Pulverise",
     "88": "Reckless"
   },
+  "m.ability_react": {
+    "50": "Psychic Duels"
+  },
   "m.ability_resolve_impact": {
     "53": "Psychic Assault"
   },
   "m.ability_resolve_retry": {
     "51": "Sanctioned Psyker"
+  },
+  "m.ability_risk": {
+    "26": "Wyrd Power (X)",
+    "50": "Using Wyrd Powers / Psychic Duels",
+    "51": "Perils of the Warp"
   },
   "m.ability_share_ratings": {
     "54": "Unbreakable Will"
@@ -77,6 +90,9 @@
   "m.ability_user_bounty": {
     "51": "Unsanctioned Psykers"
   },
+  "m.ability_user_profile_status": {
+    "51": "Sanctioned and Unsanctioned Psykers"
+  },
   "m.ability_user_sale": {
     "51": "Unsanctioned Psykers"
   },
@@ -85,7 +101,8 @@
   },
   "m.alternate": {
     "19": "Activate Fighters",
-    "20": "Activate Fighters"
+    "20": "Activate Fighters",
+    "49": "End Phase"
   },
   "m.ambush_limit": {
     "339": "Surprise Attack"
@@ -183,6 +200,10 @@
   "m.contact_dice": {
     "45": "3. Determine Attack Dice"
   },
+  "m.contact_finish_panic": {
+    "45": "8. Consolidate or Coup de Grace — YAQ",
+    "48": "Nerve Tests"
+  },
   "m.contact_followup": {
     "21": "Coup de Grace (Simple)",
     "45": "8. Consolidate or Coup de Grace"
@@ -196,6 +217,11 @@
   },
   "m.contact_select": {
     "45": "2. Pick Weapons"
+  },
+  "m.contact_sequence": {
+    "45": "Close Combat",
+    "46": "Interference",
+    "47": "Resolve Hits"
   },
   "m.container_end": {
     "332": "Ending the Battle"
@@ -475,13 +501,23 @@
   },
   "m.impact_save": {
     "9": "Armour Piercing (AP)",
-    "47": "2. Make a Save Roll"
+    "47": "2. Make a Save Roll / Armour Penetration / Positive Save Modifiers",
+    "68": "Field Armour"
   },
   "m.impact_wound": {
     "47": "1. Make Wound Roll"
   },
   "m.injury_outcome": {
-    "47": "Injury Dice"
+    "47": "Injury Dice / Injury Dice Chart",
+    "49": "Recovery Tests / Multiple Injury Dice"
+  },
+  "m.injury_persistent_roll": {
+    "48": "Lasting Injuries",
+    "145": "Lasting Injuries"
+  },
+  "m.injury_persistent_table": {
+    "48": "Lasting Injuries",
+    "145": "Lasting Injuries"
   },
   "m.item_mode_example": {
     "9": "Weapon Profiles (field definitions)",
@@ -633,6 +669,11 @@
   },
   "m.random_visible_recipient": {
     "88": "Reckless"
+  },
+  "m.ranged_sequence": {
+    "43": "Shooting",
+    "44": "The Firepower Dice",
+    "47": "Resolve Hits"
   },
   "m.ready_board": {
     "19": "Ready Fighters",

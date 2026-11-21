@@ -60,4 +60,6 @@ Focus the remaining sprint on whether the difficulty order transfers to other fr
 
 The three-tier projector release runs on port 8780. The Gymnasium before/after viewer runs on port 8776. The offline archives in dist/ include the projector, calibrated tiers, observation export and corrected Workshop v2 compiler. The extracted core archive played and verified a 115-decision Regular match on Python 3.10. The Gym edition verified a 117-decision network match on the same layout. Previous clean-extraction Chromium checks used only loopback requests. The rule register now links 48 requirements to tests, browser checks or calibration evidence.
 
+The current spectator runs at http://127.0.0.1:8783. Its Match series retains completed four-game fixtures across refreshes in the same tab. Resuming checks the installed rules and policy weights. Chromium exercised interrupted, resumed and completed series on this address.
+
 The final handover will identify running entry points, changes delivered, reproducible results, known limitations, and work that remains.
