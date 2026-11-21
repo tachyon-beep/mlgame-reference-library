@@ -243,6 +243,8 @@ Does the trained player use height? In the Gym archive, add the comparison copy 
 
 Choose Veteran ×0, Reference east and seed **974830023**. At decision four B1 takes the stairs. Under **Inspect decision → Compare policies here**, choose **NoHeight**. With the same random draw B1 would walk to East barricade. Across 128 seeds in both seats, the original team made 0.85 more moves to elevated destinations per game than the modified team (paired 95% interval 0.43–1.27). The `height-input study <experiments/external_gym/height_input/README.rst>`_ includes the per-seat counts and model fingerprints.
 
+Would taking the stairs help B1’s team win? From that exact position we forced each route once, then let the same original policies finish the game. Over 4,096 matched futures, taking the stairs scored 60.02% and walking to the barricade scored 59.34%, counting draws as half. The paired interval for the difference was −0.29 to +1.66 percentage points, leaving the better move unresolved. See the `route comparison <experiments/external_gym/height_input/route_continuation/README.rst>`_.
+
 The neural comparison uses straight-line integrated gradients between the two inputs to allocate their score difference. The calculation interpolates feature values, including binary flags, and is specific to the selected pair and interpolation path. The `original integrated-gradients paper <https://proceedings.mlr.press/v70/sundararajan17a.html>`_ describes the method.
 
 The optional Gym archive includes the Gymnasium adapter and trainer. Its ``START-HERE.txt`` walks through a one-game installation check, a full fit into a new directory, held-out evaluation, and loading the resulting weights in the viewer.

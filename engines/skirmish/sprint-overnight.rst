@@ -235,3 +235,10 @@ Predicting an action in an unfamiliar live game
 The guided East quay exercise accepted a spectator prediction, while a fresh game with five legal actions at the same point only offered Locate. In both current releases, pause an ordinary live match and open Available actions → Predict next action. Choose a fighter and action and press Step. A correct guess confirms the match; an incorrect guess names both the prediction and the actual action. The choice stays in this page's memory and has no effect on the policy or dice. Forced moves, old frames and imported replays do not accept guesses.
 
 The browser rehearsed a correct and an incorrect prediction with a custom player across both deployments, checked phone and projector sizes, and made a prediction in a fresh randomly seeded game. The separate guided opening, route preview, scrub, import and new-match checks passed. These are automated interaction checks.
+
+Comparing the two moves from East stairwell
+------------------------------------------
+
+For decision four on seed 974830023, the height walkthrough demonstrated a change in choice. We also tested the narrower question of whether either move improves the east team's expected score from that position. The same original Gym player and ×0 opponent finished all continuations. Each of 4,096 pairs shared initial future dice and policy streams. Forcing the stairs yielded 1,006 wins, 2,905 draws and 185 losses. Walking to the barricade yielded 920 wins, 3,021 draws and 155 losses. The stairs' half-draw score advantage was +0.68 points (paired 95% interval −0.29 to +1.66). The comparison leaves the better move unresolved.
+
+The original live seed still draws after 89 decisions. Replaying its natural choice without changing future random streams matched every native event, state and RNG through termination. The separate paired continuations sample possible futures and the results ledger uses continuation IDs. Full protocol and reproduction commands are in experiments/external_gym/height_input/route_continuation/README.rst.
