@@ -24,7 +24,10 @@
         <div class="setup-field"><label for="first-seed">Starting seed</label><input id="first-seed" type="text" inputmode="numeric" autocomplete="off" placeholder="Generate a fresh seed"></div>
         <div class="run-controls"><button id="run" class="fight" type="submit" disabled>Run series</button><button id="reset" class="secondary" type="button" hidden>New setup</button></div>
       </form>
-      <p id="progress" role="status">Loading policies…</p>
+      <div class="series-status">
+        <p id="progress" role="status">Loading policies…</p>
+        <div class="replay-files"><input class="file-picker" id="open-results" type="file" accept="application/json,.json" disabled><label for="open-results">Open results</label></div>
+      </div>
       <p id="error" class="error" role="alert" hidden></p>
     </section>
     <section class="series-results" id="results" hidden aria-labelledby="results-heading">

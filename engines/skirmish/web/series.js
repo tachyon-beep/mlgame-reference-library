@@ -2,7 +2,7 @@ import {actionLabel,showReferenceCheckpoint} from "./board.js";
 
 const $=id=>document.getElementById(id);
 const storageKey="underhive.match-series.v1";
-let catalog, series;
+let catalog, series, importing=false;
 
 const label=id=>catalog.opponents.find(policy=>policy.id===id)?.label||id;
 const nextSeed=()=>series.first+series.fixtures.length;
@@ -18,12 +18,14 @@ function error(message){
 }
 function controls(){
   const locked=!!series;
-  for(const id of ["opponent-one","opponent-two","seed-count","first-seed"])$(id).disabled=locked||!catalog;
+  for(const id of ["opponent-one","opponent-two","seed-count","first-seed"])$(id).disabled=locked||importing||!catalog;
   const pausing=series?.busy&&!series.running;
   $("run").textContent=!series?"Run series":pausing?"Finishing seed…":series.running?"Pause":complete()?"Complete":"Resume";
-  $("run").disabled=!catalog||pausing||(locked&&complete());
-  $("reset").hidden=!series||series.running||series.busy;
+  $("open-results").disabled=!catalog||importing||!!series?.busy||!!series?.running;
+  $("run").disabled=importing||!catalog||pausing||(locked&&complete());
+  $("reset").hidden=importing||!series||series.running||series.busy;
   $("download-results").hidden=!series?.fixtures.length;
+  if(importing){$("progress").textContent="Verifying saved games…";return}
   if(!series)return;
   const count=series.fixtures.length;
   const stage=complete()?"Complete":series.running?"Running":pausing?"Pausing":"Paused";
@@ -137,9 +139,9 @@ function renderFixture(fixture){
   }
   $("fixtures").append(row);
 }
-async function request(path,body){
+async function request(path,body,timeout=30000){
   const options=body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{};
-  const response=await fetch(path,{...options,cache:"no-store",mode:"same-origin",redirect:"error",signal:AbortSignal.timeout(30000)});
+  const response=await fetch(path,{...options,cache:"no-store",mode:"same-origin",redirect:"error",signal:AbortSignal.timeout(timeout)});
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||"Request failed ("+response.status+")");
   return result;
@@ -223,28 +225,53 @@ function validateSetup(opponents,total,first){
     throw new Error("Use a nonnegative whole starting seed so every seed fits within 9007199254740991.");
   }
 }
+function displaySavedSeries(saved){
+  const {lineup,series_identity,rules_version,opponents,total,first,fixtures,policies}=saved;
+  if(series_identity!==catalog.series_identity||rules_version!==catalog.rules_version||
+     (lineup!==undefined&&lineup!==catalog.lineup)){
+    throw new Error("The installed checkpoints or rules have changed.");
+  }
+  validateSetup(opponents,total,first);
+  if(!Array.isArray(fixtures)||fixtures.length>total)throw new Error("Invalid completed fixture count.");
+  fixtures.forEach((fixture,i)=>validateFixture(fixture,first+i,opponents));
+  series={opponents,total,first,fixtures,policies:restoredPolicies(opponents,policies),busy:false,running:false};
+  $("opponent-one").value=opponents[0];$("opponent-two").value=opponents[1];
+  $("first-seed").value=first;$("seed-count").value=total;
+  $("fixtures").replaceChildren();
+  fixtures.forEach(renderFixture);summaries();$("results").hidden=false;
+}
 function restoreSeries(){
   let saved;
   try{saved=sessionStorage.getItem(storageKey)}catch{return}
   if(saved===null)return;
   try{
-    const {lineup,series_identity,rules_version,opponents,total,first,fixtures,policies}=JSON.parse(saved);
-    if(series_identity!==catalog.series_identity||rules_version!==catalog.rules_version||
-       (lineup!==undefined&&lineup!==catalog.lineup)){
-      throw new Error("The installed checkpoints or rules have changed.");
-    }
-    validateSetup(opponents,total,first);
-    if(!Array.isArray(fixtures)||fixtures.length>total)throw new Error("Invalid completed fixture count.");
-    fixtures.forEach((fixture,i)=>validateFixture(fixture,first+i,opponents));
-    series={opponents,total,first,fixtures,policies:restoredPolicies(opponents,policies),busy:false,running:false};
-    $("opponent-one").value=opponents[0];$("opponent-two").value=opponents[1];
-    $("first-seed").value=first;$("seed-count").value=total;
-    fixtures.forEach(renderFixture);summaries();$("results").hidden=false;
+    displaySavedSeries(JSON.parse(saved));
   }catch(e){
     clearSaved();
     error("Could not restore the saved series. "+(e instanceof SyntaxError?"Invalid saved data.":e.message));
   }
 }
+$("open-results").onchange=async event=>{
+  const picker=event.currentTarget;
+  const file=picker.files?.[0];
+  picker.value="";
+  if(!file||!catalog||importing||series?.busy||series?.running)return;
+  importing=true;error("");controls();
+  try{
+    if(file.size>1024*1024)throw new Error("Choose a results file no larger than 1 MiB.");
+    const saved=JSON.parse(await file.text());
+    if(saved?.format!=="underhive-series-v1")throw new Error("Choose a Match series results file.");
+    await request("/api/series/verify",saved,180000);
+    displaySavedSeries({...saved,first:saved.first_seed,total:saved.planned_seeds});
+    saveSeries();
+  }catch(e){
+    error("Could not open results. "+(e instanceof SyntaxError?"Invalid JSON.":e.message));
+  }finally{
+    importing=false;
+    if(!series)$("progress").textContent="Ready to run.";
+    controls();
+  }
+};
 async function run(){
   const active=series;
   if(active.running||active.busy||complete())return;
@@ -285,7 +312,7 @@ function firstSeries(){
 }
 $("series-form").onsubmit=e=>{
   e.preventDefault();
-  if(!catalog)return;
+  if(!catalog||importing)return;
   if(!series){firstSeries();return}
   if(series.running){series.running=false;controls();return}
   run();

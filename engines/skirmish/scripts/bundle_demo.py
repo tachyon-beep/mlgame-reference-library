@@ -94,13 +94,20 @@ Click Play to decision to run that battle live and pause on the chosen action.
 
 With the default lineup, Try Veteran's openings offers three live examples:
 B1 takes the stairs, takes the ladder or holds immediately. Select one and
-use Start & step to see it happen.
+use Start & step to see it happen. Find a moment can also locate stairs,
+a ladder or a Hold with a move available during a fresh game.
 
 In Match series, Download results saves the finished fixtures and model
 identities. To verify an exported series from the default lineup, run
 
     python3 demo.py --verify-series results.json
 
+To run a two-seed comparison without opening a browser, use
+
+    python3 demo.py --lineup midpoints --series regular upper_midpoint --seed 876430005 --seeds 2 --output series.json
+
+Launch the same lineup, open Match series and choose Open results to verify and
+inspect the exported games. You can resume a partial export from its next seed.
 For custom matchups, also supply the original checkpoint options.
 
 For a live two-decision comparison, leave Reference west, enter seed

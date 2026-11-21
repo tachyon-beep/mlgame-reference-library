@@ -30,3 +30,6 @@
 .fixture details a{color:var(--lime);white-space:nowrap;text-underline-offset:2px}
 @media(max-width:900px){#series-form{grid-template-columns:repeat(2,minmax(0,1fr))}.run-controls{grid-column:1/-1;justify-self:start}.series-setup{padding:16px}.fixture-games{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.series-intro{font-size:13px;margin-top:0}.summaries{gap:6px}.summary-card{padding:10px}.summary-head{display:block}.series-rate{font-size:26px}.summary-record{gap:5px;font-size:10px}.summary-total{font-size:10px}.series-rate small{display:block;margin:2px 0 4px}.game-result{padding:8px}.series-setup{padding:12px}.fixtures-heading{gap:3px}.fixtures-heading p{width:100%}.summary-metrics{margin:5px 0}.metric-note{font-size:12px}}
+
+.series-status{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.series-status #progress{flex:1;margin:0}

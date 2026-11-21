@@ -46,6 +46,13 @@ Once a seed finishes, **Download results** saves the completed four-game fixture
 
     python3 demo.py --verify-series path/to/results.json
 
+To run the same comparison from a terminal and open it later in the spectator::
+
+    python3 demo.py --lineup midpoints --series regular upper_midpoint --seed 876430005 --seeds 2 --output results.json
+    python3 demo.py --lineup midpoints
+
+Open **Match series** and select **Open results**. The server replays the saved games against the installed policies before showing their standings and live links. A partial series opens paused and can resume at its next seed. Without ``--output``, the command prints portable JSON to standard output.
+
 For a custom team or opponent, supply the same checkpoint options you used to launch the series. Each completed game is played again on verification. The export contains model fingerprints. Keep the original checkpoint files with it when moving the experiment to another machine. If only unused models differ between installations, add ``--participants-only`` to check the Reference and both selected opponents against their recorded weights and source-pack hashes. This mode still replays every completed game and requires provenance for all three participants.
 
 On 64 fresh generated arenas, the same Reference played 3,072 games per opponent with both starting sides represented. Rookie won 6.5%, Regular 24.9% and Veteran 40.7%. Counting draws as half a point, their scores were 38.0%, 54.8% and 67.4%. The stronger tier did not always lead on an individual map. The `generated-arena study <experiments/workshop_v2_tiers/README.rst>`_ includes the paired results and uncertainty.
@@ -62,7 +69,7 @@ Three live examples to present
 
 Use the default rules v5 and leave Reference on its usual west side. A link ending in ``/?opponent=veteran&seed=269000061`` prefills the battle. Click **Fight** for autoplay. From the opening screen, **Start & step** plays exactly one decision and pauses. Click **Step** to show the second decision on cue.
 
-* **Same model, three choices.** In the standard viewer, expand **Try Veteran’s openings** and choose an example. The link selects Veteran with Reference west. B1 starts at the East gate with the same legal choices and action probabilities in all three openings. On **641000031** B1 takes the stairs on its second action. On **641000084** it takes the ladder on its second action. On **641000035** it holds position immediately. Use **Start & step** and **Step** to show the choices live. In **Inspect decision**, Veteran gave the sampled stair move 13.9% on its turn, the ladder move 9.0% on its turn, and the opening Hold 6.7%. Each percentage describes a particular action from that position. Select **Movement trail** and B1 to follow its path.
+* **Same model, three choices.** In the standard viewer, expand **Try Veteran’s openings** and choose an example. The link selects Veteran with Reference west. B1 starts at the East gate with the same legal choices and action probabilities in all three openings. On **641000031** B1 takes the stairs on its second action. On **641000084** it takes the ladder on its second action. On **641000035** it holds position immediately. Use **Start & step** and **Step** to show the choices live. In **Inspect decision**, Veteran gave the sampled stair move 13.9% on its turn, the ladder move 9.0% on its turn, and the opening Hold 6.7%. Each percentage describes a particular action from that position. Select **Movement trail** and B1 to follow its path. On a fresh random opening, **Find a moment** can advance to the next stair traversal, ladder traversal, or Hold by a fighter who could still move.
 * **Same opening, different models.** Use seed **269000028** for both Rookie and Veteran. On decision one both move B2 to the east quay. On decision two Rookie takes the ladder and Veteran walks to the East barricade. Compare the models in **Inspect decision** while the board and legal choices still agree.
 * **A learned combat choice.** Play Veteran seed **241000002**. At decision **37**, B1 successfully reloads its empty rifle. At **38**, B1 uses the remaining action to shoot and seriously injures A1. **Find a moment** advances live to the next matching event. The alternative probabilities under **Inspect decision** come from scoring that same pre-action state.
 
@@ -139,7 +146,7 @@ To produce a new compatible pack, run ``python3 -m experiments.ammo_v5 fit --wor
 
     python3 demo.py --rules-version 3 --checkpoint experiments/challenger-results/challenger.json
 
-The loader reads format-1 JSON containing ``rules_version``, the engine’s ordered ``features`` list and ``policies``, an object that maps each key to an object with a numeric ``weights`` array. Each selected model needs one finite weight per feature. Pack size is limited to 2 MiB, and the sum of absolute weights must fit in a finite float. If a pack has multiple keys, starting without ``--policy-key`` lists the choices. The server reads the pack once at startup. A saved replay embeds its weights and can be reopened without the pack. Continuing a partial match requires the matching installed models and rules.
+The loader reads format-1 JSON containing ``rules_version``, the engine’s ordered ``features`` list and ``policies``, an object that maps each key to an object with a numeric ``weights`` array. Each selected model needs one weight per feature, representable as a finite Python float. The maximum pack size is 2 MiB. If a pack has multiple keys, starting without ``--policy-key`` lists the choices. The server reads the pack once at startup. A saved replay embeds its weights and can be reopened without the pack. Continuing a partial match requires the matching installed models and rules.
 
 Watch an external learner
 -------------------------

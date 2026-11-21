@@ -434,6 +434,38 @@ def _series_equal(left, right):
     return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(right, sort_keys=True, allow_nan=False)
 
 
+def _series_seed_plan(first, planned):
+    match_seed(first)
+    if type(planned) is not int or not 1 <= planned <= MAX_SERIES_SEEDS:
+        raise ValueError(f"Expected 1 to {MAX_SERIES_SEEDS} planned seeds")
+    match_seed(first + planned - 1)
+    return range(first, first + planned)
+
+
+def _series_standings(opponents, fixtures):
+    standings = {key: {"wins": 0, "draws": 0, "losses": 0} for key in opponents}
+    counts = {"opponent": "wins", None: "draws", "reference": "losses"}
+    for fixture in fixtures:
+        for game in fixture["games"]:
+            standings[game["opponent"]][counts[game["winner"]]] += 1
+    return standings
+
+
+def play_series(models, catalog, opponents, first, planned=1):
+    """Play the viewer's fixed-board, both-seat fixtures and return its portable results document."""
+    _fixture_opponents(opponents, models)
+    seeds = _series_seed_plan(first, planned)
+    identity = catalog["series_identity"]
+    fixtures = [dict(play_fixture(models, opponents, seed, catalog["rules_version"]), series_identity=identity)
+                for seed in seeds]
+    return {"format": "underhive-series-v1", "arena": "demo", "rules_version": catalog["rules_version"],
+            "lineup": catalog["lineup"], "series_identity": identity, "first_seed": first,
+            "planned_seeds": planned, "completed_seeds": len(fixtures),
+            "completed_games": sum(len(f["games"]) for f in fixtures), "opponents": opponents,
+            "policies": {k: catalog["policy_provenance"][k] for k in ["reference", *opponents]},
+            "standings": _series_standings(opponents, fixtures), "fixtures": fixtures}
+
+
 def _series_policies(recorded, opponents, catalog):
     ids = ["reference", *opponents]
     if not isinstance(recorded, dict) or set(recorded) != set(ids):
@@ -464,8 +496,7 @@ def _series_policies(recorded, opponents, catalog):
     return unrecorded
 
 
-def verify_series(document, rules_version=None, lineup=None, *, participants_only=False, **lineup_options):
-    """Replay a v1 viewer export, including every completed game's terminal outcome."""
+def _series_release(document, rules_version, lineup):
     if not isinstance(document, dict) or document.get("format") != "underhive-series-v1":
         raise ValueError("Expected an underhive-series-v1 results export")
     rules, name = document.get("rules_version"), document.get("lineup")
@@ -475,10 +506,20 @@ def verify_series(document, rules_version=None, lineup=None, *, participants_onl
         raise ValueError("Unknown series lineup")
     if (lineup is not None and lineup != name) or (rules_version is not None and rules_version != rules):
         raise ValueError("Selected lineup or rules version differs from the series")
-    first, planned = match_seed(document.get("first_seed")), document.get("planned_seeds")
-    if type(planned) is not int or not 1 <= planned <= MAX_SERIES_SEEDS:
-        raise ValueError(f"Expected 1 to {MAX_SERIES_SEEDS} planned seeds")
-    match_seed(first + planned - 1)
+    return rules, name
+
+
+def verify_series(document, rules_version=None, lineup=None, *, participants_only=False, **lineup_options):
+    """Replay a portable series using the requested checkpoint files."""
+    rules, name = _series_release(document, rules_version, lineup)
+    models, catalog = lineup_for(rules, name, **lineup_options)
+    return _verify_series_fixtures(document, models, catalog, participants_only=participants_only)
+
+
+def _verify_series_fixtures(document, models, catalog, *, participants_only=False):
+    rules = catalog["rules_version"]
+    first, planned = document.get("first_seed"), document.get("planned_seeds")
+    seeds = _series_seed_plan(first, planned)
     fixtures = document.get("fixtures")
     if not isinstance(fixtures, list) or not 1 <= len(fixtures) <= planned:
         raise ValueError("Expected at least one completed fixture within the seed plan")
@@ -490,7 +531,6 @@ def verify_series(document, rules_version=None, lineup=None, *, participants_onl
     recorded_identity = document.get("series_identity")
     if not isinstance(recorded_identity, str) or not re.fullmatch(r"[0-9a-f]{64}", recorded_identity):
         raise ValueError("Expected a lowercase SHA-256 digest for the recorded series identity")
-    models, catalog = lineup_for(rules, name, **lineup_options)
     if not participants_only and recorded_identity != catalog["series_identity"]:
         raise ValueError("Installed checkpoints differ from the recorded series; select matching checkpoint flags")
     opponents = _fixture_opponents(document.get("opponents"), models)
@@ -498,9 +538,7 @@ def verify_series(document, rules_version=None, lineup=None, *, participants_onl
     if participants_only and unrecorded:
         raise ValueError("Participant-only verification requires recorded source pack digests for " +
                          ", ".join(unrecorded))
-    standings = {key: {"wins": 0, "draws": 0, "losses": 0} for key in opponents}
-    for index, fixture in enumerate(fixtures):
-        seed = first + index
+    for seed, fixture in zip(seeds, fixtures):
         if (not isinstance(fixture, dict) or not _series_equal(fixture.get("seed"), seed)
                 or not _series_equal(fixture.get("rules_version"), rules)
                 or fixture.get("series_identity") != recorded_identity):
@@ -513,8 +551,6 @@ def verify_series(document, rules_version=None, lineup=None, *, participants_onl
             key, side = expected["opponent"], expected["reference_side"]
             if not _series_equal(observed, expected):
                 raise ValueError(f"Game differs at seed {seed}, opponent {key}, Reference seat {side}")
-            metric = {None: "draws", "opponent": "wins", "reference": "losses"}[expected["winner"]]
-            standings[key][metric] += 1
         if "first_differences" in fixture:
             recorded = fixture["first_differences"]
             if not isinstance(recorded, list) or len(recorded) != 2:
@@ -525,7 +561,7 @@ def verify_series(document, rules_version=None, lineup=None, *, participants_onl
                     expected = {k: v for k, v in expected.items() if k != "actions"}
                 if not _series_equal(observed, expected):
                     raise ValueError(f"First different decision disagrees at seed {seed}, Reference seat {side}")
-    if not _series_equal(document.get("standings"), standings):
+    if not _series_equal(document.get("standings"), _series_standings(opponents, fixtures)):
         raise ValueError("Opponent win/draw/loss counts differ from the replayed games")
     result = {"completed_games": 4 * finished, "completed_seeds": finished, "planned_seeds": planned,
               "unrecorded_source_packs": unrecorded}
@@ -679,6 +715,11 @@ class Handler(BaseHTTPRequestHandler):
             if asset is not None:
                 return self.send_bytes(200, *asset)
         if self.command == "POST":
+            if parts == ["api", "series", "verify"]:
+                document = self.request_body(limit=MAX_SERIES_BYTES)
+                catalog = self.server.catalog
+                _series_release(document, catalog["rules_version"], catalog["lineup"])
+                return self.respond(_verify_series_fixtures(document, self.server.models, catalog))
             if parts == ["api", "series", "fixture"]:
                 return self.respond(self.server.series_fixture(self.request_body(limit=MAX_SERIES_BYTES)))
             if len(parts) == 3 and parts[:2] == ["api", "replays"] and parts[2] in ("inspect", "continue"):
@@ -729,10 +770,13 @@ def main():
     parser.add_argument("--observation", type=int, metavar="N",
                         help="with --verify, export the public Gymnasium observation before decision N")
     mode.add_argument("--play", metavar="OPPONENT", help="play a complete live match in the terminal")
-    parser.add_argument("--seed", type=int, help="match seed for --play")
+    mode.add_argument("--series", nargs=2, metavar=("OPPONENT_A", "OPPONENT_B"),
+                      help="play both opponents against Reference from both seats and export the series as JSON")
+    parser.add_argument("--seed", type=int, help="match seed for --play or first seed for --series")
+    parser.add_argument("--seeds", type=int, metavar="COUNT", help="number of consecutive seeds in --series (default 1)")
     parser.add_argument("--arena", help="layout for --play, e.g. demo or workshop-v1-27")
     parser.add_argument("--reference-side", type=int, choices=(0, 1), help="start Reference on west (0) or east (1)")
-    parser.add_argument("--output", type=Path, metavar="FILE.json", help="write a new replay or observation")
+    parser.add_argument("--output", type=Path, metavar="FILE.json", help="write a new replay, observation or series file")
     args = parser.parse_args()
     if args.policy_key is not None and args.checkpoint is None:
         parser.error("--policy-key requires --checkpoint")
@@ -744,10 +788,16 @@ def main():
         parser.error("--verify uses the weights embedded in the replay")
     if args.observation is not None and not args.verify:
         parser.error("--observation requires --verify REPLAY.json")
-    if args.output and not args.play and args.observation is None:
-        parser.error("--output requires --play or --verify with --observation")
-    if not args.play and any(x is not None for x in (args.seed, args.arena, args.reference_side)):
-        parser.error("match settings require --play")
+    if args.output and not (args.play or args.series) and args.observation is None:
+        parser.error("--output requires --play, --series or --verify with --observation")
+    if args.seeds is not None and not args.series:
+        parser.error("--seeds requires --series")
+    if args.seed is not None and not (args.play or args.series):
+        parser.error("--seed requires --play or --series")
+    if not args.play and (args.arena is not None or args.reference_side is not None):
+        parser.error("--arena and --reference-side require --play; series use the fixed demo arena and both seats")
+    if args.series and args.port is not None:
+        parser.error("--port is for the viewer server and cannot be used with --series")
     if args.verify:
         try:
             with args.verify.open("rb") as source:
@@ -792,11 +842,34 @@ def main():
         return
     args.rules_version = args.rules_version or LIVE_RULES_VERSION
     args.lineup = args.lineup or "tiers"
-    if args.play:
+    if args.play or args.series:
         try:
             models, catalog = lineup_for(args.rules_version, args.lineup, **lineup_options)
         except ValueError as error:
             parser.error(str(error))
+    if args.series:
+        try:
+            if args.output and args.output.exists():
+                raise FileExistsError(f"Output already exists: {args.output}")
+            first = secrets.randbits(48) if args.seed is None else args.seed
+            planned = 1 if args.seeds is None else args.seeds
+            if "local" in args.series and "local_opponent" not in catalog:
+                raise ValueError("The local opponent requires --checkpoint")
+            opponents = [catalog["local_opponent"] if key == "local" else key for key in args.series]
+            report = play_series(models, catalog, opponents, first, planned)
+            result = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+            if len(result.encode("utf-8")) > MAX_SERIES_BYTES:
+                raise ValueError(f"Series exceeds the {MAX_SERIES_BYTES} byte verifier limit")
+            if args.output:
+                with args.output.open("x", encoding="utf-8", newline="\n") as stream:
+                    stream.write(result)
+                print(f"Saved {report['completed_games']} games to {args.output}")
+            else:
+                print(result, end="")
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"Could not run series: {error}\n")
+        return
+    if args.play:
         if args.play == "local" and args.checkpoint:
             args.play = catalog["local_opponent"]
         names = [p["id"] for p in catalog["opponents"]]

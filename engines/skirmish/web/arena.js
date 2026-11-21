@@ -504,13 +504,21 @@ async function nextLiveFrame(id,after){
   if(data.sequence!==after+1||!data.event)throw new Error("Unexpected live decision cursor");
   return {state:data.state,event:data.event,legal:data.legal,choices:data.choices};
 }
-function isMoment(event,type){
+function isMoment(frame,type){
+  const event=frame.event;
   if(!event)return false;
+  if(type==="stairs"||type==="ladder"){
+    return (event.kind==="move"||event.kind==="crawl")&&event.route===type;
+  }
+  if(type==="mobile-hold"){
+    return event.kind==="hold"&&frame.legal?.some(action=>same(action.fighter,event.fighter)&&
+      (action.kind==="move"||action.kind==="crawl"));
+  }
   if(type==="injury")return event.injuries?.some(injury=>injury.source==="shot");
   if(type==="recovery")return event.kind==="choose_injury";
   if(type==="empty")return event.ammo?.firepower===1&&event.ammo.passed===false;
   if(type==="reload")return event.kind==="reload";
-  return event.removed!=null;
+  return type==="removal"&&event.removed!=null;
 }
 function cancelMomentSearch(){
   if(!momentSearch)return;
@@ -529,7 +537,7 @@ async function findMoment(linked=null){
   const type=$("moment-type").value;
   const eventLabel=linked?"Linked action":$("moment-type").selectedOptions[0].textContent;
   const progress=$("moment-progress");
-  const wanted=(frame,index)=>linked?index===linked.number:isMoment(frame.event,type);
+  const wanted=(frame,index)=>linked?index===linked.number:isMoment(frame,type);
   function inspect(index){
     const ev=match.frames[index].event;
     if(linked&&(linked.choice&&JSON.stringify([ev.fighter,ev.kind,ev.target])!==linked.choice||

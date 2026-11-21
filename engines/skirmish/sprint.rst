@@ -10,6 +10,8 @@ The sprint resumed after the afternoon pause. To reproduce the current presentat
 
 For the five-difficulty rehearsal, use http://127.0.0.1:8791 on the sprint host or launch ``python3 demo.py --lineup midpoints`` locally. The registered 8,960-game comparison placed both new policies between their neighbors on opponent score against Reference, on the fixed board and across 24 Workshop layouts. Averaging the weights needed no training. The upper midpoint and Regular take visibly different routes at decision two of seed 876430005. The `study and reproduction <experiments/midpoint_v5/README.rst>`_ include the matching live links.
 
+The current offline archives also support preparing a comparison from a terminal with ``--series`` and loading it into **Match series → Open results**. The viewer verifies every saved game, preserves an open comparison if an import fails, and can resume an unfinished series at the next seed. The route search can stop on a Hold only when that fighter could still move.
+
 For the remaining observation window, the sprint host records one completed game per line in the following files. The standard run uses ``/tmp/necro-soak-resumed-20261121.jsonl``, the first Gym segment uses ``/tmp/necro-gym-soak-resumed-20261121.jsonl``, and the browser uses ``/tmp/necro-browser-endurance-resumed-20261121.jsonl``. The Gym continuation uses ``/tmp/necro-gym-soak-resumed2-20261121.jsonl``. The scheduled end of monitoring is 11:05 UTC, leaving 12 minutes to verify logs, portable archives and the private remote before handoff.
 
 Resumed at 3:32 pm AEDT
