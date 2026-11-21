@@ -78104,7 +78104,7 @@
       ],
       "choice": "Spend a once-per-activation action.",
       "check": "Test reasoning.",
-      "effect": "A pass disables the generators until this round ends. While active, moving between two generators or ending an action within 1 inch of one suppresses the affected unit, ends its activation and inflicts D3 hits at strength 4, penetration 0 and damage 1, with automatic wounding on a natural 6 to hit. The generators on the tile obstruct sight. The recommended open-board layout groups generators in pairs. There is no maximum number.",
+      "effect": "A pass disables the generators until this round ends. While active, moving between two generators or ending an action within 1 inch of one suppresses the affected unit, ends its activation and inflicts D3 hits at strength 4, penetration 0 and damage 1, using the automatic-wound-on-hit property. This hazard gives hits directly, so no hit roll can trigger that property. The generators on the tile obstruct sight. The recommended open-board layout groups generators in pairs. There is no maximum number.",
       "exceptions": [
         "On an open board an adjacent control can substitute for a missing console."
       ],
@@ -78114,7 +78114,8 @@
         "t.suppressed",
         "m.characteristic_check",
         "m.impact_wound",
-        "m.dice_three"
+        "m.dice_three",
+        "m.profile_automatic_wound_on_hit"
       ],
       "context": "optional_environment"
     },
