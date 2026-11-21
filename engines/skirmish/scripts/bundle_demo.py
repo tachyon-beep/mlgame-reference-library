@@ -91,6 +91,17 @@ against Reference. Each setting played 1,024 games across both seats. The
 five-step result applies to the presentation arena. On the pooled Workshop
 layouts the last increase was uncertain.
 
+To try a difficulty calibrated for one outright opponent win in four, run
+
+    python3 scale_checkpoint.py experiments/middle_v5/results/policies.json --policy-key veteran --scale 0.35 --output veteran-035.json
+    python3 demo.py --add-opponent Calibrated veteran-035.json
+
+Choose Calibrated in Match setup. With Reference west, seed 856240000 sends
+B1 to Sump on decision nine. The first calibration, ×0.40, missed the target
+band. On fresh seeds, ×0.35 won 1,019 of 4,096 games against Reference across
+both deployments (24.88%, paired 95% interval 23.56–26.17%). Draws count
+separately. This measurement applies to this Reference and presentation board.
+
 To try the Rookie, Regular and Veteran lineup, run
 
     python3 demo.py
