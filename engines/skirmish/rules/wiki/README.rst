@@ -5,12 +5,12 @@ Use `coverage.csv <coverage.csv>`_ to choose the next question for the private r
 
 Read the `offline guide <reader.md>`_ directly in this private checkout. It carries the saved reader Page’s title, section order and text. For each Page update, confirm the canonical saved blocks, refresh the offline guide, and run ``python scripts/wiki_check.py rules/wiki/reader.md`` with the PDF text extractor installed. Keep the Page title as the sole level-one Markdown heading and render its sections one level beneath it.
 
-The corpus inventory was established at commit `ff62561`. The latest Page readback contains 13 headings in 48 blocks. It has **32 reader questions**. Eight are published within the scope stated, four are partly answered and 20 are pending. The 12 questions with published material touch 35 named mechanics. For example, the worked shot uses equal strength and resistance; the rest of the strength comparison is still queued. A reference to a mechanic does not establish full treatment of that record or of its context.
+The corpus inventory was established at commit `ff62561`. The latest Page readback contains 14 headings in 54 blocks. It has **32 reader questions**. Eight are published within the scope stated, four are partly answered and 20 are pending. The 12 questions with published material touch 39 named mechanics. For example, the worked shot uses equal strength and resistance; the rest of the strength comparison is still queued. A reference to a mechanic does not establish full treatment of that record or of its context.
 
 Choosing the next chapter
 -------------------------
 
-Next, work an example of the morale and flight checks introduced in the two-side round entry. The sight chapter now covers both board methods and ordinary target choice. Close contact and setup follow. The opening now covers two-side priority and ties. Multiplayer priority and group activation remain separate work.
+The morale example now shows how an individual can panic before its side fails a morale test, and how a later flight check can remove a unit. Next address voluntary withdrawal and escape from contact, then work through close contact and setup. Keep special cases separate from the ordinary procedure.
 
 Work one question, or a narrower part of it, per entry. For a large pending group, pick a single practical decision and give it its own row before drafting. For instance, separate market access from paying for an item, and separate an encounter’s deployment from its scoring. Keep optional choices, historical formats and unsettled interpretations tied to their conditions.
 

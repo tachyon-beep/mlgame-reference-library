@@ -95,3 +95,15 @@ Apply all the injury dice. Each 1 or 2 costs one resistance. A 3, 4 or 5 incapac
 After morale and before rally, an incapacitated unit still lying on the board gets a recovery roll. Suppression by itself does not trigger one. Ordinarily the unit rolls one injury die. Before rolling, its side may choose one friendly helper within one inch. The helper must be upright, outside close contact and available to help. It can assist once in this end phase. Assistance adds a die. The recovering side keeps one result and discards the others. Some equipment adds more dice.
 
 **Try it.** An eligible circle helps the square. The dice show a 6 and a 1. Which would you keep? With two resistance left, the square can keep the 1, spend one resistance and replace its incapacitation marker with a suppression marker. A 3, 4 or 5 would leave it incapacitated. A 6 would remove it. If the square had only one resistance left, even the 1 would remove it.
+
+## Does a loss make my other counters leave
+
+When an ally becomes incapacitated or is taken off as a casualty, measure 3 inches from that ally. Each friendly counter within reach checks its own composure immediately, even if it is down, unless it has an immunity. For each check, measure again from the counter rolling. Add 1 to its two dice for every other friendly counter within 3 inches that is still on the board and is neither panicked nor incapacitated. Meeting the composure rating is enough.
+
+Say a circle is standing free when a nearby ally falls incapacitated. Its composure is 7. A suppressed square beside the circle still contributes 1. Dice of 3 and 3 give 7, so the circle holds. With 2 and 3 it would get 6 and panic. If newly panicked, the circle loses its ready marker if it has one and immediately makes its compulsory panic move. It stays in play.
+
+At the start of the end phase, a side with at least one counter incapacitated or removed as a casualty checks collective morale. Suppose five started and there is now one in each category. Add two to one die. A 3 gives 5 and holds. A 4 gives 6, exceeding the starting five. This flags the side for flight checks for the rest of the battle. Nobody leaves on this roll.
+
+After recovery, you may try to rally each panicked counter. Roll two dice with the same nearby support bonus, using the positions and conditions now. Meeting composure clears that counter’s panic. The side’s morale flag persists.
+
+At the start of each later action phase, before anyone activates, resolve flagged sides in priority order. Each deployed counter, even one that is down, must meet composure on two dice or leave immediately. A commander who passes its own roll gives friends within 12 inches an automatic pass. A deputy who passes its own roll covers ordinary friends within 6 inches, excluding commanders and other deputies. Measure these distances around solid barriers. For example, a commander with composure 7 rolls 3 and 4. A deputy exactly 12 inches away stays automatically. A counter 1 inch beyond that deputy and 13 from the commander still rolls for itself. The deputy never rolled, so it cannot pass the benefit onward.
