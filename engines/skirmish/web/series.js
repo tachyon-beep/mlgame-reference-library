@@ -336,19 +336,20 @@ async function initialize(){
       throw new Error("The server could not identify the installed series checkpoints and rules.");
     }
     catalog=data;
+    const named=catalog.named_opponents??[];
     showReferenceCheckpoint($("reference-checkpoint"),catalog.reference.checkpoint);
     if(catalog.rules_version)$("rules-version").textContent="Rules v"+catalog.rules_version;
-    if(catalog.lineup==="gym"&&catalog.study&&!catalog.local_opponent){
+    if(catalog.lineup==="gym"&&catalog.study&&!catalog.local_opponent&&!named.length){
       document.querySelector(".series-intro").textContent="Compare the same Gymnasium learner before and after "+
         catalog.study.training_games_per_replica.toLocaleString("en-US")+" training games. Each seed plays four games against Reference, with each checkpoint taking both sides of the arena.";
-    }else if(catalog.lineup==="scales"&&!catalog.local_opponent){
+    }else if(catalog.lineup==="scales"&&!catalog.local_opponent&&!named.length){
       const parent=catalog.opponents[0].weight_parent;
       document.querySelector(".series-intro").textContent="Compare two weight settings of the same trained "+parent+
         " policy. Each seed plays four live games against "+catalog.reference.label+", with each setting taking both sides of the arena.";
     }
     for(const [index,id] of ["opponent-one","opponent-two"].entries()){
       $(id).replaceChildren(...data.opponents.map(p=>new Option(p.label,p.id)));
-      $(id).value=data.opponents[index===0?0:data.opponents.length-1].id;
+      $(id).value=named.length>=2?named[index]:data.opponents[index===0?0:data.opponents.length-1].id;
     }
     $("progress").textContent="Ready to run.";restoreSeries();controls();
   }catch(e){$("progress").textContent="";error(e.message)}

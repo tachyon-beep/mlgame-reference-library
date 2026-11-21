@@ -38,6 +38,7 @@ async function run(){
         await go.waitFor();await go.focus();await page.keyboard.press("Enter");
         await page.waitForFunction(()=>document.querySelector("#decisions").open&&document.querySelector("#count").textContent==="2");
         assert.equal(await page.locator("#caption-action").innerText(),expected);
+        assert.equal(await page.locator("#caption-alternatives").innerText(),i===0?"Could move or aim.":"");
         const replayURL=url(await page.locator("#replay").getAttribute("href"));
         const game=await(await page.request.get(replayURL)).json();
         assert.equal(game.seed,11);assert.equal(game.reference_side,0);

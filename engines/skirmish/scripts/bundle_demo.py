@@ -173,6 +173,14 @@ This archive also includes the frozen Gym lineup. With NumPy already available
 
     python3 demo.py --lineup gym
 
+To compare two checkpoints you supply against the same Reference, run
+
+    python3 scale_checkpoint.py experiments/external_gym/results/actors.json --policy-key 516101:trained --scale 0.5 --output gym-half.json
+    python3 demo.py --add-opponent linear-half experiments/policy_scale_v5/results/policies.json 0.5 --add-opponent gym-half gym-half.json
+
+Open Match series to play both opponents from both deployments. At seed 11 with
+Reference west, B1 takes different first steps with the two half-scale models.
+
 Choose Initial weights or Trained weights to watch the same network before or
 after training play against Reference. Gymnasium is optional for spectators.
 """

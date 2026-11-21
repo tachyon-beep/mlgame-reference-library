@@ -14,5 +14,5 @@ Training arena variations,First demo,"Three small training arenas share terrain 
 Arena generalization check,First demo,"Evaluate frozen checkpoints on two unseen layouts with starting sides swapped. Check the separate fixed demo layout after training and checkpoint selection."
 Visible movement choices,First demo,"Let each policy choose among legal actions, including staying in position when permitted. Show the acting fighter and its movement or decision to hold position so spectators can compare choices across battles."
 Day-long spectator ladder,For but not with,"Future event format in which matches run throughout the day and spectators can choose a team to support as the day progresses."
-Side-swapped match series,Demonstration,Each seed runs Rookie and Veteran against Reference from both sides. Each result links to an exact live start.
+Side-swapped match series,Demonstration,Each seed runs two selected policies against the same Reference from both seats. Both policies can come from developer-supplied checkpoints. Each result links to an exact live start.
 Empty rifles and Reload,Optional v5 release,An observable choice between reloading now and taking another action tests whether a team policy learns a new rule through game results.

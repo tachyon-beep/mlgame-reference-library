@@ -1,6 +1,7 @@
 """Run a viewer check on a temporary loopback server containing the current build.
 
 Usage: python3 scripts/browser_check.py web/tests/replay.cjs /path/to/complete-replay.json
+Use -- before the check path after a final --add-opponent NAME PATH [KEY] option.
 Playwright is required only for browser checks. Optional environment variables
 PLAYWRIGHT_MODULE and CHROMIUM_PATH select an existing installation.
 """
@@ -26,6 +27,8 @@ def main():
     parser.add_argument("--lineup", choices=LINEUPS, default="tiers")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--policy-key")
+    parser.add_argument("--add-opponent", dest="add_opponents", action="append", nargs="+", default=[],
+                        metavar="ARG", help="NAME PATH [KEY] adds a named local checkpoint; repeat for more")
     parser.add_argument("--reference-checkpoint", type=Path)
     parser.add_argument("--reference-key")
     parser.add_argument("--quiet-http", action="store_true", help="Suppress per-request access lines during long runs")
@@ -34,7 +37,8 @@ def main():
     args = parser.parse_args()
     with Server(("127.0.0.1", 0), rules_version=args.rules_version, lineup=args.lineup,
                 checkpoint=args.checkpoint, policy_key=args.policy_key,
-                reference_checkpoint=args.reference_checkpoint, reference_key=args.reference_key) as server:
+                reference_checkpoint=args.reference_checkpoint, reference_key=args.reference_key,
+                add_opponents=args.add_opponents) as server:
         if args.quiet_http:
             server.RequestHandlerClass = QuietRequests
         thread = Thread(target=server.serve_forever, daemon=True)

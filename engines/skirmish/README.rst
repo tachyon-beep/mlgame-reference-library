@@ -3,6 +3,11 @@ Underhive policy arena
 
 Swap the opponent model and watch two gangs play a live, simplified Necromunda Stand-Off. Every tier controls two fighters with the same movement, observation, dice and combat rules. Only the learned policy weights change.
 
+Watch a live opening
+--------------------
+
+Run ``python3 demo.py --lineup scales`` and open the address it prints. Under **Compare two live openings**, choose ×0 and click **Play to decision 2**. Repeat with ×1 from the opening screen. Watch B1 at East quay. Both teams get the same five choices at decision two. The inspector shows how changing the weights changes the chance of advancing to East barricade. For an unfamiliar match, clear the seed and select **New fight**.
+
 Why this project exists
 -----------------------
 
@@ -22,13 +27,6 @@ For a new session that should wait for the program owner, paste this prompt::
     any active jobs, and the next open decision. Stay read-only and wait for my "go"
     before starting agents, training, edits or jobs.
 
-To compare the candidate with Veteran from a fresh checkout, run these commands from the repository root with Python 3.10 or newer::
-
-    python3 scripts/requirements_check.py
-    python3 demo.py --checkpoint experiments/local_checkpoint_v5/results/candidate.json
-
-Open the address printed by the launcher, leave Reference in the west, enter seed **3970000002** and click **Fight**. The local candidate wins that opening and Veteran draws. On **3970000000**, Veteran wins and the candidate loses. The `paired evaluation <experiments/local_checkpoint_v5/README.rst>`_ gives the aggregate results and reproduction commands. To inspect the rules independently, open the `offline review <rules/neutral/review.html>`_ from the local checkout and follow a page citation.
-
 Run a battle
 ------------
 
@@ -38,7 +36,7 @@ For a second laptop, extract ``dist/stand-off-demo.zip`` and run ``python3 demo.
 
 Select an opponent and click **Fight**. Leave the seed blank for a fresh match, enter a number for a repeatable opening, or click **Use last** before swapping the opponent. The presentation board has fixed deployment positions. The seed reproduces the dice and policy draws. Once two models choose different actions, their battles can consume different dice.
 
-Pause or single-step to see each fighter's stance. Click a previous decision in the action feed to see the policy's action probabilities before it acted, with its sampled choice marked. **Save replay** exports the match so far. The file includes the rules version, model weights, legal choices, probabilities, rolls and resulting states. Verify it with ``python3 demo.py --verify path/to/replay.json``. Historical matches retain the observation schema and rules that produced them. The server retains the 32 most recently used matches in memory.
+Pause or single-step to see each fighter's stance. When a fighter holds, the caption names the other actions that fighter could take, or tells you that Hold was its only legal option. Click a previous decision in the action feed to see the policy's action probabilities before it acted, with its sampled choice marked. **Save replay** exports the match so far. The file includes the rules version, model weights, legal choices, probabilities, rolls and resulting states. Verify it with ``python3 demo.py --verify path/to/replay.json``. Historical matches retain the observation schema and rules that produced them. The server retains the 32 most recently used matches in memory.
 
 **Match series** opens a comparison on the same board. Each seed runs four complete games, matching two selected checkpoints against Reference from both deployment sides. The opening selection pairs Rookie with Veteran. In the recorded fixed-board sample, Veteran won more games in 357 of 381 four-seed windows, tied in 17 and won fewer in seven. See the `short-series analysis <experiments/live_routes_v5/README.rst#how-many-games-to-show>`_. Regular can take either opponent slot. Expand **First different decisions** under a seed to see both sampled actions and their outcomes from the same game state for each deployment. For example, recovering alone and asking a teammate for help can produce the same injury outcome. Linear policies and Gym actors use different random samplers, so identical action probabilities can still yield different choices. Follow **Inspect decision N**, then click **Play to decision N** to run the match live and pause on that exact choice. Pause between fixtures or open a result to play that exact seed, opponent and side live. Refreshing the same tab restores completed four-game fixtures when the installed rules and checkpoints match. Click **Resume** to continue at the first unfinished seed.
 
@@ -52,6 +50,12 @@ To run the same comparison from a terminal and open it later in the spectator::
     python3 demo.py --lineup midpoints
 
 Open **Match series** and select **Open results**. The server replays the saved games against the installed policies before showing their standings and live links. A partial series opens paused and can resume at its next seed. Without ``--output``, the command prints portable JSON to standard output.
+
+To compare two of your own checkpoints against one Reference, repeat ``--add-opponent NAME PATH [KEY]``. The following example needs NumPy and plays four live games per seed::
+
+    python3 demo.py --add-opponent linear-half experiments/policy_scale_v5/results/policies.json 0.5 --add-opponent gym-half experiments/gym_scale_v5/results/checkpoints/gym-scale-0.5.json --series linear-half gym-half --seed 11 --seeds 2 --output mixed-series.json
+
+Use the same two checkpoint options without the series arguments to launch the viewer. Open **Match series → Open results** and select decision one for seed 11 with Reference west. B1 walks to East quay under linear-half and to East stairwell under gym-half. Verification checks the recorded opponents’ model and source-file fingerprints even if the display names are unchanged.
 
 For a custom team or opponent, supply the same checkpoint options you used to launch the series. Each completed game is played again on verification. The export contains model fingerprints. Keep the original checkpoint files with it when moving the experiment to another machine. If only unused models differ between installations, add ``--participants-only`` to check the Reference and both selected opponents against their recorded weights and source-pack hashes. This mode still replays every completed game and requires provenance for all three participants.
 
@@ -146,6 +150,13 @@ With NumPy installed, a Gym network can also take the Reference seat. Set ``--re
 
 Watch your own linear checkpoint
 --------------------------------
+
+To compare the candidate with Veteran from a fresh checkout, run these commands from the repository root with Python 3.10 or newer::
+
+    python3 scripts/requirements_check.py
+    python3 demo.py --checkpoint experiments/local_checkpoint_v5/results/candidate.json
+
+Open the address printed by the launcher, leave Reference in the west, enter seed **3970000002** and click **Fight**. The local candidate wins that opening and Veteran draws. On **3970000000**, Veteran wins and the candidate loses. The `paired evaluation <experiments/local_checkpoint_v5/README.rst>`_ gives the aggregate results and reproduction commands.
 
 Load a saved training pack alongside the installed lineup. This example opens the actual v5 pack from the middle-checkpoint study and selects its Regular weights::
 

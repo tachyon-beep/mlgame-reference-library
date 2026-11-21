@@ -1,5 +1,5 @@
 // Run only through the temporary server in scripts/browser_check.py. Examples:
-// python3 scripts/browser_check.py --quiet-http web/tests/endurance.cjs -- --output /tmp/browser-smoke.jsonl --games 3 --interval 0
+// python3 scripts/browser_check.py --quiet-http --lineup scales web/tests/endurance.cjs -- --output /tmp/browser-smoke.jsonl --games 5 --interval 0 --reference-side 1
 // python3 scripts/browser_check.py --quiet-http web/tests/endurance.cjs -- --output /tmp/browser-soak.jsonl --until 2026-11-21T11:00:00Z --interval 180
 const assert=require("node:assert/strict");
 const fs=require("node:fs/promises");
@@ -9,7 +9,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
 const [base,...args]=process.argv.slice(2);
 const {values}=parseArgs({args,options:{
   output:{type:"string"},games:{type:"string"},until:{type:"string"},
-  interval:{type:"string",default:"180"},"first-seed":{type:"string",default:"461000000"}
+  interval:{type:"string",default:"180"},"first-seed":{type:"string",default:"461000000"},
+  "reference-side":{type:"string",default:"0"}
 }});
 const deadline=values.until?Date.parse(values.until):Infinity;
 const limit=values.games?Number(values.games):Infinity;
@@ -18,10 +19,10 @@ if(!values.output||!/^http:\/\/127\.0\.0\.1:\d+\/?$/.test(base)||
     Boolean(values.games)===Boolean(values.until)||!(interval>=0&&Number.isFinite(interval))||
     (values.games&&(!Number.isSafeInteger(limit)||limit<1))||
     (values.until&&(!/(Z|[+-]\d\d:\d\d)$/.test(values.until)||!(deadline>Date.now())||interval===0))||
-    !Number.isSafeInteger(firstSeed)||firstSeed<0){
+    !Number.isSafeInteger(firstSeed)||firstSeed<0||!["0","1"].includes(values["reference-side"])){
   throw new Error("Provide a fresh --output path, one positive --games or future zoned --until, an interval in seconds, and a loopback test server.");
 }
-const opponents=["rookie","regular","veteran"];
+const referenceSide=Number(values["reference-side"]);
 async function run(){
   const log=await fs.open(values.output,"wx");
   let browser,page,stopping=false,browserError,phase="launch",battle=0,seed,opponent;
@@ -41,10 +42,16 @@ async function run(){
     const cdp=await context.newCDPSession(page);
     await cdp.send("Performance.enable");
     phase="catalog";
-    await page.goto(base);
+    const response=await context.request.get(new URL("/api/policies",base).href);
+    assert.ok(response.ok());
+    const catalog=await response.json();
+    const opponents=catalog.opponents.map(row=>row.id);
+    assert.ok(opponents.length>0&&!opponents.includes("reference"));
+    assert.equal(new Set(opponents).size,opponents.length);
+    await page.goto(new URL("/?reference_side="+referenceSide,base).href);
     await page.waitForSelector("#fight:enabled");
     const ids=await page.locator("#opponent option").evaluateAll(options=>options.map(o=>o.value));
-    assert.deepEqual(ids.sort(),[...opponents].sort());
+    assert.deepEqual(ids,opponents);
     const round=page.locator("#round"),mode=page.locator("#mode"),result=page.locator("#result");
     const trail=page.getByLabel("Movement trail");
     const count=async()=>Number(await page.locator("#count").textContent());
@@ -108,7 +115,7 @@ async function run(){
       phase="verify export";
       const doc=await fetchReplay(replayPath);
       const n=await count(),final=doc.decisions.at(-1).state;
-      assert.equal(doc.seed,seed);assert.equal(doc.opponent,opponent);assert.equal(doc.decisions.length,n);
+      assert.equal(doc.seed,seed);assert.equal(doc.reference_side,referenceSide);assert.equal(doc.opponent,opponent);assert.equal(doc.decisions.length,n);
       assert.equal(final.done,true);assert.equal(Number(await round.textContent()),final.round);
       const [refName,oppName]=await Promise.all([page.locator("#ref-name").textContent(),page.locator("#opp-name").textContent()]);
       const expected=final.winner===null?"Draw"+(final.reason==="round_limit"?" · round limit":""):
@@ -129,7 +136,8 @@ async function run(){
       healthy();assert.equal(context.pages().length,1);
       const metrics=await cdp.send("Performance.getMetrics"),dom=await cdp.send("Memory.getDOMCounters");
       const heap=metrics.metrics.find(m=>m.name==="JSHeapUsedSize")?.value;
-      await record({battle:battle+1,seed,opponent,decisions:n,rounds:final.round,winner:final.winner,reason:final.reason,
+      await record({battle:battle+1,seed,opponent,lineup:catalog.lineup,reference_side:referenceSide,
+        model_sha256:catalog.policy_provenance[opponent].model_sha256,decisions:n,rounds:final.round,winner:final.winner,reason:final.reason,
         refresh:refreshed,reopen:reopened,present:presented,seconds:+((Date.now()-began)/1000).toFixed(2),
         heapMiB:heap===undefined?null:+(heap/1048576).toFixed(1),dom:await page.locator("*").count(),
         rendererNodes:dom.nodes,rendererDocuments:dom.documents});

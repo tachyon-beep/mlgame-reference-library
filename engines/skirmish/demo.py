@@ -31,6 +31,14 @@ MAX_REPLAY_DECISIONS = 512
 MAX_SERIES_BYTES = 1024 * 1024
 MAX_SERIES_SEEDS = 24
 LABELS = {"reference": "Reference", "rookie": "Rookie", "veteran": "Veteran"}
+# A replay can be inspected on a different lineup. These names must still identify
+# the same published role, model, or displayed label when its pack is absent.
+RESERVED_OPPONENT_NAMES = {
+    "reference", "opponent", "local", "local checkpoint", "local gym actor", "rookie", "regular", "veteran",
+    "lower_midpoint", "upper_midpoint", "lower midpoint", "upper midpoint", "initial", "trained",
+    "initial weights", "trained weights", "scale_0", "scale_25", "scale_50", "scale_75", "scale_100",
+    "constructor", "prototype",
+}
 STATIC_TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript",
                 ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ico": "image/x-icon"}
 
@@ -77,8 +85,33 @@ def dynamic_state(snapshot):
     return {k: v for k, v in snapshot.items() if k not in ("nodes", "edges")}
 
 
+def _add_named_opponents(models, catalog, specs):
+    # Match names are also displayed as labels and used as replay and browser keys.
+    used = RESERVED_OPPONENT_NAMES.copy()
+    for row in [catalog["reference"], *catalog["opponents"]]:
+        used.update((row["id"].casefold(), row["label"].casefold()))
+    for spec in specs:
+        if not isinstance(spec, (tuple, list)) or len(spec) not in (2, 3):
+            raise ValueError("--add-opponent requires NAME PATH and an optional checkpoint KEY")
+        name, path = spec[:2]
+        key = spec[2] if len(spec) == 3 else None
+        if (not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9._ -]{0,78}[A-Za-z0-9])?", name)
+                or "  " in name):
+            raise ValueError("Opponent NAME must be 1–80 characters, start and end with a letter or digit, "
+                             "and contain only letters, digits, single spaces, periods, hyphens or underscores")
+        normalized = name.casefold()
+        if normalized in used or re.fullmatch(r"local-[a-f0-9]{64}", normalized):
+            raise ValueError(f"Opponent name {name!r} is reserved or already in use")
+        model, entry = local_checkpoint(path, key, catalog["rules_version"],
+                                        key_option="the optional KEY in --add-opponent NAME PATH [KEY]")
+        used.add(normalized)
+        models[name] = model
+        catalog["opponents"].append({**entry, "id": name, "label": name})
+        catalog.setdefault("named_opponents", []).append(name)
+
+
 def lineup_for(rules_version, lineup, checkpoint=None, policy_key=None, *, reference_checkpoint=None,
-               reference_key=None):
+               reference_key=None, add_opponents=()):
     if policy_key is not None and checkpoint is None:
         raise ValueError("--policy-key requires --checkpoint")
     if reference_key is not None and reference_checkpoint is None:
@@ -100,6 +133,8 @@ def lineup_for(rules_version, lineup, checkpoint=None, policy_key=None, *, refer
         models[entry["id"]] = model
         catalog["opponents"].append(entry)
         catalog["local_opponent"] = entry["id"]
+    if add_opponents:
+        _add_named_opponents(models, catalog, add_opponents)
     _identify_series(models, catalog, lineup)
     return models, catalog
 
@@ -587,10 +622,11 @@ class ApiError(Exception):
 
 class Server(ThreadingHTTPServer):
     def __init__(self, address, rules_version=LIVE_RULES_VERSION, lineup="tiers", checkpoint=None, policy_key=None,
-                 *, reference_checkpoint=None, reference_key=None):
+                 *, reference_checkpoint=None, reference_key=None, add_opponents=()):
         self.rules_version = rules_version
         self.models, self.catalog = lineup_for(rules_version, lineup, checkpoint, policy_key,
-                                              reference_checkpoint=reference_checkpoint, reference_key=reference_key)
+                                              reference_checkpoint=reference_checkpoint, reference_key=reference_key,
+                                              add_opponents=add_opponents)
         # Keep each running viewer paired with the engine loaded by that server.
         # Later iterations can start on another port without changing an open demo.
         self.assets = load_viewer(ROOT / "web")
@@ -796,6 +832,8 @@ def main():
     parser.add_argument("--checkpoint", type=Path, metavar="PACK.json",
                         help="add a local linear or Gym actor checkpoint (use --play local for a terminal game)")
     parser.add_argument("--policy-key", help="linear policy name or Gym replica:stage; required for multiple entries")
+    parser.add_argument("--add-opponent", dest="add_opponents", action="append", nargs="+", default=[], metavar="ARG",
+                        help="NAME PATH [KEY] adds a named local checkpoint for play, comparison or series; repeat for more")
     parser.add_argument("--reference-checkpoint", type=Path, metavar="PACK.json",
                         help="use a local linear or Gym checkpoint as the Reference for every opponent")
     parser.add_argument("--reference-key", help="select the policy name or Gym replica:stage in the Reference pack")
@@ -825,7 +863,7 @@ def main():
         parser.error("--reference-key requires --reference-checkpoint")
     if args.participants_only and not args.verify_series:
         parser.error("--participants-only requires --verify-series")
-    if args.verify and (args.checkpoint or args.reference_checkpoint):
+    if args.verify and (args.checkpoint or args.reference_checkpoint or args.add_opponents):
         parser.error("--verify uses the weights embedded in the replay")
     if args.observation is not None and not args.verify:
         parser.error("--observation requires --verify REPLAY.json")
@@ -862,7 +900,8 @@ def main():
         print(f"Verified {len(replay['decisions'])} decisions from seed {replay['seed']}.")
         return
     lineup_options = dict(checkpoint=args.checkpoint, policy_key=args.policy_key,
-                          reference_checkpoint=args.reference_checkpoint, reference_key=args.reference_key)
+                          reference_checkpoint=args.reference_checkpoint, reference_key=args.reference_key,
+                          add_opponents=args.add_opponents)
     if args.verify_series:
         try:
             with args.verify_series.open("rb") as source:

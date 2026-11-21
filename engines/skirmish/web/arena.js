@@ -14,6 +14,16 @@ let momentSearch, linkedDecision, seriesBinding;
 const current=()=>match.frames[match.index];
 const head=()=>match.frames.length-1;
 const same=(a,b)=>String(a)===String(b);
+const alternativesList=new Intl.ListFormat("en",{type:"disjunction"});
+function holdAlternatives(frame){
+  if(frame?.event?.kind!=="hold"||!Array.isArray(frame.legal))return "";
+  const kinds=new Set(frame.legal.filter(a=>same(a.fighter,frame.event.fighter)).map(a=>a.kind));
+  if(!kinds.delete("hold"))return "";
+  if(!kinds.size)return "Hold was this fighter’s only legal action.";
+  const verbs={move:"move",aim:"aim",shoot:"shoot",crawl:"crawl",stand_up:"stand up",blind_fire:"fire blind",reload:"reload"};
+  if(![...kinds].every(kind=>Object.hasOwn(verbs,kind)))return "";
+  return "Could "+alternativesList.format([...kinds].map(kind=>verbs[kind]))+".";
+}
 const opponentById=id=>policies?.opponents.find(o=>same(o.id,id));
 const refName=()=>policies?.reference.label||"Reference";
 function oppName(){
@@ -533,6 +543,7 @@ function render(animate=true){
   $("result").hidden=!s.done;
   if(s.done)$("result").textContent=s.winner==null?(s.reason==="round_limit"?"Draw · round limit":"Draw"):names()[s.winner]+" wins";
   $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
+  $("caption-alternatives").textContent=holdAlternatives(frame);
   $("caption-dice").textContent=[shotRolls(ev),ammoRolls(ev)].filter(Boolean).join(" ");
   $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";
   $("caption-byline").classList.toggle("opponent",ev?.team!==undefined&&ev.team!==referenceSide());
@@ -972,7 +983,8 @@ async function initialize(){
       const option=document.createElement("option");option.value=o.id;option.textContent=o.label;return option;
     }));
     $("opponent").disabled=!policies.opponents.length;
-    if(policies.local_opponent)$("opponent").value=policies.local_opponent;
+    const preferred=policies.local_opponent??policies.named_opponents?.[0];
+    if(preferred)$("opponent").value=preferred;
     const setup=new URLSearchParams(location.search);
     if(opponentById(setup.get("opponent")))$("opponent").value=setup.get("opponent");
     const seed=setup.get("seed");
