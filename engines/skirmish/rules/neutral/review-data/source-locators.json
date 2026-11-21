@@ -4175,6 +4175,7 @@
     "86": "Gas"
   },
   "m.terrain_trap_pit_escape": {
+    "29": "Pitfalls",
     "34": "Sludge Farm",
     "35": "Waste Compactor"
   },
@@ -4294,7 +4295,9 @@
     "69": "Cutter’s Mask / Butcher’s Mask"
   },
   "m.water_casualty": {
-    "41": "Flooded Passage"
+    "41": "Flooded Passage",
+    "48": "Lasting Injuries",
+    "49": "End Phase"
   },
   "m.zone_instability": {
     "40": "Cult Ritual Chamber — On a Sector Mechanicus Battlefield…"

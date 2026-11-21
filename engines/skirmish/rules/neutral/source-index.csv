@@ -3461,6 +3461,7 @@ m.terrain_spore_detection,38,Fungus Sprawl,../necromunda_Official-Rules.pdf#page
 m.terrain_spore_detection,327,Sneak Attacks — Spotting Attackers,../necromunda_Official-Rules.pdf#page=327
 m.terrain_spore_exposure,38,Fungus Sprawl,../necromunda_Official-Rules.pdf#page=38
 m.terrain_spore_exposure,86,Gas,../necromunda_Official-Rules.pdf#page=86
+m.terrain_trap_pit_escape,29,Pitfalls,../necromunda_Official-Rules.pdf#page=29
 m.terrain_trap_pit_escape,34,Sludge Farm,../necromunda_Official-Rules.pdf#page=34
 m.terrain_trap_pit_escape,35,Waste Compactor,../necromunda_Official-Rules.pdf#page=35
 m.terrain_turbine_pull,35,Ventilation Tunnel,../necromunda_Official-Rules.pdf#page=35
@@ -3691,7 +3692,8 @@ m.vault_setup,327,,../necromunda_Official-Rules.pdf#page=327
 m.vault_setup,354,,../necromunda_Official-Rules.pdf#page=354
 m.vault_standing,354,,../necromunda_Official-Rules.pdf#page=354
 m.water_casualty,41,Flooded Passage,../necromunda_Official-Rules.pdf#page=41
-m.water_casualty,48,,../necromunda_Official-Rules.pdf#page=48
+m.water_casualty,48,Lasting Injuries,../necromunda_Official-Rules.pdf#page=48
+m.water_casualty,49,End Phase,../necromunda_Official-Rules.pdf#page=49
 m.withdraw_close,146,,../necromunda_Official-Rules.pdf#page=146
 m.withdraw_close,172,,../necromunda_Official-Rules.pdf#page=172
 m.withdraw_close,207,,../necromunda_Official-Rules.pdf#page=207

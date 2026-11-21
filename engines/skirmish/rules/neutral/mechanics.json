@@ -78751,6 +78751,7 @@
       "id": "m.terrain_trap_pit_escape",
       "label": "Escape a trapping vat or a compaction pit",
       "pages": [
+        29,
         34,
         35
       ],
@@ -78763,7 +78764,8 @@
       "check": null,
       "effect": "After the fall, leave the unit in the fixture prone and suppressed and end its activation immediately. At its next activation it must spend two repeatable moves to climb out. At the end of that activation place it prone and suppressed at the edge.",
       "exceptions": [
-        "The vats printed on the flat tile are below floor level and leave sight lines open."
+        "The vats printed on the flat tile are below floor level and leave sight lines open.",
+        "The escape text gives no alternative for a unit unable to take both required moves or for a blocked edge placement. Apply the separate salvage procedure only to the vat."
       ],
       "refs": [
         "m.cross_pit",
@@ -78771,7 +78773,9 @@
         "t.suppressed",
         "t.repeatable_action",
         "m.ordinary_move",
-        "m.shot_sight"
+        "m.shot_sight",
+        "m.edge_test",
+        "m.terrain_vat_salvage"
       ],
       "context": "optional_environment"
     },
@@ -82387,7 +82391,7 @@
     {
       "id": "m.water_casualty",
       "label": "Test an incapacitated unit in water",
-      "timing": "At the end of the final phase",
+      "timing": "At the end of each final phase, after its ordinary recovery step.",
       "actor": "t.unit",
       "conditions": [
         "The unit remains prone and incapacitated inside the specified water area."
@@ -82400,11 +82404,14 @@
         "t.terrain_piece",
         "t.incapacitated",
         "t.persistent_outcome",
-        "m.injury_outcome"
+        "m.injury_outcome",
+        "m.recovery_roll",
+        "m.injury_persistent_roll"
       ],
       "pages": [
         41,
-        48
+        48,
+        49
       ],
       "context": "conditional_action_or_modifier"
     },
