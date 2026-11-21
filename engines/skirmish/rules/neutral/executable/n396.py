@@ -102,12 +102,17 @@ def score(*, points, event, credited_side, controlling_side=None, victim_side=No
 
 
 def result(*, points, on_board, round_end, entity_removed, failed_removal_test=False,
-           failed_test_reading=None):
+           failed_test_reading=None, multi_empty_reading=None):
     totals,counts=_counts(points),_counts(on_board)
     if len(totals)!=len(counts):
         raise ValueError("Supply objective and board counts for the same participants")
     removed=_flag(entity_removed)
     board_end=_flag(round_end) and 0 in counts
+    if not removed and board_end and sum(n>0 for n in counts)>1:
+        if multi_empty_reading is None:
+            return {"unresolved":"two_side_empty_trigger_with_multiple_survivors"}
+        if multi_empty_reading != "any_participant":
+            raise ValueError("Use the any-participant reading or leave the trigger unresolved")
     if not removed and not board_end:
         if not _flag(failed_removal_test):
             return {"ended":False}

@@ -319,6 +319,26 @@
       ]
     },
     {
+      "id": "r.current_host",
+      "description": "Each live attachment links the effect to its current unit. A transfer ends the old attachment and creates a new one.",
+      "pages": [
+        396,
+        402
+      ],
+      "roles": [
+        {
+          "role": "attached_effect",
+          "term": "t.host_effect",
+          "cardinality": "1"
+        },
+        {
+          "role": "current_host",
+          "term": "t.unit",
+          "cardinality": "1"
+        }
+      ]
+    },
+    {
       "id": "r.custody_holder",
       "description": "One side holds another side’s unit at battle start. A campaign can supply multiple such records to the same rescue encounter.",
       "roles": [
@@ -961,6 +981,25 @@
       ],
       "pages": [
         327
+      ]
+    },
+    {
+      "id": "r.retained_objective",
+      "description": "One casualty record identifies the board objective retained for this unit. Removing the objective does not reverse casualty credit.",
+      "pages": [
+        390
+      ],
+      "roles": [
+        {
+          "role": "casualty_record",
+          "term": "t.casualty",
+          "cardinality": "1"
+        },
+        {
+          "role": "retained_objective",
+          "term": "t.retained_casualty",
+          "cardinality": "1"
+        }
       ]
     },
     {

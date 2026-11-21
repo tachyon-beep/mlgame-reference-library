@@ -30,16 +30,19 @@
     "52": "Warp Strength"
   },
   "m.ability_force_supply_check": {
-    "52": "Weapon Jinx"
+    "52": "Weapon Jinx",
+    "80": "Ghast — D6 Ability Table, 4: Weapon Jinx"
   },
   "m.ability_ignore_elevation": {
     "53": "Levitation"
   },
   "m.ability_improve_mobility": {
-    "52": "Quikcening"
+    "52": "Quikcening",
+    "80": "Ghast — D6 Ability Table, 6: Quickening"
   },
   "m.ability_induce_panic": {
-    "54": "Terrify"
+    "54": "Terrify",
+    "80": "Ghast — D6 Ability Table, 5: Terrify"
   },
   "m.ability_maintain": {
     "26": "Maintain Control (Simple)",
@@ -103,7 +106,8 @@
     "328": "Raising the Alarm"
   },
   "m.alarm_marker": {
-    "328": "Raising the Alarm"
+    "328": "Raising the Alarm",
+    "72": "Falsehood"
   },
   "m.alarm_noise": {
     "88": "Silent",
@@ -298,6 +302,55 @@
   "m.complication_rewards": {
     "268": "Defeating a Horror of the Underhive"
   },
+  "m.consumable_ability_aftermath": {
+    "80": "Ghast — Side Effects"
+  },
+  "m.consumable_advance_dependency": {
+    "79": "Frenzon — Side Effects"
+  },
+  "m.consumable_block_action": {
+    "80": "Kalma / Side Effects"
+  },
+  "m.consumable_compulsory_advance": {
+    "79": "Frenzon"
+  },
+  "m.consumable_contact_ratings": {
+    "81": "’Slaught / Side Effects"
+  },
+  "m.consumable_distance_dependency": {
+    "81": "Obscura — Side Effects (continued)"
+  },
+  "m.consumable_draw_ability": {
+    "80": "Ghast — Use and D6 Ability Table"
+  },
+  "m.consumable_full_distance_move": {
+    "80": "Obscura / Side Effects",
+    "81": "Obscura — Side Effects (continued)"
+  },
+  "m.consumable_move_hit_target": {
+    "80": "Ghast — D6 Ability Table, 1: Assail"
+  },
+  "m.consumable_negate_persistent_injury": {
+    "81": "Stinger Mould / Side Effects"
+  },
+  "m.consumable_overlap": {
+    "79": "Side Effects, Duration and Mixing Chems"
+  },
+  "m.consumable_six_rating_aftermath": {
+    "80": "Icrotic Slime — Side Effects"
+  },
+  "m.consumable_six_rating_tests": {
+    "80": "Icrotic Slime — Use / Side Effects"
+  },
+  "m.consumable_speed_expiry": {
+    "81": "Spur / Side Effects"
+  },
+  "m.consumable_supplier": {
+    "79": "Chem Suppliers"
+  },
+  "m.consumable_supply_loss": {
+    "79": "Chem Suppliers"
+  },
   "m.consumable_use": {
     "24": "Use Chem (Simple)",
     "79": "Side Effects, Duration and Mixing Chems"
@@ -340,6 +393,9 @@
   },
   "m.container_end": {
     "332": "Ending the Battle"
+  },
+  "m.container_hazard_proximity": {
+    "71": "Booby Traps – Frag, Gas and Melta"
   },
   "m.container_open_access": {
     "328": "Loot Caskets"
@@ -433,13 +489,16 @@
     "28": "Dangerous Terrain"
   },
   "m.dark_conceal": {
-    "328": "Pitch Black"
+    "328": "Pitch Black",
+    "75": "Photo-Lumens"
   },
   "m.dark_range": {
-    "328": "Pitch Black"
+    "328": "Pitch Black",
+    "75": "Photo Goggles / Photo-Lumens"
   },
   "m.dark_restore": {
-    "328": "Pitch Black"
+    "328": "Pitch Black",
+    "75": "Photo-Lumens"
   },
   "m.dark_reveal": {
     "88": "Silent",
@@ -486,6 +545,9 @@
     "23": "Order (Double)",
     "93": "Overseer — Order (Double)"
   },
+  "m.disguise_device": {
+    "72": "Falsehood"
+  },
   "m.distance": {
     "14": "Measuring Distances / Walls and Solid Terrain Features / Take-Backs and Changing One’s Mind"
   },
@@ -531,9 +593,53 @@
     "24": "Tap Psi-Grub (Basic)",
     "75": "Psi-Grub"
   },
+  "m.equipment_ability_charm_profile": {
+    "73": "Hexagrammic Fetish"
+  },
+  "m.equipment_access_bonus": {
+    "76": "Strip Kit"
+  },
+  "m.equipment_accuracy_field": {
+    "73": "Holochromatic Field"
+  },
   "m.equipment_apply_restraint": {
     "26": "Attack (Basic) — with Magnacles",
     "74": "Magnacles"
+  },
+  "m.equipment_attack_mobile_token": {
+    "71": "Bomb Delivery Rats"
+  },
+  "m.equipment_binding_recovery_dice": {
+    "77": "Web Solvent"
+  },
+  "m.equipment_borrow_composure": {
+    "74": "Lho Sticks"
+  },
+  "m.equipment_breathing_protection": {
+    "76": "Respirator",
+    "74": "Industrial Respirator",
+    "67": "Hazard Suit"
+  },
+  "m.equipment_breathing_reserve": {
+    "74": "Industrial Respirator"
+  },
+  "m.equipment_capture_escape_item": {
+    "76": "Skinblade"
+  },
+  "m.equipment_companion_target_gate": {
+    "73": "Harrier-Skulls"
+  },
+  "m.equipment_convert_holding": {
+    "74": "Isotropic Fuel Rod"
+  },
+  "m.equipment_deploy_hazard_marker": {
+    "71": "Booby Traps – Frag, Gas and Melta"
+  },
+  "m.equipment_deploy_mobile_token": {
+    "71": "Bomb Delivery Rats"
+  },
+  "m.equipment_disposable_gas_protection": {
+    "72": "Filter Plugs"
   },
   "m.equipment_draw_action_profiles": {
     "70": "Archaeotech Device"
@@ -556,25 +662,115 @@
   "m.equipment_draw_secondary_attack": {
     "70": "Archaeotech Device"
   },
+  "m.equipment_enhance_direct_profile": {
+    "72": "Chem-Synth"
+  },
+  "m.equipment_environment_cache_map": {
+    "73": "Guilder Cartograph"
+  },
   "m.equipment_escape_restraint": {
     "23": "Break Free (Basic)",
     "74": "Magnacles"
+  },
+  "m.equipment_grant_skill_after_injury": {
+    "75": "Mnemonic Inload Spike"
+  },
+  "m.equipment_group_command_emblem": {
+    "72": "Cult Icon"
+  },
+  "m.equipment_group_movement_emblem": {
+    "72": "Cult Icon (Corpse Grinder)"
+  },
+  "m.equipment_hazard_area_profiles": {
+    "63": "Booby Traps",
+    "71": "Booby Traps – Frag, Gas and Melta"
+  },
+  "m.equipment_improve_avoidance": {
+    "71": "Blind Snake Pouch"
   },
   "m.equipment_incapacitated_radius": {
     "24": "Ignite Etheric Lantern (Double)",
     "74": "Malefic Artefact — Etheric Lantern"
   },
+  "m.equipment_increase_carry_capacity": {
+    "77": "Suspensor Harness"
+  },
   "m.equipment_limit_nearby_actions": {
     "24": "Unleash the Void (Double)",
     "74": "Malefic Artefact — Void Gate"
+  },
+  "m.equipment_low_light_goggles": {
+    "75": "Photo Goggles"
+  },
+  "m.equipment_market_device_faces": {
+    "74": "Malefic Artefact — D6 / Type / Effect"
+  },
+  "m.equipment_market_document": {
+    "72": "Forged Guilder Seal"
+  },
+  "m.equipment_mobile_token_autonomous_move": {
+    "71": "Bomb Delivery Rats"
+  },
+  "m.equipment_mobile_token_endpoint": {
+    "71": "Bomb Delivery Rats"
+  },
+  "m.equipment_mobile_token_route": {
+    "71": "Bomb Delivery Rats"
+  },
+  "m.equipment_open_remove_door": {
+    "74": "Lock-Punch"
+  },
+  "m.equipment_participant_income": {
+    "72": "Cred Sniffer"
+  },
+  "m.equipment_permanent_dose_command": {
+    "73": "Frenzon Collar",
+    "79": "Frenzon"
+  },
+  "m.equipment_place_single_bounty": {
+    "76": "Sanctioning Writ"
+  },
+  "m.equipment_platform_descent": {
+    "72": "Drop Rig"
+  },
+  "m.equipment_random_event_exemption": {
+    "75": "Radcounter"
+  },
+  "m.equipment_ratings_harness": {
+    "76": "Servo Harness – Partial / Servo Harness – Full",
+    "62": "Suspensor"
+  },
+  "m.equipment_redirect_persistent_injury": {
+    "73": "Halo Device"
+  },
+  "m.equipment_reveal_opposing_card": {
+    "72": "Data-Thief"
+  },
+  "m.equipment_safe_vertical_drop": {
+    "73": "Grav-Chute"
   },
   "m.equipment_scan_enemy": {
     "24": "Scan (Simple)",
     "70": "Archaeotech Device — Viewer"
   },
+  "m.equipment_scenario_map": {
+    "75": "Ratskin Map"
+  },
+  "m.equipment_secondary_market_draw": {
+    "74": "Malefic Artefact"
+  },
+  "m.equipment_shoot_hazard_marker": {
+    "71": "Booby Traps – Frag, Gas and Melta"
+  },
   "m.equipment_single_use_area_table": {
     "24": "Can of Worms (Basic)",
     "77": "Threadneedle Worms"
+  },
+  "m.equipment_stationary_concealment": {
+    "72": "Cameleoline Cloak"
+  },
+  "m.equipment_temporary_round_boost": {
+    "76": "Stimm-Slug Stash"
   },
   "m.equipment_terrain_cutter": {
     "24": "Laser Cut (Double)",
@@ -716,6 +912,12 @@
   "m.group_nominate": {
     "20": "Group Activations"
   },
+  "m.harvest_action_cap": {
+    "80": "Ghast — D6 Ability Table, 3: Freeze Time"
+  },
+  "m.harvest_ranged_condition": {
+    "80": "Ghast — D6 Ability Table, 2: Flame Blast"
+  },
   "m.hazard_contact_burst": {
     "42": "Xenos Nesting Chamber",
     "88": "Rending"
@@ -812,6 +1014,9 @@
   },
   "m.impact_wound": {
     "47": "1. Make Wound Roll"
+  },
+  "m.injury_buffer": {
+    "71": "Bio-Booster"
   },
   "m.injury_outcome": {
     "47": "Injury Dice / Injury Dice Chart",
@@ -958,13 +1163,15 @@
     "327": "Spotting Attackers"
   },
   "m.patrol_detect": {
-    "327": "Spotting Attackers"
+    "327": "Spotting Attackers",
+    "71": "Bio-Scanner"
   },
   "m.patrol_draw": {
     "327": "Sentries"
   },
   "m.patrol_mark": {
-    "328": "Alerted Sentries"
+    "328": "Alerted Sentries",
+    "72": "Falsehood"
   },
   "m.patrol_move": {
     "327": "Sentries"
@@ -973,7 +1180,8 @@
     "327": "Sentries"
   },
   "m.patrol_respond": {
-    "328": "Alerted Sentries"
+    "328": "Alerted Sentries",
+    "72": "Falsehood"
   },
   "m.presence_end": {
     "337": "Ending the Battle"
@@ -1013,6 +1221,39 @@
   },
   "m.profile_automatic_wound_on_hit": {
     "88": "Shock"
+  },
+  "m.profile_catalogue_burning": {
+    "55": "Hand flamer"
+  },
+  "m.profile_catalogue_burst": {
+    "55": "Autopistol"
+  },
+  "m.profile_catalogue_close_damage": {
+    "55": "Inferno pistol"
+  },
+  "m.profile_catalogue_dual": {
+    "55": "Combi-pistol"
+  },
+  "m.profile_catalogue_high_damage": {
+    "55": "Bolt pistol"
+  },
+  "m.profile_catalogue_injection": {
+    "55": "Needle Pistol"
+  },
+  "m.profile_catalogue_marker": {
+    "55": "Compact autopistol (gun skull)"
+  },
+  "m.profile_catalogue_repeating_supply": {
+    "55": "Las sub-carbine"
+  },
+  "m.profile_catalogue_silent": {
+    "55": "Flechette pistol"
+  },
+  "m.profile_catalogue_supply": {
+    "55": "Laspistol"
+  },
+  "m.profile_catalogue_unique_injector": {
+    "55": "Artisan needle pistol with auto loader"
   },
   "m.profile_coating_condition": {
     "87": "Gunk"
@@ -1238,6 +1479,9 @@
   "m.recovery_assist": {
     "49": "Assistance"
   },
+  "m.recovery_kit": {
+    "75": "Medicae Kit"
+  },
   "m.recovery_outcome": {
     "49": "Recovery Tests"
   },
@@ -1255,6 +1499,11 @@
   "m.relic_crews": {
     "341": "Crews",
     "343": "Crews"
+  },
+  "m.repair_implant_attributes": {
+    "48": "Lasting Injuries",
+    "82": "Bionics",
+    "145": "Lasting Injuries"
   },
   "m.reroll": {
     "10": "Re-rolling and Rolling Off"
@@ -1477,6 +1726,9 @@
     "26": "Headbutt (Basic)",
     "91": "Headbutt"
   },
+  "m.skill_custody_escape_bonus": {
+    "76": "Skinblade"
+  },
   "m.skill_draw_outcomes": {
     "90": "Skills",
     "94": "Savant"
@@ -1497,9 +1749,50 @@
   "m.station_recovery": {
     "36": "Medicae Station"
   },
+  "m.status_item_access": {
+    "83": "Status Items"
+  },
+  "m.status_item_finished_weapon": {
+    "83": "Gold-plated Gun"
+  },
+  "m.status_item_hire_discount": {
+    "83": "Mung Vase"
+  },
+  "m.status_item_income": {
+    "83": "Uphive Raiments"
+  },
+  "m.status_item_marker_area": {
+    "84": "Servo-skulls"
+  },
+  "m.status_item_marker_recovery": {
+    "84": "Medi Skull"
+  },
+  "m.status_item_marker_sensor": {
+    "84": "Sensor Skull",
+    "71": "Bio-Scanner"
+  },
+  "m.status_item_marker_shot": {
+    "84": "Gun Skull",
+    "55": "Compact autopistol (gun skull)"
+  },
+  "m.status_item_medical_fee": {
+    "83": "Opulent Jewellery"
+  },
+  "m.status_item_quality_weapon": {
+    "83": "Master-crafted Weapon"
+  },
+  "m.status_item_sale": {
+    "83": "Mung Vase"
+  },
+  "m.status_item_support_marker": {
+    "84": "Servo-skulls"
+  },
+  "m.status_item_trade_clothing": {
+    "83": "Exotic Furs"
+  },
   "m.straight_transit": {
     "24": "Grapnel (Double)",
-    "73": "Grapnel-Launcher — Grapnel (Double)"
+    "73": "Grapnel-Launcher"
   },
   "m.supply_cache_use": {
     "328": "Ammo Cache"
@@ -1756,6 +2049,10 @@
   },
   "m.timed_hazard_tick": {
     "37": "Unexploded Ordnance"
+  },
+  "m.timed_release_clock": {
+    "72": "Chrono-Crystal",
+    "383": "Execution Clock"
   },
   "m.traverse_connector": {
     "21": "Crawl Through Ductway (Double)",

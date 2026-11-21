@@ -24,7 +24,7 @@ def read_collections():
     return groups
 
 
-def render(groups, locators, uncertainties, compilation_notes):
+def render(groups, locators, uncertainties, compilation_notes, coverage):
     names = {key: rec.get("label", key.split(".", 1)[-1].replace("_", " ").capitalize())
              for group in groups.values() for key, rec in group.items()}
 
@@ -34,6 +34,8 @@ def render(groups, locators, uncertainties, compilation_notes):
         return f'<a href="#{escape(key)}">{escape(names[key])}</a>'
 
     def parameter(value):
+        if value is None:
+            return "No listed value"
         if isinstance(value, dict):
             return '<dl>' + ''.join(
                 f'<dt>{escape(key.replace("_", " "))}</dt><dd>{parameter(item)}</dd>'
@@ -102,6 +104,7 @@ def render(groups, locators, uncertainties, compilation_notes):
                            f'<small>{escape(key)}</small></article>')
         records.append('</section>')
     search_script = (HERE / "review_search.js").read_text(encoding="utf-8")
+    page_ranges = json.dumps(coverage, ensure_ascii=False).replace("<", "\\u003c")
     return '''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Neutral rules · Source review</title>
 <style>body{font:1rem/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#202b33}
@@ -113,9 +116,13 @@ small,.source{color:#40515a}article:target{background:#f2f8fa}nav a{margin-right
 <main><h1>Neutral rules</h1><p>Review each entry against the cited page of the supplied local PDF.</p>
 <div id="search-tools" hidden><label for="rule-search">Search entries</label>
 <input id="rule-search" type="search" placeholder="Term, rule ID or page (e.g. p. 28)">
-<output id="matches" aria-live="polite"></output></div>
+<output id="matches" aria-live="polite"></output>
+<p id="page-coverage" hidden><a id="page-source" href="''' + PDF + '''"></a> · <span id="page-scope"></span><br>
+<span id="page-note"></span></p></div>
 <nav aria-label="Collections"><a href="#mechanics">Mechanics</a><a href="#terms">Terms</a>
-<a href="#relationships">Relationships</a><a href="coverage.csv">Coverage ledger</a></nav>''' + ''.join(records) + f'</main><script>{search_script}</script></html>\n'
+<a href="#relationships">Relationships</a><a href="coverage.csv">Coverage ledger</a></nav>''' + ''.join(records) + (
+        f'</main><script type="application/json" id="coverage-ranges">{page_ranges}</script>'
+        f'<script>{search_script}</script></html>\n')
 
 
 def publish(filename, content):
@@ -153,7 +160,11 @@ def review_files(groups):
             for key, record in sorted(group.items()):
                 for page in record["pages"]:
                     writer.writerow((key, page, locators.get(key, {}).get(str(page), ""), f"{PDF}#page={page}"))
-        return {"source-index.csv": dst.getvalue(), "review.html": render(groups, locators, uncertainties, notes)}
+        with (HERE / "coverage.csv").open(encoding="utf-8", newline="") as ledger:
+            coverage = [dict(first=int(row["pdf_first"]), last=int(row["pdf_last"]),
+                             scope=row["scope"], status=row["status"], note=row["pending"])
+                        for row in csv.DictReader(ledger)]
+        return {"source-index.csv": dst.getvalue(), "review.html": render(groups, locators, uncertainties, notes, coverage)}
 
 
 if __name__ == "__main__":

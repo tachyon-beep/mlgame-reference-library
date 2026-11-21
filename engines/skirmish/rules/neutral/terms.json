@@ -557,6 +557,16 @@
       ]
     },
     {
+      "id": "t.host_effect",
+      "label": "Host effect",
+      "description": "A scenario effect attached to one unit at a time. It can begin hidden, become active, and in some encounters transfer to another unit.",
+      "pages": [
+        388,
+        396,
+        402
+      ]
+    },
+    {
       "id": "t.impact",
       "label": "Hit",
       "description": "One successful contact with a recipient. One attack may produce multiple hits, each with its own resolution.",
@@ -967,6 +977,14 @@
         6,
         7,
         50
+      ]
+    },
+    {
+      "id": "t.retained_casualty",
+      "label": "Retained casualty",
+      "description": "A unit recorded as a casualty that remains on the board as a movable objective. Its marker cannot act or gain readiness.",
+      "pages": [
+        390
       ]
     },
     {

@@ -28,6 +28,138 @@
         "m.surrounded_standing"
       ],
       "arguments": {}
+    },
+    {
+      "id": "scenario.transferred_host",
+      "pages": [
+        396,
+        397
+      ],
+      "setup": [
+        "m.transfer_encounter_setup",
+        "m.transfer_encounter_cards",
+        "m.transfer_initial_host"
+      ],
+      "during_battle": [
+        "m.transfer_first_manifestation",
+        "m.manifested_host_profile",
+        "m.manifested_host_exit",
+        "m.transfer_participant_score"
+      ],
+      "ending": [
+        "m.transfer_result"
+      ],
+      "campaign_rewards": [
+        "m.offering_resources",
+        "m.transfer_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {}
+    },
+    {
+      "id": "scenario.lowest_cost_crew",
+      "pages": [
+        398,
+        399
+      ],
+      "setup": [
+        "m.temporary_arms_crew",
+        "m.temporary_arms_setup",
+        "m.temporary_arms_kit",
+        "m.temporary_arms_sites"
+      ],
+      "during_battle": [
+        "m.temporary_arms_pickup",
+        "m.temporary_arms_table",
+        "m.temporary_arms_supply",
+        "m.temporary_arms_drop"
+      ],
+      "ending": [
+        "m.temporary_arms_result"
+      ],
+      "campaign_rewards": [
+        "m.temporary_arms_sale",
+        "m.temporary_arms_experience",
+        "m.offering_resources",
+        "m.witness_standing"
+      ],
+      "arguments": {}
+    },
+    {
+      "id": "scenario.structure_collapse",
+      "pages": [
+        400
+      ],
+      "setup": [
+        "m.collapse_setup"
+      ],
+      "during_battle": [
+        "m.structure_damage",
+        "m.structure_shock",
+        "m.collapse_expand",
+        "m.collapse_escape"
+      ],
+      "ending": [
+        "m.collapse_end",
+        "m.collapse_victory"
+      ],
+      "campaign_rewards": [
+        "m.offering_resources",
+        "m.collapse_experience",
+        "m.collapse_standing"
+      ],
+      "arguments": {}
+    },
+    {
+      "id": "scenario.advance_units",
+      "pages": [
+        401
+      ],
+      "setup": [
+        "m.single_scout_setup",
+        "m.single_scout_entry",
+        "m.single_scout_cards"
+      ],
+      "during_battle": [
+        "m.single_scout_reserve"
+      ],
+      "ending": [
+        "m.single_scout_end"
+      ],
+      "campaign_rewards": [
+        "m.offering_resources",
+        "m.guided_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {}
+    },
+    {
+      "id": "scenario.terminal_evacuation",
+      "pages": [
+        402,
+        403
+      ],
+      "setup": [
+        "m.final_transport_setup"
+      ],
+      "during_battle": [
+        "m.final_transport_round",
+        "m.final_transport_burst",
+        "m.final_transport_host",
+        "m.final_transport_arrive",
+        "m.final_transport_transfer",
+        "m.final_transport_control",
+        "m.final_transport_depart"
+      ],
+      "ending": [
+        "m.final_transport_end"
+      ],
+      "campaign_rewards": [
+        "m.offering_resources",
+        "m.final_transport_experience",
+        "m.final_transport_standing"
+      ],
+      "arguments": {}
     }
   ]
 }

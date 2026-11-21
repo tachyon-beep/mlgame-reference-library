@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MODULES = ("rounds", "checks", "tables", "skills", "activation", "supply", "holdings", "impact", "progression",
-           "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence", "open_patrol", "open338", "open339", "open340", "holdout", "n345", "n347", "n349", "moving_cargo", "harvest", "n354", "n355", "n356", "leader_encounter", "crossing", "n358", "n361", "n363", "bridge", "series_selection", "witnessed", "n367", "n368", "n369", "recruitment", "supply_search", "n374", "n375", "n377", "offering", "multiplayer", "surrounded", "n383", "n385", "n388", "collapse")
+           "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence", "open_patrol", "open338", "open339", "open340", "holdout", "n345", "n347", "n349", "moving_cargo", "harvest", "n354", "n355", "n356", "leader_encounter", "crossing", "n358", "n361", "n363", "bridge", "series_selection", "witnessed", "n367", "n368", "n369", "recruitment", "supply_search", "n374", "n375", "n377", "offering", "multiplayer", "surrounded", "n383", "n385", "n388", "collapse", "retirement", "independent", "n396", "n398", "n401", "compensation", "general_cards", "n417", "later_cards")
 
 
 def registry():
@@ -65,7 +65,8 @@ def main():
     if args.command == "list":
         out = sorted(rules)
     elif args.command == "encounter":
-        scenarios = [row for name in ("walled-encounters", "open-encounters", "narrative-encounters", "environment-encounters", "campaign-encounters")
+        scenarios = [row for name in ("walled-encounters", "open-encounters", "narrative-encounters", "environment-encounters", "campaign-encounters",
+                                    "campaign-multiplayer-encounters", "multiplayer-encounters", "retirement-encounter")
                      for row in json.loads((HERE.parent / f"{name}.json").read_text())["encounters"]]
         record = next((row for row in scenarios if row["id"] == args.encounter_id), None)
         if record is None:

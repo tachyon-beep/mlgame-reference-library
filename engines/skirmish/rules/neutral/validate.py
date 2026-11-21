@@ -163,7 +163,9 @@ def check_encounters(mechanics, name, first_page, last_page, seen, expected_coun
         require(key.startswith("scenario.") and key not in seen, f"Invalid encounter ID {key}")
         seen.add(key)
         pages = encounter["pages"]
-        covered.extend(pages)
+        require(pages == list(range(pages[0], pages[-1] + 1)), f"Disjoint page span in {key}")
+        require(not covered or pages[0] in (covered[-1], covered[-1] + 1), f"Unexpected page order in {key}")
+        covered.extend(page for page in pages if page not in covered)
         local = set()
         for phase in ("setup", "during_battle", "ending", "campaign_rewards"):
             ids = encounter[phase]
@@ -238,7 +240,8 @@ def main():
     check_encounters(mechanics, "environment-encounters", 365, 371, encounter_ids, expected_count=5)
     check_encounters(mechanics, "campaign-encounters", 372, 391, encounter_ids, expected_count=12)
     check_encounters(mechanics, "multiplayer-encounters", 392, 393, encounter_ids, expected_count=2)
-    check_encounters(mechanics, "campaign-multiplayer-encounters", 394, 396, encounter_ids, expected_count=1)
+    check_encounters(mechanics, "campaign-multiplayer-encounters", 394, 403, encounter_ids, expected_count=6)
+    check_encounters(mechanics, "retirement-encounter", 404, 405, encounter_ids, expected_count=1)
     selector_rows = mechanics["m.campaign_encounter_select"]["parameters"]["rows"]
     expected_codes = [10 * tens + units for tens in range(1, 4) for units in range(1, 7)]
     require([row["code"] for row in selector_rows] == expected_codes, "Campaign selector dice table")

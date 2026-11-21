@@ -59,6 +59,7 @@ t.harvest_deposit,Harvest deposit,Ghast deposit,25 352 353
 t.harvest_resource,Harvested resource,Loot marker / bag of unrefined ghast,25 352 353
 t.hidden_assignment,Private objective,Intrigue,273
 t.holding,Controlled asset,Territory or other income-generating holding,137 149 213
+t.host_effect,Host effect,Daemon,388 396 402
 t.impact,Hit,Hit,43 44 47 88
 t.incapacitated,Incapacitated,Seriously Injured,15 22 49
 t.injury_die,Injury die,Injury dice,47 49
@@ -104,6 +105,7 @@ t.reserve_points,Wound reserve,Wounds (W),6 47
 t.reserve_pool,Reserve pool,Reinforcements,327
 t.resistance,Resistance,Toughness (T),6 47
 t.resolve,Resolve,Willpower (Wil),6 7 50
+t.retained_casualty,Retained casualty,Downed fighter,390
 t.roster,Roster,Gang roster,140 326
 t.roster_value,Roster rating,Gang rating,140 151
 t.round,Round,Round,19
