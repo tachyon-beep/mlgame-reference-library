@@ -28,7 +28,7 @@ The separate `Neutral Rules Wiki <https://chatgpt.com/space/page_7fb17566524c819
 Handoff for a new session
 -------------------------
 
-Start with the `overnight sprint handoff <sprint-overnight.rst>`_ for the current presenter, sprint window and verified examples. The `previous sprint <sprint.rst>`_ records earlier releases and endurance runs. The `corpus handoff <rules/neutral/STATUS.md>`_ lists outstanding mechanics and source ambiguities. The `requirements register <requirements.csv>`_ links engineering requirements to evidence, and the `scope register <scope.csv>`_ records decisions about what to build and what to defer.
+The sprint is paused at John's request. The presenter services have been stopped. Start with the `overnight sprint handoff <sprint-overnight.rst>`_ for the current presenter, sprint window and verified examples. The `previous sprint <sprint.rst>`_ records earlier releases and endurance runs. The `corpus handoff <rules/neutral/STATUS.md>`_ lists outstanding mechanics and source ambiguities. The `requirements register <requirements.csv>`_ links engineering requirements to evidence, and the `scope register <scope.csv>`_ records decisions about what to build and what to defer.
 
 For a new session that should wait for the program owner, paste this prompt::
 

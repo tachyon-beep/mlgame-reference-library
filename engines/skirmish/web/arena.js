@@ -29,6 +29,14 @@ const pairedOpenings=[
       ["scale_100","Veteran ×1 · different seed","move","dock","3417164165"]]
   },
   {
+    lineup:"gym",predict:true,playerKey:"516101:trained",
+    identity:"b612f1ba5e8b7f80600cd9ae751b976e0569992bc69a61a859517db9bd146bc4",seed:"3678500000",sequence:21,fighter:0,
+    summary:"Compare training stages",
+    help:"Play to the same position after 21 decisions. Pick what the opponent will do next.",
+    prompt:"Predict the opponent’s next action, then press Step.",
+    examples:[["initial","Initial weights","hold",null],["Halfway","Halfway","hold",null],["trained","Trained weights","hold",null]]
+  },
+  {
     lineup:"gym",predict:false,
     identity:"66bd43469221111d4189e47a47a2059a39fad0e74673cce7177aef07b7b15186",seed:"269000061",sequence:1,fighter:3,
     summary:"Compare before and after training",
@@ -336,6 +344,9 @@ function watchingPredictionMatch(){
   return linkedDecision?.predict&&match.id&&match.id===linkedDecision.matchId&&
     String(match.seed)===linkedDecision.seed&&match.referenceSide===linkedDecision.side&&match.opponent===linkedDecision.opponent;
 }
+function atGuidedPrediction(){
+  return watchingPredictionMatch()&&match.index===linkedDecision.number&&match.index===head();
+}
 let predictionMenu,livePredictionMenu,livePrediction;
 function saveSeriesVisit(){
   // A live step can reach the server before its reply arrives in this tab.
@@ -362,7 +373,7 @@ function predictionOptions(menu,state,placeholder="Choose an action (optional)")
 function canPredictLive(menu){
   return match.id&&!match.imported&&!match.expired&&match.index===head()&&
     !current()?.state.done&&!match.running&&!starting&&!busy&&!momentSearch&&menu?.length>1&&
-    !(watchingPredictionMatch()&&match.index===1);
+    !atGuidedPrediction();
 }
 $("live-prediction-action").onchange=e=>{
   const menu=legalAtCursor();
@@ -372,7 +383,7 @@ $("live-prediction-action").onchange=e=>{
 };
 function updatePrediction(frame,menu){
   const preset=watchingPredictionMatch(),picker=$("prediction-picker"),select=$("prediction-action");
-  picker.hidden=!(preset&&match.index===1&&head()===1&&menu?.length&&!match.running&&!busy&&!starting&&!momentSearch);
+  picker.hidden=!(atGuidedPrediction()&&menu?.length&&!match.running&&!busy&&!starting&&!momentSearch);
   const saved=history.state?.spectatorPrediction;
   const selected=saved?.matchId===match.id?saved.choice:"";
   if(!picker.hidden){
@@ -393,10 +404,10 @@ function updatePrediction(frame,menu){
     liveSelect.value=livePrediction?.index===match.index?livePrediction.choice:"";
   }
   const result=$("prediction-result");
-  const prediction=preset&&match.index===2&&selected&&frame.legal?.find(a=>actionKey(a)===selected);
+  const prediction=preset&&match.index===linkedDecision.number+1&&selected&&frame.legal?.find(a=>actionKey(a)===selected);
   let message="";
   if(prediction){
-    const before=match.frames[1].state,fighter=before.fighters.find(f=>same(f.id,prediction.fighter));
+    const before=match.frames[linkedDecision.number].state,fighter=before.fighters.find(f=>same(f.id,prediction.fighter));
     const action=describeAction(prediction,before);
     message="You predicted "+fighter.name+" would "+action[0].toLowerCase()+action.slice(1)+". "+
       (selected===actionKey(frame.event)?"That matched.":fighter.name+" chose differently.");
@@ -412,7 +423,7 @@ function updatePrediction(frame,menu){
   if(result.textContent!==message)result.textContent=message;
 }
 $("prediction-action").onchange=e=>{
-  if($("prediction-picker").hidden||!watchingPredictionMatch()||match.index!==1||head()!==1)return;
+  if($("prediction-picker").hidden||!atGuidedPrediction())return;
   history.replaceState({...history.state,spectatorPrediction:{matchId:match.id,choice:e.target.value}},"");
 };
 function controls(){
@@ -420,7 +431,7 @@ function controls(){
   $("mode").className="board-readout "+(mode==="Live"?"live":"");
   $("mode").lastChild.textContent=mode;
   const previewOnly=!match.id&&!match.imported;
-  const gymExample=openingStudy?.lineup==="gym"&&match.id&&!match.running&&match.index===1&&
+  const gymExample=openingStudy?.lineup==="gym"&&match.id&&!match.running&&match.index===openingStudy.sequence&&
     String(match.seed)===openingStudy.seed&&match.referenceSide===0;
   const predictionPicker=watchingPredictionMatch()&&!match.running&&!busy&&!starting&&!momentSearch&&
     setupSide()===match.referenceSide&&$("opponent").value===match.opponent&&$("seed-input").value===linkedDecision.seed;
@@ -1215,7 +1226,7 @@ function render(animate=true){
   result.hidden=!s.done;
   if(s.done)result.textContent=s.winner==null?(s.reason==="round_limit"?"Draw · round limit":"Draw"):names()[s.winner]+" wins";
   $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
-  const prompt=watchingPredictionMatch()&&!match.running&&match.index===1&&head()===1?"Predict B1’s next action, then press Step.":"";
+  const prompt=atGuidedPrediction()&&!match.running?(openingStudy.prompt??"Predict B1’s next action, then press Step."):"";
   const before=match.frames[match.index-1]?.state;
   $("caption-alternatives").textContent=prompt||holdAlternatives(frame)||aimCaption(frame,before)||assistanceReachCaption(frame,before);
   $("caption-dice").textContent=[shotRolls(ev),recoveryDice(ev,frame?.legal),lastToughnessPoint(ev,s),ammoRolls(ev)].filter(Boolean).join(" ");
@@ -1679,7 +1690,7 @@ async function playLinkedDecision(){
   if($("linked-decision").hidden)return;
   showError(null);
   await findMoment(link);
-  if(link.predict&&watchingPredictionMatch()&&match.index===1)$("step").focus();
+  if(link.predict&&atGuidedPrediction())$("step").focus();
 }
 $("linked-decision").onclick=playLinkedDecision;
 $("moment-type").onchange=()=>{$("moment-progress").textContent=""};
@@ -1714,7 +1725,7 @@ $("reuse-seed").onclick=()=>{
 function addPairedOpenings(study){
   const details=$("veteran-openings"),nav=details.querySelector("nav");
   $("opponent").after(details);details.querySelector("summary").textContent=study.summary;
-  details.querySelector("p").textContent=study.help;nav.setAttribute("aria-label","Openings from the same position");
+  details.querySelector("p").textContent=study.help;nav.setAttribute("aria-label",study.summary);
   for(const [opponent,label,kind,target,seed=study.seed] of study.examples){
     const link=document.createElement("a"),choice=JSON.stringify([study.fighter,kind,target]);
     link.textContent=label;
@@ -1754,11 +1765,9 @@ async function initialize(){
         nav.append(link);
       }
     }else{
-      if(!policies.local_opponent&&!policies.named_opponents?.length){
-        openingStudy=pairedOpenings.find(study=>study.lineup===policies.lineup&&study.identity===policies.series_identity&&
-          (study.playerKey?study.playerKey===policies.reference.checkpoint?.key:!policies.reference.checkpoint));
-        if(openingStudy)addPairedOpenings(openingStudy);
-      }
+      openingStudy=pairedOpenings.find(study=>study.lineup===policies.lineup&&study.identity===policies.series_identity&&
+        (study.playerKey?study.playerKey===policies.reference.checkpoint?.key:!policies.reference.checkpoint));
+      if(openingStudy)addPairedOpenings(openingStudy);
     }
     showReferenceCheckpoint($("reference-checkpoint"),policies.reference.checkpoint);
     $("opponent").replaceChildren(...policies.opponents.map(o=>{

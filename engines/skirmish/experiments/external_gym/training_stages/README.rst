@@ -52,7 +52,11 @@ Choose Initial weights, Halfway or Trained weights. The trained player
 stays in the Reference slot. The halfway file's stage key selects its stored
 tensor; its fit manifest records the capture at update 24.
 
-Watch seed 3678500000 with the player west. The first 21 decisions match
+In Match setup open **Compare training stages** and choose a checkpoint. The
+viewer runs to decision 21 on seed 3678500000 with the player west. Make a
+prediction from the ten legal choices, then press **Step**.
+
+The first 21 decisions match
 across all three stages. At decision 22, B2 walks to East loading bay under
 Initial and climbs the ladder to East gantry under Halfway and Trained.
 The ladder had 11.64%, 7.26% and 4.57% probability respectively across

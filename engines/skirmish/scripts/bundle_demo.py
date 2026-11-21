@@ -268,8 +268,10 @@ Select Initial weights, Halfway or Trained weights. They represent 0, 1,536
 and 3,072 training games. Match setup shows each checkpoint's training age
 and game counts. On 2,048 matched seeds played from both sides, these
 opponents won 1.86%, 9.25% and 14.92% outright against this player.
-With seed 3678500000 and Reference west, follow B2 at decision 22. Initial
-walks to East loading bay. Halfway and Trained take the ladder to East gantry.
+In Match setup open Compare training stages and choose a checkpoint. The
+viewer plays 21 live decisions on the same seed, then pauses. Choose what
+you think the opponent will do and press Step. Try another checkpoint to
+compare its decision from the same position.
 
 To watch one trained player choose two different routes, run
 

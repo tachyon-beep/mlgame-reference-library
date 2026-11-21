@@ -3,6 +3,94 @@ Overnight developer demo sprint
 
 Saturday 21 November 2026, 10:23:38 pm to Sunday 22 November, 10:23:38 am in Sydney (AEDT). The private baseline is ``f03c4b0``. The earlier sprint and its final pacing ledger are in `sprint.rst <sprint.rst>`_.
 
+Paused at John's request — 22 November, about 2:33 am Sydney
+-------------------------------------------------------------
+
+The sprint stopped early. Wait for John's explicit go before resuming.
+All seven sprint presenter services were stopped and ports 8000–8006
+were checked clear. Training, qualification and endurance runs finished.
+The localhost links further down are historical presenter addresses.
+The release archives and evidence in this private checkout are the
+durable handoff; temporary browser sessions are unnecessary.
+
+Restart from the repository root
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Standard-library live demo: ``python3 demo.py --lineup scales``.
+* Trained Gym player versus five Veteran settings: with NumPy installed,
+  run ``python3 demo.py --lineup exhibition``.
+* Three opponents from the same training run: use the command below.
+  Open the printed localhost address and choose **Compare training stages**.
+  Select a checkpoint, pick one of the ten legal actions at decision 21,
+  then press **Step**. Each checkpoint runs the first 21 decisions live.
+  For an unfamiliar fight, clear the seed and choose **Fight**.
+
+::
+
+    python3 demo.py --lineup gym --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained --add-opponent Halfway experiments/external_gym/training_stages/results/midpoint.json 516101:trained
+
+The same commands work from the extracted stand-off-demo directory of the
+appropriate ZIP. Both archives are in dist/. Python 3.10+ runs the standard
+edition. The Gym player needs NumPy; fitting a new player also needs Gymnasium.
+See START-HERE.txt in the archive for the tested dependency versions.
+
+What was established
+~~~~~~~~~~~~~~~~~~~~
+
+* One fixed board, one team policy per side. Three saved stages won 1.86%,
+  9.25% and 14.92% outright against the fixed Gym player. The
+  `stage study <experiments/external_gym/training_stages/README.rst>`_
+  includes seeds, both seats, confidence intervals, exact model identities,
+  training and evaluation commands, and the per-game ledger. This finding
+  covers one training run. The separately `measured Veteran settings
+  <experiments/external_gym/exhibition_difficulty/README.rst>`_ offer
+  a second way to vary difficulty. The two strongest Veteran settings
+  were not clearly distinguishable on outright wins.
+* A developer changed a learning rate, trained through the public Gym,
+  loaded the resulting model in the viewer and verified a downloaded decision.
+  See the `developer guide <experiments/external_gym/README.rst>`_.
+  The `one-versus-four training arena comparison
+  <experiments/external_gym/training_layouts/README.rst>`_ left the
+  default training layout recipe in place.
+* The 34-game endurance run finished, including cache eviction and offline
+  recovery of the oldest exported match. The sections below record
+  the archive, viewer and study checks. No load job needs restarting.
+
+Release verification
+~~~~~~~~~~~~~~~~~~~~
+
+The full Python suite passed 201 tests. Chromium exercised the existing
+opening and live prediction flows and the three-stage stop at decision 21.
+The stage checks covered both screen sizes, refresh and rejection of a link
+from a different lineup. From the repository root, run ``python3 -m unittest discover -q`` with the Gym dependencies installed.
+The release ZIP SHA-256 values are::
+
+    standard  d17de8143cb3f39e044ab3e461bc76e87fc5127e6924fc720fc9a57d7c960caf
+    Gym       02dfd0a95867667cde595984e61241d57c55885aac97545d441f90b353bc1599
+
+Unanswered audience question and next decision
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+No human prediction or enjoyment rating was recorded. The pending prompt
+asks what A2 will do from West quay against Veteran ×0.5. The private
+one-decision save is ``testdata/paused-audience-6352757339287.json.gz``.
+To recover exactly where the audience left off after John says go::
+
+    gzip -dc testdata/paused-audience-6352757339287.json.gz > /tmp/audience-6352757339287.json
+    python3 demo.py --lineup exhibition --add-opponent NoHeight experiments/external_gym/height_input/results/ablated.json 516101:trained
+
+Open the JSON with **Open replay**, choose **Continue live**, and leave the
+match paused at decision 1. Obtain the spectator's choice before stepping.
+Record their own reason and whether they could follow the outcome. Use that
+observation to choose the next improvement. If nobody is present, a new
+session can report the current state and wait. Automated choices in the
+rehearsals below are not audience feedback.
+
+Keep the ladder event, new combat systems, ragdolls, extra demo arenas and
+individual communicating fighters deferred. The neutral corpus and human wiki
+have separate ownership; start from ``rules/neutral/STATUS.md`` for that work.
+Keep the repository private.
+
 A short live demo for developers
 --------------------------------
 
@@ -372,4 +460,4 @@ To see why the results cards count winning seeds, compare Veteran ×0.25 and ×0
 Three opponent difficulties from one training run
 ------------------------------------------------
 
-The `training-stage study <experiments/external_gym/training_stages/README.rst>`_ tested saving a halfway opponent as an alternative to scaling weights. With the shipped Gym player fixed, initial, halfway and final checkpoints won 1.86%, 9.25% and 14.92% outright over 2,048 matched seeds in both seats. Both increases cleared the prespecified three-point margin at simultaneous 95% confidence. The Gym ZIP includes the halfway weights and its START-HERE command. In Match setup select **Halfway** to see its 1,536-game training age and its record against the fixed player: 379 wins, 2,937 draws and 780 losses across both deployments. With seed 3678500000 and Reference west, follow B2 at decisions 22 and 29 to see the policies part ways.
+The `training-stage study <experiments/external_gym/training_stages/README.rst>`_ tested saving a halfway opponent as an alternative to scaling weights. With the shipped Gym player fixed, initial, halfway and final checkpoints won 1.86%, 9.25% and 14.92% outright over 2,048 matched seeds in both seats. Both increases cleared the prespecified three-point margin at simultaneous 95% confidence. The Gym ZIP includes the halfway weights and its START-HERE command. In Match setup select **Halfway** to see its 1,536-game training age and its record against the fixed player: 379 wins, 2,937 draws and 780 losses across both deployments. For a blind prediction, choose **Compare training stages → Halfway**. The viewer plays seed 3678500000 live and stops after decision 21, with ten actions still available across B1 and B2. Pick one before pressing **Step**. Repeat with Initial or Trained from the same menu.
