@@ -12,6 +12,8 @@ Fixed demo                          4   221    467      80  59.18%
 
 Turning a whole board gave the gang exactly the same decisions. Four genuinely different training layouts improved the average held-out half-draw score by **0.56 percentage points** over training on one layout. The paired 95% interval runs from **−2.20 to +3.13 points**. The result is inconclusive against the preregistered three-point margin. For this demo, one training layout with randomized deployments is a defensible starting point. These results give little reason to author a large rotating arena solely for training.
 
+All 40 test boards differ from every training board in physical geometry and in the movement, sight and cover tables used by the policies. They contain 39 distinct movement graphs; four of the 40 share a graph with at least one of the 24 boards in the combined training banks. The figure concerns whole-board transfer within this generator. See the `layout identity audit <../layout_identity/README.rst>`_.
+
 Checking what the policy can see
 --------------------------------
 

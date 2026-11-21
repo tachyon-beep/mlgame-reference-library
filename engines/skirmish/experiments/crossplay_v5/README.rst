@@ -5,6 +5,8 @@ Yes for the six frozen player policies tested. Rookie, Regular and Veteran ranke
 
 On the demo board this was visible across quite different matchups. Against trained player 516103, Regular won 68, drew 280 and lost 36 games, scoring 54.2%. Against trained player 516107 it won 106, drew 155 and lost 123, scoring 47.8%. Regular won more often against the latter player while that player also beat Regular much more often. Draw-adjusted score and outright wins answer different spectator questions.
 
+The 20 evaluation boards are physically and functionally distinct from all tier and external-player training boards. They contain 19 distinct movement graphs; two boards reuse a graph from tier training. See the `layout identity audit <../layout_identity/README.rst>`_.
+
 How much harder?
 ----------------
 

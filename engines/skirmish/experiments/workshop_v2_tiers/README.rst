@@ -24,6 +24,8 @@ Veteran − Regular, win rate        +15.8  +13.8, +17.8  Secondary outcome
 
 The bootstrap resampled whole maps 20,000 times, keeping all seeds, both seats and all tiers together. The two primary score contrasts use 97.5% intervals for simultaneous 95% coverage by Bonferroni adjustment. Mean scores also rose in order within each Reference seat: 38.2%, 54.5%, 68.2% with Reference on side zero and 37.8%, 55.1%, 66.5% with Reference on side one.
 
+All 64 boards have different geometry and policy-visible tables, including when compared with the nine boards used to fit the released opponents. The 64 represent 54 movement graphs, and three reuse a movement graph from tier training. The `layout identity audit <../layout_identity/README.rst>`_ checks station relabellings, rigid transforms and seat swaps.
+
 Variation by map
 ----------------
 

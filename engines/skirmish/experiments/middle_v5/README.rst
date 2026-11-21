@@ -32,6 +32,8 @@ Live board     Veteran minus Regular  +20.83 (+15.76)          +14.84 (+11.26)
 
 On the 48 individual reserved layouts Regular won more games than Rookie on all 48. Veteran won more than Regular on 46, tying on two. With draws worth half a point, all 48 had both adjacent score gaps in the expected direction. These outcomes measure difficulty against one fixed Reference and one family of generated terrain. Draws remain the most frequent single outcome for Regular. Live seed 361000006 illustrates the overlap between tiers. Regular beat Reference and Veteran lost to it on that seed.
 
+The 48 confirmation boards have 48 different physical layouts and policy-visible tables. They span 45 movement graphs, two of which recur from tier training. See the `layout identity audit <../layout_identity/README.rst>`_.
+
 How Regular was selected
 ------------------------
 
