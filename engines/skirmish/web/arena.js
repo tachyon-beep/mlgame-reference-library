@@ -1192,6 +1192,7 @@ function isMoment(frame,type){
     return event.kind==="hold"&&frame.legal?.some(action=>same(action.fighter,event.fighter)&&
       (action.kind==="move"||action.kind==="crawl"));
   }
+  if(type==="shot")return event.kind==="shoot"||event.kind==="blind_fire";
   if(type==="injury")return event.injuries?.some(injury=>injury.source==="shot");
   if(type==="recovery")return event.kind==="choose_injury";
   if(type==="empty")return event.ammo?.firepower===1&&event.ammo.passed===false;

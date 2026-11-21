@@ -276,3 +276,8 @@ An alternative way to set difficulty across a series
 A fixed selection probability, computed from previous endpoint win counts, determined the opponent once before each game. Full-strength Veteran was selected with probability 214/397 and ×0 otherwise. Against the original Reference on the fixed board the lottery earned 962 wins, 2,362 draws and 772 losses across 4,096 fresh games. Its 23.49% outright-win rate qualified for the 21–29% band (95% interval 22.24–24.76%). The previously qualified ×0.35 policy won 24.49% on the paired fixtures. The lottery-minus-fixed interval was −2.73 to +0.76 percentage points.
 
 The selection ledger retains the actual endpoint for each game. On the first fixture both opponents sampled B1 aiming. The extracted browser displayed Calibrated with a 12.8% chance for Aim and Veteran ×0 with a 14.3% chance. The endpoints had 4.33% and 39.98% observed outright wins in their selected matches. This method controls a series-wide average while retaining a distinct difficulty in each battle. The private report and reproduction commands are in experiments/policy_scale_v5/match_mixture/README.rst.
+
+Finding the start of an exchange
+--------------------------------
+
+In the first natural exhibition game, A2 fired at decision 17 and pinned B1 without a wound. B1 blind-fired and missed at 24. Find a moment previously offered the first shot injury, which occurred at 72. The new Shot attempt option stops at 17, then 24, and leaves the original injury search available. Both searches played the fixture live; importing the saved prefix and finding the two shots again used no live step requests.
