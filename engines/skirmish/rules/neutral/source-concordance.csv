@@ -45,6 +45,7 @@ t.defended_marker,Defended marker,Gang relic,25 334 340
 t.depleted,Depleted item,Out of Ammo,16 44 85
 t.deputy,Deputy,Champion,20 337
 t.double_action,Double action,Double action,20
+t.enterprise,Enterprise,Racket,162 165 187
 t.environment_event,Battlefield event,Badzone event,307 308 315
 t.environment_mode,Battlefield environment,Badzone environment,305 306 307
 t.event_format,Event format,Skirmish game or tournament pack,319 320 322
@@ -132,6 +133,7 @@ t.tactical_card,Tactical card,Tactics card,326 419 425
 t.tactical_deck,Tactical deck,Tactics deck / Underdog deck,326 419 425 433
 t.temporary_hire,Temporary hire,Hired gun,153 232 233
 t.terrain_piece,Terrain piece,Terrain feature,17 18 28
+t.territory,Territory,Territory,137 139 153
 t.territory_series,Asset-control campaign,Dominion Campaign,137 141 142
 t.trainee,Trainee,Juve,96 143 144
 t.trait,Trait,Weapon trait,9 85 89

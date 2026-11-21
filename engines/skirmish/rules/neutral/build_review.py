@@ -98,7 +98,8 @@ def render(groups, locators, uncertainties, compilation_notes, coverage):
                 fields.append(f'<dt>Compilation clarification (YAQ)</dt><dd>{escape(note["explanation"])} '
                               + ' · '.join(f'<a href="{PDF}#page={p}">p. {p}</a>' for p in note["pages"]) + '</dd>')
             aliases = ''.join(f'<span id="{escape(alias)}"></span>' for alias in rec.get("aliases", []))
-            records.append(f'<article id="{escape(key)}">{aliases}<h3>{escape(names[key])}</h3>'
+            audit_attr = ' data-source-ambiguity' if key in uncertainties else ''
+            records.append(f'<article id="{escape(key)}"{audit_attr}>{aliases}<h3>{escape(names[key])}</h3>'
                            f'<p>{escape(rec.get("effect", rec.get("description", "")))}</p>'
                            f'<p class="source">Original rule · {links}</p><dl>{"".join(fields)}</dl>'
                            f'<small>{escape(key)}</small></article>')
@@ -116,6 +117,7 @@ small,.source{color:#40515a}article:target{background:#f2f8fa}nav a{margin-right
 <main><h1>Neutral rules</h1><p>Review each entry against the cited page of the supplied local PDF.</p>
 <div id="search-tools" hidden><label for="rule-search">Search entries</label>
 <input id="rule-search" type="search" placeholder="Term, rule ID or page (e.g. p. 28)">
+<label><input id="ambiguity-only" type="checkbox"> Only rules with source ambiguities</label>
 <output id="matches" aria-live="polite"></output>
 <p id="page-coverage" hidden><a id="page-source" href="''' + PDF + '''"></a> · <span id="page-scope"></span><br>
 <span id="page-note"></span></p></div>

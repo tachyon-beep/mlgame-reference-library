@@ -1,0 +1,220 @@
+[
+  {
+    "rule": "m.complication_arrival",
+    "pages": [
+      267
+    ],
+    "inputs": {
+      "round_number": 1
+    },
+    "expected": {
+      "arrives": false
+    }
+  },
+  {
+    "rule": "m.complication_arrival",
+    "pages": [
+      267
+    ],
+    "inputs": {
+      "round_number": 2,
+      "face": 4,
+      "in_priority_zone": true,
+      "nearest_unit": 6
+    },
+    "expected": {
+      "region": "priority_side_deployment",
+      "arrives": false
+    }
+  },
+  {
+    "rule": "m.complication_arrival",
+    "pages": [
+      267
+    ],
+    "inputs": {
+      "round_number": 3,
+      "face": 5,
+      "centre_distance": 6,
+      "nearest_unit": 7
+    },
+    "expected": {
+      "region": "within_six_of_centre",
+      "arrives": true
+    }
+  },
+  {
+    "rule": "m.complication_control",
+    "pages": [
+      268
+    ],
+    "inputs": {
+      "moderator_present": false,
+      "pairs": [
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "expected": {
+      "controller": 1,
+      "duration": "this_activation",
+      "targets": "all_fighters",
+      "window": "final_phase_before_morale"
+    }
+  },
+  {
+    "rule": "m.complication_rewards",
+    "pages": [
+      268
+    ],
+    "inputs": {
+      "unsaved_wounds": 2,
+      "caused_removal": true
+    },
+    "expected": {
+      "member_experience": 4,
+      "side_standing": 1
+    }
+  },
+  {
+    "rule": "m.complication_variable_budget",
+    "pages": [
+      269
+    ],
+    "inputs": {
+      "use_random": true,
+      "face": 3
+    },
+    "expected": {
+      "action_slots": 3
+    }
+  },
+  {
+    "rule": "m.complication_invariant_save",
+    "pages": [
+      269
+    ],
+    "inputs": {
+      "grade": 3,
+      "face": 4
+    },
+    "expected": {
+      "target": 4,
+      "saved": true
+    }
+  },
+  {
+    "rule": "m.complication_class",
+    "pages": [
+      268
+    ],
+    "inputs": {
+      "ratings": [
+        2000,
+        999
+      ],
+      "family_face": 4
+    },
+    "expected": {
+      "grade": null,
+      "family": "custom_creature",
+      "need_agreed_grade": true
+    }
+  },
+  {
+    "rule": "m.complication_class",
+    "pages": [
+      268
+    ],
+    "inputs": {
+      "ratings": [
+        2000,
+        1000
+      ],
+      "family_face": 4
+    },
+    "expected": {
+      "grade": 1,
+      "family": "custom_creature",
+      "need_agreed_grade": false
+    }
+  },
+  {
+    "rule": "m.complication_class",
+    "pages": [
+      268
+    ],
+    "inputs": {
+      "ratings": [
+        2000,
+        1300
+      ],
+      "family_face": 4
+    },
+    "expected": {
+      "grade": 1,
+      "family": "custom_creature",
+      "need_agreed_grade": false
+    }
+  },
+  {
+    "rule": "m.complication_class",
+    "pages": [
+      268
+    ],
+    "inputs": {
+      "ratings": [
+        2000,
+        1301
+      ],
+      "family_face": 4
+    },
+    "expected": {
+      "grade": 2,
+      "family": "custom_creature",
+      "need_agreed_grade": false
+    }
+  },
+  {
+    "rule": "m.complication_class",
+    "pages": [
+      268
+    ],
+    "inputs": {
+      "ratings": [
+        2000,
+        1600
+      ],
+      "family_face": 4
+    },
+    "expected": {
+      "grade": 2,
+      "family": "custom_creature",
+      "need_agreed_grade": false
+    }
+  },
+  {
+    "rule": "m.complication_class",
+    "pages": [
+      268
+    ],
+    "inputs": {
+      "ratings": [
+        2000,
+        1601
+      ],
+      "family_face": 4
+    },
+    "expected": {
+      "grade": 3,
+      "family": "custom_creature",
+      "need_agreed_grade": false
+    }
+  }
+]

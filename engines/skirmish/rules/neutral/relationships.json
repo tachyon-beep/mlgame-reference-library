@@ -563,22 +563,28 @@
     },
     {
       "id": "r.holding_bonus_link",
-      "description": "A listed link points from one holding to another. Ownership of the linked holding can unlock an additional benefit on the first.",
+      "description": "An enterprise lists qualifying targets. Control of a target activates that directed link for its owner. Some targets allow any exclusive partnership to fill one link slot.",
       "roles": [
         {
           "role": "benefited_asset",
-          "term": "t.holding",
+          "term": "t.enterprise",
           "cardinality": "1"
         },
         {
           "role": "listed_link_target",
-          "term": "t.holding",
+          "term": "t.enterprise",
           "cardinality": "1"
         }
       ],
       "pages": [
         187,
-        188
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
       ]
     },
     {

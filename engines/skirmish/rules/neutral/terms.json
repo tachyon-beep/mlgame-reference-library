@@ -425,6 +425,16 @@
       ]
     },
     {
+      "id": "t.enterprise",
+      "label": "Enterprise",
+      "description": "A controlled campaign asset whose directed links can unlock additional benefits. Its card rank and suit identify the benefit profile.",
+      "pages": [
+        162,
+        165,
+        187
+      ]
+    },
+    {
       "id": "t.environment_event",
       "label": "Battlefield event",
       "description": "A temporary rule affecting a battle until its discard check succeeds, its duration expires, or it removes itself.",
@@ -1232,6 +1242,16 @@
         17,
         18,
         28
+      ]
+    },
+    {
+      "id": "t.territory",
+      "label": "Territory",
+      "description": "A persistent asset in the territory campaign. Its benefit profile can vary with the controlling roster category.",
+      "pages": [
+        137,
+        139,
+        153
       ]
     },
     {

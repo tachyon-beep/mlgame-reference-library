@@ -1,5 +1,6 @@
 // Embedded in the review document so search works when the HTML is opened offline.
 const search = document.querySelector("#rule-search");
+const ambiguityOnly = document.querySelector("#ambiguity-only");
 const summary = document.querySelector("#matches");
 const coverage = JSON.parse(document.querySelector("#coverage-ranges").textContent);
 const pagePanel = document.querySelector("#page-coverage");
@@ -8,6 +9,7 @@ const sections = Array.from(document.querySelectorAll("main > section"), section
   title: section.querySelector("h2").textContent.split(" (")[0],
   entries: Array.from(section.querySelectorAll("article"), article => ({
     article,
+    qualified: article.hasAttribute("data-source-ambiguity"),
     text: article.textContent.toLowerCase(),
     pages: new Set(Array.from(article.querySelectorAll(".source a"), link => link.hash.slice(6)))
   }))
@@ -32,23 +34,26 @@ function filterEntries() {
   for (const section of sections) {
     let matches = 0;
     for (const entry of section.entries) {
-      const visible = page ? entry.pages.has(String(number)) : words.every(word => entry.text.includes(word));
+      const textMatch = page ? entry.pages.has(String(number)) : words.every(word => entry.text.includes(word));
+      const visible = textMatch && (!ambiguityOnly.checked || entry.qualified);
       entry.article.hidden = !visible;
       if (visible) matches++;
     }
     section.heading.textContent = section.title + " (" + matches + ")";
     total += matches;
   }
-  summary.textContent = query ? total + (total === 1 ? " matching entry" : " matching entries") : "";
+  summary.textContent = query || ambiguityOnly.checked ? total + (total === 1 ? " matching entry" : " matching entries") : "";
 }
 
 search.addEventListener("input", filterEntries);
+ambiguityOnly.addEventListener("change", filterEntries);
 document.addEventListener("click", event => {
   const link = event.target.closest('a[href^="#"]');
-  if (!link || !search.value) return;
+  if (!link || (!search.value && !ambiguityOnly.checked)) return;
   const target = document.getElementById(link.hash.slice(1));
   if (target?.closest("article")?.hidden) {
     search.value = "";
+    if (!target.closest("article").hasAttribute("data-source-ambiguity")) ambiguityOnly.checked = false;
     filterEntries();
   }
 });

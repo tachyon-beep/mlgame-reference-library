@@ -135,6 +135,16 @@
     "44": "Flame Templates / Blast Markers, Flame Templates and Cover",
     "89": "Template"
   },
+  "m.asset_freeze_rating": {
+    "140": "Gang Rating"
+  },
+  "m.asset_parallel_cards": {
+    "140": "Gang Rating"
+  },
+  "m.asset_scheduled_end": {
+    "138": "Set Start & End Dates",
+    "141": "Running the Campaign"
+  },
   "m.attach_marked_effect": {
     "15": "Fighter Statuses",
     "16": "Conditions"
@@ -217,6 +227,84 @@
   "m.burn_condition_clear": {
     "16": "Blaze",
     "85": "Blaze"
+  },
+  "m.campaign_certify_trainee": {
+    "141": "3. Experienced Juves Are Promoted"
+  },
+  "m.campaign_contested_stake": {
+    "141": "The Occupation Phase"
+  },
+  "m.campaign_downtime_battle": {
+    "141": "Downtime",
+    "142": "Side Battles"
+  },
+  "m.campaign_downtime_grant": {
+    "141": "4. Fresh Recruitment"
+  },
+  "m.campaign_downtime_sequence": {
+    "141": "The Effects of Downtime",
+    "142": "Side Battles"
+  },
+  "m.campaign_experience_direct": {
+    "142": "Gaining Experience"
+  },
+  "m.campaign_experience_rally": {
+    "142": "Gaining Experience"
+  },
+  "m.campaign_founder_records": {
+    "137": "The Gangs",
+    "140": "Founding Gangs / Gang Attributes / Fighter Campaign Attributes / Completing a Gang Roster"
+  },
+  "m.campaign_hidden_assets": {
+    "141": "Campaign Variants / Into the Unknown"
+  },
+  "m.campaign_holding_card_key": {
+    "138": "Determine the Territories",
+    "139": "Making a Deck of Territories / Designer’s Note: Dark Millennium Playing Cards — Imperium (Hearts), Chaos (Clubs), Mechanicus (Spades), Xenos (Diamonds)"
+  },
+  "m.campaign_holding_pool": {
+    "138": "Determine the Territories",
+    "139": "Making a Deck of Territories",
+    "141": "Into the Unknown"
+  },
+  "m.campaign_market_access": {
+    "117": "Effects of Being an Outlaw Gang",
+    "118": "Effects of Being a Law-Abiding Gang"
+  },
+  "m.campaign_phase_clock": {
+    "138": "Set Start & End Dates",
+    "141": "Running the Campaign / The Occupation Phase"
+  },
+  "m.campaign_pool_affiliation": {
+    "133": "Genestealer Cult Gangs in Campaigns — Enhanced Boons",
+    "137": "The Gangs"
+  },
+  "m.campaign_preassigned_variant": {
+    "141": "Campaign Variants / Old Kingdoms"
+  },
+  "m.campaign_rating_wealth": {
+    "140": "Gang Rating / Wealth",
+    "142": "What the Arbitrator Keeps Track Of"
+  },
+  "m.campaign_register_participants": {
+    "137": "How the Campaign Works / The Arbitrator / The Gangs / Winning",
+    "138": "Setting Up the Campaign / Set Start & End Dates / Determine the Territories"
+  },
+  "m.campaign_repeat_assets": {
+    "138": "Determine the Territories"
+  },
+  "m.campaign_result_ledger": {
+    "137": "The Arbitrator / Winning",
+    "140": "Completing a Gang Roster",
+    "142": "What the Arbitrator Keeps Track Of"
+  },
+  "m.campaign_stake_eligibility": {
+    "137": "How the Campaign Works / Territories",
+    "141": "The Occupation Phase",
+    "142": "The Takeover Phase"
+  },
+  "m.campaign_standing_change": {
+    "140": "Reputation"
   },
   "m.card_act_while_burning": {
     "426": "Card table row 7 / Faith Through Fire"
@@ -919,8 +1007,29 @@
     "21": "Charge (Double)",
     "27": "The 1\" Rule"
   },
+  "m.classification_custody_permissions": {
+    "117": "Effects of Being an Outlaw Gang",
+    "118": "Effects of Being a Law-Abiding Gang / Black Markets and Bounties"
+  },
+  "m.classification_founder_privileges": {
+    "117": "Outlaw House Gangs"
+  },
+  "m.classification_hire_permissions": {
+    "117": "Effects of Being an Outlaw Gang",
+    "118": "Effects of Being an Outlaw Gang (continued) / Effects of Being a Law-Abiding Gang"
+  },
   "m.classification_module_entry": {
-    "117": "Becoming an Outlaw"
+    "117": "Becoming an Outlaw",
+    "118": "Changing Alignment"
+  },
+  "m.classification_organizer_guidance": {
+    "117": "Designer’s Note: Cult Gangs",
+    "118": "Designer’s Note: Outlaw Gangs in Campaigns",
+    "119": "Designer’s Note: Modelling Chaos Corrupted Gangs"
+  },
+  "m.classification_partner_permissions": {
+    "117": "Effects of Being an Outlaw Gang",
+    "118": "Effects of Being a Law-Abiding Gang"
   },
   "m.climb": {
     "28": "Climbing"
@@ -1004,6 +1113,13 @@
     "24": "Use Chem (Simple)",
     "79": "Side Effects, Duration and Mixing Chems"
   },
+  "m.contact_conversion_emblem": {
+    "131": "Benefits of the Brood / Adding a Cult Icon"
+  },
+  "m.contact_conversion_specialist": {
+    "131": "Benefits of the Brood / Hiring an Aberrant",
+    "135": "Aberrants (Gangers) — Equipment"
+  },
   "m.contact_deflection_trait": {
     "87": "Parry"
   },
@@ -1025,6 +1141,48 @@
   },
   "m.contact_reaction": {
     "45": "7. Reaction Attacks"
+  },
+  "m.contact_roster_abilities": {
+    "134": "Cult Adept / Skills and Special Rules",
+    "136": "Cult Wyrd Powers"
+  },
+  "m.contact_roster_advancement": {
+    "133": "Gaining Experience"
+  },
+  "m.contact_roster_composition": {
+    "132": "Gang Composition / Cult Leadership"
+  },
+  "m.contact_roster_founding_prices": {
+    "132": "Gang Composition",
+    "136": "Genestealer Cult Equipment List / Weapons and Wargear"
+  },
+  "m.contact_roster_generation": {
+    "132": "Many Generations of Hybrids",
+    "134": "Hybrid Acolytes (Champion) — Special Rules",
+    "135": "Neophyte Hybrids (Gangers) — Special Rules"
+  },
+  "m.contact_roster_hiring": {
+    "133": "Hangers-on, Hired Guns and Dramatis Personae"
+  },
+  "m.contact_roster_inventory": {
+    "132": "Gang Composition — equipment and campaign distribution",
+    "135": "Aberrants (Gangers) — Equipment / Neophyte Hybrids (Gangers) — Special Rules"
+  },
+  "m.contact_roster_older_income": {
+    "133": "Genestealer Cult Gangs in Turf War Campaigns — Income and Special Territories"
+  },
+  "m.contact_roster_profiles": {
+    "134": "Fighters / Leader / Cult Adept; Cult Alpha; Hybrid Acolytes (Champion)",
+    "135": "Aberrants (Gangers); Neophyte Hybrids (Gangers)"
+  },
+  "m.contact_roster_skill_groups": {
+    "135": "Skill Access"
+  },
+  "m.contact_roster_succession": {
+    "133": "Loss of a Leader"
+  },
+  "m.contact_roster_territory": {
+    "133": "Genestealer Cult Gangs in Campaigns"
   },
   "m.contact_select": {
     "45": "2. Pick Weapons",
@@ -1062,22 +1220,38 @@
     "131": "Upgrading the Leader to a Psyker"
   },
   "m.conversion_extra_carriage": {
-    "134": "Third Arm"
+    "134": "Third Arm",
+    "135": "Neophyte Hybrids / Third Arm"
+  },
+  "m.conversion_favour_accuracy": {
+    "120": "Architect of Fate — Benefits"
+  },
+  "m.conversion_favour_activation": {
+    "120": "Dark Prince — Benefits"
+  },
+  "m.conversion_favour_recovery": {
+    "120": "Plague Lord — Benefits"
+  },
+  "m.conversion_favour_wound": {
+    "120": "Blood God — Benefits"
   },
   "m.conversion_injury_substitute": {
-    "121": "Mutations"
+    "121": "Mutations — Eligibility, Modifiers and Substitution / Mutations Table"
   },
   "m.conversion_replacement_limit": {
-    "121": "Mutations"
+    "121": "Mutations — Transformation Threshold"
   },
   "m.conversion_reward_check": {
     "127": "Lead Ritual"
   },
   "m.conversion_reward_route": {
-    "119": "Making a Dark Pact"
+    "119": "Making a Dark Pact / Benefits of Chaos / Agents of Misrule"
   },
   "m.conversion_search_route": {
-    "131": "Lure of the Patriach"
+    "131": "House Gangs Joining a Genestealer Cult / Lure of the Patriarch (printed “Patriach”) / Benefits of the Brood / Designer’s Note: Designing the Secundus Look"
+  },
+  "m.conversion_template_benefits": {
+    "119": "Benefits of Chaos / Agents of Misrule"
   },
   "m.conversion_trainee_substitution": {
     "131": "Hiring Hybrid Juves"
@@ -1133,6 +1307,9 @@
   },
   "m.crowd_triggers": {
     "347": "Special rule: Hive Dwellers"
+  },
+  "m.custody_break_release": {
+    "141": "2. Captives Are Returned"
   },
   "m.danger_cross": {
     "28": "Dangerous Terrain"
@@ -1549,6 +1726,50 @@
   "m.flash_effect": {
     "16": "Blind"
   },
+  "m.flexible_roster_auxiliaries": {
+    "111": "House Legacy"
+  },
+  "m.flexible_roster_captives": {
+    "110": "Captured Fighters"
+  },
+  "m.flexible_roster_contracts": {
+    "110": "Hired Guns and Dramatis Personae"
+  },
+  "m.flexible_roster_death_bounty": {
+    "110": "Captured Fighters"
+  },
+  "m.flexible_roster_duties": {
+    "110": "Post-battle Actions"
+  },
+  "m.flexible_roster_experience": {
+    "110": "Gaining Experience"
+  },
+  "m.flexible_roster_origin": {
+    "111": "House Legacy"
+  },
+  "m.flexible_roster_profiles": {
+    "112": "Fighters / Hunt Leader; Hunt Champion; Hunters / Equipment and Starting Skill"
+  },
+  "m.flexible_roster_ranks": {
+    "110": "Hierarchy of the Hunt"
+  },
+  "m.flexible_roster_skills": {
+    "110": "Skill Access"
+  },
+  "m.flexible_roster_stock": {
+    "109": "Gang Composition"
+  },
+  "m.flexible_roster_succession": {
+    "110": "Hierarchy of the Hunt",
+    "126": "Loss of a Leader"
+  },
+  "m.flexible_roster_support": {
+    "110": "Hired Guns and Dramatis Personae",
+    "111": "Hired Guns and Dramatis Personae (table continued above House Legacy)"
+  },
+  "m.flexible_roster_territory": {
+    "110": "Venators in Campaigns"
+  },
   "m.flight_checks": {
     "19": "Fleeing the Battlefield",
     "20": "Fleeing the Battlefield",
@@ -1679,6 +1900,27 @@
     "145": "Lasting Injuries",
     "48": "Lasting Injuries"
   },
+  "m.injury_variant_charge_distance": {
+    "121": "Mutations Table — Hobbled / Warped Limbs"
+  },
+  "m.injury_variant_first_activation": {
+    "121": "Mutations Table — Humiliated / Hungering Pride"
+  },
+  "m.injury_variant_fixed_contact_item": {
+    "121": "Mutations Table — Hand Injury / Disturbing Appendage"
+  },
+  "m.injury_variant_group_exclusion": {
+    "121": "Mutations Table — Eye Injury / Bestial Senses"
+  },
+  "m.injury_variant_long_range_defence": {
+    "121": "Mutations Table — Spinal Injury / Crooked Body"
+  },
+  "m.injury_variant_minor_injury_removal": {
+    "121": "Mutations Table — Enfeebled / Twisted Flesh"
+  },
+  "m.injury_variant_random_first_action": {
+    "121": "Mutations Table — Head Injury / Dark Madness"
+  },
   "m.item_mode_example": {
     "57": "Lasgun (profile values)",
     "9": "Weapon Profiles (field definitions)"
@@ -1808,6 +2050,15 @@
   "m.passing_hazard_hit": {
     "39": "Walls of Spines"
   },
+  "m.patrol_base_assault": {
+    "114": "Homeground"
+  },
+  "m.patrol_base_returns": {
+    "114": "Territory Boon / Territories and Campaign Phases"
+  },
+  "m.patrol_composition": {
+    "113": "Gang Composition"
+  },
   "m.patrol_contact": {
     "327": "Spotting Attackers"
   },
@@ -1817,6 +2068,12 @@
   },
   "m.patrol_draw": {
     "327": "Sentries"
+  },
+  "m.patrol_holding_disposition": {
+    "114": "Territory Actions / Territories and Campaign Phases"
+  },
+  "m.patrol_holding_stakes": {
+    "114": "Territories and Campaign Phases"
   },
   "m.patrol_mark": {
     "328": "Alerted Sentries",
@@ -1828,9 +2085,26 @@
   "m.patrol_pool": {
     "327": "Sentries"
   },
+  "m.patrol_purchase_list": {
+    "116": "Enforcer Squad Equipment List / Palanite Weapons / Subjugator Weapons / Wargear"
+  },
+  "m.patrol_replacement_trainee": {
+    "115": "Fresh From the Academy"
+  },
   "m.patrol_respond": {
     "328": "Alerted Sentries",
     "72": "Falsehood"
+  },
+  "m.patrol_role_profiles": {
+    "115": "Palanite Captain (Leader) / Palanite Sergeant (Champion) / Palanite Patrolman (Ganger) / Palanite Rookie Patrolman (Juve)"
+  },
+  "m.patrol_skill_matrix": {
+    "116": "Enforcer Squad Skill Access",
+    "144": "Skills"
+  },
+  "m.patrol_territory_distinction": {
+    "114": "Triumphs",
+    "152": "Triumphs"
   },
   "m.presence_end": {
     "337": "Ending the Battle"
@@ -2625,6 +2899,33 @@
     "44": "The Firepower Dice",
     "47": "Resolve Hits"
   },
+  "m.ranked_roster_alignment": {
+    "122": "Outlaw / Agents of Misrule"
+  },
+  "m.ranked_roster_composition": {
+    "122": "Gang Composition"
+  },
+  "m.ranked_roster_founding_prices": {
+    "122": "Gang Composition",
+    "124": "Corpse Grinder Cult Equipment List / Weapons and Wargear"
+  },
+  "m.ranked_roster_inventory": {
+    "122": "Gang Composition"
+  },
+  "m.ranked_roster_profiles": {
+    "123": "Fighters"
+  },
+  "m.ranked_roster_role_abilities": {
+    "123": "Special Rules"
+  },
+  "m.ranked_roster_skill_groups": {
+    "124": "Skill Access"
+  },
+  "m.ranked_roster_territory": {
+    "122": "Corpse Grinder Cults in Campaigns",
+    "155": "Corpse Farm",
+    "156": "Fighting Pit"
+  },
   "m.ready_board": {
     "19": "Ready Fighters",
     "327": "Sentries"
@@ -2683,6 +2984,62 @@
   "m.restricted_access": {
     "41": "Secure Vault"
   },
+  "m.ritual_roster_ability_list": {
+    "129": "Starting Skills / Witch",
+    "130": "Chaos Cult Wyrd Powers"
+  },
+  "m.ritual_roster_advance": {
+    "126": "Gaining Experience"
+  },
+  "m.ritual_roster_aftermath": {
+    "126": "The Post-battle Actions / Outlaw"
+  },
+  "m.ritual_roster_contract": {
+    "126": "Hangers-on, Hired Guns and Dramatis Personae"
+  },
+  "m.ritual_roster_hierarchy": {
+    "125": "Hierarchy of the Damned"
+  },
+  "m.ritual_roster_immunity": {
+    "129": "Inured to Insanity"
+  },
+  "m.ritual_roster_issue": {
+    "125": "Gang Composition"
+  },
+  "m.ritual_roster_prices": {
+    "130": "Chaos Cult Equipment List",
+    "255": "Exotic Beasts",
+    "257": "Chaos Familiar"
+  },
+  "m.ritual_roster_rating_aura": {
+    "125": "Hierarchy of the Damned",
+    "129": "Devotion"
+  },
+  "m.ritual_roster_replacement": {
+    "128": "Chaos Spawn"
+  },
+  "m.ritual_roster_reward_list": {
+    "127": "The God’s Favour"
+  },
+  "m.ritual_roster_role_profiles": {
+    "129": "Cult Demagogue (Leader) / Cult Disciples (Champion) / Cult Witch (Champion) / Helot Cultists (Ganger)"
+  },
+  "m.ritual_roster_roles": {
+    "125": "Gang Composition / Hierarchy of the Damned"
+  },
+  "m.ritual_roster_skills": {
+    "130": "Skill Access",
+    "144": "Skills"
+  },
+  "m.ritual_roster_standalone": {
+    "128": "Chaos Spawn in Skirmishes"
+  },
+  "m.ritual_roster_succession": {
+    "126": "Loss of a Leader"
+  },
+  "m.ritual_roster_territory": {
+    "126": "Chaos Cults in Campaigns"
+  },
   "m.rolloff": {
     "10": "Re-rolling and Rolling Off"
   },
@@ -2697,12 +3054,15 @@
     "96": "Gang Composition",
     "100": "House Delaque Equipment List"
   },
+  "m.roster_budget": {
+    "140": "Founding Gangs"
+  },
   "m.roster_c_founding_prices": {
     "96": "Gang Composition",
     "102": "House Escher Equipment List"
   },
   "m.roster_custody_price_override": {
-    "133": "Captured Fighters"
+    "133": "Captured Fighters / Post-battle Actions"
   },
   "m.roster_d_founding_prices": {
     "96": "Gang Composition",
@@ -2759,7 +3119,7 @@
     "108": "House Van Saar Skill Access"
   },
   "m.roster_template_support_cap": {
-    "133": "Hangers-on, Hired Guns and Dramatis Personae"
+    "133": "Hangers-on, Hired Guns and Dramatis Personae — Reputation / Maximum Hangers-on"
   },
   "m.rough_move": {
     "28": "Difficult Terrain"
@@ -2788,6 +3148,48 @@
   },
   "m.sample_defense": {
     "66": "Flak"
+  },
+  "m.scarcity_holding_11": {
+    "215": "Hab Level"
+  },
+  "m.scarcity_holding_14": {
+    "216": "Reclamation Zone"
+  },
+  "m.scarcity_holding_21": {
+    "217": "Underhive Shrine"
+  },
+  "m.scarcity_holding_24": {
+    "215": "Manufactorum Level"
+  },
+  "m.scarcity_holding_31": {
+    "215": "Guilder Stronghold"
+  },
+  "m.scarcity_holding_34": {
+    "216": "Slave Pits"
+  },
+  "m.scarcity_holding_41": {
+    "216": "Settlement"
+  },
+  "m.scarcity_holding_44": {
+    "214": "Ash Gate"
+  },
+  "m.scarcity_holding_51": {
+    "214": "Fungal Spawl"
+  },
+  "m.scarcity_holding_54": {
+    "216": "Thermal Vent"
+  },
+  "m.scarcity_holding_61": {
+    "217": "Wastelands"
+  },
+  "m.scarcity_holding_64": {
+    "217": "Wall Outpost"
+  },
+  "m.scarcity_holding_h1": {
+    "215": "Precinct Fortress"
+  },
+  "m.scarcity_holding_h2": {
+    "214": "Chaos Fane"
   },
   "m.scarcity_reward_override": {
     "325": "Designer’s Note: Campaign Rewards",
@@ -2943,6 +3345,9 @@
   "m.site_interact": {
     "184": "Corrupt the Machine (King of Diamonds)",
     "25": "Hacking (Double)"
+  },
+  "m.skill_access_draw": {
+    "116": "Enforcer Squad Skill Access"
   },
   "m.skill_contact_impact": {
     "26": "Headbutt (Basic)",

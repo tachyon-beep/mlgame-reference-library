@@ -23,3 +23,19 @@ Portable decision tables
 The JSON in `decision_tables.json <decision_tables.json>`_ is executable data. Version 1 declares each required boolean input. A row matches when all listed inputs equal their specified values. Read rows in order and return a copy of the first matching row's ``emit`` object. An empty predicate matches every input. An ``applies`` value of false leaves the ordinary rule available. Slot costs, modifiers and action-class IDs are returned as data for the calling procedure. The supplied interpreter and fixtures allow another language to check the same tables.
 
 The Python procedures use named JSON-compatible inputs and fresh result objects. Their modules expose a ``RULES`` dictionary. Randomness enters through explicit die faces and participants' choices. The per-module case files join each input and expected output to its rule ID and source pages. The corpus validator covers the plain-English records and their reviews. The executable check verifies every registered procedure has cases, that its cases cite supporting pages, and that their actual results match the specified outputs.
+
+Campaign lookups
+----------------
+
+A territory card identifies its benefits and the roster eligible for enhancements. For example, the six of diamonds gives the ordinary profile by default. Supply a roster identifier to apply any matching enhancement::
+
+    python3 -m rules.neutral.executable territory diamonds 6 --roster roster_099
+
+For a two-market enterprise, list the owner's card keys (suit initial and rank, ace through king numbered 1–13). The following operation resolves control of the ace of hearts with both its linked enterprises. The income procedure uses that same portfolio and accepts the actual die faces::
+
+    python3 -m rules.neutral.executable run m.enterprise_card_h1 '{"controlled":["h1","h2","h3"],"classification":1}'
+    python3 -m rules.neutral.executable run m.enterprise_link_income '{"card":"h1","controlled":["h1","h2","h3"],"classification":1,"faces":[3,4,6]}'
+
+Both markets have page-indexed offers with neutral item keys. Row numbers start at one on each printed page. A variable price takes the base item price or the requisite dice as additional inputs::
+
+    python3 -m rules.neutral.executable run m.market_list_226 '{"row":6,"roster":"roster_105"}'

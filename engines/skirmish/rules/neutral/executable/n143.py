@@ -97,6 +97,10 @@ def critical_care(*, escorted, phase, funds, pay, fee_faces=None, fee_override=N
 
 
 def market_capture(*, sole_side_present, removed, capture_bonus_hires, dice=None, drawn_unit=None, bound_enemy_ids=None):
+    return custody_threshold(11, sole_side_present, removed, capture_bonus_hires, dice, drawn_unit, bound_enemy_ids)
+
+
+def custody_threshold(threshold, sole_side_present, removed, capture_bonus_hires, dice, drawn_unit, bound_enemy_ids):
     if not _flag(sole_side_present):return {"rolled":False,"capture":None}
     if dice is None:return {"request":"two_d6"}
     if len(dice)!=2:raise ValueError("Supply two capture dice")
@@ -108,7 +112,7 @@ def market_capture(*, sole_side_present, removed, capture_bonus_hires, dice=None
         if any(type(code) is not int or not 1<=code//10<=6 or not 1<=code%10<=6 for code in codes):
             raise ValueError("Supply valid D66 outcomes for each casualty")
         if not any(61<=code<=66 for code in codes):pool.append(uid)
-    if total<11 or not pool:return {"rolled":True,"capture":None,"total":total}
+    if total<threshold or not pool:return {"rolled":True,"capture":None,"total":total}
     pending=_draw(pool,drawn_unit)
     if pending:return {**pending,"total":total}
     return {"rolled":True,"capture":drawn_unit,"total":total}

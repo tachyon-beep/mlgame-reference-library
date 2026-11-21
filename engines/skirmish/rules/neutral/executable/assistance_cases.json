@@ -1,0 +1,1037 @@
+[
+  {
+    "rule": "m.assistance_table_founding",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 2
+    },
+    "expected": {
+      "minimum": 2,
+      "maximum": 2,
+      "outcome": "remove_member",
+      "parameters": {
+        "choose_role": [
+          "trainee",
+          "line"
+        ]
+      },
+      "description": "Remove one chosen trainee or line member."
+    }
+  },
+  {
+    "rule": "m.assistance_table_founding",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 3
+    },
+    "expected": {
+      "minimum": 3,
+      "maximum": 5,
+      "outcome": "retry",
+      "parameters": {
+        "rule": "m.campaign_assistance_repeat"
+      },
+      "description": "Receive nothing now and optionally try again after the next battle."
+    }
+  },
+  {
+    "rule": "m.assistance_table_founding",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 5
+    },
+    "expected": {
+      "minimum": 3,
+      "maximum": 5,
+      "outcome": "retry",
+      "parameters": {
+        "rule": "m.campaign_assistance_repeat"
+      },
+      "description": "Receive nothing now and optionally try again after the next battle."
+    }
+  },
+  {
+    "rule": "m.assistance_table_founding",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 6
+    },
+    "expected": {
+      "minimum": 6,
+      "maximum": 8,
+      "outcome": "equipment",
+      "parameters": {
+        "budget": "2D6x10",
+        "from": "founding_list"
+      },
+      "description": "Select founding-list arms or gear worth up to ten times two dice."
+    }
+  },
+  {
+    "rule": "m.assistance_table_founding",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 8
+    },
+    "expected": {
+      "minimum": 6,
+      "maximum": 8,
+      "outcome": "equipment",
+      "parameters": {
+        "budget": "2D6x10",
+        "from": "founding_list"
+      },
+      "description": "Select founding-list arms or gear worth up to ten times two dice."
+    }
+  },
+  {
+    "rule": "m.assistance_table_founding",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 9
+    },
+    "expected": {
+      "minimum": 9,
+      "maximum": 10,
+      "outcome": "new_trainee",
+      "parameters": {
+        "hiring_fee": 0,
+        "equipment": "paid"
+      },
+      "description": "Add a trainee and pay the usual equipment costs."
+    }
+  },
+  {
+    "rule": "m.assistance_table_founding",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 10
+    },
+    "expected": {
+      "minimum": 9,
+      "maximum": 10,
+      "outcome": "new_trainee",
+      "parameters": {
+        "hiring_fee": 0,
+        "equipment": "paid"
+      },
+      "description": "Add a trainee and pay the usual equipment costs."
+    }
+  },
+  {
+    "rule": "m.assistance_table_founding",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 11
+    },
+    "expected": {
+      "minimum": 11,
+      "maximum": 12,
+      "outcome": "training",
+      "parameters": {
+        "rule": "m.assistance_training"
+      },
+      "description": "Choose D3+1 members to gain D6 experience each."
+    }
+  },
+  {
+    "rule": "m.assistance_table_founding",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 12
+    },
+    "expected": {
+      "minimum": 11,
+      "maximum": 12,
+      "outcome": "training",
+      "parameters": {
+        "rule": "m.assistance_training"
+      },
+      "description": "Choose D3+1 members to gain D6 experience each."
+    }
+  },
+  {
+    "rule": "m.assistance_table_founding",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 13
+    },
+    "expected": {
+      "minimum": 13,
+      "maximum": null,
+      "outcome": "veteran",
+      "parameters": {
+        "role": "line",
+        "equipment_max": 150,
+        "xp": "2D6"
+      },
+      "description": "Generate a line member with up to 150 currency in kit and 2D6 experience."
+    }
+  },
+  {
+    "rule": "m.assistance_table_founding",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 15
+    },
+    "expected": {
+      "minimum": 13,
+      "maximum": null,
+      "outcome": "veteran",
+      "parameters": {
+        "role": "line",
+        "equipment_max": 150,
+        "xp": "2D6"
+      },
+      "description": "Generate a line member with up to 150 currency in kit and 2D6 experience."
+    }
+  },
+  {
+    "rule": "m.assistance_table_independent",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 2
+    },
+    "expected": {
+      "minimum": 2,
+      "maximum": 2,
+      "outcome": "remove_member",
+      "parameters": {
+        "roles": [
+          "trainee",
+          "line"
+        ],
+        "roster_109": "line_contractor"
+      },
+      "description": "Remove a trainee or line member of your choice; the configurable roster instead loses a line contractor."
+    }
+  },
+  {
+    "rule": "m.assistance_table_independent",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 3
+    },
+    "expected": {
+      "minimum": 3,
+      "maximum": 5,
+      "outcome": "temporary_contract",
+      "parameters": {
+        "free_basic_contract": 1,
+        "duration": "next_battle",
+        "round_end": "m.assistance_hire_flight"
+      },
+      "description": "Take one basic contractor free for the next battle. Each round end the commander must pass a command check or that contractor leaves play."
+    }
+  },
+  {
+    "rule": "m.assistance_table_independent",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 5
+    },
+    "expected": {
+      "minimum": 3,
+      "maximum": 5,
+      "outcome": "temporary_contract",
+      "parameters": {
+        "free_basic_contract": 1,
+        "duration": "next_battle",
+        "round_end": "m.assistance_hire_flight"
+      },
+      "description": "Take one basic contractor free for the next battle. Each round end the commander must pass a command check or that contractor leaves play."
+    }
+  },
+  {
+    "rule": "m.assistance_table_independent",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 6
+    },
+    "expected": {
+      "minimum": 6,
+      "maximum": 8,
+      "outcome": "equipment",
+      "parameters": {
+        "budget": "2D6x10",
+        "from": "standard_market_common"
+      },
+      "description": "Add common standard-market items to reserve up to ten times two dice in value."
+    }
+  },
+  {
+    "rule": "m.assistance_table_independent",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 8
+    },
+    "expected": {
+      "minimum": 6,
+      "maximum": 8,
+      "outcome": "equipment",
+      "parameters": {
+        "budget": "2D6x10",
+        "from": "standard_market_common"
+      },
+      "description": "Add common standard-market items to reserve up to ten times two dice in value."
+    }
+  },
+  {
+    "rule": "m.assistance_table_independent",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 9
+    },
+    "expected": {
+      "minimum": 9,
+      "maximum": 10,
+      "outcome": "new_member",
+      "parameters": {
+        "ordinary_roles": [
+          "trainee",
+          "line"
+        ],
+        "roster_109": "line_contractor",
+        "kit_limit": 60
+      },
+      "description": "Add a free trainee or line member to an ordinary roster, or a line contractor to the configurable roster. Give it up to 60 in kit from its own list."
+    }
+  },
+  {
+    "rule": "m.assistance_table_independent",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 10
+    },
+    "expected": {
+      "minimum": 9,
+      "maximum": 10,
+      "outcome": "new_member",
+      "parameters": {
+        "ordinary_roles": [
+          "trainee",
+          "line"
+        ],
+        "roster_109": "line_contractor",
+        "kit_limit": 60
+      },
+      "description": "Add a free trainee or line member to an ordinary roster, or a line contractor to the configurable roster. Give it up to 60 in kit from its own list."
+    }
+  },
+  {
+    "rule": "m.assistance_table_independent",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 11
+    },
+    "expected": {
+      "minimum": 11,
+      "maximum": 12,
+      "outcome": "training",
+      "parameters": {
+        "rule": "m.assistance_training"
+      },
+      "description": "Choose D3+1 members to gain D6 experience each."
+    }
+  },
+  {
+    "rule": "m.assistance_table_independent",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 12
+    },
+    "expected": {
+      "minimum": 11,
+      "maximum": 12,
+      "outcome": "training",
+      "parameters": {
+        "rule": "m.assistance_training"
+      },
+      "description": "Choose D3+1 members to gain D6 experience each."
+    }
+  },
+  {
+    "rule": "m.assistance_table_independent",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 13
+    },
+    "expected": {
+      "minimum": 13,
+      "maximum": null,
+      "outcome": "weekly_contract",
+      "parameters": {
+        "roles": [
+          "specialist_contract",
+          "unique_specialist_contract"
+        ],
+        "free": true,
+        "duration": "campaign_week"
+      },
+      "description": "For this campaign week hire one ordinary or unique specialist contractor free."
+    }
+  },
+  {
+    "rule": "m.assistance_table_independent",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "total": 15
+    },
+    "expected": {
+      "minimum": 13,
+      "maximum": null,
+      "outcome": "weekly_contract",
+      "parameters": {
+        "roles": [
+          "specialist_contract",
+          "unique_specialist_contract"
+        ],
+        "free": true,
+        "duration": "campaign_week"
+      },
+      "description": "For this campaign week hire one ordinary or unique specialist contractor free."
+    }
+  },
+  {
+    "rule": "m.assistance_table_hybrid",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 2
+    },
+    "expected": {
+      "minimum": 2,
+      "maximum": 2,
+      "outcome": "remove_line",
+      "parameters": {
+        "retain_kit": true
+      },
+      "description": "Remove a chosen hybrid line member or ordinary line member. Its equipment may return to reserve."
+    }
+  },
+  {
+    "rule": "m.assistance_table_hybrid",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 3
+    },
+    "expected": {
+      "minimum": 3,
+      "maximum": 5,
+      "outcome": "unreliable_gear",
+      "parameters": {
+        "founding_kit_limit": 100,
+        "weapon_properties": [
+          "unstable",
+          "reckless"
+        ]
+      },
+      "description": "Select up to 100 in founding-list weapons or gear. Every weapon in this award gains instability and indiscriminate targeting if missing."
+    }
+  },
+  {
+    "rule": "m.assistance_table_hybrid",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 5
+    },
+    "expected": {
+      "minimum": 3,
+      "maximum": 5,
+      "outcome": "unreliable_gear",
+      "parameters": {
+        "founding_kit_limit": 100,
+        "weapon_properties": [
+          "unstable",
+          "reckless"
+        ]
+      },
+      "description": "Select up to 100 in founding-list weapons or gear. Every weapon in this award gains instability and indiscriminate targeting if missing."
+    }
+  },
+  {
+    "rule": "m.assistance_table_hybrid",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 6
+    },
+    "expected": {
+      "minimum": 6,
+      "maximum": 8,
+      "outcome": "replace_line",
+      "parameters": {
+        "retain_old_kit": true,
+        "new_fee": 0,
+        "new_kit": false,
+        "optional_extra_arm": true
+      },
+      "description": "Remove a hybrid or ordinary line member and bank its kit. You may recruit a free hybrid deputy or ordinary line member without equipment, optionally with an extra arm."
+    }
+  },
+  {
+    "rule": "m.assistance_table_hybrid",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 8
+    },
+    "expected": {
+      "minimum": 6,
+      "maximum": 8,
+      "outcome": "replace_line",
+      "parameters": {
+        "retain_old_kit": true,
+        "new_fee": 0,
+        "new_kit": false,
+        "optional_extra_arm": true
+      },
+      "description": "Remove a hybrid or ordinary line member and bank its kit. You may recruit a free hybrid deputy or ordinary line member without equipment, optionally with an extra arm."
+    }
+  },
+  {
+    "rule": "m.assistance_table_hybrid",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 9
+    },
+    "expected": {
+      "minimum": 9,
+      "maximum": 10,
+      "outcome": "random_skill",
+      "parameters": {
+        "member_count": 1,
+        "groups": [
+          "primary",
+          "secondary"
+        ]
+      },
+      "description": "A chosen member gains a random skill from a primary or secondary group."
+    }
+  },
+  {
+    "rule": "m.assistance_table_hybrid",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 10
+    },
+    "expected": {
+      "minimum": 9,
+      "maximum": 10,
+      "outcome": "random_skill",
+      "parameters": {
+        "member_count": 1,
+        "groups": [
+          "primary",
+          "secondary"
+        ]
+      },
+      "description": "A chosen member gains a random skill from a primary or secondary group."
+    }
+  },
+  {
+    "rule": "m.assistance_table_hybrid",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 11
+    },
+    "expected": {
+      "minimum": 11,
+      "maximum": 12,
+      "outcome": "power_access",
+      "parameters": {
+        "eligible": [
+          "hybrid_line",
+          "ordinary_line",
+          "hybrid_deputy",
+          "trainee"
+        ],
+        "powers": 1,
+        "group": "primary"
+      },
+      "description": "Choose a hybrid line member or deputy, or an ordinary line member or trainee. It becomes a power user, chooses one hybrid-group power and gains primary access to that group."
+    }
+  },
+  {
+    "rule": "m.assistance_table_hybrid",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 12
+    },
+    "expected": {
+      "minimum": 11,
+      "maximum": 12,
+      "outcome": "power_access",
+      "parameters": {
+        "eligible": [
+          "hybrid_line",
+          "ordinary_line",
+          "hybrid_deputy",
+          "trainee"
+        ],
+        "powers": 1,
+        "group": "primary"
+      },
+      "description": "Choose a hybrid line member or deputy, or an ordinary line member or trainee. It becomes a power user, chooses one hybrid-group power and gains primary access to that group."
+    }
+  },
+  {
+    "rule": "m.assistance_table_hybrid",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 13
+    },
+    "expected": {
+      "minimum": 13,
+      "maximum": null,
+      "outcome": "limited_deployment",
+      "parameters": {
+        "profile_page": 272,
+        "infiltrates": true,
+        "prebattle_roll_between": [
+          7,
+          8
+        ],
+        "end_round": "D3",
+        "maximum_battles": 1
+      },
+      "description": "For one battle this week include the page 272 creature with forward deployment. Between setup steps seven and eight roll D3. Remove it during that round\u2019s final phase. Cards, weekly events and similar effects cannot remove it earlier."
+    }
+  },
+  {
+    "rule": "m.assistance_table_hybrid",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 15
+    },
+    "expected": {
+      "minimum": 13,
+      "maximum": null,
+      "outcome": "limited_deployment",
+      "parameters": {
+        "profile_page": 272,
+        "infiltrates": true,
+        "prebattle_roll_between": [
+          7,
+          8
+        ],
+        "end_round": "D3",
+        "maximum_battles": 1
+      },
+      "description": "For one battle this week include the page 272 creature with forward deployment. Between setup steps seven and eight roll D3. Remove it during that round\u2019s final phase. Cards, weekly events and similar effects cannot remove it earlier."
+    }
+  },
+  {
+    "rule": "m.assistance_table_ritual",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 2
+    },
+    "expected": {
+      "minimum": 2,
+      "maximum": 2,
+      "outcome": "roster_loss",
+      "parameters": {
+        "remove_random": 1,
+        "grant_transformed_if_absent": true
+      },
+      "description": "Remove one random roster member. If the side had no transformed creature, also add one."
+    }
+  },
+  {
+    "rule": "m.assistance_table_ritual",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 3
+    },
+    "expected": {
+      "minimum": 3,
+      "maximum": 5,
+      "outcome": "ritual_retry",
+      "parameters": {
+        "role": "ritual_commander",
+        "window": "this_cycle",
+        "rerolled_pair_counts_as": [
+          1,
+          1
+        ]
+      },
+      "description": "During this cycle the ritual commander may reroll the post-battle ritual. If that option is used, a double counts as double one."
+    }
+  },
+  {
+    "rule": "m.assistance_table_ritual",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 5
+    },
+    "expected": {
+      "minimum": 3,
+      "maximum": 5,
+      "outcome": "ritual_retry",
+      "parameters": {
+        "role": "ritual_commander",
+        "window": "this_cycle",
+        "rerolled_pair_counts_as": [
+          1,
+          1
+        ]
+      },
+      "description": "During this cycle the ritual commander may reroll the post-battle ritual. If that option is used, a double counts as double one."
+    }
+  },
+  {
+    "rule": "m.assistance_table_ritual",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 6
+    },
+    "expected": {
+      "minimum": 6,
+      "maximum": 8,
+      "outcome": "equipment",
+      "parameters": {
+        "budget": "2D6x10",
+        "from": "founding_list"
+      },
+      "description": "Add items to reserve from the founding list, up to ten times two dice in value."
+    }
+  },
+  {
+    "rule": "m.assistance_table_ritual",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 8
+    },
+    "expected": {
+      "minimum": 6,
+      "maximum": 8,
+      "outcome": "equipment",
+      "parameters": {
+        "budget": "2D6x10",
+        "from": "founding_list"
+      },
+      "description": "Add items to reserve from the founding list, up to ten times two dice in value."
+    }
+  },
+  {
+    "rule": "m.assistance_table_ritual",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 9
+    },
+    "expected": {
+      "minimum": 9,
+      "maximum": 10,
+      "outcome": "multiple_recruits",
+      "parameters": {
+        "rule": "m.assistance_extra_recruits"
+      },
+      "description": "Add up to three unequipped line members of the correct template role. Each rolls one lasting injury for each recruit beyond the first."
+    }
+  },
+  {
+    "rule": "m.assistance_table_ritual",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 10
+    },
+    "expected": {
+      "minimum": 9,
+      "maximum": 10,
+      "outcome": "multiple_recruits",
+      "parameters": {
+        "rule": "m.assistance_extra_recruits"
+      },
+      "description": "Add up to three unequipped line members of the correct template role. Each rolls one lasting injury for each recruit beyond the first."
+    }
+  },
+  {
+    "rule": "m.assistance_table_ritual",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 11
+    },
+    "expected": {
+      "minimum": 11,
+      "maximum": 12,
+      "outcome": "power_access",
+      "parameters": {
+        "chosen_members": 1,
+        "powers": 1,
+        "group": "primary"
+      },
+      "description": "Choose any member to become a power user and select one ritual-group power with primary access. An existing ritual specialist may take a new power skill from that group instead."
+    }
+  },
+  {
+    "rule": "m.assistance_table_ritual",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 12
+    },
+    "expected": {
+      "minimum": 11,
+      "maximum": 12,
+      "outcome": "power_access",
+      "parameters": {
+        "chosen_members": 1,
+        "powers": 1,
+        "group": "primary"
+      },
+      "description": "Choose any member to become a power user and select one ritual-group power with primary access. An existing ritual specialist may take a new power skill from that group instead."
+    }
+  },
+  {
+    "rule": "m.assistance_table_ritual",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 13
+    },
+    "expected": {
+      "minimum": 13,
+      "maximum": null,
+      "outcome": "next_battle_removals",
+      "parameters": {
+        "rule": "m.assistance_removal_reward"
+      },
+      "description": "In the next battle, roll on the special reward table each time a member removes an opponent."
+    }
+  },
+  {
+    "rule": "m.assistance_table_ritual",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "total": 15
+    },
+    "expected": {
+      "minimum": 13,
+      "maximum": null,
+      "outcome": "next_battle_removals",
+      "parameters": {
+        "rule": "m.assistance_removal_reward"
+      },
+      "description": "In the next battle, roll on the special reward table each time a member removes an opponent."
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_roll",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "template": "roster_109",
+      "table": "founding",
+      "own_rating": 300,
+      "other_ratings": [
+        301,
+        400,
+        350,
+        410
+      ],
+      "faces": [
+        3,
+        5
+      ],
+      "commander_origin": true
+    },
+    "expected": {
+      "permitted": true,
+      "total": 11,
+      "table_rule": "m.assistance_table_founding"
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_repeat",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "table": "founding",
+      "total": 4
+    },
+    "expected": {
+      "may_retry_after_next_battle": true
+    }
+  },
+  {
+    "rule": "m.assistance_training",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "count_face": 1,
+      "selected": [
+        "a",
+        "b"
+      ],
+      "experience_faces": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "experience": {
+        "a": 2,
+        "b": 5
+      }
+    }
+  },
+  {
+    "rule": "m.assistance_hire_flight",
+    "pages": [
+      264
+    ],
+    "inputs": {
+      "command": 7,
+      "faces": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "leave_board": true
+    }
+  },
+  {
+    "rule": "m.assistance_extra_recruits",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "selected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "free_unequipped": [
+        "a",
+        "b",
+        "c"
+      ],
+      "lasting_rolls_each": 2
+    }
+  },
+  {
+    "rule": "m.assistance_removal_reward",
+    "pages": [
+      265
+    ],
+    "inputs": {
+      "face": 3,
+      "cumulative_bonus": 1,
+      "used_ratings": [],
+      "selected_rating": "t.strength"
+    },
+    "expected": {
+      "improve_to_battle_end": "t.strength"
+    }
+  },
+  {
+    "rule": "m.assistance_moderator_force",
+    "pages": [
+      266
+    ],
+    "inputs": {
+      "kind": "bystander",
+      "unit_ids": [
+        "x"
+      ],
+      "end_phase": true
+    },
+    "expected": {
+      "controller": "moderator",
+      "activate": [
+        "x"
+      ],
+      "profile": "m.crowd_profile"
+    }
+  }
+]

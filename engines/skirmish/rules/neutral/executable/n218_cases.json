@@ -1,0 +1,2935 @@
+[
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "code": 11,
+      "event": "m.scarcity_event_amplified_abilities",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "code": 12,
+      "event": "m.scarcity_event_mandatory_external",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "code": 13,
+      "event": "m.scarcity_event_add_asset",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        1,
+        4
+      ]
+    },
+    "expected": {
+      "code": 14,
+      "event": "m.scarcity_event_air_check",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        1,
+        5
+      ]
+    },
+    "expected": {
+      "code": 15,
+      "event": "m.scarcity_event_temporary_hires",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "code": 16,
+      "event": "m.scarcity_event_passage",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "code": 21,
+      "event": "m.scarcity_event_round_deadline",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "code": 22,
+      "event": "m.scarcity_event_empty_rations",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "code": 23,
+      "event": "m.scarcity_event_repeat_assistance",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "code": 24,
+      "event": "m.scarcity_event_wound_ignition",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "code": 25,
+      "event": "m.scarcity_event_heightened_alterations",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        2,
+        6
+      ]
+    },
+    "expected": {
+      "code": 26,
+      "event": "m.scarcity_event_isolated_units",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "code": 31,
+      "event": "m.scarcity_event_bar_hires",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "code": 32,
+      "event": "m.scarcity_event_proxy_crew",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "code": 33,
+      "event": "m.scarcity_event_replace_holding",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "code": 34,
+      "event": "m.scarcity_event_hunger_strength",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        3,
+        5
+      ]
+    },
+    "expected": {
+      "code": 35,
+      "event": "m.scarcity_event_fragile_advantage",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        3,
+        6
+      ]
+    },
+    "expected": {
+      "code": 36,
+      "event": "m.scarcity_event_extra_supply_die",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        4,
+        1
+      ]
+    },
+    "expected": {
+      "code": 41,
+      "event": "m.scarcity_event_contact_experience",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        4,
+        2
+      ]
+    },
+    "expected": {
+      "code": 42,
+      "event": "m.scarcity_event_fill_crew",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "code": 43,
+      "event": "m.scarcity_event_timed_failure",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "code": 44,
+      "event": "m.scarcity_event_limited_multiplayer",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "code": 45,
+      "event": "m.scarcity_event_resolve_impairment",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "code": 46,
+      "event": "m.scarcity_event_reasoning_instability",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        5,
+        1
+      ]
+    },
+    "expected": {
+      "code": 51,
+      "event": "m.scarcity_event_extra_salvage",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        5,
+        2
+      ]
+    },
+    "expected": {
+      "code": 52,
+      "event": "m.scarcity_event_intact_holdings",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        5,
+        3
+      ]
+    },
+    "expected": {
+      "code": 53,
+      "event": "m.scarcity_event_classification_relief",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        5,
+        4
+      ]
+    },
+    "expected": {
+      "code": 54,
+      "event": "m.scarcity_event_single_hire_contest",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        5,
+        5
+      ]
+    },
+    "expected": {
+      "code": 55,
+      "event": "m.scarcity_event_availability_or_salvage",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "code": 56,
+      "event": "m.scarcity_event_ability_substitution",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        6,
+        1
+      ]
+    },
+    "expected": {
+      "code": 61,
+      "event": "m.scarcity_event_additional_rations",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        6,
+        2
+      ]
+    },
+    "expected": {
+      "code": 62,
+      "event": "m.scarcity_event_leadership_contest",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        6,
+        3
+      ]
+    },
+    "expected": {
+      "code": 63,
+      "event": "m.scarcity_event_unaligned_experience",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        6,
+        4
+      ]
+    },
+    "expected": {
+      "code": 64,
+      "event": "m.scarcity_event_suppress_abilities",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        6,
+        5
+      ]
+    },
+    "expected": {
+      "code": 65,
+      "event": "m.scarcity_event_casualty_area",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "random",
+      "faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "code": 66,
+      "event": "m.scarcity_event_opposed_support",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "chosen",
+      "chosen": 54
+    },
+    "expected": {
+      "code": 54,
+      "event": "m.scarcity_event_single_hire_contest",
+      "duration": "current_campaign_week"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_week_event",
+    "inputs": {
+      "method": "omit"
+    },
+    "expected": {
+      "event": null
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_amplified_abilities",
+    "inputs": {
+      "event": "manifest",
+      "rating": 7,
+      "faces": [
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "total": 7,
+      "threshold": 7,
+      "passed": true,
+      "dice_used": 2
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_amplified_abilities",
+    "inputs": {
+      "event": "ability_consumable"
+    },
+    "expected": {
+      "powers_gained": 2,
+      "unstable": true
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_amplified_abilities",
+    "inputs": {
+      "event": "specified_host",
+      "strength": 4
+    },
+    "expected": {
+      "strength": 7
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_mandatory_external",
+    "inputs": {
+      "suitable_model": false,
+      "elect_reroll": true
+    },
+    "expected": {
+      "reroll_week_event": true
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_mandatory_external",
+    "inputs": {
+      "suitable_model": true,
+      "round_number": 1
+    },
+    "expected": {
+      "required_profile": "external_host",
+      "arrival_roll": false
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_mandatory_external",
+    "inputs": {
+      "suitable_model": true,
+      "round_number": 2,
+      "faces": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "required_profile": "external_host",
+      "appearance_face": 3,
+      "placement": null,
+      "must_exceed_unit_gap": null
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_mandatory_external",
+    "inputs": {
+      "suitable_model": true,
+      "round_number": 2,
+      "faces": [
+        4,
+        1
+      ]
+    },
+    "expected": {
+      "required_profile": "external_host",
+      "appearance_face": 4,
+      "placement": "priority_deployment",
+      "must_exceed_unit_gap": 6
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_mandatory_external",
+    "inputs": {
+      "suitable_model": true,
+      "round_number": 2,
+      "faces": [
+        3,
+        5
+      ]
+    },
+    "expected": {
+      "required_profile": "external_host",
+      "appearance_face": 5,
+      "placement": "within_6_of_centre",
+      "must_exceed_unit_gap": 6
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_mandatory_external",
+    "inputs": {
+      "suitable_model": true,
+      "round_number": 2,
+      "faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "required_profile": "external_host",
+      "appearance_face": 6,
+      "placement": "anywhere",
+      "must_exceed_unit_gap": 6
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_add_asset",
+    "inputs": {
+      "first_battle_this_week": true,
+      "won": true,
+      "phase": "early",
+      "faces": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "gain": true,
+      "profile": "24",
+      "deteriorated": false
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_add_asset",
+    "inputs": {
+      "first_battle_this_week": true,
+      "won": true,
+      "phase": "late",
+      "faces": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "gain": true,
+      "profile": "24",
+      "deteriorated": true
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_add_asset",
+    "inputs": {
+      "first_battle_this_week": false,
+      "won": true,
+      "phase": "early",
+      "faces": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "gain": false
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_add_asset",
+    "inputs": {
+      "first_battle_this_week": true,
+      "won": false,
+      "phase": "late",
+      "faces": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "gain": false
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_air_check",
+    "inputs": {
+      "stage": "round_end_roll",
+      "faces": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "ranged_hit_modifier_next_round": 0,
+      "enable_resistance_checks": false,
+      "darkness_next_round": false
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_air_check",
+    "inputs": {
+      "stage": "round_end_roll",
+      "faces": [
+        1,
+        2,
+        1
+      ]
+    },
+    "expected": {
+      "ranged_hit_modifier_next_round": -1,
+      "enable_resistance_checks": true,
+      "darkness_next_round": false
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_air_check",
+    "inputs": {
+      "stage": "round_end_roll",
+      "faces": [
+        5,
+        5,
+        5
+      ]
+    },
+    "expected": {
+      "ranged_hit_modifier_next_round": -1,
+      "enable_resistance_checks": true,
+      "darkness_next_round": true
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_air_check",
+    "inputs": {
+      "stage": "exposed_unit",
+      "resistance": 3,
+      "protective_bonus": 0,
+      "test_face": 5
+    },
+    "expected": {
+      "test_total": 5,
+      "threshold": 3,
+      "minor_injury": true
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_air_check",
+    "inputs": {
+      "stage": "exposed_unit",
+      "resistance": 3,
+      "protective_bonus": 2,
+      "test_face": 5
+    },
+    "expected": {
+      "test_total": 5,
+      "threshold": 5,
+      "minor_injury": false
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_temporary_hires",
+    "inputs": {
+      "ordinary": 3,
+      "specialist": 0
+    },
+    "expected": {
+      "eligible": true,
+      "fee": 0,
+      "leave": "week_end"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_temporary_hires",
+    "inputs": {
+      "ordinary": 4,
+      "specialist": 0
+    },
+    "expected": {
+      "eligible": false,
+      "fee": 0,
+      "leave": "week_end"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_temporary_hires",
+    "inputs": {
+      "ordinary": 0,
+      "specialist": 1
+    },
+    "expected": {
+      "eligible": true,
+      "fee": 0,
+      "leave": "week_end"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_temporary_hires",
+    "inputs": {
+      "ordinary": 1,
+      "specialist": 1
+    },
+    "expected": {
+      "eligible": false,
+      "fee": 0,
+      "leave": "week_end"
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_passage",
+    "inputs": {
+      "ends_in_solid": true,
+      "crosses_solid": true,
+      "face": null
+    },
+    "expected": {
+      "legal_endpoint": false
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_passage",
+    "inputs": {
+      "ends_in_solid": false,
+      "crosses_solid": false,
+      "face": null
+    },
+    "expected": {
+      "legal_endpoint": true,
+      "casualty": false
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_passage",
+    "inputs": {
+      "ends_in_solid": false,
+      "crosses_solid": true,
+      "face": 2
+    },
+    "expected": {
+      "legal_endpoint": true,
+      "casualty": true
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_passage",
+    "inputs": {
+      "ends_in_solid": false,
+      "crosses_solid": true,
+      "face": 3
+    },
+    "expected": {
+      "legal_endpoint": true,
+      "casualty": false
+    },
+    "pages": [
+      218
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_round_deadline",
+    "inputs": {
+      "face": 1,
+      "completed_rounds": 3
+    },
+    "expected": {
+      "round_limit": 4,
+      "end_now": false,
+      "ordinary_rewards": true
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_round_deadline",
+    "inputs": {
+      "face": 1,
+      "completed_rounds": 4
+    },
+    "expected": {
+      "round_limit": 4,
+      "end_now": true,
+      "ordinary_rewards": true
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_round_deadline",
+    "inputs": {
+      "face": 6,
+      "completed_rounds": 9
+    },
+    "expected": {
+      "round_limit": 9,
+      "end_now": true,
+      "ordinary_rewards": true
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_empty_rations",
+    "inputs": {
+      "stage": "week_start",
+      "roster": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "reserve_rations": 0,
+      "mark_hungry": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_empty_rations",
+    "inputs": {
+      "stage": "feed",
+      "phase": "early",
+      "balance": 30,
+      "elect_feed": true
+    },
+    "expected": {
+      "clear_hunger": true,
+      "balance": 0
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_empty_rations",
+    "inputs": {
+      "stage": "feed",
+      "phase": "early",
+      "balance": 29,
+      "elect_feed": true
+    },
+    "expected": {
+      "clear_hunger": false,
+      "balance": 29
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_empty_rations",
+    "inputs": {
+      "stage": "feed",
+      "phase": "late",
+      "balance": 100,
+      "elect_feed": true
+    },
+    "expected": {
+      "clear_hunger": false,
+      "balance": 100
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_repeat_assistance",
+    "inputs": {
+      "ordinary_result": 8,
+      "previous_rolls_this_week": 0
+    },
+    "expected": {
+      "assistance_result": 8
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_repeat_assistance",
+    "inputs": {
+      "ordinary_result": 8,
+      "previous_rolls_this_week": 1
+    },
+    "expected": {
+      "assistance_result": 7
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_repeat_assistance",
+    "inputs": {
+      "ordinary_result": 8,
+      "previous_rolls_this_week": 2
+    },
+    "expected": {
+      "assistance_result": 6
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_repeat_assistance",
+    "inputs": {
+      "ordinary_result": 8,
+      "previous_rolls_this_week": 12
+    },
+    "expected": {
+      "assistance_result": 2
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_wound_ignition",
+    "inputs": {
+      "stage": "wounded",
+      "nearby": {
+        "a": 2,
+        "b": 1,
+        "c": 2.01
+      },
+      "burning_faces": {
+        "a": 4,
+        "b": 3,
+        "c": null
+      }
+    },
+    "expected": {
+      "burning_check_passed": {
+        "a": true,
+        "b": false
+      }
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_wound_ignition",
+    "inputs": {
+      "stage": "visibility",
+      "darkness": true,
+      "minor_injuries": 1
+    },
+    "expected": {
+      "revealed_by_event": true
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_wound_ignition",
+    "inputs": {
+      "stage": "visibility",
+      "darkness": false,
+      "minor_injuries": 2
+    },
+    "expected": {
+      "revealed_by_event": false
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_wound_ignition",
+    "inputs": {
+      "stage": "visibility",
+      "darkness": true,
+      "minor_injuries": 0
+    },
+    "expected": {
+      "revealed_by_event": false
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_heightened_alterations",
+    "inputs": {
+      "phase": "early"
+    },
+    "expected": {
+      "altered_injuries_active": true,
+      "risk_dice": 1
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_heightened_alterations",
+    "inputs": {
+      "phase": "late",
+      "faces": [
+        5,
+        2
+      ]
+    },
+    "expected": {
+      "altered_injuries_active": true,
+      "risk_face": 5
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_isolated_units",
+    "inputs": {
+      "nearest_other_unit_distance": 8
+    },
+    "expected": {
+      "isolated": false,
+      "activation": "ordinary"
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_isolated_units",
+    "inputs": {
+      "nearest_other_unit_distance": 9,
+      "die": 1,
+      "incapacitated_by_hit": true
+    },
+    "expected": {
+      "isolated": true,
+      "hit": {
+        "strength": 6,
+        "penetration": -1,
+        "damage": 2
+      },
+      "convert_incapacitation_to_casualty": true
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_bar_hires",
+    "inputs": {
+      "testing": false
+    },
+    "expected": {
+      "temporary_external_hires_allowed": false
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_bar_hires",
+    "inputs": {
+      "testing": true,
+      "faces": [
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "temporary_external_hires_allowed": false,
+      "partnership_test_face": 3
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_proxy_crew",
+    "inputs": {
+      "elected": true,
+      "suitable_models": true,
+      "crew_limit": 6,
+      "ordinary_hires": 3,
+      "total_proxy_value": 590,
+      "actual_roster_value": 600
+    },
+    "expected": {
+      "field_proxy": true,
+      "commander_specialists": 1,
+      "deputy_specialists": 2,
+      "ordinary_hires_required": 3
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_proxy_crew",
+    "inputs": {
+      "elected": true,
+      "suitable_models": true,
+      "crew_limit": 6,
+      "ordinary_hires": 2,
+      "total_proxy_value": 500,
+      "actual_roster_value": 600
+    },
+    "expected": {
+      "field_proxy": false,
+      "commander_specialists": 1,
+      "deputy_specialists": 2,
+      "ordinary_hires_required": 3
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_proxy_crew",
+    "inputs": {
+      "elected": true,
+      "suitable_models": true,
+      "crew_limit": 6,
+      "ordinary_hires": 3,
+      "total_proxy_value": 601,
+      "actual_roster_value": 600
+    },
+    "expected": {
+      "field_proxy": false,
+      "commander_specialists": 1,
+      "deputy_specialists": 2,
+      "ordinary_hires_required": 3
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_proxy_crew",
+    "inputs": {
+      "elected": true,
+      "suitable_models": false,
+      "crew_limit": 6,
+      "ordinary_hires": 3,
+      "total_proxy_value": 500,
+      "actual_roster_value": 600
+    },
+    "expected": {
+      "field_proxy": false
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_proxy_crew",
+    "inputs": {
+      "elected": true,
+      "suitable_models": true,
+      "crew_limit": 2,
+      "ordinary_hires": 0,
+      "total_proxy_value": 500,
+      "actual_roster_value": 600
+    },
+    "expected": {
+      "unresolved": "three_required_seniors_exceed_crew_limit"
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_replace_holding",
+    "inputs": {
+      "controlled": [
+        "h"
+      ],
+      "protected_home": "h"
+    },
+    "expected": {
+      "unresolved": "no_nonhome_holding"
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_replace_holding",
+    "inputs": {
+      "controlled": [
+        "h",
+        "a",
+        "b"
+      ],
+      "protected_home": "h"
+    },
+    "expected": {
+      "request": "choose_holding",
+      "eligible": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_replace_holding",
+    "inputs": {
+      "controlled": [
+        "h",
+        "a",
+        "b"
+      ],
+      "protected_home": "h",
+      "surrendered": "b",
+      "faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "remove": "b",
+      "new_profile": "64"
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_hunger_strength",
+    "inputs": {
+      "hungry": true,
+      "strength": 4,
+      "face": 2
+    },
+    "expected": {
+      "strength": 6,
+      "can_clear_by_ration_or_interaction": false
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_hunger_strength",
+    "inputs": {
+      "hungry": false,
+      "strength": 4
+    },
+    "expected": {
+      "strength": 4,
+      "can_clear_by_ration_or_interaction": true
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_fragile_advantage",
+    "inputs": {
+      "stage": "encounter",
+      "current_advantage": "two",
+      "battlefield_roles": [
+        "two",
+        "one"
+      ],
+      "faces": [
+        2,
+        3
+      ],
+      "adjustment": 2
+    },
+    "expected": {
+      "adjusted_total": 7,
+      "options": [
+        "quick_raid",
+        "witnessed_removal"
+      ],
+      "choosing_side": 0
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_fragile_advantage",
+    "inputs": {
+      "stage": "encounter",
+      "current_advantage": "one",
+      "battlefield_roles": [
+        "one",
+        "two"
+      ],
+      "faces": [
+        1,
+        2
+      ],
+      "adjustment": -2
+    },
+    "expected": {
+      "adjusted_total": 1,
+      "unresolved": "outside_printed_encounter_table"
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_fragile_advantage",
+    "inputs": {
+      "stage": "loss",
+      "current_advantage": "one",
+      "lost_battle": false
+    },
+    "expected": {
+      "advantage": "one"
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_fragile_advantage",
+    "inputs": {
+      "stage": "loss",
+      "current_advantage": "one",
+      "lost_battle": true
+    },
+    "expected": {
+      "advantage": "two"
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_extra_supply_die",
+    "inputs": {
+      "multi_hit_property": true,
+      "printed_dice": 1
+    },
+    "expected": {
+      "firepower_dice": 2
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_extra_supply_die",
+    "inputs": {
+      "multi_hit_property": true,
+      "printed_dice": 2
+    },
+    "expected": {
+      "firepower_dice": 3
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_extra_supply_die",
+    "inputs": {
+      "multi_hit_property": false,
+      "printed_dice": 1
+    },
+    "expected": {
+      "firepower_dice": 1
+    },
+    "pages": [
+      219
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_contact_experience",
+    "inputs": {
+      "stage": "removal",
+      "enemy_removed": true,
+      "contact_or_reach": true,
+      "finishing_action": false,
+      "face": 3
+    },
+    "expected": {
+      "experience": 3,
+      "mark_qualifying_removal": true
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_contact_experience",
+    "inputs": {
+      "stage": "removal",
+      "enemy_removed": true,
+      "contact_or_reach": true,
+      "finishing_action": true,
+      "face": 3
+    },
+    "expected": {
+      "experience": 0,
+      "mark_qualifying_removal": false
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_contact_experience",
+    "inputs": {
+      "stage": "removal",
+      "enemy_removed": true,
+      "contact_or_reach": false,
+      "finishing_action": false,
+      "face": 3
+    },
+    "expected": {
+      "experience": 0,
+      "mark_qualifying_removal": false
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_contact_experience",
+    "inputs": {
+      "stage": "later_persistent_injury",
+      "phase": "early",
+      "qualifying_earlier_removal": true,
+      "corresponding_alteration": "x"
+    },
+    "expected": {
+      "automatic_alteration": null
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_contact_experience",
+    "inputs": {
+      "stage": "later_persistent_injury",
+      "phase": "late",
+      "qualifying_earlier_removal": true,
+      "corresponding_alteration": "x"
+    },
+    "expected": {
+      "automatic_alteration": "x"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_contact_experience",
+    "inputs": {
+      "stage": "later_persistent_injury",
+      "phase": "late",
+      "qualifying_earlier_removal": false,
+      "corresponding_alteration": "x"
+    },
+    "expected": {
+      "automatic_alteration": null
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_contact_experience",
+    "inputs": {
+      "stage": "later_persistent_injury",
+      "phase": "late",
+      "qualifying_earlier_removal": true,
+      "corresponding_alteration": null
+    },
+    "expected": {
+      "unresolved": "no_corresponding_alteration"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_fill_crew",
+    "inputs": {
+      "roster_members_available": 4,
+      "crew_limit": 6,
+      "ordinary_models_available": 3,
+      "selected": 2
+    },
+    "expected": {
+      "maximum_free_hires": 2,
+      "selection_legal": true
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_fill_crew",
+    "inputs": {
+      "roster_members_available": 4,
+      "crew_limit": 6,
+      "ordinary_models_available": 1,
+      "selected": 2
+    },
+    "expected": {
+      "maximum_free_hires": 1,
+      "selection_legal": false
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_fill_crew",
+    "inputs": {
+      "roster_members_available": 4,
+      "crew_limit": 6,
+      "ordinary_models_available": 0,
+      "selected": 0
+    },
+    "expected": {
+      "maximum_free_hires": 0,
+      "selection_legal": true
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_timed_failure",
+    "inputs": {
+      "faces": [
+        4,
+        2
+      ],
+      "completed_rounds": 3,
+      "board_format": "walled"
+    },
+    "expected": {
+      "rounds_before_failure": 4,
+      "darkness": false,
+      "doors_require_force": false
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_timed_failure",
+    "inputs": {
+      "faces": [
+        4,
+        2
+      ],
+      "completed_rounds": 4,
+      "board_format": "walled"
+    },
+    "expected": {
+      "rounds_before_failure": 4,
+      "darkness": true,
+      "doors_require_force": true
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_timed_failure",
+    "inputs": {
+      "faces": [
+        4,
+        2
+      ],
+      "completed_rounds": 5,
+      "board_format": "open"
+    },
+    "expected": {
+      "rounds_before_failure": 4,
+      "darkness": true,
+      "doors_require_force": false
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_limited_multiplayer",
+    "inputs": {
+      "organizer_runs": true,
+      "crew_count": 4,
+      "last_side_standing": true
+    },
+    "expected": {
+      "participates": false
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_limited_multiplayer",
+    "inputs": {
+      "organizer_runs": true,
+      "crew_count": 3,
+      "last_side_standing": false,
+      "participation_die": 2
+    },
+    "expected": {
+      "participates": true,
+      "currency": 20
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_limited_multiplayer",
+    "inputs": {
+      "organizer_runs": true,
+      "crew_count": 1,
+      "last_side_standing": true,
+      "haul_dice": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "participation_die": 2,
+      "winner_also_gets_participation": null
+    },
+    "expected": {
+      "participates": true,
+      "haul": 210,
+      "request": "winner_stacks_participation_award"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_limited_multiplayer",
+    "inputs": {
+      "organizer_runs": true,
+      "crew_count": 1,
+      "last_side_standing": true,
+      "haul_dice": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "participation_die": 2,
+      "winner_also_gets_participation": false
+    },
+    "expected": {
+      "participates": true,
+      "currency": 210
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_limited_multiplayer",
+    "inputs": {
+      "organizer_runs": true,
+      "crew_count": 1,
+      "last_side_standing": true,
+      "haul_dice": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "participation_die": 2,
+      "winner_also_gets_participation": true
+    },
+    "expected": {
+      "participates": true,
+      "currency": 230
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_resolve_impairment",
+    "inputs": {
+      "rating": 6,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "passed": true,
+      "starting_condition": null
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_resolve_impairment",
+    "inputs": {
+      "rating": 6,
+      "faces": [
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "passed": false,
+      "starting_condition": "impairment"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_reasoning_instability",
+    "inputs": {
+      "rating": 6,
+      "faces": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "passed": true,
+      "starting_condition": null
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_reasoning_instability",
+    "inputs": {
+      "rating": 6,
+      "faces": [
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "passed": false,
+      "starting_condition": "t.unstable"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_extra_salvage",
+    "inputs": {
+      "participated": true,
+      "banked": 3
+    },
+    "expected": {
+      "banked_salvage": 4
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_extra_salvage",
+    "inputs": {
+      "participated": false,
+      "banked": 3
+    },
+    "expected": {
+      "banked_salvage": 3
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_intact_holdings",
+    "inputs": {
+      "actual_phase": "early",
+      "reward_quantity": 2,
+      "double_in_late": null
+    },
+    "expected": {
+      "effective_phase": "early",
+      "use_intact_schedule": true,
+      "reward_quantity": 4,
+      "underlying_state_changes": false
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_intact_holdings",
+    "inputs": {
+      "actual_phase": "late",
+      "reward_quantity": 2,
+      "double_in_late": null
+    },
+    "expected": {
+      "effective_phase": "early",
+      "use_intact_schedule": true,
+      "request": "double_rewards_in_late_reading"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_intact_holdings",
+    "inputs": {
+      "actual_phase": "late",
+      "reward_quantity": 2,
+      "double_in_late": true
+    },
+    "expected": {
+      "effective_phase": "early",
+      "use_intact_schedule": true,
+      "reward_quantity": 4,
+      "underlying_state_changes": false
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_intact_holdings",
+    "inputs": {
+      "actual_phase": "late",
+      "reward_quantity": 2,
+      "double_in_late": false
+    },
+    "expected": {
+      "effective_phase": "early",
+      "use_intact_schedule": true,
+      "reward_quantity": 2,
+      "underlying_state_changes": false
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_classification_relief",
+    "inputs": {
+      "classification": 2,
+      "template": "roster_122",
+      "current_allegiance": "two",
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "classification": 2,
+      "allegiance": "two"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_classification_relief",
+    "inputs": {
+      "classification": 2,
+      "template": "roster_125",
+      "current_allegiance": "two",
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "classification": 2,
+      "allegiance": "two"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_classification_relief",
+    "inputs": {
+      "classification": 2,
+      "template": "converted_119",
+      "current_allegiance": "two",
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "classification": 2,
+      "allegiance": "two"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_classification_relief",
+    "inputs": {
+      "classification": 2,
+      "template": "roster_132",
+      "current_allegiance": "one",
+      "elect": true
+    },
+    "expected": {
+      "eligible": true,
+      "classification": 1,
+      "allegiance": "one"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_classification_relief",
+    "inputs": {
+      "classification": 2,
+      "template": "roster_097",
+      "current_allegiance": "two",
+      "elect": true
+    },
+    "expected": {
+      "eligible": true,
+      "classification": 1,
+      "allegiance": "one"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_classification_relief",
+    "inputs": {
+      "classification": 1,
+      "template": "roster_097",
+      "current_allegiance": "one",
+      "elect": true
+    },
+    "expected": {
+      "eligible": false,
+      "classification": 1,
+      "allegiance": "one"
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_single_hire_contest",
+    "inputs": {
+      "enters": false,
+      "selected_one_specialist": false,
+      "last_standing": false
+    },
+    "expected": {
+      "participates": false
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_single_hire_contest",
+    "inputs": {
+      "enters": true,
+      "selected_one_specialist": true,
+      "last_standing": true
+    },
+    "expected": {
+      "participates": true,
+      "retain_free_until_cycle_end": true
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_single_hire_contest",
+    "inputs": {
+      "enters": true,
+      "selected_one_specialist": true,
+      "last_standing": false
+    },
+    "expected": {
+      "participates": true,
+      "retain_free_until_cycle_end": false
+    },
+    "pages": [
+      220
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_availability_or_salvage",
+    "inputs": {
+      "phase": "early",
+      "weapon": true,
+      "rarity": 8
+    },
+    "expected": {
+      "rarity": 5
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_availability_or_salvage",
+    "inputs": {
+      "phase": "early",
+      "weapon": false,
+      "rarity": 8
+    },
+    "expected": {
+      "rarity": 8
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_availability_or_salvage",
+    "inputs": {
+      "phase": "late",
+      "salvage_results": [
+        3,
+        9
+      ],
+      "choice": 0
+    },
+    "expected": {
+      "salvage_result": 3
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_ability_substitution",
+    "inputs": {
+      "removed_by_ability": false
+    },
+    "expected": {
+      "applies": false
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_ability_substitution",
+    "inputs": {
+      "removed_by_ability": true,
+      "rating": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "applies": true,
+      "ordinary_persistent_roll": true
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_ability_substitution",
+    "inputs": {
+      "removed_by_ability": true,
+      "rating": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "suitable_model": false,
+      "elect_replace": true,
+      "retain": true
+    },
+    "expected": {
+      "applies": true,
+      "persistent_result": 66,
+      "replace_with_own_controlled_profile": false,
+      "retain_between_battles": false,
+      "between_battle_control_test": false
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_ability_substitution",
+    "inputs": {
+      "removed_by_ability": true,
+      "rating": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "suitable_model": true,
+      "elect_replace": false,
+      "retain": true
+    },
+    "expected": {
+      "applies": true,
+      "persistent_result": 66,
+      "replace_with_own_controlled_profile": false,
+      "retain_between_battles": false,
+      "between_battle_control_test": false
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_ability_substitution",
+    "inputs": {
+      "removed_by_ability": true,
+      "rating": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "suitable_model": true,
+      "elect_replace": true,
+      "retain": false
+    },
+    "expected": {
+      "applies": true,
+      "persistent_result": 66,
+      "replace_with_own_controlled_profile": true,
+      "retain_between_battles": false,
+      "between_battle_control_test": false
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_ability_substitution",
+    "inputs": {
+      "removed_by_ability": true,
+      "rating": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "suitable_model": true,
+      "elect_replace": true,
+      "retain": true
+    },
+    "expected": {
+      "applies": true,
+      "persistent_result": 66,
+      "replace_with_own_controlled_profile": true,
+      "retain_between_battles": true,
+      "between_battle_control_test": true
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_additional_rations",
+    "inputs": {
+      "phase": "early",
+      "balance": 20,
+      "portions": 1,
+      "roster_size": 4,
+      "purchased_this_visit": 2,
+      "buy": 2
+    },
+    "expected": {
+      "purchase_legal": true,
+      "currency": 0,
+      "rations": 3
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_additional_rations",
+    "inputs": {
+      "phase": "early",
+      "balance": 20,
+      "portions": 1,
+      "roster_size": 4,
+      "purchased_this_visit": 2,
+      "buy": 3
+    },
+    "expected": {
+      "purchase_legal": false,
+      "currency": 20,
+      "rations": 1
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_additional_rations",
+    "inputs": {
+      "phase": "late",
+      "balance": 3,
+      "portions": 2,
+      "participated": true
+    },
+    "expected": {
+      "currency": 3,
+      "rations": 3
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_leadership_contest",
+    "inputs": {
+      "commander": "l",
+      "roster_values": {
+        "l": 110,
+        "a": 100,
+        "b": 103
+      },
+      "winner": "l"
+    },
+    "expected": {
+      "challenger": "b",
+      "separation_inches": 12,
+      "roll_priority": true,
+      "role_changes": {}
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_leadership_contest",
+    "inputs": {
+      "commander": "l",
+      "roster_values": {
+        "l": 110,
+        "a": 100,
+        "b": 203
+      },
+      "winner": "b"
+    },
+    "expected": {
+      "challenger": "b",
+      "separation_inches": 12,
+      "roll_priority": true,
+      "role_changes": {
+        "b": "commander",
+        "l": "deputy"
+      }
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_leadership_contest",
+    "inputs": {
+      "commander": "l",
+      "roster_values": {
+        "l": 130,
+        "a": 100,
+        "b": 100
+      }
+    },
+    "expected": {
+      "unresolved": "tied_highest_other_value",
+      "eligible": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_leadership_contest",
+    "inputs": {
+      "commander": "l",
+      "roster_values": {
+        "l": 130
+      }
+    },
+    "expected": {
+      "unresolved": "no_other_roster_member"
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_unaligned_experience",
+    "inputs": {
+      "phase": "early",
+      "allegiance": "unaligned",
+      "elect": false,
+      "participated": true
+    },
+    "expected": {
+      "allegiance": "unaligned",
+      "exclude_victories_from_allegiance": false,
+      "extra_unit_experience": 1
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_unaligned_experience",
+    "inputs": {
+      "phase": "early",
+      "allegiance": "two",
+      "elect": true,
+      "participated": true
+    },
+    "expected": {
+      "allegiance": "unaligned",
+      "exclude_victories_from_allegiance": false,
+      "extra_unit_experience": 1
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_unaligned_experience",
+    "inputs": {
+      "phase": "early",
+      "allegiance": "one",
+      "elect": false,
+      "participated": true
+    },
+    "expected": {
+      "allegiance": "one",
+      "exclude_victories_from_allegiance": false,
+      "extra_unit_experience": 0
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_unaligned_experience",
+    "inputs": {
+      "phase": "late",
+      "allegiance": "one",
+      "elect": true,
+      "participated": true
+    },
+    "expected": {
+      "allegiance": "one",
+      "exclude_victories_from_allegiance": true,
+      "extra_unit_experience": 1
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_unaligned_experience",
+    "inputs": {
+      "phase": "late",
+      "allegiance": "two",
+      "elect": true,
+      "participated": false
+    },
+    "expected": {
+      "allegiance": "two",
+      "exclude_victories_from_allegiance": true,
+      "extra_unit_experience": 0
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_suppress_abilities",
+    "inputs": {
+      "stage": "ability"
+    },
+    "expected": {
+      "use_ability": false
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_suppress_abilities",
+    "inputs": {
+      "stage": "profile",
+      "strength": 2,
+      "resistance": 4,
+      "affected_profile": true
+    },
+    "expected": {
+      "strength": 1,
+      "resistance": 2
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_suppress_abilities",
+    "inputs": {
+      "stage": "check",
+      "rating_id": "t.composure",
+      "target_rating": 7,
+      "faces": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "total": 6,
+      "threshold": 7,
+      "passed": false,
+      "dice_used": 2
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_casualty_area",
+    "inputs": {
+      "under_marker": [
+        "u",
+        "v"
+      ]
+    },
+    "expected": {
+      "centre_on_removed_unit_before_removal": true,
+      "diameter_inches": 3,
+      "hit_units": [
+        "u",
+        "v"
+      ],
+      "strength": 3,
+      "penetration": 0,
+      "damage": 1,
+      "displacement": true
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_opposed_support",
+    "inputs": {
+      "allegiance": "one",
+      "event": "collective"
+    },
+    "expected": {
+      "automatic_pass": false
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_opposed_support",
+    "inputs": {
+      "allegiance": "one",
+      "event": "persistent",
+      "elect_retry": true
+    },
+    "expected": {
+      "repeat_persistent_result": true
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_opposed_support",
+    "inputs": {
+      "allegiance": "two",
+      "event": "collective"
+    },
+    "expected": {
+      "automatic_pass": true
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_opposed_support",
+    "inputs": {
+      "allegiance": "two",
+      "event": "persistent",
+      "elect_retry": true
+    },
+    "expected": {
+      "repeat_persistent_result": false
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_opposed_support",
+    "inputs": {
+      "allegiance": "unaligned",
+      "event": "collective"
+    },
+    "expected": {
+      "automatic_pass": false
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_opposed_support",
+    "inputs": {
+      "allegiance": "unaligned",
+      "event": "persistent",
+      "elect_retry": true
+    },
+    "expected": {
+      "repeat_persistent_result": false
+    },
+    "pages": [
+      221
+    ]
+  },
+  {
+    "rule": "m.scarcity_event_opposed_support",
+    "inputs": {
+      "allegiance": "one",
+      "event": "check",
+      "rating_id": "t.command",
+      "rating": 7,
+      "faces": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "total": 7,
+      "threshold": 7,
+      "passed": true,
+      "dice_used": 2
+    },
+    "pages": [
+      221
+    ]
+  }
+]

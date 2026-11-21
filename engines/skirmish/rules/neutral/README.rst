@@ -12,7 +12,7 @@ Playing and querying
 
 A mechanic names its actor, timing, conditions, optional choice and check, state change, exceptions, references and pages. Null means that step is absent. Context identifies the kind of procedure. Its conditions and the invoking profile, card, scenario or campaign determine whether it applies. Numeric parameter tables are included for selected reusable rules. Relationship cardinality counts participants in one relationship instance. For example, a one-to-one attacker/recipient pair can occur many times during a battle. Cross-references can be cyclic because trigger and response rules link in both directions.
 
-Open the `offline review <review.html>`_ to search by words, a stable rule ID or an exact PDF page such as ``p. 28``. A page search also shows the coverage status for its section and opens that PDF page even if it has no extracted entries. Each result links to its source. To retrieve a rule from the machine-readable collection with Python, run from this directory::
+Open the `offline review <review.html>`_ to search by words, a stable rule ID or an exact PDF page such as ``p. 28``. Select “Only rules with source ambiguities” to review unresolved wording. This filter works with page and text searches. A page search also shows the coverage status for its section and opens that PDF page even if it has no extracted entries. Each result links to its source. To retrieve a rule from the machine-readable collection with Python, run from this directory::
 
     import json
     from pathlib import Path

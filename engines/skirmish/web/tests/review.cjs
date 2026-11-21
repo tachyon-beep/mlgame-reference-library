@@ -72,6 +72,23 @@ async function run() {
     assert.equal(await panel.isVisible(), false);
     assert.equal(await page.locator("#matches").textContent(), "");
     assert.equal(await results.count(), entries.length);
+    const qualified = new Set(JSON.parse(execFileSync("python3", ["-c",
+      "import csv,json; print(json.dumps([r['id'] for r in csv.DictReader(open('rule-audit.csv',encoding='utf-8')) if r['mechanical']=='source_ambiguity']))"
+    ], {cwd:directory, encoding:"utf8"})));
+    const checkbox = page.getByRole("checkbox", {name:"Only rules with source ambiguities"});
+    await checkbox.check();
+    assert.deepEqual(await visibleIds(), [...qualified].sort());
+    await search.fill("p. 37");
+    const qualifiedOnPage = entries.filter(e => qualified.has(e.id) && e.pages.includes(37));
+    assert.deepEqual(await visibleIds(), qualifiedOnPage.map(e => e.id).sort());
+    assert.ok(await panel.isVisible());
+    // This link crosses both the page and audit filters.
+    const source = page.locator('[id="m.terrain_volatile_stack"]');
+    await source.locator('a[href="#m.terrain_hazard_target"]').click();
+    assert.equal(await search.inputValue(), "");
+    assert.equal(await checkbox.isChecked(), qualified.has("m.terrain_hazard_target"));
+    assert.ok(await page.locator('[id="m.terrain_hazard_target"]').isVisible());
+    await checkbox.uncheck();
     // Follow the panel link in this real browser, preserving its physical PDF page.
     await checkPage(28, "p. 028");
     await Promise.all([

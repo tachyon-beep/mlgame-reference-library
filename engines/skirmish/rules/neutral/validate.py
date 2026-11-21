@@ -86,6 +86,33 @@ def check_profile_catalogue(mechanics):
         require(rows_by_page.get(page) == set(range(1, count + 1)), f"Incomplete profile table on page {page}")
 
 
+def check_campaign_catalogues(mechanics):
+    cards = mechanics["m.campaign_holding_card_key"]["parameters"]["by_suit"]
+    require(set(cards) == {"diamonds","spades"}, "Missing territory suit")
+    destinations = set()
+    for rows in cards.values():
+        require([row["rank"] for row in rows] == list(range(1,14)), "Incomplete territory ranks")
+        for row in rows:
+            key = row["benefit_rule"]
+            spec = mechanics[key]["parameters"]
+            category = row["enhanced_category"]
+            expected = None if category is None else f"roster_{95+2*category:03d}"
+            require(expected == spec["enhanced_roster"], f"Incorrect roster mapping for {key}")
+            destinations.add(key)
+    require(len(destinations)==26, "A territory card is missing its distinct profile")
+    keys = {s+str(i) for s in "hc" for i in range(1,14)}
+    for key in keys:
+        spec = mechanics["m.enterprise_card_"+key]["parameters"]
+        require(spec["suit"][0]+str(spec["rank"])==key, f"Enterprise card mismatch {key}")
+        for link in spec["links"]:
+            targets = set(link["any_of"]) if isinstance(link,dict) else {link}
+            require(bool(targets) and targets <= keys and key not in targets, f"Invalid enterprise link {key}")
+    for page, size in enumerate([28,54,51,49,20,56,26],start=225):
+        offers = mechanics[f"m.market_list_{page}"]["parameters"]["offers"]
+        require([r["row"] for r in offers]==list(range(1,size+1)), f"Missing market rows {page}")
+        require(len({r["item"] for r in offers})==size, f"Repeated item key on {page}")
+
+
 def check_collections():
     collections = {}
     for category, prefix in (("terms", "t"), ("relationships", "r"), ("mechanics", "m")):
@@ -134,6 +161,7 @@ def check_collections():
             alias_ids.add(alias)
     require(set(terms) | set(relations) <= reachable, "Term or relationship has no connection")
     check_profile_catalogue(mechanics)
+    check_campaign_catalogues(mechanics)
     return terms, relations, mechanics
 
 
