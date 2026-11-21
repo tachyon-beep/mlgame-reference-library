@@ -1,0 +1,87 @@
+# Neutral Rules Wiki
+
+Two players can use this guide to work out who acts next, what a unit can do, and when play passes to the other side. Begin with two colours of counters. Each counter represents one unit. The examples use Blue and Orange.
+
+## Who goes first this round
+
+Put a spare counter between Blue and Orange as a priority marker. At the start of a round, each player rolls one six-sided die. The higher roll takes the marker. For a tie, look at whether anyone held the marker last round.
+
+In round one, Blue and Orange each roll 3. There is no previous holder, so both roll again. Blue rolls 2 and Orange rolls 5. Give Orange the marker. In round two, both roll 4. This time Blue takes the marker because Orange held it last round. Play continues without another roll.
+
+Once priority is settled, mark eligible units on the board as ready. A prone unit ordinarily receives its marker too. Before anyone activates, resolve any required flight checks. These apply to deployed units on a side that has already failed its collective morale test. If both sides are affected, begin with the side holding priority. Remove a unit that fails its check, even if it just received a ready marker.
+
+The priority holder has the first opportunity to activate a ready unit. Alternate sides while both have ready units, then finish any remaining activations. At round end, resolve any required side morale test, then recovery for incapacitated units, then rally for panicked units. A failed side morale test affects flight checks in subsequent rounds. Check the encounter’s end condition when it calls for it. If play continues after rally, roll for priority again.
+
+## Who acts next
+
+At the start of a round, mark each eligible unit on the board as ready. A unit that must skip this round receives no marker. When your side has the turn, choose one of your ready units and remove its marker. Finish that unit’s activation before passing play. Skip any side with no ready units. When nobody has a marker left, the activation part of the round ends.
+
+**Try it.** Blue has two ready counters and Orange has one. Blue goes first. After Blue chooses one counter and Orange uses its only counter, Blue still gets to use its second counter.
+
+## What one unit can do
+
+An ordinary activation gives a unit two action slots. A repeatable action uses one slot each time. A once-per-activation action also uses one slot, but choosing it removes that option for the rest of this activation. A two-slot action requires both slots together. After each action, check the unit’s new position and condition before choosing again.
+
+**Try it.** An upright unit outside close contact can make two ordinary moves if each route is legal. If it moves once, it has one slot left. A two-slot action is now out of reach, even if moving put the unit in the right place to attempt it.
+
+## When stopping is a choice
+
+During an ordinary activation, you can finish early and give up the remaining slots. A compulsory action can override that choice. For example, a unit required to make a panic move must resolve it. Finishing early ends that unit’s activation for this turn.
+
+## Measuring a move
+
+An upright unit outside close contact can use an ordinary move to follow a legal route. Measure the ground it actually travels, including bends. A patch of terrain can use up extra movement. If the chosen destination is beyond reach, follow the route as far toward it as the allowance permits.
+
+**Try it.** Blue has a movement allowance of four inches. Choose a destination around a corner on clear, level ground, then measure the route. It is three inches to the corner and another two to the destination. Move the counter to the corner, then one inch farther. Blue ends one inch short. It can choose which way to face when the move ends.
+
+## Choosing a facing
+
+Use a mark on an upright counter to show its front. For ordinary ranged targeting, its forward arc covers a quarter circle, centred on that mark. A target inside the arc still needs a clear line of sight. Leave Blue where its move ended and turn the counter a quarter turn. Which targets are in front now? An ordinary prone unit has no forward arc.
+
+## Reading a dice check
+
+Find the check called for by the action. Some checks succeed on a single die at or below a value. Others need a single die, or the sum of two dice, at or above a value. Equality succeeds in each case. Apply any specified modifiers before comparing the result.
+
+**Try it.** A result of 4 passes both an “at most 4” check and an “at least 4” check. A result of 5 passes only the second.
+
+## When a hit becomes a wound
+
+An upright unit outside close contact can spend one slot on an ordinary shot, once in its activation. Choose a usable ranged profile and an eligible target before measuring. A target beyond the profile’s maximum range is a miss. In range, apply the accuracy modifier for that distance.
+
+**Set up the example.** On a three-dimensional board, a white disc faces a black triangle. Both are upright and clear of enemy contact. The disc can see the triangle, but a block hides a quarter of it. That gives the triangle partial cover. The disc normally hits on 4 or higher. The distance adds no modifier here.
+
+Cover subtracts one from the hit roll. The disc spends one slot aiming and the second shooting. Aim adds one, so a 4 now hits. Without Aim it would take a 5. Reset the counters between these three trials.
+
+1. **Miss.** Roll a 3 to hit. The attack ends for the triangle.
+
+2. **Hit without a wound.** Roll a 4 to hit. Lay the triangle down as suppressed. The attack has strength three and the triangle has resistance three, so it needs a 4 or higher to wound. Roll a 2. The triangle stays down with its reserve intact.
+
+3. **Protected wound.** Roll a 5 to hit and a 4 to wound. The triangle has protection of 5 or higher and the shot has no penetration modifier. A protection roll of 5 cancels the wound. The triangle stays suppressed. If the protection die had shown 4, the wound would reach its reserve.
+
+## When a counter goes down
+
+A counter lying down can still be in play. An upright unit outside close contact normally becomes **suppressed** when a ranged attack hits it, even if the attack causes no wound. A more severe injury can leave the unit **incapacitated**. Put a marker beside it so the players can tell the difference. An incapacitated unit can ordinarily crawl when activated and may recover at the end of the round. Remove its counter only when a result takes it out of play.
+
+## What can a downed counter do
+
+A ready counter can activate while lying down. Check its condition before spending either slot. A suppressed counter can spend one slot to stand, choose its facing, then use its remaining slot for an action legal in the new position. It can stand this way once per activation. An incapacitated counter cannot choose that action.
+
+Try it twice. Put a marker four inches from a prone Blue counter with a movement allowance of six inches. Leave a clear, level path between them and keep enemies away. First give Blue a suppression marker. It can stand with its first slot, face the marker and reach it with one ordinary move. Reset Blue and give it an incapacitation marker instead. Its only ordinary action is to crawl. Crawling takes both slots and allows up to half its movement, so Blue can travel three inches. It ends prone, one inch short. It may also end its activation without acting if nothing compels it to move.
+
+A suppressed counter can also stay down. It can crawl at the same cost and distance, or spend both slots on one eligible ranged attack. For that shot, a visible target can be in any direction. Subtract two from the hit roll. It remains suppressed. If it carries a depleted item that can be reloaded, it may spend one slot trying to reload while down and may try again if still eligible. An upright counter free of enemy contact has another option: once in its activation, it can spend one slot to move up to half its allowance and end suppressed.
+
+If an enemy base touches a suppressed counter, stand it up immediately and mark it engaged. This change costs no action and can happen on the enemy’s turn. The contact rule does not stand up an incapacitated counter.
+
+## Turning damage into injury
+
+Keep two numbers for each unit. Its **reserve** absorbs damage. Its **resistance** tells you whether it can survive a further loss of resistance. For an ordinary damaging wound that gets through protection, subtract the damage from the reserve one point at a time. Roll an injury die for the point that uses up the last reserve and for each point after that. If the reserve is already empty, every point produces a die. Some attacks cause injury directly.
+
+Apply all the injury dice. Each 1 or 2 costs one resistance. A 3, 4 or 5 incapacitates the unit. A 6 takes it out of play, as does losing the last point of resistance.
+
+**Try it.** Give a square counter one reserve and three resistance. A wound deals two damage. The first point empties the reserve, so roll two injury dice. A 2 and a 4 leave the square with two resistance and an incapacitation marker. It stays on the board.
+
+## Recovering with a helper
+
+After morale and before rally, an incapacitated unit still lying on the board gets a recovery roll. Suppression by itself does not trigger one. Ordinarily the unit rolls one injury die. Before rolling, its side may choose one friendly helper within one inch. The helper must be upright, outside close contact and available to help. It can assist once in this end phase. Assistance adds a die. The recovering side keeps one result and discards the others. Some equipment adds more dice.
+
+**Try it.** An eligible circle helps the square. The dice show a 6 and a 1. Which would you keep? With two resistance left, the square can keep the 1, spend one resistance and replace its incapacitation marker with a suppression marker. A 3, 4 or 5 would leave it incapacitated. A 6 would remove it. If the square had only one resistance left, even the 1 would remove it.

@@ -17,7 +17,7 @@ This non-commercial tech demo asks a practical question for game developers. Can
 
 The second aim is a reusable library of game mechanics for machine-learning experiments. The neutral corpus describes terms, relationships and rules in plain language, with page links into the supplied rulebook so a reviewer can check an interpretation. The longer-term question is whether researchers can use the same mechanics to compare algorithms across games. The live gym implements a selected battle scenario. The corpus also covers rules outside that scenario. Keep this repository private because it contains the source PDF.
 
-The separate `Neutral Rules Wiki <https://chatgpt.com/space/page_7fb17566524c81919bfd14a29a80f046>`_ is the human reader’s introduction. Its counter exercises cover taking turns, moving, shooting, injury and recovery. The private corpus keeps the source links for engineering review.
+The separate `Neutral Rules Wiki <https://chatgpt.com/space/page_7fb17566524c81919bfd14a29a80f046>`_ is the human reader’s introduction. Its counter exercises cover taking turns, moving, shooting, injury and recovery. The `offline reader guide <rules/wiki/reader.md>`_ contains the same worked examples. The private corpus keeps the source links for engineering review.
 
 Handoff for a new session
 -------------------------

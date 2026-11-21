@@ -3,6 +3,8 @@ Reader coverage register
 
 Use `coverage.csv <coverage.csv>`_ to choose the next question for the private reader Page. The Page itself contains the original explanations and examples. The current handoff in the project’s sprint notes identifies it. This register records which parts have appeared and gives the editor somewhere to route every remaining mechanic.
 
+Read the `offline guide <reader.md>`_ directly in this private checkout. It carries the saved reader Page’s title, section order and text. For each Page update, confirm the canonical saved blocks, refresh the offline guide, and run ``python scripts/wiki_check.py rules/wiki/reader.md`` with the PDF text extractor installed. Keep the Page title as the sole level-one Markdown heading and render its sections one level beneath it.
+
 The corpus inventory was established at commit `ff62561`. The latest Page readback contains 12 headings in 43 blocks. It has **32 reader questions**. Seven are published within the scope stated, five are partly answered and 20 are pending. The 12 questions with published material touch 31 named mechanics. For example, the worked shot uses equal strength and resistance; the rest of the strength comparison is still queued. A reference to a mechanic does not establish full treatment of that record or of its context.
 
 Choosing the next chapter
