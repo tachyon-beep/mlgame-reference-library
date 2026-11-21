@@ -62703,7 +62703,7 @@
         "This terrain type has a movement step."
       ],
       "choice": null,
-      "check": "Roll 2D6 inches.",
+      "check": "Roll 2D6 separately for each section of this moving terrain to determine its distance in inches.",
       "effect": "Move toward the closest unit even without sight. Avoid impassable features, ignore other terrain penalties and stop upon coming within 1 inch of another model.",
       "exceptions": [],
       "refs": [
@@ -78163,7 +78163,7 @@
       ],
       "choice": "Spend one repeatable action.",
       "check": null,
-      "effect": "Give the user partial cover. Any movement of the user, including involuntary movement, removes this benefit.",
+      "effect": "A unit in contact with the hatch can angle it between itself and an attacker for cover. The repeatable action grants partial cover from within 1 inch. Any movement of the user, including involuntary movement, removes this benefit.",
       "exceptions": [],
       "refs": [
         "t.terrain_piece",
@@ -78879,7 +78879,7 @@
       ],
       "choice": null,
       "check": "Roll D6 and add the attack’s strength.",
-      "effect": "At 7 or more resolve the fragmentation-grenade effect at the object and remove the object. Use a 3-inch circular area, strength 3, damage 1, no penetration modifier and the displacement property. Below 7 the hit does not trigger this effect.",
+      "effect": "At 7 or more resolve the fragmentation-grenade effect at the object and remove the object. Use a 3-inch circular area, strength 3, damage 1, no penetration modifier and the displacement property. Below 7 the hit does not trigger this effect. The object can also provide cover; use the ordinary sight and cover rules to establish how much of the unit it obscures.",
       "exceptions": [
         "Use the attackable-fixture procedure for deliberate and stray hits. The larger fuel-storage tile has a separate profile."
       ],
@@ -78889,7 +78889,8 @@
         "t.strength",
         "t.area_marker",
         "m.area_recipients",
-        "m.impact_damage"
+        "m.impact_damage",
+        "m.shot_cover"
       ],
       "context": "optional_environment"
     },
