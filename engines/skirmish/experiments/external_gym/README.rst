@@ -54,6 +54,46 @@ For inference on an already available observation, NumPy is the only dependency.
    probabilities = model.probabilities(observation)
    action_slot = model.draw(observation, np.random.default_rng(4321))
 
+Check the learner's perspective
+-------------------------------
+
+The policy receives candidate rows for the gang whose decision is due. The
+``closing`` feature uses graph distance to the nearest living enemy, including
+enemies behind sight blockers and prone enemies hidden in cover. The
+``enemy_in_range`` feature counts enemies in a sight line from the candidate
+position and excludes prone enemies in cover. These rules give the gang access
+to some positional information beyond what an individual fighter can see.
+
+The `perspective audit <perspective_audit.py>`_ runs the trained actor from
+replica 516101 against the frozen Reference. A second game replays the chosen
+actions and Reference's random stream. The audit independently reconstructs all
+32 columns from fighter state and board tables, then checks the public Gymnasium
+rows, masks, events and rewards. The two games share the rules engine and arena
+geometry. This checks what reaches the learner on each turn.
+
+The fixed fixtures use match seeds 0–63 on both ``demo`` and ``workshop-v2-101``,
+with the learner in each seat. All 68,736 legal rows matched. The 12,694 learner
+decisions included 6,179 following a Reference turn, 425 recovery menus and 17
+assisted injury choices. To see an assisted choice on the demo board, run the
+trained actor against Reference with seed 15 in seat 0 or seed 19 in seat 1.
+
+============  ====  =====  ======
+Learner seat  Wins  Draws  Losses
+============  ====  =====  ======
+0               18     87      23
+1               15     97      16
+============  ====  =====  ======
+
+All 256 natural endings returned empty masks, zero-filled rows and the correct
+learner reward. Eight additional fixtures stopped after three learner decisions
+and returned legal next actions for that learner. The
+`raw results <results/perspective.json>`_ include every seat-paired outcome,
+counts by seat and the first examples of each recovery role. To repeat the
+audit from the repository root and compare with the saved file, run::
+
+   /tmp/underhive-client/bin/python -m experiments.external_gym.perspective_audit --output /tmp/gym-perspective.json
+   cmp /tmp/gym-perspective.json experiments/external_gym/results/perspective.json
+
 Reproduce the experiment
 ------------------------
 
