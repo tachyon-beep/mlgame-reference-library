@@ -137,6 +137,10 @@ Choose a replica seed and a new output directory. The following run trains one t
    python3 -m experiments.external_gym.run run --replica-seed 730101 --workers 2 --output my-team
    python3 demo.py --lineup scales --reference-checkpoint my-team/actors.json --reference-key 730101:trained
 
+To try a different optimizer or learning rate, edit ``Learner.update()`` in ``experiments/external_gym/run.py``. The function ``batch_gradient()`` in the same file weights each episode's gradient by its reward above baseline. Run the fit in a fresh directory. Keeping ``MaskedActor`` and its export lets the viewer run the resulting weights with the command above.
+
+Gymnasium accepts any controller that selects a legal slot from ``action_mask``. Direct viewer import supports the project’s linear checkpoint format and its Gym actor. The Gym actor maps each legal action’s 32 features through 16 tanh units to one score and samples from the masked softmax. A different architecture or sampler needs its own viewer adapter for faithful live play.
+
 Choose any Veteran scale in Match setup. The custom team occupies the Reference slot. To compare with its initialization, substitute 730101:initial in the viewer command.
 
 Each run accepts one integer seed from 0 through 9007199254740991. For separate training and evaluation, use fit with the seed, then evaluate with the same output directory. Evaluation reads the trained replica ID from fit.json. Its interval measures uncertainty across held-out layouts and match seeds for that particular team pair. Omitting the seed during training runs the registered three-replica experiment.
@@ -184,3 +188,5 @@ To inspect the first changed action in the example fight, use the checkpoint fro
     python3 demo.py --lineup scales --reference-checkpoint my-bank-team/actors.json --reference-key 687319:trained --add-opponent BeforeFit my-bank-team/actors.json 687319:initial
 
 Choose Veteran ×0.75, Reference west and seed 3568181008. Step to decision 11 and choose **Inspect decision → Compare policies here → BeforeFit**. Both versions gave West quay and West stairwell about 21.8% apiece. Training reduced Hold from 34.3% to 22.1% and raised Aim from 22.2% to 34.2%. Hold comes before the two moves in the legal menu. In **How the draw picked a move**, the same draw of 0.476312 falls in West quay's interval before training and West stairwell's interval afterward. Neither model ranked one of those two routes above the other in this position.
+
+Using the same two training layouts, replica and single-worker command above, halving the learning-rate schedule in ``Learner.update()`` from 0.008–0.003 to 0.004–0.0015 produced the same 544 initial coefficients and changed all 544 trained coefficients. The resulting model SHA-256 began ``f38bf1d6e6ab``. In the viewer it aimed with A1 at decision one on seed 3568181008, west against Veteran ×0.75. The saved decision verified against the new weights. This run tested compatibility; playing strength was not evaluated.

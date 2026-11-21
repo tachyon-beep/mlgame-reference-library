@@ -346,6 +346,18 @@ settings on the fixed presentation board.
     python3 -m experiments.external_gym.run evaluate --workers 2 --output my-team
     python3 demo.py --lineup scales --reference-checkpoint my-team/actors.json --reference-key 730101:trained
 
+To change how the team learns, open experiments/external_gym/run.py.
+Learner.update() applies gradients to the weights. For example, halve its
+learning rate and run fit again in a fresh output directory. To change how
+episode rewards contribute to the gradient, edit batch_gradient().
+
+Gymnasium accepts any controller that returns a legal slot from action_mask.
+For direct viewer import, keep the supplied MaskedActor in actor.py and its
+actors.json export. The viewer scores each legal action's 32 features with
+16 tanh hidden units and one output, then samples from the masked softmax.
+It also supports the project's linear checkpoint format. A different network
+or sampling rule needs a corresponding viewer adapter to reproduce its play.
+
 To choose the training arena, add --training-layout 27781000 to the fit
 command and use a new output directory. Repeat --training-layout with a
 different Workshop-v1 layout ID for each board in a bank. The fit records
