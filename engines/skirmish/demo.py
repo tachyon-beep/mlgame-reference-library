@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import secrets
 from array import array
 from collections import OrderedDict
@@ -25,6 +26,8 @@ LIVE_RULES_VERSION = AMMO_RULES_VERSION
 EVALUATIONS = {3: "evaluation.json", 4: "evaluation-v4.json", 5: "v5/evaluation.json"}
 MAX_REPLAY_BYTES = 8 * 1024 * 1024
 MAX_REPLAY_DECISIONS = 512
+MAX_SERIES_BYTES = 1024 * 1024
+MAX_SERIES_SEEDS = 24
 LABELS = {"reference": "Reference", "rookie": "Rookie", "veteran": "Veteran"}
 STATIC_TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript",
                 ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ico": "image/x-icon"}
@@ -95,7 +98,33 @@ def lineup_for(rules_version, lineup, checkpoint=None, policy_key=None, *, refer
         models[entry["id"]] = model
         catalog["opponents"].append(entry)
         catalog["local_opponent"] = entry["id"]
+    _identify_series(models, catalog, lineup)
     return models, catalog
+
+
+def _identify_series(models, catalog, lineup):
+    rules = catalog["rules_version"]
+    # Keep the existing browser series identity across compatible releases.
+    descriptors = {key: descriptor(model) for key, model in models.items()}
+    identity = json.dumps([rules, descriptors], sort_keys=True, separators=(",", ":"), allow_nan=False)
+    catalog["series_identity"] = hashlib.sha256(identity.encode()).hexdigest()
+    catalog["lineup"] = lineup
+    if lineup == "tiers" and rules == 5:
+        from calibrated_lineup import POLICIES_SHA256
+        pack_sha = POLICIES_SHA256
+    else:
+        pack_sha = hashlib.sha256(policy_path(rules).read_bytes()).hexdigest()
+    policies = {}
+    for row in (catalog["reference"], *catalog["opponents"]):
+        key = row["id"]
+        entry = {"id": key, "label": row["label"], **model_provenance(models[key])}
+        if "checkpoint" in row:
+            source = row["checkpoint"]
+            entry.update(file=source["file"], key=source["key"], checkpoint_sha256=source["file_sha256"])
+        elif entry["type"] == "linear":
+            entry["checkpoint_sha256"] = pack_sha
+        policies[key] = entry
+    catalog["policy_provenance"] = policies
 
 
 def _installed_lineup(rules_version, lineup):
@@ -352,13 +381,18 @@ def _series_action(action, event, game):
     return result
 
 
-def play_fixture(models, opponents, seed, rules_version=CYLINDER_LOS_RULES_VERSION):
-    """Four live games sharing an opening seed, two opponents and both seats."""
-    match_seed(seed)
+def _fixture_opponents(opponents, models):
     if (not isinstance(opponents, list) or len(opponents) != 2
             or any(not isinstance(p, str) or p == "reference" or p not in models for p in opponents)
             or opponents[0] == opponents[1]):
         raise ValueError("Choose two different installed opponent policies")
+    return opponents
+
+
+def play_fixture(models, opponents, seed, rules_version=CYLINDER_LOS_RULES_VERSION):
+    """Four live games sharing an opening seed, two opponents and both seats."""
+    match_seed(seed)
+    _fixture_opponents(opponents, models)
     games = []
     opening_traces = {}
     differences = []
@@ -388,6 +422,111 @@ def play_fixture(models, opponents, seed, rules_version=CYLINDER_LOS_RULES_VERSI
             "first_differences": differences}
 
 
+def _series_equal(left, right):
+    # JSON number and boolean types matter for reported integer counts and seats.
+    return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(right, sort_keys=True, allow_nan=False)
+
+
+def _series_policies(recorded, opponents, catalog):
+    ids = ["reference", *opponents]
+    if not isinstance(recorded, dict) or set(recorded) != set(ids):
+        raise ValueError("Expected the Reference and both selected opponent identities")
+    unrecorded = []
+    for key in ids:
+        observed = recorded[key]
+        expected = catalog["policy_provenance"][key].copy()
+        if not isinstance(observed, dict):
+            raise ValueError(f"Invalid policy metadata for {key}")
+        # File names describe the exporting laptop. Copies can be renamed.
+        original = observed.copy()
+        filename = original.pop("file", None)
+        expected.pop("file", None)
+        if filename is not None and (not isinstance(filename, str) or not filename or "key" not in original):
+            raise ValueError(f"Invalid checkpoint filename or entry for {key}")
+        if "key" not in original:
+            expected.pop("key", None)
+        if original.get("checkpoint_sha256") is None and expected["type"] == "linear":
+            # Sessions saved before provenance capture can establish linear model identity
+            # through the series signature, but original source packs were not retained.
+            if "key" in original or filename is not None:
+                raise ValueError(f"Missing recorded checkpoint digest for local file {key}")
+            expected["checkpoint_sha256"] = None
+            unrecorded.append(key)
+        if not _series_equal(original, expected):
+            raise ValueError(f"Model or checkpoint provenance differs for {key}")
+    return unrecorded
+
+
+def verify_series(document, rules_version=None, lineup=None, *, participants_only=False, **lineup_options):
+    """Replay a v1 viewer export, including every completed game's terminal outcome."""
+    if not isinstance(document, dict) or document.get("format") != "underhive-series-v1":
+        raise ValueError("Expected an underhive-series-v1 results export")
+    rules, name = document.get("rules_version"), document.get("lineup")
+    if document.get("arena") != "demo" or type(rules) is not int or rules not in EVALUATIONS:
+        raise ValueError("Expected the fixed demo arena and a supported rules version")
+    if name not in ("tiers", "legacy", "gym"):
+        raise ValueError("Unknown series lineup")
+    if (lineup is not None and lineup != name) or (rules_version is not None and rules_version != rules):
+        raise ValueError("Selected lineup or rules version differs from the series")
+    first, planned = match_seed(document.get("first_seed")), document.get("planned_seeds")
+    if type(planned) is not int or not 1 <= planned <= MAX_SERIES_SEEDS:
+        raise ValueError(f"Expected 1 to {MAX_SERIES_SEEDS} planned seeds")
+    match_seed(first + planned - 1)
+    fixtures = document.get("fixtures")
+    if not isinstance(fixtures, list) or not 1 <= len(fixtures) <= planned:
+        raise ValueError("Expected at least one completed fixture within the seed plan")
+    finished = len(fixtures)
+    if not _series_equal([document.get("completed_seeds"), document.get("completed_games")],
+                         [finished, 4 * finished]):
+        raise ValueError("Completed seed or game count differs from the fixtures")
+
+    recorded_identity = document.get("series_identity")
+    if not isinstance(recorded_identity, str) or not re.fullmatch(r"[0-9a-f]{64}", recorded_identity):
+        raise ValueError("Expected a lowercase SHA-256 digest for the recorded series identity")
+    models, catalog = lineup_for(rules, name, **lineup_options)
+    if not participants_only and recorded_identity != catalog["series_identity"]:
+        raise ValueError("Installed checkpoints differ from the recorded series; select matching checkpoint flags")
+    opponents = _fixture_opponents(document.get("opponents"), models)
+    unrecorded = _series_policies(document.get("policies"), opponents, catalog)
+    if participants_only and unrecorded:
+        raise ValueError("Participant-only verification requires recorded source pack digests for " +
+                         ", ".join(unrecorded))
+    standings = {key: {"wins": 0, "draws": 0, "losses": 0} for key in opponents}
+    for index, fixture in enumerate(fixtures):
+        seed = first + index
+        if (not isinstance(fixture, dict) or not _series_equal(fixture.get("seed"), seed)
+                or not _series_equal(fixture.get("rules_version"), rules)
+                or fixture.get("series_identity") != recorded_identity):
+            raise ValueError(f"Expected a fixture from this lineup for seed {seed}, rules v{rules}")
+        games = fixture.get("games")
+        if not isinstance(games, list) or len(games) != 4:
+            raise ValueError(f"Expected four completed games for seed {seed}")
+        actual = play_fixture(models, opponents, seed, rules)
+        for observed, expected in zip(games, actual["games"]):
+            key, side = expected["opponent"], expected["reference_side"]
+            if not _series_equal(observed, expected):
+                raise ValueError(f"Game differs at seed {seed}, opponent {key}, Reference seat {side}")
+            metric = {None: "draws", "opponent": "wins", "reference": "losses"}[expected["winner"]]
+            standings[key][metric] += 1
+        if "first_differences" in fixture:
+            recorded = fixture["first_differences"]
+            if not isinstance(recorded, list) or len(recorded) != 2:
+                raise ValueError(f"Expected two paired decision comparisons for seed {seed}")
+            for side, (observed, expected) in enumerate(zip(recorded, actual["first_differences"])):
+                # Saved fixtures predating action descriptions have only the event strings.
+                if isinstance(observed, dict) and "actions" not in observed and expected is not None:
+                    expected = {k: v for k, v in expected.items() if k != "actions"}
+                if not _series_equal(observed, expected):
+                    raise ValueError(f"First different decision disagrees at seed {seed}, Reference seat {side}")
+    if not _series_equal(document.get("standings"), standings):
+        raise ValueError("Opponent win/draw/loss counts differ from the replayed games")
+    result = {"completed_games": 4 * finished, "completed_seeds": finished, "planned_seeds": planned,
+              "unrecorded_source_packs": unrecorded}
+    if participants_only:
+        result["verification_scope"] = "participants_only"
+    return result
+
+
 class ApiError(Exception):
     def __init__(self, status, message):
         self.status, self.message = status, message
@@ -399,9 +538,6 @@ class Server(ThreadingHTTPServer):
         self.rules_version = rules_version
         self.models, self.catalog = lineup_for(rules_version, lineup, checkpoint, policy_key,
                                               reference_checkpoint=reference_checkpoint, reference_key=reference_key)
-        checkpoints = {key: descriptor(model) for key, model in self.models.items()}
-        identity = json.dumps([rules_version, checkpoints], sort_keys=True, separators=(",", ":"), allow_nan=False)
-        self.catalog["series_identity"] = hashlib.sha256(identity.encode("utf-8")).hexdigest()
         # Keep each running viewer paired with the engine loaded by that server.
         # Later iterations can start on another port without changing an open demo.
         self.assets = load_viewer(ROOT / "web")
@@ -409,10 +545,24 @@ class Server(ThreadingHTTPServer):
         self.lock = Lock()
         super().__init__(address, Handler)
 
-    def add_match(self, data):
+    def check_series_identity(self, data):
         if "series_identity" in data and data["series_identity"] != self.catalog["series_identity"]:
             raise ApiError(HTTPStatus.CONFLICT,
                            "This series belongs to a different lineup. Start a new series with the current lineup.")
+
+    def series_fixture(self, data):
+        self.check_series_identity(data)
+        opponents = _fixture_opponents(data.get("opponents"), self.models)
+        if "policies" in data:
+            try:
+                _series_policies(data["policies"], opponents, self.catalog)
+            except ValueError as error:
+                raise ApiError(HTTPStatus.CONFLICT, str(error)) from error
+        fixture = play_fixture(self.models, opponents, data.get("seed"), self.rules_version)
+        return {**fixture, "series_identity": self.catalog["series_identity"]}
+
+    def add_match(self, data):
+        self.check_series_identity(data)
         opponent = data.get("opponent")
         if opponent not in [p["id"] for p in self.catalog["opponents"]]:
             raise ValueError("Select a listed opponent")
@@ -519,10 +669,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_bytes(200, *asset)
         if self.command == "POST":
             if parts == ["api", "series", "fixture"]:
-                data = self.request_body()
-                fixture = play_fixture(self.server.models, data.get("opponents"), data.get("seed"),
-                                       self.server.rules_version)
-                return self.respond({**fixture, "series_identity": self.server.catalog["series_identity"]})
+                return self.respond(self.server.series_fixture(self.request_body(limit=MAX_SERIES_BYTES)))
             if len(parts) == 3 and parts[:2] == ["api", "replays"] and parts[2] in ("inspect", "continue"):
                 continuation = parts[2] == "continue"
                 return self.respond(self.server.replay_request(self.request_body(limit=MAX_REPLAY_BYTES),
@@ -551,7 +698,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
-    parser.add_argument("--lineup", choices=("tiers", "legacy", "gym"), default="tiers",
+    parser.add_argument("--lineup", choices=("tiers", "legacy", "gym"),
                         help="current difficulty checkpoints, original tier pack or external Gymnasium learner")
     parser.add_argument("--checkpoint", type=Path, metavar="PACK.json",
                         help="add a local linear or Gym actor checkpoint (use --play local for a terminal game)")
@@ -559,10 +706,15 @@ def main():
     parser.add_argument("--reference-checkpoint", type=Path, metavar="PACK.json",
                         help="use a local linear or Gym checkpoint as the Reference for every opponent")
     parser.add_argument("--reference-key", help="select the policy name or Gym replica:stage in the Reference pack")
-    parser.add_argument("--rules-version", type=int, choices=tuple(EVALUATIONS), default=LIVE_RULES_VERSION,
+    parser.add_argument("--rules-version", type=int, choices=tuple(EVALUATIONS),
                         help="rules for the live server or headless game")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--verify", type=Path, metavar="REPLAY.json")
+    mode.add_argument("--verify-series", type=Path, metavar="SERIES.json",
+                      help="rerun completed series fixtures with the recorded lineup and selected local checkpoints")
+    parser.add_argument("--participants-only", action="store_true",
+                        help="with --verify-series, verify the three participants and fixtures without requiring "
+                             "unused installed checkpoints")
     parser.add_argument("--observation", type=int, metavar="N",
                         help="with --verify, export the public Gymnasium observation before decision N")
     mode.add_argument("--play", metavar="OPPONENT", help="play a complete live match in the terminal")
@@ -575,6 +727,8 @@ def main():
         parser.error("--policy-key requires --checkpoint")
     if args.reference_key is not None and args.reference_checkpoint is None:
         parser.error("--reference-key requires --reference-checkpoint")
+    if args.participants_only and not args.verify_series:
+        parser.error("--participants-only requires --verify-series")
     if args.verify and (args.checkpoint or args.reference_checkpoint):
         parser.error("--verify uses the weights embedded in the replay")
     if args.observation is not None and not args.verify:
@@ -607,6 +761,26 @@ def main():
         return
     lineup_options = dict(checkpoint=args.checkpoint, policy_key=args.policy_key,
                           reference_checkpoint=args.reference_checkpoint, reference_key=args.reference_key)
+    if args.verify_series:
+        try:
+            with args.verify_series.open("rb") as source:
+                raw = source.read(MAX_SERIES_BYTES + 1)
+            if len(raw) > MAX_SERIES_BYTES:
+                raise ValueError(f"Series exceeds the {MAX_SERIES_BYTES} byte limit")
+            summary = verify_series(json.loads(raw), args.rules_version, args.lineup,
+                                    participants_only=args.participants_only, **lineup_options)
+        except (OSError, ValueError, RecursionError) as error:
+            parser.exit(1, f"Could not verify series: {error}\n")
+        print(f"Verified {summary['completed_games']} games in {summary['completed_seeds']} of "
+              f"{summary['planned_seeds']} planned seeds.")
+        if args.participants_only:
+            print("Verified all three participant models and source pack digests. The full lineup was not verified.")
+        if summary["unrecorded_source_packs"]:
+            print("Source pack digests were unrecorded for " + ", ".join(summary["unrecorded_source_packs"]) +
+                  ". Model fingerprints matched.")
+        return
+    args.rules_version = args.rules_version or LIVE_RULES_VERSION
+    args.lineup = args.lineup or "tiers"
     if args.play:
         try:
             models, catalog = lineup_for(args.rules_version, args.lineup, **lineup_options)

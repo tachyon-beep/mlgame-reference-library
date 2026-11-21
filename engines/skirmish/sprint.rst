@@ -20,6 +20,8 @@ The fixed team can now be a local linear or Gym model. On the viewer at http://1
 
 Both the native training API and Gymnasium can load the same opponent checkpoint. Four complete games across both seats and both model formats reproduced the spectator's events and rewards. An external learner made 1,730 decisions over 32 training games against a custom Gym network. The full environment passed 104 tests. Replay inspection now identifies both recorded seats and series links check the expected checkpoints again on live match creation. Both portable archives played and verified matches with custom focal teams from both seats in clean extractions.
 
+Port 8790 serves the original Reference with three clickable Veteran openings and series downloads. The same B1 action menu produced the stairs, ladder and hold openings from a clean portable archive; the full replays verified across 328 decisions. A real browser series export with a Gym Reference and linear opponent reproduced all four games from the Gym archive. A changed decision count identified the affected seed, opponent and seat. The maximum 24-seed download, ending on seed 9007199254740991, reproduced all 96 games with the two Gym opponents. All 112 platform tests passed. The engineering requirement lookup now links the original PDF pages directly; all 35 references matched the physical page numbers.
+
 Halt checkpoint, 1:34 pm AEDT
 -----------------------------
 

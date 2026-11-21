@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -13,6 +14,18 @@ sys.path.insert(0, str(ROOT))
 def read_register():
     with (ROOT / "requirements.csv").open(encoding="utf-8", newline="") as source:
         return list(csv.DictReader(source))
+
+
+def source_pages(citation):
+    """Expand the register's printed page numbers, preserving disjoint citations."""
+    match = re.match(r"^PDF pp?\. (\d+(?:(?:\s*(?:[–-]|,|and)\s*)\d+)*)", citation)
+    if not match:
+        return []
+    pages = []
+    for part in re.split(r"\s*(?:,|and)\s*", match[1]):
+        bounds = [int(n) for n in re.split(r"[–-]", part)]
+        pages.extend(range(bounds[0], bounds[-1]+1))
+    return pages
 
 
 def evidence(rows):
@@ -59,6 +72,9 @@ def main():
         for row in rows:
             print(f'{row["ID"]}   {row["Source"]}\n{row["Requirement"]}\n'
                   f'Acceptance example\n{row["Acceptance example"]}\n')
+            for page in source_pages(row["Source"]):
+                pdf = ROOT / "rules/necromunda_Official-Rules.pdf"
+                print(f'PDF page {page}  {pdf.as_uri()}#page={page}')
             for key in row["Neutral mechanics"].split():
                 print(f'{(ROOT / "rules/neutral/review.html").as_uri()}#{key}')
     print(f"Verified references for {len(rows)} requirements, {len(tests)} Python tests and {len(files)} evidence files.")

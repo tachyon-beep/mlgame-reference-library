@@ -14,6 +14,7 @@ async function check(base) {
     assert.ok(reference);
     const provenance = page.locator("#reference-checkpoint");
     await provenance.waitFor({state: "visible"});
+    assert.equal(await page.locator("#veteran-openings").isVisible(),false);
     assert.ok((await provenance.textContent()).includes(reference.key));
     assert.ok((await provenance.textContent()).includes(reference.model_sha256.slice(0, 12)));
     for(const opponent of catalog.opponents){

@@ -132,6 +132,7 @@ function controls(){
   $("mode").className="board-readout "+(mode==="Live"?"live":"");
   $("mode").lastChild.textContent=mode;
   const previewOnly=!match.id&&!match.imported;
+  $("veteran-openings").hidden=!previewOnly||!$("veteran-openings").querySelector("a");
   $("step").textContent=previewOnly?"Start & step":"Step";
   if(match.imported){
     $("pause").disabled=starting||head()===0;
@@ -819,6 +820,16 @@ async function initialize(){
   const savedId=matchToRestore(), epoch=generation, initialImport=importRequest;
   try{
     [policies,preview]=await Promise.all([api("/api/policies"),api("/api/arena")]);
+    if(policies.rules_version===5&&policies.lineup==="tiers"&&!policies.reference.checkpoint){
+      const nav=$("veteran-openings").querySelector("nav");
+      for(const [label,seed] of [["Stairs",641000031],["Ladder",641000084],["Hold position",641000035]]){
+        const link=document.createElement("a");
+        link.textContent=label;
+        link.href="/?"+new URLSearchParams({opponent:"veteran",reference_side:"0",seed,
+          series_identity:policies.series_identity});
+        nav.append(link);
+      }
+    }
     showReferenceCheckpoint($("reference-checkpoint"),policies.reference.checkpoint);
     $("opponent").replaceChildren(...policies.opponents.map(o=>{
       const option=document.createElement("option");option.value=o.id;option.textContent=o.label;return option;

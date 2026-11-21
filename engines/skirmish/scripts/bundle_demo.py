@@ -74,6 +74,17 @@ Choose Rookie, Regular or Veteran. Match series measures these new pairings.
 Expand First different decisions and follow either Inspect decision link.
 Click Play to decision to run that battle live and pause on the chosen action.
 
+With the default lineup, Try Veteran's openings offers three live examples:
+B1 takes the stairs, takes the ladder or holds immediately. Select one and
+use Start & step to see it happen.
+
+In Match series, Download results saves the finished fixtures and model
+identities. To verify an exported series from the default lineup, run
+
+    python3 demo.py --verify-series results.json
+
+For custom matchups, also supply the original checkpoint options.
+
 For a live two-decision comparison, leave Reference west, enter seed
 641000021 and choose Rookie. Click Start & step and then Step. B1 takes aim.
 Repeat with Regular and B1 takes the stairs. On seed 641000020, Regular B2

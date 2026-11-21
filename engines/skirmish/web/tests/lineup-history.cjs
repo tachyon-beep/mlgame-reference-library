@@ -1,5 +1,6 @@
 // Supply three live URLs: a custom pair, the same opponent with a replaced Reference, and the default tiers.
 const assert=require("node:assert/strict");
+const {readFile}=require("node:fs/promises");
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
 const [first,replaced,tiers]=process.argv.slice(2);
 if(!tiers)throw Error("Pass the original, replacement and published-lineup server URLs.");
@@ -20,6 +21,15 @@ async function check(){
     await page.selectOption("#opponent-two",guest);
     await page.fill("#first-seed","42");await page.fill("#seed-count","1");await page.click("#run");
     const card=page.locator(".game-result").nth(3);await card.waitFor();
+    const [exported]=await Promise.all([page.waitForEvent("download"),page.getByRole("button",{name:"Download results"}).click()]);
+    const results=JSON.parse(await readFile(await exported.path(),"utf8"));
+    assert.deepEqual(results.opponents,["regular",guest]);assert.equal(results.completed_games,4);
+    for(const id of ["reference",guest]){
+      const p=results.policies[id],source=id==="reference"?a.reference.checkpoint:opponent;
+      assert.equal(p.model_sha256,source.model_sha256);assert.equal(p.checkpoint_sha256,source.file_sha256);
+      assert.equal(p.file,source.file);assert.equal(p.key,source.key);
+    }
+    if(process.env.SERIES_EXPORT_PATH)await exported.saveAs(process.env.SERIES_EXPORT_PATH);
     const path=await card.getAttribute("href");
     assert.equal(new URL(path,first).searchParams.get("series_identity"),a.series_identity);
     await page.goto(new URL(path,first).href);

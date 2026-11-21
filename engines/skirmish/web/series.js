@@ -23,31 +23,55 @@ function controls(){
   $("run").textContent=!series?"Run series":pausing?"Finishing seed…":series.running?"Pause":complete()?"Complete":"Resume";
   $("run").disabled=!catalog||pausing||(locked&&complete());
   $("reset").hidden=!series||series.running||series.busy;
+  $("download-results").hidden=!series?.fixtures.length;
   if(!series)return;
   const count=series.fixtures.length;
   const stage=complete()?"Complete":series.running?"Running":pausing?"Pausing":"Paused";
   $("progress").textContent=stage+" · "+count+" / "+series.total+" seeds finished · "+(count*4)+" games"+
     (complete()?"":" · "+(series.busy?"Resolving":"Next")+" seed "+nextSeed());
 }
+function recordFor(opponent){
+  const played=series.fixtures.flatMap(f=>f.games).filter(g=>g.opponent===opponent);
+  const wins=played.filter(g=>g.winner==="opponent").length;
+  const draws=played.filter(g=>g.winner===null).length;
+  return {games:played.length,wins,draws,losses:played.length-wins-draws};
+}
+function downloadResults(){
+  if(!series?.fixtures.length)return;
+  const standings={};
+  for(const opponent of series.opponents){
+    const {wins,draws,losses}=recordFor(opponent);
+    standings[opponent]={wins,draws,losses};
+  }
+  const results={format:"underhive-series-v1",arena:"demo",rules_version:catalog.rules_version,
+    lineup:catalog.lineup,series_identity:catalog.series_identity,first_seed:series.first,
+    planned_seeds:series.total,completed_seeds:series.fixtures.length,
+    completed_games:series.fixtures.reduce((n,f)=>n+f.games.length,0),opponents:series.opponents,
+    policies:series.policies,standings,fixtures:series.fixtures};
+  const file=new Blob([JSON.stringify(results,null,2)+"\n"],{type:"application/json"});
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(file);
+  link.download="underhive-series-"+series.first+"-"+results.completed_seeds+"-of-"+series.total+".json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+$("download-results").onclick=downloadResults;
 function summaries(){
   const nodes=series.opponents.map(opponent=>{
-    const games=series.fixtures.flatMap(f=>f.games).filter(g=>g.opponent===opponent);
-    const wins=games.filter(g=>g.winner==="opponent").length;
-    const draws=games.filter(g=>g.winner===null).length;
-    const losses=games.length-wins-draws;
+    const {games,wins,draws,losses}=recordFor(opponent);
     const panel=document.createElement("article");panel.className="panel summary-card";panel.dataset.opponent=opponent;
     const heading=document.createElement("div");heading.className="summary-head";
     const title=document.createElement("h3");title.textContent=label(opponent);
-    const sample=document.createElement("span");sample.className="summary-total";sample.textContent=games.length+" games";
+    const sample=document.createElement("span");sample.className="summary-total";sample.textContent=games+" games";
     heading.append(title,sample);
     const metrics=document.createElement("div");metrics.className="summary-metrics";
     const rate=document.createElement("strong");rate.className="series-rate";
-    rate.textContent=games.length?Math.round(100*wins/games.length)+"%":"—";
+    rate.textContent=games?Math.round(100*wins/games)+"%":"—";
     const description=document.createElement("small");description.textContent="win rate";rate.append(description);metrics.append(rate);
     const bar=document.createElement("div");bar.className="summary-bar";bar.setAttribute("aria-hidden","true");
     const record=document.createElement("div");record.className="summary-record";
     for(const [count,one,many] of [[wins,"win","wins"],[draws,"draw","draws"],[losses,"loss","losses"]]){
-      const segment=document.createElement("i");segment.style.width=(games.length?100*count/games.length:0)+"%";bar.append(segment);
+      const segment=document.createElement("i");segment.style.width=(games?100*count/games:0)+"%";bar.append(segment);
       const item=document.createElement("span");item.textContent=count+" "+(count===1?one:many);record.append(item);
     }
     panel.append(heading,metrics,bar,record);return panel;
@@ -159,12 +183,37 @@ function clearSaved(){
   try{sessionStorage.removeItem(storageKey)}catch{/* The series can run without tab storage. */}
 }
 function saveSeries(){
-  const {opponents,total,first,fixtures}=series;
+  const {opponents,total,first,fixtures,policies}=series;
   try{
     sessionStorage.setItem(storageKey,JSON.stringify({
-      series_identity:catalog.series_identity,rules_version:catalog.rules_version,opponents,total,first,fixtures
+      lineup:catalog.lineup,series_identity:catalog.series_identity,rules_version:catalog.rules_version,
+      opponents,total,first,fixtures,policies
     }));
   }catch{/* Keep the completed fixtures in memory when storage is unavailable. */}
+}
+function selectedPolicies(opponents){
+  return Object.fromEntries(["reference",...opponents].map(id=>[id,catalog.policy_provenance[id]]));
+}
+function restoredPolicies(opponents,saved){
+  const selected=selectedPolicies(opponents);
+  for(const [id,current] of Object.entries(selected)){
+    const identity={id,label:current.label,type:current.type,model_sha256:current.model_sha256,
+      checkpoint_sha256:current.type==="linear"?null:current.checkpoint_sha256};
+    if(current.type!=="linear")Object.assign(identity,{replica_seed:current.replica_seed,stage:current.stage});
+    // Older tabs recorded descriptors' collective fingerprint, but no linear pack or filename.
+    if(saved===undefined){selected[id]=identity;continue}
+    const recorded=saved?.[id];
+    if(!recorded||Object.entries(identity).some(([key,value])=>key!=="checkpoint_sha256"&&recorded[key]!==value)||
+       (recorded.checkpoint_sha256!==current.checkpoint_sha256&&
+        !(current.type==="linear"&&recorded.checkpoint_sha256===null))||
+       (recorded.key!==undefined&&(recorded.key!==current.key||typeof recorded.file!=="string"||!recorded.checkpoint_sha256))||
+       (recorded.key===undefined&&recorded.file!==undefined)){
+      throw new Error("The recorded policy or its source checkpoint differs from the current lineup.");
+    }
+    selected[id]={...identity,checkpoint_sha256:recorded.checkpoint_sha256};
+    if(recorded.key!==undefined)Object.assign(selected[id],{file:recorded.file,key:recorded.key});
+  }
+  return selected;
 }
 function validateSetup(opponents,total,first){
   if(!Array.isArray(opponents)||opponents.length!==2||!opponents.every(id=>catalog.opponents.some(p=>p.id===id))||
@@ -179,14 +228,15 @@ function restoreSeries(){
   try{saved=sessionStorage.getItem(storageKey)}catch{return}
   if(saved===null)return;
   try{
-    const {series_identity,rules_version,opponents,total,first,fixtures}=JSON.parse(saved);
-    if(series_identity!==catalog.series_identity||rules_version!==catalog.rules_version){
+    const {lineup,series_identity,rules_version,opponents,total,first,fixtures,policies}=JSON.parse(saved);
+    if(series_identity!==catalog.series_identity||rules_version!==catalog.rules_version||
+       (lineup!==undefined&&lineup!==catalog.lineup)){
       throw new Error("The installed checkpoints or rules have changed.");
     }
     validateSetup(opponents,total,first);
     if(!Array.isArray(fixtures)||fixtures.length>total)throw new Error("Invalid completed fixture count.");
     fixtures.forEach((fixture,i)=>validateFixture(fixture,first+i,opponents));
-    series={opponents,total,first,fixtures,busy:false,running:false};
+    series={opponents,total,first,fixtures,policies:restoredPolicies(opponents,policies),busy:false,running:false};
     $("opponent-one").value=opponents[0];$("opponent-two").value=opponents[1];
     $("first-seed").value=first;$("seed-count").value=total;
     fixtures.forEach(renderFixture);summaries();$("results").hidden=false;
@@ -205,7 +255,8 @@ async function run(){
     const seed=nextSeed();
     active.busy=true;controls();
     try{
-      const fixture=await request("/api/series/fixture",{opponents:active.opponents,seed});
+      const fixture=await request("/api/series/fixture",{opponents:active.opponents,seed,
+        series_identity:catalog.series_identity,policies:active.policies});
       validateFixture(fixture,seed,active.opponents);
       active.fixtures.push(fixture);saveSeries();renderFixture(fixture);summaries();
     }catch(e){
@@ -228,7 +279,7 @@ function firstSeries(){
     return error("Use a nonnegative whole starting seed so every seed fits within 9007199254740991.");
   }
   try{validateSetup(opponents,total,first)}catch(e){return error(e.message)}
-  series={opponents,total,first,fixtures:[],busy:false,running:false};
+  series={opponents,total,first,fixtures:[],policies:selectedPolicies(opponents),busy:false,running:false};
   saveSeries();
   $("results").hidden=false;summaries();run();
 }
@@ -253,7 +304,8 @@ async function initialize(){
   try{
     const data=await request("/api/policies");
     if(!data.reference||data.opponents.length<2)throw new Error("Two installed opponents are required.");
-    if(typeof data.series_identity!=="string"||!data.series_identity||!Number.isInteger(data.rules_version)){
+    if(typeof data.series_identity!=="string"||!data.series_identity||!Number.isInteger(data.rules_version)||
+       typeof data.lineup!=="string"||![data.reference,...data.opponents].every(p=>data.policy_provenance?.[p.id]?.model_sha256)){
       throw new Error("The server could not identify the installed series checkpoints and rules.");
     }
     catalog=data;

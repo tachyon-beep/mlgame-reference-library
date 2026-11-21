@@ -14,6 +14,24 @@ async function run(){
     const at=n=>page.waitForFunction(n=>document.querySelector("#count").textContent===String(n),n);
     const step=async n=>{await page.getByRole("button",{name:"Step",exact:true}).click();await at(n)};
     const seek=async n=>{await slider.fill(String(n));await at(n)};
+    for(const [name,seed,caption] of [
+      ["Stairs",641000031,/via stairs/],
+      ["Ladder",641000084,/via ladder/],
+      ["Hold position",641000035,/B1 holds position/]
+    ]){
+      await page.goto(new URL("/?opponent=veteran",base).href);
+      await page.locator("#veteran-openings summary").click();
+      await page.getByRole("link",{name,exact:true}).click();
+      await page.waitForSelector("#fight:enabled");
+      assert.equal(await page.locator("#seed-input").inputValue(),String(seed));
+      assert.equal(await page.locator("#opponent").inputValue(),"veteran");
+      await at(0);
+      await page.getByRole("button",{name:"Start & step",exact:true}).click();
+      await at(1);
+      if(name!=="Hold position")await step(2);
+      assert.match(await page.locator("#caption").textContent(),caption);
+      assert.equal(await page.locator("#veteran-openings").isVisible(),false);
+    }
     await page.goto(new URL("/?opponent=veteran&seed=269000061",base).href);
     await page.getByRole("button",{name:"Start & step",exact:true}).click();
     await at(1);

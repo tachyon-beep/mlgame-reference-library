@@ -1,8 +1,39 @@
 // node web/tests/series.cjs http://127.0.0.1:8000
 const assert=require("node:assert/strict");
+const {readFile}=require("node:fs/promises");
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
 const base=process.argv[2];
 if(!base)throw new Error("Pass the local demo URL.");
+async function checkDownload(page,catalog,fixtures,planned,opponents,historical=false){
+  const requests=[];
+  const observe=request=>{if(/^https?:/.test(request.url()))requests.push(request.url())};
+  page.on("request",observe);
+  let download;
+  try{
+    [download]=await Promise.all([page.waitForEvent("download"),page.getByRole("button",{name:"Download results"}).click()]);
+    const data=JSON.parse(await readFile(await download.path(),"utf8"));
+    const first=fixtures[0].seed,played=fixtures.flatMap(f=>f.games);
+    assert.equal(download.suggestedFilename(),`underhive-series-${first}-${fixtures.length}-of-${planned}.json`);
+    const policies=Object.fromEntries(["reference",...opponents].map(id=>{
+      const provenance={...catalog.policy_provenance[id]};
+      if(historical){
+        delete provenance.file;delete provenance.key;
+        if(provenance.type==="linear")provenance.checkpoint_sha256=null;
+      }
+      return [id,provenance];
+    }));
+    assert.ok(Object.values(policies).every(p=>/^[0-9a-f]{64}$/.test(p.model_sha256)));
+    const standings=Object.fromEntries(opponents.map(id=>{
+      const mine=played.filter(g=>g.opponent===id);
+      return [id,{wins:mine.filter(g=>g.winner==="opponent").length,draws:mine.filter(g=>g.winner===null).length,
+        losses:mine.filter(g=>g.winner==="reference").length}];
+    }));
+    assert.deepEqual(data,{format:"underhive-series-v1",arena:"demo",rules_version:catalog.rules_version,
+      lineup:catalog.lineup,series_identity:catalog.series_identity,first_seed:first,planned_seeds:planned,
+      completed_seeds:fixtures.length,completed_games:played.length,opponents,policies,standings,fixtures});
+    assert.deepEqual(requests,[],"Downloading completed games should need no network requests");
+  }finally{page.off("request",observe)}
+}
 async function refreshFirstFixture(context){
   const page=await context.newPage();
   try{
@@ -30,7 +61,10 @@ async function refreshFirstFixture(context){
     const retried=page.waitForResponse(r=>r.url().endsWith("/api/series/fixture"));
     await page.getByRole("button",{name:"Resume"}).click();
     const response=await retried;
-    assert.deepEqual(response.request().postDataJSON(),{opponents,seed:fixture.seed});
+    const request=response.request().postDataJSON();
+    assert.deepEqual(request.opponents,opponents);assert.equal(request.seed,fixture.seed);
+    assert.equal(request.series_identity,fixture.series_identity);
+    assert.deepEqual(Object.keys(request.policies),["reference",...opponents]);
     assert.deepEqual(await response.json(),fixture);
     await page.getByRole("button",{name:"Complete"}).waitFor();
     assert.equal(await page.locator(".game-result").count(),4);
@@ -86,11 +120,13 @@ async function main(){
       }finally{inflight--}
     });
     await page.getByRole("button",{name:"Run series"}).click();await started;
+    assert.ok(await page.locator("#download-results").isHidden(),"No completed game is available yet");
     await page.getByRole("button",{name:"Pause",exact:true}).click();release();
     await page.getByRole("button",{name:"Resume"}).waitFor();
     assert.equal(await page.locator(".fixture").count(),1);
     await page.reload();await page.getByRole("button",{name:"Resume"}).waitFor();
     assert.match(await page.locator("#progress").textContent(),/Paused · 1 \/ 3.*Next seed 419/);
+    await checkDownload(page,catalog,completed,3,["rookie","veteran"]);
     assert.equal(await page.getByLabel("First opponent").inputValue(),"rookie");
     assert.equal(await page.getByLabel("Second opponent").inputValue(),"veteran");
     assert.equal(await page.getByLabel("Number of seeds").inputValue(),"3");
@@ -100,12 +136,14 @@ async function main(){
     await page.getByRole("button",{name:"Resume"}).click();await page.getByRole("alert").filter({hasText:/checkpoints or rules changed/}).waitFor();
     assert.equal(await page.locator(".fixture").count(),1);
     await page.getByRole("button",{name:"Resume"}).click();await retryStarted;
+    await checkDownload(page,catalog,completed,3,["rookie","veteran"]);
     await page.reload();releaseRetry();await retryFinished;
     await page.getByRole("button",{name:"Resume"}).waitFor();
     assert.match(await page.locator("#progress").textContent(),/Paused · 1 \/ 3.*Next seed 419/);
     await page.getByRole("button",{name:"Resume"}).click();await page.getByRole("button",{name:"Complete"}).waitFor();
     await page.reload();await page.getByRole("button",{name:"Complete"}).waitFor();
     assert.match(await page.locator("#progress").textContent(),/Complete · 3 \/ 3.*12 games/);
+    await checkDownload(page,catalog,completed,3,["rookie","veteran"]);
     assert.equal(peak,1);assert.deepEqual(requests.map(r=>r.seed),[418,419,419,419,419,420]);
     assert.ok(requests.every(r=>r.opponents.join(",")==="rookie,veteran"));
     const games=completed.flatMap(f=>f.games);
@@ -186,11 +224,13 @@ async function main(){
     const snapshot=JSON.parse(await page.evaluate(key=>sessionStorage.getItem(key),storageKey));
     // The v1 session key also holds older outcome-only fixtures and event-only comparisons.
     const historical=structuredClone(snapshot);
+    delete historical.policies;delete historical.lineup;
     delete historical.fixtures[0].first_differences;
     for(const d of historical.fixtures[1].first_differences)if(d)delete d.actions;
     await page.evaluate(([key,val])=>sessionStorage.setItem(key,JSON.stringify(val)),[storageKey,historical]);
     await page.reload();
     await page.locator(".fixture").nth(2).waitFor();
+    await checkDownload(page,catalog,historical.fixtures,3,["rookie","veteran"],true);
     assert.equal(await page.locator(".fixture").first().locator("details").count(),0);
     const previous=page.locator(".fixture").nth(1).locator("details");
     await previous.locator("summary").click();
@@ -217,6 +257,7 @@ async function main(){
     await page.unroute("**/api/policies",swapped);
     for(const broken of ["{",{...snapshot,opponents:["unknown","veteran"]},{...snapshot,total:1},
       {...snapshot,first:-1},{...snapshot,fixtures:[snapshot.fixtures[1]]},{...snapshot,rules_version:999},
+      {...snapshot,policies:{...snapshot.policies,reference:{...snapshot.policies.reference,checkpoint_sha256:"f".repeat(64)}}},
       {...snapshot,fixtures:[{...snapshot.fixtures[0],series_identity:"other-pack"}]},
       {...snapshot,fixtures:[{...snapshot.fixtures[0],games:[]}]}]){
       await page.evaluate(([key,val])=>sessionStorage.setItem(key,typeof val==="string"?val:JSON.stringify(val)),[storageKey,broken]);

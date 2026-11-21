@@ -84,6 +84,11 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 .seed-row input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}.seed-row input[aria-invalid=true]{border-color:var(--opp)}
 .seed-row button{font-size:11px;white-space:nowrap}
 #seed-help{font-size:11px;color:var(--muted);line-height:1.35;margin:6px 0 0}
+#veteran-openings{margin-top:8px;font-size:12px;color:var(--white)}
+#veteran-openings summary{cursor:pointer}
+#veteran-openings p{margin:8px 0;color:var(--muted)}
+#veteran-openings nav{display:flex;flex-wrap:wrap;gap:12px}
+#veteran-openings a{color:var(--lime);padding:4px 0}
 .squad{flex-wrap:wrap;gap:5px}
 .fighter-status{font:10px var(--mono);display:inline-flex;gap:4px;align-items:center;border:1px solid #505b51;border-radius:3px;padding:2px 4px;color:#c5d0c4}
 .fighter-status b{color:var(--ref);font-weight:650}.opp .fighter-status b{color:var(--opp)}
