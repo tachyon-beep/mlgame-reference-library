@@ -1,0 +1,1476 @@
+[
+  {
+    "rule": "m.legacy_box_profiles",
+    "inputs": {
+      "roster": "d",
+      "role": "commander"
+    },
+    "expected": {
+      "cost": 145,
+      "move_inches": 4,
+      "contact_target": 3,
+      "ranged_target": 3,
+      "strength": 4,
+      "resistance": 4,
+      "reserve": 2,
+      "initiative_target": 3,
+      "attack_count": 3,
+      "command_target": 5,
+      "composure_target": 4,
+      "resolve_target": 8,
+      "reasoning_target": 7,
+      "starting_protection": "directional plate"
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_profiles",
+    "inputs": {
+      "roster": "d",
+      "role": "deputy"
+    },
+    "expected": {
+      "cost": 110,
+      "move_inches": 4,
+      "contact_target": 3,
+      "ranged_target": 4,
+      "strength": 4,
+      "resistance": 4,
+      "reserve": 2,
+      "initiative_target": 4,
+      "attack_count": 2,
+      "command_target": 6,
+      "composure_target": 5,
+      "resolve_target": 8,
+      "reasoning_target": 8,
+      "starting_protection": "directional plate"
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_profiles",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member"
+    },
+    "expected": {
+      "cost": 60,
+      "move_inches": 4,
+      "contact_target": 4,
+      "ranged_target": 4,
+      "strength": 4,
+      "resistance": 4,
+      "reserve": 1,
+      "initiative_target": 4,
+      "attack_count": 1,
+      "command_target": 8,
+      "composure_target": 5,
+      "resolve_target": 9,
+      "reasoning_target": 8,
+      "starting_protection": "directional plate"
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_contact_penetration_disarm"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 15
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_mixed_area_eight_modes"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 30
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_rear_contact_penetration"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 5
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_nine_projected_areas"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 140
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_small_push"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 10
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_nine_inch_displacement"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 15
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_sidearm_variable_strength"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 5
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_short_critical_modes"
+      ]
+    },
+    "expected": {
+      "eligible": false,
+      "slots": 2,
+      "cost": 110
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_dual"
+      ]
+    },
+    "expected": {
+      "eligible": false,
+      "slots": 1,
+      "cost": 35
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_powered_two_damage_contact"
+      ]
+    },
+    "expected": {
+      "eligible": false,
+      "slots": 1,
+      "cost": 25
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_large_upgrade"
+      ]
+    },
+    "expected": {
+      "eligible": false,
+      "slots": 2,
+      "cost": 35
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_throw_small_displacement"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 0,
+      "cost": 15
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_throw_contact_scenery"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 0,
+      "cost": 25
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.equipment_breathing_protection"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 0,
+      "cost": 15
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "role": "line_member",
+      "items": [
+        "m.equipment_temporary_round_boost"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 0,
+      "cost": 30
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "d",
+      "role": "deputy",
+      "choice": "d1"
+    },
+    "expected": {
+      "allowed": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_charge_contact_bonus"
+      ]
+    },
+    "pages": [
+      487
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "d",
+      "role": "deputy",
+      "choice": "d2"
+    },
+    "expected": {
+      "allowed": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_heavy_grip"
+      ]
+    },
+    "pages": [
+      487
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "d",
+      "role": "deputy",
+      "choice": "d3"
+    },
+    "expected": {
+      "allowed": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_group_capacity"
+      ]
+    },
+    "pages": [
+      487
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "d",
+      "role": "deputy",
+      "choice": "d4"
+    },
+    "expected": {
+      "allowed": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_contact_nominated_die"
+      ]
+    },
+    "pages": [
+      487
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "d",
+      "role": "deputy",
+      "choice": "d5"
+    },
+    "expected": {
+      "allowed": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.legacy_box_charge_gate"
+      ]
+    },
+    "pages": [
+      487
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "d",
+      "role": "deputy",
+      "choice": "d6"
+    },
+    "expected": {
+      "allowed": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.legacy_box_suppression"
+      ]
+    },
+    "pages": [
+      487
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "d",
+      "role": "deputy",
+      "choice": "d7"
+    },
+    "expected": {
+      "allowed": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_reduce_injury_pool"
+      ]
+    },
+    "pages": [
+      487
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "d",
+      "role": "deputy",
+      "choice": "d8"
+    },
+    "expected": {
+      "allowed": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.legacy_box_recover"
+      ]
+    },
+    "pages": [
+      487
+    ]
+  },
+  {
+    "rule": "m.legacy_box_found",
+    "inputs": {
+      "roster": "d",
+      "members": {
+        "a": {
+          "role": "line_member",
+          "items": []
+        },
+        "b": {
+          "role": "line_member",
+          "items": []
+        },
+        "c": {
+          "role": "line_member",
+          "items": []
+        },
+        "d": {
+          "role": "commander",
+          "items": [],
+          "skill": "command1"
+        }
+      }
+    },
+    "expected": {
+      "eligible": true,
+      "total": 325,
+      "unspent_lost": 1175,
+      "reserve_currency": 0
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_profiles",
+    "inputs": {
+      "roster": "c",
+      "role": "commander"
+    },
+    "expected": {
+      "cost": 115,
+      "move_inches": 5,
+      "contact_target": 3,
+      "ranged_target": 3,
+      "strength": 3,
+      "resistance": 3,
+      "reserve": 2,
+      "initiative_target": 2,
+      "attack_count": 3,
+      "command_target": 5,
+      "composure_target": 6,
+      "resolve_target": 6,
+      "reasoning_target": 7,
+      "starting_protection": "ordinary area-resistant layer"
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_profiles",
+    "inputs": {
+      "roster": "c",
+      "role": "deputy"
+    },
+    "expected": {
+      "cost": 90,
+      "move_inches": 5,
+      "contact_target": 3,
+      "ranged_target": 3,
+      "strength": 3,
+      "resistance": 3,
+      "reserve": 2,
+      "initiative_target": 2,
+      "attack_count": 2,
+      "command_target": 6,
+      "composure_target": 7,
+      "resolve_target": 6,
+      "reasoning_target": 6,
+      "starting_protection": "ordinary area-resistant layer"
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_profiles",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member"
+    },
+    "expected": {
+      "cost": 45,
+      "move_inches": 5,
+      "contact_target": 4,
+      "ranged_target": 4,
+      "strength": 3,
+      "resistance": 3,
+      "reserve": 1,
+      "initiative_target": 3,
+      "attack_count": 1,
+      "command_target": 7,
+      "composure_target": 8,
+      "resolve_target": 7,
+      "reasoning_target": 7,
+      "starting_protection": "ordinary area-resistant layer"
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_long_burst_options"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 15
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_burst"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 10
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_long_easy_supply"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 10
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_supply"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 5
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_deflect_power"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 25
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_mixed_spread_supply"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 20
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_direct_injury"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 1,
+      "cost": 15
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_long_combined_components"
+      ]
+    },
+    "expected": {
+      "eligible": false,
+      "slots": 1,
+      "cost": 35
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_quiet_resistance_template"
+      ]
+    },
+    "expected": {
+      "eligible": false,
+      "slots": 2,
+      "cost": 125
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_sidearm_variable_output"
+      ]
+    },
+    "expected": {
+      "eligible": false,
+      "slots": 1,
+      "cost": 35
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_long_auto"
+      ]
+    },
+    "expected": {
+      "eligible": false,
+      "slots": 1,
+      "cost": 20
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_throw_small_displacement"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 0,
+      "cost": 15
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_throw_gas"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 0,
+      "cost": 35
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.profile_catalogue_throw_contact_scenery"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 0,
+      "cost": 25
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.equipment_enhance_direct_profile"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 0,
+      "cost": 10
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "role": "line_member",
+      "items": [
+        "m.equipment_breathing_protection"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "slots": 0,
+      "cost": 15
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "c",
+      "role": "deputy",
+      "choice": "c1"
+    },
+    "expected": {
+      "allowed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_group_capacity"
+      ]
+    },
+    "pages": [
+      489
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "c",
+      "role": "deputy",
+      "choice": "c2"
+    },
+    "expected": {
+      "allowed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_reply_to_misses"
+      ]
+    },
+    "pages": [
+      489
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "c",
+      "role": "deputy",
+      "choice": "c3"
+    },
+    "expected": {
+      "allowed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_contact_strip_items"
+      ]
+    },
+    "pages": [
+      489
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "c",
+      "role": "deputy",
+      "choice": "c4"
+    },
+    "expected": {
+      "allowed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.legacy_box_dive"
+      ]
+    },
+    "pages": [
+      489
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "c",
+      "role": "deputy",
+      "choice": "c5"
+    },
+    "expected": {
+      "allowed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_avoid_wound"
+      ]
+    },
+    "pages": [
+      489
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "c",
+      "role": "deputy",
+      "choice": "c6"
+    },
+    "expected": {
+      "allowed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_paired_sidearms"
+      ]
+    },
+    "pages": [
+      489
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "c",
+      "role": "deputy",
+      "choice": "c7"
+    },
+    "expected": {
+      "allowed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_ignore_target_priority",
+        "m.skill_first_critical_hit"
+      ]
+    },
+    "pages": [
+      489
+    ]
+  },
+  {
+    "rule": "m.legacy_box_skill_menu",
+    "inputs": {
+      "roster": "c",
+      "role": "deputy",
+      "choice": "c8"
+    },
+    "expected": {
+      "allowed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "eligible": true,
+      "effects": [
+        "m.skill_second_move"
+      ]
+    },
+    "pages": [
+      489
+    ]
+  },
+  {
+    "rule": "m.legacy_box_found",
+    "inputs": {
+      "roster": "c",
+      "members": {
+        "a": {
+          "role": "line_member",
+          "items": []
+        },
+        "b": {
+          "role": "line_member",
+          "items": []
+        },
+        "c": {
+          "role": "line_member",
+          "items": []
+        },
+        "d": {
+          "role": "commander",
+          "items": [],
+          "skill": "command1"
+        }
+      }
+    },
+    "expected": {
+      "eligible": true,
+      "total": 250,
+      "unspent_lost": 1250,
+      "reserve_currency": 0
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_charge_gate",
+    "inputs": {
+      "composure": 6,
+      "faces": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "charge_proceeds": true
+    },
+    "pages": [
+      487
+    ]
+  },
+  {
+    "rule": "m.legacy_box_suppression",
+    "inputs": {
+      "composure": 6,
+      "faces": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "suppress_after_ranged_hit": true
+    },
+    "pages": [
+      487
+    ]
+  },
+  {
+    "rule": "m.legacy_box_recover",
+    "inputs": {
+      "minor_injuries": 1,
+      "face": 6
+    },
+    "expected": {
+      "minor_injuries": 0
+    },
+    "pages": [
+      487
+    ]
+  },
+  {
+    "rule": "m.legacy_box_rally",
+    "inputs": {
+      "active": true,
+      "allies": {
+        "a": {
+          "panicked": true,
+          "gap": 8,
+          "composure": 6,
+          "faces": [
+            2,
+            4
+          ]
+        },
+        "b": {
+          "panicked": true,
+          "gap": 9
+        }
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "rallied": [
+        "a"
+      ]
+    },
+    "pages": [
+      489
+    ]
+  },
+  {
+    "rule": "m.legacy_box_dive",
+    "inputs": {
+      "end_of_action": true,
+      "chosen": true
+    },
+    "expected": {
+      "become_suppressed": true,
+      "action_cost": 0
+    },
+    "pages": [
+      489
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "offer": "m.profile_catalogue_dual"
+    },
+    "expected": {
+      "price": 35,
+      "slots": 1,
+      "officers_only": true,
+      "item_id": "combined_plentiful_high_strength_sidearm",
+      "included_modes": [
+        "primary plentiful",
+        "secondary high strength"
+      ]
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "offer": "m.profile_catalogue_long_combined_components"
+    },
+    "expected": {
+      "price": 35,
+      "slots": 1,
+      "officers_only": true,
+      "item_id": "combined_high_damage_direct_injury",
+      "included_modes": [
+        "primary high damage",
+        "secondary direct injury"
+      ]
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "offer": "m.equipment_temporary_round_boost"
+    },
+    "expected": {
+      "price": 30,
+      "slots": 0,
+      "officers_only": false,
+      "item_id": "temporary_round_boost"
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "offer": "m.profile_catalogue_nine_inch_displacement"
+    },
+    "expected": {
+      "price": 15,
+      "slots": 1,
+      "officers_only": false,
+      "item_id": "nine_inch_displacement",
+      "included_modes": [
+        "standard"
+      ]
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "d",
+      "offer": "m.profile_catalogue_sidearm_variable_strength"
+    },
+    "expected": {
+      "price": 5,
+      "slots": 1,
+      "officers_only": false,
+      "item_id": "sidearm_variable_strength",
+      "included_modes": [
+        "standard"
+      ]
+    },
+    "pages": [
+      486
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "offer": "m.profile_catalogue_long_burst_options"
+    },
+    "expected": {
+      "price": 15,
+      "slots": 1,
+      "officers_only": false,
+      "item_id": "long_burst_options",
+      "included_modes": [
+        "standard"
+      ]
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "offer": "m.profile_catalogue_burst"
+    },
+    "expected": {
+      "price": 10,
+      "slots": 1,
+      "officers_only": false,
+      "item_id": "burst",
+      "included_modes": [
+        "standard"
+      ]
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "offer": "m.profile_catalogue_long_easy_supply"
+    },
+    "expected": {
+      "price": 10,
+      "slots": 1,
+      "officers_only": false,
+      "item_id": "long_easy_supply",
+      "included_modes": [
+        "standard"
+      ]
+    },
+    "pages": [
+      488
+    ]
+  },
+  {
+    "rule": "m.legacy_box_equipment",
+    "inputs": {
+      "roster": "c",
+      "offer": "m.profile_catalogue_supply"
+    },
+    "expected": {
+      "price": 5,
+      "slots": 1,
+      "officers_only": false,
+      "item_id": "supply",
+      "included_modes": [
+        "standard"
+      ]
+    },
+    "pages": [
+      488
+    ]
+  }
+]

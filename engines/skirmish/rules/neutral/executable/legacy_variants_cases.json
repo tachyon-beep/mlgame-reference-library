@@ -1,0 +1,272 @@
+[
+  {
+    "rule": "m.legacy_variant_governance",
+    "inputs": {
+      "manager_present": false
+    },
+    "expected": {
+      "cycle_records": "participants",
+      "bookkeeping": "participants",
+      "cycle_event_decider": "participants_collectively"
+    },
+    "pages": [
+      455
+    ]
+  },
+  {
+    "rule": "m.legacy_variant_shared_site",
+    "inputs": {
+      "event": "area_gain",
+      "area_gain": 2,
+      "income_faces": [
+        3,
+        5
+      ]
+    },
+    "expected": {
+      "gain_area": 0,
+      "income": 400
+    },
+    "pages": [
+      455
+    ]
+  },
+  {
+    "rule": "m.legacy_variant_single_cycle",
+    "inputs": {
+      "removed": [
+        "a"
+      ]
+    },
+    "expected": {
+      "cycles": 1,
+      "gain_area": false,
+      "gain_sites": false,
+      "recruit": false,
+      "contract_hires": false,
+      "buy_gear": true,
+      "permanent_deaths": [
+        "a"
+      ]
+    },
+    "pages": [
+      456
+    ]
+  },
+  {
+    "rule": "m.legacy_variant_initialize_map",
+    "inputs": {
+      "owners": {
+        "a": "first",
+        "b": "first",
+        "c": "first",
+        "d": "second",
+        "e": "second",
+        "f": "second"
+      },
+      "links": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "c",
+          "d"
+        ],
+        [
+          "d",
+          "e"
+        ],
+        [
+          "e",
+          "f"
+        ]
+      ],
+      "sites": {
+        "a": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "b": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "c": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "d": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "e": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "f": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": true,
+      "founding_budget": 3000,
+      "area_per_roster": 30,
+      "area_per_region": 10
+    },
+    "pages": [
+      456
+    ]
+  },
+  {
+    "rule": "m.legacy_variant_select_region",
+    "inputs": {
+      "owners": {
+        "a": "first",
+        "b": "first",
+        "c": "first",
+        "d": "second",
+        "e": "second",
+        "f": "second"
+      },
+      "links": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "c",
+          "d"
+        ],
+        [
+          "d",
+          "e"
+        ],
+        [
+          "e",
+          "f"
+        ]
+      ],
+      "destination": "d",
+      "participants": [
+        "first",
+        "second"
+      ],
+      "ratings": {
+        "first": 100,
+        "second": 120
+      }
+    },
+    "expected": {
+      "chooser": "first",
+      "legal_target": true
+    },
+    "pages": [
+      456
+    ]
+  },
+  {
+    "rule": "m.legacy_variant_take_region",
+    "inputs": {
+      "victorious": true,
+      "region_area": 2,
+      "face": 3
+    },
+    "expected": {
+      "former_owner_area_loss": 2,
+      "region_area_after": 10,
+      "change_owner_with_all_sites": true,
+      "attacker_area_gain": 10
+    },
+    "pages": [
+      456
+    ]
+  },
+  {
+    "rule": "m.legacy_variant_scattered",
+    "inputs": {
+      "event": "cycle_start",
+      "sites": [
+        "j",
+        "k"
+      ],
+      "chosen": "j"
+    },
+    "expected": {
+      "retain": [
+        "j"
+      ]
+    },
+    "pages": [
+      456
+    ]
+  },
+  {
+    "rule": "m.legacy_variant_factions",
+    "inputs": {
+      "roster_sides": {
+        "a": "restricted",
+        "b": "restricted",
+        "c": "sponsored"
+      }
+    },
+    "expected": {
+      "eligible": true,
+      "restricted_start_area": 10,
+      "restricted_random_sites": 1,
+      "sponsored_extra_founding_budget": 250
+    },
+    "pages": [
+      457
+    ]
+  },
+  {
+    "rule": "m.legacy_variant_restricted_area",
+    "inputs": {
+      "area": 3,
+      "change": 2,
+      "opponent_sponsored": true
+    },
+    "expected": {
+      "area": 3,
+      "lose_site": false,
+      "acquire_extra_sites": false,
+      "become_sponsored": false
+    },
+    "pages": [
+      457
+    ]
+  },
+  {
+    "rule": "m.legacy_variant_purge_end",
+    "inputs": {
+      "manager_ended": true,
+      "sides": [
+        "restricted",
+        "sponsored"
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "sponsored_side_wins": false
+    },
+    "pages": [
+      457
+    ]
+  }
+]

@@ -1,0 +1,284 @@
+[
+  {
+    "rule": "m.legacy_setup_custody",
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {
+        "a": [
+          61
+        ],
+        "b": [
+          32
+        ]
+      },
+      "faces": [
+        6,
+        6
+      ],
+      "draws": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "total": 14,
+      "capture": "b"
+    },
+    "pages": [
+      442
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_custody",
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {
+        "a": [
+          61
+        ],
+        "b": [
+          32
+        ]
+      },
+      "faces": [
+        6,
+        6
+      ],
+      "draws": [
+        "a"
+      ]
+    },
+    "expected": {
+      "total": 14,
+      "request": "random_casualty",
+      "pool": [
+        "b"
+      ]
+    },
+    "pages": [
+      442
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_custody",
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {
+        "a": [
+          66
+        ]
+      },
+      "faces": [
+        6,
+        6
+      ],
+      "draws": [
+        "a"
+      ]
+    },
+    "expected": {
+      "total": 13,
+      "unresolved": "selected_member_already_dead",
+      "unit": "a"
+    },
+    "pages": [
+      442
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_rescue",
+    "inputs": {
+      "still_held": true,
+      "meeting_holder": true,
+      "choose_rescue": true,
+      "previously_declined": true
+    },
+    "expected": {
+      "override": true,
+      "sale_permitted_after_battle": true
+    },
+    "pages": [
+      442
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_layout",
+    "inputs": {
+      "encounter_override": false,
+      "joint_alternative": true
+    },
+    "expected": {
+      "layout": "agreed_alternative"
+    },
+    "pages": [
+      444
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_tiles",
+    "inputs": {
+      "event": "place",
+      "placed": 3,
+      "attached_fraction": 0.5,
+      "spans": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "permitted": true
+    },
+    "pages": [
+      444
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_tiles",
+    "inputs": {
+      "event": "place",
+      "placed": 3,
+      "attached_fraction": 0.49,
+      "spans": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      444
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_tiles",
+    "inputs": {
+      "event": "place",
+      "placed": 3,
+      "attached_fraction": 0.5,
+      "spans": [
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      444
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_container",
+    "inputs": {
+      "stage": "extra",
+      "edge_distance": 6,
+      "other_distances": [
+        13
+      ],
+      "extra_face": 4
+    },
+    "expected": {
+      "may_place": false
+    },
+    "pages": [
+      444
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_container",
+    "inputs": {
+      "stage": "extra",
+      "edge_distance": 7,
+      "other_distances": [
+        12
+      ],
+      "extra_face": 4
+    },
+    "expected": {
+      "may_place": false
+    },
+    "pages": [
+      444
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_container",
+    "inputs": {
+      "stage": "extra",
+      "edge_distance": 7,
+      "other_distances": [
+        13
+      ],
+      "extra_face": 4
+    },
+    "expected": {
+      "may_place": true
+    },
+    "pages": [
+      444
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_restricted_card",
+    "inputs": {
+      "board": "open",
+      "rule_id": "m.card_remote_door",
+      "random_draw": true
+    },
+    "expected": {
+      "permitted_by_exception": false,
+      "discard_and_replace": true
+    },
+    "pages": [
+      445
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_restricted_card",
+    "inputs": {
+      "board": "open",
+      "rule_id": "m.card_new_connector",
+      "random_draw": true
+    },
+    "expected": {
+      "permitted_by_exception": false,
+      "discard_and_replace": true
+    },
+    "pages": [
+      445
+    ]
+  },
+  {
+    "rule": "m.legacy_setup_deploy",
+    "inputs": {
+      "winner_keeps": false,
+      "pairs": [
+        [
+          4,
+          1
+        ]
+      ],
+      "distances": [
+        [
+          12
+        ],
+        [
+          11
+        ]
+      ],
+      "opposite_edges": true
+    },
+    "expected": {
+      "deployment_order": [
+        1,
+        0
+      ],
+      "first_round_priority": 1,
+      "legal": true
+    },
+    "pages": [
+      446
+    ]
+  }
+]

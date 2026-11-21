@@ -24,7 +24,18 @@ def nonplayer_profile(kind):
     return {"profile_rule": rule, "loadout": loadout}
 
 
-def place(agreed, deployed_crews, nearest_unit, defender=None, rolloff_winner=None):
+def place(agreed=None, deployed_crews=None, nearest_unit=None, defender=None, rolloff_winner=None,
+          *, event="place", reserve=3, damage=0, attack_type=None):
+    if event == "interact":
+        if _count(reserve) > 3 or attack_type not in {None, "contact", "ranged"}:
+            raise ValueError("Supply the current reserve and an applicable attack type")
+        remaining = max(0, reserve - _count(damage))
+        return {"targetable": reserve > 0, "resistance": 4, "reserve": remaining,
+                "remove_now": remaining == 0, "counts_as_unit": False, "posture": "upright",
+                "can_be_displaced": False, "can_become_prone": False,
+                "approach_and_contact_without_charge": True}
+    if event != "place":
+        raise ValueError("Unknown stationary hazard event")
     if not _flag(agreed) or not _flag(deployed_crews):
         return {"permitted": False}
     placer = defender if defender is not None else rolloff_winner

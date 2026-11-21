@@ -828,5 +828,158 @@
     "pages": [
       438
     ]
+  },
+  {
+    "rule": "m.legacy_organization",
+    "inputs": {
+      "participant_rosters": {
+        "0": "r0"
+      },
+      "manager": "a"
+    },
+    "expected": {
+      "can_begin": false,
+      "recommended_participation": false,
+      "manager": "a"
+    },
+    "pages": [
+      434
+    ]
+  },
+  {
+    "rule": "m.legacy_organization",
+    "inputs": {
+      "participant_rosters": {
+        "0": "r0",
+        "1": "r1"
+      },
+      "manager": "a"
+    },
+    "expected": {
+      "can_begin": true,
+      "recommended_participation": false,
+      "manager": "a"
+    },
+    "pages": [
+      434
+    ]
+  },
+  {
+    "rule": "m.legacy_organization",
+    "inputs": {
+      "participant_rosters": {
+        "0": "r0",
+        "1": "r1",
+        "2": "r2",
+        "3": "r3",
+        "4": "r4",
+        "5": "r5"
+      },
+      "manager": "a"
+    },
+    "expected": {
+      "can_begin": true,
+      "recommended_participation": true,
+      "manager": "a"
+    },
+    "pages": [
+      434
+    ]
+  },
+  {
+    "rule": "m.legacy_schedule",
+    "inputs": {
+      "cycles": 7,
+      "duration": "eight days",
+      "boundaries_announced": true
+    },
+    "expected": {
+      "ready": true,
+      "within_suggested_initial_range": false,
+      "target_battles_per_participant_per_cycle": [
+        1,
+        2
+      ],
+      "after_last_cycle": "regional_final_then_break"
+    },
+    "pages": [
+      436
+    ]
+  },
+  {
+    "rule": "m.legacy_founding",
+    "inputs": {
+      "members": {
+        "x": {
+          "role": "commander",
+          "equipped_value": 150
+        }
+      },
+      "equipment_spend": 40,
+      "initial_member_spend": 110
+    },
+    "expected": {
+      "eligible": true,
+      "members": {
+        "x": {
+          "experience": 0,
+          "advancements": 1,
+          "founding_skill_recorded": true,
+          "recovering": false,
+          "held_by": null
+        }
+      },
+      "rating": 150,
+      "standing": 1,
+      "area": 1,
+      "special_sites": [],
+      "reserve_currency": 850
+    },
+    "pages": [
+      437
+    ]
+  },
+  {
+    "rule": "m.legacy_skill_access",
+    "inputs": {
+      "role": "t.deputy",
+      "group": "command",
+      "listed_tier": "other"
+    },
+    "expected": {
+      "eligible": true,
+      "tier": "secondary"
+    },
+    "pages": [
+      440
+    ]
+  },
+  {
+    "rule": "m.legacy_skill_access",
+    "inputs": {
+      "role": "t.commander",
+      "group": "patrol",
+      "listed_tier": "primary"
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      440
+    ]
+  },
+  {
+    "rule": "m.legacy_skill_access",
+    "inputs": {
+      "role": "t.line_member",
+      "group": "resolve",
+      "listed_tier": "primary"
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      440
+    ]
   }
 ]

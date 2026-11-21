@@ -5,7 +5,7 @@ The source is the 490-page local PDF, compilation revision 7.03, SHA-256 `2a2a74
 | Part | Pages | Independent reviewer | Disposition |
 | --- | --- | --- | --- |
 | Front matter | 1–5 | interaction | Signed off as reference material |
-| I | 6–95 | inventory | Assigned |
+| I | 6–95 | inventory | Signed off |
 | II | 96–136 | interaction | Signed off after corrective retest |
 | III | 137–262 | campaign | Assigned |
 | IV | 263–318 | inventory | Assigned |
@@ -16,11 +16,13 @@ The source is the 490-page local PDF, compilation revision 7.03, SHA-256 `2a2a74
 | IX | 434–489 | campaign | In review; historical variants are in scope |
 | X | 490 | interaction | Signed off as revision history |
 
+Part I signoff covers 1,424 source dispositions, 701 distinct references and 30 embedded images. The reviewer independently compared 2,328 weapon profile cells and ran 3,621 matching executable cases.
+
 Part II signoff covers 954 source dispositions and 274 corpus IDs. The reviewer ran 2,123 matching executable examples and retested custody direction, the optional visual identification rule and all three conflicting command access entries. Fifteen source qualifications are recorded.
 
 Part V signoff includes ordinary and organized-event standing, published event parameters, independent founding currency, and all five eligible ranks for a free rating increase. The reviewer checked the English records, executable examples and corrected boundaries against the PDF. Four source qualifications remain documented in that ledger.
 
-Part VII signoff covers all 243 recorded dispositions, 64 referenced procedures and 324 profile cells. The reviewer retested targeting priority for equal distances, restricted targets and nearer ineligible targets.
+Part VII signoff covers all 243 recorded dispositions, 64 referenced procedures and 324 profile cells. The reviewer retested targeting priority for equal distances, restricted targets and nearer ineligible targets. The reviewer reopened page 407 and verified the stationary hazard against six contact and ranged damage cases, including removal at exactly zero reserve.
 
 Part VIII signoff covers 217 printed card rows and 258 ledger dispositions, with 470 matching fixture executions including repeated printings. The reviewer retested skill selection and protection modifiers. Seventeen source qualifications remain documented.
 

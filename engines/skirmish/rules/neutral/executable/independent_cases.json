@@ -182,5 +182,74 @@
       "reach": 6,
       "displacement": true
     }
+  },
+  {
+    "rule": "m.proximity_place",
+    "pages": [
+      329,
+      407
+    ],
+    "inputs": {
+      "event": "interact",
+      "attack_type": "contact",
+      "damage": 0
+    },
+    "expected": {
+      "targetable": true,
+      "resistance": 4,
+      "reserve": 3,
+      "remove_now": false,
+      "counts_as_unit": false,
+      "posture": "upright",
+      "can_be_displaced": false,
+      "can_become_prone": false,
+      "approach_and_contact_without_charge": true
+    }
+  },
+  {
+    "rule": "m.proximity_place",
+    "pages": [
+      329,
+      407
+    ],
+    "inputs": {
+      "event": "interact",
+      "attack_type": "ranged",
+      "damage": 1
+    },
+    "expected": {
+      "targetable": true,
+      "resistance": 4,
+      "reserve": 2,
+      "remove_now": false,
+      "counts_as_unit": false,
+      "posture": "upright",
+      "can_be_displaced": false,
+      "can_become_prone": false,
+      "approach_and_contact_without_charge": true
+    }
+  },
+  {
+    "rule": "m.proximity_place",
+    "pages": [
+      329,
+      407
+    ],
+    "inputs": {
+      "event": "interact",
+      "attack_type": "contact",
+      "damage": 4
+    },
+    "expected": {
+      "targetable": true,
+      "resistance": 4,
+      "reserve": 0,
+      "remove_now": true,
+      "counts_as_unit": false,
+      "posture": "upright",
+      "can_be_displaced": false,
+      "can_become_prone": false,
+      "approach_and_contact_without_charge": true
+    }
   }
 ]

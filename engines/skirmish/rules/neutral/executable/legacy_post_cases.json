@@ -1,0 +1,292 @@
+[
+  {
+    "rule": "m.legacy_post_post",
+    "inputs": {
+      "completed": [
+        "wrap",
+        "income"
+      ],
+      "both_present": true
+    },
+    "expected": {
+      "next": "rewards",
+      "complete": false
+    },
+    "pages": [
+      447
+    ]
+  },
+  {
+    "rule": "m.legacy_post_roster",
+    "inputs": {
+      "completed": [
+        "recover",
+        "remove"
+      ],
+      "both_present": true
+    },
+    "expected": {
+      "next": "market",
+      "complete": false
+    },
+    "pages": [
+      448
+    ]
+  },
+  {
+    "rule": "m.legacy_post_area",
+    "inputs": {
+      "change": "gain",
+      "amount": 2,
+      "face": 4
+    },
+    "expected": {
+      "area_change": 2,
+      "draw_new_site": false
+    },
+    "pages": [
+      447
+    ]
+  },
+  {
+    "rule": "m.legacy_post_area",
+    "inputs": {
+      "change": "gain",
+      "amount": 2,
+      "face": 5
+    },
+    "expected": {
+      "area_change": 2,
+      "draw_new_site": true
+    },
+    "pages": [
+      447
+    ]
+  },
+  {
+    "rule": "m.legacy_post_area",
+    "inputs": {
+      "change": "theft",
+      "amount": 2,
+      "face": 2,
+      "owned_sites": [
+        "a"
+      ],
+      "drawn_site": "a"
+    },
+    "expected": {
+      "area_change": -2,
+      "recipient_area_change": 2,
+      "ordinary_checks": "source_unspecified_whether_additional",
+      "remove_site": "a",
+      "transfer_site": "a"
+    },
+    "pages": [
+      447
+    ]
+  },
+  {
+    "rule": "m.legacy_post_duty",
+    "inputs": {
+      "role": "commander",
+      "recovering": false,
+      "captive": false,
+      "dead": false,
+      "critical": true,
+      "used": false,
+      "editorial": false
+    },
+    "expected": {
+      "permitted": true
+    },
+    "pages": [
+      447
+    ]
+  },
+  {
+    "rule": "m.legacy_post_duty",
+    "inputs": {
+      "role": "commander",
+      "recovering": false,
+      "captive": false,
+      "dead": false,
+      "critical": true,
+      "used": false,
+      "editorial": true
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      447
+    ]
+  },
+  {
+    "rule": "m.legacy_post_area_work",
+    "inputs": {
+      "face": 4
+    },
+    "expected": {
+      "income_now": 40
+    },
+    "pages": [
+      447
+    ]
+  },
+  {
+    "rule": "m.legacy_post_hire",
+    "inputs": {
+      "line_members": 4,
+      "commanders": 1,
+      "deputies": 2,
+      "trainees": 0,
+      "standing": 9,
+      "new_role": "deputy"
+    },
+    "expected": {
+      "permitted_by_composition": false
+    },
+    "pages": [
+      448
+    ]
+  },
+  {
+    "rule": "m.legacy_post_hire",
+    "inputs": {
+      "line_members": 4,
+      "commanders": 1,
+      "deputies": 2,
+      "trainees": 0,
+      "standing": 10,
+      "new_role": "deputy"
+    },
+    "expected": {
+      "permitted_by_composition": true
+    },
+    "pages": [
+      448
+    ]
+  },
+  {
+    "rule": "m.legacy_post_rare",
+    "inputs": {
+      "buyers": {
+        "a": "commander",
+        "b": "deputy"
+      },
+      "faces": [
+        3,
+        3
+      ],
+      "standing": 24,
+      "offers": {
+        "b": {
+          "item": "item_a",
+          "rarity": 11,
+          "price": 10
+        }
+      },
+      "funds": 12
+    },
+    "expected": {
+      "permitted": true,
+      "availability": 11,
+      "funds": 2,
+      "to_reserve": [
+        "item_a"
+      ]
+    },
+    "pages": [
+      449
+    ]
+  },
+  {
+    "rule": "m.legacy_post_rare",
+    "inputs": {
+      "buyers": {
+        "a": "commander",
+        "b": "deputy"
+      },
+      "faces": [
+        3,
+        3
+      ],
+      "standing": 24,
+      "offers": {
+        "b": {
+          "item": "item_a",
+          "rarity": 12,
+          "price": 10
+        }
+      },
+      "funds": 12
+    },
+    "expected": {
+      "permitted": false,
+      "availability": 11,
+      "funds": 12,
+      "to_reserve": []
+    },
+    "pages": [
+      449
+    ]
+  },
+  {
+    "rule": "m.legacy_post_assigned",
+    "inputs": {
+      "event": "transfer",
+      "category": "gear"
+    },
+    "expected": {
+      "may_remove": false,
+      "must_show_on_model": false
+    },
+    "pages": [
+      450
+    ]
+  },
+  {
+    "rule": "m.legacy_post_report",
+    "inputs": {
+      "participants": [
+        "a",
+        "b"
+      ],
+      "winner": null,
+      "final_records": {
+        "a": {
+          "rating": 9,
+          "standing": 2,
+          "area": 3
+        },
+        "b": {
+          "rating": 8,
+          "standing": 3,
+          "area": 4
+        }
+      }
+    },
+    "expected": {
+      "participants": [
+        "a",
+        "b"
+      ],
+      "winner": null,
+      "final_records": {
+        "a": {
+          "rating": 9,
+          "standing": 2,
+          "area": 3
+        },
+        "b": {
+          "rating": 8,
+          "standing": 3,
+          "area": 4
+        }
+      }
+    },
+    "pages": [
+      450
+    ]
+  }
+]

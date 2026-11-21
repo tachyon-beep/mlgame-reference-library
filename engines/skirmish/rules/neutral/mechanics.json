@@ -29896,7 +29896,8 @@
       "check": "Attack-item and equipment limits equal the grade. Skill limits equal grade plus one. Count skill slots, including those whose effect has two rule references.",
       "effect": "Use the chosen twelve-value profile, selected attack modes, equipment and skills. The five attack entries include two ordinary contact profiles, two extended-reach attacks of different ranges and damage, and a quiet binding template. Equipment provides first-injury buffering, 5+ armour, optical benefits or breathing protection.",
       "exceptions": [
-        "The grade sets allowances instead of granting every option. A moderator may design a custom opponent for the encounter. Do not import skill groups or equipment from the other independent builds."
+        "The grade sets allowances instead of granting every option. A moderator may design a custom opponent for the encounter. Do not import skill groups or equipment from the other independent builds.",
+        "The worked profile on page 272 includes the uncovered-target accuracy skill from concealment. The same page limits custom selection to mobility, physical, contact and resolve. Use the listed skill for the worked profile and the four stated groups for ordinary custom builds."
       ],
       "refs": [
         "m.alarm_noise",
@@ -41540,6 +41541,26 @@
       "context": "historical_boxed_rules"
     },
     {
+      "id": "m.legacy_box_charge_gate",
+      "label": "Test a historical charger’s composure",
+      "timing": "When an enemy declares a charge targeting the bearer, before movement.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed roster format."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "The charger tests composure. On failure end the action immediately without moving. On success continue the charge.",
+      "exceptions": [],
+      "refs": [
+        "t.composure"
+      ],
+      "pages": [
+        487
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
       "id": "m.legacy_box_compensation",
       "label": "Replace unavailable crew places with cards",
       "timing": "When assembling the required crew for a linked boxed encounter.",
@@ -41556,6 +41577,329 @@
       ],
       "pages": [
         470
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_dive",
+      "label": "Choose suppression after acting",
+      "timing": "At the end of any action.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed roster format."
+      ],
+      "choice": "The bearer may choose to become suppressed.",
+      "check": null,
+      "effect": "Apply the suppressed condition without spending another action.",
+      "exceptions": [],
+      "refs": [
+        "t.unit"
+      ],
+      "pages": [
+        489
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_equipment",
+      "label": "Price and check historical boxed equipment",
+      "timing": "When purchasing a member’s equipment.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed roster format."
+      ],
+      "choice": "Choose items from the member’s own roster offers.",
+      "check": null,
+      "effect": "Pay the listed prices separately from member cost. A maximum of three weapon slots is allowed. Only a commander or deputy may take an officer-only offer. Personal equipment does not consume slots and can be combined.",
+      "exceptions": [],
+      "refs": [
+        "m.equipment_breathing_protection",
+        "m.equipment_enhance_direct_profile",
+        "m.equipment_temporary_round_boost",
+        "m.profile_catalogue_burst",
+        "m.profile_catalogue_contact_penetration_disarm",
+        "m.profile_catalogue_deflect_power",
+        "m.profile_catalogue_direct_injury",
+        "m.profile_catalogue_dual",
+        "m.profile_catalogue_large_upgrade",
+        "m.profile_catalogue_long_auto",
+        "m.profile_catalogue_long_burst_options",
+        "m.profile_catalogue_long_combined_components",
+        "m.profile_catalogue_long_easy_supply",
+        "m.profile_catalogue_mixed_area_eight_modes",
+        "m.profile_catalogue_mixed_spread_supply",
+        "m.profile_catalogue_nine_inch_displacement",
+        "m.profile_catalogue_nine_projected_areas",
+        "m.profile_catalogue_powered_two_damage_contact",
+        "m.profile_catalogue_quiet_resistance_template",
+        "m.profile_catalogue_rear_contact_penetration",
+        "m.profile_catalogue_short_critical_modes",
+        "m.profile_catalogue_sidearm_variable_output",
+        "m.profile_catalogue_sidearm_variable_strength",
+        "m.profile_catalogue_small_push",
+        "m.profile_catalogue_supply",
+        "m.profile_catalogue_throw_contact_scenery",
+        "m.profile_catalogue_throw_gas",
+        "m.profile_catalogue_throw_small_displacement"
+      ],
+      "pages": [
+        486,
+        488
+      ],
+      "context": "historical_boxed_rules",
+      "parameters": {
+        "d": {
+          "m.profile_catalogue_contact_penetration_disarm": {
+            "price": 15,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "contact_penetration_disarm"
+          },
+          "m.profile_catalogue_mixed_area_eight_modes": {
+            "price": 30,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "mixed_area_eight_modes",
+            "included_modes": [
+              "repeating displacement",
+              "variable wound template"
+            ]
+          },
+          "m.profile_catalogue_rear_contact_penetration": {
+            "price": 5,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "rear_contact_penetration"
+          },
+          "m.profile_catalogue_nine_projected_areas": {
+            "price": 140,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "nine_projected_areas",
+            "included_modes": [
+              "displacement area",
+              "direct penetration"
+            ]
+          },
+          "m.profile_catalogue_small_push": {
+            "price": 10,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "small_push"
+          },
+          "m.profile_catalogue_nine_inch_displacement": {
+            "price": 15,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "nine_inch_displacement",
+            "included_modes": [
+              "standard"
+            ]
+          },
+          "m.profile_catalogue_sidearm_variable_strength": {
+            "price": 5,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "sidearm_variable_strength",
+            "included_modes": [
+              "standard"
+            ]
+          },
+          "m.profile_catalogue_short_critical_modes": {
+            "price": 110,
+            "slots": 2,
+            "officers_only": true,
+            "item_id": "short_critical_modes"
+          },
+          "m.profile_catalogue_dual": {
+            "price": 35,
+            "slots": 1,
+            "officers_only": true,
+            "item_id": "combined_plentiful_high_strength_sidearm",
+            "included_modes": [
+              "primary plentiful",
+              "secondary high strength"
+            ]
+          },
+          "m.profile_catalogue_powered_two_damage_contact": {
+            "price": 25,
+            "slots": 1,
+            "officers_only": true,
+            "item_id": "powered_two_damage_contact"
+          },
+          "m.profile_catalogue_large_upgrade": {
+            "price": 35,
+            "slots": 2,
+            "officers_only": true,
+            "item_id": "large_upgrade"
+          },
+          "m.profile_catalogue_throw_small_displacement": {
+            "price": 15,
+            "slots": 0,
+            "officers_only": false,
+            "item_id": "throw_small_displacement"
+          },
+          "m.profile_catalogue_throw_contact_scenery": {
+            "price": 25,
+            "slots": 0,
+            "officers_only": false,
+            "item_id": "throw_contact_scenery"
+          },
+          "m.equipment_breathing_protection": {
+            "price": 15,
+            "slots": 0,
+            "officers_only": false,
+            "item_id": "ordinary_breathing_protection"
+          },
+          "m.equipment_temporary_round_boost": {
+            "price": 30,
+            "slots": 0,
+            "officers_only": false,
+            "item_id": "temporary_round_boost"
+          }
+        },
+        "c": {
+          "m.profile_catalogue_long_burst_options": {
+            "price": 15,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "long_burst_options",
+            "included_modes": [
+              "standard"
+            ]
+          },
+          "m.profile_catalogue_burst": {
+            "price": 10,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "burst",
+            "included_modes": [
+              "standard"
+            ]
+          },
+          "m.profile_catalogue_long_easy_supply": {
+            "price": 10,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "long_easy_supply",
+            "included_modes": [
+              "standard"
+            ]
+          },
+          "m.profile_catalogue_supply": {
+            "price": 5,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "supply",
+            "included_modes": [
+              "standard"
+            ]
+          },
+          "m.profile_catalogue_deflect_power": {
+            "price": 25,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "deflect_power"
+          },
+          "m.profile_catalogue_mixed_spread_supply": {
+            "price": 20,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "mixed_spread_supply",
+            "included_modes": [
+              "solid",
+              "spread"
+            ]
+          },
+          "m.profile_catalogue_direct_injury": {
+            "price": 15,
+            "slots": 1,
+            "officers_only": false,
+            "item_id": "direct_injury"
+          },
+          "m.profile_catalogue_long_combined_components": {
+            "price": 35,
+            "slots": 1,
+            "officers_only": true,
+            "item_id": "combined_high_damage_direct_injury",
+            "included_modes": [
+              "primary high damage",
+              "secondary direct injury"
+            ]
+          },
+          "m.profile_catalogue_quiet_resistance_template": {
+            "price": 125,
+            "slots": 2,
+            "officers_only": true,
+            "item_id": "quiet_resistance_template"
+          },
+          "m.profile_catalogue_sidearm_variable_output": {
+            "price": 35,
+            "slots": 1,
+            "officers_only": true,
+            "item_id": "sidearm_variable_output"
+          },
+          "m.profile_catalogue_long_auto": {
+            "price": 20,
+            "slots": 1,
+            "officers_only": true,
+            "item_id": "long_auto"
+          },
+          "m.profile_catalogue_throw_small_displacement": {
+            "price": 15,
+            "slots": 0,
+            "officers_only": false,
+            "item_id": "throw_small_displacement"
+          },
+          "m.profile_catalogue_throw_gas": {
+            "price": 35,
+            "slots": 0,
+            "officers_only": false,
+            "item_id": "throw_gas"
+          },
+          "m.profile_catalogue_throw_contact_scenery": {
+            "price": 25,
+            "slots": 0,
+            "officers_only": false,
+            "item_id": "throw_contact_scenery"
+          },
+          "m.equipment_enhance_direct_profile": {
+            "price": 10,
+            "slots": 0,
+            "officers_only": false,
+            "item_id": "resistance_modifier_device"
+          },
+          "m.equipment_breathing_protection": {
+            "price": 15,
+            "slots": 0,
+            "officers_only": false,
+            "item_id": "ordinary_breathing_protection"
+          }
+        }
+      }
+    },
+    {
+      "id": "m.legacy_box_found",
+      "label": "Found a boxed roster",
+      "timing": "Before a historical boxed game.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed roster format."
+      ],
+      "choice": "Choose a roster, members, legal equipment and officer skills.",
+      "check": null,
+      "effect": "Select exactly one commander, up to two deputies and at least three line members. Spend at most 1,500 currency in total on members and gear. Lose all remaining currency.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_profiles",
+        "m.legacy_box_equipment",
+        "m.legacy_box_skill_menu"
+      ],
+      "pages": [
+        486,
+        487,
+        488,
+        489
       ],
       "context": "historical_boxed_rules"
     },
@@ -41578,6 +41922,171 @@
       ],
       "pages": [
         470
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_profiles",
+      "label": "Look up a historical boxed member profile",
+      "timing": "At founding and whenever a member profile is needed.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed roster format."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Use the roster and rank table for the member’s starting cost, twelve ratings and included protection. All members of roster D receive directional plate and all members of roster C receive area-resistant protection, at no additional cost.",
+      "exceptions": [],
+      "refs": [
+        "m.roster_standard_d_profiles",
+        "m.roster_standard_c_profiles"
+      ],
+      "pages": [
+        486,
+        488
+      ],
+      "context": "historical_boxed_rules",
+      "parameters": {
+        "d": {
+          "commander": {
+            "cost": 145,
+            "move_inches": 4,
+            "contact_target": 3,
+            "ranged_target": 3,
+            "strength": 4,
+            "resistance": 4,
+            "reserve": 2,
+            "initiative_target": 3,
+            "attack_count": 3,
+            "command_target": 5,
+            "composure_target": 4,
+            "resolve_target": 8,
+            "reasoning_target": 7,
+            "starting_protection": "directional plate"
+          },
+          "deputy": {
+            "cost": 110,
+            "move_inches": 4,
+            "contact_target": 3,
+            "ranged_target": 4,
+            "strength": 4,
+            "resistance": 4,
+            "reserve": 2,
+            "initiative_target": 4,
+            "attack_count": 2,
+            "command_target": 6,
+            "composure_target": 5,
+            "resolve_target": 8,
+            "reasoning_target": 8,
+            "starting_protection": "directional plate"
+          },
+          "line_member": {
+            "cost": 60,
+            "move_inches": 4,
+            "contact_target": 4,
+            "ranged_target": 4,
+            "strength": 4,
+            "resistance": 4,
+            "reserve": 1,
+            "initiative_target": 4,
+            "attack_count": 1,
+            "command_target": 8,
+            "composure_target": 5,
+            "resolve_target": 9,
+            "reasoning_target": 8,
+            "starting_protection": "directional plate"
+          }
+        },
+        "c": {
+          "commander": {
+            "cost": 115,
+            "move_inches": 5,
+            "contact_target": 3,
+            "ranged_target": 3,
+            "strength": 3,
+            "resistance": 3,
+            "reserve": 2,
+            "initiative_target": 2,
+            "attack_count": 3,
+            "command_target": 5,
+            "composure_target": 6,
+            "resolve_target": 6,
+            "reasoning_target": 7,
+            "starting_protection": "ordinary area-resistant layer"
+          },
+          "deputy": {
+            "cost": 90,
+            "move_inches": 5,
+            "contact_target": 3,
+            "ranged_target": 3,
+            "strength": 3,
+            "resistance": 3,
+            "reserve": 2,
+            "initiative_target": 2,
+            "attack_count": 2,
+            "command_target": 6,
+            "composure_target": 7,
+            "resolve_target": 6,
+            "reasoning_target": 6,
+            "starting_protection": "ordinary area-resistant layer"
+          },
+          "line_member": {
+            "cost": 45,
+            "move_inches": 5,
+            "contact_target": 4,
+            "ranged_target": 4,
+            "strength": 3,
+            "resistance": 3,
+            "reserve": 1,
+            "initiative_target": 3,
+            "attack_count": 1,
+            "command_target": 7,
+            "composure_target": 8,
+            "resolve_target": 7,
+            "reasoning_target": 7,
+            "starting_protection": "ordinary area-resistant layer"
+          }
+        }
+      }
+    },
+    {
+      "id": "m.legacy_box_rally",
+      "label": "Rally nearby panicked allies with separate tests",
+      "timing": "When an active commander takes this basic action.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed roster format."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Each panicked ally within eight inches tests its own composure. Clear panic for every ally that passes.",
+      "exceptions": [],
+      "refs": [
+        "t.composure"
+      ],
+      "pages": [
+        487,
+        489
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_recover",
+      "label": "Recover a minor injury before recovery checks",
+      "timing": "In the recovery phase before recovery tests, when the bearer has a minor injury.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed roster format."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Roll one die. On six remove one minor injury.",
+      "exceptions": [],
+      "refs": [
+        "t.unit"
+      ],
+      "pages": [
+        487
       ],
       "context": "historical_boxed_rules"
     },
@@ -41620,6 +42129,127 @@
       ],
       "pages": [
         470
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_skill_menu",
+      "label": "Choose a historical boxed officer skill",
+      "timing": "At founding.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed roster format."
+      ],
+      "choice": "Each commander or deputy chooses exactly one skill.",
+      "check": null,
+      "effect": "Use the eight options for that roster, plus the two commander options for a commander. Line members start without a menu skill. Each option links to all its effects.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_charge_gate",
+        "m.legacy_box_dive",
+        "m.legacy_box_rally",
+        "m.legacy_box_recover",
+        "m.legacy_box_suppression",
+        "m.skill_avoid_wound",
+        "m.skill_charge_contact_bonus",
+        "m.skill_contact_nominated_die",
+        "m.skill_contact_strip_items",
+        "m.skill_first_critical_hit",
+        "m.skill_group_capacity",
+        "m.skill_heavy_grip",
+        "m.skill_ignore_target_priority",
+        "m.skill_paired_sidearms",
+        "m.skill_reduce_injury_pool",
+        "m.skill_reply_to_misses",
+        "m.skill_second_move",
+        "m.skill_side_morale_bonus"
+      ],
+      "pages": [
+        487,
+        489
+      ],
+      "context": "historical_boxed_rules",
+      "parameters": {
+        "d": {
+          "d1": [
+            "m.skill_charge_contact_bonus"
+          ],
+          "d2": [
+            "m.skill_heavy_grip"
+          ],
+          "d3": [
+            "m.skill_group_capacity"
+          ],
+          "d4": [
+            "m.skill_contact_nominated_die"
+          ],
+          "d5": [
+            "m.legacy_box_charge_gate"
+          ],
+          "d6": [
+            "m.legacy_box_suppression"
+          ],
+          "d7": [
+            "m.skill_reduce_injury_pool"
+          ],
+          "d8": [
+            "m.legacy_box_recover"
+          ]
+        },
+        "c": {
+          "c1": [
+            "m.skill_group_capacity"
+          ],
+          "c2": [
+            "m.skill_reply_to_misses"
+          ],
+          "c3": [
+            "m.skill_contact_strip_items"
+          ],
+          "c4": [
+            "m.legacy_box_dive"
+          ],
+          "c5": [
+            "m.skill_avoid_wound"
+          ],
+          "c6": [
+            "m.skill_paired_sidearms"
+          ],
+          "c7": [
+            "m.skill_ignore_target_priority",
+            "m.skill_first_critical_hit"
+          ],
+          "c8": [
+            "m.skill_second_move"
+          ]
+        },
+        "commander_only": {
+          "command1": [
+            "m.skill_side_morale_bonus"
+          ],
+          "command2": [
+            "m.legacy_box_rally"
+          ]
+        }
+      }
+    },
+    {
+      "id": "m.legacy_box_suppression",
+      "label": "Check suppression after a ranged hit",
+      "timing": "When the bearer is hit by a ranged attack.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed roster format."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Test composure. Passing prevents suppression from the hit.",
+      "exceptions": [],
+      "refs": [
+        "t.composure"
+      ],
+      "pages": [
+        487
       ],
       "context": "historical_boxed_rules"
     },
@@ -41698,6 +42328,1194 @@
       "context": "historical_area_campaign"
     },
     {
+      "id": "m.legacy_dark_creature",
+      "label": "Conceal optional independent creatures",
+      "timing": "At setup and as visibility changes.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical encounter played in darkness."
+      ],
+      "choice": "The manager may assign creatures profiles and place one concealed counter per creature anywhere. In the end phase the manager may move counters up to their associated movement and change which concealed counter represents which creature.",
+      "check": null,
+      "effect": "Keep identities hidden until a member can see the creature under the darkness rules. Replace its counter with its model when seen, then use a counter again when visibility is lost.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_dark_sight",
+        "t.unit"
+      ],
+      "pages": [
+        462
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_dark_flash",
+      "label": "Mark and clear historical weapon flashes",
+      "timing": "On firing and at the end phase.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical encounter played in darkness."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Mark the shooter when the weapon uses energy or propellant. Other weapons do not add a flash mark. Remove all flash marks in the end phase.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_dark_sight"
+      ],
+      "pages": [
+        462
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_dark_result",
+      "label": "End the historical darkness encounter",
+      "timing": "As soon as one side has no members remaining on the board.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical encounter played in darkness."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "End immediately. In independent play the last crew with members present wins. If neither crew remains there is no sole survivor.",
+      "exceptions": [],
+      "refs": [
+        "t.scenario"
+      ],
+      "pages": [
+        462
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_dark_rewards",
+      "label": "Award historical darkness encounter experience and standing",
+      "timing": "After the encounter in a campaign.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical encounter played in darkness."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Each participant earns one experience and one additional experience if they removed any enemy, regardless of how many. In moderated games independent creatures count as enemies. Each roster earns one standing for participating. The last roster with active members gains two further standing. In moderated games add one standing per independent creature its members removed.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_dark_result"
+      ],
+      "pages": [
+        462
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_dark_setup",
+      "label": "Prepare the historical darkness encounter",
+      "timing": "At encounter setup.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical encounter played in darkness."
+      ],
+      "choice": "Choose crews using unrestricted custom selection. Use either standard board format.",
+      "check": null,
+      "effect": "Use the historical layout and deployment steps. Each side draws two random general tactical cards. The cheaper participating force may select one extra card per full 100 currency difference. Apply the isolated-activation hazard throughout.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_setup_layout",
+        "m.legacy_setup_deploy",
+        "m.crew_choose",
+        "m.isolation_event"
+      ],
+      "pages": [
+        462
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_dark_sight",
+      "label": "Test targeting in historical darkness",
+      "timing": "When declaring a ranged attack or charge.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical encounter played in darkness."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "The default maximum is three inches. A burning target, one marked by weapon flash or one wearing the burnout protection field is visible beyond that range. For ranged attacks low-light goggles or an infrared weapon scope extend the ordinary limit to twelve inches. Charges use the historical visibility clause’s three-inch limit and the same visible-target exceptions.",
+      "exceptions": [
+        "The charge clause lists the three-inch limit and visible-target exceptions but omits the optical extension stated for ranged attacks."
+      ],
+      "refs": [
+        "m.dark_range",
+        "m.equipment_low_light_goggles",
+        "m.attachment_cover_optic",
+        "m.field_burnout"
+      ],
+      "pages": [
+        462
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_11",
+      "label": "Change area and regenerate special sites",
+      "timing": "For each roster at cycle start.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Roll two dice and change area by their sum minus seven. Roll one die separately for every owned special site and remove each rolling six. Roll D3 and generate that many new random sites.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.legacy_site_draw"
+      ],
+      "pages": [
+        458
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_12",
+      "label": "Mark hazardous surfaces for a battle",
+      "timing": "At the start of each battle, then whenever a member occupies affected ground.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "On a two-die sum of seven or higher, affect ground level on an open board or D3+1 randomly selected tiles on an enclosed board. Members on an affected surface lose one resistance while there. An incapacitated member on that surface is removed.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        458
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_13",
+      "label": "Apply limited visibility and movement",
+      "timing": "At the start of each battle in the cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "On a two-die sum of seven or higher, limit visibility to 24 inches, apply minus one to all ranged hit rolls and allow at most one ordinary move action per activation. Breathing equipment exempts its wearer from the move limit.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        458
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_14",
+      "label": "Suspend normal market and area benefits",
+      "timing": "Throughout the cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Close the market. Allow ordinary founding-list purchases. Suspend area income, special-site benefits and the income duty for working area.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        458
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_15",
+      "label": "Assess a cycle levy",
+      "timing": "Roll the demand at cycle start and apply the resulting status for the cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "Each roster may sell weapons and gear to cover the demand and may choose whether to pay.",
+      "check": null,
+      "effect": "The demand is twenty times a three-die sum. Mark any roster that declines or cannot pay. It cannot buy weapons or personal equipment, recruit members or contract hires. An unmarked roster facing a marked opponent draws one extra general tactical card in addition to encounter allowances.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        458
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_16",
+      "label": "Restrict movement and remove a weapon property",
+      "timing": "Throughout all battles in the cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Members may not take two ordinary move actions in an activation. A charge gains no extra D3 distance. All weapons and special ammunition lose the property that sets a target burning.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        458
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_21",
+      "label": "Switch lighting at a round boundary",
+      "timing": "At the start of every game round in the cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "While lit, activate the historical darkness rules on a roll of six. While dark, restore lighting on four or higher. Roll again each later round using its current lighting state.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        458
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_22",
+      "label": "Apply a category-specific shortage",
+      "timing": "Roll the affected category for the cycle. Apply it when buying or selling.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Roll two dice. The categories are contact weapons and sidearms on 2–3, basic ranged on 4–5, special ranged on 6–7, heavy ranged on 8–9, thrown weapons on 10, armour and fields on 11, and gear and prestige goods on 12. In that category apply rarity 10+, disallow founding-list purchases and sell to the market for double listed price.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        458
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_23",
+      "label": "Restrict trainee recruitment and allow trainee sales",
+      "timing": "Throughout the cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "The roster may sell trainees.",
+      "check": null,
+      "effect": "Block trainee recruitment, including trainees from recruitment sites. A sold trainee earns twice their unequipped hiring price less five per permanent injury. Ignore advances when calculating this price.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.legacy_site_recruit_income"
+      ],
+      "pages": [
+        459
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_24",
+      "label": "Check for temporary crew exclusions and bounties",
+      "timing": "Before choosing crews, roll a die for each roster member.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "On six the member misses this game and returns afterward. The participant may instead retain the member and mark them through cycle end.",
+      "check": null,
+      "effect": "If a marked member is removed by an enemy in close combat, the enemy immediately captures them. Allow a rescue attempt as usual. If it fails or is declined, the holder may sell the captive for full recorded value.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.legacy_setup_rescue"
+      ],
+      "pages": [
+        459
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_25",
+      "label": "Activate the isolation hazard throughout the cycle",
+      "timing": "Every battle this cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Apply the isolated-activation procedure to this battle.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.isolation_event"
+      ],
+      "pages": [
+        459
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_26",
+      "label": "Modify supply checks and two supply properties",
+      "timing": "Throughout the cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Reroll successful supply checks. Remove the abundant property from every weapon that had it. Give scarce supply to each weapon that initially lacked abundant supply, retaining any existing scarce property.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        459
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_31",
+      "label": "Mark a member for a tracker",
+      "timing": "Randomly select one member of each roster at cycle start.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "When that member participates, the opponent may generate and field a tracker without paying.",
+      "check": null,
+      "effect": "The tracker pursues that member and may only make ranged attacks against that member.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        459
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_32",
+      "label": "Check whether an absence persists",
+      "timing": "After a member in recovery misses a game.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Roll a die. On four or more clear recovery for the next game. Otherwise keep the recovery mark.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        459
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_33",
+      "label": "Discount an unreliable temporary hire",
+      "timing": "When recruiting this basic temporary hire and when its side fails collective morale.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Halve its base hiring cost for the cycle. Remove the discounted hire from the battlefield if its side fails collective morale.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        459
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_34",
+      "label": "Offer a line member a paid post-battle duty",
+      "timing": "During post-battle duties.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "Up to one line member of the roster may take this duty.",
+      "check": null,
+      "effect": "Roll a die to check for injury, and a separate die for income. Earn ten times the pay die. On a six on the injury die also roll for a lasting injury.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        459
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_35",
+      "label": "Sell a deceased member at base price",
+      "timing": "Whenever a member dies from immediate death or unsuccessful or unavailable medical treatment.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "The roster may sell the deceased member.",
+      "check": null,
+      "effect": "Collect only the member’s original hiring cost, excluding equipment and advancement value.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        459
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_36",
+      "label": "Increase area gains and discount two recruit ranks",
+      "timing": "During the cycle when increasing area or recruiting. ",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Add one to each area increase except an area transfer from another roster. Reduce new trainee and line-member hiring costs by ten currency.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        459
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_41",
+      "label": "Check a random crew group for confusion",
+      "timing": "At the start of each battle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "Randomly select D3 members from each crew and roll a command test separately for each.",
+      "check": null,
+      "effect": "Each failure applies the confusion condition. Use its ordinary action procedure. Once a member clears it through a resolve test this event does not reapply it to that member for this battle.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.unstable_activation"
+      ],
+      "pages": [
+        459
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_42",
+      "label": "Discount a market category",
+      "timing": "Select a category for the cycle and apply the discount during a market visit.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Use the same two-die category bands as the shortage event. Reduce rarity by two and charge half listed price for items in the selected market category.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.legacy_event_22"
+      ],
+      "pages": [
+        460
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_43",
+      "label": "Grant an income duty and a risky death claim",
+      "timing": "During post-battle duties, or after a member dies of immediate death or failed or unavailable medical treatment.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "A line member may perform the duty. The roster may also submit a claim for an eligible deceased member.",
+      "check": null,
+      "effect": "The duty earns ten currency. For a claim roll a die. On 1–5 gain ten times a fresh die. On 6 pay a fine of ten times a fresh die.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        460
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_44",
+      "label": "Grant recovery support and an optional commander duty",
+      "timing": "During this cycle’s recovery checks and post-battle duties.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "A commander may spend a duty on a morale benefit.",
+      "check": null,
+      "effect": "All rosters get the early-recovery benefit. If the roster already has the support member, each qualifying recovery die succeeds on 5 or 6. Otherwise it succeeds on 6. For the commander’s duty, roll a die. On 6 apply minus two to all collective morale tests in the roster’s next game.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.support_early_recovery"
+      ],
+      "pages": [
+        460
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_45",
+      "label": "Improve market availability",
+      "timing": "At market visits during the cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Reduce market rarity by one. Items whose original rarity was seven or less become common and require no trading duty.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        460
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_46",
+      "label": "Reward wins against a selected rival affiliation",
+      "timing": "Randomly select two distinct affiliations present in the campaign. Apply throughout the cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "When a roster from one selected affiliation defeats a roster from the other, gain two extra standing and ten times one die in currency.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        460
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_51",
+      "label": "Exchange a member’s cycle availability for a site",
+      "timing": "At cycle start.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "Each participant may send one roster member away for the cycle.",
+      "check": null,
+      "effect": "In exchange, gain one recruitment site and keep that member out of every battle during the cycle.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.legacy_site_recruit_income"
+      ],
+      "pages": [
+        460
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_52",
+      "label": "Award a market cache for the largest standing increase",
+      "timing": "Track standing gains throughout the cycle and resolve at its end.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "The winning roster chooses D3+1 market items costing at most 250 currency combined.",
+      "check": null,
+      "effect": "Compare increases in standing. On a tie, higher rating wins. Give the selected items free without rarity checks.",
+      "exceptions": [
+        "If rating also ties the source supplies no further tiebreaker."
+      ],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        460
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_53",
+      "label": "Sell a roster member at full value",
+      "timing": "After any game in the cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "Choose which members, if any, to sell.",
+      "check": null,
+      "effect": "Remove each sold member and collect their recorded value.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        460
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_54",
+      "label": "Replace the member with most lasting injuries",
+      "timing": "When the event takes effect, for each roster.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "If more than one member shares the largest positive number of lasting injuries, choose among them.",
+      "check": null,
+      "effect": "Retire the selected member. Add a trainee with up to twenty currency of equipment. If nobody has a lasting injury the roster receives neither effect.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        460
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_55",
+      "label": "Offer alternative free critical treatment",
+      "timing": "During an eligible medical escort.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "Choose this provider instead of the ordinary providers.",
+      "check": null,
+      "effect": "Pay nothing and roll one die. On 1 the member survives and enters recovery. On 2–5 fully heal the member and add one each to strength, resistance and reserve for their next battle. On 6 remove the member and bar this roster from using this provider again this cycle.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        461
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_56",
+      "label": "Test a volunteer for a cycle award",
+      "timing": "At cycle start.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "Each participant may offer one trainee or line member.",
+      "check": null,
+      "effect": "Test ranged accuracy, contact accuracy and reflex. Roll a separate die for strength and resistance, failing each on six or a result greater than that rating. Inflict one strength-four, damage-one hit per failed test and treat incapacitating injury dice as removals. A survivor after lasting injuries gains 2D6 experience. If all five tests passed, remove the member and award their recorded value.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        461
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_61",
+      "label": "Modify composure and nearby group activation",
+      "timing": "During every battle in the cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Apply minus one to all composure rolls. Within three inches of a panicked member, members cannot benefit from command-group skills or join the group activation of a commander or deputy.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        461
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_62",
+      "label": "Test one crew member for a temporary effect",
+      "timing": "At the start of each battle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Randomly select one member per crew and test resolve. On failure worsen command and composure by two for the game. On success roll on the six-result temporary ability table and retain the result for this game.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.harvest_power"
+      ],
+      "pages": [
+        461
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_63",
+      "label": "Investigate the highest-rated roster",
+      "timing": "Select the affected roster for the cycle. Resolve benefits at income and duties.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "Another roster’s commander may spend a duty to report information.",
+      "check": null,
+      "effect": "Use highest rating, breaking ties by higher standing. Halve that roster’s income from special sites and the area-work duty. A reporting commander who passes a reasoning test earns ten times two dice in currency.",
+      "exceptions": [
+        "Equal rating and standing leave the investigated roster unresolved. No rounding direction is given for odd income."
+      ],
+      "refs": [
+        "t.campaign"
+      ],
+      "pages": [
+        461
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_64",
+      "label": "Suspend selected sites and check members for absence",
+      "timing": "At cycle start and throughout its duration.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Suspend the recruitment, standing-income and risk-income sites, including noncurrency benefits. Randomly select D3+1 members per roster, rolling separately for each. If the die exceeds resistance or shows six, the member cannot participate this cycle.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.legacy_site_recruit_income",
+        "m.legacy_site_standing_income",
+        "m.legacy_site_risk_income"
+      ],
+      "pages": [
+        461
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_65",
+      "label": "Supply temporary equipment and improve three supply profiles",
+      "timing": "During the cycle at market visits and when using the listed profiles. Remove temporary purchases at cycle end.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Give the three referenced burning-template profiles abundant supply. The market sells a temporary template item for 60 with strength 3, no penetration, damage 1, supply 6+, burning, template and unstable. It also sells a thrown item for 30 with range three times strength, strength 3, no penetration, damage 1, supply 4+, a three-inch area and burning. Neither item has accuracy modifiers. Remove both types of temporary item from member cards at cycle end.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.profile_catalogue_burning",
+        "m.profile_catalogue_strength_four_template",
+        "m.profile_catalogue_strong_burning_template"
+      ],
+      "pages": [
+        461
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_66",
+      "label": "Combine two cycle events",
+      "timing": "When this event is generated.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Generate two more results on the same table and apply both to the cycle. A further instruction to generate two events adds two draws in place of that result.",
+      "exceptions": [],
+      "refs": [
+        "t.campaign",
+        "m.legacy_event_selection"
+      ],
+      "pages": [
+        461
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_event_selection",
+      "label": "Select an optional historical cycle event",
+      "timing": "At the beginning of a campaign cycle.",
+      "actor": "t.campaign_manager",
+      "conditions": [
+        "Use the optional historical campaign event table. This event is active for the selected cycle."
+      ],
+      "choice": "Omit the optional event, choose a result, or generate one result with two ordered six-sided dice.",
+      "check": null,
+      "effect": "The first face supplies the tens digit and the second supplies the units digit. Apply the matching historical event for the duration of the cycle.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_event_11",
+        "m.legacy_event_12",
+        "m.legacy_event_13",
+        "m.legacy_event_14",
+        "m.legacy_event_15",
+        "m.legacy_event_16",
+        "m.legacy_event_21",
+        "m.legacy_event_22",
+        "m.legacy_event_23",
+        "m.legacy_event_24",
+        "m.legacy_event_25",
+        "m.legacy_event_26",
+        "m.legacy_event_31",
+        "m.legacy_event_32",
+        "m.legacy_event_33",
+        "m.legacy_event_34",
+        "m.legacy_event_35",
+        "m.legacy_event_36",
+        "m.legacy_event_41",
+        "m.legacy_event_42",
+        "m.legacy_event_43",
+        "m.legacy_event_44",
+        "m.legacy_event_45",
+        "m.legacy_event_46",
+        "m.legacy_event_51",
+        "m.legacy_event_52",
+        "m.legacy_event_53",
+        "m.legacy_event_54",
+        "m.legacy_event_55",
+        "m.legacy_event_56",
+        "m.legacy_event_61",
+        "m.legacy_event_62",
+        "m.legacy_event_63",
+        "m.legacy_event_64",
+        "m.legacy_event_65",
+        "m.legacy_event_66"
+      ],
+      "pages": [
+        458,
+        459,
+        460,
+        461
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_final_clear_recovery",
+      "label": "Clear between-season absences",
+      "timing": "At the first between-season update.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Clear every recovery mark on the roster.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.campaign"
+      ],
+      "pages": [
+        451
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_final_consolidation",
+      "label": "Reduce the losing roster’s area",
+      "timing": "At the start of reward collection for a final-cycle loss.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Reduce the losing roster’s area by one, to a minimum of one.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.campaign"
+      ],
+      "pages": [
+        451
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_final_downtime",
+      "label": "Sequence historical between-season updates",
+      "timing": "At the end of each roster’s final post-battle sequence, after the regional final for finalists.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Clear recovery, release captives and promote eligible trainees in that order. The manager sets the length of the break after considering the participants’ preferences.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.campaign"
+      ],
+      "pages": [
+        451,
+        452
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_final_final_morale",
+      "label": "Resolve collective morale in a regional final",
+      "timing": "At every collective morale test in the regional final.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Decide whether to fail voluntarily.",
+      "check": null,
+      "effect": "A side passes automatically unless it chooses to fail.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.campaign"
+      ],
+      "pages": [
+        451
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_final_finalists",
+      "label": "Select a region’s two finalists",
+      "timing": "After the last cycle, once per region.",
+      "actor": "t.campaign_manager",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Select the two rosters with highest standing. Compare roster rating to break ties.",
+      "exceptions": [
+        "The source supplies no further procedure when a tie for the last place survives both comparisons."
+      ],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.campaign"
+      ],
+      "pages": [
+        451
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_final_morale",
+      "label": "Roll morale during the last historical cycle",
+      "timing": "At a collective morale test in the final cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "A side below the highest participating standing rolls two dice and keeps the lower face for its test. Each side tied for highest uses the ordinary die.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.campaign"
+      ],
+      "pages": [
+        451
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_final_prepare",
+      "label": "Prepare the regional final",
+      "timing": "After choosing the two finalists and before their final battle.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "For each finalist resolve first-battle cycle income, post-battle duties, roster updates and reporting in order. Skip member recovery during this roster update. Use the open-board presence encounter or a published alternative regional final.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.campaign"
+      ],
+      "pages": [
+        451
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_final_promote",
+      "label": "Promote experienced trainees between seasons",
+      "timing": "After releasing captives.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Every trainee with at least five advances becomes a deputy for all purposes. Preserve the member’s characteristics and currency value.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.campaign"
+      ],
+      "pages": [
+        452
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_final_release",
+      "label": "Release between-season captives",
+      "timing": "After clearing recovery marks.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Return every captive. For each released member, pay the capturing roster half the member value rounded upward to a multiple of five.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.campaign"
+      ],
+      "pages": [
+        452
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_final_standing",
+      "label": "Reward a final-cycle upset",
+      "timing": "During standing adjustments after a final-cycle battle.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "If the winning roster has lower standing than the defeated roster, add one to the winner and subtract one from the loser in addition to the ordinary adjustments.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.campaign"
+      ],
+      "pages": [
+        451
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_final_title",
+      "label": "Award the regional title",
+      "timing": "After the regional final.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "The winner holds the title into the next season. On a draw compare standing, then rating, then area, taking the higher value at the first difference. Complete ordinary post-battle procedures.",
+      "exceptions": [
+        "No further tiebreaker is supplied if all three values match."
+      ],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.campaign"
+      ],
+      "pages": [
+        451
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_founding",
+      "label": "Open a historical area-campaign roster",
+      "timing": "Before the roster’s first campaign battle.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Buy legal members and equipment using the roster’s founding list.",
+      "check": null,
+      "effect": "Start with 1,000 currency and keep unspent funds in reserve. Record a card and roster entry for each member, using additional sheets as necessary. There is no numerical roster limit. Rating totals equipped member values. Standing begins at one and cannot fall below one. Area starts at one and special sites are tracked separately. Track each member’s unspent experience, advancement count, recovery and captive holder. A commander or deputy starts with one recorded skill advancement. Gained experience increases the balance and buying an advance reduces it.",
+      "exceptions": [
+        "Use the independent-game budget and restrictions when playing that format instead."
+      ],
+      "refs": [
+        "m.legacy_chosen_upgrade",
+        "m.legacy_setup_custody",
+        "m.legacy_cycle_income",
+        "m.legacy_site_draw"
+      ],
+      "pages": [
+        437
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
       "id": "m.legacy_interregion_battle",
       "label": "Check a historical battle across regions",
       "timing": "When selecting an opponent and settling campaign rewards.",
@@ -41741,6 +43559,354 @@
       ],
       "pages": [
         439
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_next_continuation",
+      "label": "Continue an existing area roster",
+      "timing": "At registration after the historical season.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "If above the rating threshold, retire members and keep their cards with advancement counts.",
+      "check": null,
+      "effect": "A regional title holder keeps its area. Every other returning roster loses one die of area, to a minimum of one. A roster above 2,000 rating, or above 3,000 for the prior title holder, must retire members until strictly below the applicable threshold. A roster exactly at the threshold does not trigger retirement.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_next_rehire",
+        "m.legacy_final_title"
+      ],
+      "pages": [
+        453
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_next_offshoot",
+      "label": "Split off a roster for the next area season",
+      "timing": "At registration by a returning participant.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Select a previous deputy to become commander. Optionally transfer up to two previous trainees and up to half of all previous line members.",
+      "check": null,
+      "effect": "Transfer each selected member’s cards and pay their recorded value in full from the 1,000 founding budget. Buy additional members from the founding list with remaining funds. Delete transferred members from the former roster. The former roster sits out this season and may return in a later season.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_next_registration",
+        "m.legacy_chosen_upgrade"
+      ],
+      "pages": [
+        453
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_next_registration",
+      "label": "Register for the next area season",
+      "timing": "During the between-season break, by the manager’s deadline.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Returning participants may continue with the old roster, form an offshoot, start anew or sit out. New participants must found a new roster.",
+      "check": null,
+      "effect": "Declare the roster route upon registration. A new roster uses ordinary founding rules and 1,000 currency. An offshoot also starts with 1,000.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_next_offshoot",
+        "m.legacy_next_continuation"
+      ],
+      "pages": [
+        453
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_next_rehire",
+      "label": "Buy back a seasonally retired member",
+      "timing": "At the post-battle market hiring step of the following season.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Choose a member retired under the between-season reduction.",
+      "check": null,
+      "effect": "Pay the archived member’s entire value. Restore their card and full advancement count with zero unspent experience.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_next_continuation"
+      ],
+      "pages": [
+        453
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_next_season_regions",
+      "label": "Reassign returning rosters to regions",
+      "timing": "Once registration closes and all rosters have been submitted.",
+      "actor": "t.campaign_manager",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Use the usual regional assignment procedure if playing with multiple regions.",
+      "check": null,
+      "effect": "Every returning regional title holder must stay in its previous region.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_region_assignment",
+        "m.legacy_final_title"
+      ],
+      "pages": [
+        453
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_next_start",
+      "label": "Open the next area season",
+      "timing": "When the manager is satisfied all registered participants are ready.",
+      "actor": "t.campaign_manager",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Set the new season’s start date, the duration of a cycle and the number of cycles.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_next_season_regions"
+      ],
+      "pages": [
+        453
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_organization",
+      "label": "Organize a historical area campaign",
+      "timing": "Before the first season.",
+      "actor": "t.campaign_manager",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Designate a manager, who may also participate. Each participant founds and controls one roster.",
+      "check": null,
+      "effect": "At least two participants are required and six or more are recommended. The manager keeps shared records, organizes participants, makes final rulings and can change or add local rules. Participants arrange their own games and promptly report results and changes in rating, standing and area.",
+      "exceptions": [
+        "The manager must give their own roster no special advantage."
+      ],
+      "refs": [
+        "m.legacy_region_assignment",
+        "m.legacy_post_report",
+        "m.legacy_founding"
+      ],
+      "pages": [
+        434,
+        436
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_post_area",
+      "label": "Check for special sites when area changes",
+      "timing": "After a reward increases, decreases or transfers area.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "For an increase, roll a die and add the increase. On 7 or higher gain a new special site. For a decrease, subtract the amount lost from one die. On zero or less lose a random owned site. For theft, move the same area amount between rosters and apply the subtraction check to transfer a randomly drawn site from the losing roster to the gaining one.",
+      "exceptions": [
+        "The theft paragraph refers back to the ordinary area-change instructions. It does not explicitly settle whether those separate checks also apply."
+      ],
+      "refs": [
+        "m.legacy_site_draw",
+        "m.legacy_cycle_income"
+      ],
+      "pages": [
+        447
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_post_area_work",
+      "label": "Earn income from a post-battle area duty",
+      "timing": "When an eligible officer chooses the area duty.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Roll one die and add ten times its face to reserve currency immediately.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_post_duty"
+      ],
+      "pages": [
+        447
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_post_assigned",
+      "label": "Keep historical issued equipment with its member",
+      "timing": "On assigning or attempting to remove equipment.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Issued weapons and gear stay with a member until death or retirement. Represent the member with an appropriate model showing newly assigned weapons. Grenades and personal gear may be represented as concealed.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_post_roster"
+      ],
+      "pages": [
+        450
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_post_duty",
+      "label": "Authorize a historical post-battle duty",
+      "timing": "After rewards and before roster changes.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Resolve each eligible commander or deputy’s chosen duty one at a time in the controlling participant’s chosen order.",
+      "check": null,
+      "effect": "Each may act once. Recovery or custody prevents acting. Multiple officers may select the same duty unless expressly limited. Area work, trade, captive sale and medical escort are ordinary options. Other rules can add choices.",
+      "exceptions": [
+        "The editorial ruling also bars dead officers and officers with an unresolved critical casualty. Recovery clears after duties, so an officer entering recovery misses duties at this settlement and the next one."
+      ],
+      "refs": [
+        "m.legacy_post_area_work",
+        "m.legacy_post_rare"
+      ],
+      "pages": [
+        447,
+        448
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_post_hire",
+      "label": "Apply the historical hiring composition limits",
+      "timing": "When hiring members during the market visit.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Include specialists in the line-member count. When line members are outnumbered by commanders, deputies and trainees combined, hire only line members until balance is restored. Below ten standing, a roster with two deputies cannot hire a third. Apply the roster’s other founding restrictions as well. Pay the founding price and equip new members later during distribution.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_post_roster"
+      ],
+      "pages": [
+        448
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_post_post",
+      "label": "Close a historical campaign battle",
+      "timing": "After the battle with both participants present.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Resolve end events, collect eligible cycle income, receive encounter rewards, take post-battle duties, update the roster and report the result, in that order. Place awarded equipment in reserve until distribution.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_cycle_income",
+        "m.legacy_post_roster",
+        "m.legacy_post_report"
+      ],
+      "pages": [
+        436,
+        443,
+        447
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_post_rare",
+      "label": "Resolve a historical rare-equipment search",
+      "timing": "Once at the market visit after eligible officers took trading duties.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Each participating buyer may select one item within the resulting availability.",
+      "check": null,
+      "effect": "Roll two dice once for all buyers. Add two for the trading commander, one per trading deputy and one per full ten standing. Each item’s rarity must be at most the total. Pay for the chosen items and add them to reserve.",
+      "exceptions": [
+        "Founding-list items, common market items and ordinary recruits do not require this search."
+      ],
+      "refs": [
+        "m.legacy_post_duty",
+        "m.legacy_post_roster"
+      ],
+      "pages": [
+        448,
+        449
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_post_report",
+      "label": "Report a historical campaign result",
+      "timing": "After recalculating the rosters. The participants report promptly to the manager.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Identify the two participants, the winner if any, and each roster’s final rating, standing and area size.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_post_roster",
+        "t.campaign_manager"
+      ],
+      "pages": [
+        434,
+        450
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_post_roster",
+      "label": "Sequence a historical roster update",
+      "timing": "During the fifth post-battle step.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Clear recovery for members who missed this battle to recover. Remove dead or retiring members. Visit the market, distribute equipment and recalculate rating in that order. Use the preceding rating until that last operation.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_post_post",
+        "m.legacy_post_rare"
+      ],
+      "pages": [
+        448,
+        450
       ],
       "context": "historical_area_campaign"
     },
@@ -41812,6 +43978,187 @@
       "pages": [
         337,
         443,
+        444
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_schedule",
+      "label": "Schedule historical area seasons",
+      "timing": "At founding and before each following season.",
+      "actor": "t.campaign_manager",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Set and announce cycle boundaries to suit participant availability. An initial four to six cycles, each long enough for most people to play one or two games, is recommended.",
+      "check": null,
+      "effect": "Run the selected cycles, then the regional finals and a break. Midseason rankings are informal. Standing determines finalist eligibility. A regional final decides the title. Repeat seasons and breaks for as long as participants wish. At a break participants can leave, join or retire their roster and begin another for the next season.",
+      "exceptions": [
+        "Cycle lengths and season lengths are flexible. Six weeks is an example. Income is assessed once per cycle after the first."
+      ],
+      "refs": [
+        "m.legacy_cycle_income",
+        "m.legacy_final_finalists",
+        "m.legacy_final_title",
+        "m.legacy_next_registration"
+      ],
+      "pages": [
+        434,
+        435,
+        436,
+        437,
+        451
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_setup_container",
+      "label": "Place historical board containers",
+      "timing": "After setting up terrain, on either board format.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "The roll-off winner places one container. The opponent then places one. Each participant rolls a die and may add one more on 4 or higher.",
+      "check": null,
+      "effect": "Every container must be more than six inches from any board edge and more than twelve inches from every previous container.",
+      "exceptions": [],
+      "refs": [
+        "t.board",
+        "m.legacy_setup_layout"
+      ],
+      "pages": [
+        444
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_setup_custody",
+      "label": "Draw a historical captive",
+      "timing": "After resolving end-of-battle casualties when only one side has members on the board.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Roll two dice and add the number of opposing members removed, including end casualties. On 13 or higher draw a removed enemy at random. Discard critical-injury draws and draw again without replacement. Record the selected captive, owner and holder on the two rosters. The captive cannot play while held.",
+      "exceptions": [
+        "This printing expressly excludes critical injuries. A draw of an already dead member conflicts with recording a captive and has no explicit resolution."
+      ],
+      "refs": [
+        "t.custody_record"
+      ],
+      "pages": [
+        441,
+        442
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_setup_deploy",
+      "label": "Deploy historical crews and set opening priority",
+      "timing": "At the final preparation step unless the encounter specifies its own deployment.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Roll off. The winner keeps priority or gives it to the opponent. The priority holder chooses a board edge.",
+      "check": null,
+      "effect": "Place the priority holder’s whole crew within twelve inches of its chosen edge. Then place the other whole crew within twelve inches of the opposite edge. Keep this priority for the first round and skip its priority roll.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_pre_battle",
+        "t.board"
+      ],
+      "pages": [
+        446
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_setup_layout",
+      "label": "Select the historical board setup procedure",
+      "timing": "During board setup.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "The participants may agree together to use their own board layout.",
+      "check": null,
+      "effect": "Otherwise use encounter-specific setup when provided and the selected board format’s default procedure when it is absent.",
+      "exceptions": [],
+      "refs": [
+        "t.board",
+        "m.legacy_setup_tiles"
+      ],
+      "pages": [
+        444
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_setup_rescue",
+      "label": "Override a historical encounter for a captive",
+      "timing": "At the next meeting with the roster holding the member.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "The captive owner may select a rescue encounter. The holder may accept or decline a separate negotiated exchange at any time.",
+      "check": null,
+      "effect": "A rescue selection replaces ordinary encounter determination. If the owner chooses a different battle, the holder may sell during that settlement or a later one. If the member remains held at another meeting the owner may choose rescue again. A completed exchange frees the member immediately.",
+      "exceptions": [
+        "The opening description calls this a single chance. The later paragraph explicitly renews the chance after a declined meeting if custody continues."
+      ],
+      "refs": [
+        "m.legacy_scenario",
+        "m.custody_exchange"
+      ],
+      "pages": [
+        442,
+        444
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_setup_restricted_card",
+      "label": "Apply two historical board-specific card restrictions",
+      "timing": "During historical card selection or drawing.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Treat the remote-door card and the new-connector card as enclosed-board cards regardless of printed markings. On an open board neither can be chosen. Discard a random draw of either and draw a replacement.",
+      "exceptions": [],
+      "refs": [
+        "m.card_remote_door",
+        "m.card_new_connector"
+      ],
+      "pages": [
+        445
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_setup_tiles",
+      "label": "Place historical enclosed board tiles",
+      "timing": "During default enclosed board setup.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Defender places first, or roll off for first placement when the encounter has no defender. Alternate placing tiles.",
+      "check": null,
+      "effect": "After the first tile, at least half of one edge must meet an existing tile. The resulting board may span at most four tiles along either axis. Once three tiles are down, a participant may stop. The opponent may place one final tile.",
+      "exceptions": [],
+      "refs": [
+        "t.board_tile",
+        "m.legacy_setup_layout"
+      ],
+      "pages": [
         444
       ],
       "context": "historical_area_campaign"
@@ -42076,6 +44423,242 @@
         454
       ],
       "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_skill_access",
+      "label": "Check historical skill group and access",
+      "timing": "When an eligible member buys a chosen or random skill.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Declare one permitted group before selecting or rolling.",
+      "check": null,
+      "effect": "Commanders, deputies, trainees and specialists use eight historical groups: mobility, physical, contact, concealment, resolve, command, ranged and logistics. Use the roster and rank access list to distinguish primary, secondary and other groups for pricing. Regardless of roster, commanders treat command as primary and deputies as secondary. Apply the purchased selection method, reroll a random skill already owned and record the resulting skill on the member.",
+      "exceptions": [
+        "The historical page refers to a table below that the compilation does not supply there. For random faces the executable uses the matching eight groups in the general skill table as a fallback. Their historical face order cannot be confirmed from this page."
+      ],
+      "refs": [
+        "m.legacy_chosen_upgrade",
+        "m.skill_access_draw"
+      ],
+      "pages": [
+        438,
+        440
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_variant_factions",
+      "label": "Assign two historical campaign sides",
+      "timing": "At founding in the two-side elimination variant.",
+      "actor": "t.campaign_manager",
+      "conditions": [
+        "Use the stated optional historical campaign variant."
+      ],
+      "choice": "The manager divides rosters between sponsored and restricted sides.",
+      "check": null,
+      "effect": "Split evenly, assigning an odd extra roster to the restricted side. Each restricted roster starts at ten area with one random special site. Sponsored rosters gain an extra 250 currency at founding. Any two rosters may fight, including those on the same side.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_founding",
+        "m.legacy_site_draw"
+      ],
+      "pages": [
+        457
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_variant_governance",
+      "label": "Choose historical campaign oversight",
+      "timing": "Before and during the campaign.",
+      "actor": "t.campaign_manager",
+      "conditions": [
+        "Use the stated optional historical campaign variant."
+      ],
+      "choice": "A manager may introduce cycle events, opposing units, custom boards, hazards or planned encounters. Participants may run the campaign without a manager.",
+      "check": null,
+      "effect": "When present, the manager tracks cycles, communicates standings and decides when to conclude. Without a manager, participants track their own holdings and pre- and post-battle records and may jointly generate a cycle event. For a manager-controlled roster, start from an available roster, choose a comparable budget or a larger one for more challenge, equip from any founding list or market and assign suitable skills. The manager may define creature profiles, skills, equipment and representations.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_organization",
+        "m.legacy_event_selection"
+      ],
+      "pages": [
+        455,
+        457
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_variant_initialize_map",
+      "label": "Create an area campaign map",
+      "timing": "Before the mapped-region variant.",
+      "actor": "t.campaign_manager",
+      "conditions": [
+        "Use the stated optional historical campaign variant."
+      ],
+      "choice": "The manager builds the map and assigns starting regions or distributes them randomly.",
+      "check": null,
+      "effect": "Place three evenly spaced regions per participant. Link each to at least one other region. Give each roster three connected regions, ten area per region, thirty area in total and 3,000 founding currency. Assign three special sites to each region. The current owner controls these sites in place of ordinary gains and losses.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw"
+      ],
+      "pages": [
+        456
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_variant_purge_end",
+      "label": "Determine the two-side campaign outcome",
+      "timing": "When the manager ends the campaign.",
+      "actor": "t.campaign_manager",
+      "conditions": [
+        "Use the stated optional historical campaign variant."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "The sponsored side achieves its objective only if no restricted rosters remain. The manager may field additional opponents or allies and choose encounters suited to either side.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_variant_restricted_area"
+      ],
+      "pages": [
+        457
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_variant_restricted_area",
+      "label": "Limit area gains and switch a roster’s side",
+      "timing": "After an area or site change for a restricted roster.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the stated optional historical campaign variant."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Cap area at ten and allow no additional special sites. In a game against a sponsored roster, block all area gains. At zero area the roster loses its starting site. A restricted roster that loses its site becomes sponsored.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_variant_factions"
+      ],
+      "pages": [
+        457
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_variant_scattered",
+      "label": "Run a campaign of scattered special sites",
+      "timing": "At founding, site income, post-battle rewards, cycle start and campaign conclusion.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the stated optional historical campaign variant."
+      ],
+      "choice": "Generate as many special sites as participating rosters and randomly allocate one to each at founding. At cycle start choose which one to keep if holding more than one.",
+      "check": null,
+      "effect": "Rosters have no area value and cannot perform an area-work duty. Each site adds twenty times a die to its normal benefits. A roster without a site earns ten times a die after each game. A roster earning an area increase instead captures its opponent’s site if any. The winner holds the last remaining site.",
+      "exceptions": [
+        "The capture rule refers to one opposing site and gives no selection procedure if the opponent holds several. The manager may use permanent hazards or selected cycle events."
+      ],
+      "refs": [
+        "m.legacy_site_draw",
+        "m.legacy_post_area_work"
+      ],
+      "pages": [
+        456
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_variant_select_region",
+      "label": "Select the region under attack",
+      "timing": "During encounter selection in the mapped-region variant.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the stated optional historical campaign variant."
+      ],
+      "choice": "The side choosing the encounter selects an opposing region adjacent to one it owns.",
+      "check": null,
+      "effect": "For the fixed encounter result the lower-rated side chooses the target region.",
+      "exceptions": [
+        "The fixed-encounter clause gives no chooser for equal ratings."
+      ],
+      "refs": [
+        "m.legacy_scenario",
+        "m.legacy_variant_initialize_map"
+      ],
+      "pages": [
+        456
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_variant_shared_site",
+      "label": "Replace expanding area with currency and a shared site",
+      "timing": "At ordinary area gain, market visits and cycle boundaries in the exploration variant.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the stated optional historical campaign variant."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Gain fifty times a separate die per point of area that would be gained, without adding area. Private special sites are unused. At campaign start randomly draw a site whose benefits apply to all rosters. At every cycle end replace it with a fresh random site for the next cycle. Reduce market rarity by two. The manager may associate a cycle event, hazard or custom antagonist with a newly revealed site.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "m.legacy_event_selection"
+      ],
+      "pages": [
+        455
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_variant_single_cycle",
+      "label": "Run a single elimination cycle",
+      "timing": "Throughout the one-cycle elimination variant.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the stated optional historical campaign variant."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Use one cycle. Forbid area gains, new sites, recruitment and contracted hires. Allow purchases of new equipment. Each member removed as a casualty dies and leaves the roster immediately, skipping the lasting injury roll.",
+      "exceptions": [
+        "Cramped boards, multiplayer games and a multi-roster meeting encounter are suggested options."
+      ],
+      "refs": [
+        "m.legacy_schedule"
+      ],
+      "pages": [
+        456
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_variant_take_region",
+      "label": "Resolve a successful attack on a mapped region",
+      "timing": "After a successful attack in addition to encounter rewards.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the stated optional historical campaign variant."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Subtract D3+1 from the region’s area and reduce its owner’s total accordingly. At zero the attacker claims the region with its three sites and adds ten area to their own total.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_variant_select_region"
+      ],
+      "pages": [
+        456
+      ],
+      "context": "historical_refereed_campaign"
     },
     {
       "id": "m.line_upgrade_reset",
@@ -42435,7 +45018,8 @@
       "check": "Use the twelve ratings, item profiles, save and linked effects for the selected build.",
       "effect": "The armoured leader brings two companions and uses the extended resolve gate. The historical climbing build has three attack profiles, 4+ armour, full-rate vertical climbing, a suppression-resistance skill and the direct-movement equipment. The evasive build has the injury buffer and optical item plus four skills. The slow primary has a 5+ save, cannot be suppressed or targeted by the finishing action, and uses the narrower charge gate.",
       "exceptions": [
-        "p364 makes companions optional under the encounter replacement profile and lists their separate ratings; p413 requires two for this catalogue build. Its contact strength is the bearer’s current strength on p413. The independent climbing build on p414 is expressly an editorial adaptation from earlier material."
+        "p364 makes companions optional under the encounter replacement profile and lists their separate ratings; p413 requires two for this catalogue build. Its contact strength is the bearer’s current strength on p413. The independent climbing build on p414 is expressly an editorial adaptation from earlier material.",
+        "The worked profile on page 272 includes the uncovered-target accuracy skill from concealment. The same page limits custom selection to mobility, physical, contact and resolve. Use the listed skill for the worked profile and the four stated groups for ordinary custom builds."
       ],
       "refs": [
         "m.alarm_noise",
