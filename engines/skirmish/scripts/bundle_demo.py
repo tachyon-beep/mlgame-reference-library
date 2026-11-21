@@ -13,6 +13,7 @@ CORE = (
     "calibrated_lineup.py",
     "midpoint_lineup.py",
     "scale_lineup.py",
+    "scale_checkpoint.py",
     "engine.py",
     "gym_env.py",
     "workshop.py",
@@ -76,6 +77,15 @@ Workshop layouts the last increase was uncertain.
 Try seed 11 with Reference west. Both ×0 and ×1 move B1 to East quay first.
 At decision two ×0 holds and ×1 walks to East barricade. Inspect the decision
 to see the probability of that move rise from 20.0% to 81.4%.
+
+To try the same method on an existing checkpoint, scale one entry into a new file.
+
+    python3 scale_checkpoint.py experiments/local_checkpoint_v5/results/candidate.json --scale 0.5 --output half-candidate.json
+    python3 demo.py --checkpoint half-candidate.json
+
+Use --policy-key to select an entry from a pack containing several models.
+Scaling a linear policy needs only Python. The Gym actor format needs NumPy.
+Measure the new matchup with Match series before assigning it a difficulty label.
 
 To compare five levels made from separate trained checkpoints and their averages, run
 

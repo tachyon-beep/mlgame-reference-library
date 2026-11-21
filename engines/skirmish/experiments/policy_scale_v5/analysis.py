@@ -18,15 +18,15 @@ POINTS = {"L": 0, "D": 1, "W": 2}  # Integer half-points.
 BOOTSTRAP = {"demo": 913762000, "workshop": 913762001}
 
 
-def schedule(family):
+def schedule(family, *, demo_first=913760000, workshop_first=913761000):
     if family == "demo":
-        return [("demo", 913760000+i) for i in range(512)]
-    return [(f"workshop-v2-{73421000+layout}", 913761000+16*layout+i)
+        return [("demo", demo_first+i) for i in range(512)]
+    return [(f"workshop-v2-{73421000+layout}", workshop_first+16*layout+i)
             for layout in range(24) for i in range(16)]
 
 
-def load_ledger(path):
-    fixtures = {key: {} for family in BOOTSTRAP for key in schedule(family)}
+def load_ledger(path, *, registered_schedule=schedule):
+    fixtures = {key: {} for family in BOOTSTRAP for key in registered_schedule(family)}
     with path.open(newline="") as stream:
         reader = csv.DictReader(stream)
         if reader.fieldnames != ["arena", "seed", "scale", "reference_side", "outcome"]:
@@ -49,8 +49,10 @@ def outcome_summary(fixtures, seats):
     return {scale: tally(fixture[scale, side] for fixture in fixtures for side in seats) for scale in SCALES}
 
 
-def family_analysis(ledger, family):
-    keys = schedule(family)
+def family_analysis(ledger, family, *, registered_schedule=schedule, bootstrap_seed=None):
+    keys = registered_schedule(family)
+    if bootstrap_seed is None:
+        bootstrap_seed = BOOTSTRAP[family]
     fixtures = [ledger[k] for k in keys]
     overall = outcome_summary(fixtures, SEATS)
     clusters = defaultdict(list)
@@ -66,7 +68,7 @@ def family_analysis(ledger, family):
     denominator = len(fixtures)*len(SEATS)*2  # Two half-points are one full point.
     observed = [sum(column)/denominator for column in zip(*vectors)]
     samples = [[] for _ in observed]
-    rng = Random(BOOTSTRAP[family])
+    rng = Random(bootstrap_seed)
     for _ in range(10_000):
         selected = rng.choices(vectors, k=len(vectors))
         for collector, column in zip(samples, zip(*selected)):
@@ -81,7 +83,7 @@ def family_analysis(ledger, family):
         contrasts.append(row)
     return {"games": len(fixtures)*len(SCALES)*len(SEATS), "matched_seeds": len(fixtures),
             "resampling_unit": "seed" if family == "demo" else "layout", "clusters": len(clusters),
-            "bootstrap_seed": BOOTSTRAP[family], "pooled": overall, "adjacent_contrasts": contrasts,
+            "bootstrap_seed": bootstrap_seed, "pooled": overall, "adjacent_contrasts": contrasts,
             "five_step_order_supported": all(c["clears_zero"] for c in contrasts),
             "by_reference_seat": {str(s): outcome_summary(fixtures, [s]) for s in SEATS}}
 

@@ -66,6 +66,13 @@ For a two-decision live comparison, expand **Compare two live openings** and cho
 
 On the fixed board the five settings won 4.1%, 17.4%, 30.0%, 39.8% and 42.9% of their games against Reference (1,024 games each, both deployments). All four adjacent increases in score, counting a draw as half a win, passed the registered criterion. Across 24 Workshop layouts the first three increases passed. The last increase, from ×0.75 to ×1, was too uncertain to establish a fifth level there. The `confidence-scale study <experiments/policy_scale_v5/README.rst>`_ includes all 8,960 outcomes and the loadable policy pack.
 
+To try a checkpoint of your own, select its entry and write a scaled copy. For the bundled single-entry candidate::
+
+    python3 scale_checkpoint.py experiments/local_checkpoint_v5/results/candidate.json --scale 0.5 --output half-candidate.json
+    python3 demo.py --checkpoint half-candidate.json
+
+This uses the same file format as the original model. For a multi-entry pack, pass ``--policy-key``. The utility accepts factors from zero to one and records the source file, model fingerprints and multiplier. For a supported Gym network it scales only the final output coefficients, preserving its learned features. In a separate `8,960-game network test <experiments/gym_scale_v5/README.rst>`_, the five observed scores rose with scale, but the adjacent gaps did not establish five distinct levels on either arena family. Measure the matchup before using those labels for a new model.
+
 Two more difficulties without retraining
 ----------------------------------------
 
