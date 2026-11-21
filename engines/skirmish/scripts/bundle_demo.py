@@ -48,8 +48,13 @@ CORE = (
     "web/series.js",
 )
 GYM = (
+    "gymnasium_env.py",
+    "experiments/external_gym/protocol.rst",
+    "experiments/external_gym/run.py",
+    "experiments/external_gym/rollout.py",
     "experiments/external_gym/results/actors.json",
     "experiments/external_gym/results/evaluation.json",
+    "experiments/external_gym/results/fit.json",
 )
 
 START = """Stand-Off offline demo
@@ -205,6 +210,45 @@ to compare both choices using the original draw.
 Open Match series to play both opponents from both deployments. At seed 11
 their native samplers give different first steps, but the two policies choose
 the same step when either random draw is held fixed.
+
+Train your own copy of the Gym actor
+-----------------------------------
+
+The full fit plays 9,216 games: 3,072 for each of three independently
+initialized teams. Evaluation plays another 4,608 games on 16 held-out
+layouts. These commands use two workers with one numerical-library thread
+each. For a one-game installation check, run the rollout below first.
+
+From the extracted stand-off-demo directory, use a Python environment with
+Gymnasium and NumPy. The registered run used Python 3.14, Gymnasium 1.4.0
+and NumPy 2.5.5. To install the dependencies in an active virtual
+environment before going offline, run
+
+    python3 -m pip install gymnasium==1.4.0 numpy==2.5.5
+    python3 -m experiments.external_gym.rollout --opponent reference --seed 4321
+
+For a fresh training run, choose a new output directory (my-gym-run below).
+Fit saves initial and trained weights together in actors.json and records the
+training run in fit.json. Evaluate reads both files and writes evaluation.json.
+
+    python3 -m experiments.external_gym.run fit --workers 2 --output my-gym-run
+    python3 -m experiments.external_gym.run evaluate --workers 2 --output my-gym-run
+
+To watch the new model, load the initial and trained stages from that file.
+Both play the same Reference. Select Before or After in Match setup and use
+the same seed and Reference deployment for both.
+
+    python3 demo.py --add-opponent Before my-gym-run/actors.json 516101:initial --add-opponent After my-gym-run/actors.json 516101:trained
+
+To make a less concentrated version of your trained policy and compare the
+two settings in Match series, use
+
+    python3 scale_checkpoint.py my-gym-run/actors.json --policy-key 516101:trained --scale 0.5 --output my-gym-run/half.json
+    python3 demo.py --add-opponent Full my-gym-run/actors.json 516101:trained --add-opponent Half my-gym-run/half.json
+
+The other two replica keys start with 516103 and 516107. The registered
+schedule is in experiments/external_gym/protocol.rst. The released fit,
+actors and evaluation files are in experiments/external_gym/results.
 """
 
 CORE_START = """
@@ -240,7 +284,7 @@ def main():
     parser.add_argument(
         "--include-gym",
         action="store_true",
-        help="include the frozen before/after network lineup",
+        help="include the before/after network lineup, Gymnasium adapter and registered trainer",
     )
     parser.add_argument(
         "--output", type=Path, required=True, help="destination .zip file"

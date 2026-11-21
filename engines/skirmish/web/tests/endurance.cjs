@@ -79,6 +79,8 @@ async function run(){
       await page.getByLabel("Opponent policy").selectOption(opponent);
       await page.getByLabel("Match seed").fill(String(seed));
       await page.locator("#fight").click();
+      // A rejected match start keeps the previous result on screen. Surface the viewer's error before looking for Pause.
+      await state("Live");
       await page.getByRole("button",{name:"Pause",exact:true}).click();
       await state("Paused",0);
       assert.equal(await page.locator("#seed").textContent(),"Seed "+seed);
@@ -149,11 +151,14 @@ async function run(){
     console.log(JSON.stringify({finished:new Date().toISOString(),battles:battle,output:values.output}));
   }catch(failure){
     const error=browserError||failure;
-    let cursor=null,mode=null;
+    let cursor=null,mode=null,displayedSeed=null,viewerError=null;
     if(page&&!page.isClosed()){
-      try{[cursor,mode]=await Promise.all(["#count","#mode"].map(css=>page.locator(css).textContent({timeout:1000})))}catch{}
+      try{
+        [cursor,mode,displayedSeed]=await Promise.all(["#count","#mode","#seed"].map(css=>page.locator(css).textContent({timeout:1000})));
+        if(await page.locator("#error").isVisible())viewerError=await page.locator("#error").textContent({timeout:1000});
+      }catch{}
     }
-    await record({error:String(error).slice(0,550),phase,battle:battle+1,seed,opponent,cursor,mode});throw error;
+    await record({error:String(error).slice(0,550),phase,battle:battle+1,seed,opponent,cursor,mode,displayedSeed,viewerError});throw error;
   }finally{
     stopping=true;
     try{await browser?.close()}finally{await log.close()}

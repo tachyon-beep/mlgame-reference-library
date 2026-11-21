@@ -26,6 +26,8 @@ class OfflineBundleTests(unittest.TestCase):
         build_bundle(first, include_gym=guest)
         build_bundle(second, include_gym=guest)
         self.assertEqual(first.read_bytes(), second.read_bytes())
+        shipped = ROOT / "dist" / ("stand-off-demo-gym.zip" if guest else "stand-off-demo.zip")
+        self.assertTrue(first.read_bytes() == shipped.read_bytes(), f"Rebuild the published {shipped.name}")
         with ZipFile(first) as archive:
             expected = (*CORE, *(GYM if guest else ()), "START-HERE.txt")
             self.assertEqual(
@@ -156,3 +158,36 @@ class OfflineBundleTests(unittest.TestCase):
         )
         self.assertNotIn("Traceback", out.stderr)
         self.assertIn("Gym", out.stderr)
+
+    def test_extracted_gym_trainer_and_held_out_rollout(self):
+        python = os.environ.get("BUNDLE_NUMPY_PYTHON", sys.executable)
+        folder = self.unpack(True)
+        command = [python, "-E", "-s", "-B", "-c"]
+        installed = subprocess.run(command + [
+            "from importlib.util import find_spec; import sys; "
+            "sys.exit(0 if all(find_spec(p) for p in ('gymnasium', 'numpy')) else 1)"
+        ], cwd=folder)
+        if installed.returncode:
+            self.skipTest("optional Gymnasium and NumPy are needed for the training rollout")
+        # Exercise a registered training batch and one held-out fixture group.
+        # The full 13,824-game reproduction is an explicit release rehearsal.
+        smoke = """
+import json
+from pathlib import Path
+from experiments.external_gym import run
+import gymnasium_env
+
+assert run.HERE == Path.cwd() / "experiments/external_gym"
+assert Path(gymnasium_env.__file__).resolve().parent == Path.cwd()
+learner = run.Learner(run.REPLICAS[0])
+batch = learner.assignments(0, 1)[0]
+gradients, outcomes, counts = run.batch_gradient(batch)
+assert len(outcomes) == counts["complete_games"] == 8
+assert any(g.any() for g in gradients)
+records, counts = run.eval_group((learner.actor.params, 720000, 311000000, "reference"))
+assert counts["complete_games"] == len(records) * 2 == 24
+fit = json.loads((run.HERE / "results/fit.json").read_text())
+assert run.sha(run.HERE / "protocol.rst") == fit["protocol_sha256"]
+"""
+        result = subprocess.run(command + [smoke], cwd=folder, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)

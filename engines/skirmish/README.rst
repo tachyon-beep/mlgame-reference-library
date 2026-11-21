@@ -204,6 +204,8 @@ To play a specific checkpoint from the external Gym trainer against the installe
 
 This adds **Local Gym actor** to the ordinary lineup. The setup shows the file, replica and stage, and leaves the held-out figures blank. Use ``516103:initial`` to watch the same replica before training. For a terminal game append ``--play local --seed 42 --output actor-fight.json``. Replay verification needs NumPy and the saved replay file. Continuing a partial match also requires the original actor pack and selected entry.
 
+The optional Gym archive includes the Gymnasium adapter and trainer. Its ``START-HERE.txt`` walks through a one-game installation check, a full fit into a new directory, held-out evaluation, and loading the resulting weights in the viewer.
+
 The trainer command ``python3 -m experiments.external_gym.run fit --workers 2 --output /tmp/necro-gym-fit`` writes a directly loadable ``actors.json``. Training requires Gymnasium and NumPy. Spectating a saved network needs only NumPy in addition to Python. Format 1 identifies the registered v5 Gym environment, 32 input features and 16 hidden units. The loader checks that environment’s fixed feature order and validates the selected network’s parameter shapes and values. A pack containing several entries lists its ``replica:stage`` options if you omit ``--policy-key``.
 
 With NumPy installed, run ``python3 demo.py --lineup gym``. This uses a separate network trained through the public Gymnasium interface. Select **Initial weights** or **Trained weights** and keep the match seed to compare them against the same v5 Reference. The external learner's architecture and the game rules stay fixed.
