@@ -3,6 +3,25 @@ Underhive policy arena
 
 Swap the opponent model and watch two gangs play a live, simplified Necromunda Stand-Off. Every tier controls two fighters with the same movement, observation, dice and combat rules. Only the learned policy weights change.
 
+Why this project exists
+-----------------------
+
+This non-commercial tech demo asks a practical question for game developers. Can training produce distinct difficulty levels that are interesting to play against and watch? One policy makes decisions for each team. A fixed spectator arena makes differences easy to spot across live matches. A fighter can take the stairs, climb the ladder or hold position. Seeded games let a presenter revisit the same opening, while held-out arenas test how well a policy plays beyond the show board.
+
+The second aim is a reusable library of game mechanics for machine-learning experiments. The neutral corpus describes terms, relationships and rules in plain language, with page links into the supplied rulebook so a reviewer can check an interpretation. The longer-term question is whether researchers can use the same mechanics to compare algorithms across games. The live gym implements a selected battle scenario. The corpus also covers rules outside that scenario. Keep this repository private because it contains the source PDF.
+
+Handoff for a new session
+-------------------------
+
+The sprint is paused. Start with the `platform handoff <sprint.rst>`_ for the verified checkpoint and the endurance runs stopped early. The `corpus handoff <rules/neutral/STATUS.md>`_ lists outstanding mechanics and source ambiguities. The `requirements register <requirements.csv>`_ links engineering requirements to evidence, and the `scope register <scope.csv>`_ records decisions about what to build and what to defer. Resume work when the owner asks.
+
+To see the last experiment from a fresh checkout, run these commands from the repository root with Python 3.10 or newer::
+
+    python3 scripts/requirements_check.py
+    python3 demo.py --checkpoint experiments/local_checkpoint_v5/results/candidate.json
+
+Open http://127.0.0.1:8000, leave Reference in the west, enter seed **3970000002** and click **Fight**. The local candidate wins that opening and Veteran draws. On **3970000000**, Veteran wins and the candidate loses. The `paired evaluation <experiments/local_checkpoint_v5/README.rst>`_ gives the aggregate results and reproduction commands. To inspect the rules independently, open the `offline review <rules/neutral/review.html>`_ from the local checkout and follow a page citation.
+
 Run a battle
 ------------
 
