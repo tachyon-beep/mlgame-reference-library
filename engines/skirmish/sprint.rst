@@ -8,6 +8,8 @@ Current handoff
 
 The sprint resumed after the afternoon pause. For the current developer demo, run ``python3 demo.py --lineup scales``, open the printed address, expand **Compare two live openings**, and choose **Play to decision 2** on either example. For a fresh match, clear the seed and click **Fight**. The same command works inside ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with.
 
+To rehearse a route prediction, use the scales lineup, ×0.5 with Reference west, and seed 49837377325882. After **Start & step**, open **Available actions**. Select B1’s East stairwell move to locate it, then open the menu again and locate East quay. B1 stays at East gate until **Step**. It then moves to East quay. The dashed line shows the possible route selected by the spectator.
+
 The live five-setting rehearsal at http://127.0.0.1:8796 includes **Available actions**. The `paired ladder study <experiments/policy_scale_v5/ladder/README.rst>`_ counted a visible route difference on the fixed board. The opponent used a ladder in 775 of 1,024 games at ×0 and 512 of 1,024 at ×1. For a two-decision example enter 913760245 with Reference west. B2 takes the ladder at ×0 and the flat approach at ×1. On 913760267 the ×1 fighter takes the ladder.
 
 A paused spectator can open **Available actions** and predict the next move. In the five-setting lineup with Reference west on seed 11, pause at decision nine. At ×1 both B fighters can shoot A1. At ×0 neither can. Opening the menu runs no game actions. The current release reproduced the previous 20 complete replay digests across both seats and three rule versions. All 1,814 live menus and 1,794 old-cursor retries matched the engine. Both offline archives include the control.

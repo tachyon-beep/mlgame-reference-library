@@ -13,6 +13,7 @@ export class Board {
   }
   set(state, event = null, animate = true, referenceSide = 0, trail = null) {
     this.state = state;
+    this.possibleMove = null;
     this.event = event;
     this.referenceSide = referenceSide;
     this.trail = trail;
@@ -24,11 +25,21 @@ export class Board {
       return (f.name || f.id) + posture + (f.out_of_ammo?", empty rifle":"") + " at " + (node?.label || f.node);
     });
     const deployment=referenceSide===1?"Reference deploys east. ":"Reference deploys west. ";
-    this.canvas.setAttribute("aria-label", arenaLabel(state.arena)+". " + deployment + living.join(". ") + (event ? ". " + event.text : ""));
+    this.boardLabel=arenaLabel(state.arena)+". "+deployment+living.join(". ")+(event?". "+event.text:"");
+    this.canvas.setAttribute("aria-label",this.boardLabel);
     if(trail)this.canvas.setAttribute("aria-describedby","trail-summary");
     else this.canvas.removeAttribute("aria-describedby");
     cancelAnimationFrame(this.frame);
     this.draw(this.start);
+  }
+  locateMove(action=null){
+    this.possibleMove=action;
+    if(action){
+      const fighter=this.state.fighters.find(f=>same(f.id,action.fighter));
+      const target=this.state.nodes.find(n=>same(n.id,action.target));
+      this.canvas.setAttribute("aria-label",this.boardLabel+" Possible "+action.kind+" for "+fighter.name+" to "+target.label+".");
+    }else this.canvas.setAttribute("aria-label",this.boardLabel);
+    this.draw(performance.now());
   }
   draw(now) {
     if (!this.state) return;
@@ -258,6 +269,23 @@ export class Board {
         const p=at(src),q=at(dest),ink=TEAM[ev.team]||REF;p.y-=(ev.kind==="blind_fire"?5:17)*unit;q.y-=(b?.pinned||b?.seriously_injured?5:15)*unit;
         c.save();c.globalAlpha=progress<1?.95:.53;line(p,q,ink,1.6,[6,4]);c.restore();
       }
+    }
+    if(this.possibleMove){
+      const action=this.possibleMove,fighter=s.fighters.find(f=>same(f.id,action.fighter));
+      const src=nodes.get(String(fighter.node)),dest=nodes.get(String(action.target));
+      const p=at(src),q=at(dest),ink="#fff2a9",radius=8*unit;
+      line(p,q,"#202019",4);line(p,q,ink,2.5,[5,4]);
+      path([{x:q.x,y:q.y-radius},{x:q.x+radius,y:q.y},{x:q.x,y:q.y+radius},{x:q.x-radius,y:q.y}],"#3d402c",ink,2);
+      const text="Possible "+action.kind+" · "+dest.label;
+      c.font="bold "+labelSize+"px monospace";c.textAlign="left";
+      const width=c.measureText(text).width+12,height=labelSize+10;
+      const x=Math.max(4,Math.min(w-width-4,q.x-width/2));
+      const clampY=y=>Math.min(Math.max(y,48),h-height-36);
+      const slots=[q.y+radius+7,q.y-radius-height-7,q.y+radius+height+11,q.y-radius-2*height-11].map(clampY);
+      const y=slots.find(y=>!occupied.some(b=>x<b.right&&x+width>b.left&&y<b.bottom&&y+height>b.top))??slots[0];
+      line(q,{x:Math.max(x,Math.min(x+width,q.x)),y:y>q.y?y:y+height},ink,1);
+      c.fillStyle="#303426";c.fillRect(x,y,width,height);c.strokeStyle=ink;c.lineWidth=1;c.strokeRect(x,y,width,height);
+      c.fillStyle=ink;c.fillText(text,x+6,y+labelSize+4);
     }
     if(progress<1){cancelAnimationFrame(this.frame);this.frame=requestAnimationFrame(t=>this.draw(t))}
   }

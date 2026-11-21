@@ -217,7 +217,9 @@ function controls(){
     :mode+(match.id?" · "+match.index+" decision"+(match.index===1?"":"s"):"");
   const available=$("available-actions"),menu=match.frames[match.index+1]?.legal??frame?.nextLegal;
   available.hidden=!frame||state.done||match.running||!!momentSearch||busy||starting||!menu?.length;
-  if(available.hidden)available.open=false;
+  if(available.hidden){
+    available.open=false;if(board.possibleMove)board.locateMove();
+  }
   else if(available.open)renderAvailable(menu,state);
   $("timeline").hidden=!frame;
   $("present").hidden=!frame;
@@ -353,19 +355,40 @@ function describeAction(action,state){
 }
 function renderAvailable(menu,state){
   const groups=[];
+  if(menu.some(a=>a.kind==="move"||a.kind==="crawl")){
+    const hint=document.createElement("p");hint.textContent="Select a movement option to locate its destination.";groups.push(hint);
+  }
   for(const fighter of state.fighters){
     const actions=menu.filter(a=>same(a.fighter,fighter.id));
     if(!actions.length)continue;
     const section=document.createElement("section"),title=document.createElement("h3"),options=document.createElement("ul");
     title.textContent=fighter.name;
     for(const action of actions){
-      const option=document.createElement("li");option.textContent=describeAction(action,state);options.append(option);
+      const option=document.createElement("li"),label=describeAction(action,state);
+      if(action.kind==="move"||action.kind==="crawl"){
+        const locate=document.createElement("button");locate.type="button";locate.textContent=label;
+        locate.setAttribute("aria-label","Locate on board: "+label);
+        locate.onclick=()=>{
+          $("available-actions").open=false;
+          $("available-actions").querySelector("summary").focus({preventScroll:true});
+          board.locateMove(action);
+          if(!document.body.classList.contains("presenting"))$("board").scrollIntoView({block:"nearest",behavior:"instant"});
+        };
+        option.append(locate);
+      }else option.textContent=label;
+      options.append(option);
     }
     section.append(title,options);groups.push(section);
   }
   $("action-menu").replaceChildren(...groups);
 }
-$("available-actions").ontoggle=()=>{if($("available-actions").open)controls()};
+$("board").onclick=()=>{if(board.possibleMove)board.locateMove()};
+$("available-actions").ontoggle=()=>{
+  if($("available-actions").open){
+    if(board.possibleMove)board.locateMove();
+    controls();
+  }
+};
 function renderChoices(frame){
   const el=$("choice-content");el.replaceChildren();
   const observation=$("observation");
@@ -933,6 +956,9 @@ function setPresenter(enabled){
 }
 $("present").onclick=()=>setPresenter(!document.body.classList.contains("presenting"));
 document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&board.possibleMove){
+    board.locateMove();return;
+  }
   if(event.key==="Escape"&&$("available-actions").open){
     $("available-actions").open=false;$("available-actions").querySelector("summary").focus({preventScroll:true});return;
   }

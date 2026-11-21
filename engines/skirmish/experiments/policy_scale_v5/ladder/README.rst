@@ -36,6 +36,10 @@ B2 walks to East quay at decision one under either setting.
 * On 913760245, ×0 climbs the ladder and ×1 walks to East barricade at decision two.
 * On 913760267, ×0 takes aim and ×1 climbs the ladder at decision two.
 
+In both openings B2 has the same five actions. The ladder has a 20.0% chance
+at ×0 and a 9.0% chance at ×1. Those are the model’s sampling probabilities
+for this decision. The whole-game percentages above count actual traversals.
+
 These are the first registered seeds with Reference west where the specified
 setting takes a ladder at decision two and the other setting never takes a
 ladder that game. They illustrate both directions of the comparison. The
