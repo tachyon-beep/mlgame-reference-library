@@ -256,12 +256,12 @@ function controls(){
   $("foot-status").textContent=match.imported
     ?mode+" · "+(match.running?"Playing":review?"Paused":"End of recording")
     :mode+(match.id?" · "+match.index+" decision"+(match.index===1?"":"s"):"");
-  const available=$("available-actions"),menu=match.frames[match.index+1]?.legal??frame?.nextLegal;
+  const available=$("available-actions"),following=match.frames[match.index+1],menu=following?.legal??frame?.nextLegal;
   available.hidden=!frame||state.done||match.running||!!momentSearch||busy||starting||!menu?.length;
   if(available.hidden){
-    available.open=false;if(board.possibleMove)board.locateMove();
+    available.open=false;if(board.possibleAction)board.locateAction();
   }
-  else if(available.open)renderAvailable(menu,state);
+  else if(available.open)renderAvailable(menu,state,following?.shots??frame?.nextShots);
   $("timeline").hidden=!frame;
   $("present").hidden=!frame;
   const slider=$("decision-position");
@@ -413,10 +413,12 @@ function describeAction(action,state){
   const target=state.fighters.find(f=>same(f.id,action.target))?.name??action.target;
   return actionLabel(action,target,null,state.recovery?.rolls?.[action.target]);
 }
-function renderAvailable(menu,state){
+const shotPercent=new Intl.NumberFormat("en",{style:"percent",maximumFractionDigits:1});
+const locatable=a=>["move","crawl","shoot","blind_fire"].includes(a.kind);
+function renderAvailable(menu,state,shots){
   const groups=[];
-  if(menu.some(a=>a.kind==="move"||a.kind==="crawl")){
-    const hint=document.createElement("p");hint.textContent="Select a movement option to locate its destination.";groups.push(hint);
+  if(menu.some(locatable)){
+    const hint=document.createElement("p");hint.textContent="Select a move or shot to locate it on the board.";groups.push(hint);
   }
   for(const fighter of state.fighters){
     const actions=menu.filter(a=>same(a.fighter,fighter.id));
@@ -425,13 +427,18 @@ function renderAvailable(menu,state){
     title.textContent=fighter.name;
     for(const action of actions){
       const option=document.createElement("li"),label=describeAction(action,state);
-      if(action.kind==="move"||action.kind==="crawl"){
-        const locate=document.createElement("button");locate.type="button";locate.textContent=label;
-        locate.setAttribute("aria-label","Locate on board: "+label);
+      if(locatable(action)){
+        const shot=shots?.find(s=>actionKey(s)===actionKey(action));
+        const odds=shot&&Number.isFinite(shot.hit_probability)&&shot.hit_probability>=0&&shot.hit_probability<=1
+          ?shotPercent.format(shot.hit_probability)+" to hit":"";
+        const locate=document.createElement("button");locate.type="button";
+        const name=document.createElement("span");name.textContent=label;locate.append(name);
+        if(odds)locate.append(" · "+odds);
+        locate.setAttribute("aria-label","Locate on board: "+locate.textContent);
         locate.onclick=()=>{
           $("available-actions").open=false;
           $("available-actions").querySelector("summary").focus({preventScroll:true});
-          board.locateMove(action);
+          board.locateAction(action,odds);
           if(!document.body.classList.contains("presenting"))$("board").scrollIntoView({block:"nearest",behavior:"instant"});
         };
         option.append(locate);
@@ -442,10 +449,10 @@ function renderAvailable(menu,state){
   }
   $("action-menu").replaceChildren(...groups);
 }
-$("board").onclick=()=>{if(board.possibleMove)board.locateMove()};
+$("board").onclick=()=>{if(board.possibleAction)board.locateAction()};
 $("available-actions").ontoggle=()=>{
   if($("available-actions").open){
-    if(board.possibleMove)board.locateMove();
+    if(board.possibleAction)board.locateAction();
     controls();
   }
 };
@@ -809,7 +816,7 @@ function schedule(delay=Math.round(1600/Number($("speed").value))){
 async function nextLiveFrame(id,after){
   const data=await api("/api/matches/"+encodeURIComponent(id)+"/step",{after});
   if(data.sequence!==after+1||!data.event)throw new Error("Unexpected live decision cursor");
-  return {state:data.state,event:data.event,legal:data.legal,choices:data.choices,nextLegal:data.next_legal};
+  return {state:data.state,event:data.event,legal:data.legal,shots:data.shots,choices:data.choices,nextLegal:data.next_legal,nextShots:data.next_shots};
 }
 function isMoment(frame,type){
   const event=frame.event;
@@ -955,7 +962,7 @@ async function start(autoplay=true,next=null){
     if(text)request.seed=Number(text);
     const data=await api("/api/matches",request);if(epoch!==generation)return;
     Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent??opponent,referenceSide:data.reference_side??0,
-      rulesVersion:data.state.rules_version??policies.rules_version,frames:[{state:data.state,nextLegal:data.next_legal}],index:0,running:autoplay&&!data.state.done});
+      rulesVersion:data.state.rules_version??policies.rules_version,frames:[{state:data.state,nextLegal:data.next_legal,nextShots:data.next_shots}],index:0,running:autoplay&&!data.state.done});
     if(next){
       linkedDecision=null;seriesBinding=null;setupSide=match.referenceSide;
       $("opponent").value=opponent;$("seed-input").value="";
@@ -1011,9 +1018,9 @@ function recordedFrames(data){
   // Only the map graph is omitted from per-decision snapshots.
   const {nodes,edges}=data.initial;
   const frames=[{state:data.initial},...data.decisions.map(record=>({
-    state:{nodes,edges,...record.state},event:record.event,legal:record.legal,choices:record.choices
+    state:{nodes,edges,...record.state},event:record.event,legal:record.legal,shots:record.shots,choices:record.choices
   }))];
-  frames.at(-1).nextLegal=data.next_legal;
+  frames.at(-1).nextLegal=data.next_legal;frames.at(-1).nextShots=data.next_shots;
   return frames;
 }
 function showLiveRecord(data){
@@ -1153,8 +1160,8 @@ function setPresenter(enabled){
 }
 $("present").onclick=()=>setPresenter(!document.body.classList.contains("presenting"));
 document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"&&board.possibleMove){
-    board.locateMove();return;
+  if(event.key==="Escape"&&board.possibleAction){
+    board.locateAction();return;
   }
   if(event.key==="Escape"&&$("available-actions").open){
     $("available-actions").open=false;$("available-actions").querySelector("summary").focus({preventScroll:true});return;

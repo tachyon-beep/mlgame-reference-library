@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from demo import (ApiError, LIVE_RULES_VERSION, Handler, Match, Server, dynamic_state, export_observation, inspect_replay, lineup_for,
-                  play_fixture, policy_catalog, replay_observation, verify_replay)
+                  play_fixture, policy_catalog, replay_observation, shot_previews, verify_replay)
 from engine import Game
 from policy import load_policies
 from policy_packs import load_policies as load_pack
@@ -318,6 +318,53 @@ class DemoIntegrationTests(unittest.TestCase):
                 payload = json.dumps(match.replay(), sort_keys=True, separators=(",", ":")).encode()
                 self.assertEqual(hashlib.sha256(payload).hexdigest(), expected_hash)
 
+    def test_paused_shot_previews_use_verified_state_at_each_cursor(self):
+        models, _ = lineup_for(5, "scales")
+        match = Match("scale_100", 2170883519, models, rules_version=5)
+        self.assertEqual(match.start()["next_shots"], [])
+        for _ in range(47):
+            frame = match.advance(None)
+        expected = [{"fighter": 1, "kind": "shoot", "target": 2, "hit_target": 3, "hit_probability": 4 / 6},
+                    {"fighter": 1, "kind": "shoot", "target": 3, "hit_target": 5, "hit_probability": 2 / 6}]
+        self.assertEqual(frame["next_shots"], expected)
+        self.assertEqual(match.resume()["next_shots"], expected)
+        exported = match.replay()
+        # An unsupported preview field in an imported file cannot override the verified reconstruction.
+        self.assertEqual(inspect_replay({**exported, "next_shots": []})["next_shots"], expected)
+        self.assertEqual(match.advance(None)["shots"], expected)
+        while not match.game.done:
+            match.advance(None)
+        self.assertEqual(match.advance(46)["next_shots"], expected)
+        self.assertEqual(match.advance(None)["next_shots"], [])
+        inspected = inspect_replay(match.replay())
+        self.assertEqual(inspected["next_shots"], [])
+        self.assertEqual(inspected["decisions"][47]["shots"], expected)
+        self.assertEqual(match.resume()["decisions"][47]["shots"], expected)
+        self.assertFalse(any("shots" in entry for entry in match.replay()["decisions"]))
+
+    def test_shot_preview_accounts_for_aim_posture_and_improbable_confirmation(self):
+        for version in (1, 2, 3, 4, 5):
+            for mode in ("shoot", "aim", "blind_fire"):
+                if version == 1 and mode != "shoot":
+                    continue
+                with self.subTest(version=version, mode=mode):
+                    game = Game(seed=7, rules_version=version)
+                    game.turn = game.priority = 0
+                    game.fighters[0]["node"] = "bridge"
+                    game.fighters[2]["node"] = "west"
+                    if mode == "aim":
+                        game.step({"fighter": 0, "kind": "aim", "target": None})
+                    elif mode == "blind_fire":
+                        game.fighters[0]["pinned"] = True
+                    action = {"fighter": 0, "kind": "blind_fire" if mode == "blind_fire" else "shoot", "target": 2}
+                    state = game.rng.getstate()
+                    previews = shot_previews(game, game.snapshot(), game.legal_actions())
+                    row = next(row for row in previews if all(row[key] == value for key, value in action.items()))
+                    self.assertEqual(game.rng.getstate(), state)
+                    expected = {"shoot": (5, 2 / 6), "aim": (4, 3 / 6), "blind_fire": (7, 1 / 12)}
+                    self.assertEqual((row["hit_target"], row["hit_probability"]), expected[mode])
+                    self.assertEqual(row["hit_target"], game.step(action)["hit_target"])
+
     def test_model_swap_preserves_battle_setup(self):
         catalog = policy_catalog(self.policies)
         opponents = [row["id"] for row in catalog["opponents"]]
@@ -478,6 +525,13 @@ class DemoIntegrationTests(unittest.TestCase):
         digest = hashlib.sha256(json.dumps(replay, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         self.assertEqual(digest, "f18c1bcbf056653c44b0e9e0f55ef7344df4aff90280aaa2a9f9084199bd1a94")
         verify_replay(replay)
+        inspected = inspect_replay(replay)
+        for decision in inspected["decisions"]:
+            if decision["event"]["kind"] == "shoot":
+                event = decision["event"]
+                preview = next(row for row in decision["shots"] if row["fighter"] == event["fighter"]
+                               and row["target"] == event["target"])
+                self.assertEqual(preview["hit_target"], event["hit_target"])
         partial = {**replay, "decisions": replay["decisions"][:1], "next_legal": []}
         self.assertEqual(inspect_replay(partial)["next_legal"], replay["decisions"][1]["legal"])
         observation = replay_observation(replay, 1)

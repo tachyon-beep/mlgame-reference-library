@@ -24,7 +24,7 @@ async function run(){
         assert.equal(await group.count(),1);
         assert.equal(await group.getByText("Shoot A1",{exact:true}).count(),expected?1:0);
       }
-      assert.doesNotMatch(await menu.innerText(),/chosen|sampled|chance|%/i);
+      assert.doesNotMatch((await menu.innerText()).replace(/[0-9.]+% to hit/g,""),/chosen|sampled|chance|%/i);
     }
     async function open(raw){
       const response=page.waitForResponse(r=>r.url().endsWith("/api/replays/inspect"));

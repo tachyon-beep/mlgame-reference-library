@@ -211,16 +211,19 @@ class Match:
         self.rngs = [sampler(model, seed, side) for side, model in enumerate(self.models)]
         self.lock = Lock()
 
-    def _legal_at(self, sequence):
+    def _menu_at(self, sequence):
         """Post-decision menu for a cursor, with the match lock held."""
+        state = self.history[sequence - 1]["state"] if sequence else self.initial
         if sequence < len(self.history):
-            return [action.copy() for action in self.history[sequence]["legal"]]
-        return self.game.legal_actions()
+            legal = [action.copy() for action in self.history[sequence]["legal"]]
+        else:
+            legal = self.game.legal_actions()
+        return {"next_legal": legal, "next_shots": shot_previews(self.game, state, legal)}
 
     def start(self):
         with self.lock:
             return {"id": self.id, "seed": self.seed, "opponent": self.opponent, "reference_side": self.reference_side,
-                    "state": self.initial, "history": [], "next_legal": self._legal_at(0)}
+                    "state": self.initial, "history": [], **self._menu_at(0)}
 
     def advance(self, after):
         with self.lock:
@@ -230,7 +233,8 @@ class Match:
                 raise ValueError("Invalid event cursor")
             if after == len(self.history):
                 if self.game.done:
-                    return {"state": self.game.snapshot(), "event": None, "sequence": after, "next_legal": []}
+                    return {"state": self.game.snapshot(), "event": None, "sequence": after,
+                            "next_legal": [], "next_shots": []}
                 side = self.game.turn
                 action, choices = select(self.game, self.models[side], self.rngs[side])
                 legal = [entry["action"] for entry in choices]
@@ -238,8 +242,10 @@ class Match:
                 self.history.append({"side": side, "legal": legal, "choices": choices, "action": action, "event": event,
                                      "state": dynamic_state(self.game.snapshot())})
             record = self.history[after]
+            before = self.history[after - 1]["state"] if after else self.initial
             return {"state": {**self.initial, **record["state"]}, "event": record["event"], "legal": record["legal"],
-                    "choices": record["choices"], "sequence": after + 1, "next_legal": self._legal_at(after + 1)}
+                    "shots": shot_previews(self.game, before, record["legal"]),
+                    "choices": record["choices"], "sequence": after + 1, **self._menu_at(after + 1)}
 
     def replay(self):
         with self.lock:
@@ -258,7 +264,7 @@ class Match:
             return {"id": self.id, "seed": self.seed, "opponent": self.opponent,
                     "reference_side": self.reference_side, "rules_version": self.game.rules_version,
                     "complete": self.game.done, "initial": self.initial,
-                    "decisions": viewer_decisions(self.history), "next_legal": self.game.legal_actions()}
+                    "decisions": viewer_decisions(self.game, self.initial, self.history), **self._menu_at(len(self.history))}
 
     def before_decision(self, sequence):
         with self.lock:
@@ -383,9 +389,27 @@ def export_observation(game, sequence):
             "actions": game.legal_actions(), "features": rows, "action_mask": observation["action_mask"]}
 
 
-def viewer_decisions(history):
-    return [{k: record[k] for k in ("state", "event", "legal", "choices") if k in record}
-            for record in history]
+def shot_previews(game, state, legal):
+    """Score only legal shots at this cursor, using the verified position and its rules-versioned map."""
+    fighters = state["fighters"]
+    previews = []
+    for action in legal:
+        if action["kind"] in ("shoot", "blind_fire"):
+            actor, target = fighters[action["fighter"]], fighters[action["target"]]
+            threshold = game.shot_hit_target(actor, target, action["kind"], state.get("aimed", False))
+            previews.append({**action, "hit_target": threshold, "hit_probability": game.hit_chance(threshold)})
+    return previews
+
+
+def viewer_decisions(game, initial, history):
+    state = initial
+    result = []
+    for record in history:
+        frame = {k: record[k] for k in ("state", "event", "legal", "choices") if k in record}
+        frame["shots"] = shot_previews(game, state, record["legal"])
+        result.append(frame)
+        state = record["state"]
+    return result
 
 
 def same_json(known, stored):
@@ -412,10 +436,13 @@ class _VerifiedPrefix:
         reference_side = replay.get("reference_side", 0)
         policies = {"reference" if seat == reference_side else "opponent": {"seat": seat, **model_provenance(model)}
                     for seat, model in enumerate(self.models)}
-        return {"initial": self.initial, "decisions": viewer_decisions(self.history),
+        legal = self.game.legal_actions()
+        state = self.history[-1]["state"] if self.history else self.initial
+        return {"initial": self.initial, "decisions": viewer_decisions(self.game, self.initial, self.history),
                 "seed": replay["seed"], "opponent": replay["opponent"],
                 "reference_side": reference_side, "policy_provenance": policies,
-                "rules_version": self.game.rules_version, "complete": self.game.done, "next_legal": self.game.legal_actions()}
+                "rules_version": self.game.rules_version, "complete": self.game.done, "next_legal": legal,
+                "next_shots": shot_previews(self.game, state, legal)}
 
 
 def _verified_prefix(replay, *, keep_history, decision_at=None, capture=None):
@@ -500,7 +527,7 @@ def _read_replay(replay, *, keep_history=False, decision_at=None, capture=None):
 def verify_replay(replay, timeline=None):
     prefix = _read_replay(replay, keep_history=timeline is not None)
     if timeline is not None:
-        timeline.extend(viewer_decisions(prefix.history))
+        timeline.extend(viewer_decisions(prefix.game, prefix.initial, prefix.history))
     return prefix.game
 
 

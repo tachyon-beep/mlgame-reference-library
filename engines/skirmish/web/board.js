@@ -13,7 +13,7 @@ export class Board {
   }
   set(state, event = null, animate = true, referenceSide = 0, trail = null, teamNames = ["West team","East team"]) {
     this.state = state;
-    this.possibleMove = null;
+    this.possibleAction = null;
     this.event = event;
     this.referenceSide = referenceSide;
     this.trail = trail;
@@ -34,13 +34,25 @@ export class Board {
     cancelAnimationFrame(this.frame);
     this.draw(this.start);
   }
-  locateMove(action=null){
-    this.possibleMove=action;
+  locateAction(action=null,odds=""){
+    this.possibleAction=null;
+    let description=this.boardLabel;
     if(action){
       const fighter=this.state.fighters.find(f=>same(f.id,action.fighter));
-      const target=this.state.nodes.find(n=>same(n.id,action.target));
-      this.canvas.setAttribute("aria-label",this.boardLabel+" Possible "+action.kind+" for "+fighter.name+" to "+target.label+".");
-    }else this.canvas.setAttribute("aria-label",this.boardLabel);
+      const shot=action.kind==="shoot"||action.kind==="blind_fire";
+      const target=shot?this.state.fighters.find(f=>same(f.id,action.target)):
+        this.state.nodes.find(n=>same(n.id,action.target));
+      if(fighter&&target){
+        const kind=action.kind==="blind_fire"?"blind fire":shot?"shot":action.kind;
+        const detail=shot?fighter.name+" → "+target.name:target.label;
+        const label="Possible "+kind+" · "+detail+(odds?" · "+odds:"");
+        this.possibleAction={from:fighter.node,to:shot?target.node:target.id,label,shot,
+          actorProne:fighter.pinned||fighter.seriously_injured,targetProne:target.pinned||target.seriously_injured};
+        description+=shot?" Possible "+kind+" by "+fighter.name+" at "+target.name+"."+(odds?" "+odds+".":""):
+          " Possible "+kind+" for "+fighter.name+" to "+target.label+".";
+      }
+    }
+    this.canvas.setAttribute("aria-label",description);
     this.draw(performance.now());
   }
   draw(now) {
@@ -272,22 +284,25 @@ export class Board {
         c.save();c.globalAlpha=progress<1?.95:.53;line(p,q,ink,1.6,[6,4]);c.restore();
       }
     }
-    if(this.possibleMove){
-      const action=this.possibleMove,fighter=s.fighters.find(f=>same(f.id,action.fighter));
-      const src=nodes.get(String(fighter.node)),dest=nodes.get(String(action.target));
-      const p=at(src),q=at(dest),ink="#fff2a9",radius=8*unit;
+    if(this.possibleAction){
+      const {from,to,label,shot,actorProne,targetProne}=this.possibleAction;
+      const p=at(nodes.get(String(from))),q=at(nodes.get(String(to))),ink="#fff2a9",radius=8*unit;
+      if(shot){p.y-=(actorProne?5:17)*unit;q.y-=(targetProne?5:15)*unit}
       line(p,q,"#202019",4);line(p,q,ink,2.5,[5,4]);
-      path([{x:q.x,y:q.y-radius},{x:q.x+radius,y:q.y},{x:q.x,y:q.y+radius},{x:q.x-radius,y:q.y}],"#3d402c",ink,2);
-      const text="Possible "+action.kind+" · "+dest.label;
+      if(shot){
+        c.beginPath();c.arc(q.x,q.y,radius,0,Math.PI*2);c.strokeStyle=ink;c.lineWidth=2;c.stroke();
+      }else{
+        path([{x:q.x,y:q.y-radius},{x:q.x+radius,y:q.y},{x:q.x,y:q.y+radius},{x:q.x-radius,y:q.y}],"#3d402c",ink,2);
+      }
       c.font="bold "+labelSize+"px monospace";c.textAlign="left";
-      const width=c.measureText(text).width+12,height=labelSize+10;
+      const width=Math.min(w-8,c.measureText(label).width+12),height=labelSize+10;
       const x=Math.max(4,Math.min(w-width-4,q.x-width/2));
       const clampY=y=>Math.min(Math.max(y,48),h-height-36);
       const slots=[q.y+radius+7,q.y-radius-height-7,q.y+radius+height+11,q.y-radius-2*height-11].map(clampY);
       const y=slots.find(y=>!occupied.some(b=>x<b.right&&x+width>b.left&&y<b.bottom&&y+height>b.top))??slots[0];
       line(q,{x:Math.max(x,Math.min(x+width,q.x)),y:y>q.y?y:y+height},ink,1);
       c.fillStyle="#303426";c.fillRect(x,y,width,height);c.strokeStyle=ink;c.lineWidth=1;c.strokeRect(x,y,width,height);
-      c.fillStyle=ink;c.fillText(text,x+6,y+labelSize+4);
+      c.fillStyle=ink;c.fillText(label,x+6,y+labelSize+4,width-12);
     }
     if(progress<1){cancelAnimationFrame(this.frame);this.frame=requestAnimationFrame(t=>this.draw(t))}
   }

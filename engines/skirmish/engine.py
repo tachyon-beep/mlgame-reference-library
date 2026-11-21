@@ -370,8 +370,12 @@ class Game:
         prone_at_long_range = target_pinned and (start, target_node) in self.map.long_range
         return self.map.hit[start][target_node] + int(prone_at_long_range) + 2 * int(blind) - int(aimed)
 
+    def shot_hit_target(self, actor, target, kind, aimed):
+        """Hit threshold for a legal shot using the fighter states at its declaration."""
+        return self._hit_target(actor["node"], target["node"], self._prone(target), kind == "blind_fire", aimed)
+
     @staticmethod
-    def _hit_chance(threshold):
+    def hit_chance(threshold):
         # If a natural six is insufficient, roll a six followed by unmodified BS 4+.
         return 1 / 12 if threshold > 6 else (7 - threshold) / 6
 
@@ -406,7 +410,7 @@ class Game:
             if station in self.map.hit[end] and not self.hidden(other):
                 visible.append(station)
             if not injured and not other.get("out_of_ammo") and end in self.map.hit[station] and not (prone and node["cover"]):
-                chance = self._hit_chance(self._hit_target(station, end, prone))
+                chance = self.hit_chance(self._hit_target(station, end, prone))
                 if chance > incoming:
                     incoming = chance
         closing = nearest_before - nearest_after if nearest_before is not None else 0
@@ -429,8 +433,7 @@ class Game:
         spatial, aid_position = placement
         ranged = kind in ("shoot", "blind_fire")
         enemy_pinned = ranged and self.fighters[target].get("pinned", False)
-        chance = (self._hit_chance(self._hit_target(start, self.fighters[target]["node"], self._prone(self.fighters[target]),
-                                                    kind == "blind_fire", self.aimed)) if ranged else 0)
+        chance = self.hit_chance(self.shot_hit_target(f, self.fighters[target], kind, self.aimed)) if ranged else 0
         result = [1, int(ranged), int(kind == "hold"), int(kind == "move"), chance, *spatial]
         if self.rules_version >= 2:
             result.extend((int(kind == "aim"), int(kind == "stand_up"), int(kind == "blind_fire"),
@@ -522,12 +525,12 @@ class Game:
                     out_of_ammo=fighter["out_of_ammo"])
 
     def _ranged_attack(self, f, event):
-        target, start, kind = event["target"], event["from"], event["kind"]
+        target, kind = event["target"], event["kind"]
         enemy = self.fighters[target]
         blind = kind == "blind_fire"
         if blind:
             self.actions_left = 0
-        threshold = self._hit_target(start, enemy["node"], self._prone(enemy), blind, self.aimed)
+        threshold = self.shot_hit_target(f, enemy, kind, self.aimed)
         roll = self.rng.randint(1, 6)
         if self.rules_version >= AMMO_RULES_VERSION:
             # Firepower is rolled alongside the initial hit die, once per attack.
