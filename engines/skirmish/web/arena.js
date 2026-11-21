@@ -41,12 +41,20 @@ function holdAlternatives(frame){
   if(![...kinds].every(kind=>Object.hasOwn(verbs,kind)))return "";
   return "Could "+alternativesList.format([...kinds].map(kind=>verbs[kind]))+".";
 }
-function aimExpiry(frame,before){
-  if(frame?.event?.kind!=="aim"||before?.actions_left!==1||before.aimed!==false||
-      before.active!==frame.event.fighter)return "";
-  const after=frame.state;
-  return after.active===null&&after.actions_left===0&&after.aimed===false
-    ?"Aim expired as the activation ended.":"";
+const legalAtCursor=()=>match.frames[match.index+1]?.legal??current()?.nextLegal;
+function aimCaption(frame,before){
+  if(frame?.event?.kind!=="aim")return "";
+  const after=frame.state,actor=frame.event.fighter;
+  if(before?.actions_left===1&&before.aimed===false&&before.active===actor&&
+      after.active===null&&after.actions_left===0&&after.aimed===false)return "Aim expired as the activation ended.";
+  if(after.active!==actor||after.actions_left!==1||after.aimed!==true)return "";
+  const fighter=after.fighters.find(f=>f.id===actor&&f.team===frame.event.team&&f.team===after.turn);
+  const menu=legalAtCursor();
+  if(!fighter||!menu?.length||!menu.every(a=>a.fighter===actor))return "";
+  const shots=menu.filter(a=>a.kind==="shoot"||a.kind==="blind_fire");
+  if(!shots.length)return "No legal shot for "+fighter.name+" this activation.";
+  const targets=shots.map(a=>after.fighters.find(f=>f.id===a.target)?.name);
+  return targets.every(Boolean)?fighter.name+" can shoot "+alternativesList.format([...new Set(targets)])+" with the remaining action.":"";
 }
 const opponentById=id=>policies?.opponents.find(o=>same(o.id,id));
 const refName=()=>policies?.reference.label||"Reference";
@@ -283,7 +291,7 @@ function controls(){
   $("foot-status").textContent=match.imported
     ?mode+" · "+(match.running?"Playing":review?"Paused":"End of recording")
     :mode+(match.id?" · "+match.index+" decision"+(match.index===1?"":"s"):"");
-  const available=$("available-actions"),following=match.frames[match.index+1],menu=following?.legal??frame?.nextLegal;
+  const available=$("available-actions"),following=match.frames[match.index+1],menu=legalAtCursor();
   available.hidden=!frame||state.done||match.running||!!momentSearch||busy||starting||!menu?.length;
   if(available.hidden){
     available.open=false;if(board.possibleAction)board.locateAction();
@@ -847,7 +855,7 @@ function render(animate=true){
   if(s.done)$("result").textContent=s.winner==null?(s.reason==="round_limit"?"Draw · round limit":"Draw"):names()[s.winner]+" wins";
   $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
   const prompt=atPredictionOpening()&&!match.running&&match.index===1?"Predict B1’s next action, then press Step.":"";
-  $("caption-alternatives").textContent=prompt||holdAlternatives(frame)||aimExpiry(frame,match.frames[match.index-1]?.state);
+  $("caption-alternatives").textContent=prompt||holdAlternatives(frame)||aimCaption(frame,match.frames[match.index-1]?.state);
   $("caption-dice").textContent=[shotRolls(ev),recoveryDice(ev),lastToughnessPoint(ev,s),ammoRolls(ev)].filter(Boolean).join(" ");
   $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";
   $("caption-byline").classList.toggle("opponent",ev?.team!==undefined&&ev.team!==referenceSide());

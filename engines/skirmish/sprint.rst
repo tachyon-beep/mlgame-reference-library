@@ -8,6 +8,8 @@ Current handoff
 
 The sprint resumed after the afternoon pause. For the current developer demo, run ``python3 demo.py --lineup scales``, open the printed address, expand **Compare two live openings**, and pick **Veteran ×0** or **Veteran ×1**. Both pause when B1 reaches East quay. Invite a prediction, then press **Step**. You can switch policies at either of the first two decisions to try again. For a fresh match, clear the seed and click **Fight**. The same command works inside ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with.
 
+In the scales lineup, seed 147782336070936 with Reference west gives two different reasons to watch Aim. At decision 1, A2 can only hold or move after aiming. At decision 78, A1 can shoot B1 with the remaining action. Aim raised the hit chance from 50% to 66.7%. The policy assigned 55.1% to taking that shot. Step once to see B1 pinned without a wound. The caption uses the legal menu available at the time.
+
 The active priority is entertainment value. Make the next change from an observed live decision, then replay it in the normal viewer. Use matched seeds and both deployments for claims about difficulty. A human rehearsal is still needed to judge enjoyment.
 
 At handoff, check the running jobs before starting replacements. The headed projector and watchdog are described below. Standard-library, Gym and browser endurance runs have their own release pins and logs. At 11:05 UTC reconcile terminal records, elapsed gaps and partial matches, then verify the current private commit and rebuild both archives before the 11:17 UTC sprint cutoff.

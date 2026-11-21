@@ -4,6 +4,7 @@ const fs=require("node:fs/promises");
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
 const [base,legacyPath]=process.argv.slice(2);
 const expiry="Aim expired as the activation ended.";
+const noShot="No legal shot for A1 this activation.";
 async function run(){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   try{
@@ -17,13 +18,13 @@ async function run(){
       await page.locator("#step").click();await at(i);
       if(i===4||i===9){
         assert.equal(await action.innerText(),"A1 takes aim.");
-        assert.equal(await extra.innerText(),i===4?expiry:"");
+        assert.equal(await extra.innerText(),i===4?expiry:noShot);
       }
     }
     const replayURL=new URL(await page.locator("#replay").getAttribute("href"),base).href;
     const recording=await(await page.request.get(replayURL)).json();
     const matchURL=replayURL.replace(/\/replay$/,"");
-    await page.reload();await at(9);assert.equal(await extra.innerText(),"");
+    await page.reload();await at(9);assert.equal(await extra.innerText(),noShot);
     await slider.fill("4");assert.equal(await extra.innerText(),expiry);
     for(const [width,height] of [[1280,720],[390,844]]){
       await page.setViewportSize({width,height});await page.locator("#present").click();
@@ -42,12 +43,12 @@ async function run(){
       assert.ok((await done).ok());await at(0);
     }
     await open(Buffer.from(JSON.stringify(recording)));
-    await slider.fill("9");assert.equal(await extra.innerText(),"");
+    await slider.fill("9");assert.equal(await extra.innerText(),noShot);
     await slider.fill("4");assert.equal(await extra.innerText(),expiry);
     if(legacyPath){
       const raw=await fs.readFile(legacyPath);assert.equal(JSON.parse(raw).rules_version,2);
       await open(raw);await slider.fill("16");assert.equal(await extra.innerText(),expiry);
-      await slider.fill("5");assert.equal(await extra.innerText(),"");
+      await slider.fill("5");assert.equal(await extra.innerText(),"No legal shot for A2 this activation.");
     }
     console.log("Confirmed expiring and retained Aim live, after reload, on both presenter sizes, and in verified replays.");
   }finally{await browser.close()}
