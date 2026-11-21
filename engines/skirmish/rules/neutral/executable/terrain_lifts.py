@@ -30,6 +30,34 @@ def claw_climb(*, line_origin, line_gap, active, action_available, vertical=None
     return {"eligible": True, "action": "repeatable", "climb": movement}
 
 
+def _operate(effect, direct_action, source, operator_gap, posture, action_available,
+             active, panel, remote_range_ruling):
+    if not _flag(active):
+        return False, {"eligible": False}
+    if source == "direct":
+        if (posture not in STANDING or not _flag(action_available)
+                or _distance(operator_gap) > 3):
+            return False, {"eligible": False}
+        activation = {"action": direct_action}
+    elif source == "panel":
+        state = panel_use(stage="effects", effects=[effect], round_number=panel["round_number"],
+                          shutdown_until=panel.get("shutdown_until"), module_enabled=panel.get("module_enabled", True))
+        if effect not in state["available_effects"]:
+            return False, {"eligible": False, "panel": state}
+        control = panel_use(stage="access", effects=[effect], choice="trigger", effect=effect, **panel)
+        activation = {"panel": control}
+        if control.get("trigger_now") != effect:
+            return False, {**activation, "eligible": False}
+        if _distance(operator_gap) > 3:
+            if remote_range_ruling is None:
+                return False, {**activation, "unresolved": "whether_panel_waives_direct_operator_range"}
+            if not _flag(remote_range_ruling):
+                return False, {**activation, "eligible": False}
+    else:
+        raise ValueError("Choose direct or panel operation")
+    return True, activation
+
+
 def lift_cargo(*, source, operator_gap, posture=None, action_available=True, active=True,
                panel=None, remote_range_ruling=None, cargo_kind=None, pickup_available=None,
                start_height=None, end_height=None, destination_gap=None, room=None):
@@ -39,29 +67,10 @@ def lift_cargo(*, source, operator_gap, posture=None, action_available=True, act
     On remote use beyond direct range the printed clauses do not say whether
     the panel overrides the operator-to-hook restriction.
     """
-    if not _flag(active):
-        return {"eligible": False}
-    if source == "direct":
-        if (posture not in STANDING or not _flag(action_available)
-                or _distance(operator_gap) > 3):
-            return {"eligible": False}
-        activation = {"action": "repeatable"}
-    elif source == "panel":
-        state = panel_use(stage="effects", effects=[CARGO], round_number=panel["round_number"],
-                          shutdown_until=panel.get("shutdown_until"), module_enabled=panel.get("module_enabled", True))
-        if CARGO not in state["available_effects"]:
-            return {"eligible": False, "panel": state}
-        control = panel_use(stage="access", effects=[CARGO], choice="trigger", effect=CARGO, **panel)
-        activation = {"panel": control}
-        if control.get("trigger_now") != CARGO:
-            return {**activation, "eligible": False}
-        if _distance(operator_gap) > 3:
-            if remote_range_ruling is None:
-                return {**activation, "unresolved": "whether_panel_waives_direct_operator_range"}
-            if not _flag(remote_range_ruling):
-                return {**activation, "eligible": False}
-    else:
-        raise ValueError("Choose direct or panel operation")
+    allowed, activation = _operate(CARGO, "repeatable", source, operator_gap, posture,
+                                   action_available, active, panel, remote_range_ruling)
+    if not allowed:
+        return activation
     if cargo_kind not in ("incapacitated_unit", "container", "comparable_portable_item"):
         return {**activation, "eligible": False}
     if _distance(destination_gap) > 3 or not _flag(room) or _distance(start_height) == _distance(end_height):
@@ -72,6 +81,24 @@ def lift_cargo(*, source, operator_gap, posture=None, action_available=True, act
         return {**activation, "eligible": False}
     return {**activation, "eligible": True, "direction": "up" if end_height > start_height else "down",
             "new_height": end_height}
+
+
+def lift_strike(*, source, operator_gap, posture=None, action_available=True, active=True,
+                panel=None, remote_range_ruling=None, enemy, lower_level, line_gap,
+                reflex=None, face=None):
+    """Use the target base's measured gap to the finite vertical segment on the board."""
+    allowed, activation = _operate("m.terrain_lift_strike", "once", source, operator_gap,
+                                   posture, action_available, active, panel, remote_range_ruling)
+    if not allowed:
+        return activation
+    if not _flag(enemy) or not _flag(lower_level) or _distance(line_gap) > 3:
+        return {**activation, "eligible": False}
+    result = {**activation, "eligible": True}
+    if face is None:
+        return {**result, "request": "target_reflex_d6"}
+    check = characteristic("t.reflex", reflex, [face])
+    hit = None if check["passed"] else {"strength": 5, "damage": 1, "next": "m.impact_wound"}
+    return {**result, "check": check, "hit": hit}
 
 
 def mobile_lift(*, device, posture, device_gap, available_actions, reasoning=None, faces=None,
@@ -107,4 +134,4 @@ def mobile_lift(*, device, posture, device_gap, available_actions, reasoning=Non
 
 
 RULES = {"m.terrain_mobile_lift": mobile_lift, "m.terrain_lift_cargo": lift_cargo,
-         "m.terrain_claw_climb": claw_climb}
+         "m.terrain_claw_climb": claw_climb, "m.terrain_lift_strike": lift_strike}

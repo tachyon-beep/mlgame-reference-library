@@ -1283,5 +1283,400 @@
       },
       "unresolved": "special_ladder_and_ledge_rules_specify_haulers"
     }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      31
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3,
+      "active": false
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3,
+      "action_available": false
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.suppressed",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3.01,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_free",
+      "enemy": false,
+      "lower_level": true,
+      "line_gap": 3
+    },
+    "expected": {
+      "action": "once",
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": false,
+      "line_gap": 3
+    },
+    "expected": {
+      "action": "once",
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3.01
+    },
+    "expected": {
+      "action": "once",
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3
+    },
+    "expected": {
+      "action": "once",
+      "eligible": true,
+      "request": "target_reflex_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3,
+      "face": 1,
+      "reflex": 4
+    },
+    "expected": {
+      "action": "once",
+      "eligible": true,
+      "check": {
+        "total": 1,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hit": {
+        "strength": 5,
+        "damage": 1,
+        "next": "m.impact_wound"
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3,
+      "face": 3,
+      "reflex": 4
+    },
+    "expected": {
+      "action": "once",
+      "eligible": true,
+      "check": {
+        "total": 3,
+        "threshold": 4,
+        "passed": false,
+        "dice_used": 1
+      },
+      "hit": {
+        "strength": 5,
+        "damage": 1,
+        "next": "m.impact_wound"
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3,
+      "face": 4,
+      "reflex": 4
+    },
+    "expected": {
+      "action": "once",
+      "eligible": true,
+      "check": {
+        "total": 4,
+        "threshold": 4,
+        "passed": true,
+        "dice_used": 1
+      },
+      "hit": null
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3,
+      "face": 6,
+      "reflex": 4
+    },
+    "expected": {
+      "action": "once",
+      "eligible": true,
+      "check": {
+        "total": 6,
+        "threshold": 4,
+        "passed": true,
+        "dice_used": 1
+      },
+      "hit": null
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "panel",
+      "operator_gap": 4,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3,
+      "panel": {
+        "round_number": 1,
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1,
+        "reasoning": 6,
+        "faces": [
+          4,
+          4
+        ]
+      },
+      "remote_range_ruling": null
+    },
+    "expected": {
+      "panel": {
+        "shutdown_until": null,
+        "available_effects": [
+          "m.terrain_lift_strike"
+        ],
+        "legal": true,
+        "action": "once",
+        "check": {
+          "total": 6,
+          "threshold": 6,
+          "passed": true,
+          "dice_used": 2
+        },
+        "trigger_now": "m.terrain_lift_strike"
+      },
+      "unresolved": "whether_panel_waives_direct_operator_range"
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "panel",
+      "operator_gap": 4,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3,
+      "panel": {
+        "round_number": 1,
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1,
+        "reasoning": 6,
+        "faces": [
+          4,
+          4
+        ]
+      },
+      "remote_range_ruling": true
+    },
+    "expected": {
+      "panel": {
+        "shutdown_until": null,
+        "available_effects": [
+          "m.terrain_lift_strike"
+        ],
+        "legal": true,
+        "action": "once",
+        "check": {
+          "total": 6,
+          "threshold": 6,
+          "passed": true,
+          "dice_used": 2
+        },
+        "trigger_now": "m.terrain_lift_strike"
+      },
+      "eligible": true,
+      "request": "target_reflex_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_lift_strike",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "panel",
+      "operator_gap": 4,
+      "posture": "t.upright_free",
+      "enemy": true,
+      "lower_level": true,
+      "line_gap": 3,
+      "panel": {
+        "round_number": 1,
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1,
+        "reasoning": 6,
+        "faces": [
+          4,
+          4
+        ]
+      },
+      "remote_range_ruling": false
+    },
+    "expected": {
+      "panel": {
+        "shutdown_until": null,
+        "available_effects": [
+          "m.terrain_lift_strike"
+        ],
+        "legal": true,
+        "action": "once",
+        "check": {
+          "total": 6,
+          "threshold": 6,
+          "passed": true,
+          "dice_used": 2
+        },
+        "trigger_now": "m.terrain_lift_strike"
+      },
+      "eligible": false
+    }
   }
 ]
