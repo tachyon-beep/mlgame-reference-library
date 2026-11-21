@@ -1,0 +1,1348 @@
+[
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "setup"
+    },
+    "expected": {
+      "opened": false,
+      "locked": false,
+      "wounds": 4
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "setup",
+      "opened": true
+    },
+    "expected": {
+      "opened": true,
+      "locked": false,
+      "wounds": 4
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "inspect",
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      }
+    },
+    "expected": {
+      "present": true,
+      "blocks_movement": true,
+      "blocks_sight": true,
+      "blocks_measurement": true
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "inspect",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    },
+    "expected": {
+      "present": true,
+      "blocks_movement": true,
+      "blocks_sight": true,
+      "blocks_measurement": true
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "inspect",
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      }
+    },
+    "expected": {
+      "present": true,
+      "blocks_movement": false,
+      "blocks_sight": false,
+      "blocks_measurement": false
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "inspect",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 0
+      }
+    },
+    "expected": {
+      "present": false,
+      "blocks_movement": false,
+      "blocks_sight": false,
+      "blocks_measurement": false
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "operate",
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "door_gap": 1
+    },
+    "expected": {
+      "legal": true,
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      },
+      "check_occupants": false
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "operate",
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "door_gap": 1
+    },
+    "expected": {
+      "legal": true,
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      },
+      "check_occupants": true
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "operate",
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "door_gap": 1.01
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "operate",
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      },
+      "posture": "t.upright_engaged",
+      "door_gap": 1
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "operate",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "door_gap": 1
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "operate",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "door_gap": 1,
+      "defending_with_codes": true
+    },
+    "expected": {
+      "legal": true,
+      "unresolved": "whether_codes_clear_lock"
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "operate",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "door_gap": 1,
+      "defending_with_codes": true,
+      "codes_clear_lock": true
+    },
+    "expected": {
+      "legal": true,
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      },
+      "check_occupants": false
+    }
+  },
+  {
+    "rule": "m.door_state",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "stage": "operate",
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "door_gap": 1,
+      "defending_with_codes": true,
+      "codes_clear_lock": false
+    },
+    "expected": {
+      "legal": true,
+      "door": {
+        "opened": true,
+        "locked": true,
+        "wounds": 4
+      },
+      "check_occupants": false
+    }
+  },
+  {
+    "rule": "m.site_access_controls",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "placements": []
+    },
+    "expected": {
+      "valid": true,
+      "locked": false
+    }
+  },
+  {
+    "rule": "m.site_access_controls",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "placements": [
+        {
+          "side": "a",
+          "door_gap": 1,
+          "touches_wall": true
+        },
+        {
+          "side": "b",
+          "door_gap": 1,
+          "touches_wall": true
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "locked": true
+    }
+  },
+  {
+    "rule": "m.site_access_controls",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "placements": [
+        {
+          "side": "a",
+          "door_gap": 1,
+          "touches_wall": true
+        }
+      ]
+    },
+    "expected": {
+      "valid": false
+    }
+  },
+  {
+    "rule": "m.site_access_controls",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "placements": [
+        {
+          "side": "b",
+          "door_gap": 1,
+          "touches_wall": true
+        },
+        {
+          "side": "b",
+          "door_gap": 1,
+          "touches_wall": true
+        }
+      ]
+    },
+    "expected": {
+      "valid": false
+    }
+  },
+  {
+    "rule": "m.site_access_controls",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "placements": [
+        {
+          "side": "a",
+          "door_gap": 1.01,
+          "touches_wall": true
+        },
+        {
+          "side": "b",
+          "door_gap": 1,
+          "touches_wall": true
+        }
+      ]
+    },
+    "expected": {
+      "valid": false
+    }
+  },
+  {
+    "rule": "m.site_access_controls",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "placements": [
+        {
+          "side": "a",
+          "door_gap": 1,
+          "touches_wall": true
+        },
+        {
+          "side": "b",
+          "door_gap": 1,
+          "touches_wall": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false
+    }
+  },
+  {
+    "rule": "m.door_force",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "base_contact": true,
+      "strength": 3,
+      "other_friendly_contacts": 1,
+      "face": 3
+    },
+    "expected": {
+      "legal": true,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "total": 8
+    }
+  },
+  {
+    "rule": "m.door_force",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "base_contact": true,
+      "strength": 3,
+      "other_friendly_contacts": 1,
+      "face": 4
+    },
+    "expected": {
+      "legal": true,
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      },
+      "total": 9
+    }
+  },
+  {
+    "rule": "m.door_force",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "base_contact": false,
+      "strength": 3,
+      "other_friendly_contacts": 1
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.door_force",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "base_contact": true,
+      "strength": 3,
+      "other_friendly_contacts": 1
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.door_remote",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "terminal_gap": 1,
+      "linked": true,
+      "reasoning": 7,
+      "faces": [
+        4,
+        4
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "passed": false
+    }
+  },
+  {
+    "rule": "m.door_remote",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "terminal_gap": 1,
+      "linked": true,
+      "reasoning": 7,
+      "faces": [
+        4,
+        5
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      },
+      "passed": true,
+      "check_occupants": false
+    }
+  },
+  {
+    "rule": "m.door_remote",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "terminal_gap": 1,
+      "linked": true,
+      "reasoning": 7,
+      "faces": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 4
+      },
+      "passed": true,
+      "check_occupants": true
+    }
+  },
+  {
+    "rule": "m.door_remote",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "terminal_gap": 1.1,
+      "linked": true,
+      "reasoning": 7
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.door_remote",
+    "pages": [
+      17,
+      21
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "posture": "t.upright_free",
+      "terminal_gap": 1,
+      "linked": false,
+      "reasoning": 7
+    },
+    "expected": {
+      "legal": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.passage_attack",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      }
+    },
+    "expected": {
+      "eligible": false,
+      "door": {
+        "opened": true,
+        "locked": false,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.passage_attack",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 0
+      }
+    },
+    "expected": {
+      "eligible": false,
+      "door": {
+        "opened": false,
+        "locked": false,
+        "wounds": 0
+      }
+    }
+  },
+  {
+    "rule": "m.passage_attack",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "strength": 5,
+      "wound_face": 3,
+      "damage": null
+    },
+    "expected": {
+      "eligible": true,
+      "automatic_hit": true,
+      "required": 4,
+      "wounded": false,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      }
+    }
+  },
+  {
+    "rule": "m.passage_attack",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "strength": 5,
+      "wound_face": 4,
+      "damage": 1
+    },
+    "expected": {
+      "eligible": true,
+      "automatic_hit": true,
+      "required": 4,
+      "wounded": true,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 3
+      }
+    }
+  },
+  {
+    "rule": "m.passage_attack",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 4
+      },
+      "strength": 5,
+      "wound_face": 4,
+      "damage": 6
+    },
+    "expected": {
+      "eligible": true,
+      "automatic_hit": true,
+      "required": 4,
+      "wounded": true,
+      "door": {
+        "opened": false,
+        "locked": true,
+        "wounds": 0
+      }
+    }
+  },
+  {
+    "rule": "m.door_collision",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "posture": "t.suppressed",
+      "in_opening": true,
+      "reflex": 4,
+      "face": 4
+    },
+    "expected": {
+      "affected": false
+    }
+  },
+  {
+    "rule": "m.door_collision",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "in_opening": true,
+      "reflex": 4,
+      "face": 4,
+      "escapes": [
+        {
+          "id": "clear",
+          "distance": 2,
+          "near_enemy": false,
+          "side": "a"
+        },
+        {
+          "id": "far",
+          "distance": 2.1,
+          "near_enemy": false,
+          "side": "a"
+        },
+        {
+          "id": "close",
+          "distance": 0.2,
+          "near_enemy": true,
+          "side": "a"
+        }
+      ]
+    },
+    "expected": {
+      "choose_escape": [
+        "clear"
+      ]
+    }
+  },
+  {
+    "rule": "m.door_collision",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "in_opening": true,
+      "reflex": 4,
+      "face": 4,
+      "escapes": [
+        {
+          "id": "clear",
+          "distance": 2,
+          "near_enemy": false,
+          "side": "a"
+        },
+        {
+          "id": "far",
+          "distance": 2.1,
+          "near_enemy": false,
+          "side": "a"
+        },
+        {
+          "id": "close",
+          "distance": 0.2,
+          "near_enemy": true,
+          "side": "a"
+        }
+      ],
+      "chosen": "clear"
+    },
+    "expected": {
+      "escape_to": "clear"
+    }
+  },
+  {
+    "rule": "m.door_collision",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "in_opening": true,
+      "reflex": 4,
+      "face": 4,
+      "escapes": [
+        {
+          "id": "far",
+          "distance": 2.1,
+          "near_enemy": false,
+          "side": "a"
+        },
+        {
+          "id": "close",
+          "distance": 0.2,
+          "near_enemy": true,
+          "side": "a"
+        }
+      ]
+    },
+    "expected": {
+      "request": "injury_faces",
+      "count": 3
+    }
+  },
+  {
+    "rule": "m.door_collision",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "in_opening": true,
+      "reflex": 4,
+      "face": 3,
+      "escapes": [
+        {
+          "id": "clear",
+          "distance": 2,
+          "near_enemy": false,
+          "side": "a"
+        },
+        {
+          "id": "far",
+          "distance": 2.1,
+          "near_enemy": false,
+          "side": "a"
+        },
+        {
+          "id": "close",
+          "distance": 0.2,
+          "near_enemy": true,
+          "side": "a"
+        }
+      ]
+    },
+    "expected": {
+      "request": "injury_faces",
+      "count": 3
+    }
+  },
+  {
+    "rule": "m.door_collision",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "in_opening": true,
+      "reflex": 4,
+      "face": 4,
+      "resistance": 3,
+      "injury_dice": [
+        2,
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "injury": {
+        "posture": null,
+        "resistance": 2,
+        "minor_faces": 1,
+        "removed": true
+      }
+    }
+  },
+  {
+    "rule": "m.door_collision",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "in_opening": true,
+      "reflex": 4,
+      "face": 4,
+      "resistance": 3,
+      "injury_dice": [
+        3,
+        5,
+        4
+      ]
+    },
+    "expected": {
+      "injury": {
+        "posture": "t.incapacitated",
+        "resistance": 3,
+        "minor_faces": 0,
+        "removed": false
+      },
+      "request": "measured_displacements"
+    }
+  },
+  {
+    "rule": "m.door_collision",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "in_opening": true,
+      "reflex": 4,
+      "face": 4,
+      "resistance": 3,
+      "injury_dice": [
+        3,
+        5,
+        4
+      ],
+      "displacements": [
+        {
+          "id": "near_enemy",
+          "distance": 0.3,
+          "near_enemy": true,
+          "side": "a"
+        },
+        {
+          "id": "L",
+          "distance": 2,
+          "near_enemy": false,
+          "side": "a"
+        },
+        {
+          "id": "R",
+          "distance": 2,
+          "near_enemy": false,
+          "side": "b"
+        },
+        {
+          "id": "further",
+          "distance": 3,
+          "near_enemy": false,
+          "side": "a"
+        }
+      ],
+      "centred": true
+    },
+    "expected": {
+      "injury": {
+        "posture": "t.incapacitated",
+        "resistance": 3,
+        "minor_faces": 0,
+        "removed": false
+      },
+      "request": "random_door_side"
+    }
+  },
+  {
+    "rule": "m.door_collision",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "in_opening": true,
+      "reflex": 4,
+      "face": 4,
+      "resistance": 3,
+      "injury_dice": [
+        3,
+        5,
+        4
+      ],
+      "displacements": [
+        {
+          "id": "near_enemy",
+          "distance": 0.3,
+          "near_enemy": true,
+          "side": "a"
+        },
+        {
+          "id": "L",
+          "distance": 2,
+          "near_enemy": false,
+          "side": "a"
+        },
+        {
+          "id": "R",
+          "distance": 2,
+          "near_enemy": false,
+          "side": "b"
+        },
+        {
+          "id": "further",
+          "distance": 3,
+          "near_enemy": false,
+          "side": "a"
+        }
+      ],
+      "centred": true,
+      "random_side": "b"
+    },
+    "expected": {
+      "injury": {
+        "posture": "t.incapacitated",
+        "resistance": 3,
+        "minor_faces": 0,
+        "removed": false
+      },
+      "shortest_destinations": [
+        "R"
+      ]
+    }
+  },
+  {
+    "rule": "m.door_collision",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "in_opening": true,
+      "reflex": 4,
+      "face": 4,
+      "resistance": 3,
+      "injury_dice": [
+        3,
+        5,
+        4
+      ],
+      "displacements": [
+        {
+          "id": "near_enemy",
+          "distance": 0.3,
+          "near_enemy": true,
+          "side": "a"
+        },
+        {
+          "id": "L",
+          "distance": 2,
+          "near_enemy": false,
+          "side": "a"
+        }
+      ]
+    },
+    "expected": {
+      "injury": {
+        "posture": "t.incapacitated",
+        "resistance": 3,
+        "minor_faces": 0,
+        "removed": false
+      },
+      "shortest_destinations": [
+        "L"
+      ]
+    }
+  },
+  {
+    "rule": "m.door_collision",
+    "pages": [
+      17
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "in_opening": true,
+      "reflex": 4,
+      "face": 4,
+      "resistance": 3,
+      "injury_dice": [
+        3,
+        5,
+        4
+      ],
+      "displacements": [
+        {
+          "id": "near_enemy",
+          "distance": 0.3,
+          "near_enemy": true,
+          "side": "a"
+        }
+      ]
+    },
+    "expected": {
+      "injury": {
+        "posture": "t.incapacitated",
+        "resistance": 3,
+        "minor_faces": 0,
+        "removed": false
+      },
+      "shortest_destinations": [
+        "near_enemy"
+      ]
+    }
+  },
+  {
+    "rule": "m.distance",
+    "pages": [
+      14,
+      17
+    ],
+    "inputs": {
+      "board": "open",
+      "called_for": true,
+      "for_action": false,
+      "crossed_features": [
+        "closed_door"
+      ],
+      "closest_points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "expected": {
+      "may_measure": false,
+      "prior_decisions_binding": false
+    }
+  },
+  {
+    "rule": "m.distance",
+    "pages": [
+      14,
+      17
+    ],
+    "inputs": {
+      "board": "open",
+      "called_for": true,
+      "for_action": false,
+      "crossed_features": [
+        "open_door"
+      ],
+      "closest_points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "expected": {
+      "may_measure": true,
+      "prior_decisions_binding": false,
+      "inches": 1.0
+    }
+  },
+  {
+    "rule": "m.distance",
+    "pages": [
+      14,
+      17
+    ],
+    "inputs": {
+      "board": "walled",
+      "called_for": true,
+      "for_action": false,
+      "crossed_features": [
+        "closed_door"
+      ],
+      "closest_points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "expected": {
+      "may_measure": false,
+      "prior_decisions_binding": false
+    }
+  },
+  {
+    "rule": "m.distance",
+    "pages": [
+      14,
+      17
+    ],
+    "inputs": {
+      "board": "walled",
+      "called_for": true,
+      "for_action": false,
+      "crossed_features": [
+        "open_door"
+      ],
+      "closest_points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "expected": {
+      "may_measure": true,
+      "prior_decisions_binding": false,
+      "inches": 1.0
+    }
+  }
+]

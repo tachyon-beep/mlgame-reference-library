@@ -12,7 +12,7 @@ def measurement(board, called_for, for_action, declared=False, nominees_complete
     if not _flag(called_for) or (_flag(for_action) and not (_flag(declared) and _flag(nominees_complete))):
         return {"may_measure": False, "prior_decisions_binding": binding}
     obstruction = "wall" if board == "walled" else "solid"
-    if obstruction in crossed_features and not _flag(override_obstruction):
+    if (obstruction in crossed_features or "closed_door" in crossed_features) and not _flag(override_obstruction):
         return {"may_measure": False, "prior_decisions_binding": binding}
     if closest_points is None:
         return {"request": "nearest_points_using_upright_base_or_object_outline"}

@@ -1564,7 +1564,8 @@
     "72": "Falsehood"
   },
   "m.distance": {
-    "14": "Measuring Distances / Walls and Solid Terrain Features / Take-Backs and Changing One’s Mind"
+    "14": "Measuring Distances / Walls and Solid Terrain Features / Take-Backs and Changing One’s Mind",
+    "17": "Doors"
   },
   "m.door_collision": {
     "17": "Mind the Doors..."

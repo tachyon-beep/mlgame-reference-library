@@ -46,3 +46,30 @@ A separately sold load on page 225 identifies its host with ``requires_host_prof
     python3 -m rules.neutral.executable run m.profile_catalogue_burst '{"mode":"penetration","distance_inches":4}'
 
 For page 230 rows 35 and 36 the market gives a price but the corresponding page 56 host table has no row for that load. The quotation reports this in ``mode_status``. A caller can record the purchase and leave attack resolution open.
+
+Doors and movement
+------------------
+
+Use ``m.site_access_controls`` at setup and pass its lock result to ``m.door_state``.
+The latter returns a door state with opening, lock and remaining wounds. Its
+inspection stage reports whether it currently obstructs sight, movement and
+measurement on either board. For example, an upright, unengaged unit beside
+the correct terminal can open a locked door even when the door itself is far
+away::
+
+    python3 -m rules.neutral.executable run m.door_remote '{"door":{"opened":false,"locked":true,"wounds":4},"posture":"t.upright_free","terminal_gap":1,"linked":true,"reasoning":7,"faces":[4,5]}'
+
+This roll totals seven after the terminal penalty. The returned door is open
+and unlocked. Reuse the returned state when closing, forcing or attacking
+the passage. Closing flags the opening for an occupant check. For
+``m.door_collision``, supply the eligible tabletop escape endpoints. On a
+failed test or an obstructed escape, supply three injury faces. For a
+survivor supply measured clear endpoints on both sides and, if requested,
+the random side. An endpoint's ``near_enemy`` flag records whether it is within
+one inch of an opposing fighter. A successful emergency escape must avoid
+every such endpoint. Forced displacement uses one only if unavoidable.
+
+The printed rules on pages 17 and 21 make forcing or terminal unlocking
+permanent. The ordinary defending side's access code has no explicit
+permanent lock result. The door procedure reports that decision when needed.
+The independent source-linked cases are in `doors_cases.json <doors_cases.json>`_.

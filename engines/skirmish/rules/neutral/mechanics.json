@@ -24859,7 +24859,8 @@
       "id": "m.distance",
       "label": "Measure a distance",
       "pages": [
-        14
+        14,
+        17
       ],
       "actor": "t.participant",
       "timing": "When a rule calls for measurement.",
@@ -24868,12 +24869,14 @@
       "check": "For an action, declare it and identify every other unit involved before checking its distance.",
       "effect": "Measure in inches between the closest points of the bases. For an unbased object use its nearest point. Treat a prone unit’s base as standing. After any die roll, or after measuring the range of a declared action, all decisions made up to that point are binding.",
       "exceptions": [
-        "On a walled board, walls block measurement. On an open board, solid terrain, including solid floors and ceilings, blocks measurement. A specific rule may allow an exception."
+        "On a walled board, walls block measurement. On an open board, solid terrain, including solid floors and ceilings, blocks measurement. A specific rule may allow an exception.",
+        "A closed door blocks measurement on either board."
       ],
       "refs": [
         "t.board",
         "t.unit",
-        "t.position"
+        "t.position",
+        "m.door_state"
       ],
       "context": "battle_procedure"
     },
@@ -24963,11 +24966,17 @@
       "check": null,
       "effect": "A closed door blocks movement, sight and measurement. Doors begin closed unless setup says otherwise. Place doors during pre-battle setup. Doors of every size use this procedure and can appear on either board type.",
       "exceptions": [
-        "A terminal marks a locked door. Only a defending side in an attacker/defender scenario has routine access to a lock. Successful terminal access or forcing opens it and clears the lock for the battle."
+        "A terminal marks a locked door. Only a defending side in an attacker/defender scenario has routine access to a lock. Successful terminal access or forcing opens it and clears the lock for the battle.",
+        "The text explicitly clears a lock for the rest of the battle after forcing or unlocking by terminal. It gives defenders routine access codes without stating whether using those codes also clears the lock. Resolve that choice if later lock state matters."
       ],
       "refs": [
         "t.passage",
-        "m.distance"
+        "m.distance",
+        "m.door_force",
+        "m.door_remote",
+        "m.door_collision",
+        "m.passage_attack",
+        "m.site_access_controls"
       ],
       "context": "battle_procedure"
     },
