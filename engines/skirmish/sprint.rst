@@ -1,0 +1,63 @@
+21 November platform sprint
+===========================
+
+Sprint window: 10:17 am to 10:17 pm AEDT on Saturday 21 November 2026 in Sydney (12 hours, ending at 11:17 UTC). The fixed presentation arena, reproducible live matches and common policy interface are the release baseline.
+
+Verified releases
+-----------------
+
+* At 10:22 am AEDT, the injury and recovery release was live on port 8770. The engine resolves Injury dice and Toughness changes, allows crawling, and gives gangs choices over assisted recovery. Historical-state policy comparison was verified in a real browser on desktop and mobile.
+* Seed 71000001 with Veteran demonstrates a teammate supplying a second recovery die, with one roll that would remove the fighter and another that saves it. The terminal runner can reproduce and export the match. Versions 1, 2 and 3 of the rules retain replay verification.
+* Frozen v3 models faced 384 held-out games per tier on the new Cistern and Hoist layouts. Rookie won 47 games, Veteran won 163. A separate 96-game-per-tier fixed-arena audit found 995 Veteran Aim actions with only six subsequent shots.
+
+* Added versioned workshop layouts for training. The arena and match each have a separate seed. The generated layouts have two levels and mirrored stairs, ladders, cover and low obstacles. Existing fixed maps retain their fingerprints. The single-gang training environment provides padded action features and masks; an external training cutoff preserves the next observation for bootstrapping.
+* A replay viewer can reopen complete or partial exports from all three rules versions. The local server verifies the inputs, dice, actions and resulting states first. Desktop and phone browser tests covered an invalid import, a second live fight and late comparison responses.
+* Completed a separately trained challenger on generated workshop layouts. It gained 6.12 percentage points above an even score in direct games against Veteran. Its gain against the common Reference was 3.26 points and missed the prespecified five-point criterion. Veteran stays in the live tier list. Protocol and outcome data are under ``experiments/``.
+
+Verified platform changes
+-------------------------
+
+* Port 8773 added presentation moment search. Chromium followed the ordinary live path to decision 39 and verified the full 97-decision replay. A separate 40-wave concurrent retry check also reproduced its ordinary match exactly.
+* Port 8774 runs v4, with corrected low-pillar sight lines and a four-game comparison for each seed. Each result opens a new live battle with the same opponent, seed and seat. Both sides, failure recovery and phone layout passed Chromium checks. In 768 reserved games per tier, the original weights won 10.8% as Rookie and 45.7% as Veteran.
+* Three training maps scored 67.47% on unseen layouts versus 64.97% for 96 maps at the same training budget. Six training pairs and 48 held-out maps supported keeping a small bank. The difference fell below the three-point practical criterion. See experiments/arena-variety-results.rst.
+* Across 1,024 v4 live games, every gang moved at least once. With Rookie east, B1 climbs the stairs at decision two on seed 258000122 and climbs the ladder at decision two on 258000175. At seed 258000162 the two opponent models choose different routes from their first decision. See experiments/route-diversity-v4.rst.
+* The optional Gymnasium 1.4 interface passes the official environment checker. Single-gang matches reproduce the native engine from both seats. Vector environments handle staggered natural endings and training cutoffs.
+* Rules v5 introduce the Firepower die, empty rifles and Reload. A separately trained pack passed its preregistered difficulty and reload-behaviour gates. Independent spectator runs reproduced all 3,072 held-out results and 256 fixed-board results. The v5 browser verified live ammo changes, a failed Reload, an imported match and a historical v2 replay. See experiments/ammo-v5-results.rst.
+
+Work in progress
+----------------
+
+* A Chromium session cycles all three difficulties on a separate private server every three minutes through 10:00 pm Sydney. It checks terminal results, selected refreshes and replay imports, and samples memory and DOM counts. Per-battle records are in /tmp/necro-browser-endurance-20261121.jsonl, with status in /tmp/necro-browser-endurance-20261121.run.log.
+* A separate v5 loopback server plays a fresh game every 30 seconds through 10:05 pm Sydney. It checks cursor retries, restored state, pending match eviction, and regularly reopens its full replay. The per-match log is /tmp/necro-soak-20261121.jsonl. Review this run before the 10:17 pm handover.
+* The v5 presentation is running on port 8775. Browser checks confirmed that refreshing after a step committed but before its response arrived restores it exactly once. The latest primary viewer on port 8000 adds optional fighter movement trails, including stair and ladder use through the selected point in a replay. This NumPy-enabled server can also reopen external learner replays.
+* The separate external Gymnasium network lineup is live on port 8776. Initial and trained stages are snapshots of the same network. Its 768 held-out trajectories, per-action probabilities and dice reproduced the original Gymnasium run. The 384 games per stage for the displayed replica produced 11 wins before training and 69 after training. Format 3 embeds both models and reopened in Chromium on both kinds of NumPy-enabled server.
+* Turning or reflecting a complete arena preserved the policy inputs, legal actions and outcomes across 16 maps, 224 game pairs and 19,614 decisions. Changing the route connections or cover positions is the relevant augmentation for this feature set.
+* A 768-match v5 draw diagnosis found that 201 of 218 drawn fixed-arena matches still had shots in the final three rounds. A prospective counterfactual study is measuring the score consequences of wasteful Aim choices.
+
+Additional verified findings
+----------------------------
+
+* Core runtime checks passed on Linux CPython 3.10, 3.11, 3.12, 3.13 and 3.14. An isolated NumPy/Gymnasium runtime covers the optional network path.
+* A matched 18,432-game external cross-play audit preserved the three-tier order against all six frozen players in aggregate. The study includes both the three trained actors and their initializations. Individual layouts had occasional ties and reversals.
+* The original v5 release and Regular follow-up reproduced all seven artifacts in 77.5 seconds wall time using two CPU workers on this host. On a matched 256-game throughput benchmark, four interfaces agreed on all 24,344 events.
+* Two real server-restart checks continued a saved partial match after decision 33. Both complete replay files matched uninterrupted play, including all 130 Regular and 107 external network decisions.
+* A registered from-scratch training study improved held-out Reference score from 36.9% for the initial policies to 63.1% under self-play; equal-game practice against a frozen beginner reached 69.9%. See experiments/selfplay_v5/README.rst for all six pairs and compute differences.
+* The native and Gymnasium interfaces can choose a map from a supplied training bank on reset. A separate layout seed controls the choice while the match seed still controls deployment and dice.
+
+* A new middle checkpoint, Regular, qualified on fresh evidence. The release held Reference and both existing opponents fixed. On 3,072 games per tier, Rookie, Regular and Veteran won 7.2%, 26.3% and 41.2%. On the demonstration board they won 6.5%, 19.7% and 40.5% of 768 games per tier. The spectator reproduced all 11,520 reserved outcomes.
+* The matched Aim experiment replaced unfollowable Aim choices in almost every game. On unseen workshop maps, the measured score change was −0.07 points with a paired 95% interval from −2.96 to +2.86. The live policy keeps its learned action distribution.
+* A presenter mode fits the board, large latest action, policy names and controls on a 1280×720 projector. Browser tests also exercised a narrow phone. The decision inspector exports a Gymnasium-compatible pre-action matrix for independent inference.
+
+Second line of effort
+---------------------
+
+The neutral mechanics corpus is maintained under rules/neutral. Current priority is original, theme-neutral rule statements with direct links to the supplied PDF at each cited page. The offline review document is rules/neutral/review.html. Its source collections and coverage ledger distinguish extracted material from pending work. Benchmark profiles and alternative-design guidance are future work.
+
+Further iterations
+------------------
+
+Focus the remaining sprint on whether the difficulty order transfers to other frozen policies, the measured CPU cost of learning and playing, and the sustained loopback run. Recheck the portable release from a clean extraction when user-facing changes land. The middle tier and the suspected cost of wasteful Aim now have reserved results. Independent fighter policies, additional combat systems and the spectator ladder remain future work. The generated-arena fairness check exposed a reflected tangent on map 512056. Workshop v2 fixes it, and all 722,604 tested directed in-range pairs on 4,096 generated layouts matched the exact geometry oracle. V1 and named maps keep their historical outcomes.
+
+The three-tier projector release runs on port 8780. The Gymnasium before/after viewer runs on port 8776. The offline archives in dist/ include the projector, calibrated tiers, observation export and corrected Workshop v2 compiler. The extracted core archive played and verified a 115-decision Regular match on Python 3.10. The Gym edition verified a 117-decision network match on the same layout. Previous clean-extraction Chromium checks used only loopback requests. The rule register now links 48 requirements to tests, browser checks or calibration evidence.
+
+The final handover will identify running entry points, changes delivered, reproducible results, known limitations, and work that remains.

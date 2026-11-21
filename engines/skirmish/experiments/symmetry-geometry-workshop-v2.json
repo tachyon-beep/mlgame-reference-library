@@ -1,0 +1,151 @@
+{
+  "band_squared_model_units": 1e-12,
+  "groups": {
+    "aim_diagnostic": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 10120,
+      "differences": {},
+      "exact_tangent_comparisons": 0,
+      "fallback_calls": 0,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 24,
+      "within_range_directed_pairs": 4228
+    },
+    "draw_diagnosis": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 5672,
+      "differences": {},
+      "exact_tangent_comparisons": 0,
+      "fallback_calls": 0,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 12,
+      "within_range_directed_pairs": 2108
+    },
+    "external_fit": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 4120,
+      "differences": {},
+      "exact_tangent_comparisons": 0,
+      "fallback_calls": 0,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 9,
+      "within_range_directed_pairs": 1590
+    },
+    "external_reserved": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 7016,
+      "differences": {},
+      "exact_tangent_comparisons": 0,
+      "fallback_calls": 0,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 16,
+      "within_range_directed_pairs": 2836
+    },
+    "external_tier_crossplay": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 10496,
+      "differences": {},
+      "exact_tangent_comparisons": 0,
+      "fallback_calls": 0,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 20,
+      "within_range_directed_pairs": 3536
+    },
+    "fresh": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 1943920,
+      "differences": {},
+      "exact_tangent_comparisons": 4,
+      "fallback_calls": 4,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 4096,
+      "within_range_directed_pairs": 722604
+    },
+    "named": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 1536,
+      "differences": {
+        "cistern": [
+          {
+            "current": 4,
+            "exact": null,
+            "from": "pit",
+            "to": "bridge"
+          },
+          {
+            "current": 5,
+            "exact": null,
+            "from": "bridge",
+            "to": "pit"
+          }
+        ]
+      },
+      "exact_tangent_comparisons": 2,
+      "fallback_calls": 2,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 8,
+      "within_range_directed_pairs": 1168
+    },
+    "performance_fixture": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 936,
+      "differences": {},
+      "exact_tangent_comparisons": 0,
+      "fallback_calls": 0,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 2,
+      "within_range_directed_pairs": 348
+    },
+    "regular_calibration": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 10344,
+      "differences": {},
+      "exact_tangent_comparisons": 0,
+      "fallback_calls": 0,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 24,
+      "within_range_directed_pairs": 4192
+    },
+    "regular_reserved": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 22608,
+      "differences": {},
+      "exact_tangent_comparisons": 0,
+      "fallback_calls": 0,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 48,
+      "within_range_directed_pairs": 8512
+    },
+    "v5_calibration": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 2592,
+      "differences": {},
+      "exact_tangent_comparisons": 0,
+      "fallback_calls": 0,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 6,
+      "within_range_directed_pairs": 1076
+    },
+    "v5_fit": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 3768,
+      "differences": {},
+      "exact_tangent_comparisons": 0,
+      "fallback_calls": 0,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 9,
+      "within_range_directed_pairs": 1578
+    },
+    "v5_reserved": {
+      "banded_fallback_vs_exact_ray_differences": 0,
+      "cylinder_comparisons": 10152,
+      "differences": {},
+      "exact_tangent_comparisons": 0,
+      "fallback_calls": 0,
+      "inflated_tolerance_vs_exact_ray_differences": 0,
+      "maps": 24,
+      "within_range_directed_pairs": 4236
+    }
+  },
+  "workshop_version": 2
+}

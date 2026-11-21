@@ -1,0 +1,164 @@
+Underhive policy arena
+======================
+
+Swap the opponent model and watch two gangs play a live, simplified Necromunda Stand-Off. Every tier controls two fighters with the same movement, observation, dice and combat rules. Only the learned policy weights change.
+
+Run a battle
+------------
+
+From the project directory, run ``python3 demo.py`` and open http://127.0.0.1:8000. Python 3.10 or newer is required. The shipped checkpoints and browser assets run locally with the standard library. Use ``--port 8765`` to choose another port.
+
+For a second laptop, extract ``dist/stand-off-demo.zip`` and run ``python3 demo.py`` inside its folder. The Gym edition is ``dist/stand-off-demo-gym.zip``. It includes the initial and trained networks for use with NumPy. Rebuild either archive with ``python3 scripts/bundle_demo.py --output demo.zip`` and optionally ``--include-gym``.
+
+Select an opponent and click **Fight**. Leave the seed blank for a fresh match, enter a number for a repeatable opening, or click **Use last** before swapping the opponent. The seed fixes deployment and initial dice. Once two models choose different actions, their battles can consume different dice.
+
+Pause or single-step to see each fighter's stance. Click a previous decision in the action feed to see the policy's action probabilities before it acted, with its sampled choice marked. **Save replay** exports the match so far. The file includes the rules version, model weights, legal choices, probabilities, rolls and resulting states. Verify it with ``python3 demo.py --verify path/to/replay.json``. Historical matches retain the observation schema and rules that produced them. The server retains the 32 most recently used matches in memory.
+
+**Match series** opens a comparison on the same board. Each seed runs four complete games, matching two selected checkpoints against Reference from both deployment sides. The opening selection pairs Rookie with Veteran. Regular can take either opponent slot. Pause between fixtures or open a result to play that exact seed, opponent and side live.
+
+Three live examples to present
+------------------------------
+
+Use the default rules v5 and leave Reference on its usual west side. A link ending in ``/?opponent=veteran&seed=269000061`` prefills the battle. Click **Fight** for autoplay. From the opening screen, **Start & step** plays exactly one decision and pauses. Click **Step** to show the second decision on cue.
+
+* **Same model, different routes.** With seed **269000061**, Veteran fighter B1 walks from the East gate to the stairwell and takes the stairs. With **269000068**, the same fighter goes via the quay and takes the ladder. In both games the ascent is the second decision. Select **Movement trail** and B1 to follow the route across the board, including when reviewing an earlier decision.
+* **Same opening, different models.** Use seed **269000028** for both Rookie and Veteran. On decision one both move B2 to the east quay. On decision two Rookie takes the ladder and Veteran walks to the East barricade. Compare the models in **Inspect decision** while the board and legal choices still agree.
+* **A learned combat choice.** Play Veteran seed **241000002**. At decision **37**, B1 successfully reloads its empty rifle. At **38**, B1 uses the remaining action to shoot and seriously injures A1. **Find a moment** advances live to the next matching event. The alternative probabilities under **Inspect decision** come from scoring that same pre-action state.
+
+To play and export the third example from the terminal, use ``python3 demo.py --play veteran --seed 241000002 --output example.json``. The command writes a new file. Omit the output argument to print the feed. Refresh an in-progress browser battle to restore it paused at the latest confirmed decision. The server can resume a battle while it is among its 32 retained matches.
+
+For a projected talk, choose **Presenter view** after starting. It keeps the board, round, policy names, caption and playback controls on one screen. Escape returns to the same battle.
+
+The previous injury example remains available under ``python3 demo.py --rules-version 4``. Use Veteran seed 71000001 and seek an assisted recovery. On decision 38 B2 helps B1 roll a 6 and a 1. At decision 39 Veteran keeps the 1 and B1 survives with a flesh wound.
+
+Saved matches and training layouts
+----------------------------------
+
+Use **Open replay** in the viewer to inspect a saved file. The local server verifies each decision before displaying it. The scrubber accepts arrow keys, Home and End. A **Partial replay** opens at its saved history. When the server has the same rules and both exact checkpoints, **Continue live** starts a new paused match at the end of that history. It can continue through a server restart from the saved file, including both original policy sampling streams. **New live fight** starts a fresh match. Policy comparison against the running server is available during live match review. An imported version 2 or newer replay carries the original policy probabilities in the file.
+
+The presentation arena stays fixed. For training and local experiments, ``workshop-v1-N`` generates a two-level arena with mirrored terrain, multiple routes, stairs, ladders, cover and sight blockers. Choose a map seed N from 0 to 4294967295. The match seed controls deployment, dice and sampled policy decisions independently. For example, ``python3 demo.py --play rookie --arena workshop-v1-27 --seed 17 --output workshop.json`` plays a battle on layout 27. Open the export in the viewer or pass that same arena name to ``GangEnv``.
+
+For new training with rules v4 or v5, ``workshop-v2-N`` uses the same terrain design as version 1 for a given N and resolves near-tangent sight lines precisely. On map 512056, two nominally mirrored lanes graze their pillars. Version 1 let a fighter shoot down one side while its mirror was blocked. Version 2 treats both contacts as blocked. Existing v1 IDs retain the original behaviour for saved games and published experiments. The fixed presentation arena retains its authored cover placement, which is why the matched series tests both deployments.
+
+What the difficulty experiment shows
+------------------------------------
+
+Rookie, Regular and Veteran are weights from updates 1, 11 and 64 of the same training run. Each update averages three independently trained replicas. All three use the same observation, legal moves, dice and linear model. Reference uses update 8. Selecting a different opponent changes only the weights.
+
+=================  =============  =====  ===============  =================
+Opponent           Opponent wins  Draws  Reference wins   Opponent win rate
+=================  =============  =====  ===============  =================
+Rookie             220            1906   946              7.2%
+Regular            807            1768   497              26.3%
+Veteran            1267           1617   188              41.2%
+=================  =============  =====  ===============  =================
+
+Each row covers 3,072 matches against the same Reference on 48 held-out layouts, with both deployments used on each of 32 match seeds per layout. The adjacent win-rate differences were 19.1 and 15.0 percentage points. Their simultaneous one-sided 95% lower bounds were 16.2 and 11.1 points. On the actual show board, the same tiers won 50, 151 and 311 of 768 battles each from the normal east seat. Regular drew 464 of those and lost 153. See ``experiments/middle_v5/README.rst`` for the checkpoint selection, score estimates and reproduction commands.
+
+A separate 18,432-game study checked the difficulty order against three externally trained player policies and their three untouched initializations. On both the fixed board and the pooled unseen layouts, all six players preserved the order in outright wins and draw-adjusted score. On individual layouts the win order occasionally tied or reversed. These players share an architecture and training recipe. See ``experiments/crossplay_v5/README.rst``.
+
+The original v5 evaluation remains available with ``--lineup legacy``. Rookie and Veteran won 7.0% and 41.6% of 1,536 games each on 24 other held-out layouts. Their weights and the original Reference are identical in both releases. That original release also tested how the fighters used ammunition.
+
+Veteran chose Reload 3,495 times when other legal actions were available. Of its successful reloads, 343 left that fighter with an immediate legal shot. It fired on 332 of those occasions. See ``experiments/ammo-v5-results.rst`` for the full reload audit.
+
+For the earlier sight-line release, use ``--rules-version 4``. On four held-out layouts the frozen v3 weights won 10.8% as Rookie and 45.7% as Veteran under v4 rules. The low tank blocks the lane between bridge and sump pit in both v4 and v5. The paired v3 and v4 study is in ``artifacts/sightline-v4.json``.
+
+A separate v3 experiment compared training on three small workshop maps with training on 96, holding the number of games constant. Across six training pairs and 48 fresh test maps, the three-map learners scored 67.47% and the 96-map learners scored 64.97%, counting a draw as half a win. The difference fell below the prespecified three-point threshold. We use a small bank at this training budget. The study did not test sections of a single large arena. See ``experiments/arena-variety-results.rst``.
+
+Turning the whole arena has a simpler answer for this policy. It sees graph routes, cover, height, distance and line of sight. Turning the stations, deployment and pillars together preserves those relationships. We rebuilt 16 maps under seven rotations and reflections. All 19,614 decisions across 224 matched game pairs retained their legal actions, features and outcomes. Run ``python3 -m experiments.arena_rotation`` to reproduce the check. Moving a stair connection or a cover position can change the choices the model sees.
+
+Watch an external learner
+-------------------------
+
+With NumPy installed, run ``python3 demo.py --lineup gym``. This uses a separate network trained through the public Gymnasium interface. Select **Initial weights** or **Trained weights** and keep the match seed to compare them against the same v5 Reference. The external learner's architecture and the game rules stay fixed.
+
+For a first-decision comparison, use seed **269000061** with Reference west. Initial weights make B2 hold position. Trained weights send the same fighter to the East quay. Both runs begin with identical deployment, priority and legal choices. Inspect either decision to compare the full action distributions.
+
+The displayed network trained for 3,072 games. On 384 held-out battles against Reference it went from 11 to 69 wins, and from 35.7% to 49.6% score including half points for draws. This is one of three independently trained replicas, chosen by its seed ID. The three-replica study estimated a 15.8-point average gain in score on unseen layouts. Network replays embed the parameters of both models. NumPy enables live network games and verification of these files. See ``experiments/external_gym/README.rst`` for reproduction commands.
+
+Saving a policy input
+---------------------
+
+Expand **Inspect decision** during a live battle and choose **Save observation**. The JSON contains the acting gang's feature rows and action mask immediately before that decision, plus the corresponding fighter/action pairs. To export the same input from a verified saved match, use ``python3 demo.py --verify example.json --observation 37 --output decision.json``. The feature rows use the precision seen by Gymnasium. An external learner can score this file directly. See ``experiments/external_gym/rollout.py``.
+
+Gym and training
+----------------
+
+``engine.Game(arena, seed)`` starts a turn-based environment. Read ``turn`` to identify the acting gang, ``legal_actions()`` for currently permitted fighter/action pairs, and ``features(action)`` for the policy inputs. Pass one legal action to ``step(action)`` to advance the match and obtain the event. ``snapshot()`` gives the spectator state. At ``done``, ``winner`` gives the winning side or ``None`` for a draw. The terminal reason distinguishes elimination from the round limit.
+
+A measured reproduction of the original v5 pack used two CPU workers on the test host. Fitting 23,040 training games and calibrating on 2,304 further games took 27.6 seconds. The reserved evaluation and fixed-board audit added 4.1 seconds. All four output files reproduced byte for byte. This timing covers this small headless simulation and its linear policies. The follow-up that reconstructed intermediate checkpoints and qualified Regular added 45.8 seconds. Both runs together took 77.5 seconds and reproduced all seven release files. See ``experiments/performance.rst`` for the hardware and timing breakdown.
+
+The original v3 trainer uses terminal returns of +1 for a win, 0 for a draw and −1 for a loss. It searches policy weights by evaluating opposite parameter perturbations against previous checkpoints on paired seeds and swapped sides. Three authored training layouts vary route connections, cover, sight blockers and deployment. Calibration selects the opponent checkpoints using fresh seeds on those same training layouts. The two evaluation layouts and the live arena are reserved from model selection.
+
+* Run ``python3 -m experiments.ammo_v5 run --workers 3 --output /tmp/underhive-ammo`` to reproduce the original v5 ammo pack and its reserved evaluation. Select a fresh output directory for independent work.
+* Run ``python3 -m unittest discover -v`` for regression tests.
+* Run ``python3 train.py --workers 1 --output /tmp/underhive-run`` for a fresh training and evaluation run. Increase the worker count for parallel rollouts.
+* Run ``python3 train.py --evaluate-only`` for the original v3 evaluation or ``python3 -m experiments.sightline_eval --workers 4`` to reproduce the v4 evaluation and fixed-arena comparison.
+* Run ``python3 -m experiments.middle_v5.run fit --output /tmp/underhive-middle`` and then ``python3 -m experiments.middle_v5.run evaluate --output /tmp/underhive-middle`` to reconstruct Regular and its three-tier evaluation.
+* Inspect ``artifacts/training.json`` for generation history and calibration. Inspect ``artifacts/evaluation.json`` for match outcomes by seed, side and layout.
+
+Training your own policy
+------------------------
+
+``gym_env.GangEnv`` lets an agent control one gang against a frozen opponent. Its standard-library interface supplies 48 padded candidate-action rows, a mask for legal slots, and terminal rewards from the learner's perspective. Row indices belong to the current decision. ``info["actions"]`` provides their fighter, action and target. The environment runs opponent decisions on a separate random stream until the learner can act again.
+
+To vary training layouts across episodes, pass a bank of names, for example ``arena=("foundry", "conduit", "workshop-v1-27")``. On reset the environment selects one member using a separate random stream. The returned ``info["arena"]`` identifies it. Setting ``env.reset(seed=17, layout_seed=4)`` holds the map draw independent of the match seed. With Gymnasium, use ``env.reset(seed=17, options={"layout_seed": 4})``. Selecting a single arena retains fixed-board behaviour.
+
+The following baseline plays a complete episode choosing uniformly among legal actions::
+
+    from random import Random
+    from gym_env import GangEnv
+
+    rng = Random(123)
+    env = GangEnv(opponent="rookie", side=1, arena="foundry")
+    obs, info = env.reset(seed=17)
+    while True:
+        slots = [i for i, allowed in enumerate(obs["action_mask"]) if allowed]
+        slot = rng.choice(slots)
+        obs, reward, terminated, truncated, info = env.step(slot)
+        if terminated or truncated:
+            print(info["winner"], info["reason"], reward)
+            break
+
+Elimination and the scored 18-round draw both terminate a match. For an external training cutoff, construct the environment with ``max_decisions=N``. That cutoff truncates the episode with a real next observation and legal-action mask for bootstrapping. Zero reward is returned at intermediate steps, with +1 for a win and −1 for a loss. Read ``env.feature_names`` for the column order. The original training environment defaults to v3. Pass ``rules_version=5`` to use the current presentation rules. A learner can score the rows and sample only legal slots. ``GangEnv`` and the native two-gang ``Game`` use the same rules and action features.
+
+Gymnasium integration
+---------------------
+
+Install ``gymnasium==1.4.0`` in your training environment to use Gymnasium wrappers, vector training and NumPy tensors. Run Python from this directory and create the environment by its registered name::
+
+    import gymnasium as gym
+
+    with gym.make("gymnasium_env:Underhive/StandOff-v0", rules_version=5) as env:
+        obs, info = env.reset(seed=17)
+        while True:
+            action = env.action_space.sample(mask=obs["action_mask"])
+            obs, reward, terminated, truncated, info = env.step(action)
+            if terminated or truncated:
+                print(info["reason"], reward)
+                break
+
+Each observation contains a ``float32`` candidate matrix and an ``int8`` legal-action mask. Batch policies should apply each board's mask before sampling. An individual environment's ``action_space.sample()`` also samples uniformly from its legal slots. Gymnasium vector infos expose a winner on lanes that have one. Both seats and vector environments with different episode lengths are tested. The server and native environment continue to run using the Python standard library.
+
+For a vector reset, pass a Python ``int`` to seed every lane consecutively or pass a list/array of integer seeds to set lanes individually. Gymnasium 1.4.0 dispatches a single scalar before calling the environment, so use ``int(seed)`` if that scalar came from NumPy. A shared ``options={"layout_seed": n}`` selects a repeatable map from each lane's arena pool. Individual resets and per-lane seed arrays accept NumPy integers.
+
+After a training cutoff, bootstrap from the final observation's legal actions. With Gymnasium's default ``NEXT_STEP`` autoreset, the step that ends an episode returns its final observation; the next vector tick resets just those lanes. Exclude their reset-only tick from training. With ``SAME_STEP``, find the ending lane's final observation at ``infos["final_obs"][i]`` when ``infos["_final_obs"][i]`` is true. The ordinary observation already belongs to its next episode. With ``DISABLED``, keep the ending step's observation before calling ``vector.reset(options={"reset_mask": terminated | truncated})`` when at least one lane ended. A natural termination, including the scored round-limit draw, has an empty final mask and zero bootstrap value. The vector audit includes a Gymnasium 1.4.0 caveat for explicit resets with pipe-based asynchronous observations. See ``experiments/vector-audit.rst``.
+
+Rules and scope
+---------------
+
+For a source-linked, theme-neutral reading of the rules, open ``rules/neutral/review.html``. Each entry links to the original PDF page. The machine-readable source links are in ``rules/neutral/source-index.csv``, and the coverage ledger identifies material still pending.
+
+The supplied 490-page *Necromunda Comprehensive Rulebook*, revision 7.03 (p. 2), is the source. The printed page numbers used in the register match the 1-based PDF pages. The source file is ``rules/necromunda_Official-Rules.pdf``, SHA-256 ``2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78``.
+
+``requirements.csv`` contains testable rules and demo decisions with acceptance examples. ``rules/coverage.csv`` maps the whole book to this milestone. ``scope.csv`` records product decisions and future work.
+
+Each PDF-derived requirement lists its stable IDs in the ``Neutral mechanics`` column. Looking up a requirement prints local links to its neutral entries, which link to the original PDF pages. The ``Verification`` column names runnable Python tests, browser checks or published evidence for each requirement. Run ``python3 scripts/requirements_check.py R26 R27 --run`` to see the ammunition rules and exercise their acceptance tests. Omitting the IDs validates the entire register. For example, ``python3 -m unittest test_ammo.AmmunitionTests.test_depletion_keeps_hit_wound_and_injury`` exercises the attack that empties a rifle.
+
+Stand-Off (p. 337) supplies the round-end victory condition. The live version uses fixed crews, deployment and battlefield. Points for casualties, campaign rewards and cards have no effect. The gym adds a draw at the end of round 18 if both gangs still have fighters.
+
+The combat subset uses two actions per ordinary activation, graph movement, one Strength 3 rifle, and unarmoured fighters starting with one Wound and Toughness 3. Cover belongs to the target's node and pillars block low sight lines. Prone targets in cover are hidden. Standing fighters can Aim. Ranged hits pin active fighters before resolving damage. Pinned fighters can hold, stand, crawl, or blind fire. Seriously injured fighters may crawl or spend their activation in place.
+
+A damaging shot at zero Wounds rolls for injury. Flesh wounds reduce Toughness, serious injuries leave the fighter prone, and out-of-action results remove it. In the End phase the controlling policy resolves each patient's recovery. A standing ally on a connected same-level station can assist once and offer a choice between injury dice. For equivalent outcomes the engine keeps the first die automatically. The graph approximates half a Move with a connected destination within two board units. Recovery resolves before the Stand-Off victory check. Facing, target priority, Take Cover, melee, edge falls, group activations, ammunition, morale and campaign injuries remain outside this rules version.
+
+V5 rolls a Firepower die on every shot. The ammo symbol triggers a 4+ check for the demo rifle, and a failed check leaves it empty after the triggering attack. Reload is a Simple action available to a standing or pinned fighter. Four additional action features expose rifle status and reload opportunities to both gangs.

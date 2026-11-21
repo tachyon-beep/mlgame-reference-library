@@ -1,0 +1,507 @@
+{
+  "checkpoint_sha256": "dc6c22d47fd560d1014d8ed7e70b35e15d92fce7cc9d5876d5720bd94987b691",
+  "protocol_sha256": "1171ff1191313492867763513b0e47d1b805d7ce6c75db168d0a5a2987217a3a",
+  "evaluation_runtime_sha256": {
+    "engine.py": "7b1d9306efa22d90ec5e8a6c18915d4b6d5296778a896a075895baf552cf68cd",
+    "workshop.py": "d2ce8be86f76fd11491ded84efddfdaffc859e1e53a9e47e0035c7fa414b5729",
+    "policy.py": "8e2830a88912e759d1b8998ace0b609ec7b1a230aa6f49a64aa632d90fca64ef",
+    "artifacts/policies.json": "c3e58429c69c1e9247017ceb6c917b729251d3cbd9cac94f054ca1571c2fae1b",
+    "experiments/challenger.py": "a615a3b4424a3e74abd1dda414ecc57f77c8890dce7fd15c8e7e6f5e352bc8ce"
+  },
+  "test_layouts": [
+    70000,
+    70001,
+    70002,
+    70003,
+    70004,
+    70005,
+    70006,
+    70007,
+    70008,
+    70009,
+    70010,
+    70011,
+    70012,
+    70013,
+    70014,
+    70015,
+    70016,
+    70017,
+    70018,
+    70019,
+    70020,
+    70021,
+    70022,
+    70023,
+    70024,
+    70025,
+    70026,
+    70027,
+    70028,
+    70029,
+    70030,
+    70031,
+    70032,
+    70033,
+    70034,
+    70035,
+    70036,
+    70037,
+    70038,
+    70039,
+    70040,
+    70041,
+    70042,
+    70043,
+    70044,
+    70045,
+    70046,
+    70047
+  ],
+  "games_per_policy": 1536,
+  "primary": {
+    "broad_minus_narrow": -0.024956597222222224,
+    "ci95": [
+      -0.048990885416666664,
+      -0.00341796875
+    ],
+    "criterion": "inconclusive",
+    "per_replica_pair": [
+      -0.033203125,
+      -0.013997395833333334,
+      -0.0673828125,
+      -0.017252604166666668,
+      -0.009765625,
+      -0.008138020833333334
+    ],
+    "per_test_layout": {
+      "70000": -0.07291666666666667,
+      "70001": -0.033854166666666664,
+      "70002": -0.005208333333333333,
+      "70003": -0.06770833333333333,
+      "70004": -0.005208333333333333,
+      "70005": -0.0234375,
+      "70006": -0.026041666666666668,
+      "70007": -0.07291666666666667,
+      "70008": 0.0,
+      "70009": -0.013020833333333334,
+      "70010": -0.028645833333333332,
+      "70011": -0.0026041666666666665,
+      "70012": -0.06770833333333333,
+      "70013": 0.0,
+      "70014": -0.049479166666666664,
+      "70015": 0.033854166666666664,
+      "70016": -0.026041666666666668,
+      "70017": -0.059895833333333336,
+      "70018": 0.0078125,
+      "70019": -0.0390625,
+      "70020": 0.0026041666666666665,
+      "70021": -0.020833333333333332,
+      "70022": -0.059895833333333336,
+      "70023": -0.0078125,
+      "70024": 0.010416666666666666,
+      "70025": -0.0026041666666666665,
+      "70026": -0.015625,
+      "70027": -0.028645833333333332,
+      "70028": -0.015625,
+      "70029": -0.052083333333333336,
+      "70030": -0.06770833333333333,
+      "70031": -0.057291666666666664,
+      "70032": 0.010416666666666666,
+      "70033": -0.08072916666666667,
+      "70034": 0.0026041666666666665,
+      "70035": -0.036458333333333336,
+      "70036": 0.0026041666666666665,
+      "70037": -0.03125,
+      "70038": -0.0078125,
+      "70039": -0.028645833333333332,
+      "70040": -0.07291666666666667,
+      "70041": -0.0546875,
+      "70042": -0.041666666666666664,
+      "70043": 0.033854166666666664,
+      "70044": 0.0,
+      "70045": -0.0546875,
+      "70046": -0.0234375,
+      "70047": 0.052083333333333336
+    },
+    "leave_one_pair_out": [
+      -0.023307291666666667,
+      -0.0271484375,
+      -0.016471354166666667,
+      -0.026497395833333333,
+      -0.027994791666666668,
+      -0.0283203125
+    ]
+  },
+  "reserved_by_arm": {
+    "narrow": {
+      "games": 9216,
+      "wins": 3965,
+      "draws": 4506,
+      "losses": 745,
+      "score": 0.6746961805555556
+    },
+    "broad": {
+      "games": 9216,
+      "wins": 3569,
+      "draws": 4838,
+      "losses": 809,
+      "score": 0.6497395833333334
+    }
+  },
+  "familiar_by_arm": {
+    "narrow": {
+      "games": 1152,
+      "wins": 512,
+      "draws": 538,
+      "losses": 102,
+      "score": 0.6779513888888888
+    },
+    "broad": {
+      "games": 1152,
+      "wins": 448,
+      "draws": 574,
+      "losses": 130,
+      "score": 0.6380208333333334
+    }
+  },
+  "demo_by_arm": {
+    "narrow": {
+      "games": 768,
+      "wins": 293,
+      "draws": 345,
+      "losses": 130,
+      "score": 0.6061197916666666
+    },
+    "broad": {
+      "games": 768,
+      "wins": 270,
+      "draws": 376,
+      "losses": 122,
+      "score": 0.5963541666666666
+    }
+  },
+  "replica_detail": {
+    "pair0_narrow": {
+      "reserved": {
+        "games": 1536,
+        "wins": 666,
+        "draws": 736,
+        "losses": 134,
+        "score": 0.6731770833333334
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 80,
+        "draws": 87,
+        "losses": 25,
+        "score": 0.6432291666666666
+      },
+      "demo": {
+        "games": 128,
+        "wins": 52,
+        "draws": 57,
+        "losses": 19,
+        "score": 0.62890625
+      }
+    },
+    "pair0_broad": {
+      "reserved": {
+        "games": 1536,
+        "wins": 573,
+        "draws": 820,
+        "losses": 143,
+        "score": 0.6399739583333334
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 78,
+        "draws": 87,
+        "losses": 27,
+        "score": 0.6328125
+      },
+      "demo": {
+        "games": 128,
+        "wins": 47,
+        "draws": 58,
+        "losses": 23,
+        "score": 0.59375
+      }
+    },
+    "pair1_narrow": {
+      "reserved": {
+        "games": 1536,
+        "wins": 657,
+        "draws": 764,
+        "losses": 115,
+        "score": 0.6764322916666666
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 79,
+        "draws": 103,
+        "losses": 10,
+        "score": 0.6796875
+      },
+      "demo": {
+        "games": 128,
+        "wins": 41,
+        "draws": 63,
+        "losses": 24,
+        "score": 0.56640625
+      }
+    },
+    "pair1_broad": {
+      "reserved": {
+        "games": 1536,
+        "wins": 607,
+        "draws": 821,
+        "losses": 108,
+        "score": 0.6624348958333334
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 73,
+        "draws": 108,
+        "losses": 11,
+        "score": 0.6614583333333334
+      },
+      "demo": {
+        "games": 128,
+        "wins": 39,
+        "draws": 76,
+        "losses": 13,
+        "score": 0.6015625
+      }
+    },
+    "pair2_narrow": {
+      "reserved": {
+        "games": 1536,
+        "wins": 700,
+        "draws": 726,
+        "losses": 110,
+        "score": 0.6920572916666666
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 88,
+        "draws": 79,
+        "losses": 25,
+        "score": 0.6640625
+      },
+      "demo": {
+        "games": 128,
+        "wins": 45,
+        "draws": 60,
+        "losses": 23,
+        "score": 0.5859375
+      }
+    },
+    "pair2_broad": {
+      "reserved": {
+        "games": 1536,
+        "wins": 571,
+        "draws": 777,
+        "losses": 188,
+        "score": 0.6246744791666666
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 65,
+        "draws": 89,
+        "losses": 38,
+        "score": 0.5703125
+      },
+      "demo": {
+        "games": 128,
+        "wins": 42,
+        "draws": 56,
+        "losses": 30,
+        "score": 0.546875
+      }
+    },
+    "pair3_narrow": {
+      "reserved": {
+        "games": 1536,
+        "wins": 732,
+        "draws": 647,
+        "losses": 157,
+        "score": 0.6871744791666666
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 95,
+        "draws": 74,
+        "losses": 23,
+        "score": 0.6875
+      },
+      "demo": {
+        "games": 128,
+        "wins": 55,
+        "draws": 48,
+        "losses": 25,
+        "score": 0.6171875
+      }
+    },
+    "pair3_broad": {
+      "reserved": {
+        "games": 1536,
+        "wins": 680,
+        "draws": 698,
+        "losses": 158,
+        "score": 0.669921875
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 84,
+        "draws": 80,
+        "losses": 28,
+        "score": 0.6458333333333334
+      },
+      "demo": {
+        "games": 128,
+        "wins": 53,
+        "draws": 58,
+        "losses": 17,
+        "score": 0.640625
+      }
+    },
+    "pair4_narrow": {
+      "reserved": {
+        "games": 1536,
+        "wins": 587,
+        "draws": 816,
+        "losses": 133,
+        "score": 0.6477864583333334
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 84,
+        "draws": 96,
+        "losses": 12,
+        "score": 0.6875
+      },
+      "demo": {
+        "games": 128,
+        "wins": 46,
+        "draws": 61,
+        "losses": 21,
+        "score": 0.59765625
+      }
+    },
+    "pair4_broad": {
+      "reserved": {
+        "games": 1536,
+        "wins": 503,
+        "draws": 954,
+        "losses": 79,
+        "score": 0.6380208333333334
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 66,
+        "draws": 118,
+        "losses": 8,
+        "score": 0.6510416666666666
+      },
+      "demo": {
+        "games": 128,
+        "wins": 32,
+        "draws": 80,
+        "losses": 16,
+        "score": 0.5625
+      }
+    },
+    "pair5_narrow": {
+      "reserved": {
+        "games": 1536,
+        "wins": 623,
+        "draws": 817,
+        "losses": 96,
+        "score": 0.6715494791666666
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 86,
+        "draws": 99,
+        "losses": 7,
+        "score": 0.7057291666666666
+      },
+      "demo": {
+        "games": 128,
+        "wins": 54,
+        "draws": 56,
+        "losses": 18,
+        "score": 0.640625
+      }
+    },
+    "pair5_broad": {
+      "reserved": {
+        "games": 1536,
+        "wins": 635,
+        "draws": 768,
+        "losses": 133,
+        "score": 0.6634114583333334
+      },
+      "familiar": {
+        "games": 192,
+        "wins": 82,
+        "draws": 92,
+        "losses": 18,
+        "score": 0.6666666666666666
+      },
+      "demo": {
+        "games": 128,
+        "wins": 57,
+        "draws": 48,
+        "losses": 23,
+        "score": 0.6328125
+      }
+    }
+  },
+  "raw_outcome_order": "Within each named model, layout order then match seed then trained model side 0, 1; demo is side 1 only. Lowercase w/d/l from trained model's perspective.",
+  "raw_outcomes": {
+    "reserved": {
+      "pair0_narrow": "dwdwwwddddddddddwddwwlwwdddwdwdwwdwwdwwwwwwdwwddddwwdldddwwwwwdwdwwdwwddwdlldwwwdddwddllwwldddwdldwwddddddddwdldwwwdldddwdwwdwwlddwwwwwwddddddwdlwdwdldddddwdwdlwlddwwdddwddwwwdddlwwwlwwwwdwldwddwwddddwdwdwwdwwwdwwwwdwwwddwddlwllwlwwlddddwldddddwllddwddwwdwddddwwddddwlwdddwwdddwwlwddwwwwddddddwddddwdwwdddwwdwdwddwdwwwwwwwwdllwdldldddwwwwwddddwdldddwwwwwdddwdddddddwdwddwddddwwddddddddwwwwdlwwddddwwwwdwwdwwdwwdwwldddwwdddddwwdddwdwwdwdwdddwdwddwddwwwwdwddddwwdwwwdwwddddwdddwdlwwwwddlwdwdwdlllddldwwwwldwwdwwlwlwwwdlwwdwwdddddddwwdwwwddwwlwdwddddwwwddwwlldwdwdwwdwwwwwlddwwdwdwllwwdddddwwdwdddlwwdddddwdwwwlwddwwwddddwwdwddddwdwdwdwdddddwwwddwwlwwwdddddwwwwwddddwddddwdlwdwddwdwwwwwwwwwdwdwldwddwwldwwwldddwddddddwdwwwwldwddwddwwdwwdwlwddwdddddwdwwwwlwwdddddlddddwdwwddwwdwdddwllwdlwwddddddwwdlldddwwdddwlddwwddllwlwwwlldddwlldwdwwdwldddwdddwlwwddwdddwwddwwddddddddddddwwwdwwdwdwdwddwwddwwdldwwldwwwdddwwddddwwddwdwwddddwdwwwwdwddwldddddwwwwdwwwwwdwdwddwdwllwwdwdwwddwwwdwwwldwwwdwddwdwdlwlwwdwddddddddwdwdwdwwdwwwdwddwdwdwdlwwdlwwwwddwddldwlwdlddwwdddwwlddwwdddlwddddlwwwlddwwwwdwwwddwddddldwdwwdddlwwwddwldwdddwwddlwddwdwwwlwwdwwdwwwddwwdwwdddwddwldddddwwddwwwddddwdwdlwwwdwwwwwdddwddwdwdldddwwddwwdddddwwwwdddddwdwwdwddlddwdwldwddddddwwdwwdddwdddddddwlwwdddddwwddddwdwdwdwddwdwdwwddlwdwwddldllwdwdwwlddwdwddwdwddwdwdwddwwlwwldwldwdwdwldwwwwwdlwdwlwdwwdwwdwwwwlllwwlwlwlwwwddddddwwwdddlwdwdddldwwdwwlwwddwddwwdwwdwdddwwwwddddwdwwlwwdddddwwwdwwddwwwdwdwwdwdwdwddldddddlwwddwwwwwldwwwdwdwddlwldlddwlwwddwddddwwwwdwwddwdwddlwdwwwwdwwwdw",
+      "pair0_broad": "dlddddlddwdwdddddwwdlwwdddwwdwdwwdldwwwwwddddwddddwwdldwwwwdwwdwdddddldwwdddddlwddldddwwldwwdwdddddlddddddldwdddwddddddddwdwdldwddwwwwwdddddwdddddwdwldddwddddwddlldddwddlwwddllwdlwdwwwlwwdldllddddddwdwdddwwwddwddddwwwwwdlwdldwwdddwwlldwwwlddwdllddwdwdddddwddddwwddwdwdwwwwddddddwwdwdwwdwdddwddwddddwdwdwwdwwldddwddlwwwwwwdddddddwdwdlwwddwwdddwdwwldwdwwlwdwlddddddwdwllwwdddddddwdddddddwldwwdlwwddddwwwlwwwwddwwwwdlwdwdwlwddddwddwddwwldddwdwddddwwwddwwwdddwdddwdwwldwdwdddwdlldwwdddwdllwwwdwdwllwldwlwddwwwdwwwwlllwwwlwdwwdddwdddddwdddwddwdwwwddddlwwwlwdwdlwwdwwwwlwwwdwlwwdldwdllwlddldddwwwwldwdwddwdldwdwlldwdwwdwdwwddwwdddwlddddwdwlddwdddwwwddlwwdwdwdlwddddwdddwddwddddwdwddwdwdwwdlwwdwdwlwdwwllwldwlwwddwwddddwdwddwdddwdddwddddwdwdwldddwwdwwddddwwdddwwddddldwddwdwwddwddwwwwddldddddwwdwdddwddlwdddddddwdwdllldwdddwdwwwdwwwwdldddddwddddddwlddwwddwdddwwdddddddwddddddddwwdwwwdwdldwdlwlddwwdwwwddwlddddwwdddddddwdwwwddddwdwwddwdddddwwddddwwdwwddwwwddwdddwwwdwdwwldwdwdldwdddlwwdwwwddwddwddlwdddwdddddddddwwdwddddwdwldwwdddwdddwwwdldwldddddlldwdwddlwwddwddlddldddwwddldldwdwwddwwwddwwwwdddlwdddddwldddwdwwddwllwdddwdddwwwwwwwwwldwdddddwwwdwwddddddddddwddwdlwwdwwwwwdwwwwwwdddwddwwwwwdwwdwddldlddwwwddwwwddddwdwwddwdwlddwwddwwddlwwdddddddddwlddddwdwwlddddddddwdddddddddwlwdwwwddddwwddwwwdlwwdlwddddlwdwdwddddddwwwdwwldwdwddddwdwldddddwddwddddldwdwdlwdwwldwddwdddwwlwdldddddwlldwddddwdwdlwwdwdwddwdwwdddlwwdwddwwddddwwlwddwwwdddddwwwwdwwddwwddwlddwdddwwddddwdlldddwddwdwlwwddddlwwwdwwlwdwwddddddwdddddddwwddwwddwdwwddwlddwwddddwwwwwwddwwdd",
+      "pair1_narrow": "wwdddddwdwdddwddwwdwwddldddwdwwwddwdwwddwwdddwdwdwwddwwddwwldddddddddwdwwwwdwdwwddlwdwdwddddddddlddwddddddlwddddwddwddwdwdwwdwwdddwllwwdddwdlwwwwwddldddlddwwddwdldwwdlwddwwlwwdwwwwwwwwdddddlwddddddwwwwdwddwddwwddwddwwwwwwwwdwwwlwwdwwwddldwwdwddwlwddwwddwldwdddwddwdwdwwwdwwdwwddldwdwwddddwwwdwwddddwwwwdwddwwdwddddlwwwwwddwddldwddwwdldddwdldddddwdwwwwdddwddwddwdwwlwldwddwwddddddlddwwdddwwddwwddlddwlwwwwdwdddwdddwdwddwwdwdddwwdwdllddddddwdwddwdwwddwwddwddddwdddwddwwdwddwwdwwwddwllwddldlwlddwwddwlllwdlwwwddlwddwdwwwdwddwlwwlwddwwdwwldddwdddwdddwwwdwwdddwdwddwwwwwwwddddddwddlwddddwwwddwlldwdddwdddwdddwwlddwddwlddddddwwwdwddddddwlwddwlwdwdwdwddwdwldllwwddwwlwwddddwddwwddwdlddwwwwdddwddldlwwwwlwwddwddlddldwwdwdddddddlwlwddddwwddddwwdwdddwdwwdwddwwdddwddwdwwdwddwwdwdlwddwwwldlwwdddddwwddwdddddwldwdwwddwwdwddwddddwdwwddddwwlwdwddwwddwddddddwdwdddddddwdwwwwwdwwdddddwwwdwwwwwwwwwwddwddddddwdwldlwdddddddwdddwdddwdwdwddddwddwdwdddwwdwwddwldwwwwwdwlwwwwdwwdwwdwwdddwwwwwddlwdwwdddwwwdldddwdwwwddlwlldwwdwdddwdddwdwdwdwwwdwdwlwllwdwwwdddwdwdwwwdddwwwwddwdllwwddwwwdwlwwldwwwddddlwwdwwwdddldlwwddwwwdddwwdwdwwlddddwdwwddlddwdwdwdwwddddddwddwwwddddddwddlwdwwwwlddwdwwwwwwlwdwdwwwwwddwwwwdwwdddlwwdwdwwddwwlwdddddwddddddwwdwwwdldwddwwwddwddddwldwdddwdlldddddddwwwwwdddwldddwwwwdddwddwdddddwwwddwdddddlwdwwddwwdddwwdwwwdlwdwdlwwdwwwwwwwddldwwdwdwddwwwdwlwwddwddddwwddwwwwwwwwwwlllwddddddwwwdwddwwwdwwwddddwdddddlwwwwwwdwwdwdwddwdwddddwwwwwddwlddwdwwwdwwddwddwwwwwlwdwddwwddddddwdwwwwdwdwddwwwdwldwwddddwwwdwddwwwldwdwddlddldlddwddwwdwwdldwdw",
+      "pair1_broad": "wwddddddwwdddddddwddwwwwddwwddddwwlwdwdwwwdddwdwddwwwldwwdwdwwldddwdwdwwddwwwlwwdddddwdwddddwdwdddddddddddddwwwdwdddddddwdlwddwlwwddwddddddddwddwwdwwwdwdlwdddldwdwddwwddwddwllwwlldwwwwwlwwddwwwdddddddwwwwddddddwwddwdddddwwdwdwldddwwwdwwdwlwwdddllddwwddwdlwdwddwdddwddwwdwwddddddddwdwdlwwdwdwwdwdwddwdwllwwwwdwdlwwllwwwwlddwddwdlwwldldwwlddddddddwddddlddwdwddddwwddddwwdddlddwwwdddddddddwdwddlddwlwdwdwwwwdwdddddwdldddddwwddwwddlddwwwwdwwdddddddwldddwwddwdddwwddwlwddlwddddwddddddwdlwldlwwwwdwwwwddlwdwddwwwwdwwwlwdddwdddwwdwddwdldwlwwwddwwddddddwlwdddwdwddwwddwdwdwwwdwlddwdldwdwddwdwddddwwwldwwwwddwwdddwwdddwdwwwddwdwlwdddwdddddwdddddwlwdwdwwdlwdwwdwddwwdlddlddwddddwwwwdlddwdddwdwwwwwwdwlwdwwwwwldwdwwddwlwwdlddwddwdwdwdddwlddwddwdwwwddwdddddwdwwdddwddddwdwwwddwdwwwdwwdwldwdwwdwdwdddwddwwwddwldwwddldddwdddddddwlwwddddwddwlddlddddwdddlwdwwdwwddwdwdwwdddwwdwdwwldwddwdwwdwdwwldddwlwlwwwwdldwwwldwddddwwddddwwddwdddwwdwwwdwwwdwdddddwwddwwdwdwwwdwwdddwwwdwddlwwddwdddwwddwwdddwwwdwdddldddwddwwwwddddddddddwdwddwdwddwdwwdddwdwwwwwwwwdlwwddddddddwwwwdddwddddddwlddddddwwdwlddwdwwwdwddwddddwdwwdddddddddddwdddddwddddddddwdwlddwdldwdwddwwwddwwdwdldddwddddwdddlwdwwwwldwwwdwdlwwdwdwdwwwwdwdwddwdlddwddwwwwddddddldwddddwdwdwwddwdddddwddwddddddwlwwdwddwwddddddwlwwdwdddwdddwwddwdwdddwwdddwdwdwwddddddddwlldwdldddwdldwddlwlddwdwwdwwlwwwddddwwddwwdwdwwdddwdlddwwdwwddlwwwwdwddwllwdlwwdwddwdwwlwddwdldddwdwwddwldddwlwdddddwwdwddwdwddddddddwdwdwwdddddwddwwddddwwwdwddddwddlldwdddwddwldwdwwdwdwwwwwwwddwdwwwddwdwwdddwwlwwwwwwwdddwwwddddwwwwddddddw",
+      "pair2_narrow": "dwdwwwwwdwddwddddwwdwwdwdwwwwddwwwwlwdwwwwddwwwwddwwddddwwwlwwdwddwdddlwdddwddldddlwdddwdddddwlwdddwdddddddwddwdwdwddddddwwddlwdldlwddwdddwldwlwwwwdwlddwwddwddwwwllddwwddldlddwwwldwdwwwwwddllddwdwddwddwdwdwwdwwwdddddddwdlddwlwwwddwwwwwddwwwwwdwwwwwwdddddlwwwdddwdwwwddwdddddddwdwwwwwwddddddddwwdwddwdwldwwwdddwwdddlwdlwwdwdwdwwdwdwdlwwwwdddddddddlwwwlddwdwwdddwwwdddwldwdldwddwdwwdddwwddwdwdlwlwwwdwwddwwdddwddwwwdddddwwdddddwddwdwwdlwddwddlwwddddlddwwdwddwwwwwdwwlddwwdwdwdwwdwdwdwwdwwdwdddwlwwdwwddwdwdllwdwwddlwdwlldwwwllwwwwddwwwwwdwdddddwdddwwwwlwwddwwwdwwwdlwwwldwwwwdwwwddddddldwdwwwwlddwddddwddddddwwwdwwdwwdlwwlwwddwddddwwwddddwwdwdddwwdwwddddwwwwwwldwwdwdwddddddwwwwdlwddwwdwdwwdwdwdwddddddwddwwddwwdwwddwdwwdwdwwddwdddwdddwwwdddddddddwddwwdwwwwwdwwddwddwdddwddwwwdldwwddwddddwdwdwdwwdwldwwwdwldwwddlwwwdddwwwddwddddddddddwddwddwddddwdwdddwddddwldwddwdddddwdwdwdwwwwwdlwwwdwwddwwwdwwlddwlddwwwwdwdwddddddddwwwdwwdwwwwwdwdwwwwwdlwwwwwwwdwdwwwwwwwwwwwwddwwdwdwwwwwwddwwddddwdwwwwdwdwwwdwdwldwwdddddwwwddwwwwwdddwdddwdwwdddwwwddwddwldlwwdddwwwddddwlwwwwdwdldldwwwwwwdddwwwwdwwdldwdwwwwddwwdddddddwddwddwdwdwddlldwdwwwwdlwdwwdwdwdwdwwddlwdddwwddwdwdlwwdddwdllwwwwddwldwdwwdldwlwddwddlddwdwwllwdwdwdwddddddddwdwwwwdwdddddwdddldddddddwdwddwdldwddwddwwwdddwddlwwlwddwwwdwwdddwlddwdwdwwddwddddwlwdddldddwwdddwdlwwlwdwwwlwwdddwwwwwdwwwdwwdldwwwdwdwdwwlwwdwwdldwwwwwwdwwwllwlwdwdwwwdwddwwddwddwwdddddwddwdddwwwwdwdwwwddwwwwlddwwwdddddwdddldwwwwwwdwddwwwwwwldwwwdddwddddddddwllwldwwwwdddwdwdldwdwddwwlwddwddlddldlwwwlddwddddwdwdwwwdwwwwd",
+      "pair2_broad": "dddwwwdwlwddwlddlwwwwwwwddddddddllwwdwdlldwdwldwdddwwwwddwwwwddddldddwwddwwddwdddwdwdwwwdldwddwdldwlwdwdwlddddddlwdwddddddwwdldwdwwdwwdwddwwdwddddwdlwddlwwwdddwwlwwldlwldlwwwdwddwwwwlwlwwdlwwldddlwdwdwdwddlwllwwdldllddddwwwllwlllwwwwlwddwlwddddwllwddddwdlldwddwdddwwwwwwdwwdddddwwdwlddwdddlwwwdddlwlwwwddddwdwddwddlwdwwwlldwddwwwdlwdddwddddwdddwddwlwldwdddddddddddddwwwwwwdwddwdlwddwdwdwwdddwddwlwdwdwwwwddddddlldldwdwwdwdddwdddwdwdwdwllddwdddddwwdddwwddddwwwwddwwwdwwddddwdwdddddddwwdwwllwwdwwwdddddwlllwwwwwwdwdldddwdwddwwddwdwwwwlwwldwdddlddwdwwdlwldddwdwlwdwddlwwddwddwdwwwldwwwwwddwdwlwwdddddddwdlddwdddwlddwwdddwddwwwddwdddldwdddddwwwdldwwwlwldwddwdwdwdwddddwldwddwwwldddwwddwdwddwwdddwdwddwwwdwdwlddwwdwddddddwdlldwdddldldddddddwddwwdwwdddddlddddddwdddwwldwwddddlwwwwwdwdlwdwddlddddlddwwwdlddwdwwdddwdwlllwddwwlwddwwwddwwdwwwwdwddddwddlwdwdddddddddwwwdwdddddwdwlwdwddddldlwwldddddwdddwdlddlwdwwwdwldddddddwwdwwdddwdlwdddwwwddlwwwdwdwwwddwddwwwlddddwwdwdwwdwwwddwwdwlwdwwwddwwwwlldldwlldwddlddwdddddwdwdwddddwldddlddlddddwdlwldwdwdwdwdwwldwwwlwddwdwwddwddwdddddwlddwwlddddwdlwdddwdlwwwwwddwddwwwdddddwdlddddwddwlwddwwdlddwddlwdwdddddwdwddddlwdddwdddwwwddwddwwwwwlwddlwddwwlwllwdwlwwdddlddddddwwdwwdwdlddddwdddwdlwwdddwdwwdddwlddddddwllwwwdlwwllddddwdlwddwddllddddwddddwdwddddddddllwdlddwddwlwwwwdlwdldwlwdlwlldwdwwdddwwwwlddwwddwldddddwlwlwlwwldwdwdwldlwwdlwwwdwdddlwwwwdddwwwdwddwwdddddldddwwddddddddwdwwdwdwwwdddwlwwwdddwdwdwwlddddlwldddddwlddlwdwllwwwddddllwddwddwwlddldddddddwwwwwdddddddwwddddwwddwdlwddddwwddddwwdlwlwddddwdww",
+      "pair3_narrow": "wdwwwdldwdddddldwwwwlwwwwdwdddwwwwwwdwwwwdwlwwlwdwwwwddddwdwddddwddwdddddwddddwwddwdddwlwwdwwwwdlldlldwdwwwwddwwwlwddwddwwdwwdwwddwwwddddddddwwwdwwwdwdwwwwdwdlwdlwdwdwwwdlwlwwdwlwdlwwwwlldwdwldwdwwddlwdldddwwwlddwdwwwwwwwwlwwwwlwdwllwwwwdlwwdwdwllwwwdwldlwlwdddwwddddwwwlddddwwwwwwwwwwwddddwwwwdwdlwwwwdwdwwddwdddwldwwwwwdwdlwdwwwdwddwwdwwwddddwdwwwwlldwwwdddwddlddwllwdwddddddwddlddddwwwdwwdwwwdddwdwdwwdwdddwwwdlwdwwlwdwddwwddwwdwddwlwlwwldldwdwdwdlwdwddddwwdwwwwwwdddwwdwwddddwwddwwwwwwwwwlwwddddldwlwwwddlwwwdwdwwwlwwdwwwdwdwwwwwwwdlwddwwdwwdwwlwlwwwdwlwdwdwwllwwdwddwdwdwdwdwdddwwwwwwwwwddddwdllwlldwwddwwwddwddwwwwlddwdlddddwwwddwwdddwdwdddwwdlddlwwdwlwwwddwdldddwdwwwlwwwwdwwwwdwwdddwwwwddwwlddlwddddddwdwwdwwdwlwlwwwwdlwwddddddlwddwddwdddddwwwwddwwdddwwwddddwdddwwdwllddddddlddwddddwdwdwdwwddwdwdwdwwwlwwlwwdwdwwddwwdwldlwwlwdwwwddwwdwwwwddwdwdlddwdwwwdwwddwwwwdwldwwwdlwlwddwwwdwwwdlwdwlwlddddwdwdldwwdwddddwwddwwdwwddwlwdwwdwwwwwddwdwwwdwdwllwwwdwdwdwwdddwlwwwwdddwwdwddwddddwwwdwwwdldwdddwdddddwwdddwdwlwwdwdwdwdddwwlddwwwlwdwwwwldwwdwwdwwdwdwwlddwldwwwwddddddwddddwwdwddwwdddddwwwddwwddddwdwlddwddlddwdwdwlddlddwwdwldlllddddwwwdwwddddwddddwdddlldddwdwwwddwwdwddwddwwwwlwdwwdwddldwdddwwddwwdlldwwwwwdddwdwdwwdldwddddwdldldwwdwdlwwwdwwwwwldddddwwdldwwdwdwdddwdlwwdldddddddwdddlwddwdwdwwdwdwwwdwddddwldwwwwldwwwdddwwdwwdwwdwdwdddwwwwwlwdwldwddwwwwwwdddwllddwdwwwwlwlwdddddwwwdddwwdddwwllwwddwwllddwddwdwwwddwdddldwwdddwwdwdddwddwwdwddwdlwddlwlddwwwwlwwwldwwlwwwwwwwwwwwddlwdlwwdlwddwwdwwwwwddwwddlwdwdwlwdwlwlwddldldwlwwdddwwdd",
+      "pair3_broad": "wwdwwwdwdddddlddwwwdldwdddwdddlwddlwdwwlwdddwwwlddwwdwdwwwwdddwwdddlwwwddwdwdwwwddddddlldddddwwdlddwdddlddddddddwwwdddddllwddlwlwdwwldwddwwwdddwdwddldddlwwddwddwldwddwwddddwldwwwwllwlwdwwdldwddddwddddwdwddwddwwddwddwdwwwlwwdwldlddlldwwdwwlwlddwwwwddwddwllwwwwdldwwwwdwdddwdlwddlwwddwwlddddwwdwdddwdwwwdlddwddlwlwdddwwdwlddwddddwddwwddddwdwdwddwdddwwwldwdwwwdddwdwddwdddwdwwwwwdwdldllwwdllddwwwdwdwdwlwdwwddddwwwwwddwddwwdwdwdddddllwddwwdwwwdwllldwdwwlwddwdwdwwdddldwdlwddddwwwwwwwddwddlddlwwlwwlddlwdddwwwdwlwwwlldwwwwwdwwlwdlwdldwdwwdddwdwdwwdddwwdldwwdddwwddwwdwwlwwwddlwwwdwllwwlwlwddwdwwwdddwdwwwdwddwlddwwlwwddddlwdwwwwdwddwwdlwdwddddddwwwwdwwwldwdwdwwdwldwwdddwddwwdwwwddddwwldwdlddddwdwdwllwdddwwdddlllwwdwddwwdddwlwddwdwwddwwdddlddwdwwwdwwddwdddwwdwdwwwwwdwdwwwddldwddwlwwwdddwdwwwdwdwdddwdwwdwwddwddwddwdddddwwwddwwwddwwwddwdwdwdwwdddwwwdddddddddwdwdwdwdddwwdddddwddwwddwwwdwddddwddwlwwdddwlwwwwdddwdddwdwdddwwwwdwlwwwwdddwwddwddwwwdwdwwdwwdwwwdwwwwlwdwdwwwdwdwddldlldddwddwwlwlddwwwdllddwdddlwwddwdwdwddwwwldwddddwdwwlllllwdddwdwdwwwwdwdwwwwwwdwdddwwdwdddlwdlwdwwlwwdldddwwddlwwdwwwddwdwddddwdwddwwdwdddwwwddwwdwwwddlwdlwldddwddlldwdddwddddwdddwlddddwwllddwwwdwwwdldwwddwwdwdwwwddddddwwdddlwlwwdwdwlwdddwdlwdlwdlwwwwwwddwdddddddddlwwwdwwwwlddddwdddwwwwdllwlwldwwddldwdwwddwdwwlwwddwddwdlldlwwddwdwdwldlwwlwwdlwwdwwdwwwwwwdddddddwdwdlwdwdwwwdwldddwdwdwwwwwdwwdwwwlddwdwwdwwdwwdwdwwdwddwwdwwdwwdwwwdwdwdlwdwdwdwwwwwddwdwdddwwllwwwdwwwdddwwdddwdwddwlwwddwlwlddwddddddwlwwdwwwdwwwwwwwdlwddddwwwwwddwdwldwwwwwdlddwdwdddlwdwwwdwwwdw",
+      "pair4_narrow": "dwlddwwwwwddwddddwwdwwlwddwwdwddldwddddwdwdwdwwwwwwddddddwwwwddddwddddwwdlwdwwlwdwlwdwdwddddddwdwdwdwddwldddlddwwdldddwdddwwwlwddwwwwdddddwddwddwwddlddwlwwdwddddlddwddwdwlllwwlwdwllwwlwdwdldwddddwddwdddddlddddddwwwwdddwddwwlwwwldwwwlwddwllwddddwdddwwddllwwwlddddwwdddwwddddddwdwdwlwwwlddwdwwdwdwdddwwwwldwdddddwwddlwlwdldwwwdddwddwwdddwdddwwddlwdldwdlwwwlwwddddddddwwwdwdddwwdwdddddddwdlwwwwwwddwwdwwwwwwdddwdwwlddwdddldwdddddddddwldddwddwdddwdddwdwdwddddddwwdddwdwdlddldddddwwwwwlwlwlllwddwlwddwdwlddlllllwlwdwdwwdwwddwlwdddwdlddwdwwlddwdwlwddwddwdwwwwdddlwldwldwddwddddwwwwddddwddwdddddwwwddwdddddldwdwwwdldwlwwwdwddwdwdwddwldddwdwdddwldwddddwwwdwdlddwdwddwwdlddwdlddwdddlwdddddwwwdwwwdddwddwdldwwdwlwwddlwwwddwdddwddwwwwdwwwdwddwwwddddddddwddwdddwwddwddddddwwwdwwdddddddwddwdddldwdwdwwdwddwddddllwddwlddldwdwwwlddwdwdddwdddlwwwdwddwdddwwdddwwwdddddddwdwwddddddwdddddwddlwdwwddddddddddldddwlwdwdwwwdwddwwdwwwwwwwdddwddwwddwddwwdwwwddddddwwwwdwddwdddwdwlwdwdwwwdldwwddddwwwdwdddddwdwwlwdwdwwdddlddlwwdddwwddwdwwdwdwdwdddwlldwddwwwdwdldwddwdlwwdwwwdwdwdwdddwldddwddddwlwdwdwddwwwwdwdldwdlwwdwdddwddddwlwwddwwddddwddddwddwwwwwwdwddddddddwdwdddwwddddwddwdddwwwddwdwwwdwdwwwwddwdwwdwwdwdwwwwddddddwwdddwwwdwdwddddwddddddwwwddlwdwdwddddldddddwdlddwdwwddddwdddldwwwdddlwwwwddwwdddwddwwddwdwwlwwdwdddddlwdwdwlwwwddwlwdwwdlwdwdwwdwdddwlwwdlwdwddwldwwwlwdwddwdlwddwdwdwdlddddwddwdwdwddddwlwlddddwddddddwddlwwwdddwdddddddwdddwwdddwwwddddddwddwddwddddddddddwdddlwddlddwwldddldwlddddwdwwwwwdwldwwdwdwwdwwddldwwddwddwdwddwwlllldddwldddddwwwwdddwwww",
+      "pair4_broad": "wddwdddwddddwddddwdddwwdddwwdddwdwdwdwdwdddwddddddddddldddwdwddwddddddddddwdddwwddlwddwwddddwwdddwdwdddwddddddddddddddddddddddwlwddwwdwdddwddwdlwdddwwdddldwdddwlwdwdddwddddddddwdddwddwwwlddddwdwddwddddddllwwdwwddwwdwdwwddwwdldwwddwlddwdlllwddddddddwdddwdwdwwddddddwwdlddddwddwddwwdddwwwddddwddddwdwwwwwwwddwddddddddwwlwwdwdwdddddddldwdwddwwdddddddddwddddddddddwddddwwwdwwdwddwdddwddddddwddddwwdwdwwwdddwwwddddddldlwdddddwdddwddddddddddddddddwwddwddddwwddddwdwldddwddddddddwldwwdddwdwdlddddwddwdwdwddwddlddwddwdddddddwdwdwdwwdddwwwdllwwldwddddddddddwwwwwddwdwddwwwlwwdddwddddwddwwwwdlwwwddwlwwddddddddddddwwwdwdwwdwwdddddwwddddddddddddwddddddddddddwddwwwdwddwwdddddddddddwdwwwdwlddwwwdddwddwwddwwdwwddwdwdwwlwwwwwddddwwddwwddddwddwdddddwwdlwdwwwdwddddwwdwwddwlwdddwwwwwwddwlwdddddddldddddwdddddwddldwwddwlwwdwwdddwddwwdwdddddddddddwwwdwwddwddddwdddddddddddddddwddwldwdwddwwddwwdwdwwddlwddwwwdwdddddwdddwdwwddwdddwwddddwddwwddwwdwwdddddwwdddwdwddddwdwdlddwddwdwlwldddwddwdwwdwdddddwwwdwwwwwdddwdldddddddwwwwdddddddddddlldddddwddwwldwwdwwwldwwdwwllwwwdwwdwwddddwddwddddddwlddddddwdwdwwwwddlwdddwddwdddddddwwddwdddwdwwdddwdwdwwwddldddddwddwddwddwddddwdwwwwwwdlddddddwwdwwldwdddddddwwdwwwdlwldddddddddwdddddwwdwdwdddddddwwdwwldwddddwdddddwddddwwwdddwlldddwdddddddwddwdddddwwddwwddlddddddwdddlwwdddddlldwdddddwddwddddlddddddddwdwwdwwddwdlddddddwdwwlwddwldlwdlwwddwddwdwlwlwdwwddlwwldwwdwddwddddddwdwwdwddwddddwwddwdwddwwwdwddwddwddddwwdddddddwwdddwdddwddddwwwdwwwllwwwddwdwwddddddwddwddwlldwwwwdddlddddwdddwwddwwdddwwwddwdddwwddwdddwdwwddlddw",
+      "pair5_narrow": "ddwdddwwdwdddddddwdwwwwwwdwdddwwwdldwwddwwldddwwdddlwwddwdwdwwwdwddddwdlwwdwwwwlddlwwdwlddwdddwdlwdwdddwddwdddddwdddddwwdwdwddwwdddwdddddwwdddwdwwlwwdddwwwdwddddwddwdwwlddddwddwwwwwldwlwwdlllddddwwdwdwdwddddlddddwwwdddddlwdddwwwddwwdddwwwlwlwdwwddwdddddwwwdwdddwddddddwldddwwdwdwwdwwwwdddddwdddddwddwwwdwddwdddwwddlwlwlwdddwddwwwdwdddwwwddwdwdwddddwwwddddwwdddwddddwwddwwdddwwwdddddwddddwdddwwwwwwwwdwwwwdwwwddwwwwddddldlddddwdddddwwlddddwwddddddwddddwdddddwwwdwlwldwwdddddddwlwdwddwlwwwwwddwldwddwlwldwdlwwdwwddlwwwllddwwwdwdwdlldwwwwdddddwdddddwwwwdwdwdwwwdwwwdwwdwdwldddwwdddwwwddwwwddwwwwddwdddddwdddwwdddddwwwddddwwwwdddddddwwwdddwwwdddddwddwwdwddwwdddwwddwdlddwddwdwwwdwdwdwdwdddwwddddwddwdwddlddwlwwwwdwdwwwdddwdwddwddwdddwwddddwdddwddwddwwddwddddwlddwwwdddwddwwddwwwwdwwwwddddwdwwldwdwdwwwwwwdwddwwwdwdddwdddwdwwddddddwwdwwdddddddwwdddwddddddddddwwddddddddddwwwdddwwwwddlwwwdwwddddddwdwwddwwddwddwdddddwwddwdddddwldwwlddwddwwwdwddwlwddwddlwdwwwwwwdwwwwdwdwdwdwdldlwwddwdddddwwwwwdwdwwwdwddwdwddwlwdwddwdwwlddddwdddwwwddwwdwdddwwdddwwdwldwdddwdwddldwdwwwwwwdlddwddddwwdwwwdwwdwddwwwwdwdddddddddddwwwwwdwddwdddwdwwdwddwddwdwwwdddlwwwdddldwwdddddwdldlwwwdddlwwwwwlwdwdlwwddddlwdwddwwwldddwddwddwwwdddwddwdddddddddwdddldddwdddddwdddddlwdwdwwwwdldwwddddwwdwdlwldldwwwwdlwwwdddldddwwdwwdwdwdddwlwlwddwlddwdlwdddddlwddddddddwlwddlwddlwddwwwddwdwwwwwdwwwwwdddwddwwddwwdlwwlwwwdwdwwwdddddwwddddddwddddwdddwwlwdwddwdlwwdddllddddwdddwddwdwwdddwwdwdwdwwdwddwwwwlwwdddddwwdwdddwwwlwdddwldddwwdddldddwldwwddwdwlddddwdwwwldddwdwddddwlwdwdwwwdd",
+      "pair5_broad": "dldwdwldwddwwwdwddddldwdddwldddwdwdwwwwwwddlwlwwddwwdwwdwwwwwwddwddldddwwdddddwdddlwdwwlwwdwdwddwdwwddddddwwwddddddddddddwwwddwdlwwwwdwddddldddwwwwwllddlwdwwddwlldlwwldwdddlwdwdwlwlwdwwwdwdldddwddwddwwlwwdwwwdwddwdwwdwwwdwddwwwdldwldwddwddwwwddwwdldwddwwwwwdwdwdddwdddwwdwwwwddwwwdwlwdwwddwwwwwddlwwwwdwwddddddwddddwlwwwddwwddwwwdwwwwwwdddwwddwddlwwwwdddwwddwddwdddddwdwwdddwddddddddwddlwdwwwddwwwdwwwwwwwdddddwwdddwdddllwddddwddldddwdwdwdwlddwwwdddwwwddddddwdddwwddwdddddlwwdwddwdwddlddwdwwldwwddwdlldlddwdwwwwdlddwlwddwwdwwwwdwwddwwwdwdwwdddddwwdwwlldddwdwdddwlwlddwdddddwdwdldwwlwwdwwdwddddddwwddddddwwwwwwddwwwddddddddwdlwddddwdwdddddlwwdddwdwddldwdwwwdwldddddddwddwwdwwddwlwwdwdddwdwdddwdwwlldddwldlwwdwwlldwwwddwdwdwddddldddddddwdddldddllddwdwwdwddwddddwddddddwdwwwdlwdwddwddwlddddwdwdwwdwwwwdwddwdwddwwdldwwddwwwwdwdwddddddwwddldddwwlddddwdwdwddddwwwwddddwddwddwdwwwwdwwwlwdlwdwlwdwdwlwwwdlddlwddwddddwddwdwdddwddwwwlwwwwddwwwlwldddwwwdwwwdwwwldwdddwwdwwdwdwdwwddwddwlwlwddwddddwdwwdddwwdwwwdwdwwddddwddwlwdwddddwdwlwwwlwdwdwdwwldwwwdwwwdwdwdwddwdwlddwddddwdlddlwdwwwwdddlllwdwdddwdwdwddwdddddwdwwddwddddddwwwdlwdwwwwwdlwddwdwddwwwwwddddddddddlwwdwwdwdddwwwlwdlwwwdldwdwdwwdwwwwdwddldlwwddwwwwwwldldwddddddwdwdldddddlddddddwdddwdddldlwwdwdwwwddwddwwddddwdwddwlwwdwwdwwddlwdwdwddllwwddddddddwwdddwwdddlddddwwddwdwdddwddlwwwdwlldwldwwddlwlddlwwwwwwwdwdwddwlwwwdwdddwwwwwwddddwwdddwddwwwddwddddwdldddwwdwdwdddwddddwwwwwldddwllwdwddwwwddwldwwdddwwwwddwwdwdwdwdwlwddwddddwwlddlwwldwwddlddddwddwwdwldwddwlwwdddlddwwwwddwddddwwwdlldwdwd"
+    },
+    "familiar": {
+      "pair0_narrow": "wdlwlwddwlwwdldddddlwwwwlddddwllwdwwwldwlwddwdddddwlwwdddlddwwwdddddwdwwddwdwdldwdddddlwlwddwwwwwwwwwwldwwwddwwwdwldwddwwlwddddlddwdwlwddwddwdwdwddwdwwdwddwwwdwwdwwlddwdldwwldwdwlwddddwdwldwdd",
+      "pair0_broad": "lddwwddddldwlwdwddwlddddlddldwdwwldwdlwwlwwwwdddwddlwwdwdwwdwwddddwdddwwddlwdwddwdddddlwddwddwdwwdwwwwlwwlwdddwwlwdldddwwlwdldwwwddlwwwdwdwdwdwdllwwdwldwdlddwwlwddwddlwdddwlwwwdwlwddwddwwdwddw",
+      "pair1_narrow": "wdwdlwdwddwlwddwwwwwwwwdwwwwwddddwwwddwdddwwddlwdwwdwdddlwdddddwdwdwdwlddwddddddddddwddddwddwddddddwlddddwdwddwdddwwwdwddwwddwwwwdldwdwwddlwddwdwdwdwwdwwdddwddwwddddddwwwwlwddwddwwwwdddddwdlww",
+      "pair1_broad": "wwwdddwdddwdwdddwdwddldwdlwdwdwwdddwwwwwlwldwwddldlwdldwdwddddddwwwwdwdwdddwwlddwdddwwddddddddddddwwddwdddwdwdwddwdwdwddwwddwwddddddwdwdlwwwwwwddwwddwdwddlddwdddwddwwwwwwwdwddddwddddwddddwdldd",
+      "pair2_narrow": "wwdwdwdddlllldwddwdwdddlwwwwwdddwdwdwwdwlwlwdwddddwdwlwdddwldwddlwwdwlllwwlllwlddwwwddwwdwdwwwdddwddwwdwwdwlddwddwwldwdlwdwwdwwdddwddwdddddwwwwwwdwwwlwwwwlwdddwddwwdwwddlwwwwwdwwwdwddwwldddwld",
+      "pair2_broad": "wldlwwddwlwwdddwddldddldlwwdwdlddllwwwdlwwwllwwwwddlwwdwldlwdwddwdwwlwwlddwlldlddwlwwddwwwdwlwddlddldwdlwdwldlwdwllddwwddldwdwddddwddddwdddlddllddddwlwwwlwlddwdwlddwdwddddwdddwlddwddddddddwdww",
+      "pair3_narrow": "ddddwwwwddwddllwwdwwdddwwwdwwwddlwwldwddddwdlwwdwwdwldldwwdwwwdddwddwlwddddwddwwwdwwwlwwdwwwwwwwwlwwlwwlwdwwwlwwlwddwwddldwlwdwwdddddlwdwwddwdddwwwldwwddddwdwwddwdddwwwwwwwddlwwlwwwwdddwlwwdll",
+      "pair3_broad": "dddlwwddwwwdddwwdwdldwdwwdwlddwdlwlwdwwdddlwwdwlwlddldddwwwdwwddddwldwwwwwlwwddwlwwdwwwlwddlllwwwlddwwdwdllwdwdwdwdwdwwwddwwddlddwwldwwwddldldwddwwwwdwdlwdddwdddwlwwlwdwwwwddwwwdwlddddddldddww",
+      "pair4_narrow": "ddwdwdwddwdwdddddwwwwwddwdddwwdwdwddddwddwwddlddwddwldwdwwdwdddwwdwwdddwwdddwwwwwwdwwwddddddllwddwddwdwwwdddddwddwwwwwwwlwwwwwwldwdddllwdldwdwdddddwwdwddlddwdwwddwddwwlwddwwddwwwlwddwdwwdwwddd",
+      "pair4_broad": "dwddwwddwdwddddwdddddwddwdwdddddddwwddwlddddddddwddwdwddddddwddwdwddwwwdddwwwdwwdwdddddwdwdwdwdldwwddlddddwwwwwddwddddwdlwwlddwwwdwwdddddwwwdwdwdlddddwwwwdddddwwwdddddlddwdwddddwdwwdddddwddwld",
+      "pair5_narrow": "lwwddddwdddwwwddwdwwwddwwwddwwddwddddddldwdwwwdddwdddlwddddwwddddwlwwdwwwwddwwdddddddwwwwwdddwdwldwwddddwdwddwwwdwdwdwwwwdwwdwddwdwdddwwwdddwddwddwdwwwwwdwddwlwdwwddwwwdwlddwwdddddwdwwwdddddww",
+      "pair5_broad": "dddwdwddwddwddwdwwwdddwdwdwlwwddddddwwddlddwwwddlwwdwdwdwwwlwdddwddwdwwddwwwddwwddllddwwwwddlddwdddwdddddwdddwwdddlddwwwdwlwddddddwwlwdddddwwlwddwwdwlwwwdwddlwlwlwddwwwdlwwddwdwwddwwwwlwwlwwwd"
+    },
+    "demo": {
+      "pair0_narrow": "dwlwdwdwdddddwdddwddwddldddllwwddlwdwwddwdlwdldwdwwddddwdwwddwwddwwdwwlllwwdllwlwdwwdddwwdwdwlwdwddwlwwdwlwwwwwdwdddwlwdwdwldddl",
+      "pair0_broad": "ddlwwwddddddlddwdwwwwlwlddwdddwwdlddwddlwlldlddwldwdwddwwdwwllddwdwwwwlwdwwdldldwddwdwdwwwddwdldddwdwlwdlddwwwwlllddwdldwdwdwdld",
+      "pair1_narrow": "dlddwwddwdwdldddldlwdddldddlddwddwdwwdldwdddlddwdlldwwlldwwdwdddwwwwdldlllwwlwddwddldwdddddwwdwlwwwldwdddwdldwwwdddddwldwwwdwdll",
+      "pair1_broad": "lddddwwldddwddddddwddlddddwwdwwwdlwdddwdddwdwlddwddlwwdddwdwddwdwwwdldlwlwwdddddwddwddddwdwddlddwwdldwdddddwwddddddwwdlwwlwddddd",
+      "pair2_narrow": "dwdwdwddddlwlwdwdwwwldlddddddldwdwdddddwwdwddwwwwdldwdldwwlddddddwwdwdwwdwwddwddwwdlwdldddwdwllwlddldddddllwldwwwlldwlwwwdllwwdl",
+      "pair2_broad": "dldllwwlddldldddwdlwwdwlldwwwldwldwwldwdwdwdddldlwwdwdlddwwdlwddldlwwwwwlddllddddddwddddwlwdwdlwldlwdwdlwdddwdwwdlddllwdwldwwddw",
+      "pair3_narrow": "ddwdlwdwwllwlddddddwwdwwwwwlwwdddldwwlldwlldlddwddwwwwddwwwwwwlwlwwdwdlwwwwddwdlwddlwdddwwddwwlwdwwwddlllwddlwwdddwwddldwwlwddll",
+      "pair3_broad": "wwdwdwddddwwdlwddwwwdddwddwldwwdllwwwddwwwwlwddlwdwwwddddwlwlwddwddwwwdllwwddddddddlwdwdwldwwdwwdwdldddwwwdwwwdldwldddldddwdwldw",
+      "pair4_narrow": "wdddlwddwlwlwddwlwldddddwlwdddwddwwlddwdwlddwwdwddwdwddddwldddddwwldwlwwwdwddwdwwddwddwdwdddwdwwwdldlwdwwdlwllwdldwdldldlwldwdwd",
+      "pair4_broad": "ddddddddldwldddwdddwddddddwddlwdwwwwwlwdwdddwddlddwdddlwdwdwwdddwwwdldlwdlwdddddddddlddlddldwdwddddwdddwddlwddllddldddddwdwwdwdd",
+      "pair5_narrow": "dddddddwddwwdwddlwlwwdwdddwwwdwddwllwwwdwwwdlddwwllwwdlddwlwwdwddlwwwldwwwdwldwwdwdwdwlddwdwddddwwwddwdlwddwwddlddddldwwwwwlwddl",
+      "pair5_broad": "dddddwwldwdwwddlwwwwwdwwddwdddwwddwdldwdlwlwllldwdwdwwdwwwwdwddwwdwlwwwddwwwwwwdwldlwwdlwwwdwdlddlwwdwdwlddwldlwlwldlwldddldwdwl"
+    }
+  }
+}

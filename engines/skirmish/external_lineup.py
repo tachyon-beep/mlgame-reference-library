@@ -1,0 +1,210 @@
+"""Optional live adapter for one externally trained Gymnasium replica and its initialization.
+
+Embedded replay descriptors can be validated without the experiment files or Gymnasium.
+Only the use of a network (including replaying it) requires NumPy.
+"""
+
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+
+from policy_packs import load_policies, policy_path
+
+
+TYPE = "numpy_tanh_v1"
+REPLICA_SEED = 516101
+CHECKPOINT_SHA256 = "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef"
+EVALUATION_SHA256 = "c1a0274de17157903222becc5e42d8f6e97aea5827be86a15c6304119f44e55d"
+REFERENCE_PACK_SHA256 = "637a2c9b35372d16402df9f9c60e7934fb2cbb80b366fb8b0a2fa7aae43a19af"
+PARAMETER_DIGESTS = {
+    "initial": "b45f381a2393ef62e8c3c35b2bd6ab99fbe585c3ef9afbe4ce9ed1fbdef45453",
+    "trained": "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3",
+}
+RESULTS = Path(__file__).resolve().parent / "experiments" / "external_gym" / "results"
+DESCRIPTOR_FIELDS = {
+    "type",
+    "rules_version",
+    "replica_seed",
+    "stage",
+    "checkpoint_sha256",
+    "parameters_sha256",
+    "parameters",
+}
+SLOTS = 48
+
+
+def _runtime():
+    try:
+        import numpy as np
+        from experiments.external_gym.actor import MaskedActor
+    except ImportError as exc:
+        raise ValueError(
+            "The Gym lineup and its replays require NumPy. Install it in this Python environment with "
+            "python -m pip install numpy (tested with 2.5.5)."
+        ) from exc
+    return np, MaskedActor
+
+
+def _parameter_digest(parameters):
+    source = json.dumps(parameters, allow_nan=False, separators=(",", ":")).encode()
+    return hashlib.sha256(source).hexdigest()
+
+
+def _vector(data, length):
+    if type(data) is not list or len(data) != length:
+        raise ValueError("Invalid network parameter dimensions")
+    result = []
+    for x in data:
+        if type(x) not in (int, float) or abs(x) > 1_000_000 or not math.isfinite(x):
+            raise ValueError("Invalid network parameter value")
+        result.append(float(x))
+    return result
+
+
+def from_descriptor(document):
+    """Construct a v5 model solely from a bounded JSON descriptor embedded in the replay."""
+    if type(document) is not dict or document.keys() != DESCRIPTOR_FIELDS or document["type"] != TYPE:
+        raise ValueError("Unsupported network descriptor")
+    if type(document["rules_version"]) is not int or document["rules_version"] != 5:
+        raise ValueError("Network descriptor requires rules v5")
+    seed, stage = document["replica_seed"], document["stage"]
+    if type(seed) is not int or not 0 <= seed < 2**53 or stage not in ("initial", "trained"):
+        raise ValueError("Invalid network training stage or replica seed")
+    for key in ("checkpoint_sha256", "parameters_sha256"):
+        value = document[key]
+        if type(value) is not str or len(value) != 64 or re.fullmatch("[0-9a-f]{64}", value) is None:
+            raise ValueError("Invalid network provenance digest")
+    raw = document["parameters"]
+    if type(raw) is not list or len(raw) != 3 or type(raw[0]) is not list or len(raw[0]) != 32:
+        raise ValueError("Invalid network parameter dimensions")
+    parameters = [[_vector(row, 16) for row in raw[0]], _vector(raw[1], 16), _vector(raw[2], 16)]
+    checksum = _parameter_digest(parameters)
+    if checksum != document["parameters_sha256"]:
+        raise ValueError("Network parameter digest differs")
+    if (
+        document["checkpoint_sha256"] == CHECKPOINT_SHA256
+        and seed == REPLICA_SEED
+        and checksum != PARAMETER_DIGESTS[stage]
+    ):
+        raise ValueError("Network stage does not match the identified frozen replica")
+    np, actor_class = _runtime()
+    actor = actor_class(parameters)
+    for weights in actor.params:
+        weights.setflags(write=False)
+    return NetworkPolicy(np, actor, seed, stage, document["checkpoint_sha256"], checksum)
+
+
+class NetworkPolicy:
+    rules_version = 5
+
+    def __init__(self, np, actor, replica_seed, stage, source_sha, parameters_sha):
+        self._np = np
+        self._actor = actor
+        self._replica_seed = replica_seed
+        self._stage = stage
+        self._source_sha = source_sha
+        self._parameters_sha = parameters_sha
+
+    def rng(self, derived_seed):
+        """The caller already included match seed and seating in this seed."""
+        return self._np.random.default_rng(derived_seed)
+
+    def descriptor(self):
+        return {
+            "type": TYPE,
+            "rules_version": self.rules_version,
+            "replica_seed": self._replica_seed,
+            "stage": self._stage,
+            "checkpoint_sha256": self._source_sha,
+            "parameters_sha256": self._parameters_sha,
+            "parameters": self._actor.export(),
+        }
+
+    def _score(self, game):
+        if game.rules_version != self.rules_version:
+            raise ValueError("The Gym network lineup requires rules v5")
+        actions = game.legal_actions()
+        if not 1 <= len(actions) <= SLOTS:
+            raise ValueError("Expected a live decision within Gymnasium's 48-slot limit")
+        # Gymnasium converts the public matrix to float32 before this actor promotes it
+        # to float64. This round-trip matters for replay and same-state probabilities.
+        features = self._np.zeros((SLOTS, 32), dtype=self._np.float32)
+        features[: len(actions)] = [game.features(action) for action in actions]
+        mask = self._np.zeros(SLOTS, dtype=self._np.int8)
+        mask[: len(actions)] = 1
+        _, _, _, probabilities = self._actor.forward({"features": features, "action_mask": mask})
+        choices = [{"action": action, "probability": float(p)} for action, p in zip(actions, probabilities)]
+        return actions, probabilities, choices
+
+    def distribution(self, game):
+        return self._score(game)[2]
+
+    def decision(self, game, rng):
+        actions, probabilities, choices = self._score(game)
+        if len(actions) == 1:
+            return actions[0], choices
+        slot = int(self._np.searchsorted(self._np.cumsum(probabilities), rng.random(), side="right"))
+        return actions[min(slot, len(actions) - 1)], choices
+
+
+def _read_checked(path, expected):
+    try:
+        source = path.read_bytes()
+    except FileNotFoundError as error:
+        raise ValueError("The Gym lineup requires its bundled checkpoints and evaluation. "
+                         "Use the demo bundle with the optional Gym lineup.") from error
+    if hashlib.sha256(source).hexdigest() != expected:
+        raise ValueError(f"{path.name} differs from the frozen Gym lineup")
+    return json.loads(source)
+
+
+def load_lineup():
+    """Return the v5 linear Reference, both Gym stages and reference-perspective catalog rows."""
+    _runtime()
+    actors = _read_checked(RESULTS / "actors.json", CHECKPOINT_SHA256)
+    report = _read_checked(RESULTS / "evaluation.json", EVALUATION_SHA256)
+    if actors["rules_version"] != 5 or report["checkpoint_sha256"] != CHECKPOINT_SHA256:
+        raise ValueError("Gym evaluation does not describe the selected v5 checkpoint")
+    if hashlib.sha256(policy_path(5).read_bytes()).hexdigest() != REFERENCE_PACK_SHA256:
+        raise ValueError("The Gym lineup requires the v5 Reference used in its held-out evaluation")
+    models = {"reference": load_policies(rules_version=5)["reference"]}
+    catalog = {
+        "lineup": "gym",
+        "rules_version": 5,
+        "replica_seed": REPLICA_SEED,
+        "study": {
+            "replica_seed": REPLICA_SEED,
+            "training_games_per_replica": 3072,
+            "held_out_layouts": len(report["layouts"]),
+        },
+        "reference": {"id": "reference", "label": "Reference"},
+        "opponents": [],
+    }
+    index = report["replica_seeds"].index(REPLICA_SEED)
+    for stage, label in (("initial", "Initial weights"), ("trained", "Trained weights")):
+        params = actors["actors"][str(REPLICA_SEED)][stage]
+        models[stage] = from_descriptor(
+            {
+                "type": TYPE,
+                "rules_version": 5,
+                "replica_seed": REPLICA_SEED,
+                "stage": stage,
+                "checkpoint_sha256": CHECKPOINT_SHA256,
+                "parameters_sha256": PARAMETER_DIGESTS[stage],
+                "parameters": params,
+            }
+        )
+        result = report["metrics"]["reference"][stage]["per_replica"][index]
+        catalog["opponents"].append(
+            {
+                "id": stage,
+                "label": label,
+                "games": result["games"],
+                "wins": result["losses"],
+                "draws": result["draws"],
+                "losses": result["wins"],
+            }
+        )
+    return models, catalog

@@ -1,0 +1,274 @@
+{
+  "checkpoint_sha256": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+  "rules_version": 5,
+  "layouts": [
+    720000,
+    720001,
+    720002,
+    720003,
+    720004,
+    720005,
+    720006,
+    720007,
+    720008,
+    720009,
+    720010,
+    720011,
+    720012,
+    720013,
+    720014,
+    720015
+  ],
+  "match_seed_base": 311000000,
+  "stride_per_layout": 1000,
+  "pairs_per_layout": 12,
+  "replica_seeds": [
+    516101,
+    516103,
+    516107
+  ],
+  "raw_order": "Within each replica/stage string: layout then match seed then learner side 0,1. w,d,l from learner perspective.",
+  "metrics": {
+    "reference": {
+      "trained_minus_initial": {
+        "gain": 0.1584201388888889,
+        "ci95": [
+          0.10026041666666667,
+          0.21788194444444445
+        ],
+        "per_replica": [
+          0.13932291666666666,
+          0.13151041666666666,
+          0.20442708333333334
+        ],
+        "per_layout": [
+          0.125,
+          0.1597222222222222,
+          0.3402777777777778,
+          0.13194444444444445,
+          0.1388888888888889,
+          0.08333333333333333,
+          0.16666666666666666,
+          0.18055555555555555,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.18055555555555555,
+          0.13194444444444445,
+          0.2222222222222222,
+          0.10416666666666667,
+          0.16666666666666666,
+          0.06944444444444445
+        ]
+      },
+      "initial": {
+        "games": 1152,
+        "wins": 47,
+        "draws": 760,
+        "losses": 345,
+        "score": 0.3706597222222222,
+        "interaction_counts": {
+          "learner_decisions": 52932,
+          "forced_decisions": 3192,
+          "discretionary_decisions": 49740,
+          "decisions_with_padding_masked_out": 52932,
+          "invalid_actions": 0,
+          "external_truncations": 0,
+          "complete_games": 1152
+        },
+        "per_replica": [
+          {
+            "games": 384,
+            "wins": 11,
+            "draws": 252,
+            "losses": 121,
+            "score": 0.35677083333333337
+          },
+          {
+            "games": 384,
+            "wins": 19,
+            "draws": 251,
+            "losses": 114,
+            "score": 0.3763020833333333
+          },
+          {
+            "games": 384,
+            "wins": 17,
+            "draws": 257,
+            "losses": 110,
+            "score": 0.37890625
+          }
+        ],
+        "coded_outcomes": [
+          "ldldwdddldddlldlldlldldldllllddddlddddddldlddddlldllldlllwdldddllwldddlldddllllllddddddddddldddddddldldlddldddllddlldddldddddddldlddwlddldlllldddlllddldllldddddddddlldddwdddldwdlddddldddddddldlddlldlwlddddlddldddwlddddllllddlldddlddllddddddddlllllddddlddldlddddddlddddldddddddldlldllddddlddddlldddwdddldddwdwldddddddldddddldddddddddddddldlddlddllllllddddddldlddddddlddddddddddddlddddd",
+          "ddwlddddllddddddlwddldldldlldddddddddldddddddddddlllddllllldddddlwlddldldddldldldlddddwddddllwllddllddddldlldddddddddddldddldldldddddwldddlddldllddlddwdlldddddlddddldllddddlddddlddlldddddlddddddlllwddddddddddldddwdldddddwddllldddlddlddlddwllddldlldddddddddddlldldwwwldlwddddlddlldllddwddlddddllllddldlddllldlddlddddllwdddldddddldddddddddldddldddldlwdldddldldldldddddldldldlddlddldwdld",
+          "dlwwddddddddddwdwlddddddddlwdlddldddllddddlddldldldlwddldldwldlddllldldllddldldldddddldddddlldllddllddddlddllldddddllldlddddllldddddlddddwdddldddwdldwddllddlllddddddddlldddlddldllddldlldlddddlddldldldddddldlllddddldldddllddddddlddddlddddddddddllldldlddddldddddddlwdldldllddddldldldddddlddddlldwdldddldddddllldddddddddddlddlwddlddldlldddldwlddddddlddddddddddlddddwwlddddlldddwddddddddd"
+        ]
+      },
+      "trained": {
+        "games": 1152,
+        "wins": 260,
+        "draws": 699,
+        "losses": 193,
+        "score": 0.5290798611111112,
+        "interaction_counts": {
+          "learner_decisions": 55030,
+          "forced_decisions": 2345,
+          "discretionary_decisions": 52685,
+          "decisions_with_padding_masked_out": 55030,
+          "invalid_actions": 0,
+          "external_truncations": 0,
+          "complete_games": 1152
+        },
+        "per_replica": [
+          {
+            "games": 384,
+            "wins": 69,
+            "draws": 243,
+            "losses": 72,
+            "score": 0.49609375
+          },
+          {
+            "games": 384,
+            "wins": 57,
+            "draws": 276,
+            "losses": 51,
+            "score": 0.5078125
+          },
+          {
+            "games": 384,
+            "wins": 134,
+            "draws": 180,
+            "losses": 70,
+            "score": 0.5833333333333334
+          }
+        ],
+        "coded_outcomes": [
+          "ddddwdddldddwdddwddddddddddwdwwdlddwldlwldldddwwwldddwwlwwwdwddwwldddlddddddddlddlddddddddddddddddllllwdldddlddddwldldlllwddddldlldddddldwdddldddwwddddwdlwdddddddlddwdldwddlddldwwddddlwdddlllwldddddddddddlldwlwddddddlwddwlwlddddwwwwddlddlwddddlldddddddddddddddldwlllddllddddddwldddddddlddwwdldwdddddwdddllwwwdwlddwdddddwddlwddldddwwdddwddwwdlddddllwldddwldwdldddwddwdwddwddldldddlwddl",
+          "dlddddddddddddlddddddlddddlwddddddlddwwwddlddddddddlwdwwwdlwwdlddldwwwdwddwddddldwdddwdddddddlldldldddddlldddddddwddddwwdldwddwldwdddldddldldwdlddwlddddddddlwdwwddddldldwwddldlddlwddwddwdwddwdddddddwdddddddddddddlldwdldllwdwwddddddlddddwdddddldddlddldwdwwdwddddddddddddldddddddddwdddwdddddddwddwlddldddlddddddddddddddlwddddddddwdldddddddwdddwddddwlwdddddddddlddddlddldlddddddlddwdwddd",
+          "wdldwddwldwdwwddwldwwddwddlwddddwlwwdllddwlwddddldwdlwwwwwdddddwwwdwdwlldwldwldldwwwldlddllwlwdddwdlwldwwwdwdwwdldddldwlwddlwdlwwwdldwddwddllldddldwwwdlwlldwddldlwddwlwddwdlwdlwlwwwlwwwlwldwdwwdwddwdwwdddlwwwdwddlwddddwddwdlldlwlwdwddlwwddwdddwwdwdddwdwwddddlddwdwwdwwdddwddwdddwdddlddddlddwwdwwwwdwwwdwddwwddlddddddwdlldddwwddddwldddlwwwllllwddwddwddwdwdldwlddwddldlllwlwdddwwdddwwdd"
+        ]
+      }
+    },
+    "veteran": {
+      "trained_minus_initial": {
+        "gain": 0.1111111111111111,
+        "ci95": [
+          0.0681423611111111,
+          0.15494791666666666
+        ],
+        "per_replica": [
+          0.11197916666666667,
+          0.09765625,
+          0.12369791666666667
+        ],
+        "per_layout": [
+          0.1388888888888889,
+          0.1111111111111111,
+          0.19444444444444445,
+          0.0625,
+          0.08333333333333333,
+          0.05555555555555555,
+          0.09722222222222222,
+          0.1388888888888889,
+          0.11805555555555555,
+          0.10416666666666667,
+          0.027777777777777776,
+          0.1111111111111111,
+          0.125,
+          0.14583333333333334,
+          0.0625,
+          0.2013888888888889
+        ]
+      },
+      "initial": {
+        "games": 1152,
+        "wins": 23,
+        "draws": 495,
+        "losses": 634,
+        "score": 0.2348090277777778,
+        "interaction_counts": {
+          "learner_decisions": 45180,
+          "forced_decisions": 3941,
+          "discretionary_decisions": 41239,
+          "decisions_with_padding_masked_out": 45180,
+          "invalid_actions": 0,
+          "external_truncations": 0,
+          "complete_games": 1152
+        },
+        "per_replica": [
+          {
+            "games": 384,
+            "wins": 7,
+            "draws": 160,
+            "losses": 217,
+            "score": 0.2265625
+          },
+          {
+            "games": 384,
+            "wins": 7,
+            "draws": 174,
+            "losses": 203,
+            "score": 0.24479166666666669
+          },
+          {
+            "games": 384,
+            "wins": 9,
+            "draws": 161,
+            "losses": 214,
+            "score": 0.23307291666666669
+          }
+        ],
+        "coded_outcomes": [
+          "lllllldldddllldllllwlddlddllllldllllldldldlddlldlldllllllllldllllllldlllddllddllllldldddddllldddlllllldddwllllldddllwldlllddlllllldldldlllddldlllddlldlwlldddlllllddlddddllddddldldlllldllllldlddddldllddllllllllldlldlllldwldwldldlllddlllllllldlddddddddddddddddldddlldllllllddddldwlldllddllddlldlldlllllldldlldldlddldlddlddllllddddldldlldddddddlddllddllddddldllddldllllllddlddddldllllldd",
+          "dlllllddddddllddllllllllwdllllldddlllwlllllldldddldldllldlddlllldllldllwldwdldldldldddldddllllddddllllddldllddllddldwllllldddlllldlddldlldlldddldllldldlllddllllldddddddllldlldlllddddldlldlldldlddddlddlllddllddddlldllllddllllldddlldllllllddlddddwldddldldddddddldldllldllldldldldllldlldddlldldllllldlddlllllldldddddlllddllddllddllllldlllwddddldlddlddldldddldllddldlldllddlldddllddddlddl",
+          "lllldllldlddldddwddlldldldllldlllddlldllldldldddllllllllldllllllllllwdldllddldllddlwdldlddddllldlllllldldldlddllllldlllldwddllldlwdddddlllddllldlldlddllllllwdldddllldllddlldldldllwlldllddlddllddldlddldddllldldddldllldldddddldddddlllldlllldllddllldlddddddlldddllddddllllldddllllddddldldlllddllddllldlldddddlldwldddlddlldddlllldlllllllllddlldlldldlldlldllddlllllllllllldddldlllldlwdddld"
+        ]
+      },
+      "trained": {
+        "games": 1152,
+        "wins": 79,
+        "draws": 639,
+        "losses": 434,
+        "score": 0.3459201388888889,
+        "interaction_counts": {
+          "learner_decisions": 50032,
+          "forced_decisions": 3268,
+          "discretionary_decisions": 46764,
+          "decisions_with_padding_masked_out": 50032,
+          "invalid_actions": 0,
+          "external_truncations": 0,
+          "complete_games": 1152
+        },
+        "per_replica": [
+          {
+            "games": 384,
+            "wins": 24,
+            "draws": 212,
+            "losses": 148,
+            "score": 0.33854166666666663
+          },
+          {
+            "games": 384,
+            "wins": 16,
+            "draws": 231,
+            "losses": 137,
+            "score": 0.34244791666666663
+          },
+          {
+            "games": 384,
+            "wins": 39,
+            "draws": 196,
+            "losses": 149,
+            "score": 0.35677083333333337
+          }
+        ],
+        "coded_outcomes": [
+          "ddddlddddddlllddddldlddllddlldwdddldlllllllldldllldldllwdlllddwldwdlwllldlddlldlwlllddldddddddddldlllddllddllddlddddlllldldddllwddlddddddlwldddldldllddwllldlddldlldldddddldllllwdlldddlwdlwddllddlldldddldddddllddddddldldddddldlddlddwddllddllddllddddddldddddldllddddlddllldlddddwllddldddlldwldllddwddwdlwllwdlldldddddlddwddwllddlddddddlddlldllwldllldlldldddldddddldllldwlddddldwdddddldd",
+          "ddddldldddddllldldlldldlldddlddddwldddldllllddlldlldldllwdddldwddldlddllllldddlllddldlddddddwlddldlddldlddllddwdwdldldldlldllddddddldldldllllldlwlldlwwlllddllddddwddldlldddwdwdddlldldlldlddddldddldldldddddddddldddlddllddlldwdddddlddlddldlddddddldddddddlddddldlddlddlllldldddddlddlddddddlddlldldllddldllllldlldddldlddwlddlddlldddlldldldddddllwddddddllddddldldddddddddldddwdlddddldddddd",
+          "ldldldddddddddlddlwdddddddlwdlddddllwlwldddddldddlldddwdllldldddllddddllwdlllwdlwldddwlddlddlldlldllddlddddddlddllllllwllwdlddlldlllllddldldwlldddwllwwllddlldldddllldddllwwlldllddlwdllddddllwwlddddlllwllddddlldlddllwdddddlddlddlldldllllldllddlddwddlddldldlwwlddddddddllllddddlwlddlllddwldwddldlldwlldwdddldwddddddlddlwdldlllddlddldldlddllwlllllwdldlwdddldddwldddwlddlddllldwwddddddddd"
+        ]
+      }
+    }
+  },
+  "primary_passed": true
+}

@@ -1,0 +1,1654 @@
+{
+  "rules_version": 5,
+  "policy_file_sha256": "5e4b96ba18637a527fd8dc58c03489122198f5642aa05717e9b3bd69ad84441c",
+  "protocol_sha256": "5705ebf973cc8d0e56f67071ac8d5af3672a250d31ae725b0cddeeba75383c40",
+  "selected_update": 11,
+  "opponent": "reference",
+  "workshop": {
+    "opponents": {
+      "rookie": {
+        "wins": 220,
+        "draws": 1906,
+        "losses": 946,
+        "games": 3072,
+        "win_rate": 0.07161458333333333,
+        "score": 0.3818359375
+      },
+      "regular": {
+        "wins": 807,
+        "draws": 1768,
+        "losses": 497,
+        "games": 3072,
+        "win_rate": 0.2626953125,
+        "score": 0.5504557291666666
+      },
+      "veteran": {
+        "wins": 1267,
+        "draws": 1617,
+        "losses": 188,
+        "games": 3072,
+        "win_rate": 0.4124348958333333,
+        "score": 0.6756184895833334
+      }
+    },
+    "contrasts": {
+      "regular_minus_rookie_win": {
+        "estimate": 0.19108072916666666,
+        "simultaneous_lower95": 0.16178385416666666,
+        "passed": true
+      },
+      "regular_minus_rookie_score": {
+        "estimate": 0.16861979166666666,
+        "simultaneous_lower95": 0.14453125,
+        "passed": true
+      },
+      "veteran_minus_regular_win": {
+        "estimate": 0.14973958333333334,
+        "simultaneous_lower95": 0.111328125,
+        "passed": true
+      },
+      "veteran_minus_regular_score": {
+        "estimate": 0.12516276041666666,
+        "simultaneous_lower95": 0.1005859375,
+        "passed": true
+      }
+    },
+    "passed": true,
+    "per_layout": {
+      "workshop-v1-890000": {
+        "rookie": {
+          "wins": 7,
+          "draws": 37,
+          "losses": 20,
+          "games": 64,
+          "win_rate": 0.109375,
+          "score": 0.3984375
+        },
+        "regular": {
+          "wins": 22,
+          "draws": 35,
+          "losses": 7,
+          "games": 64,
+          "win_rate": 0.34375,
+          "score": 0.6171875
+        },
+        "veteran": {
+          "wins": 23,
+          "draws": 38,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.359375,
+          "score": 0.65625
+        }
+      },
+      "workshop-v1-890001": {
+        "rookie": {
+          "wins": 1,
+          "draws": 47,
+          "losses": 16,
+          "games": 64,
+          "win_rate": 0.015625,
+          "score": 0.3828125
+        },
+        "regular": {
+          "wins": 15,
+          "draws": 39,
+          "losses": 10,
+          "games": 64,
+          "win_rate": 0.234375,
+          "score": 0.5390625
+        },
+        "veteran": {
+          "wins": 32,
+          "draws": 27,
+          "losses": 5,
+          "games": 64,
+          "win_rate": 0.5,
+          "score": 0.7109375
+        }
+      },
+      "workshop-v1-890002": {
+        "rookie": {
+          "wins": 11,
+          "draws": 28,
+          "losses": 25,
+          "games": 64,
+          "win_rate": 0.171875,
+          "score": 0.390625
+        },
+        "regular": {
+          "wins": 19,
+          "draws": 36,
+          "losses": 9,
+          "games": 64,
+          "win_rate": 0.296875,
+          "score": 0.578125
+        },
+        "veteran": {
+          "wins": 32,
+          "draws": 29,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.5,
+          "score": 0.7265625
+        }
+      },
+      "workshop-v1-890003": {
+        "rookie": {
+          "wins": 4,
+          "draws": 36,
+          "losses": 24,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.34375
+        },
+        "regular": {
+          "wins": 23,
+          "draws": 24,
+          "losses": 17,
+          "games": 64,
+          "win_rate": 0.359375,
+          "score": 0.546875
+        },
+        "veteran": {
+          "wins": 26,
+          "draws": 31,
+          "losses": 7,
+          "games": 64,
+          "win_rate": 0.40625,
+          "score": 0.6484375
+        }
+      },
+      "workshop-v1-890004": {
+        "rookie": {
+          "wins": 8,
+          "draws": 39,
+          "losses": 17,
+          "games": 64,
+          "win_rate": 0.125,
+          "score": 0.4296875
+        },
+        "regular": {
+          "wins": 18,
+          "draws": 33,
+          "losses": 13,
+          "games": 64,
+          "win_rate": 0.28125,
+          "score": 0.5390625
+        },
+        "veteran": {
+          "wins": 23,
+          "draws": 41,
+          "losses": 0,
+          "games": 64,
+          "win_rate": 0.359375,
+          "score": 0.6796875
+        }
+      },
+      "workshop-v1-890005": {
+        "rookie": {
+          "wins": 5,
+          "draws": 49,
+          "losses": 10,
+          "games": 64,
+          "win_rate": 0.078125,
+          "score": 0.4609375
+        },
+        "regular": {
+          "wins": 13,
+          "draws": 43,
+          "losses": 8,
+          "games": 64,
+          "win_rate": 0.203125,
+          "score": 0.5390625
+        },
+        "veteran": {
+          "wins": 24,
+          "draws": 36,
+          "losses": 4,
+          "games": 64,
+          "win_rate": 0.375,
+          "score": 0.65625
+        }
+      },
+      "workshop-v1-890006": {
+        "rookie": {
+          "wins": 7,
+          "draws": 41,
+          "losses": 16,
+          "games": 64,
+          "win_rate": 0.109375,
+          "score": 0.4296875
+        },
+        "regular": {
+          "wins": 14,
+          "draws": 40,
+          "losses": 10,
+          "games": 64,
+          "win_rate": 0.21875,
+          "score": 0.53125
+        },
+        "veteran": {
+          "wins": 25,
+          "draws": 38,
+          "losses": 1,
+          "games": 64,
+          "win_rate": 0.390625,
+          "score": 0.6875
+        }
+      },
+      "workshop-v1-890007": {
+        "rookie": {
+          "wins": 8,
+          "draws": 38,
+          "losses": 18,
+          "games": 64,
+          "win_rate": 0.125,
+          "score": 0.421875
+        },
+        "regular": {
+          "wins": 12,
+          "draws": 42,
+          "losses": 10,
+          "games": 64,
+          "win_rate": 0.1875,
+          "score": 0.515625
+        },
+        "veteran": {
+          "wins": 39,
+          "draws": 23,
+          "losses": 2,
+          "games": 64,
+          "win_rate": 0.609375,
+          "score": 0.7890625
+        }
+      },
+      "workshop-v1-890008": {
+        "rookie": {
+          "wins": 6,
+          "draws": 43,
+          "losses": 15,
+          "games": 64,
+          "win_rate": 0.09375,
+          "score": 0.4296875
+        },
+        "regular": {
+          "wins": 18,
+          "draws": 39,
+          "losses": 7,
+          "games": 64,
+          "win_rate": 0.28125,
+          "score": 0.5859375
+        },
+        "veteran": {
+          "wins": 22,
+          "draws": 39,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.34375,
+          "score": 0.6484375
+        }
+      },
+      "workshop-v1-890009": {
+        "rookie": {
+          "wins": 4,
+          "draws": 42,
+          "losses": 18,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.390625
+        },
+        "regular": {
+          "wins": 15,
+          "draws": 40,
+          "losses": 9,
+          "games": 64,
+          "win_rate": 0.234375,
+          "score": 0.546875
+        },
+        "veteran": {
+          "wins": 25,
+          "draws": 36,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.390625,
+          "score": 0.671875
+        }
+      },
+      "workshop-v1-890010": {
+        "rookie": {
+          "wins": 2,
+          "draws": 46,
+          "losses": 16,
+          "games": 64,
+          "win_rate": 0.03125,
+          "score": 0.390625
+        },
+        "regular": {
+          "wins": 17,
+          "draws": 34,
+          "losses": 13,
+          "games": 64,
+          "win_rate": 0.265625,
+          "score": 0.53125
+        },
+        "veteran": {
+          "wins": 23,
+          "draws": 36,
+          "losses": 5,
+          "games": 64,
+          "win_rate": 0.359375,
+          "score": 0.640625
+        }
+      },
+      "workshop-v1-890011": {
+        "rookie": {
+          "wins": 4,
+          "draws": 35,
+          "losses": 25,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.3359375
+        },
+        "regular": {
+          "wins": 19,
+          "draws": 34,
+          "losses": 11,
+          "games": 64,
+          "win_rate": 0.296875,
+          "score": 0.5625
+        },
+        "veteran": {
+          "wins": 26,
+          "draws": 37,
+          "losses": 1,
+          "games": 64,
+          "win_rate": 0.40625,
+          "score": 0.6953125
+        }
+      },
+      "workshop-v1-890012": {
+        "rookie": {
+          "wins": 2,
+          "draws": 41,
+          "losses": 21,
+          "games": 64,
+          "win_rate": 0.03125,
+          "score": 0.3515625
+        },
+        "regular": {
+          "wins": 20,
+          "draws": 34,
+          "losses": 10,
+          "games": 64,
+          "win_rate": 0.3125,
+          "score": 0.578125
+        },
+        "veteran": {
+          "wins": 23,
+          "draws": 34,
+          "losses": 7,
+          "games": 64,
+          "win_rate": 0.359375,
+          "score": 0.625
+        }
+      },
+      "workshop-v1-890013": {
+        "rookie": {
+          "wins": 4,
+          "draws": 48,
+          "losses": 12,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.4375
+        },
+        "regular": {
+          "wins": 11,
+          "draws": 43,
+          "losses": 10,
+          "games": 64,
+          "win_rate": 0.171875,
+          "score": 0.5078125
+        },
+        "veteran": {
+          "wins": 26,
+          "draws": 38,
+          "losses": 0,
+          "games": 64,
+          "win_rate": 0.40625,
+          "score": 0.703125
+        }
+      },
+      "workshop-v1-890014": {
+        "rookie": {
+          "wins": 6,
+          "draws": 37,
+          "losses": 21,
+          "games": 64,
+          "win_rate": 0.09375,
+          "score": 0.3828125
+        },
+        "regular": {
+          "wins": 11,
+          "draws": 41,
+          "losses": 12,
+          "games": 64,
+          "win_rate": 0.171875,
+          "score": 0.4921875
+        },
+        "veteran": {
+          "wins": 23,
+          "draws": 38,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.359375,
+          "score": 0.65625
+        }
+      },
+      "workshop-v1-890015": {
+        "rookie": {
+          "wins": 6,
+          "draws": 34,
+          "losses": 24,
+          "games": 64,
+          "win_rate": 0.09375,
+          "score": 0.359375
+        },
+        "regular": {
+          "wins": 17,
+          "draws": 32,
+          "losses": 15,
+          "games": 64,
+          "win_rate": 0.265625,
+          "score": 0.515625
+        },
+        "veteran": {
+          "wins": 23,
+          "draws": 34,
+          "losses": 7,
+          "games": 64,
+          "win_rate": 0.359375,
+          "score": 0.625
+        }
+      },
+      "workshop-v1-890016": {
+        "rookie": {
+          "wins": 5,
+          "draws": 42,
+          "losses": 17,
+          "games": 64,
+          "win_rate": 0.078125,
+          "score": 0.40625
+        },
+        "regular": {
+          "wins": 14,
+          "draws": 35,
+          "losses": 15,
+          "games": 64,
+          "win_rate": 0.21875,
+          "score": 0.4921875
+        },
+        "veteran": {
+          "wins": 33,
+          "draws": 26,
+          "losses": 5,
+          "games": 64,
+          "win_rate": 0.515625,
+          "score": 0.71875
+        }
+      },
+      "workshop-v1-890017": {
+        "rookie": {
+          "wins": 4,
+          "draws": 35,
+          "losses": 25,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.3359375
+        },
+        "regular": {
+          "wins": 24,
+          "draws": 23,
+          "losses": 17,
+          "games": 64,
+          "win_rate": 0.375,
+          "score": 0.5546875
+        },
+        "veteran": {
+          "wins": 30,
+          "draws": 34,
+          "losses": 0,
+          "games": 64,
+          "win_rate": 0.46875,
+          "score": 0.734375
+        }
+      },
+      "workshop-v1-890018": {
+        "rookie": {
+          "wins": 4,
+          "draws": 46,
+          "losses": 14,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.421875
+        },
+        "regular": {
+          "wins": 22,
+          "draws": 37,
+          "losses": 5,
+          "games": 64,
+          "win_rate": 0.34375,
+          "score": 0.6328125
+        },
+        "veteran": {
+          "wins": 24,
+          "draws": 36,
+          "losses": 4,
+          "games": 64,
+          "win_rate": 0.375,
+          "score": 0.65625
+        }
+      },
+      "workshop-v1-890019": {
+        "rookie": {
+          "wins": 8,
+          "draws": 35,
+          "losses": 21,
+          "games": 64,
+          "win_rate": 0.125,
+          "score": 0.3984375
+        },
+        "regular": {
+          "wins": 17,
+          "draws": 38,
+          "losses": 9,
+          "games": 64,
+          "win_rate": 0.265625,
+          "score": 0.5625
+        },
+        "veteran": {
+          "wins": 29,
+          "draws": 31,
+          "losses": 4,
+          "games": 64,
+          "win_rate": 0.453125,
+          "score": 0.6953125
+        }
+      },
+      "workshop-v1-890020": {
+        "rookie": {
+          "wins": 5,
+          "draws": 42,
+          "losses": 17,
+          "games": 64,
+          "win_rate": 0.078125,
+          "score": 0.40625
+        },
+        "regular": {
+          "wins": 19,
+          "draws": 35,
+          "losses": 10,
+          "games": 64,
+          "win_rate": 0.296875,
+          "score": 0.5703125
+        },
+        "veteran": {
+          "wins": 36,
+          "draws": 25,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.5625,
+          "score": 0.7578125
+        }
+      },
+      "workshop-v1-890021": {
+        "rookie": {
+          "wins": 4,
+          "draws": 37,
+          "losses": 23,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.3515625
+        },
+        "regular": {
+          "wins": 16,
+          "draws": 37,
+          "losses": 11,
+          "games": 64,
+          "win_rate": 0.25,
+          "score": 0.5390625
+        },
+        "veteran": {
+          "wins": 30,
+          "draws": 30,
+          "losses": 4,
+          "games": 64,
+          "win_rate": 0.46875,
+          "score": 0.703125
+        }
+      },
+      "workshop-v1-890022": {
+        "rookie": {
+          "wins": 4,
+          "draws": 38,
+          "losses": 22,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.359375
+        },
+        "regular": {
+          "wins": 17,
+          "draws": 41,
+          "losses": 6,
+          "games": 64,
+          "win_rate": 0.265625,
+          "score": 0.5859375
+        },
+        "veteran": {
+          "wins": 22,
+          "draws": 34,
+          "losses": 8,
+          "games": 64,
+          "win_rate": 0.34375,
+          "score": 0.609375
+        }
+      },
+      "workshop-v1-890023": {
+        "rookie": {
+          "wins": 2,
+          "draws": 46,
+          "losses": 16,
+          "games": 64,
+          "win_rate": 0.03125,
+          "score": 0.390625
+        },
+        "regular": {
+          "wins": 14,
+          "draws": 38,
+          "losses": 12,
+          "games": 64,
+          "win_rate": 0.21875,
+          "score": 0.515625
+        },
+        "veteran": {
+          "wins": 25,
+          "draws": 35,
+          "losses": 4,
+          "games": 64,
+          "win_rate": 0.390625,
+          "score": 0.6640625
+        }
+      },
+      "workshop-v1-890024": {
+        "rookie": {
+          "wins": 4,
+          "draws": 40,
+          "losses": 20,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.375
+        },
+        "regular": {
+          "wins": 20,
+          "draws": 36,
+          "losses": 8,
+          "games": 64,
+          "win_rate": 0.3125,
+          "score": 0.59375
+        },
+        "veteran": {
+          "wins": 29,
+          "draws": 31,
+          "losses": 4,
+          "games": 64,
+          "win_rate": 0.453125,
+          "score": 0.6953125
+        }
+      },
+      "workshop-v1-890025": {
+        "rookie": {
+          "wins": 5,
+          "draws": 38,
+          "losses": 21,
+          "games": 64,
+          "win_rate": 0.078125,
+          "score": 0.375
+        },
+        "regular": {
+          "wins": 26,
+          "draws": 28,
+          "losses": 10,
+          "games": 64,
+          "win_rate": 0.40625,
+          "score": 0.625
+        },
+        "veteran": {
+          "wins": 28,
+          "draws": 30,
+          "losses": 6,
+          "games": 64,
+          "win_rate": 0.4375,
+          "score": 0.671875
+        }
+      },
+      "workshop-v1-890026": {
+        "rookie": {
+          "wins": 7,
+          "draws": 45,
+          "losses": 12,
+          "games": 64,
+          "win_rate": 0.109375,
+          "score": 0.4609375
+        },
+        "regular": {
+          "wins": 16,
+          "draws": 41,
+          "losses": 7,
+          "games": 64,
+          "win_rate": 0.25,
+          "score": 0.5703125
+        },
+        "veteran": {
+          "wins": 19,
+          "draws": 43,
+          "losses": 2,
+          "games": 64,
+          "win_rate": 0.296875,
+          "score": 0.6328125
+        }
+      },
+      "workshop-v1-890027": {
+        "rookie": {
+          "wins": 8,
+          "draws": 32,
+          "losses": 24,
+          "games": 64,
+          "win_rate": 0.125,
+          "score": 0.375
+        },
+        "regular": {
+          "wins": 22,
+          "draws": 27,
+          "losses": 15,
+          "games": 64,
+          "win_rate": 0.34375,
+          "score": 0.5546875
+        },
+        "veteran": {
+          "wins": 23,
+          "draws": 34,
+          "losses": 7,
+          "games": 64,
+          "win_rate": 0.359375,
+          "score": 0.625
+        }
+      },
+      "workshop-v1-890028": {
+        "rookie": {
+          "wins": 4,
+          "draws": 39,
+          "losses": 21,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.3671875
+        },
+        "regular": {
+          "wins": 16,
+          "draws": 32,
+          "losses": 16,
+          "games": 64,
+          "win_rate": 0.25,
+          "score": 0.5
+        },
+        "veteran": {
+          "wins": 26,
+          "draws": 35,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.40625,
+          "score": 0.6796875
+        }
+      },
+      "workshop-v1-890029": {
+        "rookie": {
+          "wins": 3,
+          "draws": 32,
+          "losses": 29,
+          "games": 64,
+          "win_rate": 0.046875,
+          "score": 0.296875
+        },
+        "regular": {
+          "wins": 18,
+          "draws": 36,
+          "losses": 10,
+          "games": 64,
+          "win_rate": 0.28125,
+          "score": 0.5625
+        },
+        "veteran": {
+          "wins": 30,
+          "draws": 30,
+          "losses": 4,
+          "games": 64,
+          "win_rate": 0.46875,
+          "score": 0.703125
+        }
+      },
+      "workshop-v1-890030": {
+        "rookie": {
+          "wins": 3,
+          "draws": 47,
+          "losses": 14,
+          "games": 64,
+          "win_rate": 0.046875,
+          "score": 0.4140625
+        },
+        "regular": {
+          "wins": 14,
+          "draws": 44,
+          "losses": 6,
+          "games": 64,
+          "win_rate": 0.21875,
+          "score": 0.5625
+        },
+        "veteran": {
+          "wins": 29,
+          "draws": 32,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.453125,
+          "score": 0.703125
+        }
+      },
+      "workshop-v1-890031": {
+        "rookie": {
+          "wins": 7,
+          "draws": 28,
+          "losses": 29,
+          "games": 64,
+          "win_rate": 0.109375,
+          "score": 0.328125
+        },
+        "regular": {
+          "wins": 20,
+          "draws": 33,
+          "losses": 11,
+          "games": 64,
+          "win_rate": 0.3125,
+          "score": 0.5703125
+        },
+        "veteran": {
+          "wins": 29,
+          "draws": 26,
+          "losses": 9,
+          "games": 64,
+          "win_rate": 0.453125,
+          "score": 0.65625
+        }
+      },
+      "workshop-v1-890032": {
+        "rookie": {
+          "wins": 4,
+          "draws": 38,
+          "losses": 22,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.359375
+        },
+        "regular": {
+          "wins": 11,
+          "draws": 44,
+          "losses": 9,
+          "games": 64,
+          "win_rate": 0.171875,
+          "score": 0.515625
+        },
+        "veteran": {
+          "wins": 32,
+          "draws": 29,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.5,
+          "score": 0.7265625
+        }
+      },
+      "workshop-v1-890033": {
+        "rookie": {
+          "wins": 7,
+          "draws": 34,
+          "losses": 23,
+          "games": 64,
+          "win_rate": 0.109375,
+          "score": 0.375
+        },
+        "regular": {
+          "wins": 14,
+          "draws": 38,
+          "losses": 12,
+          "games": 64,
+          "win_rate": 0.21875,
+          "score": 0.515625
+        },
+        "veteran": {
+          "wins": 29,
+          "draws": 26,
+          "losses": 9,
+          "games": 64,
+          "win_rate": 0.453125,
+          "score": 0.65625
+        }
+      },
+      "workshop-v1-890034": {
+        "rookie": {
+          "wins": 4,
+          "draws": 33,
+          "losses": 27,
+          "games": 64,
+          "win_rate": 0.0625,
+          "score": 0.3203125
+        },
+        "regular": {
+          "wins": 21,
+          "draws": 33,
+          "losses": 10,
+          "games": 64,
+          "win_rate": 0.328125,
+          "score": 0.5859375
+        },
+        "veteran": {
+          "wins": 21,
+          "draws": 40,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.328125,
+          "score": 0.640625
+        }
+      },
+      "workshop-v1-890035": {
+        "rookie": {
+          "wins": 3,
+          "draws": 41,
+          "losses": 20,
+          "games": 64,
+          "win_rate": 0.046875,
+          "score": 0.3671875
+        },
+        "regular": {
+          "wins": 17,
+          "draws": 38,
+          "losses": 9,
+          "games": 64,
+          "win_rate": 0.265625,
+          "score": 0.5625
+        },
+        "veteran": {
+          "wins": 23,
+          "draws": 38,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.359375,
+          "score": 0.65625
+        }
+      },
+      "workshop-v1-890036": {
+        "rookie": {
+          "wins": 1,
+          "draws": 47,
+          "losses": 16,
+          "games": 64,
+          "win_rate": 0.015625,
+          "score": 0.3828125
+        },
+        "regular": {
+          "wins": 23,
+          "draws": 34,
+          "losses": 7,
+          "games": 64,
+          "win_rate": 0.359375,
+          "score": 0.625
+        },
+        "veteran": {
+          "wins": 23,
+          "draws": 35,
+          "losses": 6,
+          "games": 64,
+          "win_rate": 0.359375,
+          "score": 0.6328125
+        }
+      },
+      "workshop-v1-890037": {
+        "rookie": {
+          "wins": 2,
+          "draws": 45,
+          "losses": 17,
+          "games": 64,
+          "win_rate": 0.03125,
+          "score": 0.3828125
+        },
+        "regular": {
+          "wins": 11,
+          "draws": 42,
+          "losses": 11,
+          "games": 64,
+          "win_rate": 0.171875,
+          "score": 0.5
+        },
+        "veteran": {
+          "wins": 24,
+          "draws": 40,
+          "losses": 0,
+          "games": 64,
+          "win_rate": 0.375,
+          "score": 0.6875
+        }
+      },
+      "workshop-v1-890038": {
+        "rookie": {
+          "wins": 3,
+          "draws": 39,
+          "losses": 22,
+          "games": 64,
+          "win_rate": 0.046875,
+          "score": 0.3515625
+        },
+        "regular": {
+          "wins": 16,
+          "draws": 36,
+          "losses": 12,
+          "games": 64,
+          "win_rate": 0.25,
+          "score": 0.53125
+        },
+        "veteran": {
+          "wins": 34,
+          "draws": 26,
+          "losses": 4,
+          "games": 64,
+          "win_rate": 0.53125,
+          "score": 0.734375
+        }
+      },
+      "workshop-v1-890039": {
+        "rookie": {
+          "wins": 6,
+          "draws": 35,
+          "losses": 23,
+          "games": 64,
+          "win_rate": 0.09375,
+          "score": 0.3671875
+        },
+        "regular": {
+          "wins": 21,
+          "draws": 27,
+          "losses": 16,
+          "games": 64,
+          "win_rate": 0.328125,
+          "score": 0.5390625
+        },
+        "veteran": {
+          "wins": 32,
+          "draws": 28,
+          "losses": 4,
+          "games": 64,
+          "win_rate": 0.5,
+          "score": 0.71875
+        }
+      },
+      "workshop-v1-890040": {
+        "rookie": {
+          "wins": 7,
+          "draws": 41,
+          "losses": 16,
+          "games": 64,
+          "win_rate": 0.109375,
+          "score": 0.4296875
+        },
+        "regular": {
+          "wins": 15,
+          "draws": 38,
+          "losses": 11,
+          "games": 64,
+          "win_rate": 0.234375,
+          "score": 0.53125
+        },
+        "veteran": {
+          "wins": 18,
+          "draws": 42,
+          "losses": 4,
+          "games": 64,
+          "win_rate": 0.28125,
+          "score": 0.609375
+        }
+      },
+      "workshop-v1-890041": {
+        "rookie": {
+          "wins": 2,
+          "draws": 41,
+          "losses": 21,
+          "games": 64,
+          "win_rate": 0.03125,
+          "score": 0.3515625
+        },
+        "regular": {
+          "wins": 19,
+          "draws": 39,
+          "losses": 6,
+          "games": 64,
+          "win_rate": 0.296875,
+          "score": 0.6015625
+        },
+        "veteran": {
+          "wins": 26,
+          "draws": 35,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.40625,
+          "score": 0.6796875
+        }
+      },
+      "workshop-v1-890042": {
+        "rookie": {
+          "wins": 5,
+          "draws": 40,
+          "losses": 19,
+          "games": 64,
+          "win_rate": 0.078125,
+          "score": 0.390625
+        },
+        "regular": {
+          "wins": 13,
+          "draws": 42,
+          "losses": 9,
+          "games": 64,
+          "win_rate": 0.203125,
+          "score": 0.53125
+        },
+        "veteran": {
+          "wins": 24,
+          "draws": 33,
+          "losses": 7,
+          "games": 64,
+          "win_rate": 0.375,
+          "score": 0.6328125
+        }
+      },
+      "workshop-v1-890043": {
+        "rookie": {
+          "wins": 3,
+          "draws": 38,
+          "losses": 23,
+          "games": 64,
+          "win_rate": 0.046875,
+          "score": 0.34375
+        },
+        "regular": {
+          "wins": 17,
+          "draws": 38,
+          "losses": 9,
+          "games": 64,
+          "win_rate": 0.265625,
+          "score": 0.5625
+        },
+        "veteran": {
+          "wins": 25,
+          "draws": 31,
+          "losses": 8,
+          "games": 64,
+          "win_rate": 0.390625,
+          "score": 0.6328125
+        }
+      },
+      "workshop-v1-890044": {
+        "rookie": {
+          "wins": 2,
+          "draws": 41,
+          "losses": 21,
+          "games": 64,
+          "win_rate": 0.03125,
+          "score": 0.3515625
+        },
+        "regular": {
+          "wins": 11,
+          "draws": 45,
+          "losses": 8,
+          "games": 64,
+          "win_rate": 0.171875,
+          "score": 0.5234375
+        },
+        "veteran": {
+          "wins": 19,
+          "draws": 42,
+          "losses": 3,
+          "games": 64,
+          "win_rate": 0.296875,
+          "score": 0.625
+        }
+      },
+      "workshop-v1-890045": {
+        "rookie": {
+          "wins": 3,
+          "draws": 37,
+          "losses": 24,
+          "games": 64,
+          "win_rate": 0.046875,
+          "score": 0.3359375
+        },
+        "regular": {
+          "wins": 15,
+          "draws": 37,
+          "losses": 12,
+          "games": 64,
+          "win_rate": 0.234375,
+          "score": 0.5234375
+        },
+        "veteran": {
+          "wins": 35,
+          "draws": 25,
+          "losses": 4,
+          "games": 64,
+          "win_rate": 0.546875,
+          "score": 0.7421875
+        }
+      },
+      "workshop-v1-890046": {
+        "rookie": {
+          "wins": 5,
+          "draws": 46,
+          "losses": 13,
+          "games": 64,
+          "win_rate": 0.078125,
+          "score": 0.4375
+        },
+        "regular": {
+          "wins": 9,
+          "draws": 47,
+          "losses": 8,
+          "games": 64,
+          "win_rate": 0.140625,
+          "score": 0.5078125
+        },
+        "veteran": {
+          "wins": 19,
+          "draws": 44,
+          "losses": 1,
+          "games": 64,
+          "win_rate": 0.296875,
+          "score": 0.640625
+        }
+      },
+      "workshop-v1-890047": {
+        "rookie": {
+          "wins": 1,
+          "draws": 47,
+          "losses": 16,
+          "games": 64,
+          "win_rate": 0.015625,
+          "score": 0.3828125
+        },
+        "regular": {
+          "wins": 15,
+          "draws": 40,
+          "losses": 9,
+          "games": 64,
+          "win_rate": 0.234375,
+          "score": 0.546875
+        },
+        "veteran": {
+          "wins": 26,
+          "draws": 36,
+          "losses": 2,
+          "games": 64,
+          "win_rate": 0.40625,
+          "score": 0.6875
+        }
+      }
+    },
+    "opponent_outcomes": {
+      "workshop-v1-890000": {
+        "rookie": "LDDDDDLLLDDLDDDDWLLWDDLDDLLLLWDDDLLLDDDLWLLDDDDDDDDDDWDDDLDDLWWD",
+        "regular": "DDWWDWDWDDLWWDWDWDDDDWWDLWDWLWDDDWDDWDLDDDDDDDDDWDLDLDDDDWWWWWLW",
+        "veteran": "WDDDDDWDWLWDWWWWWDWWWDDDDDWWWWDDDDWDDDDWDWWDDDDDWDDDDDWLDDDDDDLW"
+      },
+      "workshop-v1-890001": {
+        "rookie": "DLDLLLLLDDDDLLDDDDLDDDDDLDDLDDDDDDDDDDDLDDDDWDLDDDDLDDDDDDLLDDDD",
+        "regular": "DLWLLLWWDWWDDLDDDDWWWWDDWDWDLDDDDDLDLDDDWDDDDDLWDWDDDDDDDDDDDWDL",
+        "veteran": "WWWDWDWWWDWWDWWDDWDDWWDWLWDWDWDWWDDDLWDWDLWWDWDWWDWWWWDDDLLWDDDD"
+      },
+      "workshop-v1-890002": {
+        "rookie": "LLLLDLLLLDDWWDDDWLDWDDLLLDDDWDLLDDLLLWWDWLWDDDWDDLDDDDLDDLLWLLDL",
+        "regular": "DLDDDLWDLLLWWDWDWWDLDDDWWLDWLDDDDDDDWDWWWDDDDDDWDDLDDDWDWWDWWDDD",
+        "veteran": "WWWWWDDWDDWWWWDDWLWWWWDDWDWWLDDDDDDDWWWLDWDWDWWWDDWDWDDDWDWDWWDD"
+      },
+      "workshop-v1-890003": {
+        "rookie": "LDDDDDLLWDWDLDDDDDLLWLDLLDDLDDLLLDDLLDLDWDLDLLDDDLDLDDDDLLDDDLDD",
+        "regular": "WWDDDLWLDWWLWDWDDDDWWDWLLWDWDDWLWLDDLDLWLWWLWLWWWLWDDDDLDLLDDLDW",
+        "veteran": "WDDDDWLDDWWDDDWWDDWWDDDDLWWDLWLWWWDWWDWDWWWDDDDWWDDWWLDDWDDWDLDL"
+      },
+      "workshop-v1-890004": {
+        "rookie": "LDDDDDDDDDLDDDDDLDWLLLWDLDDLLDLDDDDWWDDDLLDDDDLDDLDLDWWLDWDDWLDD",
+        "regular": "DDDWDDDLWDDWLDLWLDLWWDWWLDDDWDWWDDLDWLLDDLLWDLDDDDDDWDDWDDDDWWLW",
+        "veteran": "DDWDDDWDWWDDDDWDDWDDWDDWDDDDWDWWDDDWWDDWDWWDDWWDDDDDDWDDDWWWDDDW"
+      },
+      "workshop-v1-890005": {
+        "rookie": "LLDDDDDLDDDDDDDWDDLLLWLDDDDDDDDDDDDDDDDDWLWLDDDDDDDDDDDDLDDDDDWD",
+        "regular": "DLDDDDDLDDWLDDDWLDWDDDDDWDWDDDDWDLDLDWDDDWDLWDDDDDDDWDDWWWDLDDDD",
+        "veteran": "LDDDDWDWDWWWDDWDDWDWDDWDWDDWDLDDDDDDDWWWWDLWWWDDDWDWDWDWDDLDWDDW"
+      },
+      "workshop-v1-890006": {
+        "rookie": "DDDDDLLLLDDWLLDDDDDDWLDLWWDDDDWDLDDDWDLDLDWDDDDDDDDLDDLDDLDDDLDL",
+        "regular": "DLDDDDDLWDLDDDWLDDLDWLDDDDDDWWDDWDDWLWDDDDDDDLDLDDDDDLDDWWDDWWWW",
+        "veteran": "DDWDWDDWDWLWWWDDDDDDWWWWDDWDDWDWDWDDDWDDDWWDDDWDDDDDDDWWDWDWDDWW"
+      },
+      "workshop-v1-890007": {
+        "rookie": "DDDDLLWDDDLDDWLDDDWLDDDDDWLDDLLLLLLDLDDDDWDLDDDDWDWWLDDDLDDDDLDL",
+        "regular": "LDDDDDDWDWDDDWDWWLDWDWLDLWLWDDDDDDDLDDDDLLDDDDWWLDDDDDDLDDDDDDDW",
+        "veteran": "DDWDDWWWWWDDDLDWWDDWWDWDWWWWWDLWWWWDWDWWWWWWDWDWDDWDWWWWDWDWWWWD"
+      },
+      "workshop-v1-890008": {
+        "rookie": "DDDDWDDWDDDDLLDLDLDLDDDLWDDLDDDDWLLDLDWLDDLLDLDLDDDDDDDDDDWDDDDD",
+        "regular": "WWWDDWDDDWDDDWDWDDWDDDWLDDDDDLDWWLWDWWDWDDDDLDDDWWLDDDDDWLDLDDDD",
+        "veteran": "DDDWWWDDDWDDDDDDDDDDDDWWDDDWDWLWDLLWDDDWDDWDDWWDWWWWDDDDDWDDWDWW"
+      },
+      "workshop-v1-890009": {
+        "rookie": "DLDDDDLDDDDLDLDWDLDDLDDLDDLDDDWDDDDDDDDWLDDLLLDLDWDDDDLLLDDLLDDD",
+        "regular": "WWDLDDDWLDDDDDDWLWDDLDDLWLDDDDDDDDDDWLDWLDDWDDDDDDDWDDDDWDWDWWWL",
+        "veteran": "WDLWDDDDDWDDLWDWDDDWWDDDDDDWLWWDDDWDDDDWDDWWDWDDWDWDDWWDWWWWWDWD"
+      },
+      "workshop-v1-890010": {
+        "rookie": "DDWDDDDDLDDDDLDDDLDDLDDDDLWLLDDDDLDLDDLDDDLDDDLDLDDDDDLDLDDDDDLD",
+        "regular": "DDDLWDDDDDDDWLDDWLLLWLDDLWWWDDDDWDWDDWLWWDDDDDDLLWDWLDWDLWDDDLWD",
+        "veteran": "WLDWWDDDDWDDDDWDDDDWDDWLWLWDWDDDDWDDWDDDDWWDDDWDDWWDLWDWDDLWWWWD"
+      },
+      "workshop-v1-890011": {
+        "rookie": "LLLLLDDDDLLDWLDDLDLLDDLDLDDDLDLDDDLWDDLLDDLDDLDWLWDDLLDLDDDDLDDD",
+        "regular": "DDWDLWDWDLDDLWDDDLWDDDWDWLDWDDDWWWDWDDLWDWWLLDDWWLDDWDDDDLDDLWDD",
+        "veteran": "DWDWWWDDDWDWDWDDDDWDDDDDDWWDWDWWWWWDDDDDDDWWWDDDLDWDWWWDDWWDDWDD"
+      },
+      "workshop-v1-890012": {
+        "rookie": "LLDLDDLDLDDDDDLLWLDLDDDDDLLDDLLDDDDLDDDDLDDDDDLDDDLLDLDDDLWDLDDD",
+        "regular": "WLDDDWDLDDDDDWDDDDWLDDDDDWWWLWDWDWDDDLDDLWDWDWDDWLLWDLDDDWLWWWDW",
+        "veteran": "WDWLWDWLDWDLLWDDWWDLDWDLWDWDDWDDWDDDDDLDWDDDDDDDWWDDWDWWDWDWDWDW"
+      },
+      "workshop-v1-890013": {
+        "rookie": "DDDDDLDDDDDLDDDDLDDWDDLLDWWDDDLDDDDLDDDDLDLDDDDWDLDDDDDDDLDDLDDD",
+        "regular": "DDDLDWLWLDDDWDDWDDDLDDDDLLDDDLWLDDWDDDDDDLDWWDDDDDDDWWDDDWDDDDLD",
+        "veteran": "DWDDDWDDWDDDDWDWDDWWWDDDDWDDDDDDDWWWDWDDDWWWDWDDWWDDDWWWDWDWWDWD"
+      },
+      "workshop-v1-890014": {
+        "rookie": "LDDLWDWLLLDLDDWDLDDWDDLLDDLDWDDLDWDLLDDDDDDLDDLDDDLDLDDLDDLDLDDL",
+        "regular": "DDDDDDWLLWDDDLWDDDDDDWDDDDLLWLDDWDDDDDDLDLDDDDDDWWLLLWDDDDLWWDDD",
+        "veteran": "WDDWDWDWWWDDDDDWDWWWDDWLDDDDWWLDWDDWDDWDDDDDDWWDWLDWDDDDWDDWDWDD"
+      },
+      "workshop-v1-890015": {
+        "rookie": "DDDLLDLLDWLLWLLLDDWDDDLDDDDDDWLLWDWDDDDLDDLDDLLDDLLDDDLLDLDLDLDL",
+        "regular": "DDLLLWDDDDLWLWDDDDWWDLDDDWDDLWWLLWDDWDWDDDWLWWLDDDDWDDWLLLWLDDDD",
+        "veteran": "DDWWWWDWDDDDWDDWDDLDDWDDWWDDDWWWWWWDDDDLDDWWWLLDLDDWWDDLWDLDDDWD"
+      },
+      "workshop-v1-890016": {
+        "rookie": "DLDDDDLLDDDLLDDDDDDDWDDWLDDDLDDDDDLLDDDDLLDDDDDLDLLLLLDDDWWDDDWD",
+        "regular": "DDDDDDLDDDDDWWDDLWWLWDWDLDDDDDLWDDWWWLDDLDDDWDLDDDWLWLLDLLDWDLLD",
+        "veteran": "WDDWDDLWWLWWWWDDDWDWWDWWDWWWDDLWDWWWWWDDWDDWWWWWWDWDDLDDDDWDDLWW"
+      },
+      "workshop-v1-890017": {
+        "rookie": "DLLDDLWLDLDDDLLDDDDDLDDLLLDLLDLDLLLLDDDDDDDDDWLDWDDLDLDLDDLLDDWL",
+        "regular": "DDWDWLDDWLDWDDLWLDWWWLLLWLWDWLLDDWWDLWWDWWLWDLDDLWDWDWWWDLDLDLWD",
+        "veteran": "WWWDWWDDWDDWWWWWWDDWDDWWDWDDDDDDDDDDWDDDDWDDDWWWWWDDWWWWDWWWDDDD"
+      },
+      "workshop-v1-890018": {
+        "rookie": "LLDDDDDLDDDDDDDDDLDDDDWDWDLLDLLDDDDLDLLDDLDDDDDDDDDDDWDLDDWLDDDD",
+        "regular": "WDDDWDWLDDWWDDDWDWWDDWDWDDDWWWLWWLDDWWWWDDLDDDDWDWDDDDDDDDDLDDDW",
+        "veteran": "WDDDDWDDWDDDWDDLWWWDDWDDDDDDWWDWWDDDWWDWWWWWDDDDLWDWDDWLDDWLDDDW"
+      },
+      "workshop-v1-890019": {
+        "rookie": "LWDWLDLLLWWLDDDDLLDDDDWLDWDDDDDDDDDDDDDLDLLDDLLDWLDDDDLLLLWDLLDD",
+        "regular": "LWDDDWWDDDLDDDWWLLDDWDDWDDWDDWDLLWDDDWDWDDLDDDDDWLDDDDWWDWWDDDLD",
+        "veteran": "WDDWLDDDWWWLDWWDDDDWDDDWDWDDWDWDDDLWWDWWDDWWWDWWDWWDWDWDLWDWWDDW"
+      },
+      "workshop-v1-890020": {
+        "rookie": "DDDDDDLDDDLLDDDLDLWDDLDLDDDLDLDLDDLDDWWDLDWLLDDDLDDDWLLDDDDDDDDD",
+        "regular": "WDDLDDDWDDWWLLWLDDWWDDDWDDWDDDWWDDDDWLDDDWWWDDWLWWDLLLWDDDDDLDDD",
+        "veteran": "DWWWWWWDWDWWDWDWDLWDDDWWWDWWLWDDDDDDWWDWDDWWWDWWDWWDWWDWWDWWWWLD"
+      },
+      "workshop-v1-890021": {
+        "rookie": "LDDWLLDDDLLWLLDDDLDDDWDDLDDDDLLLLLLDDDDDLLLDDDLDDDDLDLDDLDLDDDDW",
+        "regular": "DWLDDWWDDDLLDLDWLLLDLLDDWDDDDWDWWWDDDDDDWWDDWDDWDDWDDLDWDWDLDDDD",
+        "veteran": "WWWWWWDDWLDDDWDWDWDWWDLDDWWWWWWLWDDDDDWWWDDDWWDDWLDDWWDDDDWWWDDD"
+      },
+      "workshop-v1-890022": {
+        "rookie": "DDLDDDDWWDDLLLDDLDLDDLLDDLLLDLDDDDDDDDLDWDLLLDDDDLDLLDLDWDDDDDLL",
+        "regular": "DDDDDDDDWLDDDWDWDWDDDDWWWDDWDDDWDDDWDWDDDWDWWLDWWDWDDLDDLDDDDDLL",
+        "veteran": "DDDWDDWDDLLWDWDWDDDDDDLLWLWDDLDWWDDWDDDWWWWWDLWDWDDWDDWDWDDDWWDL"
+      },
+      "workshop-v1-890023": {
+        "rookie": "DDDDDDDLDLDDDDLDLDDDDLLDDDDDDDDDDLDWDDDLDDDDDLDDLLDDLWLDDDLDDDLL",
+        "regular": "WWDDWDLDDDWDDDDDDDDDWLLDDWLDWDDDLWLWDDDLDDWDLDDDDWWDDDLLWWDLDDLD",
+        "veteran": "DDDDWDWWWDDWDDDWDDWDWWDWDWDDDWWLWWWWDWDDDWWDDDDLDDDDDLWLDDWWDWWD"
+      },
+      "workshop-v1-890024": {
+        "rookie": "DLDDLWLDDDDDDLDLLDDDDWLDDLDDDDLLDLWDDDWLDDDDDDDLDDLDDDDLDLDDLLLL",
+        "regular": "DLDDDLLDDWLDWDDDWWLDDWDWWDWDWWLWDDWWDWDDDDDDDDWLDWDDLDDDDDDWWWDW",
+        "veteran": "DDDWWWDWDWDDDLDLDDDDWDWDWDWWDLWWDDDWDDWDDDDWWWWWDWDWWWDWDLWWWWDW"
+      },
+      "workshop-v1-890025": {
+        "rookie": "DDLDDLDLDLDLDLDLLDDLDDLDDDDLDLDLDWDDDDLWWLDDLDDWLDLLDDLWDLDDDDDD",
+        "regular": "DWLDWDWDLDDDWWDWWLWWLDDWWDDDDWDWWWDWWDWWDLDDWWDDLLLDDDWWWDWDWLLD",
+        "veteran": "DDDDWDWDDWWLWWDDWDDDWLDDDWWDWWDWWLWLWWWWWDDWDWDLDDDWDWDWLWDWWDDD"
+      },
+      "workshop-v1-890026": {
+        "rookie": "DLDDLLDDLDLDDDLDDDDDDDWDDDLDLDWWDWDDDWDDDDDDDLDDDDDLDDLWDDDDWDLD",
+        "regular": "DLDDDDDWDDLLDDDDDWWDDDDDDDDDWWDDWWWDLDDLWDDWDDDDDDLWWWDWDDDDWWDL",
+        "veteran": "DDDDDDDDDWDWWWDDDWLWDDWWWLDDWDWDWDDDWDWDWDDDDDDDDDDDDDWDDDDDWWDW"
+      },
+      "workshop-v1-890027": {
+        "rookie": "DDDLWDWDDLWDLDWLLDLLLDDDDDDLLDWDDDDLDLWLLLDLDDLLDDLDDDDDLLWLWLDL",
+        "regular": "DDDLWDWDWLWLDDDWDDLDLWDWDWWDLWWLLDLWDDLLWDDDWWWDWWWLDDDDLLWLWDDW",
+        "veteran": "WWDDDLDWLWDWDDDWDDLWLLDDWDWWDDDWDDLWWDWDDLWDWDWDDWWDDDDDWDWWWDDD"
+      },
+      "workshop-v1-890028": {
+        "rookie": "WDLDDDLDLDLDDDLLDLLDLLLDDDDDLDDLDDDWDLLDDDLDWDDDLDDLDDWDDDDDLDLL",
+        "regular": "LDWLDDWLDDLDLWLLLLWWDLDWDWDDDDDDDDDDDWLWDDWDDLLWWWLDLWLDDWDDDDDW",
+        "veteran": "WWWWDWWLDWDDDDDDDDDWDDDWWWWDDWWWDWDDDDDLDDWWDDWLDDDWWDDWDDDWWWDW"
+      },
+      "workshop-v1-890029": {
+        "rookie": "WDDDLLDDDLDDLWLLLLLDLLDDLLLLDDLLDLDDLDLDLDDDDDLDLDDDLLLLDDDLDWLD",
+        "regular": "DWDDDDDDDWDDLDWWLDDLWWDDDWWLDWWDWWDDLWWDDWDDDDDDLDWDDDWLWLDDDLLD",
+        "veteran": "WWDWDDWWWDDDWDWDWDWLWWWDDDWDWWWWDWDWLWWDWDDWWDLDDLDWWDWDWDDDWDDD"
+      },
+      "workshop-v1-890030": {
+        "rookie": "DDDLLDDDLDDDDDDDLLDDDLDDDDDLWDDDLLDLDDLLDDDDWDDDDDWLDDLDDDDDDDDD",
+        "regular": "DLDDDDDDDDDDDDDDDDDDWLDDDDWDDLLDDDWWWDDLWWWDDLWDDDDWDDWDWDWDDDDW",
+        "veteran": "DWWDDDDWDWWWWDDWWDDDWLWWDWDWWDWWWDDDDDDWDWDDDWDDWDLWDWWDWWWDWDLD"
+      },
+      "workshop-v1-890031": {
+        "rookie": "LDLDWLDLDLLWDWLDLLDLWLWLDLDDLDLLLDDDWLLDDDDLLLDDLLDLLLDDLDDDWLDD",
+        "regular": "DDDLWLWWWLDLDWWDDDDDDDWDDDDDDDLWDDDDDWWLLDDLWLWLWWDDDWDDDWWWWLDW",
+        "veteran": "DWDDDLWLWWDDWWWWWDDLWWWWWLWDWDLWWLWDLDDWWDDDDWLLDDWWWDWDWDWDWDDD"
+      },
+      "workshop-v1-890032": {
+        "rookie": "DLDDLDDDDDLLLWLLDDDDLDDDDDDDLDLDLDLLDDLLDWLLDLDWLDDDDDDDWDLLDDLD",
+        "regular": "DDDDLLDDDDDDWDWDDWDDDDWDDDDWDDLWDLLDWLDLWDDWDDDLDDLDDDDDDDWWDDDD",
+        "veteran": "WWWDDWWDWWDDWDDWWWWWWWDDWLDDDWDWWDDDDDDWWWLWWDWDDWWLDDWDWWDWDWDD"
+      },
+      "workshop-v1-890033": {
+        "rookie": "WLDDDDDDDWLDWWDDLDDLLLLDDWDDDLWDWLLLLLDDLDLLDDDLLDDLDDLLDDDDDLLD",
+        "regular": "DWDDDDDDWDWLWDLDLDDDLLWLWDDDDDLDDDDWLDDDDDLLDDDDDWWWWLLDDWDWDDWD",
+        "veteran": "WWWDDDLDWWDWWLWDLWDDDDLWWWWDWWWDLDWDWWDWLDLWDDWWWWWWLDDWDWDDDDLD"
+      },
+      "workshop-v1-890034": {
+        "rookie": "WLLLDDLLLDWLLDDLLDLDDWDDDLLDLLDDLDDLLDDLDWDDDDDDLLDDLLLDDDDLLLDD",
+        "regular": "LWDDWDDDWDWDDDLDDDWDWLWDWWLWWLDDDWDDWWWWLWLDDDWLDDWDLDDLDDDWDWDD",
+        "veteran": "DDDDDDWDLWWDDDDDWWWWDDDWDWWWDDWDWDDDWDDDLWWDDDLWDDDDWDDDDDWDDWDW"
+      },
+      "workshop-v1-890035": {
+        "rookie": "DDLDLDLDLDWDLDLLDDDLLDLDWLDLDDDLDDLDDDDLDDWDDDDDDDDDLDLLDLLDDDDD",
+        "regular": "WLDDWDLDWDDWDDDWDDWDLLDDDDDWDDWWDWWDDDDDWDWDWDLWDDDDLLDWLDDLDDDW",
+        "veteran": "DDDLWDDWWDWWWDDWDDWDDDDDDDLWDDLWWDDWDDDDWDDWDDDDWDWDWWWWWWDDWDDD"
+      },
+      "workshop-v1-890036": {
+        "rookie": "LLDDLDDDDWLDLLDDLDDDLDDDLDDLDDDDLDDDDDDDDDDDLLDLDDDDDDDDDDLDDDLD",
+        "regular": "WLWLWLDLDDDDWWDDDWDDWWWLDWWLDDDDDWWDDWDDWDDWWDWLDWDDDDDDWDWWDDWD",
+        "veteran": "WWWLWDDDWWDDDWDWWDDDDDDDDDDWLDDWDLWDDDWWWLWDWWLDWDWDDDDDDDLWWDWD"
+      },
+      "workshop-v1-890037": {
+        "rookie": "LDDLDDLDLDDDDDLDDWDDDDLDDDLDLLDDDLDLDLLLLDDDLDDDLDDDDDWDDDDDDDDD",
+        "regular": "LWLDDDDDLDDDDDLDWDDDLWLDDDWDLLDDDLLDDDDWWLDDWDDDDDDWWDDDWWDDDDDD",
+        "veteran": "DWDWWWDDDWWDDDWWDDDDDDWWDWDWDWDDDDDDDDWWWDDDWWDDDDWDWDWWDWDDWDDD"
+      },
+      "workshop-v1-890038": {
+        "rookie": "DLLLDLLDDDDLWLDDDDDLLDDLDDDDDDWDLDLDLDDWDDDDDDLDDDDDLLDLLLDDDLLL",
+        "regular": "DDWDLDDWDDDLLWDDDDDDWLDDDWDLDWLWWLLWDDDWDDDDLWWWDDWDWDDDDLLDDWDL",
+        "veteran": "WDDWWDDWDDWDWWDDWDWDWWWLWDWWWWDWWLWDDDWWWWWDDDWWDDLWWDDLDDDWWWWW"
+      },
+      "workshop-v1-890039": {
+        "rookie": "LDDDDWDWDDLDDLDDLDDWLWDWDLDDLLLLDLDLLDDDDLDLLLDLDDDWLLLDDDDDDLLD",
+        "regular": "LLDLLLLDDDWDWDDLLDDDLWLWWLWLDDDWDWWDDWDDDWWWWDWDLWLLDLWWDWDDWWDD",
+        "veteran": "WWDDLWWDDDWWDWWWLWDDDDDWWDWWDWWDDDDWWDWDDWWWWDWLLDWDDWWWWDDDWDWW"
+      },
+      "workshop-v1-890040": {
+        "rookie": "DDDLDLDDDDWWDDLLDDDLDLDDDWWDDDDDLDWLDDDDLLWDDDDWDLDDLDDDDDLLDDLL",
+        "regular": "DDWDWLDWDDWDDDWDLWDLDLLDLWDDDWDLDDLLDDDWDDWLDDWWDDDWDDDWDDDWDLDD",
+        "veteran": "WDWLWWWWDDDLWDDDWDDWWDDWDDDWDDDDDDDDDDDDWLDDDDDWDWDWDDDWWDDDDLDD"
+      },
+      "workshop-v1-890041": {
+        "rookie": "DDDDLDWLLLDDLDLDDDDLDDDDLLDDLDDDDDDLDDWDLLDDDDDLDDDLDLLLLDDLDLDD",
+        "regular": "DDWDDDDDDLLDWDWDDDDDWDDDDDDWWDWWWDWDWWDDDLDDDWDWDDWLWDLWDDDWWDLD",
+        "veteran": "DDWDWDWDWWDWWWDDDWWWDDWDWWDWWDWWDWDDDWDLWDDDDWDDDDDDDDLWLWWDDDDW"
+      },
+      "workshop-v1-890042": {
+        "rookie": "LLDDLWLLDLDDDLDLLWLDDDDDLDDDDDDDDDDLDDWWDLDDDDDDDDLLDWLDDDLDDLDL",
+        "regular": "WDDDLDWDWDWLDWDDLDDDDDDLDDDDWDDWDDWDLDWDDDDWDDDDDDDDLLWDDDLWLDDW",
+        "veteran": "DWDDWDLWLDWDDWLDDLDWDDWWWWDWWWLWDWLWWWDLDWDDDDWDWDDDDDWDWDDWDDDD"
+      },
+      "workshop-v1-890043": {
+        "rookie": "LLDDDLDLDWDDDLDDDDLLDLLDWDDLDDDLLDDLDDLDDLDDDLLLDDDLLWLLDDDDDDDL",
+        "regular": "LDDDWDWDDDDDDWDDDDDDWLDWWWDDDDLLWLWWDWLWWDWDLDWWDDDDWDDDLDDLDDDD",
+        "veteran": "WDWLDDDWLWWDWWDDDDDWDDWWLWWDDDWLWDDLDDLDDWWWLWWWDWWWDDDDDDWDLWDD"
+      },
+      "workshop-v1-890044": {
+        "rookie": "DDDLWLLLLLLDDDDDDLLLDDDDDDDDDLDDDDLDLDDDDDDLDLLDDLDDDLDDDLLDWLDD",
+        "regular": "WDDLDWWDDDDDDDDDWLWLDDDLDDDDDWWLDDDDWDDDWLDDDLDWDDDDDDDDWLDDDDDD",
+        "veteran": "DDDWWWDWWWWDDDDDDWDDDDDWDDDDWWDLDDWDLWDDDDDDDDDLDDDWWDDWWDDDDWDW"
+      },
+      "workshop-v1-890045": {
+        "rookie": "DDLLLLLLDDDDLLDDLDDLDDDDLDDLDDDDLLDDLLDDLDDDLWWLLLDDDWDDLDDDLDDL",
+        "regular": "DLDDLWDDDDDLWWDDDDDDWLDDDWWDDDWWDDDWWDLLDDWLDWDLLWDLLDDDWDWLDDDD",
+        "veteran": "WDWWWWDDWWWDWWDWDDDWWDDWWWWWDWDWLWDWDWLDWWWWDWWDWLDWDDWLWWDDDWDD"
+      },
+      "workshop-v1-890046": {
+        "rookie": "DDDLDLDDDWDDDDLDLDWDDDDLLDLLDLLWDDDLWDDDDLDWLDDDDDDDDDDDDDDDDDDD",
+        "regular": "DDDDDDDDDDDDDDDWLWDDLWDLDDWWDDLLWDDWLDDDDLLDDWDDDDDDDDDDDDDWDDDD",
+        "veteran": "DDWDWWWWDDDDDDDLWWDDDWDWWDDDDWWWDDWDWDDWDDDDDDDDDDDDDDDDDWDDWDWD"
+      },
+      "workshop-v1-890047": {
+        "rookie": "DDLDDLDDDDDLDDDDDLDLDDDDDDDDDDDLDLLDDDDDDDDDDDDLDLDDDDDDLLWLLDLL",
+        "regular": "DDDDDLDDLWDDDWWLWDDDDDDDWWDDWDLDDLDDDDDDWDDDLWWDLWDWDLDWDDWDDDWL",
+        "veteran": "DWWWWDWDDDDWDWDWDDWWDDWDDWDDDWDDDLDDDDDDDWDDWWWWWWLDWWDWDDDWDDWW"
+      }
+    }
+  },
+  "demo": {
+    "opponents": {
+      "rookie": {
+        "wins": 50,
+        "draws": 487,
+        "losses": 231,
+        "games": 768,
+        "win_rate": 0.06510416666666667,
+        "score": 0.3821614583333333
+      },
+      "regular": {
+        "wins": 151,
+        "draws": 464,
+        "losses": 153,
+        "games": 768,
+        "win_rate": 0.19661458333333334,
+        "score": 0.4986979166666667
+      },
+      "veteran": {
+        "wins": 311,
+        "draws": 372,
+        "losses": 85,
+        "games": 768,
+        "win_rate": 0.4049479166666667,
+        "score": 0.6471354166666666
+      }
+    },
+    "contrasts": {
+      "regular_minus_rookie_win": {
+        "estimate": 0.13151041666666666,
+        "simultaneous_lower95": 0.09244791666666667,
+        "passed": true
+      },
+      "regular_minus_rookie_score": {
+        "estimate": 0.11653645833333333,
+        "simultaneous_lower95": 0.08138020833333333,
+        "passed": true
+      },
+      "veteran_minus_regular_win": {
+        "estimate": 0.20833333333333334,
+        "simultaneous_lower95": 0.15755208333333334,
+        "passed": true
+      },
+      "veteran_minus_regular_score": {
+        "estimate": 0.1484375,
+        "simultaneous_lower95": 0.11263020833333333,
+        "passed": true
+      }
+    },
+    "passed": true,
+    "per_layout": {
+      "demo": {
+        "rookie": {
+          "wins": 50,
+          "draws": 487,
+          "losses": 231,
+          "games": 768,
+          "win_rate": 0.06510416666666667,
+          "score": 0.3821614583333333
+        },
+        "regular": {
+          "wins": 151,
+          "draws": 464,
+          "losses": 153,
+          "games": 768,
+          "win_rate": 0.19661458333333334,
+          "score": 0.4986979166666667
+        },
+        "veteran": {
+          "wins": 311,
+          "draws": 372,
+          "losses": 85,
+          "games": 768,
+          "win_rate": 0.4049479166666667,
+          "score": 0.6471354166666666
+        }
+      }
+    },
+    "opponent_outcomes": {
+      "demo": {
+        "rookie": "DDDDLDDDDDDDDLDDWLDLLWDDWWDDLLDLDLLLDDDWDDLDDDDDDDDDDDDWLDLWWDDLDDDLDDLDDLDDDLWDDDDDLLLDDDDDDDDDDLDLDDDDWLDLDDWLDDDDDLLDLDDLLDLLLDWDDLLDDDLDDDDDDWLLDDDLDLDLDDDDDLLLDWDLDDDLDDLDLDDDDDDDDDDDDDWDDLLDLDWDDDDLDDDDDDDLLDLDDDDLDDDDLDLLDDDDLLDDDLDDDDDLDDDDWDLDLLDLDLLDLDDDLLLDDDDDDDWDDDDDLDDDLLDDDLDDDLDDLDLDDDLDDLLLWDWDLDDDDDLLDDDDDLDDDDDDDDLLLDDDDDDDLDDDLDWDLDLLWDDDLLDDLLDWLDDDDLDLDDDLDLLDDWLDDDDDDLDDDDDDDLWDDDDLDDWDDDLDLDDDDDDLLDDDLLLLWWDWDLLDLDDLDDLWLDLWLLDDDLDWDDDLLDDDDDLLDDLDLWLDDDLWDLDDDWLDLDWLDDDLLLDLDDDDDDLDLDDLWDDDLLDLDLLDDLLDDDDLLWDDLDDLDDDLDLDDDDDDLLDDDDDDDDLDLLDDDLLLDDWLLWDDDLLLDLDLLLLDDDDLLLDLDLDDDDDDDDDDLLDDDDLDDWDDLDDDDLLLDWDDLDDWDDDLLLDDDDLDWDDLLDDDDDDDWLDDDLLDDLDDDDDDDDLDDLLDDDDDLLDLDDDDLDLLDLLDDDDDDLLDLDDLDDDLDDDLDDDDWDDDDDDDWLLLDDLWLDLDWLDWDDLDLDLL",
+        "regular": "DDDDLDWLDDWWDLDDWDDDDDDDDLDDDDDLLDDLDWLWDWDLDWDDLWWDWDLDDWWDLDLDDLLDDDLDDWDDDDWWDLDDDWLWLWDLDLDDDDDLDDDLWLDDDDLDDDDDDLDDLDWDLDDDDDWWDDDDWDWDDDDDDDDDDDLDLWDDDLDDLDWLDDDDDWDLWDDLLLLDDDDDWDLDDDLDDDLWLWDDDDDDLWDLLDWLLDDLDWLWDLDDDDLWDDLDLDLDDDWLDDDDLWWDWWLDDWDWDDDDLDDDDWDDWDDDDDDLDDDDLDDDDLWDWDDLLDDDDDDDDWDWDDDLLWDWLWLDDWDWDWDWDDDWDWDDDDDDWDDDDDWWDLDDDDLLWWWWLDWDDDLDLDLWDDWWDDDWDWDDDDDDDLWLDDWLWDDLDWLDDDWLDWDWLWDDDDWDDDLDLDDLDDLDDDWDLDDLWWWDDLDDDLDWWDDDLLDWWWDLDDLWDLDWDDDLDDDDLDLDLDDDWDWDDDLDDWDWDWDLDLDDDWDDLDDDDDDDLLDDLLLDLDDLDWWLDDDDDDDWWDLWDLDDDDDWDWLLWDDDWWWLDWDWWLLLDDDLWWDDDLWDDDDDLDDDLDWWLDDDWDDWDLDDWDDWDLDDLDDDLDLDDDDDDDDDLLDDDDDWLDDDDWLDLWWDLDDDDDLDWDWDWDLDWLLDDDLDDWDLDLDLDDWDDDDDLLWDDWDWDDDDDWDWDDDLDWDDDWDLWDDWWDDWDDDLLWDDDDDDDWWDLDDDLWDLWLWDDWDWDDDDLDWD",
+        "veteran": "DWDDDDLDDDDDDDLDDDWWWWDWDWDDDDWDDDWLDWWWDDDWWDWDWDDDWDDDDWWLLLDWDWWLWWDWWWWDDDWLDWWDLDWDLDLDDDDLDWWLDLWWDDDLWDDDDDDLWLWDDDWWLWDWLDWWDWDDWDDWDDWWDDWDWWWWDWDDWWWWDDDDWWWDDWWLDDWWLWLDDDLWDDWDWWDWWWDLWWWDDWWWWWLLDWWWDDWWWWDDWLDDLDWWDWDDWWLWDDDWWDWWLWWLLLWDWWWWDDDDLWDDDDDDWWWDDWLDWDDDWWDDDDDWWDLWWLDDDDDDDDWDDWDDLDDDLWDWWWDDDWWLWWWDDDDDDDDDLDLDWDWDWDWWWWWWLDDDWDDDDWDDWDDDDWLDDDDDWWDWWDDWDWDDWWWLWLLWDWWWLWWDWWLWLWDDWWDLDDWWWDWLDDDDDWLDWWDLDWWDWWDLWWDWLWDWWDWWDWDDDDLWWDWWDDWDDDWWDWWDDWDWDDDDDWDDWDWDWWLWDWDDDWDDWWDLDDDWLWWWWLDWDDWDWDWLWWDDWDDWWDDWDWDWLDLDDDWWLWDDWWLDWWDDLLWDWWDDDDDLDDLDDWLDDDWWLWWDLDWDDWDDDDDDDDDDWDWWDWDDDWDWDWLDWWDDDWWWWLDDLWDDDWWDDDWWDWDDWWDLLWDDDLDDDLWWDWDWWWDDDLDWWLDWDDWWWDDDWDWWWWDWDDWWWDDWWWDWWWDWWDWDDWWDDDWLDWWLDDDWDDDWWDDDLWWDWWWDDWDWWWDDDDDW"
+      }
+    },
+    "first_examples": {
+      "rookie": {
+        "draw": 361000000,
+        "loss": 361000004,
+        "win": 361000016
+      },
+      "regular": {
+        "draw": 361000000,
+        "loss": 361000004,
+        "win": 361000006
+      },
+      "veteran": {
+        "draw": 361000000,
+        "win": 361000001,
+        "loss": 361000006
+      }
+    }
+  },
+  "passed": true
+}

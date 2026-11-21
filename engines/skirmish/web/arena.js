@@ -1,0 +1,769 @@
+import {Board,arenaLabel} from "./board.js";
+
+const $ = id => document.getElementById(id);
+const board = new Board($("board"));
+const match = {id:null, imported:null, seed:null, opponent:null, referenceSide:0, frames:[], index:0, running:false};
+const setupSide=new URLSearchParams(location.search).get("reference_side")==="1"?1:0;
+const liveMatchKey="underhive.live-match";
+const trailKey="underhive.trail-fighter";
+let trailFighter="",trailRoster;
+let policies, preview, timer, generation=0, busy=false, starting=false, cursorRevision=0;
+let importRequest=0, importController, continuing=false;
+let momentSearch;
+const current=()=>match.frames[match.index];
+const head=()=>match.frames.length-1;
+const same=(a,b)=>String(a)===String(b);
+const opponentById=id=>policies?.opponents.find(o=>same(o.id,id));
+const refName=()=>policies?.reference.label||"Reference";
+function oppName(){
+  const id=match.opponent??$("opponent").value;
+  const archivedNames={initial:"Initial learner",trained:"Trained learner",rookie:"Rookie",veteran:"Veteran"};
+  return opponentById(id)?.label??(Object.hasOwn(archivedNames,id)?archivedNames[id]:id||"Opponent");
+}
+const referenceSide=()=>current()?match.referenceSide:setupSide;
+const names=()=>referenceSide()===0?[refName(),oppName()]:[oppName(),refName()];
+const catalog=()=>[policies.reference,...policies.opponents];
+const policyName=id=>catalog().find(p=>p.id===id)?.label??id;
+const validSeed=text=>/^\d+$/.test(text)&&Number.isSafeInteger(Number(text));
+function showError(message){
+  for(const id of ["error","presenter-error"]){
+    $(id).hidden=!message;$(id).textContent=message||"";
+  }
+}
+function rememberMatch(id){
+  try{
+    if(id)sessionStorage.setItem(liveMatchKey,id);
+    else sessionStorage.removeItem(liveMatchKey);
+    if(id&&trailFighter!=="")sessionStorage.setItem(trailKey,trailFighter);
+    else sessionStorage.removeItem(trailKey);
+  }catch{
+    // Storage can be disabled. The match still runs in this document.
+  }
+}
+function matchToRestore(){
+  // Opening a series link, even to the same URL in the same tab, is a new setup.
+  if(performance.getEntriesByType("navigation")[0]?.type!=="reload"){
+    rememberMatch(null);
+    return null;
+  }
+  try{return sessionStorage.getItem(liveMatchKey)}catch{return null}
+}
+function connect(online){$("connection").className="connection "+(online?"online":"");$("connection").lastChild.textContent=online?"Connected":"Offline"}
+async function api(path,body,signal=AbortSignal.timeout(15000)){
+  const options=body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:typeof body==="string"?body:JSON.stringify(body)};
+  const r=await fetch(path,{...options,cache:"no-store",mode:"same-origin",redirect:"error",signal});
+  if(!r.ok){
+    let msg;try{msg=(await r.json()).error}catch{}
+    const error=new Error(msg||"Request failed ("+r.status+")");error.status=r.status;throw error;
+  }
+  return r.json();
+}
+function teamReadout(side, state){
+  const team=state.fighters.filter(f=>f.team===side);
+  const el=$(side===referenceSide()?"ref-squad":"opp-squad");
+  el.replaceChildren();
+  for(const fighter of team){
+    const active=state.active===fighter.id;
+    const status=!fighter.alive?"Out":fighter.seriously_injured?"Seriously injured":fighter.pinned?"Pinned":active&&state.aimed?"Aimed":active?"Active":fighter.ready?"Ready":"Spent";
+    const badge=document.createElement("span");
+    badge.className="fighter-status "+status.toLowerCase().replaceAll(" ","-");
+    const name=document.createElement("b");
+    name.textContent=fighter.name;
+    const statusText=document.createElement("span");statusText.textContent=status;
+    badge.append(name,statusText);
+    if(fighter.toughness!==undefined){
+      const stats=document.createElement("small");
+      stats.textContent="W"+fighter.hp+"/"+fighter.max_hp+" · T"+fighter.toughness+(fighter.flesh_wounds?" · "+fighter.flesh_wounds+" FW":"");
+      stats.title="Wounds "+fighter.hp+" of "+fighter.max_hp+" · Toughness "+fighter.toughness+" · "+fighter.flesh_wounds+" flesh wounds";
+      badge.setAttribute("role","group");
+      badge.setAttribute("aria-label",fighter.name+", "+status+", "+stats.title+(fighter.alive&&fighter.out_of_ammo?", empty rifle":""));
+      badge.append(stats);
+    }
+    if(fighter.alive&&fighter.out_of_ammo){
+      const indicator=document.createElement("span");
+      indicator.className="empty-rifle";indicator.textContent="Empty rifle";badge.append(indicator);
+    }
+    el.append(badge);
+  }
+}
+function updateBenchmark(){
+  const o=opponentById($("opponent").value);if(!o)return;
+  // Backend results are grouped by reference outcome. Display all figures from the opponent's perspective.
+  const wins=o.losses,draws=o.draws,losses=o.wins,n=o.games;
+  $("rate").textContent=n?Math.round(wins*100/n)+"%":"—";
+  const study=policies.study;
+  const provenance=$("learner-provenance");
+  const guest=policies.lineup==="gym"&&study;
+  const updates=Number.isInteger(o.training_update)&&Number.isInteger(policies.reference.training_update);
+  provenance.hidden=!guest&&!updates;
+  if(guest){
+    const stage=o.id==="initial"?"before training":"after "+study.training_games_per_replica.toLocaleString("en-US")+" training games";
+    provenance.textContent="Gymnasium learner "+stage+". Both checkpoints use replica "+study.replica_seed+" and face the same Reference.";
+  }else if(updates){
+    provenance.textContent=o.label+" uses training update "+o.training_update+". Reference uses update "+
+      policies.reference.training_update+" from the same run.";
+  }
+  $("sample").textContent=n?"in "+n+" held-out games"+(study?" on "+study.held_out_layouts+" layouts":""):"Awaiting evaluation";
+  for(const [key,val] of [["win",wins],["draw",draws],["loss",losses]])$(key+"-bar").style.width=(n?100*val/n:0)+"%";
+  $("wins").textContent=wins+" W";$("draws").textContent=draws+" D";$("losses").textContent=losses+" L";
+  if(!current())$("opp-name").textContent=o.label;
+}
+function status(){
+  const f=current(),state=f?.state;
+  if(match.imported)return match.imported.complete?"Saved replay":"Partial replay";
+  if(!match.id)return"Arena preview";
+  if(momentSearch)return"Searching live";
+  if(match.index<head())return"Review";
+  if(state?.done)return"Final";
+  return match.running?"Live":"Paused";
+}
+function controls(){
+  const state=current()?.state, review=match.index<head(),mode=status();
+  $("mode").className="board-readout "+(mode==="Live"?"live":"");
+  $("mode").lastChild.textContent=mode;
+  const previewOnly=!match.id&&!match.imported;
+  $("step").textContent=previewOnly?"Start & step":"Step";
+  if(match.imported){
+    $("pause").disabled=starting||head()===0;
+    $("pause").textContent=match.running?"Pause":review?"Play replay":"Play again";
+    $("step").disabled=starting||match.running||!review;
+  }else{
+    $("pause").disabled=!match.id||starting||(!review&&state?.done);
+    $("pause").textContent=review?"Return to live":match.running?"Pause":"Resume";
+    $("step").disabled=(previewOnly&&!policies?.opponents.length)||busy||starting||match.running||(!review&&state?.done);
+  }
+  if(momentSearch){
+    $("pause").disabled=momentSearch.cancelled;
+    $("pause").textContent="Pause search";
+  }
+  $("replay-file").disabled=starting;
+  $("continue-live").hidden=!match.imported?.source;
+  $("continue-live").disabled=continuing||starting||!policies;
+  $("continue-live").textContent=continuing?"Continuing…":"Continue live";
+  $("fight").disabled=!policies?.opponents.length||starting;
+  $("reuse-seed").disabled=match.seed==null||starting;
+  $("fight").querySelector("span").textContent=starting?"Starting…":match.imported?"New live fight":match.id?"New fight":"Fight";
+  const frame=current();
+  $("foot-status").textContent=match.imported
+    ?mode+" · "+(match.running?"Playing":review?"Paused":"End of recording")
+    :mode+(match.id?" · "+match.index+" decision"+(match.index===1?"":"s"):"");
+  $("timeline").hidden=!frame;
+  $("present").hidden=!frame;
+  const slider=$("decision-position");
+  slider.max=Math.max(0,head());slider.value=match.index;slider.disabled=starting||!!momentSearch||head()<1;
+  const position=match.index+" / "+Math.max(0,head());
+  slider.setAttribute("aria-valuetext","Decision "+match.index+" of "+Math.max(0,head()));
+  $("decision-number").textContent=position;
+  $("decisions").hidden=!frame?.event;
+  $("compare-policy").disabled=starting||busy;
+  $("moments").hidden=!frame;
+  $("moment-type").disabled=!!momentSearch||starting;
+  $("moment-go").disabled=starting||(momentSearch?momentSearch.cancelled:busy);
+  $("moment-go").textContent=momentSearch?"Cancel":"Find next";
+}
+function updateCompareControl(frame){
+  const control=$("compare-policy");
+  $("compare-controls").hidden=!match.id||!frame?.choices?.length;
+  if(!match.id||!frame?.choices?.length)return;
+  const acting=frame.event.team===referenceSide()?policies.reference.id:match.opponent;
+  const candidates=catalog().filter(p=>p.id!==acting);
+  if(control.dataset.acting!==acting){
+    control.replaceChildren(new Option("Choose another policy",""),...candidates.map(p=>new Option(p.label,p.id)));
+    control.dataset.acting=acting;
+  }
+  control.value=frame.comparison?.policy||"";
+  $("compare-message").textContent=frame.comparison?.message||"";
+}
+async function compareCurrent(){
+  const frame=current(), id=match.id, sequence=match.index;
+  if(!frame?.choices||!id||!sequence)return;
+  stop();
+  const policy=$("compare-policy").value;
+  if(!policy){
+    delete frame.comparison;
+    renderChoices(frame);return;
+  }
+  const comparison={policy,message:"Loading "+policyName(policy)+" probabilities…"};
+  frame.comparison=comparison;
+  renderChoices(frame);
+  try{
+    const data=await api("/api/matches/"+encodeURIComponent(id)+"/decisions/"+sequence+"/compare?policy="+encodeURIComponent(policy));
+    if(data.sequence!==sequence||data.policy!==policy)throw new Error("Unexpected decision returned");
+    comparison.choices=data.choices;
+    comparison.message="Decision "+sequence+" · Both policies see the same pre-action state.";
+  }catch(e){
+    comparison.message="Comparison unavailable. "+e.message+".";
+  }
+  if(id===match.id&&frame===current()&&frame.comparison===comparison)renderChoices(frame);
+}
+function percentText(value){
+  const percent=100*value;
+  return percent>0&&percent<.1?"<0.1%":percent.toFixed(1)+"%";
+}
+function actionKey(action){
+  return JSON.stringify([action.fighter,action.kind,action.target]);
+}
+const injuryName={
+  flesh_wound:"Flesh wound",
+  serious_injury:"Serious injury",
+  out_of_action:"Out of action"
+};
+const injuryFace=roll=>roll<=2?"Flesh wound":roll<=5?"Serious injury":"Out of action";
+function describeInjuries(state,event){
+  const container=$("injury-events");
+  container.replaceChildren();
+  const records=event?.injuries||[];
+  container.hidden=!records.length&&!state.recovery;
+  if(container.hidden)return;
+  const name=id=>state.fighters.find(f=>same(f.id,id))?.name??id;
+  for(const injury of records){
+    const row=document.createElement("div");row.className="injury-row";
+    const heading=document.createElement("strong");
+    const helper=injury.helper==null?"":" · assisted by "+name(injury.helper);
+    heading.textContent=name(injury.fighter)+(injury.source==="recovery"?" · Recovery":" · Injury")+helper;
+    row.append(heading);
+    for(const [i,value] of injury.rolls.entries()){
+      const die=document.createElement("span");
+      const chosen=i===injury.chosen;
+      die.className="injury-die"+(chosen?" kept":"");
+      die.textContent="D6 "+value+(injury.rolls.length>1?" · "+injuryFace(value):"")+(chosen&&injury.rolls.length>1?" ✓":"");
+      die.setAttribute("aria-label","Die "+(i+1)+" rolled "+value+", "+injuryFace(value)+(chosen?" (applied)":""));
+      row.append(die);
+    }
+    const outcome=document.createElement("span");
+    outcome.className="injury-outcome";
+    outcome.textContent=injury.result?injuryName[injury.result]:"Policy to choose a die";
+    if(injury.toughness_before!==injury.toughness_after){
+      outcome.textContent+=" · Toughness "+injury.toughness_before+" → "+injury.toughness_after;
+    }
+    if(injury.removed&&injury.result!=="out_of_action")outcome.textContent+=" · Out of action";
+    row.append(outcome);container.append(row);
+  }
+  if(state.recovery&&!records.some(injury=>injury.chosen==null&&same(injury.fighter,state.recovery.fighter))){
+    const prompt=document.createElement("p");
+    prompt.textContent="End phase · "+name(state.recovery.fighter)+(state.recovery.rolls?.length?" awaits the policy’s recovery die choice.":" is due for a recovery roll.");
+    container.append(prompt);
+  }
+}
+function renderChoices(frame){
+  const el=$("choice-content");el.replaceChildren();
+  const observation=$("observation");
+  observation.hidden=!match.id||!frame?.event;
+  if(observation.hidden)observation.removeAttribute("href");
+  else observation.href="/api/matches/"+encodeURIComponent(match.id)+"/decisions/"+match.index+"/observation";
+  updateCompareControl(frame);
+  if(!frame?.event)return;
+  const {state,legal,event,choices}=frame;
+  const fighter=id=>state.fighters.find(f=>same(f.id,id))?.name??id;
+  const node=id=>state.nodes.find(n=>same(n.id,id))?.label??id;
+  const pre=match.frames[match.index-1]?.state;
+  const actor=pre?.fighters.find(f=>same(f.id,event.fighter));
+  const describe=a=>{
+    switch(a.kind){
+      case "move":
+      case "crawl":{
+        const from=pre?.fighters.find(f=>same(f.id,a.fighter))?.node;
+        const edge=pre?.edges.find(e=>(same(e.a,from)&&same(e.b,a.target))||(same(e.b,from)&&same(e.a,a.target)));
+        const route=edge?.kind==="walk"?"flat route":edge?.kind;
+        return (a.kind==="crawl"?"Crawl":"Move")+" to "+node(a.target)+(route?" ("+route+")":"");
+      }
+      case "shoot":return "Shoot "+fighter(a.target);
+      case "blind_fire":return "Blind fire at "+fighter(a.target);
+      case "stand_up":return "Stand up";
+      case "hold":return "Hold position";
+      case "aim":return "Aim";
+      case "reload":return "Reload rifle";
+      case "recover":return a.target==null?"Recover alone":"Get assistance from "+fighter(a.target);
+      case "choose_injury":{
+        const roll=pre.recovery.rolls[a.target];
+        return "Keep die "+(a.target+1)+" · "+roll+" ("+injuryFace(roll)+")";
+      }
+      default:return a.kind;
+    }
+  };
+  if(actor?.pinned){
+    const note=document.createElement("p");
+    note.className="choice-note";
+    note.textContent=actor.name+" began this decision pinned. Standing up costs one action."+
+      (actor.out_of_ammo?"":" Blind fire requires two actions and a legal target.");
+    el.append(note);
+  }
+  if(actor?.out_of_ammo&&pre.phase==="Action"&&!actor.seriously_injured){
+    const note=document.createElement("p");note.className="choice-note";
+    note.textContent=actor.name+" began this decision with an empty rifle. Reload costs one action and must succeed before the fighter can shoot again.";
+    el.append(note);
+  }
+  if(actor?.seriously_injured&&pre.phase==="Action"){
+    const note=document.createElement("p");note.className="choice-note";
+    note.textContent=actor.name+" began this decision seriously injured. Crawling uses a full activation.";
+    el.append(note);
+  }
+  for(const enemy of pre?.phase==="Action"?pre.fighters:[]){
+    const inCover=pre.nodes.find(n=>same(n.id,enemy.node))?.cover;
+    if(enemy.alive&&enemy.team!==event.team&&(enemy.pinned||enemy.seriously_injured)&&inCover){
+      const note=document.createElement("p");
+      note.className="choice-note";
+      note.textContent=enemy.name+" was prone in cover and unavailable as a shooting target.";
+      el.append(note);
+    }
+  }
+  const ranked=choices?.length?[...choices].sort((a,b)=>b.probability-a.probability):(legal||[]).map(action=>({action}));
+  const comparison=frame.comparison?.choices;
+  if(comparison){
+    const table=document.createElement("table");
+    table.className="policy-table";
+    const caption=table.createCaption();
+    caption.textContent="Chance of choosing each legal action";
+    const header=table.createTHead().insertRow();
+    for(const value of ["Action",names()[event.team],policyName(frame.comparison.policy)]){
+      const th=document.createElement("th");th.scope="col";th.textContent=value;header.append(th);
+    }
+    const rows=table.createTBody();
+    const byAction=new Map(comparison.map(item=>[actionKey(item.action),item.probability]));
+    for(const {action,probability} of ranked){
+      const row=rows.insertRow();
+      const label=row.insertCell();
+      label.textContent=fighter(action.fighter)+" · "+describe(action);
+      if(actionKey(action)===actionKey(event)){
+        row.className="selected-action";
+        const mark=document.createElement("em");mark.textContent="Chosen";label.append(" ",mark);
+      }
+      row.insertCell().textContent=percentText(probability);
+      const other=byAction.get(actionKey(action));
+      row.insertCell().textContent=other===undefined?"—":percentText(other);
+    }
+    el.append(table);
+  }else{
+    const title=document.createElement("p");
+    title.className="choice-heading";
+    title.textContent=choices?.length?names()[event.team]+" policy · chance of choosing each action":"Legal actions";
+    el.append(title);
+    const list=document.createElement("ol");list.className="choices-list";
+    for(const {action,probability} of ranked){
+      const selected=same(action.fighter,event.fighter)&&action.kind===event.kind&&action.target===event.target;
+      const line=document.createElement("li");
+      const label=document.createElement("span");
+      label.textContent=fighter(action.fighter)+" · "+describe(action);
+      line.append(label);
+      if(selected){
+        line.className="selected-action";
+        const mark=document.createElement("em");mark.textContent="Chosen";line.append(mark);
+      }
+      if(typeof probability==="number"){
+        const pct=document.createElement("strong");
+        const percent=100*probability;
+        pct.textContent=percentText(probability);
+        line.append(pct);
+        line.style.setProperty("--probability",percent+"%");
+      }
+      list.append(line);
+    }
+    el.append(list);
+  }
+  const dice=[shotRolls(event),ammoRolls(event,true)].filter(Boolean).join(" ");
+  if(dice){
+    const note=document.createElement("p");note.className="decision-dice";
+    note.textContent=dice;el.append(note);
+  }
+}
+function ammoRolls(event,includeOrdinaryFirepower=false){
+  const ammo=event?.ammo;
+  if(!ammo)return "";
+  if(event.kind==="reload")return "Reload check "+ammo.check+" (needs "+ammo.target+"+).";
+  if(ammo.check!=null)return "Firepower "+ammo.firepower+" (ammo symbol) · Ammo check "+ammo.check+" (needs "+ammo.target+"+).";
+  return includeOrdinaryFirepower?"Firepower "+ammo.firepower+" (ammo check on 1).":"";
+}
+function shotRolls(event){
+  if(!["shoot","blind_fire"].includes(event?.kind)||!event.rolls?.length)return "";
+  const rolls=[...event.rolls],parts=[];
+  if(event.improbable)parts.push("Improbable shot "+rolls.shift()+" (needs 6)");
+  if(rolls.length)parts.push("Hit roll "+rolls.shift()+" (needs "+(event.improbable?4:event.hit_target)+"+)");
+  if(rolls.length)parts.push("Wound roll "+rolls.shift()+" (needs "+(event.wound_target??4)+"+)");
+  return parts.join(" · ")+".";
+}
+function refreshFeed(){
+  const items=match.frames.slice(Math.max(1,match.index-24),match.index+1).reverse();
+  $("count").textContent=match.index;$("empty").hidden=match.index>0;
+  $("empty").textContent=match.imported?(head()?"Play or step through the saved decisions.":"This replay contains only the starting position."):"Start a match to see each policy’s moves.";
+  const list=$("log");list.replaceChildren();
+  for(const [i,f] of items.entries()){
+    const ev=f.event;if(!ev)continue;
+    const li=document.createElement("li"), info=document.createElement("button"), p=document.createElement("p");
+    const index=match.index-i;
+    li.className=ev.team===referenceSide()?"reference":"opponent";
+    info.type="button";info.className="feed-review";
+    info.disabled=!!momentSearch;
+    info.textContent="R"+ev.round+" / "+names()[ev.team]+" · #"+index;
+    info.title="Review this decision";info.setAttribute("aria-label","Review decision "+index);
+    info.onclick=()=>{seek(index);$("decisions").open=true};
+    p.textContent=ev.text;li.append(info,p);list.append(li);
+  }
+}
+function movementTrail(state){
+  const roster=match.frames[0]?.state;
+  $("trail-picker").hidden=!roster;
+  if(roster&&roster!==trailRoster){
+    trailRoster=roster;
+    const options=roster.fighters.map(f=>new Option(f.name,String(f.id)));
+    $("trail-fighter").replaceChildren(new Option("Off",""),...options);
+    if(!options.some(o=>o.value===trailFighter))trailFighter="";
+    $("trail-fighter").value=trailFighter;
+  }
+  const fighter=roster&&state.fighters.find(f=>String(f.id)===trailFighter);
+  const summary=$("trail-summary");
+  summary.hidden=!fighter;
+  if(!fighter){summary.textContent="";return null}
+  const counts={walk:0,stairs:0,ladder:0},segments=new Map();
+  let latest,sequence;
+  for(let i=1;i<=match.index;i++){
+    const e=match.frames[i].event;
+    if(!same(e.fighter,fighter.id)||(e.kind!=="move"&&e.kind!=="crawl"))continue;
+    counts[e.route]++;
+    // Draw each physical edge once. The arrow follows the last traversal.
+    const key=JSON.stringify([String(e.from),String(e.to)].sort());
+    segments.set(key,e);
+    latest=e;sequence=i;
+  }
+  const routeNames={walk:"flat",stairs:"stairs",ladder:"ladder"};
+  const totals=Object.entries(counts).filter(([,n])=>n).map(([kind,n])=>routeNames[kind]+" "+n).join(" · ");
+  const place=id=>state.nodes.find(n=>same(n.id,id))?.label??id;
+  summary.textContent=latest
+    ?fighter.name+" · "+totals+" | Last "+(latest.kind==="crawl"?"crawl":"move")+" #"+sequence+" · "+place(latest.from)+" → "+place(latest.to)+" ("+routeNames[latest.route]+")"
+    :fighter.name+" at "+place(fighter.node)+" · No moves yet.";
+  return {fighter,segments,latest};
+}
+function render(animate=true){
+  const frame=current(),s=frame?.state||preview;if(!s){controls();return}
+  const ev=frame?.event;
+  board.set(s,ev,animate,referenceSide(),movementTrail(s));
+  $("deploy-note").hidden=referenceSide()===0;
+  document.querySelector(".scoreboard").classList.toggle("swapped",referenceSide()===1);
+  $("arena-name").textContent=arenaLabel(s.arena);
+  const rules=s.rules_version??match.rulesVersion??policies?.rules_version??1;
+  $("rules-version").textContent="Rules v"+rules;
+  for(const option of $("moment-type").querySelectorAll("[data-ammo]")){
+    option.hidden=rules<5;option.disabled=rules<5;
+  }
+  if($("moment-type").selectedOptions[0]?.disabled)$("moment-type").value="injury";
+  $("ref-name").textContent=refName();$("opp-name").textContent=oppName();
+  $("round").textContent=String(s.round).padStart(2,"0");teamReadout(0,s);teamReadout(1,s);
+  $("phase").textContent=s.recovery?"Recovery":"";
+  $("seed").textContent=match.seed==null?"Seed —":"Seed "+match.seed;
+  $("result").hidden=!s.done;
+  if(s.done)$("result").textContent=s.winner==null?(s.reason==="round_limit"?"Draw · round limit":"Draw"):names()[s.winner]+" wins";
+  $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
+  $("caption-dice").textContent=[shotRolls(ev),ammoRolls(ev)].filter(Boolean).join(" ");
+  $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";
+  $("caption-byline").classList.toggle("opponent",ev?.team!==undefined&&ev.team!==referenceSide());
+  describeInjuries(s,ev);
+  $("replay").hidden=!match.id;if(match.id)$("replay").href="/api/matches/"+encodeURIComponent(match.id)+"/replay";
+  renderChoices(frame);refreshFeed();controls();
+}
+function stop(){match.running=false;clearTimeout(timer);controls()}
+function seek(index){
+  if(momentSearch||!current()||!Number.isInteger(index)||index<0||index>head())return;
+  cursorRevision++;
+  $("moment-progress").textContent="";
+  stop();match.index=index;render(false);
+}
+function schedule(delay=Math.round(1600/Number($("speed").value))){
+  clearTimeout(timer);
+  if(match.running&&!busy&&!starting)timer=setTimeout(()=>advance(),delay);
+}
+async function nextLiveFrame(id,after){
+  const data=await api("/api/matches/"+encodeURIComponent(id)+"/step",{after});
+  if(data.sequence!==after+1||!data.event)throw new Error("Unexpected live decision cursor");
+  return {state:data.state,event:data.event,legal:data.legal,choices:data.choices};
+}
+function isMoment(event,type){
+  if(!event)return false;
+  if(type==="injury")return event.injuries?.some(injury=>injury.source==="shot");
+  if(type==="recovery")return event.kind==="choose_injury";
+  if(type==="empty")return event.ammo?.firepower===1&&event.ammo.passed===false;
+  if(type==="reload")return event.kind==="reload";
+  return event.removed!=null;
+}
+function cancelMomentSearch(){
+  if(!momentSearch)return;
+  momentSearch.cancelled=true;
+  $("moment-progress").textContent="Pausing at the current decision…";
+  controls();
+}
+function resetMoments(){
+  momentSearch=null;
+  $("moment-progress").textContent="";
+}
+async function findMoment(){
+  if(momentSearch){cancelMomentSearch();return}
+  if(starting||busy||!current())return;
+  stop();
+  const type=$("moment-type").value;
+  const eventLabel=$("moment-type").selectedOptions[0].textContent;
+  const progress=$("moment-progress");
+  // The current frame has already happened. Review later cached decisions in order.
+  const next=match.frames.findIndex((f,i)=>i>match.index&&isMoment(f.event,type));
+  if(next>=0){
+    seek(next);$("decisions").open=true;
+    progress.textContent=eventLabel+" at decision "+next+".";
+    return;
+  }
+  if(match.imported||match.frames[head()].state.done){
+    progress.textContent="No later matching event in this "+(match.imported?"recording.":"battle.");
+    return;
+  }
+  const task=momentSearch={cancelled:false};
+  const epoch=generation;
+  busy=true;match.index=head();
+  showError(null);render(false);
+  progress.textContent="Resolving live decisions after "+head()+"…";
+  let lastUpdate=performance.now();
+  try{
+    while(!task.cancelled&&!current().state.done){
+      const frame=await nextLiveFrame(match.id,head());
+      if(epoch!==generation)return;
+      match.frames.push(frame);match.index=head();
+      if(isMoment(frame.event,type)||frame.state.done||task.cancelled)break;
+      if(performance.now()-lastUpdate>=300){
+        render(false);progress.textContent="Searching live · decision "+head();
+        lastUpdate=performance.now();
+      }
+      // Keep the presenter controls responsive and cap stepping at 20 requests/second.
+      await new Promise(resolve=>setTimeout(resolve,50));
+      if(epoch!==generation)return;
+    }
+    connect(true);
+    if(task.cancelled)progress.textContent="Search paused at decision "+head()+".";
+    else if(isMoment(current().event,type)){
+      progress.textContent=eventLabel+" at decision "+head()+".";
+      $("decisions").open=true;
+    }else progress.textContent="Battle finished without a later matching event.";
+  }catch(e){
+    if(epoch===generation){
+      connect(false);progress.textContent="Search paused at decision "+head()+".";
+      showError(e.message+". Use Find next to resume the search.");
+    }
+  }finally{
+    if(epoch===generation){momentSearch=null;busy=false;render(false)}
+  }
+}
+async function advance(){
+  if(starting||busy||!current())return;
+  $("moment-progress").textContent="";
+  if(match.index<head()){
+    match.index++;
+    if(match.imported&&match.index===head())stop();
+    render();schedule();return;
+  }
+  if(!match.id){stop();return}
+  if(current().state.done){stop();return}
+  const epoch=generation, requestedCursor=cursorRevision;busy=true;controls();showError(null);
+  try{
+    const data=await nextLiveFrame(match.id,head());
+    if(epoch!==generation)return;
+    match.frames.push(data);
+    // A spectator can review an older decision while a live request is in flight.
+    if(match.index===head()-1&&requestedCursor===cursorRevision)match.index=head();
+    if(data.state.done)stop();connect(true);render();
+  }catch(e){
+    if(epoch===generation){connect(false);stop();showError("Match paused. "+e.message+". Use Step or Resume to retry.")}
+  }finally{
+    if(epoch===generation){busy=false;controls();schedule()}
+  }
+}
+async function start(autoplay=true){
+  if(starting)return;
+  const text=$("seed-input").value.trim();
+  if(text&&!validSeed(text)){
+    $("seed-input").setAttribute("aria-invalid","true");
+    showError("Use a whole-number seed from 0 to 9007199254740991, or leave it blank.");
+    $("seed-input").focus();return;
+  }
+  const epoch=++generation;
+  resetMoments();
+  cancelImport();
+  replayMessage("");
+  stop();busy=false;starting=true;controls();showError(null);
+  const opponent=$("opponent").value;
+  try{
+    const request={opponent,reference_side:setupSide};
+    if(text)request.seed=Number(text);
+    const data=await api("/api/matches",request);if(epoch!==generation)return;
+    Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent??opponent,referenceSide:data.reference_side??0,
+      rulesVersion:data.state.rules_version??policies.rules_version,frames:[{state:data.state}],index:0,running:autoplay&&!data.state.done});
+    rememberMatch(data.id);
+    $("decisions").open=false;connect(true);render(false);
+    return data.id;
+  }catch(e){if(epoch===generation){connect(false);showError("Could not start the match. "+e.message)}}
+  finally{if(epoch===generation){starting=false;controls();schedule(640)}}
+}
+function replayMessage(text,error=false){
+  const message=$("replay-message");
+  message.hidden=!text;message.textContent=text;
+  message.classList.toggle("error",error);
+}
+function cancelImport(){
+  importRequest++;
+  importController?.abort();
+  importController=null;
+  continuing=false;
+  if(match.imported)delete match.imported.source;
+  controls();
+}
+function recordedFrames(data){
+  return [{state:data.initial},...data.decisions.map(record=>({
+    state:{...data.initial,...record.state},event:record.event,legal:record.legal,choices:record.choices
+  }))];
+}
+function showLiveRecord(data){
+  const frames=recordedFrames(data);
+  clearTimeout(timer);resetMoments();busy=false;
+  Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent,referenceSide:data.reference_side??0,
+    rulesVersion:data.rules_version,frames,index:frames.length-1,running:false});
+  if(opponentById(data.opponent))$("opponent").value=data.opponent;
+  rememberMatch(data.id);updateBenchmark();render(false);
+}
+async function continueReplay(){
+  const source=match.imported?.source;
+  if(!source||continuing||starting||!policies)return;
+  const request=importRequest;
+  continuing=true;stop();replayMessage("");showError(null);
+  importController=new AbortController();
+  try{
+    const signal=AbortSignal.any([importController.signal,AbortSignal.timeout(60000)]);
+    const data=await api("/api/replays/continue",source,signal);
+    if(request!==importRequest)return;
+    const focused=document.activeElement===$("continue-live");
+    showLiveRecord(data);connect(true);
+    if(focused)$("step").focus({preventScroll:true});
+  }catch(e){
+    if(request===importRequest)replayMessage("Could not continue this replay. "+e.message,true);
+  }finally{
+    if(request===importRequest){importController=null;continuing=false;controls()}
+  }
+}
+async function openReplay(file){
+  if(!file||starting)return;
+  cancelImport();
+  if(file.size>8*1024*1024){
+    replayMessage("Choose a replay file of 8 MiB or smaller.",true);
+    return;
+  }
+  const request=importRequest;
+  importController=new AbortController();
+  const signal=AbortSignal.any([importController.signal,AbortSignal.timeout(60000)]);
+  replayMessage("Verifying "+file.name+" on the local server…");
+  try{
+    const text=await file.text();
+    if(request!==importRequest)return;
+    const data=await api("/api/replays/inspect",text,signal);
+    if(request!==importRequest)return;
+    const frames=recordedFrames(data);
+    // Swap displays only after verification succeeds. A late live step belongs
+    // to the old match and must never become part of the imported timeline.
+    generation++;busy=false;clearTimeout(timer);resetMoments();
+    Object.assign(match,{id:null,imported:{complete:data.complete,source:data.can_continue===true&&!data.complete?text:null},rulesVersion:data.rules_version,
+      seed:data.seed,opponent:data.opponent,referenceSide:data.reference_side??0,frames,index:0,running:false});
+    rememberMatch(null);
+    $("decisions").open=false;
+    showError(null);connect(true);replayMessage("");render(false);
+  }catch(e){
+    if(request===importRequest)replayMessage("Could not open replay. "+e.message,true);
+  }finally{
+    if(request===importRequest)importController=null;
+  }
+}
+$("fight").onclick=()=>start();
+$("continue-live").onclick=continueReplay;
+$("pause").onclick=()=>{
+  if(momentSearch){cancelMomentSearch();return}
+  if(match.imported){
+    if(match.running){stop();return}
+    if(!head())return;
+    if(match.index===head())seek(0);
+    match.running=true;controls();schedule(0);return;
+  }
+  if(match.index<head()){match.index=head();match.running=!current().state.done;render(false);schedule();return}
+  if(match.running){stop();return}
+  match.running=true;controls();schedule(0);
+};
+$("step").onclick=async()=>{
+  if(!match.id&&!match.imported){
+    const id=await start(false);
+    if(!id||match.id!==id)return;
+  }
+  await advance();
+};
+let readingPosition=0;
+function setPresenter(enabled){
+  if(enabled)readingPosition=window.scrollY;
+  document.body.classList.toggle("presenting",enabled);
+  $("present").textContent=enabled?"Exit presenter view":"Presenter view";
+  $("present").setAttribute("aria-pressed",String(enabled));
+  window.scrollTo({top:enabled?0:readingPosition,behavior:"instant"});
+  $("present").focus({preventScroll:true});
+}
+$("present").onclick=()=>setPresenter(!document.body.classList.contains("presenting"));
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&document.body.classList.contains("presenting")&&
+      !event.defaultPrevented&&!event.target.closest("input,select,textarea,[contenteditable]")){
+    setPresenter(false);
+  }
+});
+$("trail-fighter").onchange=e=>{
+  trailFighter=e.currentTarget.value;
+  rememberMatch(match.id);
+  render(false);
+};
+$("moment-go").onclick=findMoment;
+$("moment-type").onchange=()=>{$("moment-progress").textContent=""};
+$("decision-position").oninput=e=>seek(Number(e.currentTarget.value));
+$("replay-file").onchange=e=>{
+  const [file]=e.currentTarget.files;
+  e.currentTarget.value="";
+  openReplay(file);
+};
+$("speed").onchange=()=>schedule();
+$("opponent").onchange=updateBenchmark;
+$("compare-policy").onfocus=()=>{if(match.running)stop()};
+$("compare-policy").onchange=compareCurrent;
+$("seed-input").oninput=()=>{$("seed-input").removeAttribute("aria-invalid");showError(null)};
+$("reuse-seed").onclick=()=>{
+  if(match.seed==null)return;
+  $("seed-input").value=String(match.seed);
+  $("seed-input").dispatchEvent(new Event("input"));
+};
+async function initialize(){
+  const savedId=matchToRestore(), epoch=generation, initialImport=importRequest;
+  try{
+    [policies,preview]=await Promise.all([api("/api/policies"),api("/api/arena")]);
+    $("opponent").replaceChildren(...policies.opponents.map(o=>{
+      const option=document.createElement("option");option.value=o.id;option.textContent=o.label;return option;
+    }));
+    $("opponent").disabled=!policies.opponents.length;
+    const setup=new URLSearchParams(location.search);
+    if(opponentById(setup.get("opponent")))$("opponent").value=setup.get("opponent");
+    const seed=setup.get("seed");
+    if(seed!==null&&validSeed(seed))$("seed-input").value=seed;
+    updateBenchmark();connect(true);render(false);
+    if(savedId&&generation===epoch&&importRequest===initialImport)await restoreLive(savedId,epoch,initialImport);
+  }catch(e){connect(false);showError("Could not load the arena. "+e.message+". Refresh to retry.")}
+}
+async function restoreLive(id,epoch,initialImport){
+  const stillCurrent=()=>generation===epoch&&importRequest===initialImport;
+  try{
+    const data=await api("/api/matches/"+encodeURIComponent(id));
+    if(!stillCurrent())return;
+    if(data.id!==id)throw new Error("Unexpected live match returned");
+    try{trailFighter=sessionStorage.getItem(trailKey)??""}catch{}
+    showLiveRecord(data);
+  }catch(e){
+    if(!stillCurrent())return;
+    if(e.status===404){
+      rememberMatch(null);
+      replayMessage("This tab’s previous match has expired. Start a fresh fight.");
+    }else{
+      replayMessage("Could not restore the live match. Refresh to retry, or start a fresh fight.",true);
+    }
+  }
+}
+initialize();

@@ -1,0 +1,145 @@
+"""Exercise the distribution using new Python processes in an extracted directory."""
+
+import gzip
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+from scripts.bundle_demo import CORE, FOLDER, GYM, ROOT, build_bundle
+
+
+class OfflineBundleTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.temp = Path(temp.name)
+
+    def unpack(self, guest):
+        name = "guest" if guest else "tiers"
+        first = self.temp / (name + ".zip")
+        second = self.temp / (name + "-again.zip")
+        build_bundle(first, include_gym=guest)
+        build_bundle(second, include_gym=guest)
+        self.assertEqual(first.read_bytes(), second.read_bytes())
+        with ZipFile(first) as archive:
+            expected = (*CORE, *(GYM if guest else ()), "START-HERE.txt")
+            self.assertEqual(
+                archive.namelist(), sorted(f"{FOLDER}/{path}" for path in expected)
+            )
+            for path in archive.namelist():
+                self.assertNotIn(os.fsencode(ROOT), archive.read(path))
+            archive.extractall(self.temp / name)
+        return self.temp / name / FOLDER
+
+    def run_demo(self, folder, *args, python=None, success=True):
+        # Ignore PYTHONPATH and user packages. -S also excludes system packages
+        # in core-only tests. Run from outside both the extraction and checkout.
+        flags = ["-E", "-s"] if python else ["-E", "-s", "-S"]
+        result = subprocess.run(
+            [python or sys.executable, *flags, folder / "demo.py", *args],
+            cwd=self.temp,
+            text=True,
+            capture_output=True,
+        )
+        self.assertEqual(result.returncode == 0, success, result.stderr)
+        return result
+
+    def verify_sizes(self, folder, replay, python=None):
+        self.assertTrue(replay["decisions"][-1]["state"]["done"])
+        original = len(replay["decisions"])
+        for length in (original, 2):
+            with self.subTest(decisions=length):
+                sample = dict(replay, decisions=replay["decisions"][:length])
+                path = self.temp / "verify.json"
+                path.write_text(json.dumps(sample))
+                out = self.run_demo(folder, "--verify", path, python=python)
+                self.assertIn(f"Verified {length} decisions", out.stdout)
+
+    def test_core_versions_and_default(self):
+        core = self.unpack(False)
+        for rules in (3, 4, 5):
+            args = [] if rules == 5 else ["--rules-version", str(rules)]
+            path = self.temp / f"v{rules}.json"
+            self.run_demo(
+                core, *args, "--play", "veteran", "--seed", "42", "--output", path
+            )
+            replay = json.loads(path.read_bytes())
+            self.assertEqual(replay["rules_version"], rules)
+            self.verify_sizes(core, replay)
+        with gzip.open(ROOT / "testdata/v2-veteran-79.json.gz", "rt") as src:
+            self.verify_sizes(core, json.load(src))
+
+    def test_calibrated_tiers_legacy_and_observation(self):
+        core = self.unpack(False)
+        for lineup, opponents in [
+            ("tiers", ("rookie", "regular", "veteran")),
+            ("legacy", ("rookie", "veteran")),
+        ]:
+            for opponent in opponents:
+                with self.subTest(lineup=lineup, opponent=opponent):
+                    path = self.temp / f"{lineup}-{opponent}.json"
+                    args = [] if lineup == "tiers" else ["--lineup", lineup]
+                    self.run_demo(
+                        core,
+                        *args,
+                        "--play",
+                        opponent,
+                        "--seed",
+                        "41",
+                        "--output",
+                        path,
+                    )
+                    replay = json.loads(path.read_bytes())
+                    self.assertEqual(replay["opponent"], opponent)
+                    self.verify_sizes(core, replay)
+                    record = self.run_demo(core, "--verify", path, "--observation", "1")
+                    observation = json.loads(record.stdout)
+                    self.assertEqual(
+                        observation["actions"], replay["decisions"][0]["legal"]
+                    )
+                    self.assertEqual(
+                        sum(observation["action_mask"]), len(observation["actions"])
+                    )
+                    self.assertEqual(len(observation["features"]), 48)
+                    self.assertTrue(
+                        all(len(row) == 32 for row in observation["features"])
+                    )
+
+    @unittest.skipUnless(
+        os.environ.get("BUNDLE_NUMPY_PYTHON"),
+        "set BUNDLE_NUMPY_PYTHON for optional lineup",
+    )
+    def test_network_both_stages_and_embedded_verification_in_core(self):
+        python = os.environ["BUNDLE_NUMPY_PYTHON"]
+        guest = self.unpack(True)
+        core = self.unpack(False)
+        for stage in ("initial", "trained"):
+            path = self.temp / f"guest-{stage}.json"
+            self.run_demo(
+                guest,
+                "--lineup",
+                "gym",
+                "--play",
+                stage,
+                "--seed",
+                "41",
+                "--output",
+                path,
+                python=python,
+            )
+            replay = json.loads(path.read_bytes())
+            self.assertEqual(replay["opponent"], stage)
+            self.verify_sizes(core, replay, python)
+            out = self.run_demo(core, "--verify", path, success=False)
+            self.assertIn("require NumPy", out.stderr)
+            self.assertNotIn("Traceback", out.stderr)
+        out = self.run_demo(
+            core, "--lineup", "gym", "--play", "trained", python=python, success=False
+        )
+        self.assertNotIn("Traceback", out.stderr)
+        self.assertIn("Gym", out.stderr)

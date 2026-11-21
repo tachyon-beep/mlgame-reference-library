@@ -1,0 +1,811 @@
+{
+  "m.action_budget": {
+    "20": "Types of Action"
+  },
+  "m.alternate": {
+    "19": "Activate Fighters",
+    "20": "Activate Fighters"
+  },
+  "m.ambush_limit": {
+    "339": "Surprise Attack"
+  },
+  "m.ambush_start": {
+    "339": "Surprise Attack"
+  },
+  "m.barricade_contact": {
+    "28": "Close Combat Across Barricades"
+  },
+  "m.border_objective": {
+    "340": "Defiling a Relic"
+  },
+  "m.break_contact": {
+    "21": "Retreat (Basic)"
+  },
+  "m.card_deck": {
+    "326": "Tactics Cards"
+  },
+  "m.card_hand": {
+    "326": "Tactics Cards"
+  },
+  "m.characteristic_check": {
+    "6": "Characteristics Checks"
+  },
+  "m.charge_in": {
+    "21": "Charge (Double)",
+    "27": "The 1\" Rule"
+  },
+  "m.classification_module_entry": {
+    "117": "Becoming an Outlaw"
+  },
+  "m.climb": {
+    "28": "Climbing"
+  },
+  "m.collapse_end": {
+    "400": "Ending the Battle"
+  },
+  "m.collapse_victory": {
+    "400": "Victory"
+  },
+  "m.compensation_draw": {
+    "326": "Underdog Tactics Cards"
+  },
+  "m.complication_arrival": {
+    "267": "Deploying Horror of the Underhive"
+  },
+  "m.complication_class": {
+    "268": "Generating a Horror of the Underhive"
+  },
+  "m.complication_control": {
+    "268": "Activating a Horror of the Underhive"
+  },
+  "m.complication_rewards": {
+    "268": "Defeating a Horror of the Underhive"
+  },
+  "m.contact_dice": {
+    "45": "3. Determine Attack Dice"
+  },
+  "m.contact_followup": {
+    "21": "Coup de Grace (Simple)",
+    "45": "8. Consolidate or Coup de Grace"
+  },
+  "m.contact_hit": {
+    "45": "5. Make Hit Roll(s)",
+    "46": "Interference"
+  },
+  "m.contact_reaction": {
+    "45": "7. Reaction Attacks"
+  },
+  "m.contact_select": {
+    "45": "2. Pick Weapons"
+  },
+  "m.container_end": {
+    "332": "Ending the Battle"
+  },
+  "m.container_victory": {
+    "332": "Victory"
+  },
+  "m.conversion_commander_upgrade": {
+    "131": "Upgrading the Leader to a Psyker"
+  },
+  "m.conversion_extra_carriage": {
+    "134": "Third Arm"
+  },
+  "m.conversion_injury_substitute": {
+    "121": "Mutations"
+  },
+  "m.conversion_replacement_limit": {
+    "121": "Mutations"
+  },
+  "m.conversion_reward_check": {
+    "127": "Lead Ritual"
+  },
+  "m.conversion_reward_route": {
+    "119": "Making a Dark Pact"
+  },
+  "m.conversion_search_route": {
+    "131": "Lure of the Patriach"
+  },
+  "m.conversion_trainee_substitution": {
+    "131": "Hiring Hybrid Juves"
+  },
+  "m.crew_choose": {
+    "326": "Choose Crew"
+  },
+  "m.crew_sample": {
+    "326": "Random Selection (X)"
+  },
+  "m.cross_gap": {
+    "21": "Move (Simple)",
+    "28": "Leaping Gaps"
+  },
+  "m.cross_pit": {
+    "21": "Move (Simple)",
+    "28": "Leaping Gaps",
+    "29": "Pitfalls"
+  },
+  "m.danger_cross": {
+    "28": "Dangerous Terrain"
+  },
+  "m.deploy_halves": {
+    "327": "Sector Mechanicus"
+  },
+  "m.designate_impassable": {
+    "17": "Walls",
+    "18": "Impassable Terrain",
+    "28": "Impassable Terrain and Solid Terrain Features",
+    "325": "Sector Mechanicus"
+  },
+  "m.distance": {
+    "14": "Measuring Distances"
+  },
+  "m.door_collision": {
+    "17": "Mind the Doors..."
+  },
+  "m.door_force": {
+    "17": "Locked Doors and Door Terminals",
+    "21": "Force Door (Basic)"
+  },
+  "m.door_remote": {
+    "17": "Locked Doors and Door Terminals",
+    "21": "Access Terminal (Basic)"
+  },
+  "m.door_state": {
+    "17": "Doors",
+    "21": "Operate Door (Simple)"
+  },
+  "m.edge_extract_result": {
+    "366": "Victory"
+  },
+  "m.edge_test": {
+    "29": "Falling Hazards"
+  },
+  "m.editorial_climber": {
+    "414": "Clamber"
+  },
+  "m.enemy_spacing": {
+    "21": "Charge (Double)",
+    "27": "The 1\" Rule"
+  },
+  "m.exit_board": {
+    "405": "Special Rule: Blasting Of"
+  },
+  "m.exit_deadline": {
+    "405": "Special Rule: Hanger Doors"
+  },
+  "m.exit_final_result": {
+    "405": "Victory"
+  },
+  "m.exit_gates": {
+    "404": "Stolen Access Code"
+  },
+  "m.exit_setup": {
+    "404": "Crews"
+  },
+  "m.exit_start_transport": {
+    "405": "Special Rule: Blasting Of"
+  },
+  "m.external_build_slots": {
+    "416": "Xenos Abomination"
+  },
+  "m.external_end": {
+    "395": "Ending the Battle"
+  },
+  "m.external_hunter": {
+    "413": "Underhive Horrors"
+  },
+  "m.external_profile_grade": {
+    "415": "Daemonic Invulnerability"
+  },
+  "m.external_resolve_gate": {
+    "413": "Terror",
+    "414": "Terror"
+  },
+  "m.external_variable_budget": {
+    "415": "Daemonic Speed"
+  },
+  "m.fall": {
+    "29": "Falling",
+    "48": "Falling"
+  },
+  "m.finish_injured": {
+    "21": "Coup de Grace (Simple)"
+  },
+  "m.flight_checks": {
+    "19": "Fleeing the Battlefield",
+    "20": "Fleeing the Battlefield",
+    "49": "Fleeing the Battlefield"
+  },
+  "m.flight_command": {
+    "20": "Leading by Example",
+    "49": "Leading by Example"
+  },
+  "m.group_nominate": {
+    "20": "Group Activations"
+  },
+  "m.hazard_contact_burst": {
+    "42": "Xenos Nesting Chamber"
+  },
+  "m.hire_contract_capture_fee": {
+    "233": "Claiming Bounties"
+  },
+  "m.hire_contract_death_fee": {
+    "233": "Dead, Not Alive"
+  },
+  "m.hire_contract_duration": {
+    "232": "Bounty Hunters and Hive Scum"
+  },
+  "m.hire_contract_loadout": {
+    "232": "Hive Scum",
+    "233": "Equipment"
+  },
+  "m.hire_contract_renew": {
+    "233": "“We’ll Get Our Bit...”"
+  },
+  "m.hire_contract_skills": {
+    "233": "Skills"
+  },
+  "m.holding_card_income": {
+    "156": "Gambling Den (Delaque)"
+  },
+  "m.holding_personalize": {
+    "153": "Enhanced Boons"
+  },
+  "m.holding_recruit": {
+    "153": "Recruits"
+  },
+  "m.holding_risky_income": {
+    "155": "Collapsed Dome"
+  },
+  "m.impact_damage": {
+    "47": "3. Inflict Damage"
+  },
+  "m.impact_direct_injury": {
+    "48": "Damage ‘ - ’ Weapons"
+  },
+  "m.impact_save": {
+    "9": "Armour Piercing (AP)",
+    "47": "2. Make a Save Roll"
+  },
+  "m.impact_wound": {
+    "47": "1. Make Wound Roll"
+  },
+  "m.injury_outcome": {
+    "47": "Injury Dice"
+  },
+  "m.jump_down": {
+    "28": "Jumping Down"
+  },
+  "m.linked_income": {
+    "187": "Linked Rackets and Enhanced Boons"
+  },
+  "m.market_implant_tiers": {
+    "228": "Bionics"
+  },
+  "m.market_no_attachment_categories": {
+    "229": "Upgrading Xenos and Corrupted Weapons"
+  },
+  "m.market_template_precedence": {
+    "225": "The Trading Post"
+  },
+  "m.ordinary_move": {
+    "21": "Move (Simple)",
+    "27": "Moving Models"
+  },
+  "m.paired_dice_index": {
+    "10": "D66"
+  },
+  "m.panel_use": {
+    "31": "Control Panels & Consoles"
+  },
+  "m.panic_escape": {
+    "22": "Running for Cover (Double)"
+  },
+  "m.panic_move": {
+    "16": "Broken",
+    "22": "Running for Cover (Double)"
+  },
+  "m.panic_nearby": {
+    "48": "Nerve Tests"
+  },
+  "m.panic_rally": {
+    "19": "Rally Tests",
+    "49": "Rally Tests"
+  },
+  "m.panic_trigger": {
+    "22": "Running for Cover (Double)",
+    "48": "Nerve Tests"
+  },
+  "m.partnership_discount_substitute": {
+    "298": "Bargain Ordnance"
+  },
+  "m.partnership_group_command": {
+    "303": "A Band Apart"
+  },
+  "m.partnership_group_morale": {
+    "303": "Indentured Fighters"
+  },
+  "m.partnership_group_slot": {
+    "298": "Factoria Work Gangs"
+  },
+  "m.partnership_group_transfer": {
+    "303": "Bodyguard"
+  },
+  "m.partnership_week_window": {
+    "296": "Testing the Alliance Table"
+  },
+  "m.passage_attack": {
+    "17": "Doors"
+  },
+  "m.passing_hazard_hit": {
+    "39": "Walls of Spines"
+  },
+  "m.presence_end": {
+    "337": "Ending the Battle"
+  },
+  "m.presence_experience": {
+    "337": "Experience"
+  },
+  "m.presence_income": {
+    "337": "Credits"
+  },
+  "m.presence_points": {
+    "337": "Objectives"
+  },
+  "m.presence_result": {
+    "337": "Victory"
+  },
+  "m.presence_setup": {
+    "325": "Sector Mechanicus",
+    "326": "Custom Selection (X)",
+    "327": "Sector Mechanicus",
+    "337": "Scenario 1: Stand-off"
+  },
+  "m.presence_standing": {
+    "337": "Reputation"
+  },
+  "m.priority_duel": {
+    "19": "Roll for Priority"
+  },
+  "m.priority_multiple": {
+    "19": "Priority in Multi-player Games"
+  },
+  "m.prone_crawl": {
+    "22": "Crawl (Double)"
+  },
+  "m.pursuing_feature_move": {
+    "38": "Crawling Horror"
+  },
+  "m.raid_claim": {
+    "338": "Claiming Caskets and Escaping"
+  },
+  "m.raid_escape": {
+    "338": "Claiming Caskets and Escaping"
+  },
+  "m.raid_result": {
+    "338": "Victory"
+  },
+  "m.ready_board": {
+    "19": "Ready Fighters",
+    "327": "Sentries"
+  },
+  "m.recovery_assist": {
+    "49": "Assistance"
+  },
+  "m.recovery_outcome": {
+    "49": "Recovery Tests"
+  },
+  "m.recovery_roll": {
+    "19": "Recovery Tests",
+    "49": "Recovery Tests"
+  },
+  "m.relay_group_range": {
+    "36": "Vox Relay"
+  },
+  "m.reroll": {
+    "10": "Re-rolling and Rolling Off"
+  },
+  "m.rescue_assisted": {
+    "343": "Free Captive (Basic)"
+  },
+  "m.rescue_escape": {
+    "343": "Taking Flight"
+  },
+  "m.rescue_result": {
+    "343": "Victory"
+  },
+  "m.reserve_deploy": {
+    "327": "Reinforcements"
+  },
+  "m.restricted_access": {
+    "41": "Secure Vault"
+  },
+  "m.rolloff": {
+    "10": "Re-rolling and Rolling Off"
+  },
+  "m.roster_custody_price_override": {
+    "133": "Captured Fighters"
+  },
+  "m.roster_template_support_cap": {
+    "133": "Hangers-on, Hired Guns and Dramatis Personae"
+  },
+  "m.rough_move": {
+    "28": "Difficult Terrain"
+  },
+  "m.round_order": {
+    "19": "Round Sequence",
+    "49": "End Phase"
+  },
+  "m.sabotage_score": {
+    "341": "Victory"
+  },
+  "m.sabotage_target": {
+    "341": "Destroying the Target"
+  },
+  "m.shot_aim": {
+    "21": "Aim (Basic)"
+  },
+  "m.shot_cover": {
+    "12": "Cover"
+  },
+  "m.shot_cover_tile": {
+    "13": "Cover"
+  },
+  "m.shot_declare": {
+    "14": "Take-backs and Changing One’s Mind",
+    "21": "Shoot (Basic)",
+    "43": "1. Declare the Shot"
+  },
+  "m.shot_hidden": {
+    "43": "Fighters in Hiding"
+  },
+  "m.shot_pair": {
+    "43": "Twin Guns Blazing (-1)",
+    "44": "Twin Guns Blazing"
+  },
+  "m.shot_pin": {
+    "15": "Pinned",
+    "43": "4. Target Is Pinned"
+  },
+  "m.shot_priority": {
+    "43": "Target Priority"
+  },
+  "m.shot_range": {
+    "9": "Range (Rng)",
+    "14": "Measuring Distances",
+    "43": "2. Check the Range"
+  },
+  "m.shot_roll": {
+    "9": "Accuracy (Acc)",
+    "43": "3. Make the Hit Roll"
+  },
+  "m.shot_sight": {
+    "11": "Line of Sight",
+    "43": "1. Declare the Shot"
+  },
+  "m.shot_sight_tile": {
+    "13": "Line of Sight"
+  },
+  "m.shot_split": {
+    "88": "Rapid Fire (X)"
+  },
+  "m.shot_stray": {
+    "44": "Stray Shots"
+  },
+  "m.shot_supply": {
+    "10": "Firepower Dice",
+    "44": "The Firepower Dice"
+  },
+  "m.shot_unlikely": {
+    "43": "Improbable Shots"
+  },
+  "m.shot_variable_hits": {
+    "88": "Rapid Fire (X)"
+  },
+  "m.side_morale_test": {
+    "19": "Bottle Tests",
+    "49": "Bottle Tests"
+  },
+  "m.site_connector": {
+    "28": "Ductways",
+    "325": "Zone Mortalis"
+  },
+  "m.station_recovery": {
+    "36": "Medicae Station"
+  },
+  "m.supply_check": {
+    "9": "Ammo (Ammo)",
+    "44": "The Firepower Dice"
+  },
+  "m.supply_reload": {
+    "21": "Reload (Simple)",
+    "22": "Reload (Simple)"
+  },
+  "m.support_supply_rerolls": {
+    "244": "Ammo-Jack"
+  },
+  "m.suppressed_contact": {
+    "15": "Pinned"
+  },
+  "m.suppressed_fire": {
+    "22": "Blind Fire (Double)"
+  },
+  "m.suppressed_stand": {
+    "15": "Pinned",
+    "22": "Stand Up (Basic)"
+  },
+  "m.terrain_bonus_delivery": {
+    "36": "Designer’s Note: High Value Targets"
+  },
+  "m.terrain_field_gate": {
+    "36": "Abandoned Hardware — Force Barriers",
+    "68": "Refractor Field"
+  },
+  "m.terrain_fixed_cargo": {
+    "37": "Forgotten Ordnance — Munitorum Containers",
+    "328": "Loot Caskets"
+  },
+  "m.terrain_fuel_storage_afterburn": {
+    "37": "Promethium Cache; On a Sector Mechanicus Battlefield",
+    "85": "Blaze"
+  },
+  "m.terrain_fuel_storage_breach": {
+    "37": "Promethium Cache",
+    "44": "Flame Templates; Stray Shots",
+    "85": "Blaze"
+  },
+  "m.terrain_grove_clearance": {
+    "39": "Designer’s Note: Destroying Carnivorous Plants"
+  },
+  "m.terrain_grove_ranged_burst": {
+    "39": "Shardwrack Spines — Spitting Spines",
+    "55": "Pistols — Autopistol",
+    "88": "Rapid Fire (X)"
+  },
+  "m.terrain_local_darkness": {
+    "42": "Unlit Corridors, Unlit Junction and Unlit Crossroad",
+    "328": "Pitch Black"
+  },
+  "m.terrain_mobile_lift": {
+    "32": "Industrial Claws and Hooks",
+    "36": "Abandoned Hardware — Cranes and Servohaulers"
+  },
+  "m.terrain_open_board": {
+    "325": "Sector Mechanicus"
+  },
+  "m.terrain_pursuer_attack": {
+    "38": "Grapple Weed — Viscous Tongues",
+    "64": "Close Combat Weapons — Flail",
+    "86": "Entangle"
+  },
+  "m.terrain_rare_chest": {
+    "37": "Forgotten Ordnance — Treasure Casket",
+    "83": "Uphive Raiments"
+  },
+  "m.terrain_resolve_landmark": {
+    "36": "Ancient Imperium — Holy Imperialis"
+  },
+  "m.terrain_single_use_terminal": {
+    "36": "Ancient Imperium — Ancient Terminal"
+  },
+  "m.terrain_snare_attrition": {
+    "7": "Characteristic Checks",
+    "38": "Barbed Venomgorse — Wasting Toxin"
+  },
+  "m.terrain_snare_contact": {
+    "38": "Barbed Venomgorse — Barbed Snares",
+    "89": "Web"
+  },
+  "m.terrain_spore_detection": {
+    "38": "Fungus Sprawl",
+    "327": "Sneak Attacks — Spotting Attackers"
+  },
+  "m.terrain_spore_exposure": {
+    "38": "Fungus Sprawl",
+    "86": "Gas"
+  },
+  "m.terrain_uncontested_salvage": {
+    "36": "Ancient Imperium — Mechanicus Arcana"
+  },
+  "m.terrain_volatile_stack": {
+    "28": "Dangerous Terrain",
+    "37": "Forgotten Ordnance — Fuel Drums and Ammo Crates",
+    "63": "Grenades — Frag grenades",
+    "87": "Knockback"
+  },
+  "m.tile_score": {
+    "330": "Objective"
+  },
+  "m.tile_score_end": {
+    "330": "Victory",
+    "337": "Victory"
+  },
+  "m.timed_hazard_reduce": {
+    "37": "Unexploded Ordnance"
+  },
+  "m.timed_hazard_resolve": {
+    "37": "Unexploded Ordnance"
+  },
+  "m.timed_hazard_tick": {
+    "37": "Unexploded Ordnance"
+  },
+  "m.turn_facing": {
+    "22": "Changing Facing",
+    "27": "Moving Models"
+  },
+  "m.unstable_activation": {
+    "22": "Insanity"
+  },
+  "m.water_casualty": {
+    "41": "Flooded Passage"
+  },
+  "m.zone_instability": {
+    "40": "Cult Ritual Chamber"
+  },
+  "r.access_binding": {
+    "17": "Locked Doors and Door Terminals",
+    "21": "Access Terminal (Basic)"
+  },
+  "r.battle_rounds": {
+    "19": "Game Structure"
+  },
+  "r.command_group": {
+    "20": "Group Activations"
+  },
+  "r.contact_pair": {
+    "15": "Engaged"
+  },
+  "r.roster_membership": {
+    "326": "Choose Crew"
+  },
+  "r.scenario_instance": {
+    "325": "Scenarios",
+    "337": "Scenario 1: Stand-off"
+  },
+  "r.scenario_scoring": {
+    "337": "Objectives"
+  },
+  "r.starting_baseline": {
+    "49": "Bottle Tests"
+  },
+  "r.turn_owner": {
+    "19": "Activate Fighters",
+    "20": "Activate Fighters"
+  },
+  "r.unit_stats": {
+    "6": "Characteristics Profiles"
+  },
+  "t.access_point": {
+    "17": "Locked Doors and Door Terminals",
+    "21": "Access Terminal (Basic)"
+  },
+  "t.action": {
+    "20": "Types of Action"
+  },
+  "t.activation": {
+    "19": "Activate Fighters",
+    "20": "Activate Fighters"
+  },
+  "t.attack_count": {
+    "6": "Attacks (A)",
+    "45": "3. Determine Attack Dice"
+  },
+  "t.battle": {
+    "19": "Game Structure",
+    "337": "Scenario 1: Stand-off"
+  },
+  "t.command": {
+    "6": "Leadership (Ld)"
+  },
+  "t.commander": {
+    "20": "Group Activations"
+  },
+  "t.contact": {
+    "15": "Engaged"
+  },
+  "t.contact_accuracy": {
+    "6": "Weapon Skill (WS)",
+    "45": "5. Make Hit Roll(s)"
+  },
+  "t.damage": {
+    "9": "Damage (D)",
+    "47": "3. Inflict Damage"
+  },
+  "t.deputy": {
+    "20": "Group Activations"
+  },
+  "t.double_action": {
+    "20": "Double Action"
+  },
+  "t.flight": {
+    "20": "Fleeing the Battlefield",
+    "49": "Fleeing the Battlefield"
+  },
+  "t.minor_injury": {
+    "47": "Flesh Wound"
+  },
+  "t.movement_allowance": {
+    "6": "Move (M)",
+    "21": "Move (Simple)"
+  },
+  "t.obstacle": {
+    "28": "Obstacles"
+  },
+  "t.once_action": {
+    "20": "Basic Action"
+  },
+  "t.order_marker": {
+    "19": "Roll for Priority"
+  },
+  "t.passage": {
+    "17": "Doors"
+  },
+  "t.penetration": {
+    "9": "Armour Piercing (AP)",
+    "47": "Armour Penetration"
+  },
+  "t.profile": {
+    "6": "Characteristics Profiles",
+    "9": "Weapon Profiles"
+  },
+  "t.prone": {
+    "15": "Prone"
+  },
+  "t.range_band": {
+    "9": "Range (Rng)",
+    "43": "2. Check the Range"
+  },
+  "t.ranged_accuracy": {
+    "6": "Ballistic Skill (BS)",
+    "43": "3. Make the Hit Roll"
+  },
+  "t.readiness": {
+    "16": "Ready",
+    "19": "Ready Fighters"
+  },
+  "t.reasoning": {
+    "6": "Intelligence (Int)"
+  },
+  "t.reflex": {
+    "6": "Initiative (I)"
+  },
+  "t.removed": {
+    "47": "Out of Action"
+  },
+  "t.repeatable_action": {
+    "20": "Simple Action"
+  },
+  "t.resolve": {
+    "6": "Willpower (Will)"
+  },
+  "t.round": {
+    "19": "Game Structure"
+  },
+  "t.scenario": {
+    "325": "Scenarios",
+    "337": "Scenario 1: Stand-off"
+  },
+  "t.side_morale": {
+    "19": "Bottle Tests",
+    "20": "Fleeing the Battlefield",
+    "49": "Bottle Tests"
+  },
+  "t.strength": {
+    "6": "Strength (S)",
+    "9": "Strength (Str)",
+    "47": "1. Make Wound Roll"
+  },
+  "t.structure": {
+    "28": "Structures"
+  },
+  "t.unit_rank": {
+    "337": "Objectives"
+  },
+  "t.upright_engaged": {
+    "15": "Engaged",
+    "21": "Standing and Engaged Fighters"
+  },
+  "t.upright_free": {
+    "15": "Active",
+    "21": "Standing and Active Fighters"
+  }
+}

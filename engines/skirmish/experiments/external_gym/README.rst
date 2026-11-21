@@ -1,0 +1,81 @@
+External Gymnasium learner
+==========================
+
+A NumPy actor learned to control one gang using the registered Gymnasium environment. It reads the public action-feature matrix and legality mask, chooses a legal slot, and learns from the episode reward. The environment owns the opposing policy and the dice. Neither training nor inference imports the game engine or its policy implementation.
+
+Results
+-------
+
+Three independently initialized actors trained for 3,072 complete games each. Every final checkpoint was tested against its own untouched initialization. Across 16 unseen workshop layouts and both starting sides, trained score against Reference rose from 37.07% to 52.91%. The gain was 15.84 percentage points (paired 95% interval +10.03 to +21.79), meeting the registered ten-point threshold. Each of the three replicas improved and all 16 layouts had a positive mean effect.
+
+======================  ====  =====  ======  ======
+Learner and opponent    Wins  Draws  Losses  Score
+======================  ====  =====  ======  ======
+Initial vs Reference      47    760     345  37.07%
+Trained vs Reference     260    699     193  52.91%
+Initial vs Veteran        23    495     634  23.48%
+Trained vs Veteran        79    639     434  34.59%
+======================  ====  =====  ======  ======
+
+Each row comprises 1,152 games. Draws earn half a point. Veteran was withheld as a training opponent. Trained score against Veteran improved by 11.11 points (+6.81 to +15.49), and Veteran retained the higher score. The confidence intervals resample paired replicas, layouts, and side-swapped fixture seeds. With three training replicas they are approximate. Training made 466,931 decisions, including 448,433 with multiple legal slots. Every training decision had at least one masked-out slot. Training and evaluation recorded zero invalid actions or external truncations.
+
+Install and play
+----------------
+
+Run the examples from the repository root with the supplied rules-v5 pack in artifacts/v5. The tested environment used Python 3.14, Gymnasium 1.4.0 and NumPy 2.5.5. These are optional dependencies for this client.
+
+::
+
+   python3.14 -m venv /tmp/underhive-client
+   /tmp/underhive-client/bin/python -m pip install gymnasium==1.4.0 numpy==2.5.5
+   /tmp/underhive-client/bin/python -m experiments.external_gym.rollout --seed 4321 --opponent veteran --export-opening /tmp/opening.json
+   /tmp/underhive-client/bin/python -m experiments.external_gym.rollout --seed 4321 --observation /tmp/opening.json
+
+The first rollout starts a live game and writes its opening observation. The second command accepts that ordinary JSON file, samples a slot, and prints all 48 probabilities. The shipped checkpoint contains the trained and initial weights for replicas 516101, 516103 and 516107. To repeat a rollout with the control model use --stage initial. To verify the frozen file add --expected-sha256 80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef.
+
+Inference API
+-------------
+
+For inference on an already available observation, NumPy is the only dependency. Each mask entry corresponds to the row at the same index. Masked slots receive zero probability.
+
+::
+
+   import json
+   import numpy as np
+   from experiments.external_gym.actor import load_actor
+
+   model = load_actor(
+       "experiments/external_gym/results/actors.json",
+       replica_seed=516101,
+       expected_sha256="80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+   )
+   with open("/tmp/opening.json") as source:
+       observation = json.load(source)
+   probabilities = model.probabilities(observation)
+   action_slot = model.draw(observation, np.random.default_rng(4321))
+
+Reproduce the experiment
+------------------------
+
+The prospective design is in protocol.rst. The results directory contains the fit provenance, immutable checkpoints, complete coded outcomes, and uncertainty estimates. A two-worker clean rebuild reproduced all three result files byte for byte in the tested environment.
+
+::
+
+   /tmp/underhive-client/bin/python -m unittest experiments.external_gym.test_actor -v
+   /tmp/underhive-client/bin/python -m experiments.external_gym.run fit --workers 2 --output /tmp/gym-learner-results
+   /tmp/underhive-client/bin/python -m experiments.external_gym.run evaluate --workers 2 --output /tmp/gym-learner-results
+
+Watch one replica before and after training
+------------------------------------------
+
+The optional live Gym lineup uses replica 516101, the lowest training seed, and the same rules-v5 Reference that it faced during evaluation. Each stage covers 384 games on 16 held-out layouts with 12 paired match seeds and both starting sides. Before training this replica won 11, drew 252 and lost 121. After 3,072 training games it won 69, drew 243 and lost 72. Its win rate rose from 2.86% to 17.97% and its half-draw score from 35.68% to 49.61%.
+
+Run the live spectator with NumPy installed. The before/after lineup uses the stage names initial and trained. A normal difficulty match continues to use the standard tier pack.
+
+::
+
+   /tmp/underhive-client/bin/python demo.py --lineup gym --rules-version 5
+   /tmp/underhive-client/bin/python demo.py --lineup gym --rules-version 5 --play trained --seed 4321 --output /tmp/gym-match.json
+   /tmp/underhive-client/bin/python demo.py --verify /tmp/gym-match.json
+
+The live adapter matches Gymnasium's float32 observation conversion, legal-slot mask and PCG64 sampling, with the original Reference's independent sampler on the other side. All 768 published Reference fixtures for this replica reproduced their complete trajectories through the adapter, including 35,263 network decisions and 74,147 resolved events. A format-3 replay carries bounded copies of both policies' parameters and verifies without reading experiment weights from disk. The network requires NumPy. The public Gymnasium environment is needed for training and client rollouts.

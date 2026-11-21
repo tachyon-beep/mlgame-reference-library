@@ -1,0 +1,328 @@
+"""A standalone NumPy learner consuming only the public Gymnasium API."""
+
+import os
+
+import argparse
+import atexit
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+import hashlib
+import json
+import multiprocessing
+from pathlib import Path
+
+# Bound nested numeric-library parallelism before importing NumPy in each worker.
+for variable in (
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+):
+    os.environ[variable] = "1"
+
+import gymnasium as gym  # noqa: E402
+import numpy as np  # noqa: E402
+
+from .actor import MaskedActor, load_actor  # noqa: E402
+
+
+HERE = Path(__file__).resolve().parent
+ENV_ID = "gymnasium_env:Underhive/StandOff-v0"
+REPLICAS = (516101, 516103, 516107)
+UPDATES, BATCH = 48, 64
+EVAL_MAPS = 16
+EVAL_SEEDS = 12
+ENVS = {}
+
+
+def environment(layout, side, opponent):
+    key = (layout, side, opponent)
+    if key not in ENVS:
+        ENVS[key] = gym.make(
+            ENV_ID, rules_version=5, arena=f"workshop-v1-{layout}", side=side, opponent=opponent
+        )
+    return ENVS[key]
+
+
+@atexit.register
+def close_envs():
+    for env in ENVS.values():
+        env.close()
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+    tmp.replace(path)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def episode(actor, layout, seed, side, opponent, eligibility=None):
+    env = environment(layout, side, opponent)
+    observation, _ = env.reset(seed=seed)
+    rng = np.random.default_rng(seed * 8 + 1 + side)
+    counts = Counter()
+    game_return = 0.0
+    while True:
+        mask = np.asarray(observation["action_mask"])
+        legal = int(mask.sum())
+        counts["learner_decisions"] += 1
+        counts["forced_decisions"] += legal == 1
+        counts["discretionary_decisions"] += legal > 1
+        counts["decisions_with_padding_masked_out"] += legal < mask.size
+        slot = actor.draw(observation, rng, eligibility)
+        if not mask[slot] or not env.action_space.contains(slot):
+            raise RuntimeError("Masked actor selected an invalid slot")
+        counts["invalid_actions"] += 0
+        observation, reward, terminated, truncated, _ = env.step(slot)
+        game_return += reward
+        if truncated:
+            raise RuntimeError("Unexpected external truncation in a complete-game protocol")
+        if terminated:
+            counts["external_truncations"] += 0
+            counts["complete_games"] += 1
+            if game_return not in (-1, 0, 1):
+                raise ValueError("Unexpected terminal return")
+            return int(game_return), counts
+
+
+def batch_gradient(job):
+    params, assignments = job
+    actor = MaskedActor(params)
+    total = [np.zeros_like(a) for a in params]
+    outcomes = []
+    counters = Counter()
+    for layout, seed, side, opponent, baseline in assignments:
+        grad = [np.zeros_like(a) for a in params]
+        reward, events = episode(actor, layout, seed, side, opponent, grad)
+        for t, g in zip(total, grad):
+            t += (reward - baseline) * g
+        outcomes.append((opponent, side, reward))
+        counters.update(events)
+    return total, outcomes, counters
+
+
+class Learner:
+    def __init__(self, seed):
+        self.actor = MaskedActor.initialize(seed)
+        self.initial = self.actor.export()
+        self.m = [np.zeros_like(a) for a in self.actor.params]
+        self.v = [np.zeros_like(a) for a in self.actor.params]
+        self.baseline = {}
+        self.rng = np.random.default_rng(seed + 1)
+        self.trace = []
+
+    def assignments(self, replica, update):
+        layouts = np.array([710000 + 3 * replica + (i + update) % 3 for i in range(BATCH)])
+        self.rng.shuffle(layouts)
+        batches = []
+        for i, layout in enumerate(layouts):
+            side = i % 2
+            opponent = ("rookie", "reference")[(i // 2 + update) % 2]
+            seed = 301_000_000 + replica * 1_000_000 + (update - 1) * BATCH + i
+            batches.append((int(layout), seed, side, opponent, self.baseline.get((opponent, side), 0.0)))
+        return [(self.actor.params, batches[i : i + 8]) for i in range(0, BATCH, 8)]
+
+    def update(self, iteration, gradients, rollouts):
+        g = [sum(column) / len(rollouts) for column in zip(*gradients)]
+        norm = sum(np.sum(x * x) for x in g) ** 0.5
+        scale = min(1.0, 2 / max(norm, 1e-12))
+        rate = 0.008 + (0.003 - 0.008) * (iteration - 1) / (UPDATES - 1)
+        for i, (grad, parameter) in enumerate(zip(g, self.actor.params)):
+            grad *= scale
+            self.m[i] = 0.9 * self.m[i] + 0.1 * grad
+            self.v[i] = 0.99 * self.v[i] + 0.01 * grad**2
+            m = self.m[i] / (1 - 0.9**iteration)
+            v = self.v[i] / (1 - 0.99**iteration)
+            parameter += rate * m / (np.sqrt(v) + 1e-8)
+        groups = defaultdict(list)
+        for opponent, side, r in rollouts:
+            groups[opponent, side].append(r)
+        for group, values in groups.items():
+            self.baseline[group] = 0.9 * self.baseline.get(group, 0.0) + 0.1 * float(np.mean(values))
+        self.trace.append(
+            {
+                "update": iteration,
+                "mean_terminal_reward": float(np.mean([x[2] for x in rollouts])),
+                "gradient_norm_before_clip": float(norm),
+            }
+        )
+
+
+def jobs(pool, fn, inputs):
+    return map(fn, inputs) if pool is None else pool.map(fn, inputs)
+
+
+def fit(out, pool):
+    runs = [Learner(seed) for seed in REPLICAS]
+    all_counts = Counter()
+    for update in range(1, UPDATES + 1):
+        batches, owners = [], []
+        for i, run in enumerate(runs):
+            run_jobs = run.assignments(i, update)
+            batches.extend(run_jobs)
+            owners.extend([i] * len(run_jobs))
+        gradients = [[] for _ in runs]
+        rollouts = [[] for _ in runs]
+        for owner, (grad, outcomes, counts) in zip(owners, jobs(pool, batch_gradient, batches)):
+            gradients[owner].append(grad)
+            rollouts[owner].extend(outcomes)
+            all_counts.update(counts)
+        for i, run in enumerate(runs):
+            run.update(update, gradients[i], rollouts[i])
+        if update % 8 == 0:
+            print(f"Gymnasium fit update {update}/{UPDATES} on all three replicas", flush=True)
+    save(
+        out / "fit.json",
+        {
+            "environment": ENV_ID,
+            "rules_version": 5,
+            "gymnasium_version": gym.__version__,
+            "numpy_version": np.__version__,
+            "protocol_sha256": sha(HERE / "protocol.rst"),
+            "training_counts": dict(all_counts),
+            "replica_seeds": REPLICAS,
+            "trace": {seed: run.trace for seed, run in zip(REPLICAS, runs)},
+        },
+    )
+    save(
+        out / "actors.json",
+        {
+            "format": 1,
+            "rules_version": 5,
+            "input_features": 32,
+            "hidden_units": 16,
+            "registered_environment": ENV_ID,
+            "fit_sha256": sha(out / "fit.json"),
+            "actors": {
+                s: {"initial": r.initial, "trained": r.actor.export()} for s, r in zip(REPLICAS, runs)
+            },
+        },
+    )
+    print("Frozen external actors:", sha(out / "actors.json"), flush=True)
+
+
+def eval_group(task):
+    params, layout, seed_base, opponent = task
+    actor = MaskedActor(params)
+    records = []
+    metrics = Counter()
+    for seed in range(seed_base, seed_base + EVAL_SEEDS):
+        sides = []
+        for side in (0, 1):
+            reward, counts = episode(actor, layout, seed, side, opponent)
+            sides.append(reward)
+            metrics.update(counts)
+        records.append(sides)
+    return records, metrics
+
+
+def summary(t):
+    a = np.asarray(t)
+    return {
+        "games": int(a.size),
+        "wins": int((a == 1).sum()),
+        "draws": int((a == 0).sum()),
+        "losses": int((a == -1).sum()),
+        "score": float(0.5 + a.mean() / 2),
+    }
+
+
+def paired_effect(delta):
+    rng = np.random.default_rng(516007)
+    reps, nmaps, nseeds = delta.shape
+    draws = []
+    for _ in range(4000):
+        selected_reps = rng.integers(reps, size=reps)
+        maps = rng.integers(nmaps, size=nmaps)
+        seeds = rng.integers(nseeds, size=(nmaps, nseeds))
+        sampled = delta[selected_reps[:, None, None], maps[None, :, None], seeds[None, :, :]]
+        draws.append(float(sampled.mean()))
+    draws.sort()
+    return {
+        "gain": float(delta.mean()),
+        "ci95": [draws[99], draws[3899]],
+        "per_replica": delta.mean(axis=(1, 2)).tolist(),
+        "per_layout": delta.mean(axis=(0, 2)).tolist(),
+    }
+
+
+def evaluate(out, pool):
+    doc = json.loads((out / "actors.json").read_text())
+    if doc["fit_sha256"] != sha(out / "fit.json") or json.loads((out / "fit.json").read_text())[
+        "protocol_sha256"
+    ] != sha(HERE / "protocol.rst"):
+        raise ValueError("Checkpoint, protocol and fit provenance differ")
+    tasks, keys = [], []
+    for opp in ("reference", "veteran"):
+        for ri, seed in enumerate(REPLICAS):
+            for si, stage in enumerate(("initial", "trained")):
+                model = load_actor(out / "actors.json", seed, stage)
+                for i in range(EVAL_MAPS):
+                    tasks.append((model.params, 720000 + i, 311_000_000 + 1000 * i, opp))
+                    keys.append((opp, ri, si, i))
+    outcomes = {
+        opp: np.zeros((len(REPLICAS), 2, EVAL_MAPS, EVAL_SEEDS, 2), dtype=np.int8)
+        for opp in ("reference", "veteran")
+    }
+    counts = defaultdict(Counter)
+    for (opp, ri, si, i), (records, tallies) in zip(keys, jobs(pool, eval_group, tasks)):
+        outcomes[opp][ri, si, i] = records
+        counts[(opp, si)].update(tallies)
+    report = {
+        "checkpoint_sha256": sha(out / "actors.json"),
+        "rules_version": 5,
+        "layouts": [720000 + i for i in range(EVAL_MAPS)],
+        "match_seed_base": 311000000,
+        "stride_per_layout": 1000,
+        "pairs_per_layout": EVAL_SEEDS,
+        "replica_seeds": REPLICAS,
+        "raw_order": "Within each replica/stage string: layout then match seed then learner side 0,1. w,d,l from learner perspective.",
+        "metrics": {},
+    }
+    for opp, tensor in outcomes.items():
+        change = (tensor[:, 1].astype(float) - tensor[:, 0].astype(float)).mean(axis=-1) / 2
+        report["metrics"][opp] = {"trained_minus_initial": paired_effect(change)}
+        for si, stage in enumerate(("initial", "trained")):
+            subset = tensor[:, si]
+            report["metrics"][opp][stage] = {
+                **summary(subset),
+                "interaction_counts": counts[opp, si],
+                "per_replica": [summary(row) for row in subset],
+                "coded_outcomes": [
+                    "".join({1: "w", 0: "d", -1: "l"}[int(x)] for x in row.flat) for row in subset
+                ],
+            }
+    effect = report["metrics"]["reference"]["trained_minus_initial"]
+    report["primary_passed"] = effect["gain"] >= 0.10 and effect["ci95"][0] > 0
+    save(out / "evaluation.json", report)
+    for opp, stats in report["metrics"].items():
+        print(opp, stats["trained_minus_initial"], flush=True)
+    print("Primary passed:", report["primary_passed"])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", choices=("fit", "evaluate", "run"))
+    parser.add_argument("--output", type=Path, default=HERE / "results")
+    parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
+    args = parser.parse_args()
+
+    def run(pool):
+        if args.stage in ("fit", "run"):
+            fit(args.output, pool)
+        if args.stage in ("evaluate", "run"):
+            evaluate(args.output, pool)
+
+    if args.workers == 1:
+        run(None)
+    else:
+        with ProcessPoolExecutor(
+            max_workers=args.workers, mp_context=multiprocessing.get_context("spawn")
+        ) as p:
+            run(p)

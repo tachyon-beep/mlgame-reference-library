@@ -1,0 +1,133 @@
+"""Build a reproducible offline viewer archive from the checked-out runtime."""
+
+import argparse
+from pathlib import Path
+import tempfile
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = "stand-off-demo"
+CORE = (
+    "demo.py",
+    "calibrated_lineup.py",
+    "engine.py",
+    "gym_env.py",
+    "workshop.py",
+    "policy.py",
+    "policy_packs.py",
+    "spectator_policies.py",
+    "external_lineup.py",
+    "experiments/__init__.py",
+    "experiments/external_gym/__init__.py",
+    "experiments/external_gym/actor.py",
+    "experiments/middle_v5/protocol.rst",
+    "experiments/middle_v5/results/policies.json",
+    "experiments/middle_v5/results/evaluation.json",
+    "artifacts/policies.json",
+    "artifacts/evaluation.json",
+    "artifacts/evaluation-v4.json",
+    "artifacts/v5/policies.json",
+    "artifacts/v5/evaluation.json",
+    "web/index.html",
+    "web/arena.css",
+    "web/arena.js",
+    "web/board.js",
+    "web/series.html",
+    "web/series.css",
+    "web/series.js",
+)
+GYM = (
+    "experiments/external_gym/results/actors.json",
+    "experiments/external_gym/results/evaluation.json",
+)
+
+START = """Stand-Off offline demo
+======================
+
+Extract the whole archive. Open a terminal in the stand-off-demo folder and run
+
+    python3 demo.py
+
+Open http://127.0.0.1:8000 in a browser on the same laptop. The viewer uses
+local assets and runs battles live. Choose Rookie, Regular or Veteran and start a fight.
+For a matched comparison, keep the same seed and Reference side when switching
+opponents. Match series plays both seats. Stop the server with Ctrl+C.
+
+Python 3.10 or newer runs the default tiers with its standard library.
+On Windows, use py -3 in place of python3. To choose a different local port,
+run python3 demo.py --port 8765 and open http://127.0.0.1:8765.
+The default rules are v5. Run python3 demo.py --lineup legacy for the original
+Rookie and Veteran evaluation. For historical tier matches use --rules-version 3
+or --rules-version 4.
+
+Save replay captures all decisions played so far. Open replay verifies and
+displays a saved match, including a partial game. To play a complete seeded
+match and verify its new replay file from the terminal, run
+
+    python3 demo.py --play veteran --seed 42 --output fight.json
+    python3 demo.py --verify fight.json
+
+Linear tier replays need only Python. A Gym network replay embeds its own
+weights and needs NumPy in the Python environment used for verification, even
+when opened from the tiers viewer. Have NumPy ready before going offline.
+"""
+
+GYM_START = """
+This archive also includes the frozen Gym lineup. With NumPy already available
+(tested with 2.5.5), start it with
+
+    python3 demo.py --lineup gym
+
+Choose Initial weights or Trained weights to watch the same network before or
+after training play against Reference. Gymnasium is optional for spectators.
+"""
+
+CORE_START = """
+For live Initial weights and Trained weights games, use the archive built
+with --include-gym and a Python environment with NumPy. This archive supports
+verification of their embedded replays when NumPy is available.
+"""
+
+
+def build_bundle(output, *, include_gym=False):
+    """Package an explicit allowlist. Fixed metadata and stored bytes avoid codec variation."""
+    output = Path(output)
+    if output.suffix.lower() != ".zip":
+        raise ValueError("Choose an output filename ending in .zip")
+    sources = CORE + (GYM if include_gym else ())
+    files = {name: (ROOT / name).read_bytes() for name in sources}
+    files["START-HERE.txt"] = (
+        START + (GYM_START if include_gym else CORE_START)
+    ).encode("utf-8")
+    with tempfile.TemporaryDirectory(dir=output.parent) as scratch:
+        archive = Path(scratch) / "bundle.zip"
+        with ZipFile(archive, "w") as bundle:
+            for name, content in sorted(files.items()):
+                entry = ZipInfo(f"{FOLDER}/{name}", date_time=(1980, 1, 1, 0, 0, 0))
+                entry.create_system = 3
+                entry.external_attr = 0o100644 << 16
+                bundle.writestr(entry, content, compress_type=ZIP_STORED)
+        archive.replace(output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--include-gym",
+        action="store_true",
+        help="include the frozen before/after network lineup",
+    )
+    parser.add_argument(
+        "--output", type=Path, required=True, help="destination .zip file"
+    )
+    args = parser.parse_args()
+    try:
+        build_bundle(args.output, include_gym=args.include_gym)
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"Could not build bundle: {exc}\n")
+    print(args.output)
+
+
+if __name__ == "__main__":
+    main()

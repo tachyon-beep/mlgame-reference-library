@@ -1,0 +1,569 @@
+"""Run the local live spectator server or verify an exported match."""
+import argparse
+import hashlib
+import json
+import math
+import secrets
+from array import array
+from collections import OrderedDict
+from dataclasses import dataclass
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Lock
+from urllib.parse import parse_qs, urlsplit
+
+from engine import AMMO_RULES_VERSION, CYLINDER_LOS_RULES_VERSION, Game, feature_names
+from gym_env import action_observation
+from policy_packs import load_policies, policy_path
+from spectator_policies import descriptor, probabilities, rebuild, sampler, select, validate_model
+
+
+ROOT = Path(__file__).resolve().parent
+LIVE_RULES_VERSION = AMMO_RULES_VERSION
+EVALUATIONS = {3: "evaluation.json", 4: "evaluation-v4.json", 5: "v5/evaluation.json"}
+MAX_REPLAY_BYTES = 8 * 1024 * 1024
+MAX_REPLAY_DECISIONS = 512
+LABELS = {"reference": "Reference", "rookie": "Rookie", "veteran": "Veteran"}
+STATIC_TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript",
+                ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ico": "image/x-icon"}
+
+
+def match_seed(value):
+    # Integers in this range round-trip through JavaScript JSON.
+    if type(value) is not int or not 0 <= value < 2**53:
+        raise ValueError("Seed must be a nonnegative safe integer")
+    return value
+
+
+def checked_side(value):
+    if type(value) is not int or value not in (0, 1):
+        raise ValueError("Reference side must be 0 (west) or 1 (east)")
+    return value
+
+
+# Programmatic callers with the original 28-column pack retain sight-line rules.
+# The HTTP server and CLI explicitly supply their selected release.
+def policy_catalog(models, rules_version=CYLINDER_LOS_RULES_VERSION):
+    report = json.loads((ROOT / "artifacts" / EVALUATIONS[rules_version]).read_text())
+    digest = hashlib.sha256(policy_path(rules_version).read_bytes()).hexdigest()
+    if digest != report["policy_file_sha256"]:
+        raise ValueError(f"Checkpoint digest differs from the v{rules_version} evaluation. Restore the release "
+                         "checkpoint and its matching evaluation.")
+    if models != load_policies(rules_version=rules_version):
+        raise ValueError("The supplied models differ from the checkpoints used by this evaluation")
+    if report.get("rules_version") != rules_version:
+        raise ValueError(f"Re-evaluate the installed checkpoints with rules version {rules_version}")
+    opponents = []
+    for key, stats in report["opponents"].items():
+        if key not in models or key == "reference":
+            raise ValueError(f"Missing opponent model for {key}")
+        opponents.append({"id": key, "label": LABELS.get(key, key.title()),
+                          "wins": stats["reference_wins"], "losses": stats["reference_losses"],
+                          "draws": stats["draws"], "games": stats["games"]})
+    opponents.sort(key=lambda p: p["losses"] / p["games"])
+    return {"rules_version": rules_version, "reference": {"id": "reference", "label": LABELS["reference"]},
+            "opponents": opponents}
+
+
+def dynamic_state(snapshot):
+    # Terrain is fixed throughout a match and stored once in the initial state.
+    return {k: v for k, v in snapshot.items() if k not in ("nodes", "edges")}
+
+
+def lineup_for(rules_version, lineup):
+    if lineup == "tiers" and rules_version == 5:
+        from calibrated_lineup import load_lineup
+        return load_lineup()
+    if lineup == "gym":
+        if rules_version != 5:
+            raise ValueError("The external learner was trained for rules v5")
+        try:
+            from external_lineup import load_lineup
+            return load_lineup()
+        except ModuleNotFoundError as error:
+            if error.name == "numpy":
+                raise ValueError("Install NumPy to play the external Gymnasium learner") from error
+            raise
+    if lineup not in ("tiers", "legacy"):
+        raise ValueError("Choose a known lineup")
+    models = load_policies(rules_version=rules_version)
+    return models, policy_catalog(models, rules_version)
+
+
+class Match:
+    def __init__(self, opponent, seed, models, arena="demo", reference_side=0, rules_version=CYLINDER_LOS_RULES_VERSION):
+        self.id = secrets.token_hex(12)
+        self.seed = seed
+        self.opponent = opponent
+        self.reference_side = checked_side(reference_side)
+        seating = ("reference", opponent) if self.reference_side == 0 else (opponent, "reference")
+        self.models = tuple(models[name] for name in seating)
+        for model in self.models:
+            validate_model(model, rules_version)
+        self.game = Game(arena=arena, seed=seed, rules_version=rules_version)
+        self.initial = self.game.snapshot()
+        self.history = []
+        self.rngs = [sampler(model, seed, side) for side, model in enumerate(self.models)]
+        self.lock = Lock()
+
+    def start(self):
+        return {"id": self.id, "seed": self.seed, "opponent": self.opponent, "reference_side": self.reference_side,
+                "state": self.initial, "history": []}
+
+    def advance(self, after):
+        with self.lock:
+            if after is None:
+                after = len(self.history)
+            if type(after) is not int or after < 0 or after > len(self.history):
+                raise ValueError("Invalid event cursor")
+            if after == len(self.history):
+                if self.game.done:
+                    return {"state": self.game.snapshot(), "event": None, "sequence": after}
+                side = self.game.turn
+                action, choices = select(self.game, self.models[side], self.rngs[side])
+                legal = [entry["action"] for entry in choices]
+                event = self.game.step(action)
+                self.history.append({"side": side, "legal": legal, "choices": choices, "action": action, "event": event,
+                                     "state": dynamic_state(self.game.snapshot())})
+            record = self.history[after]
+            return {"state": {**self.initial, **record["state"]}, "event": record["event"], "legal": record["legal"],
+                    "choices": record["choices"], "sequence": after + 1}
+
+    def replay(self):
+        with self.lock:
+            if any(hasattr(model, "descriptor") for model in self.models):
+                pack = {"format": 3, "models": [descriptor(model) for model in self.models]}
+            else:
+                pack = {"format": 2, "weights": [list(model) for model in self.models]}
+            return {**pack, "rules_version": self.game.rules_version,
+                    "arena": self.initial["arena"], "seed": self.seed, "opponent": self.opponent,
+                    "reference_side": self.reference_side,
+                    "features": list(feature_names(self.game.rules_version)),
+                    "initial": self.initial, "decisions": list(self.history)}
+
+    def resume(self):
+        with self.lock:
+            return {"id": self.id, "seed": self.seed, "opponent": self.opponent,
+                    "reference_side": self.reference_side, "rules_version": self.game.rules_version,
+                    "complete": self.game.done, "initial": self.initial,
+                    "decisions": viewer_decisions(self.history)}
+
+    def before_decision(self, sequence):
+        with self.lock:
+            if type(sequence) is not int or not 1 <= sequence <= len(self.history):
+                raise ValueError("Select a decision already played")
+            # Copy the immutable prefix under the lock. Scoring another model uses
+            # its own environment and never consumes either live policy's RNG.
+            prefix = [entry["action"] for entry in self.history[:sequence - 1]]
+        game = Game(self.initial["arena"], self.seed, rules_version=self.game.rules_version)
+        for action in prefix:
+            game.step(action)
+        return game
+
+    def compare(self, sequence, policy_id, models):
+        if policy_id not in models:
+            raise ValueError("Select a listed policy")
+        game = self.before_decision(sequence)
+        return {"sequence": sequence, "policy": policy_id, "choices": probabilities(game, models[policy_id])}
+
+
+def export_observation(game, sequence):
+    observation = action_observation(game)
+    # Match the float32 feature matrix exposed by Gymnasium before JSON encoding.
+    rows = [array("f", row).tolist() for row in observation["features"]]
+    return {"format": "underhive-observation-v1", "rules_version": game.rules_version,
+            "decision": sequence, "side": game.turn, "feature_names": list(game.feature_names),
+            "actions": game.legal_actions(), "features": rows, "action_mask": observation["action_mask"]}
+
+
+def viewer_decisions(history):
+    return [{k: record[k] for k in ("state", "event", "legal", "choices") if k in record}
+            for record in history]
+
+
+def same_json(known, stored):
+    """Compare JSON values while distinguishing booleans from numeric IDs and counts."""
+    if isinstance(known, dict):
+        return isinstance(stored, dict) and known.keys() == stored.keys() and all(
+            same_json(value, stored[key]) for key, value in known.items())
+    if isinstance(known, list):
+        return isinstance(stored, list) and len(known) == len(stored) and all(
+            same_json(a, b) for a, b in zip(known, stored))
+    return isinstance(known, bool) == isinstance(stored, bool) and known == stored
+
+
+@dataclass
+class _VerifiedPrefix:
+    game: Game
+    initial: dict
+    rngs: list | None
+    history: list
+    observation: dict | None
+
+    def viewer_payload(self, replay):
+        return {"initial": self.initial, "decisions": viewer_decisions(self.history),
+                "seed": replay["seed"], "opponent": replay["opponent"],
+                "reference_side": replay.get("reference_side", 0),
+                "rules_version": self.game.rules_version, "complete": self.game.done}
+
+
+def _verified_prefix(replay, *, keep_history, observation_at=None):
+    if not isinstance(replay, dict):
+        raise ValueError("Expected a replay object")
+    decisions = replay.get("decisions")
+    if not isinstance(decisions, list) or len(decisions) > MAX_REPLAY_DECISIONS:
+        raise ValueError(f"Expected a Stand-Off replay with at most {MAX_REPLAY_DECISIONS} decisions")
+    if not isinstance(replay.get("opponent"), str) or not 1 <= len(replay["opponent"]) <= 80:
+        raise ValueError("Missing or invalid opponent name")
+    seed = match_seed(replay.get("seed"))
+    version = replay.get("format")
+    checked_side(replay.get("reference_side", 0))
+    if type(version) is not int or version not in (1, 2, 3):
+        raise ValueError("Unsupported replay format")
+    rules = 1 if version == 1 else replay.get("rules_version")
+    rngs = None
+    if version >= 2:
+        schema = feature_names(rules)
+        if rules < 2 or replay.get("features") != list(schema):
+            raise ValueError("Rules or observation schema differs")
+        packed = replay["models"] if version == 3 else replay["weights"]
+        if not isinstance(packed, list) or len(packed) != 2:
+            raise ValueError("Expected two replay policies")
+        models = [rebuild(m, rules) if version == 3 else m for m in packed]
+        if version == 2:
+            for model in models:
+                if not isinstance(model, list):
+                    raise ValueError("Expected linear replay weights")
+                validate_model(model, rules)
+        rngs = [sampler(model, seed, side) for side, model in enumerate(models)]
+    game = Game(arena=replay["arena"], seed=seed, rules_version=rules)
+    initial = game.snapshot()
+    if not same_json(initial, replay["initial"]):
+        raise ValueError("Initial state differs")
+    history = []
+    observation = None
+    for i, record in enumerate(decisions, 1):
+        if game.done:
+            raise ValueError(f"Decision {i}: match already ended")
+        if i == observation_at:
+            observation = export_observation(game, i)
+        side = game.turn
+        legal = game.legal_actions()
+        if checked_side(record["side"]) != side or not same_json(legal, record["legal"]):
+            raise ValueError(f"Decision {i}: different acting side or legal choices")
+        choices = None
+        if version >= 2:
+            action, choices = select(game, models[side], rngs[side])
+            stored = record["choices"]
+            if (not same_json(action, record["action"]) or not isinstance(stored, list) or len(choices) != len(stored)
+                    or any(not same_json(a["action"], b["action"]) or type(b["probability"]) not in (int, float)
+                           or not math.isclose(a["probability"], b["probability"], rel_tol=1e-12)
+                           for a, b in zip(choices, stored))):
+                raise ValueError(f"Decision {i}: different policy prediction")
+        else:
+            action = next((a for a in legal if same_json(a, record["action"])), None)
+            if action is None:
+                raise ValueError(f"Decision {i}: illegal action")
+        event = game.step(action)
+        if not same_json(event, record["event"]):
+            raise ValueError(f"Decision {i}: different outcome")
+        state = dynamic_state(game.snapshot())
+        if not same_json(state, record["state"]):
+            raise ValueError(f"Decision {i}: different state")
+        if keep_history:
+            verified = {"side": side, "action": action, "event": event, "state": state, "legal": legal}
+            if choices is not None:
+                verified["choices"] = choices
+            history.append(verified)
+    return _VerifiedPrefix(game, initial, rngs, history, observation)
+
+
+def _read_replay(replay, *, keep_history=False, observation_at=None):
+    try:
+        return _verified_prefix(replay, keep_history=keep_history, observation_at=observation_at)
+    except (KeyError, TypeError, AttributeError, IndexError, OverflowError) as error:
+        raise ValueError("Malformed replay record") from error
+
+
+def verify_replay(replay, timeline=None):
+    prefix = _read_replay(replay, keep_history=timeline is not None)
+    if timeline is not None:
+        timeline.extend(viewer_decisions(prefix.history))
+    return prefix.game
+
+
+def replay_observation(replay, sequence):
+    if type(sequence) is not int or sequence < 1:
+        raise ValueError("Choose a decision recorded in the replay")
+    observation = _read_replay(replay, observation_at=sequence).observation
+    if observation is None:
+        raise ValueError("Choose a decision recorded in the replay")
+    return observation
+
+
+def inspect_replay(replay):
+    """Re-simulate a local export before handing its timeline to the browser."""
+    return _read_replay(replay, keep_history=True).viewer_payload(replay)
+
+
+def play_fixture(models, opponents, seed, rules_version=CYLINDER_LOS_RULES_VERSION):
+    """Four live games sharing an opening seed, two opponents and both seats."""
+    match_seed(seed)
+    if (not isinstance(opponents, list) or len(opponents) != 2
+            or any(not isinstance(p, str) or p == "reference" or p not in models for p in opponents)
+            or opponents[0] == opponents[1]):
+        raise ValueError("Choose two different installed opponent policies")
+    games = []
+    for opponent in opponents:
+        for side in (0, 1):
+            match = Match(opponent, seed, models, reference_side=side, rules_version=rules_version)
+            while not match.game.done:
+                match.advance(None)
+            winner = match.game.winner
+            games.append({"opponent": opponent, "reference_side": side, "rounds": match.game.round,
+                          "winner": None if winner is None else ("reference" if winner == side else "opponent"),
+                          "reason": match.game.reason, "decisions": len(match.history)})
+    return {"seed": seed, "rules_version": rules_version, "games": games}
+
+
+class ApiError(Exception):
+    def __init__(self, status, message):
+        self.status, self.message = status, message
+
+
+class Server(ThreadingHTTPServer):
+    def __init__(self, address, rules_version=LIVE_RULES_VERSION, lineup="tiers"):
+        self.rules_version = rules_version
+        self.models, self.catalog = lineup_for(rules_version, lineup)
+        # Keep each running viewer paired with the engine loaded by that server.
+        # Later iterations can start on another port without changing an open demo.
+        self.assets = load_viewer(ROOT / "web")
+        self.matches = OrderedDict()
+        self.lock = Lock()
+        super().__init__(address, Handler)
+
+    def add_match(self, data):
+        opponent = data.get("opponent")
+        if opponent not in [p["id"] for p in self.catalog["opponents"]]:
+            raise ValueError("Select a listed opponent")
+        seed = match_seed(data["seed"]) if "seed" in data else secrets.randbits(48)
+        match = Match(opponent, seed, self.models, reference_side=data.get("reference_side", 0),
+                      rules_version=self.rules_version)
+        return self.retain(match)
+
+    def retain(self, match):
+        with self.lock:
+            self.matches[match.id] = match
+            if len(self.matches) > 32:
+                self.matches.popitem(last=False)
+        return match
+
+    def replay_request(self, replay, *, continue_live=False):
+        prefix = _read_replay(replay, keep_history=True)
+        match = None
+        if (not prefix.game.done and replay["format"] >= 2 and prefix.game.rules_version == self.rules_version
+                and any(p["id"] == replay["opponent"] for p in self.catalog["opponents"])):
+            candidate = Match(replay["opponent"], replay["seed"], self.models, arena=replay["arena"],
+                              reference_side=replay.get("reference_side", 0), rules_version=self.rules_version)
+            expected = candidate.replay()
+            pack_key = "models" if expected["format"] == 3 else "weights"
+            if expected["format"] == replay["format"] and expected[pack_key] == replay.get(pack_key):
+                match = candidate
+        if not continue_live:
+            return {**prefix.viewer_payload(replay), "can_continue": match is not None}
+        if match is None:
+            raise ValueError("Continue a partial replay with the same rules and installed checkpoints")
+        # Reuse only independently reconstructed history and RNG streams. The
+        # newly allocated live match still owns the installed model objects.
+        match.game = prefix.game
+        match.initial = prefix.initial
+        match.rngs = prefix.rngs
+        match.history = prefix.history
+        return self.retain(match).resume()
+
+    def match(self, key):
+        with self.lock:
+            if key not in self.matches:
+                raise ApiError(404, "Match expired. Start another battle.")
+            self.matches.move_to_end(key)
+            return self.matches[key]
+
+
+def load_viewer(root):
+    return {p.relative_to(root).as_posix(): (p.read_bytes(), STATIC_TYPES[p.suffix])
+            for p in root.rglob("*") if p.is_file() and p.suffix in STATIC_TYPES}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def send_bytes(self, status, body, content_type, filename=None):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        if filename:
+            self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
+        self.end_headers()
+        self.wfile.write(body)
+
+    def respond(self, data, status=200, filename=None):
+        self.send_bytes(status, json.dumps(data, allow_nan=False).encode(), "application/json", filename)
+
+    def request_body(self, limit=2048):
+        size = int(self.headers.get("Content-Length", 0))
+        if not 0 <= size <= limit:
+            raise ApiError(413, "Invalid request size")
+        try:
+            data = json.loads(self.rfile.read(size) or b"{}")
+        except RecursionError as error:
+            raise ValueError("JSON nesting is too deep") from error
+        if not isinstance(data, dict):
+            raise ValueError("Expected a JSON object")
+        return data
+
+    def serve_request(self):
+        url = urlsplit(self.path)
+        parts = url.path.strip("/").split("/")
+        if self.command == "GET":
+            if parts == ["api", "policies"]:
+                return self.respond(self.server.catalog)
+            if parts == ["api", "arena"]:
+                return self.respond(Game(arena="demo", seed=0, rules_version=self.server.rules_version).snapshot())
+            if len(parts) == 3 and parts[:2] == ["api", "matches"]:
+                return self.respond(self.server.match(parts[2]).resume())
+            if len(parts) == 4 and parts[:2] == ["api", "matches"] and parts[3] == "replay":
+                match = self.server.match(parts[2])
+                return self.respond(match.replay(), filename=f"stand-off-{match.seed}.json")
+            if (len(parts) == 6 and parts[:2] == ["api", "matches"]
+                    and parts[3] == "decisions" and parts[5] in ("compare", "observation")):
+                match = self.server.match(parts[2])
+                sequence = int(parts[4])
+                if parts[5] == "observation":
+                    return self.respond(export_observation(match.before_decision(sequence), sequence),
+                                        filename=f"decision-{match.seed}-{sequence}.json")
+                policy = parse_qs(url.query).get("policy", [""])[0]
+                return self.respond(match.compare(sequence, policy, self.server.models))
+            if parts == [""]:
+                parts = ["index.html"]
+            asset = self.server.assets.get("/".join(parts))
+            if asset is not None:
+                return self.send_bytes(200, *asset)
+        if self.command == "POST":
+            if parts == ["api", "series", "fixture"]:
+                data = self.request_body()
+                return self.respond(play_fixture(self.server.models, data.get("opponents"), data.get("seed"),
+                                                 self.server.rules_version))
+            if len(parts) == 3 and parts[:2] == ["api", "replays"] and parts[2] in ("inspect", "continue"):
+                continuation = parts[2] == "continue"
+                return self.respond(self.server.replay_request(self.request_body(limit=MAX_REPLAY_BYTES),
+                                                               continue_live=continuation),
+                                    201 if continuation else 200)
+            if parts == ["api", "matches"]:
+                return self.respond(self.server.add_match(self.request_body()).start(), 201)
+            if len(parts) == 4 and parts[:2] == ["api", "matches"] and parts[3] == "step":
+                match = self.server.match(parts[2])
+                return self.respond(match.advance(self.request_body().get("after")))
+        raise ApiError(HTTPStatus.NOT_FOUND, "Unknown endpoint")
+
+    def handle_request(self):
+        try:
+            self.serve_request()
+        except ApiError as error:
+            self.respond({"error": error.message}, error.status)
+        except (ValueError, UnicodeError) as error:
+            self.respond({"error": str(error)}, 400)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+    do_GET = do_POST = handle_request
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--lineup", choices=("tiers", "legacy", "gym"), default="tiers",
+                        help="current difficulty checkpoints, original tier pack or external Gymnasium learner")
+    parser.add_argument("--rules-version", type=int, choices=tuple(EVALUATIONS), default=LIVE_RULES_VERSION,
+                        help="rules for the live server or headless game")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify", type=Path, metavar="REPLAY.json")
+    parser.add_argument("--observation", type=int, metavar="N",
+                        help="with --verify, export the public Gymnasium observation before decision N")
+    mode.add_argument("--play", metavar="OPPONENT", help="play a complete live match in the terminal")
+    parser.add_argument("--seed", type=int, help="match seed for --play")
+    parser.add_argument("--arena", help="layout for --play, e.g. demo or workshop-v1-27")
+    parser.add_argument("--reference-side", type=int, choices=(0, 1), help="start Reference on west (0) or east (1)")
+    parser.add_argument("--output", type=Path, metavar="FILE.json", help="write a new replay or observation")
+    args = parser.parse_args()
+    if args.observation is not None and not args.verify:
+        parser.error("--observation requires --verify REPLAY.json")
+    if args.output and not args.play and args.observation is None:
+        parser.error("--output requires --play or --verify with --observation")
+    if not args.play and any(x is not None for x in (args.seed, args.arena, args.reference_side)):
+        parser.error("match settings require --play")
+    if args.verify:
+        try:
+            with args.verify.open("rb") as source:
+                raw = source.read(MAX_REPLAY_BYTES + 1)
+            if len(raw) > MAX_REPLAY_BYTES:
+                raise ValueError(f"Replay exceeds the {MAX_REPLAY_BYTES} byte limit")
+            replay = json.loads(raw)
+            if args.observation is not None:
+                observation = replay_observation(replay, args.observation)
+                if args.output:
+                    with args.output.open("x") as out:
+                        json.dump(observation, out, allow_nan=False)
+                        out.write("\n")
+                    print(f"Saved the observation before decision {args.observation} to {args.output}")
+                else:
+                    print(json.dumps(observation, allow_nan=False))
+                return
+            verify_replay(replay)
+        except (OSError, ValueError, RecursionError) as error:
+            parser.exit(1, f"Could not verify replay: {error}\n")
+        print(f"Verified {len(replay['decisions'])} decisions from seed {replay['seed']}.")
+        return
+    if args.play:
+        try:
+            models, catalog = lineup_for(args.rules_version, args.lineup)
+        except ValueError as error:
+            parser.error(str(error))
+        names = [p["id"] for p in catalog["opponents"]]
+        if args.play not in names:
+            parser.error("Choose an opponent from " + ", ".join(names))
+        try:
+            seed = secrets.randbits(48) if args.seed is None else match_seed(args.seed)
+            try:
+                match = Match(args.play, seed, models, arena=args.arena or "demo", reference_side=args.reference_side or 0,
+                              rules_version=args.rules_version)
+            except KeyError as error:
+                raise ValueError(f"Unknown arena {args.arena!r}") from error
+            print(f"Reference vs {args.play.title()} | {match.initial['arena']} | seed {seed}")
+            while not match.game.done:
+                frame = match.advance(None)
+                event = frame["event"]
+                print(f"{frame['sequence']:3}. R{event['round']:02}  {event['text']}")
+            result = ("Draw" if match.game.winner is None else
+                      ("Reference wins" if match.game.winner == match.reference_side else args.play.title() + " wins"))
+            print(f"{result} ({match.game.reason})")
+            if args.output:
+                with args.output.open("x") as stream:
+                    json.dump(match.replay(), stream, allow_nan=False)
+                    stream.write("\n")
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"Could not finish match or save replay: {error}\n")
+        return
+    try:
+        server = Server(("127.0.0.1", args.port), args.rules_version, args.lineup)
+    except ValueError as error:
+        parser.error(str(error))
+    with server:
+        print(f"Open http://127.0.0.1:{server.server_port}", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()

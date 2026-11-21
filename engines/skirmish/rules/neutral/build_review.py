@@ -1,0 +1,132 @@
+"""Render the neutral JSON collections as a source-linked, offline review document."""
+from html import escape
+import csv
+from io import StringIO
+import json
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+HERE = Path(__file__).resolve().parent
+PDF = "../necromunda_Official-Rules.pdf"
+SECTIONS = ("mechanics", "terms", "relationships")
+
+
+def read_collections():
+    groups = {key: {} for key in SECTIONS}
+    for group in SECTIONS:
+        source = HERE / f"{group}.json"
+        for rec in json.loads(source.read_text(encoding="utf-8"))[group]:
+            if rec["id"] in groups[group]:
+                raise ValueError(f'Duplicate entry {rec["id"]} in {source.name}')
+            if not rec.get("pages") or any(type(p) is not int or not 1 <= p <= 490 for p in rec["pages"]):
+                raise ValueError(f'Missing or invalid source location for {rec["id"]}')
+            groups[group][rec["id"]] = rec
+    return groups
+
+
+def render(groups, locators, uncertainties, compilation_notes):
+    names = {key: rec.get("label", key.split(".", 1)[-1].replace("_", " ").capitalize())
+             for group in groups.values() for key, rec in group.items()}
+
+    def ref(key):
+        if key not in names:
+            return escape(key)
+        return f'<a href="#{escape(key)}">{escape(names[key])}</a>'
+
+    def parameter(value):
+        if isinstance(value, dict):
+            return '<dl>' + ''.join(
+                f'<dt>{escape(key.replace("_", " "))}</dt><dd>{parameter(item)}</dd>'
+                for key, item in value.items()
+            ) + '</dl>'
+        if isinstance(value, list):
+            return '<ul>' + ''.join(f'<li>{parameter(item)}</li>' for item in value) + '</ul>'
+        return ref(value) if isinstance(value, str) else escape(str(value))
+
+    records = []
+    for category in SECTIONS:
+        records.append(f'<section id="{category}"><h2>{category.capitalize()} ({len(groups[category])})</h2>')
+        for key, rec in sorted(groups[category].items(), key=lambda item: names[item[0]].casefold()):
+            source_links = []
+            for p in rec["pages"]:
+                label = locators.get(key, {}).get(str(p))
+                caption = f"p. {p} · {escape(label)}" if label else f"p. {p}"
+                source_links.append(f'<a href="{PDF}#page={p}">{caption}</a>')
+            links = ' · '.join(source_links)
+            fields = []
+            for name, label in (("context", "Applies in"), ("timing", "When"), ("actor", "Actor"), ("conditions", "Requires"),
+                                ("choice", "Choice"), ("check", "Check"), ("exceptions", "Exceptions"),
+                                ("parameters", "Rule values"), ("roles", "Roles"), ("refs", "Related entries")):
+                value = rec.get(name)
+                if not value:
+                    continue
+                if name == "context":
+                    body = escape(value.replace("_", " ").capitalize())
+                elif name == "actor":
+                    body = ref(value)
+                elif name == "parameters":
+                    body = parameter(value)
+                elif name == "roles":
+                    body = '<ul>' + ''.join(f'<li>{escape(v["role"].replace("_", " "))} — '
+                        f'{ref(v["term"])} ({escape(v["cardinality"])})</li>' for v in value) + '</ul>'
+                elif name == "refs":
+                    body = ' · '.join(ref(v) for v in value)
+                elif isinstance(value, list):
+                    body = '<ul>' + ''.join(f'<li>{escape(v)}</li>' for v in value) + '</ul>'
+                else:
+                    body = escape(value)
+                fields.append(f'<dt>{label}</dt><dd>{body}</dd>')
+            if key in uncertainties:
+                fields.append(f'<dt>Source ambiguity</dt><dd>{escape(uncertainties[key])}</dd>')
+            for note in compilation_notes.get(key, []):
+                fields.append(f'<dt>Compilation clarification (YAQ)</dt><dd>{escape(note["explanation"])} '
+                              + ' · '.join(f'<a href="{PDF}#page={p}">p. {p}</a>' for p in note["pages"]) + '</dd>')
+            aliases = ''.join(f'<span id="{escape(alias)}"></span>' for alias in rec.get("aliases", []))
+            records.append(f'<article id="{escape(key)}">{aliases}<h3>{escape(names[key])}</h3>'
+                           f'<p>{escape(rec.get("effect", rec.get("description", "")))}</p>'
+                           f'<p class="source">Original rule · {links}</p><dl>{"".join(fields)}</dl>'
+                           f'<small>{escape(key)}</small></article>')
+        records.append('</section>')
+    return '''<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Neutral rules · Source review</title>
+<style>body{font:1rem/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#202b33}
+a{color:#125a7c}h1,h2,h3{line-height:1.2}article{padding:1rem 0;border-top:1px solid #c7d2d6}
+article h3{margin:0}article p{margin:.5rem 0}dt{font-weight:600}dd{margin:0 0 .4rem}ul{margin:.15rem 0}
+small,.source{color:#40515a}article:target{background:#f2f8fa}nav a{margin-right:1rem}</style>
+<main><h1>Neutral rules</h1><p>Review each entry against the cited page of the supplied local PDF.</p>
+<nav aria-label="Collections"><a href="#mechanics">Mechanics</a><a href="#terms">Terms</a>
+<a href="#relationships">Relationships</a><a href="coverage.csv">Coverage ledger</a></nav>''' + ''.join(records) + '</main></html>\n'
+
+
+def publish(filename, content):
+    # Serve either complete revision when a browser and a rebuild overlap.
+    path = HERE / filename
+    with NamedTemporaryFile(mode="w", encoding="utf-8", newline="", dir=HERE, delete=False) as tmp:
+        tmp.write(content)
+    ready = Path(tmp.name)
+    ready.chmod(0o644)
+    ready.replace(path)
+
+
+if __name__ == "__main__":
+    groups = read_collections()
+    locator_path = HERE / "review-data" / "source-locators.json"
+    locators = json.loads(locator_path.read_text(encoding="utf-8")) if locator_path.exists() else {}
+    with (HERE / "rule-audit.csv").open(encoding="utf-8", newline="") as audit:
+        uncertainties = {r["id"]: r["mechanical_note"] for r in csv.DictReader(audit)
+                         if r["mechanical"] == "source_ambiguity"}
+    notes = {}
+    path = HERE / "review-data" / "compilation-notes.json"
+    if path.exists():
+        for note in json.loads(path.read_text(encoding="utf-8"))["notes"]:
+            notes.setdefault(note["id"], []).append(note)
+    publish("review.html", render(groups, locators, uncertainties, notes))
+    with StringIO(newline="") as dst:
+        writer = csv.writer(dst, lineterminator="\n")
+        writer.writerow(("entry_id", "pdf_page", "section_heading", "source_href"))
+        for group in groups.values():
+            for key, record in sorted(group.items()):
+                for page in record["pages"]:
+                    writer.writerow((key, page, locators.get(key, {}).get(str(page), ""), f"{PDF}#page={page}"))
+        publish("source-index.csv", dst.getvalue())
+    print(", ".join(f"{len(groups[key])} {key}" for key in SECTIONS))

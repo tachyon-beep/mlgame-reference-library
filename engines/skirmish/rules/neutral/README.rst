@@ -1,0 +1,50 @@
+Neutral rules corpus
+====================
+
+Start with `terms.json <terms.json>`_. Its 135 concepts supply the preferred vocabulary for `relationships.json <relationships.json>`_ (57 typed relationships) and `mechanics.json <mechanics.json>`_ (450 procedures). Each file contains an object with one array named for its collection. IDs are stable across label edits. The `source concordance <source-concordance.csv>`_ maps every concept back to a short lookup cue and pages in the local book. Source labels belong in that concordance.
+
+For example, an incapacitated unit still occupies the board. Casualty removal takes it off the board. Campaign injury absence prevents participation in a later battle. Flight is another way to leave and can count as a casualty for scenario purposes. These concepts have different effects on recovery eligibility, scoring and roster availability.
+
+Playing and querying
+--------------------
+
+`battle-slice.json <battle-slice.json>`_ contains the setup, ordered rule IDs, original decisions and dice, expected states and boundary examples for a two-side open-board battle. Use the profile, positions and cards from its setup, then follow the procedure with chosen actions and rolled dice. Its worked example gives a second way to use it as a test fixture. Both sides field ten line members from existing rosters. The example resolves movement, opposed attacks and saves, incapacitation, recovery, collective morale, individual flight and round-end victory. A separate boundary example covers a directly opposed ability check.
+
+A mechanic names its actor, timing, conditions, optional choice and check, state change, exceptions, references and pages. Null means that step is absent. Context identifies the kind of procedure. Its conditions and the invoking profile, card, scenario or campaign determine whether it applies. Numeric parameter tables are included for selected reusable rules. Relationship cardinality counts participants in one relationship instance. For example, a one-to-one attacker/recipient pair can occur many times during a battle. Cross-references can be cyclic because trigger and response rules link in both directions.
+
+Open the `offline review <review.html>`_ to navigate entries and their PDF pages. To retrieve a rule from the machine-readable collection with Python, run from this directory::
+
+    import json
+    from pathlib import Path
+
+    rules = json.loads(Path("mechanics.json").read_text())["mechanics"]
+    by_id = {rule["id"]: rule for rule in rules}
+    print(by_id["m.recovery_outcome"])
+
+Scope and verification
+----------------------
+
+`coverage.csv <coverage.csv>`_ accounts for all 490 pages across 85 contiguous ranges. The 77 ranges of current play material each have some extraction. Across these ranges 209 distinct pages are directly cited by mechanics. A citation establishes evidence for the individual entry. The pending column names work remaining in that range, including individual scenario configurations, profile and price rows, skill effects and card exceptions. Historical ranges and bibliographic pages have their own dispositions.
+
+Every mechanic has two findings in `rule-audit.csv <rule-audit.csv>`_. The mechanical review checks the complete operation within its stated scope, including roll direction, timing, thresholds, actor or recipient, exceptions and state changes. The expression review checks the labels against the glossary, removes setting names and fiction, and checks that descriptions and examples use original wording. The record digest binds both findings to the exact reviewed JSON object. Of 450 entries, 421 pass both checks and 29 carry a mechanical source qualification. All 450 passed the expression review. The ledger distinguishes the two sets. Review text and lookups live outside the neutral entries.
+
+The supplementary source checks cover `28 sampled entries <review-data/sample-audit.csv>`_ and `12 movement and activation entries <review-data/movement-sample.csv>`_. The `compilation notes <review-data/compilation-notes.json>`_ preserve three clarifications labelled YAQ by the source. The offline reviewer attaches each to the relevant mechanic and identifies its origin.
+
+For maintenance, identify the glossary concept before writing a rule. Reuse its ID for the same state or quantity. Introduce a new concept when substitution would change an actor, permissible action, check, timing or outcome. Record its source lookup and reconcile affected records before reviewing them. Check both review questions again after changing a mechanic.
+
+Run the dependency-free verification from the project directory::
+
+    python3 rules/neutral/validate.py
+
+The validator checks the PDF fingerprint, preferred-term uniqueness, ID and role integrity, reference endpoints, page coverage, glossary concordance, audit digests and worked battle arithmetic. The check for textual overlap during preparation also compared the active descriptions against all pages of the source. The individual expression reviews cover shorter names and labels that phrase matching can miss.
+
+Source and boundaries
+---------------------
+
+The supplied `local PDF <../necromunda_Official-Rules.pdf>`_ is the *Necromunda Comprehensive Rulebook* compilation. Page 1 retains revision 6.02.5 dated 27 October 2019. The governing title on page 2 gives revision 7.03 dated 26 November 2019, confirmed by the change entry on page 490. The compilation combines published material, errata and marked community interpretations. All page numbers here use the one-based PDF position and the corresponding printed page. The printed page body is the locator. For example, the contents lists the open-board encounter at 336 and its text is on page 337.
+
+The `audit <rule-audit.csv>`_ records ambiguities at the point of use. On page 327 the patrol detection paragraph and table differ about facing. Pages 47 and 68 use different timing and granularity for ordinary protection and special fields. Page 337 determines victory by board presence and awards several campaign benefits by objective points. Its income wording leaves a case open when the side leading on points differs from the winner. Pages 143, 169 and 204 give two distinct treatments of excess experience at a line-member improvement, so their procedures identify the campaign mode.
+
+Optional modules require their stated enabling conditions. The alternate profiles on pages 410–412 identify editorial adaptations. Pages 434–489 preserve historical procedures. One concrete version difference is patrol movement on a tie. Page 327 changes facing and then permits the defender to move, while page 481 changes facing alone. Page 481 also limits a non-tied move by the lower die. The active patrol procedure cites page 327.
+
+The project’s `requirements register <../../requirements.csv>`_ and `earlier coverage register <../coverage.csv>`_ provided leads for the initial battle checks. Demo adaptations remain in the requirements register. Examples include graph-edge movement (D06), a range mask (D07), an 18-round episode limit (D09) and graph-based recovery assistance (D13). The neutral corpus uses inch measurements, source target declaration, the one-inch helper radius and the scenario’s end-of-round presence check.

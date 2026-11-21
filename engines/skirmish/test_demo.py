@@ -1,0 +1,385 @@
+import copy
+import gzip
+import hashlib
+import importlib.util
+import json
+from io import BytesIO, StringIO
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import Mock, patch
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from demo import (LIVE_RULES_VERSION, Handler, Match, Server, dynamic_state, export_observation, inspect_replay, lineup_for,
+                  play_fixture, policy_catalog, replay_observation, verify_replay)
+from engine import Game
+from policy import load_policies
+from policy_packs import load_policies as load_pack
+
+
+class DemoIntegrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.policies = load_policies()
+
+    def test_saved_partial_continues_on_a_fresh_server_with_both_rngs_intact(self):
+        with patch("demo.ThreadingHTTPServer.__init__", return_value=None):
+            fresh = Server(("127.0.0.1", 0))
+        for side in (0, 1):
+            uninterrupted = Match("regular", 241000002, fresh.models, reference_side=side, rules_version=5)
+            for _ in range(21):
+                uninterrupted.advance(None)
+            snapshot = uninterrupted.replay()
+            available = fresh.replay_request(snapshot)
+            self.assertTrue(available["can_continue"])
+            size = len(fresh.matches)
+            resumed = fresh.replay_request(snapshot, continue_live=True)
+            self.assertEqual(len(fresh.matches), size+1)
+            restored = fresh.match(resumed["id"])
+            self.assertEqual(restored.replay(), snapshot)
+            while not uninterrupted.game.done:
+                self.assertEqual(uninterrupted.advance(None), restored.advance(None))
+            self.assertEqual(restored.replay(), uninterrupted.replay())
+            self.assertFalse(fresh.replay_request(restored.replay())["can_continue"])
+            self.assertEqual(len(fresh.matches), size+1)
+
+    def test_continuation_requires_verified_matching_checkpoints(self):
+        with patch("demo.ThreadingHTTPServer.__init__", return_value=None):
+            server = Server(("127.0.0.1", 0))
+        partial = Match("regular", 11, server.models, rules_version=5).replay()
+        partial["weights"][1][0] += 0.5
+        self.assertFalse(server.replay_request(partial)["can_continue"])
+        with self.assertRaisesRegex(ValueError, "same rules and installed checkpoints"):
+            server.replay_request(partial, continue_live=True)
+        old = Match("veteran", 11, self.policies, rules_version=4).replay()
+        self.assertFalse(server.replay_request(old)["can_continue"])
+        old["initial"]["round"] += 1
+        with self.assertRaisesRegex(ValueError, "Initial state differs"):
+            server.replay_request(old, continue_live=True)
+        self.assertFalse(server.matches)
+
+    def test_replay_endpoints_bound_requests_and_keep_failed_continuations_out_of_cache(self):
+        with patch("demo.ThreadingHTTPServer.__init__", return_value=None):
+            server = Server(("127.0.0.1", 0))
+        original = Match("regular", 31, server.models, arena="workshop-v2-512056", rules_version=5)
+        for _ in range(5):
+            original.advance(None)
+        replay = original.replay()
+
+        def post(endpoint, upload):
+            # Dispatch the same handler as a loopback POST using an in-memory body.
+            handler = object.__new__(Handler)
+            handler.server, handler.command, handler.path = server, "POST", "/api/replays/" + endpoint
+            body = json.dumps(upload).encode()
+            handler.headers, handler.rfile = {"Content-Length": str(len(body))}, BytesIO(body)
+            handler.respond = Mock()
+            handler.handle_request()
+            return handler.respond.call_args.args
+
+        with patch("demo.MAX_REPLAY_BYTES", 128):
+            for endpoint in ("continue", "inspect"):
+                _, status = post(endpoint, replay)
+                self.assertEqual(status, 413)
+        with patch("demo.MAX_REPLAY_DECISIONS", 4):
+            for endpoint in ("continue", "inspect"):
+                data, status = post(endpoint, replay)
+                self.assertEqual(status, 400)
+                self.assertIn("4 decisions", data["error"])
+        label_mismatch = dict(replay, opponent="rookie")
+        self.assertFalse(post("inspect", label_mismatch)[0]["can_continue"])
+        self.assertEqual(post("continue", label_mismatch)[1], 400)
+        malformed = copy.deepcopy(replay)
+        malformed["initial"]["round"] = True
+        self.assertEqual(post("continue", malformed)[1], 400)
+        self.assertFalse(server.matches)
+        with patch.object(Game, "step", autospec=True, side_effect=Game.step) as steps:
+            data, status = post("continue", replay)
+            self.assertEqual(status, 201)
+            self.assertEqual(steps.call_count, 5)
+        self.assertEqual(server.match(data["id"]).advance(5), original.advance(5))
+
+    def test_file_verification_uses_same_replay_limits_as_the_server(self):
+        from demo import main
+
+        match = Match("rookie", 93, self.policies, rules_version=4)
+        match.advance(None)
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "match.json"
+            path.write_text(json.dumps(match.replay()))
+            for key, limit, error in [("MAX_REPLAY_BYTES", 128, "byte limit"),
+                                      ("MAX_REPLAY_DECISIONS", 0, "0 decisions")]:
+                stderr = StringIO()
+                with patch("demo."+key, limit), patch("sys.argv", ["demo.py", "--verify", str(path)]), \
+                        patch("sys.stderr", stderr), self.assertRaises(SystemExit) as stopped:
+                    main()
+                self.assertEqual(stopped.exception.code, 1)
+                self.assertIn(error, stderr.getvalue())
+            path.write_text("[]")
+            stderr = StringIO()
+            with patch("sys.argv", ["demo.py", "--verify", str(path)]), patch("sys.stderr", stderr), \
+                    self.assertRaises(SystemExit) as stopped:
+                main()
+            self.assertEqual(stopped.exception.code, 1)
+            self.assertIn("Expected a replay object", stderr.getvalue())
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "optional external policy inference")
+    def test_network_replay_continues_with_validated_rng_then_rejects_wrong_stage(self):
+        with patch("demo.ThreadingHTTPServer.__init__", return_value=None):
+            server = Server(("127.0.0.1", 0), lineup="gym")
+        initial = Match("initial", 91, server.models, reference_side=1, rules_version=5)
+        for _ in range(9):
+            initial.advance(None)
+        exported = initial.replay()
+        self.assertFalse(server.replay_request(dict(exported, opponent="trained"))["can_continue"])
+        with self.assertRaises(ValueError):
+            server.replay_request(dict(exported, opponent="trained"), continue_live=True)
+        self.assertFalse(server.matches)
+        data = server.replay_request(exported, continue_live=True)
+        restored = server.match(data["id"])
+        while not initial.game.done:
+            self.assertEqual(restored.advance(None), initial.advance(None))
+        self.assertEqual(restored.replay(), initial.replay())
+
+    def test_original_v5_pack_reproduces_presenter_example(self):
+        models = load_pack(rules_version=LIVE_RULES_VERSION)
+        catalog = policy_catalog(models, LIVE_RULES_VERSION)
+        self.assertEqual([(p["id"], p["games"]) for p in catalog["opponents"]],
+                         [("rookie", 1536), ("veteran", 1536)])
+        match = Match("veteran", 241000002, models, rules_version=LIVE_RULES_VERSION)
+        for _ in range(38):
+            match.advance(None)
+        reload, shot = match.history[-2:]
+        self.assertTrue(reload["event"]["ammo"]["passed"])
+        self.assertEqual((reload["action"]["kind"], shot["action"]["kind"]), ("reload", "shoot"))
+        self.assertEqual(reload["action"]["fighter"], shot["action"]["fighter"])
+        self.assertEqual(verify_replay(match.replay()).snapshot(), match.game.snapshot())
+
+    def test_three_calibrated_tiers_all_play_the_same_reference(self):
+        models, catalog = lineup_for(5, "tiers")
+        original, old_catalog = lineup_for(5, "legacy")
+        self.assertEqual([(p["id"], p["games"], p["losses"]) for p in catalog["opponents"]],
+                         [("rookie", 3072, 220), ("regular", 3072, 807), ("veteran", 3072, 1267)])
+        self.assertEqual([p["games"] for p in old_catalog["opponents"]], [1536, 1536])
+        self.assertTrue(all(models[key] == old for key, old in original.items()))
+        setup = [Match(p["id"], 361000000, models, rules_version=5).initial for p in catalog["opponents"]]
+        self.assertTrue(all(state == setup[0] for state in setup))
+        fixture = play_fixture(models, ["regular", "veteran"], 38, rules_version=5)
+        self.assertEqual({(g["opponent"], g["reference_side"]) for g in fixture["games"]},
+                         {("regular", 0), ("regular", 1), ("veteran", 0), ("veteran", 1)})
+        from gym_env import GangEnv
+        named = GangEnv("regular", rules_version=5)
+        supplied = GangEnv("regular", rules_version=5, opponent_weights=models["regular"])
+        self.assertEqual(named.reset(seed=17)[0], supplied.reset(seed=17)[0])
+        self.assertEqual(named.model, supplied.model)
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "optional external policy inference")
+    def test_external_lineup_replay_and_inspection_match_live_sampler(self):
+        models, _ = lineup_for(5, "gym")
+        for stage, side in [("initial", 0), ("trained", 1)]:
+            match = Match(stage, 4321, models, rules_version=5, reference_side=side)
+            while not match.game.done:
+                match.advance(None)
+            export = json.loads(json.dumps(match.replay()))
+            self.assertEqual(export["format"], 3)
+            self.assertEqual(export["models"][side]["type"], "linear")
+            self.assertEqual(export["models"][1-side]["stage"], stage)
+            opened = inspect_replay(export)
+            self.assertEqual(opened["decisions"], match.resume()["decisions"])
+            sequence, record = next((i, r) for i, r in enumerate(match.history, 1) if r["side"] != side)
+            self.assertEqual(match.compare(sequence, stage, models)["choices"], record["choices"])
+            from experiments.external_gym.actor import MaskedActor
+            actor = MaskedActor(export["models"][1-side]["parameters"])
+            observation = replay_observation(export, sequence)
+            self.assertEqual(observation, export_observation(match.before_decision(sequence), sequence))
+            self.assertEqual(observation["actions"], record["legal"])
+            self.assertEqual(actor.probabilities(observation)[:len(record["choices"])].tolist(),
+                             [choice["probability"] for choice in record["choices"]])
+            export["models"][1-side]["parameters"][1][0] += 1
+            with self.assertRaises(ValueError):
+                verify_replay(export)
+
+    def test_observation_reconstructs_precise_playhead_and_checks_entire_export(self):
+        match = Match("rookie", 38, self.policies, rules_version=4)
+        for _ in range(9):
+            match.advance(None)
+        exported = match.replay()
+        observation = replay_observation(exported, 2)
+        self.assertEqual(observation, export_observation(match.before_decision(2), 2))
+        self.assertEqual(observation["actions"], match.history[1]["legal"])
+        self.assertEqual(sum(observation["action_mask"]), len(observation["actions"]))
+        self.assertEqual(len(observation["features"]), 48)
+        self.assertEqual(observation["side"], match.history[1]["side"])
+        for bad in (0, 10):
+            with self.assertRaises(ValueError):
+                replay_observation(exported, bad)
+        broken = copy.deepcopy(exported)
+        broken["decisions"][-1]["event"]["round"] += 1
+        with self.assertRaises(ValueError):
+            replay_observation(broken, 2)
+
+    def test_resume_is_one_consistent_prefix_even_when_a_step_was_retried(self):
+        match = Match("veteran", 17, self.policies, reference_side=1)
+        self.assertEqual(match.resume()["decisions"], [])
+        for cursor in range(12):
+            frame = match.advance(cursor)
+            self.assertEqual(frame, match.advance(cursor))
+        partial = match.resume()
+        self.assertFalse(partial["complete"])
+        self.assertEqual((partial["id"], partial["reference_side"]), (match.id, 1))
+        for index, record in enumerate(partial["decisions"]):
+            frame = match.advance(index)
+            self.assertEqual({**partial["initial"], **record["state"]}, frame["state"])
+            for key in ("event", "legal", "choices"):
+                self.assertEqual(record[key], frame[key])
+        while not match.game.done:
+            match.advance(None)
+        self.assertEqual(len(partial["decisions"]), 12)
+        resumed = match.resume()
+        self.assertTrue(resumed["complete"])
+        self.assertEqual(resumed["decisions"], inspect_replay(match.replay())["decisions"])
+
+    def test_model_swap_preserves_battle_setup(self):
+        catalog = policy_catalog(self.policies)
+        opponents = [row["id"] for row in catalog["opponents"]]
+        self.assertGreaterEqual(len(opponents), 2)
+        initial = []
+        for key in opponents:
+            match = Match(key, 441, self.policies)
+            initial.append(match.initial)
+            self.assertIs(match.models[0], self.policies["reference"])
+            self.assertIs(match.models[1], self.policies[key])
+        self.assertTrue(all(state == initial[0] for state in initial))
+
+    def test_historical_policy_comparison_is_exact_and_read_only(self):
+        match = Match("veteran", 79, self.policies)
+        twin = Match("veteran", 79, self.policies)
+        for cursor in range(6):
+            match.advance(cursor)
+            twin.advance(cursor)
+        original = match.replay()
+        for idx, record in enumerate(original["decisions"], 1):
+            acting = "veteran" if record["side"] else "reference"
+            result = match.compare(idx, acting, self.policies)
+            self.assertEqual(result["choices"], record["choices"])
+            other = match.compare(idx, "rookie", self.policies)
+            self.assertEqual([c["action"] for c in other["choices"]], record["legal"])
+            self.assertAlmostEqual(sum(c["probability"] for c in other["choices"]), 1.0)
+        for index, policy in [(0, "rookie"), (7, "rookie"), (1, "absent")]:
+            with self.assertRaises(ValueError):
+                match.compare(index, policy, self.policies)
+        self.assertEqual(original, match.replay())
+        self.assertEqual(match.advance(6), twin.advance(6))
+
+    def test_overlapping_steps_and_inspection_leave_one_deterministic_timeline(self):
+        live = Match("veteran", 71000001, self.policies)
+        twin = Match("veteran", 71000001, self.policies)
+        live.advance(0)
+        twin.advance(0)
+        with ThreadPoolExecutor(max_workers=6) as workers:
+            for cursor in range(1, 42):
+                pending = [workers.submit(live.advance, cursor) for _ in range(3)]
+                inspections = [workers.submit(live.compare, cursor, k, self.policies)
+                               for k in ("reference", "rookie", "veteran")]
+                expected = twin.advance(cursor)
+                self.assertEqual([p.result() for p in pending], [expected] * len(pending))
+                for result in inspections:
+                    options = result.result()
+                    self.assertEqual(options["sequence"], cursor)
+                    self.assertEqual([c["action"] for c in options["choices"]], twin.history[cursor-1]["legal"])
+        self.assertEqual(live.replay(), twin.replay())
+
+    def test_series_fixture_matches_live_battles_in_both_seats(self):
+        fixtures = play_fixture(self.policies, ["rookie", "veteran"], 417)["games"]
+        self.assertEqual([(g["opponent"], g["reference_side"]) for g in fixtures],
+                         [("rookie", 0), ("rookie", 1), ("veteran", 0), ("veteran", 1)])
+        for result in fixtures:
+            seat = result["reference_side"]
+            match = Match(result["opponent"], 417, self.policies, reference_side=seat)
+            self.assertIs(match.models[seat], self.policies["reference"])
+            while not match.game.done:
+                match.advance(None)
+            winner = match.game.winner
+            name = None if winner is None else ("reference" if seat == winner else "opponent")
+            self.assertEqual((name, match.game.round, len(match.history)),
+                             (result["winner"], result["rounds"], result["decisions"]))
+            self.assertEqual(inspect_replay(match.replay())["reference_side"], seat)
+        for bad in [["rookie", "rookie"], ["reference", "veteran"], None, [{"tier": 1}, "rookie"]]:
+            with self.assertRaises(ValueError):
+                play_fixture(self.policies, bad, 417)
+
+    def test_complete_live_matches_replay_and_retry(self):
+        for opponent in policy_catalog(self.policies)["opponents"]:
+            match = Match(opponent["id"], 552, self.policies)
+            sequence = 0
+            while not match.game.done:
+                result = match.advance(sequence)
+                self.assertEqual(result, match.advance(sequence))
+                sequence += 1
+                self.assertEqual(result["sequence"], sequence)
+                self.assertIsNotNone(result["event"])
+                self.assertEqual(len(match.history), sequence)
+                self.assertEqual(result["legal"], [entry["action"] for entry in result["choices"]])
+                self.assertAlmostEqual(sum(entry["probability"] for entry in result["choices"]), 1.0)
+            self.assertTrue(match.advance(sequence)["state"]["done"])
+            verify_replay(match.replay())
+            second = Match(opponent["id"], 552, self.policies)
+            while not second.game.done:
+                second.advance(None)
+            self.assertEqual(match.replay(), second.replay())
+            corrupted = copy.deepcopy(match.replay())
+            corrupted["decisions"][-1]["state"]["round"] = 100
+            with self.assertRaisesRegex(ValueError, "different state"):
+                verify_replay(corrupted)
+            corrupted = copy.deepcopy(match.replay())
+            corrupted["decisions"][0]["choices"][0]["probability"] = 0.0
+            with self.assertRaisesRegex(ValueError, "different policy prediction"):
+                verify_replay(corrupted)
+
+    def test_original_export_still_verifies(self):
+        # Legal-action offsets and the full document digest from a real v1 export.
+        offsets = (1, 3, 1, 1, 0, 1, 3, 4, 4, 0, 2, 2, 1, 1, 3, 1, 9, 2, 2, 1, 3, 4,
+                   1, 0, 0, 1, 1, 5, 1, 3, 0, 1, 4, 8, 1, 3, 2, 4, 0, 4, 2)
+        game = Game(seed=42, rules_version=1)
+        replay = dict(format=1, seed=42, opponent="veteran", arena="demo",
+                      initial=game.snapshot(), decisions=[])
+        for index in offsets:
+            legal = game.legal_actions()
+            action = legal[index]
+            side = game.turn
+            event = game.step(action)
+            replay["decisions"].append(dict(side=side, legal=legal, action=action, event=event,
+                                            state=dynamic_state(game.snapshot())))
+        digest = hashlib.sha256(json.dumps(replay, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        self.assertEqual(digest, "f18c1bcbf056653c44b0e9e0f55ef7344df4aff90280aaa2a9f9084199bd1a94")
+        verify_replay(replay)
+
+    def test_original_pinning_release_export_still_verifies(self):
+        fixture = Path(__file__).parent / "testdata/v2-veteran-79.json.gz"
+        with gzip.open(fixture, "rt") as src:
+            replay = json.load(src)
+        self.assertEqual((replay["rules_version"], len(replay["decisions"])), (2, 33))
+        verify_replay(replay)
+
+    def test_inspect_completed_partial_and_invalid_replays(self):
+        match = Match("rookie", 417, self.policies)
+        empty = inspect_replay(match.replay())
+        self.assertEqual((empty["complete"], empty["decisions"]), (False, []))
+        frame = match.advance(None)
+        opened = inspect_replay(match.replay())
+        self.assertFalse(opened["complete"])
+        rebuilt = {**opened["initial"], **opened["decisions"][0]["state"]}
+        self.assertEqual(rebuilt, frame["state"])
+        self.assertEqual(opened["decisions"][0]["choices"], frame["choices"])
+        corrupted = match.replay()
+        corrupted["decisions"] = [{"state": []}]
+        with self.assertRaises(ValueError):
+            inspect_replay(corrupted)
+        while not match.game.done:
+            match.advance(None)
+        completed = inspect_replay(match.replay())
+        self.assertTrue(completed["complete"])
+        self.assertEqual(completed["decisions"][-1]["state"]["winner"], match.game.winner)
+
+
+if __name__ == "__main__":
+    unittest.main()

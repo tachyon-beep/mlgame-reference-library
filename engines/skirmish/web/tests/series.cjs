@@ -1,0 +1,121 @@
+// node web/tests/series.cjs http://127.0.0.1:8000
+const assert=require("node:assert/strict");
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
+const base=process.argv[2];
+if(!base)throw new Error("Pass the local demo URL.");
+async function main(){
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  try{
+    const context=await browser.newContext({viewport:{width:1366,height:900},reducedMotion:"reduce"});
+    const page=await context.newPage(),errors=[],requests=[],completed=[];
+    context.on("page",p=>p.on("pageerror",e=>errors.push(e.message)));
+    page.on("pageerror",e=>errors.push(e.message));
+    const url=s=>new URL(s,base).href;
+    await page.goto(base); await page.getByRole("link",{name:"Match series"}).click();
+    await page.getByRole("button",{name:"Run series"}).waitFor();
+    const serverRules=(await(await page.request.get(url("/api/policies"))).json()).rules_version;
+    await page.waitForFunction(v=>document.querySelector("#rules-version").textContent==="Rules v"+v,serverRules);
+    await page.getByLabel("Number of seeds").fill("25");await page.getByRole("button",{name:"Run series"}).click();
+    assert.match(await page.getByRole("alert").textContent(),/1 to 24/);
+    await page.getByLabel("Number of seeds").fill("3");await page.getByLabel("Starting seed").fill("9007199254740991");
+    await page.getByRole("button",{name:"Run series"}).click();assert.match(await page.getByRole("alert").textContent(),/whole starting seed/);
+    await page.getByLabel("Starting seed").fill("418");
+    await page.getByLabel("First opponent").selectOption("veteran");
+    assert.equal(await page.getByLabel("Second opponent").inputValue(),"rookie");
+    await page.getByLabel("First opponent").selectOption("rookie");
+    assert.equal(await page.getByLabel("Second opponent").inputValue(),"veteran");
+    let inflight=0,peak=0,release,seen;
+    const block=new Promise(resolve=>release=resolve);
+    const started=new Promise(resolve=>seen=resolve);
+    await page.route("**/api/series/fixture",async route=>{
+      inflight++;peak=Math.max(inflight,peak);
+      try{
+        const body=route.request().postDataJSON();requests.push(body);
+        if(requests.length===1){seen();await block}
+        if(requests.length===2){await route.fulfill({status:503,contentType:"application/json",body:'{"error":"Temporary test failure"}'});return}
+        const response=await route.fetch();
+        const data=await response.json();completed.push(data);
+        await route.fulfill({response});
+      }finally{inflight--}
+    });
+    await page.getByRole("button",{name:"Run series"}).click();await started;
+    await page.getByRole("button",{name:"Pause",exact:true}).click();release();
+    await page.getByRole("button",{name:"Resume"}).waitFor();
+    assert.equal(await page.locator(".fixture").count(),1);
+    await page.getByRole("button",{name:"Resume"}).click();await page.getByText(/Temporary test failure/).waitFor();
+    assert.equal(await page.locator(".fixture").count(),1);
+    await page.getByRole("button",{name:"Resume"}).click();await page.getByRole("button",{name:"Complete"}).waitFor();
+    assert.equal(peak,1);assert.deepEqual(requests.map(r=>r.seed),[418,419,419,420]);
+    assert.ok(requests.every(r=>r.opponents.join(",")==="rookie,veteran"));
+    const games=completed.flatMap(f=>f.games);
+    for(const id of ["rookie","veteran"]){
+      const mine=games.filter(g=>g.opponent===id);
+      const summary=page.locator('[data-opponent="'+id+'"]');
+      assert.equal(await summary.locator(".summary-total").textContent(),"6 games");
+      const counts=await summary.locator(".summary-record span").allTextContents();
+      assert.deepEqual(counts.map(t=>parseInt(t,10)),["opponent",null,"reference"].map(w=>mine.filter(g=>g.winner===w).length));
+    }
+    assert.equal(await page.locator(".game-result").count(),12);
+    for(const [i,game] of games.entries()){
+      const href=new URL(await page.locator(".game-result").nth(i).getAttribute("href"),base);
+      assert.equal(href.searchParams.get("opponent"),game.opponent);
+      assert.equal(Number(href.searchParams.get("reference_side")),game.reference_side);
+      assert.equal(Number(href.searchParams.get("seed")),completed[Math.floor(i/4)].seed);
+    }
+    if(process.env.SERIES_SCREENSHOT)await page.screenshot({path:process.env.SERIES_SCREENSHOT,fullPage:true});
+    const slot=games.findIndex(g=>g.opponent==="veteran"&&g.reference_side===1&&g.winner!==null);
+    assert.ok(slot>=0,"sample must exercise an east-seated outright winner");
+    const seed=completed[Math.floor(slot/4)].seed,game=games[slot];
+    assert.equal(game.reference_side,1);
+    const opened=context.waitForEvent("page");await page.locator(".game-result").nth(slot).click();
+    const live=await opened;await live.waitForLoadState();
+    assert.equal(await live.locator("#seed-input").inputValue(),String(seed));
+    await live.getByRole("button",{name:"Fight",exact:true}).click();await live.getByRole("button",{name:"Pause",exact:true}).click();
+    assert.equal(await live.locator("#rules-version").textContent(),"Rules v"+serverRules);
+    if(serverRules<5)assert.ok(await live.locator("#moment-type [data-ammo]").evaluateAll(opts=>opts.every(o=>o.disabled&&o.hidden)));
+    assert.ok(await live.locator("#deploy-note").isVisible());
+    assert.ok(await live.locator("#ref-squad").getByText("B1",{exact:true}).isVisible());
+    assert.ok(await live.locator("#opp-squad").getByText("A1",{exact:true}).isVisible());
+    const position=await live.locator(".scoreboard").evaluate(score=>{
+      const ref=score.querySelector(".ref"),opp=score.querySelector(".opp");
+      return [ref.getBoundingClientRect().x>opp.getBoundingClientRect().x,getComputedStyle(ref.querySelector(".team-title i")).backgroundColor,getComputedStyle(opp.querySelector(".team-title i")).backgroundColor];
+    });
+    assert.deepEqual(position,[true,"rgb(126, 219, 213)","rgb(255, 155, 117)"]);
+    assert.match(await live.locator("#board").getAttribute("aria-label"),/Reference deploys east/);
+    const one=live.waitForResponse(r=>r.url().endsWith("/step"));await live.getByRole("button",{name:"Step",exact:true}).click();
+    const first=await(await one).json();await live.waitForFunction(()=>document.querySelector("#count").textContent==="1");
+    const acting=first.event.team===1?"reference":game.opponent;
+    const li=live.locator("#log li").first();
+    assert.equal(await li.getAttribute("class"),acting==="reference"?"reference":"opponent");
+    await live.locator("#decisions summary").click();const options=await live.locator("#compare-policy option").evaluateAll(items=>items.map(i=>i.value));
+    assert.ok(!options.includes(acting));assert.ok(options.includes(acting==="reference"?game.opponent:"reference"));
+    const replayHref=await live.locator("#replay").getAttribute("href");
+    const matchPath=replayHref.replace(/\/replay$/,"");
+    // Independently finish the same live match behind the direct game link and confirm the fixture's result.
+    let s=first.state,seq=1;
+    while(!s.done){
+      const result=await(await page.request.post(url(matchPath+"/step"),{data:{after:seq}})).json();
+      s=result.state;seq++;
+    }
+    assert.equal(seq,game.decisions);assert.equal(s.round,game.rounds);
+    const winner=s.winner==null?null:s.winner===1?"reference":"opponent";
+    assert.equal(winner,game.winner);
+    const replay=await(await page.request.get(url(replayHref))).json();
+    assert.equal(replay.reference_side,1);
+    await live.close();
+    const archive=await context.newPage();await archive.goto(base);
+    await archive.getByLabel("Open replay").setInputFiles({name:"east.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(replay))});
+    await archive.waitForFunction(()=>document.querySelector("#mode").textContent==="Saved replay");
+    assert.ok(await archive.locator("#deploy-note").isVisible());
+    await archive.getByRole("slider",{name:/Decision/}).fill(String(seq));
+    assert.equal(await archive.locator("#result").textContent(),winner==="reference"?"Reference wins":winner==="opponent"?"Veteran wins":s.reason==="round_limit"?"Draw · round limit":"Draw");
+    await archive.close();
+    await page.setViewportSize({width:375,height:812});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.getByRole("button",{name:"New setup"}).click();await page.getByLabel("Starting seed").fill("");await page.getByLabel("Number of seeds").fill("1");
+    await page.getByRole("button",{name:"Run series"}).click();await page.getByRole("button",{name:"Complete"}).waitFor();
+    const fresh=requests.at(-1).seed;assert.ok(Number.isSafeInteger(fresh)&&fresh>=0);assert.notEqual(fresh,seed);
+    assert.deepEqual(errors,[]);console.log("Series browser checks passed for paired seeds "+completed[0].seed+"–"+completed[2].seed+", swapped live/replay winner and random-seed reset.");
+  }finally{await browser.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1});

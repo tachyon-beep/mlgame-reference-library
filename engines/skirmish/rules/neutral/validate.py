@@ -1,0 +1,215 @@
+"""Check the published neutral corpus, its review records and its worked battle."""
+from collections import Counter
+import csv
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+HERE = Path(__file__).resolve().parent
+SOURCE_HASH = "2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78"
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def unique_pairs(pairs):
+    obj = {}
+    for key, value in pairs:
+        require(key not in obj, f"Duplicate JSON key {key}")
+        obj[key] = value
+    return obj
+
+
+def load(stem):
+    return json.loads((HERE / f"{stem}.json").read_text(encoding="utf-8"),
+                      object_pairs_hook=unique_pairs)
+
+
+def table(stem):
+    with (HERE / f"{stem}.csv").open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def signature(row):
+    data = json.dumps(row, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(data.encode()).hexdigest()
+
+
+def numbered_pages(pages):
+    return (isinstance(pages, list) and pages and
+            all(type(p) is int and 1 <= p <= 490 for p in pages) and
+            pages == sorted(set(pages)))
+
+
+def embedded_ids(value):
+    if isinstance(value, dict):
+        for k, v in value.items():
+            yield from embedded_ids(k)
+            yield from embedded_ids(v)
+    elif isinstance(value, list):
+        for entry in value:
+            yield from embedded_ids(entry)
+    elif isinstance(value, str) and re.fullmatch(r"[mtr]\.[a-z][a-z_0-9]*", value):
+        yield value
+
+
+def check_collections():
+    collections = {}
+    for category, prefix in (("terms", "t"), ("relationships", "r"), ("mechanics", "m")):
+        records = load(category)[category]
+        ids = [r["id"] for r in records]
+        require(len(ids) == len(set(ids)), f"Duplicate {category} ID")
+        for r in records:
+            key = r["id"]
+            require(re.fullmatch(prefix + r"\.[a-z][a-z_0-9]*", key), f"Invalid ID {key}")
+            require(numbered_pages(r["pages"]), f"Invalid pages on {key}")
+        collections[category] = {r["id"]: r for r in records}
+    terms, relations, mechanics = (collections[c] for c in ("terms", "relationships", "mechanics"))
+    labels = [x["label"].casefold() for x in terms.values()]
+    require(len(labels) == len(set(labels)), "Two concepts use the same preferred label")
+    for r in terms.values():
+        require(r["description"].strip() and r["label"].strip(), f"Empty glossary field {r['id']}")
+    ids = set(terms) | set(relations) | set(mechanics)
+    reachable = set()
+    for key, relation in relations.items():
+        roles = relation["roles"]
+        require(relation["description"].strip() and len(roles) >= 2, f"Invalid relation {key}")
+        require(len({r["role"] for r in roles}) == len(roles), f"Repeated role {key}")
+        for role in roles:
+            require(role["role"] and role["term"] in terms, f"Invalid endpoint {key} {role}")
+            bound = re.fullmatch(r"(\d+)(?:\.\.(\d+|\*))?", role["cardinality"])
+            require(bound and (bound[2] in (None, "*") or int(bound[2]) >= int(bound[1])),
+                    f"Invalid cardinality {key}")
+            reachable.add(role["term"])
+    alias_ids = set()
+    for key, rule in mechanics.items():
+        for field in ("label", "timing", "effect", "context"):
+            require(isinstance(rule[field], str) and rule[field].strip(), f"Missing {key}.{field}")
+        require(rule["actor"] in terms, f"Invalid actor {key}")
+        for field in ("conditions", "exceptions", "refs"):
+            require(isinstance(rule[field], list) and all(isinstance(s, str) and s.strip()
+                    for s in rule[field]), f"Invalid {key}.{field}")
+        for field in ("choice", "check"):
+            require(rule[field] is None or isinstance(rule[field], str) and rule[field].strip(),
+                    f"Invalid {key}.{field}")
+        require(rule["refs"] and len(set(rule["refs"])) == len(rule["refs"]), f"Invalid refs {key}")
+        links = set(rule["refs"]) | {rule["actor"]} | set(embedded_ids(rule.get("parameters")))
+        require(links <= ids, f"Dangling refs in {key}: {links-ids}")
+        reachable.update(links)
+        for alias in rule.get("aliases", []):
+            require(alias not in alias_ids | ids, f"Duplicate alias {alias}")
+            alias_ids.add(alias)
+    require(set(terms) | set(relations) <= reachable, "Term or relationship has no connection")
+    return terms, relations, mechanics
+
+
+def check_review(terms, mechanics):
+    rows = table("rule-audit")
+    indexed = {r["id"]: r for r in rows}
+    require(len(rows) == len(indexed) and indexed.keys() == mechanics.keys(),
+            "Each mechanic needs exactly one two-part audit")
+    for key, row in indexed.items():
+        require(row["mechanical"] in {"pass", "source_ambiguity", "pending"} and
+                row["neutrality"] in {"pass", "pending"}, f"Invalid audit status {key}")
+        require(all(row[f].strip() for f in ("mechanical_note", "neutrality_note")),
+                f"Missing independent review notes {key}")
+        rule = mechanics[key]
+        require(row["record_sha256"] == signature(rule), f"Rule changed after review {key}")
+        require(list(map(int, row["pages"].split())) == rule["pages"], f"Audit pages differ {key}")
+    crosswalk = table("source-concordance")
+    require(len(crosswalk) == len(terms) and {x["term_id"] for x in crosswalk} == terms.keys(),
+            "Every glossary concept needs one source lookup")
+    for row in crosswalk:
+        t = terms[row["term_id"]]
+        require(row["source_lookup"] and t["label"] == row["preferred_term"] and
+                t["pages"] == list(map(int, row["pages"].split())), f"Stale glossary lookup {t['id']}")
+    return indexed
+
+
+def check_ledger(mechanics, audit):
+    next_page = 1
+    for row in table("coverage"):
+        start, end = int(row["pdf_first"]), int(row["pdf_last"])
+        require(start == next_page and end >= start, f"Page gap or overlap at {start}")
+        next_page = end + 1
+        expected = {key for key, r in mechanics.items() if any(start <= p <= end for p in r["pages"])}
+        verified = {k for k in expected if audit[k]["mechanical"] == audit[k]["neutrality"] == "pass"}
+        require(set(row["verified_ids"].split()) == verified and
+                set(row["qualified_ids"].split()) == expected - verified, f"Stale ledger {start}")
+        require(row["status"] in {"partial", "pending", "historical", "reference", "complete"},
+                f"Invalid range state {start}")
+        require((row["status"] in {"partial", "complete"}) == bool(expected), f"Range state {start}")
+        require(row["status"] == "complete" or row["pending"].strip(), f"Missing range limits {start}")
+    require(next_page == 491, "Incomplete book inventory")
+
+
+def check_example(terms, mechanics):
+    example = load("battle-slice")
+    all_ids = set(terms) | set(mechanics)
+    require(set(embedded_ids(example)) <= all_ids, "Unknown ID in playable example")
+    for step in example["procedure"] + example["worked_play"] + example["boundary_checks"]:
+        require(step["refs"] and set(step["refs"]) <= mechanics.keys(), "Invalid example references")
+    setup = example["setup"]
+    unit = setup["unit_profile"]
+    rules = mechanics["m.presence_setup"]["parameters"]
+    board = setup["board"]
+    n = len(setup["unit_numbers"])
+    require(n == rules["chosen_units"] and len(setup["cards_per_side"]) == rules["chosen_general_cards"],
+            "Crew or allocation differs from scenario")
+    require(n * setup["unit_value"] == setup["crew_value_per_side"], "Starting crew value")
+    radius = board["base_diameter_in"] / 2
+    xs = board["base_center_x_in"]
+    require(all(abs(x - board["divider_x_in"]) - radius >= 12 for x in xs.values()),
+            "Illegal example deployment")
+    ys = board["base_center_y_in_for_unit_numbers"]
+    require(len(ys) == n and min(b-a for a,b in zip(ys,ys[1:])) - 2*radius > 3,
+            "Adjacent allies could trigger local panic")
+    distance = xs["B"] - xs["A"] - 2*radius - unit["t.movement_allowance"]
+    item = mechanics["m.item_mode_example"]["parameters"]
+    armour = mechanics["m.sample_defense"]["parameters"]
+    require(distance == 23 and item["short_max_in"] < distance <= item["long_max_in"], "Shot range")
+    trace = example["worked_play"]
+    volleys = trace[2]["dice"]
+    shot = volleys["per_shot"]
+    require(shot["supply"] != 1 and shot["hit"] + item["long_accuracy"] >= unit["t.ranged_accuracy"]
+            and item["strength"] == unit["t.resistance"] and shot["wound"] >= 4
+            and shot["save"] + item["penetration"] < armour["ordinary_target"]
+            and unit["t.reserve_points"] == item["damage"], "Example hit, save or injury path")
+    injuries = list(volleys["injury_by_target"].values())
+    removed = injuries.count(6)
+    down = sum(3 <= d <= 5 for d in injuries)
+    require((removed,down) == (4,1) and trace[4]["dice"]["B_morale"] + removed + down > n,
+            "Example side morale")
+    require(trace[4]["dice"]["B5_recovery"] in (1,2) and unit["t.resistance"]-1 == 2,
+            "Example recovery")
+    order1, order2 = trace[1]["dice"], trace[5]["dice"]["priority"]
+    require(order1["A"] > order1["B"] and order2["A"] == order2["B"], "Example priority transfer")
+    flight = trace[5]["dice"]["B_flight_2d6"]
+    require(len(flight) == n - removed and all(len(ds) == 2 and all(1 <= d <= 6 for d in ds)
+            and sum(ds) < unit["t.composure"] for ds in flight), "Example flight checks")
+    require((removed + len(flight)) * mechanics["m.presence_points"]["parameters"]["other"] == 10,
+            "Example final score")
+
+
+def main():
+    pdf = HERE.parent / "necromunda_Official-Rules.pdf"
+    require(hashlib.sha256(pdf.read_bytes()).hexdigest() == SOURCE_HASH, "Source revision changed")
+    terms, relations, mechanics = check_collections()
+    audit = check_review(terms, mechanics)
+    check_ledger(mechanics, audit)
+    check_example(terms, mechanics)
+    counts = Counter(v["mechanical"] for v in audit.values())
+    print(f"{len(terms)} terms, {len(relations)} relationships, {len(mechanics)} mechanics. "
+          f"{counts['pass']} mechanical passes, {counts['source_ambiguity']} qualified, "
+          f"{counts['pending']} pending audits. 490 pages inventoried. Example checks passed.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, KeyError, TypeError, ValueError) as failure:
+        sys.exit(f"Validation failed: {failure}")

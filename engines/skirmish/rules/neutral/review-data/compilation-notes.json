@@ -1,0 +1,30 @@
+{
+  "notes": [
+    {
+      "id": "m.panic_escape",
+      "pages": [
+        22
+      ],
+      "source_label": "YAQ",
+      "explanation": "After a successful compulsory escape check, resolve reaction attacks before moving the panicked unit. If those reactions incapacitate it, still use the upright escape distance of 2D6 inches for this move."
+    },
+    {
+      "id": "m.attachment_cover_optic",
+      "pages": [
+        62
+      ],
+      "source_label": "YAQ",
+      "explanation": "The cover adjustment from the fitted optic cannot be combined with the cover adjustment from the corresponding accuracy skill.",
+      "source_heading": "Infra-Sight",
+      "related_source_term": "Trick Shot"
+    },
+    {
+      "id": "m.profile_direct_condition",
+      "pages": [
+        86
+      ],
+      "source_label": "YAQ",
+      "explanation": "Against an inorganic target, such as a door, use the ordinary wound check with the attack profile’s strength in place of the direct-injury check."
+    }
+  ]
+}

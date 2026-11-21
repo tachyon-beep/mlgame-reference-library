@@ -1,0 +1,136 @@
+term_id,preferred_term,source_lookup,pages
+t.ability_effect,Ability effect,Wyrd power,50 52
+t.ability_user,Ability user,Psyker,50
+t.access_point,Access point,Door terminal,17 21
+t.action,Action,Action,20
+t.activatable_device,Controllable device,Powered-down automaton,354 417
+t.activation,Activation,Activation,19 20
+t.alarm_state,Alarm state,Raising the alarm,327 328
+t.alignment_record,Side classification,Alignment,163
+t.area_marker,Area marker,Blast marker or flame template,9 43 44
+t.attachment_option,Attachment option,Weapon accessory,62
+t.attack_count,Attack count,Attacks (A),6 45
+t.attack_profile,Attack profile,Weapon profile,9 44
+t.battle,Battle,Battle,19 337
+t.battlefield_exit,Scenario exit,Escape via a battlefield edge,366 400
+t.board,Board,Battlefield,14 325
+t.board_tile,Walled tile,Zone Mortalis tile,13 17 325 327
+t.campaign,Campaign,Campaign,137 140
+t.campaign_absence,Injury absence,In Recovery,145 149
+t.campaign_influence,Weekly advantage,Ascendant side in the campaign week,198 199 201
+t.campaign_manager,Campaign organizer,Arbitrator,138 263
+t.casualty,Casualty removal,Out of Action,20 47 48
+t.classification_series,Two-market campaign,Law and Misrule Campaign,162 163
+t.combat_auxiliary,Combat auxiliary,Brute,243
+t.command,Command,Leadership (Ld),6 7
+t.commander,Commander,Leader,20 337
+t.composure,Composure,Cool (Cl),6 7 48 49
+t.concealment_marker,Low-light concealment,Hidden and Revealed,16 328
+t.condition,Condition,Condition marker,15 16
+t.consumable_charge,Consumable charge,Dose of a chem,79
+t.contact,Engagement,Engaged,15 45
+t.contact_accuracy,Contact accuracy,Weapon Skill (WS),6 7 45
+t.container_hazard,Container hazard,Booby-trapped loot casket,63 71 328
+t.cover_grade,Cover grade,Cover,11 12 13
+t.currency,Currency,Credits,8 140 150
+t.custody_marker,Battle custody,Bound captive in the rescue scenario,343
+t.custody_record,Custody record,Captured By,146
+t.damage,Damage,Damage (D),9 47 48
+t.depleted,Depleted item,Out of Ammo,16 44 85
+t.deputy,Deputy,Champion,20 337
+t.double_action,Double action,Double action,20
+t.environment_event,Battlefield event,Badzone event,307 308 315
+t.environment_mode,Battlefield environment,Badzone environment,305 306 307
+t.event_format,Event format,Skirmish game or tournament pack,319 320 322
+t.external_unit,Scenario-controlled unit,Independent scenario model,406 417
+t.extraction_transport,Extraction transport,Departure vehicle in the final escape scenario,404 405
+t.facing_arc,Forward arc,Vision arc,11 15
+t.field_device,Field device,Field armour,68
+t.flight,Flight,Fleeing the battlefield,20 49
+t.founding_list,Roster template,Gang list,96 109 113 122
+t.full_cover,Full cover,Full cover,12 13
+t.hidden_assignment,Private objective,Intrigue,273
+t.holding,Controlled asset,Territory or other income-generating holding,137 149 213
+t.impact,Hit,Hit,43 44 47 88
+t.incapacitated,Incapacitated,Seriously Injured,15 22 49
+t.injury_die,Injury die,Injury dice,47 49
+t.item_category,Item category,Weapon class,55 57 59 61 62
+t.line_member,Line member,Ganger,96 144
+t.linked_companion,Linked unit,Exotic beast,255
+t.market_offer,Market entry,Trading post or black market entry,150 177
+t.minor_injury,Minor injury,Flesh Wound,47 49
+t.mission_score,Objective points,Scenario points,330 332 337
+t.mission_structure,Central objective structure,Central structure in the collapse scenario,400
+t.movement_allowance,Movement allowance,Move (M),6 21
+t.objective_container,Objective container,Loot casket,328 332
+t.obstacle,Low obstacle,Obstacle,28 325
+t.once_action,Once-per-activation action,Basic action,20
+t.order_marker,Priority marker,Priority marker,19
+t.partial_cover,Partial cover,Partial cover,12 13
+t.participant,Participant,Player,6 19
+t.partnership,External partnership,Alliance,282
+t.passage,Door,Door,17
+t.patrol_guard,Patrol unit,Sentry,327 328
+t.penetration,Penetration,Armour Piercing (AP),9 47
+t.persistent_outcome,Lasting injury result,Lasting injury,145 149
+t.persistent_variant,Injury replacement,Mutation replacing a lasting injury,121
+t.position,Position,"Base, level and facing",11 14 15 27 28
+t.profile,Profile,Characteristics profile,6 8 9
+t.prone,Prone,Prone,15
+t.protection_item,Protection item,Armour or protective field,47 66 68
+t.proximity_marker,Proximity hazard,Beast’s lair,329 407
+t.range_band,Range band,Short and Long range,9 43
+t.ranged_accuracy,Ranged accuracy,Ballistic Skill (BS),6 7 43
+t.ranged_item,Ranged item,Ranged weapon,9 16 44 85
+t.reaction,Reaction attack,Reaction attacks,21 45
+t.readiness,Readiness,Ready,16 19
+t.reasoning,Reasoning,Intelligence (Int),6 7 21
+t.recovery_attempt,Recovery attempt,Recovery test,49
+t.reflex,Reflex,Initiative (I),6 7 28
+t.removed,Removed,Removal from play,20 47 49
+t.repair_implant,Compensating implant,Bionic,82
+t.repeatable_action,Repeatable action,Simple action,20
+t.reserve_inventory,Reserve inventory,Stash,96 140
+t.reserve_points,Wound reserve,Wounds (W),6 47
+t.reserve_pool,Reserve pool,Reinforcements,327
+t.resistance,Resistance,Toughness (T),6 47
+t.resolve,Resolve,Willpower (Wil),6 7 50
+t.roster,Roster,Gang roster,140 326
+t.roster_value,Roster rating,Gang rating,140 151
+t.round,Round,Round,19
+t.salvage_entitlement,Salvage roll,Scavenging roll,201 209 325 329
+t.scarcity_series,Changing-resource campaign,Uprising Campaign,195 196 202 213
+t.scenario,Scenario,Scenario,325 337
+t.shot,Declared ranged attack,Ranged attack,43 44
+t.side,Side,Gang,6 19
+t.side_morale,Side morale failure,Failed Bottle test,19 20 49
+t.skill_modifier,Skill modifier,Skill,90 95
+t.slot,Action slot,One action from an activation allowance,20 21
+t.specialist,Specialist,Specialist,143 144
+t.standing_score,Standing score,Reputation,140 150 243
+t.starting_crew,Starting crew,Starting crew,326 327
+t.strength,Strength,Strength (S),6 7 9 47
+t.structure,Structure,Structure,28 325
+t.supplier_record,Supplier record,Chem supplier,79
+t.supply_cache,Supply cache,Ammo cache,70 328
+t.supply_check,Supply check,Ammo check,21 44
+t.supply_die,Supply die,Firepower dice,9 10 44 88
+t.support_member,Support member,Hanger-on,243
+t.suppressed,Suppressed,Pinned,15 22
+t.tactical_card,Tactical card,Tactics card,326 419 425
+t.temporary_hire,Temporary hire,Hired gun,153 232 233
+t.terrain_piece,Terrain piece,Terrain feature,17 18 28
+t.territory_series,Asset-control campaign,Dominion Campaign,137 141 142
+t.trainee,Trainee,Juve,96 143 144
+t.trait,Trait,Weapon trait,9 85 89
+t.unit,Unit,Fighter,6 8
+t.unit_experience,Experience balance,Experience (XP),140 142 143
+t.unit_loadout,Equipment set,Equipment set,96 151
+t.unit_rank,Unit rank,Fighter rank,8 20 337
+t.unit_upgrade,Persistent improvement,Advancement,143 144
+t.unstable,Unstable control,Insane,16 22
+t.upright_engaged,Upright and engaged,Standing and Engaged,15 21
+t.upright_free,Upright and free,Standing and Active,15 21
+t.weekly_supply,Ration,Portion of meat,202
+t.withdrawal_condition,Panic,Broken,16 22 48 49
+t.wounding_hit,Wounding hit,Successful wound roll,47
