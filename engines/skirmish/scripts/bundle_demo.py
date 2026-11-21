@@ -228,6 +228,24 @@ weights and needs NumPy in the Python environment used for verification, even
 when opened from the tiers viewer. Have NumPy ready before going offline.
 """
 
+GYM_OPENING = """Live Gym exhibition
+===================
+
+Extract the whole archive and open a terminal in the stand-off-demo folder.
+With NumPy installed, run
+
+    python3 demo.py --lineup exhibition
+
+Open the printed address. Under Compare live openings, choose Veteran ×0.
+B1 reaches East quay. Predict its next action and press Step. Repeat with
+Veteran ×1. To watch a fresh match, clear the seed and start a fight.
+Each setting faces the same trained Gym player on the same arena.
+
+The following walkthrough uses the standard Reference player and Python's
+standard library.
+
+"""
+
 GYM_START = """
 This archive also includes the frozen Gym lineup. With NumPy already available
 (tested with 2.5.5), start it with
@@ -240,7 +258,7 @@ position, with Reference west. Gymnasium is optional for spectators.
 
 To watch one trained player choose two different routes, run
 
-    python3 demo.py --lineup scales --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained
+    python3 demo.py --lineup exhibition
 
 Select Veteran ×0 and keep Reference west. Enter seed 131736972230440 and
 choose Start & step. A1 reaches West quay. Predict its next route, then Step.
@@ -274,7 +292,7 @@ Does the player use height when choosing a route?
 
 Load the trained player and a copy with its direct height input switched off:
 
-    python3 demo.py --lineup scales --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained --add-opponent NoHeight experiments/external_gym/height_input/results/ablated.json 516101:trained
+    python3 demo.py --lineup exhibition --add-opponent NoHeight experiments/external_gym/height_input/results/ablated.json 516101:trained
 
 Select Veteran ×0, Reference east and seed 974830023. Choose Start & step,
 then step to decision 4. B1 takes the stairs to East platform. Open Inspect
@@ -387,7 +405,7 @@ def build_bundle(output, *, include_gym=False):
     sources = CORE + (GYM if include_gym else ())
     files = {name: (ROOT / name).read_bytes() for name in sources}
     files["START-HERE.txt"] = (
-        START + (GYM_START if include_gym else CORE_START)
+        (GYM_OPENING + START + GYM_START) if include_gym else (START + CORE_START)
     ).encode("utf-8")
     with tempfile.TemporaryDirectory(dir=output.parent) as scratch:
         archive = Path(scratch) / "bundle.zip"

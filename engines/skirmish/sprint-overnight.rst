@@ -10,7 +10,7 @@ A short live demo for developers
 2. Open the `height walkthrough <http://127.0.0.1:8005/?opponent=scale_0&seed=974830023&reference_side=1&series_identity=62d877ad8e12e0bbc39cce967b17eac873df178a93c4e4996f6292ec05dda0c6&decision=4&choice=%5B2%2C%22move%22%2C%22perch%22%5D>`_. Choose **Play to decision 4**. B1 takes the stairs. The decision inspector opens automatically. In **Compare policies here**, select **NoHeight**. B1 would walk to the barricade with the identical draw when the trained network's direct height input is switched off. The counterfactual changes one input, and the two policies still obey the same rules.
 3. For an unfamiliar game, choose a Veteran setting, clear the seed and start a fight. The latest portable viewer lets a spectator pause and pick **Available actions → Predict next action** before pressing Step. Let the audience choose when to pause.
 
-The first two links replay their starting positions by running the policies live on this host. For another laptop, the Gym ZIP contains both launch commands in START-HERE.txt. The standard ZIP offers its own opening comparison with the stock Reference player.
+The first two links replay their starting positions by running the policies live on this host. For another laptop, extract the Gym ZIP and run ``python3 demo.py --lineup exhibition`` with NumPy installed. Its START-HERE.txt also gives the height walkthrough command. The standard ZIP offers its own opening comparison with the stock Reference player.
 
 More presenter examples
 -----------------------
