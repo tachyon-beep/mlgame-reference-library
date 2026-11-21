@@ -71,7 +71,8 @@ which measured features favoured one route over the other.
 
 For an unfamiliar game, clear the seed and start a new fight. Presenter view
 offers another fresh fight when this one ends. Keep the same seed and Reference
-side to compare two policies from the same opening. Match series uses both
+side to compare two policies from the same opening. Use the Reference deployment
+selector to swap the teams for the next fight. Match series uses both
 deployments. Stop the server with Ctrl+C. The launcher first tries port 8000
 and chooses a free port if it is busy.
 

@@ -66,6 +66,8 @@ async function rehearse(browser,width,height,preset){
     await page.keyboard.press("Escape");assert.equal(await page.evaluate(()=>document.activeElement.id),"present");
     assert.equal(await page.locator("#count").textContent(),"2");
     await page.keyboard.press("Enter");await page.keyboard.press("Tab");await page.keyboard.press("Tab");
+    assert.ok(await page.locator("#available-actions > summary").evaluate(el=>el===document.activeElement));
+    await page.keyboard.press("Tab");
     assert.equal(await page.evaluate(()=>document.activeElement.id),"pause");
     await page.keyboard.press("Space");await page.waitForFunction(()=>document.querySelector("#mode").textContent==="Live");
     await page.keyboard.press("Space");await page.waitForFunction(()=>document.querySelector("#mode").textContent==="Paused");

@@ -3,7 +3,10 @@ import {Board,arenaLabel,actionLabel,injuryFace,showReferenceCheckpoint} from ".
 const $ = id => document.getElementById(id);
 const board = new Board($("board"));
 const match = {id:null, imported:null, seed:null, opponent:null, referenceSide:0, frames:[], index:0, running:false};
-let setupSide=new URLSearchParams(location.search).get("reference_side")==="1"?1:0;
+const sharedSide=new URLSearchParams(location.search).get("reference_side")==="1"?1:0;
+const seatSelect=$("reference-side");
+seatSelect.value=String(history.state?.nextReferenceSide??sharedSide);
+const setupSide=()=>Number(seatSelect.value);
 const liveMatchKey="underhive.live-match";
 const trailKey="underhive.trail-fighter";
 const pairedOpenings={
@@ -61,7 +64,7 @@ function oppName(){
   if(match.imported)return Object.hasOwn(archivedNames,id)?archivedNames[id]:id||"Opponent";
   return opponentById(id)?.label??(Object.hasOwn(archivedNames,id)?archivedNames[id]:id||"Opponent");
 }
-const referenceSide=()=>current()?match.referenceSide:setupSide;
+const referenceSide=()=>current()?match.referenceSide:setupSide();
 const names=()=>referenceSide()===0?[refName(),oppName()]:[oppName(),refName()];
 function nextActor(state){
   if(!state||state.done||![0,1].includes(state.turn))return "";
@@ -196,6 +199,22 @@ function nextOpponent(){
   const lineup=policies?.opponents||[],index=lineup.findIndex(p=>p.id===match.opponent);
   return index<0?null:lineup[(index+1)%lineup.length];
 }
+let reviewedRemovalFrame;
+function earlierElimination(){
+  const final=match.frames.at(-1)?.state;
+  if(match.index!==head()||!final?.done||final.reason!=="elimination"||![0,1].includes(final.winner))return null;
+  const losingTeam=1-final.winner;
+  if(final.fighters.some(f=>f.team===losingTeam&&f.alive))return null;
+  // Find the last frame where the losing team still had a fighter, then check the recorded removal.
+  for(let index=head();index>0;index--){
+    const survivors=match.frames[index-1].state.fighters.filter(f=>f.team===losingTeam&&f.alive);
+    if(!survivors.length)continue;
+    const removed=match.frames[index].event?.removed;
+    if(index===head()||survivors.length!==1||removed==null||!same(survivors[0].id,removed))return null;
+    return {index,name:survivors[0].name};
+  }
+  return null;
+}
 function atPredictionOpening(){
   return linkedDecision?.predict&&match.id&&String(match.seed)===linkedDecision.seed&&
     match.referenceSide===0&&match.opponent===linkedDecision.opponent&&match.index>=1&&match.index<=2;
@@ -226,12 +245,19 @@ function controls(){
     $("pause").textContent="Pause search";
   }
   const next=nextOpponent(),nextFight=$("next-fight");
+  if(reviewedRemovalFrame!==current())reviewedRemovalFrame=null;
+  const elimination=earlierElimination(),reviewButton=$("review-elimination");
+  reviewButton.hidden=!elimination&&!reviewedRemovalFrame;
+  reviewButton.toggleAttribute("data-return",!!reviewedRemovalFrame);
+  reviewButton.disabled=starting||busy||!!momentSearch;
+  if(!reviewButton.hidden)reviewButton.textContent=reviewedRemovalFrame?"Return to result":"Review "+elimination.name+"’s removal · #"+elimination.index;
   nextFight.hidden=!next;
   if(next){
     nextFight.textContent=(starting?"Starting fight vs ":"New live fight vs ")+next.label;
     nextFight.disabled=starting||busy||!!seriesBinding?.error;
   }
   $("replay-file").disabled=starting;
+  seatSelect.disabled=starting;
   $("continue-live").hidden=!match.imported?.canContinue;
   $("continue-live").disabled=continuing||starting||!policies;
   $("continue-live").textContent=continuing?"Continuing…":"Continue live";
@@ -239,7 +265,7 @@ function controls(){
   if(previewOnly&&seriesBinding?.error)$("step").disabled=true;
   $("fresh-setup").hidden=!seriesBinding?.error;
   const link=$("linked-decision");
-  link.hidden=!linkedDecision||$("opponent").value!==linkedDecision.opponent||$("seed-input").value!==linkedDecision.seed||
+  link.hidden=!linkedDecision||setupSide()!==linkedDecision.side||$("opponent").value!==linkedDecision.opponent||$("seed-input").value!==linkedDecision.seed||
     (atPredictionOpening()&&match.id!==linkedDecision.expiredMatch);
   if(!link.hidden){
     link.textContent=momentSearch?.linked?"Pause fast-forward":"Play to decision "+linkedDecision.number;
@@ -978,7 +1004,7 @@ async function start(autoplay=true,next=null){
   stop();busy=false;starting=true;controls();showError(null);
   const opponent=next?.id??$("opponent").value;
   try{
-    const request={opponent,reference_side:next?match.referenceSide:setupSide,
+    const request={opponent,reference_side:next?match.referenceSide:setupSide(),
       series_identity:seriesBinding?.identity??policies.series_identity,
       policies:{reference:policies.policy_provenance.reference,[opponent]:policies.policy_provenance[opponent]}};
     if(text)request.seed=Number(text);
@@ -986,12 +1012,12 @@ async function start(autoplay=true,next=null){
     Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent??opponent,referenceSide:data.reference_side??0,
       rulesVersion:data.state.rules_version??policies.rules_version,frames:[{state:data.state,nextLegal:data.next_legal,nextShots:data.next_shots}],index:0,running:autoplay&&!data.state.done});
     if(next){
-      linkedDecision=null;seriesBinding=null;setupSide=match.referenceSide;
+      linkedDecision=null;seriesBinding=null;seatSelect.value=String(match.referenceSide);
       $("opponent").value=opponent;$("seed-input").value="";
       $("seed-help").textContent="Reuse a seed to compare policies from the same opening.";
       const url=new URL(location.href);
       for(const key of ["seed","decision","choice","event","series_identity","predict"])url.searchParams.delete(key);
-      url.searchParams.set("opponent",opponent);url.searchParams.set("reference_side",String(setupSide));
+      url.searchParams.set("opponent",opponent);url.searchParams.set("reference_side",seatSelect.value);
       history.replaceState(null,"",url);updateBenchmark();
     }
     rememberMatch(data.id);
@@ -1051,6 +1077,7 @@ function showLiveRecord(data){
   Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent,referenceSide:data.reference_side??0,
     rulesVersion:data.rules_version,frames,index:frames.length-1,running:false});
   if(opponentById(data.opponent))$("opponent").value=data.opponent;
+  if(history.state?.nextReferenceSide==null)seatSelect.value=String(match.referenceSide);
   rememberMatch(data.id);updateBenchmark();render(false);
 }
 async function continueReplay(){
@@ -1106,6 +1133,19 @@ async function openReplay(file){
   }
 }
 $("fight").onclick=()=>start();
+$("review-elimination").onclick=()=>{
+  if(starting||busy||momentSearch||!document.body.classList.contains("presenting"))return;
+  if(reviewedRemovalFrame&&current()===reviewedRemovalFrame){
+    seek(head());
+  }else{
+    const removal=earlierElimination();
+    if(!removal)return;
+    seek(removal.index);
+    reviewedRemovalFrame=current();
+    controls();
+  }
+  $("review-elimination").focus({preventScroll:true});
+};
 $("next-fight").onclick=async()=>{
   const next=nextOpponent();
   if(!next||starting||busy||!document.body.classList.contains("presenting"))return;
@@ -1218,7 +1258,7 @@ async function playLinkedDecision(){
   }finally{starting=false;controls()}
   if($("linked-decision").hidden)return;
   if(!match.id||match.id===link.expiredMatch||match.opponent!==link.opponent||
-    String(match.seed)!==link.seed||match.referenceSide!==setupSide){
+    String(match.seed)!==link.seed||match.referenceSide!==link.side){
     const id=await start(false);
     if(!id||id!==match.id)return;
   }
@@ -1239,6 +1279,12 @@ $("speed").onchange=()=>schedule();
 $("opponent").onchange=()=>{
   if(momentSearch?.linked)cancelMomentSearch();
   updateBenchmark();if(!current())render(false);else controls();
+};
+seatSelect.onchange=()=>{
+  if(momentSearch?.linked)cancelMomentSearch();
+  // Restore this draft setup on reload without changing any shared decision URL.
+  history.replaceState({...history.state,nextReferenceSide:setupSide()},"");
+  if(current())controls();else render(false);
 };
 $("compare-policy").onfocus=()=>{if(match.running)stop()};
 $("compare-policy").onchange=compareCurrent;
@@ -1267,9 +1313,9 @@ function addPairedOpenings(study){
       if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
       event.preventDefault();
       if(starting||busy||seriesBinding?.error)return;
-      $("opponent").value=opponent;$("seed-input").value=study.seed;setupSide=0;
+      $("opponent").value=opponent;$("seed-input").value=study.seed;seatSelect.value="0";
       seriesBinding={identity:study.identity};
-      const sample=linkedDecision={opponent,seed:study.seed,number:study.sequence,choice,predict,expiredMatch:match.id};
+      const sample=linkedDecision={opponent,side:0,seed:study.seed,number:study.sequence,choice,predict,expiredMatch:match.id};
       updateBenchmark();controls();await playLinkedDecision();
       if(linkedDecision===sample&&match.id&&match.opponent===opponent&&match.index===study.sequence&&
           JSON.stringify([current().event.fighter,current().event.kind,current().event.target])===choice){
@@ -1319,10 +1365,10 @@ async function initialize(){
         seriesBinding.error="The installed checkpoints or rules differ from this series. Run a new series to replay this pairing.";
       }else if(jump){
         const opponent=setup.get("opponent"),study=pairedOpenings.scales;
-        const predict=setup.get("predict")==="1"&&setupSide===0&&policies.series_identity===study.identity&&
+        const predict=setup.get("predict")==="1"&&sharedSide===0&&policies.series_identity===study.identity&&
           number===study.sequence&&seed===study.seed&&study.examples.some(([id,,kind,target])=>
             id===opponent&&choice===JSON.stringify([study.fighter,kind,target]));
-        linkedDecision={number,opponent,seed,choice,event,predict};
+        linkedDecision={number,opponent,side:sharedSide,seed,choice,event,predict};
       }
       if(seriesBinding.error)showError(seriesBinding.error);
     }else if(setup.has("opponent")&&seed!==null){

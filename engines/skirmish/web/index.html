@@ -57,6 +57,7 @@
         </div>
         <section id="injury-events" class="injury-events" aria-label="Injury and recovery rolls" hidden></section>
         <div class="transport">
+          <button id="review-elimination" class="secondary" type="button" hidden></button>
           <button id="next-fight" class="secondary" type="button" hidden></button>
           <button id="pause" class="secondary" disabled>Pause</button>
           <button id="step" class="secondary" disabled>Step</button>
@@ -118,6 +119,10 @@
         <label for="opponent" class="input-label">Opponent policy</label>
         <select id="opponent" disabled><option>Loading policies…</option></select>
         <div class="seed-controls">
+          <div class="deployment-row">
+            <label for="reference-side" class="input-label">Reference deployment for next fight</label>
+            <select id="reference-side"><option value="0">West</option><option value="1">East</option></select>
+          </div>
           <label for="seed-input" class="input-label">Match seed</label>
           <div class="seed-row">
             <input id="seed-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Fresh each fight" aria-describedby="seed-help">
