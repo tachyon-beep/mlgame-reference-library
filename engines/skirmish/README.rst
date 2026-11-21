@@ -8,6 +8,8 @@ Watch a live opening
 
 Run ``python3 demo.py --lineup scales`` and open the address it prints. Under **Compare two live openings**, choose ×0 and click **Play to decision 2**. Repeat with ×1 from the opening screen. Watch B1 at East quay. Both teams get the same five choices at decision two. The inspector shows how changing the weights changes the chance of advancing to East barricade. For an unfamiliar match, clear the seed and select **New fight**.
 
+For a short audience demo, follow B1 using **Movement trail**. Pause both games after decision nine, when A1 climbs the stairs onto West platform. Ask which B1 can take the shot. Click **Step** in each game. The ×1 fighter at East barricade pins A1. The ×0 fighter at East quay has no shot at A1 and takes aim. Both matches can be played through live.
+
 Why this project exists
 -----------------------
 

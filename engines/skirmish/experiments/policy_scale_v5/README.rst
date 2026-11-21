@@ -74,6 +74,24 @@ barricade and 2.6% on Hold, and B1 advances. This opening was selected by
 comparing the first two actions in ascending seed order. The final result
 played no part in its selection.
 
+Follow B1 past the opening
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Pause both games after decision nine. A1 has just climbed to West platform in
+both games. At ×1, B1 is at East barricade and the model gives shooting A1 an
+83.8% chance of selection. Step once and B1 pins A1 without wounding it.
+At ×0, B1 is still at East quay. Shooting A1 is absent from its legal menu.
+At decision ten it takes aim. The change in available actions is visible on
+the board as well as in the inspector.
+
+For a later surprise, pause the ×0 game at decision 47. B1 is pinned at West
+barricade below A1 on West gantry. At decision 48 it chooses Blind Fire with
+one chance in six under the uniform policy. The dice then come up 6 to hit,
+5 to wound and 6 for injury. A1 goes out. Both matches eventually draw, with
+a different Reference fighter surviving in each. Subsequent choices and dice
+also diverged after the opening. These two games illustrate a tactical
+difference. The paired study above measures difficulty.
+
 The checkpoint keys are ``0``, ``0.25``, ``0.5``, ``0.75`` and ``1``.
 
 Reproduction
