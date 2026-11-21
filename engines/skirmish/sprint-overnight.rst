@@ -368,3 +368,8 @@ Returning to a live fight after measuring difficulty
 In a fresh exhibition game, pause, pick a next move and select a fighter’s trail. Open **Match series**, compare two opponents, then choose **Live arena** or use browser Back. The fight returns to the decision you left. If you were reviewing an earlier frame, move the slider back to the latest decision to reveal your pending prediction. Opening a named series fixture still sets up that specific game.
 
 To see why the results cards count winning seeds, compare Veteran ×0.25 and ×0.5 for four seeds starting at 984630000. Against the exhibition Gym player, each opponent won 2 of 8 games. Both won twice on seed 984630003 and earned zero wins on the other three openings. Against the standard Reference player, ×0.25 won 0 of 8 and ×0.5 won 4 of 8 across three seeds. These are outcomes of those four openings; the larger held-out exhibition benchmark measures difficulty against the Gym player.
+
+Three opponent difficulties from one training run
+------------------------------------------------
+
+The `training-stage study <experiments/external_gym/training_stages/README.rst>`_ tested saving a halfway opponent as an alternative to scaling weights. With the shipped Gym player fixed, initial, halfway and final checkpoints won 1.86%, 9.25% and 14.92% outright over 2,048 matched seeds in both seats. Both increases cleared the prespecified three-point margin at simultaneous 95% confidence. The Gym ZIP includes the halfway weights and its START-HERE command. With seed 3678500000 and Reference west, follow B2 at decisions 22 and 29 to see the policies part ways.

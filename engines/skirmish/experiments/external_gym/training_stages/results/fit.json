@@ -1,0 +1,31 @@
+{
+  "source_commit": "8898b2a",
+  "protocol_sha256": "45ec174c7706b10808ad73e6d9b0ea0a415197dccf3ad278d8ff8c17b24889bf",
+  "archive_sha256": "2f7f4d84b128ae3470dc28a9de52e903a068cbe3673739ed9fd129328bb6ed56",
+  "published_pack_sha256": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+  "published_fit_sha256": "5adf9ec2a2d90fee70f897014fdd6f8d677e6f1174e9e22694eb46454156776b",
+  "replica_seed": 516101,
+  "training_slot": 0,
+  "source_update": 24,
+  "games_at_capture": 1536,
+  "full_run_games": 3072,
+  "training_counts": {
+    "learner_decisions": 153285,
+    "forced_decisions": 6646,
+    "discretionary_decisions": 146639,
+    "decisions_with_padding_masked_out": 153285,
+    "invalid_actions": 0,
+    "external_truncations": 0,
+    "complete_games": 3072
+  },
+  "endpoints_match": true,
+  "verified_trace_rows": 48,
+  "trace_sha256": "ad0f7d6b265359da4551774b621c8a05dad8341ec9a033b2c6d34d25e73a58a3",
+  "model_sha256": {
+    "initial": "b45f381a2393ef62e8c3c35b2bd6ab99fbe585c3ef9afbe4ce9ed1fbdef45453",
+    "midpoint": "423f20dd2305b3557ced36fcc8bddca992186e940d043e86ab9b65a44750717f",
+    "final": "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3"
+  },
+  "midpoint_key": "516101:trained",
+  "midpoint_pack_sha256": "c73ad260f8bdb7f235961fd40247ffc48d01746624ac0b480463818c84c94e3e"
+}

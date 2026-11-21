@@ -1,0 +1,65 @@
+Testing an opponent saved halfway through training
+==================================================
+
+The same Gym player (516101:trained) faced three versions of its own
+opponent network on the fixed arena. The initial model had seen no games,
+the halfway model 1,536, and the final model 3,072. The halfway weights
+were captured during the original learning schedule. Repeating the fit
+reproduced the released initial and final tensors and all 48 update
+summaries. All three opponents use the same network architecture and gameplay rules.
+One policy controlled each team.
+
+Each of 2,048 seeds was played from both seats at all three stages. The paired bootstrap resampled whole seeds and retained
+both deployments and all stages in every draw. The halfway opponent cleared the registered three-percentage-point margin on
+both sides: its outright win rate was 7.40 points above initial (simultaneous
+95% interval 6.30 to 8.54) and final was 5.66 points above halfway (4.22
+to 7.10). The middle checkpoint is a usable third difficulty for this
+player on this board.
+
+===========  =============  =====  ===========  ============  ===============
+Opponent     Opponent wins  Draws  Player wins  Opponent win  Half-draw score
+===========  =============  =====  ===========  ============  ===============
+Initial                 76  3,082          938         1.86%           39.48%
+Halfway                379  2,937          780         9.25%           45.10%
+Final                  611  2,874          611        14.92%           50.00%
+===========  =============  =====  ===========  ============  ===============
+
+In the final mirror matchup, swapping player and opponent labels preserved
+the full physical action and event sequence for all 2,048 seeds. Every
+decisive seed therefore contributed one player win and one opponent win.
+This explains the exact 50% half-draw score. The results concern one
+training run and do not establish an ordering for other teams.
+
+Reproduce the checkpoints and evaluation
+-----------------------------------------
+
+From the repository root, use a fresh output directory and a Python
+environment with the versions in the Gym guide. The study reads the exact
+portable archive frozen before measurement::
+
+    git show 8898b2a:dist/stand-off-demo-gym.zip > /tmp/training-stages-gym.zip
+    STUDY=experiments/external_gym/training_stages
+    python3 "$STUDY/fit.py" --archive /tmp/training-stages-gym.zip --output /tmp/training-stages-fit
+    python3 "$STUDY/evaluate.py" --archive /tmp/training-stages-gym.zip --fit-dir /tmp/training-stages-fit --output /tmp/training-stages-eval --workers 2
+
+For live play from the repository checkout or the current extracted Gym ZIP::
+
+    MIDPOINT=experiments/external_gym/training_stages/results/midpoint.json
+    ACTORS=experiments/external_gym/results/actors.json
+    python3 demo.py --lineup gym --reference-checkpoint "$ACTORS" --reference-key 516101:trained --add-opponent Halfway "$MIDPOINT" 516101:trained
+
+Choose Initial weights, Halfway or Trained weights. The trained player
+stays in the Reference slot. The halfway file's stage key selects its stored
+tensor; its fit manifest records the capture at update 24.
+
+Watch seed 3678500000 with the player west. The first 21 decisions match
+across all three stages. At decision 22, B2 walks to East loading bay under
+Initial and climbs the ladder to East gantry under Halfway and Trained.
+The ladder had 11.64%, 7.26% and 4.57% probability respectively across
+the full legal menu. A sampled climb on this seed therefore gives a different
+answer from asking which stage assigned the climb the highest probability.
+At decision 29 Halfway walks B2 to East stairwell while Trained takes aim.
+All three fights drew at round 18, after 121, 103 and 122 decisions. The
+downloaded browser replays matched the evaluation action by action. A full
+one-worker repeat reproduced the two-worker ledger and both result files
+byte for byte across 1,265,003 decisions.

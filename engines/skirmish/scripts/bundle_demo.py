@@ -58,6 +58,7 @@ GYM = (
     "experiments/external_gym/results/evaluation.json",
     "experiments/external_gym/results/fit.json",
     "experiments/external_gym/height_input/results/ablated.json",
+    "experiments/external_gym/training_stages/results/midpoint.json",
 )
 
 START = """Stand-Off offline demo
@@ -256,6 +257,17 @@ This archive also includes the frozen Gym lineup. With NumPy already available
 Open Compare before and after training. Choose Before training, then After
 3,072 games. Each checkpoint plays its first decision live from the same
 position, with Reference west. Gymnasium is optional for spectators.
+
+To try three difficulties from one training run, keep the trained player
+fixed and change the opponent's saved weights. Launch this optional setup:
+
+    python3 demo.py --lineup gym --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained --add-opponent Halfway experiments/external_gym/training_stages/results/midpoint.json 516101:trained
+
+Select Initial weights, Halfway or Trained weights. They represent 0, 1,536
+and 3,072 training games. On 2,048 matched seeds played from both sides,
+these opponents won 1.86%, 9.25% and 14.92% outright against this player.
+With seed 3678500000 and Reference west, follow B2 at decision 22. Initial
+walks to East loading bay. Halfway and Trained take the ladder to East gantry.
 
 To watch one trained player choose two different routes, run
 
