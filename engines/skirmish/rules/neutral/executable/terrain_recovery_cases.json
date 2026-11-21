@@ -1,0 +1,277 @@
+[
+  {
+    "rule": "m.station_recovery",
+    "pages": [
+      7,
+      36,
+      47,
+      49
+    ],
+    "inputs": {
+      "posture": "t.suppressed",
+      "recovery_step": true,
+      "station_gap": 3
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.station_recovery",
+    "pages": [
+      7,
+      36,
+      47,
+      49
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "recovery_step": true,
+      "station_gap": 3
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.station_recovery",
+    "pages": [
+      7,
+      36,
+      47,
+      49
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "recovery_step": false,
+      "station_gap": 3
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.station_recovery",
+    "pages": [
+      7,
+      36,
+      47,
+      49
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "recovery_step": true,
+      "station_gap": 3.01
+    },
+    "expected": {
+      "eligible": false,
+      "next": "m.recovery_roll"
+    }
+  },
+  {
+    "rule": "m.station_recovery",
+    "pages": [
+      7,
+      36,
+      47,
+      49
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "recovery_step": true,
+      "station_gap": 3
+    },
+    "expected": {
+      "eligible": true,
+      "request": "choose_station_or_ordinary_recovery"
+    }
+  },
+  {
+    "rule": "m.station_recovery",
+    "pages": [
+      7,
+      36,
+      47,
+      49
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "recovery_step": true,
+      "station_gap": 3,
+      "use_station": false
+    },
+    "expected": {
+      "eligible": true,
+      "next": "m.recovery_roll"
+    }
+  },
+  {
+    "rule": "m.station_recovery",
+    "pages": [
+      7,
+      36,
+      47,
+      49
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "recovery_step": true,
+      "station_gap": 3,
+      "use_station": true
+    },
+    "expected": {
+      "eligible": true,
+      "request": "reasoning_2d6"
+    }
+  },
+  {
+    "rule": "m.station_recovery",
+    "pages": [
+      7,
+      36,
+      47,
+      49
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "recovery_step": true,
+      "station_gap": 3,
+      "use_station": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "resistance": 3,
+      "campaign": false
+    },
+    "expected": {
+      "eligible": true,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "outcome": {
+        "posture": "t.suppressed",
+        "resistance": 2,
+        "minor_faces": 1,
+        "removed": false
+      }
+    }
+  },
+  {
+    "rule": "m.station_recovery",
+    "pages": [
+      7,
+      36,
+      47,
+      49
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "recovery_step": true,
+      "station_gap": 2,
+      "use_station": true,
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "resistance": 3,
+      "campaign": true
+    },
+    "expected": {
+      "eligible": true,
+      "check": {
+        "total": 6,
+        "threshold": 7,
+        "passed": false,
+        "dice_used": 2
+      },
+      "outcome": {
+        "posture": null,
+        "resistance": 3,
+        "minor_faces": 0,
+        "removed": true
+      },
+      "next": "m.injury_persistent_table"
+    }
+  },
+  {
+    "rule": "m.station_recovery",
+    "pages": [
+      7,
+      36,
+      47,
+      49
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "recovery_step": true,
+      "station_gap": 0,
+      "use_station": true,
+      "reasoning": 7,
+      "faces": [
+        4,
+        5
+      ],
+      "resistance": 1,
+      "campaign": true
+    },
+    "expected": {
+      "eligible": true,
+      "check": {
+        "total": 9,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "outcome": {
+        "posture": null,
+        "resistance": 0,
+        "minor_faces": 1,
+        "removed": true
+      },
+      "next": "m.injury_persistent_table"
+    }
+  },
+  {
+    "rule": "m.station_recovery",
+    "pages": [
+      7,
+      36,
+      47,
+      49
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "recovery_step": true,
+      "station_gap": 3,
+      "use_station": true,
+      "reasoning": 7,
+      "faces": [
+        2,
+        3
+      ],
+      "resistance": 2,
+      "campaign": false
+    },
+    "expected": {
+      "eligible": true,
+      "check": {
+        "total": 5,
+        "threshold": 7,
+        "passed": false,
+        "dice_used": 2
+      },
+      "outcome": {
+        "posture": null,
+        "resistance": 2,
+        "minor_faces": 0,
+        "removed": true
+      }
+    }
+  }
+]
