@@ -33,7 +33,7 @@ async function run(){
     await at(0);await slider.fill("49");assert.ok((await dice.innerText()).includes(expected));
     for(const n of [29,32,39,47]){await slider.fill(String(n));await noExplanation()}
     await through(0,62);await noExplanation();await slider.fill("39");await noExplanation();
-    const recovery=await through(1,83);assert.equal(await dice.innerText(),"Recovery die 2. A2 lost their last Toughness point (1 → 0).");
+    const recovery=await through(1,83);assert.equal(await dice.innerText(),"Required recovery roll · 2. A2 lost their last Toughness point (1 → 0).");
     await page.route(recovery.replace(/\/replay$/,""),async route=>{
       const response=await route.fetch(),data=await response.json();
       delete data.decisions[82].event.injuries[0].toughness_before;

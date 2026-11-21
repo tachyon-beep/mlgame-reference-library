@@ -8,13 +8,36 @@ async function run(){
     const page=await browser.newPage({reducedMotion:"reduce",viewport:{width:1280,height:720}});
     const dice=page.locator("#caption-dice"),slider=page.getByRole("slider",{name:/Decision/});
     const at=n=>page.waitForFunction(i=>document.querySelector("#count").textContent===String(i),n);
-    async function through(seed,n){
-      await page.goto(new URL("/?"+new URLSearchParams({opponent:"scale_100",seed}),base).href);
+    async function through(seed,n,opponent="scale_100"){
+      await page.goto(new URL("/?"+new URLSearchParams({opponent,seed}),base).href);
       await page.getByRole("button",{name:"Start & step"}).click();await at(1);
       const url=new URL(await page.locator("#replay").getAttribute("href"),base).href;
       for(let i=1;i<n;i++)assert.ok((await page.request.post(url.replace(/replay$/,"step"),{data:{after:i}})).ok());
       await page.reload();await at(n);return url;
     }
+    const staged=await through(218587824812614,38,"scale_50");
+    await page.locator("#present").click();
+    assert.equal(await page.locator("#caption-action").innerText(),"B1 fires at A2: miss.");
+    await page.locator("#available-actions summary").click();
+    assert.deepEqual(await page.locator("#action-menu li").allInnerTexts(),["Recover alone"]);
+    await page.keyboard.press("Escape");
+    await page.locator("#step").click();await at(39);
+    assert.equal(await page.locator("#caption-action").innerText(),"A2 recovery: out of action.");
+    assert.equal(await dice.innerText(),"Required recovery roll · 6.");
+    await page.keyboard.press("Escape");
+    const required=await(await page.request.get(staged)).body();
+    await page.getByLabel("Open replay").setInputFiles({name:"required.json",mimeType:"application/json",buffer:required});
+    await at(0);await slider.fill("39");assert.equal(await dice.innerText(),"Required recovery roll · 6.");
+    await slider.fill("38");assert.doesNotMatch(await dice.innerText(),/required/i);
+    await page.route("**/api/replays/inspect",async route=>{
+      const response=await route.fetch(),data=await response.json();
+      delete data.decisions[38].legal;
+      await route.fulfill({json:data});
+    },{times:1});
+    await page.getByLabel("Open replay").setInputFiles({name:"legacy.json",mimeType:"application/json",buffer:required});
+    await at(0);await slider.fill("39");assert.equal(await dice.innerText(),"Recovery die 6.");
+    // This solo recovery produced the same die and outcome, but A2 was available to help.
+    await through(3,31);assert.equal(await dice.innerText(),"Recovery die 6.");
     const replay=await through(6,33);
     assert.equal(await dice.innerText(),"");
     const pending="Recovery options 2 (flesh wound) or 6 (out of action).",kept="Kept 2 (flesh wound) over 6 (out of action).";

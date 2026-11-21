@@ -740,12 +740,15 @@ function ammoRolls(event,includeOrdinaryFirepower=false){
   if(ammo.check!=null)return "Firepower "+ammo.firepower+" (ammo symbol) · Ammo check "+ammo.check+" (needs "+ammo.target+"+).";
   return includeOrdinaryFirepower?"Firepower "+ammo.firepower+" (ammo check on 1).":"";
 }
-function recoveryDice(event){
+function recoveryDice(event,legal){
   if(!["recover","choose_injury"].includes(event?.kind))return "";
   const injury=event.injuries?.find(i=>i.source==="recovery"&&i.fighter===event.fighter);
   if(!Array.isArray(injury?.rolls)||!injury.rolls.every(n=>Number.isInteger(n)&&n>=1&&n<=6))return "";
-  if(event.kind==="recover"&&event.target===null&&injury.helper===null&&injury.chosen===0&&injury.rolls.length===1)
-    return "Recovery die "+injury.rolls[0]+".";
+  if(event.kind==="recover"&&event.target===null&&injury.helper===null&&injury.chosen===0&&injury.rolls.length===1){
+    const only=legal?.length===1?legal[0]:null;
+    const required=only?.kind==="recover"&&only.fighter===event.fighter&&only.target===null;
+    return (required?"Required recovery roll · ":"Recovery die ")+injury.rolls[0]+".";
+  }
   if(injury.helper==null||injury.rolls.length!==2)return "";
   const {rolls,chosen}=injury,faces=rolls.map(n=>injuryFace(n).toLowerCase());
   const die=i=>rolls[i]+" ("+faces[i]+")";
@@ -863,7 +866,7 @@ function render(animate=true){
   $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
   const prompt=watchingPredictionMatch()&&!match.running&&match.index===1?"Predict B1’s next action, then press Step.":"";
   $("caption-alternatives").textContent=prompt||holdAlternatives(frame)||aimCaption(frame,match.frames[match.index-1]?.state);
-  $("caption-dice").textContent=[shotRolls(ev),recoveryDice(ev),lastToughnessPoint(ev,s),ammoRolls(ev)].filter(Boolean).join(" ");
+  $("caption-dice").textContent=[shotRolls(ev),recoveryDice(ev,frame?.legal),lastToughnessPoint(ev,s),ammoRolls(ev)].filter(Boolean).join(" ");
   $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";
   $("caption-byline").classList.toggle("opponent",ev?.team!==undefined&&ev.team!==referenceSide());
   const next=$("next-actor");

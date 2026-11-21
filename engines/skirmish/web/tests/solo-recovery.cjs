@@ -18,7 +18,7 @@ async function run(){
     const replay=await reach(230765559408366,64);
     assert.match(await page.locator("#next-actor").innerText(),/Next recovery/);assert.equal(await dice.innerText(),"");
     await page.locator("#present").click();await page.locator("#step").click();await at(65);
-    assert.equal(await dice.innerText(),"Recovery die 6.");assert.equal(await page.locator("#result").innerText(),"Veteran wins");
+    assert.equal(await dice.innerText(),"Required recovery roll · 6.");assert.equal(await page.locator("#result").innerText(),"Veteran wins");
     const bytes=await(await page.request.get(replay)).body(),raw=JSON.parse(bytes);
     assert.deepEqual(raw.decisions[64].event.injuries[0].rolls,[6]);assert.equal(raw.decisions[64].event.injuries[0].helper,null);
     await page.keyboard.press("Escape");
@@ -28,7 +28,7 @@ async function run(){
     },{times:1});
     await page.reload();await at(65);assert.equal(await dice.innerText(),"");
     await page.getByLabel("Open replay").setInputFiles({name:"same-fight.json",mimeType:"application/json",buffer:bytes});await at(0);
-    for(const [n,text] of [[58,"Recovery die 3."],[61,"Recovery die 3."],[64,""],[65,"Recovery die 6."]]){
+    for(const [n,text] of [[58,"Required recovery roll · 3."],[61,"Required recovery roll · 3."],[64,""],[65,"Required recovery roll · 6."]]){
       await slider.fill(String(n));assert.equal(await dice.innerText(),text);
     }
     await page.setViewportSize({width:390,height:844});await page.locator("#present").click();assert.ok(await dice.isVisible());

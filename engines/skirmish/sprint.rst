@@ -12,6 +12,8 @@ In the scales lineup, seed 147782336070936 with Reference west gives two differe
 
 The Gym bundle now includes the registered Gymnasium trainer. From a fresh extraction, 9,216 training games and 4,608 held-out games reproduced the released fit, actor pack and evaluation byte for byte on the sprint host. A new session can follow the bundled START-HERE guide to train into its own folder and watch its checkpoint.
 
+For a short talk, use the seed-11 pair first. The two teams make visibly different choices at decision 2. In the 28 complete 1× projector matches logged by 09:00 UTC, either side’s first shot came between decisions 8 and 34. The median interval from the server’s match-creation response to its first-shot response was 27 seconds (range 11–54). The server log has one-second resolution. At decision 20, 16 matches had seen a shot, six an injury roll and two a removal. These observed matches all had Reference west, and the five settings had unequal sample counts. A fresh game leaves the opening unpredictable. Keep the saved ledger ``/tmp/necro-projector-opening-0900/games.csv`` and rerun the pacing audit with the final cutoff during handoff.
+
 The active priority is entertainment value. Make the next change from an observed live decision, then replay it in the normal viewer. Use matched seeds and both deployments for claims about difficulty. A human rehearsal is still needed to judge enjoyment.
 
 At handoff, check the running jobs before starting replacements. The headed projector and watchdog are described below. Standard-library, Gym and browser endurance runs have their own release pins and logs. At 11:05 UTC reconcile terminal records, elapsed gaps and partial matches, then verify the current private commit and rebuild both archives before the 11:17 UTC sprint cutoff.
@@ -33,6 +35,8 @@ Use only abstract conditions, values and outcomes from reviewed neutral records.
 
 Live examples for presenters
 ----------------------------
+
+To show a compulsory roll deciding a game, use ×0.5 seed 218587824812614 with Reference west. A2 crawls at 36, B1 misses at 38, and A2 rolls 6 during recovery at 39. Its recorded menu contained only the solo recovery, so the current caption identifies the required roll. A separate viewer followed a link at decision 7, played to the result, and reproduced the complete projector export.
 
 For a quick reversal, start the scales lineup with Veteran ×1, Reference west and seed 214509448395904. Follow B1 with **Movement trail**. B1 climbs the stairs at decision 2. Pause at 3 and ask what A1 can do from West stairwell. At 4 it fires and B1 is seriously injured. At 5 the main caption follows B2, while B1’s trail still identifies East platform. At 8 B1 recovers, then returns fire at 9. The 16.7% hit chance on this return shot is separate from the 84.0% probability its policy assigned to taking it.
 
