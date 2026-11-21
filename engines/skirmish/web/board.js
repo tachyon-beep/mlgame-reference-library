@@ -2,6 +2,25 @@ const REF = "#7edbd5", OPP = "#ff9b75";
 const same = (a, b) => String(a) === String(b);
 export const arenaLabel = id => id === "demo" ? "Fixed demo arena" : "Arena "+id;
 
+// Draw joints relative to the rails. Reversing travel reverses the alternating
+// hand and foot contacts while the climber keeps facing up the ladder.
+function ladderPose(lower,higher,phase){
+  const dx=higher.x-lower.x,dy=higher.y-lower.y,length=Math.hypot(dx,dy);
+  if(!length)return null;
+  const ux=dx/length,uy=dy/length,side=dx<0?1:-1;
+  const rung=(along,across)=>({x:ux*along-uy*side*across,y:uy*along+ux*side*across});
+  const stride=Math.sin(phase*2*Math.PI);
+  const hip=rung(6,6),shoulder=rung(16,7);
+  const limbs=[[hip,shoulder]];
+  for(const hand of [-1,1]){
+    const reach=hand*stride,rail=hand*3;
+    const elbow=rung(19+4*reach,8+hand),knee=rung(6-2*reach,rail-2);
+    limbs.push([shoulder,elbow],[elbow,rung(25+7*reach,rail)],
+      [hip,knee],[knee,rung(1-4*reach,rail)]);
+  }
+  return {limbs,head:rung(21,8)};
+}
+
 // Only the supplied graph defines traversable routes. Projection is for spectators.
 export class Board {
   constructor(canvas) {
@@ -243,6 +262,14 @@ export class Board {
     }
     const progress=this.duration?Math.min(1,(now-this.start)/this.duration):1;
     const eased=1-(1-progress)**2;
+    let climbing;
+    if(progress<1&&activeEdge?.kind==="ladder"&&ev.kind==="move"){
+      const from=nodes.get(String(ev.from)),to=nodes.get(String(ev.to));
+      if(from.z!==to.z){
+        const up=to.z>from.z;
+        climbing=ladderPose(at(up?from:to),at(up?to:from),up?eased:1-eased);
+      }
+    }
     const actors=[];
     for(const [i,f] of s.fighters.entries()){
       const actor=ev&&same(ev.fighter,f.id),removed=ev?.removed!=null&&same(f.id,ev.removed);
@@ -273,10 +300,14 @@ export class Board {
       if(prone){c.scale(sign,1);c.translate(-12,-3);c.rotate(1.43)}
       const joint=(x,y)=>({x:x*sign,y});
       c.lineCap="round";
-      for(const [a,b] of [[joint(-1,-12),joint(-5,-1)],[joint(-1,-12),joint(5,-1)],[joint(0,-21),joint(-1,-12)],[joint(-1,-19),joint(5,-14)],[joint(5,-14),joint(9,-17)]]){
+      const climb=actor&&!prone?climbing:null;
+      const limbs=climb?.limbs??[[joint(-1,-12),joint(-5,-1)],[joint(-1,-12),joint(5,-1)],
+        [joint(0,-21),joint(-1,-12)],[joint(-1,-19),joint(5,-14)],[joint(5,-14),joint(9,-17)]];
+      for(const [a,b] of limbs){
         line(a,b,"#15211d",5.4);line(a,b,ink,3.1);
       }
-      oval(joint(1,-25),3.9,4.2,"#1a2420");oval(joint(1,-25),3.05,3.4,ink);
+      const head=climb?.head??joint(1,-25);
+      oval(head,3.9,4.2,"#1a2420");oval(head,3.05,3.4,ink);
       c.restore();
       c.lineCap="butt";
       const name=f.name??((f.team===0?"A":"B")+(s.fighters.slice(0,i+1).filter(g=>g.team===f.team).length));
