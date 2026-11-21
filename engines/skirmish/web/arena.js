@@ -8,6 +8,7 @@ const seatSelect=$("reference-side");
 seatSelect.value=String(history.state?.nextReferenceSide??sharedSide);
 const setupSide=()=>Number(seatSelect.value);
 const liveMatchKey="underhive.live-match";
+const recoveryKey="underhive.last-decision";
 const trailKey="underhive.trail-fighter";
 const pairedOpenings={
   scales:{
@@ -102,13 +103,56 @@ function nextActor(state,event,before){
 const catalog=()=>[policies.reference,...policies.opponents];
 const policyName=id=>catalog().find(p=>p.id===id)?.label??id;
 const validSeed=text=>/^\d+$/.test(text)&&Number.isSafeInteger(Number(text));
-function showError(message){
+function decisionParams(){
+  const frame=current();
+  if(!match.id||match.imported||frame?.state.arena!=="demo"||!frame.event||seriesBinding?.error)return null;
+  return {opponent:match.opponent,seed:match.seed,reference_side:match.referenceSide,
+    series_identity:policies.series_identity,decision:match.index,choice:actionKey(frame.event)};
+}
+function decisionURL(params){return "/?"+new URLSearchParams(params)}
+function savedDecision(id){
+  try{
+    const stored=JSON.parse(sessionStorage.getItem(recoveryKey));
+    if(!stored||stored.id!==id)return null;
+    const {opponent,seed,reference_side,series_identity,decision,choice}=stored;
+    if(typeof opponent!=="string"||!opponent.length||opponent.length>128||
+       !Number.isSafeInteger(seed)||seed<0||![0,1].includes(reference_side)||
+       !/^[a-f0-9]{64}$/.test(series_identity)||!Number.isSafeInteger(decision)||decision<1||decision>512||
+       typeof choice!=="string"||choice.length>256)return null;
+    const action=JSON.parse(choice);
+    if(!Array.isArray(action)||action.length!==3||!Number.isSafeInteger(action[0])||action[0]<0||
+       typeof action[1]!=="string"||!/^[a-z_]+$/.test(action[1])||
+       !(action[2]===null||Number.isSafeInteger(action[2])||typeof action[2]==="string"))return null;
+    if(series_identity===policies.series_identity&&!opponentById(opponent))return null;
+    return {opponent,seed,reference_side,series_identity,decision,choice};
+  }catch{return null}
+}
+window.addEventListener("pagehide",()=>{
+  if(!match.id)return;
+  try{
+    if(sessionStorage.getItem(liveMatchKey)!==match.id)return;
+    const params=decisionParams();
+    if(params)sessionStorage.setItem(recoveryKey,JSON.stringify({id:match.id,...params}));
+    else sessionStorage.removeItem(recoveryKey);
+  }catch{} // Browser storage is optional.
+});
+function showError(message,recovery=null){
   for(const id of ["error","presenter-error"]){
     $(id).hidden=!message;$(id).textContent=message||"";
+    if(recovery){
+      const link=document.createElement("a");link.href=decisionURL(recovery);
+      link.textContent="Recreate decision "+recovery.decision;link.target="_blank";link.rel="noopener";
+      $(id).append(" ",link);
+    }
   }
+}
+function reportExpiry(params){
+  showError(params?"This live match has expired. Open its original setup to play back to this action.":
+    "This live match has expired. Start a fresh fight.",params);
 }
 function rememberMatch(id){
   try{
+    if(!id||id!==sessionStorage.getItem(liveMatchKey))sessionStorage.removeItem(recoveryKey);
     if(id)sessionStorage.setItem(liveMatchKey,id);
     else sessionStorage.removeItem(liveMatchKey);
     if(id&&trailFighter!=="")sessionStorage.setItem(trailKey,trailFighter);
@@ -326,6 +370,9 @@ function controls(){
     else $("pause").textContent=review?"Return to live":match.running?"Pause":"Resume";
     $("step").disabled=(previewOnly&&!policies?.opponents.length)||busy||starting||match.running||(!review&&state?.done);
   }
+  if(match.expired&&!review){
+    $("pause").disabled=true;$("step").disabled=true;
+  }
   if(momentSearch){
     $("pause").disabled=momentSearch.cancelled;
     $("pause").textContent="Pause search";
@@ -364,8 +411,7 @@ function controls(){
   decisionLink.hidden=!match.id||!!match.imported||!frame?.event||state.arena!=="demo"||match.running||
     starting||busy||!!momentSearch||!!seriesBinding?.error;
   if(decisionLink.hidden)decisionLink.removeAttribute("href");
-  else decisionLink.href="/?"+new URLSearchParams({opponent:match.opponent,seed:match.seed,
-    reference_side:match.referenceSide,series_identity:policies.series_identity,decision:match.index,choice:actionKey(frame.event)});
+  else decisionLink.href=decisionURL(decisionParams());
   $("foot-status").textContent=match.imported
     ?mode+" · "+(match.running?"Playing":review?"Paused":"End of recording")
     :mode+(match.id?" · "+match.index+" decision"+(match.index===1?"":"s"):"");
@@ -1121,6 +1167,7 @@ async function findMoment(linked=null){
     if(linked)showError("This battle ended before decision "+linked.number+".");
     return;
   }
+  if(match.expired){reportExpiry(decisionParams());return}
   const task=momentSearch={cancelled:false,linked:!!linked};
   const epoch=generation;
   busy=true;match.index=head();
@@ -1150,10 +1197,12 @@ async function findMoment(linked=null){
     }
   }catch(e){
     if(epoch===generation){
-      connect(false);progress.textContent="Search paused at decision "+head()+".";
+      connect(e.status===404);progress.textContent="Search paused at decision "+head()+".";
       if(linked&&e.status===404){
         linked.expiredMatch=match.id;
         showError("This live match expired. Select Play to decision to restart it with the same seed.");
+      }else if(e.status===404){
+        match.expired=true;reportExpiry(decisionParams());
       }else showError(e.message+(linked?". Use Play to decision to retry.":". Use Find next to resume the search."));
     }
   }finally{
@@ -1179,7 +1228,11 @@ async function advance(){
     if(match.index===head()-1&&requestedCursor===cursorRevision)match.index=head();
     if(data.state.done)stop();connect(true);render();
   }catch(e){
-    if(epoch===generation){connect(false);stop();showError("Match paused. "+e.message+". Use Step or Resume to retry.")}
+    if(epoch===generation){
+      connect(e.status===404);stop();
+      if(e.status===404){match.expired=true;reportExpiry(decisionParams())}
+      else showError("Match paused. "+e.message+". Use Step or Resume to retry.");
+    }
   }finally{
     if(epoch===generation){busy=false;controls();schedule()}
   }
@@ -1205,7 +1258,7 @@ async function start(autoplay=true,next=null){
       policies:{reference:policies.policy_provenance.reference,[opponent]:policies.policy_provenance[opponent]}};
     if(text)request.seed=Number(text);
     const data=await api("/api/matches",request);if(epoch!==generation)return;
-    Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent??opponent,referenceSide:data.reference_side??0,
+    Object.assign(match,{id:data.id,expired:false,imported:null,seed:data.seed,opponent:data.opponent??opponent,referenceSide:data.reference_side??0,
       referenceKey:policies.reference.checkpoint?.key,
       rulesVersion:data.state.rules_version??policies.rules_version,frames:[{state:data.state,nextLegal:data.next_legal,nextShots:data.next_shots}],index:0,running:autoplay&&!data.state.done});
     if(next){
@@ -1271,7 +1324,7 @@ function recordedFrames(data){
 function showLiveRecord(data,referenceKey){
   const frames=recordedFrames(data);
   cancelObservation();clearTimeout(timer);resetMoments();busy=false;
-  Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent,referenceSide:data.reference_side??0,
+  Object.assign(match,{id:data.id,expired:false,imported:null,seed:data.seed,opponent:data.opponent,referenceSide:data.reference_side??0,
     rulesVersion:data.rules_version,referenceKey,frames,index:frames.length-1,running:false});
   if(opponentById(data.opponent))$("opponent").value=data.opponent;
   if(history.state?.nextReferenceSide==null)seatSelect.value=String(match.referenceSide);
@@ -1329,7 +1382,7 @@ async function openReplay(file){
     // to the old match and must never become part of the imported timeline.
     generation++;busy=false;clearTimeout(timer);resetMoments();cancelObservation();
     recordedModels(data);
-    Object.assign(match,{id:null,imported:{complete:data.complete,policyProvenance:data.policy_provenance,
+    Object.assign(match,{id:null,expired:false,imported:{complete:data.complete,policyProvenance:data.policy_provenance,
       source:text,canContinue:data.can_continue===true&&!data.complete},rulesVersion:data.rules_version,
       seed:data.seed,opponent:data.opponent,referenceSide:data.reference_side??0,frames,index:0,running:false});
     rememberMatch(null);
@@ -1403,7 +1456,7 @@ $("pause").onclick=()=>{
     if(match.index===head())seek(0);
     match.running=true;controls();schedule(0);return;
   }
-  if(match.index<head()){match.index=head();match.running=!current().state.done;render(false);schedule();return}
+  if(match.index<head()){match.index=head();match.running=!match.expired&&!current().state.done;render(false);schedule();return}
   if(match.running){stop();return}
   match.running=true;controls();schedule(0);
 };
@@ -1466,7 +1519,7 @@ async function playLinkedDecision(){
     return;
   }finally{starting=false;controls()}
   if($("linked-decision").hidden)return;
-  if(!match.id||match.id===link.expiredMatch||match.opponent!==link.opponent||
+  if(!match.id||match.expired||match.id===link.expiredMatch||match.opponent!==link.opponent||
     String(match.seed)!==link.seed||match.referenceSide!==link.side){
     const id=await start(false);
     if(!id||id!==match.id)return;
@@ -1600,8 +1653,10 @@ async function restoreLive(id,epoch,initialImport){
   }catch(e){
     if(!stillCurrent())return;
     if(e.status===404){
+      const recovery=savedDecision(id);
       rememberMatch(null);
-      replayMessage("This tab’s previous match has expired. Start a fresh fight.");
+      if(recovery)reportExpiry(recovery);
+      else replayMessage("This tab’s previous match has expired. Start a fresh fight.");
     }else{
       replayMessage("Could not restore the live match. Refresh to retry, or start a fresh fight.",true);
     }

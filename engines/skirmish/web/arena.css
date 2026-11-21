@@ -189,6 +189,7 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 .stage-tools{position:absolute;top:12px;right:14px;display:flex;align-items:center;gap:8px}
 .stage-tools .deploy-note{position:static}
 #present{min-height:28px;padding:4px 8px;background:#202922f2;border-color:#627061;font:11px var(--mono)}
+#error a,#presenter-error a{color:inherit;text-decoration:underline}
 #caption-byline,#presenter-error{display:none}
 .caption-meta{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:3px 1em;flex-wrap:wrap}
 #next-actor{padding:6px 15px 0;color:var(--ref);font:600 13px/1.25 var(--mono);overflow-wrap:anywhere}
