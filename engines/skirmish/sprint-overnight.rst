@@ -45,3 +45,13 @@ Why a fighter can act twice across rounds
 -----------------------------------------
 
 In the same match A2 fired at decision 65 to end round 10. Reference won priority for round 11 by 5–1 and chose A2 again at 66. The viewer now shows the new round, priority winner and rolled values alongside the next actor. For a tied roll use seed 64205230040840, ×0.25 against Reference west. B1 climbs at decision 15. On a 4–4 tie the rules pass priority from Reference to Veteran, so B1 can act again at 16. Of 478 round transitions in the previous sprint’s 32 verified projector matches, 254 had consecutive decisions from the same side and 116 from the same fighter. These counts include end-phase recoveries. The cue matched all 478 transitions, including 84 ties.
+
+A target difficulty for developers
+----------------------------------
+
+The registered one-in-four test used older results to select ×0.40 before playing 6,144 fresh games at three strengths. The candidate won 579 of 2,048 matches (28.27%). Its 95% seed-paired interval of 26.32–30.27% crossed the upper 29% acceptance limit. Veteran won 24.12% with Reference west and 32.42% with Reference east. Use the `target study <experiments/policy_scale_v5/target_win_rate/README.rst>`_ to demonstrate calibration and its limits. In a clean standard archive the public scaler regenerated the candidate byte for byte. Seed 845130512 reproduced a win in 53 decisions with Reference west and a draw in 122 with Reference east.
+
+Three successive fresh games
+-----------------------------
+
+In one normal-speed Chromium tab on release 21d4f56, the next-fight control kept Reference west while changing the opponent from ×0 to ×0.25 and then ×0.5. The fresh seeds were 223232959553753, 15256443958928 and 271109431921298. All three games drew at the round limit. The presenter issued 109, 111 and 100 step requests, and independent replay verification reproduced all 320 decisions. After 8 minutes 32 seconds the rehearsal exited successfully with zero browser errors, a 390.6 MiB service memory peak and zero service swap. These two handoffs establish that a presenter can continue a series in one tab. They also leave a spectator question open: what moment would a viewer remember after three draws?

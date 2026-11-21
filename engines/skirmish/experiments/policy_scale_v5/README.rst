@@ -17,6 +17,8 @@ In the live East quay opening, B1 can hold or advance. A separate
 `paired study <east_quay/README.rst>`_ tests that single decision while
 keeping the same trained policy in both continuations.
 
+A separate `held-out calibration test <target_win_rate/README.rst>`_ asked whether these measurements could predict a setting for one outright Veteran win in four. The interpolated setting missed its registered acceptance criterion.
+
 Game outcomes
 -------------
 
