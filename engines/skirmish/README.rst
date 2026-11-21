@@ -16,6 +16,8 @@ Pause or single-step to see each fighter's stance. Click a previous decision in 
 
 **Match series** opens a comparison on the same board. Each seed runs four complete games, matching two selected checkpoints against Reference from both deployment sides. The opening selection pairs Rookie with Veteran. Regular can take either opponent slot. Pause between fixtures or open a result to play that exact seed, opponent and side live. Refreshing the same tab restores completed four-game fixtures when the installed rules and checkpoints match. Click **Resume** to continue at the first unfinished seed.
 
+On 64 fresh generated arenas, the same Reference played 3,072 games per opponent with both starting sides represented. Rookie won 6.5%, Regular 24.9% and Veteran 40.7%. Counting draws as half a point, their scores were 38.0%, 54.8% and 67.4%. The stronger tier did not always lead on an individual map. The `generated-arena study <experiments/workshop_v2_tiers/README.rst>`_ includes the paired results and uncertainty.
+
 Three live examples to present
 ------------------------------
 

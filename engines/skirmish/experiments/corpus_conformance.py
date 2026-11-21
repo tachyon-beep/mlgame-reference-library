@@ -2,7 +2,7 @@
 from collections import Counter
 
 from demo import Match, lineup_for
-from rules.neutral.executable.activation import ready_board
+from rules.neutral.executable.activation import action_budget, alternate, ready_board
 from rules.neutral.executable.rounds import priority
 from rules.neutral.executable.scenarios import presence_end, presence_result
 from rules.neutral.executable.supply import shot_supply, supply_check, supply_reload
@@ -20,12 +20,140 @@ def posture(unit):
     return SUPPRESSED if unit["pinned"] else UPRIGHT_FREE
 
 
+SIDES = ("A", "B")
+ACTION_RULES = {
+    "move": "m.ordinary_move", "crawl": "m.prone_crawl", "aim": "m.shot_aim",
+    "shoot": "m.shot_declare", "blind_fire": "m.suppressed_fire",
+    "stand_up": "m.suppressed_stand", "reload": "m.supply_reload",
+}
+
+
+def ready_by_side(state):
+    return {side: [unit["name"] for unit in state["fighters"] if unit["team"] == seat and unit["ready"]]
+            for seat, side in enumerate(SIDES)}
+
+
+def compare_activation_menu(before, frame, eligible, remaining, spent_once):
+    moves = frame["legal"]
+    actual = frame["event"]
+    assert any(all(action[k] == actual[k] for k in ("fighter", "kind", "target")) for action in moves)
+    offered_by_actor = {}
+    for action in moves:
+        unit = before["fighters"][action["fighter"]]
+        offered_by_actor.setdefault(unit["name"], set()).add(action["kind"])
+    assert set(offered_by_actor) == eligible
+    for unit in before["fighters"]:
+        if unit["name"] not in eligible:
+            continue
+        allowed = action_budget(posture=posture(unit), remaining=remaining, spent_once=spent_once)
+        offered = offered_by_actor[unit["name"]]
+        assert allowed["may_stop"] == ("hold" in offered)
+        assert all(ACTION_RULES[k] in allowed["eligible"] for k in offered - {"hold"})
+        # These supported options have no geometry or target-selection prerequisites.
+        for kind in ("aim", "stand_up", "reload"):
+            expected = ACTION_RULES[kind] in allowed["eligible"]
+            if kind == "reload":
+                expected = expected and unit["out_of_ammo"]
+            assert (kind in offered) == expected
+
+
+def compare_activation(before, frame, spent_once, counts):
+    """Carry the once-per-activation history from the preceding observed decision."""
+    event, after = frame["event"], frame["state"]
+    kind = event["kind"]
+    actor = before["fighters"][event["fighter"]]
+    team = actor["team"]
+    side = SIDES[team]
+    assert team == event["team"] == before["turn"] and actor["alive"]
+    assert event["round"] == before["round"]
+    ready = ready_by_side(before)
+    assert all(unit["alive"] or not unit["ready"] for unit in before["fighters"])
+    if before["phase"] == "End":
+        # Recovery choices belong to the patient, without starting a new activation.
+        assert kind in ("recover", "choose_injury") and before["recovery"]["fighter"] == actor["id"]
+        assert not any(ready.values()) and not spent_once
+        assert before["active"] is None and before["actions_left"] == 0
+        remaining = 0
+        counts["end-phase choices outside activations"] += 1
+    else:
+        assert before["phase"] == "Action"
+        if before["active"] is None:
+            assert not spent_once and before["actions_left"] == 0
+            selection = alternate(ready_by_side=ready, side_order=list(SIDES), turn=side, selected=actor["name"])
+            assert side == selection["side"]
+            ready = selection["ready_by_side"]
+            eligible = set(selection["eligible"])
+            remaining = 2
+            counts["activations selected"] += 1
+            if actor["seriously_injured"]:
+                counts["incapacitated fighters activated"] += 1
+        else:
+            assert before["active"] == actor["id"] and not actor["ready"]
+            eligible = {actor["name"]}
+            remaining = before["actions_left"]
+            assert remaining == 1
+        compare_activation_menu(before, frame, eligible, remaining, spent_once)
+        counts["ordinary decisions budget-checked"] += 1
+        if kind == "hold":
+            assert after["fighters"][actor["id"]]["node"] == actor["node"] == event["from"] == event["to"]
+            counts["holds without acting" if remaining == 2 else "holds after one action"] += 1
+            remaining = 0
+        else:
+            paid = action_budget(posture=posture(actor), remaining=remaining,
+                                 spent_once=spent_once, proposed=ACTION_RULES[kind])
+            assert paid["accepted"]
+            remaining, spent_once = paid["remaining"], paid["spent_once"]
+            if before["active"] is None and remaining == 0:
+                counts["double actions paid"] += 1
+
+    # An incapacitation alone does not consume the struck unit's ready marker.
+    # Only a removal eliminates its possible later activation.
+    removed = {r["fighter"] for r in event["injuries"] if r["removed"]}
+    assert {f["id"] for f in after["fighters"] if f["alive"]} == {
+        f["id"] for f in before["fighters"] if f["alive"]} - removed
+    for i in removed:
+        unit = before["fighters"][i]
+        if unit["name"] in ready[SIDES[unit["team"]]]:
+            ready[SIDES[unit["team"]]].remove(unit["name"])
+            counts["ready fighters removed before selection"] += 1
+    new_round = before["round"] != after["round"]
+    if not new_round:
+        assert ready_by_side(after) == ready
+    assert after["actions_left"] == remaining
+    if remaining:
+        assert after["active"] == actor["id"] and after["turn"] == team
+        assert not new_round and after["phase"] == "Action" and not after["done"]
+        assert after["aimed"] == ("m.shot_aim" in spent_once)
+        assert after["shot_used"] == ("m.shot_declare" in spent_once)
+        return spent_once
+
+    assert after["active"] is None and not after["aimed"] and not after["shot_used"]
+    next_owner = alternate(ready_by_side=ready, side_order=list(SIDES), turn=SIDES[1 - team])["side"]
+    if next_owner is None and before["phase"] == "Action":
+        patients = [u for u in after["fighters"] if u["alive"] and u["seriously_injured"]]
+        if patients:
+            assert not new_round and not after["done"] and after["phase"] == "End"
+            counts["action phases ending with patients"] += 1
+    if next_owner is not None:
+        assert before["phase"] == after["phase"] == "Action" and not after["done"] and not new_round
+        assert SIDES[after["turn"]] == next_owner
+        counts["same-side continuations" if next_owner == side else "alternating handoffs"] += 1
+    elif new_round:
+        # The separately checked priority roll determines the next side.
+        assert after["phase"] == "Action" and not after["done"] and after["recovery"] is None
+    else:
+        assert after["phase"] == "End"
+        if not after["done"]:
+            patient = after["fighters"][after["recovery"]["fighter"]]
+            assert patient["alive"] and patient["seriously_injured"] and patient["team"] == after["turn"]
+    return []
+
+
 def compare_round_start(state, previous, counts):
-    sides = ("A", "B")
     pairs = state["priority_rolls"]
-    expected = priority(None if previous is None else sides[previous], pairs)
+    expected = priority(None if previous is None else SIDES[previous], pairs)
     assert expected["pairs_used"] == len(pairs)
-    assert expected["holder"] == sides[state["priority"]] == sides[state["turn"]]
+    assert expected["holder"] == SIDES[state["priority"]] == SIDES[state["turn"]]
     deployed = [f["name"] for f in state["fighters"] if f["alive"]]
     assert ready_board(on_board=deployed)["ready"] == [f["name"] for f in state["fighters"] if f["ready"]]
     counts["round starts"] += 1
@@ -108,11 +236,13 @@ def main():
             for seat in (0, 1):
                 match = Match(tier, seed, models, reference_side=seat, rules_version=5)
                 state = match.initial
+                spent_once = []
                 compare_round_start(state, None, counts)
                 while not match.game.done:
                     frame = match.advance(None)
                     try:
                         compare(state, frame, counts)
+                        spent_once = compare_activation(state, frame, spent_once, counts)
                         if frame["state"]["round"] != state["round"]:
                             assert frame["state"]["round"] == state["round"] + 1
                             compare_round_start(frame["state"], state["priority"], counts)
