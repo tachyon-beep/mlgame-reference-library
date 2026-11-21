@@ -78484,7 +78484,8 @@
       "check": "Test reasoning.",
       "effect": "On success, all attack items carried by any unit standing at least partly on the platform gain the property that a natural 6 to hit wounds automatically. The grant lasts until battle end. On failure, suppress each standing occupant and resolve D6 hits against that unit at strength 2, penetration 0, damage 1 with the same property.",
       "exceptions": [
-        "On an open board with no platform or equivalent surface, use units within 3 inches of the feature as the recipients. An adjacent control can substitute for a missing console."
+        "On an open board with no platform or equivalent surface, use units within 3 inches of the feature as the recipients. An adjacent control can substitute for a missing console.",
+        "The failure roll counts hits already awarded. Its face is not a hit roll, so even a 6 does not automatically wound."
       ],
       "refs": [
         "t.terrain_piece",
@@ -78950,7 +78951,7 @@
       ],
       "choice": null,
       "check": "Roll D6 and add the attack’s strength.",
-      "effect": "At 7 or more resolve the fragmentation-grenade effect at the object and remove the object. Use a 3-inch circular area, strength 3, damage 1, no penetration modifier and the displacement property. Below 7 the hit does not trigger this effect. The object can also provide cover; use the ordinary sight and cover rules to establish how much of the unit it obscures.",
+      "effect": "At 7 or more resolve the fragmentation-grenade effect at the object and then remove the object. Use a 3-inch-diameter circular area, strength 3, damage 1, no penetration modifier and the displacement property. Below 7 the hit does not trigger this effect. The object can also provide cover; use the cover procedure for the board format to determine the grade.",
       "exceptions": [
         "Use the attackable-fixture procedure for deliberate and stray hits. The larger fuel-storage tile has a separate profile."
       ],
@@ -78961,7 +78962,10 @@
         "t.area_marker",
         "m.area_recipients",
         "m.impact_damage",
-        "m.shot_cover"
+        "m.shot_cover",
+        "m.shot_cover_tile",
+        "m.profile_catalogue_throw_small_displacement",
+        "m.impact_displacement_trait"
       ],
       "context": "optional_environment"
     },
