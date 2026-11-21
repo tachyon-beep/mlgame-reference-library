@@ -156,6 +156,9 @@ The default rules are v5. Run python3 demo.py --lineup legacy for the original
 Rookie and Veteran evaluation. For historical tier matches use --rules-version 3
 or --rules-version 4.
 
+Pause a live presentation-arena game and use Link to this decision to open
+the same moment in a fresh tab. Play to the indicated decision on that tab.
+A localhost link requires the matching server on your own machine.
 Save replay captures all decisions played so far. Open replay verifies and
 displays a saved match, including a partial game. Pause at any played decision
 and choose Inspect decision → Save observation to download the acting team’s

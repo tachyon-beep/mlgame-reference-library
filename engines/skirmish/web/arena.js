@@ -246,6 +246,12 @@ function controls(){
   $("reuse-seed").disabled=match.seed==null||starting;
   $("fight").querySelector("span").textContent=starting?"Starting…":match.imported?"New live fight":match.id?"New fight":"Fight";
   const frame=current();
+  const decisionLink=$("decision-link");
+  decisionLink.hidden=!match.id||!!match.imported||!frame?.event||state.arena!=="demo"||match.running||
+    starting||busy||!!momentSearch||!!seriesBinding?.error;
+  if(decisionLink.hidden)decisionLink.removeAttribute("href");
+  else decisionLink.href="/?"+new URLSearchParams({opponent:match.opponent,seed:match.seed,
+    reference_side:match.referenceSide,series_identity:policies.series_identity,decision:match.index,choice:actionKey(frame.event)});
   $("foot-status").textContent=match.imported
     ?mode+" · "+(match.running?"Playing":review?"Paused":"End of recording")
     :mode+(match.id?" · "+match.index+" decision"+(match.index===1?"":"s"):"");
@@ -668,10 +674,13 @@ function ammoRolls(event,includeOrdinaryFirepower=false){
   if(ammo.check!=null)return "Firepower "+ammo.firepower+" (ammo symbol) · Ammo check "+ammo.check+" (needs "+ammo.target+"+).";
   return includeOrdinaryFirepower?"Firepower "+ammo.firepower+" (ammo check on 1).":"";
 }
-function assistedRecoveryDice(event){
+function recoveryDice(event){
   if(!["recover","choose_injury"].includes(event?.kind))return "";
-  const injury=event.injuries?.find(i=>i.source==="recovery"&&i.helper!=null&&i.rolls?.length===2);
-  if(!injury||!injury.rolls.every(n=>Number.isInteger(n)&&n>=1&&n<=6))return "";
+  const injury=event.injuries?.find(i=>i.source==="recovery"&&i.fighter===event.fighter);
+  if(!Array.isArray(injury?.rolls)||!injury.rolls.every(n=>Number.isInteger(n)&&n>=1&&n<=6))return "";
+  if(event.kind==="recover"&&event.target===null&&injury.helper===null&&injury.chosen===0&&injury.rolls.length===1)
+    return "Recovery die "+injury.rolls[0]+".";
+  if(injury.helper==null||injury.rolls.length!==2)return "";
   const {rolls,chosen}=injury,faces=rolls.map(n=>injuryFace(n).toLowerCase());
   const die=i=>rolls[i]+" ("+faces[i]+")";
   if(event.kind==="recover"){
@@ -774,7 +783,7 @@ function render(animate=true){
   $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
   const prompt=atPredictionOpening()&&!match.running&&match.index===1?"Predict B1’s next action, then press Step.":"";
   $("caption-alternatives").textContent=prompt||holdAlternatives(frame)||aimExpiry(frame,match.frames[match.index-1]?.state);
-  $("caption-dice").textContent=[shotRolls(ev),assistedRecoveryDice(ev),lastToughnessPoint(ev,s),ammoRolls(ev)].filter(Boolean).join(" ");
+  $("caption-dice").textContent=[shotRolls(ev),recoveryDice(ev),lastToughnessPoint(ev,s),ammoRolls(ev)].filter(Boolean).join(" ");
   $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";
   $("caption-byline").classList.toggle("opponent",ev?.team!==undefined&&ev.team!==referenceSide());
   const next=$("next-actor");
