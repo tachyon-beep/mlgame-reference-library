@@ -976,6 +976,11 @@ function render(animate=true){
   }
   if($("moment-type").selectedOptions[0]?.disabled)$("moment-type").value="injury";
   $("ref-name").textContent=refName();$("opp-name").textContent=oppName();
+  const playerKey=match.id&&!match.imported&&match.referenceKey;
+  const player=$("player-checkpoint");
+  player.hidden=!playerKey;
+  player.textContent=playerKey?"Model · "+playerKey:"";
+  player.title=playerKey||"";
   $("round").textContent=String(s.round).padStart(2,"0");teamReadout(0,s);teamReadout(1,s);
   const stakes=$("round-stakes"), message=roundStakes(s);
   stakes.hidden=!message;
@@ -1166,6 +1171,7 @@ async function start(autoplay=true,next=null){
     if(text)request.seed=Number(text);
     const data=await api("/api/matches",request);if(epoch!==generation)return;
     Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent??opponent,referenceSide:data.reference_side??0,
+      referenceKey:policies.reference.checkpoint?.key,
       rulesVersion:data.state.rules_version??policies.rules_version,frames:[{state:data.state,nextLegal:data.next_legal,nextShots:data.next_shots}],index:0,running:autoplay&&!data.state.done});
     if(next){
       linkedDecision=null;seriesBinding=null;seatSelect.value=String(match.referenceSide);
@@ -1227,11 +1233,11 @@ function recordedFrames(data){
   frames.at(-1).nextLegal=data.next_legal;frames.at(-1).nextShots=data.next_shots;
   return frames;
 }
-function showLiveRecord(data){
+function showLiveRecord(data,referenceKey){
   const frames=recordedFrames(data);
   cancelObservation();clearTimeout(timer);resetMoments();busy=false;
   Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent,referenceSide:data.reference_side??0,
-    rulesVersion:data.rules_version,frames,index:frames.length-1,running:false});
+    rulesVersion:data.rules_version,referenceKey,frames,index:frames.length-1,running:false});
   if(opponentById(data.opponent))$("opponent").value=data.opponent;
   if(history.state?.nextReferenceSide==null)seatSelect.value=String(match.referenceSide);
   rememberMatch(data.id);updateBenchmark();render(false);
@@ -1245,9 +1251,21 @@ async function continueReplay(){
   try{
     const signal=AbortSignal.any([importController.signal,AbortSignal.timeout(60000)]);
     const data=await api("/api/replays/continue",source,signal);
+    let referenceKey;
+    if(policies.reference.checkpoint){
+      // The server may have restarted since the archive was opened. A replay
+      // identifies model weights, but does not carry the local checkpoint key.
+      try{
+        const installed=(await api("/api/policies",undefined,signal)).reference.checkpoint;
+        if(installed?.key===policies.reference.checkpoint.key&&
+           installed.file_sha256===policies.reference.checkpoint.file_sha256&&
+           installed.model_sha256===match.imported?.policyProvenance?.reference.model_sha256)
+          referenceKey=installed.key;
+      }catch{} // The live match is usable even if its optional label is unavailable.
+    }
     if(request!==importRequest)return;
     const focused=document.activeElement===$("continue-live");
-    showLiveRecord(data);connect(true);
+    showLiveRecord(data,referenceKey);connect(true);
     if(focused)$("step").focus({preventScroll:true});
   }catch(e){
     if(request===importRequest)replayMessage("Could not continue this replay. "+e.message,true);
@@ -1543,7 +1561,7 @@ async function restoreLive(id,epoch,initialImport){
     if(!stillCurrent())return;
     if(data.id!==id)throw new Error("Unexpected live match returned");
     try{trailFighter=sessionStorage.getItem(trailKey)??""}catch{}
-    showLiveRecord(data);
+    showLiveRecord(data,policies.reference.checkpoint?.key);
   }catch(e){
     if(!stillCurrent())return;
     if(e.status===404){

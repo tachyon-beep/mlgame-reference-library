@@ -27,6 +27,7 @@ h1 span{color:var(--lime)}
 .ref .team-title i{background:var(--ref)}.opp .team-title i{background:var(--opp)}
 .opp{text-align:right}.opp .team-title{justify-content:flex-end}
 .on-board{display:none}
+#player-checkpoint{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ref);font:600 clamp(12px,1.2vw,20px)/1.2 var(--mono)}
 .presenting .on-board{display:block;margin-top:2px;color:var(--muted);font:600 clamp(12px,1.2vw,20px)/1.15 var(--mono)}
 .squad{margin-top:7px;display:flex;gap:4px;align-items:center;color:var(--muted);font-size:10px}
 .opp .squad{justify-content:flex-end}

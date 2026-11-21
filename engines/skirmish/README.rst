@@ -179,7 +179,7 @@ To keep a particular team model in the Reference seat and vary its opponent, sta
 
     python3 demo.py --reference-checkpoint experiments/local_checkpoint_v5/results/candidate.json
 
-Select Rookie, Regular or Veteran and click **Fight**. **Match series** measures two opponents from both seats using the same seeds. The setup identifies the fixed team's file, key and model fingerprint. Held-out win rates are specific to the original Reference, so the custom setup shows measured series results as you run games. Both archive editions include the candidate used above.
+Select Rookie, Regular or Veteran and click **Fight**. **Match series** measures two opponents from both seats using the same seeds. During live play, the Reference scoreboard shows the fixed team's checkpoint key. Match setup gives its file and model fingerprint. Held-out win rates are specific to the original Reference, so the custom setup shows measured series results as you run games. Both archive editions include the candidate used above.
 
 With NumPy installed, a Gym network can also take the Reference seat. Set ``--reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516103:trained`` to use a trained replica. Add ``--checkpoint`` and ``--policy-key`` to make an additional local opponent available in the selector.
 
