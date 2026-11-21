@@ -1,4 +1,4 @@
-import {Board,arenaLabel} from "./board.js";
+import {Board,arenaLabel,actionLabel,injuryFace} from "./board.js";
 
 const $ = id => document.getElementById(id);
 const board = new Board($("board"));
@@ -216,7 +216,6 @@ const injuryName={
   serious_injury:"Serious injury",
   out_of_action:"Out of action"
 };
-const injuryFace=roll=>roll<=2?"Flesh wound":roll<=5?"Serious injury":"Out of action";
 function describeInjuries(state,event){
   const container=$("injury-events");
   container.replaceChildren();
@@ -267,27 +266,12 @@ function renderChoices(frame){
   const pre=match.frames[match.index-1]?.state;
   const actor=pre?.fighters.find(f=>same(f.id,event.fighter));
   const describe=a=>{
-    switch(a.kind){
-      case "move":
-      case "crawl":{
-        const from=pre?.fighters.find(f=>same(f.id,a.fighter))?.node;
-        const edge=pre?.edges.find(e=>(same(e.a,from)&&same(e.b,a.target))||(same(e.b,from)&&same(e.a,a.target)));
-        const route=edge?.kind==="walk"?"flat route":edge?.kind;
-        return (a.kind==="crawl"?"Crawl":"Move")+" to "+node(a.target)+(route?" ("+route+")":"");
-      }
-      case "shoot":return "Shoot "+fighter(a.target);
-      case "blind_fire":return "Blind fire at "+fighter(a.target);
-      case "stand_up":return "Stand up";
-      case "hold":return "Hold position";
-      case "aim":return "Aim";
-      case "reload":return "Reload rifle";
-      case "recover":return a.target==null?"Recover alone":"Get assistance from "+fighter(a.target);
-      case "choose_injury":{
-        const roll=pre.recovery.rolls[a.target];
-        return "Keep die "+(a.target+1)+" · "+roll+" ("+injuryFace(roll)+")";
-      }
-      default:return a.kind;
+    if(a.kind==="move"||a.kind==="crawl"){
+      const from=pre?.fighters.find(f=>same(f.id,a.fighter))?.node;
+      const edge=pre?.edges.find(e=>(same(e.a,from)&&same(e.b,a.target))||(same(e.b,from)&&same(e.a,a.target)));
+      return actionLabel(a,node(a.target),edge?.kind);
     }
+    return actionLabel(a,fighter(a.target),null,pre?.recovery?.rolls?.[a.target]);
   };
   if(actor?.pinned){
     const note=document.createElement("p");

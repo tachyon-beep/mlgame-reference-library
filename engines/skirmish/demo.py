@@ -320,6 +320,19 @@ def inspect_replay(replay):
     return _read_replay(replay, keep_history=True).viewer_payload(replay)
 
 
+def _series_action(action, event, game):
+    """Retain the chosen arguments independently of any subsequent dice outcome."""
+    target, kind = action["target"], action["kind"]
+    result = {**action, "actor_name": game.fighters[action["fighter"]]["name"]}
+    if kind in ("move", "crawl"):
+        result.update(target_name=game.map.nodes[target]["label"], route=event["route"])
+    elif kind in ("shoot", "blind_fire", "recover") and target is not None:
+        result["target_name"] = game.fighters[target]["name"]
+    elif kind == "choose_injury":
+        result["roll"] = event["injuries"][0]["rolls"][target]
+    return result
+
+
 def play_fixture(models, opponents, seed, rules_version=CYLINDER_LOS_RULES_VERSION):
     """Four live games sharing an opening seed, two opponents and both seats."""
     match_seed(seed)
@@ -335,14 +348,15 @@ def play_fixture(models, opponents, seed, rules_version=CYLINDER_LOS_RULES_VERSI
             match = Match(opponent, seed, models, reference_side=side, rules_version=rules_version)
             while not match.game.done:
                 match.advance(None)
-            trace = [(entry["action"], entry["event"]["round"], entry["event"]["text"])
-                     for entry in match.history]
+            trace = [(entry["action"], entry["event"]) for entry in match.history]
             if side in opening_traces:
                 difference = None
                 for decision, (first, second) in enumerate(zip(opening_traces[side], trace), 1):
                     if first[0] != second[0]:
-                        difference = {"decision": decision, "round": first[1],
-                                      "events": [first[2], second[2]]}
+                        pair = (first, second)
+                        difference = {"decision": decision, "round": first[1]["round"],
+                                      "actions": [_series_action(action, event, match.game) for action, event in pair],
+                                      "events": [event["text"] for _, event in pair]}
                         break
                 differences.append(difference)
             else:

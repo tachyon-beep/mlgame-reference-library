@@ -1,3 +1,5 @@
+import {actionLabel} from "./board.js";
+
 const $=id=>document.getElementById(id);
 const storageKey="underhive.match-series.v1";
 let catalog, series;
@@ -76,6 +78,9 @@ function renderFixture(fixture){
     const summary=document.createElement("summary");
     summary.textContent="First different decisions";
     details.append(summary);
+    const note=document.createElement("p");
+    note.textContent="Each pair shares a board position until its first different sampled action. Different samplers can choose different actions even with identical probabilities.";
+    details.append(note);
     fixture.first_differences.forEach((difference,side)=>{
       const section=document.createElement("div");
       const heading=document.createElement("strong");
@@ -85,7 +90,9 @@ function renderFixture(fixture){
       section.append(heading);
       difference?.events.forEach((event,index)=>{
         const line=document.createElement("p");
-        line.textContent=label(fixture.games[2*index].opponent)+" — "+event;
+        const action=difference.actions?.[index];
+        const chosen=action? action.actor_name+" · "+actionLabel(action,action.target_name,action.route,action.roll):null;
+        line.textContent=label(fixture.games[2*index].opponent)+" — "+(chosen?chosen+". ":"")+event;
         section.append(line);
       });
       details.append(section);
@@ -100,6 +107,19 @@ async function request(path,body){
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||"Request failed ("+response.status+")");
   return result;
+}
+function validSeriesAction(a){
+  if(!a||!Number.isSafeInteger(a.fighter)||typeof a.actor_name!=="string"||!a.actor_name)return false;
+  const namedTarget=typeof a.target_name==="string"&&a.target_name.length>0;
+  switch(a.kind){
+    case "move":case "crawl":return typeof a.target==="string"&&namedTarget&&typeof a.route==="string";
+    case "recover":if(a.target===null)return true;
+      return Number.isSafeInteger(a.target)&&namedTarget;
+    case "shoot":case "blind_fire":return Number.isSafeInteger(a.target)&&namedTarget;
+    case "choose_injury":return (a.target===0||a.target===1)&&Number.isInteger(a.roll)&&a.roll>=1&&a.roll<=6;
+    case "aim":case "hold":case "stand_up":case "reload":return a.target===null;
+    default:return false;
+  }
 }
 function validateFixture(fixture,seed,opponents){
   if(fixture.series_identity!==catalog.series_identity)throw new Error("Installed checkpoints or rules changed during the series");
@@ -118,7 +138,8 @@ function validateFixture(fixture,seed,opponents){
       !differences.every((d,side)=>d===null||(d&&Number.isSafeInteger(d.decision)&&d.decision>=1&&
         d.decision<=Math.min(fixture.games[side].decisions,fixture.games[side+2].decisions)&&
         Number.isSafeInteger(d.round)&&d.round>=1&&Array.isArray(d.events)&&d.events.length===2&&
-        d.events.every(event=>typeof event==="string"&&event.length))))){
+        d.events.every(event=>typeof event==="string"&&event.length)&&
+        (d.actions===undefined||(Array.isArray(d.actions)&&d.actions.length===2&&d.actions.every(validSeriesAction))))))){
     throw new Error("Invalid paired decision comparison");
   }
 }

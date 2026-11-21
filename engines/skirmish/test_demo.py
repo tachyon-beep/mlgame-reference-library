@@ -312,11 +312,46 @@ class DemoIntegrationTests(unittest.TestCase):
         fixture = play_fixture(models, ["rookie", "regular"], 641000021, 5)
         west, east = fixture["first_differences"]
         self.assertEqual(west, {"round": 1, "decision": 2,
+                                "actions": [{"fighter": 2, "kind": "aim", "target": None, "actor_name": "B1"},
+                                            {"fighter": 2, "kind": "move", "target": "perch", "actor_name": "B1",
+                                             "target_name": "East platform", "route": "stairs"}],
                                 "events": ["B1 takes aim.", "B1 moves to East platform via stairs."]})
         self.assertEqual(east["decision"], 10)
         identical = dict(models, clone=models["regular"])
         fixture = play_fixture(identical, ["regular", "clone"], 641000021, 5)
         self.assertEqual(fixture["first_differences"], [None, None])
+
+    def test_series_distinguishes_assistance_when_injury_outcome_text_matches(self):
+        from engine import feature_names
+        models, _ = lineup_for(5, "tiers")
+        for name, weight in (("unassisted", -100), ("assisted", 100)):
+            models[name] = list(models["regular"])
+            models[name][feature_names(5).index("assisted")] = weight
+        pair = play_fixture(models, ["unassisted", "assisted"], 20, 5)["first_differences"][0]
+        self.assertEqual((pair["round"], pair["decision"]), (8, 58))
+        self.assertEqual(pair["events"], ["B1 recovery: flesh wound (out of action)."] * 2)
+        self.assertEqual(pair["actions"], [
+            {"fighter": 2, "kind": "recover", "target": None, "actor_name": "B1"},
+            {"fighter": 2, "kind": "recover", "target": 3, "actor_name": "B1", "target_name": "B2"},
+        ])
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy required for cross-family sampling")
+    def test_series_compares_samples_even_when_cross_family_probabilities_agree(self):
+        from external_lineup import from_descriptor
+        from spectator_policies import probabilities
+        models, _ = lineup_for(5, "tiers")
+        models["flat_linear"] = [0.] * 32
+        zero = [[[0.] * 16 for _ in range(32)], [0.] * 16, [0.] * 16]
+        digest = hashlib.sha256(json.dumps(zero, separators=(",", ":")).encode()).hexdigest()
+        models["flat_network"] = from_descriptor({
+            "type":"numpy_tanh_v1", "rules_version":5, "stage":"initial", "replica_seed":0,
+            "checkpoint_sha256":"0"*64, "parameters_sha256":digest, "parameters":zero,
+        })
+        initial = Game("demo", 0, rules_version=5)
+        self.assertEqual(probabilities(initial, models["flat_network"]), probabilities(initial, models["flat_linear"]))
+        first = play_fixture(models, ["flat_linear","flat_network"], 0, 5)["first_differences"][0]
+        self.assertEqual(first["decision"], 1)
+        self.assertEqual([action["kind"] for action in first["actions"]], ["aim", "move"])
 
     def test_complete_live_matches_replay_and_retry(self):
         for opponent in policy_catalog(self.policies)["opponents"]:

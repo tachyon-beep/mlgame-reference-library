@@ -249,3 +249,24 @@ export class Board {
     if(progress<1){cancelAnimationFrame(this.frame);this.frame=requestAnimationFrame(t=>this.draw(t))}
   }
 }
+
+export const injuryFace=roll=>roll<=2?"Flesh wound":roll<=5?"Serious injury":"Out of action";
+
+export function actionLabel(action,targetName,route,roll){
+  switch(action.kind){
+    case "move":
+    case "crawl":{
+      const path=route==="walk"?"flat route":route;
+      return (action.kind==="crawl"?"Crawl":"Move")+" to "+targetName+(path?" ("+path+")":"");
+    }
+    case "shoot":return "Shoot "+targetName;
+    case "blind_fire":return "Blind fire at "+targetName;
+    case "stand_up":return "Stand up";
+    case "hold":return "Hold position";
+    case "aim":return "Aim";
+    case "reload":return "Reload rifle";
+    case "recover":return action.target==null?"Recover alone":"Get assistance from "+targetName;
+    case "choose_injury":return "Keep die "+(action.target+1)+" · "+roll+" ("+injuryFace(roll)+")";
+    default:return action.kind;
+  }
+}

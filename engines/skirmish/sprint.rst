@@ -12,6 +12,10 @@ The restarted endurance runs use separate logs and fresh seed ranges for the def
 
 The spectator also accepts a Gym trainer actor pack with a replica and stage selector. Series fixtures now identify the first different decision for each seat. A clean-environment test run passed 94 tests. Chromium verified the series view and the Gym import. The short-series study reproduced each of its 12 counts from 4,608 newly simulated games against the public fixture API.
 
+The platform workstream owns the live gym and terrain procedures, including doors and measurement. The rules workstream owns combat, rosters, skills and equipment. Both use the same source ledger and executable registry.
+
+The paired decision view now displays the action and its target even if the outcome text is identical. This distinguishes choosing a helper from recovering alone when both result in the same injury. The complete environment passed 96 tests. In the `team-support study <experiments/team_support_v5/report.rst>`_, 137 of 512 games offered both actions. Training changed the average chance of choosing a helper from 52.10% to 51.35% for the three frozen actors. Routes and difficulty remain the presentation examples.
+
 Halt checkpoint, 1:34 pm AEDT
 -----------------------------
 

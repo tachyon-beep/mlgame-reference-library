@@ -184,6 +184,32 @@ async function main(){
     await page.setViewportSize({width:375,height:812});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const snapshot=JSON.parse(await page.evaluate(key=>sessionStorage.getItem(key),storageKey));
+    // The v1 session key also holds older outcome-only fixtures and event-only comparisons.
+    const historical=structuredClone(snapshot);
+    delete historical.fixtures[0].first_differences;
+    for(const d of historical.fixtures[1].first_differences)if(d)delete d.actions;
+    await page.evaluate(([key,val])=>sessionStorage.setItem(key,JSON.stringify(val)),[storageKey,historical]);
+    await page.reload();
+    await page.locator(".fixture").nth(2).waitFor();
+    assert.equal(await page.locator(".fixture").first().locator("details").count(),0);
+    const previous=page.locator(".fixture").nth(1).locator("details");
+    await previous.locator("summary").click();
+    for(const d of historical.fixtures[1].first_differences){
+      if(d)for(const event of d.events)assert.ok((await previous.textContent()).includes(event));
+    }
+    const recovery=structuredClone(snapshot);
+    const actions=[{fighter:2,actor_name:"B1",kind:"recover",target:null},
+      {fighter:2,actor_name:"B1",kind:"recover",target:3,target_name:"B2"}];
+    const outcome="B1 recovery: flesh wound (out of action).";
+    recovery.fixtures[0].first_differences[0]={decision:1,round:1,actions,events:[outcome,outcome]};
+    await page.evaluate(([key,val])=>sessionStorage.setItem(key,JSON.stringify(val)),[storageKey,recovery]);
+    await page.reload();
+    const paired=page.locator(".fixture").first().locator("details");
+    await paired.locator("summary").click();
+    const lines=await paired.locator("div").first().locator("p").allTextContents();
+    assert.ok(lines[0].includes("B1 · Recover alone")&&lines[0].endsWith(outcome));
+    assert.ok(lines[1].includes("B1 · Get assistance from B2")&&lines[1].endsWith(outcome));
+    assert.ok((await paired.textContent()).includes("even with identical probabilities"));
     const swapped=route=>route.fulfill({json:{...catalog,series_identity:"replacement-with-same-opponent-ids"}});
     await page.route("**/api/policies",swapped);
     await page.reload();await page.getByText(/installed checkpoints or rules have changed/).waitFor();
