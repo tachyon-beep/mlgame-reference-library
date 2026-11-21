@@ -490,6 +490,334 @@
           }
         }
       ]
+    },
+    "m.skill_composure_rescue": {
+      "inputs": {
+        "has_skill": "boolean",
+        "friendly_within_six": "boolean",
+        "composure_failed": "boolean",
+        "command_passed": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "friendly_within_six": true,
+            "composure_failed": true,
+            "command_passed": true
+          },
+          "emit": {
+            "applies": true,
+            "composure_passed": true
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_side_morale_bonus": {
+      "inputs": {
+        "has_skill": "boolean",
+        "on_board": "boolean",
+        "incapacitated": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "on_board": true,
+            "incapacitated": false
+          },
+          "emit": {
+            "applies": true,
+            "side_morale_modifier": -1
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_nearby_experience": {
+      "inputs": {
+        "has_skill": "boolean",
+        "other_friendly_within_six": "boolean",
+        "one_point_earned": "boolean",
+        "command_passed": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "other_friendly_within_six": true,
+            "one_point_earned": true,
+            "command_passed": true
+          },
+          "emit": {
+            "applies": true,
+            "experience_for_point": 2
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_rally_nearby": {
+      "inputs": {
+        "has_skill": "boolean",
+        "upright_free": "boolean",
+        "elects_check": "boolean",
+        "command_passed": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "upright_free": true,
+            "elects_check": true,
+            "command_passed": true
+          },
+          "emit": {
+            "applies": true,
+            "clear_condition": "t.withdrawal_condition",
+            "radius_inches": 6,
+            "friendly_only": true
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_charge_gate": {
+      "inputs": {
+        "has_skill": "boolean",
+        "charge_attacks_bearer": "boolean",
+        "charger_resolve_passed": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "charge_attacks_bearer": true,
+            "charger_resolve_passed": false
+          },
+          "emit": {
+            "applies": true,
+            "move_allowed": false,
+            "end_activation": true
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_contact_minor_repair": {
+      "inputs": {
+        "has_skill": "boolean",
+        "qualifying_unsaved_wound": "boolean",
+        "has_prior_injury": "boolean",
+        "elects_remove": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "qualifying_unsaved_wound": true,
+            "has_prior_injury": true,
+            "elects_remove": true
+          },
+          "emit": {
+            "applies": true,
+            "minor_injuries_removed": 1,
+            "resistance_restored": 1
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_contact_speed_growth": {
+      "inputs": {
+        "has_skill": "boolean",
+        "qualifying_unsaved_wound": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "qualifying_unsaved_wound": true
+          },
+          "emit": {
+            "applies": true,
+            "movement_delta_inches": 1,
+            "expires": "battle_end"
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_bonus_market_duty": {
+      "inputs": {
+        "has_skill": "boolean",
+        "ordinary_version": "boolean",
+        "eligible_for_duties": "boolean",
+        "elects_duty": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "ordinary_version": true,
+            "eligible_for_duties": true,
+            "elects_duty": true
+          },
+          "emit": {
+            "applies": true,
+            "extra_purchase_duties": 1
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_bonus_salvage_duty": {
+      "inputs": {
+        "has_skill": "boolean",
+        "late_scarcity": "boolean",
+        "eligible_for_duties": "boolean",
+        "elects_duty": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "late_scarcity": true,
+            "eligible_for_duties": true,
+            "elects_duty": true
+          },
+          "emit": {
+            "applies": true,
+            "extra_salvage_duties": 1
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_assist_retry_removal": {
+      "inputs": {
+        "has_skill": "boolean",
+        "assisting_friendly": "boolean",
+        "initial_removal_face": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "assisting_friendly": true,
+            "initial_removal_face": true
+          },
+          "emit": {
+            "applies": true,
+            "reroll_this_face": true,
+            "accept_replacement": true
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_supply_retry_nearby": {
+      "inputs": {
+        "has_skill": "boolean",
+        "self_or_friendly_within_six": "boolean",
+        "supply_failed": "boolean",
+        "eligible_reroll": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "self_or_friendly_within_six": true,
+            "supply_failed": true,
+            "eligible_reroll": true
+          },
+          "emit": {
+            "applies": true,
+            "reroll_permitted": true
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
+    },
+    "m.skill_ignore_target_priority": {
+      "inputs": {
+        "has_skill": "boolean",
+        "eligible_target": "boolean"
+      },
+      "rows": [
+        {
+          "when": {
+            "has_skill": true,
+            "eligible_target": true
+          },
+          "emit": {
+            "applies": true,
+            "target_priority_check": false
+          }
+        },
+        {
+          "when": {},
+          "emit": {
+            "applies": false
+          }
+        }
+      ]
     }
   }
 }

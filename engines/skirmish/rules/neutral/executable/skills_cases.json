@@ -1,0 +1,482 @@
+[
+  {
+    "rule": "m.skill_reduce_fall_distance",
+    "inputs": {
+      "vertical_inches": 0
+    },
+    "expected": {
+      "effective_inches": 0
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_reduce_fall_distance",
+    "inputs": {
+      "vertical_inches": 3
+    },
+    "expected": {
+      "effective_inches": 2
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_reduce_fall_distance",
+    "inputs": {
+      "vertical_inches": 4
+    },
+    "expected": {
+      "effective_inches": 2
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_reduce_fall_distance",
+    "inputs": {
+      "vertical_inches": 4.5
+    },
+    "expected": {
+      "effective_inches": 3
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_keep_fall_posture",
+    "inputs": {
+      "survived": false,
+      "incapacitated": false,
+      "reflex_passed": null
+    },
+    "expected": {
+      "test_required": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_keep_fall_posture",
+    "inputs": {
+      "survived": true,
+      "incapacitated": true,
+      "reflex_passed": null
+    },
+    "expected": {
+      "test_required": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_keep_fall_posture",
+    "inputs": {
+      "survived": true,
+      "incapacitated": false,
+      "reflex_passed": null
+    },
+    "expected": {
+      "request": "m.characteristic_check",
+      "rating": "t.reflex"
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_keep_fall_posture",
+    "inputs": {
+      "survived": true,
+      "incapacitated": false,
+      "reflex_passed": false
+    },
+    "expected": {
+      "remain_upright": false
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_keep_fall_posture",
+    "inputs": {
+      "survived": true,
+      "incapacitated": false,
+      "reflex_passed": true
+    },
+    "expected": {
+      "remain_upright": true
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_reduce_gap_distance",
+    "inputs": {
+      "gap_inches": 1
+    },
+    "expected": {
+      "effective_gap_inches": 0
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_reduce_gap_distance",
+    "inputs": {
+      "gap_inches": 2
+    },
+    "expected": {
+      "effective_gap_inches": 0
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_reduce_gap_distance",
+    "inputs": {
+      "gap_inches": 2.5
+    },
+    "expected": {
+      "effective_gap_inches": 0.5
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_reduce_gap_distance",
+    "inputs": {
+      "gap_inches": 5
+    },
+    "expected": {
+      "effective_gap_inches": 3
+    },
+    "pages": [
+      90
+    ]
+  },
+  {
+    "rule": "m.skill_first_critical_hit",
+    "inputs": {
+      "hit_face": 6,
+      "circular_area": false,
+      "variable_hit_profile": true,
+      "hit_index": 1
+    },
+    "expected": {
+      "damage_multiplier": 2
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_first_critical_hit",
+    "inputs": {
+      "hit_face": 6,
+      "circular_area": false,
+      "variable_hit_profile": true,
+      "hit_index": 2
+    },
+    "expected": {
+      "damage_multiplier": 1
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_first_critical_hit",
+    "inputs": {
+      "hit_face": 6,
+      "circular_area": true,
+      "variable_hit_profile": false,
+      "hit_index": 1
+    },
+    "expected": {
+      "damage_multiplier": 1
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_first_critical_hit",
+    "inputs": {
+      "hit_face": 5,
+      "circular_area": false,
+      "variable_hit_profile": false,
+      "hit_index": 1
+    },
+    "expected": {
+      "damage_multiplier": 1
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_first_critical_hit",
+    "inputs": {
+      "hit_face": 6,
+      "circular_area": false,
+      "variable_hit_profile": false,
+      "hit_index": 1
+    },
+    "expected": {
+      "damage_multiplier": 2
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_cover_accuracy",
+    "inputs": {
+      "cover": "open",
+      "target_engaged": false
+    },
+    "expected": {
+      "cover_modifier": 0,
+      "engagement_modifier": 0
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_cover_accuracy",
+    "inputs": {
+      "cover": "open",
+      "target_engaged": true
+    },
+    "expected": {
+      "cover_modifier": 0,
+      "engagement_modifier": 0
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_cover_accuracy",
+    "inputs": {
+      "cover": "partial",
+      "target_engaged": false
+    },
+    "expected": {
+      "cover_modifier": 0,
+      "engagement_modifier": 0
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_cover_accuracy",
+    "inputs": {
+      "cover": "partial",
+      "target_engaged": true
+    },
+    "expected": {
+      "cover_modifier": 0,
+      "engagement_modifier": 0
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_cover_accuracy",
+    "inputs": {
+      "cover": "full",
+      "target_engaged": false
+    },
+    "expected": {
+      "cover_modifier": -1,
+      "engagement_modifier": 0
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_cover_accuracy",
+    "inputs": {
+      "cover": "full",
+      "target_engaged": true
+    },
+    "expected": {
+      "cover_modifier": -1,
+      "engagement_modifier": 0
+    },
+    "pages": [
+      95
+    ]
+  },
+  {
+    "rule": "m.skill_access_draw",
+    "pages": [
+      90,
+      144,
+      170,
+      205
+    ],
+    "inputs": {
+      "group": "ranged",
+      "permitted_groups": [
+        "ranged"
+      ],
+      "campaign": "asset_control",
+      "owned": [
+        "skill.ranged.1"
+      ],
+      "faces": [
+        1,
+        4
+      ],
+      "chosen_face": null,
+      "unusable": []
+    },
+    "expected": {
+      "applied": true,
+      "skill": "skill.ranged.4",
+      "effects": [
+        "m.skill_ignore_target_priority",
+        "m.skill_first_critical_hit"
+      ],
+      "dice_used": 2
+    }
+  },
+  {
+    "rule": "m.skill_access_draw",
+    "pages": [
+      90,
+      144,
+      170,
+      205
+    ],
+    "inputs": {
+      "group": "resolve",
+      "permitted_groups": [
+        "resolve"
+      ],
+      "campaign": "asset_control",
+      "owned": [],
+      "faces": null,
+      "chosen_face": 2,
+      "unusable": []
+    },
+    "expected": {
+      "applied": true,
+      "skill": "skill.resolve.2",
+      "effects": [
+        "m.skill_long_followup"
+      ],
+      "dice_used": 0
+    }
+  },
+  {
+    "rule": "m.skill_access_draw",
+    "pages": [
+      90,
+      144,
+      170,
+      205
+    ],
+    "inputs": {
+      "group": "logistics",
+      "permitted_groups": [
+        "logistics"
+      ],
+      "campaign": "scarcity",
+      "owned": [],
+      "faces": [
+        2,
+        6
+      ],
+      "chosen_face": null,
+      "unusable": [
+        "skill.logistics.2"
+      ]
+    },
+    "expected": {
+      "applied": true,
+      "skill": "skill.logistics.6",
+      "effects": [
+        "m.skill_salvage_result_adjustment"
+      ],
+      "dice_used": 2
+    }
+  },
+  {
+    "rule": "m.skill_access_draw",
+    "pages": [
+      90,
+      144,
+      170,
+      205
+    ],
+    "inputs": {
+      "group": "logistics",
+      "permitted_groups": [
+        "logistics"
+      ],
+      "campaign": "two_market",
+      "owned": [],
+      "faces": [
+        6
+      ],
+      "chosen_face": null,
+      "unusable": []
+    },
+    "expected": {
+      "applied": true,
+      "skill": "skill.logistics.6",
+      "effects": [
+        "m.skill_rare_visit_bonus",
+        "m.skill_single_purchase_discount"
+      ],
+      "dice_used": 1
+    }
+  },
+  {
+    "rule": "m.skill_access_draw",
+    "pages": [
+      90,
+      144,
+      170,
+      205
+    ],
+    "inputs": {
+      "group": "logistics",
+      "permitted_groups": [
+        "logistics"
+      ],
+      "campaign": "scarcity",
+      "owned": [],
+      "faces": [
+        2
+      ],
+      "chosen_face": null,
+      "unusable": [
+        "skill.logistics.2"
+      ]
+    },
+    "expected": {
+      "request": "d6",
+      "dice_used": 1
+    }
+  }
+]

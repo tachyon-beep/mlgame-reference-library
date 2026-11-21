@@ -1,0 +1,711 @@
+[
+  {
+    "rule": "m.burn_condition_apply",
+    "inputs": {
+      "hit": true,
+      "on_board": true,
+      "die": 3,
+      "already_burning": false,
+      "inorganic": false,
+      "use_community_immunity": false
+    },
+    "expected": {
+      "tested": true,
+      "applied": false,
+      "burning": false
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_apply",
+    "inputs": {
+      "hit": true,
+      "on_board": true,
+      "die": 4,
+      "already_burning": false,
+      "inorganic": false,
+      "use_community_immunity": false
+    },
+    "expected": {
+      "tested": true,
+      "applied": true,
+      "burning": true
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_apply",
+    "inputs": {
+      "hit": false,
+      "on_board": true,
+      "die": null,
+      "already_burning": false,
+      "inorganic": false,
+      "use_community_immunity": false
+    },
+    "expected": {
+      "tested": false,
+      "applied": false,
+      "burning": false
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_apply",
+    "inputs": {
+      "hit": true,
+      "on_board": false,
+      "die": null,
+      "already_burning": true,
+      "inorganic": false,
+      "use_community_immunity": false
+    },
+    "expected": {
+      "tested": false,
+      "applied": false,
+      "burning": false
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_apply",
+    "inputs": {
+      "hit": true,
+      "on_board": true,
+      "die": 2,
+      "already_burning": true,
+      "inorganic": false,
+      "use_community_immunity": false
+    },
+    "expected": {
+      "tested": true,
+      "applied": false,
+      "burning": true
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_apply",
+    "inputs": {
+      "hit": true,
+      "on_board": true,
+      "die": null,
+      "already_burning": false,
+      "inorganic": true,
+      "use_community_immunity": true
+    },
+    "expected": {
+      "tested": false,
+      "applied": false,
+      "burning": false
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_apply",
+    "inputs": {
+      "hit": true,
+      "on_board": true,
+      "die": 6,
+      "already_burning": false,
+      "inorganic": true,
+      "use_community_immunity": false
+    },
+    "expected": {
+      "tested": true,
+      "applied": true,
+      "burning": true
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "opening_hit"
+    },
+    "expected": {
+      "next": "resolve_hit",
+      "strength": 3,
+      "penetration": -1,
+      "damage": 1,
+      "resume_stage": "after_hit"
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": null
+    },
+    "expected": {
+      "posture": null,
+      "moved_in": 0,
+      "next": null,
+      "clearance": "unavailable"
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.incapacitated"
+    },
+    "expected": {
+      "posture": "t.incapacitated",
+      "moved_in": 0,
+      "next": "m.burn_condition_clear",
+      "clearance": "required"
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.upright_engaged"
+    },
+    "expected": {
+      "posture": "t.upright_engaged",
+      "moved_in": 0,
+      "next": "m.burn_condition_clear",
+      "clearance": "required"
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.upright_free",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90
+    },
+    "expected": {
+      "stood_for_free": false,
+      "bearing_degrees": 90,
+      "posture": "t.upright_free",
+      "moved_in": 7,
+      "next": "m.burn_condition_clear",
+      "clearance": "optional"
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.suppressed",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90
+    },
+    "expected": {
+      "stood_for_free": true,
+      "bearing_degrees": 90,
+      "posture": "t.upright_free",
+      "moved_in": 7,
+      "next": "m.burn_condition_clear",
+      "clearance": "optional"
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.suppressed",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90,
+      "end_suppressed": true
+    },
+    "expected": {
+      "stood_for_free": true,
+      "bearing_degrees": 90,
+      "posture": "t.suppressed",
+      "moved_in": 7,
+      "next": "m.burn_condition_clear",
+      "clearance": "optional"
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.upright_free",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90,
+      "solid_contact_in": 2.5,
+      "enemy_limit_in": 3
+    },
+    "expected": {
+      "stood_for_free": false,
+      "bearing_degrees": 90,
+      "posture": "t.upright_free",
+      "moved_in": 2.5,
+      "next": "m.burn_condition_clear",
+      "clearance": "optional"
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.upright_free",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90,
+      "enemy_limit_in": 2,
+      "solid_contact_in": 2.5,
+      "edges": [
+        {
+          "near_at_in": 2.5,
+          "edge_at_in": 3
+        }
+      ]
+    },
+    "expected": {
+      "stood_for_free": false,
+      "bearing_degrees": 90,
+      "posture": "t.upright_free",
+      "moved_in": 2,
+      "next": "m.burn_condition_clear",
+      "clearance": "optional"
+    },
+    "pages": [
+      29,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.upright_free",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90,
+      "edges": [
+        {
+          "near_at_in": 2,
+          "edge_at_in": 3
+        }
+      ]
+    },
+    "expected": {
+      "stood_for_free": false,
+      "bearing_degrees": 90,
+      "posture": "t.suppressed",
+      "moved_in": 3,
+      "next": "m.fall",
+      "clearance": "unavailable"
+    },
+    "pages": [
+      29,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.upright_free",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90,
+      "reflex": 4,
+      "edges": [
+        {
+          "near_at_in": 6.5,
+          "edge_at_in": 7,
+          "reflex_die": 4
+        }
+      ]
+    },
+    "expected": {
+      "stood_for_free": false,
+      "bearing_degrees": 90,
+      "posture": "t.upright_free",
+      "moved_in": 7,
+      "next": "m.burn_condition_clear",
+      "clearance": "optional"
+    },
+    "pages": [
+      29,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.upright_free",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90,
+      "reflex": 4,
+      "edges": [
+        {
+          "near_at_in": 6.5,
+          "edge_at_in": 7,
+          "reflex_die": 3
+        }
+      ]
+    },
+    "expected": {
+      "stood_for_free": false,
+      "bearing_degrees": 90,
+      "posture": "t.suppressed",
+      "moved_in": 6.5,
+      "next": "m.fall",
+      "clearance": "unavailable"
+    },
+    "pages": [
+      29,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.upright_free",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90,
+      "reflex": 4,
+      "edges": [
+        {
+          "near_at_in": 6.5,
+          "railing_height_in": 0.5,
+          "reflex_die": 3
+        }
+      ]
+    },
+    "expected": {
+      "stood_for_free": false,
+      "bearing_degrees": 90,
+      "posture": "t.upright_free",
+      "moved_in": 7,
+      "next": "m.burn_condition_clear",
+      "clearance": "optional"
+    },
+    "pages": [
+      29,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.upright_free",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90,
+      "reflex": 2,
+      "edges": [
+        {
+          "near_at_in": 5,
+          "railing_height_in": 1,
+          "reflex_die": 1
+        }
+      ]
+    },
+    "expected": {
+      "stood_for_free": false,
+      "bearing_degrees": 90,
+      "posture": "t.suppressed",
+      "moved_in": 5,
+      "next": "m.fall",
+      "clearance": "unavailable"
+    },
+    "pages": [
+      29,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.upright_free",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90,
+      "reflex": 4,
+      "edges": [
+        {
+          "near_at_in": 3,
+          "reflex_die": 5
+        },
+        {
+          "near_at_in": 6,
+          "reflex_die": 2
+        }
+      ]
+    },
+    "expected": {
+      "stood_for_free": false,
+      "bearing_degrees": 90,
+      "posture": "t.suppressed",
+      "moved_in": 6,
+      "next": "m.fall",
+      "clearance": "unavailable"
+    },
+    "pages": [
+      29,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_activation",
+    "inputs": {
+      "stage": "after_hit",
+      "posture": "t.upright_free",
+      "movement_dice": [
+        3,
+        4
+      ],
+      "bearing_degrees": 90,
+      "reflex": 4,
+      "edges": [
+        {
+          "near_at_in": 6.5,
+          "reflex_die": 4
+        }
+      ],
+      "end_suppressed": true,
+      "drop_edge": {
+        "reflex_die": 1
+      }
+    },
+    "expected": {
+      "stood_for_free": false,
+      "bearing_degrees": 90,
+      "posture": "t.suppressed",
+      "moved_in": 7,
+      "next": "m.fall",
+      "clearance": "unavailable"
+    },
+    "pages": [
+      29,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_clear",
+    "inputs": {
+      "posture": "t.upright_free",
+      "others": [],
+      "die": 5
+    },
+    "expected": {
+      "helper_bonus": 0,
+      "posture_bonus": 0,
+      "total": 5,
+      "burning": true
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_clear",
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "others": [],
+      "die": 6
+    },
+    "expected": {
+      "helper_bonus": 0,
+      "posture_bonus": 0,
+      "total": 6,
+      "burning": false
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_clear",
+    "inputs": {
+      "posture": "t.suppressed",
+      "others": [],
+      "die": 4
+    },
+    "expected": {
+      "helper_bonus": 0,
+      "posture_bonus": 2,
+      "total": 6,
+      "burning": false
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_clear",
+    "inputs": {
+      "posture": "t.incapacitated",
+      "others": [],
+      "die": 3
+    },
+    "expected": {
+      "helper_bonus": 0,
+      "posture_bonus": 2,
+      "total": 5,
+      "burning": true
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_clear",
+    "inputs": {
+      "posture": "t.incapacitated",
+      "others": [
+        {
+          "distance_in": 1,
+          "posture": "t.upright_free",
+          "friendly": true
+        },
+        {
+          "distance_in": 0.5,
+          "posture": "t.upright_free",
+          "friendly": true
+        },
+        {
+          "distance_in": 0.2,
+          "posture": "t.upright_free",
+          "friendly": false
+        },
+        {
+          "distance_in": 1.01,
+          "posture": "t.upright_free",
+          "friendly": true
+        },
+        {
+          "distance_in": 1,
+          "posture": "t.suppressed",
+          "friendly": true
+        },
+        {
+          "distance_in": 1,
+          "posture": "t.upright_engaged",
+          "friendly": true
+        }
+      ],
+      "die": 2
+    },
+    "expected": {
+      "helper_bonus": 2,
+      "posture_bonus": 2,
+      "total": 6,
+      "burning": false
+    },
+    "pages": [
+      16,
+      85
+    ]
+  },
+  {
+    "rule": "m.burn_condition_clear",
+    "inputs": {
+      "posture": "t.upright_free",
+      "others": [
+        {
+          "distance_in": 1,
+          "posture": "t.upright_free",
+          "friendly": true
+        },
+        {
+          "distance_in": 3,
+          "posture": "t.upright_free",
+          "friendly": true
+        }
+      ],
+      "die": 5
+    },
+    "expected": {
+      "helper_bonus": 1,
+      "posture_bonus": 0,
+      "total": 6,
+      "burning": false
+    },
+    "pages": [
+      16,
+      85
+    ]
+  }
+]

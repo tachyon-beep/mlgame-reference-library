@@ -1,0 +1,56 @@
+"""Parameters and campaign awards for the two points-based walled encounters."""
+from .rounds import d6
+from .scenarios import _counts, _d3
+
+
+def board_setup(tile_count):
+    if type(tile_count) is not int or tile_count not in (4, 6):
+        raise ValueError("Choose a four-tile or six-tile board")
+    return {"tiles": tile_count, "chosen_units_per_side": {4: 6, 6: 10}[tile_count],
+            "board_rule": "m.tile_place", "crew_rule": "m.crew_choose", "deployment_rule": "m.tile_deploy"}
+
+
+def card_allowance(crew_values, scenario):
+    a, b = _counts(crew_values, sides=2)
+    if scenario not in ("ranked_departures", "central_ambush"):
+        raise ValueError("Unknown encounter")
+    return {"chosen": [2, 2 if scenario == "ranked_departures" else 0],
+            "mandatory_random": [0, 0 if scenario == "ranked_departures" else 2],
+            "optional_random_max": [max(0, b-a)//100, max(0, a-b)//100]}
+
+
+def income(points, scenario, dice):
+    a, b = _counts(points, sides=2)
+    if scenario not in ("ranked_departures", "central_ambush"):
+        raise ValueError("Unknown encounter")
+    if not isinstance(dice, list) or len(dice) != 2:
+        raise ValueError("Supply each side's dice in score order")
+    awards = []
+    for own, other, faces in zip((a,b), (b,a), dice):
+        win = own > other
+        ranked = scenario == "ranked_departures"
+        number = 2 if win and ranked else 1
+        if not isinstance(faces, list) or len(faces) != number:
+            raise ValueError(f"This payment needs {number} dice")
+        face = d6 if win or (ranked and own == other) else _d3
+        awards.append(sum(face(value) for value in faces) * (5 if own < other else 10))
+    return {"currency": awards}
+
+
+def experience(own_points, opposing_points, participated, commander):
+    _counts([own_points, opposing_points], sides=2)
+    if type(participated) is not bool or type(commander) is not bool:
+        raise ValueError("Participation and rank flags must be boolean")
+    return {"experience": int(participated) + int(commander and own_points > opposing_points)}
+
+
+def standing(own_points, opposing_points, first_meeting, failed_side_morale):
+    _counts([own_points, opposing_points], sides=2)
+    if type(first_meeting) is not bool or type(failed_side_morale) is not bool:
+        raise ValueError("Meeting and morale flags must be boolean")
+    return {"standing_delta": 2 * (own_points > opposing_points) + first_meeting - failed_side_morale}
+
+
+RULES = {"m.tile_ranked_setup": board_setup, "m.tile_ranked_cards": card_allowance,
+         "m.tile_ranked_income": income, "m.tile_ranked_experience": experience,
+         "m.tile_ranked_standing": standing}

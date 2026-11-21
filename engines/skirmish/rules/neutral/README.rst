@@ -1,7 +1,7 @@
 Neutral rules corpus
 ====================
 
-Start with `terms.json <terms.json>`_. Its 135 concepts supply the preferred vocabulary for `relationships.json <relationships.json>`_ (57 typed relationships) and `mechanics.json <mechanics.json>`_ (563 procedures). Each file contains an object with one array named for its collection. IDs are stable across label edits. The `source concordance <source-concordance.csv>`_ maps every concept back to a short lookup cue and pages in the local book. Source labels belong in that concordance.
+Start with `terms.json <terms.json>`_. Its 135 concepts supply the preferred vocabulary for `relationships.json <relationships.json>`_ (57 typed relationships) and `mechanics.json <mechanics.json>`_. Each file contains an object with one array named for its collection. IDs are stable across label edits. The `source concordance <source-concordance.csv>`_ maps every concept back to a short lookup cue and pages in the local book. Source labels belong in that concordance.
 
 For example, an incapacitated unit still occupies the board. Casualty removal takes it off the board. Campaign injury absence prevents participation in a later battle. Flight is another way to leave and can count as a casualty for scenario purposes. These concepts have different effects on recovery eligibility, scoring and roster availability.
 
@@ -21,6 +21,11 @@ Open the `offline review <review.html>`_ to navigate entries and their PDF pages
     by_id = {rule["id"]: rule for rule in rules}
     print(by_id["m.recovery_outcome"])
 
+Skill acquisition
+-----------------
+
+The `skill selection table <skill-sets.json>`_ links ten groups of six die faces to individual effects. A single acquired skill can invoke multiple mechanics. Two logistics slots substitute different effects in the changing-resource campaign. Pages 90 and 144 give the roll order, with the two additional groups present on page 144. Pages 90–95 define the effects; pages 170 and 205 supply the alternative advancement procedures. The executable lookup returns the acquired slot, its applicable effect IDs and the number of dice consumed.
+
 Executable procedures
 ---------------------
 
@@ -31,7 +36,7 @@ Scope and verification
 
 `coverage.csv <coverage.csv>`_ accounts for all 490 pages across 85 contiguous ranges. The 77 ranges of current play material each have some extraction. Every printed heading and table entry on pages 47–51 has been checked, including all campaign injury results and all five ability-risk outcomes. The 22 ability listings on pages 52–54 have all been checked, with source uncertainties marked in their records. Mechanics cite 232 distinct pages, including historical page 466, which the current action summary on page 26 explicitly references for one encounter. A citation establishes evidence for the individual entry. The pending column names work remaining in that range, including individual scenario configurations, profile and price rows, skill effects and card exceptions. A citation into a historical range preserves that range’s historical disposition. Bibliographic pages are indexed separately.
 
-Every mechanic has two findings in `rule-audit.csv <rule-audit.csv>`_. The mechanical review checks the complete operation within its stated scope, including roll direction, timing, thresholds, actor or recipient, exceptions and state changes. The expression review checks the labels against the glossary, removes setting names and fiction, and checks that descriptions and examples use original wording. The record digest binds both findings to the exact reviewed JSON object. Of 563 entries, 518 pass both checks and 45 carry a mechanical source qualification. All 563 passed the expression review. The ledger distinguishes the two sets. Review text and lookups live outside the neutral entries.
+Every mechanic has two findings in `rule-audit.csv <rule-audit.csv>`_. The mechanical review checks the complete operation within its stated scope, including roll direction, timing, thresholds, actor or recipient, exceptions and state changes. The expression review checks the labels against the glossary, removes setting names and fiction, and checks that descriptions and examples use original wording. The record digest binds both findings to the exact reviewed JSON object. Run the validator for the current number of passes and qualified records. The ledger distinguishes the two sets. Review text and lookups live outside the neutral entries.
 
 The supplementary source checks cover `28 sampled entries <review-data/sample-audit.csv>`_ and `12 movement and activation entries <review-data/movement-sample.csv>`_. The `compilation notes <review-data/compilation-notes.json>`_ preserve four clarifications labelled YAQ by the source. The offline reviewer attaches each to the relevant mechanic and identifies its origin.
 

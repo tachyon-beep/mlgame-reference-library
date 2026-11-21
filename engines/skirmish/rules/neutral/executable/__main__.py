@@ -9,7 +9,8 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MODULES = ("rounds", "checks", "tables", "impact", "progression", "scenarios")
+MODULES = ("rounds", "checks", "tables", "skills", "activation", "supply", "holdings", "impact", "progression",
+           "scenarios", "lasting", "binding", "burning", "panic", "walled")
 
 
 def registry():

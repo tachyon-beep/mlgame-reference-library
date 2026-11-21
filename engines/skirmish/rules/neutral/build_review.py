@@ -78,6 +78,20 @@ def render(groups, locators, uncertainties, compilation_notes):
                 fields.append(f'<dt>{label}</dt><dd>{body}</dd>')
             if key in uncertainties:
                 fields.append(f'<dt>Source ambiguity</dt><dd>{escape(uncertainties[key])}</dd>')
+            if rec.get("lookup_table") == "skill-sets.json":
+                table = json.loads((HERE / "skill-sets.json").read_text(encoding="utf-8"))
+                fields.append('<dt>Die outcomes</dt><dd><a href="skill-sets.json">Machine-readable lookup</a>')
+                for group, slots in table["groups"].items():
+                    if group in table["extended_groups"]:
+                        continue
+                    fields.append(f'<details><summary>{escape(group.capitalize())}</summary><ol>')
+                    for slot in slots:
+                        effects = ' · '.join(ref(k) for k in slot["refs"])
+                        if slot.get("scarcity_replaces_refs"):
+                            effects += ' (scarcity campaign: ' + ' · '.join(ref(k) for k in slot["scarcity_replaces_refs"]) + ')'
+                        fields.append(f'<li value="{int(slot["face"])}">{effects}</li>')
+                    fields.append('</ol></details>')
+                fields.append('</dd>')
             for note in compilation_notes.get(key, []):
                 fields.append(f'<dt>Compilation clarification (YAQ)</dt><dd>{escape(note["explanation"])} '
                               + ' · '.join(f'<a href="{PDF}#page={p}">p. {p}</a>' for p in note["pages"]) + '</dd>')

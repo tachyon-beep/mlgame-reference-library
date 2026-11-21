@@ -1,0 +1,1571 @@
+[
+  {
+    "rule": "m.shot_range",
+    "inputs": {
+      "distance_in": 0,
+      "long_max_in": 24,
+      "short_max_in": 8,
+      "short_accuracy": 1,
+      "long_accuracy": -1
+    },
+    "expected": {
+      "band": "short",
+      "accuracy": 1,
+      "automatic_miss": false
+    },
+    "pages": [
+      9,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_range",
+    "inputs": {
+      "distance_in": 8,
+      "long_max_in": 24,
+      "short_max_in": 8,
+      "short_accuracy": 1,
+      "long_accuracy": -1
+    },
+    "expected": {
+      "band": "short",
+      "accuracy": 1,
+      "automatic_miss": false
+    },
+    "pages": [
+      9,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_range",
+    "inputs": {
+      "distance_in": 8.01,
+      "long_max_in": 24,
+      "short_max_in": 8,
+      "short_accuracy": 1,
+      "long_accuracy": -1
+    },
+    "expected": {
+      "band": "long",
+      "accuracy": -1,
+      "automatic_miss": false
+    },
+    "pages": [
+      9,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_range",
+    "inputs": {
+      "distance_in": 24,
+      "long_max_in": 24,
+      "short_max_in": 8,
+      "short_accuracy": 1,
+      "long_accuracy": -1
+    },
+    "expected": {
+      "band": "long",
+      "accuracy": -1,
+      "automatic_miss": false
+    },
+    "pages": [
+      9,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_range",
+    "inputs": {
+      "distance_in": 24.01,
+      "long_max_in": 24,
+      "short_max_in": 8,
+      "short_accuracy": 1,
+      "long_accuracy": -1
+    },
+    "expected": {
+      "band": null,
+      "accuracy": null,
+      "automatic_miss": true
+    },
+    "pages": [
+      9,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_range",
+    "inputs": {
+      "distance_in": 3,
+      "long_max_in": 24,
+      "short_max_in": null,
+      "short_accuracy": 1,
+      "long_accuracy": -1
+    },
+    "expected": {
+      "band": "long",
+      "accuracy": -1,
+      "automatic_miss": false
+    },
+    "pages": [
+      9,
+      43
+    ]
+  },
+  {
+    "rule": "m.shot_supply",
+    "inputs": {
+      "has_supply_rating": true,
+      "face": 1,
+      "single_use": false,
+      "variable_hits": false
+    },
+    "expected": {
+      "dice_used": 1,
+      "symbols": 1,
+      "alert": true,
+      "automatic_depletion": false
+    },
+    "pages": [
+      9,
+      10,
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_supply",
+    "inputs": {
+      "has_supply_rating": true,
+      "face": 2,
+      "single_use": false,
+      "variable_hits": false
+    },
+    "expected": {
+      "dice_used": 1,
+      "symbols": 1,
+      "alert": false,
+      "automatic_depletion": false
+    },
+    "pages": [
+      9,
+      10,
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_supply",
+    "inputs": {
+      "has_supply_rating": true,
+      "face": 3,
+      "single_use": false,
+      "variable_hits": false
+    },
+    "expected": {
+      "dice_used": 1,
+      "symbols": 1,
+      "alert": false,
+      "automatic_depletion": false
+    },
+    "pages": [
+      9,
+      10,
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_supply",
+    "inputs": {
+      "has_supply_rating": true,
+      "face": 4,
+      "single_use": false,
+      "variable_hits": false
+    },
+    "expected": {
+      "dice_used": 1,
+      "symbols": 2,
+      "alert": false,
+      "automatic_depletion": false
+    },
+    "pages": [
+      9,
+      10,
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_supply",
+    "inputs": {
+      "has_supply_rating": true,
+      "face": 5,
+      "single_use": false,
+      "variable_hits": false
+    },
+    "expected": {
+      "dice_used": 1,
+      "symbols": 2,
+      "alert": false,
+      "automatic_depletion": false
+    },
+    "pages": [
+      9,
+      10,
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_supply",
+    "inputs": {
+      "has_supply_rating": true,
+      "face": 6,
+      "single_use": false,
+      "variable_hits": false
+    },
+    "expected": {
+      "dice_used": 1,
+      "symbols": 3,
+      "alert": false,
+      "automatic_depletion": false
+    },
+    "pages": [
+      9,
+      10,
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_supply",
+    "inputs": {
+      "has_supply_rating": false,
+      "face": null,
+      "single_use": false,
+      "variable_hits": false
+    },
+    "expected": {
+      "dice_used": 0,
+      "symbols": 0,
+      "alert": false,
+      "automatic_depletion": false
+    },
+    "pages": [
+      9,
+      10,
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_supply",
+    "inputs": {
+      "has_supply_rating": true,
+      "face": null,
+      "single_use": true,
+      "variable_hits": false
+    },
+    "expected": {
+      "dice_used": 0,
+      "symbols": 0,
+      "alert": false,
+      "automatic_depletion": true
+    },
+    "pages": [
+      9,
+      10,
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_supply",
+    "inputs": {
+      "has_supply_rating": true,
+      "face": 6,
+      "single_use": true,
+      "variable_hits": true
+    },
+    "expected": {
+      "dice_used": 1,
+      "symbols": 3,
+      "alert": false,
+      "automatic_depletion": true
+    },
+    "pages": [
+      9,
+      10,
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.supply_check",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "supply_target": 4,
+      "dice": [
+        4
+      ],
+      "stock": "ordinary"
+    },
+    "expected": {
+      "passed": true,
+      "total": 4,
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "attack_continues": true
+    },
+    "pages": [
+      44
+    ]
+  },
+  {
+    "rule": "m.supply_check",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "supply_target": 4,
+      "dice": [
+        3
+      ],
+      "stock": "ordinary"
+    },
+    "expected": {
+      "passed": false,
+      "total": 3,
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      },
+      "attack_continues": true
+    },
+    "pages": [
+      44
+    ]
+  },
+  {
+    "rule": "m.supply_check",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "supply_target": 4,
+      "dice": [
+        2
+      ],
+      "stock": "restricted"
+    },
+    "expected": {
+      "passed": false,
+      "total": 2,
+      "profiles": {
+        "a": "restricted_empty",
+        "b": "depleted"
+      },
+      "attack_continues": true
+    },
+    "pages": [
+      44
+    ]
+  },
+  {
+    "rule": "m.supply_check",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "supply_target": 4,
+      "dice": [
+        1
+      ],
+      "stock": "expendable"
+    },
+    "expected": {
+      "passed": false,
+      "total": 1,
+      "profiles": {
+        "a": "spent",
+        "b": "depleted"
+      },
+      "attack_continues": true
+    },
+    "pages": [
+      44
+    ]
+  },
+  {
+    "rule": "m.supply_check",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "spent"
+      },
+      "selected": "a",
+      "supply_target": 3,
+      "dice": [
+        2
+      ]
+    },
+    "expected": {
+      "passed": false,
+      "total": 2,
+      "profiles": {
+        "a": "depleted",
+        "b": "spent"
+      },
+      "attack_continues": true
+    },
+    "pages": [
+      44
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      },
+      "selected": "a",
+      "posture": "t.upright_free",
+      "supply_target": 4,
+      "dice": [
+        4
+      ],
+      "stock": "ordinary",
+      "independent": false,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": true,
+      "slot_cost": 1,
+      "passed": true,
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      },
+      "selected": "b",
+      "posture": "t.suppressed",
+      "supply_target": 4,
+      "dice": [
+        3
+      ],
+      "stock": "ordinary",
+      "independent": false,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": true,
+      "slot_cost": 1,
+      "passed": false,
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      },
+      "selected": "b",
+      "posture": "t.upright_engaged",
+      "supply_target": 4,
+      "dice": [],
+      "stock": "ordinary",
+      "independent": false,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": false,
+      "slot_cost": 0,
+      "passed": null,
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      },
+      "selected": "b",
+      "posture": "t.incapacitated",
+      "supply_target": 4,
+      "dice": [],
+      "stock": "ordinary",
+      "independent": false,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": false,
+      "slot_cost": 0,
+      "passed": null,
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "restricted_empty",
+        "b": "depleted"
+      },
+      "selected": "b",
+      "posture": "t.suppressed",
+      "supply_target": 4,
+      "dice": [
+        4
+      ],
+      "stock": "ordinary",
+      "independent": false,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": true,
+      "slot_cost": 1,
+      "passed": true,
+      "profiles": {
+        "a": "restricted_empty",
+        "b": "ready"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "restricted_empty",
+        "b": "depleted"
+      },
+      "selected": "a",
+      "posture": "t.upright_free",
+      "supply_target": 4,
+      "dice": [],
+      "stock": "restricted",
+      "independent": false,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": false,
+      "slot_cost": 0,
+      "passed": null,
+      "profiles": {
+        "a": "restricted_empty",
+        "b": "depleted"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "spent",
+        "b": "depleted"
+      },
+      "selected": "a",
+      "posture": "t.upright_free",
+      "supply_target": 4,
+      "dice": [],
+      "stock": "expendable",
+      "independent": false,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": false,
+      "slot_cost": 0,
+      "passed": null,
+      "profiles": {
+        "a": "spent",
+        "b": "depleted"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      },
+      "selected": "a",
+      "posture": "t.upright_free",
+      "supply_target": 4,
+      "dice": [],
+      "stock": "abundant",
+      "independent": false,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": true,
+      "slot_cost": 1,
+      "passed": true,
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      },
+      "selected": "a",
+      "posture": "t.upright_free",
+      "supply_target": 4,
+      "dice": [
+        6,
+        3
+      ],
+      "stock": "ordinary",
+      "independent": true,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": true,
+      "slot_cost": 1,
+      "passed": false,
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      },
+      "selected": "a",
+      "posture": "t.upright_free",
+      "supply_target": 4,
+      "dice": [
+        4,
+        5
+      ],
+      "stock": "ordinary",
+      "independent": true,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": true,
+      "slot_cost": 1,
+      "passed": true,
+      "profiles": {
+        "a": "ready",
+        "b": "depleted"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      },
+      "selected": "a",
+      "posture": "t.upright_free",
+      "supply_target": 4,
+      "dice": [
+        3
+      ],
+      "stock": "expendable",
+      "independent": false,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": true,
+      "slot_cost": 1,
+      "passed": false,
+      "profiles": {
+        "a": "spent",
+        "b": "depleted"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.supply_reload",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "b",
+      "posture": "t.suppressed",
+      "supply_target": 4,
+      "dice": [],
+      "stock": "ordinary",
+      "independent": false,
+      "ignore_restriction": false
+    },
+    "expected": {
+      "eligible": false,
+      "slot_cost": 0,
+      "passed": null,
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      }
+    },
+    "pages": [
+      20,
+      21,
+      22,
+      44,
+      85
+    ]
+  },
+  {
+    "rule": "m.profile_independent_supply",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "supply_target": 4,
+      "dice": [
+        6,
+        3
+      ]
+    },
+    "expected": {
+      "passed": false,
+      "total": 3,
+      "profiles": {
+        "a": "depleted",
+        "b": "ready"
+      },
+      "attack_continues": true
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.profile_independent_supply",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "supply_target": 4,
+      "dice": [
+        4,
+        6
+      ]
+    },
+    "expected": {
+      "passed": true,
+      "total": 4,
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "attack_continues": true
+    },
+    "pages": [
+      85
+    ]
+  },
+  {
+    "rule": "m.profile_expendable_stock",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "independent": false
+    },
+    "expected": {
+      "profiles": {
+        "a": "spent",
+        "b": "depleted"
+      },
+      "repurchase_required": "a"
+    },
+    "pages": [
+      44,
+      87
+    ]
+  },
+  {
+    "rule": "m.profile_expendable_stock",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "independent": true
+    },
+    "expected": {
+      "profiles": {
+        "a": "spent",
+        "b": "ready"
+      },
+      "repurchase_required": "a"
+    },
+    "pages": [
+      44,
+      87
+    ]
+  },
+  {
+    "rule": "m.shot_variable_hits",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "rating": 3,
+      "hit": true,
+      "supply_faces": [
+        6
+      ],
+      "supply_target": 4,
+      "check_pools": []
+    },
+    "expected": {
+      "hits": 3,
+      "alerts": 0,
+      "failed_checks": 0,
+      "jammed": false,
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      }
+    },
+    "pages": [
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_variable_hits",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "rating": 3,
+      "hit": false,
+      "supply_faces": [
+        1
+      ],
+      "supply_target": 4,
+      "check_pools": [
+        [
+          3
+        ]
+      ]
+    },
+    "expected": {
+      "hits": 0,
+      "alerts": 1,
+      "failed_checks": 1,
+      "jammed": false,
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      }
+    },
+    "pages": [
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_variable_hits",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "rating": 3,
+      "hit": true,
+      "supply_faces": [
+        1,
+        4
+      ],
+      "supply_target": 4,
+      "check_pools": [
+        [
+          5
+        ]
+      ]
+    },
+    "expected": {
+      "hits": 3,
+      "alerts": 1,
+      "failed_checks": 0,
+      "jammed": false,
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      }
+    },
+    "pages": [
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_variable_hits",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "rating": 3,
+      "hit": true,
+      "supply_faces": [
+        1,
+        1,
+        6
+      ],
+      "supply_target": 4,
+      "check_pools": [
+        [
+          4
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    "expected": {
+      "hits": 5,
+      "alerts": 2,
+      "failed_checks": 1,
+      "jammed": false,
+      "profiles": {
+        "a": "depleted",
+        "b": "depleted"
+      }
+    },
+    "pages": [
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_variable_hits",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "rating": 3,
+      "hit": true,
+      "supply_faces": [
+        1,
+        1
+      ],
+      "supply_target": 4,
+      "check_pools": [
+        [
+          3
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "hits": 2,
+      "alerts": 2,
+      "failed_checks": 2,
+      "jammed": true,
+      "profiles": {
+        "a": "jammed",
+        "b": "jammed"
+      }
+    },
+    "pages": [
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_variable_hits",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "rating": 3,
+      "hit": false,
+      "supply_faces": [
+        1,
+        1
+      ],
+      "supply_target": 4,
+      "check_pools": [
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    "expected": {
+      "hits": 0,
+      "alerts": 2,
+      "failed_checks": 2,
+      "jammed": true,
+      "profiles": {
+        "a": "jammed",
+        "b": "jammed"
+      }
+    },
+    "pages": [
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_variable_hits",
+    "inputs": {
+      "profiles": {
+        "a": "ready",
+        "b": "ready"
+      },
+      "selected": "a",
+      "rating": 2,
+      "hit": true,
+      "supply_faces": [
+        1,
+        1
+      ],
+      "supply_target": 4,
+      "check_pools": [
+        [
+          6,
+          2
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "stock": "expendable",
+      "independent": true
+    },
+    "expected": {
+      "hits": 2,
+      "alerts": 2,
+      "failed_checks": 2,
+      "jammed": true,
+      "profiles": {
+        "a": "spent",
+        "b": "jammed"
+      }
+    },
+    "pages": [
+      44,
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_split",
+    "inputs": {
+      "original": "original",
+      "total_hits": 2,
+      "candidates": {
+        "eligible": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "far": {
+          "gap_in": 3.01,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "hidden": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": false,
+          "no_harder": true
+        },
+        "out": {
+          "gap_in": 3,
+          "in_range": false,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "harder": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": false
+        }
+      },
+      "allocation": [
+        "original",
+        "original"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "hits_by_target": {
+        "original": 2
+      }
+    },
+    "pages": [
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_split",
+    "inputs": {
+      "original": "original",
+      "total_hits": 2,
+      "candidates": {
+        "eligible": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "far": {
+          "gap_in": 3.01,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "hidden": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": false,
+          "no_harder": true
+        },
+        "out": {
+          "gap_in": 3,
+          "in_range": false,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "harder": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": false
+        }
+      },
+      "allocation": [
+        "original",
+        "eligible"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "hits_by_target": {
+        "original": 1,
+        "eligible": 1
+      }
+    },
+    "pages": [
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_split",
+    "inputs": {
+      "original": "original",
+      "total_hits": 2,
+      "candidates": {
+        "eligible": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "far": {
+          "gap_in": 3.01,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "hidden": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": false,
+          "no_harder": true
+        },
+        "out": {
+          "gap_in": 3,
+          "in_range": false,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "harder": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": false
+        }
+      },
+      "allocation": [
+        "original",
+        "far"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "hits_by_target": {}
+    },
+    "pages": [
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_split",
+    "inputs": {
+      "original": "original",
+      "total_hits": 2,
+      "candidates": {
+        "eligible": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "far": {
+          "gap_in": 3.01,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "hidden": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": false,
+          "no_harder": true
+        },
+        "out": {
+          "gap_in": 3,
+          "in_range": false,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "harder": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": false
+        }
+      },
+      "allocation": [
+        "original",
+        "hidden"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "hits_by_target": {}
+    },
+    "pages": [
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_split",
+    "inputs": {
+      "original": "original",
+      "total_hits": 2,
+      "candidates": {
+        "eligible": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "far": {
+          "gap_in": 3.01,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "hidden": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": false,
+          "no_harder": true
+        },
+        "out": {
+          "gap_in": 3,
+          "in_range": false,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "harder": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": false
+        }
+      },
+      "allocation": [
+        "original",
+        "out"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "hits_by_target": {}
+    },
+    "pages": [
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_split",
+    "inputs": {
+      "original": "original",
+      "total_hits": 2,
+      "candidates": {
+        "eligible": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "far": {
+          "gap_in": 3.01,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "hidden": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": false,
+          "no_harder": true
+        },
+        "out": {
+          "gap_in": 3,
+          "in_range": false,
+          "in_sight": true,
+          "no_harder": true
+        },
+        "harder": {
+          "gap_in": 3,
+          "in_range": true,
+          "in_sight": true,
+          "no_harder": false
+        }
+      },
+      "allocation": [
+        "original",
+        "harder"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "hits_by_target": {}
+    },
+    "pages": [
+      88
+    ]
+  },
+  {
+    "rule": "m.shot_split",
+    "inputs": {
+      "original": "a",
+      "total_hits": 2,
+      "candidates": {
+        "b": {
+          "gap_in": 1,
+          "in_sight": true,
+          "in_range": true,
+          "no_harder": true
+        }
+      },
+      "allocation": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "hits_by_target": {}
+    },
+    "pages": [
+      88
+    ]
+  },
+  {
+    "rule": "m.profile_throw_range",
+    "inputs": {
+      "strength": 3,
+      "range_factor": 3,
+      "supply_target": 4,
+      "check_die": 3
+    },
+    "expected": {
+      "short_max_in": null,
+      "long_max_in": 9,
+      "supply_dice_used": 0,
+      "post_attack_total": 3,
+      "type_available": false,
+      "lost_for_battle": true
+    },
+    "pages": [
+      63,
+      86
+    ]
+  },
+  {
+    "rule": "m.profile_throw_range",
+    "inputs": {
+      "strength": 3,
+      "range_factor": 3,
+      "supply_target": 4,
+      "check_die": 4
+    },
+    "expected": {
+      "short_max_in": null,
+      "long_max_in": 9,
+      "supply_dice_used": 0,
+      "post_attack_total": 4,
+      "type_available": true,
+      "lost_for_battle": false
+    },
+    "pages": [
+      63,
+      86
+    ]
+  }
+]

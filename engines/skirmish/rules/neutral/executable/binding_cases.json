@@ -1,0 +1,248 @@
+[
+  {
+    "rule": "m.binding_hit",
+    "pages": [
+      16,
+      89
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "wound_succeeded": true,
+      "already_bound": false
+    },
+    "expected": {
+      "bound": true,
+      "posture": "t.incapacitated",
+      "reserve_loss": 0,
+      "protection_rolls": 0,
+      "injury_dice": 0
+    }
+  },
+  {
+    "rule": "m.binding_hit",
+    "pages": [
+      16,
+      89
+    ],
+    "inputs": {
+      "posture": "t.suppressed",
+      "wound_succeeded": false,
+      "already_bound": false
+    },
+    "expected": {
+      "bound": false,
+      "posture": "t.suppressed",
+      "reserve_loss": 0,
+      "protection_rolls": 0,
+      "injury_dice": 0
+    }
+  },
+  {
+    "rule": "m.binding_hit",
+    "pages": [
+      16,
+      89
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "wound_succeeded": false,
+      "already_bound": true
+    },
+    "expected": {
+      "bound": true,
+      "posture": "t.incapacitated",
+      "reserve_loss": 0,
+      "protection_rolls": 0,
+      "injury_dice": 0
+    }
+  },
+  {
+    "rule": "m.binding_recovery",
+    "pages": [
+      16,
+      49,
+      89
+    ],
+    "inputs": {
+      "resistance": 3,
+      "selected_face": 1,
+      "campaign": true
+    },
+    "expected": {
+      "posture": "t.suppressed",
+      "resistance": 2,
+      "minor_faces": 1,
+      "removed": false,
+      "bound": false,
+      "persistent": null
+    }
+  },
+  {
+    "rule": "m.binding_recovery",
+    "pages": [
+      16,
+      49,
+      89
+    ],
+    "inputs": {
+      "resistance": 1,
+      "selected_face": 2,
+      "campaign": true
+    },
+    "expected": {
+      "posture": null,
+      "resistance": 0,
+      "minor_faces": 1,
+      "removed": true,
+      "bound": false,
+      "persistent": "m.injury_persistent_roll"
+    }
+  },
+  {
+    "rule": "m.binding_recovery",
+    "pages": [
+      16,
+      49,
+      89
+    ],
+    "inputs": {
+      "resistance": 2,
+      "selected_face": 3,
+      "campaign": false
+    },
+    "expected": {
+      "posture": "t.incapacitated",
+      "resistance": 2,
+      "minor_faces": 0,
+      "removed": false,
+      "bound": true,
+      "persistent": null
+    }
+  },
+  {
+    "rule": "m.binding_recovery",
+    "pages": [
+      16,
+      49,
+      89
+    ],
+    "inputs": {
+      "resistance": 3,
+      "selected_face": 5,
+      "campaign": true
+    },
+    "expected": {
+      "posture": "t.incapacitated",
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": false,
+      "bound": true,
+      "persistent": null
+    }
+  },
+  {
+    "rule": "m.binding_recovery",
+    "pages": [
+      16,
+      49,
+      89
+    ],
+    "inputs": {
+      "resistance": 3,
+      "selected_face": 6,
+      "campaign": true
+    },
+    "expected": {
+      "posture": null,
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": true,
+      "bound": false,
+      "persistent": "no_lasting_effect"
+    }
+  },
+  {
+    "rule": "m.binding_recovery",
+    "pages": [
+      16,
+      49,
+      89
+    ],
+    "inputs": {
+      "resistance": 3,
+      "selected_face": 6,
+      "campaign": false
+    },
+    "expected": {
+      "posture": null,
+      "resistance": 3,
+      "minor_faces": 0,
+      "removed": true,
+      "bound": false,
+      "persistent": null
+    }
+  },
+  {
+    "rule": "m.binding_wrap",
+    "pages": [
+      16,
+      89
+    ],
+    "inputs": {
+      "bound_enemy_ids": []
+    },
+    "expected": {
+      "recover_automatically": [],
+      "wrap_injury_checks": 0,
+      "custody_modifier": 0,
+      "additional_candidates": []
+    }
+  },
+  {
+    "rule": "m.binding_wrap",
+    "pages": [
+      16,
+      89
+    ],
+    "inputs": {
+      "bound_enemy_ids": [
+        "unit-7"
+      ]
+    },
+    "expected": {
+      "recover_automatically": [
+        "unit-7"
+      ],
+      "wrap_injury_checks": 0,
+      "custody_modifier": 1,
+      "additional_candidates": [
+        "unit-7"
+      ]
+    }
+  },
+  {
+    "rule": "m.binding_wrap",
+    "pages": [
+      16,
+      89
+    ],
+    "inputs": {
+      "bound_enemy_ids": [
+        "unit-2",
+        "unit-5"
+      ]
+    },
+    "expected": {
+      "recover_automatically": [
+        "unit-2",
+        "unit-5"
+      ],
+      "wrap_injury_checks": 0,
+      "custody_modifier": 2,
+      "additional_candidates": [
+        "unit-2",
+        "unit-5"
+      ]
+    }
+  }
+]

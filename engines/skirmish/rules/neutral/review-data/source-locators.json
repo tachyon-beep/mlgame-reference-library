@@ -470,8 +470,8 @@
     "156": "Gambling Den (Delaque)"
   },
   "m.holding_impose_impairment": {
-    "16": "Intoxicated",
-    "156": "Drinking Hole (Delaque)"
+    "156": "Drinking Hole (Delaque)",
+    "16": "Intoxicated"
   },
   "m.holding_personalize": {
     "153": "Enhanced Boons"
@@ -486,9 +486,9 @@
     "202": "Starvation"
   },
   "m.hunger_relief": {
-    "22": "Cannibalise (Basic)",
     "202": "Starvation",
-    "206": "Lasting Injuries"
+    "206": "Lasting Injuries",
+    "22": "Cannibalise (Basic)"
   },
   "m.hunger_strength": {
     "202": "Starvation"
@@ -500,9 +500,9 @@
     "48": "Damage ‘ - ’ Weapons"
   },
   "m.impact_save": {
-    "9": "Armour Piercing (AP)",
     "47": "2. Make a Save Roll / Armour Penetration / Positive Save Modifiers",
-    "68": "Field Armour"
+    "68": "Field Armour",
+    "9": "Armour Piercing (AP)"
   },
   "m.impact_wound": {
     "47": "1. Make Wound Roll"
@@ -512,16 +512,16 @@
     "49": "Recovery Tests / Multiple Injury Dice"
   },
   "m.injury_persistent_roll": {
-    "48": "Lasting Injuries",
-    "145": "Lasting Injuries"
+    "145": "Lasting Injuries",
+    "48": "Lasting Injuries"
   },
   "m.injury_persistent_table": {
-    "48": "Lasting Injuries",
-    "145": "Lasting Injuries"
+    "145": "Lasting Injuries",
+    "48": "Lasting Injuries"
   },
   "m.item_mode_example": {
-    "9": "Weapon Profiles (field definitions)",
-    "57": "Lasgun (profile values)"
+    "57": "Lasgun (profile values)",
+    "9": "Weapon Profiles (field definitions)"
   },
   "m.jump_down": {
     "28": "Jumping Down"
@@ -539,25 +539,25 @@
     "225": "The Trading Post"
   },
   "m.mission_centre_charge": {
-    "24": "Plant Bomb (Double)",
-    "182": "Blow It Up! (Four of Diamonds)"
+    "182": "Blow It Up! (Four of Diamonds)",
+    "24": "Plant Bomb (Double)"
   },
   "m.mission_contact_collection": {
-    "26": "Shakedown (Double)",
-    "183": "Collect a Debt (Seven of Diamonds)"
+    "183": "Collect a Debt (Seven of Diamonds)",
+    "26": "Shakedown (Double)"
   },
   "m.mission_place_evidence": {
+    "184": "Stitch Them Up! (Ace of Spades)",
     "21": "Coup de Grace (Simple)",
-    "26": "Plant Evidence (Basic)",
-    "184": "Stitch Them Up! (Ace of Spades)"
+    "26": "Plant Evidence (Basic)"
   },
   "m.mission_record_commander": {
-    "25": "Mark the Impure (Double)",
-    "186": "Mark the Impure (Ten of Spades)"
+    "186": "Mark the Impure (Ten of Spades)",
+    "25": "Mark the Impure (Double)"
   },
   "m.mission_shadow_target": {
-    "25": "Shadow (Double)",
-    "185": "Watch from the Shadows (Eight of Spades)"
+    "185": "Watch from the Shadows (Eight of Spades)",
+    "25": "Shadow (Double)"
   },
   "m.ordinary_move": {
     "21": "Move (Simple)",
@@ -645,9 +645,9 @@
     "9": "Strength (Str)"
   },
   "m.profile_extended_contact": {
-    "9": "Range (Rng)",
+    "15": "Engaged",
     "89": "Versatile",
-    "15": "Engaged"
+    "9": "Range (Rng)"
   },
   "m.profile_range_encoding": {
     "9": "Range (Rng)"
@@ -770,9 +770,9 @@
   },
   "m.scenario_raid_timer_check": {
     "25": "Disarm Bomb (Double)",
+    "367": "Bombs / Ending the Battle",
     "63": "Booby Traps — Frag Trap",
-    "71": "Booby Traps — Frag, Gas and Melta",
-    "367": "Bombs / Ending the Battle"
+    "71": "Booby Traps — Frag, Gas and Melta"
   },
   "m.scenario_retain_casualty": {
     "25": "Drag (Double) Action",
@@ -787,12 +787,12 @@
     "390": "Sacrifices / Rewards — Experience"
   },
   "m.settle_rule_dispute": {
-    "8": "Designer’s Note: The Golden Rule",
-    "10": "Re-rolling and Rolling Off"
+    "10": "Re-rolling and Rolling Off",
+    "8": "Designer’s Note: The Golden Rule"
   },
   "m.setup_objective_sites": {
-    "25": "Hacking (Double)",
-    "184": "Corrupt the Machine (King of Diamonds)"
+    "184": "Corrupt the Machine (King of Diamonds)",
+    "25": "Hacking (Double)"
   },
   "m.shot_aim": {
     "21": "Aim (Basic)"
@@ -824,18 +824,18 @@
     "43": "Target Priority"
   },
   "m.shot_range": {
-    "9": "Range (Rng)",
     "14": "Measuring Distances / Walls and Solid Terrain Features",
-    "43": "2. Check the Range"
+    "43": "2. Check the Range",
+    "9": "Range (Rng)"
   },
   "m.shot_roll": {
-    "9": "Accuracy (Acc)",
-    "43": "3. Make the Hit Roll"
+    "43": "3. Make the Hit Roll",
+    "9": "Accuracy (Acc)"
   },
   "m.shot_sight": {
     "11": "Vision Arc / Line of Sight / Walls and Solid Terrain Features",
-    "43": "1. Declare the Shot",
-    "13": "Line of Sight and Cover on Card Zone Mortalis Tiles"
+    "13": "Line of Sight and Cover on Card Zone Mortalis Tiles",
+    "43": "1. Declare the Shot"
   },
   "m.shot_sight_tile": {
     "11": "Line of Sight",
@@ -874,12 +874,16 @@
     "325": "Zone Mortalis"
   },
   "m.site_interact": {
-    "25": "Hacking (Double)",
-    "184": "Corrupt the Machine (King of Diamonds)"
+    "184": "Corrupt the Machine (King of Diamonds)",
+    "25": "Hacking (Double)"
   },
   "m.skill_contact_impact": {
     "26": "Headbutt (Basic)",
     "91": "Headbutt"
+  },
+  "m.skill_draw_outcomes": {
+    "90": "Skills",
+    "94": "Savant"
   },
   "m.skill_mobile_shot": {
     "23": "Run and Gun (Double)",
@@ -902,8 +906,8 @@
     "73": "Grapnel-Launcher — Grapnel (Double)"
   },
   "m.supply_check": {
-    "9": "Ammo (Ammo)",
-    "44": "The Firepower Dice"
+    "44": "The Firepower Dice",
+    "9": "Ammo (Ammo)"
   },
   "m.supply_reload": {
     "21": "Reload (Simple)",
@@ -955,8 +959,8 @@
     "68": "Refractor Field"
   },
   "m.terrain_fixed_cargo": {
-    "37": "Forgotten Ordnance — Munitorum Containers",
-    "328": "Loot Caskets"
+    "328": "Loot Caskets",
+    "37": "Forgotten Ordnance — Munitorum Containers"
   },
   "m.terrain_fuel_pipe_breach": {
     "33": "High Pressure Gas"
@@ -1018,8 +1022,8 @@
     "32": "Industrial Claws and Hooks — Death From Above"
   },
   "m.terrain_local_darkness": {
-    "42": "Unlit Corridors, Unlit Junction and Unlit Crossroad",
-    "328": "Pitch Black"
+    "328": "Pitch Black",
+    "42": "Unlit Corridors, Unlit Junction and Unlit Crossroad"
   },
   "m.terrain_mobile_lift": {
     "32": "Industrial Claws and Hooks",
@@ -1058,16 +1062,16 @@
     "34": "Foul Air"
   },
   "m.terrain_snare_attrition": {
-    "7": "Characteristic Checks",
-    "38": "Barbed Venomgorse — Wasting Toxin"
+    "38": "Barbed Venomgorse — Wasting Toxin",
+    "7": "Characteristic Checks"
   },
   "m.terrain_snare_contact": {
     "38": "Barbed Venomgorse — Barbed Snares",
     "89": "Web"
   },
   "m.terrain_spore_detection": {
-    "38": "Fungus Sprawl",
-    "327": "Sneak Attacks — Spotting Attackers"
+    "327": "Sneak Attacks — Spotting Attackers",
+    "38": "Fungus Sprawl"
   },
   "m.terrain_spore_exposure": {
     "38": "Fungus Sprawl",
@@ -1094,6 +1098,25 @@
     "37": "Forgotten Ordnance — Fuel Drums and Ammo Crates",
     "63": "Grenades — Frag grenades",
     "87": "Knockback"
+  },
+  "m.tile_ranked_cards": {
+    "330": "Tactics Cards",
+    "331": "Tactics Cards"
+  },
+  "m.tile_ranked_experience": {
+    "330": "Rewards — Experience",
+    "331": "Rewards — Experience"
+  },
+  "m.tile_ranked_income": {
+    "330": "Rewards — Credits",
+    "331": "Rewards — Credits"
+  },
+  "m.tile_ranked_setup": {
+    "330": "Battlefield / Crews / Deployment"
+  },
+  "m.tile_ranked_standing": {
+    "330": "Rewards — Reputation",
+    "331": "Rewards — Reputation"
   },
   "m.tile_score": {
     "330": "Objective"
@@ -1178,8 +1201,8 @@
     "20": "Activate Fighters"
   },
   "t.attack_count": {
-    "6": "Attacks (A)",
-    "45": "3. Determine Attack Dice"
+    "45": "3. Determine Attack Dice",
+    "6": "Attacks (A)"
   },
   "t.battle": {
     "19": "Game Structure",
@@ -1195,12 +1218,12 @@
     "15": "Engaged"
   },
   "t.contact_accuracy": {
-    "6": "Weapon Skill (WS)",
-    "45": "5. Make Hit Roll(s)"
+    "45": "5. Make Hit Roll(s)",
+    "6": "Weapon Skill (WS)"
   },
   "t.damage": {
-    "9": "Damage (D)",
-    "47": "3. Inflict Damage"
+    "47": "3. Inflict Damage",
+    "9": "Damage (D)"
   },
   "t.deputy": {
     "20": "Group Activations"
@@ -1216,8 +1239,8 @@
     "47": "Flesh Wound"
   },
   "t.movement_allowance": {
-    "6": "Move (M)",
-    "21": "Move (Simple)"
+    "21": "Move (Simple)",
+    "6": "Move (M)"
   },
   "t.obstacle": {
     "28": "Obstacles"
@@ -1232,8 +1255,8 @@
     "17": "Doors"
   },
   "t.penetration": {
-    "9": "Armour Piercing (AP)",
-    "47": "Armour Penetration"
+    "47": "Armour Penetration",
+    "9": "Armour Piercing (AP)"
   },
   "t.profile": {
     "6": "Characteristics Profiles",
@@ -1243,12 +1266,12 @@
     "15": "Prone"
   },
   "t.range_band": {
-    "9": "Range (Rng)",
-    "43": "2. Check the Range"
+    "43": "2. Check the Range",
+    "9": "Range (Rng)"
   },
   "t.ranged_accuracy": {
-    "6": "Ballistic Skill (BS)",
-    "43": "3. Make the Hit Roll"
+    "43": "3. Make the Hit Roll",
+    "6": "Ballistic Skill (BS)"
   },
   "t.readiness": {
     "16": "Ready",
@@ -1282,9 +1305,9 @@
     "49": "Bottle Tests"
   },
   "t.strength": {
+    "47": "1. Make Wound Roll",
     "6": "Strength (S)",
-    "9": "Strength (Str)",
-    "47": "1. Make Wound Roll"
+    "9": "Strength (Str)"
   },
   "t.structure": {
     "28": "Structures"

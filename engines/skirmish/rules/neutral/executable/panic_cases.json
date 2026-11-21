@@ -1,0 +1,1364 @@
+[
+  {
+    "rule": "m.panic_nearby",
+    "pages": [
+      7,
+      48
+    ],
+    "inputs": {
+      "event": "incapacitation",
+      "friendly": true,
+      "distance": 3,
+      "immune": false,
+      "already_panicked": false,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "tested": true,
+      "support_bonus": 2,
+      "total": 8,
+      "panicked": false,
+      "newly_panicked": false
+    }
+  },
+  {
+    "rule": "m.panic_nearby",
+    "pages": [
+      7,
+      48
+    ],
+    "inputs": {
+      "event": "casualty",
+      "friendly": true,
+      "distance": 3,
+      "immune": false,
+      "already_panicked": false,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "tested": true,
+      "support_bonus": 2,
+      "total": 7,
+      "panicked": true,
+      "newly_panicked": true
+    }
+  },
+  {
+    "rule": "m.panic_nearby",
+    "pages": [
+      7,
+      48
+    ],
+    "inputs": {
+      "event": "incapacitation",
+      "friendly": true,
+      "distance": 3,
+      "immune": false,
+      "already_panicked": true,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "tested": true,
+      "support_bonus": 2,
+      "total": 7,
+      "panicked": true,
+      "newly_panicked": false
+    }
+  },
+  {
+    "rule": "m.panic_nearby",
+    "pages": [
+      7,
+      48
+    ],
+    "inputs": {
+      "event": "incapacitation",
+      "friendly": true,
+      "distance": 3,
+      "immune": false,
+      "already_panicked": true,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "tested": true,
+      "support_bonus": 2,
+      "total": 8,
+      "panicked": true,
+      "newly_panicked": false
+    }
+  },
+  {
+    "rule": "m.panic_nearby",
+    "pages": [
+      7,
+      48
+    ],
+    "inputs": {
+      "event": "minor_injury",
+      "friendly": true,
+      "distance": 3,
+      "immune": false,
+      "already_panicked": false,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": null
+    },
+    "expected": {
+      "tested": false,
+      "panicked": false,
+      "newly_panicked": false
+    }
+  },
+  {
+    "rule": "m.panic_nearby",
+    "pages": [
+      7,
+      48
+    ],
+    "inputs": {
+      "event": "incapacitation",
+      "friendly": true,
+      "distance": 3.01,
+      "immune": false,
+      "already_panicked": false,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": null
+    },
+    "expected": {
+      "tested": false,
+      "panicked": false,
+      "newly_panicked": false
+    }
+  },
+  {
+    "rule": "m.panic_nearby",
+    "pages": [
+      7,
+      48
+    ],
+    "inputs": {
+      "event": "incapacitation",
+      "friendly": true,
+      "distance": null,
+      "immune": false,
+      "already_panicked": false,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": null
+    },
+    "expected": {
+      "tested": false,
+      "panicked": false,
+      "newly_panicked": false
+    }
+  },
+  {
+    "rule": "m.panic_nearby",
+    "pages": [
+      7,
+      48
+    ],
+    "inputs": {
+      "event": "incapacitation",
+      "friendly": true,
+      "distance": 3,
+      "immune": true,
+      "already_panicked": false,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": null
+    },
+    "expected": {
+      "tested": false,
+      "panicked": false,
+      "newly_panicked": false
+    }
+  },
+  {
+    "rule": "m.panic_nearby",
+    "pages": [
+      7,
+      48
+    ],
+    "inputs": {
+      "event": "incapacitation",
+      "friendly": false,
+      "distance": 3,
+      "immune": false,
+      "already_panicked": false,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": null
+    },
+    "expected": {
+      "tested": false,
+      "panicked": false,
+      "newly_panicked": false
+    }
+  },
+  {
+    "rule": "m.panic_trigger",
+    "pages": [
+      22,
+      48
+    ],
+    "inputs": {
+      "newly_panicked": false,
+      "ready": true,
+      "posture": "t.suppressed",
+      "during_activation": true
+    },
+    "expected": {
+      "ready": true,
+      "next": null
+    }
+  },
+  {
+    "rule": "m.panic_trigger",
+    "pages": [
+      22,
+      48
+    ],
+    "inputs": {
+      "newly_panicked": true,
+      "ready": true,
+      "posture": "t.incapacitated",
+      "during_activation": false
+    },
+    "expected": {
+      "ready": false,
+      "next": "m.panic_move"
+    }
+  },
+  {
+    "rule": "m.panic_trigger",
+    "pages": [
+      22,
+      48
+    ],
+    "inputs": {
+      "newly_panicked": true,
+      "ready": false,
+      "posture": "t.upright_free",
+      "during_activation": true
+    },
+    "expected": {
+      "ready": false,
+      "next": "m.panic_move"
+    }
+  },
+  {
+    "rule": "m.panic_trigger",
+    "pages": [
+      22,
+      48
+    ],
+    "inputs": {
+      "newly_panicked": true,
+      "ready": true,
+      "posture": "t.upright_engaged",
+      "during_activation": true
+    },
+    "expected": {
+      "ready": false,
+      "next": "m.panic_escape"
+    }
+  },
+  {
+    "rule": "m.panic_trigger",
+    "pages": [
+      22,
+      48
+    ],
+    "inputs": {
+      "newly_panicked": true,
+      "ready": true,
+      "posture": "t.upright_engaged",
+      "during_activation": false
+    },
+    "expected": {
+      "ready": false,
+      "next": null,
+      "unresolved": "engaged_interrupt_timing",
+      "required_action": "m.panic_move",
+      "related_procedure": "m.panic_escape"
+    }
+  },
+  {
+    "rule": "m.panic_escape",
+    "pages": [
+      7,
+      22,
+      48
+    ],
+    "inputs": {
+      "reflex": 4,
+      "die": 3,
+      "opponents": []
+    },
+    "expected": {
+      "escape_test_passed": false,
+      "reaction_entitlements": [],
+      "next": "end_activation"
+    }
+  },
+  {
+    "rule": "m.panic_escape",
+    "pages": [
+      7,
+      22,
+      48
+    ],
+    "inputs": {
+      "reflex": 4,
+      "die": 4,
+      "opponents": [
+        {
+          "id": "a",
+          "reflex": 4,
+          "die": 3,
+          "modifier": 1
+        },
+        {
+          "id": "b",
+          "reflex": 2,
+          "die": 1
+        }
+      ]
+    },
+    "expected": {
+      "escape_test_passed": true,
+      "reaction_entitlements": [
+        "a"
+      ],
+      "next": "resolve_reactions_before_move"
+    }
+  },
+  {
+    "rule": "m.panic_escape",
+    "pages": [
+      7,
+      22,
+      48
+    ],
+    "inputs": {
+      "reflex": 4,
+      "die": 4,
+      "opponents": [
+        {
+          "id": "b",
+          "reflex": 2,
+          "die": 1
+        }
+      ]
+    },
+    "expected": {
+      "escape_test_passed": true,
+      "reaction_entitlements": [],
+      "next": "m.panic_move"
+    }
+  },
+  {
+    "rule": "m.panic_move",
+    "pages": [
+      16,
+      20,
+      22,
+      48
+    ],
+    "inputs": {
+      "posture": "t.upright_free",
+      "movement": 4,
+      "endpoints": [
+        {
+          "id": "close",
+          "path_inches": 3,
+          "nearest_enemy_inches": 3,
+          "outside_enemy_sight": true,
+          "cover": "full"
+        },
+        {
+          "id": "far",
+          "path_inches": 3,
+          "nearest_enemy_inches": 9,
+          "outside_enemy_sight": false,
+          "cover": "open"
+        },
+        {
+          "id": "hidden",
+          "path_inches": 5,
+          "nearest_enemy_inches": 4,
+          "outside_enemy_sight": true,
+          "cover": "open"
+        },
+        {
+          "id": "partial",
+          "path_inches": 4,
+          "nearest_enemy_inches": 4,
+          "outside_enemy_sight": true,
+          "cover": "partial"
+        },
+        {
+          "id": "full",
+          "path_inches": 5,
+          "nearest_enemy_inches": 4,
+          "outside_enemy_sight": true,
+          "cover": "full"
+        },
+        {
+          "id": "unreachable",
+          "path_inches": 5.01,
+          "nearest_enemy_inches": 9,
+          "outside_enemy_sight": true,
+          "cover": "full"
+        }
+      ],
+      "dice": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "movement_inches": 5,
+      "eligible_endpoints": [
+        "partial",
+        "full"
+      ],
+      "slots": 2
+    }
+  },
+  {
+    "rule": "m.panic_move",
+    "pages": [
+      16,
+      20,
+      22,
+      48
+    ],
+    "inputs": {
+      "posture": "t.suppressed",
+      "movement": 5,
+      "endpoints": [
+        {
+          "id": "edge",
+          "path_inches": 2.5,
+          "nearest_enemy_inches": 3.01,
+          "outside_enemy_sight": false,
+          "cover": "open"
+        },
+        {
+          "id": "over",
+          "path_inches": 2.51,
+          "nearest_enemy_inches": 8,
+          "outside_enemy_sight": true,
+          "cover": "full"
+        },
+        {
+          "id": "closer",
+          "path_inches": 0,
+          "nearest_enemy_inches": 3,
+          "outside_enemy_sight": true,
+          "cover": "full"
+        }
+      ]
+    },
+    "expected": {
+      "movement_inches": 2.5,
+      "eligible_endpoints": [
+        "edge"
+      ],
+      "slots": 2
+    }
+  },
+  {
+    "rule": "m.panic_move",
+    "pages": [
+      16,
+      20,
+      22,
+      48
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "movement": 4,
+      "endpoints": [
+        {
+          "id": "far",
+          "path_inches": 2,
+          "nearest_enemy_inches": 7,
+          "outside_enemy_sight": true,
+          "cover": "partial"
+        },
+        {
+          "id": "near",
+          "path_inches": 2,
+          "nearest_enemy_inches": 6,
+          "outside_enemy_sight": true,
+          "cover": "full"
+        }
+      ]
+    },
+    "expected": {
+      "movement_inches": 2.0,
+      "eligible_endpoints": [
+        "far"
+      ],
+      "slots": 2
+    }
+  },
+  {
+    "rule": "m.panic_move",
+    "pages": [
+      16,
+      20,
+      22,
+      48
+    ],
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "movement": 4,
+      "endpoints": []
+    },
+    "expected": {
+      "next": "m.panic_escape",
+      "permitted_attack": "reaction_only",
+      "reaction_hit_modifier": -2
+    }
+  },
+  {
+    "rule": "m.panic_rally",
+    "pages": [
+      7,
+      19,
+      49
+    ],
+    "inputs": {
+      "panicked": false,
+      "attempt": true,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": null,
+      "modifier": 0
+    },
+    "expected": {
+      "tested": false,
+      "panicked": false
+    }
+  },
+  {
+    "rule": "m.panic_rally",
+    "pages": [
+      7,
+      19,
+      49
+    ],
+    "inputs": {
+      "panicked": true,
+      "attempt": false,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": null,
+      "modifier": 0
+    },
+    "expected": {
+      "tested": false,
+      "panicked": true
+    }
+  },
+  {
+    "rule": "m.panic_rally",
+    "pages": [
+      7,
+      19,
+      49
+    ],
+    "inputs": {
+      "panicked": true,
+      "attempt": true,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": [
+        2,
+        3
+      ],
+      "modifier": 0
+    },
+    "expected": {
+      "tested": true,
+      "support_bonus": 2,
+      "total": 7,
+      "panicked": true
+    }
+  },
+  {
+    "rule": "m.panic_rally",
+    "pages": [
+      7,
+      19,
+      49
+    ],
+    "inputs": {
+      "panicked": true,
+      "attempt": true,
+      "composure": 8,
+      "neighbours": [
+        {
+          "id": "upright",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "prone",
+          "distance": 3,
+          "posture": "t.suppressed",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "panicked",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": true
+        },
+        {
+          "id": "incapacitated",
+          "distance": 3,
+          "posture": "t.incapacitated",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "distant",
+          "distance": 3.001,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        },
+        {
+          "id": "enemy",
+          "distance": 3,
+          "posture": "t.upright_free",
+          "friendly": false,
+          "panicked": false
+        },
+        {
+          "id": "blocked",
+          "distance": null,
+          "posture": "t.upright_free",
+          "friendly": true,
+          "panicked": false
+        }
+      ],
+      "dice": [
+        2,
+        3
+      ],
+      "modifier": 1
+    },
+    "expected": {
+      "tested": true,
+      "support_bonus": 2,
+      "total": 8,
+      "panicked": false
+    }
+  },
+  {
+    "rule": "m.contact_finish_panic",
+    "pages": [
+      45,
+      48
+    ],
+    "inputs": {
+      "incapacitated_in_contact": true,
+      "immediately_finished_same_unit": true,
+      "observer_eligible": true,
+      "use_community_ruling": true
+    },
+    "expected": {
+      "tests": 1,
+      "triggers": [
+        "incapacitation"
+      ]
+    }
+  },
+  {
+    "rule": "m.contact_finish_panic",
+    "pages": [
+      45,
+      48
+    ],
+    "inputs": {
+      "incapacitated_in_contact": true,
+      "immediately_finished_same_unit": true,
+      "observer_eligible": true,
+      "use_community_ruling": false
+    },
+    "expected": {
+      "tests": 2,
+      "triggers": [
+        "incapacitation",
+        "casualty"
+      ]
+    }
+  },
+  {
+    "rule": "m.contact_finish_panic",
+    "pages": [
+      45,
+      48
+    ],
+    "inputs": {
+      "incapacitated_in_contact": true,
+      "immediately_finished_same_unit": false,
+      "observer_eligible": true,
+      "use_community_ruling": true
+    },
+    "expected": {
+      "tests": 1,
+      "triggers": [
+        "incapacitation"
+      ]
+    }
+  },
+  {
+    "rule": "m.contact_finish_panic",
+    "pages": [
+      45,
+      48
+    ],
+    "inputs": {
+      "incapacitated_in_contact": true,
+      "immediately_finished_same_unit": true,
+      "observer_eligible": false,
+      "use_community_ruling": false
+    },
+    "expected": {
+      "tests": 0,
+      "triggers": []
+    }
+  }
+]

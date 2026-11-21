@@ -1,9 +1,8 @@
 """Replay the supplied two-round worked example with its recorded dice.
 
-Round priority, checks, hits, injuries, recovery, side morale, departure points
-and the victory decision call registered rules. This fixture supplies the named
-activations, direct movement along an open lane and the example item's numeric
-range bands. Its supply branch handles the observed no-alert face only. Both
+Round priority, checks, range, supply, hits, injuries, recovery, side morale,
+departure points and the victory decision call registered rules. This fixture
+supplies the named activations and direct movement along an open lane. Both
 crews have ordinary line members, so nobody grants an automatic flight pass.
 No cards are played. This replay reads the example as a sequence of checkpoints.
 """
@@ -77,8 +76,10 @@ def replay():
         nonlocal priority
         result = rules["m.priority_duel"](previous_holder=priority, pairs=[[dice[side] for side in sides]])
         priority = result["holder"]
-        for unit in units.values():
-            unit.ready = unit.departure is None
+        deployed = [key for key, unit in units.items() if unit.departure is None]
+        ready = set(rules["m.ready_board"](on_board=deployed)["ready"])
+        for key, unit in units.items():
+            unit.ready = key in ready
         return priority
 
     def activate(unit_id):
@@ -139,13 +140,15 @@ def replay():
         _expect("same visible firing lane", attacker.y, target.y)
         _expect("closest enemy footprint", gap, min(attacker.gap(other, diameter) for other in opposing))
         _expect("post-movement gap", gap, 23)
-        _expect("long range", weapon["short_max_in"] < gap <= weapon["long_max_in"], True)
-        supply_face = d6(common["supply"])
-        supply_alert = supply_face == 1
-        _expect("sample item has a supply rating", weapon["supply_target"] > 0, True)
-        _expect("no supply check required", supply_alert, False)
+        band = rules["m.shot_range"](distance_in=gap, short_max_in=weapon["short_max_in"],
+                                     long_max_in=weapon["long_max_in"], short_accuracy=weapon["short_accuracy"],
+                                     long_accuracy=weapon["long_accuracy"])
+        _expect("long range", (band["band"], band["automatic_miss"]), ("long", False))
+        supply_face = common["supply"]
+        supply = rules["m.shot_supply"](has_supply_rating=weapon["supply_target"] is not None, face=supply_face)
+        _expect("no supply check required", supply["alert"], False)
         hit = rules["m.shot_roll"](accuracy=profile["t.ranged_accuracy"], target_posture=target.posture,
-                                   cover="open", long_band=True, band_modifier=weapon["long_accuracy"],
+                                   cover="open", long_band=band["band"] == "long", band_modifier=band["accuracy"],
                                    other_modifier=0, hit_die=common["hit"])
         _expect("direct shot hits", hit["hit"], True)
         pin = rules["m.shot_pin"](posture=target.posture)
@@ -170,7 +173,7 @@ def replay():
         _expect("local morale radius clear", closest_ally > 3, True)
         shots.append({"attacker": attacker_id, "target": target_id, "gap_in": gap,
                       "nearest_target_ally_in": closest_ally, "suppressed_before_wounding": True,
-                      "supply_face": supply_face, "supply_check_required": supply_alert, "injury_face": injury_face,
+                      "supply_face": supply_face, "supply_check_required": supply["alert"], "injury_face": injury_face,
                       "reserve": target.reserve, "posture": target.posture, "departure": target.departure})
         activate(f"B{crew_size + 1 - slot}")
 
@@ -210,10 +213,17 @@ def replay():
     _expect("all remaining units ready before flight", ready_count(), 16)
     flight_checks = []
     remaining = [(key, unit) for key, unit in units.items() if unit.side == "B" and unit.departure is None]
-    for (key, unit), faces in zip(remaining, second_faces["B_flight_2d6"], strict=True):
-        test = rules["m.characteristic_check"](rating_id="t.composure", rating=profile["t.composure"], faces=faces)
-        _expect(f"{key} fails pre-activation flight check", test["passed"], False)
-        flight_checks.append({"unit": key, "prior_posture": unit.posture, "faces": faces, "total": test["total"]})
+    faces_by_unit = dict(zip((key for key, _ in remaining), second_faces["B_flight_2d6"], strict=True))
+    deployed = [{"id": key, "rank": "line_member", "side": unit.side, "composure": profile["t.composure"]}
+                for key, unit in units.items() if unit.departure is None]
+    flight = rules["m.flight_checks"](priority_order=[priority, next(side for side in sides if side != priority)],
+                                      failed_sides=["B"] if side_check["failed"] else [], units=deployed,
+                                      distances={}, dice=faces_by_unit)
+    _expect("six personal flight checks fail", flight["fled"], list(faces_by_unit))
+    for key in flight["fled"]:
+        unit = units[key]
+        faces = faces_by_unit[key]
+        flight_checks.append({"unit": key, "prior_posture": unit.posture, "faces": faces, "total": sum(faces)})
         remove(unit, "flight")
     _expect("all six flee", len(flight_checks), 6)
     _expect("empty after flight", board_counts(), [10, 0])

@@ -151,6 +151,9 @@ Rules and scope
 
 For a source-linked, theme-neutral reading of the rules, open ``rules/neutral/review.html``. Each entry links to the original PDF page. The machine-readable source links are in ``rules/neutral/source-index.csv``, and the coverage ledger identifies material still pending.
 
+Run ``python3 -m experiments.corpus_conformance`` to compare live demo decisions with the executable neutral rules. Across 32 seeds, three opponent tiers and both deployment sides (192 games), all 3,831 shots matched on hit threshold and outcome. The comparisons also matched suppression, 802 wounding hits and 685 resolved recovery choices. The audit takes the demo rifle and board geometry as inputs and checks the shared combat procedures.
+
+
 The supplied 490-page *Necromunda Comprehensive Rulebook*, revision 7.03 (p. 2), is the source. The printed page numbers used in the register match the 1-based PDF pages. The source file is ``rules/necromunda_Official-Rules.pdf``, SHA-256 ``2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78``.
 
 ``requirements.csv`` contains testable rules and demo decisions with acceptance examples. ``rules/coverage.csv`` maps the whole book to this milestone. ``scope.csv`` records product decisions and future work.

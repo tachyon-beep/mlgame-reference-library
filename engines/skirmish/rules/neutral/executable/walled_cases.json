@@ -1,0 +1,449 @@
+[
+  {
+    "rule": "m.tile_ranked_setup",
+    "pages": [
+      330
+    ],
+    "inputs": {
+      "tile_count": 4
+    },
+    "expected": {
+      "tiles": 4,
+      "chosen_units_per_side": 6,
+      "board_rule": "m.tile_place",
+      "crew_rule": "m.crew_choose",
+      "deployment_rule": "m.tile_deploy"
+    }
+  },
+  {
+    "rule": "m.tile_ranked_setup",
+    "pages": [
+      330
+    ],
+    "inputs": {
+      "tile_count": 6
+    },
+    "expected": {
+      "tiles": 6,
+      "chosen_units_per_side": 10,
+      "board_rule": "m.tile_place",
+      "crew_rule": "m.crew_choose",
+      "deployment_rule": "m.tile_deploy"
+    }
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "pages": [
+      330
+    ],
+    "inputs": {
+      "crew_values": [
+        500,
+        799
+      ],
+      "scenario": "ranked_departures"
+    },
+    "expected": {
+      "chosen": [
+        2,
+        2
+      ],
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        2,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "pages": [
+      330
+    ],
+    "inputs": {
+      "crew_values": [
+        600,
+        500
+      ],
+      "scenario": "ranked_departures"
+    },
+    "expected": {
+      "chosen": [
+        2,
+        2
+      ],
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "pages": [
+      330
+    ],
+    "inputs": {
+      "crew_values": [
+        500,
+        599
+      ],
+      "scenario": "ranked_departures"
+    },
+    "expected": {
+      "chosen": [
+        2,
+        2
+      ],
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "pages": [
+      331
+    ],
+    "inputs": {
+      "crew_values": [
+        500,
+        799
+      ],
+      "scenario": "central_ambush"
+    },
+    "expected": {
+      "chosen": [
+        2,
+        0
+      ],
+      "mandatory_random": [
+        0,
+        2
+      ],
+      "optional_random_max": [
+        2,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "pages": [
+      331
+    ],
+    "inputs": {
+      "crew_values": [
+        600,
+        500
+      ],
+      "scenario": "central_ambush"
+    },
+    "expected": {
+      "chosen": [
+        2,
+        0
+      ],
+      "mandatory_random": [
+        0,
+        2
+      ],
+      "optional_random_max": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "pages": [
+      331
+    ],
+    "inputs": {
+      "crew_values": [
+        500,
+        599
+      ],
+      "scenario": "central_ambush"
+    },
+    "expected": {
+      "chosen": [
+        2,
+        0
+      ],
+      "mandatory_random": [
+        0,
+        2
+      ],
+      "optional_random_max": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_income",
+    "pages": [
+      330
+    ],
+    "inputs": {
+      "points": [
+        2,
+        1
+      ],
+      "scenario": "ranked_departures",
+      "dice": [
+        [
+          1,
+          5
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    "expected": {
+      "currency": [
+        60,
+        10
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_income",
+    "pages": [
+      330
+    ],
+    "inputs": {
+      "points": [
+        0,
+        0
+      ],
+      "scenario": "ranked_departures",
+      "dice": [
+        [
+          1
+        ],
+        [
+          6
+        ]
+      ]
+    },
+    "expected": {
+      "currency": [
+        10,
+        60
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_income",
+    "pages": [
+      331
+    ],
+    "inputs": {
+      "points": [
+        0,
+        1
+      ],
+      "scenario": "central_ambush",
+      "dice": [
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ]
+    },
+    "expected": {
+      "currency": [
+        15,
+        60
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_income",
+    "pages": [
+      331
+    ],
+    "inputs": {
+      "points": [
+        1,
+        1
+      ],
+      "scenario": "central_ambush",
+      "dice": [
+        [
+          3
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "currency": [
+        30,
+        10
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_experience",
+    "pages": [
+      330,
+      331
+    ],
+    "inputs": {
+      "own_points": 1,
+      "opposing_points": 0,
+      "participated": true,
+      "commander": true
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.tile_ranked_experience",
+    "pages": [
+      330,
+      331
+    ],
+    "inputs": {
+      "own_points": 1,
+      "opposing_points": 0,
+      "participated": false,
+      "commander": true
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.tile_ranked_experience",
+    "pages": [
+      330,
+      331
+    ],
+    "inputs": {
+      "own_points": 0,
+      "opposing_points": 0,
+      "participated": true,
+      "commander": true
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.tile_ranked_experience",
+    "pages": [
+      330,
+      331
+    ],
+    "inputs": {
+      "own_points": 0,
+      "opposing_points": 1,
+      "participated": false,
+      "commander": true
+    },
+    "expected": {
+      "experience": 0
+    }
+  },
+  {
+    "rule": "m.tile_ranked_experience",
+    "pages": [
+      330,
+      331
+    ],
+    "inputs": {
+      "own_points": 1,
+      "opposing_points": 0,
+      "participated": true,
+      "commander": false
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.tile_ranked_standing",
+    "pages": [
+      330,
+      331
+    ],
+    "inputs": {
+      "own_points": 1,
+      "opposing_points": 0,
+      "first_meeting": true,
+      "failed_side_morale": false
+    },
+    "expected": {
+      "standing_delta": 3
+    }
+  },
+  {
+    "rule": "m.tile_ranked_standing",
+    "pages": [
+      330,
+      331
+    ],
+    "inputs": {
+      "own_points": 0,
+      "opposing_points": 1,
+      "first_meeting": false,
+      "failed_side_morale": true
+    },
+    "expected": {
+      "standing_delta": -1
+    }
+  },
+  {
+    "rule": "m.tile_ranked_standing",
+    "pages": [
+      330,
+      331
+    ],
+    "inputs": {
+      "own_points": 0,
+      "opposing_points": 0,
+      "first_meeting": true,
+      "failed_side_morale": true
+    },
+    "expected": {
+      "standing_delta": 0
+    }
+  },
+  {
+    "rule": "m.tile_ranked_standing",
+    "pages": [
+      330,
+      331
+    ],
+    "inputs": {
+      "own_points": 3,
+      "opposing_points": 3,
+      "first_meeting": true,
+      "failed_side_morale": false
+    },
+    "expected": {
+      "standing_delta": 1
+    }
+  }
+]

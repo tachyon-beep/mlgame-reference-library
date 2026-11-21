@@ -1,0 +1,1099 @@
+[
+  {
+    "rule": "m.action_budget",
+    "inputs": {
+      "posture": "t.suppressed",
+      "remaining": 2,
+      "spent_once": [],
+      "proposed": "m.suppressed_stand",
+      "panicked": false
+    },
+    "expected": {
+      "accepted": true,
+      "remaining": 1,
+      "spent_once": [
+        "m.suppressed_stand"
+      ],
+      "eligible": [
+        "m.suppressed_stand",
+        "m.prone_crawl",
+        "m.suppressed_fire",
+        "m.supply_reload"
+      ],
+      "may_stop": true
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.action_budget",
+    "inputs": {
+      "posture": "t.suppressed",
+      "remaining": 1,
+      "spent_once": [
+        "m.suppressed_stand"
+      ],
+      "proposed": "m.suppressed_stand",
+      "panicked": false
+    },
+    "expected": {
+      "accepted": false,
+      "remaining": 1,
+      "spent_once": [
+        "m.suppressed_stand"
+      ],
+      "eligible": [
+        "m.supply_reload"
+      ],
+      "may_stop": true
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.action_budget",
+    "inputs": {
+      "posture": "t.incapacitated",
+      "remaining": 2,
+      "spent_once": [],
+      "proposed": null,
+      "panicked": false
+    },
+    "expected": {
+      "accepted": false,
+      "remaining": 2,
+      "spent_once": [],
+      "eligible": [
+        "m.prone_crawl"
+      ],
+      "may_stop": true
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.action_budget",
+    "inputs": {
+      "posture": "t.incapacitated",
+      "remaining": 1,
+      "spent_once": [],
+      "proposed": "m.prone_crawl",
+      "panicked": false
+    },
+    "expected": {
+      "accepted": false,
+      "remaining": 1,
+      "spent_once": [],
+      "eligible": [],
+      "may_stop": true
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.action_budget",
+    "inputs": {
+      "posture": "t.upright_free",
+      "remaining": 2,
+      "spent_once": [],
+      "proposed": null,
+      "panicked": true
+    },
+    "expected": {
+      "accepted": false,
+      "remaining": 2,
+      "spent_once": [],
+      "eligible": [
+        "m.panic_move"
+      ],
+      "may_stop": false
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.action_budget",
+    "inputs": {
+      "posture": "t.upright_engaged",
+      "remaining": 2,
+      "spent_once": [],
+      "proposed": "m.panic_move",
+      "panicked": true
+    },
+    "expected": {
+      "accepted": true,
+      "remaining": 0,
+      "spent_once": [],
+      "eligible": [
+        "m.panic_move"
+      ],
+      "may_stop": true
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.action_budget",
+    "inputs": {
+      "posture": "t.suppressed",
+      "remaining": 1,
+      "spent_once": [],
+      "proposed": "m.supply_reload",
+      "panicked": false
+    },
+    "expected": {
+      "accepted": true,
+      "remaining": 0,
+      "spent_once": [],
+      "eligible": [
+        "m.suppressed_stand",
+        "m.supply_reload"
+      ],
+      "may_stop": true
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.round_order",
+    "inputs": {
+      "completed": null
+    },
+    "expected": {
+      "next": "priority",
+      "new_round": true
+    },
+    "pages": [
+      19,
+      49
+    ]
+  },
+  {
+    "rule": "m.round_order",
+    "inputs": {
+      "completed": "priority"
+    },
+    "expected": {
+      "next": "ready",
+      "new_round": false
+    },
+    "pages": [
+      19,
+      49
+    ]
+  },
+  {
+    "rule": "m.round_order",
+    "inputs": {
+      "completed": "ready"
+    },
+    "expected": {
+      "next": "flight",
+      "new_round": false
+    },
+    "pages": [
+      19,
+      49
+    ]
+  },
+  {
+    "rule": "m.round_order",
+    "inputs": {
+      "completed": "flight"
+    },
+    "expected": {
+      "next": "activations",
+      "new_round": false
+    },
+    "pages": [
+      19,
+      49
+    ]
+  },
+  {
+    "rule": "m.round_order",
+    "inputs": {
+      "completed": "activations"
+    },
+    "expected": {
+      "next": "side_morale",
+      "new_round": false
+    },
+    "pages": [
+      19,
+      49
+    ]
+  },
+  {
+    "rule": "m.round_order",
+    "inputs": {
+      "completed": "side_morale"
+    },
+    "expected": {
+      "next": "recovery",
+      "new_round": false
+    },
+    "pages": [
+      19,
+      49
+    ]
+  },
+  {
+    "rule": "m.round_order",
+    "inputs": {
+      "completed": "recovery"
+    },
+    "expected": {
+      "next": "rally",
+      "new_round": false
+    },
+    "pages": [
+      19,
+      49
+    ]
+  },
+  {
+    "rule": "m.round_order",
+    "inputs": {
+      "completed": "rally"
+    },
+    "expected": {
+      "next": "priority",
+      "new_round": true
+    },
+    "pages": [
+      19,
+      49
+    ]
+  },
+  {
+    "rule": "m.round_order",
+    "inputs": {
+      "completed": "rally",
+      "battle_ended": true
+    },
+    "expected": {
+      "next": null,
+      "new_round": false
+    },
+    "pages": [
+      19,
+      49
+    ]
+  },
+  {
+    "rule": "m.ready_board",
+    "inputs": {
+      "on_board": [
+        "free",
+        "engaged",
+        "suppressed",
+        "incapacitated"
+      ]
+    },
+    "expected": {
+      "ready": [
+        "free",
+        "engaged",
+        "suppressed",
+        "incapacitated"
+      ]
+    },
+    "pages": [
+      19
+    ]
+  },
+  {
+    "rule": "m.ready_board",
+    "inputs": {
+      "on_board": [
+        "free",
+        "guard"
+      ],
+      "withheld": [
+        "guard"
+      ]
+    },
+    "expected": {
+      "ready": [
+        "free"
+      ]
+    },
+    "pages": [
+      19,
+      327
+    ]
+  },
+  {
+    "rule": "m.alternate",
+    "inputs": {
+      "ready_by_side": {
+        "A": [
+          "a",
+          "b"
+        ],
+        "B": [
+          "c"
+        ]
+      },
+      "side_order": [
+        "A",
+        "B"
+      ],
+      "turn": "B",
+      "selected": "c"
+    },
+    "expected": {
+      "side": "B",
+      "eligible": [
+        "c"
+      ],
+      "activated": "c",
+      "ready_by_side": {
+        "A": [
+          "a",
+          "b"
+        ],
+        "B": []
+      },
+      "next_side": "A"
+    },
+    "pages": [
+      19,
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.alternate",
+    "inputs": {
+      "ready_by_side": {
+        "A": [
+          "a",
+          "b"
+        ],
+        "B": []
+      },
+      "side_order": [
+        "B",
+        "A"
+      ],
+      "turn": "B",
+      "selected": "b"
+    },
+    "expected": {
+      "side": "A",
+      "eligible": [
+        "a",
+        "b"
+      ],
+      "activated": "b",
+      "ready_by_side": {
+        "A": [
+          "a"
+        ],
+        "B": []
+      },
+      "next_side": "A"
+    },
+    "pages": [
+      19,
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.alternate",
+    "inputs": {
+      "ready_by_side": {
+        "A": [
+          "a"
+        ],
+        "B": []
+      },
+      "side_order": [
+        "A",
+        "B"
+      ],
+      "turn": "A",
+      "selected": "a"
+    },
+    "expected": {
+      "side": "A",
+      "eligible": [
+        "a"
+      ],
+      "activated": "a",
+      "ready_by_side": {
+        "A": [],
+        "B": []
+      },
+      "next_side": null
+    },
+    "pages": [
+      19,
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.alternate",
+    "inputs": {
+      "ready_by_side": {
+        "A": [],
+        "B": []
+      },
+      "side_order": [
+        "A",
+        "B"
+      ],
+      "turn": "A",
+      "selected": null
+    },
+    "expected": {
+      "side": null,
+      "eligible": [],
+      "activated": null,
+      "ready_by_side": {
+        "A": [],
+        "B": []
+      },
+      "next_side": null
+    },
+    "pages": [
+      19,
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.alternate",
+    "inputs": {
+      "ready_by_side": {
+        "A": [
+          "a"
+        ],
+        "B": [
+          "b"
+        ]
+      },
+      "side_order": [
+        "A",
+        "B"
+      ],
+      "turn": "A",
+      "selected": null
+    },
+    "expected": {
+      "side": "A",
+      "eligible": [
+        "a"
+      ],
+      "activated": null,
+      "ready_by_side": {
+        "A": [
+          "a"
+        ],
+        "B": [
+          "b"
+        ]
+      },
+      "next_side": "A"
+    },
+    "pages": [
+      19,
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.group_nominate",
+    "inputs": {
+      "initiator": "c",
+      "rank": "commander",
+      "friendly_ready": [
+        "d",
+        "c",
+        "x"
+      ],
+      "distances": {
+        "d": 3,
+        "x": 1
+      },
+      "nominees": [
+        "d",
+        "x"
+      ],
+      "resolution_order": [
+        "x",
+        "c",
+        "d"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "order": [
+        "x",
+        "c",
+        "d"
+      ],
+      "cannot_initiate_group": [
+        "d",
+        "x"
+      ]
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.group_nominate",
+    "inputs": {
+      "initiator": "c",
+      "rank": "deputy",
+      "friendly_ready": [
+        "d",
+        "c",
+        "x"
+      ],
+      "distances": {
+        "d": 3,
+        "x": 1
+      },
+      "nominees": [
+        "d",
+        "x"
+      ],
+      "resolution_order": [
+        "x",
+        "c",
+        "d"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "reason": "capacity_exceeded"
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.group_nominate",
+    "inputs": {
+      "initiator": "c",
+      "rank": "commander",
+      "friendly_ready": [
+        "d",
+        "c",
+        "x"
+      ],
+      "distances": {
+        "d": 3,
+        "x": 1
+      },
+      "nominees": [
+        "d",
+        "x"
+      ],
+      "resolution_order": [
+        "x",
+        "c",
+        "d"
+      ],
+      "initiator_is_nominee": true
+    },
+    "expected": {
+      "legal": false,
+      "reason": "ineligible_initiator"
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.group_nominate",
+    "inputs": {
+      "initiator": "c",
+      "rank": "commander",
+      "friendly_ready": [
+        "d",
+        "c",
+        "x"
+      ],
+      "distances": {
+        "d": 3.1,
+        "x": 1
+      },
+      "nominees": [
+        "d",
+        "x"
+      ],
+      "resolution_order": [
+        "x",
+        "c",
+        "d"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "reason": "ineligible_nominee"
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.group_nominate",
+    "inputs": {
+      "initiator": "c",
+      "rank": "commander",
+      "friendly_ready": [
+        "c",
+        "d"
+      ],
+      "distances": {
+        "d": 3,
+        "x": 1
+      },
+      "nominees": [
+        "d",
+        "x"
+      ],
+      "resolution_order": [
+        "x",
+        "c",
+        "d"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "reason": "ineligible_nominee"
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.group_nominate",
+    "inputs": {
+      "initiator": "c",
+      "rank": "commander",
+      "friendly_ready": [
+        "d",
+        "c",
+        "x"
+      ],
+      "distances": {
+        "d": 3,
+        "x": 1
+      },
+      "nominees": [
+        "d",
+        "x"
+      ],
+      "resolution_order": [
+        "x",
+        "d"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "reason": "invalid_order"
+    },
+    "pages": [
+      20
+    ]
+  },
+  {
+    "rule": "m.flight_command",
+    "inputs": {
+      "rank": "commander",
+      "recipient_rank": "deputy",
+      "distance": 12,
+      "passed": true,
+      "friendly": true
+    },
+    "expected": {
+      "automatic": true
+    },
+    "pages": [
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.flight_command",
+    "inputs": {
+      "rank": "commander",
+      "recipient_rank": "line_member",
+      "distance": 12.01,
+      "passed": true,
+      "friendly": true
+    },
+    "expected": {
+      "automatic": false
+    },
+    "pages": [
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.flight_command",
+    "inputs": {
+      "rank": "deputy",
+      "recipient_rank": "line_member",
+      "distance": 6,
+      "passed": true,
+      "friendly": true
+    },
+    "expected": {
+      "automatic": true
+    },
+    "pages": [
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.flight_command",
+    "inputs": {
+      "rank": "deputy",
+      "recipient_rank": "commander",
+      "distance": 2,
+      "passed": true,
+      "friendly": true
+    },
+    "expected": {
+      "automatic": false
+    },
+    "pages": [
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.flight_command",
+    "inputs": {
+      "rank": "deputy",
+      "recipient_rank": "deputy",
+      "distance": 3,
+      "passed": true,
+      "friendly": true
+    },
+    "expected": {
+      "automatic": false
+    },
+    "pages": [
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.flight_command",
+    "inputs": {
+      "rank": "commander",
+      "recipient_rank": "line_member",
+      "distance": null,
+      "passed": true,
+      "friendly": true
+    },
+    "expected": {
+      "automatic": false
+    },
+    "pages": [
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.flight_command",
+    "inputs": {
+      "rank": "commander",
+      "recipient_rank": "line_member",
+      "distance": 1,
+      "passed": false,
+      "friendly": true
+    },
+    "expected": {
+      "automatic": false
+    },
+    "pages": [
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.flight_command",
+    "inputs": {
+      "rank": "commander",
+      "recipient_rank": "line_member",
+      "distance": 1,
+      "passed": true,
+      "friendly": false
+    },
+    "expected": {
+      "automatic": false
+    },
+    "pages": [
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.flight_checks",
+    "inputs": {
+      "priority_order": [
+        "B",
+        "A"
+      ],
+      "failed_sides": [
+        "A",
+        "B"
+      ],
+      "units": [
+        {
+          "id": "a",
+          "side": "A",
+          "rank": "commander",
+          "composure": 8
+        },
+        {
+          "id": "b",
+          "side": "B",
+          "rank": "line_member",
+          "composure": 6,
+          "posture": "t.incapacitated"
+        },
+        {
+          "id": "c",
+          "side": "A",
+          "rank": "deputy",
+          "composure": 9
+        },
+        {
+          "id": "d",
+          "side": "A",
+          "rank": "line_member",
+          "composure": 7
+        },
+        {
+          "id": "e",
+          "side": "A",
+          "rank": "line_member",
+          "composure": 7,
+          "modifier": 1
+        }
+      ],
+      "distances": {
+        "a": {
+          "c": 12,
+          "d": 12
+        },
+        "c": {
+          "e": 1
+        }
+      },
+      "dice": {
+        "b": [
+          2,
+          2
+        ],
+        "a": [
+          4,
+          4
+        ],
+        "e": [
+          3,
+          3
+        ]
+      }
+    },
+    "expected": {
+      "passed": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "fled": [
+        "b"
+      ],
+      "automatic": [
+        "c",
+        "d"
+      ],
+      "tests": [
+        "b",
+        "a",
+        "e"
+      ]
+    },
+    "pages": [
+      19,
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.flight_checks",
+    "inputs": {
+      "priority_order": [
+        "B",
+        "A"
+      ],
+      "failed_sides": [],
+      "units": [
+        {
+          "id": "a",
+          "side": "A",
+          "rank": "commander",
+          "composure": 8
+        },
+        {
+          "id": "b",
+          "side": "B",
+          "rank": "line_member",
+          "composure": 6,
+          "posture": "t.incapacitated"
+        },
+        {
+          "id": "c",
+          "side": "A",
+          "rank": "deputy",
+          "composure": 9
+        },
+        {
+          "id": "d",
+          "side": "A",
+          "rank": "line_member",
+          "composure": 7
+        },
+        {
+          "id": "e",
+          "side": "A",
+          "rank": "line_member",
+          "composure": 7,
+          "modifier": 1
+        }
+      ],
+      "distances": {
+        "a": {
+          "c": 12,
+          "d": 12
+        },
+        "c": {
+          "e": 1
+        }
+      },
+      "dice": {}
+    },
+    "expected": {
+      "passed": [],
+      "fled": [],
+      "automatic": [],
+      "tests": []
+    },
+    "pages": [
+      19,
+      20,
+      49
+    ]
+  },
+  {
+    "rule": "m.flight_checks",
+    "inputs": {
+      "priority_order": [
+        "B",
+        "A"
+      ],
+      "failed_sides": [
+        "A"
+      ],
+      "units": [
+        {
+          "id": "a",
+          "side": "A",
+          "rank": "commander",
+          "composure": 8
+        },
+        {
+          "id": "b",
+          "side": "B",
+          "rank": "line_member",
+          "composure": 6,
+          "posture": "t.incapacitated"
+        },
+        {
+          "id": "c",
+          "side": "A",
+          "rank": "deputy",
+          "composure": 9
+        },
+        {
+          "id": "d",
+          "side": "A",
+          "rank": "line_member",
+          "composure": 7
+        },
+        {
+          "id": "e",
+          "side": "A",
+          "rank": "line_member",
+          "composure": 7,
+          "modifier": 1
+        }
+      ],
+      "distances": {
+        "c": {
+          "e": 6
+        }
+      },
+      "dice": {
+        "a": [
+          1,
+          1
+        ],
+        "c": [
+          6,
+          3
+        ],
+        "d": [
+          2,
+          2
+        ]
+      }
+    },
+    "expected": {
+      "passed": [
+        "c",
+        "e"
+      ],
+      "fled": [
+        "a",
+        "d"
+      ],
+      "automatic": [
+        "e"
+      ],
+      "tests": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    "pages": [
+      19,
+      20,
+      49
+    ]
+  }
+]
