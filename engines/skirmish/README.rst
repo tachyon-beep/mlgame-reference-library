@@ -249,6 +249,8 @@ After a training cutoff, bootstrap from the final observation's legal actions. W
 Rules and scope
 ---------------
 
+The private corpus covers 2,208 mechanics, 149 terms and 63 relationships across the 490-page PDF. Each mechanic has a callable procedure. The 324 qualified mechanical reviews explain cases where extra conditions, source conflicts or an agreed table ruling matter. Run ``python3 -m rules.neutral.executable check`` to replay 10,712 fixture cases and check 217 tactical-card rows.
+
 For a source-linked, theme-neutral reading of the rules, open ``rules/neutral/review.html``. Each entry links to the original PDF page. The machine-readable source links are in ``rules/neutral/source-index.csv``, and the coverage ledger records which interpretations needed qualifications.
 
 Run ``python3 -m experiments.corpus_conformance`` to compare live demo decisions with the executable neutral rules. Use ``python3 -m experiments.corpus_conformance --workshop`` for the same movement, action, combat and ending checks on three held-out layouts. Across 144 games, all 32,274 movement offers and 4,982 movements agreed with the public board. One graph edge costs one action even when two short edges would fit a single tabletop movement allowance.
