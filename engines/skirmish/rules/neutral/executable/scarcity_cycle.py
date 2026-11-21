@@ -39,13 +39,40 @@ def roles(first, second, roll_pairs=(), unaligned_choice=None):
     return {"request":"roll_off"}
 
 
-def encounter(dice, battle_roles, leading_faction):
-    if sorted(battle_roles)!=["one","two"] or leading_faction not in ("one","two") or len(dice)!=2:
-        raise ValueError("Supply distinct battle roles, the current leading faction and two dice")
-    total=sum(d6(f) for f in dice)
-    options = (["any"] if total<=3 or total>=10 else ["bystander_collection"] if total<=5 else
-               ["quick_raid","witnessed_removal"] if total<=7 else ["area_clearance"])
-    return {"options":options,"choosing_side": battle_roles.index(leading_faction) if len(options)>1 or options==["any"] else None}
+def encounter(dice, battle_roles, leading_faction=None, scenario_choice_faction=None):
+    """Use the ordinary leading faction or the four-faction weekly choice result.
+
+    Four-faction campaign labels are the same identifiers used by the weekly
+    tally. Ordinary battle roles come from the two-side role assignment.
+    """
+    if len(dice) != 2 or len(battle_roles) != 2:
+        raise ValueError("Supply two dice and two participating factions")
+    if any(not isinstance(faction, str) or not faction for faction in battle_roles):
+        raise ValueError("Participating factions must have nonempty identifiers")
+    ordinary_factions = {"one", "two"}
+    winner = scenario_choice_faction if scenario_choice_faction is not None else leading_faction
+    if not isinstance(winner, str) or not winner:
+        raise ValueError("Supply the faction with scenario choice this week")
+    variant = (scenario_choice_faction is not None or winner not in ordinary_factions
+               or not set(battle_roles) <= ordinary_factions)
+    if not variant and set(battle_roles) != ordinary_factions:
+        raise ValueError("Ordinary campaign battles need opposing battle roles")
+    total = sum(d6(face) for face in dice)
+    if total <= 3 or total >= 10:
+        options = ["any"]
+    elif total <= 5:
+        options = ["scenario.bystander_collection"]
+    elif total <= 7:
+        options = ["scenario.quick_raid", "scenario.witnessed_removal"]
+    else:
+        options = ["scenario.area_clearance"]
+    if len(options) == 1 and options != ["any"]:
+        return {"options": options, "choosing_side": None}
+    representatives = [index for index, faction in enumerate(battle_roles) if faction == winner]
+    if len(representatives) == 1:
+        return {"options": options, "choosing_side": representatives[0]}
+    return {"options": options, "choosing_side": None, "needs_chooser_ruling": True,
+            "representatives_of_winning_faction": representatives}
 
 
 def capture(sole_side_present, removed, capture_bonus_hires, dice=None, drawn_unit=None, bound_enemy_ids=None):

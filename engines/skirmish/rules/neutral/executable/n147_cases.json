@@ -859,8 +859,8 @@
     "expected": {
       "total": 4,
       "chooser": null,
-      "open": "m.border_deploy_rest",
-      "walled": "m.tile_raider_setup"
+      "open": "scenario.opposed_markers",
+      "walled": "scenario.variable_objective"
     },
     "pages": [
       147
@@ -881,8 +881,8 @@
     "expected": {
       "total": 5,
       "chooser": null,
-      "open": "m.border_deploy_rest",
-      "walled": "m.tile_raider_setup"
+      "open": "scenario.opposed_markers",
+      "walled": "scenario.variable_objective"
     },
     "pages": [
       147
@@ -903,8 +903,8 @@
     "expected": {
       "total": 6,
       "chooser": null,
-      "open": "m.presence_setup",
-      "walled": "m.tile_ranked_setup"
+      "open": "scenario.open_presence",
+      "walled": "scenario.ranked_departures"
     },
     "pages": [
       147
@@ -925,8 +925,8 @@
     "expected": {
       "total": 7,
       "chooser": null,
-      "open": "m.presence_setup",
-      "walled": "m.tile_ranked_setup"
+      "open": "scenario.open_presence",
+      "walled": "scenario.ranked_departures"
     },
     "pages": [
       147
@@ -947,8 +947,8 @@
     "expected": {
       "total": 8,
       "chooser": null,
-      "open": "m.sabotage_setup",
-      "walled": "m.relic_layout"
+      "open": "scenario.structure_destruction",
+      "walled": "scenario.defended_marker"
     },
     "pages": [
       147
@@ -969,8 +969,8 @@
     "expected": {
       "total": 9,
       "chooser": null,
-      "open": "m.sabotage_setup",
-      "walled": "m.relic_layout"
+      "open": "scenario.structure_destruction",
+      "walled": "scenario.defended_marker"
     },
     "pages": [
       147

@@ -1,0 +1,352 @@
+[
+  {
+    "rule": "m.dice_read_expression",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "faces": [
+        2,
+        6
+      ],
+      "form": "sum"
+    },
+    "expected": 8
+  },
+  {
+    "rule": "m.dice_read_expression",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "faces": [
+        2,
+        6
+      ],
+      "form": "separate"
+    },
+    "expected": [
+      2,
+      6
+    ]
+  },
+  {
+    "rule": "m.dice_read_expression",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "faces": [
+        5
+      ]
+    },
+    "expected": 5
+  },
+  {
+    "rule": "m.dice_modify_result",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "result": 2,
+      "modifier": 1,
+      "divisor": 2,
+      "rounding": "up"
+    },
+    "expected": 2
+  },
+  {
+    "rule": "m.dice_modify_result",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "result": 2,
+      "modifier": 1,
+      "divisor": 2,
+      "rounding": "down"
+    },
+    "expected": 1
+  },
+  {
+    "rule": "m.dice_natural_face",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "face": 1,
+      "modifier": 4,
+      "one_always_fails": true
+    },
+    "expected": {
+      "natural": 1,
+      "modified": 5,
+      "automatic_failure": true
+    }
+  },
+  {
+    "rule": "m.dice_direction",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "marked": true,
+      "degrees": 75
+    },
+    "expected": {
+      "marked": true,
+      "direction_degrees": 75
+    }
+  },
+  {
+    "rule": "m.dice_direction",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "marked": false,
+      "degrees": 75
+    },
+    "expected": {
+      "marked": false,
+      "direction_degrees": 75
+    }
+  },
+  {
+    "rule": "m.dice_three",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "face": 1
+    },
+    "expected": 1
+  },
+  {
+    "rule": "m.dice_three",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "face": 2
+    },
+    "expected": 1
+  },
+  {
+    "rule": "m.dice_three",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "face": 3
+    },
+    "expected": 2
+  },
+  {
+    "rule": "m.dice_three",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "face": 4
+    },
+    "expected": 2
+  },
+  {
+    "rule": "m.dice_three",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "face": 5
+    },
+    "expected": 3
+  },
+  {
+    "rule": "m.dice_three",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "face": 6
+    },
+    "expected": 3
+  },
+  {
+    "rule": "m.paired_dice_index",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "first": 6,
+      "second": 1
+    },
+    "expected": 61
+  },
+  {
+    "rule": "m.reroll",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "faces": [
+        4,
+        5
+      ],
+      "replacements": [
+        null,
+        1
+      ],
+      "form": "sum",
+      "already_rerolled": []
+    },
+    "expected": {
+      "accepted": false,
+      "faces": [
+        4,
+        5
+      ],
+      "result": 9,
+      "rerolled": []
+    }
+  },
+  {
+    "rule": "m.reroll",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "faces": [
+        4,
+        5
+      ],
+      "replacements": [
+        1,
+        2
+      ],
+      "form": "sum",
+      "already_rerolled": []
+    },
+    "expected": {
+      "accepted": true,
+      "faces": [
+        1,
+        2
+      ],
+      "result": 3,
+      "rerolled": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.reroll",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "faces": [
+        4,
+        5
+      ],
+      "replacements": [
+        2,
+        null
+      ],
+      "form": "separate",
+      "already_rerolled": [
+        0
+      ]
+    },
+    "expected": {
+      "accepted": false,
+      "faces": [
+        4,
+        5
+      ],
+      "result": [
+        4,
+        5
+      ],
+      "rerolled": [
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.reroll",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "faces": [
+        4,
+        5
+      ],
+      "replacements": [
+        2,
+        null
+      ],
+      "form": "separate",
+      "already_rerolled": [
+        1
+      ]
+    },
+    "expected": {
+      "accepted": true,
+      "faces": [
+        2,
+        5
+      ],
+      "result": [
+        2,
+        5
+      ],
+      "rerolled": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.settle_rule_dispute",
+    "pages": [
+      8,
+      10
+    ],
+    "inputs": {
+      "interpretations": {
+        "a": "left",
+        "b": "right"
+      },
+      "agreed": "centre"
+    },
+    "expected": {
+      "interpretation": "centre"
+    }
+  },
+  {
+    "rule": "m.settle_rule_dispute",
+    "pages": [
+      8,
+      10
+    ],
+    "inputs": {
+      "interpretations": {
+        "a": "left",
+        "b": "right"
+      },
+      "rounds": [
+        {
+          "a": 1,
+          "b": 4
+        }
+      ]
+    },
+    "expected": {
+      "interpretation": "right",
+      "winner": "b"
+    }
+  }
+]

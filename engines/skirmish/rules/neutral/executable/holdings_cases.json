@@ -2069,5 +2069,178 @@
       "contract_ends_on_loss": true,
       "waive_support_cap_and_standing": false
     }
+  },
+  {
+    "rule": "m.campaign_market_access",
+    "pages": [
+      117,
+      118,
+      163
+    ],
+    "inputs": {
+      "classification": 1,
+      "market": "primary"
+    },
+    "expected": {
+      "access": "ordinary",
+      "procedure": null
+    }
+  },
+  {
+    "rule": "m.campaign_market_access",
+    "pages": [
+      117,
+      118,
+      163
+    ],
+    "inputs": {
+      "classification": 1,
+      "market": "secondary"
+    },
+    "expected": {
+      "access": "restricted",
+      "procedure": "m.market_cross_access"
+    }
+  },
+  {
+    "rule": "m.campaign_market_access",
+    "pages": [
+      117,
+      118,
+      163
+    ],
+    "inputs": {
+      "classification": 2,
+      "market": "primary"
+    },
+    "expected": {
+      "access": "restricted",
+      "procedure": "m.market_cross_access"
+    }
+  },
+  {
+    "rule": "m.campaign_market_access",
+    "pages": [
+      117,
+      118,
+      163
+    ],
+    "inputs": {
+      "classification": 2,
+      "market": "secondary"
+    },
+    "expected": {
+      "access": "ordinary",
+      "procedure": null
+    }
+  },
+  {
+    "rule": "m.campaign_shared_accounting",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "participants": [
+        "a",
+        "b"
+      ],
+      "dedicated_organizer": false,
+      "private_objectives": true
+    },
+    "expected": {
+      "applies": true,
+      "own_roster_and_holdings": [
+        "a",
+        "b"
+      ],
+      "private_objectives": true,
+      "narrative_scenario": false
+    }
+  },
+  {
+    "rule": "m.campaign_shared_accounting",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "participants": [
+        "a",
+        "b"
+      ],
+      "dedicated_organizer": true,
+      "private_objectives": true
+    },
+    "expected": {
+      "applies": false
+    }
+  },
+  {
+    "rule": "m.patrol_territory_distinction",
+    "pages": [
+      114,
+      152
+    ],
+    "inputs": {
+      "holdings": {
+        "a": 2,
+        "b": 2,
+        "p": 1
+      },
+      "patrols": [
+        "p"
+      ]
+    },
+    "expected": {
+      "ordinary": null,
+      "patrol_award": "p"
+    }
+  },
+  {
+    "rule": "m.patrol_territory_distinction",
+    "pages": [
+      114,
+      152
+    ],
+    "inputs": {
+      "holdings": {
+        "a": 3,
+        "b": 2,
+        "p": 1
+      },
+      "patrols": [
+        "p"
+      ]
+    },
+    "expected": {
+      "ordinary": "a",
+      "patrol_award": null
+    }
+  },
+  {
+    "rule": "m.patrol_territory_distinction",
+    "pages": [
+      114,
+      152
+    ],
+    "inputs": {
+      "holdings": {
+        "a": 2,
+        "b": 2,
+        "p": 1,
+        "q": 1
+      },
+      "patrols": [
+        "p",
+        "q"
+      ]
+    },
+    "expected": {
+      "ordinary": null,
+      "unresolved": "multiple_patrols",
+      "eligible_patrols": [
+        "p",
+        "q"
+      ]
+    }
   }
 ]

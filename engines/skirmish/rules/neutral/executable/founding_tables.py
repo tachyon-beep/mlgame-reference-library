@@ -5,6 +5,12 @@ from .cachebattle import _flag
 from .checks import _records
 
 
+STANDARD_TRAINEE_PROFILES = {
+    f"m.roster_{roster}_founding_prices": f"m.roster_standard_{roster}_profiles"
+    for roster in "abcdef"
+}
+
+
 def role_profile(parameters):
     def lookup(role):
         return deepcopy(parameters[role])
@@ -23,9 +29,9 @@ def skill_access(key,parameters):
     return lookup
 
 
-def price_query(parameters):
+def price_query(parameters, trainee_restrictions=None):
     def check(category, item_id, funds, owned_hosts=(), owner_role=None, already_owned=0,
-              conflicting_attachment=False):
+              conflicting_attachment=False, campaign_advancements=0):
         matches=[r for r in parameters[category] if r["item_id"]==item_id]
         if len(matches)!=1:
             raise ValueError("Choose one of the offers in the specified category")
@@ -34,6 +40,13 @@ def price_query(parameters):
         price=_count(row["credits"])
         if price>_count(funds):
             reasons.append("insufficient_funds")
+        if trainee_restrictions is not None and owner_role == "trainee":
+            access = trainee_restrictions
+            if category not in access["weapon_categories"] + access["wargear_categories"]:
+                reasons.append("trainee_category_restricted")
+            if (_count(campaign_advancements) == 0
+                    and price > access["item_cost_cap_before_first_campaign_advancement"]):
+                reasons.append("unadvanced_trainee_item_cost_cap")
         if "requires_host" in row and row["requires_host"] not in owned_hosts:
             reasons.append("missing_host")
         if "eligible_owner_roles" in row and owner_role not in row["eligible_owner_roles"]:
@@ -59,7 +72,8 @@ def flexible(parameters):
 
 
 RULES={}
-for record in _records():
+records_by_id = {record['id']: record for record in _records()}
+for record in records_by_id.values():
     key=record['id']
     params=record.get('parameters',{})
     if key.startswith("m.roster_standard_") and key.endswith("_profiles") or key in (
@@ -69,6 +83,9 @@ for record in _records():
             "m.contact_roster_skill_groups","m.ranked_roster_skill_groups","m.ritual_roster_skills","m.patrol_skill_matrix"):
         RULES[key]=skill_access(key,params)
     elif key.endswith("_founding_prices") or key=="m.ritual_roster_prices":
-        RULES[key]=price_query(params)
+        profile_id = STANDARD_TRAINEE_PROFILES.get(key)
+        restrictions = (records_by_id[profile_id]["parameters"]["trainee"]["equipment_restrictions"]
+                        if profile_id is not None else None)
+        RULES[key] = price_query(params, restrictions)
     elif key=="m.flexible_roster_profiles":
         RULES[key]=flexible(params)

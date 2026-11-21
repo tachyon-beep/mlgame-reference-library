@@ -2931,5 +2931,78 @@
         }
       ]
     }
+  },
+  {
+    "rule": "m.field_event_dread",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "industrial",
+      "window": "panic_check",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "penalty": 2
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_dread",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "unstable_mind",
+      "window": "failed_panic_check",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "impairment": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_dread",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "vegetation",
+      "window": "activation_start_or_end_within_three_inches_of_plant",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "panic_check": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_dread",
+    "pages": [
+      314
+    ],
+    "inputs": {
+      "environment": "abyss",
+      "window": "failed_panic_check_within_half_inch_of_edge",
+      "facts": {}
+    },
+    "expected": {
+      "operations": [
+        {
+          "check": "t.resolve",
+          "fail": "jump_into_abyss"
+        }
+      ]
+    }
   }
 ]

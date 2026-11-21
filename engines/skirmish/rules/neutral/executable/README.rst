@@ -39,3 +39,10 @@ For a two-market enterprise, list the owner's card keys (suit initial and rank, 
 Both markets have page-indexed offers with neutral item keys. Row numbers start at one on each printed page. A variable price takes the base item price or the requisite dice as additional inputs::
 
     python3 -m rules.neutral.executable run m.market_list_226 '{"row":6,"roster":"roster_105"}'
+
+A separately sold load on page 225 identifies its host with ``requires_host_profile`` and names the attack options it unlocks. For example, row 13 costs 10 currency and unlocks the penetration mode of the repeating sidearm. These two commands follow that purchase through to its short-range profile::
+
+    python3 -m rules.neutral.executable run m.market_list_225 '{"row":13}'
+    python3 -m rules.neutral.executable run m.profile_catalogue_burst '{"mode":"penetration","distance_inches":4}'
+
+For page 230 rows 35 and 36 the market gives a price but the corresponding page 56 host table has no row for that load. The quotation reports this in ``mode_status``. A caller can record the purchase and leave attack resolution open.

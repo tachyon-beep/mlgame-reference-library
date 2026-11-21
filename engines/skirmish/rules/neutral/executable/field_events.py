@@ -39,12 +39,24 @@ def discard(event, completed_rounds, face=None):
     return {"remove_generated_effects":retire,"generate_replacement_immediately":retire}
 
 
+_DREAD_LEGACY_WINDOWS = {
+    "nerve_test": "panic_check",
+    "failed_nerve": "failed_panic_check",
+    "failed_nerve_within_half_inch_of_edge": "failed_panic_check_within_half_inch_of_edge",
+    "activation_start_or_end_within_three_of_plant": "activation_start_or_end_within_three_inches_of_plant",
+}
+
+
 def transition(key):
     def apply(environment, window, facts):
         if environment not in ENVIRONMENTS:
             raise ValueError("Unknown environment")
         if key == "m.field_event_rain" and window == "before_discard":
             window = "end_phase_before_discard_check"
+        legacy_plant_prompt = False
+        if key == "m.field_event_dread":
+            legacy_plant_prompt = window == "activation_start_or_end_within_three_of_plant"
+            window = _DREAD_LEGACY_WINDOWS.get(window, window)
         spec=RECORDS[key]["parameters"]
         candidates=[r for r in spec["transitions"] if r["window"]==window and
                     r.get("environment",environment)==environment]
@@ -54,7 +66,10 @@ def transition(key):
             if row["name"] in replaced:
                 continue
             if all(facts.get(name)==value for name,value in row.get("when",{}).items()):
-                ops.append(deepcopy(row["emit"]))
+                operation = deepcopy(row["emit"])
+                if legacy_plant_prompt and "panic_check" in operation:
+                    operation["nerve_test"] = operation.pop("panic_check")
+                ops.append(operation)
         return {"operations":ops}
     return apply
 

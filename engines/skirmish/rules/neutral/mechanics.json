@@ -2063,20 +2063,20 @@
           [
             4,
             5,
-            "m.border_deploy_rest",
-            "m.tile_raider_setup"
+            "scenario.opposed_markers",
+            "scenario.variable_objective"
           ],
           [
             6,
             7,
-            "m.presence_setup",
-            "m.tile_ranked_setup"
+            "scenario.open_presence",
+            "scenario.ranked_departures"
           ],
           [
             8,
             9,
-            "m.sabotage_setup",
-            "m.relic_layout"
+            "scenario.structure_destruction",
+            "scenario.defended_marker"
           ]
         ]
       },
@@ -6008,7 +6008,7 @@
       "check": null,
       "effect": "A side with its own intact marker and at least one unit present that is not incapacitated wins. If both objectives were disabled the result is a draw.",
       "exceptions": [
-        "Voluntary withdrawal gives the opponent a win and credits its commander with the opposing objective. Other unmatched result combinations are unspecified."
+        "Voluntary withdrawal gives the opponent a win and awards its commander the opposing objective. Other unmatched result combinations are unspecified."
       ],
       "refs": [
         "m.border_objective",
@@ -8461,7 +8461,7 @@
     },
     {
       "id": "m.card_basic_charge_cost",
-      "label": "Change charging to a basic action with a contact accuracy penalty",
+      "label": "Allow a once-per-activation charge with a contact accuracy penalty",
       "pages": [
         6,
         427
@@ -8473,7 +8473,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Until the final phase, friendly fighters may charge as a basic action costing one slot. A fighter that performs that charge suffers a one-step worsening of its contact accuracy until the final phase.",
+      "effect": "Until the final phase, a friendly unit can charge with a once-per-activation action costing one slot. A unit taking this option worsens its contact accuracy by one step until that phase.",
       "exceptions": [
         "The penalty applies to the fighter that performed the discounted action, not to everyone when the card is played."
       ],
@@ -11946,7 +11946,7 @@
       ],
       "choice": "Assign the card to one friendly unit.",
       "check": null,
-      "effect": "For the rest of the battle, give its items the automatic-reload property. A profile already bearing the nonreloadable scarce property instead loses that property without receiving automatic reload from this card.",
+      "effect": "For the rest of this battle, give the selected unit’s items automatic reload. For a profile bearing the nonreloadable-supply property, remove that property for the battle and omit automatic reload for that profile.",
       "exceptions": [],
       "refs": [
         "t.tactical_card",
@@ -13863,7 +13863,7 @@
       ],
       "choice": null,
       "check": "Roll D3 for each qualifying bonus.",
-      "effect": "Both sides gain one standing. Add D3 + 1 for the attacker if it recovered at least ten markers. Add D3 + 1 for the defender if the transport moved off the far edge before the attacker could gather ten.",
+      "effect": "Award both sides one standing. The attacker earns another D3 + 1 for recovering ten or more markers. The defender earns another D3 + 1 if the transport exited at the far edge while the attacker’s count was below ten.",
       "exceptions": [],
       "refs": [
         "t.standing_score",
@@ -14410,7 +14410,7 @@
     {
       "id": "m.centre_spot_points",
       "label": "Award objective points for an opposing casualty",
-      "timing": "When an opposing unit is taken out of action in the centre-spotting encounter.",
+      "timing": "When the opposing side suffers a casualty removal in the centre-spotting encounter.",
       "actor": "t.side",
       "conditions": [],
       "choice": null,
@@ -16287,7 +16287,7 @@
       ],
       "actor": "t.side",
       "conditions": [
-        "An allied line member or trainee took an enemy out of action with a contact attack or finishing action."
+        "An allied line member or trainee caused an enemy casualty with a contact attack or finishing action."
       ],
       "choice": null,
       "check": "Draw one eligible member at random, then roll a D6.",
@@ -16861,7 +16861,7 @@
       ],
       "choice": null,
       "check": "Roll D6.",
-      "effect": "Use the profile’s six outcomes. One makes an immediate visible ranged attack up to twelve inches, moving a hit enemy or obstacle D3 inches. Two is a maintained basic action adding ignition to a carried ranged item. Three is a double action limiting everyone within twelve inches to one action on activation for the rest of this round. Four forces an enemy within eighteen inches to test supply for a chosen weapon. Five forces an enemy within eighteen inches to check panic at minus three. Six grants the maintained movement and accuracy enhancement.",
+      "effect": "Use the profile’s six outcomes. One makes an immediate visible ranged attack up to twelve inches, moving a hit enemy or obstacle D3 inches. Two is a maintained once-per-activation action adding ignition to a carried ranged item. Three is a double action limiting everyone within twelve inches to one action on activation for the rest of this round. Four forces an enemy within eighteen inches to test supply for a chosen weapon. Five forces an enemy within eighteen inches to check panic at minus three. Six grants the maintained movement and accuracy enhancement.",
       "exceptions": [],
       "refs": [
         "m.companion_profile_power_linked_feline",
@@ -18793,7 +18793,11 @@
       "label": "Select a faction-conflict battle from two dice",
       "pages": [
         208,
-        372
+        223,
+        372,
+        374,
+        376,
+        378
       ],
       "actor": "t.participant",
       "timing": "After assigning each side its battle allegiance.",
@@ -18803,12 +18807,51 @@
       "choice": null,
       "check": "Roll and total two dice.",
       "effect": "Totals two or three and ten through twelve allow any encounter. Four or five requires bystander collection. Six or seven offers either the quick raid or witnessed-removal encounter. Eight or nine requires area clearance. The side representing the currently leading faction chooses when the table allows a choice.",
-      "exceptions": [],
+      "exceptions": [
+        "In the four-faction variant, the faction with the most wins during the previous week holds scenario choice. When the result presents a choice, the source does not identify a participating chooser if both or neither side represent that faction."
+      ],
       "refs": [
         "m.campaign_encounter_select",
-        "m.conflict_battle_roles"
+        "m.conflict_battle_roles",
+        "m.conflict_four_factions"
       ],
-      "context": "scarcity_campaign"
+      "context": "scarcity_campaign",
+      "parameters": {
+        "bands": [
+          {
+            "min": 2,
+            "max": 3,
+            "choice": "any"
+          },
+          {
+            "min": 4,
+            "max": 5,
+            "encounters": [
+              "scenario.bystander_collection"
+            ]
+          },
+          {
+            "min": 6,
+            "max": 7,
+            "encounters": [
+              "scenario.quick_raid",
+              "scenario.witnessed_removal"
+            ]
+          },
+          {
+            "min": 8,
+            "max": 9,
+            "encounters": [
+              "scenario.area_clearance"
+            ]
+          },
+          {
+            "min": 10,
+            "max": 12,
+            "choice": "any"
+          }
+        ]
+      }
     },
     {
       "id": "m.conflict_extra_crew",
@@ -20835,7 +20878,7 @@
       "conditions": [
         "This side uses the native contact-conversion roster."
       ],
-      "choice": "Choose one of the two commander types for the single command position. Recruit eligible roles at the listed costs. The deputy and regular line recruit may buy early-generation status for 45 additional credits at recruitment.",
+      "choice": "Choose one of the two commander types for the single command position. Recruit eligible roles at the listed costs. The deputy and regular line recruit may buy early-generation status for 45 additional currency units at recruitment.",
       "check": null,
       "effect": "The later-generation commander is always an ability user and chooses one primary skill or unlicensed status. The early-generation commander and deputy each choose one primary skill. Give the fixed and upgraded early-generation handling forms the extra-carriage ability. The heavy line member always has the recovery-improvement skill, can carry only contact weapons and can take only armour as other gear. Its generation adds no separate benefit. Check each recruit’s issued gear and weapon classes below.",
       "exceptions": [
@@ -21427,7 +21470,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Allow a fourth carried weapon and attacks with up to three eligible contact weapons or sidearms. If equipped with a cumbersome ranged weapon, shooting it takes a basic action instead of a double action. Otherwise add one attack to the profile, made unarmed with the natural-six wound damage property.",
+      "effect": "Allow a fourth carried weapon and attacks with up to three eligible contact weapons or sidearms. If equipped with a cumbersome ranged weapon, shooting it takes a once-per-activation action instead of a double action. Otherwise add one attack to the profile, made unarmed with the natural-six wound damage property.",
       "exceptions": [
         "The handling trait permits carrying a fourth item. For early-form regular line members, the separate campaign inventory rule limits allocating a newly issued weapon above three. The text does not reconcile those clauses."
       ],
@@ -26810,7 +26853,7 @@
       "check": null,
       "effect": "Each eligible commander or deputy may perform one duty. Resolve duties sequentially in the controller’s chosen order. Available routes include the two market visits, eligible captive transactions and critical care. Additional duties may be granted by enterprise benefits or skills.",
       "exceptions": [
-        "A member in recovery or custody cannot undertake a duty. Apply each route’s own eligibility, including rescue opportunity before captive disposal and qualified critical injury this battle for a medical escort."
+        "A member in custody or marked absent for injury cannot undertake a duty. Apply each route’s own eligibility, including a rescue opportunity before captive disposal and a qualifying critical injury in this battle for a medical escort."
       ],
       "refs": [
         "m.market_cross_access",
@@ -28315,7 +28358,7 @@
       "check": null,
       "effect": "Each other unit within 6 inches may take only a single action during its activation.",
       "exceptions": [
-        "The source gives neither an expiry point nor a rule for reevaluating distance after movement. A transferred device has the usual first-use reasoning check for its new bearer; on failure they must wait until their next game to try again."
+        "Duration and the effect of subsequent movement on eligibility are unspecified. After a transfer, the new bearer makes the usual reasoning check on first use. Failure defers that bearer’s next attempt until their next battle."
       ],
       "refs": [
         "t.double_action",
@@ -28502,7 +28545,7 @@
       "actor": "t.unit",
       "timing": "At battle end.",
       "conditions": [
-        "A bearer took part in the battle and was neither removed as a casualty nor seriously injured."
+        "The bearer participated in the battle and was neither incapacitated nor removed as a casualty."
       ],
       "choice": null,
       "check": "Roll 4D6.",
@@ -28530,7 +28573,7 @@
       ],
       "choice": "Select the commander or a deputy to hold the single controller shared by every such bearer.",
       "check": null,
-      "effect": "Apply the linked dose’s four skills to each bearer and its random-target property to all their weapon profiles. Unless engaged or seriously injured, a bearer must spend at least one action moving toward the nearest enemy or charge a visible enemy in range. In the designated officer’s group activation, bearers anywhere on the board are eligible up to the ordinary group-size limit.",
+      "effect": "Apply the linked dose’s four skills to each bearer and its random-target property to all their weapon profiles. A bearer who is neither engaged nor incapacitated must use at least one action to move toward the nearest enemy or charge a visible enemy in range. In the designated officer’s group activation, bearers anywhere on the board are eligible up to the ordinary group-size limit.",
       "exceptions": [
         "The continuous-effect wording does not say when to count a wearer as having used a dose for the separate post-battle side-effect test."
       ],
@@ -29018,13 +29061,16 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the ordinary roster list, enforce the pack budget and roster-size bounds, and optionally designate up to the listed number of line members as specialists. Hired units do not count toward the minimum. Hired units and support personnel count toward the maximum. Each support member requires a model and unit card. Start with the listed reputation, zero wealth and the corresponding support cap.",
-      "exceptions": [],
+      "effect": "Use the ordinary roster list, enforce the pack budget and roster-size bounds, and optionally designate up to the listed number of line members as specialists. Hired units do not count toward the minimum. Hired units and support personnel count toward the maximum. Each support member requires a model and unit card. Start with the listed standing, zero wealth and the corresponding support cap.",
+      "exceptions": [
+        "The general page 320 minimum counts ordinary roster members and excludes support. The example packs name temporary hires as excluded from the minimum without addressing support there. If including support would meet the pack minimum, identify which reading governs. Use each pack’s own support cap."
+      ],
       "refs": [
         "m.roster_budget",
         "t.founding_list"
       ],
       "pages": [
+        320,
         324
       ],
       "context": "standalone_event",
@@ -29472,7 +29518,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Update post-game records alongside capture checks. For a tie at the top, rank by higher reputation first and then by higher accumulated wealth. Wealth for this comparison starts at zero and grows through scenario rewards. Lower-ranked ties may stand.",
+      "effect": "Update each side’s standing and territory size alongside capture checks. For a tie at the top, rank by higher standing first and then by higher accumulated wealth. Wealth for this comparison starts at zero and grows through scenario rewards. Lower-ranked ties may stand.",
       "exceptions": [],
       "refs": [
         "m.event_scoring",
@@ -29679,7 +29725,7 @@
       "conditions": [
         "The retiring side attacks. One or more participants or the campaign organizer may defend."
       ],
-      "choice": "Use the entire attacking roster, including members in recovery and support members.",
+      "choice": "Use the entire attacking roster, including support members and those marked absent for injury.",
       "check": null,
       "effect": "In two-player play the defender randomly draws ten units. In multiplayer play each defender randomly draws five. Reserve the remainder. Defenders deploy more than 12 inches from the approach and more than 3 inches from already deployed units. Attackers deploy within 3 inches of the approach edge.",
       "exceptions": [
@@ -30382,7 +30428,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the listed profile with a club, an item treated as a club or unarmed attacks. It cannot be suppressed, passes composure checks and ignores all injury faces except removal, which incapacitates it instead. An incapacitated unit stands in recovery and does nothing more. Only a finisher against it while incapacitated removes it. Burning never causes automatic panic and it cannot extinguish itself. One action per activation. Roll 2D6 movement, treating contact as a charge and attacking immediately. Replace enemies it removes with converted units in the final phase.",
+      "effect": "Use the listed profile with a club, an item treated as a club or unarmed attacks. It cannot be suppressed, passes composure checks and ignores all injury faces except removal, which incapacitates it instead. During the recovery step, an incapacitated unit stands up and takes no further action at that time. Only a finisher against it while incapacitated removes it. Burning never causes automatic panic and it cannot extinguish itself. One action per activation. Roll 2D6 movement, treating contact as a charge and attacking immediately. Replace enemies it removes with converted units in the final phase.",
       "exceptions": [],
       "refs": [
         "m.field_environment_generate",
@@ -31387,7 +31433,7 @@
         "transitions": [
           {
             "name": "test",
-            "window": "nerve_test",
+            "window": "panic_check",
             "emit": {
               "penalty": 2
             }
@@ -31402,7 +31448,7 @@
           },
           {
             "name": "mind",
-            "window": "failed_nerve",
+            "window": "failed_panic_check",
             "emit": {
               "impairment": true
             },
@@ -31410,15 +31456,15 @@
           },
           {
             "name": "plant",
-            "window": "activation_start_or_end_within_three_of_plant",
+            "window": "activation_start_or_end_within_three_inches_of_plant",
             "emit": {
-              "nerve_test": true
+              "panic_check": true
             },
             "environment": "vegetation"
           },
           {
             "name": "abyss",
-            "window": "failed_nerve_within_half_inch_of_edge",
+            "window": "failed_panic_check_within_half_inch_of_edge",
             "emit": {
               "check": "t.resolve",
               "fail": "jump_into_abyss"
@@ -32865,7 +32911,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "For each such deletion, immediately collect half the deleted unit’s value rounded upward to a multiple of five credits.",
+      "effect": "For each deletion, immediately collect half the deleted unit’s currency value, rounding up to the next multiple of five when necessary.",
       "exceptions": [],
       "refs": [
         "m.asset_roster_sequence",
@@ -32934,7 +32980,7 @@
       "conditions": [
         "This side uses the flexible founding list."
       ],
-      "choice": "For 30 credits give any unit one of the six ordinary roster affiliations. Different units may choose different origins, in any combination.",
+      "choice": "For 30 currency units give any unit one of the six ordinary roster affiliations. Different units may choose different origins, in any combination.",
       "check": null,
       "effect": "The unit may purchase entries from the matching ordinary roster equipment list at its listed prices, including rare and exclusive entries. The commander and deputies may also purchase status items and companion creatures associated with their own origin.",
       "exceptions": [],
@@ -40707,7 +40753,7 @@
       ],
       "choice": "If several crew members have this replacement, the controller chooses their activation order.",
       "check": null,
-      "effect": "The bearer must activate before crew members without this replacement. For taking an enemy commander or deputy out of action gain one additional experience.",
+      "effect": "The bearer must activate before crew members without this replacement. It gains one additional experience when it removes an enemy commander or deputy as a casualty.",
       "exceptions": [],
       "refs": [
         "m.conversion_injury_substitute",
@@ -42411,7 +42457,10 @@
             "row": 1,
             "item": "automatic_rifle",
             "category": "basic",
-            "profile": "m.profile_catalogue_long_burst_options"
+            "profile": "m.profile_catalogue_long_burst_options",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 55,
@@ -42420,7 +42469,10 @@
             "row": 2,
             "item": "bolt_rifle",
             "category": "basic",
-            "profile": "m.profile_catalogue_long_high_damage_options"
+            "profile": "m.profile_catalogue_long_high_damage_options",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 70,
@@ -42429,7 +42481,11 @@
             "row": 3,
             "item": "close_scatter_kit",
             "category": "basic",
-            "profile": "m.profile_catalogue_mixed_area_eight_modes"
+            "profile": "m.profile_catalogue_mixed_area_eight_modes",
+            "included_modes": [
+              "repeating displacement",
+              "variable wound template"
+            ]
           },
           {
             "price": 30,
@@ -42438,7 +42494,10 @@
             "row": 4,
             "item": "close_scatter_ignition",
             "category": "basic",
-            "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes"
+            "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes",
+            "unlocks_modes": [
+              "burning"
+            ]
           },
           {
             "price": 15,
@@ -42447,7 +42506,10 @@
             "row": 5,
             "item": "light_rifle",
             "category": "basic",
-            "profile": "m.profile_catalogue_long_easy_supply"
+            "profile": "m.profile_catalogue_long_easy_supply",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 10,
@@ -42456,7 +42518,10 @@
             "row": 6,
             "item": "salvaged_automatic_rifle",
             "category": "basic",
-            "profile": "m.profile_catalogue_long_reduced_supply_burst"
+            "profile": "m.profile_catalogue_long_reduced_supply_burst",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 15,
@@ -42465,7 +42530,10 @@
             "row": 7,
             "item": "short_scattergun",
             "category": "basic",
-            "profile": "m.profile_catalogue_compact_multi_hit"
+            "profile": "m.profile_catalogue_compact_multi_hit",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 30,
@@ -42474,7 +42542,11 @@
             "row": 8,
             "item": "scattergun_kit",
             "category": "basic",
-            "profile": "m.profile_catalogue_mixed_spread_supply"
+            "profile": "m.profile_catalogue_mixed_spread_supply",
+            "included_modes": [
+              "solid",
+              "spread"
+            ]
           },
           {
             "price": 20,
@@ -42483,7 +42555,10 @@
             "row": 9,
             "item": "scatter_tracking",
             "category": "basic",
-            "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
+            "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+            "unlocks_modes": [
+              "long-band displacement"
+            ]
           },
           {
             "price": 15,
@@ -42492,7 +42567,10 @@
             "row": 10,
             "item": "scatter_ignition",
             "category": "basic",
-            "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
+            "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+            "unlocks_modes": [
+              "burning damage"
+            ]
           },
           {
             "price": 10,
@@ -42501,7 +42579,10 @@
             "row": 11,
             "item": "thrown_blades",
             "category": "basic",
-            "profile": "m.profile_catalogue_strength_scaled_direct_injury"
+            "profile": "m.profile_catalogue_strength_scaled_direct_injury",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 10,
@@ -42510,7 +42591,10 @@
             "row": 12,
             "item": "automatic_sidearm",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_burst"
+            "profile": "m.profile_catalogue_burst",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 10,
@@ -42519,7 +42603,10 @@
             "row": 13,
             "item": "sidearm_fragment_load",
             "category": "sidearm",
-            "requires_host_profile": "m.profile_catalogue_burst"
+            "requires_host_profile": "m.profile_catalogue_burst",
+            "unlocks_modes": [
+              "penetration"
+            ]
           },
           {
             "price": 10,
@@ -42528,7 +42615,10 @@
             "row": 14,
             "item": "sidearm_stopping_load",
             "category": "sidearm",
-            "requires_host_profile": "m.profile_catalogue_burst"
+            "requires_host_profile": "m.profile_catalogue_burst",
+            "unlocks_modes": [
+              "strength"
+            ]
           },
           {
             "price": 45,
@@ -42537,7 +42627,10 @@
             "row": 15,
             "item": "bolt_sidearm",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_high_damage"
+            "profile": "m.profile_catalogue_high_damage",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 65,
@@ -42546,7 +42639,11 @@
             "row": 16,
             "item": "paired_auto_flame",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_dual"
+            "profile": "m.profile_catalogue_dual",
+            "included_modes": [
+              "primary repeating",
+              "secondary template"
+            ]
           },
           {
             "price": 50,
@@ -42555,7 +42652,11 @@
             "row": 17,
             "item": "paired_auto_plasma",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_dual"
+            "profile": "m.profile_catalogue_dual",
+            "included_modes": [
+              "primary repeating",
+              "secondary high strength"
+            ]
           },
           {
             "price": 110,
@@ -42564,7 +42665,11 @@
             "row": 18,
             "item": "paired_bolt_flame",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_dual"
+            "profile": "m.profile_catalogue_dual",
+            "included_modes": [
+              "primary high damage",
+              "secondary template"
+            ]
           },
           {
             "price": 80,
@@ -42573,7 +42678,11 @@
             "row": 19,
             "item": "paired_bolt_plasma",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_dual"
+            "profile": "m.profile_catalogue_dual",
+            "included_modes": [
+              "primary high damage",
+              "secondary high strength"
+            ]
           },
           {
             "price": 40,
@@ -42582,7 +42691,11 @@
             "row": 20,
             "item": "paired_light_plasma",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_dual"
+            "profile": "m.profile_catalogue_dual",
+            "included_modes": [
+              "primary plentiful",
+              "secondary high strength"
+            ]
           },
           {
             "price": 75,
@@ -42591,7 +42704,10 @@
             "row": 21,
             "item": "flame_sidearm",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_burning"
+            "profile": "m.profile_catalogue_burning",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 10,
@@ -42600,7 +42716,10 @@
             "row": 22,
             "item": "light_sidearm",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_supply"
+            "profile": "m.profile_catalogue_supply",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 30,
@@ -42609,7 +42728,10 @@
             "row": 23,
             "item": "toxin_sidearm",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_injection"
+            "profile": "m.profile_catalogue_injection",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 50,
@@ -42618,7 +42740,11 @@
             "row": 24,
             "item": "plasma_sidearm",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_sidearm_variable_output"
+            "profile": "m.profile_catalogue_sidearm_variable_output",
+            "included_modes": [
+              "lower output",
+              "higher output"
+            ]
           },
           {
             "price": 5,
@@ -42627,7 +42753,10 @@
             "row": 25,
             "item": "salvaged_auto_sidearm",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_sidearm_reduced_supply_burst"
+            "profile": "m.profile_catalogue_sidearm_reduced_supply_burst",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 5,
@@ -42636,7 +42765,10 @@
             "row": 26,
             "item": "light_slug_sidearm",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_sidearm_variable_strength"
+            "profile": "m.profile_catalogue_sidearm_variable_strength",
+            "included_modes": [
+              "standard"
+            ]
           },
           {
             "price": 5,
@@ -42645,7 +42777,10 @@
             "row": 27,
             "item": "expanding_slug",
             "category": "sidearm",
-            "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength"
+            "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength",
+            "unlocks_modes": [
+              "increased strength"
+            ]
           },
           {
             "price": 90,
@@ -42654,7 +42789,10 @@
             "row": 28,
             "item": "restraint_sidearm",
             "category": "sidearm",
-            "profile": "m.profile_catalogue_sidearm_silent_binding"
+            "profile": "m.profile_catalogue_sidearm_silent_binding",
+            "included_modes": [
+              "standard"
+            ]
           }
         ]
       }
@@ -44293,7 +44431,9 @@
       "choice": "Select the item and its printed configuration.",
       "check": "For rare or restricted offers compare the applicable availability score with the listing.",
       "effect": "Use the listed cost and availability class for this offer, including explicit roster-specific rarity adjustments. Each numbered row is one offer. Special ammunition and accessories retain their host restrictions. Apply permitted template precedence and roster equipment limits before assigning purchases.",
-      "exceptions": [],
+      "exceptions": [
+        "Rows 35 and 36 sell two loads for the light slug sidearm. Its page 56 profile has no corresponding electrical or instability mode. The purchase is listed and the attack profile remains unresolved."
+      ],
       "refs": [
         "m.asset_distribute_item",
         "m.market_no_attachment_categories",
@@ -44420,7 +44560,10 @@
             "row": 11,
             "item": "toxin_sidearm_darts",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_injection"
+            "requires_host_profile": "m.profile_catalogue_injection",
+            "unlocks_modes": [
+              "payload delivery"
+            ]
           },
           {
             "price": 10,
@@ -44429,7 +44572,10 @@
             "row": 12,
             "item": "toxin_rifle_darts",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_nine_inch_direct_injury"
+            "requires_host_profile": "m.profile_catalogue_nine_inch_direct_injury",
+            "unlocks_modes": [
+              "delivery"
+            ]
           },
           {
             "price": 30,
@@ -44438,7 +44584,10 @@
             "row": 13,
             "item": "light_rifle_focus",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_long_easy_supply"
+            "requires_host_profile": "m.profile_catalogue_long_easy_supply",
+            "unlocks_modes": [
+              "penetration upgrade"
+            ]
           },
           {
             "price": 30,
@@ -44447,7 +44596,10 @@
             "row": 14,
             "item": "precision_light_focus",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_long_replenished_accuracy"
+            "requires_host_profile": "m.profile_catalogue_long_replenished_accuracy",
+            "unlocks_modes": [
+              "penetration"
+            ]
           },
           {
             "price": 30,
@@ -44456,7 +44608,10 @@
             "row": 15,
             "item": "light_carbine_focus",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_mid_easy_supply_repeat"
+            "requires_host_profile": "m.profile_catalogue_mid_easy_supply_repeat",
+            "unlocks_modes": [
+              "penetration upgrade"
+            ]
           },
           {
             "price": 30,
@@ -44465,7 +44620,10 @@
             "row": 16,
             "item": "short_carbine_focus",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_repeating_supply"
+            "requires_host_profile": "m.profile_catalogue_repeating_supply",
+            "unlocks_modes": [
+              "penetration upgrade"
+            ]
           },
           {
             "price": 30,
@@ -44474,7 +44632,10 @@
             "row": 17,
             "item": "light_sidearm_focus",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_supply"
+            "requires_host_profile": "m.profile_catalogue_supply",
+            "unlocks_modes": [
+              "penetration upgrade"
+            ]
           },
           {
             "price": 30,
@@ -44483,7 +44644,10 @@
             "row": 18,
             "item": "suppression_focus",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_mixed_supply_bands"
+            "requires_host_profile": "m.profile_catalogue_mixed_supply_bands",
+            "unlocks_modes": [
+              "penetrating displacement"
+            ]
           },
           {
             "price": 25,
@@ -44492,7 +44656,10 @@
             "row": 19,
             "item": "scatter_gas",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
+            "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+            "unlocks_modes": [
+              "area condition"
+            ]
           },
           {
             "price": 15,
@@ -44501,7 +44668,10 @@
             "row": 20,
             "item": "scatter_shatter",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
+            "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+            "unlocks_modes": [
+              "fragment area"
+            ]
           },
           {
             "price": 25,
@@ -44510,7 +44680,10 @@
             "row": 21,
             "item": "close_scatter_gas",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes"
+            "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes",
+            "unlocks_modes": [
+              "area condition"
+            ]
           },
           {
             "price": 15,
@@ -44519,7 +44692,10 @@
             "row": 22,
             "item": "close_scatter_shatter",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes"
+            "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes",
+            "unlocks_modes": [
+              "fragment area"
+            ]
           },
           {
             "price": 25,
@@ -44528,7 +44704,10 @@
             "row": 23,
             "item": "short_scatter_gas",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_compact_multi_hit"
+            "requires_host_profile": "m.profile_catalogue_compact_multi_hit",
+            "unlocks_modes": [
+              "area condition"
+            ]
           },
           {
             "price": 15,
@@ -44537,7 +44716,10 @@
             "row": 24,
             "item": "short_scatter_shatter",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_compact_multi_hit"
+            "requires_host_profile": "m.profile_catalogue_compact_multi_hit",
+            "unlocks_modes": [
+              "fragment area"
+            ]
           },
           {
             "price": 25,
@@ -44546,7 +44728,10 @@
             "row": 25,
             "item": "bolt_sidearm_gas",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_high_damage"
+            "requires_host_profile": "m.profile_catalogue_high_damage",
+            "unlocks_modes": [
+              "area condition"
+            ]
           },
           {
             "price": 15,
@@ -44555,7 +44740,10 @@
             "row": 26,
             "item": "bolt_sidearm_shatter",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_high_damage"
+            "requires_host_profile": "m.profile_catalogue_high_damage",
+            "unlocks_modes": [
+              "fragment area"
+            ]
           },
           {
             "price": 25,
@@ -44564,7 +44752,10 @@
             "row": 27,
             "item": "bolt_rifle_gas",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_long_high_damage_options"
+            "requires_host_profile": "m.profile_catalogue_long_high_damage_options",
+            "unlocks_modes": [
+              "area condition"
+            ]
           },
           {
             "price": 15,
@@ -44573,7 +44764,10 @@
             "row": 28,
             "item": "bolt_rifle_shatter",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_long_high_damage_options"
+            "requires_host_profile": "m.profile_catalogue_long_high_damage_options",
+            "unlocks_modes": [
+              "fragment area"
+            ]
           },
           {
             "price": 10,
@@ -44582,7 +44776,10 @@
             "row": 29,
             "item": "automatic_static",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_long_burst_options"
+            "requires_host_profile": "m.profile_catalogue_long_burst_options",
+            "unlocks_modes": [
+              "electrical"
+            ]
           },
           {
             "price": 15,
@@ -44591,7 +44788,10 @@
             "row": 30,
             "item": "automatic_unstable",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_long_burst_options"
+            "requires_host_profile": "m.profile_catalogue_long_burst_options",
+            "unlocks_modes": [
+              "instability"
+            ]
           },
           {
             "price": 10,
@@ -44600,7 +44800,10 @@
             "row": 31,
             "item": "cannon_static",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_nine_inch_displacement"
+            "requires_host_profile": "m.profile_catalogue_nine_inch_displacement",
+            "unlocks_modes": [
+              "electrical"
+            ]
           },
           {
             "price": 15,
@@ -44609,7 +44812,10 @@
             "row": 32,
             "item": "cannon_unstable",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_nine_inch_displacement"
+            "requires_host_profile": "m.profile_catalogue_nine_inch_displacement",
+            "unlocks_modes": [
+              "instability"
+            ]
           },
           {
             "price": 10,
@@ -44618,7 +44824,10 @@
             "row": 33,
             "item": "auto_sidearm_static",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_burst"
+            "requires_host_profile": "m.profile_catalogue_burst",
+            "unlocks_modes": [
+              "electrical"
+            ]
           },
           {
             "price": 15,
@@ -44627,7 +44836,10 @@
             "row": 34,
             "item": "auto_sidearm_unstable",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_burst"
+            "requires_host_profile": "m.profile_catalogue_burst",
+            "unlocks_modes": [
+              "instability"
+            ]
           },
           {
             "price": 10,
@@ -44636,7 +44848,8 @@
             "row": 35,
             "item": "slug_sidearm_static",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength"
+            "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength",
+            "mode_status": "listed_for_sale_without_separate_host_profile_row"
           },
           {
             "price": 15,
@@ -44645,7 +44858,8 @@
             "row": 36,
             "item": "slug_sidearm_unstable",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength"
+            "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength",
+            "mode_status": "listed_for_sale_without_separate_host_profile_row"
           },
           {
             "price": 10,
@@ -44654,7 +44868,10 @@
             "row": 37,
             "item": "precision_static",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy"
+            "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy",
+            "unlocks_modes": [
+              "electrical"
+            ]
           },
           {
             "price": 20,
@@ -44663,7 +44880,10 @@
             "row": 38,
             "item": "precision_unstable",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy"
+            "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy",
+            "unlocks_modes": [
+              "instability"
+            ]
           },
           {
             "price": 10,
@@ -44672,7 +44892,10 @@
             "row": 39,
             "item": "heavy_auto_static",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_long_repeater_options"
+            "requires_host_profile": "m.profile_catalogue_long_repeater_options",
+            "unlocks_modes": [
+              "electrical"
+            ]
           },
           {
             "price": 20,
@@ -44681,7 +44904,10 @@
             "row": 40,
             "item": "heavy_auto_unstable",
             "category": "ammunition",
-            "requires_host_profile": "m.profile_catalogue_long_repeater_options"
+            "requires_host_profile": "m.profile_catalogue_long_repeater_options",
+            "unlocks_modes": [
+              "instability"
+            ]
           },
           {
             "price": 20,
@@ -46408,7 +46634,7 @@
       "check": null,
       "label": "Restrict an opposing senior unit’s activation",
       "timing": "Select an opposing commander or deputy taking part in the battle.",
-      "effect": "It cannot initiate group activations for the rest of the battle. If by battle end it has personally taken at least three enemy units out of action and has not itself been taken out, the holder may claim three standing. Grant the chosen opposing unit the skill that checks an enemy’s resolve before charging it.",
+      "effect": "The chosen opposing unit loses the ability to initiate group activations for the rest of the battle. The holder may claim three standing at battle end if that unit personally caused at least three enemy casualty removals and was never itself removed as a casualty. Give the chosen unit the skill that requires an enemy to check resolve before charging it.",
       "parameters": {
         "assignment_cards": [
           {
@@ -46782,7 +47008,7 @@
       "pages": [
         182
       ],
-      "choice": "Take its basic action and place one hazard marker touching the acting piece.",
+      "choice": "Take the once-per-activation action to place one hazard marker in contact with the acting unit.",
       "check": null,
       "label": "Place a delayed hazard in the opposing start zone",
       "timing": "When a crew member reaches the opposing deployment zone and acts.",
@@ -49647,7 +49873,7 @@
       ],
       "choice": "After the third qualifying action the holder may take the random draw or decline it.",
       "check": null,
-      "effect": "Count actions the carrier completes within 6 inches of the centre. The third plants the objective and makes one random tactics draw available. If the carrier goes out of action earlier, resolve the fragmentation hazard immediately at its position.",
+      "effect": "Count actions the carrier completes within 6 inches of the centre. The third plants the objective and makes one random tactics draw available. If casualty removal interrupts the carrier before that point, resolve the fragmentation hazard immediately at its position.",
       "exceptions": [],
       "refs": [
         "m.campaign_private_draw",
@@ -50129,7 +50355,7 @@
       "actor": "t.participant",
       "conditions": [
         "The participant drew this optional private objective.",
-        "The unit successfully leaps a pit, survives a fall that inflicts damage, or survives interaction with a hazard capable of harming it."
+        "A friendly unit qualifies by clearing a pit in a jump, remaining alive after taking fall damage, or surviving an interaction with a hazard that could damage it."
       ],
       "choice": null,
       "check": null,
@@ -50290,7 +50516,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "The target tests resolve. A pass has no effect. A failure pays the opposing side D3×10 credits. Remove a successfully bribed line member without a casualty. Discard the objective and draw a random tactics card on the first successful bribe.",
+      "effect": "The target tests resolve. A pass has no effect. A failure pays the opposing side D3×10 currency units. Remove a successfully bribed line member without a casualty. Discard the objective and draw a random tactics card on the first successful bribe.",
       "exceptions": [
         "The eligibility sentence includes trainees. The removal sentence names only a line member, leaving the board exit of a successfully bribed trainee unspecified."
       ],
@@ -50520,7 +50746,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "A successful use earns D3 standing. At battle end the stated additional D3 standing checks whether the selected opponent was never seriously injured or taken out of action.",
+      "effect": "Successful placement earns D3 standing. The stated additional D3 standing depends on the opponent’s history at battle end. Check whether that unit avoided both incapacitation and casualty removal throughout the battle.",
       "exceptions": [
         "The action has no explicit test. The word additional suggests an earlier success, but the bonus sentence explicitly tests only the target’s history. If the action never succeeded, its eligibility needs a ruling."
       ],
@@ -50768,7 +50994,7 @@
     {
       "id": "m.private_reverse_line",
       "label": "Switch control of the first removed line member",
-      "timing": "Reveal the first time a friendly line member goes out of action.",
+      "timing": "Reveal on the first casualty removal of a friendly line member.",
       "actor": "t.participant",
       "conditions": [
         "The participant drew this optional private objective.",
@@ -61686,7 +61912,7 @@
       ],
       "choice": null,
       "check": "If this individual caused the protected casualty, roll D3.",
-      "effect": "Award one experience for participating and add the die result for personally taking the protected unit out of action.",
+      "effect": "Award one experience for participating. If this unit personally caused the protected unit’s casualty removal, add the die result.",
       "exceptions": [
         "The individual bonus has no side qualifier."
       ],
@@ -61745,7 +61971,7 @@
       ],
       "choice": null,
       "check": "Roll D6 for the qualifying side.",
-      "effect": "Pay ten times the face to the defender for extraction or to the attacker for taking the protected unit out of action.",
+      "effect": "Pay ten times the die result to the defender for extraction or to the attacker for causing the protected unit’s casualty removal.",
       "exceptions": [
         "An attacking win without the attacker causing removal gives no currency under this clause. Apply campaign-specific reward substitutions when in effect."
       ],
@@ -63186,7 +63412,7 @@
       ],
       "choice": "Select a listed purchase at its local price. A separate ammunition purchase requires the indicated host. The three team hazards are individually priced alternatives.",
       "check": null,
-      "effect": "Charge the listed credits and apply the item’s procedure. A marked weapon costs two slots. An ammunition upgrade does not buy another host or use another weapon slot. Both command emblems cost the same but apply different effects.",
+      "effect": "Charge the listed price and apply the item’s procedure. A marked weapon costs two slots. An ammunition upgrade does not buy another host or use another weapon slot. Both command emblems cost the same but apply different effects.",
       "exceptions": [
         "The burning thrown item has a different noun from the corresponding catalogue entry on page 63. Its 40-credit price is explicit. The profile link is inferred from the matching category and market price.",
         "The directional mail purchase and the starting protection of the three senior roles use the mail subprofile, including its circular-area exception."
@@ -64380,7 +64606,7 @@
       ],
       "timing": "When choosing a replacement after a permanent injury.",
       "conditions": [
-        "The unit sustained a listed injury after being taken out of action."
+        "The unit suffered one of the listed injuries following its removal as a casualty."
       ],
       "choice": "For code 46 choose command or composure. For 51 choose reasoning or resolve. In either case an improved installation restores both.",
       "check": null,
@@ -64839,7 +65065,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Named hires and ordinary short-term auxiliary fighters use their usual hiring rules. A named contract hunter uses the normal capture, casualty, bounty and retention procedures. Support staff limits by reputation are 1 below 5, 2 at 5–9, 3 at 10–14, 4 at 15–19, 5 at 20–24, then one more per further five.",
+      "effect": "Named hires and ordinary short-term auxiliary fighters use their usual hiring rules. A named contract hunter uses the normal capture, casualty, bounty and retention procedures. Support staff limits by standing are 1 below 5, 2 at 5–9, 3 at 10–14, 4 at 15–19, 5 at 20–24, then one more per further five.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_capture_fee",
@@ -65319,7 +65545,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Delete the original unit and lose its carried equipment. Stop counting that unit towards its former role limit. Add the replacement immediately at a rating value of 130 credits and generate its attributes separately.",
+      "effect": "Delete the original unit and lose its carried equipment. Stop counting that unit towards its former role limit. Add the replacement immediately at a roster value of 130 and generate its attributes separately.",
       "exceptions": [],
       "refs": [
         "m.major_rolled_profile",
@@ -65578,7 +65804,7 @@
       "conditions": [
         "The team uses this roster."
       ],
-      "choice": "Buy up to two at 130 credits each.",
+      "choice": "Buy up to two at 130 currency units each.",
       "check": null,
       "effect": "Generate each purchased unit’s characteristics independently, applying the printed randomized profile to each.",
       "exceptions": [],
@@ -65702,7 +65928,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Award one experience for participation. An attacker who personally took a defending fighter out of action gains one more, as does a defender on the board at the end.",
+      "effect": "Award one experience for participation. Award one more to an attacker who personally caused a defending unit’s casualty removal, or to a defender still on the board at battle end.",
       "exceptions": [
         "The attacking bonus is written as an individual qualification, without an explicit per-casualty multiplier. The defender bonus does not require a victory."
       ],
@@ -65877,11 +66103,14 @@
       "timing": "When an order or decision calls for a roll-off.",
       "conditions": [],
       "choice": null,
-      "check": "Each participant rolls a D6; repeat tied results unless the applicable rule specifies otherwise.",
+      "check": "Each participant rolls one D6. Repeat tied results unless the invoking procedure supplies its own tiebreak.",
       "effect": "The highest roller wins the decision.",
-      "exceptions": [],
+      "exceptions": [
+        "When only some participants tie for highest in a winner-only decision, choose whether all participants roll again or just the tied leaders."
+      ],
       "refs": [
-        "m.priority_duel"
+        "m.priority_duel",
+        "m.priority_multiple"
       ],
       "context": "battle_procedure"
     },
@@ -65890,6 +66119,7 @@
       "label": "Founding equipment prices for roster A",
       "pages": [
         96,
+        97,
         98
       ],
       "actor": "t.side",
@@ -65901,7 +66131,8 @@
       "check": null,
       "effect": "Use the listed currency price for one purchase. Included modes are components of that purchase. An option with a required host buys ammunition only. Apply the recruit’s own permissions and the ordinary slot limit. Two-slot entries use two spaces. Marked attachments exclude other marked attachments on the same host.",
       "exceptions": [
-        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option."
+        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option.",
+        "When a trainee receives the item, apply the role’s weapon-class restrictions and the 20-credit ceiling on each individual item until the first campaign advancement. The advancement lifts the price ceiling only."
       ],
       "refs": [
         "m.roster_standard_a_profiles",
@@ -66322,6 +66553,7 @@
       "label": "Founding equipment prices for roster B",
       "pages": [
         96,
+        99,
         100
       ],
       "actor": "t.side",
@@ -66333,7 +66565,8 @@
       "check": null,
       "effect": "Use the listed currency price for one purchase. Included modes are components of that purchase. An option with a required host buys ammunition only. Apply the recruit’s own permissions and the ordinary slot limit. Two-slot entries use two spaces. Marked attachments exclude other marked attachments on the same host.",
       "exceptions": [
-        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option."
+        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option.",
+        "When a trainee receives the item, apply the role’s weapon-class restrictions and the 20-credit ceiling on each individual item until the first campaign advancement. The advancement lifts the price ceiling only."
       ],
       "refs": [
         "m.roster_standard_b_profiles",
@@ -66700,6 +66933,7 @@
       "label": "Founding equipment prices for roster C",
       "pages": [
         96,
+        101,
         102
       ],
       "actor": "t.side",
@@ -66711,7 +66945,8 @@
       "check": null,
       "effect": "Use the listed currency price for one purchase. Included modes are components of that purchase. An option with a required host buys ammunition only. Apply the recruit’s own permissions and the ordinary slot limit. Two-slot entries use two spaces. Marked attachments exclude other marked attachments on the same host.",
       "exceptions": [
-        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option."
+        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option.",
+        "When a trainee receives the item, apply the role’s weapon-class restrictions and the 20-credit ceiling on each individual item until the first campaign advancement. The advancement lifts the price ceiling only."
       ],
       "refs": [
         "m.roster_standard_c_profiles",
@@ -67088,6 +67323,7 @@
       "label": "Founding equipment prices for roster D",
       "pages": [
         96,
+        103,
         104
       ],
       "actor": "t.side",
@@ -67099,7 +67335,8 @@
       "check": null,
       "effect": "Use the listed currency price for one purchase. Included modes are components of that purchase. An option with a required host buys ammunition only. Apply the recruit’s own permissions and the ordinary slot limit. Two-slot entries use two spaces. Marked attachments exclude other marked attachments on the same host.",
       "exceptions": [
-        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option."
+        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option.",
+        "When a trainee receives the item, apply the role’s weapon-class restrictions and the 20-credit ceiling on each individual item until the first campaign advancement. The advancement lifts the price ceiling only."
       ],
       "refs": [
         "m.roster_standard_d_profiles",
@@ -67485,6 +67722,7 @@
       "label": "Founding equipment prices for roster E",
       "pages": [
         96,
+        105,
         106
       ],
       "actor": "t.side",
@@ -67496,7 +67734,8 @@
       "check": null,
       "effect": "Use the listed currency price for one purchase. Included modes are components of that purchase. An option with a required host buys ammunition only. Apply the recruit’s own permissions and the ordinary slot limit. Two-slot entries use two spaces. Marked attachments exclude other marked attachments on the same host.",
       "exceptions": [
-        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option."
+        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option.",
+        "When a trainee receives the item, apply the role’s weapon-class restrictions and the 20-credit ceiling on each individual item until the first campaign advancement. The advancement lifts the price ceiling only."
       ],
       "refs": [
         "m.roster_standard_e_profiles",
@@ -67849,6 +68088,7 @@
       "label": "Founding equipment prices for roster F",
       "pages": [
         96,
+        107,
         108
       ],
       "actor": "t.side",
@@ -67860,7 +68100,8 @@
       "check": null,
       "effect": "Use the listed currency price for one purchase. Included modes are components of that purchase. An option with a required host buys ammunition only. Apply the recruit’s own permissions and the ordinary slot limit. Two-slot entries use two spaces. Marked attachments exclude other marked attachments on the same host.",
       "exceptions": [
-        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option."
+        "A catalogue link identifies the item or profile family. It does not grant every separately priced ammunition option.",
+        "When a trainee receives the item, apply the role’s weapon-class restrictions and the 20-credit ceiling on each individual item until the first campaign advancement. The advancement lifts the price ceiling only."
       ],
       "refs": [
         "m.roster_standard_f_profiles",
@@ -68383,7 +68624,19 @@
           "composure_target": 8,
           "resolve_target": 8,
           "reasoning_target": 9,
-          "starting_protection": "none"
+          "starting_protection": "none",
+          "equipment_restrictions": {
+            "weapon_categories": [
+              "sidearm",
+              "contact"
+            ],
+            "wargear_categories": [
+              "thrown",
+              "protection",
+              "personal equipment"
+            ],
+            "item_cost_cap_before_first_campaign_advancement": 20
+          }
         },
         "line member": {
           "cost": 45,
@@ -68540,7 +68793,19 @@
           "composure_target": 7,
           "resolve_target": 8,
           "reasoning_target": 8,
-          "starting_protection": "none"
+          "starting_protection": "none",
+          "equipment_restrictions": {
+            "weapon_categories": [
+              "sidearm",
+              "contact"
+            ],
+            "wargear_categories": [
+              "thrown",
+              "protection",
+              "personal equipment"
+            ],
+            "item_cost_cap_before_first_campaign_advancement": 20
+          }
         },
         "line member": {
           "cost": 50,
@@ -68697,7 +68962,19 @@
           "composure_target": 9,
           "resolve_target": 8,
           "reasoning_target": 8,
-          "starting_protection": "none"
+          "starting_protection": "none",
+          "equipment_restrictions": {
+            "weapon_categories": [
+              "sidearm",
+              "contact"
+            ],
+            "wargear_categories": [
+              "thrown",
+              "protection",
+              "personal equipment"
+            ],
+            "item_cost_cap_before_first_campaign_advancement": 20
+          }
         },
         "line member": {
           "cost": 50,
@@ -68854,7 +69131,19 @@
           "composure_target": 5,
           "resolve_target": 10,
           "reasoning_target": 9,
-          "starting_protection": "none"
+          "starting_protection": "none",
+          "equipment_restrictions": {
+            "weapon_categories": [
+              "sidearm",
+              "contact"
+            ],
+            "wargear_categories": [
+              "thrown",
+              "protection",
+              "personal equipment"
+            ],
+            "item_cost_cap_before_first_campaign_advancement": 20
+          }
         },
         "line member": {
           "cost": 60,
@@ -69011,7 +69300,19 @@
           "composure_target": 8,
           "resolve_target": 8,
           "reasoning_target": 8,
-          "starting_protection": "none"
+          "starting_protection": "none",
+          "equipment_restrictions": {
+            "weapon_categories": [
+              "sidearm",
+              "contact"
+            ],
+            "wargear_categories": [
+              "thrown",
+              "protection",
+              "personal equipment"
+            ],
+            "item_cost_cap_before_first_campaign_advancement": 20
+          }
         },
         "line member": {
           "cost": 55,
@@ -69168,7 +69469,19 @@
           "composure_target": 8,
           "resolve_target": 9,
           "reasoning_target": 7,
-          "starting_protection": "armoured underlayer"
+          "starting_protection": "armoured underlayer",
+          "equipment_restrictions": {
+            "weapon_categories": [
+              "sidearm",
+              "contact"
+            ],
+            "wargear_categories": [
+              "thrown",
+              "protection",
+              "personal equipment"
+            ],
+            "item_cost_cap_before_first_campaign_advancement": 20
+          }
         },
         "line member": {
           "cost": 65,
@@ -72195,7 +72508,7 @@
       ],
       "choice": "Spend a repeatable action.",
       "check": null,
-      "effect": "Record one cargo marker on this unit for each use. Its markers count toward the raid’s return. Discard them all if that carrier is taken out of action.",
+      "effect": "Record one cargo marker on this unit for each use. Its markers count toward the raid’s return. Discard them all upon the carrier’s removal as a casualty.",
       "exceptions": [],
       "refs": [
         "t.upright_free",
@@ -72250,7 +72563,7 @@
       ],
       "choice": "Leap between pieces of debris, or, while standing on a piece, spend both action slots to move it up to the actor’s strength in inches.",
       "check": null,
-      "effect": "A unit using either method tests reflex at activation end while on debris. A unit that becomes suppressed or prone on a piece also tests reflex. Failure drops it into the river. Any unit that falls into this river is immediately taken out of action.",
+      "effect": "A unit using either method tests reflex at activation end while on debris. A unit that becomes suppressed or prone on a piece also tests reflex. Failure drops it into the river. Immediately remove any unit that falls into this river as a casualty.",
       "exceptions": [],
       "refs": [
         "t.terrain_piece",
@@ -72408,7 +72721,7 @@
       "id": "m.scenario_retain_casualty",
       "label": "Leave a removed unit available as an objective",
       "actor": "t.unit",
-      "timing": "When a unit is taken out of action in the casualty-collection scenario.",
+      "timing": "Upon a unit’s casualty removal in the casualty-collection scenario.",
       "conditions": [],
       "choice": null,
       "check": null,
@@ -74485,17 +74798,20 @@
       "check": null,
       "effect": "An ordinary bearer can take one additional participant, a deputy two, or a commander three. Resolve the nominated group using the ordinary activation procedure.",
       "exceptions": [
-        "The ordinary restriction on a group participant initiating a nested group activation still applies."
+        "The ordinary restriction on a group participant initiating a nested group activation still applies.",
+        "For a bearer below deputy rank who relies on a relay for a distant nominee, the relay wording names ranks while the skill grants equivalent group authority. Resolve whether this lets the bearer use the relay."
       ],
       "refs": [
-        "t.skill_modifier",
         "m.group_nominate",
-        "t.readiness",
+        "m.relay_group_range",
+        "t.commander",
         "t.deputy",
-        "t.commander"
+        "t.readiness",
+        "t.skill_modifier"
       ],
       "pages": [
         20,
+        36,
         93
       ],
       "context": "profile_property",
@@ -75581,7 +75897,7 @@
     },
     {
       "id": "m.status_item_finished_weapon",
-      "label": "Improve leadership and repeat an ammunition test",
+      "label": "Improve command and repeat a supply check",
       "pages": [
         83
       ],
@@ -75591,9 +75907,9 @@
       "conditions": [
         "Any weapon may receive the finish."
       ],
-      "choice": "Once per game the bearer may reroll a failed ammunition check.",
+      "choice": "Once per battle the bearer may reroll one failed supply check.",
       "check": null,
-      "effect": "Improve the bearer’s leadership characteristic by one.",
+      "effect": "Improve the bearer’s command rating by one.",
       "exceptions": [],
       "refs": [
         "m.supply_check",
@@ -75613,7 +75929,7 @@
         "The collectible is in team inventory."
       ],
       "choice": "The team may show the collectible to reduce the fee.",
-      "check": "Roll D6 and subtract ten times the result from the fee. The hiring cost has a floor of 10 credits. After the game roll a D6.",
+      "check": "Roll D6 and subtract ten times the result from the fee. The hiring cost has a floor of 10 currency units. After the game roll a D6.",
       "effect": "On 1 remove both the hired unit and collectible. Independently, lose the collectible if the team leader dies and is removed from the roster.",
       "exceptions": [],
       "refs": [
@@ -75630,11 +75946,11 @@
       "context": "profile_property",
       "timing": "During the post-battle income collection step.",
       "conditions": [
-        "The wearer is not in recovery."
+        "The wearer has no injury absence on its roster record."
       ],
       "choice": null,
       "check": "Roll D3.",
-      "effect": "Add ten times the result in credits to team income.",
+      "effect": "Add ten times the result in currency to the side’s income.",
       "exceptions": [],
       "refs": [
         "t.unit"
@@ -75718,7 +76034,7 @@
       ],
       "choice": "Use the owner’s target. If the owner has no ranged weapon, the owner may select an enemy the marker sees using target priority from the owner’s position.",
       "check": "Roll one separate hit die at 5+ and one ammunition die. Measure range, sight and cover from the marker. Apply no aim, gear or skill modifiers belonging to the owner.",
-      "effect": "Use its compact sidearm profile. Its owner never obstructs the shot and cannot take its stray hits. Short range ends at 4 inches (+1), long range at 12 inches (no modifier). Use strength 2, damage 1, no penetration modifier, ammunition 4+, one rapid-fire die and scarce supplies.",
+      "effect": "Use its compact sidearm profile. Its owner never obstructs the shot and cannot take its stray hits. Short range ends at 4 inches (+1), long range at 12 inches (no modifier). Use strength 2, damage 1, no penetration modifier, ammunition 4+, one rapid-fire die and the nonreloadable-supply property.",
       "exceptions": [],
       "refs": [
         "m.shot_priority",
@@ -75761,7 +76077,7 @@
         "Select a weapon. Equipment-class grenades are ineligible."
       ],
       "choice": "The bearer may replace an equipped copy and put its ordinary version into team inventory.",
-      "check": "Multiply the ordinary price by 1.25 and round up to a multiple of five credits.",
+      "check": "Charge 125% of the ordinary price, rounding upward to a multiple of five currency units.",
       "effect": "Each round the bearer may reroll one failed hit roll with the enhanced weapon.",
       "exceptions": [],
       "refs": [
@@ -75929,7 +76245,7 @@
       "conditions": [
         "The unit is within 1 inch of the cache."
       ],
-      "choice": "Declare cache use to add 2 to the supply check. A unit there can also bypass the restriction on reloading scarce stock.",
+      "choice": "Declare use of the cache to add 2 to the supply check. A unit at the cache may also reload an item bearing the nonreloadable-supply property.",
       "check": null,
       "effect": "Apply the benefit for this check. When using either benefit, an unmodified 6 exhausts the cache and removes it from the board.",
       "exceptions": [],
@@ -76221,7 +76537,7 @@
       "label": "Check every recovering member before crew selection",
       "actor": "t.participant",
       "timing": "At the end of pre-battle experience spending.",
-      "effect": "Roll one D6 for each unit currently in recovery. A six clears that unit’s recovery mark in time for this battle.",
+      "effect": "Roll one D6 per unit marked absent for injury. A six clears that unit’s injury absence before this battle.",
       "conditions": [],
       "choice": null,
       "check": null,
@@ -76859,16 +77175,16 @@
     },
     {
       "id": "m.temporary_arms_pickup",
-      "label": "Exchange a basic action for a site or dropped item",
+      "label": "Use a once-per-activation action to collect an item",
       "pages": [
         398
       ],
       "actor": "t.unit",
       "timing": "During an eligible unit’s activation.",
       "conditions": [
-        "The active unit is touching a qualifying site or recorded drop and can spend a basic action."
+        "The active unit touches a qualifying site or recorded drop and can take the once-per-activation collection action."
       ],
-      "choice": "Spend the basic action to collect it.",
+      "choice": "Take the once-per-activation action to collect the item.",
       "check": "Roll two D6 only for an unopened site.",
       "effect": "Remove an unopened site and give the unit one item from the table. A dropped marker instead gives the unit the item previously recorded there, without another generation roll.",
       "exceptions": [
@@ -80367,7 +80683,7 @@
         333
       ],
       "actor": "t.side",
-      "timing": "When an opposing unit is taken out of action.",
+      "timing": "When the opposing side suffers a casualty removal.",
       "conditions": [
         "The six-tile variable-objective encounter is in play."
       ],
@@ -80436,7 +80752,7 @@
       ],
       "choice": "Take the qualifying exit.",
       "check": null,
-      "effect": "Remove this unit from play and add one attacking point if the side still scores objectives. From this point, count the unit as out of action for its side’s morale tests.",
+      "effect": "Remove this unit from play and add one attacking point if its side can still score objectives. For subsequent side morale tests, count the departing unit as a casualty.",
       "exceptions": [
         "Another unit’s prior injury does not qualify this unit. The removal equivalence is limited to morale."
       ],
@@ -80888,7 +81204,7 @@
       ],
       "choice": "The attacker moves the unit toward the nearest board edge.",
       "check": "Sum three D6 for the movement distance.",
-      "effect": "Keep the path at least 1 inch from enemy units. The detainee counts as a fighter for all purposes, can be targeted and never gains a ready marker. Remove it immediately upon reaching the edge; otherwise it moves again in the next final phase.",
+      "effect": "Maintain at least 1 inch of clearance from enemies. Apply all ordinary unit rules to the released detainee, including eligibility as a target. It never becomes ready. Remove it as soon as it reaches the edge. If it remains on the board, repeat the move during the next final phase.",
       "exceptions": [
         "The page gives no specific solution for an obstructed route or a tied nearest edge. The procedure accepts a legally adjudicated route toward a nearest edge."
       ],
@@ -81244,7 +81560,7 @@
     {
       "id": "m.transfer_participant_score",
       "label": "Credit the controlling participant for enemy removals and credit removal of the entity",
-      "timing": "When a participant takes an enemy unit out of action or successfully removes the entity.",
+      "timing": "When a participant removes an enemy unit as a casualty or successfully removes the entity.",
       "actor": "t.participant",
       "conditions": [],
       "choice": null,
@@ -81461,7 +81777,7 @@
         "The identification die showed 4."
       ],
       "choice": null,
-      "check": "Each other unit within 6 inches takes a nerve test, including allies.",
+      "check": "Every other unit within 6 inches makes a panic check, including friendly units.",
       "effect": "A failing unit becomes broken. The bearer is immune.",
       "exceptions": [],
       "refs": [
@@ -81495,7 +81811,7 @@
     {
       "id": "m.unknown_device_recovery",
       "label": "Resolve unidentified device profile 5",
-      "timing": "When the bearer rolls recovery or assists another seriously injured unit during recovery, and after battle.",
+      "timing": "During recovery when the bearer rolls for itself or assists an incapacitated unit, and after battle.",
       "actor": "t.unit",
       "conditions": [
         "The identification die showed 5."
@@ -81710,7 +82026,7 @@
       ],
       "choice": null,
       "check": "Roll one six-sided die.",
-      "effect": "On 6, omit the attribute reduction and still place the unit in recovery. On 1–5 resolve the original result.",
+      "effect": "On 6, skip the attribute reduction but mark the unit absent for injury. On 1–5 resolve the original result.",
       "exceptions": [],
       "refs": [
         "m.injury_persistent_table"

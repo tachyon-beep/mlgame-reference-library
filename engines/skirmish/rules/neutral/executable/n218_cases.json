@@ -1637,8 +1637,8 @@
     "expected": {
       "adjusted_total": 7,
       "options": [
-        "quick_raid",
-        "witnessed_removal"
+        "scenario.quick_raid",
+        "scenario.witnessed_removal"
       ],
       "choosing_side": 0
     },
@@ -2931,5 +2931,33 @@
     "pages": [
       221
     ]
+  },
+  {
+    "rule": "m.scarcity_event_fragile_advantage",
+    "pages": [
+      219
+    ],
+    "inputs": {
+      "stage": "encounter",
+      "current_advantage": "two",
+      "battlefield_roles": [
+        "f1",
+        "f3"
+      ],
+      "scenario_choice_faction": "f3",
+      "faces": [
+        2,
+        2
+      ],
+      "adjustment": 2
+    },
+    "expected": {
+      "adjusted_total": 6,
+      "options": [
+        "scenario.quick_raid",
+        "scenario.witnessed_removal"
+      ],
+      "choosing_side": 1
+    }
   }
 ]

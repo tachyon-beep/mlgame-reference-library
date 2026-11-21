@@ -1,5 +1,6 @@
 """Priority ties, modified groups and conditional activations on pages 19–22."""
 from .activation import _ids, action_budget
+from .ambush import _distance
 from .cachebattle import _flag
 from .checks import characteristic
 from .rounds import d6
@@ -59,9 +60,7 @@ def _within_three(distances, unit):
     gap = distances.get(unit)
     if gap is None:
         return False
-    if type(gap) not in (int, float) or not gap >= 0:
-        raise ValueError("supply a nonnegative distance or null for no route")
-    return gap <= 3
+    return _distance(gap) <= 3
 
 
 def _group(*, initiator, rank, friendly_ready, distances, nominees, resolution_order,
@@ -106,24 +105,15 @@ def rank_group_activation(*, initiator, rank, friendly_ready, distances, nominee
     combination needs a table reading.
     """
     relays = relay_distances or {}
-    if rank not in ("commander", "deputy"):
-        in_range_only = _group(initiator=initiator, rank=rank, friendly_ready=friendly_ready,
-                               distances=distances, nominees=nominees, resolution_order=resolution_order,
-                               relay_distances={}, skill=True, initiator_is_nominee=initiator_is_nominee,
-                               extra_capacity=extra_capacity)
-        if in_range_only.get("reason") == "out_of_range" and relays:
-            extended = _group(initiator=initiator, rank=rank, friendly_ready=friendly_ready,
-                              distances=distances, nominees=nominees, resolution_order=resolution_order,
-                              relay_distances=relays, skill=True, initiator_is_nominee=initiator_is_nominee,
-                              extra_capacity=extra_capacity)
-            if extended["legal"]:
-                return {"unresolved": "relay_with_borrowed_rank",
-                        "rank_only": in_range_only, "as_deputy": extended}
-        return in_range_only
-    return _group(initiator=initiator, rank=rank, friendly_ready=friendly_ready,
-                  distances=distances, nominees=nominees, resolution_order=resolution_order,
-                  relay_distances=relays, skill=True, initiator_is_nominee=initiator_is_nominee,
-                  extra_capacity=extra_capacity)
+    result = _group(initiator=initiator, rank=rank, friendly_ready=friendly_ready,
+                    distances=distances, nominees=nominees, resolution_order=resolution_order,
+                    relay_distances=relays, skill=True, initiator_is_nominee=initiator_is_nominee,
+                    extra_capacity=extra_capacity)
+    if result["legal"] and rank not in ("commander", "deputy") and any(
+            not _within_three(distances, unit) for unit in nominees):
+        return {"unresolved": "relay_with_borrowed_rank",
+                "rank_only": {"legal": False, "reason": "out_of_range"}, "as_deputy": result}
+    return result
 
 
 def suppressed_stand(*, posture, facing, remaining=2, spent_once=None, panicked=False):
@@ -143,7 +133,7 @@ def suppressed_fire(*, posture, remaining=2, panicked=False):
     if not budget["accepted"]:
         return {"legal": False, "posture": posture, "remaining": remaining}
     return {"legal": True, "posture": posture, "remaining": budget["remaining"], "arc_degrees": 360,
-            "hit_modifier": -2, "next": "m.shot_declare"}
+            "hit_modifier": -2, "next": "m.shot_priority"}
 
 
 def unstable_activation(*, die, owner, opponents, panicked=False, take_control=True,

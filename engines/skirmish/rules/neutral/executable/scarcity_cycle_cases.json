@@ -182,7 +182,7 @@
     },
     "expected": {
       "options": [
-        "bystander_collection"
+        "scenario.bystander_collection"
       ],
       "choosing_side": null
     }
@@ -205,7 +205,7 @@
     },
     "expected": {
       "options": [
-        "bystander_collection"
+        "scenario.bystander_collection"
       ],
       "choosing_side": null
     }
@@ -228,8 +228,8 @@
     },
     "expected": {
       "options": [
-        "quick_raid",
-        "witnessed_removal"
+        "scenario.quick_raid",
+        "scenario.witnessed_removal"
       ],
       "choosing_side": 1
     }
@@ -252,8 +252,8 @@
     },
     "expected": {
       "options": [
-        "quick_raid",
-        "witnessed_removal"
+        "scenario.quick_raid",
+        "scenario.witnessed_removal"
       ],
       "choosing_side": 1
     }
@@ -276,7 +276,7 @@
     },
     "expected": {
       "options": [
-        "area_clearance"
+        "scenario.area_clearance"
       ],
       "choosing_side": null
     }
@@ -299,7 +299,7 @@
     },
     "expected": {
       "options": [
-        "area_clearance"
+        "scenario.area_clearance"
       ],
       "choosing_side": null
     }
@@ -689,5 +689,153 @@
         "b": 140
       }
     }
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        1,
+        1
+      ],
+      "battle_roles": [
+        "f3",
+        "f1"
+      ],
+      "scenario_choice_faction": "f3"
+    },
+    "expected": {
+      "options": [
+        "any"
+      ],
+      "choosing_side": 0
+    },
+    "pages": [
+      208
+    ]
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        3,
+        3
+      ],
+      "battle_roles": [
+        "f1",
+        "f3"
+      ],
+      "scenario_choice_faction": "f3",
+      "leading_faction": "two"
+    },
+    "expected": {
+      "options": [
+        "scenario.quick_raid",
+        "scenario.witnessed_removal"
+      ],
+      "choosing_side": 1
+    },
+    "pages": [
+      208
+    ]
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        1,
+        1
+      ],
+      "battle_roles": [
+        "f3",
+        "f1"
+      ],
+      "leading_faction": "f3"
+    },
+    "expected": {
+      "options": [
+        "any"
+      ],
+      "choosing_side": 0
+    },
+    "pages": [
+      208
+    ]
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        3,
+        3
+      ],
+      "battle_roles": [
+        "f2",
+        "f1"
+      ],
+      "scenario_choice_faction": "f3"
+    },
+    "expected": {
+      "options": [
+        "scenario.quick_raid",
+        "scenario.witnessed_removal"
+      ],
+      "choosing_side": null,
+      "needs_chooser_ruling": true,
+      "representatives_of_winning_faction": []
+    },
+    "pages": [
+      208
+    ]
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        1,
+        1
+      ],
+      "battle_roles": [
+        "f3",
+        "f3"
+      ],
+      "scenario_choice_faction": "f3"
+    },
+    "expected": {
+      "options": [
+        "any"
+      ],
+      "choosing_side": null,
+      "needs_chooser_ruling": true,
+      "representatives_of_winning_faction": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      208
+    ]
+  },
+  {
+    "rule": "m.conflict_encounter_table",
+    "inputs": {
+      "dice": [
+        1,
+        3
+      ],
+      "battle_roles": [
+        "f2",
+        "f1"
+      ],
+      "scenario_choice_faction": "f3"
+    },
+    "expected": {
+      "options": [
+        "scenario.bystander_collection"
+      ],
+      "choosing_side": null
+    },
+    "pages": [
+      208
+    ]
   }
 ]

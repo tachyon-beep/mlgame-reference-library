@@ -16,7 +16,10 @@
       "category": "basic",
       "quoted_price": 15,
       "effective_score": null,
-      "profile": "m.profile_catalogue_long_burst_options"
+      "profile": "m.profile_catalogue_long_burst_options",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -36,7 +39,10 @@
       "category": "basic",
       "quoted_price": 55,
       "effective_score": 8,
-      "profile": "m.profile_catalogue_long_high_damage_options"
+      "profile": "m.profile_catalogue_long_high_damage_options",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -56,7 +62,11 @@
       "category": "basic",
       "quoted_price": 70,
       "effective_score": 7,
-      "profile": "m.profile_catalogue_mixed_area_eight_modes"
+      "profile": "m.profile_catalogue_mixed_area_eight_modes",
+      "included_modes": [
+        "repeating displacement",
+        "variable wound template"
+      ]
     }
   },
   {
@@ -76,7 +86,10 @@
       "category": "basic",
       "quoted_price": 30,
       "effective_score": 8,
-      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes"
+      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes",
+      "unlocks_modes": [
+        "burning"
+      ]
     }
   },
   {
@@ -96,7 +109,10 @@
       "category": "basic",
       "quoted_price": 15,
       "effective_score": null,
-      "profile": "m.profile_catalogue_long_easy_supply"
+      "profile": "m.profile_catalogue_long_easy_supply",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -116,7 +132,10 @@
       "category": "basic",
       "quoted_price": 10,
       "effective_score": null,
-      "profile": "m.profile_catalogue_long_reduced_supply_burst"
+      "profile": "m.profile_catalogue_long_reduced_supply_burst",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -136,7 +155,10 @@
       "category": "basic",
       "quoted_price": 15,
       "effective_score": null,
-      "profile": "m.profile_catalogue_compact_multi_hit"
+      "profile": "m.profile_catalogue_compact_multi_hit",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -156,7 +178,11 @@
       "category": "basic",
       "quoted_price": 30,
       "effective_score": null,
-      "profile": "m.profile_catalogue_mixed_spread_supply"
+      "profile": "m.profile_catalogue_mixed_spread_supply",
+      "included_modes": [
+        "solid",
+        "spread"
+      ]
     }
   },
   {
@@ -176,7 +202,10 @@
       "category": "basic",
       "quoted_price": 20,
       "effective_score": 9,
-      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+      "unlocks_modes": [
+        "long-band displacement"
+      ]
     }
   },
   {
@@ -196,7 +225,10 @@
       "category": "basic",
       "quoted_price": 15,
       "effective_score": 8,
-      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+      "unlocks_modes": [
+        "burning damage"
+      ]
     }
   },
   {
@@ -216,7 +248,10 @@
       "category": "basic",
       "quoted_price": 10,
       "effective_score": null,
-      "profile": "m.profile_catalogue_strength_scaled_direct_injury"
+      "profile": "m.profile_catalogue_strength_scaled_direct_injury",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -236,7 +271,10 @@
       "category": "sidearm",
       "quoted_price": 10,
       "effective_score": null,
-      "profile": "m.profile_catalogue_burst"
+      "profile": "m.profile_catalogue_burst",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -256,7 +294,10 @@
       "category": "sidearm",
       "quoted_price": 10,
       "effective_score": 8,
-      "requires_host_profile": "m.profile_catalogue_burst"
+      "requires_host_profile": "m.profile_catalogue_burst",
+      "unlocks_modes": [
+        "penetration"
+      ]
     }
   },
   {
@@ -276,7 +317,10 @@
       "category": "sidearm",
       "quoted_price": 10,
       "effective_score": 8,
-      "requires_host_profile": "m.profile_catalogue_burst"
+      "requires_host_profile": "m.profile_catalogue_burst",
+      "unlocks_modes": [
+        "strength"
+      ]
     }
   },
   {
@@ -296,7 +340,10 @@
       "category": "sidearm",
       "quoted_price": 45,
       "effective_score": 8,
-      "profile": "m.profile_catalogue_high_damage"
+      "profile": "m.profile_catalogue_high_damage",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -316,7 +363,11 @@
       "category": "sidearm",
       "quoted_price": 65,
       "effective_score": 10,
-      "profile": "m.profile_catalogue_dual"
+      "profile": "m.profile_catalogue_dual",
+      "included_modes": [
+        "primary repeating",
+        "secondary template"
+      ]
     }
   },
   {
@@ -336,7 +387,11 @@
       "category": "sidearm",
       "quoted_price": 50,
       "effective_score": 10,
-      "profile": "m.profile_catalogue_dual"
+      "profile": "m.profile_catalogue_dual",
+      "included_modes": [
+        "primary repeating",
+        "secondary high strength"
+      ]
     }
   },
   {
@@ -356,7 +411,11 @@
       "category": "sidearm",
       "quoted_price": 110,
       "effective_score": 11,
-      "profile": "m.profile_catalogue_dual"
+      "profile": "m.profile_catalogue_dual",
+      "included_modes": [
+        "primary high damage",
+        "secondary template"
+      ]
     }
   },
   {
@@ -376,7 +435,11 @@
       "category": "sidearm",
       "quoted_price": 80,
       "effective_score": 11,
-      "profile": "m.profile_catalogue_dual"
+      "profile": "m.profile_catalogue_dual",
+      "included_modes": [
+        "primary high damage",
+        "secondary high strength"
+      ]
     }
   },
   {
@@ -396,7 +459,11 @@
       "category": "sidearm",
       "quoted_price": 40,
       "effective_score": 8,
-      "profile": "m.profile_catalogue_dual"
+      "profile": "m.profile_catalogue_dual",
+      "included_modes": [
+        "primary plentiful",
+        "secondary high strength"
+      ]
     }
   },
   {
@@ -416,7 +483,10 @@
       "category": "sidearm",
       "quoted_price": 75,
       "effective_score": 8,
-      "profile": "m.profile_catalogue_burning"
+      "profile": "m.profile_catalogue_burning",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -436,7 +506,10 @@
       "category": "sidearm",
       "quoted_price": 10,
       "effective_score": null,
-      "profile": "m.profile_catalogue_supply"
+      "profile": "m.profile_catalogue_supply",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -456,7 +529,10 @@
       "category": "sidearm",
       "quoted_price": 30,
       "effective_score": 9,
-      "profile": "m.profile_catalogue_injection"
+      "profile": "m.profile_catalogue_injection",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -476,7 +552,11 @@
       "category": "sidearm",
       "quoted_price": 50,
       "effective_score": 9,
-      "profile": "m.profile_catalogue_sidearm_variable_output"
+      "profile": "m.profile_catalogue_sidearm_variable_output",
+      "included_modes": [
+        "lower output",
+        "higher output"
+      ]
     }
   },
   {
@@ -496,7 +576,10 @@
       "category": "sidearm",
       "quoted_price": 5,
       "effective_score": null,
-      "profile": "m.profile_catalogue_sidearm_reduced_supply_burst"
+      "profile": "m.profile_catalogue_sidearm_reduced_supply_burst",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -516,7 +599,10 @@
       "category": "sidearm",
       "quoted_price": 5,
       "effective_score": null,
-      "profile": "m.profile_catalogue_sidearm_variable_strength"
+      "profile": "m.profile_catalogue_sidearm_variable_strength",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -536,7 +622,10 @@
       "category": "sidearm",
       "quoted_price": 5,
       "effective_score": 7,
-      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength"
+      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength",
+      "unlocks_modes": [
+        "increased strength"
+      ]
     }
   },
   {
@@ -556,7 +645,10 @@
       "category": "sidearm",
       "quoted_price": 90,
       "effective_score": 9,
-      "profile": "m.profile_catalogue_sidearm_silent_binding"
+      "profile": "m.profile_catalogue_sidearm_silent_binding",
+      "included_modes": [
+        "standard"
+      ]
     }
   },
   {
@@ -4203,7 +4295,10 @@
       "category": "ammunition",
       "quoted_price": 10,
       "effective_score": null,
-      "requires_host_profile": "m.profile_catalogue_injection"
+      "requires_host_profile": "m.profile_catalogue_injection",
+      "unlocks_modes": [
+        "payload delivery"
+      ]
     }
   },
   {
@@ -4223,7 +4318,10 @@
       "category": "ammunition",
       "quoted_price": 10,
       "effective_score": null,
-      "requires_host_profile": "m.profile_catalogue_nine_inch_direct_injury"
+      "requires_host_profile": "m.profile_catalogue_nine_inch_direct_injury",
+      "unlocks_modes": [
+        "delivery"
+      ]
     }
   },
   {
@@ -4243,7 +4341,10 @@
       "category": "ammunition",
       "quoted_price": 30,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_long_easy_supply"
+      "requires_host_profile": "m.profile_catalogue_long_easy_supply",
+      "unlocks_modes": [
+        "penetration upgrade"
+      ]
     }
   },
   {
@@ -4263,7 +4364,10 @@
       "category": "ammunition",
       "quoted_price": 30,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_long_replenished_accuracy"
+      "requires_host_profile": "m.profile_catalogue_long_replenished_accuracy",
+      "unlocks_modes": [
+        "penetration"
+      ]
     }
   },
   {
@@ -4283,7 +4387,10 @@
       "category": "ammunition",
       "quoted_price": 30,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_mid_easy_supply_repeat"
+      "requires_host_profile": "m.profile_catalogue_mid_easy_supply_repeat",
+      "unlocks_modes": [
+        "penetration upgrade"
+      ]
     }
   },
   {
@@ -4303,7 +4410,10 @@
       "category": "ammunition",
       "quoted_price": 30,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_repeating_supply"
+      "requires_host_profile": "m.profile_catalogue_repeating_supply",
+      "unlocks_modes": [
+        "penetration upgrade"
+      ]
     }
   },
   {
@@ -4323,7 +4433,10 @@
       "category": "ammunition",
       "quoted_price": 30,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_supply"
+      "requires_host_profile": "m.profile_catalogue_supply",
+      "unlocks_modes": [
+        "penetration upgrade"
+      ]
     }
   },
   {
@@ -4343,7 +4456,10 @@
       "category": "ammunition",
       "quoted_price": 30,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_mixed_supply_bands"
+      "requires_host_profile": "m.profile_catalogue_mixed_supply_bands",
+      "unlocks_modes": [
+        "penetrating displacement"
+      ]
     }
   },
   {
@@ -4363,7 +4479,10 @@
       "category": "ammunition",
       "quoted_price": 25,
       "effective_score": 11,
-      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+      "unlocks_modes": [
+        "area condition"
+      ]
     }
   },
   {
@@ -4383,7 +4502,10 @@
       "category": "ammunition",
       "quoted_price": 15,
       "effective_score": 9,
-      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply"
+      "requires_host_profile": "m.profile_catalogue_mixed_spread_supply",
+      "unlocks_modes": [
+        "fragment area"
+      ]
     }
   },
   {
@@ -4403,7 +4525,10 @@
       "category": "ammunition",
       "quoted_price": 25,
       "effective_score": 11,
-      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes"
+      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes",
+      "unlocks_modes": [
+        "area condition"
+      ]
     }
   },
   {
@@ -4423,7 +4548,10 @@
       "category": "ammunition",
       "quoted_price": 15,
       "effective_score": 9,
-      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes"
+      "requires_host_profile": "m.profile_catalogue_mixed_area_eight_modes",
+      "unlocks_modes": [
+        "fragment area"
+      ]
     }
   },
   {
@@ -4443,7 +4571,10 @@
       "category": "ammunition",
       "quoted_price": 25,
       "effective_score": 11,
-      "requires_host_profile": "m.profile_catalogue_compact_multi_hit"
+      "requires_host_profile": "m.profile_catalogue_compact_multi_hit",
+      "unlocks_modes": [
+        "area condition"
+      ]
     }
   },
   {
@@ -4463,7 +4594,10 @@
       "category": "ammunition",
       "quoted_price": 15,
       "effective_score": 9,
-      "requires_host_profile": "m.profile_catalogue_compact_multi_hit"
+      "requires_host_profile": "m.profile_catalogue_compact_multi_hit",
+      "unlocks_modes": [
+        "fragment area"
+      ]
     }
   },
   {
@@ -4483,7 +4617,10 @@
       "category": "ammunition",
       "quoted_price": 25,
       "effective_score": 11,
-      "requires_host_profile": "m.profile_catalogue_high_damage"
+      "requires_host_profile": "m.profile_catalogue_high_damage",
+      "unlocks_modes": [
+        "area condition"
+      ]
     }
   },
   {
@@ -4503,7 +4640,10 @@
       "category": "ammunition",
       "quoted_price": 15,
       "effective_score": 9,
-      "requires_host_profile": "m.profile_catalogue_high_damage"
+      "requires_host_profile": "m.profile_catalogue_high_damage",
+      "unlocks_modes": [
+        "fragment area"
+      ]
     }
   },
   {
@@ -4523,7 +4663,10 @@
       "category": "ammunition",
       "quoted_price": 25,
       "effective_score": 11,
-      "requires_host_profile": "m.profile_catalogue_long_high_damage_options"
+      "requires_host_profile": "m.profile_catalogue_long_high_damage_options",
+      "unlocks_modes": [
+        "area condition"
+      ]
     }
   },
   {
@@ -4543,7 +4686,10 @@
       "category": "ammunition",
       "quoted_price": 15,
       "effective_score": 9,
-      "requires_host_profile": "m.profile_catalogue_long_high_damage_options"
+      "requires_host_profile": "m.profile_catalogue_long_high_damage_options",
+      "unlocks_modes": [
+        "fragment area"
+      ]
     }
   },
   {
@@ -4563,7 +4709,10 @@
       "category": "ammunition",
       "quoted_price": 10,
       "effective_score": 9,
-      "requires_host_profile": "m.profile_catalogue_long_burst_options"
+      "requires_host_profile": "m.profile_catalogue_long_burst_options",
+      "unlocks_modes": [
+        "electrical"
+      ]
     }
   },
   {
@@ -4583,7 +4732,10 @@
       "category": "ammunition",
       "quoted_price": 15,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_long_burst_options"
+      "requires_host_profile": "m.profile_catalogue_long_burst_options",
+      "unlocks_modes": [
+        "instability"
+      ]
     }
   },
   {
@@ -4603,7 +4755,10 @@
       "category": "ammunition",
       "quoted_price": 10,
       "effective_score": 9,
-      "requires_host_profile": "m.profile_catalogue_nine_inch_displacement"
+      "requires_host_profile": "m.profile_catalogue_nine_inch_displacement",
+      "unlocks_modes": [
+        "electrical"
+      ]
     }
   },
   {
@@ -4623,7 +4778,10 @@
       "category": "ammunition",
       "quoted_price": 15,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_nine_inch_displacement"
+      "requires_host_profile": "m.profile_catalogue_nine_inch_displacement",
+      "unlocks_modes": [
+        "instability"
+      ]
     }
   },
   {
@@ -4643,7 +4801,10 @@
       "category": "ammunition",
       "quoted_price": 10,
       "effective_score": 9,
-      "requires_host_profile": "m.profile_catalogue_burst"
+      "requires_host_profile": "m.profile_catalogue_burst",
+      "unlocks_modes": [
+        "electrical"
+      ]
     }
   },
   {
@@ -4663,7 +4824,10 @@
       "category": "ammunition",
       "quoted_price": 15,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_burst"
+      "requires_host_profile": "m.profile_catalogue_burst",
+      "unlocks_modes": [
+        "instability"
+      ]
     }
   },
   {
@@ -4683,7 +4847,8 @@
       "category": "ammunition",
       "quoted_price": 10,
       "effective_score": 9,
-      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength"
+      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength",
+      "mode_status": "listed_for_sale_without_separate_host_profile_row"
     }
   },
   {
@@ -4703,7 +4868,8 @@
       "category": "ammunition",
       "quoted_price": 15,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength"
+      "requires_host_profile": "m.profile_catalogue_sidearm_variable_strength",
+      "mode_status": "listed_for_sale_without_separate_host_profile_row"
     }
   },
   {
@@ -4723,7 +4889,10 @@
       "category": "ammunition",
       "quoted_price": 10,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy"
+      "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy",
+      "unlocks_modes": [
+        "electrical"
+      ]
     }
   },
   {
@@ -4743,7 +4912,10 @@
       "category": "ammunition",
       "quoted_price": 20,
       "effective_score": 11,
-      "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy"
+      "requires_host_profile": "m.profile_catalogue_long_displacement_accuracy",
+      "unlocks_modes": [
+        "instability"
+      ]
     }
   },
   {
@@ -4763,7 +4935,10 @@
       "category": "ammunition",
       "quoted_price": 10,
       "effective_score": 10,
-      "requires_host_profile": "m.profile_catalogue_long_repeater_options"
+      "requires_host_profile": "m.profile_catalogue_long_repeater_options",
+      "unlocks_modes": [
+        "electrical"
+      ]
     }
   },
   {
@@ -4783,7 +4958,10 @@
       "category": "ammunition",
       "quoted_price": 20,
       "effective_score": 11,
-      "requires_host_profile": "m.profile_catalogue_long_repeater_options"
+      "requires_host_profile": "m.profile_catalogue_long_repeater_options",
+      "unlocks_modes": [
+        "instability"
+      ]
     }
   },
   {

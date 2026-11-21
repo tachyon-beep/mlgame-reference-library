@@ -118,6 +118,10 @@ def check_campaign_catalogues(mechanics):
                     target = offer[field]
                     require(target.startswith("m.profile_catalogue_") and target in mechanics and target in refs,
                             f"Unknown market profile on {page} row {offer['row']}")
+                    mode_field = "included_modes" if field == "profile" else "unlocks_modes"
+                    modes = offer.get(mode_field, [])
+                    require(bool(modes) or bool(offer.get("mode_status")), f"Missing mode disposition for {target}")
+                    require(set(modes) <= set(mechanics[target]["parameters"]), f"Unknown market mode for {target}")
             if page == 230 and offer["category"] == "ammunition":
                 require("requires_host_profile" in offer, f"Missing ammunition host on page 230 row {offer['row']}")
 

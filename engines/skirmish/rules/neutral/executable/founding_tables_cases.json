@@ -11553,7 +11553,19 @@
       "composure_target": 8,
       "resolve_target": 8,
       "reasoning_target": 9,
-      "starting_protection": "none"
+      "starting_protection": "none",
+      "equipment_restrictions": {
+        "weapon_categories": [
+          "sidearm",
+          "contact"
+        ],
+        "wargear_categories": [
+          "thrown",
+          "protection",
+          "personal equipment"
+        ],
+        "item_cost_cap_before_first_campaign_advancement": 20
+      }
     }
   },
   {
@@ -12071,7 +12083,19 @@
       "composure_target": 7,
       "resolve_target": 8,
       "reasoning_target": 8,
-      "starting_protection": "none"
+      "starting_protection": "none",
+      "equipment_restrictions": {
+        "weapon_categories": [
+          "sidearm",
+          "contact"
+        ],
+        "wargear_categories": [
+          "thrown",
+          "protection",
+          "personal equipment"
+        ],
+        "item_cost_cap_before_first_campaign_advancement": 20
+      }
     }
   },
   {
@@ -12589,7 +12613,19 @@
       "composure_target": 9,
       "resolve_target": 8,
       "reasoning_target": 8,
-      "starting_protection": "none"
+      "starting_protection": "none",
+      "equipment_restrictions": {
+        "weapon_categories": [
+          "sidearm",
+          "contact"
+        ],
+        "wargear_categories": [
+          "thrown",
+          "protection",
+          "personal equipment"
+        ],
+        "item_cost_cap_before_first_campaign_advancement": 20
+      }
     }
   },
   {
@@ -13107,7 +13143,19 @@
       "composure_target": 5,
       "resolve_target": 10,
       "reasoning_target": 9,
-      "starting_protection": "none"
+      "starting_protection": "none",
+      "equipment_restrictions": {
+        "weapon_categories": [
+          "sidearm",
+          "contact"
+        ],
+        "wargear_categories": [
+          "thrown",
+          "protection",
+          "personal equipment"
+        ],
+        "item_cost_cap_before_first_campaign_advancement": 20
+      }
     }
   },
   {
@@ -13625,7 +13673,19 @@
       "composure_target": 8,
       "resolve_target": 8,
       "reasoning_target": 8,
-      "starting_protection": "none"
+      "starting_protection": "none",
+      "equipment_restrictions": {
+        "weapon_categories": [
+          "sidearm",
+          "contact"
+        ],
+        "wargear_categories": [
+          "thrown",
+          "protection",
+          "personal equipment"
+        ],
+        "item_cost_cap_before_first_campaign_advancement": 20
+      }
     }
   },
   {
@@ -14143,7 +14203,19 @@
       "composure_target": 8,
       "resolve_target": 9,
       "reasoning_target": 7,
-      "starting_protection": "armoured underlayer"
+      "starting_protection": "armoured underlayer",
+      "equipment_restrictions": {
+        "weapon_categories": [
+          "sidearm",
+          "contact"
+        ],
+        "wargear_categories": [
+          "thrown",
+          "protection",
+          "personal equipment"
+        ],
+        "item_cost_cap_before_first_campaign_advancement": 20
+      }
     }
   },
   {
@@ -14586,5 +14658,710 @@
     "expected": {
       "access": "primary"
     }
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "burning",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "burning",
+        "rule": "m.profile_catalogue_burning",
+        "credits": 75,
+        "source_row": 14,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      98
+    ]
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "burning",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "burning",
+        "rule": "m.profile_catalogue_burning",
+        "credits": 75,
+        "source_row": 14,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 125
+    },
+    "pages": [
+      98
+    ]
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "inputs": {
+      "category": "standard ranged",
+      "item_id": "long_reduced_supply_burst",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "long_reduced_supply_burst",
+        "rule": "m.profile_catalogue_long_reduced_supply_burst",
+        "credits": 10,
+        "source_row": 1,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      98
+    ]
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "inputs": {
+      "category": "thrown",
+      "item_id": "throw_cloud",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "throw_cloud",
+        "rule": "m.profile_catalogue_throw_cloud",
+        "credits": 15,
+        "source_row": 21
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 185
+    },
+    "pages": [
+      98
+    ]
+  },
+  {
+    "rule": "m.roster_b_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "silent",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "silent",
+        "rule": "m.profile_catalogue_silent",
+        "included_modes": [
+          "solid",
+          "direct injury"
+        ],
+        "credits": 30,
+        "source_row": 12,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      100
+    ]
+  },
+  {
+    "rule": "m.roster_b_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "silent",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "silent",
+        "rule": "m.profile_catalogue_silent",
+        "included_modes": [
+          "solid",
+          "direct injury"
+        ],
+        "credits": 30,
+        "source_row": 12,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 170
+    },
+    "pages": [
+      100
+    ]
+  },
+  {
+    "rule": "m.roster_b_founding_prices",
+    "inputs": {
+      "category": "standard ranged",
+      "item_id": "strength_scaled_direct_injury",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "strength_scaled_direct_injury",
+        "rule": "m.profile_catalogue_strength_scaled_direct_injury",
+        "credits": 10,
+        "source_row": 1,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      100
+    ]
+  },
+  {
+    "rule": "m.roster_b_founding_prices",
+    "inputs": {
+      "category": "thrown",
+      "item_id": "throw_reflex",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "throw_reflex",
+        "rule": "m.profile_catalogue_throw_reflex",
+        "credits": 10,
+        "source_row": 23
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 190
+    },
+    "pages": [
+      100
+    ]
+  },
+  {
+    "rule": "m.roster_c_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "injection",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "injection",
+        "rule": "m.profile_catalogue_injection",
+        "credits": 25,
+        "source_row": 14,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      102
+    ]
+  },
+  {
+    "rule": "m.roster_c_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "injection",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "injection",
+        "rule": "m.profile_catalogue_injection",
+        "credits": 25,
+        "source_row": 14,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 175
+    },
+    "pages": [
+      102
+    ]
+  },
+  {
+    "rule": "m.roster_c_founding_prices",
+    "inputs": {
+      "category": "standard ranged",
+      "item_id": "long_easy_supply",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "long_easy_supply",
+        "rule": "m.profile_catalogue_long_easy_supply",
+        "credits": 5,
+        "source_row": 1,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      102
+    ]
+  },
+  {
+    "rule": "m.roster_c_founding_prices",
+    "inputs": {
+      "category": "thrown",
+      "item_id": "throw_flash",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "throw_flash",
+        "rule": "m.profile_catalogue_throw_flash",
+        "credits": 15,
+        "source_row": 24
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 185
+    },
+    "pages": [
+      102
+    ]
+  },
+  {
+    "rule": "m.roster_d_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "high_damage",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "high_damage",
+        "rule": "m.profile_catalogue_high_damage",
+        "credits": 45,
+        "source_row": 17,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      104
+    ]
+  },
+  {
+    "rule": "m.roster_d_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "high_damage",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "high_damage",
+        "rule": "m.profile_catalogue_high_damage",
+        "credits": 45,
+        "source_row": 17,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 155
+    },
+    "pages": [
+      104
+    ]
+  },
+  {
+    "rule": "m.roster_d_founding_prices",
+    "inputs": {
+      "category": "standard ranged",
+      "item_id": "nine_inch_displacement",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "nine_inch_displacement",
+        "rule": "m.profile_catalogue_nine_inch_displacement",
+        "credits": 20,
+        "source_row": 1,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      104
+    ]
+  },
+  {
+    "rule": "m.roster_d_founding_prices",
+    "inputs": {
+      "category": "thrown",
+      "item_id": "throw_cloud",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "throw_cloud",
+        "rule": "m.profile_catalogue_throw_cloud",
+        "credits": 15,
+        "source_row": 29
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 185
+    },
+    "pages": [
+      104
+    ]
+  },
+  {
+    "rule": "m.roster_e_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "high_damage",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "high_damage",
+        "rule": "m.profile_catalogue_high_damage",
+        "credits": 45,
+        "source_row": 15,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      106
+    ]
+  },
+  {
+    "rule": "m.roster_e_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "high_damage",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "high_damage",
+        "rule": "m.profile_catalogue_high_damage",
+        "credits": 45,
+        "source_row": 15,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 155
+    },
+    "pages": [
+      106
+    ]
+  },
+  {
+    "rule": "m.roster_e_founding_prices",
+    "inputs": {
+      "category": "standard ranged",
+      "item_id": "long_burst_options",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "long_burst_options",
+        "rule": "m.profile_catalogue_long_burst_options",
+        "credits": 15,
+        "source_row": 1,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      106
+    ]
+  },
+  {
+    "rule": "m.roster_e_founding_prices",
+    "inputs": {
+      "category": "thrown",
+      "item_id": "throw_large_displacement",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "throw_large_displacement",
+        "rule": "m.profile_catalogue_throw_large_displacement",
+        "credits": 30,
+        "source_row": 27
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      106
+    ]
+  },
+  {
+    "rule": "m.roster_f_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "sidearm_variable_output",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "sidearm_variable_output",
+        "rule": "m.profile_catalogue_sidearm_variable_output",
+        "credits": 50,
+        "source_row": 11,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      108
+    ]
+  },
+  {
+    "rule": "m.roster_f_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "sidearm_variable_output",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "sidearm_variable_output",
+        "rule": "m.profile_catalogue_sidearm_variable_output",
+        "credits": 50,
+        "source_row": 11,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 150
+    },
+    "pages": [
+      108
+    ]
+  },
+  {
+    "rule": "m.roster_f_founding_prices",
+    "inputs": {
+      "category": "standard ranged",
+      "item_id": "long_easy_supply",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "long_easy_supply",
+        "rule": "m.profile_catalogue_long_easy_supply",
+        "credits": 10,
+        "source_row": 1,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "trainee_category_restricted"
+      ],
+      "remaining_funds": 200
+    },
+    "pages": [
+      108
+    ]
+  },
+  {
+    "rule": "m.roster_f_founding_prices",
+    "inputs": {
+      "category": "thrown",
+      "item_id": "throw_cloud",
+      "funds": 200,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "throw_cloud",
+        "rule": "m.profile_catalogue_throw_cloud",
+        "credits": 15,
+        "source_row": 23
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 185
+    },
+    "pages": [
+      108
+    ]
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "inputs": {
+      "category": "contact",
+      "item_id": "boosted_reaction_penalty",
+      "funds": 100,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "boosted_reaction_penalty",
+        "rule": "m.profile_catalogue_boosted_reaction_penalty",
+        "credits": 20,
+        "source_row": 8,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 80
+    },
+    "pages": [
+      98
+    ]
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "burning",
+      "funds": 100,
+      "owner_role": "trainee",
+      "campaign_advancements": 0
+    },
+    "expected": {
+      "offer": {
+        "item_id": "burning",
+        "rule": "m.profile_catalogue_burning",
+        "credits": 75,
+        "source_row": 14,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": false,
+      "reasons": [
+        "unadvanced_trainee_item_cost_cap"
+      ],
+      "remaining_funds": 100
+    },
+    "pages": [
+      98
+    ]
+  },
+  {
+    "rule": "m.roster_a_founding_prices",
+    "inputs": {
+      "category": "sidearm",
+      "item_id": "burning",
+      "funds": 100,
+      "owner_role": "trainee",
+      "campaign_advancements": 1
+    },
+    "expected": {
+      "offer": {
+        "item_id": "burning",
+        "rule": "m.profile_catalogue_burning",
+        "credits": 75,
+        "source_row": 14,
+        "weapon_slots": 1
+      },
+      "permitted_by_listing": true,
+      "reasons": [],
+      "remaining_funds": 25
+    },
+    "pages": [
+      98
+    ]
   }
 ]

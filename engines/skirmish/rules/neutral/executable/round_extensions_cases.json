@@ -1,0 +1,1375 @@
+[
+  {
+    "rule": "m.priority_multiple",
+    "pages": [
+      19
+    ],
+    "inputs": {
+      "sides": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "rounds": []
+    },
+    "expected": {
+      "order": null,
+      "rank_groups": [
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ],
+      "reroll_groups": [
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ],
+      "holder": null
+    }
+  },
+  {
+    "rule": "m.priority_multiple",
+    "pages": [
+      19
+    ],
+    "inputs": {
+      "sides": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "rounds": [
+        {
+          "a": 5,
+          "b": 4,
+          "c": 4,
+          "d": 2
+        }
+      ]
+    },
+    "expected": {
+      "order": null,
+      "rank_groups": [
+        [
+          "a"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "reroll_groups": [
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "holder": "a"
+    }
+  },
+  {
+    "rule": "m.priority_multiple",
+    "pages": [
+      19
+    ],
+    "inputs": {
+      "sides": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "rounds": [
+        {
+          "a": 5,
+          "b": 4,
+          "c": 4,
+          "d": 2
+        },
+        {
+          "b": 1,
+          "c": 6
+        }
+      ]
+    },
+    "expected": {
+      "order": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ],
+      "rank_groups": [
+        [
+          "a"
+        ],
+        [
+          "c"
+        ],
+        [
+          "b"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "reroll_groups": [],
+      "holder": "a"
+    }
+  },
+  {
+    "rule": "m.priority_multiple",
+    "pages": [
+      19
+    ],
+    "inputs": {
+      "sides": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "rounds": [
+        {
+          "a": 3,
+          "b": 3,
+          "c": 2,
+          "d": 2
+        },
+        {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "d": 6
+        },
+        {
+          "a": 1,
+          "b": 5
+        }
+      ]
+    },
+    "expected": {
+      "order": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
+      "rank_groups": [
+        [
+          "b"
+        ],
+        [
+          "a"
+        ],
+        [
+          "d"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "reroll_groups": [],
+      "holder": "b"
+    }
+  },
+  {
+    "rule": "m.priority_multiple",
+    "pages": [
+      19
+    ],
+    "inputs": {
+      "sides": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "rounds": [
+        {
+          "a": 3,
+          "b": 3,
+          "c": 3,
+          "d": 1
+        },
+        {
+          "a": 2,
+          "b": 2,
+          "c": 4
+        }
+      ]
+    },
+    "expected": {
+      "order": null,
+      "rank_groups": [
+        [
+          "c"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "reroll_groups": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "holder": "c"
+    }
+  },
+  {
+    "rule": "m.rolloff",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "sides": [
+        "a",
+        "b"
+      ],
+      "rounds": []
+    },
+    "expected": {
+      "request": "roll_off_dice",
+      "participants": [
+        "a",
+        "b"
+      ],
+      "rolls_used": 0
+    }
+  },
+  {
+    "rule": "m.rolloff",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "sides": [
+        "a",
+        "b"
+      ],
+      "rounds": [
+        {
+          "a": 4,
+          "b": 4
+        },
+        {
+          "a": 3,
+          "b": 1
+        }
+      ]
+    },
+    "expected": {
+      "winner": "a",
+      "rolls_used": 2
+    }
+  },
+  {
+    "rule": "m.rolloff",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "sides": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rounds": [
+        {
+          "a": 4,
+          "b": 4,
+          "c": 1
+        }
+      ]
+    },
+    "expected": {
+      "request": "tied_pool_reading",
+      "tied_highest": [
+        "a",
+        "b"
+      ],
+      "all": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rolls_used": 1
+    }
+  },
+  {
+    "rule": "m.rolloff",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "sides": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rounds": [
+        {
+          "a": 4,
+          "b": 4,
+          "c": 1
+        },
+        {
+          "a": 1,
+          "b": 5
+        }
+      ],
+      "tied_pool_reading": "tied_highest"
+    },
+    "expected": {
+      "winner": "b",
+      "rolls_used": 2
+    }
+  },
+  {
+    "rule": "m.rolloff",
+    "pages": [
+      10
+    ],
+    "inputs": {
+      "sides": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rounds": [
+        {
+          "a": 4,
+          "b": 4,
+          "c": 1
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "c": 6
+        }
+      ],
+      "tied_pool_reading": "all"
+    },
+    "expected": {
+      "winner": "c",
+      "rolls_used": 2
+    }
+  },
+  {
+    "rule": "m.relay_group_range",
+    "pages": [
+      20,
+      36
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "deputy",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v"
+      ],
+      "resolution_order": [
+        "v",
+        "u"
+      ],
+      "distances": {},
+      "relay_distances": {
+        "v": 3
+      }
+    },
+    "expected": {
+      "legal": true,
+      "limit": 1,
+      "order": [
+        "v",
+        "u"
+      ],
+      "cannot_initiate_group": [
+        "v"
+      ]
+    }
+  },
+  {
+    "rule": "m.relay_group_range",
+    "pages": [
+      20,
+      36
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "deputy",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v"
+      ],
+      "resolution_order": [
+        "v",
+        "u"
+      ],
+      "distances": {
+        "v": 3.001
+      },
+      "relay_distances": {
+        "v": 3.001
+      }
+    },
+    "expected": {
+      "legal": false,
+      "reason": "out_of_range"
+    }
+  },
+  {
+    "rule": "m.relay_group_range",
+    "pages": [
+      20,
+      36
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "deputy",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v"
+      ],
+      "resolution_order": [
+        "v",
+        "u"
+      ],
+      "distances": {},
+      "relay_distances": {
+        "v": 0
+      },
+      "initiator_is_nominee": true
+    },
+    "expected": {
+      "legal": false,
+      "reason": "ineligible_initiator"
+    }
+  },
+  {
+    "rule": "m.relay_group_range",
+    "pages": [
+      20,
+      36
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "commander",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "w",
+        "v"
+      ],
+      "resolution_order": [
+        "w",
+        "v",
+        "u"
+      ],
+      "distances": {
+        "w": 3,
+        "v": 27
+      },
+      "relay_distances": {
+        "v": 2
+      }
+    },
+    "expected": {
+      "legal": true,
+      "limit": 2,
+      "order": [
+        "w",
+        "v",
+        "u"
+      ],
+      "cannot_initiate_group": [
+        "w",
+        "v"
+      ]
+    }
+  },
+  {
+    "rule": "m.relay_group_range",
+    "pages": [
+      20,
+      36
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "deputy",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v",
+        "w"
+      ],
+      "resolution_order": [
+        "v",
+        "w",
+        "u"
+      ],
+      "distances": {},
+      "relay_distances": {
+        "v": 0,
+        "w": 0
+      }
+    },
+    "expected": {
+      "legal": false,
+      "reason": "capacity_exceeded",
+      "limit": 1
+    }
+  },
+  {
+    "rule": "m.relay_group_range",
+    "pages": [
+      20,
+      36
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "ordinary",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v"
+      ],
+      "resolution_order": [
+        "v",
+        "u"
+      ],
+      "distances": {},
+      "relay_distances": {
+        "v": 0
+      }
+    },
+    "expected": {
+      "legal": false,
+      "reason": "ineligible_initiator"
+    }
+  },
+  {
+    "rule": "m.relay_group_range",
+    "pages": [
+      20,
+      36
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "commander",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "z"
+      ],
+      "resolution_order": [
+        "z",
+        "u"
+      ],
+      "distances": {},
+      "relay_distances": {
+        "z": 0
+      }
+    },
+    "expected": {
+      "legal": false,
+      "reason": "ineligible_nominee"
+    }
+  },
+  {
+    "rule": "m.skill_rank_group_activation",
+    "pages": [
+      20,
+      93
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "ordinary",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v"
+      ],
+      "resolution_order": [
+        "v",
+        "u"
+      ],
+      "distances": {
+        "v": 3
+      }
+    },
+    "expected": {
+      "legal": true,
+      "limit": 1,
+      "order": [
+        "v",
+        "u"
+      ],
+      "cannot_initiate_group": [
+        "v"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_rank_group_activation",
+    "pages": [
+      20,
+      93
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "ordinary",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v",
+        "y"
+      ],
+      "resolution_order": [
+        "v",
+        "y",
+        "u"
+      ],
+      "distances": {
+        "v": 3
+      }
+    },
+    "expected": {
+      "legal": false,
+      "reason": "capacity_exceeded",
+      "limit": 1
+    }
+  },
+  {
+    "rule": "m.skill_rank_group_activation",
+    "pages": [
+      20,
+      93
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "deputy",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v",
+        "w"
+      ],
+      "resolution_order": [
+        "v",
+        "w",
+        "u"
+      ],
+      "distances": {
+        "v": 3,
+        "w": 3
+      }
+    },
+    "expected": {
+      "legal": true,
+      "limit": 2,
+      "order": [
+        "v",
+        "w",
+        "u"
+      ],
+      "cannot_initiate_group": [
+        "v",
+        "w"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_rank_group_activation",
+    "pages": [
+      20,
+      93
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "deputy",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v",
+        "w",
+        "y"
+      ],
+      "resolution_order": [
+        "v",
+        "w",
+        "y",
+        "u"
+      ],
+      "distances": {
+        "v": 3,
+        "w": 3
+      }
+    },
+    "expected": {
+      "legal": false,
+      "reason": "capacity_exceeded",
+      "limit": 2
+    }
+  },
+  {
+    "rule": "m.skill_rank_group_activation",
+    "pages": [
+      20,
+      93
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "commander",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v",
+        "w",
+        "x"
+      ],
+      "resolution_order": [
+        "v",
+        "w",
+        "x",
+        "u"
+      ],
+      "distances": {
+        "v": 3,
+        "w": 3,
+        "x": 3
+      }
+    },
+    "expected": {
+      "legal": true,
+      "limit": 3,
+      "order": [
+        "v",
+        "w",
+        "x",
+        "u"
+      ],
+      "cannot_initiate_group": [
+        "v",
+        "w",
+        "x"
+      ]
+    }
+  },
+  {
+    "rule": "m.skill_rank_group_activation",
+    "pages": [
+      20,
+      93
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "commander",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "resolution_order": [
+        "v",
+        "w",
+        "x",
+        "y",
+        "u"
+      ],
+      "distances": {
+        "v": 3,
+        "w": 3,
+        "x": 3
+      }
+    },
+    "expected": {
+      "legal": false,
+      "reason": "capacity_exceeded",
+      "limit": 3
+    }
+  },
+  {
+    "rule": "m.skill_rank_group_activation",
+    "pages": [
+      20,
+      93
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "commander",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v"
+      ],
+      "resolution_order": [
+        "u"
+      ],
+      "distances": {
+        "v": 2
+      }
+    },
+    "expected": {
+      "legal": false,
+      "reason": "invalid_order"
+    }
+  },
+  {
+    "rule": "m.skill_rank_group_activation",
+    "pages": [
+      20,
+      93
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "ordinary",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v"
+      ],
+      "resolution_order": [
+        "v",
+        "u"
+      ],
+      "distances": {
+        "v": 2
+      },
+      "initiator_is_nominee": true
+    },
+    "expected": {
+      "legal": false,
+      "reason": "ineligible_initiator"
+    }
+  },
+  {
+    "rule": "m.skill_rank_group_activation",
+    "pages": [
+      20,
+      93
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "ordinary",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v"
+      ],
+      "resolution_order": [
+        "v",
+        "u"
+      ],
+      "distances": {},
+      "relay_distances": {
+        "v": 1
+      }
+    },
+    "expected": {
+      "unresolved": "relay_with_borrowed_rank",
+      "rank_only": {
+        "legal": false,
+        "reason": "out_of_range"
+      },
+      "as_deputy": {
+        "legal": true,
+        "limit": 1,
+        "order": [
+          "v",
+          "u"
+        ],
+        "cannot_initiate_group": [
+          "v"
+        ]
+      }
+    }
+  },
+  {
+    "rule": "m.skill_rank_group_activation",
+    "pages": [
+      20,
+      93
+    ],
+    "inputs": {
+      "initiator": "u",
+      "rank": "deputy",
+      "friendly_ready": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "nominees": [
+        "v"
+      ],
+      "resolution_order": [
+        "v",
+        "u"
+      ],
+      "distances": {},
+      "relay_distances": {
+        "v": 1
+      }
+    },
+    "expected": {
+      "legal": true,
+      "limit": 2,
+      "order": [
+        "v",
+        "u"
+      ],
+      "cannot_initiate_group": [
+        "v"
+      ]
+    }
+  },
+  {
+    "rule": "m.suppressed_stand",
+    "pages": [
+      15,
+      20,
+      22
+    ],
+    "inputs": {
+      "posture": "t.suppressed",
+      "facing": 90
+    },
+    "expected": {
+      "legal": true,
+      "posture": "t.upright_free",
+      "facing": 90,
+      "remaining": 1,
+      "spent_once": [
+        "m.suppressed_stand"
+      ]
+    }
+  },
+  {
+    "rule": "m.suppressed_stand",
+    "pages": [
+      15,
+      20,
+      22
+    ],
+    "inputs": {
+      "posture": "t.suppressed",
+      "facing": 90,
+      "spent_once": [
+        "m.suppressed_stand"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "posture": "t.suppressed",
+      "remaining": 2
+    }
+  },
+  {
+    "rule": "m.suppressed_stand",
+    "pages": [
+      15,
+      20,
+      22
+    ],
+    "inputs": {
+      "posture": "t.suppressed",
+      "facing": 90,
+      "panicked": true
+    },
+    "expected": {
+      "legal": false,
+      "posture": "t.suppressed",
+      "remaining": 2
+    }
+  },
+  {
+    "rule": "m.suppressed_stand",
+    "pages": [
+      15,
+      20,
+      22
+    ],
+    "inputs": {
+      "posture": "t.incapacitated",
+      "facing": 90
+    },
+    "expected": {
+      "legal": false,
+      "posture": "t.incapacitated",
+      "remaining": 2
+    }
+  },
+  {
+    "rule": "m.suppressed_fire",
+    "pages": [
+      20,
+      22
+    ],
+    "inputs": {
+      "posture": "t.suppressed"
+    },
+    "expected": {
+      "legal": true,
+      "posture": "t.suppressed",
+      "remaining": 0,
+      "arc_degrees": 360,
+      "hit_modifier": -2,
+      "next": "m.shot_priority"
+    }
+  },
+  {
+    "rule": "m.suppressed_fire",
+    "pages": [
+      20,
+      22
+    ],
+    "inputs": {
+      "posture": "t.suppressed",
+      "remaining": 1
+    },
+    "expected": {
+      "legal": false,
+      "posture": "t.suppressed",
+      "remaining": 1
+    }
+  },
+  {
+    "rule": "m.suppressed_fire",
+    "pages": [
+      20,
+      22
+    ],
+    "inputs": {
+      "posture": "t.suppressed",
+      "panicked": true
+    },
+    "expected": {
+      "legal": false,
+      "posture": "t.suppressed",
+      "remaining": 2
+    }
+  },
+  {
+    "rule": "m.suppressed_fire",
+    "pages": [
+      20,
+      22
+    ],
+    "inputs": {
+      "posture": "t.upright_free"
+    },
+    "expected": {
+      "legal": false,
+      "posture": "t.upright_free",
+      "remaining": 2
+    }
+  },
+  {
+    "rule": "m.unstable_activation",
+    "pages": [
+      22
+    ],
+    "inputs": {
+      "die": 1,
+      "owner": "a",
+      "opponents": [
+        "b"
+      ]
+    },
+    "expected": {
+      "outcome": "new_panic",
+      "panicked": true,
+      "next": "m.panic_trigger"
+    }
+  },
+  {
+    "rule": "m.unstable_activation",
+    "pages": [
+      22
+    ],
+    "inputs": {
+      "die": 2,
+      "owner": "a",
+      "opponents": [
+        "b"
+      ],
+      "panicked": true
+    },
+    "expected": {
+      "outcome": "flee",
+      "on_board": false
+    }
+  },
+  {
+    "rule": "m.unstable_activation",
+    "pages": [
+      22
+    ],
+    "inputs": {
+      "die": 3,
+      "owner": "a",
+      "opponents": [
+        "b"
+      ],
+      "take_control": false
+    },
+    "expected": {
+      "outcome": "temporary_control",
+      "controller": "a",
+      "counts_as_side_during_activation": "a",
+      "side_after_activation": "a"
+    }
+  },
+  {
+    "rule": "m.unstable_activation",
+    "pages": [
+      22
+    ],
+    "inputs": {
+      "die": 4,
+      "owner": "a",
+      "opponents": [
+        "b"
+      ]
+    },
+    "expected": {
+      "outcome": "temporary_control",
+      "controller": "b",
+      "counts_as_side_during_activation": "b",
+      "side_after_activation": "a"
+    }
+  },
+  {
+    "rule": "m.unstable_activation",
+    "pages": [
+      22
+    ],
+    "inputs": {
+      "die": 3,
+      "owner": "a",
+      "opponents": [
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "outcome": "choose_controller",
+      "roll_off": {
+        "request": "roll_off_dice",
+        "participants": [
+          "b",
+          "c"
+        ],
+        "rolls_used": 0
+      }
+    }
+  },
+  {
+    "rule": "m.unstable_activation",
+    "pages": [
+      22
+    ],
+    "inputs": {
+      "die": 4,
+      "owner": "a",
+      "opponents": [
+        "b",
+        "c"
+      ],
+      "control_rounds": [
+        {
+          "b": 2,
+          "c": 2
+        },
+        {
+          "b": 1,
+          "c": 3
+        }
+      ]
+    },
+    "expected": {
+      "outcome": "temporary_control",
+      "controller": "c",
+      "counts_as_side_during_activation": "c",
+      "side_after_activation": "a"
+    }
+  },
+  {
+    "rule": "m.unstable_activation",
+    "pages": [
+      22
+    ],
+    "inputs": {
+      "die": 5,
+      "owner": "a",
+      "opponents": [
+        "b"
+      ]
+    },
+    "expected": {
+      "outcome": "ordinary_activation",
+      "after_activation": "test_resolve"
+    }
+  },
+  {
+    "rule": "m.unstable_activation",
+    "pages": [
+      22
+    ],
+    "inputs": {
+      "die": 5,
+      "owner": "a",
+      "opponents": [
+        "b"
+      ],
+      "resolve": 7,
+      "resolve_faces": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "outcome": "ordinary_activation",
+      "end_check": {
+        "total": 6,
+        "threshold": 7,
+        "passed": false,
+        "dice_used": 2
+      },
+      "unstable": true
+    }
+  },
+  {
+    "rule": "m.unstable_activation",
+    "pages": [
+      22
+    ],
+    "inputs": {
+      "die": 6,
+      "owner": "a",
+      "opponents": [
+        "b"
+      ],
+      "resolve": 7,
+      "resolve_faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "outcome": "ordinary_activation",
+      "end_check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "unstable": false
+    }
+  }
+]

@@ -378,3 +378,39 @@ RULES = {
     "m.scarcity_bonus_reward": bonus_reward,
     "m.scarcity_bank_salvage": bank_salvage,
 }
+
+
+def market_permissions(classification, market):
+    if type(classification) is not int or classification not in (1, 2):
+        raise ValueError("Use one of the two campaign classifications")
+    if market not in ("primary", "secondary"):
+        raise ValueError("Use the primary or secondary market")
+    ordinary = market == {1: "primary", 2: "secondary"}[classification]
+    return {"access": "ordinary" if ordinary else "restricted",
+            "procedure": None if ordinary else "m.market_cross_access"}
+
+
+def shared_accounts(participants, dedicated_organizer=False, private_objectives=False, narrative_scenario=False):
+    if _flag(dedicated_organizer, "dedicated organizer"):
+        return {"applies": False}
+    if not participants or len(set(participants)) != len(participants):
+        raise ValueError("Supply distinct participants")
+    return {"applies": True, "own_roster_and_holdings": list(participants),
+            "private_objectives": _flag(private_objectives, "private objectives"),
+            "narrative_scenario": _flag(narrative_scenario, "narrative scenario")}
+
+
+def patrol_distinction(holdings, patrols):
+    eligible = {side: _count(count, "holding count") for side, count in holdings.items() if side not in patrols}
+    if not set(patrols) <= holdings.keys() or len(set(patrols)) != len(patrols):
+        raise ValueError("Each patrol must identify a distinct campaign side")
+    best = max(eligible.values(), default=None)
+    tied = [side for side, count in eligible.items() if count == best]
+    ordinary = tied[0] if len(tied) == 1 else None
+    if len(tied) > 1 and len(patrols) > 1:
+        return {"ordinary": None, "unresolved": "multiple_patrols", "eligible_patrols": list(patrols)}
+    return {"ordinary": ordinary, "patrol_award": patrols[0] if len(tied) > 1 and patrols else None}
+
+
+RULES.update({"m.campaign_market_access": market_permissions, "m.campaign_shared_accounting": shared_accounts,
+              "m.patrol_territory_distinction": patrol_distinction})

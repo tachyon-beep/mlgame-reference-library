@@ -87,9 +87,12 @@ def scenario(*, faces, holdings, pairs=None):
         if chooser is None:
             return {"total": total, "request": "roll_off_pair"}
         return {"total": total, "chooser": chooser, "scenario": "participant_choice"}
-    options = (("m.border_deploy_rest", "m.tile_raider_setup"), ("m.presence_setup", "m.tile_ranked_setup"),
-               ("m.sabotage_setup", "m.relic_layout"))
-    open_id, walled_id = options[(total - 4) // 2]
+    pairs_by_band = (
+        ("scenario.opposed_markers", "scenario.variable_objective"),
+        ("scenario.open_presence", "scenario.ranked_departures"),
+        ("scenario.structure_destruction", "scenario.defended_marker"),
+    )
+    open_id, walled_id = pairs_by_band[(total - 4) // 2]
     return {"total": total, "chooser": None, "open": open_id, "walled": walled_id}
 
 

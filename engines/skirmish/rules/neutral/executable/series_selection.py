@@ -12,14 +12,16 @@ def select(method, tens=None, units=None, either_may_choose_any=False, selected=
     rows = next(r["parameters"]["rows"] for r in mechanics if r["id"] == "m.campaign_encounter_select")
     if method == "random":
         code = 10 * _d3(tens) + d6(units)
-        return next(r for r in rows if r["code"] == code)
+        row = next(r for r in rows if r["code"] == code)
+        return {**row, "encounter_id": "scenario." + row["encounter"]}
     if method != "choice":
         raise ValueError("Use random or choice")
     if not _flag(either_may_choose_any):
         return {"permitted": False}
     for row in rows:
-        if row["encounter"] == selected:
-            return row
+        encounter_id = "scenario." + row["encounter"]
+        if selected in (row["encounter"], encounter_id):
+            return {**row, "encounter_id": encounter_id}
     raise ValueError("Select an encounter from this series")
 
 

@@ -224,7 +224,8 @@ def hunger(*, hungry, strength, face=None):
 
 
 def advantage(
-    *, stage, current_advantage, battlefield_roles=None, faces=None, adjustment=0, lost_battle=False
+    *, stage, current_advantage, battlefield_roles=None, faces=None, adjustment=0, lost_battle=False,
+    scenario_choice_faction=None
 ):
     if current_advantage not in ("one", "two"):
         raise ValueError("unknown leading allegiance")
@@ -240,7 +241,7 @@ def advantage(
     first = min(6, total - 1)
     return {
         "adjusted_total": total,
-        **encounter([first, total - first], battlefield_roles, current_advantage),
+        **encounter([first, total - first], battlefield_roles, current_advantage, scenario_choice_faction),
     }
 
 
