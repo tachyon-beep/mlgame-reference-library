@@ -554,6 +554,32 @@
       "context": "scenario_or_entity_procedure"
     },
     {
+      "id": "m.attach_marked_effect",
+      "label": "Attach concurrent conditions to their subjects",
+      "pages": [
+        15,
+        16
+      ],
+      "actor": "t.participant",
+      "timing": "When an effect places a marker on a deployed unit or explicitly marks one of its items.",
+      "conditions": [],
+      "choice": null,
+      "check": "Identify the subject named by the effect.",
+      "effect": "Treat a marker placed on a unit by a game effect as a condition even if its name is absent from the common list. Track the condition alongside the unit’s single posture; other conditions may apply at the same time. Place the reminder beside the unit or on its record.",
+      "exceptions": [
+        "An item-specific condition belongs to the affected item. Supply depletion follows the item and profile rules."
+      ],
+      "refs": [
+        "t.condition",
+        "r.posture_options",
+        "t.depleted",
+        "m.supply_check",
+        "m.action_budget",
+        "m.flash_effect"
+      ],
+      "context": "battle_procedure"
+    },
+    {
       "id": "m.attachment_aim_bonus",
       "label": "Increase the preparation bonus",
       "timing": "When a prepared shot uses the fitted item",
@@ -812,6 +838,81 @@
       "context": "optional_community_interpretation"
     },
     {
+      "id": "m.binding_hit",
+      "label": "Bind a recipient after a successful wound check",
+      "pages": [
+        16,
+        89
+      ],
+      "actor": "t.unit",
+      "timing": "After a successful wound check for a hit with the binding property.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Skip the actual wound, protection roll and injury roll. Apply the binding condition and treat the recipient as incapacitated. It cannot move or act while bound, and it makes an end-phase recovery test.",
+      "exceptions": [
+        "The movement-triggered binding terrain entry explicitly allows an unmodified protection roll; see its separate source qualification."
+      ],
+      "refs": [
+        "t.condition",
+        "t.incapacitated",
+        "m.impact_wound",
+        "m.impact_save",
+        "m.prone_crawl",
+        "m.terrain_snare_contact",
+        "m.recovery_roll"
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.binding_recovery",
+      "label": "Resolve recovery while bound",
+      "pages": [
+        16,
+        49,
+        89
+      ],
+      "actor": "t.unit",
+      "timing": "When resolving end-of-round recovery for a bound unit.",
+      "conditions": [],
+      "choice": null,
+      "check": "Resolve the selected injury die for recovery.",
+      "effect": "On a minor result apply the ordinary minor recovery effect and remove binding. A severe result leaves binding in place. A removal result takes the unit off the board. In campaign play apply the fixed 12–26 persistent-injury outcome for that removal, instead of rolling on the table.",
+      "exceptions": [],
+      "refs": [
+        "t.condition",
+        "m.recovery_roll",
+        "m.recovery_outcome",
+        "m.injury_persistent_roll",
+        "t.minor_injury"
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.binding_wrap",
+      "label": "Resolve binding at battle end",
+      "pages": [
+        16,
+        89
+      ],
+      "actor": "t.participant",
+      "timing": "At battle end and in the following campaign custody determination.",
+      "conditions": [
+        "An opposing unit is still bound at battle end."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "It recovers automatically at battle end and avoids the ordinary end-of-battle injury removal check. When checking custody, add 1 per enemy unit still bound at battle end and include those units among the potential captives.",
+      "exceptions": [],
+      "refs": [
+        "m.injury_wrap_check",
+        "m.custody_check",
+        "m.campaign_wrap_order",
+        "t.condition"
+      ],
+      "context": "roster_or_campaign_procedure"
+    },
+    {
       "id": "m.border_objective",
       "label": "Disable an opposing local bonus",
       "timing": "During activation in an encounter using affiliation objective markers.",
@@ -882,6 +983,84 @@
         "m.contact_reaction"
       ],
       "context": "battle_procedure"
+    },
+    {
+      "id": "m.burn_condition_activation",
+      "label": "Resolve compulsory movement while burning",
+      "pages": [
+        16,
+        29,
+        85
+      ],
+      "actor": "t.unit",
+      "timing": "When a unit with the burning condition activates.",
+      "conditions": [],
+      "choice": null,
+      "check": "First resolve one strength-3, penetration −1, damage-1 hit on that unit. Use its resulting posture if it remains on the board.",
+      "effect": "A suppressed unit immediately stands free. An upright free unit then moves 2D6 inches in the direction indicated by the directional die. Stop before entering the 1-inch exclusion around an enemy or on contact with impassable terrain. A path within half an inch of a platform edge risks a fall; crossing beyond the edge causes a fall. The mover may end prone and suppressed, then attempt to clear the condition.",
+      "exceptions": [
+        "An upright engaged or prone incapacitated unit stays where it is and attempts to clear the condition."
+      ],
+      "refs": [
+        "r.posture_options",
+        "m.impact_wound",
+        "m.impact_save",
+        "m.impact_damage",
+        "m.edge_test",
+        "m.fall",
+        "t.suppressed",
+        "t.incapacitated"
+      ],
+      "context": "special_ability_or_condition"
+    },
+    {
+      "id": "m.burn_condition_apply",
+      "label": "Test for a persistent burning condition",
+      "pages": [
+        16,
+        85
+      ],
+      "actor": "t.unit",
+      "timing": "After the attack with the relevant property has been resolved.",
+      "conditions": [
+        "The recipient was hit and was not removed by the attack."
+      ],
+      "choice": null,
+      "check": "Roll one D6.",
+      "effect": "On 4–6 apply the burning condition; on 1–3 do not apply it.",
+      "exceptions": [
+        "The compilation marks immunity of inorganic targets such as doors as a community interpretation (YAQ)."
+      ],
+      "refs": [
+        "t.condition",
+        "t.passage",
+        "m.impact_damage",
+        "m.terrain_fuel_storage_afterburn"
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.burn_condition_clear",
+      "label": "Test to clear the burning marker",
+      "pages": [
+        16,
+        85
+      ],
+      "actor": "t.unit",
+      "timing": "During the attempt to clear burning in the affected unit’s activation.",
+      "conditions": [],
+      "choice": null,
+      "check": "Roll D6, adding one for each other friendly upright free unit within 1 inch. Add two if the affected unit is suppressed or incapacitated when making the check.",
+      "effect": "On a total of 6 or greater remove the marker. Otherwise keep the condition.",
+      "exceptions": [],
+      "refs": [
+        "t.condition",
+        "t.upright_free",
+        "t.suppressed",
+        "t.incapacitated",
+        "m.distance"
+      ],
+      "context": "special_ability_or_condition"
     },
     {
       "id": "m.campaign_absence_duration",
@@ -3719,7 +3898,7 @@
       "conditions": [],
       "choice": "On the open board the participants agree which terrain pieces are impassable. Such a designation can apply regardless of a feature's size.",
       "check": null,
-      "effect": "Treat open-board terrain designated impassable as solid for sight and measurement as well as blocking movement. On a walled tile board the walls and closed doors are already impassable.",
+      "effect": "Treat open-board terrain designated impassable as solid for sight and measurement as well as blocking movement. On a walled tile board the walls and closed doors are already impassable. A feature may also be designated solid during setup. This blocks sight and measurement through it. Determine movement restrictions separately.",
       "exceptions": [
         "A connector can provide a specific crossing. An opened door no longer blocks passage as a closed door."
       ],
@@ -3806,6 +3985,107 @@
       "context": "scenario_or_entity_procedure"
     },
     {
+      "id": "m.dice_direction",
+      "label": "Read a directional die",
+      "pages": [
+        10
+      ],
+      "actor": "t.participant",
+      "timing": "When a procedure requests a directional die.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Roll a six-sided die with four ordinary arrow faces and two marked faces. Each marked face also has a small arrow. Preserve both the face category and its indicated direction for the invoking procedure.",
+      "exceptions": [],
+      "refs": [
+        "m.area_circle_scatter",
+        "m.field_displace",
+        "m.patrol_move"
+      ],
+      "context": "battle_procedure"
+    },
+    {
+      "id": "m.dice_modify_result",
+      "label": "Apply arithmetic to a roll",
+      "pages": [
+        10
+      ],
+      "actor": "t.participant",
+      "timing": "When a rule instructs a participant to modify a rolled result.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Apply the stated modifier to the result. When the instruction divides a result and the quotient is fractional, round it upward.",
+      "exceptions": [
+        "An explicit rounding instruction overrides this default."
+      ],
+      "refs": [
+        "m.dice_read_expression",
+        "m.dice_three",
+        "m.dice_natural_face"
+      ],
+      "context": "battle_procedure"
+    },
+    {
+      "id": "m.dice_natural_face",
+      "label": "Read the unmodified die face",
+      "pages": [
+        10
+      ],
+      "actor": "t.participant",
+      "timing": "When a rule depends on a natural die result.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Use the face showing before any modifier. If the applicable rule makes a natural 1 an automatic failure, the attempt fails on that face regardless of its modified result.",
+      "exceptions": [],
+      "refs": [
+        "m.dice_read_expression",
+        "m.dice_modify_result",
+        "m.support_supply_rerolls"
+      ],
+      "context": "battle_procedure"
+    },
+    {
+      "id": "m.dice_read_expression",
+      "label": "Read separate or summed six-sided dice",
+      "pages": [
+        10
+      ],
+      "actor": "t.participant",
+      "timing": "When a rule calls for one or more ordinary six-sided dice.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "A D6 returns one integer from 1 through 6. An instruction to roll several separate D6 returns that many individual results, rolled together. In the sum notation, such as 2D6, add the specified number of results and return their total.",
+      "exceptions": [],
+      "refs": [
+        "m.reroll",
+        "m.characteristic_check",
+        "m.paired_dice_index"
+      ],
+      "context": "battle_procedure"
+    },
+    {
+      "id": "m.dice_three",
+      "label": "Generate a three-value result",
+      "pages": [
+        10
+      ],
+      "actor": "t.participant",
+      "timing": "When a rule calls for D3.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Divide the result of one D6 by two and round up. Faces 1–2 produce 1, faces 3–4 produce 2 and faces 5–6 produce 3.",
+      "exceptions": [],
+      "refs": [
+        "m.dice_read_expression",
+        "m.dice_modify_result"
+      ],
+      "context": "battle_procedure"
+    },
+    {
       "id": "m.direct_actions",
       "label": "Give an ally an immediate action allowance",
       "timing": "During activation",
@@ -3850,20 +4130,18 @@
     },
     {
       "id": "m.distance",
-      "label": "Measure a declared distance",
+      "label": "Measure a distance",
       "pages": [
         14
       ],
       "actor": "t.participant",
       "timing": "When a rule calls for measurement.",
-      "conditions": [
-        "The action and its other participants have been declared."
-      ],
+      "conditions": [],
       "choice": null,
-      "check": null,
-      "effect": "Measure inches between the nearest base points, using the object itself if unbased. Preserve the standing footprint for a prone piece. A roll or measurement commits the preceding decision.",
+      "check": "For an action, declare it and identify every other unit involved before checking its distance.",
+      "effect": "Measure in inches between the closest points of the bases. For an unbased object use its nearest point. Treat a prone unit’s base as standing. After any die roll, or after measuring the range of a declared action, all decisions made up to that point are binding.",
       "exceptions": [
-        "Solid features and solid walls block measurement unless a rule permits it."
+        "On a walled board, walls block measurement. On an open board, solid terrain, including solid floors and ceilings, blocks measurement. A specific rule may allow an exception."
       ],
       "refs": [
         "t.board",
@@ -3965,6 +4243,66 @@
         "m.distance"
       ],
       "context": "battle_procedure"
+    },
+    {
+      "id": "m.dose_movement_table",
+      "label": "Use the accumulating movement-impairment dose",
+      "pages": [
+        16,
+        24,
+        76
+      ],
+      "context": "equipment_or_profile_property",
+      "actor": "t.unit",
+      "timing": "On taking the repeatable action provided by the first dose item, and while its markers apply.",
+      "conditions": [
+        "The acting unit carries the eligible item."
+      ],
+      "choice": "Spend one repeatable action.",
+      "check": "Roll D6 after use. On 1–3 discard the item.",
+      "effect": "Each use adds one impairment marker until battle end and clears one minor injury if present, including the use that empties the item. Apply the row for the current count. At one, modify ranged hit rolls by −1 and composure checks by +1. At two, use −2 and +2 respectively; when the unit completes a second consecutive move action, failure of a reflex check makes it prone. At three or more, use −3 on ranged hits, −1 on contact hits and +3 on composure. For each ordinary move at that tier, replace the movement rating with D6 inches in the direction shown by the directional die.",
+      "exceptions": [
+        "The other dose item has its own table despite using the same marker name."
+      ],
+      "refs": [
+        "t.condition",
+        "t.minor_injury",
+        "t.composure",
+        "t.reflex",
+        "m.characteristic_check",
+        "m.ordinary_move",
+        "m.contact_hit",
+        "m.shot_roll"
+      ]
+    },
+    {
+      "id": "m.dose_target_table",
+      "label": "Use the accumulating target-selection dose",
+      "pages": [
+        16,
+        24,
+        77
+      ],
+      "context": "equipment_or_profile_property",
+      "actor": "t.unit",
+      "timing": "On taking the repeatable action provided by the second dose item, and while its markers apply.",
+      "conditions": [
+        "The acting unit carries the eligible item."
+      ],
+      "choice": "Spend one repeatable action.",
+      "check": "Roll D6 after use. On 1–2 discard the item.",
+      "effect": "Each use adds one impairment marker until battle end and clears one minor injury if present, even when the item runs out. Apply the row for the current count. At one, modify ranged hit rolls by −1 and composure checks by +2. At two, use −1 and +3 respectively; after choosing a ranged target, randomize the actual target among it and all pieces of either side within 6 inches of it. At three or more, modify ranged hit rolls by −2 and automatically pass composure checks.",
+      "exceptions": [
+        "The first dose item has a different depletion threshold and modifier table."
+      ],
+      "refs": [
+        "t.condition",
+        "t.minor_injury",
+        "t.composure",
+        "m.shot_declare",
+        "m.shot_roll",
+        "m.distance"
+      ]
     },
     {
       "id": "m.edge_extract",
@@ -5073,6 +5411,7 @@
       ],
       "pages": [
         7,
+        16,
         86
       ],
       "context": "equipment_or_profile_property"
@@ -5404,6 +5743,33 @@
       "context": "holding_or_progression_rule"
     },
     {
+      "id": "m.holding_impose_impairment",
+      "label": "Impose an encounter-long penalty through a controlled asset",
+      "pages": [
+        16,
+        156
+      ],
+      "context": "holding_or_progression_rule",
+      "actor": "t.participant",
+      "timing": "At the start of the battle.",
+      "conditions": [
+        "The side controls the relevant asset and qualifies for its enhanced affiliation benefit."
+      ],
+      "choice": "It may nominate three enemy units.",
+      "check": null,
+      "effect": "Place an impairment marker on each chosen unit. Apply −1 to all its tests and checks for the remainder of this battle.",
+      "exceptions": [
+        "This enhanced option replaces the ordinary benefit for this affiliation. The asset entry specifies its own penalty for this marker source."
+      ],
+      "refs": [
+        "t.holding",
+        "t.condition",
+        "t.unit",
+        "m.holding_personalize",
+        "m.characteristic_check"
+      ]
+    },
+    {
       "id": "m.holding_item",
       "label": "Assign a holding-granted item",
       "pages": [
@@ -5562,6 +5928,78 @@
         328
       ],
       "context": "scenario_setup_or_enabled_module"
+    },
+    {
+      "id": "m.hunger_compulsion",
+      "label": "Test for compelled approach",
+      "timing": "When a hungry unit activates.",
+      "actor": "t.unit",
+      "conditions": [
+        "An incapacitated unit from either side is within maximum charge distance."
+      ],
+      "choice": null,
+      "check": "Test resolve.",
+      "effect": "On failure the active unit must charge the incapacitated unit and use the hunger-clearing action. If it cannot reach the intended unit, spend the activation getting as close to it as possible.",
+      "exceptions": [],
+      "refs": [
+        "m.hunger_relief",
+        "m.charge_in",
+        "t.resolve",
+        "t.incapacitated"
+      ],
+      "pages": [
+        202
+      ],
+      "context": "changing_resource_campaign"
+    },
+    {
+      "id": "m.hunger_relief",
+      "label": "Clear hunger through an interaction",
+      "timing": "When a hungry unit may make a contact attack or finish an incapacitated unit.",
+      "actor": "t.unit",
+      "conditions": [
+        "The target is prone and incapacitated."
+      ],
+      "choice": null,
+      "check": "Roll on the persistent injury table for the target. Treat result 11 as the 12–26 outcome.",
+      "effect": "Use this one-slot, once-per-activation action in place of the contact attack or finishing action. Apply the table result and clear hunger on the acting unit. On 61–66 remove the target as a casualty. Otherwise it stays on the board and may be selected again.",
+      "exceptions": [
+        "A hungry unit must substitute this action whenever it has a finishing opportunity."
+      ],
+      "refs": [
+        "m.campaign_ration",
+        "m.finish_injured",
+        "m.injury_persistent_table",
+        "t.incapacitated"
+      ],
+      "pages": [
+        22,
+        202,
+        206
+      ],
+      "context": "changing_resource_campaign"
+    },
+    {
+      "id": "m.hunger_strength",
+      "label": "Apply the hunger strength penalty",
+      "timing": "When resolving a strength check or determining attack strength.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit has the hunger condition."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Use strength one below the current value for strength checks, unarmed attacks and the strength calculation of items with the contact-attack trait.",
+      "exceptions": [],
+      "refs": [
+        "m.campaign_ration",
+        "t.strength",
+        "m.characteristic_check"
+      ],
+      "pages": [
+        202
+      ],
+      "context": "changing_resource_campaign"
     },
     {
       "id": "m.impact_damage",
@@ -7290,6 +7728,28 @@
       "context": "battle_procedure"
     },
     {
+      "id": "m.profile_attack_strength",
+      "label": "Resolve the strength entry of an attack profile",
+      "pages": [
+        9
+      ],
+      "actor": "t.unit",
+      "timing": "When determining which strength to use for the wound check of a hit.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Use a fixed number as written. If the profile refers to the user’s strength, read that rating from the unit and apply any signed adjustment in the entry. Compare the resulting attack strength with the recipient’s resistance in the wound procedure.",
+      "exceptions": [],
+      "refs": [
+        "t.attack_profile",
+        "t.strength",
+        "t.resistance",
+        "m.impact_wound",
+        "r.impact_recipient"
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
       "id": "m.profile_direct_condition",
       "label": "Resolve a direct injury profile",
       "timing": "When a hit has the property that bypasses protection and suppression",
@@ -7336,6 +7796,34 @@
       "context": "equipment_or_profile_property"
     },
     {
+      "id": "m.profile_extended_contact",
+      "label": "Use extended contact range during activation",
+      "pages": [
+        9,
+        15,
+        89
+      ],
+      "actor": "t.unit",
+      "timing": "During the activation of a unit carrying an extended-contact profile.",
+      "conditions": [],
+      "choice": "Choose an enemy whose base is within the profile’s long limit.",
+      "check": null,
+      "effect": "The user may engage and make contact attacks against the chosen enemy from within the numerical long range without touching bases. Treat that enemy as engaged for the attack.",
+      "exceptions": [
+        "A target outside ordinary base contact may lack a reaction attack. It must itself be able to engage the user at that distance with an appropriate extended-contact profile to respond in this way.",
+        "The range extension has no effect outside its user’s activation."
+      ],
+      "refs": [
+        "t.attack_profile",
+        "t.contact",
+        "t.activation",
+        "m.contact_select",
+        "m.contact_reaction",
+        "m.profile_range_encoding"
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
       "id": "m.profile_independent_supply",
       "label": "Track two independent supplies",
       "timing": "When firing or checking supply for a dual-component item",
@@ -7357,6 +7845,32 @@
       "pages": [
         44,
         85
+      ],
+      "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.profile_range_encoding",
+      "label": "Interpret special range entries",
+      "pages": [
+        9
+      ],
+      "actor": "t.unit",
+      "timing": "When reading the range entries of an attack profile.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Read numerical bounds in inches. An engagement entry requires the target to be engaged with the user at that range. A template entry calls for the tapered footprint. Profiles with an engagement or template entry normally give only a long-range entry.",
+      "exceptions": [
+        "An extended-contact profile may combine engagement as the short entry with a numerical long limit."
+      ],
+      "refs": [
+        "t.attack_profile",
+        "t.range_band",
+        "t.area_marker",
+        "t.contact",
+        "m.area_taper_place",
+        "m.shot_range",
+        "m.profile_extended_contact"
       ],
       "context": "equipment_or_profile_property"
     },
@@ -8782,6 +9296,27 @@
       "context": "changing_resource_campaign"
     },
     {
+      "id": "m.settle_rule_dispute",
+      "label": "Resolve an unclear ruling between participants",
+      "pages": [
+        8,
+        10
+      ],
+      "actor": "t.participant",
+      "timing": "When the participants are uncertain how play should proceed.",
+      "conditions": [],
+      "choice": "Discuss the available interpretations and seek agreement.",
+      "check": null,
+      "effect": "Apply the agreed interpretation. If the participants cannot agree, resolve their disagreement by the ordinary roll-off.",
+      "exceptions": [],
+      "refs": [
+        "m.rolloff",
+        "m.shot_cover",
+        "m.shot_sight"
+      ],
+      "context": "battle_procedure"
+    },
+    {
       "id": "m.setup_objective_sites",
       "label": "Select three eligible objective sites",
       "timing": "When using the three-site interaction assignment",
@@ -8832,10 +9367,10 @@
       "timing": "When assessing a visible target",
       "actor": "t.unit",
       "conditions": [
-        "Use three-dimensional terrain."
+        "The board uses three-dimensional terrain, whether it represents walled passages or an open battlefield."
       ],
       "choice": null,
-      "check": "Inspect the target from the attacker, ignoring its base and incidental projections. Discount allies touching the attacker.",
+      "check": "From the attacker’s viewpoint, determine how much of the target is hidden by terrain or other units. Ignore the target’s base and incidental projections, and disregard allies whose bases touch the attacker.",
       "effect": "No obstruction gives open status. A positive obscured fraction below one half gives partial cover. One half or more gives full cover.",
       "exceptions": [
         "If the participants disagree and cannot resolve it, roll off.",
@@ -8861,7 +9396,7 @@
       "timing": "When assessing cover",
       "actor": "t.unit",
       "conditions": [
-        "The battlefield uses the flat tile representation."
+        "The walled battlefield is represented by two-dimensional card tiles. Use the three-dimensional procedure when that battlefield is built with modeled terrain."
       ],
       "choice": null,
       "check": "Trace segments from the observer base centre to the target base, testing obstruction by terrain or another base. Disregard allies touching the observer and obstacles within 1 inch of the observer.",
@@ -9022,7 +9557,7 @@
       "effect": "At or below short range apply the short adjustment. Above short range through the long limit use the long adjustment. Beyond long range the attack misses automatically.",
       "exceptions": [
         "Even an automatic range miss triggers the ordinary supply die on a rated profile.",
-        "Solid walls and structures generally cannot be measured through."
+        "On a walled board, walls block measurement. On an open board, solid terrain, including solid floors and ceilings, blocks measurement. A specific rule may allow an exception."
       ],
       "refs": [
         "t.shot",
@@ -9074,13 +9609,13 @@
       "timing": "At any time to check sight, including during target selection.",
       "actor": "t.unit",
       "conditions": [
-        "Use three-dimensional terrain."
+        "The board uses three-dimensional terrain, whether it represents walled passages or an open battlefield."
       ],
       "choice": null,
-      "check": "Look from the observer. Check for a visible part of the target other than its base or incidental details.",
+      "check": "Look from the observer. Terrain and intervening units can hide the target. Ignore its base and incidental projections when deciding whether any part is visible.",
       "effect": "Allow sight if a substantive part can be seen. For ordinary ranged targeting also require the target in the forward 90-degree arc originating at the centre of the base.",
       "exceptions": [
-        "Opaque solid features block sight unless a rule says otherwise.",
+        "Unless a rule permits sight through them, walls on a walled board and solid features on an open board block sight. Solid floors and ceilings between levels count.",
         "Prone units normally do not obstruct sight.",
         "Players roll off to settle an unresolved line-of-sight dispute.",
         "A prone unit normally has no facing or vision arc. An action that grants an arc, such as suppressed fire, can override this."
@@ -9095,6 +9630,7 @@
       "pages": [
         10,
         11,
+        13,
         15,
         43
       ],
@@ -9103,10 +9639,10 @@
     {
       "id": "m.shot_sight_tile",
       "label": "Trace sight on flat tiles",
-      "timing": "While checking eligibility",
+      "timing": "Whenever a participant wants to check sight, including before declaring an action.",
       "actor": "t.unit",
       "conditions": [
-        "The battlefield uses the flat tile representation."
+        "The walled battlefield is represented by two-dimensional card tiles. Use the three-dimensional procedure when that battlefield is built with modeled terrain."
       ],
       "choice": null,
       "check": "Trace a straight segment from the observer base centre to any point of the other base.",
@@ -9119,6 +9655,7 @@
         "m.shot_cover_tile"
       ],
       "pages": [
+        11,
         13
       ],
       "context": "battle_procedure"
@@ -9309,6 +9846,31 @@
       "context": "special_ability_or_condition"
     },
     {
+      "id": "m.site_access_controls",
+      "label": "Place paired controls for a lockable passage",
+      "pages": [
+        17,
+        325
+      ],
+      "actor": "t.participant",
+      "timing": "When placing a passage during board setup.",
+      "conditions": [],
+      "choice": "Optionally place two associated controls, one on each side.",
+      "check": "Each control must touch the wall and be within 1 inch of that passage.",
+      "effect": "The presence of a control identifies a locked passage. Its controls operate this particular passage.",
+      "exceptions": [
+        "In an attacker-versus-defender scenario the defending side may operate a locked passage normally. Refer to the passage procedure for opening a lock."
+      ],
+      "refs": [
+        "r.access_binding",
+        "t.access_point",
+        "m.tile_place_doors",
+        "m.door_state",
+        "m.door_remote"
+      ],
+      "context": "scenario_setup_or_enabled_module"
+    },
+    {
       "id": "m.site_connector",
       "label": "Site a narrow terrain connector",
       "pages": [
@@ -9469,6 +10031,35 @@
         409
       ],
       "context": "scenario_or_entity_procedure"
+    },
+    {
+      "id": "m.standing_contact_state",
+      "label": "Determine ordinary upright engagement",
+      "pages": [
+        15,
+        28
+      ],
+      "actor": "t.unit",
+      "timing": "Whenever engagement must be determined for an upright unit.",
+      "conditions": [],
+      "choice": null,
+      "check": "Check whether its base touches the base of an opponent or a specific rule establishes engagement.",
+      "effect": "An upright unit with an opposing engagement uses the engaged action menu, ordinarily contact attacks or withdrawal. Without an opposing engagement it uses the free upright menu, the default posture.",
+      "exceptions": [
+        "Special actions can extend the menu. An explicit ranged-contact permission can establish engagement without touching bases.",
+        "The separate compilation-marked community convention for contact across a barricade applies only when using that interpretation."
+      ],
+      "refs": [
+        "r.contact_pair",
+        "r.posture_options",
+        "t.upright_free",
+        "t.upright_engaged",
+        "m.contact_select",
+        "m.break_contact",
+        "m.barricade_contact",
+        "m.profile_extended_contact"
+      ],
+      "context": "battle_procedure"
     },
     {
       "id": "m.station_recovery",
@@ -9806,6 +10397,28 @@
         22
       ],
       "context": "battle_procedure"
+    },
+    {
+      "id": "m.temporary_reflex_reduction",
+      "label": "Worsen the reflex threshold for this round",
+      "pages": [
+        16,
+        85
+      ],
+      "actor": "t.unit",
+      "timing": "When a unit is hit by a profile carrying this effect.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Worsen its reflex rating by two steps, stopping at 6+. The change lasts through the end of the current round.",
+      "exceptions": [],
+      "refs": [
+        "t.condition",
+        "t.reflex",
+        "m.characteristic_check",
+        "t.round"
+      ],
+      "context": "equipment_or_profile_property"
     },
     {
       "id": "m.terrain_bonus_delivery",
@@ -10600,6 +11213,33 @@
         "t.prone"
       ],
       "context": "battle_procedure"
+    },
+    {
+      "id": "m.unit_reference_card",
+      "label": "Record the unit represented by a piece",
+      "pages": [
+        8
+      ],
+      "actor": "t.participant",
+      "timing": "When preparing the reference card for a unit.",
+      "conditions": [],
+      "choice": null,
+      "check": null,
+      "effect": "Associate the unit’s board piece with a card. Record its name, its command office if it is a commander or deputy, its value in currency, its ratings, the items it uses for attacks, its skills and its other carried equipment including protection.",
+      "exceptions": [
+        "The value field is used only when the advanced rules apply."
+      ],
+      "refs": [
+        "t.unit",
+        "t.unit_rank",
+        "t.commander",
+        "t.deputy",
+        "t.currency",
+        "r.unit_rating_vector",
+        "t.protection_item",
+        "m.roster_alternate_set"
+      ],
+      "context": "roster_or_campaign_procedure"
     },
     {
       "id": "m.unstable_activation",

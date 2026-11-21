@@ -12,14 +12,44 @@
   "m.ambush_start": {
     "339": "Surprise Attack"
   },
+  "m.attach_marked_effect": {
+    "15": "Fighter Statuses",
+    "16": "Conditions"
+  },
   "m.barricade_contact": {
     "28": "Close Combat Across Barricades"
+  },
+  "m.binding_hit": {
+    "16": "Webbed",
+    "89": "Web"
+  },
+  "m.binding_recovery": {
+    "16": "Webbed",
+    "49": "Recovery Tests",
+    "89": "Web"
+  },
+  "m.binding_wrap": {
+    "16": "Webbed",
+    "89": "Web"
   },
   "m.border_objective": {
     "340": "Defiling a Relic"
   },
   "m.break_contact": {
     "21": "Retreat (Basic)"
+  },
+  "m.burn_condition_activation": {
+    "16": "Blaze",
+    "29": "Falling Hazards",
+    "85": "Blaze"
+  },
+  "m.burn_condition_apply": {
+    "16": "Blaze",
+    "85": "Blaze"
+  },
+  "m.burn_condition_clear": {
+    "16": "Blaze",
+    "85": "Blaze"
   },
   "m.card_deck": {
     "326": "Tactics Cards"
@@ -131,12 +161,27 @@
   },
   "m.designate_impassable": {
     "17": "Walls",
-    "18": "Impassable Terrain",
+    "18": "Solid Terrain Features",
     "28": "Impassable Terrain and Solid Terrain Features",
     "325": "Sector Mechanicus"
   },
+  "m.dice_direction": {
+    "10": "Scatter Dice"
+  },
+  "m.dice_modify_result": {
+    "10": "Modifying Rolls"
+  },
+  "m.dice_natural_face": {
+    "10": "Natural Rolls"
+  },
+  "m.dice_read_expression": {
+    "10": "Dice — D6"
+  },
+  "m.dice_three": {
+    "10": "Dice — D3"
+  },
   "m.distance": {
-    "14": "Measuring Distances"
+    "14": "Measuring Distances / Walls and Solid Terrain Features / Take-Backs and Changing One’s Mind"
   },
   "m.door_collision": {
     "17": "Mind the Doors..."
@@ -152,6 +197,16 @@
   "m.door_state": {
     "17": "Doors",
     "21": "Operate Door (Simple)"
+  },
+  "m.dose_movement_table": {
+    "16": "Intoxicated",
+    "24": "Take a Swig (Simple)",
+    "76": "Second Best"
+  },
+  "m.dose_target_table": {
+    "16": "Intoxicated",
+    "24": "Take a Swig (Simple)",
+    "77": "Wild Snake"
   },
   "m.edge_extract_result": {
     "366": "Victory"
@@ -210,6 +265,9 @@
   "m.finish_injured": {
     "21": "Coup de Grace (Simple)"
   },
+  "m.flash_effect": {
+    "16": "Blind"
+  },
   "m.flight_checks": {
     "19": "Fleeing the Battlefield",
     "20": "Fleeing the Battlefield",
@@ -247,6 +305,10 @@
   "m.holding_card_income": {
     "156": "Gambling Den (Delaque)"
   },
+  "m.holding_impose_impairment": {
+    "16": "Intoxicated",
+    "156": "Drinking Hole (Delaque)"
+  },
   "m.holding_personalize": {
     "153": "Enhanced Boons"
   },
@@ -255,6 +317,17 @@
   },
   "m.holding_risky_income": {
     "155": "Collapsed Dome"
+  },
+  "m.hunger_compulsion": {
+    "202": "Starvation"
+  },
+  "m.hunger_relief": {
+    "22": "Cannibalise (Basic)",
+    "202": "Starvation",
+    "206": "Lasting Injuries"
+  },
+  "m.hunger_strength": {
+    "202": "Starvation"
   },
   "m.impact_damage": {
     "47": "3. Inflict Damage"
@@ -271,6 +344,10 @@
   },
   "m.injury_outcome": {
     "47": "Injury Dice"
+  },
+  "m.item_mode_example": {
+    "9": "Weapon Profiles (field definitions)",
+    "57": "Lasgun (profile values)"
   },
   "m.jump_down": {
     "28": "Jumping Down"
@@ -369,6 +446,17 @@
   "m.priority_multiple": {
     "19": "Priority in Multi-player Games"
   },
+  "m.profile_attack_strength": {
+    "9": "Strength (Str)"
+  },
+  "m.profile_extended_contact": {
+    "9": "Range (Rng)",
+    "89": "Versatile",
+    "15": "Engaged"
+  },
+  "m.profile_range_encoding": {
+    "9": "Range (Rng)"
+  },
   "m.prone_crawl": {
     "22": "Crawl (Double)"
   },
@@ -441,14 +529,19 @@
   "m.sabotage_target": {
     "341": "Destroying the Target"
   },
+  "m.settle_rule_dispute": {
+    "8": "Designer’s Note: The Golden Rule",
+    "10": "Re-rolling and Rolling Off"
+  },
   "m.shot_aim": {
     "21": "Aim (Basic)"
   },
   "m.shot_cover": {
-    "12": "Cover"
+    "12": "Cover",
+    "13": "Line of Sight and Cover on Card Zone Mortalis Tiles"
   },
   "m.shot_cover_tile": {
-    "13": "Cover"
+    "13": "Line of Sight and Cover on Card Zone Mortalis Tiles — Cover"
   },
   "m.shot_declare": {
     "14": "Take-backs and Changing One’s Mind",
@@ -471,7 +564,7 @@
   },
   "m.shot_range": {
     "9": "Range (Rng)",
-    "14": "Measuring Distances",
+    "14": "Measuring Distances / Walls and Solid Terrain Features",
     "43": "2. Check the Range"
   },
   "m.shot_roll": {
@@ -479,11 +572,13 @@
     "43": "3. Make the Hit Roll"
   },
   "m.shot_sight": {
-    "11": "Line of Sight",
-    "43": "1. Declare the Shot"
+    "11": "Vision Arc / Line of Sight / Walls and Solid Terrain Features",
+    "43": "1. Declare the Shot",
+    "13": "Line of Sight and Cover on Card Zone Mortalis Tiles"
   },
   "m.shot_sight_tile": {
-    "13": "Line of Sight"
+    "11": "Line of Sight",
+    "13": "Line of Sight and Cover on Card Zone Mortalis Tiles — Line of Sight"
   },
   "m.shot_split": {
     "88": "Rapid Fire (X)"
@@ -505,9 +600,17 @@
     "19": "Bottle Tests",
     "49": "Bottle Tests"
   },
+  "m.site_access_controls": {
+    "17": "Locked Doors and Door Terminals",
+    "325": "Zone Mortalis"
+  },
   "m.site_connector": {
     "28": "Ductways",
     "325": "Zone Mortalis"
+  },
+  "m.standing_contact_state": {
+    "15": "Engaged",
+    "28": "Close Combat Across Barricades"
   },
   "m.station_recovery": {
     "36": "Medicae Station"
@@ -532,6 +635,10 @@
   "m.suppressed_stand": {
     "15": "Pinned",
     "22": "Stand Up (Basic)"
+  },
+  "m.temporary_reflex_reduction": {
+    "16": "Concussion",
+    "85": "Concussion"
   },
   "m.terrain_bonus_delivery": {
     "36": "Designer’s Note: High Value Targets"
@@ -632,6 +739,9 @@
     "22": "Changing Facing",
     "27": "Moving Models"
   },
+  "m.unit_reference_card": {
+    "8": "Models and Fighter Cards"
+  },
   "m.unstable_activation": {
     "22": "Insanity"
   },
@@ -670,6 +780,9 @@
   "r.turn_owner": {
     "19": "Activate Fighters",
     "20": "Activate Fighters"
+  },
+  "r.unit_rating_vector": {
+    "234": "Hive Scum (example of unavailable ratings)"
   },
   "r.unit_stats": {
     "6": "Characteristics Profiles"

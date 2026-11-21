@@ -54,6 +54,12 @@ local assets and runs battles live. Choose Rookie, Regular or Veteran and start 
 For a matched comparison, keep the same seed and Reference side when switching
 opponents. Match series plays both seats. Stop the server with Ctrl+C.
 
+For a live two-decision comparison, leave Reference west, enter seed
+641000021 and choose Rookie. Click Start & step and then Step. B1 takes aim.
+Repeat with Regular and B1 takes the stairs. On seed 641000020, Regular B2
+takes aim while Veteran B2 takes the ladder. Inspect decision shows the
+probability each model assigned to its legal choices.
+
 Python 3.10 or newer runs the default tiers with its standard library.
 On Windows, use py -3 in place of python3. To choose a different local port,
 run python3 demo.py --port 8765 and open http://127.0.0.1:8765.

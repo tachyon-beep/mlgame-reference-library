@@ -25,6 +25,8 @@ Use the default rules v5 and leave Reference on its usual west side. A link endi
 * **Same opening, different models.** Use seed **269000028** for both Rookie and Veteran. On decision one both move B2 to the east quay. On decision two Rookie takes the ladder and Veteran walks to the East barricade. Compare the models in **Inspect decision** while the board and legal choices still agree.
 * **A learned combat choice.** Play Veteran seed **241000002**. At decision **37**, B1 successfully reloads its empty rifle. At **38**, B1 uses the remaining action to shoot and seriously injures A1. **Find a moment** advances live to the next matching event. The alternative probabilities under **Inspect decision** come from scoring that same pre-action state.
 
+To demonstrate Regular against each neighboring tier, use seed **641000021** for Rookie and Regular. At decision two Rookie B1 aims while Regular B1 takes the stairs. On **641000020**, Regular B2 aims while Veteran B2 takes the ladder. The opening action and random draw match within each pair. The `paired-seat study <experiments/live_routes_v5/README.rst>`_ gives the probabilities and win rates from 2,304 fixed-arena matches.
+
 To play and export the third example from the terminal, use ``python3 demo.py --play veteran --seed 241000002 --output example.json``. The command writes a new file. Omit the output argument to print the feed. Refresh an in-progress browser battle to restore it paused at the latest confirmed decision. The server can resume a battle while it is among its 32 retained matches.
 
 For a projected talk, choose **Presenter view** after starting. It keeps the board, round, policy names, caption and playback controls on one screen. Escape returns to the same battle.

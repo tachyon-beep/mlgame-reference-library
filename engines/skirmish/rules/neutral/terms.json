@@ -735,7 +735,7 @@
     {
       "id": "t.range_band",
       "label": "Range band",
-      "description": "Short or long interval in inches, with an accuracy adjustment for each.",
+      "description": "A short or long reach entry in an item profile, with an associated accuracy modifier where specified. Reach may be a distance, engagement with the wielder, or the coverage of a template. A profile may omit the short entry or combine a short engagement entry with a numeric long entry.",
       "pages": [
         9,
         43
