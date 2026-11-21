@@ -11,18 +11,108 @@
 <section><h1 id="heading" tabindex="-1">Rule library</h1><p>Look up a procedure during play, or trace the decisions, checks and outcomes used in an experiment.</p>
 <div class="filters"><label>Search rules<input id="query" type="search" placeholder="Rule, item or mechanic ID"></label><label>Topic<select id="topic"></select></label></div>
 <label><input type="checkbox" id="tablesOnly"> Rules with play tables</label>
+<section id="guides" aria-labelledby="guides-title">
+<h2 id="guides-title">At the table</h2><div class="guide-grid" id="guide-list"></div>
+<p class="example-link"><a href="#example-activation">Worked example · One activation and its experiment log</a></p>
+<p class="example-link"><a href="#example-ranged">Worked example · Replay a ranged attack</a></p>
+</section>
 <p id="count" role="status"></p><ul id="results" class="results"></ul><nav aria-label="Result pages"><button id="prev">Previous</button><button id="next">Next</button></nav></section></div>
+<article hidden id="example-view" class="worked">
+<nav class="crumb" aria-label="Location"><a href="#">Rule library</a> / Worked example</nav>
+<h1 tabindex="-1">One activation, from choice to outcome</h1>
+<p>Can a policy move an incapacitated unit two inches and still give the next turn to the correct side? This illustrative run uses invented unit labels and an unobstructed lane. Distances are in inches.</p>
+<div class="article-grid"><div>
+<section><h2>Observe the turn</h2>
+<p>Side A has priority. After flight checks, A1 and B1 each have a ready marker. A1 is prone and incapacitated at (0, 0), has movement 6 and has no compulsory action. The policy selects A1, consuming its ready marker. <a href="#m.alternate">Select and spend an activation</a></p></section>
+<section><h2>Choose an action</h2>
+<p>The example interface offers two choices: end the activation now, or crawl along a clear route to (2, 0). The policy chooses the crawl. A1 has two ordinary action slots, and crawling uses both. A different interface could offer other legal endpoints. <a href="#m.action_budget">Spend the activation allowance</a> · <a href="#m.prone_crawl">Move while prone</a></p></section>
+<section><h2>Resolve and hand over</h2>
+<p>Half of 6 gives a limit of 3 inches. The chosen route is 2 inches, so A1 reaches (2, 0) without rolling dice. A1 remains prone and incapacitated with no slots left. B1 still has its ready marker, so side B selects next. <a href="#m.prone_crawl">Move while prone</a> · <a href="#m.alternate">Select and spend an activation</a></p></section>
+</div><aside class="infobox"><h2>What to record</h2>
+<dl><dt>Before the decision</dt><dd>Policy version, reviewed mechanic IDs and hashes, side to act, ready units, posture, movement and route.</dd>
+<dt>At the decision</dt><dd>The options actually offered and the action and endpoint selected. This distinguishes the policy’s choice from a restriction imposed by the interface.</dd>
+<dt>After resolution</dt><dd>Record both slots spent, an empty dice list, final position and posture, remaining ready markers and the next side.</dd>
+<dt>Experiment measure</dt><dd>Displacement is 2 inches. Check the handover separately: a run could reach the right square and still schedule the wrong side.</dd></dl></aside></div>
+<details class="backlinks"><summary>Inspect the example experiment record (JSON)</summary><pre id="example-record"></pre></details>
+</article>
+<article hidden id="ranged-view" class="worked">
+<nav class="crumb" aria-label="Location"><a href="#">Rule library</a> / Worked example</nav>
+<h1 tabindex="-1">Replay a ranged attack</h1>
+<p>A hit die shows 4 and A1 needs a 4. Does the shot hit? The declared profile and the range band decide the result.</p>
+<div class="article-grid"><div>
+<section><h2>Select the target before measuring</h2><p>A1 is upright, free of contact and has one slot left. It has yet to shoot this activation. B1 and B2 are eligible, visible, upright opponents in its forward arc, both in the open. The policy takes the nearer target, B1, so no composure roll is needed. It declares an ordinary shot using its ready item’s direct penetration mode. <a href="#m.shot_declare">Declaration</a> · <a href="#m.shot_priority">Target priority</a> · <a href="#m.shot_sight">Sight and arc</a> · <a href="#m.shot_cover">Cover</a></p></section>
+<section><h2>Resolve the recorded dice</h2><p>After declaration, the closest base points measure 5 inches apart along a clear line. The mode’s short band extends through 6 inches and applies −1. There are no other modifiers. The hit die shows 4, giving 3 against A1’s accuracy target of 4. The shot misses. <a href="#m.profile_catalogue_seven_projected_areas">Profile and modes</a> · <a href="#m.shot_range">Range bands</a> · <a href="#m.shot_roll">Hit check</a></p></section>
+<section><h2>Finish the attack</h2><p>No unit is at risk of a stray hit. The profile has a supply rating, so the example also records the supply die. Its face of 4 requires no supply check. Its hit symbols have no effect for this mode. A1 has spent its last slot, its item is usable and B1 is unchanged. <a href="#m.shot_stray">Intervening recipients</a> · <a href="#m.shot_supply">Supply die</a></p></section>
+</div><aside class="infobox"><h2>Replay record</h2><dl><dt>Policy input</dt><dd>Keep eligible targets and priority order in the observation. Store the measured distance separately, after declaration.</dd><dt>Decision</dt><dd>Save the selected target, item profile and mode alongside the policy version.</dd><dt>Random inputs</dt><dd>Label each die by purpose and record its raw face, even on a miss.</dd><dt>Assertions</dt><dd>Compare the modified hit total, target state, item availability, action cost and number of dice consumed.</dd></dl></aside></div>
+<p><button id="replay-ranged" type="button">Replay recorded dice</button></p><p role="status" id="ranged-result"></p>
+<details class="backlinks"><summary>Inspect the ranged attack record (JSON)</summary><pre id="ranged-record"></pre></details>
+</article>
 <article hidden id="article"></article><noscript>Enable JavaScript to browse the offline rule library.</noscript></main>
 <script type="application/json" id="data">WIKI_ENTRIES</script>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
+const exampleViews=new Map([['#example-activation','example-view'],['#example-ranged','ranged-view']]);
+el('example-record').textContent=JSON.stringify(WIKI_EXAMPLE,null,2);
 const rules=JSON.parse(el('data').textContent).sort((a,b)=>a.label.localeCompare(b.label));
 const byId=new Map(rules.map(r=>[r.id,r]));
 const words=s=>s.replaceAll('_',' ');
 const topicName=s=>words(s).replace(/^./,c=>c.toUpperCase());
 function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
 function link(r){const a=node('a',r.label);a.href='#'+r.id;return a}
+const paths=[
+  ['Turn sequence','Follow a unit from round order to action selection.',
+    ['m.round_order','m.alternate','m.action_budget']],
+  ['Ranged attack','Trace a declared shot through targeting, range and the hit check.',
+    ['m.shot_declare','m.shot_priority','m.shot_range','m.shot_roll']],
+  ['Recovery','Look up assistance, the recovery roll and its outcome.',
+    ['m.recovery_assist','m.recovery_roll','m.recovery_outcome']]
+];
+for(const [title,description,ids] of paths){
+  const guide=node('details',''),summary=node('summary',''),items=node('ul','');
+  summary.append(node('strong',title),node('span',description));
+  for(const id of ids){
+    const item=node('li','');item.append(link(byId.get(id)));items.append(item);
+  }
+  guide.append(summary,items);el('guide-list').append(guide);
+}
+const citedBy=new Map();
+for(const rule of rules){
+  for(const ref of new Set(rule.related)){
+    if(ref===rule.id)continue;
+    if(!citedBy.has(ref))citedBy.set(ref,[]);
+    citedBy.get(ref).push(rule);
+  }
+}
+const shot=WIKI_RANGED;
+el('ranged-record').textContent=JSON.stringify(shot,null,2);
+el('replay-ranged').onclick=()=>{
+  const obs=shot.observation, decision=shot.decision;
+  const mode=byId.get(decision.item_profile).table[decision.mode];
+  const distance=shot.after_declaration.closest_base_distance_inches;
+  const band=distance<=mode.short_range_inches?'short':'long';
+  const modifier=mode[band+'_hit_modifier'];
+  // Replay the ordinary miss branch illustrated here; other outcomes need further rules.
+  let consumed=0;
+  function draw(check){
+    const die=shot.dice[consumed++];
+    return die?.check===check&&die.sides===6&&Number.isInteger(die.face)&&die.face>=1&&die.face<=6?die.face:NaN;
+  }
+  const hit=draw('hit'),supply=draw('supply');
+  const total=hit+modifier+obs.preparation_or_other_hit_modifiers;
+  const landed=distance<=mode.long_range_inches&&total>=obs.accuracy_target;
+  const supplyCheck=mode.ammo_target!==null&&supply===1;
+  const result={band,range_modifier:modifier,hit_total:total,target_hit:landed,
+    redirected_hits:0,supply_check_required:supplyCheck,item_usable:obs.item_usable&&!supplyCheck,
+    slots_remaining:obs.slots_available-1,ordinary_shot_used:true,target_state_changed:landed,dice_consumed:consumed};
+  const matches=obs.candidates.find(c=>c.id===decision.target)?.priority_order===1
+    &&shot.after_declaration.at_risk_units.length===0&&!landed&&!supplyCheck
+    &&Number.isFinite(hit)&&Number.isFinite(supply)&&shot.dice.length===consumed
+    &&Object.entries(shot.expected).every(([key,value])=>result[key]===value);
+  el('ranged-result').textContent=matches?
+    'Replay matched. '+decision.target+' was missed ('+total+' against '+obs.accuracy_target+'). Both dice were consumed. No supply check was triggered.':
+    'Replay differs from the expected record.';
+};
 const subjects=WIKI_SUBJECTS;
 const subjectOf=new Map(Object.entries(subjects).flatMap(([name,topics])=>topics.map(topic=>[topic,name])));
 let subject='';
@@ -44,6 +134,7 @@ let page=0;
 function list(){
   const terms=el('query').value.trim().toLowerCase().split(/\s+/);
   const found=rules.filter((r,i)=> (!subject||subjectOf.get(r.context)===subject)&&(!el('feature').value||r[el('feature').value])&&(!el('tablesOnly').checked||r.table)&&(!el('topic').value||r.context===el('topic').value)&&terms.every(term=>searchText[i].includes(term)));
+  el('guides').hidden=Boolean(subject||el('query').value.trim()||el('feature').value||el('topic').value||el('tablesOnly').checked);
   const start=page*30;
   el('count').textContent=found.length?String(start+1)+'–'+Math.min(start+30,found.length)+' of '+found.length+' rules':'No matching rules. Try a broader search or another topic.';
   el('results').replaceChildren(...found.slice(start,start+30).map(r=>{const li=node('li','');li.append(link(r),node('small',topicName(r.context)));return li}));
@@ -121,23 +212,35 @@ function tableValue(value,key){
 document.querySelector('main').addEventListener('click',event=>{
   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   const anchor=event.target.closest('a[href^="#"]');
-  if(!anchor||!byId.has(anchor.hash.slice(1))||anchor.hash===location.hash)return;
-  const scope=anchor.closest('#results,#article');
-  if(scope)history.replaceState({readerFocus:{route:location.hash,href:anchor.hash,index:[...scope.querySelectorAll('a')].indexOf(anchor)}},'');
+  if(!anchor||(!byId.has(anchor.hash.slice(1))&&!exampleViews.has(anchor.hash))||anchor.hash===location.hash)return;
+  const scope=anchor.closest('#guides,#results,#article,#example-view,#ranged-view');
+  if(scope)history.replaceState({readerFocus:{scope:scope.id,route:location.hash,href:anchor.hash,index:[...scope.querySelectorAll('a')].indexOf(anchor)}},'');
 });
 function focusView(scope,heading){
   const saved=history.state?.readerFocus;
   const prior=saved?.route===location.hash?scope.querySelectorAll('a')[saved.index]:null;
-  if(prior&&prior.hash===saved.href)prior.focus();
+  if(prior&&prior.hash===saved.href){
+    const group=prior.closest('details');
+    if(group)group.open=true;
+    prior.focus();
+  }
   else heading.focus({preventScroll:true});
 }
 function route(event){
   const r=byId.get(location.hash.slice(1)), a=el('article');
-  el('catalog').hidden=!!r;a.hidden=!r;
+  const example=el(exampleViews.get(location.hash)),showExample=Boolean(example);
+  for(const id of exampleViews.values())el(id).hidden=el(id)!==example;
+  el('catalog').hidden=!!r||showExample;a.hidden=!r;
+  if(showExample){
+    document.title=example.querySelector('h1').textContent+' · Neutral rules wiki';
+    window.scrollTo(0,0);
+    focusView(example,example.querySelector('h1'));
+    return;
+  }
   document.title=r?r.label+' · Neutral rules wiki':'Neutral rules wiki';
   if(!r){
     list();
-    if(event||location.hash||history.state?.readerFocus)focusView(el('results'),el('heading'));
+    if(event||location.hash||history.state?.readerFocus)focusView(el(history.state?.readerFocus?.scope==='guides'?'guides':'results'),el('heading'));
     return;
   }
   const name=subjectOf.get(r.context),crumb=node('nav','');
@@ -172,6 +275,16 @@ function route(event){
   if(r.related.length){
     const ul=node('ul','');a.append(node('h2','Related rules'),ul);
     for(const id of new Set(r.related)){const li=node('li','');li.append(link(byId.get(id)));ul.append(li)}
+  }
+  const incoming=citedBy.get(r.id);
+  if(incoming){
+    const details=node('details',''),items=node('ul','');
+    details.className='backlinks';
+    details.append(node('summary','Rules that cite this mechanic ('+incoming.length+')'));
+    for(const rule of incoming){
+      const item=node('li','');item.append(link(rule));items.append(item);
+    }
+    details.append(items);a.append(details);
   }
   window.scrollTo(0,0);
   focusView(a,heading);

@@ -1,0 +1,83 @@
+{
+  "example": "ordinary-shot-01",
+  "policy": "nearest-eligible-v1",
+  "rules": {
+    "m.shot_declare": "52088fb16d7a390815100f1f8127c4e2c47f8eb825f2589e53313c2de4016f5d",
+    "m.shot_priority": "d6186853050a3f8552aa31335fb02c91a02de6af70e5e0983c04224884c6787f",
+    "m.shot_sight": "d7f1d2eb0fe1643e5481078ebea5af3cd06f8508f38b3ea0cec70fee310ae298",
+    "m.shot_cover": "76ea36d45152de0cd9623f826e0b523dfae8ac1b20889b7dcd6653ed4415002f",
+    "m.shot_range": "c43f87ec542a7254bb5fb30b1b5c18d055496ca35dffdaad0524b05268ca3932",
+    "m.shot_roll": "4809e1e78a73293644b4ef5f96eafb9d4d3e64e1fb3fb55105f745b800f6fbee",
+    "m.shot_supply": "987a1179340d469b6b080342d7e40e9c61ec388e9ade9356870bd3043d3cf676",
+    "m.shot_stray": "b83da0e990621d145919dd74457ae7f5f6b295a3658d838621379b773fc34baf",
+    "m.profile_catalogue_seven_projected_areas": "1364b3cea7c593c597edd3ea2d166ac0a56ceb456a324fa457e78cdb7a6ef4f8"
+  },
+  "observation": {
+    "actor": "A1",
+    "upright": true,
+    "engaged": false,
+    "ordinary_shot_used": false,
+    "slots_available": 1,
+    "accuracy_target": 4,
+    "item_usable": true,
+    "profile_rule": "m.profile_catalogue_seven_projected_areas",
+    "mode": "direct penetration",
+    "candidates": [
+      {
+        "id": "B1",
+        "priority_order": 1
+      },
+      {
+        "id": "B2",
+        "priority_order": 2
+      }
+    ],
+    "both_candidates": {
+      "eligible": true,
+      "in_arc": true,
+      "visible": true,
+      "upright": true,
+      "engaged": false,
+      "incapacitated": false,
+      "cover": "open"
+    },
+    "priority_exemption": false,
+    "preparation_or_other_hit_modifiers": 0
+  },
+  "decision": {
+    "action": "ordinary ranged attack",
+    "target": "B1",
+    "item_profile": "m.profile_catalogue_seven_projected_areas",
+    "mode": "direct penetration"
+  },
+  "after_declaration": {
+    "closest_base_distance_inches": 5,
+    "obstructed": false,
+    "at_risk_units": []
+  },
+  "dice": [
+    {
+      "check": "hit",
+      "sides": 6,
+      "face": 4
+    },
+    {
+      "check": "supply",
+      "sides": 6,
+      "face": 4
+    }
+  ],
+  "expected": {
+    "band": "short",
+    "range_modifier": -1,
+    "hit_total": 3,
+    "target_hit": false,
+    "redirected_hits": 0,
+    "supply_check_required": false,
+    "item_usable": true,
+    "slots_remaining": 0,
+    "ordinary_shot_used": true,
+    "target_state_changed": false,
+    "dice_consumed": 2
+  }
+}

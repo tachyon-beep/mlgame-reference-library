@@ -22,7 +22,8 @@ SCENARIOS = {
 }
 ROSTERS = dict(zip((97, 99, 101, 103, 105, 107), ("ordinary_"+c for c in "ABCDEF")))
 ROSTERS.update({109: "flexible", 110: "flexible", 113: "patrol", 122: "ranked",
-                125: "ritual", 129: "ritual", 132: "contact"})
+                125: "ritual", 129: "ritual", 131: "converted_contact", 132: "contact",
+                119: "converted_patron"})
 PIECES = ("tiles", "doors", "barricades", "containers", "door_controls",
           "wall_passages", "stationary_hazards")
 
@@ -37,8 +38,14 @@ def play_value(value):
     if isinstance(value, list):
         return [play_value(item) for item in value]
     if isinstance(value, str):
+        if value == "base_times_1_25_round_up_to_5":
+            return "Base price × 1.25, rounded up to a multiple of 5"
+        if value == "2d6_times_10":
+            return "2D6 × 10"
         if value.startswith("roster_") and value[7:].isdigit():
             return ROSTERS[int(value[7:])] + "_roster"
+        if value == "roster_109_with_commander_origin":
+            return "flexible_roster_with_matching_commander_origin"
         return value.replace("page 272 creature", "fixed-profile creature").replace(
             "converted_119", "converted_roster")
     if not isinstance(value, dict):
