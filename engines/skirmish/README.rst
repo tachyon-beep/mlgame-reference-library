@@ -76,6 +76,8 @@ For a two-decision live comparison, expand **Compare two live openings** and cho
 
 On the fixed board the five settings won 4.1%, 17.4%, 30.0%, 39.8% and 42.9% of their games against Reference (1,024 games each, both deployments). All four adjacent increases in score, counting a draw as half a win, passed the registered criterion. Across 24 Workshop layouts the first three increases passed. The last increase, from ×0.75 to ×1, was too uncertain to establish a fifth level there. The `confidence-scale study <experiments/policy_scale_v5/README.rst>`_ includes all 8,960 outcomes and the loadable policy pack.
 
+The policy also changes what a spectator sees early in a fight. With the same weapons and arena, ×1 attempted a shot within twenty decisions in 366 of 512 games (71.5%), compared with 119 of 512 (23.2%) at ×0. The `opening study <experiments/policy_scale_v5/opening_tempo/README.rst>`_ gives examples in both directions.
+
 To try a checkpoint of your own, select its entry and write a scaled copy. For the bundled single-entry candidate::
 
     python3 scale_checkpoint.py experiments/local_checkpoint_v5/results/candidate.json --scale 0.5 --output half-candidate.json
