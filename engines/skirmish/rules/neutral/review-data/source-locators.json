@@ -4128,8 +4128,8 @@
     "32": "Industrial Claws and Hooks — Death From Above"
   },
   "m.terrain_local_darkness": {
-    "328": "Pitch Black",
-    "42": "Unlit Corridors, Unlit Junction and Unlit Crossroad"
+    "42": "Unlit Corridors, Unlit Junction and Unlit Crossroad",
+    "328": "Pitch Black"
   },
   "m.terrain_mobile_lift": {
     "23": "Jury Rig (Double)",
@@ -4167,13 +4167,17 @@
   "m.terrain_smoke_vent": {
     "31": "Control Panels & Consoles",
     "34": "Belching Smoke",
-    "305": "Ancient Manufactorum — Effects"
+    "62": "Infra-Sight",
+    "75": "Photo Goggles",
+    "305": "Ancient Manufactorum — Effects",
+    "367": "Functioning Manufactorum"
   },
   "m.terrain_smoke_vent_hits": {
     "34": "Flammable Fumes"
   },
   "m.terrain_smoke_vent_move": {
-    "34": "Foul Air"
+    "34": "Foul Air",
+    "74": "Industrial Respirator"
   },
   "m.terrain_snare_attrition": {
     "7": "Characteristic Checks",

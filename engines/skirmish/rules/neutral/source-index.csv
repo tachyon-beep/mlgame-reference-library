@@ -3465,9 +3465,13 @@ m.terrain_resolve_landmark,36,Ancient Imperium — Holy Imperialis,../necromunda
 m.terrain_single_use_terminal,36,Ancient Imperium — Ancient Terminal,../necromunda_Official-Rules.pdf#page=36
 m.terrain_smoke_vent,31,Control Panels & Consoles,../necromunda_Official-Rules.pdf#page=31
 m.terrain_smoke_vent,34,Belching Smoke,../necromunda_Official-Rules.pdf#page=34
+m.terrain_smoke_vent,62,Infra-Sight,../necromunda_Official-Rules.pdf#page=62
+m.terrain_smoke_vent,75,Photo Goggles,../necromunda_Official-Rules.pdf#page=75
 m.terrain_smoke_vent,305,Ancient Manufactorum — Effects,../necromunda_Official-Rules.pdf#page=305
+m.terrain_smoke_vent,367,Functioning Manufactorum,../necromunda_Official-Rules.pdf#page=367
 m.terrain_smoke_vent_hits,34,Flammable Fumes,../necromunda_Official-Rules.pdf#page=34
 m.terrain_smoke_vent_move,34,Foul Air,../necromunda_Official-Rules.pdf#page=34
+m.terrain_smoke_vent_move,74,Industrial Respirator,../necromunda_Official-Rules.pdf#page=74
 m.terrain_snare_attrition,7,Characteristic Checks,../necromunda_Official-Rules.pdf#page=7
 m.terrain_snare_attrition,38,Barbed Venomgorse — Wasting Toxin,../necromunda_Official-Rules.pdf#page=38
 m.terrain_snare_contact,38,Barbed Venomgorse — Barbed Snares,../necromunda_Official-Rules.pdf#page=38

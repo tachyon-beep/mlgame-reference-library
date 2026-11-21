@@ -78388,7 +78388,8 @@
         "m.dark_range",
         "m.dark_reveal",
         "m.dark_conceal",
-        "m.dark_light_area"
+        "m.dark_light_area",
+        "m.dark_restore"
       ],
       "pages": [
         42,
@@ -78615,7 +78616,10 @@
       "pages": [
         31,
         34,
-        305
+        62,
+        75,
+        305,
+        367
       ],
       "actor": "t.unit",
       "timing": "In each final phase or immediately after successful use of an associated control.",
@@ -78623,16 +78627,22 @@
         "Check each enabled stack separately. A shut-down stack does not emit."
       ],
       "choice": "An operator who succeeds at the associated panel may select smoke emission as its immediate effect.",
-      "check": "For automatic activation roll D6 for each stack. A 6 starts emission, or 4+ in the designated industrial environment. Panel activation uses the panel’s own reasoning check.",
+      "check": "Check each enabled stack separately using one D6. The ordinary threshold is 6. The specified industrial environment replaces it with 4+ and the three-site encounter replaces it with 3+. The linked panel uses its reasoning check and, on success, can trigger emission immediately.",
       "effect": "Treat the area within 6 inches of an activated stack as sight-blocking terrain until the following round’s final phase.",
-      "exceptions": [],
+      "exceptions": [
+        "The text gives no order if shutdown expiry coincides with an automatic check. It prevents new emission during shutdown without expressly settling whether smoke already emitted continues to block sight.",
+        "The vent creates sight-blocking terrain. The items that permit attacks through smoke clouds do not expressly name this terrain. Resolve that distinction at the table where relevant."
+      ],
       "refs": [
         "t.terrain_piece",
         "m.shot_sight",
         "m.field_environment_industrial",
         "m.panel_use",
         "m.terrain_smoke_vent_move",
-        "m.terrain_smoke_vent_hits"
+        "m.terrain_smoke_vent_hits",
+        "m.three_site_terrain",
+        "m.attachment_cover_optic",
+        "m.equipment_low_light_goggles"
       ],
       "context": "optional_environment"
     },
@@ -78650,7 +78660,9 @@
       "choice": null,
       "check": null,
       "effect": "Increase the strength of the hit by 1.",
-      "exceptions": [],
+      "exceptions": [
+        "The text describes one stack. It does not specify whether multiple qualifying stacks give cumulative increases."
+      ],
       "refs": [
         "t.terrain_piece",
         "t.strength",
@@ -78663,7 +78675,8 @@
       "id": "m.terrain_smoke_vent_move",
       "label": "Limit ordinary movement near an active vent",
       "pages": [
-        34
+        34,
+        74
       ],
       "actor": "t.unit",
       "timing": "During the unit’s turn.",
@@ -78674,13 +78687,15 @@
       "check": null,
       "effect": "While within 6 inches of an active vent the unit may take at most one ordinary repeatable move in its turn.",
       "exceptions": [
-        "A unit equipped with the specified breathing protection is exempt."
+        "The named breathing apparatus exempts its wearer. A unit using the advanced apparatus’s active reserve may also ignore air-quality effects.",
+        "The text gives no timing for a second ordinary move that begins outside the radius and enters it during the move."
       ],
       "refs": [
         "t.terrain_piece",
         "t.repeatable_action",
         "m.ordinary_move",
-        "t.protection_item"
+        "t.protection_item",
+        "m.equipment_breathing_reserve"
       ],
       "context": "optional_environment"
     },
