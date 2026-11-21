@@ -25,6 +25,7 @@ CORE = (
     "experiments/__init__.py",
     "experiments/external_gym/__init__.py",
     "experiments/external_gym/actor.py",
+    "experiments/external_gym/exhibition_difficulty/results/benchmark.json",
     "experiments/local_checkpoint_v5/results/candidate.json",
     "experiments/policy_scale_v5/protocol.rst",
     "experiments/policy_scale_v5/results/policies.json",
@@ -247,6 +248,12 @@ Repeat on seed 58728128733119, stepping to decision three to reach the quay.
 Both games offer A1 the same five actions at the same probabilities. One
 more Step shows which route A1 takes. In Inspect decision, open How the
 actions scored to compare the played move with the other route.
+
+With this Gym player, Match setup shows the opponent's win rate over 2,048
+games per setting on this board. Veteran won 3.56% at ×0 and 38.67% at ×1.
+The measured increase from ×0.75 to ×1 was uncertain. To watch the endpoints
+from one opening, use Reference west and seed 3417164000. On decision two,
+B1 aims at ×0 and takes the ladder to East gantry at ×1.
 
 To compare two checkpoints you supply against the same Reference, run
 

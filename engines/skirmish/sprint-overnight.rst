@@ -305,3 +305,10 @@ Which probability did the model control?
 ---------------------------------------
 
 Open **Inspect decision** on Regular's shot at decision 18 of seed 3409217000, Reference west. The team policy had a 34.2% chance of selecting that shot. Once fired, the shot had a 50% chance to hit. B1 rolled a 3 and needed 4 or higher. The inspector reads the hit chance from the legal shooting option recorded before the roll. At decision 75 of seed 1 in the same lineup, Regular selected blind fire with 18.3% probability. The two-stage roll gave the shot an 8.3% chance to hit. The updated standard viewer reproduced both examples and the ordinary shot from an imported replay.
+
+Measured opponent difficulty for the Gym exhibition player
+----------------------------------------------------------
+
+The original Gym exhibition scorecard had no held-out outcomes for its player. The two portable viewers now recognize the measured model parameters. Against 516101:trained, linear Veteran's outright wins increased from 73/2,048 at ×0 to 792/2,048 at ×1. The first three adjacent increases cleared the simultaneous interval criterion. The last increase, ×0.75 to ×1, remained uncertain. Different player parameters keep the unmeasured display. See the `paired exhibition study <experiments/external_gym/exhibition_difficulty/README.rst>`_.
+
+For a short live example use the Gym archive's five-scale player command, seed 3417164000 and Reference west. Both endpoint opponents sent B1 to East quay. At decision two, ×0 aimed and ×1 climbed the ladder to East gantry. The rebuilt viewer reproduced both openings. Separately, 80 episodes through the extracted public Gymnasium adapter matched the study ledger on winner, reason and total decisions.

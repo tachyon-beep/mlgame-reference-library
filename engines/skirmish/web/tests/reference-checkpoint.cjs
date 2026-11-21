@@ -1,5 +1,6 @@
 // Run with a custom --reference-checkpoint using scripts/browser_check.py.
 const assert = require("node:assert/strict");
+const {exhibitionRow, checkMeasured} = require("./exhibition-benchmark.cjs");
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 async function check(base) {
@@ -19,6 +20,11 @@ async function check(base) {
     assert.ok((await provenance.textContent()).includes(reference.model_sha256.slice(0, 12)));
     for(const opponent of catalog.opponents){
       await page.selectOption("#opponent", opponent.id);
+      const measured = exhibitionRow(catalog, opponent.id);
+      if (measured) {
+        await checkMeasured(page, measured);
+        continue;
+      }
       assert.equal(await page.locator("#rate").textContent(), "—");
       assert.equal(await page.locator("#wins").textContent(), "— W");
       assert.match(await page.locator("#sample").textContent(), /this pairing/);
@@ -34,7 +40,7 @@ async function check(base) {
       assert.equal(await card.locator(".summary-total").textContent(), "2 games");
     }
     assert.deepEqual(errors,[]);
-    console.log("Custom Reference provenance, benchmark suppression and both-seat series passed.");
+    console.log("Custom Reference provenance, pairing-specific benchmark and both-seat series passed.");
   } finally {
     await browser.close();
   }

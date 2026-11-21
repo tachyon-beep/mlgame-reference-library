@@ -1,5 +1,6 @@
 // python3 scripts/browser_check.py --lineup scales web/tests/scales.cjs
 const assert=require("node:assert/strict");
+const {exhibitionRow,checkMeasured}=require("./exhibition-benchmark.cjs");
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
 const study=require("../../experiments/policy_scale_v5/results/summary.json");
 const base=process.argv[2];
@@ -150,7 +151,10 @@ async function run(){
       assert.equal(await page.locator("#opp-name").innerText(),row.label);
       assert.match(await page.locator("#learner-provenance").innerText(),new RegExp(row.weight_parent+"’s learned weights"));
       const sample=await page.locator("#sample").innerText();
-      if(catalog.reference.checkpoint){
+      const measured=exhibitionRow(catalog,row.id);
+      if(measured){
+        await checkMeasured(page,measured);
+      }else if(catalog.reference.checkpoint){
         assert.equal(await page.locator("#rate").innerText(),"—");
         assert.match(sample,/Use Match series/);
       }else{

@@ -267,6 +267,8 @@ Expand **Compare before and after training** and choose **Before training** or *
 
 The displayed network trained for 3,072 games. On 384 held-out battles against Reference it went from 11 to 69 wins, and from 35.7% to 49.6% score including half points for draws. This is one of three independently trained replicas, chosen by its seed ID. The three-replica study estimated a 15.8-point average gain in score on unseen layouts. Network replays embed the parameters of both models. NumPy enables live network games and verification of these files. See ``experiments/external_gym/README.rst`` for reproduction commands.
 
+For the exhibition matchup, launch the Gym player with ``python3 demo.py --lineup scales --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained``. The five Veteran settings won 3.56%, 14.75%, 27.69%, 36.87% and 38.67% of games against that player on the fixed arena. The first three increases cleared the simultaneous uncertainty threshold. The last increase was +1.81 percentage points with an interval of −1.76 to +5.37. Each setting played the same 1,024 seeds in both deployments. The setup panel uses the measured counts when the installed model parameters match. See the `exhibition difficulty study <experiments/external_gym/exhibition_difficulty/README.rst>`_.
+
 Saving a policy input
 ---------------------
 

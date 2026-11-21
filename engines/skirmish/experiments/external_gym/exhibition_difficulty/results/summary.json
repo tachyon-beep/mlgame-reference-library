@@ -1,0 +1,121 @@
+{
+  "by_reference_deployment": {
+    "scale_0": {
+      "west": {
+        "opponent_wins": 40,
+        "draws": 709,
+        "reference_wins": 275
+      },
+      "east": {
+        "opponent_wins": 33,
+        "draws": 768,
+        "reference_wins": 223
+      }
+    },
+    "scale_25": {
+      "west": {
+        "opponent_wins": 117,
+        "draws": 697,
+        "reference_wins": 210
+      },
+      "east": {
+        "opponent_wins": 185,
+        "draws": 690,
+        "reference_wins": 149
+      }
+    },
+    "scale_50": {
+      "west": {
+        "opponent_wins": 227,
+        "draws": 664,
+        "reference_wins": 133
+      },
+      "east": {
+        "opponent_wins": 340,
+        "draws": 581,
+        "reference_wins": 103
+      }
+    },
+    "scale_75": {
+      "west": {
+        "opponent_wins": 335,
+        "draws": 578,
+        "reference_wins": 111
+      },
+      "east": {
+        "opponent_wins": 420,
+        "draws": 533,
+        "reference_wins": 71
+      }
+    },
+    "scale_100": {
+      "west": {
+        "opponent_wins": 341,
+        "draws": 577,
+        "reference_wins": 106
+      },
+      "east": {
+        "opponent_wins": 451,
+        "draws": 512,
+        "reference_wins": 61
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "lower_setting": "scale_0",
+      "higher_setting": "scale_25",
+      "delta_pp": 11.181640625,
+      "simultaneous_interval_pp": [
+        8.935546875,
+        13.4765625
+      ]
+    },
+    {
+      "lower_setting": "scale_25",
+      "higher_setting": "scale_50",
+      "delta_pp": 12.939453125,
+      "simultaneous_interval_pp": [
+        9.765625,
+        16.064453125
+      ]
+    },
+    {
+      "lower_setting": "scale_50",
+      "higher_setting": "scale_75",
+      "delta_pp": 9.1796875,
+      "simultaneous_interval_pp": [
+        5.76171875,
+        12.6953125
+      ]
+    },
+    {
+      "lower_setting": "scale_75",
+      "higher_setting": "scale_100",
+      "delta_pp": 1.806640625,
+      "simultaneous_interval_pp": [
+        -1.7578125,
+        5.37109375
+      ]
+    },
+    {
+      "lower_setting": "scale_0",
+      "higher_setting": "scale_100",
+      "delta_pp": 35.107421875,
+      "simultaneous_interval_pp": [
+        32.177734375,
+        38.134765625
+      ]
+    }
+  ],
+  "all_four_adjacent_lower_bounds_positive": false,
+  "games": 10240,
+  "decision_count": 982296,
+  "ledger_sha256": "7f0530909e9618109cc4c943eb279631200b7d7fc90a94b755513488df4b9967",
+  "viewer_verified_games": 10,
+  "registered_inputs": {
+    "experiments/external_gym/results/actors.json": "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef",
+    "experiments/policy_scale_v5/results/policies.json": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e",
+    "experiments/external_gym/exhibition_difficulty/protocol.rst": "1b2be93e606b9a614e6bd75980baba41d894d397cf5f49adbca6dd395b4756fa"
+  }
+}

@@ -123,8 +123,7 @@ def lineup_for(rules_version, lineup, checkpoint=None, policy_key=None, *, refer
                                         key_option="--reference-key")
         models["reference"] = model
         catalog["reference"] = {"id": "reference", "label": LABELS["reference"], "checkpoint": entry["checkpoint"]}
-        # Published results measured the installed Reference. Retain the
-        # opponents' identities and training metadata for this unevaluated pairing.
+        # The installed lineup's results were measured against its own Reference.
         catalog.pop("study", None)
         for opponent in catalog["opponents"]:
             for field in ("games", "wins", "draws", "losses"):
@@ -137,6 +136,9 @@ def lineup_for(rules_version, lineup, checkpoint=None, policy_key=None, *, refer
     if add_opponents:
         _add_named_opponents(models, catalog, add_opponents)
     _identify_series(models, catalog, lineup)
+    if reference_checkpoint is not None and lineup == "scales":
+        from scale_lineup import apply_exhibition_benchmark
+        apply_exhibition_benchmark(catalog)
     return models, catalog
 
 
