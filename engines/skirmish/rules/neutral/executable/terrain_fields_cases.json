@@ -1,0 +1,487 @@
+[
+  {
+    "rule": "m.terrain_energy_pipe_light",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "gap": 0,
+      "darkness": true,
+      "active": true
+    },
+    "expected": {
+      "illuminated_by_fixture": true,
+      "disabled_targeting_benefits": [
+        "m.attachment_cover_optic",
+        "m.equipment_low_light_goggles"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_energy_pipe_light",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "gap": 3,
+      "darkness": true,
+      "active": true
+    },
+    "expected": {
+      "illuminated_by_fixture": true,
+      "disabled_targeting_benefits": [
+        "m.attachment_cover_optic",
+        "m.equipment_low_light_goggles"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_energy_pipe_light",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "gap": 3,
+      "darkness": false,
+      "active": true
+    },
+    "expected": {
+      "illuminated_by_fixture": false,
+      "disabled_targeting_benefits": [
+        "m.attachment_cover_optic",
+        "m.equipment_low_light_goggles"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_energy_pipe_light",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "gap": 3.001,
+      "darkness": true,
+      "active": true
+    },
+    "expected": {
+      "illuminated_by_fixture": true,
+      "disabled_targeting_benefits": []
+    }
+  },
+  {
+    "rule": "m.terrain_energy_pipe_light",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "gap": 6,
+      "darkness": true,
+      "active": true
+    },
+    "expected": {
+      "illuminated_by_fixture": true,
+      "disabled_targeting_benefits": []
+    }
+  },
+  {
+    "rule": "m.terrain_energy_pipe_light",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "gap": 6.001,
+      "darkness": true,
+      "active": true
+    },
+    "expected": {
+      "illuminated_by_fixture": false,
+      "disabled_targeting_benefits": []
+    }
+  },
+  {
+    "rule": "m.terrain_energy_pipe_light",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "gap": 6,
+      "darkness": false,
+      "active": true
+    },
+    "expected": {
+      "illuminated_by_fixture": false,
+      "disabled_targeting_benefits": []
+    }
+  },
+  {
+    "rule": "m.terrain_energy_pipe_light",
+    "pages": [
+      33
+    ],
+    "inputs": {
+      "gap": 1,
+      "darkness": true,
+      "active": false
+    },
+    "expected": {
+      "illuminated_by_fixture": false,
+      "disabled_targeting_benefits": []
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": false,
+      "ranged": true,
+      "through_pair": true
+    },
+    "expected": {
+      "working": false,
+      "borrowed_field": false
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": true,
+      "ranged": true,
+      "through_pair": false
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": false
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": true,
+      "ranged": false,
+      "through_pair": true
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": false
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "hits": 0
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": false
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": true,
+      "ranged": true,
+      "through_pair": true
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "choice": [
+        "ordinary",
+        "field"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "ordinary_permitted": false
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "choice": [
+        "field"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "ordinary_permitted": false,
+      "choice": "ordinary"
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "checks": 0
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "choice": "ordinary",
+      "hits": 2
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "checks": 2,
+      "procedure": "m.impact_save"
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "hits": 2,
+      "choice": "field"
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "unresolved": "field_check_per_hit_or_per_attack"
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "choice": "field",
+      "hits": 2,
+      "multiple_hit_reading": "per_attack"
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "checks": 1,
+      "procedure": "m.field_burnout",
+      "ordinary_save_in_addition": false,
+      "penetration_modifier": 0,
+      "positive_save_bonus": 0
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "choice": "field",
+      "hits": 2,
+      "multiple_hit_reading": "per_hit"
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "checks": 2,
+      "procedure": "m.field_burnout",
+      "ordinary_save_in_addition": false,
+      "penetration_modifier": 0,
+      "positive_save_bonus": 0
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "select",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "forbidden": true
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "checks": 0
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "field_check",
+      "working": true,
+      "ranged": true,
+      "through_pair": true
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "request": "field_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "field_check",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "save_face": 4
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "ignore_hit": false
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "field_check",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "save_face": 5
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "ignore_hit": true,
+      "request": "burnout_d6"
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "field_check",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "save_face": 5,
+      "burnout_face": 1
+    },
+    "expected": {
+      "working": false,
+      "borrowed_field": true,
+      "ignore_hit": true
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "field_check",
+      "working": true,
+      "ranged": true,
+      "through_pair": true,
+      "save_face": 6,
+      "burnout_face": 2
+    },
+    "expected": {
+      "working": true,
+      "borrowed_field": true,
+      "ignore_hit": true
+    }
+  },
+  {
+    "rule": "m.terrain_field_gate",
+    "pages": [
+      36,
+      68
+    ],
+    "inputs": {
+      "stage": "field_check",
+      "working": false,
+      "ranged": true,
+      "through_pair": true,
+      "save_face": 6
+    },
+    "expected": {
+      "working": false,
+      "borrowed_field": false
+    }
+  }
+]

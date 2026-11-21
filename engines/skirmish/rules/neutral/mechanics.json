@@ -77859,7 +77859,8 @@
         "m.dark_conceal",
         "m.dark_range",
         "m.attachment_cover_optic",
-        "t.terrain_piece"
+        "t.terrain_piece",
+        "m.equipment_low_light_goggles"
       ],
       "context": "optional_environment"
     },
