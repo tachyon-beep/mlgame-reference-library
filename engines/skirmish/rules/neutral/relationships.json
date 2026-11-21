@@ -472,6 +472,31 @@
       ]
     },
     {
+      "id": "r.harvest_source",
+      "description": "Each successful collection adds one resource to one carrier from the contacted deposit. A deposit can support repeated collections until it is exhausted.",
+      "roles": [
+        {
+          "role": "source",
+          "term": "t.harvest_deposit",
+          "cardinality": "1"
+        },
+        {
+          "role": "carrier",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "collected_resource",
+          "term": "t.harvest_resource",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        25,
+        352
+      ]
+    },
+    {
       "id": "r.hired_unit_service",
       "description": "A temporary hire serves one employing side during its service and has its own unit profile.",
       "roles": [

@@ -1,0 +1,1877 @@
+[
+  {
+    "rule": "m.infiltrator_setup",
+    "inputs": {
+      "board": "walled",
+      "available": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "chosen": [
+        [
+          "b"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "crew_values": [
+        400,
+        600
+      ]
+    },
+    "expected": {
+      "starting_crews": [
+        [
+          "b"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "board_rule": "m.tile_place",
+      "deployment_rule": "m.tile_deploy",
+      "chosen": [
+        2,
+        2
+      ],
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        2,
+        0
+      ]
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_setup",
+    "inputs": {
+      "board": "open",
+      "available": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "chosen": [
+        [
+          "b"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "crew_values": [
+        400,
+        600
+      ]
+    },
+    "expected": {
+      "starting_crews": [
+        [
+          "b"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "board_rule": "m.terrain_open_board",
+      "deployment_rule": "m.deploy_halves",
+      "chosen": [
+        2,
+        2
+      ],
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        2,
+        0
+      ]
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_reveal",
+    "inputs": {
+      "module_active": false,
+      "already_revealed": false,
+      "wound_from_weapon_hit": true,
+      "damage_is_dash": false
+    },
+    "expected": {
+      "test_required": false,
+      "replaced": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_reveal",
+    "inputs": {
+      "module_active": true,
+      "already_revealed": true,
+      "wound_from_weapon_hit": true,
+      "damage_is_dash": false
+    },
+    "expected": {
+      "test_required": false,
+      "replaced": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_reveal",
+    "inputs": {
+      "module_active": true,
+      "already_revealed": false,
+      "wound_from_weapon_hit": false,
+      "damage_is_dash": false
+    },
+    "expected": {
+      "test_required": false,
+      "replaced": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_reveal",
+    "inputs": {
+      "module_active": true,
+      "already_revealed": false,
+      "wound_from_weapon_hit": true,
+      "damage_is_dash": true
+    },
+    "expected": {
+      "test_required": false,
+      "replaced": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_reveal",
+    "inputs": {
+      "module_active": true,
+      "already_revealed": false,
+      "wound_from_weapon_hit": true,
+      "damage_is_dash": false
+    },
+    "expected": {
+      "request": "wounded_unit_owner_d6"
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_reveal",
+    "inputs": {
+      "module_active": true,
+      "already_revealed": false,
+      "wound_from_weapon_hit": true,
+      "damage_is_dash": false,
+      "die": 4
+    },
+    "expected": {
+      "test_required": true,
+      "replaced": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_reveal",
+    "inputs": {
+      "module_active": true,
+      "already_revealed": false,
+      "wound_from_weapon_hit": true,
+      "damage_is_dash": false,
+      "die": 5
+    },
+    "expected": {
+      "test_required": true,
+      "replaced": true,
+      "original_incapacitated": false,
+      "original_casualty": false,
+      "occupies_original_position": true
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_profile",
+    "inputs": {
+      "equipment_source": "encounter"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 4,
+        "contact_accuracy": 3,
+        "ranged_accuracy": 2,
+        "strength": 4,
+        "resistance": 5,
+        "reserve_points": 3,
+        "reflex": 4,
+        "attack_count": 3,
+        "command": 8,
+        "composure": 3,
+        "resolve": 5,
+        "reasoning": 8
+      },
+      "ranged_items_from_entity_reference": {
+        "paired_sidearms": {
+          "count": 2,
+          "ranges_inches": [
+            6,
+            12
+          ],
+          "accuracy": [
+            2,
+            0
+          ],
+          "strength": 4,
+          "penetration": -1,
+          "damage": 2,
+          "supply_threshold": 6,
+          "traits": [
+            "sidearm",
+            "multi_hit_1"
+          ]
+        },
+        "special_round": {
+          "count": 1,
+          "ranges_inches": [
+            4,
+            16
+          ],
+          "accuracy": [
+            -1,
+            1
+          ],
+          "strength": 4,
+          "penetration": -2,
+          "damage": 2,
+          "supply_threshold": 6,
+          "traits": [
+            "displacement",
+            "expendable_stock"
+          ]
+        },
+        "area_item": {
+          "count": 1,
+          "ranges_inches": [
+            6,
+            24
+          ],
+          "accuracy": [
+            -1,
+            0
+          ],
+          "strength": 3,
+          "penetration": 0,
+          "damage": 1,
+          "supply_threshold": 6,
+          "traits": [
+            "area_diameter_3",
+            "displacement"
+          ]
+        },
+        "penetrating_item": {
+          "count": 1,
+          "ranges_inches": [
+            6,
+            24
+          ],
+          "accuracy": [
+            -1,
+            0
+          ],
+          "strength": 6,
+          "penetration": -2,
+          "damage": 2,
+          "supply_threshold": 6,
+          "traits": []
+        }
+      },
+      "protection": "rigid_grade_unspecified",
+      "field": "m.field_displace",
+      "skills": [
+        "m.skill_repeat_shot",
+        "m.skill_paired_sidearms",
+        "m.skill_unarmed_defense"
+      ]
+    },
+    "pages": [
+      66,
+      358,
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_profile",
+    "inputs": {
+      "equipment_source": "entity_reference"
+    },
+    "expected": {
+      "ratings": {
+        "movement_allowance": 4,
+        "contact_accuracy": 3,
+        "ranged_accuracy": 2,
+        "strength": 4,
+        "resistance": 5,
+        "reserve_points": 3,
+        "reflex": 4,
+        "attack_count": 3,
+        "command": 8,
+        "composure": 3,
+        "resolve": 5,
+        "reasoning": 8
+      },
+      "ranged_items_from_entity_reference": {
+        "paired_sidearms": {
+          "count": 2,
+          "ranges_inches": [
+            6,
+            12
+          ],
+          "accuracy": [
+            2,
+            0
+          ],
+          "strength": 4,
+          "penetration": -1,
+          "damage": 2,
+          "supply_threshold": 6,
+          "traits": [
+            "sidearm",
+            "multi_hit_1"
+          ]
+        },
+        "special_round": {
+          "count": 1,
+          "ranges_inches": [
+            4,
+            16
+          ],
+          "accuracy": [
+            -1,
+            1
+          ],
+          "strength": 4,
+          "penetration": -2,
+          "damage": 2,
+          "supply_threshold": 6,
+          "traits": [
+            "displacement",
+            "expendable_stock"
+          ]
+        },
+        "area_item": {
+          "count": 1,
+          "ranges_inches": [
+            6,
+            24
+          ],
+          "accuracy": [
+            -1,
+            0
+          ],
+          "strength": 3,
+          "penetration": 0,
+          "damage": 1,
+          "supply_threshold": 6,
+          "traits": [
+            "area_diameter_3",
+            "displacement"
+          ]
+        },
+        "penetrating_item": {
+          "count": 1,
+          "ranges_inches": [
+            6,
+            24
+          ],
+          "accuracy": [
+            -1,
+            0
+          ],
+          "strength": 6,
+          "penetration": -2,
+          "damage": 2,
+          "supply_threshold": 6,
+          "traits": []
+        }
+      },
+      "protection": "lighter_rigid_4_plus",
+      "field": "m.field_displace",
+      "skills": [
+        "m.skill_repeat_shot",
+        "m.skill_paired_sidearms",
+        "m.skill_unarmed_defense"
+      ]
+    },
+    "pages": [
+      66,
+      358,
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "casualty_die",
+      "current_resistance": 2
+    },
+    "expected": {
+      "converted_injury": "incapacitated"
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "finish",
+      "current_resistance": 2
+    },
+    "expected": {
+      "finishing_action_can_remove": false
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "finish",
+      "current_resistance": 0
+    },
+    "expected": {
+      "finishing_action_can_remove": true
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "finish",
+      "current_resistance": 0,
+      "incapacitated": false
+    },
+    "expected": {
+      "finishing_action_can_remove": false
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "recovery",
+      "current_resistance": 0
+    },
+    "expected": {
+      "recovery_check": false,
+      "may_crawl_while_incapacitated": true
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "recovery",
+      "current_resistance": 2
+    },
+    "expected": {
+      "request": "d6",
+      "threshold": 2
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "recovery",
+      "current_resistance": 2,
+      "die": 3
+    },
+    "expected": {
+      "recovered_on_check": false,
+      "minor_injuries_added": 0,
+      "current_resistance_after_check": 2,
+      "threshold": 2
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "recovery",
+      "current_resistance": 2,
+      "die": 2
+    },
+    "expected": {
+      "recovered_on_check": true,
+      "minor_injuries_added": 1,
+      "current_resistance_after_check": 1,
+      "threshold": 2
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "burning",
+      "current_resistance": 2
+    },
+    "expected": {
+      "affected": true,
+      "burning_prevents_actions": false
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "suppression",
+      "current_resistance": 2
+    },
+    "expected": {
+      "affected": false
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "sensory_disruption",
+      "current_resistance": 2
+    },
+    "expected": {
+      "affected": false
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "gas",
+      "current_resistance": 2
+    },
+    "expected": {
+      "affected": false
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_encounter_injury",
+    "inputs": {
+      "event": "toxin",
+      "current_resistance": 2
+    },
+    "expected": {
+      "affected": false
+    },
+    "pages": [
+      358
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "casualty_die",
+      "current_resistance": 2,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "converted_injury": "incapacitated"
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "finish",
+      "current_resistance": 2,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "finishing_action_can_remove": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "finish",
+      "current_resistance": 0,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "finishing_action_can_remove": true
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "finish",
+      "current_resistance": 0,
+      "incapacitated": false,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "finishing_action_can_remove": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "recovery",
+      "current_resistance": 0,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "recovery_check": false,
+      "may_crawl_while_incapacitated": true
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "recovery",
+      "current_resistance": 2,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "request": "d6",
+      "threshold": 5
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "recovery",
+      "current_resistance": 2,
+      "die": 3,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "recovered_on_check": true,
+      "minor_injuries_added": 1,
+      "current_resistance_after_check": 1,
+      "threshold": 5
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "recovery",
+      "current_resistance": 2,
+      "die": 2,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "recovered_on_check": true,
+      "minor_injuries_added": 1,
+      "current_resistance_after_check": 1,
+      "threshold": 5
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "burning",
+      "current_resistance": 2,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "affected": true,
+      "burning_prevents_actions": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "suppression",
+      "current_resistance": 2,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "affected": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "sensory_disruption",
+      "current_resistance": 2,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "affected": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "gas",
+      "current_resistance": 2,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "affected": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_recovery",
+    "inputs": {
+      "event": "toxin",
+      "current_resistance": 2,
+      "resistance_without_minor_injuries": 5
+    },
+    "expected": {
+      "affected": false
+    },
+    "pages": [
+      417
+    ]
+  },
+  {
+    "rule": "m.infiltrator_directive",
+    "inputs": {
+      "die": 1,
+      "priority_holder": 1
+    },
+    "expected": {
+      "directive": "all",
+      "current_controller": 1,
+      "later_controller": "current_priority_holder",
+      "friendly_to_ordinary_sides": false
+    },
+    "pages": [
+      417,
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_directive",
+    "inputs": {
+      "die": 2,
+      "priority_holder": 1
+    },
+    "expected": {
+      "directive": "all",
+      "current_controller": 1,
+      "later_controller": "current_priority_holder",
+      "friendly_to_ordinary_sides": false
+    },
+    "pages": [
+      417,
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_directive",
+    "inputs": {
+      "die": 3,
+      "priority_holder": 1
+    },
+    "expected": {
+      "directive": "commanders",
+      "current_controller": 1,
+      "later_controller": "current_priority_holder",
+      "friendly_to_ordinary_sides": false
+    },
+    "pages": [
+      417,
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_directive",
+    "inputs": {
+      "die": 4,
+      "priority_holder": 1
+    },
+    "expected": {
+      "directive": "commanders",
+      "current_controller": 1,
+      "later_controller": "current_priority_holder",
+      "friendly_to_ordinary_sides": false
+    },
+    "pages": [
+      417,
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_directive",
+    "inputs": {
+      "die": 5,
+      "priority_holder": 1
+    },
+    "expected": {
+      "directive": "exit",
+      "current_controller": 1,
+      "later_controller": "current_priority_holder",
+      "friendly_to_ordinary_sides": false
+    },
+    "pages": [
+      417,
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_directive",
+    "inputs": {
+      "die": 6,
+      "priority_holder": 1
+    },
+    "expected": {
+      "directive": "exit",
+      "current_controller": 1,
+      "later_controller": "current_priority_holder",
+      "friendly_to_ordinary_sides": false
+    },
+    "pages": [
+      417,
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_attack",
+    "inputs": {
+      "directive": "all",
+      "observations": [
+        {
+          "target": "a",
+          "distance": 5,
+          "visible": true,
+          "shootable": true,
+          "commander": false,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "b",
+          "distance": 8,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "c",
+          "distance": 9,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        }
+      ],
+      "previous_shoot_actions": {}
+    },
+    "expected": {
+      "action": "shoot",
+      "target": "a",
+      "nearest_eligible": "a",
+      "normal_priority_check_unless_exempt": false
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_attack",
+    "inputs": {
+      "directive": "all",
+      "observations": [
+        {
+          "target": "a",
+          "distance": 5,
+          "visible": true,
+          "shootable": true,
+          "commander": false,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "b",
+          "distance": 8,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "c",
+          "distance": 9,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        }
+      ],
+      "previous_shoot_actions": {
+        "a": 1
+      }
+    },
+    "expected": {
+      "action": "shoot",
+      "target": "b",
+      "nearest_eligible": "a",
+      "normal_priority_check_unless_exempt": true
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_attack",
+    "inputs": {
+      "directive": "all",
+      "observations": [
+        {
+          "target": "a",
+          "distance": 5,
+          "visible": true,
+          "shootable": true,
+          "commander": false,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "b",
+          "distance": 8,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "c",
+          "distance": 9,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        }
+      ],
+      "previous_shoot_actions": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      }
+    },
+    "expected": {
+      "action": "shoot",
+      "target": "a",
+      "nearest_eligible": "a",
+      "normal_priority_check_unless_exempt": false
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_attack",
+    "inputs": {
+      "directive": "commanders",
+      "observations": [
+        {
+          "target": "a",
+          "distance": 5,
+          "visible": true,
+          "shootable": true,
+          "commander": false,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "b",
+          "distance": 8,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "c",
+          "distance": 9,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        }
+      ],
+      "previous_shoot_actions": {}
+    },
+    "expected": {
+      "action": "shoot",
+      "target": "b",
+      "nearest_eligible": "b",
+      "normal_priority_check_unless_exempt": false
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_attack",
+    "inputs": {
+      "directive": "commanders",
+      "observations": [
+        {
+          "target": "a",
+          "distance": 5,
+          "visible": true,
+          "shootable": true,
+          "commander": false,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "b",
+          "distance": 8,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "c",
+          "distance": 9,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        }
+      ],
+      "previous_shoot_actions": {
+        "b": 1
+      }
+    },
+    "expected": {
+      "action": "shoot",
+      "target": "c",
+      "nearest_eligible": "b",
+      "normal_priority_check_unless_exempt": true
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_attack",
+    "inputs": {
+      "directive": "commanders",
+      "observations": [
+        {
+          "target": "x",
+          "distance": 0,
+          "visible": true,
+          "shootable": true,
+          "commander": false,
+          "engaged": true,
+          "blocks_path": false
+        },
+        {
+          "target": "y",
+          "distance": 15,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        }
+      ]
+    },
+    "expected": {
+      "action": "fight",
+      "eligible": [
+        "x"
+      ]
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_attack",
+    "inputs": {
+      "directive": "commanders",
+      "observations": [
+        {
+          "target": "x",
+          "distance": 2,
+          "visible": true,
+          "shootable": true,
+          "commander": false,
+          "engaged": false,
+          "blocks_path": true
+        },
+        {
+          "target": "y",
+          "distance": 12,
+          "visible": false,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        }
+      ]
+    },
+    "expected": {
+      "action": "move_toward",
+      "target": "y",
+      "noncommander_obstructions_permitted_to_fight": [
+        "x"
+      ]
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_attack",
+    "inputs": {
+      "directive": "all",
+      "observations": [
+        {
+          "target": "x",
+          "distance": 2,
+          "visible": false,
+          "shootable": true,
+          "commander": false,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "y",
+          "distance": 1,
+          "visible": false,
+          "shootable": true,
+          "commander": false,
+          "engaged": false,
+          "blocks_path": false
+        }
+      ]
+    },
+    "expected": {
+      "action": "move_toward",
+      "target": "y",
+      "noncommander_obstructions_permitted_to_fight": []
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_attack",
+    "inputs": {
+      "directive": "all",
+      "observations": [
+        {
+          "target": "x",
+          "distance": 2,
+          "visible": true,
+          "shootable": false,
+          "commander": false,
+          "engaged": false,
+          "blocks_path": false
+        }
+      ]
+    },
+    "expected": {
+      "action": "unresolved",
+      "reason": "visible_but_no_legal_shot",
+      "noncommander_obstructions": []
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_attack",
+    "inputs": {
+      "directive": "commanders",
+      "observations": [
+        {
+          "target": "x",
+          "distance": 2,
+          "visible": true,
+          "shootable": true,
+          "commander": false,
+          "engaged": false,
+          "blocks_path": false
+        }
+      ]
+    },
+    "expected": {
+      "action": "unresolved",
+      "reason": "no_directive_target"
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_extract",
+    "inputs": {
+      "event": "reveal",
+      "edge_distances": {
+        "a": 3,
+        "b": 9,
+        "c": 9
+      },
+      "chosen_edge": "a",
+      "picked_point_on_edge": true
+    },
+    "expected": {
+      "valid_exit_point": false
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_extract",
+    "inputs": {
+      "event": "reveal",
+      "edge_distances": {
+        "a": 3,
+        "b": 9,
+        "c": 9
+      },
+      "chosen_edge": "b",
+      "picked_point_on_edge": true
+    },
+    "expected": {
+      "valid_exit_point": true
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_extract",
+    "inputs": {
+      "event": "reveal",
+      "edge_distances": {
+        "a": 3,
+        "b": 9,
+        "c": 9
+      },
+      "chosen_edge": "c",
+      "picked_point_on_edge": false
+    },
+    "expected": {
+      "valid_exit_point": false
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_extract",
+    "inputs": {
+      "event": "activation",
+      "can_approach": true,
+      "move_actions_toward": 0
+    },
+    "expected": {
+      "approach_minimum": 1,
+      "complies": false,
+      "may_shoot_under_targeting_directive": true
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_extract",
+    "inputs": {
+      "event": "activation",
+      "can_approach": true,
+      "move_actions_toward": 1
+    },
+    "expected": {
+      "approach_minimum": 1,
+      "complies": true,
+      "may_shoot_under_targeting_directive": true
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_extract",
+    "inputs": {
+      "event": "activation",
+      "can_approach": false,
+      "move_actions_toward": 0
+    },
+    "expected": {
+      "approach_minimum": 0,
+      "complies": true,
+      "may_shoot_under_targeting_directive": true
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_extract",
+    "inputs": {
+      "event": "round_end",
+      "base_contacts_chosen_point": true
+    },
+    "expected": {
+      "leaves_board": true
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_extract",
+    "inputs": {
+      "event": "round_end",
+      "base_contacts_chosen_point": false
+    },
+    "expected": {
+      "leaves_board": false
+    },
+    "pages": [
+      418
+    ]
+  },
+  {
+    "rule": "m.infiltrator_organizer_force",
+    "inputs": {
+      "opposing_unit_counts": [
+        3,
+        1
+      ],
+      "host_count": 11,
+      "use_bystander_rules": false
+    },
+    "expected": {
+      "minimum_hosts": 12,
+      "meets_minimum": false,
+      "host_profile_source": "organizer",
+      "hidden_entity_count": 3
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_organizer_force",
+    "inputs": {
+      "opposing_unit_counts": [
+        3,
+        1
+      ],
+      "host_count": 12,
+      "use_bystander_rules": true
+    },
+    "expected": {
+      "minimum_hosts": 12,
+      "meets_minimum": true,
+      "host_profile_source": "bystander",
+      "hidden_entity_count": 3
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_organizer_force",
+    "inputs": {
+      "opposing_unit_counts": [
+        3,
+        1
+      ],
+      "host_count": 14,
+      "use_bystander_rules": false
+    },
+    "expected": {
+      "minimum_hosts": 12,
+      "meets_minimum": true,
+      "host_profile_source": "organizer",
+      "hidden_entity_count": 3
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_host_reveal",
+    "inputs": {
+      "removed_as_casualty": false,
+      "total_previously_revealed": 1,
+      "die": null
+    },
+    "expected": {
+      "revealed": false,
+      "total": 1
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_host_reveal",
+    "inputs": {
+      "removed_as_casualty": true,
+      "total_previously_revealed": 3,
+      "die": null
+    },
+    "expected": {
+      "revealed": false,
+      "total": 3
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_host_reveal",
+    "inputs": {
+      "removed_as_casualty": true,
+      "total_previously_revealed": 1,
+      "die": 3
+    },
+    "expected": {
+      "revealed": false,
+      "total": 1
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_host_reveal",
+    "inputs": {
+      "removed_as_casualty": true,
+      "total_previously_revealed": 1,
+      "die": null
+    },
+    "expected": {
+      "request": "d6"
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_host_reveal",
+    "inputs": {
+      "removed_as_casualty": true,
+      "total_previously_revealed": 2,
+      "die": 4
+    },
+    "expected": {
+      "revealed": true,
+      "total": 3,
+      "controller": "organizer",
+      "request": "directive_d6"
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_host_reveal",
+    "inputs": {
+      "removed_as_casualty": true,
+      "total_previously_revealed": 0,
+      "die": 6,
+      "directive_die": 6
+    },
+    "expected": {
+      "revealed": true,
+      "total": 1,
+      "controller": "organizer",
+      "directive": "exit"
+    },
+    "pages": [
+      358,
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_host_actions",
+    "inputs": {
+      "nearest_revealed_entity_at_activation": null
+    },
+    "expected": {
+      "move_permitted": true,
+      "attack_permitted": false,
+      "other_actions_permitted": false
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_host_actions",
+    "inputs": {
+      "nearest_revealed_entity_at_activation": 12
+    },
+    "expected": {
+      "move_permitted": true,
+      "attack_permitted": true,
+      "other_actions_permitted": false
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_host_actions",
+    "inputs": {
+      "nearest_revealed_entity_at_activation": 12.01
+    },
+    "expected": {
+      "move_permitted": true,
+      "attack_permitted": false,
+      "other_actions_permitted": false
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_result",
+    "inputs": {
+      "round_end": false,
+      "on_board": [
+        1,
+        1
+      ],
+      "entity_removed": true,
+      "destroyer": 1
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      358,
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        1
+      ],
+      "entity_removed": false,
+      "destroyer": null
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      358,
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        1
+      ],
+      "entity_removed": true,
+      "destroyer": 0
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      358,
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        1
+      ],
+      "entity_removed": true,
+      "destroyer": null
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      358,
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        2
+      ],
+      "entity_removed": false,
+      "destroyer": null
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      358,
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        1,
+        1,
+        2
+      ],
+      "multiple_entity_variant": true,
+      "removed_entities": 2,
+      "credited_destroyers": [
+        0,
+        1
+      ]
+    },
+    "expected": {
+      "status": "unresolved",
+      "winner": null,
+      "reason": "singular_end_and_win_rules_in_multiple_entity_variant",
+      "credited_destroyers": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      358,
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_income",
+    "inputs": {
+      "delivered_finish": false,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_income",
+    "inputs": {
+      "delivered_finish": true,
+      "dice": [
+        1,
+        3,
+        6
+      ]
+    },
+    "expected": {
+      "currency": 100
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_experience",
+    "inputs": {
+      "participated": true,
+      "wounds_inflicted": 0
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_experience",
+    "inputs": {
+      "participated": true,
+      "wounds_inflicted": 3
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_experience",
+    "inputs": {
+      "participated": false,
+      "wounds_inflicted": 0
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_standing",
+    "inputs": {
+      "delivered_finish": false,
+      "failed_side_morale": true,
+      "award_d3": null
+    },
+    "expected": {
+      "standing_delta": -1
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_standing",
+    "inputs": {
+      "delivered_finish": true,
+      "failed_side_morale": false,
+      "award_d3": 3
+    },
+    "expected": {
+      "standing_delta": 3
+    },
+    "pages": [
+      359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_standing",
+    "inputs": {
+      "delivered_finish": true,
+      "failed_side_morale": true,
+      "award_d3": 1
+    },
+    "expected": {
+      "standing_delta": 0
+    },
+    "pages": [
+      359
+    ]
+  }
+]

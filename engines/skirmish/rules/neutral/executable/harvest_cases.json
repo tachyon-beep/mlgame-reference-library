@@ -1,0 +1,1067 @@
+[
+  {
+    "rule": "m.harvest_setup",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "crew_d3": [
+        1,
+        3
+      ],
+      "priority_side": 1,
+      "moderated": false,
+      "extra_deposits": 0
+    },
+    "expected": {
+      "chosen_crew_sizes": [
+        5,
+        7
+      ],
+      "initial_random_cards": [
+        2,
+        2
+      ],
+      "deposit_placers": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "behind_locked_doors": false
+    }
+  },
+  {
+    "rule": "m.harvest_setup",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "crew_d3": [
+        1,
+        3
+      ],
+      "priority_side": 1,
+      "moderated": true,
+      "extra_deposits": 1
+    },
+    "expected": {
+      "chosen_crew_sizes": [
+        5,
+        7
+      ],
+      "initial_random_cards": [
+        2,
+        2
+      ],
+      "deposit_placers": [
+        "moderator",
+        "moderator",
+        "moderator",
+        "moderator",
+        "moderator"
+      ],
+      "behind_locked_doors": true
+    }
+  },
+  {
+    "rule": "m.harvest_card",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "face": 3,
+      "shuffled_remaining": [
+        "x",
+        "y"
+      ]
+    },
+    "expected": {
+      "apply_card": false,
+      "discard": true,
+      "replacement": "x",
+      "remaining": [
+        "y"
+      ]
+    }
+  },
+  {
+    "rule": "m.harvest_card",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "face": 4,
+      "shuffled_remaining": [
+        "x"
+      ]
+    },
+    "expected": {
+      "apply_card": true
+    }
+  },
+  {
+    "rule": "m.harvest_card",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "face": 2,
+      "shuffled_remaining": []
+    },
+    "expected": {
+      "apply_card": false,
+      "discard": true,
+      "unresolved": "replacement_deck_empty"
+    }
+  },
+  {
+    "rule": "m.scenario_harvest_deposit",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "upright_free": true,
+      "base_contact": true,
+      "slots": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "exhaustion_die": 6
+    },
+    "expected": {
+      "eligible": true,
+      "slots_spent": 2,
+      "markers_gained": 1,
+      "exhausted": true,
+      "test_exposure": true
+    }
+  },
+  {
+    "rule": "m.scenario_harvest_deposit",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "upright_free": true,
+      "base_contact": true,
+      "slots": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "exhaustion_die": 5
+    },
+    "expected": {
+      "eligible": true,
+      "slots_spent": 2,
+      "markers_gained": 1,
+      "exhausted": false,
+      "test_exposure": true
+    }
+  },
+  {
+    "rule": "m.scenario_harvest_deposit",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "upright_free": true,
+      "base_contact": true,
+      "slots": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        3
+      ],
+      "exhaustion_die": null
+    },
+    "expected": {
+      "eligible": true,
+      "slots_spent": 2,
+      "markers_gained": 0,
+      "exhausted": false,
+      "test_exposure": true
+    }
+  },
+  {
+    "rule": "m.scenario_harvest_deposit",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "upright_free": true,
+      "base_contact": false,
+      "slots": 2,
+      "reasoning": 7,
+      "faces": null,
+      "exhaustion_die": null
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.harvest_resistance",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "rating": 3,
+      "face": 4,
+      "breathing_equipment": true,
+      "reading": "rating"
+    },
+    "expected": {
+      "total": 4,
+      "threshold": 5,
+      "passed": true,
+      "dice_used": 1
+    }
+  },
+  {
+    "rule": "m.harvest_resistance",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "rating": 3,
+      "face": 4,
+      "breathing_equipment": true,
+      "reading": "die"
+    },
+    "expected": {
+      "total": 6,
+      "threshold": 3,
+      "passed": false,
+      "dice_used": 1
+    }
+  },
+  {
+    "rule": "m.harvest_resistance",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "rating": 3,
+      "face": 4,
+      "breathing_equipment": true
+    },
+    "expected": {
+      "unresolved": "resistance_modifier_operand",
+      "pass_if_rating": true,
+      "pass_if_die": false
+    }
+  },
+  {
+    "rule": "m.scenario_harvest_exposure",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "resistance_check_passed": true,
+      "voluntary": false,
+      "already_user_with_power": false,
+      "face": null
+    },
+    "expected": {
+      "effect": "none"
+    }
+  },
+  {
+    "rule": "m.scenario_harvest_exposure",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "resistance_check_passed": false,
+      "voluntary": false,
+      "already_user_with_power": false,
+      "face": 1
+    },
+    "expected": {
+      "effect": "immediate_opponent_controlled_activation"
+    }
+  },
+  {
+    "rule": "m.scenario_harvest_exposure",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "resistance_check_passed": true,
+      "voluntary": true,
+      "already_user_with_power": false,
+      "face": 3
+    },
+    "expected": {
+      "effect": "immediate_opponent_controlled_activation"
+    }
+  },
+  {
+    "rule": "m.scenario_harvest_exposure",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "resistance_check_passed": false,
+      "voluntary": false,
+      "already_user_with_power": true,
+      "face": 6
+    },
+    "expected": {
+      "effect": "none"
+    }
+  },
+  {
+    "rule": "m.scenario_harvest_exposure",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "resistance_check_passed": false,
+      "voluntary": false,
+      "already_user_with_power": false,
+      "face": 4
+    },
+    "expected": {
+      "effect": "temporary_ability_status_and_one_power",
+      "roll_modifier": 0,
+      "expires": "battle_end",
+      "draw": "m.harvest_power"
+    }
+  },
+  {
+    "rule": "m.scenario_harvest_exposure",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "resistance_check_passed": true,
+      "voluntary": true,
+      "already_user_with_power": false,
+      "face": 6
+    },
+    "expected": {
+      "effect": "temporary_ability_status_and_one_power",
+      "roll_modifier": 2,
+      "expires": "battle_end",
+      "draw": "m.harvest_power"
+    }
+  },
+  {
+    "rule": "m.harvest_power",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "face": 1
+    },
+    "expected": {
+      "rule": "m.harvest_displace"
+    }
+  },
+  {
+    "rule": "m.harvest_power",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "face": 2
+    },
+    "expected": {
+      "rule": "m.harvest_ranged_condition"
+    }
+  },
+  {
+    "rule": "m.harvest_power",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "face": 3
+    },
+    "expected": {
+      "rule": "m.harvest_action_cap"
+    }
+  },
+  {
+    "rule": "m.harvest_power",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "face": 4
+    },
+    "expected": {
+      "rule": "m.ability_force_supply_check"
+    }
+  },
+  {
+    "rule": "m.harvest_power",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "face": 5
+    },
+    "expected": {
+      "rule": "m.ability_induce_panic"
+    }
+  },
+  {
+    "rule": "m.harvest_power",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "face": 6
+    },
+    "expected": {
+      "rule": "m.ability_improve_mobility"
+    }
+  },
+  {
+    "rule": "m.harvest_displace",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "kind": "enemy",
+      "distance": 12,
+      "visible": true,
+      "hit": true,
+      "displacement_d3": 2
+    },
+    "expected": {
+      "eligible": true,
+      "move_inches": 2,
+      "direction": "chosen"
+    }
+  },
+  {
+    "rule": "m.harvest_displace",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "kind": "obstacle",
+      "distance": 1,
+      "visible": true,
+      "hit": true,
+      "displacement_d3": 2
+    },
+    "expected": {
+      "eligible": true,
+      "unresolved": "obstacle_hit_effect"
+    }
+  },
+  {
+    "rule": "m.harvest_displace",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "kind": "enemy",
+      "distance": 12.1,
+      "visible": true,
+      "hit": false,
+      "displacement_d3": 2
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.harvest_action_cap",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "distance": 12,
+      "same_round": true
+    },
+    "expected": {
+      "action_cap": 1
+    }
+  },
+  {
+    "rule": "m.harvest_action_cap",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "distance": 12.1,
+      "same_round": true
+    },
+    "expected": {
+      "action_cap": null
+    }
+  },
+  {
+    "rule": "m.harvest_action_cap",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "distance": 6,
+      "same_round": false
+    },
+    "expected": {
+      "action_cap": null
+    }
+  },
+  {
+    "rule": "m.harvest_defences",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "locked_defences": true,
+      "turrets_enabled": false,
+      "patrol_enabled": true,
+      "single_player_side": true
+    },
+    "expected": {
+      "locked_defences": true,
+      "turret": null,
+      "patrol": true,
+      "moderator_opposes_single_side": true
+    }
+  },
+  {
+    "rule": "m.harvest_defences",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "locked_defences": true,
+      "turrets_enabled": true,
+      "patrol_enabled": false,
+      "single_player_side": false
+    },
+    "expected": {
+      "locked_defences": true,
+      "turret": {
+        "ranged_accuracy": 5,
+        "resistance": 5,
+        "reserve_points": 2,
+        "always_ready": true,
+        "posture": "t.upright_free",
+        "reaction": "m.skill_interrupt_visible_action",
+        "item_profiles": {
+          "heavy_burst": {
+            "range_inches": [
+              20,
+              40
+            ],
+            "accuracy_modifiers": [
+              0,
+              -1
+            ],
+            "strength": 4,
+            "penetration": -1,
+            "damage": 1,
+            "supply_target": 4,
+            "multiple_hit_dice": 2,
+            "heavy_handling": true
+          },
+          "heavy_high_impact_burst": {
+            "range_inches": [
+              18,
+              36
+            ],
+            "accuracy_modifiers": [
+              1,
+              0
+            ],
+            "strength": 5,
+            "penetration": -2,
+            "damage": 2,
+            "supply_target": 6,
+            "multiple_hit_dice": 2,
+            "heavy_handling": true
+          }
+        }
+      },
+      "patrol": false,
+      "moderator_opposes_single_side": false
+    }
+  },
+  {
+    "rule": "m.harvest_result",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "round_end": true,
+      "present": [
+        0,
+        1
+      ],
+      "retained": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": null,
+      "markers": [
+        3,
+        3
+      ]
+    }
+  },
+  {
+    "rule": "m.harvest_result",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "round_end": true,
+      "present": [
+        0,
+        1
+      ],
+      "retained": [
+        5,
+        2
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 0,
+      "markers": [
+        5,
+        2
+      ]
+    }
+  },
+  {
+    "rule": "m.harvest_result",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "round_end": false,
+      "present": [
+        0,
+        1
+      ],
+      "retained": [
+        5,
+        2
+      ]
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.harvest_result",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "round_end": false,
+      "present": [
+        2,
+        3
+      ],
+      "retained": [
+        3,
+        0
+      ],
+      "withdrew": 0,
+      "eligible_winners": [
+        "a",
+        "b"
+      ],
+      "extra_faces": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    "expected": {
+      "ended": true,
+      "winner": 1,
+      "markers": [
+        3,
+        3
+      ],
+      "extra_markers": {
+        "a": 1,
+        "b": 2
+      }
+    }
+  },
+  {
+    "rule": "m.harvest_store",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "carriers": [
+        {
+          "markers": 3,
+          "casualty": false
+        },
+        {
+          "markers": 2,
+          "casualty": true
+        }
+      ],
+      "keep": 1,
+      "sale_faces": [
+        5,
+        1
+      ]
+    },
+    "expected": {
+      "stored_bags": 1,
+      "currency": 60
+    }
+  },
+  {
+    "rule": "m.harvest_store",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "carriers": [
+        {
+          "markers": 3,
+          "casualty": false
+        },
+        {
+          "markers": 2,
+          "casualty": true
+        }
+      ],
+      "keep": 3,
+      "sale_faces": []
+    },
+    "expected": {
+      "stored_bags": 3,
+      "currency": 0
+    }
+  },
+  {
+    "rule": "m.harvest_consume",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "bags": 0,
+      "spend_action": true,
+      "already_user_with_power": false,
+      "effect_face": null
+    },
+    "expected": {
+      "bags": 0,
+      "slots_spent": 0
+    }
+  },
+  {
+    "rule": "m.harvest_consume",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "bags": 2,
+      "spend_action": true,
+      "already_user_with_power": false,
+      "effect_face": 2
+    },
+    "expected": {
+      "bags": 1,
+      "slots_spent": 1,
+      "effect": "immediate_opponent_controlled_activation"
+    }
+  },
+  {
+    "rule": "m.harvest_experience",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "participated": true,
+      "harvested": true,
+      "casualty": false,
+      "first_power_success": true
+    },
+    "expected": {
+      "experience": 3
+    }
+  },
+  {
+    "rule": "m.harvest_experience",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "participated": true,
+      "harvested": true,
+      "casualty": true,
+      "first_power_success": true
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.harvest_experience",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "participated": true,
+      "harvested": false,
+      "casualty": false,
+      "first_power_success": false
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.harvest_standing",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "participated": true,
+      "successful_harvests": 4
+    },
+    "expected": {
+      "standing_delta": 1
+    }
+  },
+  {
+    "rule": "m.harvest_standing",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "participated": true,
+      "successful_harvests": 5
+    },
+    "expected": {
+      "standing_delta": 4
+    }
+  },
+  {
+    "rule": "m.harvest_power",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "known_encounter_ability": "m.harvest_action_cap"
+    },
+    "expected": {
+      "rule": "m.harvest_action_cap"
+    }
+  },
+  {
+    "rule": "m.harvest_store",
+    "pages": [
+      353
+    ],
+    "inputs": {
+      "carriers": [
+        {
+          "markers": 4,
+          "casualty": false
+        }
+      ],
+      "keep": 3,
+      "sale_faces": [
+        2
+      ],
+      "distributions": {
+        "unit-q": 1,
+        "unit-s": 1
+      }
+    },
+    "expected": {
+      "stored_bags": 1,
+      "currency": 20,
+      "assigned_bags": {
+        "unit-q": 1,
+        "unit-s": 1
+      }
+    }
+  },
+  {
+    "rule": "m.harvest_ranged_condition",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "carried": true,
+      "ranged_item": true,
+      "maintained": true,
+      "ordinary_property": false
+    },
+    "expected": {
+      "eligible": true,
+      "has_property": true
+    }
+  },
+  {
+    "rule": "m.harvest_ranged_condition",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "carried": true,
+      "ranged_item": false,
+      "maintained": true,
+      "ordinary_property": false
+    },
+    "expected": {
+      "eligible": false,
+      "has_property": false
+    }
+  },
+  {
+    "rule": "m.harvest_ranged_condition",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "carried": true,
+      "ranged_item": true,
+      "maintained": false,
+      "ordinary_property": true
+    },
+    "expected": {
+      "eligible": true,
+      "has_property": true
+    }
+  },
+  {
+    "rule": "m.ability_force_supply_check",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "enemy": true,
+      "distance": 18,
+      "selected_item": "i",
+      "enemy_items": [
+        "i"
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "immediate_check_item": "i",
+      "next": "m.supply_check"
+    }
+  },
+  {
+    "rule": "m.ability_force_supply_check",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "enemy": true,
+      "distance": 18.1,
+      "selected_item": "i",
+      "enemy_items": [
+        "i"
+      ]
+    },
+    "expected": {
+      "eligible": false,
+      "immediate_check_item": null,
+      "next": null
+    }
+  },
+  {
+    "rule": "m.ability_induce_panic",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "enemy": true,
+      "distance": 18,
+      "composure": 7,
+      "faces": [
+        4,
+        5
+      ],
+      "neighbours": []
+    },
+    "expected": {
+      "eligible": true,
+      "total": 6,
+      "panicked": true,
+      "newly_panicked": true
+    }
+  },
+  {
+    "rule": "m.ability_induce_panic",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "enemy": true,
+      "distance": 18,
+      "composure": 7,
+      "faces": [
+        5,
+        5
+      ],
+      "neighbours": []
+    },
+    "expected": {
+      "eligible": true,
+      "total": 7,
+      "panicked": false,
+      "newly_panicked": false
+    }
+  },
+  {
+    "rule": "m.ability_improve_mobility",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "maintained": true,
+      "movement_inches": 4,
+      "contact_accuracy": 2,
+      "ranged_accuracy": 3,
+      "reflex": 5
+    },
+    "expected": {
+      "movement_inches": 7,
+      "contact_accuracy": 2,
+      "ranged_accuracy": 2,
+      "reflex": 4
+    }
+  },
+  {
+    "rule": "m.ability_improve_mobility",
+    "pages": [
+      352
+    ],
+    "inputs": {
+      "maintained": false,
+      "movement_inches": 4,
+      "contact_accuracy": 2,
+      "ranged_accuracy": 3,
+      "reflex": 5
+    },
+    "expected": {
+      "movement_inches": 4,
+      "contact_accuracy": 2,
+      "ranged_accuracy": 3,
+      "reflex": 5
+    }
+  }
+]

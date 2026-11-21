@@ -153,6 +153,254 @@
         "m.cargo_experience",
         "m.cargo_standing"
       ]
+    },
+    {
+      "id": "scenario.resource_harvest",
+      "pages": [
+        352,
+        353
+      ],
+      "arguments": {},
+      "setup": [
+        "m.harvest_setup",
+        "m.harvest_defences"
+      ],
+      "during_battle": [
+        "m.harvest_card",
+        "m.scenario_harvest_deposit",
+        "m.harvest_resistance",
+        "m.scenario_harvest_exposure",
+        "m.harvest_power",
+        "m.harvest_displace",
+        "m.harvest_ranged_condition",
+        "m.harvest_action_cap"
+      ],
+      "ending": [
+        "m.harvest_result"
+      ],
+      "campaign_rewards": [
+        "m.harvest_store",
+        "m.harvest_consume",
+        "m.harvest_experience",
+        "m.harvest_standing"
+      ]
+    },
+    {
+      "id": "scenario.vault_entry",
+      "pages": [
+        354
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      },
+      "setup": [
+        "m.vault_setup",
+        "m.tile_ranked_cards",
+        "m.vault_markers",
+        "m.vault_profile"
+      ],
+      "during_battle": [
+        "m.device_start",
+        "m.device_shutdown",
+        "m.device_door",
+        "m.vault_enter"
+      ],
+      "ending": [
+        "m.vault_end"
+      ],
+      "campaign_rewards": [
+        "m.vault_income",
+        "m.vault_experience",
+        "m.vault_standing"
+      ]
+    },
+    {
+      "id": "scenario.protected_unit",
+      "pages": [
+        355
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "protected_unit"
+        }
+      },
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.protected_setup",
+        "m.protected_crews",
+        "m.tile_ranked_cards",
+        "m.protected_profile",
+        "m.protected_moderator"
+      ],
+      "during_battle": [
+        "m.protected_extract",
+        "m.protected_reserves"
+      ],
+      "ending": [
+        "m.protected_result"
+      ],
+      "campaign_rewards": [
+        "m.protected_income",
+        "m.protected_experience",
+        "m.protected_standing"
+      ]
+    },
+    {
+      "id": "scenario.injured_search",
+      "pages": [
+        356,
+        357
+      ],
+      "arguments": {},
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.injured_search_setup",
+        "m.injured_search_crews",
+        "m.injured_search_cards",
+        "m.injured_search_state",
+        "m.injured_search_profile",
+        "m.injured_search_place",
+        "m.injured_search_organizer"
+      ],
+      "during_battle": [
+        "m.injured_search_carry",
+        "m.injured_search_exit",
+        "m.injured_search_moves",
+        "m.injured_search_contact",
+        "m.injured_search_reserves",
+        "m.injured_search_reserve_position"
+      ],
+      "ending": [
+        "m.injured_search_result"
+      ],
+      "campaign_rewards": [
+        "m.injured_search_experience",
+        "m.injured_search_standing"
+      ]
+    },
+    {
+      "id": "scenario.concealed_unit",
+      "pages": [
+        358,
+        359
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      },
+      "setup": [
+        "m.infiltrator_setup",
+        "m.tile_ranked_cards",
+        "m.infiltrator_profile",
+        "m.infiltrator_organizer_force"
+      ],
+      "during_battle": [
+        "m.infiltrator_reveal",
+        "m.infiltrator_encounter_injury",
+        "m.infiltrator_directive",
+        "m.infiltrator_attack",
+        "m.infiltrator_extract",
+        "m.infiltrator_host_reveal",
+        "m.infiltrator_host_actions"
+      ],
+      "ending": [
+        "m.infiltrator_result"
+      ],
+      "campaign_rewards": [
+        "m.infiltrator_income",
+        "m.infiltrator_experience",
+        "m.infiltrator_standing"
+      ]
+    },
+    {
+      "id": "scenario.designated_commander",
+      "pages": [
+        360
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "protected_unit"
+        }
+      },
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.leader_encounter_crews",
+        "m.tile_ranked_cards",
+        "m.leader_encounter_placement",
+        "m.leader_encounter_moderator"
+      ],
+      "during_battle": [
+        "m.leader_encounter_opening",
+        "m.leader_encounter_arrivals"
+      ],
+      "ending": [
+        "m.leader_encounter_ending"
+      ],
+      "campaign_rewards": [
+        "m.leader_encounter_experience",
+        "m.leader_encounter_standing"
+      ]
+    },
+    {
+      "id": "scenario.hazard_course",
+      "pages": [
+        361,
+        362
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "protected_unit"
+        }
+      },
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.course_board",
+        "m.course_crews",
+        "m.course_deployment",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.course_hidden_turn",
+        "m.course_withdraw_gate"
+      ],
+      "ending": [
+        "m.course_end"
+      ],
+      "campaign_rewards": [
+        "m.course_income",
+        "m.course_experience",
+        "m.course_standing"
+      ]
+    },
+    {
+      "id": "scenario.emerging_target",
+      "pages": [
+        363,
+        364
+      ],
+      "arguments": {},
+      "setup": [
+        "m.hunt_setup",
+        "m.hunt_moderator",
+        "m.hunt_profile"
+      ],
+      "during_battle": [
+        "m.hunt_marker_injury",
+        "m.hunt_marker_target",
+        "m.hunt_emergence",
+        "m.hunt_behaviour"
+      ],
+      "ending": [
+        "m.hunt_result"
+      ],
+      "campaign_rewards": [
+        "m.hunt_income",
+        "m.hunt_experience",
+        "m.hunt_standing"
+      ]
     }
   ]
 }

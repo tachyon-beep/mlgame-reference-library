@@ -12,7 +12,7 @@ def board_setup(tile_count):
 
 def card_allowance(crew_values, scenario):
     a, b = _counts(crew_values, sides=2)
-    if scenario not in ("ranked_departures", "central_ambush", "raider", "guarded_supplies", "central_defence", "central_exit"):
+    if scenario not in ("ranked_departures", "central_ambush", "raider", "guarded_supplies", "central_defence", "central_exit", "protected_unit"):
         raise ValueError("Unknown encounter")
     symmetric = scenario in ("ranked_departures", "central_exit")
     return {"chosen": [2, 2 if symmetric else 0],

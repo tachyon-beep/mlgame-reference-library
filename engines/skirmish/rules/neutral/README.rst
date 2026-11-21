@@ -28,7 +28,9 @@ The `walled encounter collection <walled-encounters.json>`_ maps the six encount
 
 The `open-board encounter collection <open-encounters.json>`_ covers pages 337–343. Look up a sequence with ``python3 -m rules.neutral.executable encounter scenario.open_presence``. Its verdict uses the remaining units on the board while its currency wording combines objective points and the battle result. When those give different rankings the currency procedure reports the mismatch. For the container raid, the ending procedure can settle the transfer from the defender’s available currency. For the captive release, standing uses the number freed and commander experience uses the number who also left the board.
 
-The `narrative encounters <narrative-encounters.json>`_ currently cover the first five configurations on pages 344–351. For the central defence, inspect ``m.holdout_wave`` for the two reserve instructions, their differing timing, and the multiplayer exception. For the moving cargo encounter, a carrier that fled still contributes its markers to income. A carrier removed as a casualty loses them.
+The `narrative encounters <narrative-encounters.json>`_ cover all thirteen configurations on pages 344–364. For the central defence, inspect ``m.holdout_wave`` for the two reserve instructions, their differing timing, and the multiplayer exception. For the moving cargo encounter, a carrier that fled still contributes its markers to income. A carrier removed as a casualty loses them.
+
+Page 352 supplies its own six-entry ability table. Its second entry applies burning to a ranged item, while the general version on page 52 applies it to a contact item. Each has its own stable mechanic ID. The `environment encounter collection <environment-encounters.json>`_ starts with the opposite-edge crossing on pages 365–366, where an escaped unit is excluded from both the crew size and casualty count for later morale tests.
 
 Skill acquisition
 -----------------

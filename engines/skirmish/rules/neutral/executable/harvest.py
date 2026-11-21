@@ -1,9 +1,32 @@
 """Resource-deposit encounter. The caller supplies shuffled draws, board measurements and dice."""
+from functools import lru_cache
+import json
+from pathlib import Path
+
 from .ambush import _count, _distance, _unit_ids
 from .cachebattle import _flag
 from .checks import characteristic
 from .rounds import d6
 from .scenarios import _counts, _d3
+
+
+@lru_cache(maxsize=1)
+def _parameters():
+    path = Path(__file__).resolve().parents[1] / "mechanics.json"
+    return {r["id"]: r["parameters"] for r in json.loads(path.read_text())["mechanics"]
+            if r["id"] in ("m.harvest_power", "m.harvest_defences")}
+
+
+def resistance(rating, face, breathing_equipment, reading=None):
+    protected = _flag(breathing_equipment)
+    if protected and reading is None:
+        return {"unresolved": "resistance_modifier_operand",
+                "pass_if_rating": d6(face) <= rating + 2, "pass_if_die": face + 2 <= rating}
+    if reading not in (None, "rating", "die"):
+        raise ValueError("Choose rating or die for the equipment modifier")
+    return characteristic("t.resistance", rating, [face],
+                          rating_improvement=2 if protected and reading == "rating" else 0,
+                          roll_modifier=2 if protected and reading == "die" else 0)
 
 
 def setup(crew_d3, priority_side, moderated=False, extra_deposits=0):
@@ -55,10 +78,13 @@ def exposure(resistance_check_passed, voluntary, already_user_with_power, face=N
             "expires": "battle_end", "draw": "m.harvest_power"}
 
 
-def power(face):
-    options = ["m.harvest_displace","m.ability_add_burning_trait","m.harvest_action_cap",
-               "m.ability_force_supply_check","m.ability_induce_panic","m.ability_improve_mobility"]
-    return {"rule": options[d6(face)-1]}
+def power(face=None, known_encounter_ability=None):
+    entries = _parameters()["m.harvest_power"]["faces"]
+    if known_encounter_ability is not None:
+        if known_encounter_ability not in entries or face is not None:
+            raise ValueError("Retain the existing encounter ability without another draw")
+        return {"rule": known_encounter_ability}
+    return {"rule": entries[d6(face)-1]}
 
 
 def displace(kind, visible, distance, hit, displacement_d3=None):
@@ -81,7 +107,7 @@ def moderation(locked_defences, turrets_enabled, patrol_enabled, single_player_s
     turrets = _flag(turrets_enabled)
     return {"locked_defences": _flag(locked_defences), "turret": ({"ranged_accuracy":5,"resistance":5,
             "reserve_points":2,"always_ready":True,"posture":"t.upright_free",
-            "reaction":"m.skill_interrupt_visible_action","item_options":["heavy_burst","heavy_high_impact_burst"]}
+            "reaction":"m.skill_interrupt_visible_action","item_profiles":dict(_parameters()["m.harvest_defences"]["item_profiles"])}
             if turrets else None), "patrol": _flag(patrol_enabled),
             "moderator_opposes_single_side": patrol_enabled and _flag(single_player_side)}
 
@@ -104,11 +130,19 @@ def result(round_end, present, retained, withdrew=None, eligible_winners=None, e
     return {"ended":True,"winner":None if totals[0]==totals[1] else int(totals[1]>totals[0]),"markers":totals}
 
 
-def store(carriers, keep, sale_faces):
+def store(carriers, keep, sale_faces, distributions=None):
     total=sum(_count(c["markers"]) for c in carriers if not _flag(c["casualty"]))
     if _count(keep)>total or len(sale_faces)!=total-keep:
         raise ValueError("Keep or sell each retained marker once")
-    return {"stored_bags":keep,"currency":10*sum(d6(v) for v in sale_faces)}
+    award = {"stored_bags": keep, "currency": 10*sum(d6(v) for v in sale_faces)}
+    if distributions is not None:
+        if not isinstance(distributions, dict) or any(not isinstance(unit, str) or not unit for unit in distributions):
+            raise ValueError("Supply recipient IDs and assigned bag counts at equipment distribution")
+        given = sum(_count(count) for count in distributions.values())
+        if given > keep:
+            raise ValueError("Cannot distribute more bags than are available")
+        award.update(stored_bags=keep-given, assigned_bags=dict(distributions))
+    return award
 
 
 def consume(bags, spend_action, already_user_with_power, effect_face=None):
@@ -128,7 +162,39 @@ def standing(participated, successful_harvests):
     return {"standing_delta":int(_flag(participated))+3*int(_count(successful_harvests)>=5)}
 
 
-RULES={"m.harvest_setup":setup,"m.harvest_card":card,"m.scenario_harvest_deposit":collect,
+def burning_item(carried, ranged_item, maintained, ordinary_property=False):
+    eligible = _flag(carried) and _flag(ranged_item)
+    return {"eligible": eligible, "has_property": _flag(ordinary_property) or (eligible and _flag(maintained))}
+
+
+def forced_supply(enemy, distance, selected_item, enemy_items):
+    eligible = _flag(enemy) and _distance(distance) <= 18 and selected_item in _unit_ids(enemy_items)
+    return {"eligible": eligible, "immediate_check_item": selected_item if eligible else None,
+            "next": "m.supply_check" if eligible else None}
+
+
+def panic(enemy, distance, composure, faces, neighbours, already_panicked=False):
+    from .panic import _support_bonus
+    if not _flag(enemy) or _distance(distance) > 18:
+        return {"eligible": False}
+    check = characteristic("t.composure", composure, faces, roll_modifier=_support_bonus(neighbours)-3)
+    failed = not check["passed"]
+    return {"eligible": True, "total": check["total"], "panicked": _flag(already_panicked) or failed,
+            "newly_panicked": failed and not already_panicked}
+
+
+def mobility(maintained, movement_inches, contact_accuracy, ranged_accuracy, reflex):
+    active = _flag(maintained)
+    targets = [contact_accuracy, ranged_accuracy, reflex]
+    if any(type(x) is not int or x < 2 for x in targets):
+        raise ValueError("Supply the three ordinary rating targets (2 or more)")
+    enhanced = [max(2, x-int(active)) for x in targets]
+    return {"movement_inches": _distance(movement_inches) + 3*int(active),
+            "contact_accuracy": enhanced[0], "ranged_accuracy": enhanced[1], "reflex": enhanced[2]}
+
+
+RULES={"m.harvest_ranged_condition":burning_item,"m.ability_force_supply_check":forced_supply,
+       "m.ability_induce_panic":panic,"m.ability_improve_mobility":mobility,"m.harvest_resistance":resistance,"m.harvest_setup":setup,"m.harvest_card":card,"m.scenario_harvest_deposit":collect,
        "m.scenario_harvest_exposure":exposure,"m.harvest_power":power,"m.harvest_displace":displace,
        "m.harvest_action_cap":action_cap,"m.harvest_defences":moderation,"m.harvest_result":result,
        "m.harvest_store":store,"m.harvest_consume":consume,"m.harvest_experience":experience,

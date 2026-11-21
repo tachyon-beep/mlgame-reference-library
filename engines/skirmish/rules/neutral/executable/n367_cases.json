@@ -1,0 +1,1368 @@
+[
+  {
+    "rule": "m.three_site_setup",
+    "inputs": {
+      "board": "open",
+      "mode": "campaign",
+      "chooser": 0,
+      "organizer_defends": true,
+      "use_suggested_roster": true
+    },
+    "expected": {
+      "attacker": 0,
+      "defender": 1,
+      "pairs_used": 0,
+      "board_rule": "m.terrain_open_board",
+      "ordinary_deployment_rule": "m.deploy_halves",
+      "defender_control": "organizer",
+      "optional_roster_guidance": "m.crowd_extra_side"
+    },
+    "pages": [
+      266,
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_setup",
+    "inputs": {
+      "board": "walled",
+      "mode": "standalone",
+      "roll_pairs": [
+        [
+          3,
+          3
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "chosen_role": "defender"
+    },
+    "expected": {
+      "attacker": 1,
+      "defender": 0,
+      "pairs_used": 2,
+      "board_rule": "m.tile_place",
+      "ordinary_deployment_rule": "m.tile_deploy",
+      "defender_control": "participant",
+      "optional_roster_guidance": null
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_setup",
+    "inputs": {
+      "board": "open",
+      "mode": "standalone",
+      "roll_pairs": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "expected": {
+      "request": "roll_off_pair",
+      "pairs_used": 1
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_crews",
+    "inputs": {
+      "available_attackers": [
+        "x",
+        "y",
+        "z"
+      ],
+      "chosen_attackers": [
+        "z",
+        "x"
+      ],
+      "shuffled_defenders": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "defender_d3": 1
+    },
+    "expected": {
+      "attackers": [
+        "z",
+        "x"
+      ],
+      "defenders": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "defender_reserve_members": [
+        "g",
+        "h"
+      ]
+    },
+    "pages": [
+      326,
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_crews",
+    "inputs": {
+      "available_attackers": [
+        "x",
+        "y",
+        "z"
+      ],
+      "chosen_attackers": [
+        "y"
+      ],
+      "shuffled_defenders": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "defender_d3": 3,
+      "additional_eligible_off_board_defenders": [
+        "b"
+      ]
+    },
+    "expected": {
+      "attackers": [
+        "y"
+      ],
+      "defenders": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "defender_reserve_members": [
+        "b"
+      ]
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_crews",
+    "inputs": {
+      "available_attackers": [],
+      "chosen_attackers": [],
+      "shuffled_defenders": [
+        "a"
+      ],
+      "defender_d3": 3
+    },
+    "expected": {
+      "unresolved": "fewer_eligible_defenders_than_requested",
+      "requested": 8
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_cards",
+    "inputs": {
+      "starting_crew_values": [
+        500,
+        599
+      ]
+    },
+    "expected": {
+      "chosen": [
+        2,
+        2
+      ],
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_cards",
+    "inputs": {
+      "starting_crew_values": [
+        700,
+        500
+      ]
+    },
+    "expected": {
+      "chosen": [
+        2,
+        2
+      ],
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        0,
+        2
+      ]
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_cards",
+    "inputs": {
+      "starting_crew_values": [
+        500,
+        600
+      ]
+    },
+    "expected": {
+      "chosen": [
+        2,
+        2
+      ],
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_arm_timer",
+    "inputs": {
+      "operation": "place",
+      "marker_ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "deployment_area_distances": {
+        "a": 20,
+        "b": 16,
+        "c": 18
+      },
+      "pair_distances": [
+        [
+          "c",
+          "a",
+          12
+        ],
+        [
+          "a",
+          "b",
+          12
+        ],
+        [
+          "b",
+          "c",
+          16
+        ]
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "sites": {
+        "a": "unarmed",
+        "b": "unarmed",
+        "c": "unarmed"
+      }
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_arm_timer",
+    "inputs": {
+      "operation": "place",
+      "marker_ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "deployment_area_distances": {
+        "a": 20,
+        "b": 15.99,
+        "c": 18
+      },
+      "pair_distances": [
+        [
+          "c",
+          "a",
+          12
+        ],
+        [
+          "a",
+          "b",
+          12
+        ],
+        [
+          "b",
+          "c",
+          16
+        ]
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "sites": {}
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_arm_timer",
+    "inputs": {
+      "operation": "place",
+      "marker_ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "deployment_area_distances": {
+        "a": 20,
+        "b": 16,
+        "c": 18
+      },
+      "pair_distances": [
+        [
+          "c",
+          "a",
+          12
+        ],
+        [
+          "a",
+          "b",
+          11.99
+        ],
+        [
+          "b",
+          "c",
+          16
+        ]
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "sites": {}
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_arm_timer",
+    "inputs": {
+      "operation": "arm",
+      "state": "unarmed",
+      "in_attacking_crew": true,
+      "base_contact": true,
+      "available_slots": 2,
+      "campaign": true
+    },
+    "expected": {
+      "permitted": true,
+      "state": "armed",
+      "counter": 1,
+      "slots_spent": 2,
+      "campaign_experience": 1
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_arm_timer",
+    "inputs": {
+      "operation": "arm",
+      "state": "disarmed",
+      "in_attacking_crew": true,
+      "base_contact": true,
+      "available_slots": 2,
+      "campaign": true
+    },
+    "expected": {
+      "permitted": true,
+      "state": "armed",
+      "counter": 1,
+      "slots_spent": 2,
+      "campaign_experience": 1
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_arm_timer",
+    "inputs": {
+      "operation": "arm",
+      "state": "unarmed",
+      "in_attacking_crew": true,
+      "base_contact": true,
+      "available_slots": 3,
+      "campaign": false
+    },
+    "expected": {
+      "permitted": true,
+      "state": "armed",
+      "counter": 1,
+      "slots_spent": 2,
+      "campaign_experience": 0
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_arm_timer",
+    "inputs": {
+      "operation": "arm",
+      "state": "triggered",
+      "in_attacking_crew": true,
+      "base_contact": true,
+      "available_slots": 2,
+      "campaign": true
+    },
+    "expected": {
+      "permitted": false,
+      "state": "triggered",
+      "slots_spent": 0
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_arm_timer",
+    "inputs": {
+      "operation": "arm",
+      "state": "armed",
+      "in_attacking_crew": true,
+      "base_contact": true,
+      "available_slots": 2,
+      "campaign": true
+    },
+    "expected": {
+      "permitted": false,
+      "state": "armed",
+      "slots_spent": 0
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_arm_timer",
+    "inputs": {
+      "operation": "arm",
+      "state": "unarmed",
+      "in_attacking_crew": false,
+      "base_contact": true,
+      "available_slots": 2,
+      "campaign": true
+    },
+    "expected": {
+      "permitted": false,
+      "state": "unarmed",
+      "slots_spent": 0
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_arm_timer",
+    "inputs": {
+      "operation": "arm",
+      "state": "unarmed",
+      "in_attacking_crew": true,
+      "base_contact": false,
+      "available_slots": 2,
+      "campaign": true
+    },
+    "expected": {
+      "permitted": false,
+      "state": "unarmed",
+      "slots_spent": 0
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_arm_timer",
+    "inputs": {
+      "operation": "arm",
+      "state": "unarmed",
+      "in_attacking_crew": true,
+      "base_contact": true,
+      "available_slots": 1,
+      "campaign": true
+    },
+    "expected": {
+      "permitted": false,
+      "state": "unarmed",
+      "slots_spent": 0
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_raid_timer_check",
+    "inputs": {
+      "state": "unarmed"
+    },
+    "expected": {
+      "test_required": false,
+      "state": "unarmed"
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_raid_timer_check",
+    "inputs": {
+      "state": "disarmed"
+    },
+    "expected": {
+      "test_required": false,
+      "state": "disarmed"
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_raid_timer_check",
+    "inputs": {
+      "state": "triggered"
+    },
+    "expected": {
+      "test_required": false,
+      "state": "triggered"
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_raid_timer_check",
+    "inputs": {
+      "state": "armed",
+      "counter": 1,
+      "die": 1
+    },
+    "expected": {
+      "total": 2,
+      "state": "armed",
+      "counter": 2
+    },
+    "pages": [
+      63,
+      71,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_raid_timer_check",
+    "inputs": {
+      "state": "armed",
+      "counter": 1,
+      "die": 5
+    },
+    "expected": {
+      "total": 6,
+      "state": "armed",
+      "counter": 2
+    },
+    "pages": [
+      63,
+      71,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_raid_timer_check",
+    "inputs": {
+      "state": "armed",
+      "counter": 1,
+      "die": 6
+    },
+    "expected": {
+      "total": 7,
+      "state": "triggered",
+      "single_use": true,
+      "marker_remains_on_board": true,
+      "profile": {
+        "area_diameter_inches": 5,
+        "strength": 6,
+        "penetration": 0,
+        "damage": "D3",
+        "displacement": true
+      }
+    },
+    "pages": [
+      63,
+      71,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_raid_timer_check",
+    "inputs": {
+      "state": "armed",
+      "counter": 3,
+      "die": 4
+    },
+    "expected": {
+      "total": 7,
+      "state": "triggered",
+      "single_use": true,
+      "marker_remains_on_board": true,
+      "profile": {
+        "area_diameter_inches": 5,
+        "strength": 6,
+        "penetration": 0,
+        "damage": "D3",
+        "displacement": true
+      }
+    },
+    "pages": [
+      63,
+      71,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_raid_timer_check",
+    "inputs": {
+      "state": "armed",
+      "counter": 6,
+      "die": 1
+    },
+    "expected": {
+      "total": 7,
+      "state": "triggered",
+      "single_use": true,
+      "marker_remains_on_board": true,
+      "profile": {
+        "area_diameter_inches": 5,
+        "strength": 6,
+        "penetration": 0,
+        "damage": "D3",
+        "displacement": true
+      }
+    },
+    "pages": [
+      63,
+      71,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_disarm_timer",
+    "inputs": {
+      "state": "armed",
+      "defender": true,
+      "base_contact": true,
+      "available_slots": 2,
+      "counter": 4,
+      "reasoning": 7,
+      "dice": [
+        2,
+        2
+      ],
+      "modifier": 0,
+      "campaign": true,
+      "experience_d3": null
+    },
+    "expected": {
+      "permitted": true,
+      "slots_spent": 2,
+      "state": "triggered",
+      "single_use": true,
+      "marker_remains_on_board": true,
+      "profile": {
+        "area_diameter_inches": 5,
+        "strength": 6,
+        "penetration": 0,
+        "damage": "D3",
+        "displacement": true
+      }
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_disarm_timer",
+    "inputs": {
+      "state": "armed",
+      "defender": true,
+      "base_contact": true,
+      "available_slots": 2,
+      "counter": 4,
+      "reasoning": 7,
+      "dice": [
+        3,
+        3
+      ],
+      "modifier": 1,
+      "campaign": true,
+      "experience_d3": 3
+    },
+    "expected": {
+      "permitted": true,
+      "slots_spent": 2,
+      "state": "disarmed",
+      "counter": 1,
+      "campaign_experience": 3
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_disarm_timer",
+    "inputs": {
+      "state": "armed",
+      "defender": true,
+      "base_contact": true,
+      "available_slots": 2,
+      "counter": 4,
+      "reasoning": 7,
+      "dice": [
+        4,
+        3
+      ],
+      "modifier": 0,
+      "campaign": false,
+      "experience_d3": null
+    },
+    "expected": {
+      "permitted": true,
+      "slots_spent": 2,
+      "state": "disarmed",
+      "counter": 1,
+      "campaign_experience": 0
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_disarm_timer",
+    "inputs": {
+      "state": "armed",
+      "defender": true,
+      "base_contact": true,
+      "available_slots": 2,
+      "counter": 4,
+      "reasoning": 7,
+      "dice": [
+        2,
+        3
+      ],
+      "modifier": 0,
+      "campaign": true,
+      "experience_d3": null
+    },
+    "expected": {
+      "permitted": true,
+      "slots_spent": 2,
+      "state": "armed",
+      "counter": 4
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_disarm_timer",
+    "inputs": {
+      "state": "armed",
+      "defender": true,
+      "base_contact": true,
+      "available_slots": 2,
+      "counter": 4,
+      "reasoning": 4,
+      "dice": [
+        2,
+        2
+      ],
+      "modifier": 0,
+      "campaign": true,
+      "experience_d3": null
+    },
+    "expected": {
+      "permitted": true,
+      "slots_spent": 2,
+      "state": "disarmed",
+      "counter": 1,
+      "request": "experience_d3"
+    },
+    "pages": [
+      25,
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_disarm_timer",
+    "inputs": {
+      "state": "armed",
+      "defender": true,
+      "base_contact": true,
+      "available_slots": 1,
+      "counter": 4,
+      "reasoning": 7
+    },
+    "expected": {
+      "permitted": false,
+      "state": "armed",
+      "slots_spent": 0
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_disarm_timer",
+    "inputs": {
+      "state": "disarmed",
+      "defender": true,
+      "base_contact": true,
+      "available_slots": 2,
+      "counter": 4,
+      "reasoning": 7
+    },
+    "expected": {
+      "permitted": false,
+      "state": "disarmed",
+      "slots_spent": 0
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_disarm_timer",
+    "inputs": {
+      "state": "armed",
+      "defender": false,
+      "base_contact": true,
+      "available_slots": 2,
+      "counter": 4,
+      "reasoning": 7
+    },
+    "expected": {
+      "permitted": false,
+      "state": "armed",
+      "slots_spent": 0
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.scenario_disarm_timer",
+    "inputs": {
+      "state": "armed",
+      "defender": true,
+      "base_contact": false,
+      "available_slots": 2,
+      "counter": 4,
+      "reasoning": 7
+    },
+    "expected": {
+      "permitted": false,
+      "state": "armed",
+      "slots_spent": 0
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_terrain",
+    "inputs": {
+      "industrial_activation_check": true,
+      "ordinary_threshold": 6,
+      "die": 2
+    },
+    "expected": {
+      "threshold": 3,
+      "passed": false
+    },
+    "pages": [
+      34,
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_terrain",
+    "inputs": {
+      "industrial_activation_check": true,
+      "ordinary_threshold": 6,
+      "die": 3
+    },
+    "expected": {
+      "threshold": 3,
+      "passed": true
+    },
+    "pages": [
+      34,
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_terrain",
+    "inputs": {
+      "industrial_activation_check": false,
+      "ordinary_threshold": 6,
+      "die": 5
+    },
+    "expected": {
+      "threshold": 6,
+      "passed": false
+    },
+    "pages": [
+      34,
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_terrain",
+    "inputs": {
+      "industrial_activation_check": true,
+      "ordinary_threshold": 4,
+      "die": 3
+    },
+    "expected": {
+      "threshold": 4,
+      "passed": false
+    },
+    "pages": [
+      34,
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_reserves",
+    "inputs": {
+      "round_number": 1,
+      "shuffled_reserve_deck": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "entering": [],
+      "reserve_deck": [
+        "a",
+        "b",
+        "c"
+      ],
+      "placer": null,
+      "placement_legal": null
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_reserves",
+    "inputs": {
+      "round_number": 2,
+      "shuffled_reserve_deck": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "request": "defender_arrival_d3"
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_reserves",
+    "inputs": {
+      "round_number": 2,
+      "shuffled_reserve_deck": [
+        "a",
+        "b",
+        "c"
+      ],
+      "count_d3": 2
+    },
+    "expected": {
+      "entering": [
+        "a",
+        "b"
+      ],
+      "reserve_deck": [
+        "c"
+      ],
+      "request": "placement_d6"
+    },
+    "pages": [
+      327,
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_reserves",
+    "inputs": {
+      "round_number": 3,
+      "shuffled_reserve_deck": [
+        "a"
+      ],
+      "count_d3": 3,
+      "placement_die": 2,
+      "positions": {
+        "a": {
+          "edge": "north",
+          "on_edge": true,
+          "otherwise_legal": true,
+          "enemy_distances_in": [
+            6
+          ]
+        }
+      }
+    },
+    "expected": {
+      "entering": [
+        "a"
+      ],
+      "reserve_deck": [],
+      "placer": "opponent",
+      "placement_legal": {
+        "a": false
+      }
+    },
+    "pages": [
+      327,
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_result",
+    "inputs": {
+      "sites_triggered": 3,
+      "round_end": false,
+      "on_board": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_result",
+    "inputs": {
+      "sites_triggered": 3,
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_result",
+    "inputs": {
+      "sites_triggered": 2,
+      "round_end": false,
+      "on_board": [
+        0,
+        1
+      ]
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_result",
+    "inputs": {
+      "sites_triggered": 1,
+      "round_end": true,
+      "on_board": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_result",
+    "inputs": {
+      "sites_triggered": 2,
+      "round_end": true,
+      "on_board": [
+        1,
+        0
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_result",
+    "inputs": {
+      "sites_triggered": 0,
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_income",
+    "inputs": {
+      "defender_won": true,
+      "dice": [
+        6,
+        1
+      ]
+    },
+    "expected": {
+      "currency_by_side": [
+        0,
+        70
+      ]
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_income",
+    "inputs": {
+      "defender_won": true,
+      "dice": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "currency_by_side": [
+        0,
+        120
+      ]
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_income",
+    "inputs": {
+      "defender_won": false,
+      "dice": []
+    },
+    "expected": {
+      "currency_by_side": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_experience",
+    "inputs": {
+      "participated": true
+    },
+    "expected": {
+      "participation_experience": 1
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_experience",
+    "inputs": {
+      "participated": false
+    },
+    "expected": {
+      "participation_experience": 0
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_standing",
+    "inputs": {
+      "sites_triggered": 0,
+      "failed_side_morale": [
+        true,
+        false
+      ],
+      "award_die": 6
+    },
+    "expected": {
+      "standing_delta": [
+        -1,
+        6
+      ]
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_standing",
+    "inputs": {
+      "sites_triggered": 1,
+      "failed_side_morale": [
+        false,
+        true
+      ],
+      "award_die": 3
+    },
+    "expected": {
+      "standing_delta": [
+        0,
+        2
+      ]
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_standing",
+    "inputs": {
+      "sites_triggered": 2,
+      "failed_side_morale": [
+        true,
+        true
+      ],
+      "award_die": 1
+    },
+    "expected": {
+      "standing_delta": [
+        -1,
+        0
+      ]
+    },
+    "pages": [
+      367
+    ]
+  },
+  {
+    "rule": "m.three_site_standing",
+    "inputs": {
+      "sites_triggered": 3,
+      "failed_side_morale": [
+        true,
+        false
+      ],
+      "award_die": 2
+    },
+    "expected": {
+      "standing_delta": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      367
+    ]
+  }
+]

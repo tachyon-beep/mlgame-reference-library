@@ -234,7 +234,9 @@ def main():
     encounter_ids = set()
     check_encounters(mechanics, "walled-encounters", 330, 336, encounter_ids)
     check_encounters(mechanics, "open-encounters", 337, 343, encounter_ids)
-    check_encounters(mechanics, "narrative-encounters", 344, 351, encounter_ids, expected_count=5)
+    check_encounters(mechanics, "narrative-encounters", 344, 364, encounter_ids, expected_count=13)
+    check_encounters(mechanics, "environment-encounters", 365, 371, encounter_ids, expected_count=5)
+    check_encounters(mechanics, "campaign-encounters", 372, 373, encounter_ids, expected_count=1)
     for filename, expected in review_files(dict(mechanics=mechanics, terms=terms, relationships=relations)).items():
         require((HERE / filename).read_bytes() == expected.encode("utf-8"),
                 f"{filename} is stale. Run python3 rules/neutral/build_review.py")

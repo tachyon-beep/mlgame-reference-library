@@ -55,6 +55,8 @@ t.field_device,Field device,Field armour,68
 t.flight,Flight,Fleeing the battlefield,20 49
 t.founding_list,Roster template,Gang list,96 109 113 122
 t.full_cover,Full cover,Full cover,12 13
+t.harvest_deposit,Harvest deposit,Ghast deposit,25 352 353
+t.harvest_resource,Harvested resource,Loot marker / bag of unrefined ghast,25 352 353
 t.hidden_assignment,Private objective,Intrigue,273
 t.holding,Controlled asset,Territory or other income-generating holding,137 149 213
 t.impact,Hit,Hit,43 44 47 88

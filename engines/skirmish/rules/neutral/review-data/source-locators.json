@@ -1640,6 +1640,18 @@
   "m.upgrade_injury_face": {
     "87": "Pulverise"
   },
+  "m.variant_headgear_charge": {
+    "69": "Skinner’s Mask"
+  },
+  "m.variant_headgear_recovery": {
+    "69": "Corpse Grinder Masks"
+  },
+  "m.variant_headgear_save": {
+    "69": "Corpse Grinder Masks"
+  },
+  "m.variant_headgear_target": {
+    "69": "Terrifying"
+  },
   "m.water_casualty": {
     "41": "Flooded Passage"
   },

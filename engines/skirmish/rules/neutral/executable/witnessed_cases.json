@@ -1,0 +1,546 @@
+[
+  {
+    "rule": "m.asymmetric_reserve",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "stage": "setup",
+      "eligible_attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ],
+      "chosen": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "shuffled_defenders": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "size_d3": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "crews": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h"
+        ],
+        [
+          "u",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ]
+      ],
+      "attacker_reserve": [
+        "i"
+      ]
+    }
+  },
+  {
+    "rule": "m.asymmetric_reserve",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "stage": "final_phase",
+      "round_number": 2,
+      "randomized_reserve": [
+        "x",
+        "y"
+      ],
+      "placement_die": 3
+    },
+    "expected": {
+      "entering": [
+        "x"
+      ],
+      "reserve_deck": [
+        "y"
+      ],
+      "placer": "owner",
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.witness_deploy",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "stage": "commander",
+      "nearest_commander": 6,
+      "nearest_placed": null
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.witness_deploy",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "stage": "commander",
+      "nearest_commander": 7,
+      "nearest_placed": null
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.witness_deploy",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "stage": "remaining_unit",
+      "nearest_commander": 12,
+      "nearest_placed": 6
+    },
+    "expected": {
+      "legal": true
+    }
+  },
+  {
+    "rule": "m.witness_deploy",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "stage": "remaining_unit",
+      "nearest_commander": 12,
+      "nearest_placed": 5.9
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.witness_score",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "defender_removed": true,
+      "nearest_other_defender": null
+    },
+    "expected": {
+      "attacker_points": 1
+    }
+  },
+  {
+    "rule": "m.witness_score",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "defender_removed": true,
+      "nearest_other_defender": 6
+    },
+    "expected": {
+      "attacker_points": 2
+    }
+  },
+  {
+    "rule": "m.witness_score",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "defender_removed": true,
+      "nearest_other_defender": 6.01
+    },
+    "expected": {
+      "attacker_points": 1
+    }
+  },
+  {
+    "rule": "m.witness_score",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "defender_removed": false,
+      "nearest_other_defender": 0
+    },
+    "expected": {
+      "attacker_points": 0
+    }
+  },
+  {
+    "rule": "m.witness_escape",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "in_final_phase": true,
+      "engaged": false,
+      "opposing_edge_distance": 2,
+      "elect": true
+    },
+    "expected": {
+      "escaped": true,
+      "defender_points": 1,
+      "crew_delta_for_morale": -1,
+      "added_casualties": 0
+    }
+  },
+  {
+    "rule": "m.witness_escape",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "in_final_phase": true,
+      "engaged": false,
+      "opposing_edge_distance": 2.01,
+      "elect": true
+    },
+    "expected": {
+      "escaped": false,
+      "defender_points": 0,
+      "crew_delta_for_morale": 0,
+      "added_casualties": 0
+    }
+  },
+  {
+    "rule": "m.witness_escape",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "in_final_phase": true,
+      "engaged": true,
+      "opposing_edge_distance": 0,
+      "elect": true
+    },
+    "expected": {
+      "escaped": false,
+      "defender_points": 0,
+      "crew_delta_for_morale": 0,
+      "added_casualties": 0
+    }
+  },
+  {
+    "rule": "m.witness_defender_score",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "casualty_side": "attacker",
+      "reading": null
+    },
+    "expected": {
+      "defender_points": 1
+    }
+  },
+  {
+    "rule": "m.witness_defender_score",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "casualty_side": "defender",
+      "reading": null
+    },
+    "expected": {
+      "unresolved": "unqualified_casualty_recipient",
+      "possible_points": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "rule": "m.witness_defender_score",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "casualty_side": "defender",
+      "reading": "opponents_only"
+    },
+    "expected": {
+      "defender_points": 0
+    }
+  },
+  {
+    "rule": "m.witness_defender_score",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "casualty_side": "defender",
+      "reading": "any_casualty"
+    },
+    "expected": {
+      "defender_points": 1
+    }
+  },
+  {
+    "rule": "m.witness_result",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "present": [
+        1,
+        1
+      ],
+      "points": [
+        3,
+        1
+      ],
+      "series_campaign": false,
+      "advantaged": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.witness_result",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "present": [
+        0,
+        0
+      ],
+      "points": [
+        2,
+        2
+      ],
+      "series_campaign": false,
+      "advantaged": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "unresolved": "no_sole_remaining_side"
+    }
+  },
+  {
+    "rule": "m.witness_result",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "present": [
+        0,
+        1
+      ],
+      "points": [
+        3,
+        2
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 0
+    }
+  },
+  {
+    "rule": "m.witness_result",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "present": [
+        1,
+        0
+      ],
+      "points": [
+        1,
+        1
+      ],
+      "series_campaign": true,
+      "advantaged": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": 1
+    }
+  },
+  {
+    "rule": "m.witness_result",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "present": [
+        1,
+        0
+      ],
+      "points": [
+        1,
+        1
+      ],
+      "series_campaign": false,
+      "advantaged": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "ended": true,
+      "winner": null
+    }
+  },
+  {
+    "rule": "m.witness_resources",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "mode": "ordinary",
+      "defeated_enemies": 2,
+      "is_attacker": true,
+      "won": false,
+      "dice": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "currency": 60,
+      "rations": 0,
+      "salvage_rolls_offered": 0
+    }
+  },
+  {
+    "rule": "m.witness_resources",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "mode": "early",
+      "defeated_enemies": 2,
+      "is_attacker": false,
+      "won": true,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0,
+      "rations": 0,
+      "salvage_rolls_offered": 0
+    }
+  },
+  {
+    "rule": "m.witness_resources",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "mode": "late",
+      "defeated_enemies": 2,
+      "is_attacker": false,
+      "won": true,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0,
+      "rations": 2,
+      "salvage_rolls_offered": 1
+    }
+  },
+  {
+    "rule": "m.witness_experience",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "participated": true,
+      "defender_escaped": true
+    },
+    "expected": {
+      "experience": 2
+    }
+  },
+  {
+    "rule": "m.witness_experience",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "participated": true,
+      "defender_escaped": false
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.witness_standing",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "won": false,
+      "failed_morale": true,
+      "face": null
+    },
+    "expected": {
+      "standing_delta": -1
+    }
+  },
+  {
+    "rule": "m.witness_standing",
+    "pages": [
+      373
+    ],
+    "inputs": {
+      "won": true,
+      "failed_morale": true,
+      "face": 3
+    },
+    "expected": {
+      "standing_delta": 2
+    }
+  }
+]

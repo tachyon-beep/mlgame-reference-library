@@ -1,0 +1,1045 @@
+[
+  {
+    "rule": "m.hunt_setup",
+    "inputs": {
+      "board": "tile",
+      "decks": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t"
+        ]
+      ],
+      "size_d3": [
+        1,
+        3
+      ],
+      "fighter_values": [
+        500,
+        699
+      ]
+    },
+    "expected": {
+      "board_and_deployment": [
+        "m.tile_place",
+        "m.tile_deploy"
+      ],
+      "crews": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h"
+        ],
+        [
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t"
+        ]
+      ],
+      "chosen_base": [
+        2,
+        2
+      ],
+      "optional_extra_chosen": [
+        1,
+        0
+      ]
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_setup",
+    "inputs": {
+      "board": "open",
+      "decks": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t"
+        ]
+      ],
+      "size_d3": [
+        1,
+        3
+      ],
+      "fighter_values": [
+        610,
+        410
+      ]
+    },
+    "expected": {
+      "board_and_deployment": [
+        "m.terrain_open_board",
+        "m.deploy_halves"
+      ],
+      "crews": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h"
+        ],
+        [
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t"
+        ]
+      ],
+      "chosen_base": [
+        2,
+        2
+      ],
+      "optional_extra_chosen": [
+        0,
+        2
+      ]
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_setup",
+    "inputs": {
+      "board": "open",
+      "decks": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q"
+        ]
+      ],
+      "size_d3": [
+        2,
+        1
+      ],
+      "fighter_values": [
+        500,
+        500
+      ]
+    },
+    "expected": {
+      "unresolved": "short_starting_crew",
+      "required": [
+        9,
+        8
+      ]
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_marker_injury",
+    "inputs": {
+      "injury": "minor",
+      "owner": 0,
+      "die": 2,
+      "proposed_distance": 2
+    },
+    "expected": {
+      "place": true,
+      "placer": 0,
+      "radius_inches": 2,
+      "position_legal": true
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_marker_injury",
+    "inputs": {
+      "injury": "incapacitating",
+      "owner": 1,
+      "die": 6,
+      "proposed_distance": 6.01
+    },
+    "expected": {
+      "place": true,
+      "placer": 1,
+      "radius_inches": 6,
+      "position_legal": false
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_marker_injury",
+    "inputs": {
+      "injury": "minor",
+      "owner": 1,
+      "die": 1,
+      "proposed_distance": null
+    },
+    "expected": {
+      "place": true,
+      "placer": 1,
+      "radius_inches": 1,
+      "position_legal": null
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_marker_injury",
+    "inputs": {
+      "injury": "casualty",
+      "owner": 1
+    },
+    "expected": {
+      "place": false
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_marker_target",
+    "inputs": {
+      "action": "shooting",
+      "distance": 6,
+      "otherwise_legal": true
+    },
+    "expected": {
+      "permitted": true
+    },
+    "pages": [
+      329,
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_marker_target",
+    "inputs": {
+      "action": "shooting",
+      "distance": 6.01,
+      "otherwise_legal": true
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      329,
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_marker_target",
+    "inputs": {
+      "action": "shooting",
+      "distance": 2,
+      "otherwise_legal": false
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      329,
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_marker_target",
+    "inputs": {
+      "action": "contact",
+      "distance": 3,
+      "otherwise_legal": false
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      329,
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_emergence",
+    "inputs": {
+      "previously_destroyed": 4,
+      "destroyed_marker": "h2"
+    },
+    "expected": {
+      "destroyed_count": 5,
+      "replace_marker_with_primary": null
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_emergence",
+    "inputs": {
+      "previously_destroyed": 5,
+      "destroyed_marker": "h2"
+    },
+    "expected": {
+      "destroyed_count": 6,
+      "replace_marker_with_primary": "h2"
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_emergence",
+    "inputs": {
+      "previously_destroyed": 6,
+      "destroyed_marker": "h2"
+    },
+    "expected": {
+      "destroyed_count": 7,
+      "replace_marker_with_primary": null
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_profile",
+    "inputs": {
+      "variant": "primary"
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 3,
+        "t.contact_accuracy": 5,
+        "t.ranged_accuracy": 6,
+        "t.strength": 7,
+        "t.resistance": 6,
+        "t.reserve_points": 8,
+        "t.reflex": 4,
+        "t.attack_count": 4,
+        "t.command": 9,
+        "t.composure": 2,
+        "t.resolve": 6,
+        "t.reasoning": 12
+      },
+      "save_target": 5,
+      "attack": {
+        "strength": 7,
+        "penetration": -3,
+        "damage": 2
+      },
+      "skills": [],
+      "attack_traits": [],
+      "explicit_immunities": [
+        "suppression",
+        "finishing_action"
+      ]
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_profile",
+    "inputs": {
+      "variant": "replacement"
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 6,
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": 6,
+        "t.strength": 6,
+        "t.resistance": 6,
+        "t.reserve_points": 7,
+        "t.reflex": 4,
+        "t.attack_count": 4,
+        "t.command": 6,
+        "t.composure": 2,
+        "t.resolve": 6,
+        "t.reasoning": 12
+      },
+      "save_target": 3,
+      "attack": {
+        "strength": 6,
+        "penetration": -3,
+        "damage": 2
+      },
+      "skills": [
+        "m.skill_deferred_deployment",
+        "m.skill_prepare_recovery"
+      ],
+      "attack_traits": [],
+      "explicit_immunities": []
+    },
+    "pages": [
+      92,
+      364
+    ]
+  },
+  {
+    "rule": "m.hunt_profile",
+    "inputs": {
+      "variant": "companion"
+    },
+    "expected": {
+      "ratings": {
+        "t.movement_allowance": 4,
+        "t.contact_accuracy": 4,
+        "t.ranged_accuracy": 6,
+        "t.strength": 3,
+        "t.resistance": 4,
+        "t.reserve_points": 2,
+        "t.reflex": 3,
+        "t.attack_count": 3,
+        "t.command": 5,
+        "t.composure": 7,
+        "t.resolve": 9,
+        "t.reasoning": 11
+      },
+      "save_target": 4,
+      "attack": {
+        "strength": 3,
+        "penetration": 0,
+        "damage": 1
+      },
+      "skills": [
+        "m.skill_deferred_deployment",
+        "m.skill_open_target_penalty"
+      ],
+      "attack_traits": [
+        "m.profile_six_wound_damage"
+      ],
+      "explicit_immunities": []
+    },
+    "pages": [
+      88,
+      92,
+      364
+    ]
+  },
+  {
+    "rule": "m.hunt_behaviour",
+    "inputs": {
+      "start_final_phase": false,
+      "contact_units": [],
+      "unit_distances": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    "expected": {
+      "action": "none"
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_behaviour",
+    "inputs": {
+      "start_final_phase": true,
+      "contact_units": [
+        "z",
+        "v"
+      ],
+      "unit_distances": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    "expected": {
+      "action": "fight",
+      "in_contact": [
+        "z",
+        "v"
+      ]
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_behaviour",
+    "inputs": {
+      "start_final_phase": true,
+      "contact_units": [],
+      "unit_distances": {
+        "x": 3,
+        "y": 2
+      },
+      "can_charge": true
+    },
+    "expected": {
+      "action": "charge",
+      "target": "y"
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_behaviour",
+    "inputs": {
+      "start_final_phase": true,
+      "contact_units": [],
+      "unit_distances": {
+        "x": 3,
+        "y": 2
+      },
+      "can_charge": false
+    },
+    "expected": {
+      "action": "move_toward",
+      "target": "y"
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_behaviour",
+    "inputs": {
+      "start_final_phase": true,
+      "contact_units": [],
+      "unit_distances": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    "expected": {
+      "request": "charge_feasibility",
+      "target": "y"
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_behaviour",
+    "inputs": {
+      "start_final_phase": true,
+      "contact_units": [],
+      "unit_distances": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    "expected": {
+      "unresolved": "nearest_tie",
+      "eligible": [
+        "x",
+        "y"
+      ]
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_behaviour",
+    "inputs": {
+      "start_final_phase": true,
+      "contact_units": [],
+      "unit_distances": {
+        "x": 2,
+        "y": 2
+      },
+      "selected_nearest": "x",
+      "can_charge": true
+    },
+    "expected": {
+      "action": "charge",
+      "target": "x"
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_behaviour",
+    "inputs": {
+      "start_final_phase": true,
+      "contact_units": [],
+      "unit_distances": {}
+    },
+    "expected": {
+      "action": "no_target"
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_moderator",
+    "inputs": {
+      "mode": "primary",
+      "round_start": true,
+      "final_phase": false,
+      "placing_marker": true
+    },
+    "expected": {
+      "moderator_control": true,
+      "marker_position": "anywhere",
+      "primary_start_final_rule": "m.hunt_behaviour"
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_moderator",
+    "inputs": {
+      "mode": "multiple",
+      "round_start": false,
+      "final_phase": true
+    },
+    "expected": {
+      "moderator_control": true,
+      "assign_profiles": true,
+      "wander_and_attack": true
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_moderator",
+    "inputs": {
+      "mode": "multiple",
+      "round_start": true,
+      "final_phase": false
+    },
+    "expected": {
+      "moderator_control": true,
+      "assign_profiles": true,
+      "wander_and_attack": false
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_result",
+    "inputs": {
+      "mode": "primary",
+      "on_board": [
+        1,
+        2
+      ],
+      "primary_killed": false,
+      "credited_side": null
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_result",
+    "inputs": {
+      "mode": "primary",
+      "on_board": [
+        2,
+        0
+      ],
+      "primary_killed": false,
+      "credited_side": null
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_result",
+    "inputs": {
+      "mode": "primary",
+      "on_board": [
+        1,
+        2
+      ],
+      "primary_killed": true,
+      "credited_side": null
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_result",
+    "inputs": {
+      "mode": "primary",
+      "on_board": [
+        0,
+        2
+      ],
+      "primary_killed": true,
+      "credited_side": 0
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_result",
+    "inputs": {
+      "mode": "primary",
+      "on_board": [
+        1,
+        2
+      ],
+      "primary_killed": true,
+      "credited_side": 1
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_result",
+    "inputs": {
+      "mode": "multiple",
+      "on_board": [
+        3,
+        0
+      ],
+      "alternative_end": false,
+      "counts": [
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "status": "endpoint_unspecified"
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_result",
+    "inputs": {
+      "mode": "multiple",
+      "on_board": [
+        3,
+        0
+      ],
+      "alternative_end": true,
+      "counts": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_result",
+    "inputs": {
+      "mode": "multiple",
+      "on_board": [
+        3,
+        0
+      ],
+      "alternative_end": true,
+      "counts": [
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "status": "unresolved_tie",
+      "winner": null
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_income",
+    "inputs": {
+      "killed_primary": false,
+      "dice": []
+    },
+    "expected": {
+      "currency": 0
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_income",
+    "inputs": {
+      "killed_primary": true,
+      "dice": [
+        1,
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "currency": 30
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_income",
+    "inputs": {
+      "killed_primary": true,
+      "dice": [
+        1,
+        6,
+        3
+      ]
+    },
+    "expected": {
+      "currency": 100
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_experience",
+    "inputs": {
+      "participated": false,
+      "destroyed_marker": false,
+      "primary_final_blow": false,
+      "moderated_removed_target": false,
+      "final_blow_d6": null,
+      "moderated_d3": null
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_experience",
+    "inputs": {
+      "participated": true,
+      "destroyed_marker": true,
+      "primary_final_blow": false,
+      "moderated_removed_target": false,
+      "final_blow_d6": null,
+      "moderated_d3": null
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_experience",
+    "inputs": {
+      "participated": true,
+      "destroyed_marker": true,
+      "primary_final_blow": true,
+      "moderated_removed_target": false,
+      "final_blow_d6": 5,
+      "moderated_d3": null
+    },
+    "expected": {
+      "experience": 7
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_experience",
+    "inputs": {
+      "participated": true,
+      "destroyed_marker": false,
+      "primary_final_blow": false,
+      "moderated_removed_target": true,
+      "final_blow_d6": null,
+      "moderated_d3": 2
+    },
+    "expected": {
+      "experience": 3
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_experience",
+    "inputs": {
+      "participated": true,
+      "destroyed_marker": false,
+      "primary_final_blow": true,
+      "moderated_removed_target": true,
+      "final_blow_d6": 3,
+      "moderated_d3": 1
+    },
+    "expected": {
+      "experience": 5
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_standing",
+    "inputs": {
+      "participated": false,
+      "killed_primary": false,
+      "die": null
+    },
+    "expected": {
+      "standing": 0
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_standing",
+    "inputs": {
+      "participated": true,
+      "killed_primary": false,
+      "die": null
+    },
+    "expected": {
+      "standing": 1
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_standing",
+    "inputs": {
+      "participated": true,
+      "killed_primary": true,
+      "die": 1
+    },
+    "expected": {
+      "standing": 3
+    },
+    "pages": [
+      363
+    ]
+  },
+  {
+    "rule": "m.hunt_standing",
+    "inputs": {
+      "participated": true,
+      "killed_primary": true,
+      "die": 6
+    },
+    "expected": {
+      "standing": 8
+    },
+    "pages": [
+      363
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "encounters": [
+    {
+      "id": "scenario.witnessed_removal",
+      "pages": [
+        372,
+        373
+      ],
+      "setup": [
+        "m.campaign_encounter_select",
+        "m.cross_ambush_roles",
+        "m.asymmetric_reserve",
+        "m.witness_deploy",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.witness_score",
+        "m.witness_escape",
+        "m.witness_defender_score",
+        "m.asymmetric_reserve"
+      ],
+      "ending": [
+        "m.witness_result"
+      ],
+      "campaign_rewards": [
+        "m.witness_resources",
+        "m.witness_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    }
+  ]
+}

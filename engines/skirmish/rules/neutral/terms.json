@@ -519,6 +519,26 @@
       ]
     },
     {
+      "id": "t.harvest_deposit",
+      "label": "Harvest deposit",
+      "description": "A terrain feature whose entire footprint allows contact for resource collection. Exhaustion removes the feature from the board.",
+      "pages": [
+        25,
+        352,
+        353
+      ]
+    },
+    {
+      "id": "t.harvest_resource",
+      "label": "Harvested resource",
+      "description": "A resource recorded on its carrier during battle. At settlement each retained unit of resource can be sold or kept as one consumable bag.",
+      "pages": [
+        25,
+        352,
+        353
+      ]
+    },
+    {
       "id": "t.hidden_assignment",
       "label": "Private objective",
       "description": "An optional concealed task with its own reveal condition, completion criteria and reward.",

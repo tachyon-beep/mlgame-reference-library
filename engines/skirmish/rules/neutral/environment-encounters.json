@@ -1,0 +1,149 @@
+{
+  "encounters": [
+    {
+      "id": "scenario.environment_crossing",
+      "pages": [
+        365,
+        366
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      },
+      "setup": [
+        "m.hostile_layout_option",
+        "m.crossing_setup",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.event_expiry_override",
+        "m.edge_extract"
+      ],
+      "ending": [
+        "m.edge_extract_result"
+      ],
+      "campaign_rewards": [
+        "m.crossing_income",
+        "m.crossing_experience",
+        "m.crossing_standing"
+      ]
+    },
+    {
+      "id": "scenario.three_sites",
+      "pages": [
+        367
+      ],
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.three_site_setup",
+        "m.three_site_crews",
+        "m.three_site_cards"
+      ],
+      "during_battle": [
+        "m.scenario_arm_timer",
+        "m.scenario_raid_timer_check",
+        "m.scenario_disarm_timer",
+        "m.three_site_terrain",
+        "m.three_site_reserves"
+      ],
+      "ending": [
+        "m.three_site_result"
+      ],
+      "campaign_rewards": [
+        "m.three_site_income",
+        "m.three_site_experience",
+        "m.three_site_standing"
+      ],
+      "arguments": {}
+    },
+    {
+      "id": "scenario.moving_platform",
+      "pages": [
+        368
+      ],
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.platform_board",
+        "m.platform_crews",
+        "m.platform_deployment",
+        "m.tile_ranked_cards",
+        "m.platform_referee"
+      ],
+      "during_battle": [
+        "m.platform_transition",
+        "m.platform_rebuild"
+      ],
+      "ending": [
+        "m.platform_end"
+      ],
+      "campaign_rewards": [
+        "m.platform_income",
+        "m.platform_experience",
+        "m.platform_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    },
+    {
+      "id": "scenario.spreading_area",
+      "pages": [
+        369
+      ],
+      "setup": [
+        "m.spreading_area_setup",
+        "m.spreading_area_moderator"
+      ],
+      "during_battle": [
+        "m.spreading_area_coverage",
+        "m.spreading_area_exposure",
+        "m.spreading_area_restriction",
+        "m.spreading_area_sight",
+        "m.spreading_area_spread",
+        "m.spreading_area_placement"
+      ],
+      "ending": [
+        "m.spreading_area_result"
+      ],
+      "campaign_rewards": [
+        "m.spreading_area_experience",
+        "m.spreading_area_standing"
+      ],
+      "arguments": {}
+    },
+    {
+      "id": "scenario.rotating_bridge",
+      "pages": [
+        370,
+        371
+      ],
+      "setup": [
+        "m.bridge_setup",
+        "m.tile_ranked_cards",
+        "m.bridge_moderated"
+      ],
+      "during_battle": [
+        "m.scenario_debris_crossing",
+        "m.bridge_pivot",
+        "m.bridge_end_fall",
+        "m.bridge_flight"
+      ],
+      "ending": [
+        "m.bridge_result"
+      ],
+      "campaign_rewards": [
+        "m.bridge_income",
+        "m.bridge_experience",
+        "m.bridge_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    }
+  ]
+}
