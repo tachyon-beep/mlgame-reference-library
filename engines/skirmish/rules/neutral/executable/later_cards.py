@@ -37,9 +37,10 @@ def infiltrate(in_starting_crew):
     return {"grant": "m.skill_deferred_deployment" if _flag(in_starting_crew) else None}
 
 
-def arc_save(save_target, in_assignee_arc, assignee_or_touching_ally):
-    if _flag(in_assignee_arc) and _flag(assignee_or_touching_ally):
-        return {"save_target": max(2, _count(save_target) - 1)}
+def arc_save(save_target, in_assignee_arc, assignee_or_touching_ally, field=False):
+    if _flag(in_assignee_arc) and _flag(assignee_or_touching_ally) and not _flag(field):
+        base = 7 if save_target is None else _count(save_target)
+        return {"save_target": max(2, base - 1)}
     return {"save_target": save_target}
 
 

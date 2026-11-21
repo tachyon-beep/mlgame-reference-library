@@ -43,13 +43,23 @@ def loan(market_gear, value, rarity, price_dice, won):
     return {"limit": limit, "can_equip_this_battle": legal, "may_keep": legal and _flag(won)}
 
 
-def training(first_activation, elect, chosen_primary=None, chosen_secondary=None):
+def training(first_activation, elect, chosen_primary=None, chosen_secondary=None,
+             primary_groups=None, secondary_groups=None):
     if not _flag(first_activation):
         return {"reveal": False}
     if not _flag(elect):
         return {"reveal": True, "granted": []}
-    if not chosen_primary or not chosen_secondary:
-        raise ValueError("Choose one eligible skill from each access category")
+    from .skill_data import groups
+    if primary_groups is None or secondary_groups is None:
+        return {"reveal": True, "request": "eligible_primary_and_secondary_groups"}
+    catalogue = groups()
+    for choice, access in ((chosen_primary, primary_groups), (chosen_secondary, secondary_groups)):
+        if not set(access) <= catalogue.keys():
+            raise ValueError("Unknown skill group")
+        if choice not in {slot["id"] for group in access for slot in catalogue[group]}:
+            return {"reveal": True, "granted": [], "reason": "ineligible_skill"}
+    if chosen_primary == chosen_secondary:
+        return {"reveal": True, "granted": [], "reason": "duplicate_skill"}
     return {"reveal": True, "granted": [chosen_primary, chosen_secondary], "expires": "battle_end"}
 
 

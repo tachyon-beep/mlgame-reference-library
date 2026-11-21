@@ -876,14 +876,24 @@ def classification(
 
 @register("classification_custody_permissions")
 def custody(
-    *, holder_class, captive_class, action, rescue_opportunity=False, sacrifice_authorized=False
+    *, holder_class, captive_class, action, rescue_opportunity=False, sacrifice_authorized=False,
+    counterparty_class=None, return_to_owner=True, reciprocal=False
 ):
     _enum(holder_class, (1, 2))
     _enum(captive_class, (1, 2))
     if action == "has_bounty":
         return {"has_bounty": captive_class == 2}
     if action == "trade":
-        if holder_class != captive_class:
+        owner_return = _flag(return_to_owner)
+        other = captive_class if owner_return else counterparty_class
+        if other is None:
+            return {"request": "counterparty_class"}
+        _enum(other, (1, 2))
+        if owner_return and counterparty_class is not None and counterparty_class != other:
+            raise ValueError("A return must go to the captive's owning class")
+        if holder_class == 1 and other == 2 and owner_return:
+            return {"permitted": False}
+        if holder_class != other and (_flag(reciprocal) or holder_class == 1):
             return {"permitted": None, "mixed_trade_restriction": True}
         return {"permitted": True}
     _enum(action, ("sale", "claim", "remove", "sacrifice"))
@@ -1024,9 +1034,11 @@ def reward_route(
 
 
 @register("conversion_template_benefits")
-def conversion_benefits(*, converted, existing_affiliation=None):
+def conversion_benefits(*, converted, existing_affiliation=None, require_visible_conversion=None):
     yes = _flag(converted)
     return {
+        **({"visible_identification_required": yes and _flag(require_visible_conversion)}
+           if require_visible_conversion is not None else {}),
         "immune_to_instability": yes,
         "may_roll_injury_replacements": yes,
         "may_lead_ritual": yes,

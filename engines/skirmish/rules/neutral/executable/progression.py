@@ -162,13 +162,14 @@ def purchase_upgrade(role, choice, experience, value, advancements, previous_pur
 
 
 def _line_upgrade(reset_balance, experience, value, dice, ratings, base_ratings,
-                  selected_rating, role):
+                  selected_rating, role, *, options=_LINE_OPTIONS, value_by_total=None):
     _integer(value, "value")
     if role != "t.line_member":
         return {"applied": False, "reason": "ineligible_role"}
     if _integer(experience, "experience") < 6:
         return {"applied": False, "reason": "insufficient_experience"}
-    pair = _LINE_OPTIONS.get(_two_d6(dice), ())
+    total = _two_d6(dice)
+    pair = options.get(total, ())
     eligible = {}
     for rating in pair:
         improvement = stat_cap(rating, ratings[rating], base_ratings[rating])
@@ -182,7 +183,8 @@ def _line_upgrade(reset_balance, experience, value, dice, ratings, base_ratings,
     if selected_rating not in eligible:
         return {"applied": False, "reason": "choose_eligible_rating", "choices": list(eligible)}
     return {"applied": True, "role": role, "experience": remaining,
-            "value": value + _PRICES[selected_rating][1], "rating": selected_rating,
+            "value": value + (value_by_total[total] if value_by_total else _PRICES[selected_rating][1]),
+            "rating": selected_rating,
             "new_rating": eligible[selected_rating]}
 
 

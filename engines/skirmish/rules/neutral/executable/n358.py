@@ -108,8 +108,9 @@ def attack(*, directive, observations, previous_shoot_actions=None):
         history = {} if previous_shoot_actions is None else previous_shoot_actions
         selected = min(shootable,key=lambda r:_count(history.get(r["target"],0)))
         nearest = shootable[0]["target"]
+        ordinary_nearest = next(r for r in rows if _flag(r["visible"]) and _flag(r["shootable"]))
         return {"action": "shoot", "target": selected["target"], "nearest_eligible": nearest,
-                "normal_priority_check_unless_exempt": selected["target"] != nearest}
+                "normal_priority_check_unless_exempt": selected["distance"] > ordinary_nearest["distance"]}
     blockers = [r["target"] for r in rows if directive=="commanders" and not r["commander"] and r["blocks_path"]]
     if visible:
         return {"action": "unresolved", "reason": "visible_but_no_legal_shot",

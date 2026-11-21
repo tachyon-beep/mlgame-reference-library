@@ -3932,7 +3932,11 @@
       "group": "command"
     },
     "expected": {
-      "access": "unavailable"
+      "unresolved": "conflicting_command_access",
+      "choices": {
+        "roster_matrix": "unavailable",
+        "general_command_rule": "secondary"
+      }
     }
   },
   {
@@ -5655,7 +5659,11 @@
       "group": "command"
     },
     "expected": {
-      "access": "unavailable"
+      "unresolved": "conflicting_command_access",
+      "choices": {
+        "roster_matrix": "unavailable",
+        "general_command_rule": "secondary"
+      }
     }
   },
   {
@@ -16516,6 +16524,64 @@
       "permitted_by_listing": true,
       "reasons": [],
       "remaining_funds": 0
+    }
+  },
+  {
+    "rule": "m.ranked_roster_skill_groups",
+    "pages": [
+      124
+    ],
+    "inputs": {
+      "role": "deputy",
+      "group": "command",
+      "command_reading": "roster_matrix"
+    },
+    "expected": {
+      "access": "unavailable"
+    }
+  },
+  {
+    "rule": "m.ranked_roster_skill_groups",
+    "pages": [
+      124
+    ],
+    "inputs": {
+      "role": "deputy",
+      "group": "command",
+      "command_reading": "general_command_rule"
+    },
+    "expected": {
+      "access": "secondary"
+    }
+  },
+  {
+    "rule": "m.ritual_roster_skills",
+    "pages": [
+      130,
+      144
+    ],
+    "inputs": {
+      "role": "special deputy",
+      "group": "command",
+      "command_reading": "roster_matrix"
+    },
+    "expected": {
+      "access": "unavailable"
+    }
+  },
+  {
+    "rule": "m.ritual_roster_skills",
+    "pages": [
+      130,
+      144
+    ],
+    "inputs": {
+      "role": "special deputy",
+      "group": "command",
+      "command_reading": "general_command_rule"
+    },
+    "expected": {
+      "access": "secondary"
     }
   }
 ]

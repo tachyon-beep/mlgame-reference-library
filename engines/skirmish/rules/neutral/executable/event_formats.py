@@ -142,10 +142,12 @@ def extra_skills(*, budget, ranks, allocations, agreed_specialist_limit, affilia
 
 
 def extra_stats(*, extra_skill_count, recipients, roster_ids, campaign_capped_choices=None):
-    """Optionally resolve named rating changes under the ordinary campaign caps."""
-    _ids(roster_ids)
+    """Use a member-to-rank map or a list prefiltered to eligible ranks."""
+    eligible = ([unit for unit, rank in roster_ids.items()
+                 if ordinary_role(rank) in {*SKILL_LIMITS, "line member"}]
+                if isinstance(roster_ids, dict) else _ids(roster_ids))
     limit = _count(extra_skill_count) // 2
-    legal = len(recipients) <= limit and len(set(recipients)) == len(recipients) and set(recipients) <= set(roster_ids)
+    legal = len(recipients) <= limit and len(set(recipients)) == len(recipients) and set(recipients) <= set(eligible)
     result = {"legal": legal, "limit": limit, "rating_change": 0}
     if campaign_capped_choices is None:
         return result
@@ -166,13 +168,17 @@ def fixed_rating(*, predetermined_rating, scenario_wealth=0, previous_wealth=0):
     return {"rating": _count(predetermined_rating), "wealth": _count(previous_wealth) + _count(scenario_wealth)}
 
 
-def standing(*, starting_standings, capacity_schedule="ordinary", cap_by_standing=None, purchased=None, later_standing=None,
-             tiebreak_uses_standing=False):
+def standing(*, starting_standings=(1,), capacity_schedule="ordinary", cap_by_standing=None, purchased=None, later_standing=None,
+             tiebreak_uses_standing=False, organized_event=True):
     """The format's support-cap table may override the common campaign schedule."""
     if not starting_standings:
         raise ValueError("supply a standing for each participant")
     scores = [_count(score) for score in starting_standings]
     if len(set(scores)) != 1:
+        if not _flag(organized_event):
+            return {"equal_start": False, "sides": [
+                standing(starting_standings=[score], capacity_schedule=capacity_schedule,
+                         cap_by_standing=cap_by_standing) for score in scores]}
         return {"equal_start": False}
     score = scores[0]
     if cap_by_standing is not None:
@@ -266,9 +272,14 @@ def board_format(*, chosen, games_today=1, limited_space=False, two_day_event=Fa
             "suggest_lower_budget": limited_space, "may_allocate_format_per_day": _flag(two_day_event)}
 
 
-def moderated_play(*, participants, enabled, controlled_elements):
-    return {"suggested": _count(participants) >= 3, "enabled": _flag(enabled),
-            "moderated_elements": _ids(controlled_elements).copy() if enabled else []}
+def moderated_play(*, participants, enabled, controlled_elements, campaign_event=False):
+    suggested = _count(participants) >= 3
+    active = _flag(enabled) or _flag(campaign_event)
+    result = {"suggested": suggested, "enabled": active,
+              "moderated_elements": _ids(controlled_elements).copy() if active else []}
+    if campaign_event:
+        result.update(moderator="event_organizer", independent_rosters_permitted=True)
+    return result
 
 
 def _role_draw(sides, rounds):

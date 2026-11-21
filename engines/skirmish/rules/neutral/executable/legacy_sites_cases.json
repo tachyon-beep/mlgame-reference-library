@@ -1,0 +1,815 @@
+[
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 1,
+      "units": 1
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_paired_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 1,
+      "units": 2
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_paired_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 1,
+      "units": 3
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_paired_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 1,
+      "units": 4
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_paired_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 1,
+      "units": 5
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_paired_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 1,
+      "units": 6
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_paired_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 2,
+      "units": 1
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_recruit_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 2,
+      "units": 2
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_recruit_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 2,
+      "units": 3
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_recruit_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 2,
+      "units": 4
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_worker_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 2,
+      "units": 5
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_worker_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 2,
+      "units": 6
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_worker_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 3,
+      "units": 1
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_ground_arrival"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 3,
+      "units": 2
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_ground_arrival"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 3,
+      "units": 3
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_ground_arrival"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 3,
+      "units": 4
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_raised_arrival"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 3,
+      "units": 5
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_raised_arrival"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 3,
+      "units": 6
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_raised_arrival"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 4,
+      "units": 1
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_standing_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 4,
+      "units": 2
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_standing_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 4,
+      "units": 3
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_standing_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 4,
+      "units": 4
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_custody_contact"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 4,
+      "units": 5
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_custody_contact"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 4,
+      "units": 6
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_custody_contact"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 5,
+      "units": 1
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_medical_discount"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 5,
+      "units": 2
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_medical_discount"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 5,
+      "units": 3
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_medical_discount"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 5,
+      "units": 4
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_search_bonus"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 5,
+      "units": 5
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_search_bonus"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 5,
+      "units": 6
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_search_bonus"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 6,
+      "units": 1
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_risk_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 6,
+      "units": 2
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_risk_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 6,
+      "units": 3
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_risk_income"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 6,
+      "units": 4
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_persistent_absence"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 6,
+      "units": 5
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_persistent_absence"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_draw",
+    "inputs": {
+      "tens": 6,
+      "units": 6
+    },
+    "expected": {
+      "site_rule": "m.legacy_site_persistent_absence"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_paired_income",
+    "inputs": {
+      "worker": "a",
+      "available_line_members": [
+        "a"
+      ],
+      "faces": [
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "income": 0,
+      "lasting_injury_roll_for": "a"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_paired_income",
+    "inputs": {
+      "worker": "a",
+      "available_line_members": [
+        "a"
+      ],
+      "faces": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "income": 50
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_recruit_income",
+    "inputs": {
+      "line_members": 3,
+      "others": 2,
+      "keep": true
+    },
+    "expected": {
+      "income": 0,
+      "recruit": "trainee"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_recruit_income",
+    "inputs": {
+      "line_members": 2,
+      "others": 2,
+      "keep": true
+    },
+    "expected": {
+      "request": "take_referral_fee"
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_worker_income",
+    "inputs": {
+      "available_line_members": [
+        "a",
+        "b"
+      ],
+      "captives": [
+        "c"
+      ],
+      "faces_by_worker": {
+        "a": 1,
+        "b": 6,
+        "c": 1
+      }
+    },
+    "expected": {
+      "income": 60,
+      "miss_next": [
+        "a"
+      ]
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_ground_arrival",
+    "inputs": {
+      "open_board": true,
+      "in_crew": [
+        "a"
+      ],
+      "sites": 1,
+      "event": "first_round_end",
+      "groups": [
+        {
+          "units": [
+            "a"
+          ],
+          "height": 0,
+          "distances": [
+            2
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "place": [
+        "a"
+      ]
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_ground_arrival",
+    "inputs": {
+      "open_board": true,
+      "in_crew": [
+        "a"
+      ],
+      "sites": 1,
+      "event": "first_round_end",
+      "groups": [
+        {
+          "units": [
+            "a"
+          ],
+          "height": 0,
+          "distances": [
+            2.1
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": false
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_raised_arrival",
+    "inputs": {
+      "open_board": true,
+      "in_crew": [
+        "a"
+      ],
+      "sites": 1,
+      "event": "first_round_end",
+      "groups": [
+        {
+          "units": [
+            "a"
+          ],
+          "height": 3,
+          "distances": [
+            2
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "place": [
+        "a"
+      ]
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_raised_arrival",
+    "inputs": {
+      "open_board": true,
+      "in_crew": [
+        "a"
+      ],
+      "sites": 1,
+      "event": "first_round_end",
+      "groups": [
+        {
+          "units": [
+            "a"
+          ],
+          "height": 3,
+          "distances": [
+            2.1
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": false
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_standing_income",
+    "inputs": {
+      "standing": 9
+    },
+    "expected": {
+      "income": 80
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_custody_contact",
+    "inputs": {
+      "event": "own_member_sold",
+      "face": 4
+    },
+    "expected": {
+      "return_member_and_equipment": true,
+      "seller_keeps_payment": true
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_custody_contact",
+    "inputs": {
+      "event": "sell",
+      "value": 81
+    },
+    "expected": {
+      "payment": 81
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_medical_discount",
+    "inputs": {
+      "cost": 8
+    },
+    "expected": {
+      "cost": 0
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_search_bonus",
+    "inputs": {
+      "trade_duty": true,
+      "used_in_sequence": false,
+      "availability": 8,
+      "rarity": 10
+    },
+    "expected": {
+      "within_site_allowance": true
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_risk_income",
+    "inputs": {
+      "faces": [
+        2,
+        4,
+        5,
+        5,
+        6
+      ]
+    },
+    "expected": {
+      "income": 60,
+      "lose_site": true
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_persistent_absence",
+    "inputs": {
+      "event": "collect",
+      "face": 1,
+      "worker": "a",
+      "available_line_members": [
+        "a"
+      ]
+    },
+    "expected": {
+      "income": 0,
+      "mark_persistent_absence": true
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_persistent_absence",
+    "inputs": {
+      "event": "clear_absence",
+      "face": 3,
+      "worker": "a"
+    },
+    "expected": {
+      "worker": "a",
+      "remains_absent": true
+    },
+    "pages": [
+      454
+    ]
+  },
+  {
+    "rule": "m.legacy_site_persistent_absence",
+    "inputs": {
+      "event": "clear_absence",
+      "face": 4,
+      "worker": "a"
+    },
+    "expected": {
+      "worker": "a",
+      "remains_absent": false
+    },
+    "pages": [
+      454
+    ]
+  }
+]

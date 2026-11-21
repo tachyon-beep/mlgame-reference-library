@@ -8326,6 +8326,7 @@
       "id": "m.card_arc_save",
       "label": "Improve saves within an assigned defender’s forward arc",
       "pages": [
+        47,
         423
       ],
       "actor": "t.participant",
@@ -8336,12 +8337,15 @@
       "choice": "Attach the card to a unit.",
       "check": null,
       "effect": "For the battle improve armour saves by one for the assignee and friendly units touching it when the attack originates in the assignee’s forward arc. The best resulting save is 2+.",
-      "exceptions": [],
+      "exceptions": [
+        "An eligible unarmoured recipient gains a 6+ ordinary save. A field save keeps its own threshold."
+      ],
       "refs": [
         "m.card_hand",
         "t.facing_arc",
         "t.protection_item",
-        "t.contact"
+        "t.contact",
+        "m.impact_save"
       ],
       "context": "specific_tactical_card"
     },
@@ -21819,7 +21823,8 @@
       "check": null,
       "effect": "Allow injury substitution, the commander’s reward duty, inclusion of transformed units and the next-battle benefits of the selected reward. Members of the converted roster never acquire the unstable condition, including when a scenario or special rule would impose it.",
       "exceptions": [
-        "Upon obtaining a patron’s favour the converted roster must direct subsequent reward attempts to that patron. Only the native roster whose commander and members are listed on page 129 may change patrons between attempts. In the two-market campaign, dedication or the conversion agreement fixes the side in classification two for the rest of the campaign."
+        "Upon obtaining a patron’s favour the converted roster must direct subsequent reward attempts to that patron. Only the native roster whose commander and members are listed on page 129 may change patrons between attempts. In the two-market campaign, dedication or the conversion agreement fixes the side in classification two for the rest of the campaign.",
+        "Distinct models are encouraged. A campaign manager may require the roster to be visibly identifiable as converted so opponents can recognize it."
       ],
       "refs": [
         "m.conversion_reward_route",
@@ -29244,7 +29249,8 @@
       "timing": "When building independent rosters",
       "actor": "t.participant",
       "conditions": [
-        "The group adopts the suggested free statistic increases."
+        "The group adopts the suggested free statistic increases.",
+        "Only commanders, deputies, trainees, specialists and line members can receive these increases."
       ],
       "choice": "Choose a distinct roster member and rating for each increase. When using ordinary campaign caps, apply the profile type’s relevant limit and the improvement direction for that rating.",
       "check": null,
@@ -29299,7 +29305,7 @@
       ],
       "choice": "Set the budget, optional size bounds and any rare-item access ceiling in advance.",
       "check": null,
-      "effect": "Agree a common funding limit. The suggested range is 1,250–2,000 currency. Both temporary hires and support personnel can join at founding. Exclude both from any minimum crew count and include both in any maximum, whether one or both bounds are used.",
+      "effect": "Agree a common funding limit. The suggested range is 1,250–2,000 currency. Both temporary hires and support personnel can join at founding. Exclude both from any minimum crew count and include both in any maximum, whether one or both bounds are used. Forfeit unused founding money. It contributes nothing to either the reserve or starting wealth.",
       "exceptions": [
         "The suggested size interval is 10–20 with ten ordinary roster members before hiring support. Larger budgets and other agreed values are allowed."
       ],
@@ -29366,16 +29372,17 @@
       "id": "m.event_moderated_play",
       "label": "Allow a moderator to control scenario elements",
       "pages": [
-        321
+        321,
+        323
       ],
       "actor": "t.participant",
-      "timing": "When agreeing how to run an independent game.",
+      "timing": "When setting up moderated independent play or a campaign event.",
       "conditions": [
-        "The group elects to use moderated play."
+        "The group opts for moderated independent play or the organizer is running a campaign event."
       ],
       "choice": "Groups of three or more are encouraged to use the moderated rules for independent play.",
       "check": null,
-      "effect": "The moderator may control selected game elements such as terrain effects or additional units.",
+      "effect": "The moderator may control selected game elements such as terrain effects or additional units. In a campaign event the organizer serves as moderator. The organizer may use the independent roster format.",
       "exceptions": [
         "The text encourages this format for larger groups; it does not establish an eligibility threshold or require a moderator for every such game."
       ],
@@ -29566,14 +29573,14 @@
     {
       "id": "m.event_standing",
       "label": "Assign independent-game standing",
-      "timing": "When registering event rosters",
+      "timing": "Before independent play; publish the starting value in an organized event’s rules pack.",
       "actor": "t.participant",
       "conditions": [
         "The event uses starting standing and auxiliary purchases."
       ],
-      "choice": null,
+      "choice": "Players agree the starting standing before an independent game. At an organized event the organizer sets a common value.",
       "check": null,
-      "effect": "Use an equal starting standing for all sides. Suggested values are 5, 10 or 15. Apply that score to initial auxiliary capacity.",
+      "effect": "Ordinary starting standing is one. Suggested higher starting scores are five, ten and fifteen. Use the starting score to determine initial auxiliary capacity.",
       "exceptions": [
         "If event standings later use scenario-earned standing as a tiebreaker, a drop between games does not remove already purchased auxiliaries."
       ],
@@ -41488,6 +41495,587 @@
         "t.incapacitated"
       ],
       "context": "designated_commander_encounter"
+    },
+    {
+      "id": "m.legacy_assistance",
+      "label": "Request support before the first battle of a historical cycle",
+      "timing": "During preparations for the roster’s first battle in a cycle.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "The roster may request support. Roll two six-sided dice. Add one per higher-rated campaign roster, capped at three.",
+      "check": null,
+      "effect": "On 2 remove one trainee or line member of your choice. On 3–5 nothing happens. On 6–8 you may add founding-list equipment worth ten times a fresh two-die sum. On 9–10 you may add a trainee and purchase their equipment normally. On 11–12 select D3+1 members and roll D6 experience separately for each. On 13 or more you may add a deputy with up to 150 currency in equipment and 2D6 experience.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_pre_battle",
+        "m.assistance_training",
+        "t.roster"
+      ],
+      "pages": [
+        443
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_box_absences",
+      "label": "Determine absences in a linked boxed encounter",
+      "timing": "At the start of the next linked game.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the historical boxed encounter format."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Roll one six-sided die per previously removed member other than the commander. On 1 or 2 the member misses this game. On 3 through 6 this removal allows them to participate.",
+      "exceptions": [],
+      "refs": [
+        "t.unit",
+        "m.legacy_box_compensation"
+      ],
+      "pages": [
+        470
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_compensation",
+      "label": "Replace unavailable crew places with cards",
+      "timing": "When assembling the required crew for a linked boxed encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the historical boxed encounter format."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "If the roster can supply fewer members than required, grant one extra tactical card per missing crew place.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_absences"
+      ],
+      "pages": [
+        470
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_layout",
+      "label": "Agree a boxed encounter layout",
+      "timing": "Before assembling the encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the historical boxed encounter format."
+      ],
+      "choice": "Use the encounter map, change tiles or obstacles, or design a replacement layout.",
+      "check": null,
+      "effect": "Both participants agree the layout and know the scenario-specific locations. One may build the layout and let the other choose deployment zones.",
+      "exceptions": [
+        "The source recommends roughly matching the original size when redesigning a map."
+      ],
+      "refs": [
+        "t.scenario"
+      ],
+      "pages": [
+        470
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_result",
+      "label": "Grade a boxed encounter victory",
+      "timing": "Once the encounter ends.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the historical boxed encounter format."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Compare the two scores. The higher score wins. If it reaches twice the lower score, grade the victory as major. Otherwise grade it as minor. Equal scores give neither side a higher score.",
+      "exceptions": [
+        "The grade has no further effect in a single game."
+      ],
+      "refs": [
+        "t.scenario"
+      ],
+      "pages": [
+        470
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_series",
+      "label": "Score a linked series of boxed encounters",
+      "timing": "After each encounter when both players elect to track the series.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the historical boxed encounter format."
+      ],
+      "choice": "Participants may agree on a set number of games or schedule a subsequent encounter according to which side won.",
+      "check": null,
+      "effect": "Award one series point per minor victory and two per major victory.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_result"
+      ],
+      "pages": [
+        470
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_buying_order",
+      "label": "Order historical advances and hiring",
+      "timing": "During the first preparation stage.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Each side decides whether to purchase advances and, afterward, whether to hire.",
+      "check": null,
+      "effect": "In each purchasing round the higher-rated interested roster finishes before the lower-rated one. When both want advances at equal ratings, the roll-off winner chooses first or second.",
+      "exceptions": [
+        "The hiring paragraph repeats higher-rating priority but gives no express procedure for equal ratings."
+      ],
+      "refs": [
+        "t.roster",
+        "m.legacy_pre_battle"
+      ],
+      "pages": [
+        443
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_chosen_upgrade",
+      "label": "Purchase a historical member improvement",
+      "timing": "During advancement purchases before the battle.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Choose one legal improvement from the price table for a commander, deputy, trainee or specialist.",
+      "check": null,
+      "effect": "Increase the base experience cost by twice the total number of advances already acquired, regardless of their type. Pay the cost, apply the increase or skill, update the member value and count one more advancement.",
+      "exceptions": [
+        "Trainees always pay the base cost. The editorial clarification excludes commanders’ and deputies’ starting skills from prior advances. Promotion is restricted to specialists."
+      ],
+      "refs": [
+        "m.upgrade_price_table",
+        "m.campaign_stat_caps",
+        "m.legacy_pre_battle"
+      ],
+      "pages": [
+        438,
+        439,
+        440
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_cycle_income",
+      "label": "Collect historical area income",
+      "timing": "At the opening of each cycle after the first.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Collect once for the cycle. Base income in currency units equals ten times the roster’s current area size.",
+      "exceptions": [
+        "Apply any special territory or other effect modifying this base award."
+      ],
+      "refs": [
+        "t.territory",
+        "t.roster",
+        "t.campaign"
+      ],
+      "pages": [
+        436,
+        437
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_interregion_battle",
+      "label": "Check a historical battle across regions",
+      "timing": "When selecting an opponent and settling campaign rewards.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Choose an opponent in any region.",
+      "check": null,
+      "effect": "An opponent in the same region can be a source of area gains. A battle across regions is legal, cannot expand a roster’s area and has a smaller effect on standing.",
+      "exceptions": [
+        "This restriction establishes eligibility for area gains. The encounter determines any actual reward. The regional rule gives no numerical reduction to standing."
+      ],
+      "refs": [
+        "m.legacy_region_assignment",
+        "t.territory",
+        "t.standing_score"
+      ],
+      "pages": [
+        435
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_line_upgrade",
+      "label": "Resolve historical line-member development",
+      "timing": "When an ordinary line member reaches six experience.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Roll two six-sided dice. Select a legal improvement from the indicated pair.",
+      "check": null,
+      "effect": "Reset experience to zero. On 2 or 12 promote to specialist. On 3–4 improve contact or ranged accuracy and add 5 value. On 5–6 improve strength or resistance and add 30. On 7 improve movement or reflex and add 10. On 8–9 improve resolve or reasoning and add 20. On 10–11 improve command or composure and add 10.",
+      "exceptions": [
+        "The editorial alternative exchanges the rating choices on 3–4 and 8–9 while keeping their printed value columns. If both options have reached their caps, promote to specialist. A specialist retains ordinary equipment permissions and uses the specialist access list and chosen advances."
+      ],
+      "refs": [
+        "m.legacy_chosen_upgrade",
+        "m.campaign_stat_caps"
+      ],
+      "pages": [
+        439
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_pre_battle",
+      "label": "Prepare a historical campaign battle",
+      "timing": "Before each battle.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "With both participants present, finish advances and hiring, select the encounter, set up the board, draw cards, select crews and deploy, in that order.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_buying_order",
+        "m.legacy_scenario"
+      ],
+      "pages": [
+        443
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_region_assignment",
+      "label": "Assign rosters to campaign regions",
+      "timing": "Before the historical campaign starts.",
+      "actor": "t.campaign_manager",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Assign named regions. The manager may use a draw, availability or affiliation when grouping participants.",
+      "check": null,
+      "effect": "Use one region by default for eight or fewer participants. Above eight, the guidance favors multiple roughly equal groups of four to eight rosters. Record each roster’s region.",
+      "exceptions": [
+        "The grouping and ideal sizes are recommendations. The manager decides the actual allocation."
+      ],
+      "refs": [
+        "t.roster",
+        "t.campaign",
+        "m.legacy_interregion_battle"
+      ],
+      "pages": [
+        434,
+        435,
+        436
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_scenario",
+      "label": "Select the historical campaign encounter",
+      "timing": "After advances and hiring.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "The designated side chooses the encounter when the table allows.",
+      "check": null,
+      "effect": "Roll two six-sided dice. On 2–3 the higher-rated roster chooses. On 4–6 use the open-board presence encounter. On 7–12 the lower-rated roster chooses. For a tied rating in either choice band, the roll-off winner chooses. If the chosen encounter has opposing roles, the chooser attacks.",
+      "exceptions": [
+        "A participant whose member is held by the opponent may replace the result with a rescue encounter."
+      ],
+      "refs": [
+        "m.legacy_pre_battle",
+        "t.roster"
+      ],
+      "pages": [
+        337,
+        443,
+        444
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_custody_contact",
+      "label": "Use a custody contact",
+      "timing": "When selling a captive to the regular purchaser or when an own member is sold to that purchaser.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Receive full member value for each sale. For an own member sold by an opponent, roll one die. On 4–6 the member returns with their equipment. The selling side keeps payment.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "t.territory"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_draw",
+      "label": "Determine a historical special site",
+      "timing": "When a roster earns a special site.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Roll one die for the tens digit and another for the units. 11–16 resolves m.legacy_site_paired_income. 21–23 resolves m.legacy_site_recruit_income. 24–26 resolves m.legacy_site_worker_income. 31–33 resolves m.legacy_site_ground_arrival. 34–36 resolves m.legacy_site_raised_arrival. 41–43 resolves m.legacy_site_standing_income. 44–46 resolves m.legacy_site_custody_contact. 51–53 resolves m.legacy_site_medical_discount. 54–56 resolves m.legacy_site_search_bonus. 61–63 resolves m.legacy_site_risk_income. 64–66 resolves m.legacy_site_persistent_absence.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_paired_income",
+        "m.legacy_site_recruit_income",
+        "m.legacy_site_worker_income",
+        "m.legacy_site_ground_arrival",
+        "m.legacy_site_raised_arrival",
+        "m.legacy_site_standing_income",
+        "m.legacy_site_custody_contact",
+        "m.legacy_site_medical_discount",
+        "m.legacy_site_search_bonus",
+        "m.legacy_site_risk_income",
+        "m.legacy_site_persistent_absence"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_ground_arrival",
+      "label": "Arrive through a ground-level access point",
+      "timing": "Declare at deployment and arrive at the end of round one.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Set aside up to two selected crew members per site.",
+      "check": null,
+      "effect": "For each site name one ground-level point on the board. Place its reserved members within two inches of that point.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "t.territory"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_medical_discount",
+      "label": "Reduce a medical escort fee",
+      "timing": "When paying for a post-battle medical escort.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Subtract ten from the fee, with a minimum cost of zero.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "t.territory"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_paired_income",
+      "label": "Work a hazardous income site",
+      "timing": "At income collection.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Select one available line member or leave the site idle.",
+      "check": null,
+      "effect": "Roll two dice for the worker. On doubles roll for a lasting injury and collect nothing. Otherwise collect ten times their sum.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "t.territory"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_persistent_absence",
+      "label": "Work a site with a persistent recovery risk",
+      "timing": "At income collection and whenever the resulting absence would clear.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Choose an available line member to work or leave the site idle.",
+      "check": null,
+      "effect": "Roll one die for the worker. On 2–6 collect ten times its face. On 1 collect nothing and mark a special absence. Each time it would clear roll one die. On 1–3 keep the mark and on 4–6 clear it.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "t.territory"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_raised_arrival",
+      "label": "Arrive through an elevated access point",
+      "timing": "Declare at deployment and arrive at the end of round one on the open board.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Set aside up to two selected crew members per site.",
+      "check": null,
+      "effect": "For each site name one point at least three inches above ground level. Place its reserved members within two inches of that point.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "t.territory"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_recruit_income",
+      "label": "Resolve a recruitment site",
+      "timing": "At income collection, for each such site.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Take a trainee or collect ten currency.",
+      "check": null,
+      "effect": "Adding the trainee must leave at least as many line members as all other roster members combined.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "t.territory"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_risk_income",
+      "label": "Risk an income site for a larger return",
+      "timing": "At income collection.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Roll up to five dice.",
+      "check": null,
+      "effect": "Discard faces of five and six. Collect ten times the sum of all remaining faces. Losing three or more dice also removes this site from the roster.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "t.territory"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_search_bonus",
+      "label": "Use a site to improve one purchase",
+      "timing": "During the post-battle market visit.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "A member performing a trading duty may use this benefit once per post-battle sequence.",
+      "check": null,
+      "effect": "Purchase one item up to two rarity levels above current availability.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "t.territory"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_standing_income",
+      "label": "Collect income from standing",
+      "timing": "At income collection.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Gain ten times the roster’s standing, to a maximum of eighty currency.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "t.territory"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_site_worker_income",
+      "label": "Assign up to three income workers",
+      "timing": "At income collection.",
+      "actor": "t.participant",
+      "conditions": [
+        "The participants are using the superseded area campaign."
+      ],
+      "choice": "Choose up to three available line members. Captives may fill any of these places.",
+      "check": null,
+      "effect": "Roll one die per worker. Each 2–6 earns ten times its face. On 1 a line member enters recovery. A captive rolling 1 earns nothing and avoids recovery.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_site_draw",
+        "t.territory"
+      ],
+      "pages": [
+        454
+      ],
+      "context": "historical_area_campaign"
     },
     {
       "id": "m.line_upgrade_reset",
@@ -64043,7 +64631,8 @@
       "actor": "t.participant",
       "context": "roster_construction",
       "pages": [
-        124
+        124,
+        144
       ],
       "timing": "When choosing skills.",
       "conditions": [
@@ -64052,7 +64641,9 @@
       "choice": null,
       "check": null,
       "effect": "Use each group’s printed primary, secondary or unavailable status for that rank. The line-member row precedes the deputy row in the printed table.",
-      "exceptions": [],
+      "exceptions": [
+        "The roster matrix gives the deputy no command access. The general deputy rule gives secondary access. Select the reading used for this campaign."
+      ],
       "refs": [
         "m.ranked_roster_profiles"
       ],

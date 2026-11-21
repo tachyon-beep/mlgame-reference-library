@@ -711,5 +711,53 @@
       "single_contact_attack_at_remover": true,
       "then_remove": true
     }
+  },
+  {
+    "rule": "m.card_arc_save",
+    "pages": [
+      47,
+      423
+    ],
+    "inputs": {
+      "save_target": null,
+      "in_assignee_arc": true,
+      "assignee_or_touching_ally": true,
+      "field": false
+    },
+    "expected": {
+      "save_target": 6
+    }
+  },
+  {
+    "rule": "m.card_arc_save",
+    "pages": [
+      47,
+      423
+    ],
+    "inputs": {
+      "save_target": null,
+      "in_assignee_arc": false,
+      "assignee_or_touching_ally": true,
+      "field": false
+    },
+    "expected": {
+      "save_target": null
+    }
+  },
+  {
+    "rule": "m.card_arc_save",
+    "pages": [
+      47,
+      423
+    ],
+    "inputs": {
+      "save_target": 4,
+      "in_assignee_arc": true,
+      "assignee_or_touching_ally": true,
+      "field": true
+    },
+    "expected": {
+      "save_target": 4
+    }
   }
 ]

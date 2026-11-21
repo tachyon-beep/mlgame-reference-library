@@ -253,14 +253,20 @@
     "inputs": {
       "first_activation": true,
       "elect": true,
-      "chosen_primary": "a",
-      "chosen_secondary": "b"
+      "chosen_primary": "skill.contact.3",
+      "chosen_secondary": "skill.ranged.4",
+      "primary_groups": [
+        "contact"
+      ],
+      "secondary_groups": [
+        "ranged"
+      ]
     },
     "expected": {
       "reveal": true,
       "granted": [
-        "a",
-        "b"
+        "skill.contact.3",
+        "skill.ranged.4"
       ],
       "expires": "battle_end"
     }
@@ -492,6 +498,75 @@
     "expected": {
       "discard": true,
       "replacement_draws": 1
+    }
+  },
+  {
+    "rule": "m.card_first_training",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "first_activation": true,
+      "elect": true,
+      "chosen_primary": "skill.contact.3",
+      "chosen_secondary": "bogus",
+      "primary_groups": [
+        "contact"
+      ],
+      "secondary_groups": [
+        "ranged"
+      ]
+    },
+    "expected": {
+      "reveal": true,
+      "granted": [],
+      "reason": "ineligible_skill"
+    }
+  },
+  {
+    "rule": "m.card_first_training",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "first_activation": true,
+      "elect": true,
+      "chosen_primary": "skill.ranged.5",
+      "chosen_secondary": "skill.ranged.4",
+      "primary_groups": [
+        "contact"
+      ],
+      "secondary_groups": [
+        "ranged"
+      ]
+    },
+    "expected": {
+      "reveal": true,
+      "granted": [],
+      "reason": "ineligible_skill"
+    }
+  },
+  {
+    "rule": "m.card_first_training",
+    "pages": [
+      425
+    ],
+    "inputs": {
+      "first_activation": true,
+      "elect": true,
+      "chosen_primary": "skill.contact.3",
+      "chosen_secondary": "skill.contact.3",
+      "primary_groups": [
+        "contact"
+      ],
+      "secondary_groups": [
+        "contact"
+      ]
+    },
+    "expected": {
+      "reveal": true,
+      "granted": [],
+      "reason": "duplicate_skill"
     }
   }
 ]

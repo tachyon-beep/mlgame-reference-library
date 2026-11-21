@@ -1,0 +1,27 @@
+# Source-first chapter review
+
+The source is the 490-page local PDF, compilation revision 7.03, SHA-256 `2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78`. Pages are one-based physical PDF pages. Use the locator on each JSONL row to identify the paragraph, table row, sidebar, caption or diagram being checked. Mapped rows name their corpus IDs and both review outcomes. Excluded material needs a reason. An open or partial row is a finding, including when it names an existing rule.
+
+| Part | Pages | Independent reviewer | Disposition |
+| --- | --- | --- | --- |
+| Front matter | 1–5 | interaction | Signed off as reference material |
+| I | 6–95 | inventory | Assigned |
+| II | 96–136 | interaction | Signed off after corrective retest |
+| III | 137–262 | campaign | Assigned |
+| IV | 263–318 | inventory | Assigned |
+| V | 319–324 | interaction | Signed off after corrective retest |
+| VI | 325–405 | interaction | Assigned |
+| VII | 406–418 | inventory | Signed off after corrective retest |
+| VIII | 419–433 | inventory | Signed off after corrective retest |
+| IX | 434–489 | campaign | In review; historical variants are in scope |
+| X | 490 | interaction | Signed off as revision history |
+
+Part II signoff covers 954 source dispositions and 274 corpus IDs. The reviewer ran 2,123 matching executable examples and retested custody direction, the optional visual identification rule and all three conflicting command access entries. Fifteen source qualifications are recorded.
+
+Part V signoff includes ordinary and organized-event standing, published event parameters, independent founding currency, and all five eligible ranks for a free rating increase. The reviewer checked the English records, executable examples and corrected boundaries against the PDF. Four source qualifications remain documented in that ledger.
+
+Part VII signoff covers all 243 recorded dispositions, 64 referenced procedures and 324 profile cells. The reviewer retested targeting priority for equal distances, restricted targets and nearer ineligible targets.
+
+Part VIII signoff covers 217 printed card rows and 258 ledger dispositions, with 470 matching fixture executions including repeated printings. The reviewer retested skill selection and protection modifiers. Seventeen source qualifications remain documented.
+
+The three fresh random reviews begin after all chapters have signed off. Draw from the PDF, including paragraphs without known corpus IDs, and retain seeds, physical locations, matching rules or justified exclusions, findings and retests. A failed sample reopens its chapter.

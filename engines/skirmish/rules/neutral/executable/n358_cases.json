@@ -1098,7 +1098,7 @@
       "action": "shoot",
       "target": "b",
       "nearest_eligible": "b",
-      "normal_priority_check_unless_exempt": false
+      "normal_priority_check_unless_exempt": true
     },
     "pages": [
       418
@@ -1872,6 +1872,51 @@
     },
     "pages": [
       359
+    ]
+  },
+  {
+    "rule": "m.infiltrator_attack",
+    "inputs": {
+      "directive": "commanders",
+      "observations": [
+        {
+          "target": "a",
+          "distance": 8,
+          "visible": true,
+          "shootable": true,
+          "commander": false,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "b",
+          "distance": 8,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        },
+        {
+          "target": "c",
+          "distance": 9,
+          "visible": true,
+          "shootable": true,
+          "commander": true,
+          "engaged": false,
+          "blocks_path": false
+        }
+      ],
+      "previous_shoot_actions": {}
+    },
+    "expected": {
+      "action": "shoot",
+      "target": "b",
+      "nearest_eligible": "b",
+      "normal_priority_check_unless_exempt": false
+    },
+    "pages": [
+      418
     ]
   }
 ]

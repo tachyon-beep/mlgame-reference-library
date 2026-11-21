@@ -338,10 +338,48 @@ def check_example(terms, mechanics):
             "Example final score")
 
 
+def check_chapter_reviews(ids):
+    directory = HERE / "review-data" / "chapters"
+    tracker = (directory / "README.md").read_text()
+    chapters = re.findall(r"^\| (Front matter|[IVX]+) \| (\d+)(?:–(\d+))? \| ([^|]+) \| ([^|]+) \|$", tracker, re.M)
+    covered = []
+    signed = 0
+    pending = 0
+    for chapter, start, end, reviewer, status in chapters:
+        pages = set(range(int(start), int(end or start) + 1))
+        covered.extend(sorted(pages))
+        path = directory / (("Front" if chapter == "Front matter" else chapter) + ".jsonl")
+        complete = status.startswith("Signed off")
+        require(reviewer.strip(), f"Missing reviewer for {chapter}")
+        seen = set()
+        for line in path.read_text().splitlines() if path.exists() else ():
+            row = json.loads(line, object_pairs_hook=unique_pairs)
+            location = f"{chapter} page {row['page']} {row['locator']}"
+            require(row['page'] in pages and row['locator'] and row['kind'] and row['rationale'],
+                    f"Incomplete source location {location}")
+            seen.add(row['page'])
+            targets = set(row.get('ids', ()))
+            require(targets <= ids, f"Unknown chapter references at {location}: {targets - ids}")
+            unresolved = row['mechanical'] == 'pending' or row['terminology'] == 'pending'
+            pending += int(unresolved)
+            require(targets or row.get('exclusion') or unresolved, f"No disposition at {location}")
+            if complete:
+                require(not unresolved, f"Signed chapter contains an open finding at {location}")
+                if targets:
+                    require(row['mechanical'] in {'pass', 'source_ambiguity'} and row['terminology'] == 'pass',
+                            f"Missing two-part signoff at {location}")
+        if complete:
+            require(seen == pages, f"Signed chapter {chapter} lacks page evidence for {sorted(pages - seen)}")
+            signed += 1
+    require(covered == list(range(1, 491)), "Chapter tracker has overlapping or missing pages")
+    return signed, len(chapters), pending
+
+
 def main():
     pdf = HERE.parent / "necromunda_Official-Rules.pdf"
     require(hashlib.sha256(pdf.read_bytes()).hexdigest() == SOURCE_HASH, "Source revision changed")
     terms, relations, mechanics = check_collections()
+    signed, chapter_count, open_rows = check_chapter_reviews(set(terms) | set(relations) | set(mechanics))
     audit = check_review(terms, mechanics)
     check_ledger(mechanics, audit)
     check_example(terms, mechanics)
@@ -369,7 +407,8 @@ def main():
     counts = Counter(v["mechanical"] for v in audit.values())
     print(f"{len(terms)} terms, {len(relations)} relationships, {len(mechanics)} mechanics. "
           f"{counts['pass']} mechanical passes, {counts['source_ambiguity']} qualified, "
-          f"{counts['pending']} pending audits. 490 pages inventoried. Example checks passed.")
+          f"{counts['pending']} pending record audits. 490 pages inventoried. Example checks passed. "
+          f"Independent review: {signed}/{chapter_count} parts signed, {open_rows} open source rows in current ledgers.")
 
 
 if __name__ == "__main__":

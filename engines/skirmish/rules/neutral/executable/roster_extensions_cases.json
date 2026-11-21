@@ -4135,8 +4135,7 @@
       "rescue_opportunity": false
     },
     "expected": {
-      "permitted": null,
-      "mixed_trade_restriction": true
+      "permitted": false
     }
   },
   {
@@ -11120,5 +11119,86 @@
       "permitted": false,
       "funds": 1000
     }
+  },
+  {
+    "rule": "m.classification_custody_permissions",
+    "inputs": {
+      "action": "trade",
+      "holder_class": 2,
+      "captive_class": 1
+    },
+    "expected": {
+      "permitted": true
+    },
+    "pages": [
+      117,
+      118
+    ]
+  },
+  {
+    "rule": "m.classification_custody_permissions",
+    "inputs": {
+      "action": "trade",
+      "holder_class": 1,
+      "captive_class": 1,
+      "return_to_owner": false,
+      "counterparty_class": 2
+    },
+    "expected": {
+      "permitted": null,
+      "mixed_trade_restriction": true
+    },
+    "pages": [
+      117,
+      118
+    ]
+  },
+  {
+    "rule": "m.conversion_template_benefits",
+    "inputs": {
+      "converted": true,
+      "require_visible_conversion": false
+    },
+    "expected": {
+      "immune_to_instability": true,
+      "may_roll_injury_replacements": true,
+      "may_lead_ritual": true,
+      "may_retain_transformed": true,
+      "may_earn_favour": true,
+      "allowed_favours": [
+        "wounding",
+        "recovery",
+        "activation",
+        "accuracy"
+      ],
+      "visible_identification_required": false
+    },
+    "pages": [
+      119
+    ]
+  },
+  {
+    "rule": "m.conversion_template_benefits",
+    "inputs": {
+      "converted": true,
+      "require_visible_conversion": true
+    },
+    "expected": {
+      "immune_to_instability": true,
+      "may_roll_injury_replacements": true,
+      "may_lead_ritual": true,
+      "may_retain_transformed": true,
+      "may_earn_favour": true,
+      "allowed_favours": [
+        "wounding",
+        "recovery",
+        "activation",
+        "accuracy"
+      ],
+      "visible_identification_required": true
+    },
+    "pages": [
+      119
+    ]
   }
 ]

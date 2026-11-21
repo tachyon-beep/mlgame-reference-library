@@ -4314,5 +4314,110 @@
     "pages": [
       324
     ]
+  },
+  {
+    "rule": "m.event_moderated_play",
+    "pages": [
+      323
+    ],
+    "inputs": {
+      "participants": 2,
+      "enabled": false,
+      "controlled_elements": [
+        "unit-A"
+      ],
+      "campaign_event": true
+    },
+    "expected": {
+      "suggested": false,
+      "enabled": true,
+      "moderated_elements": [
+        "unit-A"
+      ],
+      "moderator": "event_organizer",
+      "independent_rosters_permitted": true
+    }
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "pages": [
+      320
+    ],
+    "inputs": {
+      "extra_skill_count": 2,
+      "recipients": [
+        "A"
+      ],
+      "roster_ids": {
+        "A": "t.specialist",
+        "B": "t.support_member"
+      }
+    },
+    "expected": {
+      "legal": true,
+      "limit": 1,
+      "rating_change": 0
+    }
+  },
+  {
+    "rule": "m.event_extra_stats",
+    "pages": [
+      320
+    ],
+    "inputs": {
+      "extra_skill_count": 2,
+      "recipients": [
+        "B"
+      ],
+      "roster_ids": {
+        "A": "t.specialist",
+        "B": "t.support_member"
+      }
+    },
+    "expected": {
+      "legal": false,
+      "limit": 1,
+      "rating_change": 0
+    }
+  },
+  {
+    "rule": "m.event_standing",
+    "pages": [
+      320
+    ],
+    "inputs": {},
+    "expected": {
+      "equal_start": true,
+      "standing": 1,
+      "support_capacity": 1
+    }
+  },
+  {
+    "rule": "m.event_standing",
+    "pages": [
+      320
+    ],
+    "inputs": {
+      "starting_standings": [
+        1,
+        15
+      ],
+      "organized_event": false
+    },
+    "expected": {
+      "equal_start": false,
+      "sides": [
+        {
+          "equal_start": true,
+          "standing": 1,
+          "support_capacity": 1
+        },
+        {
+          "equal_start": true,
+          "standing": 15,
+          "support_capacity": 4
+        }
+      ]
+    }
   }
 ]

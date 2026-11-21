@@ -27,8 +27,10 @@ def skill_access(key,parameters):
     def lookup(role,group,command_reading=None):
         role = role if role in parameters else ordinary_role(role)
         access=parameters[role][group]
-        if key=="m.patrol_skill_matrix" and (role,group)==("commander","command"):
-            choices={"roster_matrix":access,"general_command_rule":"primary"}
+        general = {"commander": "primary", "deputy": "secondary",
+                   "special deputy": "secondary"}.get(role)
+        if group == "command" and general is not None and access != general:
+            choices={"roster_matrix":access,"general_command_rule":general}
             if command_reading is None:
                 return {"unresolved":"conflicting_command_access","choices":choices}
             access=choices[command_reading]
