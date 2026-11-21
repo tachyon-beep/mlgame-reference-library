@@ -20,13 +20,14 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
   }
   assert.equal(await menu.isVisible(),true,"Exhibition examples discoverable in setup");await menu.locator("summary").click();
   assert.equal(await menu.locator("summary").innerText(),"Compare live openings");
-  const links=await menu.locator("a").evaluateAll(as=>as.map(a=>a.href));assert.equal(links.length,2);
-  let original,raw;
-  for(const [i,name,picked] of [[0,"Veteran ×0","B1 takes aim."],[1,"Veteran ×1","B1 moves to East gantry via ladder."]]){
+  const links=await menu.locator("a").evaluateAll(as=>as.map(a=>a.href));assert.equal(links.length,3);
+  let original,raw,strongMenu;
+  for(const [i,name,picked] of [[0,"Veteran ×0","B1 takes aim."],[1,"Veteran ×1","B1 moves to East gantry via ladder."],
+    [2,"Veteran ×1 · different seed","B1 moves to East barricade via walk."]]){
    const params=new URL(links[i]).searchParams;
    assert.equal(params.get("predict"),"1");assert.equal(params.get("series_identity"),identity);
    assert.equal(params.get("choice"),id);assert.equal(params.get("reference_side"),"0");assert.equal(params.get("decision"),"1");
-   assert.equal(params.get("seed"),"3417164000");
+   assert.equal(params.get("seed"),i===2?"3417164165":"3417164000");
    if(!await menu.evaluate(d=>d.open))await menu.locator("summary").click();
    await menu.getByRole("link",{name,exact:true}).click();await at(1);
    assert.equal(await p.locator("#caption-action").innerText(),"B1 moves to East quay via walk.");
@@ -38,6 +39,9 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
    await p.locator("#step").click();await at(2);assert.equal(await p.locator("#caption-action").innerText(),picked);
    assert.match(await p.locator("#prediction-result").innerText(),i?/chose differently/:/That matched/);
    raw=await(await p.request.get(replay.href)).body();
+   const scored=JSON.parse(raw).decisions[1].choices;
+   if(i===1)strongMenu=scored;
+   if(i===2)assert.deepEqual(scored,strongMenu);
   }
   await p.getByLabel("Open replay").setInputFiles({name:"record.json",mimeType:"application/json",buffer:raw});await at(0);
   await p.locator("#decision-position").fill("1");assert.ok(await guided.isHidden());
@@ -47,6 +51,6 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
   }
   await p.goto(links[1]);await p.getByRole("button",{name:"Play to decision 1"}).waitFor();await at(0);
   await p.locator("#linked-decision").click();await at(1);assert.ok(await guided.isVisible());
-  console.log("Verified both exhibition openings, shared post-move position, sampled aim/ladder, phone, guide reload, replay and deep-link identity.");
+  console.log("Verified three exhibition openings, identical strong-policy menu, sampled aim/ladder/barricade, phone, guide reload, replay and deep-link identity.");
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

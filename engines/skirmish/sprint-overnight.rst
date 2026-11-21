@@ -317,7 +317,7 @@ For a short live example use the Gym archive's five-scale player command, seed 3
 Guided exhibition opening
 -------------------------
 
-The `Gym exhibition presenter <http://127.0.0.1:8006/>`_ serves the packaged Gym viewer on this host until the sprint cutoff. Its archive SHA-256 is ``6d4f2731fabf3d4a46f038a49a7a314f5f792702879e9e612bfaf20204c9e272``. **Compare live openings** starts a new live match and pauses when B1 arrives at East quay. At ×1 the policy gave East barricade 81.4% and the East gantry ladder 9.0%. On this seed it took the ladder. The mobile browser check verified the first position, each sampled action and prediction retention after refresh on the running presenter.
+The `Gym exhibition presenter <http://127.0.0.1:8006/>`_ serves the packaged Gym viewer on this host until the sprint cutoff. Its archive SHA-256 is ``6d4f2731fabf3d4a46f038a49a7a314f5f792702879e9e612bfaf20204c9e272``. **Compare live openings** starts a new live match and pauses when B1 arrives at East quay. At ×1 the policy gave East barricade 81.4% and the East gantry ladder 9.0%. On this seed it took the ladder. In the current portable release, choose **Veteran ×1 · different seed** to watch the same two teams from seed 3417164165. B1 reaches exactly the same East quay state, including the same priority rolls. This time it walks to East barricade. A packaged browser compared the entire five-action probability menu and verified it was identical in both ×1 games. The mobile browser check verified the first position, each sampled action and prediction retention after refresh on the running presenter.
 
 When a teammate helps and the policy still loses the fighter
 ----------------------------------------------------------

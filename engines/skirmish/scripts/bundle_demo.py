@@ -238,7 +238,8 @@ With NumPy installed, run
 
 Open the printed address. Under Compare live openings, choose Veteran ×0.
 B1 reaches East quay. Predict its next action and press Step. Repeat with
-Veteran ×1. To watch a fresh match, clear the seed and start a fight.
+Veteran ×1. Then try Veteran ×1 · different seed to keep the opponent fixed
+and draw its move again. To watch a fresh match, clear the seed and start a fight.
 Each setting faces the same trained Gym player on the same arena.
 
 The following walkthrough uses the standard Reference player and Python's

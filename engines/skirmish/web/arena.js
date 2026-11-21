@@ -10,12 +10,13 @@ const setupSide=()=>Number(seatSelect.value);
 const liveMatchKey="underhive.live-match";
 const recoveryKey="underhive.last-decision";
 const trailKey="underhive.trail-fighter";
+const scaleOpeningHelp="The first two openings share a seed. The two ×1 openings change only the seed. At East quay, predict B1’s next action and press Step.";
 const pairedOpenings=[
   {
     lineup:"scales",predict:true,
     identity:"48e66c0b48c826ee496ca639aa1e0df965bafa43188e8d853d574c69969867d9",seed:"11",sequence:1,fighter:2,
     summary:"Compare live openings",
-    help:"The first two openings share a seed. The two ×1 openings change only the seed. At East quay, predict B1’s next action and press Step.",
+    help:scaleOpeningHelp,
     examples:[["scale_0","Veteran ×0","move","dock"],["scale_100","Veteran ×1","move","dock"],
       ["scale_100","Veteran ×1 · different seed","move","dock","834120128"]]
   },
@@ -23,8 +24,9 @@ const pairedOpenings=[
     lineup:"scales",predict:true,playerKey:"516101:trained",
     identity:"080405eccd88954c34ec651afd47902b201f98f74cefd7b8619d410b9fda0b2a",seed:"3417164000",sequence:1,fighter:2,
     summary:"Compare live openings",
-    help:"Both games use the same seed and Gym player. At East quay, predict B1’s next action and press Step.",
-    examples:[["scale_0","Veteran ×0","move","dock"],["scale_100","Veteran ×1","move","dock"]]
+    help:scaleOpeningHelp,
+    examples:[["scale_0","Veteran ×0","move","dock"],["scale_100","Veteran ×1","move","dock"],
+      ["scale_100","Veteran ×1 · different seed","move","dock","3417164165"]]
   },
   {
     lineup:"gym",predict:false,
