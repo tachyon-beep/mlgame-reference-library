@@ -42,7 +42,7 @@ def crews(*, available_attackers, chosen_attackers, shuffled_defenders, defender
 
 
 def cards(*, starting_crew_values):
-    return card_allowance(starting_crew_values, "ranked_departures")
+    return card_allowance(starting_crew_values, "three_sites")
 
 
 def arm(*, operation, marker_ids=None, deployment_area_distances=None, pair_distances=None,

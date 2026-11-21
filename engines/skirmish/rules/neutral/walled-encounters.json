@@ -119,7 +119,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "raider"
+          "scenario": "variable_objective"
         },
         "m.tile_ranked_income": {
           "scenario": "raider"

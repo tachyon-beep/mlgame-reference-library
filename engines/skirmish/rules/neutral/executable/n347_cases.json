@@ -62,7 +62,8 @@
         "optional_random_max": [
           0,
           1
-        ]
+        ],
+        "chosen_pool": "general"
       },
       "board": "ordinary_setup"
     },

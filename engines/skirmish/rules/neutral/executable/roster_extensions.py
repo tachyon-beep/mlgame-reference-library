@@ -967,6 +967,9 @@ def reward_check(
     standing_change=0,
     focus=None,
     focus_pool=None,
+    roster_cards=None,
+    draw_position=None,
+    special_deputy_cards=None,
     captive=None,
     captive_eligible=False,
     already_performed=False,
@@ -976,12 +979,33 @@ def reward_check(
     _enum(battle_result, ("win", "loss", "draw"))
     if previous is not None:
         _enum(previous, FAVOURS)
-    if already_performed or (captive is not None and (focus is not None or not captive_eligible)):
+    if already_performed or (captive is not None and (focus is not None or roster_cards is not None or not captive_eligible)):
         return {"permitted": False}
-    if focus is not None and focus not in _unit_ids(focus_pool or []):
-        raise ValueError(
-            "Supply the result of a random draw from the eligible non-commander pool, one card per deputy"
-        )
+    if roster_cards is not None:
+        if focus is not None or focus_pool is not None:
+            raise ValueError("Supply either the raw roster cards or a resolved focus draw")
+        deck = []
+        roles = {}
+        for card in roster_cards:
+            unit = card["unit"]
+            role = _role(ordinary_role(card["role"]))
+            if roles.setdefault(unit, role) != role:
+                raise ValueError("Cards for one member must agree on its rank")
+            if role == "commander" or (role == "deputy" and unit in deck):
+                continue
+            if role == "special_deputy" and unit in deck:
+                if special_deputy_cards is None:
+                    return {"request": "special_deputy_card_ruling"}
+                if _enum(special_deputy_cards, ("one_per_member", "all_cards")) == "one_per_member":
+                    continue
+            deck.append(unit)
+        if draw_position is None:
+            return {"request": "random_card_position", "eligible_cards": deck}
+        if type(draw_position) is not int or not 1 <= draw_position <= len(deck):
+            raise ValueError("Select a one-based card position in the eligible deck")
+        focus = deck[draw_position - 1]
+    elif focus is not None and focus not in _unit_ids(focus_pool or []):
+        raise ValueError("Supply the result of a random draw from the eligible cards")
     faces = _dice(dice, 2)
     mod = (
         {"win": 1, "loss": -1, "draw": 0}[battle_result]
@@ -994,7 +1018,7 @@ def reward_check(
     total = sum(faces) + mod
     failed = faces == [1, 1] or total <= 2
     won = not failed and total >= 9
-    return {
+    result = {
         "permitted": True,
         "total": total,
         "outcome": "reward" if won else "severe_failure" if failed else "no_change",
@@ -1004,6 +1028,9 @@ def reward_check(
         "transform": focus if failed else None,
         "expend_captive": captive,
     }
+    if roster_cards is not None and won:
+        result["experience_recipient"] = focus
+    return result
 
 
 @register("conversion_reward_route")

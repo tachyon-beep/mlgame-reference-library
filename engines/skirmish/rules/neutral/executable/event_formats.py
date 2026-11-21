@@ -214,18 +214,16 @@ def example_roster(*, pack, spent, listed, hires, support, designated_specialist
     minimum = limits["min_units"]
     if support_minimum_reading not in (None, "general_excludes_support", "pack_excludes_hires_only"):
         raise ValueError("unknown support minimum reading")
-    normal = listed >= minimum
-    alternate = listed + support >= minimum
-    if other_limits and not normal and alternate and support_minimum_reading is None:
-        legal = None
-    else:
-        legal = other_limits and (alternate if support_minimum_reading == "pack_excludes_hires_only" else normal)
+    # The packs shorten the minimum-size rule without replacing its support exclusion.
+    # Retain the explicit alternative only for callers using their own event convention.
+    minimum_count = listed + support if support_minimum_reading == "pack_excludes_hires_only" else listed
+    legal = other_limits and minimum_count >= minimum
     answer = {"legal": legal, "budget": limits["budget"], "minimum": minimum, "maximum": limits["max_units"],
               "support_cap": limits["support_cap"], "specialist_cap": limits["specialist_cap"],
               "starting_standing": limits["standing_score"], "starting_wealth": 0,
               "unspent_lost_if_founded": result["unspent_lost_if_founded"]}
-    if legal is None:
-        answer["request"] = "support_minimum_reading"
+    if support_minimum_reading == "pack_excludes_hires_only":
+        answer["organizer_override"] = "count_support_toward_minimum"
     return answer
 
 
@@ -247,9 +245,10 @@ def example_advances(*, pack, ranks, existing_skills, allocations, increase_reci
     for unit, rank in ranks.items():
         current = existing_skills[unit]
         count = len(_ids(current)) if isinstance(current, list) else _count(current)
-        if count + len(allocations.get(unit, [])) > caps[rank]:
+        selected = allocations.get(unit, [])
+        if count + len(selected) > caps[rank] or (selected and rank not in SKILL_LIMITS):
             over.append(unit)
-    stats = extra_stats(extra_skill_count=2*increases, recipients=increase_recipients, roster_ids=list(ranks))
+    stats = extra_stats(extra_skill_count=2*increases, recipients=increase_recipients, roster_ids=ranks)
     return {"legal": not over and pool["primary"] <= 5 and not pool["secondary"] and stats["legal"],
             "primary_limit": 5, "increase_limit": increases, "over_unit_limit": over, "rating_change": 0}
 

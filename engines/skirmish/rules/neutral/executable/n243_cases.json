@@ -1638,7 +1638,7 @@
         "ammo_target": 6,
         "properties": [
           "burst_2",
-          "nonreloadable"
+          "restricted_stock"
         ]
       }
     },
@@ -1743,7 +1743,7 @@
         "ammo_target": 5,
         "properties": [
           "short_range_removal",
-          "nonreloadable",
+          "restricted_stock",
           "sidearm"
         ]
       }
@@ -1823,7 +1823,7 @@
         "properties": [
           "pull",
           "continue_hit_line",
-          "nonreloadable"
+          "restricted_stock"
         ]
       }
     },
@@ -2001,7 +2001,7 @@
         "ammo_target": 5,
         "properties": [
           "burst_1",
-          "nonreloadable"
+          "restricted_stock"
         ]
       }
     },
@@ -2025,7 +2025,7 @@
         "damage": 3,
         "ammo_target": 5,
         "properties": [
-          "nonreloadable",
+          "restricted_stock",
           "unstable"
         ]
       }
@@ -4445,5 +4445,35 @@
       "action": "basic",
       "hit_modifier": 0
     }
+  },
+  {
+    "rule": "m.auxiliary_profile_self_repair",
+    "inputs": {
+      "attack_lookup": "burst_cannon",
+      "include_catalogue": true
+    },
+    "expected": {
+      "attack": {
+        "short_range_inches": 12,
+        "long_range_inches": 24,
+        "short_hit_modifier": 1,
+        "long_hit_modifier": 0,
+        "strength": 5,
+        "penetration": -1,
+        "damage": 1,
+        "ammo_target": 6,
+        "properties": [
+          "burst_2",
+          "restricted_stock"
+        ]
+      },
+      "property_rules": {
+        "burst_2": "m.shot_variable_hits",
+        "restricted_stock": "m.profile_restricted_stock"
+      }
+    },
+    "pages": [
+      250
+    ]
   }
 ]

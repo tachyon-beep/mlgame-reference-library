@@ -377,5 +377,18 @@
     "pages": [
       469
     ]
+  },
+  {
+    "rule": "m.legacy_box_compensation",
+    "inputs": {
+      "required_crew": 6,
+      "available": 8
+    },
+    "expected": {
+      "extra_cards": 0
+    },
+    "pages": [
+      470
+    ]
   }
 ]

@@ -6,6 +6,7 @@ from pathlib import Path
 from .ambush import _count, _distance, _unit_ids
 from .cachebattle import _flag
 from .checks import characteristic
+from .founding_tables import ordinary_role
 from .n363 import RATINGS, behaviour as ordinary_pursuit
 from .rounds import d6
 from .scenarios import _d3
@@ -31,7 +32,7 @@ ITEMS = {
     "critical_damage":_weapon("contact","bearer_plus_1",-1,1,None,["m.profile_six_wound_damage"]),
     "extended_reaction":_weapon(["contact",3],"bearer",-1,1,None,["m.property_entangle_response","m.profile_extended_contact"]),
     "extended_double_damage":_weapon(["contact",1],"bearer_plus_1",0,2,None,["m.profile_extended_contact"]),
-    "binding_template":_weapon("taper",2,0,None,2,["m.area_taper_place","m.binding_hit","m.alarm_noise"]),
+    "binding_template":_weapon("taper",2,0,None,2,["m.area_taper_place","m.binding_hit","m.profile_silent_attack"]),
 }
 GEAR = {"injury_buffer":"m.injury_buffer","primary_save":"save_5_plus",
         "low_light_optics":"m.equipment_low_light_goggles","breathing_protection":"m.equipment_breathing_protection"}
@@ -140,12 +141,22 @@ def restricted_condition(*, event):
     return {"use_ordinary_rule":True}
 
 
-def restraint(*, removed, nominee_dice):
+def restraint(*, removed, nominee_dice, roster="roster_125", nominees=None, agreed_handler_roles=None):
     if not isinstance(nominee_dice,dict) or len(nominee_dice)>3:
-        raise ValueError("Nominate at most three eligible ordinary roster members")
+        raise ValueError("Nominate at most three eligible handlers")
     if _flag(removed):
         if nominee_dice: raise ValueError("Removal grants automatic restraint")
         return {"restrained":True,"remove_from_roster":False,"injury_rolls_for":[]}
+    if roster != "roster_125" and agreed_handler_roles is None:
+        return {"request": "handler_rank_ruling", "roster": roster}
+    if nominees is not None:
+        handler_roles = ({"line member"} if roster == "roster_125" else
+                         {ordinary_role(role) for role in _unit_ids(agreed_handler_roles)})
+        for unit in nominee_dice:
+            member = nominees[unit]
+            role = ordinary_role(member["role"])
+            if role not in handler_roles or _flag(member["casualty"]) or _flag(member["severely_incapacitated"]):
+                return {"permitted": False, "ineligible_handler": unit}
     faces={uid:d6(v) for uid,v in nominee_dice.items()}
     held=any(v>=4 for v in faces.values())
     return {"restrained":held,"remove_from_roster":not held,"injury_rolls_for":[uid for uid,v in faces.items() if v==1]}

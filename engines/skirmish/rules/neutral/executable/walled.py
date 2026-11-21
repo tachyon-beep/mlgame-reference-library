@@ -1,4 +1,5 @@
 """Parameters and campaign awards for the two points-based walled encounters."""
+from .checks import _records
 from .rounds import d6
 from .scenarios import _counts, _d3
 
@@ -10,13 +11,29 @@ def board_setup(tile_count):
             "board_rule": "m.tile_place", "crew_rule": "m.crew_choose", "deployment_rule": "m.tile_deploy"}
 
 
-def card_allowance(crew_values, scenario):
+CARD_HANDS = next(row["parameters"] for row in _records() if row["id"] == "m.tile_ranked_cards")
+
+
+def card_allowance(crew_values, scenario, chosen_decks=None):
+    """Deck labels in chosen_decks are drawn from each side’s already eligible pool."""
     a, b = _counts(crew_values, sides=2)
-    if scenario not in ("ranked_departures", "central_ambush", "raider", "guarded_supplies", "central_defence", "central_exit", "protected_unit"):
+    if scenario == "raider":
+        scenario = "variable_objective"
+    if not any(scenario in names for names in CARD_HANDS.values()):
         raise ValueError("Unknown encounter")
-    symmetric = scenario in ("ranked_departures", "central_exit")
-    return {"chosen": [2, 2 if symmetric else 0],
-            "mandatory_random": [0, 0 if symmetric else 2],
+    asymmetric = scenario in CARD_HANDS["asymmetric"]
+    pool = "general" if scenario in CARD_HANDS["general_chosen"] else "eligible"
+    chosen = [2, 0 if asymmetric else 2]
+    if chosen_decks is not None:
+        if not isinstance(chosen_decks, list) or len(chosen_decks) != 2:
+            raise ValueError("Supply the two sides’ chosen card decks")
+        for limit, decks in zip(chosen, chosen_decks):
+            if not isinstance(decks, list) or not all(isinstance(d, str) and d for d in decks):
+                raise ValueError("Supply deck labels for the chosen cards")
+            if len(decks) > limit or (pool == "general" and any(d != "general" for d in decks)):
+                raise ValueError("Card selection outside encounter allowance")
+    return {"chosen": chosen, "chosen_pool": pool,
+            "mandatory_random": [0, 2 if asymmetric else 0],
             "optional_random_max": [max(0, b-a)//100, max(0, a-b)//100]}
 
 

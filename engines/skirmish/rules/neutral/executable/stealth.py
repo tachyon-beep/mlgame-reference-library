@@ -190,6 +190,15 @@ def alarm_late(round_number, attacker_priority_die):
     return {"raise_alarm": d6(attacker_priority_die) <= 2 and round_number >= 5}
 
 
+def profile_silent_attack(*, sentry_encounter, darkness, concealed, silent=True, strength=None,
+                          dice=None, area_profile=False):
+    """Resolve the noise and concealment consequences of one completed ranged attack."""
+    from .darkness import reveal
+    noise = alarm_noise(True, True, silent, area_profile, strength, dice) if sentry_encounter else None
+    exposed = reveal(concealed, "ranged", silent)["replace_concealment_with_revealed"] if darkness else False
+    return {"noise": noise, "replace_concealment_with_revealed": exposed}
+
+
 def alarm_transition(patrol_guard_ids, ready_ids, alarm_triggered):
     guards, ready = _ids(patrol_guard_ids), _ids(ready_ids)
     if alarm_triggered:
@@ -198,6 +207,7 @@ def alarm_transition(patrol_guard_ids, ready_ids, alarm_triggered):
 
 
 RULES = {
+    "m.profile_silent_attack": profile_silent_attack,
     "m.patrol_pool": patrol_pool,
     "m.patrol_draw": patrol_draw,
     "m.patrol_move": patrol_move,

@@ -111,9 +111,12 @@ def rapid_penalty(*, before_final_phase, ranged_accuracy_target):
             "ranged_accuracy_target":_count(ranged_accuracy_target)+int(applies)}
 
 
-def attach_throw(*, deployment_step, selected_unit):
+def attach_throw(*, deployment_step, selected_unit, friendly=True):
+    during_deployment = deployment_step == 8 if type(deployment_step) is int else _flag(deployment_step)
+    if not during_deployment or not _flag(friendly):
+        return {"permitted": False}
     return {"attached_to":selected_unit,"until":"battle_end","profile":{"long_range_strength_multiple":3,
-            "strength":2,"penetration":-1,"damage":1,"supply_target":4,"concussive":True,"thrown":True}} if _flag(deployment_step) else {"permitted":False}
+            "strength":2,"penetration":-1,"damage":1,"supply_target":4,"concussive":True,"thrown":True}}
 
 
 def paid_reload(*, activating, available_action_slots, depleted):

@@ -47,7 +47,8 @@
       "optional_random_max": [
         2,
         0
-      ]
+      ],
+      "chosen_pool": "general"
     },
     "pages": [
       358
@@ -101,7 +102,8 @@
       "optional_random_max": [
         2,
         0
-      ]
+      ],
+      "chosen_pool": "general"
     },
     "pages": [
       358

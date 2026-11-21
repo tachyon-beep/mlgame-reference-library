@@ -22,7 +22,7 @@ def setup(*, board, crew_dice, eligible, chosen, crew_values):
             return {"unresolved": "insufficient_eligible_units", "requested": requested}
         if len(selected) != requested:
             raise ValueError("choose the rolled number of eligible units")
-    return {"crews": deepcopy(chosen), "cards": card_allowance(crew_values, "ranked_departures"),
+    return {"crews": deepcopy(chosen), "cards": card_allowance(crew_values, "vault_entry"),
             "board_rule": "m.tile_place" if board == "walled" else "m.terrain_open_board",
             "deployment_rule": "m.tile_deploy" if board == "walled" else "m.deploy_halves"}
 

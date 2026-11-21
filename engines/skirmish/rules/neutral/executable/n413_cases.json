@@ -78,7 +78,7 @@
           "traits": [
             "m.area_taper_place",
             "m.binding_hit",
-            "m.alarm_noise"
+            "m.profile_silent_attack"
           ]
         },
         {
@@ -1516,7 +1516,7 @@
           "traits": [
             "m.area_taper_place",
             "m.binding_hit",
-            "m.alarm_noise"
+            "m.profile_silent_attack"
           ]
         }
       },
@@ -2139,7 +2139,7 @@
           "traits": [
             "m.area_taper_place",
             "m.binding_hit",
-            "m.alarm_noise"
+            "m.profile_silent_attack"
           ]
         }
       },
@@ -2235,7 +2235,7 @@
           "traits": [
             "m.area_taper_place",
             "m.binding_hit",
-            "m.alarm_noise"
+            "m.profile_silent_attack"
           ]
         },
         "extended_reaction": {
@@ -2376,5 +2376,217 @@
     "pages": [
       416
     ]
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "u": 6
+      },
+      "nominees": {
+        "u": {
+          "role": "commander",
+          "casualty": false,
+          "severely_incapacitated": false
+        }
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "ineligible_handler": "u"
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "u": 6
+      },
+      "nominees": {
+        "u": {
+          "role": "line",
+          "casualty": true,
+          "severely_incapacitated": false
+        }
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "ineligible_handler": "u"
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "u": 6
+      },
+      "nominees": {
+        "u": {
+          "role": "line",
+          "casualty": false,
+          "severely_incapacitated": true
+        }
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "ineligible_handler": "u"
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "roster": "roster_119",
+      "nominee_dice": {
+        "x": 4
+      }
+    },
+    "expected": {
+      "request": "handler_rank_ruling",
+      "roster": "roster_119"
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": true,
+      "roster": "roster_119",
+      "nominee_dice": {}
+    },
+    "expected": {
+      "restrained": true,
+      "remove_from_roster": false,
+      "injury_rolls_for": []
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "roster": "roster_119",
+      "agreed_handler_roles": [
+        "trainee"
+      ],
+      "nominee_dice": {
+        "x": 4
+      },
+      "nominees": {
+        "x": {
+          "role": "trainee",
+          "casualty": false,
+          "severely_incapacitated": false
+        }
+      }
+    },
+    "expected": {
+      "restrained": true,
+      "remove_from_roster": false,
+      "injury_rolls_for": []
+    }
+  },
+  {
+    "rule": "m.external_hunter",
+    "inputs": {
+      "start_final_phase": true,
+      "moderator_controls": false,
+      "contact_units": [],
+      "unit_distances": {
+        "a": 1,
+        "b": 2
+      },
+      "enemy_distances": {
+        "a": 2,
+        "b": 2
+      },
+      "no_enemy_visible": true,
+      "can_charge": true
+    },
+    "expected": {
+      "unresolved": "nearest_tie",
+      "eligible": [
+        "a",
+        "b"
+      ]
+    },
+    "pages": [
+      413
+    ]
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "x": 4
+      },
+      "roster": "roster_125",
+      "agreed_handler_roles": null,
+      "nominees": {
+        "x": {
+          "role": "line_member",
+          "casualty": false,
+          "severely_incapacitated": false
+        }
+      }
+    },
+    "expected": {
+      "restrained": true,
+      "remove_from_roster": false,
+      "injury_rolls_for": []
+    }
+  },
+  {
+    "rule": "m.major_wrap_restraint",
+    "pages": [
+      128
+    ],
+    "inputs": {
+      "removed": false,
+      "nominee_dice": {
+        "x": 4
+      },
+      "roster": "roster_097",
+      "agreed_handler_roles": [
+        "line_member"
+      ],
+      "nominees": {
+        "x": {
+          "role": "t.line_member",
+          "casualty": false,
+          "severely_incapacitated": false
+        }
+      }
+    },
+    "expected": {
+      "restrained": true,
+      "remove_from_roster": false,
+      "injury_rolls_for": []
+    }
   }
 ]

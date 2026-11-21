@@ -127,7 +127,7 @@ def replay():
                                      unavailable=[], selected=members, count=scenario["chosen_units_per_side"])
         _expect("each deployed member has a crew card", crew["cards"], members)
         hand = rules["m.card_hand"](deck=deck, selection_method="choose", count=scenario["chosen"][index],
-                                    chosen=setup["chosen_card_copies"])["hand"]
+                                    chosen=setup["chosen_card_copies"], chosen_pool=scenario["chosen_pool"])["hand"]
         _expect("chosen scenario effects", [effects[copy] for copy in hand], setup["cards_per_side"])
         _expect("no extra draws", (scenario["mandatory_random"][index], scenario["optional_random_max"][index]),
                 (0, 0))

@@ -8,6 +8,7 @@ from copy import deepcopy
 
 from .ambush import _count, _unit_ids
 from .cachebattle import _flag
+from .checks import _records
 from .enterprise_cycle import hire
 from .n143 import critical_care
 from .progression import alternate_support_limit
@@ -117,20 +118,20 @@ ATTACKS={
     "displacing_fist":_atk(None,E,0,0,_user(),-1,1,None,"displacement contact"),
     "extended_fists":_atk(E,2,0,0,_user(1),-2,2,None,"displacement contact injury_escalation extended_contact"),
     "powered_crushing_claw":_atk(None,E,0,0,_user(),-1,2,None,"contact powered injury_escalation"),
-    "burst_cannon":_atk(12,24,1,0,5,-1,1,6,"burst_2 nonreloadable"),
+    "burst_cannon":_atk(12,24,1,0,5,-1,1,6,"burst_2 restricted_stock"),
     "boosted_fist":_atk(None,E,0,0,_user(1),-1,2,None,"contact displacement"),
     "burning_contact":_atk(None,E,0,0,_user(2),-3,3,None,"burning contact"),
     "dual_claw_contact":_atk(None,E,0,0,_user(),-1,2,None,"contact"),
-    "dual_claw_ranged":_atk(4,8,0,0,6,-2,2,5,"short_range_removal nonreloadable sidearm"),
+    "dual_claw_ranged":_atk(4,8,0,0,6,-2,2,5,"short_range_removal restricted_stock sidearm"),
     "dual_gravity_contact":_atk(None,E,0,0,_user(),-1,2,None,"contact injury_escalation"),
     "dual_gravity_ranged":_atk(6,12,1,0,"strength_test",-1,2,5,"area_3 strength_area reflex_penalty"),
-    "heavy_tether":_atk(6,18,2,0,5,-3,1,5,"pull continue_hit_line nonreloadable"),
+    "heavy_tether":_atk(6,18,2,0,5,-3,1,5,"pull continue_hit_line restricted_stock"),
     "heavy_bolt":_atk(18,36,1,0,5,-2,2,6,"burst_2 cumbersome"),
     "cargo_contact":_atk(None,E,0,0,_user(),-1,1,None,"displacement contact"),
     "paired_light_carbine":_atk(15,30,1,0,4,0,1,4,"easy_reload burst_3"),
     "radiation_projector":_atk(None,T,0,0,2,-2,1,4,"minor_injury template"),
-    "plasma_low":_atk(12,24,2,0,5,-1,2,5,"burst_1 nonreloadable"),
-    "plasma_high":_atk(12,24,1,0,7,-2,3,5,"nonreloadable unstable"),
+    "plasma_low":_atk(12,24,2,0,5,-1,2,5,"burst_1 restricted_stock"),
+    "plasma_high":_atk(12,24,1,0,7,-2,3,5,"restricted_stock unstable"),
     "reach_arm":_atk(E,3,0,1,_user(),0,1,None,"contact extended_contact"),
 }
 LOCAL_TABLES={
@@ -143,6 +144,10 @@ LOCAL_TABLES={
 }
 for name,row in PROFILES.items():
     row["local_attack_profiles"]={key:ATTACKS[key] for key in LOCAL_TABLES.get(name,"").split()}
+for record in _records():
+    if record["id"].startswith("m.auxiliary_profile_") and "property_rules" in record["parameters"]:
+        name = record["id"].removeprefix("m.auxiliary_profile_")
+        PROFILES[name]["property_rules"] = record["parameters"]["property_rules"]
 PROFILES["self_repair"]["native_save"]=3
 PROFILES["flying_user"]["ability_status"]="unlicensed"
 PROFILES["flying_user"]["unarmed_contact_only"]=True
@@ -154,7 +159,11 @@ def _profile_rule(name):
         if attack_lookup is not None:
             if attack_lookup not in row["local_attack_profiles"]:
                 raise ValueError("Profile has no such local attack row")
-            return {"attack":row["local_attack_profiles"][attack_lookup]}
+            attack = row["local_attack_profiles"][attack_lookup]
+            result = {"attack": attack}
+            if _flag(include_catalogue):
+                result["property_rules"] = {key: row["property_rules"][key] for key in attack["properties"]}
+            return result
         items=row["starting_equipment"].copy()
         stats=row["attributes"].copy()
         total=row["price"]

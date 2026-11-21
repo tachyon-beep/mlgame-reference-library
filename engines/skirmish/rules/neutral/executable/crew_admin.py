@@ -1,9 +1,11 @@
 """Reference cards, crew selection and campaign bookkeeping for tabletop scenarios."""
 
+import json
 from collections import Counter
 from copy import deepcopy
 
 from .ambush import _count, _unit_ids
+from .card_deck import INDEX as CARD_CATALOGUE
 from .cachebattle import _flag
 from .holdings import contested_stake, replace_rewards
 from .n147 import sample_card
@@ -129,15 +131,25 @@ def sample(
     }
 
 
-def hand(*, deck, selection_method, count, chosen=None, random_draw=None):
+def hand(*, deck, selection_method, count, chosen=None, random_draw=None,
+         chosen_pool="eligible", additional_card_decks=None):
     """Duplicate card IDs may represent separate physical copies in the prepared deck."""
     if selection_method not in ("choose", "random"):
         raise ValueError("Choose a scenario card-selection method")
     if not all(isinstance(c, str) and c for c in deck):
         raise ValueError("Cards need identifiers")
     allowance = _count(count)
-    if allowance > len(deck):
-        return {"request": "resolve_card_shortfall", "deck_size": len(deck), "required": allowance}
+    if chosen_pool not in {"general", "eligible"}:
+        raise ValueError("Unknown starting selection pool")
+    available = deck
+    if selection_method == "choose" and chosen_pool == "general":
+        card_decks = dict(additional_card_decks or {})
+        card_decks.update({r["id"]: r["deck"] for r in json.loads(CARD_CATALOGUE.read_text())["cards"]})
+        if any(card not in card_decks for card in deck):
+            raise ValueError("Identify the deck of each additional card")
+        available = [card for card in deck if card_decks[card] == "general"]
+    if allowance > len(available):
+        return {"request": "resolve_card_shortfall", "deck_size": len(available), "required": allowance}
     if (
         selection_method == "choose"
         and random_draw is not None
@@ -150,10 +162,10 @@ def hand(*, deck, selection_method, count, chosen=None, random_draw=None):
         return {
             "request": "choose_cards" if selection_method == "choose" else "random_draw",
             "count": allowance,
-            "deck": list(deck),
+            "deck": list(available),
         }
     selected = [] if selected is None else selected
-    if len(selected) != allowance or Counter(selected) - Counter(deck):
+    if len(selected) != allowance or Counter(selected) - Counter(available):
         raise ValueError("Select exactly the allowance from the available copies")
     remaining = list(deck)
     for card in selected:

@@ -109,9 +109,12 @@ def marker_recovery(assisted=False, other_extra_dice=0, resistance=None, dice=No
 
 
 def marker_sensor(event, within_detection_range=False, detection_target=None, face=None,
-                  aimed_earlier_this_activation=False, other_hit_modifier=0):
+                  aimed_earlier_this_activation=False, other_hit_modifier=0, equipment="tracking_marker"):
+    if equipment not in ("tracking_marker", "scanner"):
+        raise ValueError("Choose the tracking marker or detection scanner")
     if event == "aim":
-        return {"hit_modifier": other_hit_modifier + 2 * int(_flag(aimed_earlier_this_activation))}
+        aim_bonus = 2 if equipment == "tracking_marker" else 1
+        return {"hit_modifier": other_hit_modifier + aim_bonus * int(_flag(aimed_earlier_this_activation))}
     if event == "spot":
         if not _flag(within_detection_range):
             return {"spotted": False}

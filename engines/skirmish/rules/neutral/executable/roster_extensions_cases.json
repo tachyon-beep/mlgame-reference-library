@@ -11200,5 +11200,213 @@
     "pages": [
       119
     ]
+  },
+  {
+    "rule": "m.conversion_reward_check",
+    "pages": [
+      127
+    ],
+    "inputs": {
+      "requested": "accuracy",
+      "dice": [
+        6,
+        4
+      ],
+      "roster_cards": [
+        {
+          "unit": "c",
+          "role": "commander"
+        },
+        {
+          "unit": "d",
+          "role": "deputy"
+        },
+        {
+          "unit": "c",
+          "role": "commander"
+        },
+        {
+          "unit": "s",
+          "role": "special deputy"
+        },
+        {
+          "unit": "d",
+          "role": "deputy"
+        },
+        {
+          "unit": "l",
+          "role": "line"
+        },
+        {
+          "unit": "s",
+          "role": "special deputy"
+        }
+      ]
+    },
+    "expected": {
+      "request": "special_deputy_card_ruling"
+    }
+  },
+  {
+    "rule": "m.conversion_reward_check",
+    "pages": [
+      127
+    ],
+    "inputs": {
+      "requested": "accuracy",
+      "dice": [
+        6,
+        4
+      ],
+      "roster_cards": [
+        {
+          "unit": "c",
+          "role": "commander"
+        },
+        {
+          "unit": "d",
+          "role": "deputy"
+        },
+        {
+          "unit": "c",
+          "role": "commander"
+        },
+        {
+          "unit": "s",
+          "role": "special deputy"
+        },
+        {
+          "unit": "d",
+          "role": "deputy"
+        },
+        {
+          "unit": "l",
+          "role": "line"
+        },
+        {
+          "unit": "s",
+          "role": "special deputy"
+        }
+      ],
+      "special_deputy_cards": "all_cards"
+    },
+    "expected": {
+      "request": "random_card_position",
+      "eligible_cards": [
+        "d",
+        "s",
+        "l",
+        "s"
+      ]
+    }
+  },
+  {
+    "rule": "m.conversion_reward_check",
+    "pages": [
+      127
+    ],
+    "inputs": {
+      "requested": "accuracy",
+      "dice": [
+        6,
+        4
+      ],
+      "roster_cards": [
+        {
+          "unit": "c",
+          "role": "commander"
+        },
+        {
+          "unit": "d",
+          "role": "deputy"
+        },
+        {
+          "unit": "c",
+          "role": "commander"
+        },
+        {
+          "unit": "s",
+          "role": "special deputy"
+        },
+        {
+          "unit": "d",
+          "role": "deputy"
+        },
+        {
+          "unit": "l",
+          "role": "line"
+        },
+        {
+          "unit": "s",
+          "role": "special deputy"
+        }
+      ],
+      "special_deputy_cards": "one_per_member"
+    },
+    "expected": {
+      "request": "random_card_position",
+      "eligible_cards": [
+        "d",
+        "s",
+        "l"
+      ]
+    }
+  },
+  {
+    "rule": "m.conversion_reward_check",
+    "pages": [
+      127
+    ],
+    "inputs": {
+      "requested": "accuracy",
+      "dice": [
+        6,
+        4
+      ],
+      "roster_cards": [
+        {
+          "unit": "c",
+          "role": "commander"
+        },
+        {
+          "unit": "d",
+          "role": "deputy"
+        },
+        {
+          "unit": "c",
+          "role": "commander"
+        },
+        {
+          "unit": "s",
+          "role": "special deputy"
+        },
+        {
+          "unit": "d",
+          "role": "deputy"
+        },
+        {
+          "unit": "l",
+          "role": "line"
+        },
+        {
+          "unit": "s",
+          "role": "special deputy"
+        }
+      ],
+      "special_deputy_cards": "one_per_member",
+      "draw_position": 3,
+      "experience_die": 3
+    },
+    "expected": {
+      "permitted": true,
+      "total": 10,
+      "outcome": "reward",
+      "affiliation": "accuracy",
+      "benefit_next_battle": true,
+      "focus_experience": 3,
+      "transform": null,
+      "expend_captive": null,
+      "experience_recipient": "l"
+    }
   }
 ]

@@ -1360,5 +1360,32 @@
       "tests": 0,
       "triggers": []
     }
+  },
+  {
+    "rule": "m.panic_nearby",
+    "pages": [
+      48
+    ],
+    "example": "An ally leaves the board behind the observer. The unobstructed measured distance is 2 inches.",
+    "inputs": {
+      "event": "casualty",
+      "friendly": true,
+      "distance": 2,
+      "immune": false,
+      "already_panicked": false,
+      "composure": 7,
+      "neighbours": [],
+      "dice": [
+        3,
+        2
+      ]
+    },
+    "expected": {
+      "tested": true,
+      "support_bonus": 0,
+      "total": 5,
+      "panicked": true,
+      "newly_panicked": true
+    }
   }
 ]

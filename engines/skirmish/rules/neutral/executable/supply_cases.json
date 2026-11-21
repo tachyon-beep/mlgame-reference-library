@@ -1882,5 +1882,113 @@
       "hits_by_target": {},
       "ordered_hits": []
     }
+  },
+  {
+    "rule": "m.profile_restricted_stock",
+    "pages": [
+      44,
+      88
+    ],
+    "inputs": {
+      "profiles": {
+        "needle": "ready",
+        "standard": "ready"
+      },
+      "selected": "needle",
+      "supply_target": 4,
+      "dice": [
+        3
+      ]
+    },
+    "expected": {
+      "passed": false,
+      "total": 3,
+      "profiles": {
+        "needle": "restricted_empty",
+        "standard": "depleted"
+      },
+      "attack_continues": true
+    }
+  },
+  {
+    "rule": "m.profile_restricted_stock",
+    "pages": [
+      44,
+      88
+    ],
+    "inputs": {
+      "profiles": {
+        "needle": "ready",
+        "standard": "ready"
+      },
+      "selected": "needle",
+      "supply_target": 4,
+      "dice": [
+        4
+      ]
+    },
+    "expected": {
+      "passed": true,
+      "total": 4,
+      "profiles": {
+        "needle": "ready",
+        "standard": "ready"
+      },
+      "attack_continues": true
+    }
+  },
+  {
+    "rule": "m.supply_reload",
+    "pages": [
+      44,
+      88
+    ],
+    "inputs": {
+      "profiles": {
+        "first": "restricted_empty",
+        "second": "depleted"
+      },
+      "selected": "second",
+      "supply_target": 4,
+      "dice": [
+        4
+      ],
+      "stock": "restricted",
+      "posture": "t.upright_free"
+    },
+    "expected": {
+      "eligible": true,
+      "slot_cost": 1,
+      "passed": true,
+      "profiles": {
+        "first": "restricted_empty",
+        "second": "ready"
+      }
+    }
+  },
+  {
+    "rule": "m.supply_reload",
+    "pages": [
+      44,
+      88
+    ],
+    "inputs": {
+      "profiles": {
+        "solo": "depleted"
+      },
+      "selected": "solo",
+      "supply_target": 4,
+      "dice": [],
+      "stock": "restricted",
+      "posture": "t.upright_free"
+    },
+    "expected": {
+      "eligible": false,
+      "slot_cost": 0,
+      "passed": null,
+      "profiles": {
+        "solo": "depleted"
+      }
+    }
   }
 ]

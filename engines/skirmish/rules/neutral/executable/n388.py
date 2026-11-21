@@ -25,7 +25,7 @@ def channel_setup(*, available_attackers, chosen, shuffled_defenders, crew_value
         return {"unresolved": "undersized_eligible_crew"}
     if len(chosen) != 10:
         raise ValueError("choose ten attackers")
-    return {"attackers": chosen.copy(), "defenders": deck[:10], "cards": card_allowance(crew_values, "ranked_departures")}
+    return {"attackers": chosen.copy(), "defenders": deck[:10], "cards": card_allowance(crew_values, "breach_creation")}
 
 
 def channel_deploy(*, defender_distances, attacker_touches_edge):
@@ -134,7 +134,7 @@ def compulsory_setup(*, shuffled, dice, board, crew_values):
         return {"unresolved": "undersized_eligible_crew", "requested": sizes}
     return {"crews": [deck[:size] for deck, size in zip(decks, sizes)],
             "deployment": "m.tile_deploy" if board == "walled" else "m.deploy_halves",
-            "cards": card_allowance(crew_values, "ranked_departures")}
+            "cards": card_allowance(crew_values, "close_engagement")}
 
 
 def ranged(*, declared_ranged_action, other_hit_modifier=0, resolve=None, dice=None):

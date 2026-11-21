@@ -54,7 +54,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "central_ambush"
+          "scenario": "open_ambush"
         }
       },
       "setup": [

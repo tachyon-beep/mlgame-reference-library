@@ -543,5 +543,109 @@
       "defender_morale_passes": true,
       "attacker": "retiring_roster"
     }
+  },
+  {
+    "rule": "m.exit_gates",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "invalid_code": false,
+      "face": 6,
+      "attacker": false
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.exit_gates",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "invalid_code": false,
+      "face": 6,
+      "at_control": false
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.exit_gates",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "invalid_code": false,
+      "face": 6,
+      "slots_remaining": 0
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.exit_gates",
+    "pages": [
+      404
+    ],
+    "inputs": {
+      "invalid_code": false,
+      "face": 6,
+      "previously_used_action": true
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.exit_arrivals",
+    "pages": [
+      327,
+      404
+    ],
+    "inputs": {
+      "round_number": 3,
+      "shuffled": [
+        "d"
+      ],
+      "final_phase_end": false
+    },
+    "expected": {
+      "arrivals": [],
+      "reserve": [
+        "d"
+      ],
+      "placer": null
+    }
+  },
+  {
+    "rule": "m.exit_arrivals",
+    "pages": [
+      327,
+      404
+    ],
+    "inputs": {
+      "round_number": 3,
+      "shuffled": [
+        "d"
+      ],
+      "face": 2,
+      "placements": {
+        "d": {
+          "on_edge": true,
+          "enemy_distance": 6.01
+        }
+      }
+    },
+    "expected": {
+      "arrivals": [
+        "d"
+      ],
+      "reserve": [],
+      "placer": "defender"
+    }
   }
 ]

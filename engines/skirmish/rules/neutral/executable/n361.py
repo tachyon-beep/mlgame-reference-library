@@ -34,7 +34,7 @@ def crews(*, attacker_die, defender_die, eligible_attackers, chosen, shuffled_de
     if len(attackers) != size:
         raise ValueError("choose the rolled number of attackers")
     return {"attackers": attackers.copy(), "defenders": deck[:draw],
-            "hands": card_allowance(crew_values, "central_ambush")}
+            "hands": card_allowance(crew_values, "hazard_course")}
 
 
 def deployment(*, attacker_distances, defenders, on_board_tiles, hidden, allow_mixed=None):

@@ -838,7 +838,7 @@
         305,
         192
       ],
-      "scenario": "raider"
+      "scenario": "variable_objective"
     },
     "expected": {
       "chosen": [
@@ -852,7 +852,8 @@
       "optional_random_max": [
         0,
         1
-      ]
+      ],
+      "chosen_pool": "eligible"
     },
     "pages": [
       333

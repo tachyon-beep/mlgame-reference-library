@@ -623,5 +623,53 @@
       "penetration": 0,
       "owner_eligible_for_stray_hit": false
     }
+  },
+  {
+    "rule": "m.status_item_marker_sensor",
+    "pages": [
+      71
+    ],
+    "inputs": {
+      "event": "spot",
+      "equipment": "scanner",
+      "within_detection_range": true,
+      "detection_target": 4,
+      "face": 3
+    },
+    "expected": {
+      "spotted": true
+    }
+  },
+  {
+    "rule": "m.status_item_marker_sensor",
+    "pages": [
+      71
+    ],
+    "inputs": {
+      "event": "spot",
+      "equipment": "scanner",
+      "within_detection_range": true,
+      "detection_target": 2,
+      "face": 1
+    },
+    "expected": {
+      "spotted": false
+    }
+  },
+  {
+    "rule": "m.status_item_marker_sensor",
+    "pages": [
+      71,
+      84
+    ],
+    "inputs": {
+      "event": "aim",
+      "equipment": "scanner",
+      "aimed_earlier_this_activation": true,
+      "other_hit_modifier": -1
+    },
+    "expected": {
+      "hit_modifier": 0
+    }
   }
 ]

@@ -55,7 +55,8 @@
       "optional_random_max": [
         2,
         0
-      ]
+      ],
+      "chosen_pool": "general"
     }
   },
   {
@@ -82,7 +83,8 @@
       "optional_random_max": [
         0,
         1
-      ]
+      ],
+      "chosen_pool": "general"
     }
   },
   {
@@ -109,7 +111,8 @@
       "optional_random_max": [
         0,
         0
-      ]
+      ],
+      "chosen_pool": "general"
     }
   },
   {
@@ -136,7 +139,8 @@
       "optional_random_max": [
         2,
         0
-      ]
+      ],
+      "chosen_pool": "eligible"
     }
   },
   {
@@ -163,7 +167,8 @@
       "optional_random_max": [
         0,
         1
-      ]
+      ],
+      "chosen_pool": "eligible"
     }
   },
   {
@@ -190,7 +195,8 @@
       "optional_random_max": [
         0,
         0
-      ]
+      ],
+      "chosen_pool": "eligible"
     }
   },
   {
@@ -469,6 +475,111 @@
       ],
       "optional_random_max": [
         2,
+        0
+      ],
+      "chosen_pool": "eligible"
+    }
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "pages": [
+      350
+    ],
+    "inputs": {
+      "crew_values": [
+        500,
+        600
+      ],
+      "scenario": "moving_cargo",
+      "chosen_decks": [
+        [
+          "general"
+        ],
+        [
+          "general"
+        ]
+      ]
+    },
+    "expected": {
+      "chosen": [
+        2,
+        2
+      ],
+      "chosen_pool": "general",
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "pages": [
+      354
+    ],
+    "inputs": {
+      "crew_values": [
+        500,
+        600
+      ],
+      "scenario": "vault_entry",
+      "chosen_decks": [
+        [
+          "roster_097"
+        ],
+        []
+      ]
+    },
+    "expected": {
+      "chosen": [
+        2,
+        2
+      ],
+      "chosen_pool": "eligible",
+      "mandatory_random": [
+        0,
+        0
+      ],
+      "optional_random_max": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "pages": [
+      356
+    ],
+    "inputs": {
+      "crew_values": [
+        500,
+        600
+      ],
+      "scenario": "injured_search",
+      "chosen_decks": [
+        [
+          "roster_097"
+        ],
+        []
+      ]
+    },
+    "expected": {
+      "chosen": [
+        2,
+        0
+      ],
+      "chosen_pool": "eligible",
+      "mandatory_random": [
+        0,
+        2
+      ],
+      "optional_random_max": [
+        1,
         0
       ]
     }

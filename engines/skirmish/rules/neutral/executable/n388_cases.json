@@ -173,7 +173,8 @@
         "optional_random_max": [
           1,
           0
-        ]
+        ],
+        "chosen_pool": "eligible"
       }
     },
     "pages": [
@@ -1204,7 +1205,8 @@
         "optional_random_max": [
           1,
           0
-        ]
+        ],
+        "chosen_pool": "eligible"
       }
     },
     "pages": [
@@ -1292,7 +1294,8 @@
         "optional_random_max": [
           1,
           0
-        ]
+        ],
+        "chosen_pool": "eligible"
       }
     },
     "pages": [

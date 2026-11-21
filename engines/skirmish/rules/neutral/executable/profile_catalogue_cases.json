@@ -22,7 +22,7 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -57,7 +57,7 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -92,7 +92,7 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -233,7 +233,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_ability_defense_bypass",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ]
       },
       "range_band": "short",
@@ -267,7 +267,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_ability_defense_bypass",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ]
       },
       "range_band": "long",
@@ -301,7 +301,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_ability_defense_bypass",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ]
       },
       "range_band": null,
@@ -1319,7 +1319,7 @@
         "properties": [
           "m.dark_light_area",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -1356,7 +1356,7 @@
         "properties": [
           "m.dark_light_area",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -1393,7 +1393,7 @@
         "properties": [
           "m.dark_light_area",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -1430,7 +1430,7 @@
         "properties": [
           "m.property_special_target_damage",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -1467,7 +1467,7 @@
         "properties": [
           "m.property_special_target_damage",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -1504,7 +1504,7 @@
         "properties": [
           "m.property_special_target_damage",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -1541,7 +1541,7 @@
         "properties": [
           "m.profile_posthit_minor_injury",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -1578,7 +1578,7 @@
         "properties": [
           "m.profile_posthit_minor_injury",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -1615,7 +1615,7 @@
         "properties": [
           "m.profile_posthit_minor_injury",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -1947,7 +1947,7 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -1982,7 +1982,7 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -2017,7 +2017,7 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -2052,7 +2052,7 @@
         "ammo_target": 6,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 2
       },
@@ -2087,7 +2087,7 @@
         "ammo_target": 6,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 2
       },
@@ -2122,7 +2122,7 @@
         "ammo_target": 6,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 2
       },
@@ -2370,7 +2370,7 @@
         "ammo_target": 2,
         "properties": [
           "m.dark_light_area",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -2405,7 +2405,7 @@
         "ammo_target": 2,
         "properties": [
           "m.dark_light_area",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -2440,7 +2440,7 @@
         "ammo_target": 2,
         "properties": [
           "m.dark_light_area",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -2475,7 +2475,7 @@
         "ammo_target": 2,
         "properties": [
           "m.property_special_target_damage",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -2510,7 +2510,7 @@
         "ammo_target": 2,
         "properties": [
           "m.property_special_target_damage",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -2545,7 +2545,7 @@
         "ammo_target": 2,
         "properties": [
           "m.property_special_target_damage",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -2580,7 +2580,7 @@
         "ammo_target": 2,
         "properties": [
           "m.profile_posthit_minor_injury",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -2615,7 +2615,7 @@
         "ammo_target": 2,
         "properties": [
           "m.profile_posthit_minor_injury",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -2650,7 +2650,7 @@
         "ammo_target": 2,
         "properties": [
           "m.profile_posthit_minor_injury",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -2790,7 +2790,7 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.area_taper_place",
           "m.binding_hit"
         ]
@@ -2826,7 +2826,7 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.area_taper_place",
           "m.binding_hit"
         ]
@@ -4071,7 +4071,7 @@
         "properties": [
           "m.burn_condition_apply",
           "m.area_taper_place",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": "long",
@@ -4107,7 +4107,7 @@
         "properties": [
           "m.burn_condition_apply",
           "m.area_taper_place",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": null,
@@ -6518,7 +6518,7 @@
         "ammo_target": 5,
         "properties": [
           "m.profile_independent_supply",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -6553,7 +6553,7 @@
         "ammo_target": 5,
         "properties": [
           "m.profile_independent_supply",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -6588,7 +6588,7 @@
         "ammo_target": 5,
         "properties": [
           "m.profile_independent_supply",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -7071,7 +7071,7 @@
         "ammo_target": 6,
         "properties": [
           "m.contact_select",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_extended_contact"
         ]
       },
@@ -7106,7 +7106,7 @@
         "ammo_target": 6,
         "properties": [
           "m.contact_select",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_extended_contact"
         ]
       },
@@ -7141,7 +7141,7 @@
         "ammo_target": 6,
         "properties": [
           "m.contact_select",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_extended_contact"
         ]
       },
@@ -7818,9 +7818,9 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -7854,9 +7854,9 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -7890,9 +7890,9 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -7928,7 +7928,7 @@
         "properties": [
           "m.property_deliver_consumable",
           "m.profile_single_contact_attack",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ]
       },
       "range_band": "short",
@@ -7963,7 +7963,7 @@
         "properties": [
           "m.property_deliver_consumable",
           "m.profile_single_contact_attack",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ]
       },
       "range_band": "long",
@@ -7998,7 +7998,7 @@
         "properties": [
           "m.property_deliver_consumable",
           "m.profile_single_contact_attack",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ]
       },
       "range_band": null,
@@ -9003,7 +9003,7 @@
         "properties": [
           "m.dark_light_area",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -9039,7 +9039,7 @@
         "properties": [
           "m.dark_light_area",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -9075,7 +9075,7 @@
         "properties": [
           "m.dark_light_area",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -9111,7 +9111,7 @@
         "properties": [
           "m.property_special_target_damage",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -9147,7 +9147,7 @@
         "properties": [
           "m.property_special_target_damage",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -9183,7 +9183,7 @@
         "properties": [
           "m.property_special_target_damage",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -9219,7 +9219,7 @@
         "properties": [
           "m.profile_posthit_minor_injury",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -9255,7 +9255,7 @@
         "properties": [
           "m.profile_posthit_minor_injury",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -9291,7 +9291,7 @@
         "properties": [
           "m.profile_posthit_minor_injury",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -10037,7 +10037,7 @@
         "properties": [
           "m.profile_independent_supply",
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": "short",
@@ -10072,7 +10072,7 @@
         "properties": [
           "m.profile_independent_supply",
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": "long",
@@ -10107,7 +10107,7 @@
         "properties": [
           "m.profile_independent_supply",
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": null,
@@ -10141,8 +10141,8 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_independent_supply",
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -10177,8 +10177,8 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_independent_supply",
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -10213,8 +10213,8 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_independent_supply",
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -10250,7 +10250,7 @@
         "properties": [
           "m.profile_independent_supply",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -10286,7 +10286,7 @@
         "properties": [
           "m.profile_independent_supply",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -10322,7 +10322,7 @@
         "properties": [
           "m.profile_independent_supply",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -10570,8 +10570,8 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -10605,8 +10605,8 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -10640,8 +10640,8 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -13425,7 +13425,7 @@
         "ammo_target": 4,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -13460,7 +13460,7 @@
         "ammo_target": 4,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -13495,7 +13495,7 @@
         "ammo_target": 4,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -14318,7 +14318,7 @@
         "ammo_target": 4,
         "properties": [
           "m.dark_light_area",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count",
           "m.area_taper_place"
         ]
@@ -14355,7 +14355,7 @@
         "ammo_target": 4,
         "properties": [
           "m.dark_light_area",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count",
           "m.area_taper_place"
         ]
@@ -14392,7 +14392,7 @@
         "ammo_target": 4,
         "properties": [
           "m.property_special_target_damage",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count",
           "m.area_taper_place"
         ]
@@ -14429,7 +14429,7 @@
         "ammo_target": 4,
         "properties": [
           "m.property_special_target_damage",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count",
           "m.area_taper_place"
         ]
@@ -14466,7 +14466,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_posthit_minor_injury",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count",
           "m.area_taper_place"
         ]
@@ -14503,7 +14503,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_posthit_minor_injury",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count",
           "m.area_taper_place"
         ]
@@ -15236,7 +15236,7 @@
         "ammo_target": 4,
         "properties": [
           "m.dark_light_area",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -15271,7 +15271,7 @@
         "ammo_target": 4,
         "properties": [
           "m.dark_light_area",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -15306,7 +15306,7 @@
         "ammo_target": 4,
         "properties": [
           "m.dark_light_area",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -15341,7 +15341,7 @@
         "ammo_target": 4,
         "properties": [
           "m.property_special_target_damage",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -15376,7 +15376,7 @@
         "ammo_target": 4,
         "properties": [
           "m.property_special_target_damage",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -15411,7 +15411,7 @@
         "ammo_target": 4,
         "properties": [
           "m.property_special_target_damage",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -15446,7 +15446,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_posthit_minor_injury",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -15481,7 +15481,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_posthit_minor_injury",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -15516,7 +15516,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_posthit_minor_injury",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_random_wound_count"
         ]
       },
@@ -16237,7 +16237,7 @@
         "properties": [
           "m.area_circle_declare",
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_cumbersome_use"
         ],
         "area_diameter_inches": 3
@@ -16274,7 +16274,7 @@
         "properties": [
           "m.area_circle_declare",
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_cumbersome_use"
         ],
         "area_diameter_inches": 3
@@ -16311,7 +16311,7 @@
         "properties": [
           "m.area_circle_declare",
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_cumbersome_use"
         ],
         "area_diameter_inches": 3
@@ -16346,8 +16346,8 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -16381,8 +16381,8 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -16416,8 +16416,8 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -16452,7 +16452,7 @@
         "ammo_target": 6,
         "properties": [
           "m.property_deliver_consumable",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ]
       },
       "range_band": "short",
@@ -16486,7 +16486,7 @@
         "ammo_target": 6,
         "properties": [
           "m.property_deliver_consumable",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ]
       },
       "range_band": "long",
@@ -16520,7 +16520,7 @@
         "ammo_target": 6,
         "properties": [
           "m.property_deliver_consumable",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ]
       },
       "range_band": null,
@@ -19182,7 +19182,7 @@
         "properties": [
           "m.property_pull_after_hit",
           "m.profile_continue_hit_line",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": "short",
@@ -19217,7 +19217,7 @@
         "properties": [
           "m.property_pull_after_hit",
           "m.profile_continue_hit_line",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": "long",
@@ -19252,7 +19252,7 @@
         "properties": [
           "m.property_pull_after_hit",
           "m.profile_continue_hit_line",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": null,
@@ -19286,7 +19286,7 @@
         "damage": null,
         "ammo_target": 5,
         "properties": [
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.area_taper_place",
           "m.binding_hit"
         ]
@@ -19322,7 +19322,7 @@
         "damage": null,
         "ammo_target": 5,
         "properties": [
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.area_taper_place",
           "m.binding_hit"
         ]
@@ -19359,7 +19359,7 @@
         "ammo_target": 5,
         "properties": [
           "m.profile_direct_condition",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.area_taper_place"
         ]
       },
@@ -19395,7 +19395,7 @@
         "ammo_target": 5,
         "properties": [
           "m.profile_direct_condition",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.area_taper_place"
         ]
       },
@@ -20207,7 +20207,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_cumbersome_use"
         ],
         "rapid_fire_dice": 1
@@ -20243,7 +20243,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_cumbersome_use"
         ],
         "rapid_fire_dice": 1
@@ -20279,7 +20279,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_cumbersome_use"
         ],
         "rapid_fire_dice": 1
@@ -20315,7 +20315,7 @@
         "ammo_target": 5,
         "properties": [
           "m.area_circle_declare",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_overheat_supply_alert",
           "m.profile_cumbersome_use"
         ],
@@ -20352,7 +20352,7 @@
         "ammo_target": 5,
         "properties": [
           "m.area_circle_declare",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_overheat_supply_alert",
           "m.profile_cumbersome_use"
         ],
@@ -20389,7 +20389,7 @@
         "ammo_target": 5,
         "properties": [
           "m.area_circle_declare",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_overheat_supply_alert",
           "m.profile_cumbersome_use"
         ],
@@ -20426,7 +20426,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -20461,7 +20461,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -20496,7 +20496,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -20530,7 +20530,7 @@
         "damage": 3,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_overheat_supply_alert"
         ]
       },
@@ -20564,7 +20564,7 @@
         "damage": 3,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_overheat_supply_alert"
         ]
       },
@@ -20598,7 +20598,7 @@
         "damage": 3,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_overheat_supply_alert"
         ]
       },
@@ -20633,7 +20633,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -20668,7 +20668,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -20703,7 +20703,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -20737,7 +20737,7 @@
         "damage": 3,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_overheat_supply_alert"
         ]
       },
@@ -20771,7 +20771,7 @@
         "damage": 3,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_overheat_supply_alert"
         ]
       },
@@ -20805,7 +20805,7 @@
         "damage": 3,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_overheat_supply_alert"
         ]
       },
@@ -22077,7 +22077,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -22112,7 +22112,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -22147,7 +22147,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -22389,7 +22389,7 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_continue_hit_line",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_cumbersome_use"
         ]
       },
@@ -22424,7 +22424,7 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_continue_hit_line",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_cumbersome_use"
         ]
       },
@@ -22459,7 +22459,7 @@
         "ammo_target": 6,
         "properties": [
           "m.profile_continue_hit_line",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_cumbersome_use"
         ]
       },
@@ -22602,7 +22602,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -22638,7 +22638,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -22674,7 +22674,7 @@
         "ammo_target": 5,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -22711,7 +22711,7 @@
         "properties": [
           "m.dark_light_area",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -22748,7 +22748,7 @@
         "properties": [
           "m.dark_light_area",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -22785,7 +22785,7 @@
         "properties": [
           "m.dark_light_area",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -22822,7 +22822,7 @@
         "properties": [
           "m.property_special_target_damage",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -22859,7 +22859,7 @@
         "properties": [
           "m.property_special_target_damage",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -22896,7 +22896,7 @@
         "properties": [
           "m.property_special_target_damage",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -22933,7 +22933,7 @@
         "properties": [
           "m.profile_posthit_minor_injury",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -22970,7 +22970,7 @@
         "properties": [
           "m.profile_posthit_minor_injury",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -23007,7 +23007,7 @@
         "properties": [
           "m.profile_posthit_minor_injury",
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ],
         "rapid_fire_dice": 1
@@ -23043,7 +23043,7 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.area_taper_place",
           "m.binding_hit"
         ]
@@ -23079,7 +23079,7 @@
         "damage": null,
         "ammo_target": 6,
         "properties": [
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.area_taper_place",
           "m.binding_hit"
         ]
@@ -23116,7 +23116,7 @@
         "properties": [
           "m.profile_zero_reserve_casualty",
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -23152,7 +23152,7 @@
         "properties": [
           "m.profile_zero_reserve_casualty",
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -23188,7 +23188,7 @@
         "properties": [
           "m.profile_zero_reserve_casualty",
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -23222,7 +23222,7 @@
         "damage": 2,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -23256,7 +23256,7 @@
         "damage": 2,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -23290,7 +23290,7 @@
         "damage": 2,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -23324,7 +23324,7 @@
         "damage": 3,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack",
           "m.profile_overheat_supply_alert"
         ]
@@ -23359,7 +23359,7 @@
         "damage": 3,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack",
           "m.profile_overheat_supply_alert"
         ]
@@ -23394,7 +23394,7 @@
         "damage": 3,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack",
           "m.profile_overheat_supply_alert"
         ]
@@ -23635,7 +23635,7 @@
         "properties": [
           "m.shot_variable_hits",
           "m.profile_single_contact_attack",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ],
         "rapid_fire_dice": 1
       },
@@ -23671,7 +23671,7 @@
         "properties": [
           "m.shot_variable_hits",
           "m.profile_single_contact_attack",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ],
         "rapid_fire_dice": 1
       },
@@ -23707,7 +23707,7 @@
         "properties": [
           "m.shot_variable_hits",
           "m.profile_single_contact_attack",
-          "m.alarm_noise"
+          "m.profile_silent_attack"
         ],
         "rapid_fire_dice": 1
       },
@@ -23742,9 +23742,9 @@
         "ammo_target": 6,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ],
         "rapid_fire_dice": 1
@@ -23780,9 +23780,9 @@
         "ammo_target": 6,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ],
         "rapid_fire_dice": 1
@@ -23818,9 +23818,9 @@
         "ammo_target": 6,
         "properties": [
           "m.shot_variable_hits",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ],
         "rapid_fire_dice": 1
@@ -24185,8 +24185,8 @@
         "damage": null,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -24224,8 +24224,8 @@
         "damage": null,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -24263,8 +24263,8 @@
         "damage": null,
         "ammo_target": 5,
         "properties": [
-          "m.supply_reload",
-          "m.alarm_noise",
+          "m.profile_restricted_stock",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -24828,7 +24828,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": "short",
@@ -24862,7 +24862,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": "long",
@@ -24896,7 +24896,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": null,
@@ -25248,7 +25248,7 @@
           "m.property_contact_scenery_throw",
           "m.profile_throw_range",
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": "long",
@@ -25288,7 +25288,7 @@
           "m.property_contact_scenery_throw",
           "m.profile_throw_range",
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ]
       },
       "range_band": null,
@@ -26208,7 +26208,7 @@
           "m.burn_condition_apply",
           "m.area_circle_declare",
           "m.profile_throw_range",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "area_diameter_inches": 3
       },
@@ -26249,7 +26249,7 @@
           "m.burn_condition_apply",
           "m.area_circle_declare",
           "m.profile_throw_range",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "area_diameter_inches": 3
       },
@@ -26516,7 +26516,7 @@
         "source_row": 25,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -26551,7 +26551,7 @@
         "source_row": 25,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -26586,7 +26586,7 @@
         "source_row": 25,
         "properties": [
           "m.profile_zero_reserve_casualty",
-          "m.supply_reload",
+          "m.profile_restricted_stock",
           "m.profile_single_contact_attack"
         ]
       },
@@ -27185,7 +27185,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -27220,7 +27220,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -27255,7 +27255,7 @@
         "ammo_target": 4,
         "properties": [
           "m.profile_single_contact_attack",
-          "m.alarm_noise",
+          "m.profile_silent_attack",
           "m.profile_reserve_bypassing_injury"
         ]
       },
@@ -27400,7 +27400,7 @@
         "properties": [
           "m.property_unstable_on_hit",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -27436,7 +27436,7 @@
         "properties": [
           "m.property_unstable_on_hit",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },
@@ -27472,7 +27472,7 @@
         "properties": [
           "m.property_unstable_on_hit",
           "m.shot_variable_hits",
-          "m.supply_reload"
+          "m.profile_restricted_stock"
         ],
         "rapid_fire_dice": 1
       },

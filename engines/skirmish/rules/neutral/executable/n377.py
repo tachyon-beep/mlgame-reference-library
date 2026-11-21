@@ -29,7 +29,7 @@ def setup(*, board, shuffled, crew_dice, crew_values):
     return {"crews": [deck[:count] for deck, count in zip(decks, counts)],
             "reserves": [deck[count:] for deck, count in zip(decks, counts)],
             "placement": "m.deploy_halves" if board == "open" else "m.tile_deploy",
-            "cards": card_allowance(crew_values, "ranked_departures")}
+            "cards": card_allowance(crew_values, "bystander_collection")}
 
 
 def placement(*, already_placed, side, nearest_edge):

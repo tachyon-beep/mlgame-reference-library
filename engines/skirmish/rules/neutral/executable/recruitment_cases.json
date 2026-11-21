@@ -28,7 +28,8 @@
         "optional_random_max": [
           1,
           0
-        ]
+        ],
+        "chosen_pool": "eligible"
       },
       "suggested_profile": {
         "t.movement_allowance": 5,

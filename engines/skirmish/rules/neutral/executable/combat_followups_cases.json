@@ -1069,7 +1069,6 @@
       "reload_rule": "m.automatic_reload"
     },
     "pages": [
-      9,
       57
     ]
   },
@@ -1089,7 +1088,6 @@
       "reload_rule": "m.automatic_reload"
     },
     "pages": [
-      9,
       57
     ]
   },
@@ -1109,7 +1107,6 @@
       "reload_rule": "m.automatic_reload"
     },
     "pages": [
-      9,
       57
     ]
   },
@@ -1129,7 +1126,6 @@
       "reload_rule": "m.automatic_reload"
     },
     "pages": [
-      9,
       57
     ]
   },
@@ -1149,7 +1145,6 @@
       "reload_rule": "m.automatic_reload"
     },
     "pages": [
-      9,
       57
     ]
   },
@@ -1519,5 +1514,44 @@
     "pages": [
       87
     ]
+  },
+  {
+    "rule": "m.item_mode_example",
+    "pages": [
+      57
+    ],
+    "inputs": {
+      "distance": 10
+    },
+    "expected": {
+      "band": "short",
+      "accuracy": 1,
+      "automatic_miss": false,
+      "strength": 3,
+      "penetration": 0,
+      "damage": 1,
+      "supply_target": 2,
+      "reload_rule": "m.automatic_reload"
+    }
+  },
+  {
+    "rule": "m.item_mode_example",
+    "pages": [
+      9
+    ],
+    "inputs": {
+      "distance": 10,
+      "source_profile": "printed_example"
+    },
+    "expected": {
+      "band": "long",
+      "accuracy": 0,
+      "automatic_miss": false,
+      "strength": 3,
+      "penetration": 0,
+      "damage": 1,
+      "supply_target": 4,
+      "variable_hit_dice": 1
+    }
   }
 ]

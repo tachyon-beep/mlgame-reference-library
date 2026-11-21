@@ -16,7 +16,7 @@ def setup(*, board, qualifying_sides, mode, crew_values, chooser=None, roll_pair
     if "request" in assigned:
         return assigned
     return {**assigned, "board": "m.tile_place" if board=="walled" else "m.terrain_open_board",
-            "deployment": "m.timed_release_deploy", "cards": card_allowance(crew_values, "ranked_departures")}
+            "deployment": "m.timed_release_deploy", "cards": card_allowance(crew_values, "timed_release")}
 
 
 def crews(*, available_attackers, chosen_attackers, shuffled_defenders, attacker_d3, defender_d3):

@@ -8,7 +8,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "environment_crossing"
         }
       },
       "setup": [
@@ -84,7 +84,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "moving_platform"
         }
       }
     },
@@ -141,7 +141,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "rotating_bridge"
         }
       }
     }

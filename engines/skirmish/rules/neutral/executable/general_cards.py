@@ -18,8 +18,8 @@ def extra(actions):
     return {"actions": _count(actions) + 1}
 
 
-def reassign(donor_ready, recipient_activated, distinct):
-    ok = all(map(_flag, (donor_ready, recipient_activated, distinct)))
+def reassign(donor_ready, recipient_activated, distinct, own_activation_opportunity=True):
+    ok = all(map(_flag, (donor_ready, recipient_activated, distinct, own_activation_opportunity)))
     return {"transfer": ok, "replaces_activation": ok}
 
 
@@ -42,9 +42,11 @@ def repellent():
     return {"ignore_stationary_hazard_trigger": True, "expires": "activation_end"}
 
 
-def darkness(gap, sight_attachment=False, vision_gear=False, target_burning=False):
+def darkness(gap, sight_attachment=False, vision_gear=False, target_burning=False, optic_rules=()):
+    """The legacy flags denote the specified obscuration optic and low-light goggles."""
     distance = _distance(gap)
-    if any(map(_flag, (sight_attachment, vision_gear, target_burning))):
+    exempt_optics = {"m.attachment_cover_optic", "m.equipment_low_light_goggles"}
+    if any(map(_flag, (sight_attachment, vision_gear, target_burning))) or exempt_optics.intersection(optic_rules):
         return {"hit_modifier": 0}
     return {"hit_modifier": -2 if distance > 12 else -1 if distance >= 6 else 0}
 
@@ -94,8 +96,8 @@ def prior_shot(previously_targeted_by_friendly):
     return {"automatic_ranged_hit": _flag(previously_targeted_by_friendly)}
 
 
-def supply_restrict(opposing_item):
-    if not _flag(opposing_item):
+def supply_restrict(opposing_item, carried=True, battle_start_after_deployment=True):
+    if not all(map(_flag, (opposing_item, carried, battle_start_after_deployment))):
         return {"eligible": False}
     return {"automatic_reload_trait": False, "cannot_reload_trait": True, "expires": "battle_end"}
 
@@ -174,10 +176,15 @@ def initial_moves(chosen):
 
 
 def carried_hazard(stage, kind, unused, upright_free=False, gap=None, face=None):
-    if kind not in ("area_impact", "area_gas", "area_thermal"):
+    profiles = {"area_impact": "m.profile_catalogue_marker_displacement",
+                "area_gas": "m.profile_catalogue_marker_gas",
+                "area_thermal": "m.profile_catalogue_marker_short_property"}
+    if kind not in profiles:
         raise ValueError("Unknown marker profile")
     if not _flag(unused):
         return {"available": False}
+    if stage == "assign_at_setup":
+        return {"marker_kind": kind, "attack_profile": profiles[kind]}
     if stage == "place":
         if not _flag(upright_free) or _distance(gap) > 1:
             return {"permitted": False}

@@ -7,7 +7,6 @@ from .scenarios import _d3
 
 PREFIX="m.companion_profile_"
 PROFILES={r["id"][len(PREFIX):]:r["parameters"] for r in _records() if r["id"].startswith(PREFIX)}
-SKILLS={"mobility":[1,3,6],"physical":[1,3,6],"contact":[2,3,5],"concealment":[1,3,5],"resolve":[1,3,4]}
 
 
 def profile(key):
@@ -46,7 +45,8 @@ def skill(key,group,die):
     spec=PROFILES[key]
     if group not in (spec["primary"],spec["secondary"]):
         return {"eligible":False}
-    return {"eligible":True,"skill":f"skill.{group}.{SKILLS[group][_d3(die)-1]}"}
+    menu = next(r["parameters"]["d3_by_group"] for r in _records() if r["id"] == "m.companion_skill_access")
+    return {"eligible":True,"skill":menu[group][_d3(die)-1]}
 
 
 def owner_dodge(inches, already_avoided, hit, elect, resolve=None, faces=None):

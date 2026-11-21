@@ -11,7 +11,7 @@ def setup(crew_d3, object_dice, crew_values):
         raise ValueError("Supply two crew rolls and two population dice")
     return {"chosen_sizes": [7 + _d3(d) for d in crew_d3],
             "objects": sum(d6(d) for d in object_dice),
-            "cards": card_allowance(crew_values, "ranked_departures")}
+            "cards": card_allowance(crew_values, "supply_search")}
 
 
 def placement(priority_side, placed, total, edge_distance, other_distance=None):

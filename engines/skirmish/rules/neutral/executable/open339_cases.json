@@ -780,7 +780,7 @@
         200,
         499
       ],
-      "scenario": "central_ambush"
+      "scenario": "open_ambush"
     },
     "expected": {
       "chosen": [
@@ -794,7 +794,8 @@
       "optional_random_max": [
         2,
         0
-      ]
+      ],
+      "chosen_pool": "eligible"
     },
     "pages": [
       339
@@ -807,7 +808,7 @@
         700,
         600
       ],
-      "scenario": "central_ambush"
+      "scenario": "open_ambush"
     },
     "expected": {
       "chosen": [
@@ -821,7 +822,8 @@
       "optional_random_max": [
         0,
         1
-      ]
+      ],
+      "chosen_pool": "eligible"
     },
     "pages": [
       339
@@ -834,7 +836,7 @@
         700,
         799
       ],
-      "scenario": "central_ambush"
+      "scenario": "open_ambush"
     },
     "expected": {
       "chosen": [
@@ -848,7 +850,8 @@
       "optional_random_max": [
         0,
         0
-      ]
+      ],
+      "chosen_pool": "eligible"
     },
     "pages": [
       339

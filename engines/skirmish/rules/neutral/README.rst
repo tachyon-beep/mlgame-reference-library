@@ -5,6 +5,18 @@ Start with `terms.json <terms.json>`_. Its concepts supply the preferred vocabul
 
 For example, an incapacitated unit still occupies the board. Casualty removal takes it off the board. Campaign injury absence prevents participation in a later battle. Flight is another way to leave and can count as a casualty for scenario purposes. These concepts have different effects on recovery eligibility, scoring and roster availability.
 
+Building the reviewed Markdown rulebook
+--------------------------------------
+
+The `Skirmish Rulebook <rulebook/README.md>`_ is generated from the neutral collections. Edit mechanical fields and lookup values in the corresponding rule records. Update the callable procedure and its cases in ``executable/`` when its behavior changes. The `edition outline <rulebook-edition.json>`_ holds chapter order, reviewed discussions, examples and the revision register. Each mechanic has one chapter placement.
+
+From the repository root, regenerate the Markdown and verify a separate clean build::
+
+    python3 rules/neutral/build_rulebook.py
+    python3 rules/neutral/build_rulebook.py --check
+
+Use ``--output DIRECTORY`` for a separate edition. The corpus validator also runs the clean-build comparison. Run ``python3 -m rules.neutral.executable check`` to check the procedures and ``python3 -m rules.neutral.executable replay`` to replay the worked battle.
+
 Playing and querying
 --------------------
 

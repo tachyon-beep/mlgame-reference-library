@@ -516,7 +516,7 @@
           "short_hit_modifier": -1,
           "long_hit_modifier": -2,
           "always_scatter": true,
-          "stray_width": 2
+          "stray_max_distance_from_shot_line_inches": 2
         }
       ]
     }
@@ -3001,6 +3001,54 @@
         {
           "check": "t.resolve",
           "fail": "jump_into_abyss"
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_obscuration",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "window": "cloud_applies",
+      "environment": "industrial",
+      "facts": {
+        "distance_from_shot_line_inches": 2
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "short_hit_modifier": -1,
+          "long_hit_modifier": -2,
+          "always_scatter": true,
+          "stray_max_distance_from_shot_line_inches": 2,
+          "within_stray_distance": true
+        }
+      ]
+    }
+  },
+  {
+    "rule": "m.field_event_obscuration",
+    "pages": [
+      309
+    ],
+    "inputs": {
+      "window": "cloud_applies",
+      "environment": "industrial",
+      "facts": {
+        "distance_from_shot_line_inches": 2.01
+      }
+    },
+    "expected": {
+      "operations": [
+        {
+          "short_hit_modifier": -1,
+          "long_hit_modifier": -2,
+          "always_scatter": true,
+          "stray_max_distance_from_shot_line_inches": 2,
+          "within_stray_distance": false
         }
       ]
     }

@@ -1834,5 +1834,79 @@
     "expected": {
       "allowed": false
     }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "card.p419.r01",
+        "card.p426.r01"
+      ],
+      "count": 1,
+      "chosen_pool": "general",
+      "selection_method": "choose"
+    },
+    "expected": {
+      "request": "choose_cards",
+      "count": 1,
+      "deck": [
+        "card.p419.r01"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "card.p419.r01",
+        "card.p426.r01"
+      ],
+      "count": 1,
+      "chosen_pool": "general",
+      "selection_method": "choose",
+      "chosen": [
+        "card.p419.r01"
+      ]
+    },
+    "expected": {
+      "hand": [
+        "card.p419.r01"
+      ],
+      "remaining_cards": [
+        "card.p426.r01"
+      ]
+    }
+  },
+  {
+    "rule": "m.card_hand",
+    "pages": [
+      326
+    ],
+    "inputs": {
+      "deck": [
+        "card.p419.r01",
+        "card.p426.r01"
+      ],
+      "count": 1,
+      "chosen_pool": "general",
+      "selection_method": "random",
+      "random_draw": [
+        "card.p426.r01"
+      ]
+    },
+    "expected": {
+      "hand": [
+        "card.p426.r01"
+      ],
+      "remaining_cards": [
+        "card.p419.r01"
+      ]
+    }
   }
 ]

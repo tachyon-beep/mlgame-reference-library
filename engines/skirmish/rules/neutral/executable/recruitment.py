@@ -9,7 +9,7 @@ from .walled import card_allowance
 def setup(crew_values):
     profile = next(row["parameters"]["suggested_profile"] for row in _records() if row["id"] == "m.recruit_setup")
     return {"suggested_profile": profile, "chosen_crew_size": [4, 4], "population": 12,
-            "cards": card_allowance(crew_values, "ranked_departures")}
+            "cards": card_allowance(crew_values, "recruitment_contest")}
 
 
 def placement(placed, priority_side, edge_distance, nearest_unit=None, reading=None):

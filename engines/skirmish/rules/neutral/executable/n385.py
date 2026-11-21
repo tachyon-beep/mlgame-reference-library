@@ -28,7 +28,7 @@ def site_setup(*, board, attacker_pool, chosen, shuffled_defenders, starting_val
     if "unresolved" in crews:
         return crews
     return {**crews, "roles": "m.cross_ambush_roles", "board_and_deployment": layouts[board], "first_deployer": "attacker",
-            "cards": card_allowance(starting_values, "ranked_departures")}
+            "cards": card_allowance(starting_values, "landmark_control")}
 
 
 def landmarks(*, sites, pair_gaps):
@@ -110,7 +110,7 @@ def pursuit_setup(*, rows, traversable, attacker_pool, chosen, shuffled_defender
     return {"legal": _flag(traversable) and all(gap == 0 for gap in gaps), "attackers_initially_on_board": [],
             "attacker_entry_pool": crews["attackers"], "defenders": crews["defenders"],
             "trailing_edge": "defending_start_edge", "leading_edge": "opposite_short_edge",
-            "cards": card_allowance(starting_values, "ranked_departures")}
+            "cards": card_allowance(starting_values, "corridor_pursuit")}
 
 
 def advance(*, final_phase, nearest_defender_to_leading, rows, new_row=None, replacement_traversable=None,

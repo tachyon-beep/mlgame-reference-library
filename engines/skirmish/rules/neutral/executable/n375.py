@@ -29,7 +29,7 @@ def setup(*, board, area_ids, attacker_pool, chosen, shuffled_defenders, defende
         raise ValueError("Choose ten eligible attackers")
     return {"roles": "m.cross_ambush_roles", "board_and_deployment": layouts[board], "crews": [selected.copy(), deck[:n_def]],
             "defender_reserve": deck[n_def:], "objectives": {area: "hidden" for area in area_ids},
-            "cards": card_allowance(crew_values, "ranked_departures")}
+            "cards": card_allowance(crew_values, "area_clearance")}
 
 
 def declare(*, round_start, unit_posture, occupies_declared_area, closest_edge_inches, elects):

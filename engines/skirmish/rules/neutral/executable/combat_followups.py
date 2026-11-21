@@ -9,7 +9,7 @@ from .cachebattle import _flag
 from .combat_core import _distance, _indexed
 from .impact import UPRIGHT_FREE, _integer, _posture
 from .rounds import d6
-from .supply import shot_range
+from .profile_catalogue import RULES as CATALOGUE
 
 
 def attach_marked_effect(posture, unit_markers, item_markers, marker, item=None,
@@ -122,9 +122,21 @@ def impact_displacement_trait(strength, damage, hit_result=None, circle_face=Non
             "edge_test": crosses, "fall": fell, "follow_requested": may_follow and _flag(choose_follow)}
 
 
-def item_mode_example(distance):
-    return {**shot_range(distance, long_max_in=24, short_max_in=18, short_accuracy=1, long_accuracy=0),
-            "strength": 3, "penetration": 0, "damage": 1, "supply_target": 2, "reload_rule": "m.automatic_reload"}
+def item_mode_example(distance, source_profile="worked_battle"):
+    profiles = {"worked_battle": "m.profile_catalogue_long_easy_supply",
+                "printed_example": "m.profile_catalogue_long_burst_options"}
+    if source_profile not in profiles:
+        raise ValueError("Choose worked_battle (page 57) or printed_example (page 9)")
+    selected = CATALOGUE[profiles[source_profile]]("standard", distance)
+    row = selected["profile"]
+    result = {"band": selected["range_band"], "accuracy": selected["hit_modifier"],
+              "automatic_miss": selected["range_band"] is None, "strength": row["strength"],
+              "penetration": row["penetration"], "damage": row["damage"], "supply_target": row["ammo_target"]}
+    if source_profile == "printed_example":
+        result["variable_hit_dice"] = row["rapid_fire_dice"]
+    else:
+        result["reload_rule"] = "m.automatic_reload"
+    return result
 
 
 def random_visible_recipient(units, draw_index=None):

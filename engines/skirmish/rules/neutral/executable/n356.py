@@ -35,7 +35,7 @@ def crews(*, eligible_attacking_ranks, randomly_drawn_target, shuffled_other_att
 
 
 def cards(*, crew_values):
-    return card_allowance(crew_values, "central_ambush")
+    return card_allowance(crew_values, "injured_search")
 
 
 def injured_state(*, distance_to_centre, face_down):

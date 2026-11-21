@@ -456,7 +456,7 @@
           "damage": null,
           "supply_threshold": 2,
           "traits": [
-            "silent",
+            "m.profile_silent_attack",
             "template",
             "binding"
           ]

@@ -240,8 +240,8 @@ RULES.update({"m.legacy_event_" + fn.__name__[-2:]: fn for fn in
               (event42, event43, event44, event45, event46, event51, event52, event53, event54)})
 
 
-def event55(*, face, already_barred=False):
-    if _flag(already_barred):
+def event55(*, face=None, already_barred=False, eligible_medical_escort=True):
+    if _flag(already_barred) or not _flag(eligible_medical_escort):
         return {"eligible": False}
     value = d6(face)
     return {"eligible": True, "cost": 0, "recovery": value == 1, "fully_heal": 2 <= value <= 5, "remove_member": value == 6,

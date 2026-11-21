@@ -1026,7 +1026,7 @@
       "eligible_line_members": 3
     },
     "expected": {
-      "legal": null,
+      "legal": false,
       "budget": 1250,
       "minimum": 8,
       "maximum": 12,
@@ -1034,8 +1034,7 @@
       "specialist_cap": 3,
       "starting_standing": 5,
       "starting_wealth": 0,
-      "unspent_lost_if_founded": 5,
-      "request": "support_minimum_reading"
+      "unspent_lost_if_founded": 5
     },
     "pages": [
       324
@@ -1089,7 +1088,8 @@
       "specialist_cap": 3,
       "starting_standing": 5,
       "starting_wealth": 0,
-      "unspent_lost_if_founded": 5
+      "unspent_lost_if_founded": 5,
+      "organizer_override": "count_support_toward_minimum"
     },
     "pages": [
       324
@@ -1452,12 +1452,12 @@
       "pack": "one_day",
       "ranks": {
         "a": "commander",
-        "b": "line",
-        "c": "line",
-        "d": "line",
-        "e": "line",
-        "f": "line",
-        "g": "line"
+        "b": "trainee",
+        "c": "trainee",
+        "d": "trainee",
+        "e": "trainee",
+        "f": "trainee",
+        "g": "trainee"
       },
       "existing_skills": {
         "a": 1,
@@ -1646,7 +1646,7 @@
       "eligible_line_members": 4
     },
     "expected": {
-      "legal": null,
+      "legal": false,
       "budget": 1750,
       "minimum": 10,
       "maximum": 20,
@@ -1654,8 +1654,7 @@
       "specialist_cap": 4,
       "starting_standing": 15,
       "starting_wealth": 0,
-      "unspent_lost_if_founded": 5,
-      "request": "support_minimum_reading"
+      "unspent_lost_if_founded": 5
     },
     "pages": [
       324
@@ -1709,7 +1708,8 @@
       "specialist_cap": 4,
       "starting_standing": 15,
       "starting_wealth": 0,
-      "unspent_lost_if_founded": 5
+      "unspent_lost_if_founded": 5,
+      "organizer_override": "count_support_toward_minimum"
     },
     "pages": [
       324
@@ -2069,12 +2069,12 @@
       "pack": "two_day",
       "ranks": {
         "a": "commander",
-        "b": "line",
-        "c": "line",
-        "d": "line",
-        "e": "line",
-        "f": "line",
-        "g": "line"
+        "b": "trainee",
+        "c": "trainee",
+        "d": "trainee",
+        "e": "trainee",
+        "f": "trainee",
+        "g": "trainee"
       },
       "existing_skills": {
         "a": 1,
@@ -4419,5 +4419,179 @@
         }
       ]
     }
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "u": "line"
+      },
+      "existing_skills": {
+        "u": 0
+      },
+      "allocations": {
+        "u": [
+          "primary"
+        ]
+      },
+      "increase_recipients": []
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [
+        "u"
+      ],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "u": "t.line_member"
+      },
+      "existing_skills": {
+        "u": 0
+      },
+      "allocations": {},
+      "increase_recipients": [
+        "u"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "u": "support"
+      },
+      "existing_skills": {
+        "u": 0
+      },
+      "allocations": {},
+      "increase_recipients": [
+        "u"
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "u": "hire"
+      },
+      "existing_skills": {
+        "u": 0
+      },
+      "allocations": {
+        "u": [
+          "primary"
+        ]
+      },
+      "increase_recipients": []
+    },
+    "expected": {
+      "legal": false,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [
+        "u"
+      ],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_example_advances",
+    "inputs": {
+      "pack": "two_day",
+      "ranks": {
+        "u": "t.specialist"
+      },
+      "existing_skills": {
+        "u": 0
+      },
+      "allocations": {
+        "u": [
+          "primary"
+        ]
+      },
+      "increase_recipients": [
+        "u"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "primary_limit": 5,
+      "increase_limit": 3,
+      "over_unit_limit": [],
+      "rating_change": 0
+    },
+    "pages": [
+      324
+    ]
+  },
+  {
+    "rule": "m.event_top_tie",
+    "inputs": {
+      "standings": {
+        "a": {
+          "points": 4,
+          "standing": 2,
+          "wealth": 5,
+          "territory": 1
+        },
+        "b": {
+          "points": 4,
+          "standing": 2,
+          "wealth": 5,
+          "territory": 8
+        }
+      }
+    },
+    "expected": {
+      "rank_groups": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "winner": null,
+      "unresolved": "all_tiebreaks_equal"
+    },
+    "pages": [
+      323
+    ]
   }
 ]

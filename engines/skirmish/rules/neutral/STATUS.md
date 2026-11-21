@@ -2,7 +2,9 @@
 
 ## Migration and independent review complete
 
-The [chapter ledgers](review-data/chapters/README.md) account for all 490 physical PDF pages in 8,102 source dispositions. All eleven parts have signed off, and every executable mechanic has a chapter mapping. The corpus has 149 terms, 63 relationships and 2,386 executable mechanics. The validator reports 2,042 unqualified mechanical passes and 344 qualifications for source ambiguities. Every record passed its neutral-wording check. All 11,383 executable fixtures passed, including the checks covering 217 tactical-card entries.
+The [reviewed Markdown rulebook](rulebook/README.md) now rebuilds from the corpus. The [integration report](review-data/rulebook-chapter-review.md) records the source review and regeneration comparison.
+
+The [chapter ledgers](review-data/chapters/README.md) account for all 490 physical PDF pages in 8,102 source dispositions. All eleven parts have signed off, and every executable mechanic has a chapter mapping. The corpus has 149 terms, 63 relationships and 2,388 executable mechanics. The validator reports 2,044 unqualified mechanical passes and 344 qualifications for source ambiguities. Every record passed its neutral-wording check. All 11,478 executable fixtures passed, including the checks covering 217 tactical-card entries.
 
 Three fresh reviewers drew 54 source locations independently after chapter signoff. They checked 19 full pages and 35 individual paragraphs. One paragraph draw fell on a page containing only a profile table, so the reviewer inspected all 40 profiles there. The reviewers recorded their seeds, source locations, rule IDs, test inputs and results in the [spot-check reports](review-data/spot-checks/README.md).
 

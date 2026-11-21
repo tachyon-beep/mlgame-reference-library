@@ -172,5 +172,39 @@
     "pages": [
       462
     ]
+  },
+  {
+    "rule": "m.legacy_dark_rewards",
+    "inputs": {
+      "participants": [
+        "a",
+        "b"
+      ],
+      "removed_enemy_counts": {
+        "a": 3
+      },
+      "active_sides": [
+        true,
+        false
+      ],
+      "monster_removals": [
+        2,
+        0
+      ],
+      "moderated": true
+    },
+    "expected": {
+      "experience": {
+        "a": 2,
+        "b": 1
+      },
+      "standing": [
+        5,
+        1
+      ]
+    },
+    "pages": [
+      462
+    ]
   }
 ]

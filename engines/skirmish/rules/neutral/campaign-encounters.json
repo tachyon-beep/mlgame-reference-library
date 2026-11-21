@@ -29,7 +29,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "witnessed_removal"
         }
       }
     },
@@ -61,7 +61,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "quick_raid"
         }
       }
     },
@@ -93,7 +93,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "area_clearance"
         }
       }
     },
@@ -126,7 +126,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "bystander_collection"
         }
       }
     },
@@ -154,7 +154,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "recruitment_contest"
         }
       }
     },
@@ -181,7 +181,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "supply_search"
         }
       }
     },
@@ -217,7 +217,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "timed_release"
         }
       }
     },
@@ -245,7 +245,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "landmark_control"
         }
       }
     },
@@ -275,7 +275,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "corridor_pursuit"
         }
       }
     },
@@ -308,7 +308,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "breach_creation"
         }
       }
     },
@@ -338,7 +338,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "offering_contest"
         }
       }
     },
@@ -365,7 +365,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "close_engagement"
         }
       }
     }

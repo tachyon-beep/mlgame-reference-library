@@ -656,7 +656,7 @@
         "end_round": "D3",
         "maximum_battles": 1
       },
-      "description": "For one battle this week include the page 272 creature with forward deployment. Between setup steps seven and eight roll D3. Remove it during that round\u2019s final phase. Cards, weekly events and similar effects cannot remove it earlier."
+      "description": "For one battle this week include the page 272 creature with forward deployment. Between setup steps seven and eight roll D3. Remove it during that round’s final phase. Cards, weekly events and similar effects cannot remove it earlier."
     }
   },
   {
@@ -681,7 +681,7 @@
         "end_round": "D3",
         "maximum_battles": 1
       },
-      "description": "For one battle this week include the page 272 creature with forward deployment. Between setup steps seven and eight roll D3. Remove it during that round\u2019s final phase. Cards, weekly events and similar effects cannot remove it earlier."
+      "description": "For one battle this week include the page 272 creature with forward deployment. Between setup steps seven and eight roll D3. Remove it during that round’s final phase. Cards, weekly events and similar effects cannot remove it earlier."
     }
   },
   {
@@ -923,7 +923,16 @@
     "expected": {
       "permitted": true,
       "total": 11,
-      "table_rule": "m.assistance_table_founding"
+      "table_rule": "m.assistance_table_founding",
+      "selected_row": {
+        "minimum": 11,
+        "maximum": 12,
+        "outcome": "training",
+        "parameters": {
+          "rule": "m.assistance_training"
+        },
+        "description": "Choose D3+1 members to gain D6 experience each."
+      }
     }
   },
   {
@@ -1030,6 +1039,410 @@
       "controller": "moderator",
       "activate": [
         "x"
+      ],
+      "profile": "m.crowd_profile"
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_roll",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "template": "ordinary",
+      "table": "independent",
+      "own_rating": 100,
+      "other_ratings": [
+        110,
+        120,
+        100
+      ],
+      "faces": [
+        3,
+        4
+      ],
+      "restricted": true
+    },
+    "expected": {
+      "permitted": true,
+      "total": 9,
+      "table_rule": "m.assistance_table_independent",
+      "selected_row": {
+        "minimum": 9,
+        "maximum": 10,
+        "outcome": "new_member",
+        "parameters": {
+          "ordinary_roles": [
+            "trainee",
+            "line"
+          ],
+          "roster_109": "line_contractor",
+          "kit_limit": 60
+        },
+        "description": "Add a free trainee or line member to an ordinary roster, or a line contractor to the configurable roster. Give it up to 60 in kit from its own list."
+      }
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_roll",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "template": "ordinary",
+      "table": "founding",
+      "own_rating": 100,
+      "other_ratings": [
+        110,
+        120,
+        100
+      ],
+      "faces": [
+        3,
+        4
+      ],
+      "restricted": true
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_roll",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "template": "roster_109",
+      "table": "founding",
+      "own_rating": 100,
+      "other_ratings": [
+        110,
+        120,
+        100
+      ],
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_roll",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "template": "roster_109",
+      "table": "independent",
+      "own_rating": 100,
+      "other_ratings": [
+        110,
+        120,
+        100
+      ],
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "total": 9,
+      "table_rule": "m.assistance_table_independent",
+      "selected_row": {
+        "minimum": 9,
+        "maximum": 10,
+        "outcome": "new_member",
+        "parameters": {
+          "ordinary_roles": [
+            "trainee",
+            "line"
+          ],
+          "roster_109": "line_contractor",
+          "kit_limit": 60
+        },
+        "description": "Add a free trainee or line member to an ordinary roster, or a line contractor to the configurable roster. Give it up to 60 in kit from its own list."
+      }
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_roll",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "template": "roster_131",
+      "table": "hybrid",
+      "own_rating": 100,
+      "other_ratings": [
+        110,
+        120,
+        100
+      ],
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "total": 9,
+      "table_rule": "m.assistance_table_hybrid",
+      "selected_row": {
+        "minimum": 9,
+        "maximum": 10,
+        "outcome": "random_skill",
+        "parameters": {
+          "member_count": 1,
+          "groups": [
+            "primary",
+            "secondary"
+          ]
+        },
+        "description": "A chosen member gains a random skill from a primary or secondary group."
+      }
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_roll",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "template": "roster_132",
+      "table": "hybrid",
+      "own_rating": 100,
+      "other_ratings": [
+        110,
+        120,
+        100
+      ],
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "total": 9,
+      "table_rule": "m.assistance_table_hybrid",
+      "selected_row": {
+        "minimum": 9,
+        "maximum": 10,
+        "outcome": "random_skill",
+        "parameters": {
+          "member_count": 1,
+          "groups": [
+            "primary",
+            "secondary"
+          ]
+        },
+        "description": "A chosen member gains a random skill from a primary or secondary group."
+      }
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_roll",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "template": "roster_125",
+      "table": "ritual",
+      "own_rating": 100,
+      "other_ratings": [
+        110,
+        120,
+        100
+      ],
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "total": 9,
+      "table_rule": "m.assistance_table_ritual",
+      "selected_row": {
+        "minimum": 9,
+        "maximum": 10,
+        "outcome": "multiple_recruits",
+        "parameters": {
+          "rule": "m.assistance_extra_recruits"
+        },
+        "description": "Add up to three unequipped line members of the correct template role. Each rolls one lasting injury for each recruit beyond the first."
+      }
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_roll",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "template": "roster_122",
+      "table": "ritual",
+      "own_rating": 100,
+      "other_ratings": [
+        110,
+        120,
+        100
+      ],
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "total": 9,
+      "table_rule": "m.assistance_table_ritual",
+      "selected_row": {
+        "minimum": 9,
+        "maximum": 10,
+        "outcome": "multiple_recruits",
+        "parameters": {
+          "rule": "m.assistance_extra_recruits"
+        },
+        "description": "Add up to three unequipped line members of the correct template role. Each rolls one lasting injury for each recruit beyond the first."
+      }
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_roll",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "template": "roster_119",
+      "table": "ritual",
+      "own_rating": 100,
+      "other_ratings": [
+        110,
+        120,
+        100
+      ],
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "total": 9,
+      "table_rule": "m.assistance_table_ritual",
+      "selected_row": {
+        "minimum": 9,
+        "maximum": 10,
+        "outcome": "multiple_recruits",
+        "parameters": {
+          "rule": "m.assistance_extra_recruits"
+        },
+        "description": "Add up to three unequipped line members of the correct template role. Each rolls one lasting injury for each recruit beyond the first."
+      }
+    }
+  },
+  {
+    "rule": "m.campaign_assistance_roll",
+    "pages": [
+      263
+    ],
+    "inputs": {
+      "template": "ordinary",
+      "table": "founding",
+      "own_rating": 100,
+      "other_ratings": [
+        110,
+        120,
+        100
+      ],
+      "faces": [
+        3,
+        4
+      ],
+      "enabled": false
+    },
+    "expected": {
+      "permitted": false
+    }
+  },
+  {
+    "rule": "m.assistance_moderator_force",
+    "pages": [
+      266
+    ],
+    "inputs": {
+      "kind": "external_creature",
+      "unit_ids": [
+        "u"
+      ],
+      "end_phase": false
+    },
+    "expected": {
+      "controller": "moderator",
+      "activate": [],
+      "profile": "moderator_selected"
+    }
+  },
+  {
+    "rule": "m.assistance_moderator_force",
+    "pages": [
+      266
+    ],
+    "inputs": {
+      "kind": "external_creature",
+      "unit_ids": [
+        "u"
+      ],
+      "end_phase": true
+    },
+    "expected": {
+      "controller": "moderator",
+      "activate": [
+        "u"
+      ],
+      "profile": "moderator_selected"
+    }
+  },
+  {
+    "rule": "m.assistance_moderator_force",
+    "pages": [
+      266
+    ],
+    "inputs": {
+      "kind": "bystander",
+      "unit_ids": [
+        "u"
+      ],
+      "end_phase": false
+    },
+    "expected": {
+      "controller": "moderator",
+      "activate": [],
+      "profile": "m.crowd_profile"
+    }
+  },
+  {
+    "rule": "m.assistance_moderator_force",
+    "pages": [
+      266
+    ],
+    "inputs": {
+      "kind": "bystander",
+      "unit_ids": [
+        "u"
+      ],
+      "end_phase": true
+    },
+    "expected": {
+      "controller": "moderator",
+      "activate": [
+        "u"
       ],
       "profile": "m.crowd_profile"
     }

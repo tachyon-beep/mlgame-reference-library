@@ -1537,5 +1537,17 @@
     "pages": [
       461
     ]
+  },
+  {
+    "rule": "m.legacy_event_55",
+    "inputs": {
+      "eligible_medical_escort": false
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      461
+    ]
   }
 ]

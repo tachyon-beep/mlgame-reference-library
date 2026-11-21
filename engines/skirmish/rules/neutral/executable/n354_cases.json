@@ -101,7 +101,8 @@
         "optional_random_max": [
           0,
           1
-        ]
+        ],
+        "chosen_pool": "eligible"
       },
       "board_rule": "m.tile_place",
       "deployment_rule": "m.tile_deploy"
@@ -212,7 +213,8 @@
         "optional_random_max": [
           0,
           1
-        ]
+        ],
+        "chosen_pool": "eligible"
       },
       "board_rule": "m.terrain_open_board",
       "deployment_rule": "m.deploy_halves"

@@ -137,9 +137,12 @@ def supply_reload(profiles, selected, posture, supply_target, dice, stock="ordin
     if posture not in {"t.upright_free", "t.upright_engaged", "t.suppressed", "t.incapacitated"}:
         raise ValueError("Unknown posture for an on-board carrier")
     current = profiles[selected]
+    # With shared ammunition a check on a different mode can deplete this
+    # one without crossing it off (p44). Independent components cannot do so.
+    shared_modes = len(profiles) > 1 and not independent
+    ordinary_reload = current == "depleted" and (stock != "restricted" or shared_modes)
     eligible = (posture in {"t.upright_free", "t.suppressed"}
-                and (current == "depleted" or (current == "restricted_empty" and ignore_restriction))
-                and (stock != "restricted" or ignore_restriction))
+                and (ordinary_reload or (current in {"depleted", "restricted_empty"} and ignore_restriction)))
     if not eligible:
         if dice != []:
             raise ValueError("An unavailable reload cannot consume dice")
@@ -165,6 +168,11 @@ def supply_reload(profiles, selected, posture, supply_target, dice, stock="ordin
 def profile_independent_supply(profiles, selected, supply_target, dice, stock="ordinary", modifier=0):
     """p85. Attack-side check of one component. For a reload use supply_reload(independent=True)."""
     return supply_check(profiles, selected, supply_target, dice, stock, modifier, independent=True)
+
+
+def profile_restricted_stock(profiles, selected, supply_target, dice, modifier=0, independent=False):
+    """A failed check crosses off this mode. Shared alternatives still require a reload."""
+    return supply_check(profiles, selected, supply_target, dice, "restricted", modifier, independent)
 
 
 def profile_expendable_stock(profiles, selected, independent=False):
@@ -282,6 +290,7 @@ RULES = {
     "m.supply_reload": supply_reload,
     "m.profile_independent_supply": profile_independent_supply,
     "m.profile_expendable_stock": profile_expendable_stock,
+    "m.profile_restricted_stock": profile_restricted_stock,
     "m.shot_variable_hits": shot_variable_hits,
     "m.shot_split": shot_split,
     "m.profile_throw_range": profile_throw_range,

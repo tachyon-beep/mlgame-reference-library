@@ -127,7 +127,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "moving_cargo"
         },
         "m.defender_withdraw_override": {
           "encounter": "moving_objective"
@@ -192,7 +192,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "vault_entry"
         }
       },
       "setup": [
@@ -288,7 +288,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "ranked_departures"
+          "scenario": "concealed_unit"
         }
       },
       "setup": [
@@ -322,7 +322,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "protected_unit"
+          "scenario": "designated_commander"
         }
       },
       "setup": [
@@ -352,7 +352,7 @@
       ],
       "arguments": {
         "m.tile_ranked_cards": {
-          "scenario": "protected_unit"
+          "scenario": "hazard_course"
         }
       },
       "setup": [

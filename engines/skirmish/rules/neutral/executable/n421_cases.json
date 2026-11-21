@@ -1618,5 +1618,57 @@
     "pages": [
       422
     ]
+  },
+  {
+    "rule": "m.card_attach_throw",
+    "inputs": {
+      "deployment_step": 7,
+      "friendly": true,
+      "selected_unit": "x"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_attach_throw",
+    "inputs": {
+      "deployment_step": 8,
+      "friendly": true,
+      "selected_unit": "x"
+    },
+    "expected": {
+      "attached_to": "x",
+      "until": "battle_end",
+      "profile": {
+        "long_range_strength_multiple": 3,
+        "strength": 2,
+        "penetration": -1,
+        "damage": 1,
+        "supply_target": 4,
+        "concussive": true,
+        "thrown": true
+      }
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_attach_throw",
+    "inputs": {
+      "deployment_step": 8,
+      "friendly": false,
+      "selected_unit": "x"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      421
+    ]
   }
 ]

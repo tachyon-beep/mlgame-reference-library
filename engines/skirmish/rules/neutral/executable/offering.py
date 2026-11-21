@@ -15,7 +15,7 @@ def setup(eligible_attackers, chosen, shuffled_defenders, defender_d3, crew_valu
     if len(attackers) != 10 or not set(attackers) <= set(pool):
         raise ValueError("Choose ten eligible attackers")
     return {"crews": [attackers, deck[:required]], "defender_reserve": deck[required:],
-            "cards": card_allowance(crew_values, "ranked_departures")}
+            "cards": card_allowance(crew_values, "offering_contest")}
 
 
 def retained():

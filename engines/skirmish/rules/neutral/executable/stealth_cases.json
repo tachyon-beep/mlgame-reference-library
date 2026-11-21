@@ -1125,5 +1125,65 @@
     "pages": [
       328
     ]
+  },
+  {
+    "rule": "m.profile_silent_attack",
+    "pages": [
+      88,
+      328
+    ],
+    "inputs": {
+      "sentry_encounter": true,
+      "darkness": true,
+      "concealed": true
+    },
+    "expected": {
+      "noise": {
+        "raise_alarm": false,
+        "dice_used": 0
+      },
+      "replace_concealment_with_revealed": false
+    }
+  },
+  {
+    "rule": "m.profile_silent_attack",
+    "pages": [
+      88,
+      328
+    ],
+    "inputs": {
+      "sentry_encounter": true,
+      "darkness": true,
+      "concealed": true,
+      "silent": false,
+      "strength": 3,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "noise": {
+        "raise_alarm": true,
+        "total": 10,
+        "dice_used": 2
+      },
+      "replace_concealment_with_revealed": true
+    }
+  },
+  {
+    "rule": "m.profile_silent_attack",
+    "pages": [
+      88
+    ],
+    "inputs": {
+      "sentry_encounter": false,
+      "darkness": false,
+      "concealed": false
+    },
+    "expected": {
+      "noise": null,
+      "replace_concealment_with_revealed": false
+    }
   }
 ]

@@ -2333,7 +2333,7 @@
   },
   "m.item_mode_example": {
     "57": "Lasgun (profile values)",
-    "9": "Weapon Profiles (field definitions)"
+    "9": "Weapon Profiles (sample row)"
   },
   "m.jump_down": {
     "28": "Jumping Down"
@@ -3297,11 +3297,19 @@
     "48": "Damage ‘-’ Weapons",
     "89": "Toxin"
   },
+  "m.profile_restricted_stock": {
+    "44": "Ammo Checks",
+    "88": "Scarce"
+  },
   "m.profile_shield_disruption": {
     "88": "Shield Breaker"
   },
   "m.profile_sight_blocking_cloud": {
     "88": "Smoke"
+  },
+  "m.profile_silent_attack": {
+    "88": "Silent",
+    "328": "Raising the Alarm"
   },
   "m.profile_single_contact_attack": {
     "88": "Sidearm"

@@ -327,5 +327,18 @@
     "pages": [
       465
     ]
+  },
+  {
+    "rule": "m.legacy_hunt_experience",
+    "inputs": {
+      "destroyed_marker": false
+    },
+    "expected": {
+      "known_bonus": 0,
+      "unresolved": "participation_award_amount"
+    },
+    "pages": [
+      465
+    ]
   }
 ]

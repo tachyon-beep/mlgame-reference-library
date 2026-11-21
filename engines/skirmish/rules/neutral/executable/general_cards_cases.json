@@ -731,5 +731,162 @@
       "carrier_position": "discard",
       "profile": "area_impact"
     }
+  },
+  {
+    "rule": "m.card_empty_weapon",
+    "inputs": {
+      "opposing": true,
+      "ranged_attack_completed": false
+    },
+    "expected": {
+      "deplete_used_item": false
+    },
+    "pages": [
+      419
+    ]
+  },
+  {
+    "rule": "m.card_readiness_transfer",
+    "inputs": {
+      "donor_ready": true,
+      "recipient_activated": true,
+      "distinct": true,
+      "own_activation_opportunity": false
+    },
+    "expected": {
+      "transfer": false,
+      "replaces_activation": false
+    },
+    "pages": [
+      419
+    ]
+  },
+  {
+    "rule": "m.card_darkness_range",
+    "inputs": {
+      "gap": 13,
+      "optic_rules": [
+        "m.attachment_cover_optic"
+      ]
+    },
+    "expected": {
+      "hit_modifier": 0
+    },
+    "pages": [
+      419
+    ]
+  },
+  {
+    "rule": "m.card_darkness_range",
+    "inputs": {
+      "gap": 13,
+      "optic_rules": [
+        "m.equipment_low_light_goggles"
+      ]
+    },
+    "expected": {
+      "hit_modifier": 0
+    },
+    "pages": [
+      419
+    ]
+  },
+  {
+    "rule": "m.card_darkness_range",
+    "inputs": {
+      "gap": 13,
+      "optic_rules": [
+        "m.attachment_range_substitute"
+      ]
+    },
+    "expected": {
+      "hit_modifier": -2
+    },
+    "pages": [
+      419
+    ]
+  },
+  {
+    "rule": "m.card_supply_restriction",
+    "inputs": {
+      "opposing_item": true,
+      "carried": false
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      420
+    ]
+  },
+  {
+    "rule": "m.card_supply_restriction",
+    "inputs": {
+      "opposing_item": true,
+      "battle_start_after_deployment": false
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      420
+    ]
+  },
+  {
+    "rule": "m.card_supply_restriction",
+    "inputs": {
+      "opposing_item": false
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      420
+    ]
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "inputs": {
+      "stage": "assign_at_setup",
+      "kind": "area_impact",
+      "unused": true
+    },
+    "expected": {
+      "marker_kind": "area_impact",
+      "attack_profile": "m.profile_catalogue_marker_displacement"
+    },
+    "pages": [
+      420
+    ]
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "inputs": {
+      "stage": "assign_at_setup",
+      "kind": "area_thermal",
+      "unused": true
+    },
+    "expected": {
+      "marker_kind": "area_thermal",
+      "attack_profile": "m.profile_catalogue_marker_short_property"
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "inputs": {
+      "stage": "assign_at_setup",
+      "kind": "area_gas",
+      "unused": true
+    },
+    "expected": {
+      "marker_kind": "area_gas",
+      "attack_profile": "m.profile_catalogue_marker_gas"
+    },
+    "pages": [
+      430
+    ]
   }
 ]

@@ -8,8 +8,10 @@ import re
 import sys
 
 if __package__:
+    from .build_rulebook import check_build
     from .build_review import review_files
 else:
+    from build_rulebook import check_build
     from build_review import review_files
 
 
@@ -94,6 +96,7 @@ def check_profile_catalogue(mechanics):
               "long_hit_modifier", "strength", "penetration", "damage", "ammo_target", "properties"}
     printed_counts = {55: 29, 56: 11, 57: 40, 58: 33, 59: 37, 60: 10, 61: 36, 63: 22, 64: 41, 65: 32}
     rows_by_page = {}
+    reviewed_traits = Counter()
     for key, rule in mechanics.items():
         if not key.startswith("m.profile_catalogue_"):
             continue
@@ -108,6 +111,12 @@ def check_profile_catalogue(mechanics):
             seen.add(ordinal)
             require(isinstance(row["properties"], list) and all(prop in mechanics for prop in row["properties"]),
                     f"Unknown profile property for {key} / {mode}")
+            require(not {"m.supply_reload", "m.alarm_noise"}.intersection(row["properties"]),
+                    f"Profile uses a general procedure as its restricted or silent trait: {key} / {mode}")
+            reviewed_traits.update(row["properties"])
+    require(reviewed_traits["m.profile_restricted_stock"] == 52 and
+            reviewed_traits["m.profile_silent_attack"] == 15,
+            "Restricted-stock or quiet profile count differs from the source tables")
     for page, count in printed_counts.items():
         require(rows_by_page.get(page) == set(range(1, count + 1)), f"Incomplete profile table on page {page}")
 
@@ -422,6 +431,7 @@ def main():
     for filename, expected in review_files(dict(mechanics=mechanics, terms=terms, relationships=relations)).items():
         require((HERE / filename).read_bytes() == expected.encode("utf-8"),
                 f"{filename} is stale. Run python3 rules/neutral/build_review.py")
+    check_build(HERE / "rulebook")
     counts = Counter(v["mechanical"] for v in audit.values())
     print(f"{len(terms)} terms, {len(relations)} relationships, {len(mechanics)} mechanics. "
           f"{counts['pass']} mechanical passes, {counts['source_ambiguity']} qualified, "

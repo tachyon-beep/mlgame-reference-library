@@ -146,7 +146,8 @@
         "optional_random_max": [
           0,
           2
-        ]
+        ],
+        "chosen_pool": "eligible"
       }
     },
     "pages": [

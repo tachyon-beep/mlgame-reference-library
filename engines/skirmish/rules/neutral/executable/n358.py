@@ -15,7 +15,7 @@ def setup(*, board, available, chosen, crew_values):
     return {"starting_crews": [list(crew) for crew in chosen],
             "board_rule": "m.tile_place" if board == "walled" else "m.terrain_open_board",
             "deployment_rule": "m.tile_deploy" if board == "walled" else "m.deploy_halves",
-            **card_allowance(crew_values, "ranked_departures")}
+            **card_allowance(crew_values, "concealed_unit")}
 
 
 def reveal(*, module_active, already_revealed, wound_from_weapon_hit, damage_is_dash, die=None):

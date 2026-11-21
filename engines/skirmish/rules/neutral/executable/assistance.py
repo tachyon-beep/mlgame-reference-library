@@ -28,7 +28,8 @@ def roll(template, table, own_rating, other_ratings, faces, enabled=True, restri
         raise ValueError("Supply two dice")
     advantage=min(3,sum(_count(n)>_count(own_rating) for n in other_ratings))
     total=sum(map(d6,faces))+advantage
-    return {"permitted":True,"total":total,"table_rule":"m.assistance_table_"+table}
+    return {"permitted":True,"total":total,"table_rule":"m.assistance_table_"+table,
+            "selected_row":lookup(table)(total)}
 
 
 def lookup(table):
@@ -76,7 +77,7 @@ def hired_flight(command,faces):
     return {"leave_board":not characteristic("t.command",command,faces)["passed"]}
 
 
-def moderator_force(kind, unit_ids, end_phase, budget=None, chosen_skills=()):
+def moderator_force(kind, unit_ids, end_phase=False, budget=None, chosen_skills=()):
     ids=_unit_ids(unit_ids)
     if kind=="auxiliary_side":
         return {"independent_build":True,"budget":_count(budget),"members":ids,"skills":list(chosen_skills)}

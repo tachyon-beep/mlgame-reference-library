@@ -11,7 +11,7 @@ def setup(*, crew_size_dice, shuffled_eligible, crew_values):
         raise ValueError("supply a crew die and shuffled eligible deck per side")
     sizes = [_d3(die) + 4 for die in crew_size_dice]
     decks = [_unit_ids(deck) for deck in shuffled_eligible]
-    hands = card_allowance(crew_values, "ranked_departures")
+    hands = card_allowance(crew_values, "crowded_board")
     if any(len(deck) < size for deck, size in zip(decks, sizes)):
         return {"unresolved": "insufficient_eligible_cards", "requested_sizes": sizes}
     return {"crews": [deck[:size] for deck, size in zip(decks, sizes)], "cards": hands,

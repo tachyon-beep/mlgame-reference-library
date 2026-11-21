@@ -5,7 +5,7 @@ observations and results of requested checks as named facts at the indicated win
 An environment-specific transition may replace another transition by name.
 """
 from copy import deepcopy
-from .ambush import _count
+from .ambush import _count, _distance
 from .cachebattle import _flag
 from .checks import _records
 from .rounds import d6
@@ -67,6 +67,10 @@ def transition(key):
                 continue
             if all(facts.get(name)==value for name,value in row.get("when",{}).items()):
                 operation = deepcopy(row["emit"])
+                if "stray_max_distance_from_shot_line_inches" in operation and "distance_from_shot_line_inches" in facts:
+                    operation["within_stray_distance"] = (
+                        _distance(facts["distance_from_shot_line_inches"]) <= operation["stray_max_distance_from_shot_line_inches"]
+                    )
                 if legacy_plant_prompt and "panic_check" in operation:
                     operation["nerve_test"] = operation.pop("panic_check")
                 ops.append(operation)

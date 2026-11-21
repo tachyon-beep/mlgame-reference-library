@@ -40,18 +40,29 @@ def deployment(attacker, gap_to_approach, nearest_placed=None):
     return {"legal": gap > 12 and (nearest_placed is None or _distance(nearest_placed) > 3)}
 
 
-def gate(invalid_code, face=None):
+def gate(invalid_code, face=None, *, at_control=True, previously_used_action=False,
+         attacker=True, slots_remaining=1):
+    if (not _flag(attacker) or _count(slots_remaining) < 1 or not _flag(at_control)
+            or _flag(previously_used_action)):
+        return {"eligible": False}
     if _flag(invalid_code):
         return {"opened": False, "force_required": True}
     opened = d6(face) >= 2
     return {"opened": opened, "force_required": not opened}
 
 
-def arrivals(round_number, shuffled, face=None):
+def arrivals(round_number, shuffled, face=None, *, final_phase_end=True, placements=None):
     deck = _unit_ids(shuffled)
     if _count(round_number) == 0:
         raise ValueError("Round number starts at one")
-    size = _d3(face) if round_number >= 3 and deck else 0
+    size = _d3(face) if _flag(final_phase_end) and round_number >= 3 and deck else 0
+    if placements is not None:
+        if set(placements) != set(deck[:size]):
+            raise ValueError("Supply a placement for each drawn defender")
+        for pos in placements.values():
+            if not _flag(pos["on_edge"]) or (pos["enemy_distance"] is not None
+                                               and _distance(pos["enemy_distance"]) <= 6):
+                raise ValueError("Place reserves on an edge more than six inches from enemies")
     return {"arrivals": deck[:size], "reserve": deck[size:], "placer": "defender" if size else None}
 
 

@@ -216,7 +216,7 @@
           "damage": null,
           "ammo_target": 6,
           "properties": [
-            "limited_supply",
+            "m.profile_restricted_stock",
             "binding"
           ]
         }
@@ -1028,6 +1028,245 @@
     "expected": {
       "eligible": true,
       "has_property": false
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "prestige",
+      "group": "mobility",
+      "die": 1
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.mobility.1"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "prestige",
+      "group": "mobility",
+      "die": 2
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.mobility.3"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "prestige",
+      "group": "mobility",
+      "die": 3
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.mobility.6"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "counter_guard",
+      "group": "physical",
+      "die": 1
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.physical.1"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "counter_guard",
+      "group": "physical",
+      "die": 2
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.physical.3"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "counter_guard",
+      "group": "physical",
+      "die": 3
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.physical.6"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "guard",
+      "group": "contact",
+      "die": 1
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.contact.2"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "guard",
+      "group": "contact",
+      "die": 2
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.contact.3"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "guard",
+      "group": "contact",
+      "die": 3
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.contact.5"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "sensor",
+      "group": "concealment",
+      "die": 1
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.concealment.1"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "sensor",
+      "group": "concealment",
+      "die": 2
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.concealment.3"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "sensor",
+      "group": "concealment",
+      "die": 3
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.concealment.5"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "charging_bird",
+      "group": "resolve",
+      "die": 1
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.resolve.1"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "charging_bird",
+      "group": "resolve",
+      "die": 2
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.resolve.3"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "charging_bird",
+      "group": "resolve",
+      "die": 3
+    },
+    "expected": {
+      "eligible": true,
+      "skill": "skill.resolve.4"
+    }
+  },
+  {
+    "rule": "m.companion_skill_access",
+    "pages": [
+      255
+    ],
+    "inputs": {
+      "key": "sensor",
+      "group": "resolve",
+      "die": 2
+    },
+    "expected": {
+      "eligible": false
     }
   }
 ]

@@ -40,7 +40,7 @@ def _support_bonus(neighbours):
 
 def panic_nearby(*, event, friendly, distance, immune, already_panicked, composure,
                  neighbours, dice=None, modifier=0):
-    """Apply one casualty/incapacitation event to one observer, in any posture."""
+    """Use the legal measured distance to the friendly casualty, regardless of facing or sight."""
     applies = friendly and _close(distance) and event in ("incapacitation", "casualty") and not immune
     if not applies:
         return {"tested": False, "panicked": already_panicked, "newly_panicked": False}

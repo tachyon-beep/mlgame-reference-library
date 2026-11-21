@@ -30,7 +30,7 @@ def crews(*, available, chosen, crew_values):
             return {"unresolved": "fewer_than_ten_eligible_units"}
         if len(selected) != 10:
             raise ValueError("choose ten units")
-    return {"crews": deepcopy(chosen), "cards": card_allowance(crew_values, "ranked_departures")}
+    return {"crews": deepcopy(chosen), "cards": card_allowance(crew_values, "moving_platform")}
 
 
 def deploy(*, defender_on_platform, attacker_distances):

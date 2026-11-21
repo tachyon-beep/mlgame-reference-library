@@ -758,9 +758,10 @@
       "check": "Add profile strength to 2D6. Add 2 for an area-blast profile.",
       "effect": "A total of at least 10 raises the general alarm.",
       "exceptions": [
-        "A silent profile skips this check even if the attack hit. The alarm rule does not specify a numerical substitute for a nonnumeric strength field."
+        "A silent profile skips the noise roll on both a hit and a miss. A guard can still detect a unit by the ordinary observation rules. The alarm rule does not specify a numerical substitute for a nonnumeric strength field."
       ],
       "refs": [
+        "m.profile_silent_attack",
         "t.alarm_state",
         "m.shot_declare",
         "t.attack_profile"
@@ -2185,9 +2186,9 @@
         265
       ],
       "actor": "t.side",
-      "timing": "At the window specified by the selected assistance result.",
+      "timing": "When accepting new recruits from the ritual assistance table.",
       "conditions": [
-        "The moderator has enabled this assistance procedure."
+        "The side rolled a modified 9 or 10."
       ],
       "choice": null,
       "check": null,
@@ -2206,9 +2207,9 @@
         264
       ],
       "actor": "t.side",
-      "timing": "At the window specified by the selected assistance result.",
+      "timing": "In each end phase of the next scenario.",
       "conditions": [
-        "The moderator has enabled this assistance procedure."
+        "The side fielded the free contractor from the independent table’s 3–5 result."
       ],
       "choice": null,
       "check": null,
@@ -2227,10 +2228,10 @@
         263,
         266
       ],
-      "actor": "t.side",
-      "timing": "At the window specified by the selected assistance result.",
+      "actor": "t.campaign_manager",
+      "timing": "When preparing a moderated encounter, and during its end phase for creatures and bystanders.",
       "conditions": [
-        "The moderator has enabled this assistance procedure."
+        "The organizer adds an auxiliary force, independent creature or bystander to the encounter."
       ],
       "choice": null,
       "check": null,
@@ -2241,7 +2242,13 @@
         "m.roster_budget",
         "m.crowd_profile"
       ],
-      "context": "optional_campaign_assistance"
+      "context": "optional_campaign_assistance",
+      "parameters": {
+        "requires_assistance_roll": false,
+        "auxiliary_side": "standalone_roster_construction",
+        "external_creature_activation": "end_phase",
+        "bystander_activation": "end_phase"
+      }
     },
     {
       "id": "m.assistance_removal_reward",
@@ -2250,9 +2257,9 @@
         265
       ],
       "actor": "t.side",
-      "timing": "At the window specified by the selected assistance result.",
+      "timing": "Each time a friendly member removes an enemy as a casualty in the next battle.",
       "conditions": [
-        "The moderator has enabled this assistance procedure."
+        "The side received the ritual assistance result of 13 or more."
       ],
       "choice": null,
       "check": null,
@@ -2274,11 +2281,11 @@
       "actor": "t.side",
       "timing": "At the window specified by the selected assistance result.",
       "conditions": [
-        "The moderator has enabled this assistance procedure."
+        "The side rolled on the founding assistance table. Use the row containing its modified total."
       ],
       "choice": null,
       "check": null,
-      "effect": "Apply the selected result immediately except where its timing is specified. Remove one chosen trainee or line member. Receive nothing now and optionally try again after the next battle. Select founding-list arms or gear worth up to ten times two dice. Add a trainee and pay the usual equipment costs. Choose D3+1 members to gain D6 experience each. Generate a line member with up to 150 currency in kit and 2D6 experience.",
+      "effect": "Apply only the selected row. Resolve its effect immediately unless the row names a later window.",
       "exceptions": [],
       "refs": [
         "m.campaign_assistance_roll",
@@ -2362,11 +2369,11 @@
       "actor": "t.side",
       "timing": "At the window specified by the selected assistance result.",
       "conditions": [
-        "The moderator has enabled this assistance procedure."
+        "The side rolled on the hybrid assistance table. Use the row containing its modified total."
       ],
       "choice": null,
       "check": null,
-      "effect": "Apply the selected result immediately except where its timing is specified. Remove a chosen hybrid line member or ordinary line member. Its equipment may return to reserve. Select up to 100 in founding-list weapons or gear. Every weapon in this award gains instability and indiscriminate targeting if missing. Remove a hybrid or ordinary line member and bank its kit. You may recruit a free hybrid deputy or ordinary line member without equipment, optionally with an extra arm. A chosen member gains a random skill from a primary or secondary group. Choose a hybrid line member or deputy, or an ordinary line member or trainee. It becomes a power user, chooses one hybrid-group power and gains primary access to that group. For one battle this week include the page 272 creature with forward deployment. Between setup steps seven and eight roll D3. Remove it during that round’s final phase. Cards, weekly events and similar effects cannot remove it earlier.",
+      "effect": "Apply only the selected row. Resolve its effect immediately unless the row names a later window.",
       "exceptions": [],
       "refs": [
         "m.campaign_assistance_roll",
@@ -2467,11 +2474,11 @@
       "actor": "t.side",
       "timing": "At the window specified by the selected assistance result.",
       "conditions": [
-        "The moderator has enabled this assistance procedure."
+        "The side rolled on the independent assistance table. Use the row containing its modified total."
       ],
       "choice": null,
       "check": null,
-      "effect": "Apply the selected result immediately except where its timing is specified. Remove a trainee or line member of your choice; the configurable roster instead loses a line contractor. Take one basic contractor free for the next battle. Each round end the commander must pass a command check or that contractor leaves play. Add common standard-market items to reserve up to ten times two dice in value. Add a free trainee or line member to an ordinary roster, or a line contractor to the configurable roster. Give it up to 60 in kit from its own list. Choose D3+1 members to gain D6 experience each. For this campaign week hire one ordinary or unique specialist contractor free.",
+      "effect": "Apply only the selected row. Resolve its effect immediately unless the row names a later window.",
       "exceptions": [],
       "refs": [
         "m.campaign_assistance_roll",
@@ -2566,11 +2573,11 @@
       "actor": "t.side",
       "timing": "At the window specified by the selected assistance result.",
       "conditions": [
-        "The moderator has enabled this assistance procedure."
+        "The side rolled on the ritual assistance table. Use the row containing its modified total."
       ],
       "choice": null,
       "check": null,
-      "effect": "Apply the selected result immediately except where its timing is specified. Remove one random roster member. If the side had no transformed creature, also add one. During this cycle the ritual commander may reroll the post-battle ritual. If that option is used, a double counts as double one. Add items to reserve from the founding list, up to ten times two dice in value. Add up to three unequipped line members of the correct template role. Each rolls one lasting injury for each recruit beyond the first. Choose any member to become a power user and select one ritual-group power with primary access. An existing ritual specialist may take a new power skill from that group instead. In the next battle, roll on the special reward table each time a member removes an opponent.",
+      "effect": "Apply only the selected row. Resolve its effect immediately unless the row names a later window.",
       "exceptions": [],
       "refs": [
         "m.campaign_assistance_roll",
@@ -2653,9 +2660,9 @@
         264
       ],
       "actor": "t.side",
-      "timing": "At the window specified by the selected assistance result.",
+      "timing": "Immediately on a modified assistance total of 11 or 12.",
       "conditions": [
-        "The moderator has enabled this assistance procedure."
+        "The side used the founding or independent table."
       ],
       "choice": null,
       "check": null,
@@ -2900,9 +2907,10 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Add the silent property to the host. Resolve its effects under the applicable sentry and darkness rules.",
+      "effect": "Add the silent property to the host. With this item, firing skips the sentry alarm roll and leaves a hidden user concealed under the darkness rules.",
       "exceptions": [],
       "refs": [
+        "m.profile_silent_attack",
         "m.attachment_exclusion",
         "m.alarm_noise",
         "m.dark_reveal"
@@ -3291,7 +3299,7 @@
         "m.roster_standard_e_profiles",
         "m.shot_variable_hits",
         "m.skill_access_draw",
-        "m.supply_reload"
+        "m.profile_restricted_stock"
       ],
       "pages": [
         243,
@@ -3386,7 +3394,7 @@
             "properties": [
               "pull",
               "continue_hit_line",
-              "nonreloadable"
+              "restricted_stock"
             ]
           },
           "heavy_bolt": {
@@ -3456,7 +3464,7 @@
           "continue_hit_line": "m.profile_continue_hit_line",
           "cumbersome": "m.profile_cumbersome_use",
           "displacement": "m.impact_displacement_trait",
-          "nonreloadable": "m.supply_reload",
+          "restricted_stock": "m.profile_restricted_stock",
           "pull": "m.property_pull_after_hit",
           "template": "m.area_taper_place"
         }
@@ -3803,9 +3811,9 @@
         "m.property_strength_area",
         "m.skill_access_draw",
         "m.skill_deferred_deployment",
-        "m.supply_reload",
         "m.temporary_reflex_reduction",
-        "m.upgrade_injury_face"
+        "m.upgrade_injury_face",
+        "m.profile_restricted_stock"
       ],
       "pages": [
         243,
@@ -3889,7 +3897,7 @@
             "ammo_target": 5,
             "properties": [
               "short_range_removal",
-              "nonreloadable",
+              "restricted_stock",
               "sidearm"
             ]
           },
@@ -3929,7 +3937,7 @@
           "area_3": "m.area_circle_declare",
           "contact": "m.contact_select",
           "injury_escalation": "m.upgrade_injury_face",
-          "nonreloadable": "m.supply_reload",
+          "restricted_stock": "m.profile_restricted_stock",
           "reflex_penalty": "m.temporary_reflex_reduction",
           "short_range_removal": "m.profile_zero_reserve_casualty",
           "sidearm": "m.profile_single_contact_attack",
@@ -4573,7 +4581,7 @@
         "m.roster_standard_f_profiles",
         "m.shot_variable_hits",
         "m.skill_access_draw",
-        "m.supply_reload"
+        "m.profile_restricted_stock"
       ],
       "pages": [
         243,
@@ -4686,7 +4694,7 @@
             "ammo_target": 5,
             "properties": [
               "burst_1",
-              "nonreloadable"
+              "restricted_stock"
             ]
           },
           "plasma_high": {
@@ -4699,7 +4707,7 @@
             "damage": 3,
             "ammo_target": 5,
             "properties": [
-              "nonreloadable",
+              "restricted_stock",
               "unstable"
             ]
           },
@@ -4727,7 +4735,7 @@
           "easy_reload": "m.automatic_reload",
           "extended_contact": "m.profile_extended_contact",
           "minor_injury": "m.profile_posthit_minor_injury",
-          "nonreloadable": "m.supply_reload",
+          "restricted_stock": "m.profile_restricted_stock",
           "template": "m.area_taper_place",
           "unstable": "m.profile_overheat_supply_alert"
         }
@@ -5162,8 +5170,8 @@
         "m.skill_access_draw",
         "m.skill_charge_gate",
         "m.skill_waive_suppression",
-        "m.supply_reload",
-        "m.upgrade_injury_face"
+        "m.upgrade_injury_face",
+        "m.profile_restricted_stock"
       ],
       "pages": [
         243,
@@ -5240,7 +5248,7 @@
             "ammo_target": 6,
             "properties": [
               "burst_2",
-              "nonreloadable"
+              "restricted_stock"
             ]
           }
         },
@@ -5249,7 +5257,7 @@
           "burst_2": "m.shot_variable_hits",
           "contact": "m.contact_select",
           "injury_escalation": "m.upgrade_injury_face",
-          "nonreloadable": "m.supply_reload",
+          "restricted_stock": "m.profile_restricted_stock",
           "powered": "m.profile_powered_contact_hit"
         }
       },
@@ -6480,7 +6488,7 @@
       "check": "Sum 2D6. Add one per campaign side with strictly higher rating, capped at +3.",
       "effect": "Look up the modified total on the eligible table and apply that result immediately.",
       "exceptions": [
-        "Table access depends on side type and classification. One flexible template has a choice of two tables if its commander has the requisite affiliation."
+        "Ordinary founding rosters use the founding table when class one and the independent table when class two. Configurable contractor rosters may always use the independent table and may choose the founding table associated with their commander's affiliation if they have one. Hybrid rosters and rosters with the hybrid modification use the hybrid table. Ritual rosters, rosters with the ritual modification and the four-rank roster use the ritual table."
       ],
       "refs": [
         "t.roster_value",
@@ -6496,7 +6504,31 @@
         264,
         265
       ],
-      "context": "roster_or_campaign_procedure"
+      "context": "roster_or_campaign_procedure",
+      "parameters": {
+        "higher_roster_bonus_cap": 3,
+        "select_table_before_roll": true,
+        "rows_applied": 1,
+        "templates_by_table": {
+          "founding": [
+            "ordinary_class_one",
+            "roster_109_with_commander_origin"
+          ],
+          "independent": [
+            "ordinary_class_two",
+            "roster_109"
+          ],
+          "hybrid": [
+            "roster_131",
+            "roster_132"
+          ],
+          "ritual": [
+            "roster_119",
+            "roster_122",
+            "roster_125"
+          ]
+        }
+      }
     },
     {
       "id": "m.campaign_availability",
@@ -8422,7 +8454,7 @@
     {
       "id": "m.card_attach_throw",
       "label": "Attach a temporary concussive thrown profile",
-      "timing": "At pre-battle deployment.",
+      "timing": "During deployment, step 8 of preparation.",
       "actor": "t.participant",
       "conditions": [
         "The corresponding tactical card is available."
@@ -9536,13 +9568,15 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Apply an additional minus one to ranged attacks from six through twelve inches, or minus two beyond twelve. Ignore the penalty for a shooter with the specified optical attachment or vision gear, or for shots at a burning unit.",
+      "effect": "Add a ranged hit penalty of one at 6–12 inches inclusive or two beyond 12 inches. A shooter using an obscuration optic or low-light goggles ignores this penalty. Shots at a burning target also ignore it.",
       "exceptions": [],
       "refs": [
         "m.card_hand",
         "t.round",
         "t.ranged_item",
-        "t.burning_condition"
+        "t.burning_condition",
+        "m.attachment_cover_optic",
+        "m.equipment_low_light_goggles"
       ],
       "context": "specific_tactical_card"
     },
@@ -10819,14 +10853,15 @@
       "conditions": [
         "The scenario grants a card allowance."
       ],
-      "choice": "Choose cards if the scenario allows selection.",
+      "choice": "When the encounter permits a choice, select from its stated pool. A general-only allowance uses copies from the general deck.",
       "check": "When instructed to draw, draw randomly.",
-      "effect": "Allocate the number and selection method set by the scenario for this side.",
+      "effect": "Allocate the number and selection method set by the scenario for this side. Remove the selected copies from the prepared deck. Cards outside a restricted choice remain available for any subsequent random draws from the eligible deck.",
       "exceptions": [],
       "refs": [
         "m.card_deck",
         "t.starting_crew",
-        "r.tactical_allocation"
+        "r.tactical_allocation",
+        "m.tile_ranked_cards"
       ],
       "pages": [
         326
@@ -11951,9 +11986,19 @@
         "t.tactical_card",
         "t.double_action",
         "t.proximity_marker",
-        "m.container_hazard_proximity"
+        "m.container_hazard_proximity",
+        "m.profile_catalogue_marker_displacement",
+        "m.profile_catalogue_marker_short_property",
+        "m.profile_catalogue_marker_gas"
       ],
-      "context": "conditional_action_or_modifier"
+      "context": "conditional_action_or_modifier",
+      "parameters": {
+        "marker_profile_by_kind": {
+          "area_impact": "m.profile_catalogue_marker_displacement",
+          "area_thermal": "m.profile_catalogue_marker_short_property",
+          "area_gas": "m.profile_catalogue_marker_gas"
+        }
+      }
     },
     {
       "id": "m.card_prepared_reasoning",
@@ -13176,7 +13221,7 @@
       "conditions": [
         "The participant plays the corresponding general tactical card."
       ],
-      "choice": "Choose an item used to attack by an opposing unit.",
+      "choice": "Choose a weapon carried by an opposing unit. It can be selected before the unit has attacked.",
       "check": null,
       "effect": "Remove its automatic reload trait if present. Add the trait preventing reload if absent. Both changes last for the battle.",
       "exceptions": [],
@@ -17251,7 +17296,8 @@
         "m.campaign_link_distance",
         "m.companion_skill_access",
         "m.companion_share_fear",
-        "m.skill_climb"
+        "m.skill_climb",
+        "m.profile_restricted_stock"
       ],
       "context": "linked_companion",
       "parameters": {
@@ -17294,7 +17340,7 @@
             "damage": null,
             "ammo_target": 6,
             "properties": [
-              "limited_supply",
+              "m.profile_restricted_stock",
               "binding"
             ]
           }
@@ -17954,9 +18000,54 @@
         "m.campaign_line_upgrade",
         "m.specialist_access",
         "m.skill_access_draw",
-        "r.companion_owner"
+        "r.companion_owner",
+        "m.skill_reduce_fall_distance",
+        "m.skill_keep_fall_posture",
+        "m.skill_avoid_wound",
+        "m.skill_second_move",
+        "m.skill_charge_contact_bonus",
+        "m.skill_contact_nominated_die",
+        "m.skill_unarmed_defense",
+        "m.skill_reply_to_misses",
+        "m.skill_contact_strip_items",
+        "m.skill_contact_evade_hit",
+        "m.skill_rear_strength",
+        "m.skill_open_target_penalty",
+        "m.skill_short_target_only",
+        "m.skill_charge_extra_die",
+        "m.skill_charge_gate",
+        "m.skill_waive_suppression"
       ],
-      "context": "linked_companion"
+      "context": "linked_companion",
+      "parameters": {
+        "d3_by_group": {
+          "mobility": [
+            "skill.mobility.1",
+            "skill.mobility.3",
+            "skill.mobility.6"
+          ],
+          "physical": [
+            "skill.physical.1",
+            "skill.physical.3",
+            "skill.physical.6"
+          ],
+          "contact": [
+            "skill.contact.2",
+            "skill.contact.3",
+            "skill.contact.5"
+          ],
+          "concealment": [
+            "skill.concealment.1",
+            "skill.concealment.3",
+            "skill.concealment.5"
+          ],
+          "resolve": [
+            "skill.resolve.1",
+            "skill.resolve.3",
+            "skill.resolve.4"
+          ]
+        }
+      }
     },
     {
       "label": "Build the separate compensation deck",
@@ -21761,9 +21852,9 @@
       "conditions": [
         "The roster may use the reward-attempt procedure."
       ],
-      "choice": "Use no focus, choose a random roster unit excluding the commander with each deputy represented once, or expend a captive who would otherwise be eligible for sale.",
+      "choice": "Declare the reward affiliation first. Then use no focus, draw one member at random, or expend a captive who would qualify for sale if held by another side. To draw, start with the roster’s unit cards, remove all commander cards and include just one card for each ordinary deputy. Draw one of the remaining cards. Page 127 specifies the single-card exception for ordinary deputies only. It gives no corresponding instruction for a special deputy with multiple cards.",
       "check": "Sum 2D6. Win +1, loss −1, standing gained +1, standing lost −1, current matching affiliation +2, current different affiliation −2, eligible captive expended +2.",
-      "effect": "Choose one eligible reward affiliation. A total of 9+ records it in place of the previous one and gives a randomly chosen focus unit D6 experience if one was designated. An unmodified double one or total of 2 or less removes the old affiliation and transforms a designated focus unit. Other totals grant neither result.",
+      "effect": "A total of 9+ records the declared affiliation in place of the previous one and gives a randomly chosen focus unit D6 experience if one was designated. An unmodified double one or total of 2 or less removes the old affiliation and transforms a designated focus unit. Other totals grant neither result.",
       "exceptions": [
         "When a new affiliation is earned, its benefit applies in the next battle."
       ],
@@ -21777,7 +21868,16 @@
         119,
         127
       ],
-      "context": "roster_or_campaign_procedure"
+      "context": "roster_or_campaign_procedure",
+      "parameters": {
+        "declare_affiliation": "before_focus_and_roll",
+        "exclude_all_commander_cards": true,
+        "ordinary_deputy_cards_per_unit": 1,
+        "special_deputy_multiple_cards": "unresolved",
+        "success_threshold": 9,
+        "focus_experience": "D6",
+        "affiliation_benefit": "next_battle"
+      }
     },
     {
       "id": "m.conversion_reward_route",
@@ -25216,7 +25316,7 @@
       "check": "Roll D6. A natural 1 succeeds. Otherwise compare the result strictly below the stated reflex value.",
       "effect": "On success the victim becomes prone and unable to move or shoot while attached. Treat it as incapacitated while in contact combat.",
       "exceptions": [
-        "The text refers to the unit’s reflex without clearly distinguishing the attacker from the target. One victim may have at most one attached unit at a time."
+        "The text refers to the unit’s reflex without clearly distinguishing the attacker from the target. Several fliers may try against the same victim until one succeeds. Once one attaches, direct further attempts elsewhere."
       ],
       "refs": [
         "t.contact",
@@ -29115,7 +29215,7 @@
       "check": null,
       "effect": "Apply the setup procedure for the selected format to that game.",
       "exceptions": [
-        "A compact board with a lower funding limit is suggested where space is limited. A walled format is also suggested for four or more games in one day; assigning each format its own day is an optional two-day schedule."
+        "A compact walled board with a lower funding limit is suggested where space is limited. A walled format is also suggested for four or more games in one day; assigning each format its own day is an optional two-day schedule."
       ],
       "refs": [
         "t.board",
@@ -29164,12 +29264,18 @@
       "choice": "In either pack, choose up to five extra primary skills to distribute in addition to the usual free commander and deputy starting skills.",
       "check": null,
       "effect": "For the one-day pack cap each unit at one total skill, except the commander at two. Up to two distinct units may each receive one rating increase. For the two-day pack cap ordinary units at one total skill, deputies at two and the commander at three. Up to three distinct units may each receive one rating increase.",
-      "exceptions": [],
+      "exceptions": [
+        "Count the usual free starting skill toward each unit’s total. A deputy who starts with a skill has filled their one-day allowance.",
+        "Both packs give primary skills only. The two-day pack specifies three statistic increases directly, even though halving its five extra skills and rounding down would give two under the general guideline. The packs do not repeat the general recipient list. Under that guideline commanders, deputies, trainees and designated specialists can receive extra skills, and ordinary line members can also receive statistic increases."
+      ],
       "refs": [
+        "m.event_extra_skills",
+        "m.event_extra_stats",
         "m.event_example_roster",
         "m.skill_access_draw"
       ],
       "pages": [
+        320,
         324
       ],
       "context": "standalone_event"
@@ -29184,7 +29290,7 @@
       ],
       "choice": "Buy normal list equipment and optionally purchase eligible listed market items at their listed cost.",
       "check": null,
-      "effect": "Include all common market items. The maximum rarity for extra market purchases is 9 in the one-day pack and 11 in the two-day pack. Distribute these items among the units.",
+      "effect": "Include all common market items. The maximum rarity for extra market purchases is 9 in the one-day pack and 11 in the two-day pack. Assign purchases within each unit’s permitted equipment types and weapon allowance.",
       "exceptions": [],
       "refs": [
         "m.event_example_roster",
@@ -29205,15 +29311,18 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the ordinary roster list, enforce the pack budget and roster-size bounds, and optionally designate up to the listed number of line members as specialists. Hired units do not count toward the minimum. Hired units and support personnel count toward the maximum. Each support member requires a model and unit card. Start with the listed standing, zero wealth and the corresponding support cap.",
+      "effect": "Use the ordinary founding lists introduced on page 96, enforce the pack budget and roster-size bounds, and optionally designate up to the listed number of line members as specialists. Hired units do not count toward the minimum. Hired units and support personnel count toward the maximum. Each support member requires a model and unit card. Start with the listed standing, zero wealth and the corresponding support cap.",
       "exceptions": [
-        "The general page 320 minimum counts ordinary roster members and excludes support. The example packs name temporary hires as excluded from the minimum without addressing support there. If including support would meet the pack minimum, identify which reading governs. Use each pack’s own support cap."
+        "The packs repeat the temporary-hire exclusion from the minimum. They give no exception to the general exclusion of support members on page 320. Fill the minimum from the roster list before counting either category toward the maximum.",
+        "Use the pack’s stated support cap. At standing 5 and 15 the general auxiliary table on page 243 would give two and four shared places respectively. Page 324 explicitly allows one and three support members respectively and gives no separate pack limit for combat auxiliaries."
       ],
       "refs": [
         "m.roster_budget",
         "t.founding_list"
       ],
       "pages": [
+        96,
+        243,
         320,
         324
       ],
@@ -29347,7 +29456,7 @@
       "check": null,
       "effect": "Agree a common funding limit. The suggested range is 1,250–2,000 currency. Both temporary hires and support personnel can join at founding. Exclude both from any minimum crew count and include both in any maximum, whether one or both bounds are used. Forfeit unused founding money. It contributes nothing to either the reserve or starting wealth.",
       "exceptions": [
-        "The suggested size interval is 10–20 with ten ordinary roster members before hiring support. Larger budgets and other agreed values are allowed."
+        "The suggested size interval is 10–20 with ten ordinary roster members before adding either temporary hires or support members. Larger budgets and other agreed values are allowed."
       ],
       "refs": [
         "t.event_format",
@@ -29364,6 +29473,7 @@
       "id": "m.event_home_assignment",
       "label": "Determine the home side in an independent game",
       "pages": [
+        243,
         321,
         343
       ],
@@ -29376,14 +29486,16 @@
       "check": "The independent-play guidance calls for a participant roll-off to determine which side has the home advantage.",
       "effect": "Apply the relevant home-side effects to that side.",
       "exceptions": [
-        "Some scenarios assign the benefit to a particular role; the standalone guidance gives no general precedence rule for overlapping assignments."
+        "Some scenarios assign the benefit to a particular role. The standalone guidance gives no general precedence rule for overlapping assignments.",
+        "Page 243 gives a separate option when the defender has the home advantage. Roll D3 before crew selection. The defender may include up to that many support members at no cost."
       ],
       "refs": [
         "t.scenario",
         "t.side",
         "m.rolloff",
         "m.home_cohesion",
-        "m.home_rally"
+        "m.home_rally",
+        "m.campaign_support_presence"
       ],
       "context": "standalone_event"
     },
@@ -29395,7 +29507,7 @@
       "conditions": [
         "Teams each control an area on a shared map."
       ],
-      "choice": "The organiser may allow teams to enter together and pair them using team-level performance.",
+      "choice": "The organiser may allow teams to enter together and use Swiss pairings based on each team’s overall performance.",
       "check": null,
       "effect": "Increase or reduce team territory according to member results. At closure the team with the largest territory wins. The source suggests registered teams of three or more and does not set a transfer quantity per game.",
       "exceptions": [],
@@ -29466,7 +29578,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Make the first draw random. From round two match competitors by equal tournament score or game record.",
+      "effect": "Make the first draw random. From round two use Swiss pairings, matching participants on equal cumulative event points, equal win/draw/loss records, or both.",
       "exceptions": [
         "For the first round, the organizer may separate sides using the same roster template, regular opponents, or participants who travelled together."
       ],
@@ -29573,7 +29685,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Return removed units with their previous skills and characteristics and clear injury effects for the next game. Units gain no experience in independent games; lasting injury rolls are unnecessary for play.",
+      "effect": "Return removed units with their previous skills and characteristics and clear injury effects for the next game. Use the injury table’s 12–26 outcome for every removal. Participants may roll a lasting injury for interest, but the unit still returns healthy. Units gain no experience in independent games.",
       "exceptions": [],
       "refs": [
         "t.event_format",
@@ -29620,7 +29732,7 @@
       ],
       "choice": "Players agree the starting standing before an independent game. At an organized event the organizer sets a common value.",
       "check": null,
-      "effect": "Ordinary starting standing is one. Suggested higher starting scores are five, ten and fifteen. Use the starting score to determine initial auxiliary capacity.",
+      "effect": "Ordinary starting standing is one. Suggested higher starting scores are five, ten and fifteen. Use the starting score to determine the shared capacity for support members and combat auxiliaries. The general table allows two at standing 5, three at 10 and four at 15. The example packs print their own support limits.",
       "exceptions": [
         "If event standings later use scenario-earned standing as a tiebreaker, a drop between games does not remove already purchased auxiliaries."
       ],
@@ -29631,7 +29743,9 @@
         "t.support_member"
       ],
       "pages": [
-        320
+        243,
+        320,
+        324
       ],
       "context": "standalone_event"
     },
@@ -29666,8 +29780,11 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Update each side’s standing and territory size alongside capture checks. For a tie at the top, rank by higher standing first and then by higher accumulated wealth. Wealth for this comparison starts at zero and grows through scenario rewards. Lower-ranked ties may stand.",
-      "exceptions": [],
+      "effect": "During each game’s wrap-up, record the scenario’s gains and losses to standing, any changes to territory size and the outcome of the capture check. Start wealth at zero and accumulate the scenario’s financial rewards. After the final round, rank by total event points. If the leaders tie on points, compare standing, higher first. If still tied, compare wealth, higher first. Lower-ranked ties may stand.",
+      "exceptions": [
+        "The printed sequence ends with wealth. It supplies no further deciding criterion if the leaders remain level. Territory size is recorded during wrap-up and has no place in this individual ranking.",
+        "The example covers two tied leaders. Applying the same comparison to a larger tie requires an organizer decision."
+      ],
       "refs": [
         "m.event_scoring",
         "m.custody_check",
@@ -29683,16 +29800,17 @@
       "id": "m.exit_arrivals",
       "label": "Bring defender reserves on from round three",
       "pages": [
+        327,
         404
       ],
       "actor": "t.side",
-      "timing": "During round three and each subsequent round while defenders remain in reserve.",
+      "timing": "At the end of the final phase of round three and each subsequent round while defenders remain in reserve.",
       "conditions": [
         "Use the retiring-roster encounter."
       ],
       "choice": null,
       "check": "Roll D3 for the number of arrivals.",
-      "effect": "Bring on up to that many of the remaining defenders. The defending controller places them. Stop when the reserve is exhausted.",
+      "effect": "Draw that many remaining defenders at random, or all that remain if fewer. The defending controller places them on a board edge more than six inches from enemy units. Stop when the reserve is exhausted.",
       "exceptions": [],
       "refs": [
         "m.exit_setup",
@@ -29827,15 +29945,16 @@
         "Two separate gates begin locked, each with controls on both sides. Their wall is otherwise uncrossable."
       ],
       "choice": "Place the transport more than 6 inches from the edge and more than 12 inches from those walls. Only small obstacles may appear on the approach, and no large structure may be within 12 inches of the transport.",
-      "check": "When using a control to open its gate, roll a D6.",
-      "effect": "On 2+ open that gate without a reasoning check. On 1 its access code is unusable and it must be forced open.",
+      "check": "Spend a once-per-activation action at the linked control and roll a D6 to open its gate.",
+      "effect": "On 2+ open that gate without a reasoning check. On 1 that code fails permanently. Opening that gate now requires the once-per-activation action to force a locked passage.",
       "exceptions": [
         "The code result applies to the particular gate. Ladders may reach the wall top from the inside."
       ],
       "refs": [
         "t.extraction_transport",
         "t.access_point",
-        "m.door_state",
+        "m.door_remote",
+        "m.door_force",
         "t.reasoning"
       ],
       "pages": [
@@ -29920,6 +30039,7 @@
         71,
         75,
         76,
+        88,
         90,
         91,
         92,
@@ -29940,7 +30060,6 @@
         "The worked profile on page 272 includes the uncovered-target accuracy skill from concealment. The same page limits custom selection to mobility, physical, contact and resolve. Use the listed skill for the worked profile and the four stated groups for ordinary custom builds."
       ],
       "refs": [
-        "m.alarm_noise",
         "m.area_taper_place",
         "m.binding_hit",
         "m.equipment_breathing_protection",
@@ -29953,7 +30072,8 @@
         "t.campaign_manager",
         "t.profile",
         "t.skill_modifier",
-        "t.unit_loadout"
+        "t.unit_loadout",
+        "m.profile_silent_attack"
       ],
       "parameters": {
         "rating_columns": [
@@ -30181,7 +30301,7 @@
             "traits": [
               "m.area_taper_place",
               "m.binding_hit",
-              "m.alarm_noise"
+              "m.profile_silent_attack"
             ]
           }
         },
@@ -31859,7 +31979,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Short-range accuracy falls by one, long-range by two. Area markers always scatter and stray shots use a two-inch corridor. Above an abyss the highest level ignores the cloud unless attacking down. In a flooded area, units in or level with the liquid ignore it unless attacking up. Industrial activation clears the feature and a three-inch radius through round end.",
+      "effect": "Short-range accuracy falls by one, long-range by two. Blast markers scatter even on a hit. A stray shot can hit a unit within 2 inches of the line from attacker to target. Above an abyss the highest level ignores the cloud unless attacking down. In a flooded area, units in or level with the liquid ignore it unless attacking up. Industrial activation clears the feature and a three-inch radius through round end.",
       "exceptions": [],
       "refs": [
         "m.field_environment_generate",
@@ -31876,7 +31996,7 @@
               "short_hit_modifier": -1,
               "long_hit_modifier": -2,
               "always_scatter": true,
-              "stray_width": 2
+              "stray_max_distance_from_shot_line_inches": 2
             }
           },
           {
@@ -34919,7 +35039,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 3 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 280. Only available to rosters 122 and 125 or an explicitly altered roster. The profile carries the classification-two marker. Its skills grant require resolve before charging this unit, change the injury dice rolled for this unit, remove one prior minor injury or improve recovery. Apply restrict a predefined hire profile.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 280. Only available to rosters 122 and 125 or an explicitly altered roster. The profile carries the classification-two marker.",
       "exceptions": [
         "A dash represents an unavailable numeric rating. The profile explicitly directs the four mental check outcomes.",
         "Use the heavy directional save as natural protection. This profile grants the save without equipping heavy armour or applying its encumbrance."
@@ -35038,7 +35158,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 2 equipment entries and 2 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 120. The profile carries the classification-two marker. Its skills grant remove the paired-item penalty and allow different targets, replace a nearby failed composure result.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 120. The profile carries the classification-two marker.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -35108,7 +35228,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 4 equipment entries and 2 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 130. The profile carries the classification-two marker. Its skills grant add reaction dice for unsuccessful attacks, gain an additional defensive hit reroll.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 130. The profile carries the classification-two marker.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -35182,7 +35302,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 5 equipment entries and 2 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 150. The profile carries the classification-two marker. Its skills grant improve an attack from outside the target arc, permit a unit to decline suppression.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 150. The profile carries the classification-two marker.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -35260,7 +35380,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 4 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 105. Its skills grant improve an attack from outside the target arc, reduce ranged accuracy against an exposed unit, deploy a unit out of sight before round one.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 105.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -35342,7 +35462,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 4 equipment entries and 2 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 125. The profile carries the classification-two marker. Its skills grant ignore crowding and assist while engaged, reduce ranged accuracy against an exposed unit.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 125. The profile carries the classification-two marker.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -35431,7 +35551,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 3 equipment entries and 2 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 115. The profile carries the classification-two marker. Its skills grant improve an attack from outside the target arc, change the injury dice rolled for this unit.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 115. The profile carries the classification-two marker.",
       "exceptions": [
         "Its classification is stated in the heading."
       ],
@@ -35502,7 +35622,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 4 equipment entries and 2 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 90. Its skills grant avoid a wound or move clear of an area, improve the bearer’s retreat test, improve an equipped escape attempt.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 90.",
       "exceptions": [
         "Its first protection item is explicitly equivalent to the directional plate profile."
       ],
@@ -35580,7 +35700,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 2 equipment entries and 0 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 105. The profile carries the classification-two marker. This is a unlicensed ability user. Its actions grant the effects of these procedures, resolve a ranged ability profile.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 105. The profile carries the classification-two marker. This is an unlicensed ability user.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -35642,7 +35762,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 3 equipment entries and 2 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 100. Its skills grant allow movement after a finishing action, evade one contact hit from an opponent.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 100.",
       "exceptions": [
         "Its protective effect is explicitly equivalent to the intermediate target-restriction headgear."
       ],
@@ -35737,7 +35857,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 4 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 200. Its skills grant remove ordinary climb surcharge, improve the bearer’s retreat test, improve an equipped escape attempt, deploy a unit out of sight before round one. Apply discount a paired hire and share its renewal check.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 200.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -35819,7 +35939,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 3 equipment entries and 2 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 145. The profile carries the classification-two marker. Its skills grant permit repeated contact actions, evade one contact hit from an opponent.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 145. The profile carries the classification-two marker.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -35899,7 +36019,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 5 equipment entries and 2 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 165. The profile carries the classification-two marker. This is a unlicensed ability user. Its actions grant the effects of these procedures, displace the target of a successful hit, bypass ordinary elevation costs, trigger instability near the user. Its skills grant resolve a skill-based contact impact, change the injury dice rolled for this unit.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 165. The profile carries the classification-two marker. This is an unlicensed ability user.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -35992,7 +36112,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 7 equipment entries and 2 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 305. Its skills grant move twice the movement allowance and then attack, change the injury dice rolled for this unit.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 305.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -36088,7 +36208,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 7 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 250. Its skills grant add reaction dice for unsuccessful attacks, extend a contact follow-up move, permit repeated contact actions. Apply apply a specialist contract pairing exception, move a partner’s ranged hit to the guarding unit.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 250.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -36184,7 +36304,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 6 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 250. Its skills grant deploy a unit out of sight before round one, bypass armor on a natural six, replace engagement and cover penalties. Apply apply a specialist contract pairing exception, make an immediate ranged reply to a wounded partner.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 250.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -36198,15 +36318,15 @@
         "m.equipment_breathing_protection",
         "m.profile_catalogue_long_direct_injury",
         "m.attachment_cover_optic",
-        "m.supply_reload",
-        "m.alarm_noise",
+        "m.profile_silent_attack",
         "m.profile_reserve_bypassing_injury",
         "m.profile_catalogue_injection",
         "m.skill_deferred_deployment",
         "m.skill_natural_six_save",
         "m.skill_cover_accuracy",
         "m.hire_specialist_pair_cap",
-        "m.hire_partner_reply"
+        "m.hire_partner_reply",
+        "m.profile_restricted_stock"
       ],
       "context": "temporary_hire",
       "parameters": {
@@ -36260,8 +36380,8 @@
               "damage": null,
               "supply_target": 6,
               "properties": [
-                "m.supply_reload",
-                "m.alarm_noise",
+                "m.profile_restricted_stock",
+                "m.profile_silent_attack",
                 "m.profile_reserve_bypassing_injury"
               ]
             }
@@ -36304,7 +36424,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 4 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 290. Its skills grant grant a reaction-equipment restriction, improve the bearer’s retreat test, improve an equipped escape attempt, permit a unit to decline suppression.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 290.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -36316,7 +36436,7 @@
         "m.protection_fixed_targets",
         "m.profile_catalogue_unique_injector",
         "m.profile_single_contact_attack",
-        "m.alarm_noise",
+        "m.profile_silent_attack",
         "m.profile_reserve_bypassing_injury",
         "m.profile_catalogue_direct_injury",
         "m.skill_contact_strip_items",
@@ -36367,7 +36487,7 @@
               "supply_target": 4,
               "properties": [
                 "m.profile_single_contact_attack",
-                "m.alarm_noise",
+                "m.profile_silent_attack",
                 "m.profile_reserve_bypassing_injury"
               ]
             }
@@ -36407,7 +36527,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 5 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 275. Its skills grant add a contact die after charging, ignore crowding and assist while engaged, change the injury dice rolled for this unit.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 275.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -36491,7 +36611,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 5 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 225. Its skills grant retry removal faces when helping recovery, increase another unit’s experience award, give an ally an immediate action allowance.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 225.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -36581,7 +36701,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 5 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 205. Only available to rosters 122 and 125 or an explicitly altered roster. The profile carries the classification-two marker. Its skills grant remove a prior minor injury after wounding, replace the contact attack pool with one attack, increase movement after inflicting an unsaved wound.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 205. Only available to rosters 122 and 125 or an explicitly altered roster. The profile carries the classification-two marker.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -36670,7 +36790,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 8 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 270. Its skills grant increase resistance against an unarmed contact attack, permit a unit to decline suppression, change the injury dice rolled for this unit.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 270.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -36769,7 +36889,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 6 equipment entries and 4 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 290. Its skills grant reduce effective descent height, remain upright after a fall, remove ordinary climb surcharge, discount the measured width of a gap, extend a repeated move.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 290.",
       "exceptions": [
         "One composite mobility item supplies the descent, transit and safe-drop rules together."
       ],
@@ -36874,7 +36994,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 5 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 235. Its skills grant add a contact die after charging, enhance a contact item on a charge, require resolve before charging this unit.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 235.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -36962,7 +37082,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 5 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 280. Its skills grant ignore crowding and assist while engaged, increase resistance against an unarmed contact attack, permit a unit to decline suppression.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 280.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -37048,7 +37168,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 4 equipment entries and 4 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 310. The profile carries the classification-two marker. This is a unlicensed ability user. Its actions grant the effects of these procedures, displace nearby enemies away from the user, limit an opponent’s next activation, compel a unit to make an immediate ranged attack. Its skills grant enhance one designated contact die, require resolve before charging this unit, relocate an adjacent opponent, resolve contact during forced relocation, offer a free stand on activation.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 310. The profile carries the classification-two marker. This is an unlicensed ability user.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -37165,7 +37285,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 3 equipment entries and 4 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 210. Restricted to roster_097. Its skills grant add reaction dice for unsuccessful attacks, require resolve before charging this unit, replace a nearby failed composure result, permit repeated contact actions. Apply nominate a command group.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 210. Restricted to roster 097.",
       "exceptions": [
         "It may initiate group activation with the same nomination allowance and restrictions as a deputy."
       ],
@@ -37249,7 +37369,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 5 equipment entries and 5 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 340. Its skills grant add reaction dice for unsuccessful attacks, remove the paired-item penalty and allow different targets, replace a nearby failed composure result, offer a free stand on activation, evade one contact hit from an opponent. Apply discount a paired hire and share its renewal check, use personal protection and test area coverage.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 340.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -37382,7 +37502,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 6 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 240. Restricted to roster_101. Its skills grant deploy a unit out of sight before round one, bypass armor on a natural six, evade one contact hit from an opponent.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 240. Restricted to roster 101.",
       "exceptions": [
         "The printed loadout gives a plural number of the direct-injury knives without a numeric count."
       ],
@@ -37478,7 +37598,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 4 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 220. Its skills grant resolve a skill-based contact impact, replace a nearby failed composure result, allow a failed supply check to be retried.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 220.",
       "exceptions": [
         "The heading gives an affiliation. This entry states no exclusive hiring restriction."
       ],
@@ -37563,7 +37683,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 3 equipment entries and 1 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 330. This is a licensed ability user. Its actions grant the effects of these procedures, gain a temporary contact item, gain a temporary template item, displace the target of a successful hit. Its skills grant improve the bearer’s retreat test, improve an equipped escape attempt. Apply resolve automatic hits before removing a special hire.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 330. This is a licensed ability user.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -37646,7 +37766,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 0 equipment entries and 1 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 250. This is a licensed ability user. Its actions grant the effects of these procedures, grant a protection check unaffected by penetration, prevent individual and group activation, displace nearby enemies away from the user. Its skills grant require resolve before charging this unit. Apply resolve unrestricted level changes for a flying hire, require one opposing unit to start on the board, apply a specialist contract pairing exception.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 250. This is a licensed ability user.",
       "exceptions": [
         "The profile lists skills and abilities without a separate equipment list."
       ],
@@ -37718,7 +37838,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 6 equipment entries and 2 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 315. Its skills grant reduce ranged accuracy against an exposed unit, restrict targeting of a prone unit. Apply place a specialist hire’s pre-battle hazard markers, apply a specialist contract pairing exception.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 315.",
       "exceptions": [
         "Its identified partner has no profile at the cited location."
       ],
@@ -37810,7 +37930,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 6 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 360. Restricted to roster_105. Its skills grant require resolve before charging this unit, reduce the side morale total, permit a unit to decline suppression.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 360. Restricted to roster 105.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -37899,7 +38019,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 1 equipment entries and 1 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. It joins the owner’s contract as included equipment with no separate hire price. Its skills grant ignore crowding and assist while engaged. Apply modify an owner’s sentry checks and protect against finishing actions.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. It joins the owner’s contract as included equipment with no separate hire price.",
       "exceptions": [],
       "refs": [
         "m.hire_individual_241_03",
@@ -37978,7 +38098,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 1 equipment entries and 1 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 285. This is a unlicensed ability user. Its actions grant the effects of these procedures, gain a temporary template item, bypass ordinary elevation costs, trigger instability near the user. Its skills grant require resolve before charging this unit. Apply apply a specialist contract pairing exception.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 285. This is an unlicensed ability user.",
       "exceptions": [
         "Two consecutive identical printed entries represent this same individual."
       ],
@@ -38055,7 +38175,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 5 equipment entries and 4 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 305. Unavailable to rosters 122, 125 and altered rosters. The profile carries the classification-two marker. Its skills grant enhance one designated contact die, require resolve before charging this unit, relocate an adjacent opponent, resolve contact during forced relocation, offer a free stand on activation.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 305. Unavailable to rosters 122, 125 and altered rosters. The profile carries the classification-two marker.",
       "exceptions": [
         "This classification-two hire rejects both specified formation rosters and any altered roster."
       ],
@@ -38150,7 +38270,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 6 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 230. Its skills grant deploy a unit out of sight before round one, use any eligible target without a priority check, double damage on a qualifying hit, interrupt a declared enemy action with one shot.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 230.",
       "exceptions": [],
       "refs": [
         "m.hire_contract_duration",
@@ -38241,7 +38361,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Use the 12 listed characteristics, 6 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 230. Its skills grant add reaction dice for unsuccessful attacks, require resolve before charging this unit, gain an additional defensive hit reroll.",
+      "effect": "Use the fixed ratings, equipment and rules on this card. Its fixed hire value is 230.",
       "exceptions": [
         "The heading gives an affiliation. This entry states no exclusive hiring restriction."
       ],
@@ -41123,18 +41243,20 @@
     },
     {
       "id": "m.item_mode_example",
-      "label": "Select a range band for the sample item",
+      "label": "Select the printed example or worked battle profile",
       "pages": [
         9,
         57
       ],
       "actor": "t.unit",
-      "timing": "When resolving a shot with this ranged profile.",
+      "timing": "When resolving a shot with one of the two illustrated profiles.",
       "conditions": [],
-      "choice": null,
+      "choice": "Use the standard repeating mode for the page 9 illustration or the readily supplied standard mode for the worked battle.",
       "check": null,
-      "effect": "Its short band extends through 18 inches with +1 accuracy. Its long band extends through 24 with no accuracy adjustment. Strength 3, penetration 0, damage 1 and supply target 2+ apply to both bands. It has the automatic-reload trait.",
-      "exceptions": [],
+      "effect": "Both reach 24 inches, with strength 3, penetration 0 and damage 1. The printed illustration has a +1 hit bonus through 8 inches, a 4+ supply target and one variable-hit die. The worked battle grants +1 through 18 inches, uses a 2+ supply target and reloads automatically. Both use a zero hit modifier beyond their short band.",
+      "exceptions": [
+        "The illustration on page 9 uses the standard repeating profile instead. At 10 inches it uses long-range accuracy, while the worked battle’s item still uses its short-range bonus."
+      ],
       "refs": [
         "t.attack_profile",
         "m.shot_range",
@@ -41142,7 +41264,10 @@
         "t.trait",
         "t.penetration",
         "t.damage",
-        "t.range_band"
+        "t.range_band",
+        "m.profile_catalogue_long_burst_options",
+        "m.profile_catalogue_long_easy_supply",
+        "m.shot_variable_hits"
       ],
       "parameters": {
         "short_max_in": 18,
@@ -41153,7 +41278,19 @@
         "penetration": 0,
         "damage": 1,
         "supply_target": 2,
-        "reload_rule": "m.automatic_reload"
+        "reload_rule": "m.automatic_reload",
+        "source_profiles": {
+          "worked_battle": {
+            "page": 57,
+            "catalogue": "m.profile_catalogue_long_easy_supply",
+            "mode": "standard"
+          },
+          "printed_example": {
+            "page": 9,
+            "catalogue": "m.profile_catalogue_long_burst_options",
+            "mode": "standard"
+          }
+        }
       },
       "context": "profile_property"
     },
@@ -41833,8 +41970,8 @@
       "check": null,
       "effect": "Read each tile origin, face and orientation in the listed order. Coordinates start at the upper left and increase right and down, with six two-inch squares in each tile. For a door, x or y indicates its axis and the last number is its width in squares. Place the loose features, objective markers, wall passages and any stationary marker as indicated. Assign zones and edge numbers from the selected map.",
       "exceptions": [
-        "The diagrams give no numerical dimensions for the exact position or angle of loose pieces, irregular floor features or color-band boundaries. Their coordinates are schematic. Wall cells identify approximate solid regions at cell centres; use the printed tile for silhouettes, pool outlines and edge-level placements. Tile face identifiers refer to the ordered printed appearances.",
-        " Barricade axes are traced clockwise from the horizontal and rounded to five degrees."
+        "Read each zone as (left, top, right, bottom) in squares. A clockwise quarter is a 90-degree turn from that face’s reference orientation. The diagrams give no numerical dimensions for the exact position or angle of loose pieces, irregular floor features or color-band boundaries. Their coordinates are schematic. Wall cells identify approximate solid regions at cell centres; use the printed tile for silhouettes, pool outlines and edge-level placements. Tile face identifiers refer to the ordered printed appearances.",
+        "Barricade axes are traced clockwise from the horizontal and rounded to five degrees."
       ],
       "refs": [
         "m.legacy_box_legend",
@@ -45713,7 +45850,7 @@
       ],
       "choice": null,
       "check": "Roll D3 for all escaping and D3+1 for at most one escaping when the respective clause applies.",
-      "effect": "Give every participant one experience. Each escaped captive gains two extra experience. Defenders earn experience for each captive they remove. Each roster gains one standing. Attacker gains two extra standing per escape, plus D3 if every captive escapes. If at most one escapes, defender adds D3+1 standing.",
+      "effect": "Give each unit that took part one experience. Each escaped captive gains two extra experience. Defenders earn experience for each captive they remove. Each roster gains one standing. Attacker gains two extra standing per escape, plus D3 if every captive escapes. If at most one escapes, defender adds D3+1 standing.",
       "exceptions": [
         "The historical paragraph does not specify an amount per defending removal. Keep that part unresolved unless the participants supply a ruling."
       ],
@@ -45938,7 +46075,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Each participant earns one experience and one additional experience if they removed any enemy, regardless of how many. In moderated games independent creatures count as enemies. Each roster earns one standing for participating. The last roster with active members gains two further standing. In moderated games add one standing per independent creature its members removed.",
+      "effect": "Each unit that took part earns one experience. Give it one additional experience if it removed at least one enemy. In moderated games independent creatures count as enemies. Each roster earns one standing for participating. The last roster with active members gains two further standing. In moderated games add one standing per independent creature its members removed.",
       "exceptions": [],
       "refs": [
         "m.legacy_dark_result"
@@ -46599,7 +46736,7 @@
       ],
       "choice": "Choose this provider instead of the ordinary providers.",
       "check": "Roll D6 on the alternative treatment table.",
-      "effect": "Pay nothing and roll one die. On 1 the member survives and enters recovery. On 2–5 fully heal the member and add one each to strength, resistance and reserve for their next battle. On 6 remove the member and bar this roster from using this provider again this cycle.",
+      "effect": "Pay nothing and roll one die. On 1 the member survives and enters recovery. On 2–5 fully heal the member. For their next battle only, increase strength, resistance and wound reserve by one each. On 6 remove the member and bar this roster from using this provider again this cycle.",
       "exceptions": [],
       "refs": [
         "t.campaign"
@@ -46852,7 +46989,7 @@
       ],
       "choice": null,
       "check": "In the wall assault roll D3 separately for each escaped attacker.",
-      "effect": "All participants earn one experience. Add the individual die to each escaping attacker’s award in the wall assault. In the board-edge escape the additional award is one per escaping attacker.",
+      "effect": "Each unit that took part earns one experience. Add the individual die to each escaping attacker’s award in the wall assault. In the board-edge escape the additional award is one per escaping attacker.",
       "exceptions": [],
       "refs": [
         "m.legacy_exit_unit",
@@ -48862,6 +48999,7 @@
         71,
         73,
         75,
+        88,
         90,
         91,
         92,
@@ -48884,7 +49022,6 @@
         "The worked profile on page 272 includes the uncovered-target accuracy skill from concealment. The same page limits custom selection to mobility, physical, contact and resolve. Use the listed skill for the worked profile and the four stated groups for ordinary custom builds."
       ],
       "refs": [
-        "m.alarm_noise",
         "m.area_taper_place",
         "m.binding_hit",
         "m.editorial_climber",
@@ -48903,7 +49040,8 @@
         "m.skill_prepare_recovery",
         "m.skill_repeat_contact",
         "m.skill_waive_suppression",
-        "m.straight_transit"
+        "m.straight_transit",
+        "m.profile_silent_attack"
       ],
       "parameters": {
         "armoured_pair_leader": {
@@ -48971,7 +49109,7 @@
               "traits": [
                 "m.area_taper_place",
                 "m.binding_hit",
-                "m.alarm_noise"
+                "m.profile_silent_attack"
               ]
             },
             {
@@ -49229,11 +49367,11 @@
       "conditions": [
         "Use the roster-specific procedure cross-referenced on p413 and expanded on p128."
       ],
-      "choice": "Unless it was already removed as a casualty, nominate up to three eligible ordinary members of its roster. A nominee must not have become a casualty or ended the battle severely incapacitated.",
+      "choice": "Unless it was already removed as a casualty, nominate up to three line members of the native ritual roster. A nominee must not have become a casualty or ended the battle severely incapacitated.",
       "check": "Roll one D6 per nominee. Any four or better retains the unit. Each natural one independently gives that nominee an immediate persistent injury roll.",
       "effect": "Remove the unit from the roster if no nominee succeeds. When the unit itself was removed as a casualty, restraint is automatic without these rolls.",
       "exceptions": [
-        "This is a roster retention rule, not a reward for a side opposing an unrelated scenario unit."
+        "Page 128 names the native ritual roster’s line rank as handlers. Pages 119 and 121 also allow other rosters to keep transformed members, but give no equivalent handler rank for those rosters. Agree how to resolve this before fielding such a member."
       ],
       "refs": [
         "m.injury_persistent_table",
@@ -49243,7 +49381,14 @@
       "parameters": {
         "max_nominees": 3,
         "target": 4,
-        "nominee_injury_face": 1
+        "nominee_injury_face": 1,
+        "native_roster": "roster_125",
+        "handler_role": "line",
+        "ineligible_end_states": [
+          "casualty",
+          "severely_incapacitated"
+        ],
+        "other_rosters": "requires_handler_ruling"
       },
       "context": "major_independent_unit"
     },
@@ -52573,7 +52718,7 @@
         "m.editorial_casualty_supplement",
         "m.editorial_charge_check",
         "m.straight_transit",
-        "m.alarm_noise",
+        "m.profile_silent_attack",
         "m.binding_hit",
         "m.profile_reserve_bypassing_injury",
         "m.editorial_adhesion",
@@ -52731,7 +52876,7 @@
                 "damage": null,
                 "supply_threshold": 2,
                 "traits": [
-                  "silent",
+                  "m.profile_silent_attack",
                   "template",
                   "binding"
                 ]
@@ -55069,13 +55214,15 @@
       "check": "Roll 2D6 against the observer’s composure. Add 1 for each other friendly unit within 3 inches of the observer that is neither panicked nor incapacitated.",
       "effect": "On failure mark the observer panicked. On success make no change.",
       "exceptions": [
-        "All observer postures are eligible unless a specific immunity applies."
+        "All observer postures are eligible unless a specific immunity applies.",
+        "Visibility is not required. Use the ordinary restrictions on measuring the 3-inch distance."
       ],
       "refs": [
         "r.panic_neighbours",
         "t.composure",
         "t.withdrawal_condition",
-        "m.panic_trigger"
+        "m.panic_trigger",
+        "m.distance"
       ],
       "pages": [
         7,
@@ -58667,7 +58814,7 @@
           "ammo_target": 6,
           "properties": [
             "m.profile_zero_reserve_casualty",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_random_wound_count"
           ]
         },
@@ -58691,10 +58838,10 @@
       "refs": [
         "m.shot_range",
         "m.profile_zero_reserve_casualty",
-        "m.supply_reload",
         "m.profile_random_wound_count",
         "m.contact_select",
-        "m.profile_extended_contact"
+        "m.profile_extended_contact",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -58726,14 +58873,14 @@
           "ammo_target": 4,
           "properties": [
             "m.profile_ability_defense_bypass",
-            "m.alarm_noise"
+            "m.profile_silent_attack"
           ]
         }
       },
       "refs": [
         "m.shot_range",
         "m.profile_ability_defense_bypass",
-        "m.alarm_noise"
+        "m.profile_silent_attack"
       ]
     },
     {
@@ -59162,7 +59309,7 @@
           "properties": [
             "m.dark_light_area",
             "m.shot_variable_hits",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack"
           ],
           "rapid_fire_dice": 1
@@ -59180,7 +59327,7 @@
           "properties": [
             "m.property_special_target_damage",
             "m.shot_variable_hits",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack"
           ],
           "rapid_fire_dice": 1
@@ -59198,7 +59345,7 @@
           "properties": [
             "m.profile_posthit_minor_injury",
             "m.shot_variable_hits",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack"
           ],
           "rapid_fire_dice": 1
@@ -59246,13 +59393,13 @@
         "m.profile_single_contact_attack",
         "m.profile_expendable_stock",
         "m.dark_light_area",
-        "m.supply_reload",
         "m.property_special_target_damage",
         "m.profile_posthit_minor_injury",
         "m.profile_shield_disruption",
         "m.profile_automatic_wound_on_hit",
         "m.property_unstable_on_hit",
-        "m.profile_single_use"
+        "m.profile_single_use",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -59324,7 +59471,7 @@
           "ammo_target": 6,
           "properties": [
             "m.profile_zero_reserve_casualty",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack"
           ]
         }
@@ -59332,8 +59479,8 @@
       "refs": [
         "m.shot_range",
         "m.profile_zero_reserve_casualty",
-        "m.supply_reload",
-        "m.profile_single_contact_attack"
+        "m.profile_single_contact_attack",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -59365,7 +59512,7 @@
           "ammo_target": 6,
           "properties": [
             "m.shot_variable_hits",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ],
           "rapid_fire_dice": 2
         }
@@ -59373,7 +59520,7 @@
       "refs": [
         "m.shot_range",
         "m.shot_variable_hits",
-        "m.supply_reload"
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -59438,7 +59585,7 @@
           "ammo_target": 2,
           "properties": [
             "m.dark_light_area",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_random_wound_count"
           ]
         },
@@ -59454,7 +59601,7 @@
           "ammo_target": 2,
           "properties": [
             "m.property_special_target_damage",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_random_wound_count"
           ]
         },
@@ -59470,7 +59617,7 @@
           "ammo_target": 2,
           "properties": [
             "m.profile_posthit_minor_injury",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_random_wound_count"
           ]
         },
@@ -59500,9 +59647,9 @@
         "m.profile_expendable_stock",
         "m.profile_single_use",
         "m.dark_light_area",
-        "m.supply_reload",
         "m.property_special_target_damage",
-        "m.profile_posthit_minor_injury"
+        "m.profile_posthit_minor_injury",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -59533,7 +59680,7 @@
           "damage": null,
           "ammo_target": 6,
           "properties": [
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.area_taper_place",
             "m.binding_hit"
           ]
@@ -59541,9 +59688,9 @@
       },
       "refs": [
         "m.shot_range",
-        "m.supply_reload",
         "m.area_taper_place",
-        "m.binding_hit"
+        "m.binding_hit",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -60101,7 +60248,7 @@
           "properties": [
             "m.burn_condition_apply",
             "m.area_taper_place",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ]
         },
         "displacement injury": {
@@ -60131,9 +60278,9 @@
         "m.area_taper_place",
         "m.profile_random_wound_count",
         "m.burn_condition_apply",
-        "m.supply_reload",
         "m.impact_displacement_trait",
-        "m.upgrade_injury_face"
+        "m.upgrade_injury_face",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -60989,7 +61136,7 @@
           "ammo_target": 5,
           "properties": [
             "m.profile_independent_supply",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack"
           ]
         }
@@ -61003,7 +61150,7 @@
         "m.burn_condition_apply",
         "m.area_taper_place",
         "m.profile_overheat_supply_alert",
-        "m.supply_reload"
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -61209,7 +61356,7 @@
           "ammo_target": 6,
           "properties": [
             "m.contact_select",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_extended_contact"
           ]
         }
@@ -61219,8 +61366,8 @@
         "m.profile_attack_strength",
         "m.contact_hit",
         "m.contact_select",
-        "m.supply_reload",
-        "m.profile_extended_contact"
+        "m.profile_extended_contact",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -61471,9 +61618,9 @@
           "damage": null,
           "ammo_target": 6,
           "properties": [
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack",
-            "m.alarm_noise",
+            "m.profile_silent_attack",
             "m.profile_reserve_bypassing_injury"
           ]
         },
@@ -61490,17 +61637,17 @@
           "properties": [
             "m.property_deliver_consumable",
             "m.profile_single_contact_attack",
-            "m.alarm_noise"
+            "m.profile_silent_attack"
           ]
         }
       },
       "refs": [
         "m.shot_range",
-        "m.supply_reload",
         "m.profile_single_contact_attack",
-        "m.alarm_noise",
         "m.profile_reserve_bypassing_injury",
-        "m.property_deliver_consumable"
+        "m.property_deliver_consumable",
+        "m.profile_restricted_stock",
+        "m.profile_silent_attack"
       ]
     },
     {
@@ -61899,7 +62046,9 @@
       "choice": "Use the table entry for the equipped option.",
       "check": null,
       "effect": "Use the range bands, hit modifiers, ratings and linked properties for that entry. Where strength or damage is unlisted, resolve the applicable special property. A template range uses the placement procedure.",
-      "exceptions": [],
+      "exceptions": [
+        "Page 9 illustrates the standard mode. The complete list of selectable modes is on page 57."
+      ],
       "parameters": {
         "standard": {
           "source_row": 1,
@@ -61929,7 +62078,7 @@
           "properties": [
             "m.dark_light_area",
             "m.shot_variable_hits",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ],
           "rapid_fire_dice": 1
         },
@@ -61946,7 +62095,7 @@
           "properties": [
             "m.property_special_target_damage",
             "m.shot_variable_hits",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ],
           "rapid_fire_dice": 1
         },
@@ -61963,7 +62112,7 @@
           "properties": [
             "m.profile_posthit_minor_injury",
             "m.shot_variable_hits",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ],
           "rapid_fire_dice": 1
         },
@@ -62006,14 +62155,14 @@
         "m.shot_range",
         "m.shot_variable_hits",
         "m.dark_light_area",
-        "m.supply_reload",
         "m.property_special_target_damage",
         "m.profile_posthit_minor_injury",
         "m.profile_expendable_stock",
         "m.profile_shield_disruption",
         "m.profile_automatic_wound_on_hit",
         "m.property_unstable_on_hit",
-        "m.profile_single_use"
+        "m.profile_single_use",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -62130,7 +62279,7 @@
           "properties": [
             "m.profile_independent_supply",
             "m.profile_zero_reserve_casualty",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ]
         },
         "secondary direct injury": {
@@ -62145,8 +62294,8 @@
           "ammo_target": 6,
           "properties": [
             "m.profile_independent_supply",
-            "m.supply_reload",
-            "m.alarm_noise",
+            "m.profile_restricted_stock",
+            "m.profile_silent_attack",
             "m.profile_reserve_bypassing_injury"
           ]
         },
@@ -62163,7 +62312,7 @@
           "properties": [
             "m.profile_independent_supply",
             "m.shot_variable_hits",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ],
           "rapid_fire_dice": 1
         }
@@ -62180,9 +62329,9 @@
         "m.impact_displacement_trait",
         "m.profile_single_use",
         "m.profile_zero_reserve_casualty",
-        "m.supply_reload",
-        "m.alarm_noise",
-        "m.profile_reserve_bypassing_injury"
+        "m.profile_reserve_bypassing_injury",
+        "m.profile_restricted_stock",
+        "m.profile_silent_attack"
       ]
     },
     {
@@ -62275,17 +62424,17 @@
           "damage": null,
           "ammo_target": 6,
           "properties": [
-            "m.supply_reload",
-            "m.alarm_noise",
+            "m.profile_restricted_stock",
+            "m.profile_silent_attack",
             "m.profile_reserve_bypassing_injury"
           ]
         }
       },
       "refs": [
         "m.shot_range",
-        "m.supply_reload",
-        "m.alarm_noise",
-        "m.profile_reserve_bypassing_injury"
+        "m.profile_reserve_bypassing_injury",
+        "m.profile_restricted_stock",
+        "m.profile_silent_attack"
       ]
     },
     {
@@ -63001,7 +63150,7 @@
           "ammo_target": 4,
           "properties": [
             "m.shot_variable_hits",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ],
           "rapid_fire_dice": 1
         }
@@ -63009,8 +63158,8 @@
       "refs": [
         "m.shot_range",
         "m.shot_variable_hits",
-        "m.supply_reload",
-        "m.status_item_marker_shot"
+        "m.status_item_marker_shot",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -63393,7 +63542,7 @@
           "ammo_target": 4,
           "properties": [
             "m.dark_light_area",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_random_wound_count",
             "m.area_taper_place"
           ]
@@ -63410,7 +63559,7 @@
           "ammo_target": 4,
           "properties": [
             "m.property_special_target_damage",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_random_wound_count",
             "m.area_taper_place"
           ]
@@ -63427,7 +63576,7 @@
           "ammo_target": 4,
           "properties": [
             "m.profile_posthit_minor_injury",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_random_wound_count",
             "m.area_taper_place"
           ]
@@ -63489,12 +63638,12 @@
         "m.profile_direct_condition",
         "m.profile_single_use",
         "m.dark_light_area",
-        "m.supply_reload",
         "m.profile_random_wound_count",
         "m.property_special_target_damage",
         "m.profile_posthit_minor_injury",
         "m.impact_displacement_trait",
-        "m.shot_variable_hits"
+        "m.shot_variable_hits",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -63589,7 +63738,7 @@
           "ammo_target": 4,
           "properties": [
             "m.dark_light_area",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_random_wound_count"
           ]
         },
@@ -63605,7 +63754,7 @@
           "ammo_target": 4,
           "properties": [
             "m.property_special_target_damage",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_random_wound_count"
           ]
         },
@@ -63621,7 +63770,7 @@
           "ammo_target": 4,
           "properties": [
             "m.profile_posthit_minor_injury",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_random_wound_count"
           ]
         },
@@ -63680,9 +63829,9 @@
         "m.profile_direct_condition",
         "m.profile_single_use",
         "m.dark_light_area",
-        "m.supply_reload",
         "m.property_special_target_damage",
-        "m.profile_posthit_minor_injury"
+        "m.profile_posthit_minor_injury",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -63828,7 +63977,7 @@
           "properties": [
             "m.area_circle_declare",
             "m.profile_zero_reserve_casualty",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_cumbersome_use"
           ],
           "area_diameter_inches": 3
@@ -63838,8 +63987,8 @@
         "m.shot_range",
         "m.area_circle_declare",
         "m.profile_zero_reserve_casualty",
-        "m.supply_reload",
-        "m.profile_cumbersome_use"
+        "m.profile_cumbersome_use",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -63870,8 +64019,8 @@
           "damage": null,
           "ammo_target": 6,
           "properties": [
-            "m.supply_reload",
-            "m.alarm_noise",
+            "m.profile_restricted_stock",
+            "m.profile_silent_attack",
             "m.profile_reserve_bypassing_injury"
           ]
         },
@@ -63887,16 +64036,16 @@
           "ammo_target": 6,
           "properties": [
             "m.property_deliver_consumable",
-            "m.alarm_noise"
+            "m.profile_silent_attack"
           ]
         }
       },
       "refs": [
         "m.shot_range",
-        "m.supply_reload",
-        "m.alarm_noise",
         "m.profile_reserve_bypassing_injury",
-        "m.property_deliver_consumable"
+        "m.property_deliver_consumable",
+        "m.profile_restricted_stock",
+        "m.profile_silent_attack"
       ]
     },
     {
@@ -64817,7 +64966,7 @@
           "properties": [
             "m.property_pull_after_hit",
             "m.profile_continue_hit_line",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ]
         }
       },
@@ -64825,7 +64974,7 @@
         "m.shot_range",
         "m.property_pull_after_hit",
         "m.profile_continue_hit_line",
-        "m.supply_reload"
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -64856,7 +65005,7 @@
           "damage": null,
           "ammo_target": 5,
           "properties": [
-            "m.alarm_noise",
+            "m.profile_silent_attack",
             "m.area_taper_place",
             "m.binding_hit"
           ]
@@ -64864,9 +65013,9 @@
       },
       "refs": [
         "m.shot_range",
-        "m.alarm_noise",
         "m.area_taper_place",
-        "m.binding_hit"
+        "m.binding_hit",
+        "m.profile_silent_attack"
       ]
     },
     {
@@ -64898,7 +65047,7 @@
           "ammo_target": 5,
           "properties": [
             "m.profile_direct_condition",
-            "m.alarm_noise",
+            "m.profile_silent_attack",
             "m.area_taper_place"
           ]
         }
@@ -64906,8 +65055,8 @@
       "refs": [
         "m.shot_range",
         "m.profile_direct_condition",
-        "m.alarm_noise",
-        "m.area_taper_place"
+        "m.area_taper_place",
+        "m.profile_silent_attack"
       ]
     },
     {
@@ -65261,7 +65410,7 @@
           "ammo_target": 5,
           "properties": [
             "m.shot_variable_hits",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_cumbersome_use"
           ],
           "rapid_fire_dice": 1
@@ -65278,7 +65427,7 @@
           "ammo_target": 5,
           "properties": [
             "m.area_circle_declare",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_overheat_supply_alert",
             "m.profile_cumbersome_use"
           ],
@@ -65288,10 +65437,10 @@
       "refs": [
         "m.shot_range",
         "m.shot_variable_hits",
-        "m.supply_reload",
         "m.profile_cumbersome_use",
         "m.area_circle_declare",
-        "m.profile_overheat_supply_alert"
+        "m.profile_overheat_supply_alert",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -65323,7 +65472,7 @@
           "ammo_target": 5,
           "properties": [
             "m.shot_variable_hits",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ],
           "rapid_fire_dice": 1
         },
@@ -65338,7 +65487,7 @@
           "damage": 3,
           "ammo_target": 5,
           "properties": [
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_overheat_supply_alert"
           ]
         }
@@ -65346,8 +65495,8 @@
       "refs": [
         "m.shot_range",
         "m.shot_variable_hits",
-        "m.supply_reload",
-        "m.profile_overheat_supply_alert"
+        "m.profile_overheat_supply_alert",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -65379,7 +65528,7 @@
           "ammo_target": 5,
           "properties": [
             "m.shot_variable_hits",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ],
           "rapid_fire_dice": 1
         },
@@ -65394,7 +65543,7 @@
           "damage": 3,
           "ammo_target": 5,
           "properties": [
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_overheat_supply_alert"
           ]
         }
@@ -65402,8 +65551,8 @@
       "refs": [
         "m.shot_range",
         "m.shot_variable_hits",
-        "m.supply_reload",
-        "m.profile_overheat_supply_alert"
+        "m.profile_overheat_supply_alert",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -65740,7 +65889,7 @@
           "ammo_target": 5,
           "properties": [
             "m.shot_variable_hits",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ],
           "rapid_fire_dice": 1
         }
@@ -65748,7 +65897,7 @@
       "refs": [
         "m.shot_range",
         "m.shot_variable_hits",
-        "m.supply_reload"
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -65836,7 +65985,7 @@
           "ammo_target": 6,
           "properties": [
             "m.profile_continue_hit_line",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_cumbersome_use"
           ]
         }
@@ -65844,8 +65993,8 @@
       "refs": [
         "m.shot_range",
         "m.profile_continue_hit_line",
-        "m.supply_reload",
-        "m.profile_cumbersome_use"
+        "m.profile_cumbersome_use",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -65919,7 +66068,7 @@
           "ammo_target": 5,
           "properties": [
             "m.shot_variable_hits",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack"
           ],
           "rapid_fire_dice": 1
@@ -65937,7 +66086,7 @@
           "properties": [
             "m.dark_light_area",
             "m.shot_variable_hits",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack"
           ],
           "rapid_fire_dice": 1
@@ -65955,7 +66104,7 @@
           "properties": [
             "m.property_special_target_damage",
             "m.shot_variable_hits",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack"
           ],
           "rapid_fire_dice": 1
@@ -65973,7 +66122,7 @@
           "properties": [
             "m.profile_posthit_minor_injury",
             "m.shot_variable_hits",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack"
           ],
           "rapid_fire_dice": 1
@@ -65982,11 +66131,11 @@
       "refs": [
         "m.shot_range",
         "m.shot_variable_hits",
-        "m.supply_reload",
         "m.profile_single_contact_attack",
         "m.dark_light_area",
         "m.property_special_target_damage",
-        "m.profile_posthit_minor_injury"
+        "m.profile_posthit_minor_injury",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -66017,7 +66166,7 @@
           "damage": null,
           "ammo_target": 6,
           "properties": [
-            "m.alarm_noise",
+            "m.profile_silent_attack",
             "m.area_taper_place",
             "m.binding_hit"
           ]
@@ -66025,9 +66174,9 @@
       },
       "refs": [
         "m.shot_range",
-        "m.alarm_noise",
         "m.area_taper_place",
-        "m.binding_hit"
+        "m.binding_hit",
+        "m.profile_silent_attack"
       ]
     },
     {
@@ -66060,7 +66209,7 @@
           "properties": [
             "m.profile_zero_reserve_casualty",
             "m.profile_single_contact_attack",
-            "m.alarm_noise",
+            "m.profile_silent_attack",
             "m.profile_reserve_bypassing_injury"
           ]
         }
@@ -66069,8 +66218,8 @@
         "m.shot_range",
         "m.profile_zero_reserve_casualty",
         "m.profile_single_contact_attack",
-        "m.alarm_noise",
-        "m.profile_reserve_bypassing_injury"
+        "m.profile_reserve_bypassing_injury",
+        "m.profile_silent_attack"
       ]
     },
     {
@@ -66101,7 +66250,7 @@
           "damage": 2,
           "ammo_target": 5,
           "properties": [
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack"
           ]
         },
@@ -66116,7 +66265,7 @@
           "damage": 3,
           "ammo_target": 5,
           "properties": [
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack",
             "m.profile_overheat_supply_alert"
           ]
@@ -66124,9 +66273,9 @@
       },
       "refs": [
         "m.shot_range",
-        "m.supply_reload",
         "m.profile_single_contact_attack",
-        "m.profile_overheat_supply_alert"
+        "m.profile_overheat_supply_alert",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -66214,7 +66363,7 @@
           "properties": [
             "m.shot_variable_hits",
             "m.profile_single_contact_attack",
-            "m.alarm_noise"
+            "m.profile_silent_attack"
           ],
           "rapid_fire_dice": 1
         },
@@ -66230,9 +66379,9 @@
           "ammo_target": 6,
           "properties": [
             "m.shot_variable_hits",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack",
-            "m.alarm_noise",
+            "m.profile_silent_attack",
             "m.profile_reserve_bypassing_injury"
           ],
           "rapid_fire_dice": 1
@@ -66242,9 +66391,9 @@
         "m.shot_range",
         "m.shot_variable_hits",
         "m.profile_single_contact_attack",
-        "m.alarm_noise",
-        "m.supply_reload",
-        "m.profile_reserve_bypassing_injury"
+        "m.profile_reserve_bypassing_injury",
+        "m.profile_silent_attack",
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -66447,17 +66596,17 @@
           "damage": null,
           "ammo_target": 5,
           "properties": [
-            "m.supply_reload",
-            "m.alarm_noise",
+            "m.profile_restricted_stock",
+            "m.profile_silent_attack",
             "m.profile_reserve_bypassing_injury"
           ]
         }
       },
       "refs": [
         "m.shot_range",
-        "m.supply_reload",
-        "m.alarm_noise",
-        "m.profile_reserve_bypassing_injury"
+        "m.profile_reserve_bypassing_injury",
+        "m.profile_restricted_stock",
+        "m.profile_silent_attack"
       ]
     },
     {
@@ -66712,14 +66861,14 @@
           "ammo_target": 4,
           "properties": [
             "m.profile_zero_reserve_casualty",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ]
         }
       },
       "refs": [
         "m.shot_range",
         "m.profile_zero_reserve_casualty",
-        "m.supply_reload"
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -66937,7 +67086,7 @@
             "m.property_contact_scenery_throw",
             "m.profile_throw_range",
             "m.profile_zero_reserve_casualty",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ]
         }
       },
@@ -66946,7 +67095,7 @@
         "m.property_contact_scenery_throw",
         "m.profile_throw_range",
         "m.profile_zero_reserve_casualty",
-        "m.supply_reload"
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -67493,7 +67642,7 @@
             "m.burn_condition_apply",
             "m.area_circle_declare",
             "m.profile_throw_range",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ],
           "area_diameter_inches": 3
         }
@@ -67503,7 +67652,7 @@
         "m.burn_condition_apply",
         "m.area_circle_declare",
         "m.profile_throw_range",
-        "m.supply_reload"
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -67617,8 +67766,8 @@
       "refs": [
         "m.contact_select",
         "m.profile_zero_reserve_casualty",
-        "m.supply_reload",
-        "m.profile_single_contact_attack"
+        "m.profile_single_contact_attack",
+        "m.profile_restricted_stock"
       ],
       "parameters": {
         "contact": {
@@ -67649,7 +67798,7 @@
           "source_row": 25,
           "properties": [
             "m.profile_zero_reserve_casualty",
-            "m.supply_reload",
+            "m.profile_restricted_stock",
             "m.profile_single_contact_attack"
           ]
         }
@@ -67989,7 +68138,7 @@
           "ammo_target": 4,
           "properties": [
             "m.profile_single_contact_attack",
-            "m.alarm_noise",
+            "m.profile_silent_attack",
             "m.profile_reserve_bypassing_injury"
           ]
         }
@@ -67997,8 +68146,8 @@
       "refs": [
         "m.shot_range",
         "m.profile_single_contact_attack",
-        "m.alarm_noise",
-        "m.profile_reserve_bypassing_injury"
+        "m.profile_reserve_bypassing_injury",
+        "m.profile_silent_attack"
       ]
     },
     {
@@ -68076,7 +68225,7 @@
           "properties": [
             "m.property_unstable_on_hit",
             "m.shot_variable_hits",
-            "m.supply_reload"
+            "m.profile_restricted_stock"
           ],
           "rapid_fire_dice": 1
         }
@@ -68085,7 +68234,7 @@
         "m.shot_range",
         "m.property_unstable_on_hit",
         "m.shot_variable_hits",
-        "m.supply_reload"
+        "m.profile_restricted_stock"
       ]
     },
     {
@@ -68527,6 +68676,34 @@
       "context": "equipment_or_profile_property"
     },
     {
+      "id": "m.profile_restricted_stock",
+      "label": "Cross off a restricted mode after a failed supply check",
+      "timing": "When a supply alert requires a check for the selected restricted-stock mode.",
+      "actor": "t.unit",
+      "conditions": [
+        "The unit used a ready mode with restricted stock."
+      ],
+      "choice": null,
+      "check": "Use the selected mode’s supply threshold and applicable modifiers.",
+      "effect": "Finish this attack. On a failed check mark the item depleted and the selected mode unavailable for the remainder of the battle. A pass leaves its modes available.",
+      "exceptions": [
+        "A different available mode can be used to reload a shared item. This does not restore the crossed-off mode.",
+        "Independent components track depletion separately. A supply cache can expressly override the restriction. Expendable purchased stock has a separate roster loss."
+      ],
+      "refs": [
+        "m.supply_check",
+        "m.supply_reload",
+        "m.profile_independent_supply",
+        "m.supply_cache_use",
+        "m.profile_expendable_stock"
+      ],
+      "pages": [
+        44,
+        88
+      ],
+      "context": "profile_property"
+    },
+    {
       "id": "m.profile_shield_disruption",
       "label": "Bypass a directional shield and weaken field protection",
       "pages": [
@@ -68571,6 +68748,30 @@
         "m.ordinary_move"
       ],
       "context": "equipment_or_profile_property"
+    },
+    {
+      "id": "m.profile_silent_attack",
+      "label": "Skip sentry noise and retain concealment for a quiet attack",
+      "timing": "After resolving a ranged attack with the quiet property.",
+      "actor": "t.unit",
+      "conditions": [
+        "Apply each consequence only if its encounter rule is enabled."
+      ],
+      "choice": null,
+      "check": "Skip the sentry noise roll for this attack.",
+      "effect": "A concealed shooter in darkness keeps concealment when firing this mode.",
+      "exceptions": [
+        "Other sources of alarm and revelation still apply."
+      ],
+      "refs": [
+        "m.alarm_noise",
+        "m.dark_reveal"
+      ],
+      "pages": [
+        88,
+        328
+      ],
+      "context": "profile_property"
     },
     {
       "id": "m.profile_single_contact_attack",
@@ -70557,11 +70758,15 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Give the team the outlaw alignment. In the law-and-disorder campaign it starts on the disorder side and cannot change alignment.",
+      "effect": "Assign classification two. In the two-market campaign this classification is fixed for the entire campaign.",
       "exceptions": [],
       "refs": [
         "m.ranked_roster_composition"
-      ]
+      ],
+      "parameters": {
+        "classification": 2,
+        "fixed_in_two_market_campaign": true
+      }
     },
     {
       "id": "m.ranked_roster_composition",
@@ -83271,11 +83476,11 @@
       "context": "profile_property",
       "timing": "When the owning unit acts as a sentry or aims.",
       "conditions": [
-        "The tracking marker is in use."
+        "The unit carries the detection scanner (p. 71), or owns the active tracking marker (p. 84). Either grants the sentry benefit. Only the tracking marker grants the aiming benefit."
       ],
       "choice": null,
       "check": "For sentry detection allow targets outside the forward arc and add 1 to the detection roll. A natural 1 still fails.",
-      "effect": "Aim adds 2 to later shooting hit rolls in the same activation in place of its usual 1. This stacks with other equipment and skills.",
+      "effect": "For the tracking marker’s owner, aiming grants +2 to later shooting hit rolls in this activation in place of the usual +1. Add bonuses from other equipment and skills as applicable. A unit carrying only the scanner uses the ordinary aim procedure.",
       "exceptions": [],
       "refs": [
         "m.shot_aim",
@@ -83571,7 +83776,7 @@
       "check": "Roll D6 against the selected profile’s supply target.",
       "effect": "Meeting the target clears depletion. On failure the item stays depleted.",
       "exceptions": [
-        "An unavailable profile cannot be selected. Clearing depletion does not restore modes already lost for the battle.",
+        "An unavailable profile cannot be selected. A failed supply check with a restricted-stock mode makes that mode unavailable for the rest of the battle. A different available mode on the item can still be used for the reload. Clearing depletion leaves the failed restricted mode unavailable.",
         "An item with independently supplied components tracks each component separately."
       ],
       "refs": [
@@ -83580,7 +83785,8 @@
         "m.profile_independent_supply",
         "m.automatic_reload",
         "m.supply_cache_use",
-        "m.profile_throw_range"
+        "m.profile_throw_range",
+        "m.profile_restricted_stock"
       ],
       "pages": [
         20,
@@ -88222,7 +88428,7 @@
       "timing": "After the two starting crews are known, before deployment.",
       "choice": "Each side may take additional random draws up to its entitlement.",
       "check": null,
-      "effect": "When both hands are chosen, each player selects two cards. When the encounter assigns an asymmetric hand, the attacker selects two and the defender draws two at random. In either case the cheaper starting crew may draw another random card for each complete 100 currency of difference. The encounter manifest identifies the applicable hand.",
+      "effect": "When both hands are chosen, each player selects two cards. When the encounter assigns an asymmetric hand, the attacker selects two and the defender draws two at random. In either case the cheaper starting crew may draw another random card for each complete 100 currency of difference. Use the following list for the two starting cards. The extra random draws use the eligible deck.",
       "refs": [
         "m.card_deck",
         "m.card_hand",
@@ -88233,7 +88439,46 @@
       "conditions": [
         "The selected encounter uses this procedure."
       ],
-      "context": "scenario_setup_or_enabled_module"
+      "context": "scenario_setup_or_enabled_module",
+      "parameters": {
+        "general_chosen": [
+          "ranked_departures",
+          "central_exit",
+          "crowded_board",
+          "moving_cargo",
+          "concealed_unit"
+        ],
+        "asymmetric": [
+          "central_ambush",
+          "variable_objective",
+          "guarded_supplies",
+          "open_ambush",
+          "central_defence",
+          "protected_unit",
+          "injured_search",
+          "designated_commander",
+          "hazard_course"
+        ],
+        "eligible_chosen": [
+          "vault_entry",
+          "environment_crossing",
+          "three_sites",
+          "moving_platform",
+          "rotating_bridge",
+          "witnessed_removal",
+          "quick_raid",
+          "area_clearance",
+          "bystander_collection",
+          "recruitment_contest",
+          "supply_search",
+          "timed_release",
+          "landmark_control",
+          "corridor_pursuit",
+          "breach_creation",
+          "offering_contest",
+          "close_engagement"
+        ]
+      }
     },
     {
       "id": "m.tile_ranked_experience",

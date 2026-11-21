@@ -36,7 +36,8 @@
         "optional_random_max": [
           0,
           1
-        ]
+        ],
+        "chosen_pool": "eligible"
       }
     }
   },

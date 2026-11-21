@@ -21,7 +21,7 @@ def _contact(strength, penetration, damage, traits):
 UNARMED=_contact("user",0,1,[])
 BYPASS=_contact(None,-2,None,["contact","reserve_bypass"])
 BINDING={"short_range":None,"long_range":"template","short_accuracy":None,"long_accuracy":None,
-         "strength":2,"penetration":0,"damage":None,"supply_threshold":2,"traits":["silent","template","binding"]}
+         "strength":2,"penetration":0,"damage":None,"supply_threshold":2,"traits":["m.profile_silent_attack","template","binding"]}
 
 
 def _profile(ratings, items, rules, save=None, ignores_penetration=False):

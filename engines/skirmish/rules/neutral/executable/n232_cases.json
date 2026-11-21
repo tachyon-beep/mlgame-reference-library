@@ -1055,8 +1055,8 @@
               "damage": null,
               "supply_target": 6,
               "properties": [
-                "m.supply_reload",
-                "m.alarm_noise",
+                "m.profile_restricted_stock",
+                "m.profile_silent_attack",
                 "m.profile_reserve_bypassing_injury"
               ]
             }
@@ -1139,7 +1139,7 @@
               "supply_target": 4,
               "properties": [
                 "m.profile_single_contact_attack",
-                "m.alarm_noise",
+                "m.profile_silent_attack",
                 "m.profile_reserve_bypassing_injury"
               ]
             }
