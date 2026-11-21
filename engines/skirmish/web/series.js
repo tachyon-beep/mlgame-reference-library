@@ -341,6 +341,10 @@ async function initialize(){
     if(catalog.lineup==="gym"&&catalog.study&&!catalog.local_opponent){
       document.querySelector(".series-intro").textContent="Compare the same Gymnasium learner before and after "+
         catalog.study.training_games_per_replica.toLocaleString("en-US")+" training games. Each seed plays four games against Reference, with each checkpoint taking both sides of the arena.";
+    }else if(catalog.lineup==="scales"&&!catalog.local_opponent){
+      const parent=catalog.opponents[0].weight_parent;
+      document.querySelector(".series-intro").textContent="Compare two weight settings of the same trained "+parent+
+        " policy. Each seed plays four live games against "+catalog.reference.label+", with each setting taking both sides of the arena.";
     }
     for(const [index,id] of ["opponent-one","opponent-two"].entries()){
       $(id).replaceChildren(...data.opponents.map(p=>new Option(p.label,p.id)));

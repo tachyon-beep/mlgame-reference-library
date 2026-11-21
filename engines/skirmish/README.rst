@@ -57,6 +57,15 @@ For a custom team or opponent, supply the same checkpoint options you used to la
 
 On 64 fresh generated arenas, the same Reference played 3,072 games per opponent with both starting sides represented. Rookie won 6.5%, Regular 24.9% and Veteran 40.7%. Counting draws as half a point, their scores were 38.0%, 54.8% and 67.4%. The stronger tier did not always lead on an individual map. The `generated-arena study <experiments/workshop_v2_tiers/README.rst>`_ includes the paired results and uncertainty.
 
+Five difficulties from one trained opponent
+-------------------------------------------
+
+Run ``python3 demo.py --lineup scales`` and choose a Veteran setting. Each setting multiplies the same 32 learned weights by a constant. At zero the opponent picks uniformly among legal actions. Increasing the multiplier concentrates its choices on actions the trained model already prefers. The board, Reference, game rules and sampling code stay the same.
+
+For a two-decision live comparison, expand **Compare two live openings** and choose ×0 or ×1. Both links use seed **11** with Reference west. Both teams first move B1 to East quay. Facing the same five legal choices, ×0 holds while ×1 moves B1 to East barricade. Open **Inspect decision** to see the difference. That move had 20.0% probability under ×0 and 81.4% under ×1.
+
+On the fixed board the five settings won 4.1%, 17.4%, 30.0%, 39.8% and 42.9% of their games against Reference (1,024 games each, both deployments). All four adjacent increases in score, counting a draw as half a win, passed the registered criterion. Across 24 Workshop layouts the first three increases passed. The last increase, from ×0.75 to ×1, was too uncertain to establish a fifth level there. The `confidence-scale study <experiments/policy_scale_v5/README.rst>`_ includes all 8,960 outcomes and the loadable policy pack.
+
 Two more difficulties without retraining
 ----------------------------------------
 

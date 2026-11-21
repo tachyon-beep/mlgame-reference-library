@@ -1,0 +1,94 @@
+Five difficulty settings from one trained policy
+============================================
+
+One trained Veteran policy produced five distinguishable score levels against
+Reference on the fixed demo board. Its outright win rate rose from 4.1% at
+scale 0 to 42.9% at scale 1. Across the 24 Workshop layouts, the first three
+increases cleared the registered threshold. The final increase was too small
+to establish a fifth level there.
+
+The only change between settings was a multiplier on Veteran's 32 learned
+weights. At zero, its team samples uniformly from the legal actions. At
+positive scales it preserves its preference order in any given position.
+A higher scale makes its preferred actions more likely. Each game used one
+setting throughout, with the same Reference, rules and action sampler.
+
+Game outcomes
+-------------
+
+Wins, draws and losses are from the scaled opponent's perspective. Each fixed
+board row covers 1,024 games and each Workshop row covers 768, with both
+deployments equally represented. A win earns one point and a draw half a point.
+
+.. csv-table::
+   :header: "Veteran scale", "Fixed wins", "Draws", "Losses", "Score", "Workshop wins", "Draws", "Losses", "Score"
+
+   0, 42, 700, 282, 38.28%, 29, 505, 234, 36.65%
+   0.25, 178, 629, 217, 48.10%, 109, 515, 144, 47.72%
+   0.5, 307, 584, 133, 58.50%, 232, 444, 92, 59.11%
+   0.75, 408, 508, 108, 64.65%, 293, 427, 48, 65.95%
+   1, 439, 522, 63, 68.36%, 298, 433, 37, 66.99%
+
+Registered test
+---------------
+
+Each gap is higher-scale minus lower-scale score in percentage points. The
+registered five-step claim required all four one-sided simultaneous 95% lower
+bounds to exceed zero within the same arena family.
+
+.. csv-table::
+   :header: "Scale change", "Fixed gap (pp)", "Fixed lower bound", "Workshop gap (pp)", "Workshop lower bound"
+
+   0 to 0.25, +9.81, +7.13, +11.07, +8.46
+   0.25 to 0.5, +10.40, +7.28, +11.39, +7.29
+   0.5 to 0.75, +6.15, +3.17, +6.84, +3.84
+   0.75 to 1, +3.71, +0.93, +1.04, -2.02
+
+The fixed-board analysis resampled the 512 matched seeds. The Workshop
+analysis resampled whole layouts, keeping all 16 seeds for each selected
+layout. Each of the 10,000 bootstrap draws kept both deployments and all five
+scales paired. The seeds were 913762000 and 913762001 respectively. Each
+lower bound uses the linearly interpolated 1.25th percentile, with a
+Bonferroni adjustment for the four comparisons within its arena family.
+
+Descriptively, the score estimates increased on each deployment in both
+families. The final Workshop increase varied by board. Scale 1 scored higher
+than 0.75 on nine layouts, tied on four and scored lower on eleven. These
+results describe this trained opponent against one frozen Reference on these
+boards. Workshop uses fresh match seeds on the same layouts as the midpoint
+study. The increases in difficulty also vary in size.
+
+Live demonstration
+------------------
+
+Run ``python3 demo.py --lineup scales`` to watch or compare any two settings
+against Reference. To load one of the same policies through the standard
+checkpoint interface, run the following from the repository root::
+
+    python3 demo.py --checkpoint experiments/policy_scale_v5/results/policies.json --policy-key 0.5
+
+For seed 11 with Reference west, ×0 and ×1 both move B1 to East quay first.
+At decision two the legal choices and random draw still match. Under ×0 each
+action has a 20% chance and B1 holds. Under ×1 the model puts 81.4% on East
+barricade and 2.6% on Hold, and B1 advances. This opening was selected by
+comparing the first two actions in ascending seed order. The final result
+played no part in its selection.
+
+The checkpoint keys are ``0``, ``0.25``, ``0.5``, ``0.75`` and ``1``.
+
+Reproduction
+------------
+
+From the repository root, verify the summary from the saved ledger with
+``python3 -m experiments.policy_scale_v5.analysis --check``. To replay all
+8,960 games into a fresh directory and compare the result, run::
+
+    python3 -m experiments.policy_scale_v5.run --workers 2 --output /tmp/policy-scale-study
+    python3 -m experiments.policy_scale_v5.analysis --ledger /tmp/policy-scale-study/matches.csv --output /tmp/policy-scale-study/summary.json
+    diff experiments/policy_scale_v5/results/summary.json /tmp/policy-scale-study/summary.json
+
+``results/matches.csv`` contains one outcome per game. ``results/summary.json``
+includes both deployment splits and the per-contrast layout direction counts.
+``results/reconciliation.json`` covers 40 endpoint games and 3,785 decisions
+cross-checked against the live simulator. ``results/provenance.json`` records
+the checkpoint, protocol, implementation and ledger identities.

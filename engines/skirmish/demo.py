@@ -24,7 +24,7 @@ from spectator_policies import (descriptor, local_checkpoint, model_provenance, 
 
 ROOT = Path(__file__).resolve().parent
 LIVE_RULES_VERSION = AMMO_RULES_VERSION
-LINEUPS = ("tiers", "legacy", "gym", "midpoints")
+LINEUPS = ("tiers", "legacy", "gym", "midpoints", "scales")
 EVALUATIONS = {3: "evaluation.json", 4: "evaluation-v4.json", 5: "v5/evaluation.json"}
 MAX_REPLAY_BYTES = 8 * 1024 * 1024
 MAX_REPLAY_DECISIONS = 512
@@ -111,7 +111,7 @@ def _identify_series(models, catalog, lineup):
     identity = json.dumps([rules, descriptors], sort_keys=True, separators=(",", ":"), allow_nan=False)
     catalog["series_identity"] = hashlib.sha256(identity.encode()).hexdigest()
     catalog["lineup"] = lineup
-    if lineup in ("tiers", "midpoints") and rules == 5:
+    if lineup in ("tiers", "midpoints", "scales") and rules == 5:
         from calibrated_lineup import POLICIES_SHA256
         pack_sha = POLICIES_SHA256
     else:
@@ -130,6 +130,11 @@ def _identify_series(models, catalog, lineup):
 
 
 def _installed_lineup(rules_version, lineup):
+    if lineup == "scales":
+        if rules_version != 5:
+            raise ValueError("The scaled Veteran lineup requires rules v5")
+        from scale_lineup import load_lineup
+        return load_lineup()
     if lineup == "midpoints":
         if rules_version != 5:
             raise ValueError("The midpoint lineup requires rules v5")

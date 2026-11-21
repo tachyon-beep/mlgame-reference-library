@@ -6,6 +6,7 @@ const match = {id:null, imported:null, seed:null, opponent:null, referenceSide:0
 const setupSide=new URLSearchParams(location.search).get("reference_side")==="1"?1:0;
 const liveMatchKey="underhive.live-match";
 const trailKey="underhive.trail-fighter";
+const scaleOpeningIdentity="48e66c0b48c826ee496ca639aa1e0df965bafa43188e8d853d574c69969867d9";
 let trailFighter="",trailRoster;
 let policies, preview, timer, generation=0, busy=false, starting=false, cursorRevision=0;
 let importRequest=0, importController, continuing=false, observationRequest;
@@ -22,6 +23,9 @@ function oppName(){
   if(match.imported&&/^local-[a-f0-9]{64}$/.test(id)){
     const digest=match.imported.policyProvenance?.opponent.model_sha256;
     return digest?"Local checkpoint "+digest.slice(0,8):"Local checkpoint";
+  }
+  if(match.imported&&/^scale_(0|25|50|75|100)$/.test(id)){
+    return opponentById(id)?.label??"Veteran ×"+Number(id.slice(6))/100;
   }
   if(match.imported)return Object.hasOwn(archivedNames,id)?archivedNames[id]:id||"Opponent";
   return opponentById(id)?.label??(Object.hasOwn(archivedNames,id)?archivedNames[id]:id||"Opponent");
@@ -102,14 +106,20 @@ function updateBenchmark(){
   const provenance=$("learner-provenance");
   const local=o.checkpoint;
   const guest=!local&&policies.lineup==="gym"&&study;
+  const scaled=policies.lineup==="scales"&&Number.isFinite(o.weight_scale)&&o.weight_parent;
   const updates=Number.isInteger(o.training_update)&&Number.isInteger(policies.reference.training_update);
-  provenance.hidden=!local&&!guest&&!updates&&!o.weight_parents;
+  provenance.hidden=!local&&!guest&&!scaled&&!updates&&!o.weight_parents;
   provenance.title=local?"File SHA-256: "+local.file_sha256+" · Model SHA-256: "+local.model_sha256:"";
   if(local){
     provenance.textContent=local.file+" · "+local.key+" · model "+local.model_sha256.slice(0,12);
   }else if(guest){
     const stage=o.id==="initial"?"before training":"after "+study.training_games_per_replica.toLocaleString("en-US")+" training games";
     provenance.textContent="Gymnasium learner "+stage+". Both checkpoints use replica "+study.replica_seed+" and face the same Reference.";
+  }else if(scaled){
+    const effect=o.weight_scale===0?"Every legal action is equally likely.":
+      o.weight_scale===1?"Uses the trained policy’s original probabilities.":
+      "Spreads the probabilities more evenly while keeping the policy’s ranking.";
+    provenance.textContent=o.weight_parent+"’s learned weights ×"+o.weight_scale+". "+effect;
   }else if(o.weight_parents){
     const [lower,upper]=o.weight_parents.map(policyName);
     provenance.textContent=o.label+" averages the weights of "+lower+" and "+upper+".";
@@ -118,8 +128,13 @@ function updateBenchmark(){
       policies.reference.training_update+" from the same run.";
   }
   const layoutLabel=study?.arena_family?study.arena_family+" layouts":"layouts";
-  $("sample").textContent=n?"in "+n+" held-out games"+(study?" on "+study.held_out_layouts+" "+layoutLabel:""):
-    policies.reference.checkpoint?"Use Match series to measure this pairing":local?"No held-out evaluation supplied":"Awaiting evaluation";
+  if(n&&scaled&&Number.isInteger(study?.held_out_seeds)){
+    $("sample").textContent="in "+n.toLocaleString("en-US")+" held-out games · "+study.arena_family+
+      " · "+study.held_out_seeds.toLocaleString("en-US")+" seeds, both deployments";
+  }else{
+    $("sample").textContent=n?"in "+n+" held-out games"+(Number.isInteger(study?.held_out_layouts)?" on "+study.held_out_layouts+" "+layoutLabel:""):
+      policies.reference.checkpoint?"Use Match series to measure this pairing":local?"No held-out evaluation supplied":"Awaiting evaluation";
+  }
   for(const [key,val] of [["win",wins],["draw",draws],["loss",losses]])$(key+"-bar").style.width=(n?100*val/n:0)+"%";
   $("wins").textContent=(wins??"—")+" W";$("draws").textContent=(draws??"—")+" D";$("losses").textContent=(losses??"—")+" L";
   if(!current())$("opp-name").textContent=o.label;
@@ -934,6 +949,21 @@ async function initialize(){
         link.textContent=label;
         link.href="/?"+new URLSearchParams({opponent:"veteran",reference_side:"0",seed,
           series_identity:policies.series_identity});
+        nav.append(link);
+      }
+    }else if(policies.lineup==="scales"&&policies.series_identity===scaleOpeningIdentity&&
+        !policies.reference.checkpoint&&!policies.local_opponent){
+      const details=$("veteran-openings"), nav=details.querySelector("nav");
+      $("opponent").after(details);
+      details.querySelector("summary").textContent="Compare two live openings";
+      details.querySelector("p").textContent="Seed 11, Reference west. B1 first walks to East quay in both games. Choose an opening, then play to decision 2.";
+      nav.setAttribute("aria-label","Two openings from the same position");
+      for(const [opponent,label,kind,target] of [
+        ["scale_0","×0 · Hold position","hold",null],["scale_100","×1 · East barricade","move","east"]
+      ]){
+        const link=document.createElement("a");link.textContent=label;
+        link.href="/?"+new URLSearchParams({opponent,seed:"11",reference_side:"0",decision:"2",
+          choice:JSON.stringify([2,kind,target]),series_identity:scaleOpeningIdentity});
         nav.append(link);
       }
     }

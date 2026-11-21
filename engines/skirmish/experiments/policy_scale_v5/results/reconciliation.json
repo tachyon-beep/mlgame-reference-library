@@ -1,0 +1,402 @@
+[
+  {
+    "arena": "demo",
+    "seed": 913760000,
+    "scale": "0",
+    "reference_side": 0,
+    "outcome": "L",
+    "decisions": 76,
+    "action_event_sha256": "f569c3d151cf41b4bce67fa59a739fb1d2e198ce4a7a58c1d0d7217f1e6e25ce",
+    "terminal_state_sha256": "ec6f3c9ea96a26bb782f676d7ce429abd9c015f57e4094e1280db806fae979ad"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760000,
+    "scale": "0",
+    "reference_side": 1,
+    "outcome": "L",
+    "decisions": 106,
+    "action_event_sha256": "3d12145f4a590744609fb3e9e1fc42b263a2f1ad5a5d5a413a3e077f13d45d6f",
+    "terminal_state_sha256": "96137df1e515f5f7c0035ed65a92fba926de2fd0538244a636b31d0d3b4d2d31"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760000,
+    "scale": "0.25",
+    "reference_side": 0,
+    "outcome": "L",
+    "decisions": 75,
+    "action_event_sha256": "d7cc2b82f6bab167b827acfc20a0e2282be13bd962bb9dff6ea0ead41a8070e8",
+    "terminal_state_sha256": "58f1a1c81c41fd0f6f20dab0b55897debc3159e5912bb45d24765ed012495751"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760000,
+    "scale": "0.25",
+    "reference_side": 1,
+    "outcome": "L",
+    "decisions": 107,
+    "action_event_sha256": "4dbc89a0e4167c1039b8e614a990fbd284441227f4c8dfbe11b5b434d8693678",
+    "terminal_state_sha256": "883f44e0bd6bf0d6c9967b7241217f5ee7d2d4a78738ec29f23880287f7f287f"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760000,
+    "scale": "0.5",
+    "reference_side": 0,
+    "outcome": "W",
+    "decisions": 85,
+    "action_event_sha256": "137863efb07f84b7c1ddf056a7a27bd903e87b45216fb3881fceaa400530e0b9",
+    "terminal_state_sha256": "8789766fc703891d9ebeb5a5bbe499cf6bd5b53d41a07ea0a4993838a657f1e8"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760000,
+    "scale": "0.5",
+    "reference_side": 1,
+    "outcome": "W",
+    "decisions": 93,
+    "action_event_sha256": "cc98b7b2e07c3c3c0b0dfcd6f426f89d6377dee95565b87cd72da3a87a658cbf",
+    "terminal_state_sha256": "d6f7b7f8e09bead9f1e0639f389fc230c8137f57b68823e0ed961c4dfcce55d5"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760000,
+    "scale": "0.75",
+    "reference_side": 0,
+    "outcome": "D",
+    "decisions": 101,
+    "action_event_sha256": "371fce003717d56c443fca87cd653fe2fce44aa095eeb7c7b4a386a1623c4a80",
+    "terminal_state_sha256": "9da5f1604dea1e41ca933cd92ca3d76745ed0688c2d65335594caba998cda708"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760000,
+    "scale": "0.75",
+    "reference_side": 1,
+    "outcome": "W",
+    "decisions": 65,
+    "action_event_sha256": "ba2c664e0de9ff07ac148645ac8abccee737ece9cb3c79abe03e704d498850c7",
+    "terminal_state_sha256": "0ef30e81bfaf94cf61e7ff467af16587e1bebd58a44358f8b77c9fdf7eaf291f"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760000,
+    "scale": "1",
+    "reference_side": 0,
+    "outcome": "D",
+    "decisions": 124,
+    "action_event_sha256": "0f3bf40758970ba65144b3d4d97f109ec675d223066f553fcde9988c43ffaa72",
+    "terminal_state_sha256": "1580cf96a1c61c75fab6b9681e8eced5a0c36b2cf98bc2d78f8b7910257ed6f7"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760000,
+    "scale": "1",
+    "reference_side": 1,
+    "outcome": "W",
+    "decisions": 41,
+    "action_event_sha256": "0a0877eddd869c5f66f30b95014d83cc59b5ca0f7002a2a7ceffb2ec999522cb",
+    "terminal_state_sha256": "3fa6a99422f334d5d0a1bbbb89730dd8016ed527e12fab2b0034bb5203b2c75e"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760511,
+    "scale": "0",
+    "reference_side": 0,
+    "outcome": "D",
+    "decisions": 120,
+    "action_event_sha256": "83ce842340160e29bf50eb9decc4c9d25f70e5617454e7b9e9530680b0534457",
+    "terminal_state_sha256": "ae39c04289d32213bec163d496890e9787f504028c20a1a230071ca2bb58d4fe"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760511,
+    "scale": "0",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 123,
+    "action_event_sha256": "85afeb6550cf7dcf203e76f48f57dbf0cf6111921cc1aeb914df12c28ff51e56",
+    "terminal_state_sha256": "56c6ba23719b92c675a4a55d857206f29b54b2fac7acba52bfc1358a95d9e326"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760511,
+    "scale": "0.25",
+    "reference_side": 0,
+    "outcome": "L",
+    "decisions": 109,
+    "action_event_sha256": "8778b3aa7674003372f32fc1d250fa271042198a361732804ea2d768b3916be9",
+    "terminal_state_sha256": "2686e4d6383944114d8a5f4bafa166f3d1df5dfcfe915f35c1d44d53cfd8a29f"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760511,
+    "scale": "0.25",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 113,
+    "action_event_sha256": "7098e563a32c385b1a77651d1ba43c3c5c7ec7805e501ea2d1d9d64d17853157",
+    "terminal_state_sha256": "b998a84e59ef35a10272d8a6dea1239252da46eaa6ae22c5fc18936c9fa8ff79"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760511,
+    "scale": "0.5",
+    "reference_side": 0,
+    "outcome": "D",
+    "decisions": 120,
+    "action_event_sha256": "3894c174f3ae946fa5d28a4ebb631e1bff2ecc40920cea04ae3c6936097eed5b",
+    "terminal_state_sha256": "42205f81f117b1e7a297c941ce53bdd4acd0d5035469c0e4ae7bb1c30873672f"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760511,
+    "scale": "0.5",
+    "reference_side": 1,
+    "outcome": "W",
+    "decisions": 122,
+    "action_event_sha256": "732f6a01726a8b565135ad133f75032a9bf358b302754f39ad9ec0a991fc26d1",
+    "terminal_state_sha256": "93c6312f834377027e1bac4b208ff00528aaebd4f6143ae1826005ef31ca5120"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760511,
+    "scale": "0.75",
+    "reference_side": 0,
+    "outcome": "W",
+    "decisions": 76,
+    "action_event_sha256": "8403782cc773e393da58a7ae6cd06ce30f0092abd86b19767aed0bd26d749a7a",
+    "terminal_state_sha256": "6192f07dbc6a970ad333ec2721301312b7df6d3623f575f6c3a1751dc1541cb0"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760511,
+    "scale": "0.75",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 120,
+    "action_event_sha256": "c1b73c5e1c713b7431d9b60b87695fcaabac7365a30f61997e1b1fd8ae9871fe",
+    "terminal_state_sha256": "01bd69179dce689a2080b6acfb385be995d2dbab8ccb796e012e5565a2fd2c5f"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760511,
+    "scale": "1",
+    "reference_side": 0,
+    "outcome": "D",
+    "decisions": 97,
+    "action_event_sha256": "5bbae02ff1c6361ffc20897f1ad9430050a738412e2ccbf337ded07d97fef135",
+    "terminal_state_sha256": "8771032dc195aa984a57d6113f86e3e3f67d44750b2b7468a6dd6f7be6d50271"
+  },
+  {
+    "arena": "demo",
+    "seed": 913760511,
+    "scale": "1",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 118,
+    "action_event_sha256": "4736eb02181c029fa0e884cbd8b1d971ce3bb596527b7ee756cf8e4fd774df52",
+    "terminal_state_sha256": "e49d163dff737ce0f1ce6db7b9e317b1e34c7b625cce07cba43d4583ca351a51"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 913761000,
+    "scale": "0",
+    "reference_side": 0,
+    "outcome": "L",
+    "decisions": 114,
+    "action_event_sha256": "ebb12c342c8430f6b401420a790eb6fd80cab374537e7def7b8d2eaa3867404f",
+    "terminal_state_sha256": "4d382460f913364938093bb35655ae395631acb26e7e99269cbc61ec151dda1d"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 913761000,
+    "scale": "0",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 108,
+    "action_event_sha256": "a794c43e2d0a7c991204f3e5031272b91ebe409533aa70b586c7e153aec048f8",
+    "terminal_state_sha256": "2890e54646c85812dc50faed03569a31b8aa63aad31f39335365ce45734df552"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 913761000,
+    "scale": "0.25",
+    "reference_side": 0,
+    "outcome": "D",
+    "decisions": 99,
+    "action_event_sha256": "ed37798695a15e87e134610eef55b068a49016ad7c50c687472434442e0f4e0b",
+    "terminal_state_sha256": "ec39e8363722ee834bde295b7957e49139e391154657cf486cabfd44e8ed8aac"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 913761000,
+    "scale": "0.25",
+    "reference_side": 1,
+    "outcome": "W",
+    "decisions": 82,
+    "action_event_sha256": "20ee0e12aa52d47d7b0415a7d47eec849ad13b35ab96d1408b6980b8fc68d981",
+    "terminal_state_sha256": "283d33664fd0a5df27814af9a505f7fc28b4dc4de15edeb9a88d1efb24b65f87"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 913761000,
+    "scale": "0.5",
+    "reference_side": 0,
+    "outcome": "D",
+    "decisions": 110,
+    "action_event_sha256": "4ae0507b6527d3f2f12b105ad8ca5caa2fa57a3d1ad574efda631a26b11d7475",
+    "terminal_state_sha256": "7e9df437f050d7110af1f0a9c39733d59ccfd767c8373c430c14f9fc56fd123d"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 913761000,
+    "scale": "0.5",
+    "reference_side": 1,
+    "outcome": "W",
+    "decisions": 85,
+    "action_event_sha256": "77f527899e8c31b66e92fc19dc6f661fff6dcedbbdbd828996f55a2bdc10be31",
+    "terminal_state_sha256": "59dd3d3380ab646293807bc9a6c31f70a0161a23a4353efeecf7a39f8e9a17b3"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 913761000,
+    "scale": "0.75",
+    "reference_side": 0,
+    "outcome": "W",
+    "decisions": 97,
+    "action_event_sha256": "8787a4a8709cca483de69721dd4c85c69a29ac5dc3635a4117d5e569f769dffb",
+    "terminal_state_sha256": "2af42b7d7725f5628836dfe1a2ad5e6ad7d81c773c5ced58aa05200fe09be6fc"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 913761000,
+    "scale": "0.75",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 108,
+    "action_event_sha256": "8b380bcb55b956aebe7f0c0563597c4a7e5856af45f8662c926af57eb9bf9641",
+    "terminal_state_sha256": "69ea34e5dd7113df5d4be6c1a1e4ef054db65935232d05bb7de7390bed64adb7"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 913761000,
+    "scale": "1",
+    "reference_side": 0,
+    "outcome": "L",
+    "decisions": 103,
+    "action_event_sha256": "518aa843f3123ec85acfe689c1eab7452ee17235c8666999f378511dc011f131",
+    "terminal_state_sha256": "7e1a480cd762f24b112f6b2c6c71bf4f62ca2870fbee50d224d14fa1a763dc33"
+  },
+  {
+    "arena": "workshop-v2-73421000",
+    "seed": 913761000,
+    "scale": "1",
+    "reference_side": 1,
+    "outcome": "W",
+    "decisions": 80,
+    "action_event_sha256": "2f3cf078d4205131898ef817070470bdf4e10007e4c65fb042e9ac9f2f66c7af",
+    "terminal_state_sha256": "c74a000850ee5aeb02e84d14bf986a098e85486a3f17bee7da02b7bc8847a74c"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 913761383,
+    "scale": "0",
+    "reference_side": 0,
+    "outcome": "L",
+    "decisions": 60,
+    "action_event_sha256": "e675cd4e6e4db46860f85d6275e3afcf2245c2034f053be200c33db16d7feff0",
+    "terminal_state_sha256": "e9d876aa5680ef7063d96fe0116c65bc009c9c2b3609c6f2bc0aadc6c70c8652"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 913761383,
+    "scale": "0",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 97,
+    "action_event_sha256": "c0e8221a17891c6ed1d363ccae384776ccd8b636c4b0cd826af008e3fd737bed",
+    "terminal_state_sha256": "0bc0ebade45e161e496ea2264ed979431ce5192f4f052d1a2695fada4e47c38f"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 913761383,
+    "scale": "0.25",
+    "reference_side": 0,
+    "outcome": "D",
+    "decisions": 114,
+    "action_event_sha256": "8fcd3d19fb1bf344445cc34cf9d879a03287f5ffc99e37c814add547159d805f",
+    "terminal_state_sha256": "9f20d2e53bd8798f7fe5c7cfa3cc2cf7ba56c91fcf32b7be5a039fef433f403f"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 913761383,
+    "scale": "0.25",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 109,
+    "action_event_sha256": "2a06b32a91bce5d2be9c70d593d0337a186131bd25b666bce5415a7c970891c8",
+    "terminal_state_sha256": "9727d33c4c7af98f7414bf8c6535a2ec564f9b15300c7c4bff4cd4370ab2aaae"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 913761383,
+    "scale": "0.5",
+    "reference_side": 0,
+    "outcome": "W",
+    "decisions": 34,
+    "action_event_sha256": "200ce589f2218627a197e5705e85f6f705b89931bcbec175626b196a2e89d3d6",
+    "terminal_state_sha256": "7bc44b414daec544ea56f90c0655032467ea6ba8b475b0420910044266afbf5b"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 913761383,
+    "scale": "0.5",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 97,
+    "action_event_sha256": "d42d20b3b501849a21d4d703a7b97b09b10fdb80e004cb0e6063bf191a3e6835",
+    "terminal_state_sha256": "75a5f5e61ecb09fa156f1bb11f8991f6032141dbb8a2691fb4b08702fe6faa0c"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 913761383,
+    "scale": "0.75",
+    "reference_side": 0,
+    "outcome": "W",
+    "decisions": 34,
+    "action_event_sha256": "200ce589f2218627a197e5705e85f6f705b89931bcbec175626b196a2e89d3d6",
+    "terminal_state_sha256": "7bc44b414daec544ea56f90c0655032467ea6ba8b475b0420910044266afbf5b"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 913761383,
+    "scale": "0.75",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 101,
+    "action_event_sha256": "114a1ff55e5d3266a8fe72f4c92f9499422893f84116deaab3951425bbc3f409",
+    "terminal_state_sha256": "ece1ece9532c9405daa7d82736cf4cec577730149efbd07db40eec8a1ae13797"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 913761383,
+    "scale": "1",
+    "reference_side": 0,
+    "outcome": "W",
+    "decisions": 60,
+    "action_event_sha256": "d571ae5d131ff8d1fbc309615fe6a5da9c697e345d41aa0dc9bf144c69b0caa1",
+    "terminal_state_sha256": "b0eb346399e8f469fd0708f764596b88bd20ed4b370f5f249d5d1f9d61f8e554"
+  },
+  {
+    "arena": "workshop-v2-73421023",
+    "seed": 913761383,
+    "scale": "1",
+    "reference_side": 1,
+    "outcome": "D",
+    "decisions": 102,
+    "action_event_sha256": "3805061394125c2c915e2a643db98d20f2059d4eff0ed000cf3dac100e002b17",
+    "terminal_state_sha256": "b40663cd5a18a58938ea7c4a18072fce6c9898ecd35c9aa72a166882700410ab"
+  }
+]

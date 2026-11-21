@@ -92,6 +92,9 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 #veteran-openings p{margin:8px 0;color:var(--muted)}
 #veteran-openings nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 12px}
 #veteran-openings a{color:var(--lime);padding:4px 0}
+.side #veteran-openings{max-width:none;margin:6px 0 0}
+.side #veteran-openings summary{margin-left:0}
+.side #veteran-openings nav{justify-content:flex-start}
 .squad{flex-wrap:wrap;gap:5px}
 .fighter-status{font:10px var(--mono);display:inline-flex;gap:4px;align-items:center;border:1px solid #505b51;border-radius:3px;padding:2px 4px;color:#c5d0c4}
 .fighter-status b{color:var(--ref);font-weight:650}.opp .fighter-status b{color:var(--opp)}

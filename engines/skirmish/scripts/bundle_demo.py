@@ -12,6 +12,7 @@ CORE = (
     "demo.py",
     "calibrated_lineup.py",
     "midpoint_lineup.py",
+    "scale_lineup.py",
     "engine.py",
     "gym_env.py",
     "workshop.py",
@@ -23,6 +24,9 @@ CORE = (
     "experiments/external_gym/__init__.py",
     "experiments/external_gym/actor.py",
     "experiments/local_checkpoint_v5/results/candidate.json",
+    "experiments/policy_scale_v5/protocol.rst",
+    "experiments/policy_scale_v5/results/policies.json",
+    "experiments/policy_scale_v5/results/summary.json",
     "experiments/midpoint_v5/protocol.rst",
     "experiments/midpoint_v5/results/midpoints.json",
     "experiments/midpoint_v5/results/summary.json",
@@ -60,7 +64,20 @@ local assets and runs battles live. Choose Rookie, Regular or Veteran and start 
 For a matched comparison, keep the same seed and Reference side when switching
 opponents. Match series plays both seats. Stop the server with Ctrl+C.
 
-To compare five measured difficulty levels, run
+To watch five difficulties made from a single trained Veteran, run
+
+    python3 demo.py --lineup scales
+
+The five settings multiply the same weights by 0, 0.25, 0.5, 0.75 or 1.
+They won 4.1%, 17.4%, 30.0%, 39.8% and 42.9% of their fixed-board
+games against Reference. Each setting had 1,024 games across both seats.
+The five-step result applies to the presentation arena. On the pooled
+Workshop layouts the last increase was uncertain.
+Try seed 11 with Reference west. Both ×0 and ×1 move B1 to East quay first.
+At decision two ×0 holds and ×1 walks to East barricade. Inspect the decision
+to see the probability of that move rise from 20.0% to 81.4%.
+
+To compare five levels made from separate trained checkpoints and their averages, run
 
     python3 demo.py --lineup midpoints
 
