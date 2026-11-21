@@ -97,7 +97,9 @@ async function apiResponse(path,body,signal=AbortSignal.timeout(15000)){
 async function api(path,body,signal){return (await apiResponse(path,body,signal)).json()}
 function teamReadout(side, state){
   const team=state.fighters.filter(f=>f.team===side);
-  const el=$(side===referenceSide()?"ref-squad":"opp-squad");
+  const role=side===referenceSide()?"ref":"opp";
+  $(role+"-on-board").textContent=team.filter(f=>f.alive).length+" on board";
+  const el=$(role+"-squad");
   el.replaceChildren();
   for(const fighter of team){
     const active=state.active===fighter.id;
@@ -620,6 +622,26 @@ function ammoRolls(event,includeOrdinaryFirepower=false){
   if(ammo.check!=null)return "Firepower "+ammo.firepower+" (ammo symbol) · Ammo check "+ammo.check+" (needs "+ammo.target+"+).";
   return includeOrdinaryFirepower?"Firepower "+ammo.firepower+" (ammo check on 1).":"";
 }
+function assistedRecoveryDice(event){
+  if(!["recover","choose_injury"].includes(event?.kind))return "";
+  const injury=event.injuries?.find(i=>i.source==="recovery"&&i.helper!=null&&i.rolls?.length===2);
+  if(!injury||!injury.rolls.every(n=>Number.isInteger(n)&&n>=1&&n<=6))return "";
+  const {rolls,chosen}=injury,faces=rolls.map(n=>injuryFace(n).toLowerCase());
+  const die=i=>rolls[i]+" ("+faces[i]+")";
+  if(event.kind==="recover"){
+    if(chosen===null&&injury.result===null&&faces[0]!==faces[1])return "Recovery options "+die(0)+" or "+die(1)+".";
+    if(chosen===0&&faces[0]===faces[1])return "Recovery dice "+rolls.join(" and ")+" both mean "+faces[0]+".";
+  }
+  if(event.kind==="choose_injury"&&(chosen===0||chosen===1))
+    return "Kept "+die(chosen)+" over "+die(1-chosen)+".";
+  return "";
+}
+function lastToughnessPoint(event,state){
+  const injury=event?.injuries?.find(i=>i.result==="flesh_wound"&&i.removed===true&&
+    i.toughness_before===1&&i.toughness_after===0);
+  const fighter=injury&&state.fighters.find(f=>f.id===injury.fighter);
+  return fighter?fighter.name+" lost their last Toughness point (1 → 0).":"";
+}
 function shotRolls(event){
   if(!["shoot","blind_fire"].includes(event?.kind)||!event.rolls?.length)return "";
   const rolls=[...event.rolls],parts=[];
@@ -705,7 +727,7 @@ function render(animate=true){
   if(s.done)$("result").textContent=s.winner==null?(s.reason==="round_limit"?"Draw · round limit":"Draw"):names()[s.winner]+" wins";
   $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
   $("caption-alternatives").textContent=holdAlternatives(frame)||aimExpiry(frame,match.frames[match.index-1]?.state);
-  $("caption-dice").textContent=[shotRolls(ev),ammoRolls(ev)].filter(Boolean).join(" ");
+  $("caption-dice").textContent=[shotRolls(ev),assistedRecoveryDice(ev),lastToughnessPoint(ev,s),ammoRolls(ev)].filter(Boolean).join(" ");
   $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";
   $("caption-byline").classList.toggle("opponent",ev?.team!==undefined&&ev.team!==referenceSide());
   const next=$("next-actor");

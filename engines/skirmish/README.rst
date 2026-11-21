@@ -101,7 +101,7 @@ To demonstrate Regular against each neighboring tier, use seed **641000021** for
 
 To play and export the third example from the terminal, use ``python3 demo.py --play veteran --seed 241000002 --output example.json``. The command writes a new file. Omit the output argument to print the feed. Refresh an in-progress browser battle to restore it paused at the latest confirmed decision. The server can resume a battle while it is among its 32 retained matches.
 
-For a projected talk, choose **Presenter view** after starting. It keeps the board, round, policy names, caption and playback controls on one screen. Escape returns to the same battle. At full time, the projector names the next opponent. Click **New live fight** to stay on the projector and play a fresh seed from the same deployment. After the last opponent, the lineup starts again at the first.
+For a projected talk, choose **Presenter view** after starting. It keeps the board, round, team counts, caption and playback controls on one screen. Pinned and seriously injured fighters count as on board until they go out. When a teammate helps with recovery, you can see both dice before the team chooses. Escape returns to the same battle. At full time, the projector names the next opponent. Click **New live fight** to stay on the projector and play a fresh seed from the same deployment. After the last opponent, the lineup starts again at the first.
 
 The previous injury example remains available under ``python3 demo.py --rules-version 4``. Use Veteran seed 71000001 and seek an assisted recovery. On decision 38 B2 helps B1 roll a 6 and a 1. At decision 39 Veteran keeps the 1 and B1 survives with a flesh wound.
 
