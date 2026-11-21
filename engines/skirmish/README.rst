@@ -6,9 +6,9 @@ Swap the opponent model and watch two gangs play a live, simplified Necromunda S
 Watch a live opening
 --------------------
 
-Run ``python3 demo.py --lineup scales`` and open the address it prints. Under **Compare two live openings**, choose ×0 and click **Play to decision 2**. Repeat with ×1 from the opening screen. Watch B1 at East quay. Both teams get the same five choices at decision two. The inspector shows how changing the weights changes the chance of advancing to East barricade. For an unfamiliar match, clear the seed and select **New fight**.
+Run ``python3 demo.py --lineup scales`` and open the address it prints. Expand **Compare two live openings** and pick **Veteran ×0**. B1 walks to East quay and the game pauses. Where would you send B1 next? Open **Available actions** to see the five choices. Select a destination to trace the route on the board. Press **Step** to see what B1 does. Choose **Veteran ×1** in the same picker and try again from the same position.
 
-For a short audience demo, follow B1 using **Movement trail**. Pause both games after decision nine, when A1 climbs the stairs onto West platform. Ask which B1 can take the shot. Open **Available actions** to see each fighter’s legal moves before either model acts. Select a movement destination to point it out on the board. Click **Step** in each game. The ×1 fighter at East barricade pins A1. The ×0 fighter at East quay has no shot at A1 and takes aim. Both matches can be played through live.
+For a second audience question, follow B1 with **Movement trail**. In each game, stop after decision nine when A1 climbs the stairs onto West platform. Can B1 shoot A1 from here? Use **Available actions** to check, then press **Step**. To play an unfamiliar match afterward, clear the seed and start a new fight.
 
 Why this project exists
 -----------------------
@@ -70,7 +70,7 @@ Five difficulties from one trained opponent
 
 Run ``python3 demo.py --lineup scales`` and choose a Veteran setting. Each setting multiplies the same 32 learned weights by a constant. At zero the opponent picks uniformly among legal actions. Increasing the multiplier concentrates its choices on actions the trained model already prefers. The board, Reference, game rules and sampling code stay the same.
 
-For a two-decision live comparison, expand **Compare two live openings** and choose ×0 or ×1. Both links use seed **11** with Reference west. Both teams first move B1 to East quay. Facing the same five legal choices, ×0 holds while ×1 moves B1 to East barricade. Open **Inspect decision** to see the difference. That move had 20.0% probability under ×0 and 81.4% under ×1.
+For a two-decision live comparison, expand **Compare two live openings** and choose ×0 or ×1. Both links use seed **11** with Reference west. Both teams first move B1 to East quay. Press **Step** from East quay. Facing the same five legal choices, ×0 holds while ×1 moves B1 to East barricade. Open **Inspect decision** to see the difference. That move had 20.0% probability under ×0 and 81.4% under ×1.
 
 On the fixed board the five settings won 4.1%, 17.4%, 30.0%, 39.8% and 42.9% of their games against Reference (1,024 games each, both deployments). All four adjacent increases in score, counting a draw as half a win, passed the registered criterion. Across 24 Workshop layouts the first three increases passed. The last increase, from ×0.75 to ×1, was too uncertain to establish a fifth level there. The `confidence-scale study <experiments/policy_scale_v5/README.rst>`_ includes all 8,960 outcomes and the loadable policy pack.
 

@@ -6,7 +6,7 @@ Sprint window: 10:17 am to 10:17 pm AEDT on Saturday 21 November 2026 in Sydney 
 Current handoff
 ---------------
 
-The sprint resumed after the afternoon pause. For the current developer demo, run ``python3 demo.py --lineup scales``, open the printed address, expand **Compare two live openings**, and choose **Play to decision 2** on either example. For a fresh match, clear the seed and click **Fight**. The same command works inside ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with.
+The sprint resumed after the afternoon pause. For the current developer demo, run ``python3 demo.py --lineup scales``, open the printed address, expand **Compare two live openings**, and pick **Veteran ×0** or **Veteran ×1**. Both pause when B1 reaches East quay. Invite a prediction, then press **Step**. You can switch policies at either of the first two decisions to try again. For a fresh match, clear the seed and click **Fight**. The same command works inside ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with.
 
 For the mixed-model comparison, use the named-checkpoint launch in README.rst, seed 1024 and Reference west. After the first move, **Compare policies here** reuses the acting model’s draw for the comparison checkpoint. Linear-half moves B1 to East quay and gym-half holds under either model’s first draw. In 12 complete games, the inspector reconstructed 1,156 draws exactly and identified 50 forced decisions that consumed no draw.
 

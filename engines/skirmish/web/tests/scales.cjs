@@ -9,7 +9,7 @@ const url=path=>new URL(path,base).href;
 async function run(){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   try{
-    const page=await browser.newPage({reducedMotion:"reduce"});
+    const page=await browser.newPage({reducedMotion:"reduce",hasTouch:true});
     const errors=[];page.on("pageerror",e=>errors.push(e.message));
     const catalog=await(await page.request.get(url("/api/policies"))).json();
     assert.equal(catalog.lineup,"scales");
@@ -17,9 +17,18 @@ async function run(){
     assert.deepEqual(scales.map(row=>row.id),scaleIds);
     await page.goto(base);await page.waitForSelector("#fight:enabled");
     const picker=page.getByLabel("Opponent policy");
-    assert.equal(await picker.inputValue(),catalog.local_opponent||scales[0].id);
+    assert.equal(await picker.inputValue(),catalog.local_opponent||catalog.named_opponents?.[0]||scales[0].id);
     assert.equal(await page.locator("#seed-input").inputValue(),"");
     const openings=page.locator("#veteran-openings");
+    if(catalog.named_opponents?.length){
+      assert.ok(await openings.isHidden());assert.equal(await openings.locator("a").count(),0);
+      const stale=new URLSearchParams({opponent:"scale_100",seed:11,reference_side:0,decision:1,
+        choice:'[2,"move","dock"]',predict:1,series_identity:"48e66c0b48c826ee496ca639aa1e0df965bafa43188e8d853d574c69969867d9"});
+      await page.goto(url("/?"+stale));
+      await page.waitForFunction(()=>document.querySelector("#error").textContent.includes("installed checkpoints"));
+      assert.ok(await page.locator("#fight").isDisabled());assert.equal(await page.locator("#count").innerText(),"0");
+      console.log("Custom scale lineup hides stock demonstrations and rejects a stale prediction link.");return;
+    }
     if(catalog.local_opponent||catalog.reference.checkpoint){
       assert.ok(await openings.isHidden());
     }else{
@@ -28,26 +37,49 @@ async function run(){
       await page.keyboard.press("Enter");
       const examples=await openings.locator("a").evaluateAll(links=>links.map(link=>link.href));
       assert.equal(examples.length,2);
+      assert.deepEqual(await openings.locator("a").allTextContents(),["Veteran ×0","Veteran ×1"]);
+      assert.doesNotMatch(await openings.innerText(),/hold|barricade/i);
+      let common,previous;
       for(const [i,expected] of [[0,"B1 holds position."],[1,"B1 moves to East barricade via walk."]]){
-        await page.goto(base);await page.waitForSelector("#fight:enabled");
-        await picker.focus();await page.keyboard.press("Tab");await page.keyboard.press("Enter");
-        for(let j=0;j<=i;j++)await page.keyboard.press("Tab");
-        assert.equal(await page.evaluate(()=>document.activeElement.href),examples[i]);
-        await page.keyboard.press("Enter");
-        const go=page.getByRole("button",{name:"Play to decision 2"});
-        await go.waitFor();await go.focus();await page.keyboard.press("Enter");
-        await page.waitForFunction(()=>document.querySelector("#decisions").open&&document.querySelector("#count").textContent==="2");
+        const q=new URL(examples[i]).searchParams;
+        assert.equal(q.get("decision"),"1");assert.equal(q.get("choice"),'[2,"move","dock"]');
+        if(i){
+          await page.setViewportSize({width:390,height:844});await openings.locator("a").nth(i).tap();
+        }else{
+          await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.href),examples[0]);
+          await page.keyboard.press("Enter");
+        }
+        await page.waitForFunction(h=>location.href===h&&document.querySelector("#mode").textContent==="Paused",examples[i]);
+        assert.equal(await page.locator("#count").innerText(),"1");
+        assert.ok(!await page.locator("#decisions").evaluate(e=>e.open));
+        assert.equal(await page.locator("#caption-action").innerText(),"B1 moves to East quay via walk.");
+        assert.equal(await page.locator("#caption-alternatives").innerText(),"Predict B1’s next action, then press Step.");
+        assert.ok(await page.locator("#step").evaluate(e=>e===document.activeElement));
+        const replayURL=url(await page.locator("#replay").getAttribute("href"));assert.notEqual(replayURL,previous);previous=replayURL;
+        const prefix=await(await page.request.get(replayURL)).json();assert.equal(prefix.decisions.length,1);
+        const state={initial:prefix.initial,state:prefix.decisions[0].state,event:prefix.decisions[0].event};
+        if(i)assert.deepEqual(state,common);else common=state;
+        assert.ok(await openings.isVisible());await page.keyboard.press("Enter");
+        await page.waitForFunction(()=>document.querySelector("#count").textContent==="2");
         assert.equal(await page.locator("#caption-action").innerText(),expected);
         assert.equal(await page.locator("#caption-alternatives").innerText(),i===0?"Could move or aim.":"");
-        const replayURL=url(await page.locator("#replay").getAttribute("href"));
+        assert.ok(await openings.isVisible());
         const game=await(await page.request.get(replayURL)).json();
         assert.equal(game.seed,11);assert.equal(game.reference_side,0);
-        assert.equal(game.decisions[0].event.text,"B1 moves to East quay via walk.");
         assert.equal(game.decisions[1].legal.length,5);
         const picked=game.decisions[1].choices.find(row=>row.action.kind===(i?"move":"hold")&&row.action.target===(i?"east":null));
-        const expectedChance=i===0 ? 0.2 : 0.8142389449783607;
-        assert.ok(Math.abs(picked.probability-expectedChance)<1e-8);
+        assert.ok(Math.abs(picked.probability-(i===0?0.2:0.8142389449783607))<1e-8);
       }
+      const historic=new URL(examples[1]);historic.searchParams.delete("predict");
+      historic.searchParams.set("decision","2");historic.searchParams.set("choice",'[2,"move","east"]');
+      await page.goto(historic.href);await page.getByRole("button",{name:"Play to decision 2"}).click();
+      await page.waitForFunction(()=>document.querySelector("#decisions").open&&document.querySelector("#count").textContent==="2");
+      assert.equal(await page.locator("#caption-action").innerText(),"B1 moves to East barricade via walk.");
+      await page.goto(examples[0]);await page.getByRole("button",{name:"Play to decision 1"}).click();
+      await page.waitForFunction(()=>document.querySelector("#count").textContent==="1"&&document.querySelector("#mode").textContent==="Paused");
+      assert.match(await page.locator("#caption-alternatives").innerText(),/Predict B1/);
+      assert.ok(!await page.locator("#decisions").evaluate(e=>e.open));
+      await page.setViewportSize({width:1280,height:720});
       await page.goto(base);await page.waitForSelector("#fight:enabled");
     }
     if(catalog.local_opponent){

@@ -74,11 +74,12 @@ They won 4.1%, 17.4%, 30.0%, 39.8% and 42.9% of their fixed-board
 games against Reference. Each setting had 1,024 games across both seats.
 The five-step result applies to the presentation arena. On the pooled
 Workshop layouts the last increase was uncertain.
-Try seed 11 with Reference west. Both ×0 and ×1 move B1 to East quay first.
-At decision two ×0 holds and ×1 walks to East barricade. Inspect the decision
-to see the probability of that move rise from 20.0% to 81.4%. For ×1,
-choose How the actions scored to see what cover, distance and elevation
-contributed. In Presenter view, a finished battle offers a new live fight
+Open Compare two live openings and pick Veteran ×0. B1 moves to East quay
+and waits for you. Open Available actions, predict B1’s next move and press
+Step. Choose Veteran ×1 to try the other policy from the same position.
+After the reveal, Inspect decision shows the chance each policy gave the
+chosen action. On ×1, How the actions scored shows what cover, distance
+and elevation contributed to the choice between the top two routes. In Presenter view, a finished battle offers a new live fight
 against the next opponent on a fresh seed.
 
 To try the same method on an existing checkpoint, scale one entry into a new file.
