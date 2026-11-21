@@ -1,4 +1,4 @@
-"""Count decisions between the losing team's final removal and the official result."""
+"""Measure delayed elimination results and the surviving teams at the round limit."""
 
 from collections import Counter
 
@@ -33,6 +33,10 @@ def run():
         if game.reason == "elimination" and game.winner is not None:
             delay = decision - latest_removal[1 - game.winner]
             counts[f"elimination +{delay}"] += 1
+        elif game.reason == "round_limit":
+            survivors = sorted(sum(f["alive"] and f["team"] == team for f in game.fighters)
+                               for team in (0, 1))
+            counts[f"round limit, {survivors[0]} vs {survivors[1]} on board"] += 1
         else:
             counts[game.reason] += 1
     for category, games in sorted(counts.items()):

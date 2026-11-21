@@ -130,8 +130,9 @@ Expand First different decisions and follow either Inspect decision link.
 Click Play to decision to run that battle live and pause on the chosen action.
 
 With the default lineup, Try Veteran's openings offers three live examples:
-B1 takes the stairs, takes the ladder or holds immediately. Select one and
-use Start & step to see it happen. Find a moment can also locate stairs,
+Select an opening and choose Start & step. Hold position happens on the first
+decision. For Stairs or Ladder, press Step once more to see B1 climb.
+Find a moment can also locate stairs,
 a ladder or a Hold with a move available during a fresh game.
 
 In Match series, Download results saves the finished fixtures and model

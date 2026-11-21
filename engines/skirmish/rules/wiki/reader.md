@@ -107,3 +107,13 @@ At the start of the end phase, a side with at least one counter incapacitated or
 After recovery, you may try to rally each panicked counter. Roll two dice with the same nearby support bonus, using the positions and conditions now. Meeting composure clears that counter’s panic. The side’s morale flag persists.
 
 At the start of each later action phase, before anyone activates, resolve flagged sides in priority order. Each deployed counter, even one that is down, must meet composure on two dice or leave immediately. A commander who passes its own roll gives friends within 12 inches an automatic pass. A deputy who passes its own roll covers ordinary friends within 6 inches, excluding commanders and other deputies. Measure these distances around solid barriers. For example, a commander with composure 7 rolls 3 and 4. A deputy exactly 12 inches away stays automatically. A counter 1 inch beyond that deputy and 13 from the commander still rolls for itself. The deputy never rolled, so it cannot pass the benefit onward.
+
+## Who wins when one side runs out of counters
+
+Try this two-player encounter on the open board. Each player chooses ten available units and may pick two general tactical cards. Compare the values of the two starting crews. Each whole 100 of difference lets the lower-value crew draw one extra random card. A gap of 250 gives that crew up to two extra draws. Use the usual deployment in opposite halves.
+
+Keep a score for each colour. When an opposing unit flees or is removed as a casualty, add three for its commander, two for a deputy or one for any other unit.
+
+Finish the round, including recovery and rally. Then count each colour’s counters still in play. Include a counter lying incapacitated on the board. If both colours remain, start another round. If only one colour remains, that side wins. If the board is empty, record a draw.
+
+**Try it.** Blue has scored 12 by removing Orange’s commander, one deputy and seven other units. Blue started with ten ordinary units, and Orange has already scored nine. Blue’s last unit, an ordinary member, flees, giving Orange one more point. Finish the round. Orange’s last counter is still on the board, incapacitated. Orange wins with ten points to Blue’s 12. If that Orange counter had also been removed during recovery, the result would instead be a draw.
