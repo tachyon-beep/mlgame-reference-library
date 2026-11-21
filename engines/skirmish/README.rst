@@ -15,7 +15,14 @@ Handoff for a new session
 
 Start with the `platform handoff <sprint.rst>`_ for the latest verified checkpoint, sprint window and endurance log. The `corpus handoff <rules/neutral/STATUS.md>`_ lists outstanding mechanics and source ambiguities. The `requirements register <requirements.csv>`_ links engineering requirements to evidence, and the `scope register <scope.csv>`_ records decisions about what to build and what to defer.
 
-To see the last experiment from a fresh checkout, run these commands from the repository root with Python 3.10 or newer::
+For a new session that should wait for the program owner, paste this prompt::
+
+    Open the private tachyon-beep/necro checkout. Read README.rst, sprint.rst and
+    rules/neutral/STATUS.md. Summarize the last verified demo and corpus checkpoints,
+    any active jobs, and the next open decision. Stay read-only and wait for my "go"
+    before starting agents, training, edits or jobs.
+
+To compare the candidate with Veteran from a fresh checkout, run these commands from the repository root with Python 3.10 or newer::
 
     python3 scripts/requirements_check.py
     python3 demo.py --checkpoint experiments/local_checkpoint_v5/results/candidate.json
@@ -29,7 +36,7 @@ From the project directory, run ``python3 demo.py`` and open the local address i
 
 For a second laptop, extract ``dist/stand-off-demo.zip`` and run ``python3 demo.py`` inside its folder. The Gym edition is ``dist/stand-off-demo-gym.zip``. It includes the initial and trained networks for use with NumPy. Rebuild either archive with ``python3 scripts/bundle_demo.py --output demo.zip`` and optionally ``--include-gym``.
 
-Select an opponent and click **Fight**. Leave the seed blank for a fresh match, enter a number for a repeatable opening, or click **Use last** before swapping the opponent. The seed fixes deployment and initial dice. Once two models choose different actions, their battles can consume different dice.
+Select an opponent and click **Fight**. Leave the seed blank for a fresh match, enter a number for a repeatable opening, or click **Use last** before swapping the opponent. The presentation board has fixed deployment positions. The seed reproduces the dice and policy draws. Once two models choose different actions, their battles can consume different dice.
 
 Pause or single-step to see each fighter's stance. Click a previous decision in the action feed to see the policy's action probabilities before it acted, with its sampled choice marked. **Save replay** exports the match so far. The file includes the rules version, model weights, legal choices, probabilities, rolls and resulting states. Verify it with ``python3 demo.py --verify path/to/replay.json``. Historical matches retain the observation schema and rules that produced them. The server retains the 32 most recently used matches in memory.
 

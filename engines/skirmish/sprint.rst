@@ -3,6 +3,13 @@
 
 Sprint window: 10:17 am to 10:17 pm AEDT on Saturday 21 November 2026 in Sydney (12 hours, ending at 11:17 UTC). The fixed presentation arena, reproducible live matches and common policy interface are the release baseline.
 
+Current handoff
+---------------
+
+The sprint resumed after the afternoon pause. To reproduce the current presentation from any checkout, run ``python3 demo.py``, open the address printed by that process, select **Try Veteran’s openings**, and use **Start & step**. The release is also in ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with. Port numbers below identify historical rehearsals.
+
+For the remaining observation window, the sprint host records one completed game per line in the following files. The standard run uses ``/tmp/necro-soak-resumed-20261121.jsonl``, the first Gym segment uses ``/tmp/necro-gym-soak-resumed-20261121.jsonl``, and the browser uses ``/tmp/necro-browser-endurance-resumed-20261121.jsonl``. The Gym continuation uses ``/tmp/necro-gym-soak-resumed2-20261121.jsonl``. The scheduled end of monitoring is 11:05 UTC, leaving 12 minutes to verify logs, portable archives and the private remote before handoff.
+
 Resumed at 3:32 pm AEDT
 -----------------------
 
@@ -93,13 +100,13 @@ Second line of effort
 
 The neutral mechanics corpus is maintained under rules/neutral. Current priority is original, theme-neutral rule statements with direct links to the supplied PDF at each cited page. The offline review document is rules/neutral/review.html. Its source collections and coverage ledger distinguish extracted material from pending work. Benchmark profiles and alternative-design guidance are future work.
 
-Further iterations
-------------------
+Earlier implementation and rehearsal notes
+------------------------------------------
 
-Focus the remaining sprint on whether the difficulty order transfers to other frozen policies, the measured CPU cost of learning and playing, and the sustained loopback run. Recheck the portable release from a clean extraction when user-facing changes land. The middle tier and the suspected cost of wasteful Aim now have reserved results. Independent fighter policies, additional combat systems and the spectator ladder remain future work. The generated-arena fairness check exposed a reflected tangent on map 512056. Workshop v2 fixes it, and all 722,604 tested directed in-range pairs on 4,096 generated layouts matched the exact geometry oracle. V1 and named maps keep their historical outcomes.
+The cross-play and CPU studies are recorded above. Each viewer release is checked from a clean extraction. The middle tier and the suspected cost of wasteful Aim now have reserved results. Independent fighter policies, additional combat systems and the spectator ladder remain future work. The generated-arena fairness check exposed a reflected tangent on map 512056. Workshop v2 fixes it, and all 722,604 tested directed in-range pairs on 4,096 generated layouts matched the exact geometry oracle. V1 and named maps keep their historical outcomes.
 
-The three-tier projector release runs on port 8780. The Gymnasium before/after viewer runs on port 8776. The offline archives in dist/ include the projector, calibrated tiers, observation export and corrected Workshop v2 compiler. The extracted core archive played and verified a 115-decision Regular match on Python 3.10. The Gym edition verified a 117-decision network match on the same layout. Previous clean-extraction Chromium checks used only loopback requests. The rule register now links 48 requirements to tests, browser checks or calibration evidence.
+The morning projector and Gymnasium rehearsals used ports 8780 and 8776. The offline archives in dist/ include the projector, calibrated tiers, observation export and corrected Workshop v2 compiler. The extracted core archive played and verified a 115-decision Regular match on Python 3.10. The Gym edition verified a 117-decision network match on the same layout. Previous clean-extraction Chromium checks used only loopback requests. The rule register now links 48 requirements to tests, browser checks or calibration evidence.
 
-The current spectator runs at http://127.0.0.1:8783. Its Match series retains completed four-game fixtures across refreshes in the same tab. Resuming checks the installed rules and policy weights. Chromium exercised interrupted, resumed and completed series on this address.
+The morning spectator rehearsal at http://127.0.0.1:8783 verified that Match series retains completed four-game fixtures across refreshes in the same tab. Resuming checks the installed rules and policy weights. Chromium exercised interrupted, resumed and completed series on this address.
 
 The final handover will identify running entry points, changes delivered, reproducible results, known limitations, and work that remains.
