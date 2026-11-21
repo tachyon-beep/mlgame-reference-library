@@ -12,7 +12,9 @@ async function run(){
     const page=await context.newPage(), errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     const url=p=>new URL(p,origin).href;
-    const link=url("/?opponent=veteran&seed=418&reference_side=1");
+    const catalog=await (await page.request.get(url("/api/policies"))).json();
+    const fixturePath="/?"+new URLSearchParams({opponent:"veteran",seed:418,reference_side:1,series_identity:catalog.series_identity});
+    const link=url(fixturePath);
     const saved=()=>page.evaluate(k=>sessionStorage.getItem(k),key);
     const at=(status,n)=>page.waitForFunction(([s,i])=>document.querySelector("#mode").textContent===s&&Number(document.querySelector("#count").textContent)===i,[status,n]);
     async function start(){
@@ -54,7 +56,7 @@ async function run(){
     await page.getByRole("link",{name:"Match series"}).click();
     await page.getByLabel("Number of seeds").fill("1");await page.getByLabel("Starting seed").fill("418");
     await page.getByRole("button",{name:"Run series"}).click();await page.getByRole("button",{name:"Complete"}).waitFor();
-    const sameLink=page.locator('.game-result[href="/?opponent=veteran&seed=418&reference_side=1"]');
+    const sameLink=page.locator('.game-result[href="'+fixturePath+'"]');
     const popup=context.waitForEvent("page");await sameLink.click();
     const separate=await popup;await separate.waitForSelector("#fight:enabled");
     assert.equal(await separate.locator("#mode").textContent(),"Arena preview");await separate.close();

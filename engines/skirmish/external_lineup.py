@@ -72,7 +72,7 @@ def _parameters(raw):
     return [[_vector(row, 16) for row in raw[0]], _vector(raw[1], 16), _vector(raw[2], 16)]
 
 
-def checkpoint_actor(pack, key, source_sha):
+def checkpoint_actor(pack, key, source_sha, *, key_option="--policy-key"):
     """Load one seed:stage from the Gymnasium trainer's format-1 JSON pack."""
     names = list(feature_names(5))
     if (pack.get("rules_version") != 5 or pack.get("registered_environment") != "gymnasium_env:Underhive/StandOff-v0"
@@ -94,7 +94,7 @@ def checkpoint_actor(pack, key, source_sha):
     if key is None and len(available) == 1:
         key = next(iter(available))
     if key not in available:
-        raise ValueError("Select a Gym checkpoint using --policy-key: " + ", ".join(available))
+        raise ValueError(f"Select a Gym checkpoint using {key_option}: " + ", ".join(available))
     seed, stage, raw = available[key]
     parameters = _parameters(raw)
     model = from_descriptor({"type": TYPE, "rules_version": 5, "replica_seed": seed, "stage": stage,

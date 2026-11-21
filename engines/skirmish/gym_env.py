@@ -6,6 +6,7 @@ from numbers import Real
 from engine import CYLINDER_LOS_RULES_VERSION, RULES_VERSION, Game, feature_names
 from policy import choose
 from policy_packs import load_policies
+from spectator_policies import local_checkpoint, sampler
 from workshop import workshop_seed
 
 
@@ -32,17 +33,32 @@ class GangEnv:
     with a shared model and mask out padding before sampling an index. Set
     rules_version to opt into a staged rule set. Supply opponent_weights in
     env.feature_names order for a custom opponent (including historical rules).
+    A local trainer pack can instead be selected with opponent_checkpoint and
+    its optional opponent_key. Loading a Gym actor requires NumPy.
     """
 
-    def __init__(self, opponent="veteran", side=0, arena="demo", max_decisions=None, *,
-                 rules_version=RULES_VERSION, opponent_weights=None):
+    def __init__(self, opponent=None, side=0, arena="demo", max_decisions=None, *,
+                 rules_version=RULES_VERSION, opponent_weights=None, opponent_checkpoint=None,
+                 opponent_key=None):
         if type(side) is not int or side not in (0, 1):
             raise ValueError("side must be 0 or 1")
         if max_decisions is not None and (type(max_decisions) is not int or max_decisions < 1):
             raise ValueError("max_decisions must be a positive integer")
         self.rules_version = rules_version
         self.feature_names = feature_names(rules_version)
-        if opponent_weights is None:
+        self.checkpoint = None
+        if opponent_key is not None and opponent_checkpoint is None:
+            raise ValueError("Supply opponent_checkpoint when selecting an opponent_key")
+        if opponent_checkpoint is not None:
+            if opponent is not None or opponent_weights is not None:
+                raise ValueError("Choose one opponent source: checkpoint, named opponent or weights")
+            self.model, entry = local_checkpoint(opponent_checkpoint, opponent_key, rules_version,
+                                                 key_option="opponent_key")
+            opponent = entry["id"]
+            self.opponent_source = "local_checkpoint"
+            self.checkpoint = entry["checkpoint"]
+        elif opponent_weights is None:
+            opponent = "veteran" if opponent is None else opponent
             if rules_version < 3:
                 raise ValueError(f"Supply opponent_weights in feature_names({rules_version}) order for this rules version")
             try:
@@ -61,7 +77,7 @@ class GangEnv:
         else:
             self.model = self._supplied_weights(opponent_weights)
             self.opponent_source = "supplied"
-        self.opponent = opponent
+        self.opponent = "veteran" if opponent is None else opponent
         self.side = side
         if isinstance(arena, str):
             self.arena_pool = ()
@@ -98,7 +114,10 @@ class GangEnv:
     def _opponent_turns(self):
         events = []
         while not self.game.done and self.game.turn != self.side:
-            action = choose(self.game, self.model, self.opponent_rng)
+            if hasattr(self.model, "decision"):
+                action, _ = self.model.decision(self.game, self.opponent_rng)
+            else:
+                action = choose(self.game, self.model, self.opponent_rng)
             events.append(self.game.step(action))
         return events
 
@@ -110,6 +129,8 @@ class GangEnv:
                 "learner_decisions": self.decisions}
         if self.arena_pool:
             info["layout_seed"] = self.layout_seed
+        if self.checkpoint is not None:
+            info["checkpoint"] = self.checkpoint.copy()
         return info
 
     def reset(self, *, seed=None, layout_seed=None):
@@ -128,7 +149,7 @@ class GangEnv:
         self.game = Game(self.arena, self.seed, rules_version=self.rules_version)
         self.cut = False
         self.decisions = 0
-        self.opponent_rng = random.Random(self.seed * 8 + 1 + (1 - self.side))
+        self.opponent_rng = sampler(self.model, self.seed, 1 - self.side)
         events = self._opponent_turns()
         return action_observation(self.game), self._info(events)
 

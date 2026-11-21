@@ -33,7 +33,7 @@ Select an opponent and click **Fight**. Leave the seed blank for a fresh match, 
 
 Pause or single-step to see each fighter's stance. Click a previous decision in the action feed to see the policy's action probabilities before it acted, with its sampled choice marked. **Save replay** exports the match so far. The file includes the rules version, model weights, legal choices, probabilities, rolls and resulting states. Verify it with ``python3 demo.py --verify path/to/replay.json``. Historical matches retain the observation schema and rules that produced them. The server retains the 32 most recently used matches in memory.
 
-**Match series** opens a comparison on the same board. Each seed runs four complete games, matching two selected checkpoints against Reference from both deployment sides. The opening selection pairs Rookie with Veteran. In the recorded fixed-board sample, Veteran won more games in 357 of 381 four-seed windows, tied in 17 and won fewer in seven. See the `short-series analysis <experiments/live_routes_v5/README.rst#how-many-games-to-show>`_. Regular can take either opponent slot. Expand **First different decisions** under a seed to see both sampled actions and their outcomes from the same game state for each deployment. For example, recovering alone and asking a teammate for help can produce the same injury outcome. Linear policies and Gym actors use different random samplers, so identical action probabilities can still yield different choices. Pause between fixtures or open a result to play that exact seed, opponent and side live. Refreshing the same tab restores completed four-game fixtures when the installed rules and checkpoints match. Click **Resume** to continue at the first unfinished seed.
+**Match series** opens a comparison on the same board. Each seed runs four complete games, matching two selected checkpoints against Reference from both deployment sides. The opening selection pairs Rookie with Veteran. In the recorded fixed-board sample, Veteran won more games in 357 of 381 four-seed windows, tied in 17 and won fewer in seven. See the `short-series analysis <experiments/live_routes_v5/README.rst#how-many-games-to-show>`_. Regular can take either opponent slot. Expand **First different decisions** under a seed to see both sampled actions and their outcomes from the same game state for each deployment. For example, recovering alone and asking a teammate for help can produce the same injury outcome. Linear policies and Gym actors use different random samplers, so identical action probabilities can still yield different choices. Follow **Inspect decision N**, then click **Play to decision N** to run the match live and pause on that exact choice. Pause between fixtures or open a result to play that exact seed, opponent and side live. Refreshing the same tab restores completed four-game fixtures when the installed rules and checkpoints match. Click **Resume** to continue at the first unfinished seed.
 
 On 64 fresh generated arenas, the same Reference played 3,072 games per opponent with both starting sides represented. Rookie won 6.5%, Regular 24.9% and Veteran 40.7%. Counting draws as half a point, their scores were 38.0%, 54.8% and 67.4%. The stronger tier did not always lead on an individual map. The `generated-arena study <experiments/workshop_v2_tiers/README.rst>`_ includes the paired results and uncertainty.
 
@@ -42,7 +42,7 @@ Three live examples to present
 
 Use the default rules v5 and leave Reference on its usual west side. A link ending in ``/?opponent=veteran&seed=269000061`` prefills the battle. Click **Fight** for autoplay. From the opening screen, **Start & step** plays exactly one decision and pauses. Click **Step** to show the second decision on cue.
 
-* **Same model, different routes.** With seed **269000061**, Veteran fighter B1 walks from the East gate to the stairwell and takes the stairs. With **269000068**, the same fighter goes via the quay and takes the ladder. In both games the ascent is the second decision. Select **Movement trail** and B1 to follow the route across the board, including when reviewing an earlier decision.
+* **Same model, three choices.** Select Veteran and leave Reference west. B1 starts at the East gate with the same legal choices and action probabilities in all three openings. On **641000031** B1 takes the stairs on its second action. On **641000084** it takes the ladder on its second action. On **641000035** it holds position immediately. Use **Start & step** and **Step** to show the choices live. Select **Movement trail** and B1 to follow its path.
 * **Same opening, different models.** Use seed **269000028** for both Rookie and Veteran. On decision one both move B2 to the east quay. On decision two Rookie takes the ladder and Veteran walks to the East barricade. Compare the models in **Inspect decision** while the board and legal choices still agree.
 * **A learned combat choice.** Play Veteran seed **241000002**. At decision **37**, B1 successfully reloads its empty rifle. At **38**, B1 uses the remaining action to shoot and seriously injures A1. **Find a moment** advances live to the next matching event. The alternative probabilities under **Inspect decision** come from scoring that same pre-action state.
 
@@ -57,7 +57,7 @@ The previous injury example remains available under ``python3 demo.py --rules-ve
 Saved matches and training layouts
 ----------------------------------
 
-Use **Open replay** in the viewer to inspect a saved file. The local server verifies each decision before displaying it. The scrubber accepts arrow keys, Home and End. A **Partial replay** opens at its saved history. When the server has the same rules and both exact checkpoints, **Continue live** starts a new paused match at the end of that history. It can continue through a server restart from the saved file, including both original policy sampling streams. **New live fight** starts a fresh match. Policy comparison against the running server is available during live match review. An imported version 2 or newer replay carries the original policy probabilities in the file.
+Use **Open replay** in the viewer to inspect a saved file. The replay panel identifies the two recorded models by fingerprint when the file contains their weights. Older action-only recordings show that model identity is unavailable. The local server verifies each decision before displaying it. The scrubber accepts arrow keys, Home and End. A **Partial replay** opens at its saved history. When the server has the same rules and both exact checkpoints, **Continue live** starts a new paused match at the end of that history. It can continue through a server restart from the saved file, including both original policy sampling streams. **New live fight** starts a fresh match. Policy comparison against the running server is available during live match review. An imported version 2 or newer replay carries the original policy probabilities in the file.
 
 The presentation arena stays fixed. For training and local experiments, ``workshop-v1-N`` generates a two-level arena with mirrored terrain, multiple routes, stairs, ladders, cover and sight blockers. Choose a map seed N from 0 to 4294967295. The match seed controls deployment, dice and sampled policy decisions independently. For example, ``python3 demo.py --play rookie --arena workshop-v1-27 --seed 17 --output workshop.json`` plays a battle on layout 27. Open the export in the viewer or pass that same arena name to ``GangEnv``.
 
@@ -89,6 +89,17 @@ For the earlier sight-line release, use ``--rules-version 4``. On four held-out 
 A separate v3 experiment compared training on three small workshop maps with training on 96, holding the number of games constant. Across six training pairs and 48 fresh test maps, the three-map learners scored 67.47% and the 96-map learners scored 64.97%, counting a draw as half a win. The difference fell below the prespecified three-point threshold. We use a small bank at this training budget. The study did not test sections of a single large arena. See ``experiments/arena-variety-results.rst``.
 
 Turning the whole arena has a simpler answer for this policy. It sees graph routes, cover, height, distance and line of sight. Turning the stations, deployment and pillars together preserves those relationships. We rebuilt 16 maps under seven rotations and reflections. All 19,614 decisions across 224 matched game pairs retained their legal actions, features and outcomes. Run ``python3 -m experiments.arena_rotation`` to reproduce the check. Moving a stair connection or a cover position can change the choices the model sees.
+
+Watch your team against different difficulties
+---------------------------------------------
+
+To keep a particular team model in the Reference seat and vary its opponent, start the offline viewer with that team's checkpoint::
+
+    python3 demo.py --reference-checkpoint experiments/local_checkpoint_v5/results/candidate.json
+
+Select Rookie, Regular or Veteran and click **Fight**. **Match series** measures two opponents from both seats using the same seeds. The setup identifies the fixed team's file, key and model fingerprint. Held-out win rates are specific to the original Reference, so the custom setup shows measured series results as you run games. Both archive editions include the candidate used above.
+
+With NumPy installed, a Gym network can also take the Reference seat. Set ``--reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516103:trained`` to use a trained replica. Add ``--checkpoint`` and ``--policy-key`` to make an additional local opponent available in the selector.
 
 Watch your own linear checkpoint
 --------------------------------
@@ -188,6 +199,17 @@ Install ``gymnasium==1.4.0`` in your training environment to use Gymnasium wrapp
             if terminated or truncated:
                 print(info["reason"], reward)
                 break
+
+To train a new learner against the exact opponent you watched, pass its saved pack to the same environment. For example, this uses replica 516103 of the external Gym trainer as the opposing team::
+
+    with gym.make("gymnasium_env:Underhive/StandOff-v0", rules_version=5, side=1,
+                  opponent_checkpoint="experiments/external_gym/results/actors.json",
+                  opponent_key="516103:trained") as env:
+        observation, info = env.reset(seed=42)
+        print(info["checkpoint"]["model_sha256"])
+        observation, reward, terminated, truncated, info = env.step(env.action_space.sample())
+
+For the single-entry linear candidate, set ``opponent_checkpoint="experiments/local_checkpoint_v5/results/candidate.json"`` and omit ``opponent_key``. Both options also work in ``GangEnv``. The environment loads the weights at construction. Its opponent identity matches the spectator, and reusing the match seed, seat and learner actions reproduces the same opposing decisions and dice.
 
 Each observation contains a ``float32`` candidate matrix and an ``int8`` legal-action mask. Batch policies should apply each board's mask before sampling. An individual environment's ``action_space.sample()`` also samples uniformly from its legal slots. Gymnasium vector infos expose a winner on lanes that have one. Both seats and vector environments with different episode lengths are tested. The server and native environment continue to run using the Python standard library.
 

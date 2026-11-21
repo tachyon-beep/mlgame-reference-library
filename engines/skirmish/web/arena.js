@@ -1,4 +1,4 @@
-import {Board,arenaLabel,actionLabel,injuryFace} from "./board.js";
+import {Board,arenaLabel,actionLabel,injuryFace,showReferenceCheckpoint} from "./board.js";
 
 const $ = id => document.getElementById(id);
 const board = new Board($("board"));
@@ -9,7 +9,7 @@ const trailKey="underhive.trail-fighter";
 let trailFighter="",trailRoster;
 let policies, preview, timer, generation=0, busy=false, starting=false, cursorRevision=0;
 let importRequest=0, importController, continuing=false;
-let momentSearch;
+let momentSearch, linkedDecision, seriesBinding;
 const current=()=>match.frames[match.index];
 const head=()=>match.frames.length-1;
 const same=(a,b)=>String(a)===String(b);
@@ -17,8 +17,12 @@ const opponentById=id=>policies?.opponents.find(o=>same(o.id,id));
 const refName=()=>policies?.reference.label||"Reference";
 function oppName(){
   const id=match.opponent??$("opponent").value;
-  const archivedNames={initial:"Initial learner",trained:"Trained learner",rookie:"Rookie",veteran:"Veteran"};
-  if(!opponentById(id)&&/^local-[a-f0-9]{64}$/.test(id))return "Local checkpoint "+id.slice(6,14);
+  const archivedNames={initial:"Initial weights",trained:"Trained weights",rookie:"Rookie",regular:"Regular",veteran:"Veteran"};
+  if(match.imported&&/^local-[a-f0-9]{64}$/.test(id)){
+    const digest=match.imported.policyProvenance?.opponent.model_sha256;
+    return digest?"Local checkpoint "+digest.slice(0,8):"Local checkpoint";
+  }
+  if(match.imported)return Object.hasOwn(archivedNames,id)?archivedNames[id]:id||"Opponent";
   return opponentById(id)?.label??(Object.hasOwn(archivedNames,id)?archivedNames[id]:id||"Opponent");
 }
 const referenceSide=()=>current()?match.referenceSide:setupSide;
@@ -109,7 +113,7 @@ function updateBenchmark(){
       policies.reference.training_update+" from the same run.";
   }
   $("sample").textContent=n?"in "+n+" held-out games"+(study?" on "+study.held_out_layouts+" layouts":""):
-    local?"No held-out evaluation supplied":"Awaiting evaluation";
+    policies.reference.checkpoint?"Use Match series to measure this pairing":local?"No held-out evaluation supplied":"Awaiting evaluation";
   for(const [key,val] of [["win",wins],["draw",draws],["loss",losses]])$(key+"-bar").style.width=(n?100*val/n:0)+"%";
   $("wins").textContent=(wins??"—")+" W";$("draws").textContent=(draws??"—")+" D";$("losses").textContent=(losses??"—")+" L";
   if(!current())$("opp-name").textContent=o.label;
@@ -148,7 +152,15 @@ function controls(){
   $("continue-live").hidden=!match.imported?.source;
   $("continue-live").disabled=continuing||starting||!policies;
   $("continue-live").textContent=continuing?"Continuing…":"Continue live";
-  $("fight").disabled=!policies?.opponents.length||starting;
+  $("fight").disabled=!policies?.opponents.length||starting||!!seriesBinding?.error;
+  if(previewOnly&&seriesBinding?.error)$("step").disabled=true;
+  $("fresh-setup").hidden=!seriesBinding?.error;
+  const link=$("linked-decision");
+  link.hidden=!linkedDecision||$("opponent").value!==linkedDecision.opponent||$("seed-input").value!==linkedDecision.seed;
+  if(!link.hidden){
+    link.textContent=momentSearch?.linked?"Pause fast-forward":"Play to decision "+linkedDecision.number;
+    link.disabled=starting||(momentSearch?.linked?momentSearch.cancelled:busy);
+  }
   $("reuse-seed").disabled=match.seed==null||starting;
   $("fight").querySelector("span").textContent=starting?"Starting…":match.imported?"New live fight":match.id?"New fight":"Fight";
   const frame=current();
@@ -426,6 +438,10 @@ function movementTrail(state){
 }
 function render(animate=true){
   const frame=current(),s=frame?.state||preview;if(!s){controls();return}
+  $("setup-heading").textContent=match.imported?"Next match setup":"Match setup";
+  $("recorded-models").hidden=!match.imported;
+  document.querySelector(".benchmark").hidden=!!match.imported;
+  $("reference-checkpoint").hidden=!!match.imported||!policies?.reference.checkpoint;
   const ev=frame?.event;
   board.set(s,ev,animate,referenceSide(),movementTrail(s));
   $("deploy-note").hidden=referenceSide()===0;
@@ -485,25 +501,40 @@ function resetMoments(){
   momentSearch=null;
   $("moment-progress").textContent="";
 }
-async function findMoment(){
+async function findMoment(linked=null){
   if(momentSearch){cancelMomentSearch();return}
   if(starting||busy||!current())return;
   stop();
   const type=$("moment-type").value;
-  const eventLabel=$("moment-type").selectedOptions[0].textContent;
+  const eventLabel=linked?"Linked action":$("moment-type").selectedOptions[0].textContent;
   const progress=$("moment-progress");
+  const wanted=(frame,index)=>linked?index===linked.number:isMoment(frame.event,type);
+  function inspect(index){
+    const ev=match.frames[index].event;
+    if(linked&&(linked.choice&&JSON.stringify([ev.fighter,ev.kind,ev.target])!==linked.choice||
+      linked.event&&ev.text!==linked.event)){
+      showError("This live action differs from the saved series. Run a new series to refresh the link.");
+      linkedDecision=null;
+      controls();
+      return;
+    }
+    if(linked)render(false);
+    $("decisions").open=true;
+    progress.textContent=eventLabel+" at decision "+index+".";
+    if(linked)$("decisions").querySelector("summary").focus();
+  }
   // The current frame has already happened. Review later cached decisions in order.
-  const next=match.frames.findIndex((f,i)=>i>match.index&&isMoment(f.event,type));
+  const next=match.frames.findIndex((f,i)=>(linked||i>match.index)&&wanted(f,i));
   if(next>=0){
-    seek(next);$("decisions").open=true;
-    progress.textContent=eventLabel+" at decision "+next+".";
+    seek(next);inspect(next);
     return;
   }
   if(match.imported||match.frames[head()].state.done){
     progress.textContent="No later matching event in this "+(match.imported?"recording.":"battle.");
+    if(linked)showError("This battle ended before decision "+linked.number+".");
     return;
   }
-  const task=momentSearch={cancelled:false};
+  const task=momentSearch={cancelled:false,linked:!!linked};
   const epoch=generation;
   busy=true;match.index=head();
   showError(null);render(false);
@@ -514,7 +545,7 @@ async function findMoment(){
       const frame=await nextLiveFrame(match.id,head());
       if(epoch!==generation)return;
       match.frames.push(frame);match.index=head();
-      if(isMoment(frame.event,type)||frame.state.done||task.cancelled)break;
+      if(wanted(frame,head())||frame.state.done||task.cancelled)break;
       if(performance.now()-lastUpdate>=300){
         render(false);progress.textContent="Searching live · decision "+head();
         lastUpdate=performance.now();
@@ -525,14 +556,18 @@ async function findMoment(){
     }
     connect(true);
     if(task.cancelled)progress.textContent="Search paused at decision "+head()+".";
-    else if(isMoment(current().event,type)){
-      progress.textContent=eventLabel+" at decision "+head()+".";
-      $("decisions").open=true;
-    }else progress.textContent="Battle finished without a later matching event.";
+    else if(wanted(current(),head()))inspect(head());
+    else{
+      progress.textContent="Battle finished without a later matching event.";
+      if(linked)showError("This battle ended before decision "+linked.number+".");
+    }
   }catch(e){
     if(epoch===generation){
       connect(false);progress.textContent="Search paused at decision "+head()+".";
-      showError(e.message+". Use Find next to resume the search.");
+      if(linked&&e.status===404){
+        linked.expiredMatch=match.id;
+        showError("This live match expired. Select Play to decision to restart it with the same seed.");
+      }else showError(e.message+(linked?". Use Play to decision to retry.":". Use Find next to resume the search."));
     }
   }finally{
     if(epoch===generation){momentSearch=null;busy=false;render(false)}
@@ -564,6 +599,7 @@ async function advance(){
 }
 async function start(autoplay=true){
   if(starting)return;
+  if(seriesBinding?.error){showError(seriesBinding.error);return}
   const text=$("seed-input").value.trim();
   if(text&&!validSeed(text)){
     $("seed-input").setAttribute("aria-invalid","true");
@@ -578,6 +614,7 @@ async function start(autoplay=true){
   const opponent=$("opponent").value;
   try{
     const request={opponent,reference_side:setupSide};
+    if(seriesBinding)request.series_identity=seriesBinding.identity;
     if(text)request.seed=Number(text);
     const data=await api("/api/matches",request);if(epoch!==generation)return;
     Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent??opponent,referenceSide:data.reference_side??0,
@@ -585,13 +622,32 @@ async function start(autoplay=true){
     rememberMatch(data.id);
     $("decisions").open=false;connect(true);render(false);
     return data.id;
-  }catch(e){if(epoch===generation){connect(false);showError("Could not start the match. "+e.message)}}
+  }catch(e){if(epoch===generation){
+    if(e.status===409&&seriesBinding){seriesBinding.error=e.message;linkedDecision=null}
+    connect(e.status===409);showError("Could not start the match. "+e.message);
+  }}
   finally{if(epoch===generation){starting=false;controls();schedule(640)}}
 }
 function replayMessage(text,error=false){
   const message=$("replay-message");
   message.hidden=!text;message.textContent=text;
   message.classList.toggle("error",error);
+}
+function recordedModels(data){
+  for(const role of ["reference","opponent"]){
+    const info=data.policy_provenance?.[role],line=$("recorded-"+role);
+    const seat=role==="reference"?data.reference_side:1-data.reference_side;
+    const heading=(role==="reference"?"Reference":"Opponent")+" · "+(seat===1?"east":"west")+" · ";
+    if(!info?.model_sha256){
+      line.textContent=heading+"Checkpoint identity unavailable in this replay";
+      line.removeAttribute("title");
+    }else{
+      const model=info.type==="linear"?"Linear policy":"Gym actor "+info.replica_seed+" / "+info.stage;
+      line.textContent=heading+model+" · model "+info.model_sha256.slice(0,12);
+      line.title="Model SHA-256: "+info.model_sha256+
+        (info.checkpoint_sha256?" · Recorded file SHA-256: "+info.checkpoint_sha256:"");
+    }
+  }
 }
 function cancelImport(){
   importRequest++;
@@ -653,7 +709,9 @@ async function openReplay(file){
     // Swap displays only after verification succeeds. A late live step belongs
     // to the old match and must never become part of the imported timeline.
     generation++;busy=false;clearTimeout(timer);resetMoments();
-    Object.assign(match,{id:null,imported:{complete:data.complete,source:data.can_continue===true&&!data.complete?text:null},rulesVersion:data.rules_version,
+    recordedModels(data);
+    Object.assign(match,{id:null,imported:{complete:data.complete,policyProvenance:data.policy_provenance,
+      source:data.can_continue===true&&!data.complete?text:null},rulesVersion:data.rules_version,
       seed:data.seed,opponent:data.opponent,referenceSide:data.reference_side??0,frames,index:0,running:false});
     rememberMatch(null);
     $("decisions").open=false;
@@ -706,7 +764,34 @@ $("trail-fighter").onchange=e=>{
   rememberMatch(match.id);
   render(false);
 };
-$("moment-go").onclick=findMoment;
+$("moment-go").onclick=()=>findMoment();
+$("linked-decision").onclick=async()=>{
+  if(momentSearch?.linked){cancelMomentSearch();return}
+  const link=linkedDecision;
+  if(!link||busy||starting||$("linked-decision").hidden)return;
+  stop();starting=true;controls();
+  try{
+    const installed=await api("/api/policies");
+    if(installed.series_identity!==policies.series_identity){
+      linkedDecision=null;
+      seriesBinding.error="The installed checkpoints or rules changed. Refresh the arena and run a new series.";
+      showError(seriesBinding.error);
+      return;
+    }
+  }catch(e){
+    connect(false);showError("Could not check the installed policies. "+e.message+". Select the linked decision to retry.");
+    return;
+  }finally{starting=false;controls()}
+  if($("linked-decision").hidden)return;
+  if(!match.id||match.id===link.expiredMatch||match.opponent!==link.opponent||
+    String(match.seed)!==link.seed||match.referenceSide!==setupSide){
+    const id=await start(false);
+    if(!id||id!==match.id)return;
+  }
+  if($("linked-decision").hidden)return;
+  showError(null);
+  await findMoment(link);
+};
 $("moment-type").onchange=()=>{$("moment-progress").textContent=""};
 $("decision-position").oninput=e=>seek(Number(e.currentTarget.value));
 $("replay-file").onchange=e=>{
@@ -715,10 +800,16 @@ $("replay-file").onchange=e=>{
   openReplay(file);
 };
 $("speed").onchange=()=>schedule();
-$("opponent").onchange=updateBenchmark;
+$("opponent").onchange=()=>{
+  if(momentSearch?.linked)cancelMomentSearch();
+  updateBenchmark();controls();
+};
 $("compare-policy").onfocus=()=>{if(match.running)stop()};
 $("compare-policy").onchange=compareCurrent;
-$("seed-input").oninput=()=>{$("seed-input").removeAttribute("aria-invalid");showError(null)};
+$("seed-input").oninput=()=>{
+  if(momentSearch?.linked)cancelMomentSearch();
+  $("seed-input").removeAttribute("aria-invalid");showError(null);controls();
+};
 $("reuse-seed").onclick=()=>{
   if(match.seed==null)return;
   $("seed-input").value=String(match.seed);
@@ -728,6 +819,7 @@ async function initialize(){
   const savedId=matchToRestore(), epoch=generation, initialImport=importRequest;
   try{
     [policies,preview]=await Promise.all([api("/api/policies"),api("/api/arena")]);
+    showReferenceCheckpoint($("reference-checkpoint"),policies.reference.checkpoint);
     $("opponent").replaceChildren(...policies.opponents.map(o=>{
       const option=document.createElement("option");option.value=o.id;option.textContent=o.label;return option;
     }));
@@ -737,6 +829,22 @@ async function initialize(){
     if(opponentById(setup.get("opponent")))$("opponent").value=setup.get("opponent");
     const seed=setup.get("seed");
     if(seed!==null&&validSeed(seed))$("seed-input").value=seed;
+    if(setup.has("series_identity")||setup.has("decision")){
+      seriesBinding={identity:setup.get("series_identity")};
+      const jump=setup.has("decision"),number=Number(setup.get("decision")),choice=setup.get("choice"),event=setup.get("event");
+      if(!validSeed(seed)||String(Number(seed))!==seed||!opponentById(setup.get("opponent"))||
+        !["0","1"].includes(setup.get("reference_side"))||(jump&&(!/^[1-9]\d*$/.test(setup.get("decision"))||
+          !Number.isSafeInteger(number)||number>512||(!choice&&!event)))){
+        seriesBinding.error="Invalid series link. Open the game from Match series.";
+      }else if(seriesBinding.identity!==policies.series_identity){
+        seriesBinding.error="The installed checkpoints or rules differ from this series. Run a new series to replay this pairing.";
+      }else if(jump){
+        linkedDecision={number,opponent:setup.get("opponent"),seed,choice,event};
+      }
+      if(seriesBinding.error)showError(seriesBinding.error);
+    }else if(setup.has("opponent")&&seed!==null){
+      $("seed-help").textContent="This setup link uses the currently installed lineup. It contains no checkpoint identity.";
+    }
     updateBenchmark();connect(true);render(false);
     if(savedId&&generation===epoch&&importRequest===initialImport)await restoreLive(savedId,epoch,initialImport);
   }catch(e){connect(false);showError("Could not load the arena. "+e.message+". Refresh to retry.")}

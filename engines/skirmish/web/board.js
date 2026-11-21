@@ -270,3 +270,11 @@ export function actionLabel(action,targetName,route,roll){
     default:return action.kind;
   }
 }
+
+export function showReferenceCheckpoint(element, checkpoint){
+  element.hidden=!checkpoint;
+  if(!checkpoint)return;
+  element.textContent="Reference model · "+checkpoint.file+" · "+checkpoint.key+
+    " · model "+checkpoint.model_sha256.slice(0,12);
+  element.title="File SHA-256: "+checkpoint.file_sha256+" · Model SHA-256: "+checkpoint.model_sha256;
+}

@@ -65,6 +65,15 @@ to see the candidate lose a game that Veteran wins. Across 2,048 games per
 opponent against Reference on this board, the candidate won 67.72% and
 lost 19.14%. Veteran won 43.60% and lost 7.67%.
 
+To keep that candidate team fixed while changing the difficulty of its
+opponents, start the viewer with
+
+    python3 demo.py --reference-checkpoint experiments/local_checkpoint_v5/results/candidate.json
+
+Choose Rookie, Regular or Veteran. Match series measures these new pairings.
+Expand First different decisions and follow either Inspect decision link.
+Click Play to decision to run that battle live and pause on the chosen action.
+
 For a live two-decision comparison, leave Reference west, enter seed
 641000021 and choose Rookie. Click Start & step and then Step. B1 takes aim.
 Repeat with Regular and B1 takes the stairs. On seed 641000020, Regular B2

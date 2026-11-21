@@ -207,8 +207,8 @@ async function main(){
     const paired=page.locator(".fixture").first().locator("details");
     await paired.locator("summary").click();
     const lines=await paired.locator("div").first().locator("p").allTextContents();
-    assert.ok(lines[0].includes("B1 · Recover alone")&&lines[0].endsWith(outcome));
-    assert.ok(lines[1].includes("B1 · Get assistance from B2")&&lines[1].endsWith(outcome));
+    assert.ok(lines[0].includes("B1 · Recover alone")&&lines[0].includes(outcome));
+    assert.ok(lines[1].includes("B1 · Get assistance from B2")&&lines[1].includes(outcome));
     assert.ok((await paired.textContent()).includes("even with identical probabilities"));
     const swapped=route=>route.fulfill({json:{...catalog,series_identity:"replacement-with-same-opponent-ids"}});
     await page.route("**/api/policies",swapped);

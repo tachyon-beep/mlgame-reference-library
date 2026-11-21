@@ -11,6 +11,19 @@ from policy import choose, load_policies
 
 
 class SingleGangTests(unittest.TestCase):
+    def test_checkpoint_path_validates_opponent_source_and_copies_metadata(self):
+        path = Path(__file__).parent / "experiments/local_checkpoint_v5/results/candidate.json"
+        for conflict in ({"opponent": "veteran"}, {"opponent_weights": [0] * 32}):
+            with self.assertRaisesRegex(ValueError, "one opponent source"):
+                GangEnv(opponent_checkpoint=path, rules_version=5, **conflict)
+        with self.assertRaisesRegex(ValueError, "opponent_checkpoint"):
+            GangEnv(opponent_key="candidate")
+        env = GangEnv(opponent_checkpoint=path, rules_version=5)
+        _, first = env.reset(seed=0)
+        self.assertEqual(first["opponent_source"], "local_checkpoint")
+        first["checkpoint"].clear()
+        self.assertEqual(env.reset(seed=0)[1]["checkpoint"]["key"], "candidate")
+
     def test_training_pool_selects_maps_on_an_independent_seed_stream(self):
         bank = ["foundry", "conduit", "workshop-v1-27"]
         env = GangEnv("rookie", 1, bank, rules_version=5)

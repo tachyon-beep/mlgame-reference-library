@@ -399,6 +399,31 @@ class DemoIntegrationTests(unittest.TestCase):
         self.assertEqual(digest, "f18c1bcbf056653c44b0e9e0f55ef7344df4aff90280aaa2a9f9084199bd1a94")
         verify_replay(replay)
 
+        unavailable = {"type": "unavailable", "model_sha256": None, "checkpoint_sha256": None}
+        # Format 1 never embeds a verified model, even if a file carries an extra label.
+        archived = inspect_replay(dict(replay, policy_provenance={"reference": {"model_sha256": "unknown"}}))
+        self.assertEqual(archived["policy_provenance"], {"reference": {"seat": 0, **unavailable},
+                                                        "opponent": {"seat": 1, **unavailable}})
+
+    def test_linear_fingerprints_are_numeric_and_follow_replay_seats(self):
+        from engine import feature_names
+        from spectator_policies import local_checkpoint
+        schema = list(feature_names(5))
+        models = {"reference": [0] * len(schema), "rookie": [1] * len(schema)}
+        with TemporaryDirectory() as temp:
+            pack = Path(temp) / "integer-weights.json"
+            pack.write_text(json.dumps({"format": 1, "rules_version": 5, "features": schema,
+                                        "policies": {k: {"weights": weights} for k, weights in models.items()}}))
+            hashes = {k: local_checkpoint(pack, k, 5)[1]["checkpoint"]["model_sha256"] for k in models}
+        for side in (0, 1):
+            match = Match("rookie", 4, models, reference_side=side, rules_version=5)
+            match.advance(None)
+            data = inspect_replay(match.replay())["policy_provenance"]
+            self.assertEqual(data, {role: {"seat": seat, "type": "linear", "checkpoint_sha256": None,
+                                          "model_sha256": hashes[key]}
+                                    for role, seat, key in (("reference", side, "reference"),
+                                                           ("opponent", 1-side, "rookie"))})
+
     def test_original_pinning_release_export_still_verifies(self):
         fixture = Path(__file__).parent / "testdata/v2-veteran-79.json.gz"
         with gzip.open(fixture, "rt") as src:

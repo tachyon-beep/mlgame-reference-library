@@ -24,10 +24,11 @@ class StandOffEnv(gym.Env):
 
     metadata = {"render_modes": []}
 
-    def __init__(self, *, opponent="veteran", side=0, arena="demo", max_decisions=None,
-                 rules_version=3, opponent_weights=None):
+    def __init__(self, *, opponent=None, side=0, arena="demo", max_decisions=None,
+                 rules_version=3, opponent_weights=None, opponent_checkpoint=None, opponent_key=None):
         self.battle = GangEnv(opponent, side, arena, max_decisions, rules_version=rules_version,
-                              opponent_weights=opponent_weights)
+                              opponent_weights=opponent_weights, opponent_checkpoint=opponent_checkpoint,
+                              opponent_key=opponent_key)
         self.action_space = GangActionSpace()
         self.observation_space = spaces.Dict({
             "features": spaces.Box(-1.0, 1.0, (ACTION_SLOTS, len(self.battle.feature_names)), dtype=np.float32),

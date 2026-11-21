@@ -2,10 +2,47 @@
 import importlib.util
 import unittest
 from contextlib import closing
+from pathlib import Path
 
 
 @unittest.skipUnless(importlib.util.find_spec("gymnasium"), "optional Gymnasium dependency")
 class GymnasiumTests(unittest.TestCase):
+    def test_local_opponents_reproduce_spectator_trajectories(self):
+        import gymnasium as gym
+        from demo import Match, lineup_for
+
+        studies = Path(__file__).parent / "experiments"
+        packs = [(studies / "local_checkpoint_v5/results/candidate.json", None),
+                 (studies / "external_gym/results/actors.json", "516103:trained")]
+        for pack, key in packs:
+            models, catalog = lineup_for(5, "tiers", pack, key)
+            for side in (0, 1):
+                with self.subTest(pack=pack.name, side=side), gym.make(
+                    "gymnasium_env:Underhive/StandOff-v0", rules_version=5, side=side,
+                    opponent_checkpoint=pack, opponent_key=key
+                ) as env:
+                    match = Match(catalog["local_opponent"], 42, models, reference_side=side, rules_version=5)
+                    while not match.game.done:
+                        match.advance(None)
+                    _, info = env.reset(seed=42)
+                    self.assertEqual(info["opponent"], catalog["local_opponent"])
+                    cursor = 0
+                    terminated, reward = False, 0
+                    while True:
+                        batch = info["events"]
+                        self.assertEqual(batch, [r["event"] for r in match.history[cursor:cursor + len(batch)]])
+                        cursor += len(batch)
+                        if cursor == len(match.history):
+                            self.assertTrue(terminated)
+                            break
+                        decision = match.history[cursor]
+                        self.assertEqual(decision["side"], side)
+                        slot = info["actions"].index(decision["action"])
+                        _, reward, terminated, truncated, info = env.step(slot)
+                        self.assertFalse(truncated)
+                    winner = match.game.winner
+                    self.assertEqual(reward, 0 if winner is None else 1 if winner == side else -1)
+
     def test_reset_options_select_a_repeatable_map_from_a_training_bank(self):
         import gymnasium as gym
 

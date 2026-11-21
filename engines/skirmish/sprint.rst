@@ -16,6 +16,10 @@ The platform workstream owns the live gym and terrain procedures, including door
 
 The paired decision view now displays the action and its target even if the outcome text is identical. This distinguishes choosing a helper from recovering alone when both result in the same injury. The complete environment passed 96 tests. In the `team-support study <experiments/team_support_v5/report.rst>`_, 137 of 512 games offered both actions. Training changed the average chance of choosing a helper from 52.10% to 51.35% for the three frozen actors. Routes and difficulty remain the presentation examples.
 
+The fixed team can now be a local linear or Gym model. On the viewer at http://127.0.0.1:8789, Gym replica 516103 after training plays as Reference. Its per-opponent win counts come from the live series. On seed 641000021 Rookie drew and lost from the two Reference seats, while Veteran won both. Its series links can run either match up to the first different decision and open the inspector there.
+
+Both the native training API and Gymnasium can load the same opponent checkpoint. Four complete games across both seats and both model formats reproduced the spectator's events and rewards. An external learner made 1,730 decisions over 32 training games against a custom Gym network. The full environment passed 104 tests. Replay inspection now identifies both recorded seats and series links check the expected checkpoints again on live match creation. Both portable archives played and verified matches with custom focal teams from both seats in clean extractions.
+
 Halt checkpoint, 1:34 pm AEDT
 -----------------------------
 

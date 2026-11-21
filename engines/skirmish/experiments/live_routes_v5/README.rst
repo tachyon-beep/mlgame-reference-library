@@ -46,6 +46,13 @@ Yes on this independently seeded fixed-board sample. All eight adjacent differen
 
 The smallest lower bound on an adjacent win-rate gap was 7.81 percentage points. The corresponding minimum for draw-adjusted score was 5.59 points. Swapping the Reference seat exchanges the policy controlling each deployment. The arena geometry stays fixed. Intervals resample shared match seeds and condition on the board and checkpoints.
 
+One fighter, three openings
+---------------------------
+
+Across the 384 fixed-board study seeds, Veteran had priority and selected B1 first in 120 games with Reference west. B1 held immediately in 16 of those games. In six it moved and climbed the stairs as its second action, and in four it moved and climbed the ladder as its second action. Those counts describe this particular opening filter.
+
+The earliest examples of each were seed 641000031 (stairs), 641000035 (hold) and 641000084 (ladder). Two further stairs and ladder examples, respectively, are 269000061 and 269000068. In the three study examples B1 starts at the East gate. The public viewer reproduced each partial replay. The initial snapshots differed only in the recorded priority dice, which awarded the same side priority. The first legal actions, feature rows and probabilities matched exactly. The sampled action can change when the match seed changes even with the same policy and visible opening.
+
 How many games to show
 ----------------------
 

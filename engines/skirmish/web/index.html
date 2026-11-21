@@ -59,6 +59,10 @@
           <p id="presenter-error" role="alert" hidden></p>
         </div>
         <p id="replay-message" class="replay-message" role="status" hidden></p>
+        <section id="recorded-models" aria-label="Recorded models" hidden>
+          <strong>Recorded models</strong>
+          <p id="recorded-reference"></p><p id="recorded-opponent"></p>
+        </section>
         <div id="timeline" class="timeline" hidden>
           <label for="decision-position">Decision <output id="decision-number" for="decision-position">0 / 0</output></label>
           <input type="range" min="0" max="0" step="1" value="0" id="decision-position">
@@ -91,7 +95,8 @@
       </section>
 
       <aside class="side panel">
-        <h2>Match setup</h2>
+        <h2 id="setup-heading">Match setup</h2>
+        <p id="reference-checkpoint" hidden></p>
         <label for="opponent" class="input-label">Opponent policy</label>
         <select id="opponent" disabled><option>Loading policies…</option></select>
         <div class="seed-controls">
@@ -109,6 +114,8 @@
           <div class="records"><span id="wins">— W</span><span id="draws">— D</span><span id="losses">— L</span></div>
         </div>
         <button id="fight" class="fight" disabled><i aria-hidden="true"></i><span>Fight</span></button>
+        <button id="linked-decision" class="secondary" type="button" hidden></button>
+        <a id="fresh-setup" href="/" hidden>Open a fresh match setup</a>
         <p id="error" class="error" role="alert" hidden></p>
 
         <section class="feed"><header><h2>Action feed</h2><span class="count" id="count">0</span></header>

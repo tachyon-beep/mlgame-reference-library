@@ -50,6 +50,10 @@ h2{font-size:20px;font-weight:650;letter-spacing:-.04em}
 .input-label{display:block;margin:18px 0 6px}
 #opponent{width:100%;font-weight:600;font-size:15px;padding:10px 8px}
 .benchmark{margin:16px 0}.benchmark-title{letter-spacing:.04em;text-transform:none;font-size:11px}
+#reference-checkpoint{border-left:2px solid var(--ref);padding-left:8px;color:var(--white);font-size:12px;overflow-wrap:anywhere}
+#recorded-models{padding:8px 15px;color:var(--white);font-size:12px;overflow-wrap:anywhere}
+#recorded-models p{margin:3px 0}
+#fresh-setup{display:block;color:var(--ref);margin-top:8px}
 #learner-provenance{border-left:2px solid var(--opp);padding:0 0 0 8px;margin:0 0 12px;color:var(--white);font-size:12px;line-height:1.45}
 .rate{display:flex;align-items:baseline;gap:6px;margin-top:3px}.rate strong{font-family:var(--mono);font-weight:550;font-size:24px;letter-spacing:-.07em}.rate span{font-size:11px;color:var(--muted)}
 .rate-bar{height:5px;margin:8px 0;display:flex;overflow:hidden;background:#394139;border-radius:1px}.rate-bar i{display:block;height:100%}#win-bar{background:var(--opp)}#draw-bar{background:#90958c}#loss-bar{background:var(--ref)}

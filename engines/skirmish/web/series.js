@@ -1,4 +1,4 @@
-import {actionLabel} from "./board.js";
+import {actionLabel,showReferenceCheckpoint} from "./board.js";
 
 const $=id=>document.getElementById(id);
 const storageKey="underhive.match-series.v1";
@@ -63,7 +63,8 @@ function renderFixture(fixture){
     const opponent=label(game.opponent), side=game.reference_side===0?"west":"east";
     const result=game.winner==="opponent"?opponent+" wins":game.winner==="reference"?catalog.reference.label+" wins":"Draw";
     const link=document.createElement("a");link.className="game-result";link.target="_blank";link.rel="noopener";
-    link.href="/?"+new URLSearchParams({opponent:game.opponent,seed:fixture.seed,reference_side:game.reference_side});
+    link.href="/?"+new URLSearchParams({opponent:game.opponent,seed:fixture.seed,reference_side:game.reference_side,
+      series_identity:fixture.series_identity});
     link.setAttribute("aria-label","Watch "+opponent+" against "+catalog.reference.label+" live, seed "+fixture.seed+
       ", "+catalog.reference.label+" starts "+side+". "+result+". Opens a new tab.");
     const seat=document.createElement("span");seat.className="game-deploy";seat.textContent=opponent+" · Ref "+side;
@@ -92,7 +93,18 @@ function renderFixture(fixture){
         const line=document.createElement("p");
         const action=difference.actions?.[index];
         const chosen=action? action.actor_name+" · "+actionLabel(action,action.target_name,action.route,action.roll):null;
-        line.textContent=label(fixture.games[2*index].opponent)+" — "+(chosen?chosen+". ":"")+event;
+        const opponent=fixture.games[2*index].opponent;
+        line.textContent=label(opponent)+" — "+(chosen?chosen+". ":"")+event+" ";
+        const link=document.createElement("a");
+        const query=new URLSearchParams({opponent,seed:fixture.seed,reference_side:side,decision:difference.decision,
+          series_identity:fixture.series_identity});
+        if(action)query.set("choice",JSON.stringify([action.fighter,action.kind,action.target]));
+        else query.set("event",event);
+        link.href="/?"+query;link.target="_blank";link.rel="noopener";
+        link.textContent="Inspect decision "+difference.decision;
+        link.setAttribute("aria-label",link.textContent+" for "+label(opponent)+", Reference "+
+          (side===0?"west":"east")+", seed "+fixture.seed+". Opens a new tab.");
+        line.append(link);
         section.append(line);
       });
       details.append(section);
@@ -245,6 +257,7 @@ async function initialize(){
       throw new Error("The server could not identify the installed series checkpoints and rules.");
     }
     catalog=data;
+    showReferenceCheckpoint($("reference-checkpoint"),catalog.reference.checkpoint);
     if(catalog.rules_version)$("rules-version").textContent="Rules v"+catalog.rules_version;
     if(catalog.lineup==="gym"&&catalog.study&&!catalog.local_opponent){
       document.querySelector(".series-intro").textContent="Compare the same Gymnasium learner before and after "+

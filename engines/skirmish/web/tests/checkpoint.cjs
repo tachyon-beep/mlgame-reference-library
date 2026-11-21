@@ -41,9 +41,9 @@ async function check() {
     await page.getByLabel("Starting seed").fill("42");
     await page.getByLabel("Second opponent").selectOption(local);
     await page.locator("#run").click();
-    await page.waitForFunction(() => document.querySelectorAll("#fixtures a").length === 4);
-    assert.equal(await page.locator("#fixtures a").count(), 4);
-    assert.equal(await page.locator("#fixtures a").evaluateAll(
+    await page.waitForFunction(() => document.querySelectorAll("#fixtures .game-result").length === 4);
+    assert.equal(await page.locator("#fixtures .game-result").count(), 4);
+    assert.equal(await page.locator("#fixtures .game-result").evaluateAll(
       (links, id) => links.filter(a => new URL(a.href).searchParams.get("opponent") === id).length, local), 2);
     assert.deepEqual(errors, []);
     console.log("Local checkpoint verified in setup, partial replay, continuation and four live series games.");

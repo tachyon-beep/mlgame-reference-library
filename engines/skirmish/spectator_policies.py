@@ -9,8 +9,10 @@ from engine import feature_names
 from policy import decision, distribution
 
 
-def local_checkpoint(path, key, rules):
+def local_checkpoint(path, key, rules, *, key_option="--policy-key"):
     """Read one model from a local trainer export without loading executable code from it."""
+    if key is not None and not isinstance(key, str):
+        raise ValueError(f"{key_option} must be an entry name")
     path = Path(path)
     limit = 2 * 1024 * 1024
     try:
@@ -30,20 +32,19 @@ def local_checkpoint(path, key, rules):
         raise ValueError("A checkpoint cannot mix linear policies with Gym actors")
     if "actors" in data:
         from external_lineup import checkpoint_actor
-        key, model = checkpoint_actor(data, key, source_sha)
+        key, model = checkpoint_actor(data, key, source_sha, key_option=key_option)
         label = "Local Gym actor"
     else:
-        key, model = _linear_checkpoint(data, key, rules)
+        key, model = _linear_checkpoint(data, key, rules, key_option)
         label = "Local checkpoint"
     details = descriptor(model)
-    encoded = json.dumps(details, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
-    digest = hashlib.sha256(encoded).hexdigest()
+    digest = _descriptor_sha256(details)
     return model, {"id": "local-" + digest, "label": label,
                    "checkpoint": {"file": path.name, "key": key, "file_sha256": source_sha,
                                   "model_sha256": details.get("parameters_sha256", digest)}}
 
 
-def _linear_checkpoint(data, key, rules):
+def _linear_checkpoint(data, key, rules, key_option):
     if data.get("features") != list(feature_names(rules)):
         raise ValueError("Checkpoint features must match the engine names and order")
     policies = data.get("policies")
@@ -52,7 +53,7 @@ def _linear_checkpoint(data, key, rules):
     if key is None and len(policies) == 1:
         key = next(iter(policies))
     if key not in policies:
-        raise ValueError("Select a checkpoint entry using --policy-key: " + ", ".join(policies))
+        raise ValueError(f"Select a checkpoint entry using {key_option}: " + ", ".join(policies))
     entry = policies[key]
     weights = entry.get("weights") if isinstance(entry, dict) else None
     if not isinstance(weights, list) or len(weights) != len(data["features"]):
@@ -94,6 +95,29 @@ def probabilities(game, model):
 
 def descriptor(model):
     return model.descriptor() if hasattr(model, "descriptor") else {"type": "linear", "weights": list(model)}
+
+
+def _descriptor_sha256(details):
+    encoded = json.dumps(details, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def model_provenance(model):
+    """Identify a validated replay policy without looking up an installed checkpoint.
+
+    The Gym model's parameter digest is verified while reconstructing the model.
+    Its source pack hash and training identifiers are embedded metadata.
+    """
+    if model is None:
+        return {"type": "unavailable", "model_sha256": None, "checkpoint_sha256": None}
+    details = descriptor(model)
+    if details["type"] == "linear":
+        # Format 2 permits integer weights; the checkpoint loader normalizes to float.
+        normalized = {"type": "linear", "weights": [float(w) for w in details["weights"]]}
+        return {"type": "linear", "model_sha256": _descriptor_sha256(normalized), "checkpoint_sha256": None}
+    return {"type": details["type"], "model_sha256": details["parameters_sha256"],
+            "checkpoint_sha256": details["checkpoint_sha256"], "replica_seed": details["replica_seed"],
+            "stage": details["stage"]}
 
 
 def rebuild(data, rules):

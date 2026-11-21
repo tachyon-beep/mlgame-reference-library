@@ -26,12 +26,15 @@ def main():
     parser.add_argument("--lineup", choices=("tiers", "legacy", "gym"), default="tiers")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--policy-key")
+    parser.add_argument("--reference-checkpoint", type=Path)
+    parser.add_argument("--reference-key")
     parser.add_argument("--quiet-http", action="store_true", help="Suppress per-request access lines during long runs")
     parser.add_argument("check", type=Path)
     parser.add_argument("arguments", nargs="*")
     args = parser.parse_args()
     with Server(("127.0.0.1", 0), rules_version=args.rules_version, lineup=args.lineup,
-                checkpoint=args.checkpoint, policy_key=args.policy_key) as server:
+                checkpoint=args.checkpoint, policy_key=args.policy_key,
+                reference_checkpoint=args.reference_checkpoint, reference_key=args.reference_key) as server:
         if args.quiet_http:
             server.RequestHandlerClass = QuietRequests
         thread = Thread(target=server.serve_forever, daemon=True)

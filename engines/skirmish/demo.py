@@ -16,7 +16,8 @@ from urllib.parse import parse_qs, urlsplit
 from engine import AMMO_RULES_VERSION, CYLINDER_LOS_RULES_VERSION, Game, feature_names
 from gym_env import action_observation
 from policy_packs import load_policies, policy_path
-from spectator_policies import descriptor, local_checkpoint, probabilities, rebuild, sampler, select, validate_model
+from spectator_policies import (descriptor, local_checkpoint, model_provenance, probabilities, rebuild, sampler,
+                                select, validate_model)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -71,16 +72,29 @@ def dynamic_state(snapshot):
     return {k: v for k, v in snapshot.items() if k not in ("nodes", "edges")}
 
 
-def lineup_for(rules_version, lineup, checkpoint=None, policy_key=None):
+def lineup_for(rules_version, lineup, checkpoint=None, policy_key=None, *, reference_checkpoint=None,
+               reference_key=None):
+    if policy_key is not None and checkpoint is None:
+        raise ValueError("--policy-key requires --checkpoint")
+    if reference_key is not None and reference_checkpoint is None:
+        raise ValueError("--reference-key requires --reference-checkpoint")
     models, catalog = _installed_lineup(rules_version, lineup)
-    if checkpoint is None:
-        if policy_key is not None:
-            raise ValueError("--policy-key requires --checkpoint")
-        return models, catalog
-    model, entry = local_checkpoint(checkpoint, policy_key, rules_version)
-    models[entry["id"]] = model
-    catalog["opponents"].append(entry)
-    catalog["local_opponent"] = entry["id"]
+    if reference_checkpoint is not None:
+        model, entry = local_checkpoint(reference_checkpoint, reference_key, rules_version,
+                                        key_option="--reference-key")
+        models["reference"] = model
+        catalog["reference"] = {"id": "reference", "label": LABELS["reference"], "checkpoint": entry["checkpoint"]}
+        # Published results measured the installed Reference. Retain the
+        # opponents' identities and training metadata for this unevaluated pairing.
+        catalog.pop("study", None)
+        for opponent in catalog["opponents"]:
+            for field in ("games", "wins", "draws", "losses"):
+                opponent.pop(field, None)
+    if checkpoint is not None:
+        model, entry = local_checkpoint(checkpoint, policy_key, rules_version)
+        models[entry["id"]] = model
+        catalog["opponents"].append(entry)
+        catalog["local_opponent"] = entry["id"]
     return models, catalog
 
 
@@ -211,13 +225,17 @@ class _VerifiedPrefix:
     game: Game
     initial: dict
     rngs: list | None
+    models: list
     history: list
     observation: dict | None
 
     def viewer_payload(self, replay):
+        reference_side = replay.get("reference_side", 0)
+        policies = {"reference" if seat == reference_side else "opponent": {"seat": seat, **model_provenance(model)}
+                    for seat, model in enumerate(self.models)}
         return {"initial": self.initial, "decisions": viewer_decisions(self.history),
                 "seed": replay["seed"], "opponent": replay["opponent"],
-                "reference_side": replay.get("reference_side", 0),
+                "reference_side": reference_side, "policy_provenance": policies,
                 "rules_version": self.game.rules_version, "complete": self.game.done}
 
 
@@ -236,6 +254,7 @@ def _verified_prefix(replay, *, keep_history, observation_at=None):
         raise ValueError("Unsupported replay format")
     rules = 1 if version == 1 else replay.get("rules_version")
     rngs = None
+    models = [None, None]
     if version >= 2:
         schema = feature_names(rules)
         if rules < 2 or replay.get("features") != list(schema):
@@ -289,7 +308,7 @@ def _verified_prefix(replay, *, keep_history, observation_at=None):
             if choices is not None:
                 verified["choices"] = choices
             history.append(verified)
-    return _VerifiedPrefix(game, initial, rngs, history, observation)
+    return _VerifiedPrefix(game, initial, rngs, models, history, observation)
 
 
 def _read_replay(replay, *, keep_history=False, observation_at=None):
@@ -375,9 +394,11 @@ class ApiError(Exception):
 
 
 class Server(ThreadingHTTPServer):
-    def __init__(self, address, rules_version=LIVE_RULES_VERSION, lineup="tiers", checkpoint=None, policy_key=None):
+    def __init__(self, address, rules_version=LIVE_RULES_VERSION, lineup="tiers", checkpoint=None, policy_key=None,
+                 *, reference_checkpoint=None, reference_key=None):
         self.rules_version = rules_version
-        self.models, self.catalog = lineup_for(rules_version, lineup, checkpoint, policy_key)
+        self.models, self.catalog = lineup_for(rules_version, lineup, checkpoint, policy_key,
+                                              reference_checkpoint=reference_checkpoint, reference_key=reference_key)
         checkpoints = {key: descriptor(model) for key, model in self.models.items()}
         identity = json.dumps([rules_version, checkpoints], sort_keys=True, separators=(",", ":"), allow_nan=False)
         self.catalog["series_identity"] = hashlib.sha256(identity.encode("utf-8")).hexdigest()
@@ -389,6 +410,9 @@ class Server(ThreadingHTTPServer):
         super().__init__(address, Handler)
 
     def add_match(self, data):
+        if "series_identity" in data and data["series_identity"] != self.catalog["series_identity"]:
+            raise ApiError(HTTPStatus.CONFLICT,
+                           "This series belongs to a different lineup. Start a new series with the current lineup.")
         opponent = data.get("opponent")
         if opponent not in [p["id"] for p in self.catalog["opponents"]]:
             raise ValueError("Select a listed opponent")
@@ -532,6 +556,9 @@ def main():
     parser.add_argument("--checkpoint", type=Path, metavar="PACK.json",
                         help="add a local linear or Gym actor checkpoint (use --play local for a terminal game)")
     parser.add_argument("--policy-key", help="linear policy name or Gym replica:stage; required for multiple entries")
+    parser.add_argument("--reference-checkpoint", type=Path, metavar="PACK.json",
+                        help="use a local linear or Gym checkpoint as the Reference for every opponent")
+    parser.add_argument("--reference-key", help="select the policy name or Gym replica:stage in the Reference pack")
     parser.add_argument("--rules-version", type=int, choices=tuple(EVALUATIONS), default=LIVE_RULES_VERSION,
                         help="rules for the live server or headless game")
     mode = parser.add_mutually_exclusive_group()
@@ -546,7 +573,9 @@ def main():
     args = parser.parse_args()
     if args.policy_key is not None and args.checkpoint is None:
         parser.error("--policy-key requires --checkpoint")
-    if args.verify and args.checkpoint:
+    if args.reference_key is not None and args.reference_checkpoint is None:
+        parser.error("--reference-key requires --reference-checkpoint")
+    if args.verify and (args.checkpoint or args.reference_checkpoint):
         parser.error("--verify uses the weights embedded in the replay")
     if args.observation is not None and not args.verify:
         parser.error("--observation requires --verify REPLAY.json")
@@ -576,9 +605,11 @@ def main():
             parser.exit(1, f"Could not verify replay: {error}\n")
         print(f"Verified {len(replay['decisions'])} decisions from seed {replay['seed']}.")
         return
+    lineup_options = dict(checkpoint=args.checkpoint, policy_key=args.policy_key,
+                          reference_checkpoint=args.reference_checkpoint, reference_key=args.reference_key)
     if args.play:
         try:
-            models, catalog = lineup_for(args.rules_version, args.lineup, args.checkpoint, args.policy_key)
+            models, catalog = lineup_for(args.rules_version, args.lineup, **lineup_options)
         except ValueError as error:
             parser.error(str(error))
         if args.play == "local" and args.checkpoint:
@@ -610,7 +641,7 @@ def main():
             parser.exit(1, f"Could not finish match or save replay: {error}\n")
         return
     try:
-        server = Server(("127.0.0.1", args.port), args.rules_version, args.lineup, args.checkpoint, args.policy_key)
+        server = Server(("127.0.0.1", args.port), args.rules_version, args.lineup, **lineup_options)
     except ValueError as error:
         parser.error(str(error))
     with server:
