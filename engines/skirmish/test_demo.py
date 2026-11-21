@@ -77,11 +77,11 @@ class DemoIntegrationTests(unittest.TestCase):
             return handler.respond.call_args.args
 
         with patch("demo.MAX_REPLAY_BYTES", 128):
-            for endpoint in ("continue", "inspect"):
+            for endpoint in ("continue", "inspect", "decisions/2/observation"):
                 _, status = post(endpoint, replay)
                 self.assertEqual(status, 413)
         with patch("demo.MAX_REPLAY_DECISIONS", 4):
-            for endpoint in ("continue", "inspect"):
+            for endpoint in ("continue", "inspect", "decisions/2/observation"):
                 data, status = post(endpoint, replay)
                 self.assertEqual(status, 400)
                 self.assertIn("4 decisions", data["error"])
@@ -91,6 +91,15 @@ class DemoIntegrationTests(unittest.TestCase):
         malformed = copy.deepcopy(replay)
         malformed["initial"]["round"] = True
         self.assertEqual(post("continue", malformed)[1], 400)
+        self.assertFalse(server.matches)
+        for cursor in ("0", "6", "bad"):
+            self.assertEqual(post(f"decisions/{cursor}/observation", replay)[1], 400)
+        # Every record is verified, including those after the requested decision.
+        malformed = copy.deepcopy(replay)
+        malformed["decisions"][-1]["state"]["round"] += 1
+        self.assertEqual(post("decisions/2/observation", malformed)[1], 400)
+        self.assertEqual(post("decisions/2/observation", label_mismatch)[0],
+                         export_observation(original.before_decision(2), 2))
         self.assertFalse(server.matches)
         with patch.object(Game, "step", autospec=True, side_effect=Game.step) as steps:
             data, status = post("continue", replay)
@@ -398,6 +407,10 @@ class DemoIntegrationTests(unittest.TestCase):
         digest = hashlib.sha256(json.dumps(replay, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         self.assertEqual(digest, "f18c1bcbf056653c44b0e9e0f55ef7344df4aff90280aaa2a9f9084199bd1a94")
         verify_replay(replay)
+        observation = replay_observation(replay, 1)
+        initial = Game(seed=42, rules_version=1)
+        self.assertEqual(observation, export_observation(initial, 1))
+        self.assertEqual(observation["feature_names"], list(initial.feature_names))
 
         unavailable = {"type": "unavailable", "model_sha256": None, "checkpoint_sha256": None}
         # Format 1 never embeds a verified model, even if a file carries an extra label.

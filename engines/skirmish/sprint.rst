@@ -12,6 +12,8 @@ For the five-difficulty rehearsal, use http://127.0.0.1:8791 on the sprint host 
 
 The current offline archives also support preparing a comparison from a terminal with ``--series`` and loading it into **Match series → Open results**. The viewer verifies every saved game, preserves an open comparison if an import fails, and can resume an unfinished series at the next seed. The route search can stop on a Hold only when that fighter could still move.
 
+At 5:00 pm Sydney, private main had the six setup and deployment procedures through commit ``14e5aa9``. Five further terrain changes await shared rules modules. The hatch-angle and container-proximity additions and the connector, vault and climbing procedures in ``terrain_access`` use ``combat_core``. The autonomous terrain procedures in ``terrain_turns`` use ``combat_properties``. The smoke and lighting procedures in ``terrain_visibility`` use ``darkness``. Their source corrections are on main. Verify the combined procedures from a clean checkout before publishing their runtime files.
+
 For the remaining observation window, the sprint host records one completed game per line in the following files. The standard run uses ``/tmp/necro-soak-resumed-20261121.jsonl``, the first Gym segment uses ``/tmp/necro-gym-soak-resumed-20261121.jsonl``, and the browser uses ``/tmp/necro-browser-endurance-resumed-20261121.jsonl``. The Gym continuation uses ``/tmp/necro-gym-soak-resumed2-20261121.jsonl``. The scheduled end of monitoring is 11:05 UTC, leaving 12 minutes to verify logs, portable archives and the private remote before handoff.
 
 Resumed at 3:32 pm AEDT

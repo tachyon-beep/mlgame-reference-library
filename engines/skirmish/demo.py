@@ -722,6 +722,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(_verify_series_fixtures(document, self.server.models, catalog))
             if parts == ["api", "series", "fixture"]:
                 return self.respond(self.server.series_fixture(self.request_body(limit=MAX_SERIES_BYTES)))
+            if len(parts) == 5 and parts[:3] == ["api", "replays", "decisions"] and parts[4] == "observation":
+                sequence = int(parts[3])
+                replay = self.request_body(limit=MAX_REPLAY_BYTES)
+                observation = replay_observation(replay, sequence)
+                return self.respond(observation, filename=f"decision-{replay['seed']}-{sequence}.json")
             if len(parts) == 3 and parts[:2] == ["api", "replays"] and parts[2] in ("inspect", "continue"):
                 continuation = parts[2] == "continue"
                 return self.respond(self.server.replay_request(self.request_body(limit=MAX_REPLAY_BYTES),

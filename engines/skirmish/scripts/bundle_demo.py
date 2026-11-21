@@ -124,7 +124,9 @@ Rookie and Veteran evaluation. For historical tier matches use --rules-version 3
 or --rules-version 4.
 
 Save replay captures all decisions played so far. Open replay verifies and
-displays a saved match, including a partial game. To play a complete seeded
+displays a saved match, including a partial game. Pause at any played decision
+and choose Inspect decision → Save observation to download the acting team’s
+feature matrix and legal-action mask. To play a complete seeded
 match and verify its new replay file from the terminal, run
 
     python3 demo.py --play veteran --seed 42 --output fight.json

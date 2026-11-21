@@ -8,7 +8,7 @@ const liveMatchKey="underhive.live-match";
 const trailKey="underhive.trail-fighter";
 let trailFighter="",trailRoster;
 let policies, preview, timer, generation=0, busy=false, starting=false, cursorRevision=0;
-let importRequest=0, importController, continuing=false;
+let importRequest=0, importController, continuing=false, observationRequest;
 let momentSearch, linkedDecision, seriesBinding;
 const current=()=>match.frames[match.index];
 const head=()=>match.frames.length-1;
@@ -55,15 +55,16 @@ function matchToRestore(){
   try{return sessionStorage.getItem(liveMatchKey)}catch{return null}
 }
 function connect(online){$("connection").className="connection "+(online?"online":"");$("connection").lastChild.textContent=online?"Connected":"Offline"}
-async function api(path,body,signal=AbortSignal.timeout(15000)){
+async function apiResponse(path,body,signal=AbortSignal.timeout(15000)){
   const options=body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:typeof body==="string"?body:JSON.stringify(body)};
   const r=await fetch(path,{...options,cache:"no-store",mode:"same-origin",redirect:"error",signal});
   if(!r.ok){
     let msg;try{msg=(await r.json()).error}catch{}
     const error=new Error(msg||"Request failed ("+r.status+")");error.status=r.status;throw error;
   }
-  return r.json();
+  return r;
 }
+async function api(path,body,signal){return (await apiResponse(path,body,signal)).json()}
 function teamReadout(side, state){
   const team=state.fighters.filter(f=>f.team===side);
   const el=$(side===referenceSide()?"ref-squad":"opp-squad");
@@ -155,7 +156,7 @@ function controls(){
     $("pause").textContent="Pause search";
   }
   $("replay-file").disabled=starting;
-  $("continue-live").hidden=!match.imported?.source;
+  $("continue-live").hidden=!match.imported?.canContinue;
   $("continue-live").disabled=continuing||starting||!policies;
   $("continue-live").textContent=continuing?"Continuing…":"Continue live";
   $("fight").disabled=!policies?.opponents.length||starting||!!seriesBinding?.error;
@@ -273,8 +274,9 @@ function describeInjuries(state,event){
 function renderChoices(frame){
   const el=$("choice-content");el.replaceChildren();
   const observation=$("observation");
-  observation.hidden=!match.id||!frame?.event;
+  observation.hidden=(!match.id&&!match.imported?.source)||!frame?.event;
   if(observation.hidden)observation.removeAttribute("href");
+  else if(match.imported)observation.href="#observation";
   else observation.href="/api/matches/"+encodeURIComponent(match.id)+"/decisions/"+match.index+"/observation";
   updateCompareControl(frame);
   if(!frame?.event)return;
@@ -491,6 +493,7 @@ function render(animate=true){
 function stop(){match.running=false;clearTimeout(timer);controls()}
 function seek(index){
   if(momentSearch||!current()||!Number.isInteger(index)||index<0||index>head())return;
+  cancelObservation();
   cursorRevision++;
   $("moment-progress").textContent="";
   stop();match.index=index;render(false);
@@ -687,7 +690,8 @@ function cancelImport(){
   importController?.abort();
   importController=null;
   continuing=false;
-  if(match.imported)delete match.imported.source;
+  cancelObservation();
+  if(match.imported)match.imported.canContinue=false;
   controls();
 }
 function recordedFrames(data){
@@ -697,7 +701,7 @@ function recordedFrames(data){
 }
 function showLiveRecord(data){
   const frames=recordedFrames(data);
-  clearTimeout(timer);resetMoments();busy=false;
+  cancelObservation();clearTimeout(timer);resetMoments();busy=false;
   Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent,referenceSide:data.reference_side??0,
     rulesVersion:data.rules_version,frames,index:frames.length-1,running:false});
   if(opponentById(data.opponent))$("opponent").value=data.opponent;
@@ -705,7 +709,7 @@ function showLiveRecord(data){
 }
 async function continueReplay(){
   const source=match.imported?.source;
-  if(!source||continuing||starting||!policies)return;
+  if(!match.imported?.canContinue||!source||continuing||starting||!policies)return;
   const request=importRequest;
   continuing=true;stop();replayMessage("");showError(null);
   importController=new AbortController();
@@ -741,10 +745,10 @@ async function openReplay(file){
     const frames=recordedFrames(data);
     // Swap displays only after verification succeeds. A late live step belongs
     // to the old match and must never become part of the imported timeline.
-    generation++;busy=false;clearTimeout(timer);resetMoments();
+    generation++;busy=false;clearTimeout(timer);resetMoments();cancelObservation();
     recordedModels(data);
     Object.assign(match,{id:null,imported:{complete:data.complete,policyProvenance:data.policy_provenance,
-      source:data.can_continue===true&&!data.complete?text:null},rulesVersion:data.rules_version,
+      source:text,canContinue:data.can_continue===true&&!data.complete},rulesVersion:data.rules_version,
       seed:data.seed,opponent:data.opponent,referenceSide:data.reference_side??0,frames,index:0,running:false});
     rememberMatch(null);
     $("decisions").open=false;
@@ -757,6 +761,36 @@ async function openReplay(file){
 }
 $("fight").onclick=()=>start();
 $("continue-live").onclick=continueReplay;
+function cancelObservation(){
+  observationRequest?.controller.abort();
+  observationRequest=null;
+  $("observation").removeAttribute("aria-busy");
+}
+$("observation").onclick=async event=>{
+  const archive=match.imported;
+  if(!archive)return; // Live matches use their direct download link.
+  event.preventDefault();
+  if(starting||!archive.source||!current()?.event||observationRequest?.frame===current())return;
+  cancelObservation();
+  const sequence=match.index, seed=match.seed, frame=current();
+  const request={frame,controller:new AbortController()};
+  observationRequest=request;
+  $("observation").setAttribute("aria-busy","true");
+  try{
+    const signal=AbortSignal.any([request.controller.signal,AbortSignal.timeout(60000)]);
+    const response=await apiResponse("/api/replays/decisions/"+sequence+"/observation",archive.source,signal);
+    const blob=await response.blob();
+    // Autoplay may have advanced. The download belongs to the decision clicked.
+    if(request!==observationRequest||archive!==match.imported)return;
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(blob);link.download="decision-"+seed+"-"+sequence+".json";
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  }catch(error){
+    if(request===observationRequest)replayMessage("Could not save observation. "+error.message,true);
+  }finally{
+    if(request===observationRequest)cancelObservation();
+  }
+};
 $("pause").onclick=()=>{
   if(momentSearch){cancelMomentSearch();return}
   if(match.imported){
@@ -770,6 +804,7 @@ $("pause").onclick=()=>{
   match.running=true;controls();schedule(0);
 };
 $("step").onclick=async event=>{
+  cancelObservation();
   const button=event.currentTarget;
   const keepFocus=event.detail===0&&document.activeElement===button;
   if(!match.id&&!match.imported){

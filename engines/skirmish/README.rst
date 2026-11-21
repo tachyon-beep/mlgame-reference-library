@@ -168,7 +168,7 @@ The displayed network trained for 3,072 games. On 384 held-out battles against R
 Saving a policy input
 ---------------------
 
-Expand **Inspect decision** during a live battle and choose **Save observation**. The JSON contains the acting gang's feature rows and action mask immediately before that decision, plus the corresponding fighter/action pairs. To export the same input from a verified saved match, use ``python3 demo.py --verify example.json --observation 37 --output decision.json``. The feature rows use the precision seen by Gymnasium. An external learner can score this file directly. See ``experiments/external_gym/rollout.py``.
+In a live battle or a verified replay, pause at a decision, expand **Inspect decision** and choose **Save observation**. To inspect a saved match, use **Open replay** first. The viewer can recover the input even when the recorded models are absent from the current lineup. The JSON contains the acting gang's feature rows and action mask immediately before that decision, plus the corresponding fighter/action pairs. To export the same input from a verified saved match, use ``python3 demo.py --verify example.json --observation 37 --output decision.json``. The feature rows use the precision seen by Gymnasium. An external learner can score this file directly. See ``experiments/external_gym/rollout.py``.
 
 Gym and training
 ----------------
