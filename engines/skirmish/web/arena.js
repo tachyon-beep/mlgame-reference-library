@@ -224,9 +224,37 @@ function nextOpponent(){
   return index<0?null:lineup[(index+1)%lineup.length];
 }
 let reviewedRemovalFrame;
-function earlierElimination(){
+function roundLimitDraw(state){
+  return state.done&&state.reason==="round_limit"&&state.winner===null&&
+    Number.isInteger(state.round_limit)&&state.round===state.round_limit&&
+    [0,1].every(team=>state.fighters.some(f=>f.team===team&&f.alive===true));
+}
+function earlierDrawRemoval(){
+  for(let index=head()-1;index>0;index--){
+    const {event,state}=match.frames[index];
+    if(event?.removed==null)continue;
+    const patient=["recover","choose_injury"].includes(event.kind)?event.fighter:
+      ["shoot","blind_fire"].includes(event.kind)?event.target:null;
+    if(patient==null||!same(patient,event.removed))continue;
+    const before=match.frames[index-1].state.fighters,after=state.fighters;
+    const lost=before.find(f=>same(f.id,event.removed)&&f.alive===true);
+    if(!lost?.name||before.length!==after.length||new Set(before.map(f=>String(f.id))).size!==before.length||
+        ![0,1].includes(lost.team)||
+        before.filter(f=>f.team===lost.team&&f.alive===true).length!==2)continue;
+    const consistent=before.every(f=>{
+      const current=after.find(g=>same(g.id,f.id));
+      return current&&current.team===f.team&&current.name===f.name&&typeof f.alive==="boolean"&&
+        current.alive===(f===lost?false:f.alive);
+    });
+    if(consistent)return {index,name:lost.name};
+  }
+  return null;
+}
+function earlierResultRemoval(){
   const final=match.frames.at(-1)?.state;
-  if(match.index!==head()||!final?.done||final.reason!=="elimination"||![0,1].includes(final.winner))return null;
+  if(match.index!==head()||!final?.done)return null;
+  if(roundLimitDraw(final))return earlierDrawRemoval();
+  if(final.reason!=="elimination"||![0,1].includes(final.winner))return null;
   const losingTeam=1-final.winner;
   if(final.fighters.some(f=>f.team===losingTeam&&f.alive))return null;
   // Find the last frame where the losing team still had a fighter, then check the recorded removal.
@@ -272,11 +300,11 @@ function controls(){
   }
   const next=nextOpponent(),nextFight=$("next-fight");
   if(reviewedRemovalFrame!==current())reviewedRemovalFrame=null;
-  const elimination=earlierElimination(),reviewButton=$("review-elimination");
-  reviewButton.hidden=!elimination&&!reviewedRemovalFrame;
+  const removal=earlierResultRemoval(),reviewButton=$("review-elimination");
+  reviewButton.hidden=!removal&&!reviewedRemovalFrame;
   reviewButton.toggleAttribute("data-return",!!reviewedRemovalFrame);
   reviewButton.disabled=starting||busy||!!momentSearch;
-  if(!reviewButton.hidden)reviewButton.textContent=reviewedRemovalFrame?"Return to result":"Review "+elimination.name+"’s removal · #"+elimination.index;
+  if(!reviewButton.hidden)reviewButton.textContent=reviewedRemovalFrame?"Return to result":"Review "+removal.name+"’s removal · #"+removal.index;
   nextFight.hidden=!next;
   if(next){
     nextFight.textContent=(starting?"Starting fight vs ":"New live fight vs ")+next.label;
@@ -865,7 +893,7 @@ function roundStakes(state){
   const present=[0,1].map(team=>state.fighters.some(f=>f.team===team&&f.alive));
   const atLimit=Number.isInteger(state.round_limit)&&state.round===state.round_limit;
   if(state.done){
-    if(atLimit&&state.reason==="round_limit"&&state.winner===null&&present.every(Boolean))
+    if(roundLimitDraw(state))
       return ["Round "+state.round+" ended","Both gangs still had at least one fighter on the board."];
     return null;
   }
@@ -1210,7 +1238,7 @@ $("review-elimination").onclick=()=>{
   if(reviewedRemovalFrame&&current()===reviewedRemovalFrame){
     seek(head());
   }else{
-    const removal=earlierElimination();
+    const removal=earlierResultRemoval();
     if(!removal)return;
     seek(removal.index);
     reviewedRemovalFrame=current();

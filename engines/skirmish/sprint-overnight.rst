@@ -55,3 +55,8 @@ Three successive fresh games
 -----------------------------
 
 In one normal-speed Chromium tab on release 21d4f56, the next-fight control kept Reference west while changing the opponent from ×0 to ×0.25 and then ×0.5. The fresh seeds were 223232959553753, 15256443958928 and 271109431921298. All three games drew at the round limit. The presenter issued 109, 111 and 100 step requests, and independent replay verification reproduced all 320 decisions. After 8 minutes 32 seconds the rehearsal exited successfully with zero browser errors, a 390.6 MiB service memory peak and zero service swap. These two handoffs establish that a presenter can continue a series in one tab. They also leave a spectator question open: what moment would a viewer remember after three draws?
+
+Revisiting a drawn game
+-----------------------
+
+At the end of the three normal-speed games, the last removal that left one team with a sole fighter had happened at decision 39 of 109, 63 of 111, and 42 of 100. The presenter now offers to revisit that recorded removal from a round-limit draw, then return directly to the result. Across the previous sprint's 19 projector draws, 16 had an eligible earlier removal. The earliest of those review points was 83 decisions before the finish. This gives a presenter a concrete moment to discuss without assigning a winner or claiming it decided the match.

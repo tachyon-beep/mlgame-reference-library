@@ -82,7 +82,7 @@ async function run() {
     await page.locator("#present").click();
     assert.ok(await review.isHidden());
     await finish(0,0,62);assert.ok(await review.isHidden());assert.match(await page.locator("#caption").innerText(),/out of action/);
-    await finish(2,0,85);assert.ok(await review.isHidden());assert.match(await result.innerText(),/Draw/);
+    await finish(2,0,85);assert.equal(await review.innerText(),"Review A1’s removal · #49");assert.match(await result.innerText(),/Draw/);
     console.log("Verified prior last removal, cached two-way review, fresh live fight, mobile, full archive, same-frame loss and draw.");
   } finally { await browser.close(); }
 }
