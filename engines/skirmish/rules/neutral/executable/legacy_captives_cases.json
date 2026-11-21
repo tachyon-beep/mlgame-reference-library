@@ -1,0 +1,331 @@
+[
+  {
+    "rule": "m.legacy_captive_roles",
+    "inputs": {
+      "pairs": [
+        [
+          4,
+          3
+        ]
+      ],
+      "winner_attacks": false
+    },
+    "expected": {
+      "attacker": 1
+    },
+    "pages": [
+      463
+    ]
+  },
+  {
+    "rule": "m.legacy_captive_setup",
+    "inputs": {
+      "board": "open",
+      "attacker_deck": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "defender_deck": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "count_face": 1
+    },
+    "expected": {
+      "captives": [
+        "a",
+        "b",
+        "c"
+      ],
+      "sentries": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y"
+      ],
+      "defender_reserve": [
+        "z"
+      ],
+      "attacker_chosen_cards_up_to": 3,
+      "defender_random_cards": 2,
+      "defender_cards_require_alarm": true,
+      "defender_sets_board": true
+    },
+    "pages": [
+      463
+    ]
+  },
+  {
+    "rule": "m.legacy_captive_deploy",
+    "inputs": {
+      "nearest_central_site": true,
+      "enclosed_room_or_raised_platform": true,
+      "captive_pair_gaps": [
+        2
+      ],
+      "sentry_in_captive_area": false,
+      "sentry_pair_gaps": [
+        8
+      ]
+    },
+    "expected": {
+      "legal": true
+    },
+    "pages": [
+      463
+    ]
+  },
+  {
+    "rule": "m.legacy_captive_locks",
+    "inputs": {
+      "board": "walled",
+      "door_ids": [
+        "a",
+        "b"
+      ],
+      "chosen_cell_door": "a"
+    },
+    "expected": {
+      "locked": [
+        "b"
+      ],
+      "only_starting_weapon": "m.profile_catalogue_rear_contact_penetration"
+    },
+    "pages": [
+      463
+    ]
+  },
+  {
+    "rule": "m.legacy_captive_escape",
+    "inputs": {
+      "end_phase": true,
+      "edge_gap": 1,
+      "engaged": false
+    },
+    "expected": {
+      "may_escape": true
+    },
+    "pages": [
+      463
+    ]
+  },
+  {
+    "rule": "m.legacy_captive_scavenge",
+    "inputs": {
+      "captive_removed_defender_in_contact": true,
+      "face": 3
+    },
+    "expected": {
+      "eligible": true,
+      "reward": "single_use_door_code"
+    },
+    "pages": [
+      463
+    ]
+  },
+  {
+    "rule": "m.legacy_captive_scavenge",
+    "inputs": {
+      "captive_removed_defender_in_contact": true,
+      "face": 4
+    },
+    "expected": {
+      "eligible": true,
+      "reward": "take_one_weapon_until_battle_end"
+    },
+    "pages": [
+      463
+    ]
+  },
+  {
+    "rule": "m.legacy_captive_reserves",
+    "inputs": {
+      "alarm_raised_this_or_previous_round": true,
+      "start_end_phase": true,
+      "reserve_deck": [
+        "a"
+      ],
+      "count_face": 3
+    },
+    "expected": {
+      "arrive": [
+        "a"
+      ],
+      "remaining": []
+    },
+    "pages": [
+      463
+    ]
+  },
+  {
+    "rule": "m.legacy_captive_result",
+    "inputs": {
+      "on_board": [
+        0,
+        2
+      ],
+      "escaped": 1
+    },
+    "expected": {
+      "ends": true,
+      "winner": "defender"
+    },
+    "pages": [
+      464
+    ]
+  },
+  {
+    "rule": "m.legacy_captive_result",
+    "inputs": {
+      "on_board": [
+        0,
+        2
+      ],
+      "escaped": 2
+    },
+    "expected": {
+      "ends": true,
+      "winner": "attacker"
+    },
+    "pages": [
+      464
+    ]
+  },
+  {
+    "rule": "m.legacy_captive_rewards",
+    "inputs": {
+      "participants": [
+        "a",
+        "b",
+        "c"
+      ],
+      "captive_crew": [
+        "a",
+        "b"
+      ],
+      "escaped": [
+        "a"
+      ],
+      "defender_removals": {
+        "c": 1
+      },
+      "defender_face": 2
+    },
+    "expected": {
+      "experience": {
+        "a": 3,
+        "b": 1,
+        "c": 1
+      },
+      "standing": [
+        3,
+        4
+      ],
+      "unpriced_defender_removals": {
+        "c": 1
+      }
+    },
+    "pages": [
+      464
+    ]
+  },
+  {
+    "rule": "m.legacy_hunt_setup",
+    "inputs": {
+      "board": "walled",
+      "shuffled_crews": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        [
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t"
+        ]
+      ],
+      "count_faces": [
+        1,
+        3
+      ],
+      "crew_values": [
+        200,
+        300
+      ]
+    },
+    "expected": {
+      "crews": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h"
+        ],
+        [
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t"
+        ]
+      ],
+      "chosen_general_cards": [
+        3,
+        2
+      ],
+      "layout": "m.legacy_setup_layout",
+      "deployment": "m.legacy_setup_deploy"
+    },
+    "pages": [
+      465
+    ]
+  },
+  {
+    "rule": "m.legacy_hunt_experience",
+    "inputs": {
+      "destroyed_marker": true,
+      "killing_blow_face": 5,
+      "moderated_removal_faces": [
+        2
+      ]
+    },
+    "expected": {
+      "known_bonus": 8,
+      "unresolved": "participation_award_amount"
+    },
+    "pages": [
+      465
+    ]
+  }
+]

@@ -811,5 +811,18 @@
     "pages": [
       454
     ]
+  },
+  {
+    "rule": "m.legacy_site_persistent_absence",
+    "pages": [
+      454
+    ],
+    "inputs": {
+      "event": "collect"
+    },
+    "expected": {
+      "income": 0,
+      "mark_persistent_absence": false
+    }
   }
 ]

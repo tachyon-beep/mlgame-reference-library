@@ -4381,5 +4381,69 @@
     "pages": [
       254
     ]
+  },
+  {
+    "rule": "m.auxiliary_recruit",
+    "inputs": {
+      "profile": "flying_user",
+      "reserve": 1000,
+      "standing": 9,
+      "current_profile_ids": [
+        "flying_user"
+      ],
+      "template": "roster_099"
+    },
+    "expected": {
+      "unresolved": "individual_cap_not_printed"
+    },
+    "pages": [
+      243
+    ]
+  },
+  {
+    "rule": "m.auxiliary_recruit",
+    "inputs": {
+      "profile": "flying_user",
+      "reserve": 1000,
+      "standing": 9,
+      "current_profile_ids": [],
+      "template": "roster_097"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      243
+    ]
+  },
+  {
+    "rule": "m.auxiliary_mobile_fire",
+    "pages": [
+      248
+    ],
+    "inputs": {
+      "profile": "mobile_platform",
+      "cumbersome_ranged": true,
+      "choose_basic": false
+    },
+    "expected": {
+      "action": "double",
+      "hit_modifier": 0
+    }
+  },
+  {
+    "rule": "m.auxiliary_mobile_fire",
+    "pages": [
+      253
+    ],
+    "inputs": {
+      "profile": "cargo_platform",
+      "cumbersome_ranged": true,
+      "choose_basic": false
+    },
+    "expected": {
+      "action": "basic",
+      "hit_modifier": 0
+    }
   }
 ]

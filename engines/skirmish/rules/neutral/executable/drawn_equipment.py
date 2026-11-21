@@ -27,7 +27,11 @@ def draw_action_profiles(face):
             "class": "t.repeatable_action" if face == 2 else "t.double_action"}
 
 
-def draw_armour_layer(save_target=None):
+def draw_armour_layer(save_target=None, save_kind="ordinary"):
+    if save_kind == "field":
+        return {"save_target": save_target}
+    if save_kind != "ordinary":
+        raise ValueError("Identify an ordinary armour save or a protection field")
     return {"save_target": 6 if save_target is None else _count(save_target) - 1}
 
 

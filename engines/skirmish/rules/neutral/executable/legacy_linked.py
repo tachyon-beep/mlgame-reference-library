@@ -42,3 +42,32 @@ def series(*, grades):
 RULES = {"m.legacy_box_layout": layout, "m.legacy_box_result": result,
          "m.legacy_box_absences": absences, "m.legacy_box_compensation": compensation,
          "m.legacy_box_series": series}
+
+
+def prepare_sides(*, builds, members, models, cards):
+    if any(build not in {"prepared", "custom"} for build in _pair(builds)):
+        raise ValueError("Unknown roster origin")
+    ready = []
+    for units, represented, recorded in zip(_pair(members), _pair(models), _pair(cards)):
+        ready.append(set(_unit_ids(units)) <= set(_unit_ids(represented)) & set(_unit_ids(recorded)))
+    return {"ready": all(ready), "same_affiliation_permitted": True}
+
+
+def encounter(*, agreed=None, face=None):
+    from .rounds import d6
+    if agreed is None and face is None:
+        return {"request": "agree_or_roll_d6", "recommended_first": "boxed_1"}
+    number = d6(agreed) if agreed is not None else d6(face)
+    return {"encounter": "boxed_" + str(number), "start_page": (473,474,475,478,480,484)[number-1]}
+
+
+def legend(*, row, column):
+    symbols = (("container", "door_control"), ("barrier", "barrier", "barrier"),
+               ("wide_door", "narrow_door"), ("wall_passage", "stationary_hazard"))
+    if not 1 <= _count(row) <= len(symbols) or not 1 <= _count(column) <= len(symbols[row-1]):
+        raise ValueError("Specify the legend row and column, both starting at one")
+    return {"feature": symbols[row-1][column-1]}
+
+
+RULES.update({"m.legacy_box_prepare_sides": prepare_sides, "m.legacy_box_encounter": encounter,
+              "m.legacy_box_legend": legend})

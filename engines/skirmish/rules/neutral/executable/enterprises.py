@@ -39,7 +39,20 @@ def portfolio(card, controlled, classification, roster=None, unspecified_thresho
 
 
 def card_profile(key):
-    def operation(controlled, classification, roster=None, unspecified_threshold=None):
+    def operation(controlled, classification, roster=None, unspecified_threshold=None, *,
+                  event="benefits", bounty=0, power_user=False, commander_reasoning=None, reasoning_faces=None):
+        if event == "claim" and key == "c2":
+            return {"may_claim": roster not in SPECS[key]["cannot_claim_rosters"]}
+        if event == "claim_bounty" and key == "c1":
+            state = portfolio(key, controlled, classification, roster)
+            powers = state.get("benefits", {})
+            identified = False
+            if commander_reasoning is not None and "identify_captive_reasoning_pass_multiplier" in powers:
+                identified = characteristic("t.reasoning", commander_reasoning, reasoning_faces)["passed"]
+            doubled = identified or (_flag(power_user) and "power_user_bounty_multiplier" in powers)
+            return {"payment": _count(bounty) * (2 if doubled else 1)}
+        if event != "benefits":
+            raise ValueError("Unknown enterprise event for this card")
         return portfolio(key, controlled, classification, roster, unspecified_threshold)
     return operation
 
@@ -64,7 +77,8 @@ def arena(role, rating, face):
     if role not in ("t.commander", "t.deputy"):
         return {"eligible": False}
     passed = characteristic("t.contact_accuracy",rating,[face],roll_modifier=-1)["passed"]
-    return {"permanent_random_skill_from_contact_or_strength": passed, "lasting_injury_rolls": int(not passed and face==1)}
+    return {"permanent_random_skill_from_contact_or_strength": passed, "eligible_groups": ["contact", "physical"] if passed else [],
+            "lasting_injury_rolls": int(not passed and face==1)}
 
 
 def restore(value_with_equipment, faces):

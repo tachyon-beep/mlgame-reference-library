@@ -981,5 +981,73 @@
     "pages": [
       440
     ]
+  },
+  {
+    "rule": "m.legacy_cycle_income",
+    "pages": [
+      437,
+      447
+    ],
+    "inputs": {
+      "cycle": 2,
+      "area_size": 3,
+      "timing": "overview",
+      "event": "first_battle_settlement"
+    },
+    "expected": {
+      "collect_now": false,
+      "base_income": 0
+    }
+  },
+  {
+    "rule": "m.legacy_cycle_income",
+    "pages": [
+      437,
+      447
+    ],
+    "inputs": {
+      "cycle": 2,
+      "area_size": 3,
+      "timing": "battle_sequence",
+      "event": "first_battle_settlement"
+    },
+    "expected": {
+      "collect_now": true,
+      "base_income": 30
+    }
+  },
+  {
+    "rule": "m.legacy_cycle_income",
+    "pages": [
+      437,
+      447
+    ],
+    "inputs": {
+      "cycle": 2,
+      "area_size": 3,
+      "timing": "battle_sequence",
+      "event": "later_battle_settlement"
+    },
+    "expected": {
+      "collect_now": false,
+      "base_income": 0
+    }
+  },
+  {
+    "rule": "m.legacy_cycle_income",
+    "pages": [
+      437,
+      447
+    ],
+    "inputs": {
+      "cycle": 2,
+      "area_size": 3,
+      "timing": "battle_sequence",
+      "event": "cycle_start"
+    },
+    "expected": {
+      "collect_now": false,
+      "base_income": 0
+    }
   }
 ]

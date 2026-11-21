@@ -66,13 +66,13 @@ _row("resale",247,"Secondary-market resale member",40,1,[4,5,4,3,3,1,5,1,7,8,8,6
 _row("provisioner",247,"Recovery provisioner",20,1,[4,4,4,2,3,1,3,1,9,9,5,7],"fighting_blade","m.support_early_recovery")
 
 _row("mobile_platform",248,"Mobile heavy-item platform",240,1,[4,4,4,5,4,4,4,2,9,8,9,8],"heavy_club heavy_automatic",
-     "m.auxiliary_mental_retry m.auxiliary_mobile_fire m.auxiliary_repeat_supply_dice",heavy=True,category="roster_97",
+     "m.auxiliary_mental_retry m.auxiliary_mobile_fire m.auxiliary_repeat_supply_dice",heavy=True,category="roster_097",
      primary=("physical","logistics"),secondary=("contact","concealment"),
      options={"extended_contact":_swap("heavy_club","reach_pole"),"double_feed":_swap("heavy_automatic","paired_heavy_automatic",40,"main"),
               "flame":_swap("heavy_automatic","heavy_flame",70,"main"),"protection":_opt(10,"fragment_armour")})
 _row("flying_user",249,"Flying ability user",190,None,[6,6,6,3,4,4,3,1,5,5,4,6],"",
      "m.ability_user_profile_status m.ability_user_bounty m.ability_user_sale m.ability_area_panic m.ability_resolve_impact m.ability_radial_push m.auxiliary_flight",
-     heavy=True,category="roster_99",primary=("logistics",),secondary=("mobility","concealment"),options={"field":_opt(50,"displacement_field")})
+     heavy=True,category="roster_099",primary=("logistics",),secondary=("mobility","concealment"),options={"field":_opt(50,"displacement_field")})
 _row("restorative",249,"Restorative combat auxiliary",220,1,[6,4,4,4,5,3,3,3,8,7,7,8],"circular_breath standard_claws",
      "m.auxiliary_regeneration m.skill_contact_nominated_die",heavy=True,category="roster_101",primary=("resolve",),secondary=("mobility","contact"),
      options={"template":_swap("circular_breath","gas_breath",80),"claws":_swap("standard_claws","improved_claws",30),"protection":_opt(10,"fragment_armour")})
@@ -183,6 +183,7 @@ def _profile_rule(name):
 
 def recruit(*, profile, reserve, standing, current_profile_ids, options=None, template=None,
             classification=None, alternate_capacity=False, specific_cap=None, extra_eligibility=True):
+    template = {"roster_97": "roster_097", "roster_99": "roster_099"}.get(template, template)
     row=PROFILES[profile]
     selected=_profile_rule(profile)(selections=options)
     if row["restricted_class"] and classification is None:
@@ -348,9 +349,11 @@ def mental_retry(*, rating, failed, already_rerolled=False):
     return {"may_reroll":rating in {"command","composure","resolve","reasoning"} and _flag(failed) and not _flag(already_rerolled)}
 
 
-def mobile_fire(*, profile, cumbersome_ranged):
+def mobile_fire(*, profile, cumbersome_ranged, choose_basic=True):
     if profile not in {"cargo_platform","mobile_platform"}:raise ValueError("Unknown platform")
     if not _flag(cumbersome_ranged):return {"ordinary_action":True}
+    if profile == "mobile_platform" and not _flag(choose_basic):
+        return {"action":"double","hit_modifier":0}
     return {"action":"basic","hit_modifier":-1 if profile=="mobile_platform" else 0}
 
 

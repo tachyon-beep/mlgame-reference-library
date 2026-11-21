@@ -1,6 +1,10 @@
 # Rules corpus checkpoint · 21 November 2026
 
-## Reviewed corpus
+## Current migration
+
+The [chapter signoff tracker](review-data/chapters/README.md) is the current source for coverage and pending findings. The historical campaign, boxed rosters and encounters have their own executable records. Run `python3 rules/neutral/validate.py` and `python3 -m rules.neutral.executable check` from the repository root for live counts.
+
+## Earlier registry checkpoint at f114396
 
 All 2,208 English mechanics have a callable procedure and both requested audit results. The full executable check passed 10,712 cases and checked all 217 tactical-card rows. The worked battle ended after two rounds with side A winning 10–0. The inventory covers all 490 pages, with 86 active ranges, five historical ranges and three reference ranges.
 

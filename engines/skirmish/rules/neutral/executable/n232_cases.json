@@ -68,10 +68,7 @@
           },
           {
             "rule": "m.protection_directional_plates",
-            "mode": "heavy_3_front_4_elsewhere",
-            "additional": [
-              "m.protection_heavy_charge"
-            ]
+            "mode": "heavy_3_front_4_elsewhere"
           }
         ],
         "skill_slots": [
@@ -2706,10 +2703,7 @@
           },
           {
             "rule": "m.protection_directional_plates",
-            "mode": "heavy_3_front_4_elsewhere",
-            "additional": [
-              "m.protection_heavy_charge"
-            ]
+            "mode": "heavy_3_front_4_elsewhere"
           }
         ],
         "skill_slots": [
@@ -2808,10 +2802,7 @@
           },
           {
             "rule": "m.protection_directional_plates",
-            "mode": "heavy_3_front_4_elsewhere",
-            "additional": [
-              "m.protection_heavy_charge"
-            ]
+            "mode": "heavy_3_front_4_elsewhere"
           }
         ],
         "skill_slots": [

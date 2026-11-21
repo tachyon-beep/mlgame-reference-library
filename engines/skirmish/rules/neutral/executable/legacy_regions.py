@@ -33,11 +33,16 @@ def interregion_battle(*, assignments, first, second):
             "standing_effect": "local" if local else "reduced"}
 
 
-def cycle_income(*, cycle, area_size, already_collected=False):
+def cycle_income(*, cycle, area_size, already_collected=False, event="cycle_start", timing="overview"):
+    if event not in {"cycle_start", "first_battle_settlement", "later_battle_settlement"}:
+        raise ValueError("Unknown cycle event")
+    if timing not in {"overview", "battle_sequence"}:
+        raise ValueError("Choose the applicable historical collection timing")
     if _count(cycle) < 1 or type(already_collected) is not bool:
         raise ValueError("Supply a positive cycle number and collection flag")
     area = _count(area_size)
-    due = cycle > 1 and not already_collected
+    at_collection = event == ("cycle_start" if timing == "overview" else "first_battle_settlement")
+    due = cycle > 1 and not already_collected and at_collection
     return {"collect_now": due, "base_income": 10 * area if due else 0}
 
 

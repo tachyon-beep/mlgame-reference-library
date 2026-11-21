@@ -88,7 +88,20 @@ def power_retry(owner_uses_powers, failed, used_this_round):
     return {"may_reroll":_flag(owner_uses_powers) and _flag(failed) and not _flag(used_this_round)}
 
 
-def spider(state, inches):
+def spider(state, inches, *, event="share", target="owner", resolve_rating=None, faces=None):
+    if event == "targeted_charge":
+        from .checks import characteristic
+        if target not in {"owner", "companion"}:
+            raise ValueError("Specify the targeted member")
+        protected = target == "companion" or (state == "t.upright_free" and _distance(inches) <= 3)
+        if not protected:
+            return {"check_required": False}
+        if faces is None:
+            return {"check_required": True, "request": "resolve_check_before_movement"}
+        failed = not characteristic("t.resolve", resolve_rating, faces)["passed"]
+        return {"check_required": True, "charge_action_ends": failed, "move_permitted": not failed}
+    if event != "share":
+        raise ValueError("Unknown climbing guard event")
     return {"owner_has_charge_gate":state=="t.upright_free" and _distance(inches)<=3,"may_be_captured":False}
 
 

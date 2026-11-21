@@ -676,5 +676,47 @@
     "expected": {
       "gain_unstable": true
     }
+  },
+  {
+    "rule": "m.equipment_draw_armour_layer",
+    "pages": [
+      47,
+      70
+    ],
+    "inputs": {
+      "save_kind": "field",
+      "save_target": 4
+    },
+    "expected": {
+      "save_target": 4
+    }
+  },
+  {
+    "rule": "m.equipment_draw_armour_layer",
+    "pages": [
+      47,
+      70
+    ],
+    "inputs": {
+      "save_kind": "ordinary",
+      "save_target": null
+    },
+    "expected": {
+      "save_target": 6
+    }
+  },
+  {
+    "rule": "m.equipment_draw_armour_layer",
+    "pages": [
+      47,
+      70
+    ],
+    "inputs": {
+      "save_kind": "ordinary",
+      "save_target": 4
+    },
+    "expected": {
+      "save_target": 3
+    }
   }
 ]

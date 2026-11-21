@@ -60,7 +60,9 @@ Every mechanic has two findings in `rule-audit.csv <rule-audit.csv>`_. The mecha
 
 The `whole-book review <review-data/whole-book-review.json>`_ records an independent check of the 490-page inventory, direct comparisons across all eight active parts, the individual boundary probes and corrections. The snapshot hashes identify the versions examined before corrections.
 
-The `integration source review <review-data/integration-source-review.json>`_ records the final combat, roster, skills and equipment checks, the terminology scan, and the tested corpus hashes. The registry covers all 2,208 inventoried English mechanics. Individual audit records identify where a source qualification or participant decision affects a result.
+The `integration source review <review-data/integration-source-review.json>`_ records the final combat, roster, skills and equipment checks, the terminology scan, and the tested corpus hashes. That checkpoint covered the 2,208 English mechanics inventoried at revision f114396. The current registry also includes independently reviewed historical variants. Individual audit records identify where a source qualification or participant decision affects a result.
+
+The `source-first chapter review <review-data/chapters/README.md>`_ tracks the current migration. Each chapter has a JSON Lines ledger keyed by PDF page and source location. Follow its rule IDs or exclusion reason, mechanical disposition and terminology disposition to verify coverage. Superseded rules are playable under their historical context. Run the validator for current counts of signed chapters and open findings. Independent random source samples follow chapter signoff.
 
 The supplementary source checks cover `28 sampled entries <review-data/sample-audit.csv>`_ and `12 movement and activation entries <review-data/movement-sample.csv>`_. The `compilation notes <review-data/compilation-notes.json>`_ contain 8 entries for clarifications labelled YAQ by the source. The offline reviewer attaches each to the relevant mechanic and identifies its origin.
 

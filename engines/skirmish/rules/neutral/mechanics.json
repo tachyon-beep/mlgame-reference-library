@@ -3161,7 +3161,7 @@
       "label": "Resolve a platform’s single-action cumbersome shot",
       "actor": "t.participant",
       "timing": "When a qualifying platform fires a cumbersome ranged item.",
-      "effect": "Use a basic one-slot action in place of the normal two-slot shot. The page 248 platform takes a further minus-one hit modifier when using this option. The page 253 platform has no such penalty.",
+      "effect": "For cumbersome ranged fire, the page 248 platform may choose a basic action with minus one to hit or use the normal double action. The page 253 platform uses a basic action with no extra hit penalty.",
       "conditions": [],
       "choice": null,
       "check": null,
@@ -4036,7 +4036,7 @@
           }
         },
         "shared_cap": "flying_user",
-        "template": "roster_99",
+        "template": "roster_099",
         "restricted_class": false,
         "kind": "combat_auxiliary",
         "rule_refs": [
@@ -4415,7 +4415,7 @@
           }
         },
         "shared_cap": "mobile_platform",
-        "template": "roster_97",
+        "template": "roster_097",
         "restricted_class": false,
         "kind": "combat_auxiliary",
         "rule_refs": [
@@ -16887,7 +16887,9 @@
         "m.major_displace",
         "m.ability_force_supply_check",
         "m.ability_induce_panic",
-        "m.ability_improve_mobility"
+        "m.ability_improve_mobility",
+        "m.harvest_ranged_condition",
+        "m.harvest_action_cap"
       ],
       "context": "linked_companion"
     },
@@ -17220,13 +17222,14 @@
       "choice": null,
       "check": null,
       "effect": "It climbs at full speed, deters charges and can grant the same skill to its owner while active nearby. It cannot be captured.",
-      "exceptions": [],
+      "exceptions": [
+        "For charge deterrence resolve the local rule in m.companion_share_fear."
+      ],
       "refs": [
         "m.campaign_link_distance",
         "m.companion_skill_access",
         "m.companion_share_fear",
-        "m.skill_climb",
-        "m.skill_charge_gate"
+        "m.skill_climb"
       ],
       "context": "linked_companion",
       "parameters": {
@@ -17614,7 +17617,9 @@
         "m.major_displace",
         "m.ability_force_supply_check",
         "m.ability_induce_panic",
-        "m.ability_improve_mobility"
+        "m.ability_improve_mobility",
+        "m.harvest_ranged_condition",
+        "m.harvest_action_cap"
       ],
       "context": "linked_companion",
       "parameters": {
@@ -17653,8 +17658,8 @@
         "extra": {
           "powers": [
             "m.major_displace",
-            "ranged_item_gains_ignition_while_maintained",
-            "all_units_within_12_one_action_remainder_of_round",
+            "m.harvest_ranged_condition",
+            "m.harvest_action_cap",
             "m.ability_force_supply_check",
             "m.ability_induce_panic",
             "m.ability_improve_mobility"
@@ -17897,7 +17902,9 @@
       "choice": null,
       "check": null,
       "effect": "The companion has the charge-deterrence skill permanently and the owner has it while an active companion of this type is within three inches. A charging enemy targeting a protected unit first tests resolve and loses the action without moving on failure. Exclude this companion from capture.",
-      "exceptions": [],
+      "exceptions": [
+        "Use this guard’s local charge wording for itself and a protected owner. A failed resolve test prevents movement and ends the charge action. The general skill on page 92 uses a narrower trigger and ends the entire activation."
+      ],
       "refs": [
         "m.skill_charge_gate",
         "m.custody_check"
@@ -25536,7 +25543,7 @@
       ],
       "choice": "A commander or deputy may enter when the first link is held.",
       "check": "Roll a contact-accuracy check with a minus-one roll modifier.",
-      "effect": "On success gain a permanent random skill from the contact or strength group. A failure has no further effect except that a failed natural one triggers one lasting injury roll.",
+      "effect": "On success gain a permanent random skill from the contact or physical group. A failure has no further effect except that a failed natural one triggers one lasting injury roll.",
       "exceptions": [],
       "refs": [
         "m.characteristic_check",
@@ -25608,7 +25615,9 @@
       "choice": null,
       "check": null,
       "effect": "A class-two claimant converts this enterprise into the ten of clubs. For class one, each member can add the electrical property to one contact weapon for free. One link doubles the bounty on a power user, including temporary users. With two links a commander may pass a reasoning check before claiming a captive bounty to double it.",
-      "exceptions": [],
+      "exceptions": [
+        "If both income clauses apply to the same bounty, double its value once."
+      ],
       "refs": [
         "m.enterprise_initial_deal",
         "m.enterprise_link_effects",
@@ -25846,11 +25855,11 @@
       "actor": "t.side",
       "timing": "While controlling the enterprise, at the window for each benefit.",
       "conditions": [
-        "A side controls the indicated enterprise in the two-market campaign."
+        "Use the two-market campaign. Check claim eligibility before acquisition and apply benefits only while this enterprise is controlled."
       ],
       "choice": null,
       "check": null,
-      "effect": "For the three restricted founding rosters the enterprise remains dormant until a different type claims it. Other holders may reroll failed supply checks with ignition-property weapons. Linked holdings add income.",
+      "effect": "Rosters 122, 125 and 132 cannot claim this enterprise. If one obtains control by another route, it remains dormant until claimed by a different roster type. Other holders may reroll failed supply checks with ignition-property weapons. Linked holdings add income.",
       "exceptions": [],
       "refs": [
         "m.enterprise_initial_deal",
@@ -25879,6 +25888,11 @@
         "one_link": {},
         "two_links": {},
         "dormant_rosters": [
+          "roster_122",
+          "roster_125",
+          "roster_132"
+        ],
+        "cannot_claim_rosters": [
           "roster_122",
           "roster_125",
           "roster_132"
@@ -26001,7 +26015,7 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Before battle take up to two basic equipped contractors free. With a link a commander or deputy may spend a post-battle duty on a contact-accuracy check at minus one. Success permanently awards a random skill from either the contact or strength group. A failed natural one causes one lasting injury roll. Both links grant income.",
+      "effect": "Before battle take up to two basic equipped contractors free. With a link a commander or deputy may spend a post-battle duty on a contact-accuracy check at minus one. Success permanently awards a random skill from either the contact or physical group. A failed natural one causes one lasting injury roll. Both links grant income.",
       "exceptions": [],
       "refs": [
         "m.enterprise_initial_deal",
@@ -28063,12 +28077,16 @@
       ],
       "choice": null,
       "check": null,
-      "effect": "Improve an existing save by one. If the unit has no save, give it a 6+ save instead.",
-      "exceptions": [],
+      "effect": "Improve the wearer’s ordinary armour save by one. If the wearer has no ordinary armour save, the layer grants a 6+ ordinary save.",
+      "exceptions": [
+        "A protection field uses its own unmodified save."
+      ],
       "refs": [
-        "m.impact_save"
+        "m.impact_save",
+        "m.protection_armoured_underlayer"
       ],
       "pages": [
+        47,
         70
       ],
       "context": "profile_property"
@@ -34376,12 +34394,13 @@
       "label": "Give a carried ranged item the burning property",
       "pages": [
         80,
+        259,
         352
       ],
       "actor": "t.ability_user",
       "timing": "On resolving this one-slot, once-per-activation continuous ability.",
       "conditions": [
-        "The ability-granting consumable or resource-harvest encounter grants this version."
+        "The ability comes from the consumable, the linked companion’s second table result or the resource-harvest encounter."
       ],
       "choice": "Select one ranged item carried by the ability user.",
       "check": null,
@@ -34880,7 +34899,8 @@
       "check": null,
       "effect": "Use the 12 listed characteristics, 3 equipment entries and 3 printed ordinary skill slots for this unit. Apply its linked abilities and individual rules. Its fixed hire value is 280. Only available to rosters 122 and 125 or an explicitly altered roster. The profile carries the classification-two marker. Its skills grant require resolve before charging this unit, change the injury dice rolled for this unit, remove one prior minor injury or improve recovery. Apply restrict a predefined hire profile.",
       "exceptions": [
-        "A dash represents an unavailable numeric rating. The profile explicitly directs the four mental check outcomes."
+        "A dash represents an unavailable numeric rating. The profile explicitly directs the four mental check outcomes.",
+        "Use the heavy directional save as natural protection. This profile grants the save without equipping heavy armour or applying its encumbrance."
       ],
       "refs": [
         "m.hire_contract_duration",
@@ -34892,7 +34912,6 @@
         "m.upgrade_injury_face",
         "m.profile_extended_contact",
         "m.protection_directional_plates",
-        "m.protection_heavy_charge",
         "m.skill_charge_gate",
         "m.skill_reduce_injury_pool",
         "m.skill_prepare_recovery",
@@ -34962,10 +34981,7 @@
           },
           {
             "rule": "m.protection_directional_plates",
-            "mode": "heavy_3_front_4_elsewhere",
-            "additional": [
-              "m.protection_heavy_charge"
-            ]
+            "mode": "heavy_3_front_4_elsewhere"
           }
         ],
         "skill_slots": [
@@ -41506,7 +41522,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "The roster may request support. Roll two six-sided dice. Add one per higher-rated campaign roster, capped at three.",
-      "check": null,
+      "check": "Roll 2D6 plus one per higher-rated roster, at most +3. Resolve the indicated benefit with its own dice.",
       "effect": "On 2 remove one trainee or line member of your choice. On 3–5 nothing happens. On 6–8 you may add founding-list equipment worth ten times a fresh two-die sum. On 9–10 you may add a trainee and purchase their equipment normally. On 11–12 select D3+1 members and roll D6 experience separately for each. On 13 or more you may add a deputy with up to 150 currency in equipment and 2D6 experience.",
       "exceptions": [],
       "refs": [
@@ -41528,7 +41544,7 @@
         "The participants are using the historical boxed encounter format."
       ],
       "choice": null,
-      "check": null,
+      "check": "Roll a D6 per eligible removed member. A 1 or 2 causes absence.",
       "effect": "Roll one six-sided die per previously removed member other than the commander. On 1 or 2 the member misses this game. On 3 through 6 this removal allows them to participate.",
       "exceptions": [],
       "refs": [
@@ -41541,6 +41557,83 @@
       "context": "historical_boxed_rules"
     },
     {
+      "id": "m.legacy_box_ambush_groups",
+      "label": "Deploy the boxed defending groups and determine priority",
+      "timing": "While deploying the second encounter and before first-round activations.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Partition the defending roster into groups of at least two. Select one group first and individually nominate remaining groups for their rolls.",
+      "check": "For each later group roll D6. For priority, add one per defender deployed outside its zone to a fresh D6.",
+      "effect": "Centre one unit of the first group in the defending zone. Place its companions within two inches. Place attackers in the outer zones. On 1–5 keep the nominated defending group in its own zone. On six its members can deploy anywhere if not engaged. The defender takes initial priority at seven or more; otherwise attacker does. Apply the shared round-one composure check to either side upon activation.",
+      "exceptions": [
+        "Page 475 allows deployment throughout the map on six. It does not require the group to stay together or near its first model in this branch."
+      ],
+      "refs": [
+        "m.legacy_box_zone",
+        "m.ambush_limit",
+        "t.unit"
+      ],
+      "pages": [
+        474,
+        475
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_card_deck",
+      "label": "Prepare and clear a private historical card deck",
+      "timing": "Before drawing a hand and after each card or battle.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Include general, applicable affiliation and available expansion cards.",
+      "check": null,
+      "effect": "Give each side a private deck with one copy of each general card and its relevant affiliation cards. Add accessible supplementary cards. Use only cards assigned to its hand by the encounter. Reveal a card at its specified time and discard it after use. At closure discard all unused hand cards as well.",
+      "exceptions": [
+        "The general pack supplies duplicate physical copies for two sides. A participant does not carry its hand into the next game."
+      ],
+      "refs": [
+        "t.tactical_card",
+        "m.legacy_box_hands",
+        "m.legacy_box_compensation"
+      ],
+      "pages": [
+        472
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_casualty_points",
+      "label": "Score an enemy casualty under boxed encounter rules",
+      "timing": "When scoring opposing units removed as casualties.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "In encounters one and two award three for a commander, two for a deputy and one for a line member. In three, four and six award one for each opposing casualty. In five defenders score one per attacking casualty; attackers score one per defending sentry removed before the alarm.",
+      "exceptions": [
+        "Ordinary flight is not specified as a casualty for this award. The historical rank table lists only the three playable rank categories."
+      ],
+      "refs": [
+        "m.legacy_box_ending",
+        "t.unit_rank"
+      ],
+      "pages": [
+        473,
+        475,
+        477,
+        479,
+        483,
+        485
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
       "id": "m.legacy_box_charge_gate",
       "label": "Test a historical charger’s composure",
       "timing": "When an enemy declares a charge targeting the bearer, before movement.",
@@ -41549,7 +41642,7 @@
         "Use the historical boxed roster format."
       ],
       "choice": null,
-      "check": null,
+      "check": "The charger tests composure before moving.",
       "effect": "The charger tests composure. On failure end the action immediately without moving. On success continue the charge.",
       "exceptions": [],
       "refs": [
@@ -41581,6 +41674,2562 @@
       "context": "historical_boxed_rules"
     },
     {
+      "id": "m.legacy_box_crew",
+      "label": "Assemble a historical encounter crew",
+      "timing": "Before deployment.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Where selection is secret, choose from the eligible roster and keep the cards face down. Reveal at the indicated deployment or simultaneous reveal.",
+      "check": null,
+      "effect": "In encounter one choose six per side. Optionally add two apiece per extra tile on a larger board. In two use both whole rosters. In three both choose up to the cap from the crew table. In four attackers choose up to six and defenders randomly draw the higher of two D6, holding the rest as reserves. In five attackers use the cap table, defenders secretly choose up to five sentries and reserve the rest. In six field all attackers; defender uses the smaller cap table. Units outside a chosen crew take no part unless expressly reserved.",
+      "exceptions": [
+        "Encounter one requires six units per side and encounter four requires the defender to draw the rolled number. A short roster can trigger compensation in linked play. Crew-table caps allow fewer than the listed maximum."
+      ],
+      "refs": [
+        "t.roster",
+        "t.reserve_pool",
+        "m.legacy_box_compensation"
+      ],
+      "pages": [
+        473,
+        474,
+        476,
+        478,
+        481,
+        484
+      ],
+      "context": "historical_boxed_rules",
+      "parameters": {
+        "bands_2d6": [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "ordinary_caps": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sixth_defender_caps": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "m.legacy_box_defender_cohesion",
+      "label": "Automatically pass two boxed defensive cohesion tests",
+      "timing": "When a side is required to test collective cohesion.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "The defending side passes any of its group cohesion checks in encounters four and five. Other sides and the remaining boxed encounters retain ordinary checks unless separately modified.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_ending",
+        "t.side_morale"
+      ],
+      "pages": [
+        479,
+        483,
+        485
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_deploy",
+      "label": "Order the historical setup steps",
+      "timing": "During deployment.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "In asymmetric encounters the roll-off winner chooses which side to play.",
+      "check": null,
+      "effect": "In one the roll-off winner chooses a shaded zone and places first. Alternate individual units, then finish a longer crew. In two place the central defending group, all attackers divided among outer zones, then remaining defenders. In three place objectives and roll off again for empty tiles. In four defender chooses a zone and deploys first; attacker generates the objective before deploying in the other. In five place the objective and reveal defending sentries before placing attackers, who take initial priority. In six prepare all five containers before the defenders and then the attackers deploy.",
+      "exceptions": [
+        "In three and five the detailed placement rules replace shaded deployment areas."
+      ],
+      "refs": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_zone",
+        "m.legacy_box_ambush_groups",
+        "m.legacy_box_loot_deploy",
+        "m.legacy_box_patrol_deploy",
+        "m.legacy_box_sealed_cache",
+        "t.side"
+      ],
+      "pages": [
+        473,
+        474,
+        475,
+        477,
+        478,
+        480,
+        481,
+        484,
+        485
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_diagram",
+      "label": "Lay out the historical enclosed boards",
+      "timing": "Before choosing or deploying the crews.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Use the printed layout or an agreed modification under the general historical setup rule.",
+      "check": null,
+      "effect": "Read each tile origin, face and orientation in the listed order. Coordinates start at the upper left and increase right and down, with six two-inch squares in each tile. For a door, x or y indicates its axis and the last number is its width in squares. Place the loose features, objective markers, wall passages and any stationary marker as indicated. Assign zones and edge numbers from the selected map.",
+      "exceptions": [
+        "The diagrams give no numerical dimensions for the exact position or angle of loose pieces, irregular floor features or color-band boundaries. Their coordinates are schematic. Wall cells identify approximate solid regions at cell centres; use the printed tile for silhouettes, pool outlines and edge-level placements. Tile face identifiers refer to the ordered printed appearances.",
+        " Barricade axes are traced clockwise from the horizontal and rounded to five degrees."
+      ],
+      "refs": [
+        "m.legacy_box_legend",
+        "m.legacy_box_layout",
+        "t.board_tile",
+        "t.terrain_piece",
+        "m.proximity_place"
+      ],
+      "pages": [
+        473,
+        474,
+        476,
+        478,
+        480,
+        484
+      ],
+      "context": "historical_boxed_rules",
+      "parameters": {
+        "layouts": {
+          "boxed_1": {
+            "page": 473,
+            "tiles": [
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                6,
+                6
+              ]
+            ],
+            "zones": {
+              "first": [
+                0,
+                0,
+                12,
+                1
+              ],
+              "second": [
+                0,
+                11,
+                12,
+                12
+              ]
+            },
+            "doors": [
+              [
+                3,
+                1.5,
+                "x",
+                2
+              ],
+              [
+                5.5,
+                4.5,
+                "x",
+                1
+              ],
+              [
+                9,
+                4.5,
+                "x",
+                2
+              ],
+              [
+                6.5,
+                10.5,
+                "x",
+                1
+              ]
+            ],
+            "barricades": [
+              [
+                1,
+                3.5
+              ],
+              [
+                3,
+                4.5
+              ],
+              [
+                8,
+                3.5
+              ],
+              [
+                10.5,
+                6.5
+              ],
+              [
+                3,
+                7.5
+              ],
+              [
+                5,
+                8
+              ]
+            ],
+            "containers": [
+              [
+                10.5,
+                2
+              ],
+              [
+                2.5,
+                8
+              ]
+            ],
+            "tile_faces": [
+              {
+                "face": 1,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 2,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 3,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 4,
+                "clockwise_quarters": 0
+              }
+            ],
+            "approach_to_source_geometry": "schematic_loose_positions_original_fixed_tile_geometry",
+            "barricade_segments": [
+              {
+                "centre": [
+                  1,
+                  3.5
+                ],
+                "clockwise_axis_degrees": 165
+              },
+              {
+                "centre": [
+                  3,
+                  4.5
+                ],
+                "clockwise_axis_degrees": 20
+              },
+              {
+                "centre": [
+                  8,
+                  3.5
+                ],
+                "clockwise_axis_degrees": 130
+              },
+              {
+                "centre": [
+                  10.5,
+                  6.5
+                ],
+                "clockwise_axis_degrees": 125
+              },
+              {
+                "centre": [
+                  3,
+                  7.5
+                ],
+                "clockwise_axis_degrees": 30
+              },
+              {
+                "centre": [
+                  5,
+                  8
+                ],
+                "clockwise_axis_degrees": 160
+              }
+            ],
+            "door_controls": [],
+            "wall_cells": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                1,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                10
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                6,
+                4
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                7,
+                9
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                9,
+                7
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                10,
+                4
+              ],
+              [
+                10,
+                7
+              ],
+              [
+                11,
+                4
+              ]
+            ],
+            "printed_features": [],
+            "wall_passages": [],
+            "stationary_hazards": []
+          },
+          "boxed_2": {
+            "page": 474,
+            "tiles": [
+              [
+                6,
+                0
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                6,
+                12
+              ]
+            ],
+            "zones": {
+              "attacker": [
+                [
+                  6,
+                  0,
+                  12,
+                  3
+                ],
+                [
+                  0,
+                  6,
+                  3,
+                  12
+                ],
+                [
+                  15,
+                  6,
+                  18,
+                  12
+                ],
+                [
+                  6,
+                  15,
+                  12,
+                  18
+                ]
+              ],
+              "defender": [
+                6,
+                7.75,
+                12,
+                10.25
+              ]
+            },
+            "doors": [
+              [
+                9,
+                7.5,
+                "x",
+                2
+              ],
+              [
+                9,
+                10.5,
+                "x",
+                2
+              ],
+              [
+                15,
+                7.5,
+                "x",
+                2
+              ]
+            ],
+            "barricades": [
+              [
+                9.5,
+                6
+              ],
+              [
+                2.5,
+                7.5
+              ],
+              [
+                5.5,
+                7.5
+              ],
+              [
+                2,
+                10.5
+              ],
+              [
+                14.5,
+                8.5
+              ],
+              [
+                8.5,
+                12
+              ]
+            ],
+            "containers": [
+              [
+                8.5,
+                14.5
+              ],
+              [
+                11.5,
+                6.5
+              ]
+            ],
+            "tile_faces": [
+              {
+                "face": 5,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 6,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 7,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 8,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 9,
+                "clockwise_quarters": 0
+              }
+            ],
+            "approach_to_source_geometry": "schematic_loose_positions_original_fixed_tile_geometry",
+            "barricade_segments": [
+              {
+                "centre": [
+                  9.5,
+                  6
+                ],
+                "clockwise_axis_degrees": 20
+              },
+              {
+                "centre": [
+                  2.5,
+                  7.5
+                ],
+                "clockwise_axis_degrees": 100
+              },
+              {
+                "centre": [
+                  5.5,
+                  7.5
+                ],
+                "clockwise_axis_degrees": 150
+              },
+              {
+                "centre": [
+                  2,
+                  10.5
+                ],
+                "clockwise_axis_degrees": 70
+              },
+              {
+                "centre": [
+                  14.5,
+                  8.5
+                ],
+                "clockwise_axis_degrees": 60
+              },
+              {
+                "centre": [
+                  8.5,
+                  12
+                ],
+                "clockwise_axis_degrees": 25
+              }
+            ],
+            "door_controls": [],
+            "wall_cells": [
+              [
+                6,
+                7
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                7,
+                5
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                7,
+                13
+              ],
+              [
+                8,
+                4
+              ],
+              [
+                8,
+                13
+              ],
+              [
+                9,
+                4
+              ],
+              [
+                9,
+                13
+              ],
+              [
+                10,
+                4
+              ],
+              [
+                10,
+                6
+              ],
+              [
+                10,
+                7
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                10,
+                11
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                10,
+                13
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                10,
+                15
+              ],
+              [
+                10,
+                16
+              ],
+              [
+                11,
+                7
+              ],
+              [
+                11,
+                10
+              ],
+              [
+                12,
+                7
+              ],
+              [
+                13,
+                7
+              ],
+              [
+                16,
+                7
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                16,
+                9
+              ],
+              [
+                16,
+                10
+              ],
+              [
+                16,
+                11
+              ]
+            ],
+            "printed_features": [
+              {
+                "kind": "pit",
+                "tile": 1
+              },
+              {
+                "kind": "pool",
+                "tile": 3
+              }
+            ],
+            "wall_passages": [],
+            "stationary_hazards": []
+          },
+          "boxed_3": {
+            "page": 476,
+            "tiles": [
+              [
+                0,
+                3
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                12,
+                9
+              ],
+              [
+                6,
+                12
+              ],
+              [
+                0,
+                9
+              ],
+              [
+                6,
+                6
+              ]
+            ],
+            "numbered_tiles": {
+              "1": [
+                0,
+                3
+              ],
+              "2": [
+                6,
+                0
+              ],
+              "3": [
+                12,
+                3
+              ],
+              "4": [
+                12,
+                9
+              ],
+              "5": [
+                6,
+                12
+              ],
+              "6": [
+                0,
+                9
+              ]
+            },
+            "zones": {},
+            "doors": [
+              [
+                4.5,
+                9.5,
+                "y",
+                1
+              ],
+              [
+                4.5,
+                12,
+                "y",
+                2
+              ],
+              [
+                6.5,
+                13.5,
+                "x",
+                1
+              ],
+              [
+                13.5,
+                12,
+                "y",
+                2
+              ],
+              [
+                15,
+                10.5,
+                "x",
+                2
+              ]
+            ],
+            "barricades": [
+              [
+                5,
+                6.5
+              ],
+              [
+                9,
+                3.5
+              ],
+              [
+                11.5,
+                4.5
+              ],
+              [
+                12,
+                8.5
+              ],
+              [
+                14.5,
+                10
+              ],
+              [
+                5.5,
+                12
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                8,
+                15
+              ]
+            ],
+            "containers": [
+              [
+                10.5,
+                7.5
+              ]
+            ],
+            "tile_faces": [
+              {
+                "face": 10,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 3,
+                "clockwise_quarters": 1
+              },
+              {
+                "face": 11,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 22,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 8,
+                "clockwise_quarters": 3
+              },
+              {
+                "face": 13,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 6,
+                "clockwise_quarters": 1
+              }
+            ],
+            "approach_to_source_geometry": "schematic_loose_positions_original_fixed_tile_geometry",
+            "barricade_segments": [
+              {
+                "centre": [
+                  5,
+                  6.5
+                ],
+                "clockwise_axis_degrees": 155
+              },
+              {
+                "centre": [
+                  9,
+                  3.5
+                ],
+                "clockwise_axis_degrees": 15
+              },
+              {
+                "centre": [
+                  11.5,
+                  4.5
+                ],
+                "clockwise_axis_degrees": 155
+              },
+              {
+                "centre": [
+                  12,
+                  8.5
+                ],
+                "clockwise_axis_degrees": 65
+              },
+              {
+                "centre": [
+                  14.5,
+                  10
+                ],
+                "clockwise_axis_degrees": 160
+              },
+              {
+                "centre": [
+                  5.5,
+                  12
+                ],
+                "clockwise_axis_degrees": 45
+              },
+              {
+                "centre": [
+                  12,
+                  12
+                ],
+                "clockwise_axis_degrees": 150
+              },
+              {
+                "centre": [
+                  8,
+                  15
+                ],
+                "clockwise_axis_degrees": 155
+              }
+            ],
+            "door_controls": [],
+            "wall_cells": [
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                13
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                1,
+                13
+              ],
+              [
+                1,
+                14
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                2,
+                7
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                3,
+                10
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                8
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                4,
+                13
+              ],
+              [
+                4,
+                14
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                5,
+                13
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                7,
+                3
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                7,
+                5
+              ],
+              [
+                7,
+                13
+              ],
+              [
+                7,
+                16
+              ],
+              [
+                7,
+                17
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                13
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                9,
+                13
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                10,
+                13
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                11,
+                13
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                13,
+                4
+              ],
+              [
+                13,
+                9
+              ],
+              [
+                13,
+                10
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                13,
+                14
+              ],
+              [
+                14,
+                4
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                16,
+                9
+              ],
+              [
+                16,
+                10
+              ],
+              [
+                16,
+                13
+              ],
+              [
+                16,
+                14
+              ],
+              [
+                17,
+                4
+              ],
+              [
+                17,
+                10
+              ],
+              [
+                17,
+                13
+              ]
+            ],
+            "printed_features": [
+              {
+                "kind": "pool",
+                "tile": 2
+              },
+              {
+                "kind": "pool",
+                "tile": 4
+              },
+              {
+                "kind": "pool",
+                "tile": 5
+              },
+              {
+                "kind": "pit",
+                "tile": 6
+              }
+            ],
+            "wall_passages": [
+              [
+                9.5,
+                1.5,
+                "y"
+              ],
+              [
+                1.5,
+                5.5,
+                "x"
+              ],
+              [
+                3.5,
+                10.5,
+                "y"
+              ],
+              [
+                11.5,
+                13.5,
+                "y"
+              ]
+            ],
+            "stationary_hazards": [
+              [
+                2.5,
+                8.5
+              ]
+            ]
+          },
+          "boxed_4": {
+            "page": 478,
+            "tiles": [
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                12,
+                0
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                12,
+                6
+              ]
+            ],
+            "zones": {
+              "first": [
+                0,
+                6,
+                6,
+                12
+              ],
+              "second": [
+                12,
+                0,
+                18,
+                6
+              ]
+            },
+            "arrival_edges": [
+              "west",
+              "north",
+              "north",
+              "south",
+              "south",
+              "east"
+            ],
+            "doors": [
+              [
+                9,
+                4.5,
+                "x",
+                2
+              ],
+              [
+                10.5,
+                6,
+                "y",
+                2
+              ],
+              [
+                13.5,
+                6.5,
+                "y",
+                1
+              ],
+              [
+                3,
+                7.5,
+                "x",
+                2
+              ],
+              [
+                4.5,
+                9,
+                "y",
+                2
+              ]
+            ],
+            "barricades": [
+              [
+                1.5,
+                3
+              ],
+              [
+                6,
+                2.5
+              ],
+              [
+                12,
+                1.5
+              ],
+              [
+                15.5,
+                5
+              ],
+              [
+                8.5,
+                6
+              ],
+              [
+                6.5,
+                8.5
+              ]
+            ],
+            "containers": [
+              [
+                3.5,
+                3.5
+              ],
+              [
+                11.5,
+                9.5
+              ]
+            ],
+            "tile_faces": [
+              {
+                "face": 4,
+                "clockwise_quarters": 2
+              },
+              {
+                "face": 2,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 14,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 22,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 15,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 8,
+                "clockwise_quarters": 3
+              }
+            ],
+            "approach_to_source_geometry": "schematic_loose_positions_original_fixed_tile_geometry",
+            "barricade_segments": [
+              {
+                "centre": [
+                  1.5,
+                  3
+                ],
+                "clockwise_axis_degrees": 50
+              },
+              {
+                "centre": [
+                  6,
+                  2.5
+                ],
+                "clockwise_axis_degrees": 160
+              },
+              {
+                "centre": [
+                  12,
+                  1.5
+                ],
+                "clockwise_axis_degrees": 115
+              },
+              {
+                "centre": [
+                  15.5,
+                  5
+                ],
+                "clockwise_axis_degrees": 35
+              },
+              {
+                "centre": [
+                  8.5,
+                  6
+                ],
+                "clockwise_axis_degrees": 60
+              },
+              {
+                "centre": [
+                  6.5,
+                  8.5
+                ],
+                "clockwise_axis_degrees": 60
+              }
+            ],
+            "door_controls": [],
+            "wall_cells": [
+              [
+                0,
+                7
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                1,
+                11
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                6,
+                4
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                10
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                9,
+                10
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                10,
+                4
+              ],
+              [
+                10,
+                7
+              ],
+              [
+                10,
+                8
+              ],
+              [
+                10,
+                9
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                10
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                13,
+                4
+              ],
+              [
+                13,
+                5
+              ],
+              [
+                13,
+                7
+              ],
+              [
+                13,
+                10
+              ],
+              [
+                13,
+                11
+              ],
+              [
+                14,
+                1
+              ],
+              [
+                14,
+                7
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                7
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                7
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                17,
+                7
+              ]
+            ],
+            "printed_features": [
+              {
+                "kind": "pool",
+                "tile": 5
+              }
+            ],
+            "wall_passages": [
+              [
+                5.5,
+                4.5,
+                "y"
+              ],
+              [
+                17.5,
+                7.5,
+                "y"
+              ]
+            ],
+            "stationary_hazards": []
+          },
+          "boxed_5": {
+            "page": 480,
+            "tiles": [
+              [
+                0,
+                3
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                12,
+                9
+              ],
+              [
+                6,
+                12
+              ],
+              [
+                0,
+                9
+              ],
+              [
+                6,
+                6
+              ]
+            ],
+            "zones": {},
+            "doors": [
+              [
+                4.5,
+                6,
+                "y",
+                2
+              ],
+              [
+                10.5,
+                6,
+                "y",
+                2
+              ],
+              [
+                3,
+                10.5,
+                "x",
+                2
+              ],
+              [
+                6.5,
+                10.5,
+                "x",
+                1
+              ],
+              [
+                7.5,
+                12,
+                "y",
+                2
+              ],
+              [
+                7.5,
+                15,
+                "y",
+                2
+              ],
+              [
+                16.5,
+                9.5,
+                "y",
+                1
+              ]
+            ],
+            "barricades": [
+              [
+                3.5,
+                7.5
+              ],
+              [
+                11.5,
+                8.5
+              ],
+              [
+                12.5,
+                9.5
+              ],
+              [
+                9,
+                10.5
+              ],
+              [
+                5.5,
+                11.5
+              ],
+              [
+                12.5,
+                14
+              ]
+            ],
+            "containers": [
+              [
+                15.1,
+                5.5
+              ],
+              [
+                15.5,
+                6.1
+              ],
+              [
+                5.5,
+                8.5
+              ]
+            ],
+            "tile_faces": [
+              {
+                "face": 16,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 10,
+                "clockwise_quarters": 1
+              },
+              {
+                "face": 3,
+                "clockwise_quarters": 2
+              },
+              {
+                "face": 17,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 1,
+                "clockwise_quarters": 3
+              },
+              {
+                "face": 22,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 15,
+                "clockwise_quarters": 2
+              }
+            ],
+            "approach_to_source_geometry": "schematic_loose_positions_original_fixed_tile_geometry",
+            "barricade_segments": [
+              {
+                "centre": [
+                  3.5,
+                  7.5
+                ],
+                "clockwise_axis_degrees": 175
+              },
+              {
+                "centre": [
+                  11.5,
+                  8.5
+                ],
+                "clockwise_axis_degrees": 35
+              },
+              {
+                "centre": [
+                  12.5,
+                  9.5
+                ],
+                "clockwise_axis_degrees": 35
+              },
+              {
+                "centre": [
+                  9,
+                  10.5
+                ],
+                "clockwise_axis_degrees": 25
+              },
+              {
+                "centre": [
+                  5.5,
+                  11.5
+                ],
+                "clockwise_axis_degrees": 30
+              },
+              {
+                "centre": [
+                  12.5,
+                  14
+                ],
+                "clockwise_axis_degrees": 20
+              }
+            ],
+            "door_controls": [
+              [
+                5.1,
+                5.1
+              ]
+            ],
+            "wall_cells": [
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                13
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                1,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                1,
+                13
+              ],
+              [
+                1,
+                14
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                8
+              ],
+              [
+                4,
+                9
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                4,
+                13
+              ],
+              [
+                4,
+                14
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                5,
+                13
+              ],
+              [
+                6,
+                4
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                7,
+                3
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                7,
+                9
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                7,
+                13
+              ],
+              [
+                7,
+                16
+              ],
+              [
+                7,
+                17
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                8,
+                13
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                9,
+                7
+              ],
+              [
+                9,
+                13
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                10,
+                2
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                10,
+                4
+              ],
+              [
+                10,
+                7
+              ],
+              [
+                10,
+                13
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                11,
+                13
+              ],
+              [
+                12,
+                4
+              ],
+              [
+                13,
+                4
+              ],
+              [
+                13,
+                10
+              ],
+              [
+                14,
+                4
+              ],
+              [
+                14,
+                10
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                15,
+                10
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                16,
+                5
+              ],
+              [
+                16,
+                6
+              ],
+              [
+                16,
+                7
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                16,
+                10
+              ],
+              [
+                17,
+                10
+              ]
+            ],
+            "printed_features": [],
+            "wall_passages": [
+              [
+                4.5,
+                3.5,
+                "x"
+              ]
+            ],
+            "stationary_hazards": []
+          },
+          "boxed_6": {
+            "page": 484,
+            "tiles": [
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                12,
+                0
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                12,
+                6
+              ]
+            ],
+            "zones": {
+              "attacker": [
+                0,
+                0,
+                18,
+                2
+              ],
+              "defender": [
+                0,
+                9,
+                18,
+                12
+              ]
+            },
+            "doors": [
+              [
+                9,
+                4.5,
+                "x",
+                2
+              ],
+              [
+                15,
+                4.5,
+                "x",
+                2
+              ],
+              [
+                4.5,
+                6,
+                "y",
+                2
+              ],
+              [
+                13.5,
+                6.5,
+                "y",
+                1
+              ]
+            ],
+            "barricades": [
+              [
+                4.5,
+                2.5
+              ],
+              [
+                15,
+                3
+              ],
+              [
+                5.5,
+                7
+              ],
+              [
+                8,
+                6.5
+              ],
+              [
+                10,
+                6.5
+              ],
+              [
+                12,
+                8
+              ],
+              [
+                7.5,
+                9.5
+              ],
+              [
+                10.5,
+                9.5
+              ]
+            ],
+            "containers": [],
+            "tile_faces": [
+              {
+                "face": 14,
+                "clockwise_quarters": 3
+              },
+              {
+                "face": 7,
+                "clockwise_quarters": 3
+              },
+              {
+                "face": 16,
+                "clockwise_quarters": 2
+              },
+              {
+                "face": 9,
+                "clockwise_quarters": 3
+              },
+              {
+                "face": 20,
+                "clockwise_quarters": 0
+              },
+              {
+                "face": 21,
+                "clockwise_quarters": 0
+              }
+            ],
+            "approach_to_source_geometry": "schematic_loose_positions_original_fixed_tile_geometry",
+            "barricade_segments": [
+              {
+                "centre": [
+                  4.5,
+                  2.5
+                ],
+                "clockwise_axis_degrees": 25
+              },
+              {
+                "centre": [
+                  15,
+                  3
+                ],
+                "clockwise_axis_degrees": 20
+              },
+              {
+                "centre": [
+                  5.5,
+                  7
+                ],
+                "clockwise_axis_degrees": 140
+              },
+              {
+                "centre": [
+                  8,
+                  6.5
+                ],
+                "clockwise_axis_degrees": 30
+              },
+              {
+                "centre": [
+                  10,
+                  6.5
+                ],
+                "clockwise_axis_degrees": 155
+              },
+              {
+                "centre": [
+                  12,
+                  8
+                ],
+                "clockwise_axis_degrees": 15
+              },
+              {
+                "centre": [
+                  7.5,
+                  9.5
+                ],
+                "clockwise_axis_degrees": 155
+              },
+              {
+                "centre": [
+                  10.5,
+                  9.5
+                ],
+                "clockwise_axis_degrees": 30
+              }
+            ],
+            "door_controls": [],
+            "wall_cells": [
+              [
+                0,
+                7
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                1,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                7
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                6,
+                4
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                7,
+                5
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                10,
+                4
+              ],
+              [
+                10,
+                5
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                11,
+                4
+              ],
+              [
+                12,
+                1
+              ],
+              [
+                12,
+                4
+              ],
+              [
+                13,
+                0
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                13,
+                4
+              ],
+              [
+                13,
+                5
+              ],
+              [
+                13,
+                7
+              ],
+              [
+                14,
+                7
+              ],
+              [
+                15,
+                7
+              ],
+              [
+                16,
+                0
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                16,
+                3
+              ],
+              [
+                16,
+                4
+              ],
+              [
+                16,
+                5
+              ],
+              [
+                16,
+                7
+              ],
+              [
+                17,
+                7
+              ]
+            ],
+            "printed_features": [
+              {
+                "kind": "pool",
+                "tile": 5
+              }
+            ],
+            "wall_passages": [
+              [
+                0.5,
+                7.5,
+                "y"
+              ],
+              [
+                17.5,
+                7.5,
+                "y"
+              ]
+            ],
+            "stationary_hazards": []
+          }
+        }
+      }
+    },
+    {
       "id": "m.legacy_box_dive",
       "label": "Choose suppression after acting",
       "timing": "At the end of any action.",
@@ -41597,6 +44246,56 @@
       ],
       "pages": [
         489
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_encounter",
+      "label": "Choose one of six historical boxed encounters",
+      "timing": "Before playing a boxed encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed encounter rules."
+      ],
+      "choice": "Agree on an encounter or roll a six-sided die.",
+      "check": "When selecting randomly, use a D6 directly as the encounter number.",
+      "effect": "The die directly selects encounters one through six in printed order. The first encounter is recommended for beginners and the sequence introduces increasing complexity. Each uses its own enclosed board layout, rules and victory conditions.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_layout",
+        "m.legacy_box_result"
+      ],
+      "pages": [
+        469
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_ending",
+      "label": "End a boxed encounter after elimination or cohesion failure",
+      "timing": "At round end.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Supply each qualifying failed-cohesion round and the subsequently rolled faces.",
+      "check": "Award D3 on elimination. For cohesion, finish the round after the failure, then roll D6 against four. Increase the roll by one for each previous unsuccessful attempt.",
+      "effect": "If one side has no units left end immediately and grant the other D3 points. Otherwise test after eligible cohesion failure. Either side triggers the delayed test in the first three scenarios, only the attacker in the final three. Reaching four with the cumulative modifier ends the battle without an elimination bonus.",
+      "exceptions": [
+        "If both sides are simultaneously empty the printed wording gives no unique recipient. Use the first qualifying failure to establish the ongoing sequence."
+      ],
+      "refs": [
+        "m.legacy_box_result",
+        "t.round",
+        "t.side_morale"
+      ],
+      "pages": [
+        473,
+        475,
+        477,
+        479,
+        483,
+        485
       ],
       "context": "historical_boxed_rules"
     },
@@ -41904,6 +44603,35 @@
       "context": "historical_boxed_rules"
     },
     {
+      "id": "m.legacy_box_hands",
+      "label": "Allocate the six historical tactical hands",
+      "timing": "During crew preparation.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Select or draw as specified by the encounter.",
+      "check": null,
+      "effect": "In one, both choose up to two, and in three both choose up to one. Each lower-valued side in these encounters may choose one more per full 100 difference. In two the attacker chooses up to two, defender draws two; the lower side can choose or draw each additional card per full 100. In four attacker chooses up to two and defender draws two. In five attacker chooses up to three and defender up to two. In six attacker chooses up to two and defender draws two, plus one for each full 100 advantage in attacking crew value.",
+      "exceptions": [
+        "No value adjustment is printed in four or five. For one to three the source compares the sides’ unit values without expressly saying starting crew. Supply the chosen valuation basis."
+      ],
+      "refs": [
+        "m.legacy_box_card_deck",
+        "m.legacy_box_patrol_objective",
+        "t.roster_value"
+      ],
+      "pages": [
+        473,
+        474,
+        477,
+        478,
+        481,
+        485
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
       "id": "m.legacy_box_layout",
       "label": "Agree a boxed encounter layout",
       "timing": "Before assembling the encounter.",
@@ -41922,6 +44650,288 @@
       ],
       "pages": [
         470
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_legend",
+      "label": "Read the historical enclosed-board feature key",
+      "timing": "Before playing a boxed encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed encounter rules."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Read the four illustrated rows left to right. The first row shows a container and a door control. The three forms in the second row all represent barriers. The third row distinguishes a wide doorway from a narrow doorway. The bottom row distinguishes a wall passage from a stationary hazard marker. Apply the corresponding feature rule in the position shown on the encounter map.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_layout",
+        "m.proximity_place"
+      ],
+      "pages": [
+        469
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_loot_deploy",
+      "label": "Select the remaining outer tiles for deployment",
+      "timing": "After four outer containers have been placed, using a fresh roll-off.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Winner chooses either remaining empty outer tile and deploys the whole crew; opponent uses the other.",
+      "check": null,
+      "effect": "Every unit starts on its own chosen tile within three inches of an outer board edge. If the two starting tiles are adjacent the second crew must also deploy more than six inches from each enemy.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_loot_sites",
+        "t.board_tile"
+      ],
+      "pages": [
+        476,
+        477
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_loot_score",
+      "label": "Score extracted-position containers",
+      "timing": "At closure of the third encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Score two per loot container on the scoring side’s own starting tile within three inches of the board edge. An ammunition cache gives no such award. Add ordinary casualty points separately. During play check each isolated activation under the usual eight-inch hazard table.",
+      "exceptions": [],
+      "refs": [
+        "m.isolation_event",
+        "m.legacy_box_casualty_points",
+        "m.legacy_box_loot_deploy",
+        "t.objective_container"
+      ],
+      "pages": [
+        477
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_loot_sites",
+      "label": "Add four outer objective containers",
+      "timing": "Before deploying the third encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Starting with the roll-off winner, alternate placing one container at a time.",
+      "check": "Roll D6 for the numbered outer tile. Reroll an already occupied tile.",
+      "effect": "Place one on that tile in a reachable region, at least six inches from every previous container. Stop after adding four to the container printed on the centre tile. Keeping a tile free is distinct from finding a legal position within it.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_loot_deploy",
+        "t.objective_container"
+      ],
+      "pages": [
+        476,
+        477
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_patrol_alert",
+      "label": "Raise, lose or escalate a boxed patrol alert",
+      "timing": "After a detection, on a sentry’s action or injury, at defender turn start, after an attacker’s shot, and at late-round priority.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "A detecting sentry may immediately shoot one of the attackers it spotted after passing reflex.",
+      "check": "For a ranged alarm roll 2D6 plus attack strength, adding two for circular coverage; ten or more triggers the alarm.",
+      "effect": "Give the spotting sentry readiness and withhold its card. A pinned or engaged sentry also gains local alert at the start of its own action. Serious injury removes its alert marker. When the defender begins a turn, a surviving ready sentry triggers the general alarm. From round five an attacking priority die of one or two raises it as well. Once general alarm is raised, use ordinary unit activations.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_patrol_draw",
+        "m.legacy_box_patrol_sweep",
+        "m.legacy_box_patrol_wave",
+        "t.activation"
+      ],
+      "pages": [
+        482,
+        483
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_patrol_deploy",
+      "label": "Place the boxed guarded marker and sentries",
+      "timing": "Before the attacker’s first-priority round in encounter five.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Defender places the objective more than eight inches from any board edge, then reveals and places sentries more than four inches from all edges. Reveal the attackers and place each wholly within four inches of an edge, unseen by any sentry and within four inches of another attacker.",
+      "exceptions": [
+        "Supply clearance for the whole base where an entire model must be in the edge band."
+      ],
+      "refs": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_deploy",
+        "m.legacy_box_patrol_draw",
+        "t.unit"
+      ],
+      "pages": [
+        480,
+        481
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_patrol_draw",
+      "label": "Cycle the historical sentry deck",
+      "timing": "Until general alarm, during ordinary priority and defending activation opportunities.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Shuffle the unalerted sentry pool again for each random draw.",
+      "check": null,
+      "effect": "Give no ordinary readiness at round start. Activate the first shuffled unit, then return the card unless spotting has withheld it. Temporarily take a sentry’s card out while resolving an attack against it. The same unit can activate repeatedly. Once the last attacker has acted, give the defender one final sentry activation before closing the phase.",
+      "exceptions": [
+        "If all sentries have been withheld and none triggers an alarm, the text gives no substitute activation."
+      ],
+      "refs": [
+        "m.legacy_box_patrol_alert",
+        "m.legacy_box_patrol_step",
+        "t.activation"
+      ],
+      "pages": [
+        481,
+        482,
+        483
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_patrol_objective",
+      "label": "Apply historical sentry card and objective exceptions",
+      "timing": "At card timing windows or on an attacking objective action.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Before the alarm, the defender may play only cards whose mandatory timing is battle setup.",
+      "check": null,
+      "effect": "After alarm use normal card timing. Before or after alarm, an attacker within one inch of the still-intact objective may spend a double action to disable it and score four. It cannot score a second time.",
+      "exceptions": [
+        "A defender cannot disable its own objective. The pre-alarm exception differs from the generic edition’s embargo."
+      ],
+      "refs": [
+        "m.legacy_box_hands",
+        "m.legacy_box_patrol_alert",
+        "t.double_action"
+      ],
+      "pages": [
+        481,
+        483
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_patrol_step",
+      "label": "Resolve an unalerted boxed patrol move",
+      "timing": "When an unalerted sentry activates.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Higher roller may move the sentry up to the lower face and chooses its facing. After moving that participant may operate one door within one inch.",
+      "check": "Both participants roll a D6; equal faces use the direction die instead.",
+      "effect": "On equal faces stay put and turn as the direction die indicates. Its hit symbol gives facing choice to the defender. After random patrol movement proceed to the shared-distance observer sweep.",
+      "exceptions": [
+        "The boxed door option follows movement; the distinct ordinary procedure also permits opening before moving."
+      ],
+      "refs": [
+        "m.legacy_box_patrol_sweep",
+        "m.legacy_box_patrol_draw",
+        "t.unit"
+      ],
+      "pages": [
+        481
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_patrol_sweep",
+      "label": "Check all boxed observers using the same range",
+      "timing": "After the moving sentry’s movement and before returning its card.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Check the moving sentry, then all other sentries against eligible attackers.",
+      "check": "Roll 2D6 once for the shared observation range. Roll a D6 for each eligible observer-target pair; subtract one for a prone target.",
+      "effect": "Targets must lie within range and arc. Spot on two or more if open or within three inches, four or more for partial cover beyond three, or six or more for full cover beyond three. Notify each successful observer, retaining its spotted targets for the possible immediate shot.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_patrol_alert",
+        "m.legacy_box_patrol_step",
+        "t.unit"
+      ],
+      "pages": [
+        481,
+        482
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_patrol_wave",
+      "label": "Bring in boxed sentry reserves after general alarm",
+      "timing": "At the start of each round once the general alarm has been raised.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Draw randomly from the defender’s remaining reserve deck.",
+      "check": "D6 gives the requested number of units.",
+      "effect": "Deploy arriving defenders within one inch of any board edge and more than twelve inches from every attacker. They become normal crew members.",
+      "exceptions": [
+        "When fewer cards remain than the rolled number, the callable returns available cards and marks the shortage; no additional source of cards is specified."
+      ],
+      "refs": [
+        "m.legacy_box_patrol_alert",
+        "t.reserve_pool"
+      ],
+      "pages": [
+        481,
+        483
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_prepare_sides",
+      "label": "Prepare the boxed encounter sides",
+      "timing": "Before playing a boxed encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the historical boxed encounter rules."
+      ],
+      "choice": "Either participant may choose a prepared roster or build their own.",
+      "check": null,
+      "effect": "Represent every member by a model and a member card. Prepared and custom rosters may oppose one another in either combination. Both sides may share an affiliation.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_found"
+      ],
+      "pages": [
+        469
       ],
       "context": "historical_boxed_rules"
     },
@@ -42050,6 +45060,77 @@
       }
     },
     {
+      "id": "m.legacy_box_raid_entry",
+      "label": "Activate an arriving boxed defender",
+      "timing": "On activation of a ready reserve card.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Place the unit as close to its own card as possible, outside one inch of enemies.",
+      "check": null,
+      "effect": "The placed unit joins the defending crew for the rest of the game and can take its two ordinary actions immediately.",
+      "exceptions": [
+        "The source does not define what happens when there is no eligible location."
+      ],
+      "refs": [
+        "m.legacy_box_raid_wave",
+        "t.activation"
+      ],
+      "pages": [
+        479
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_raid_objective",
+      "label": "Resolve the three boxed raider objectives",
+      "timing": "Generate after defensive deployment; apply on relevant casualties and action ends.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "For the second result the attacker secretly records one member of the defending crew.",
+      "check": "D3 selects one of three tasks.",
+      "effect": "On one award an additional point per enemy deputy and two for the commander. On two reveal the target on its removal: one extra point or two if removed by a contact attack or finish action. On three an attacker that inflicted an injury on a defender leaves on ending an action within one inch of the far short edge and scores one extra. Stop all special objective points after attacking cohesion fails. Ordinary casualty points continue.",
+      "exceptions": [
+        "The injury condition is broader than serious injury. The exit uses the opposite short edge specifically."
+      ],
+      "refs": [
+        "m.legacy_box_casualty_points",
+        "m.legacy_box_ending",
+        "t.battlefield_exit"
+      ],
+      "pages": [
+        478,
+        479
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_raid_wave",
+      "label": "Select boxed reserves by individual arrival rolls",
+      "timing": "Each end phase of the fourth encounter, including the first.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Test every waiting defender separately. Defender chooses the lateral position of each arriving unit’s card.",
+      "check": "D6 plus current round reaches seven. On success roll another D6 for edge.",
+      "effect": "Place the short end of that unit’s card against the indicated edge. Its arrival card gets a ready marker in the next priority phase. Edge faces are one west, two or three north, four or five south, and six east in printed orientation.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_raid_entry",
+        "t.reserve_pool"
+      ],
+      "pages": [
+        478,
+        479
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
       "id": "m.legacy_box_rally",
       "label": "Rally nearby panicked allies with separate tests",
       "timing": "When an active commander takes this basic action.",
@@ -42058,7 +45139,7 @@
         "Use the historical boxed roster format."
       ],
       "choice": null,
-      "check": null,
+      "check": "Make a separate composure check for each eligible panicked ally.",
       "effect": "Each panicked ally within eight inches tests its own composure. Clear panic for every ally that passes.",
       "exceptions": [],
       "refs": [
@@ -42079,7 +45160,7 @@
         "Use the historical boxed roster format."
       ],
       "choice": null,
-      "check": null,
+      "check": "A 6 on one D6 removes one minor injury.",
       "effect": "Roll one die. On six remove one minor injury.",
       "exceptions": [],
       "refs": [
@@ -42109,6 +45190,201 @@
       ],
       "pages": [
         470
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_scenario_rules",
+      "label": "Retrieve the historical encounter procedures",
+      "timing": "After selecting one of the six encounters.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Return its setup, battle, score and closure rules in the printed scenario order. The common victory-grade rule is applied after adding all points. The two shared activation rules are invoked with the boxed conditions identified by their entries.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_box_encounter",
+        "m.legacy_box_layout",
+        "m.legacy_box_result"
+      ],
+      "pages": [
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        485
+      ],
+      "context": "historical_boxed_rules",
+      "parameters": {
+        "boxed_1": {
+          "setup": [
+            "m.legacy_box_diagram",
+            "m.legacy_box_zone",
+            "m.legacy_box_crew",
+            "m.legacy_box_card_deck",
+            "m.legacy_box_hands",
+            "m.legacy_box_deploy"
+          ],
+          "during": [],
+          "score": [
+            "m.legacy_box_casualty_points"
+          ],
+          "end": [
+            "m.legacy_box_ending",
+            "m.legacy_box_result"
+          ]
+        },
+        "boxed_2": {
+          "setup": [
+            "m.legacy_box_diagram",
+            "m.legacy_box_zone",
+            "m.legacy_box_crew",
+            "m.legacy_box_card_deck",
+            "m.legacy_box_hands",
+            "m.legacy_box_deploy",
+            "m.legacy_box_ambush_groups"
+          ],
+          "during": [
+            "m.ambush_limit"
+          ],
+          "score": [
+            "m.legacy_box_casualty_points"
+          ],
+          "end": [
+            "m.legacy_box_ending",
+            "m.legacy_box_result"
+          ]
+        },
+        "boxed_3": {
+          "setup": [
+            "m.legacy_box_diagram",
+            "m.legacy_box_crew",
+            "m.legacy_box_card_deck",
+            "m.legacy_box_hands",
+            "m.legacy_box_deploy",
+            "m.legacy_box_loot_sites",
+            "m.legacy_box_loot_deploy"
+          ],
+          "during": [
+            "m.isolation_event"
+          ],
+          "score": [
+            "m.legacy_box_casualty_points",
+            "m.legacy_box_loot_score"
+          ],
+          "end": [
+            "m.legacy_box_ending",
+            "m.legacy_box_result"
+          ]
+        },
+        "boxed_4": {
+          "setup": [
+            "m.legacy_box_diagram",
+            "m.legacy_box_zone",
+            "m.legacy_box_crew",
+            "m.legacy_box_card_deck",
+            "m.legacy_box_hands",
+            "m.legacy_box_deploy",
+            "m.legacy_box_raid_objective"
+          ],
+          "during": [
+            "m.legacy_box_raid_wave",
+            "m.legacy_box_raid_entry",
+            "m.legacy_box_defender_cohesion"
+          ],
+          "score": [
+            "m.legacy_box_casualty_points",
+            "m.legacy_box_raid_objective"
+          ],
+          "end": [
+            "m.legacy_box_ending",
+            "m.legacy_box_result"
+          ]
+        },
+        "boxed_5": {
+          "setup": [
+            "m.legacy_box_diagram",
+            "m.legacy_box_crew",
+            "m.legacy_box_card_deck",
+            "m.legacy_box_hands",
+            "m.legacy_box_deploy",
+            "m.legacy_box_patrol_deploy"
+          ],
+          "during": [
+            "m.legacy_box_patrol_draw",
+            "m.legacy_box_patrol_step",
+            "m.legacy_box_patrol_sweep",
+            "m.legacy_box_patrol_alert",
+            "m.legacy_box_patrol_wave",
+            "m.legacy_box_patrol_objective",
+            "m.legacy_box_defender_cohesion"
+          ],
+          "score": [
+            "m.legacy_box_casualty_points",
+            "m.legacy_box_patrol_objective"
+          ],
+          "end": [
+            "m.legacy_box_ending",
+            "m.legacy_box_result"
+          ]
+        },
+        "boxed_6": {
+          "setup": [
+            "m.legacy_box_diagram",
+            "m.legacy_box_zone",
+            "m.legacy_box_crew",
+            "m.legacy_box_card_deck",
+            "m.legacy_box_hands",
+            "m.legacy_box_deploy",
+            "m.legacy_box_sealed_cache"
+          ],
+          "during": [
+            "m.legacy_box_sealed_cache"
+          ],
+          "score": [
+            "m.legacy_box_casualty_points",
+            "m.legacy_box_sealed_cache"
+          ],
+          "end": [
+            "m.legacy_box_ending",
+            "m.legacy_box_result"
+          ]
+        }
+      }
+    },
+    {
+      "id": "m.legacy_box_sealed_cache",
+      "label": "Prepare, open and score boxed concealed containers",
+      "timing": "During sixth-encounter setup, an opening action or post-battle scoring.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Defender secretly assigns contents and places all five within its own zone at least four inches from every edge. It may not subsequently inspect them.",
+      "check": null,
+      "effect": "Prepare three ammunition containers, one empty and one blank containing a circular trap. Only attackers may attempt to open. Reveal preassigned contents instead of rolling. An exposed trap triggers immediately and is removed. At closure inspect unopened containers and award three to each side for each ammunition cache within six inches of its own edge. Add one per opposing casualty.",
+      "exceptions": [
+        "The check requires the designated side edge, not the nearest edge of any kind."
+      ],
+      "refs": [
+        "m.legacy_box_casualty_points",
+        "m.legacy_box_diagram",
+        "t.objective_container"
+      ],
+      "pages": [
+        484,
+        485
       ],
       "context": "historical_boxed_rules"
     },
@@ -42242,7 +45518,7 @@
         "Use the historical boxed roster format."
       ],
       "choice": null,
-      "check": null,
+      "check": "After a ranged hit the bearer tests composure.",
       "effect": "Test composure. Passing prevents suppression from the hit.",
       "exceptions": [],
       "refs": [
@@ -42250,6 +45526,33 @@
       ],
       "pages": [
         487
+      ],
+      "context": "historical_boxed_rules"
+    },
+    {
+      "id": "m.legacy_box_zone",
+      "label": "Read the historical shaded deployment areas",
+      "timing": "When validating a proposed position.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the specified historical enclosed-board encounter."
+      ],
+      "choice": "Use the deployment zone assigned by the encounter.",
+      "check": null,
+      "effect": "Test each point against its zone rectangles in diagram coordinates. Encounter one uses opposing edge strips; two combines four outside attacker rectangles with a central defender zone; four uses opposite corner tiles; six fixes the attacking upper and defending lower bands.",
+      "exceptions": [
+        "The map shows colored boundaries. These coordinates are a tracing; measure a physical miniature’s full base when the text requires complete containment."
+      ],
+      "refs": [
+        "m.legacy_box_diagram",
+        "m.legacy_box_deploy",
+        "t.board_tile"
+      ],
+      "pages": [
+        473,
+        474,
+        478,
+        484
       ],
       "context": "historical_boxed_rules"
     },
@@ -42262,7 +45565,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "Each side decides whether to purchase advances and, afterward, whether to hire.",
-      "check": null,
+      "check": "Compare ratings. For an advancement tie, roll off and let the winner choose the order.",
       "effect": "In each purchasing round the higher-rated interested roster finishes before the lower-rated one. When both want advances at equal ratings, the roll-off winner chooses first or second.",
       "exceptions": [
         "The hiring paragraph repeats higher-rating priority but gives no express procedure for equal ratings."
@@ -42275,6 +45578,197 @@
         443
       ],
       "context": "historical_area_campaign"
+    },
+    {
+      "id": "m.legacy_captive_deploy",
+      "label": "Place captives and sentries",
+      "timing": "At deployment.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the indicated historical encounter."
+      ],
+      "choice": "The defender chooses a room sealed by doors or a raised platform as near the centre as possible.",
+      "check": null,
+      "effect": "Put all captives inside it within two inches of each other. Place sentries anywhere outside it, at least eight inches from each other.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_captive_setup"
+      ],
+      "pages": [
+        463
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_captive_escape",
+      "label": "Remove an escaping captive",
+      "timing": "During the end phase.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the indicated historical encounter."
+      ],
+      "choice": "A captive may leave while within one inch of any board edge and free of engagement.",
+      "check": null,
+      "effect": "Remove the exiting captive and record an escape.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_captive_result"
+      ],
+      "pages": [
+        463
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_captive_locks",
+      "label": "Set captive armament and door states",
+      "timing": "Before the first activation.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the indicated historical encounter."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "Captives start with the basic rear-attack knife as their only weapon regardless of their cards. Lock all doors except one door leading to the captive room on an enclosed board. That door starts unlocked.",
+      "exceptions": [],
+      "refs": [
+        "m.profile_catalogue_rear_contact_penetration",
+        "m.legacy_captive_setup"
+      ],
+      "pages": [
+        463
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_captive_reserves",
+      "label": "Bring in the remaining sentries",
+      "timing": "At the start of the end phase in the alarm round and each later round.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the indicated historical encounter."
+      ],
+      "choice": null,
+      "check": "Draw D3 random remaining defenders.",
+      "effect": "Draw D3 random defenders from reserve and bring them in. Continue each round until the entire roster has arrived.",
+      "exceptions": [],
+      "refs": [
+        "m.alarm_reserves",
+        "m.legacy_captive_setup"
+      ],
+      "pages": [
+        463
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_captive_result",
+      "label": "End the historical captive escape",
+      "timing": "As soon as one roster has no members left on the board.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the indicated historical encounter."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "In independent play at least two escapes win for the attacker. Otherwise the defender wins.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_captive_escape"
+      ],
+      "pages": [
+        464
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_captive_rewards",
+      "label": "Award historical captive escape rewards",
+      "timing": "After a campaign encounter.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the indicated historical encounter."
+      ],
+      "choice": null,
+      "check": "Roll D3 for all escaping and D3+1 for at most one escaping when the respective clause applies.",
+      "effect": "Give every participant one experience. Each escaped captive gains two extra experience. Defenders earn experience for each captive they remove. Each roster gains one standing. Attacker gains two extra standing per escape, plus D3 if every captive escapes. If at most one escapes, defender adds D3+1 standing.",
+      "exceptions": [
+        "The historical paragraph does not specify an amount per defending removal. Keep that part unresolved unless the participants supply a ruling."
+      ],
+      "refs": [
+        "m.legacy_captive_result"
+      ],
+      "pages": [
+        464
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_captive_roles",
+      "label": "Assign roles in a historical asymmetric battle",
+      "timing": "Before the escape from custody, wall assault or edge escape.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the indicated historical encounter."
+      ],
+      "choice": null,
+      "check": "In independent play, roll off for the choice of role.",
+      "effect": "In campaign play the roster choosing the encounter attacks. In independent play roll off and let the winner choose which role to take.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_scenario"
+      ],
+      "pages": [
+        463,
+        466,
+        468
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_captive_scavenge",
+      "label": "Claim a door code or captured weapon",
+      "timing": "Immediately after a captive removes a defender in close combat.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the indicated historical encounter."
+      ],
+      "choice": null,
+      "check": "Roll D6 after the qualifying removal. The two bands are 1–3 and 4–6.",
+      "effect": "Roll a die. On 1–3 obtain a code to unlock one locked door and discard it after use. On 4–6 the captive may take one of that defender’s weapons for the rest of the encounter.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_captive_locks"
+      ],
+      "pages": [
+        463
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_captive_setup",
+      "label": "Prepare the encounter for escaping captives",
+      "timing": "Before deployment.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the indicated historical encounter."
+      ],
+      "choice": "The defender sets up the holding facility on either board format. An enclosed board is recommended. The attacker may choose up to three cards. The defender draws two at random and cannot play them before the alarm.",
+      "check": "Roll D3+2 for the ordinary attacker crew size and randomly draw both crews. Draw two random defender cards.",
+      "effect": "Randomly draw D3+2 attackers as captives, then five defending sentries. Set aside the remaining defenders as random reserves. Use the ordinary stealth and defender home-ground rules.",
+      "exceptions": [
+        "In a campaign the manager may use previously sold captives instead of the random attacker draw. Another player or the manager can defend. The manager may use special sentries, including improved detection. Multiple attackers may deploy in separate cells as rivals, or sold captives from multiple rosters may cooperate in a campaign finale."
+      ],
+      "refs": [
+        "m.crew_sample",
+        "m.home_cohesion",
+        "m.home_rally",
+        "m.alarm_reserves"
+      ],
+      "pages": [
+        463
+      ],
+      "context": "historical_refereed_campaign"
     },
     {
       "id": "m.legacy_chosen_upgrade",
@@ -42305,7 +45799,7 @@
     {
       "id": "m.legacy_cycle_income",
       "label": "Collect historical area income",
-      "timing": "At the opening of each cycle after the first.",
+      "timing": "Once per cycle after the first. Page 437 uses cycle start. Page 447 uses the income step after the roster’s first battle of the cycle.",
       "actor": "t.participant",
       "conditions": [
         "The participants are using the superseded area campaign."
@@ -42314,7 +45808,8 @@
       "check": null,
       "effect": "Collect once for the cycle. Base income in currency units equals ten times the roster’s current area size.",
       "exceptions": [
-        "Apply any special territory or other effect modifying this base award."
+        "Apply any special territory or other effect modifying this base award.",
+        "Use one of the two stated timings consistently. Record collection for the cycle so the same roster receives the award only once."
       ],
       "refs": [
         "t.territory",
@@ -42323,7 +45818,8 @@
       ],
       "pages": [
         436,
-        437
+        437,
+        447
       ],
       "context": "historical_area_campaign"
     },
@@ -42417,7 +45913,7 @@
         "Use the historical encounter played in darkness."
       ],
       "choice": "Choose crews using unrestricted custom selection. Use either standard board format.",
-      "check": null,
+      "check": "Draw two general cards at random per side, then compare the starting crew values for extra selections.",
       "effect": "Use the historical layout and deployment steps. Each side draws two random general tactical cards. The cheaper participating force may select one extra card per full 100 currency difference. Apply the isolated-activation hazard throughout.",
       "exceptions": [],
       "refs": [
@@ -42457,6 +45953,29 @@
       "context": "historical_refereed_campaign"
     },
     {
+      "id": "m.legacy_edge_setup",
+      "label": "Prepare a historical board-edge escape",
+      "pages": [
+        468
+      ],
+      "actor": "t.participant",
+      "timing": "Before the battle.",
+      "conditions": [
+        "Use the historical board-edge escape."
+      ],
+      "choice": "Either board format can be used. The layout note suggests channelling movement toward distinct exits.",
+      "check": null,
+      "effect": "Use historical board setup and opposing-edge deployment with chosen crews. Attackers leave by the opposite edge, nearest the defending deployment area. Tunnels or gaps between impassable features can define the exits.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_setup_layout",
+        "m.legacy_setup_deploy",
+        "m.crew_choose",
+        "m.legacy_captive_roles"
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
       "id": "m.legacy_event_11",
       "label": "Change area and regenerate special sites",
       "timing": "For each roster at cycle start.",
@@ -42465,7 +45984,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Change area by 2D6−7, then roll D6 for each original site and D3 for the number of new random sites.",
       "effect": "Roll two dice and change area by their sum minus seven. Roll one die separately for every owned special site and remove each rolling six. Roll D3 and generate that many new random sites.",
       "exceptions": [],
       "refs": [
@@ -42486,7 +46005,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Each battle, roll 2D6. On 7+ activate the board effect. For an enclosed board draw D3+1 tiles randomly.",
       "effect": "On a two-die sum of seven or higher, affect ground level on an open board or D3+1 randomly selected tiles on an enclosed board. Members on an affected surface lose one resistance while there. An incapacitated member on that surface is removed.",
       "exceptions": [],
       "refs": [
@@ -42506,7 +46025,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "At each battle start a sum of 7+ on 2D6 enables the restrictions.",
       "effect": "On a two-die sum of seven or higher, limit visibility to 24 inches, apply minus one to all ranged hit rolls and allow at most one ordinary move action per activation. Breathing equipment exempts its wearer from the move limit.",
       "exceptions": [],
       "refs": [
@@ -42546,7 +46065,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "Each roster may sell weapons and gear to cover the demand and may choose whether to pay.",
-      "check": null,
+      "check": "Roll 3D6 once and multiply by twenty for the common levy.",
       "effect": "The demand is twenty times a three-die sum. Mark any roster that declines or cannot pay. It cannot buy weapons or personal equipment, recruit members or contract hires. An unmarked roster facing a marked opponent draws one extra general tactical card in addition to encounter allowances.",
       "exceptions": [],
       "refs": [
@@ -42586,7 +46105,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Roll D6 each round. While lit, 6 starts darkness. While dark, 4+ restores lighting.",
       "effect": "While lit, activate the historical darkness rules on a roll of six. While dark, restore lighting on four or higher. Roll again each later round using its current lighting state.",
       "exceptions": [],
       "refs": [
@@ -42606,7 +46125,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Select the affected equipment category by the listed 2D6 bands.",
       "effect": "Roll two dice. The categories are contact weapons and sidearms on 2–3, basic ranged on 4–5, special ranged on 6–7, heavy ranged on 8–9, thrown weapons on 10, armour and fields on 11, and gear and prestige goods on 12. In that category apply rarity 10+, disallow founding-list purchases and sell to the market for double listed price.",
       "exceptions": [],
       "refs": [
@@ -42647,7 +46166,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "On six the member misses this game and returns afterward. The participant may instead retain the member and mark them through cycle end.",
-      "check": null,
+      "check": "Roll D6 separately for each member before selecting the crew. Only a 6 forces a decision.",
       "effect": "If a marked member is removed by an enemy in close combat, the enemy immediately captures them. Allow a rescue attempt as usual. If it fails or is declined, the holder may sell the captive for full recorded value.",
       "exceptions": [],
       "refs": [
@@ -42689,7 +46208,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Reroll each successful supply check.",
       "effect": "Reroll successful supply checks. Remove the abundant property from every weapon that had it. Give scarce supply to each weapon that initially lacked abundant supply, retaining any existing scarce property.",
       "exceptions": [],
       "refs": [
@@ -42709,7 +46228,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "When that member participates, the opponent may generate and field a tracker without paying.",
-      "check": null,
+      "check": "Randomly draw one member from each roster at cycle start.",
       "effect": "The tracker pursues that member and may only make ranged attacks against that member.",
       "exceptions": [],
       "refs": [
@@ -42729,7 +46248,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Roll D6 for a recovering member after missing a game. On 4+ clear recovery.",
       "effect": "Roll a die. On four or more clear recovery for the next game. Otherwise keep the recovery mark.",
       "exceptions": [],
       "refs": [
@@ -42769,7 +46288,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "Up to one line member of the roster may take this duty.",
-      "check": null,
+      "check": "Roll D6 for the risk and another D6 for pay. A 6 on the risk roll also calls for a lasting injury check.",
       "effect": "Roll a die to check for injury, and a separate die for income. Earn ten times the pay die. On a six on the injury die also roll for a lasting injury.",
       "exceptions": [],
       "refs": [
@@ -42829,7 +46348,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "Randomly select D3 members from each crew and roll a command test separately for each.",
-      "check": null,
+      "check": "Draw D3 members at random per crew. Each takes a command test, and resolve later allows recovery.",
       "effect": "Each failure applies the confusion condition. Use its ordinary action procedure. Once a member clears it through a resolve test this event does not reapply it to that member for this battle.",
       "exceptions": [],
       "refs": [
@@ -42850,7 +46369,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Use the common 2D6 category table for the affected market category.",
       "effect": "Use the same two-die category bands as the shortage event. Reduce rarity by two and charge half listed price for items in the selected market category.",
       "exceptions": [],
       "refs": [
@@ -42871,7 +46390,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "A line member may perform the duty. The roster may also submit a claim for an eligible deceased member.",
-      "check": null,
+      "check": "Roll D6 for an optional claim, then a fresh D6 for the payment or fine.",
       "effect": "The duty earns ten currency. For a claim roll a die. On 1–5 gain ten times a fresh die. On 6 pay a fine of ten times a fresh die.",
       "exceptions": [],
       "refs": [
@@ -42891,7 +46410,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "A commander may spend a duty on a morale benefit.",
-      "check": null,
+      "check": "For early recovery roll D6 per eligible member. For the optional commander duty roll a separate D6.",
       "effect": "All rosters get the early-recovery benefit. If the roster already has the support member, each qualifying recovery die succeeds on 5 or 6. Otherwise it succeeds on 6. For the commander’s duty, roll a die. On 6 apply minus two to all collective morale tests in the roster’s next game.",
       "exceptions": [],
       "refs": [
@@ -42932,7 +46451,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Draw two distinct participating affiliations. For a qualifying win, roll D6 for currency.",
       "effect": "When a roster from one selected affiliation defeats a roster from the other, gain two extra standing and ten times one die in currency.",
       "exceptions": [],
       "refs": [
@@ -42973,7 +46492,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "The winning roster chooses D3+1 market items costing at most 250 currency combined.",
-      "check": null,
+      "check": "Compare standing gains and then rating. Roll D3+1 for the number of free items.",
       "effect": "Compare increases in standing. On a tie, higher rating wins. Give the selected items free without rarity checks.",
       "exceptions": [
         "If rating also ties the source supplies no further tiebreaker."
@@ -43035,7 +46554,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "Choose this provider instead of the ordinary providers.",
-      "check": null,
+      "check": "Roll D6 on the alternative treatment table.",
       "effect": "Pay nothing and roll one die. On 1 the member survives and enters recovery. On 2–5 fully heal the member and add one each to strength, resistance and reserve for their next battle. On 6 remove the member and bar this roster from using this provider again this cycle.",
       "exceptions": [],
       "refs": [
@@ -43055,7 +46574,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "Each participant may offer one trainee or line member.",
-      "check": null,
+      "check": "Test ranged accuracy, contact accuracy and reflex. Roll a die against strength and another against resistance, treating 6 as failure. Roll 2D6 for survivor experience.",
       "effect": "Test ranged accuracy, contact accuracy and reflex. Roll a separate die for strength and resistance, failing each on six or a result greater than that rating. Inflict one strength-four, damage-one hit per failed test and treat incapacitating injury dice as removals. A survivor after lasting injuries gains 2D6 experience. If all five tests passed, remove the member and award their recorded value.",
       "exceptions": [],
       "refs": [
@@ -43075,7 +46594,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Apply −1 to composure dice and measure three inches to the panicked member.",
       "effect": "Apply minus one to all composure rolls. Within three inches of a panicked member, members cannot benefit from command-group skills or join the group activation of a commander or deputy.",
       "exceptions": [],
       "refs": [
@@ -43095,7 +46614,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Randomly select one member of each crew and test resolve. On success draw one temporary ability by D6.",
       "effect": "Randomly select one member per crew and test resolve. On failure worsen command and composure by two for the game. On success roll on the six-result temporary ability table and retain the result for this game.",
       "exceptions": [],
       "refs": [
@@ -43116,7 +46635,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "Another roster’s commander may spend a duty to report information.",
-      "check": null,
+      "check": "Rank rosters by rating, then standing. Another roster’s reporting commander tests reasoning and rolls 2D6 for pay on success.",
       "effect": "Use highest rating, breaking ties by higher standing. Halve that roster’s income from special sites and the area-work duty. A reporting commander who passes a reasoning test earns ten times two dice in currency.",
       "exceptions": [
         "Equal rating and standing leave the investigated roster unresolved. No rounding direction is given for odd income."
@@ -43138,7 +46657,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Draw D3+1 members randomly per roster. Roll D6 against each selected member’s resistance. A 6 always fails.",
       "effect": "Suspend the recruitment, standing-income and risk-income sites, including noncurrency benefits. Randomly select D3+1 members per roster, rolling separately for each. If the die exceeds resistance or shows six, the member cannot participate this cycle.",
       "exceptions": [],
       "refs": [
@@ -43184,7 +46703,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": null,
-      "check": null,
+      "check": "Generate two more results on the event table.",
       "effect": "Generate two more results on the same table and apply both to the cycle. A further instruction to generate two events adds two draws in place of that result.",
       "exceptions": [],
       "refs": [
@@ -43205,7 +46724,7 @@
         "Use the optional historical campaign event table. This event is active for the selected cycle."
       ],
       "choice": "Omit the optional event, choose a result, or generate one result with two ordered six-sided dice.",
-      "check": null,
+      "check": "For a random event roll D66, reading the first die as tens and the second as units.",
       "effect": "The first face supplies the tens digit and the second supplies the units digit. Apply the matching historical event for the duration of the cycle.",
       "exceptions": [],
       "refs": [
@@ -43251,6 +46770,165 @@
         459,
         460,
         461
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_exit_cards",
+      "label": "Select asymmetric hands in the historical edge encounters",
+      "pages": [
+        467,
+        468
+      ],
+      "actor": "t.participant",
+      "timing": "During prebattle card selection.",
+      "conditions": [
+        "Use the historical wall assault or board-edge escape."
+      ],
+      "choice": "The attacker may choose two cards. The defender shuffles and draws two at random. The lower-value side may choose extra cards.",
+      "check": "Compare the two crew values. Count complete hundreds of difference.",
+      "effect": "Allow the cheaper crew one additional chosen card per complete hundred of difference in participating member values.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_exit_result"
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_exit_experience",
+      "label": "Settle campaign experience from a historical edge departure",
+      "pages": [
+        467,
+        468
+      ],
+      "actor": "t.participant",
+      "timing": "After the battle when playing a campaign.",
+      "conditions": [
+        "Use the historical wall assault or board-edge escape."
+      ],
+      "choice": null,
+      "check": "In the wall assault roll D3 separately for each escaped attacker.",
+      "effect": "All participants earn one experience. Add the individual die to each escaping attacker’s award in the wall assault. In the board-edge escape the additional award is one per escaping attacker.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_exit_unit",
+        "m.crossing_experience"
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_exit_moderation",
+      "label": "Configure optional moderator opposition at the wall or exits",
+      "pages": [
+        466,
+        468
+      ],
+      "actor": "t.participant",
+      "timing": "While constructing a moderated encounter.",
+      "conditions": [
+        "Use the historical wall assault or board-edge escape."
+      ],
+      "choice": "For the assault, the moderator can build the defending roster and add fixed defence or thermal, fragmentation and gas hazard markers in the sparse strip. For the escape, the moderator can combine sentries in cover, fixed defences, patrols, reserves, guard companions and the stealth rules.",
+      "check": null,
+      "effect": "With two or more attacking rosters the assault may use multiple gates or separate wall boards, with competing attackers racing to exit. In the moderated escape, provide at least three guarded exit points. The attackers can approach or clear a route while the alarm is inactive.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_wall_layout",
+        "m.legacy_edge_setup",
+        "m.harvest_defences",
+        "m.companion_profile_guard",
+        "m.alarm_transition",
+        "m.alarm_reserves"
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_exit_pressure",
+      "label": "Test an attacker who fails to approach the escape area",
+      "pages": [
+        468
+      ],
+      "actor": "t.participant",
+      "timing": "When each attacking unit ends its activation.",
+      "conditions": [
+        "Use the historical board-edge escape."
+      ],
+      "choice": null,
+      "check": "Compare the unit’s starting and ending distances from the escape area. If it did not finish strictly closer, test for panic using the ordinary nearby-friendly-casualty procedure.",
+      "effect": "Apply ordinary composure, nearby support, immunity and panic consequences. No actual casualty is required to trigger this test.",
+      "exceptions": [],
+      "refs": [
+        "m.panic_nearby",
+        "m.panic_trigger",
+        "m.distance"
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_exit_result",
+      "label": "Resolve the historical wall and edge escape winner",
+      "pages": [
+        467,
+        468
+      ],
+      "actor": "t.participant",
+      "timing": "At round end.",
+      "conditions": [
+        "Use the historical wall assault or board-edge escape."
+      ],
+      "choice": null,
+      "check": null,
+      "effect": "An empty board presence for either side ends the battle. The attacker wins with three or more attackers removed through the designated edge. All smaller counts give the defender the win.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_exit_unit"
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_exit_standing",
+      "label": "Settle historical wall and escape standing",
+      "pages": [
+        467,
+        468
+      ],
+      "actor": "t.participant",
+      "timing": "During campaign settlement after either encounter.",
+      "conditions": [
+        "Use the historical wall assault or board-edge escape."
+      ],
+      "choice": null,
+      "check": "In the wall assault roll D6 for the defender if no attacker crossed the wall, or D3 if attackers crossed but nobody escaped. In the board-edge escape roll D3 for the defender only if no attacker escaped.",
+      "effect": "For the wall assault grant the attacker one standing per member that both crossed and left. For the board-edge escape grant one standing per departure. In either encounter the lower-rated roster adds one per full hundred of roster rating difference. Independently deduct one from each side that failed collective morale.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_exit_result",
+        "m.legacy_exit_unit",
+        "t.standing_score"
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_exit_unit",
+      "label": "Set an attacker aside at the defending edge",
+      "pages": [
+        466,
+        468
+      ],
+      "actor": "t.participant",
+      "timing": "At the beginning of the final phase.",
+      "conditions": [
+        "Use the historical wall assault or board-edge escape."
+      ],
+      "choice": "An attacker touching the defending edge may leave or stay.",
+      "check": "In the historical edge escape only, an engaged attacker must first pass its reflex check.",
+      "effect": "Remove a departing attacker without recording a casualty. During the wall assault set the attacker aside for income and exclude it from the side’s starting crew size for morale tests.",
+      "exceptions": [],
+      "refs": [
+        "m.characteristic_check",
+        "m.side_morale_test",
+        "m.legacy_exit_result",
+        "m.legacy_wall_income"
       ],
       "context": "historical_refereed_campaign"
     },
@@ -43371,7 +47049,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": null,
-      "check": null,
+      "check": "A roster below the highest participating standing rolls two dice for collective morale and retains the lower.",
       "effect": "A side below the highest participating standing rolls two dice and keeps the lower face for its test. Each side tied for highest uses the ordinary die.",
       "exceptions": [],
       "refs": [
@@ -43516,6 +47194,57 @@
       "context": "historical_area_campaign"
     },
     {
+      "id": "m.legacy_hunt_experience",
+      "label": "Award experience for the historical creature hunt",
+      "timing": "After a campaign hunt.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the indicated historical encounter."
+      ],
+      "choice": null,
+      "check": "Roll D6 for the final hit and D3 per eligible moderated creature removal.",
+      "effect": "Award participation experience. Add one if the member destroyed a stationary hazard marker. The member landing the killing blow on the main creature gains D6 experience. In a moderated hunt award D3 experience for removing a creature.",
+      "exceptions": [
+        "The source omits the amount of the participation award. Track known bonuses separately pending a local ruling."
+      ],
+      "refs": [
+        "m.hunt_result",
+        "m.hunt_income",
+        "m.hunt_standing"
+      ],
+      "pages": [
+        465
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_hunt_setup",
+      "label": "Prepare the historical creature hunt",
+      "timing": "During setup and deployment.",
+      "actor": "t.participant",
+      "conditions": [
+        "Use the indicated historical encounter."
+      ],
+      "choice": null,
+      "check": "Randomly draw D3+7 crew members per side and compare crew values for extra card selections.",
+      "effect": "Use either historical board layout, random crews of D3+7 per side and ordinary historical deployment. Each side may choose two general cards and the cheaper crew may select one additional card per full hundred difference. Apply the historical hunt’s marker, emergence, profile and behaviour rules.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_setup_layout",
+        "m.legacy_setup_deploy",
+        "m.hunt_profile",
+        "m.hunt_emergence",
+        "m.hunt_marker_injury",
+        "m.hunt_marker_target",
+        "m.hunt_behaviour",
+        "m.hunt_moderator"
+      ],
+      "pages": [
+        465
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
       "id": "m.legacy_interregion_battle",
       "label": "Check a historical battle across regions",
       "timing": "When selecting an opponent and settling campaign rewards.",
@@ -43548,7 +47277,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "Roll two six-sided dice. Select a legal improvement from the indicated pair.",
-      "check": null,
+      "check": "Roll 2D6 for the improvement band and check the applicable profile caps before accepting a choice.",
       "effect": "Reset experience to zero. On 2 or 12 promote to specialist. On 3–4 improve contact or ranged accuracy and add 5 value. On 5–6 improve strength or resistance and add 30. On 7 improve movement or reflex and add 10. On 8–9 improve resolve or reasoning and add 20. On 10–11 improve command or composure and add 10.",
       "exceptions": [
         "The editorial alternative exchanges the rating choices on 3–4 and 8–9 while keeping their printed value columns. If both options have reached their caps, promote to specialist. A specialist retains ordinary equipment permissions and uses the specialist access list and chosen advances."
@@ -43571,7 +47300,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "If above the rating threshold, retire members and keep their cards with advancement counts.",
-      "check": null,
+      "check": "Unless holding the prior title, roll D6 for area loss. Compare the original and reduced ratings with the applicable threshold.",
       "effect": "A regional title holder keeps its area. Every other returning roster loses one die of area, to a minimum of one. A roster above 2,000 rating, or above 3,000 for the prior title holder, must retire members until strictly below the applicable threshold. A roster exactly at the threshold does not trigger retirement.",
       "exceptions": [],
       "refs": [
@@ -43720,7 +47449,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": null,
-      "check": null,
+      "check": "On a gain check D6 plus the amount gained against 7. On a loss or theft check D6 minus the amount lost against zero.",
       "effect": "For an increase, roll a die and add the increase. On 7 or higher gain a new special site. For a decrease, subtract the amount lost from one die. On zero or less lose a random owned site. For theft, move the same area amount between rosters and apply the subtraction check to transfer a randomly drawn site from the losing roster to the gaining one.",
       "exceptions": [
         "The theft paragraph refers back to the ordinary area-change instructions. It does not explicitly settle whether those separate checks also apply."
@@ -43743,7 +47472,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": null,
-      "check": null,
+      "check": "Roll D6 and multiply by ten.",
       "effect": "Roll one die and add ten times its face to reserve currency immediately.",
       "exceptions": [],
       "refs": [
@@ -43851,7 +47580,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "Each participating buyer may select one item within the resulting availability.",
-      "check": null,
+      "check": "Roll 2D6 once, then add one per full ten standing and the participating officers’ contributions.",
       "effect": "Roll two dice once for all buyers. Add two for the trading commander, one per trading deputy and one per full ten standing. Each item’s rarity must be at most the total. Pay for the chosen items and add them to reserve.",
       "exceptions": [
         "Founding-list items, common market items and ordinary recruits do not require this search."
@@ -43966,7 +47695,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "The designated side chooses the encounter when the table allows.",
-      "check": null,
+      "check": "Roll 2D6 for the selection band. Roll off for the chooser on tied ratings when a choice is allowed.",
       "effect": "Roll two six-sided dice. On 2–3 the higher-rated roster chooses. On 4–6 use the open-board presence encounter. On 7–12 the lower-rated roster chooses. For a tied rating in either choice band, the roll-off winner chooses. If the chosen encounter has opposing roles, the chooser attacks.",
       "exceptions": [
         "A participant whose member is held by the opponent may replace the result with a rescue encounter."
@@ -44020,7 +47749,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "The roll-off winner places one container. The opponent then places one. Each participant rolls a die and may add one more on 4 or higher.",
-      "check": null,
+      "check": "Roll off for first placement. Each side may place another on a separate roll of 4+.",
       "effect": "Every container must be more than six inches from any board edge and more than twelve inches from every previous container.",
       "exceptions": [],
       "refs": [
@@ -44041,7 +47770,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": null,
-      "check": null,
+      "check": "If only one side remains, roll 2D6 plus removed opponents. On 13+ draw a removed opponent randomly, redrawing after a critical casualty.",
       "effect": "Roll two dice and add the number of opposing members removed, including end casualties. On 13 or higher draw a removed enemy at random. Discard critical-injury draws and draw again without replacement. Record the selected captive, owner and holder on the two rosters. The captive cannot play while held.",
       "exceptions": [
         "This printing expressly excludes critical injuries. A draw of an already dead member conflicts with recording a captive and has no explicit resolution."
@@ -44064,7 +47793,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "Roll off. The winner keeps priority or gives it to the opponent. The priority holder chooses a board edge.",
-      "check": null,
+      "check": "Roll off for the choice of opening priority.",
       "effect": "Place the priority holder’s whole crew within twelve inches of its chosen edge. Then place the other whole crew within twelve inches of the opposite edge. Keep this priority for the first round and skip its priority roll.",
       "exceptions": [],
       "refs": [
@@ -44151,7 +47880,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "Defender places first, or roll off for first placement when the encounter has no defender. Alternate placing tiles.",
-      "check": null,
+      "check": "Without a defender, roll off for first tile placement. Measure the shared edge and the total board span.",
       "effect": "After the first tile, at least half of one edge must meet an existing tile. The resulting board may span at most four tiles along either axis. Once three tiles are down, a participant may stop. The opponent may place one final tile.",
       "exceptions": [],
       "refs": [
@@ -44172,7 +47901,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": null,
-      "check": null,
+      "check": "When an own member is sold, roll D6. On 4+ they return with their equipment.",
       "effect": "Receive full member value for each sale. For an own member sold by an opponent, roll one die. On 4–6 the member returns with their equipment. The selling side keeps payment.",
       "exceptions": [],
       "refs": [
@@ -44193,7 +47922,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": null,
-      "check": null,
+      "check": "Roll D66 and use the two faces as ordered digits.",
       "effect": "Roll one die for the tens digit and another for the units. 11–16 resolves m.legacy_site_paired_income. 21–23 resolves m.legacy_site_recruit_income. 24–26 resolves m.legacy_site_worker_income. 31–33 resolves m.legacy_site_ground_arrival. 34–36 resolves m.legacy_site_raised_arrival. 41–43 resolves m.legacy_site_standing_income. 44–46 resolves m.legacy_site_custody_contact. 51–53 resolves m.legacy_site_medical_discount. 54–56 resolves m.legacy_site_search_bonus. 61–63 resolves m.legacy_site_risk_income. 64–66 resolves m.legacy_site_persistent_absence.",
       "exceptions": [],
       "refs": [
@@ -44265,7 +47994,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "Select one available line member or leave the site idle.",
-      "check": null,
+      "check": "Roll 2D6 for an assigned worker. On doubles, make a lasting injury roll.",
       "effect": "Roll two dice for the worker. On doubles roll for a lasting injury and collect nothing. Otherwise collect ten times their sum.",
       "exceptions": [],
       "refs": [
@@ -44286,7 +48015,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "Choose an available line member to work or leave the site idle.",
-      "check": null,
+      "check": "Roll D6 for an assigned worker. After a 1, roll D6 whenever recovery would clear until a 4+ succeeds.",
       "effect": "Roll one die for the worker. On 2–6 collect ten times its face. On 1 collect nothing and mark a special absence. Each time it would clear roll one die. On 1–3 keep the mark and on 4–6 clear it.",
       "exceptions": [],
       "refs": [
@@ -44349,7 +48078,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "Roll up to five dice.",
-      "check": null,
+      "check": "Roll the chosen zero to five D6, discard each 5 or 6 and count the discards.",
       "effect": "Discard faces of five and six. Collect ten times the sum of all remaining faces. Losing three or more dice also removes this site from the roster.",
       "exceptions": [],
       "refs": [
@@ -44412,7 +48141,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "Choose up to three available line members. Captives may fill any of these places.",
-      "check": null,
+      "check": "Roll D6 per assigned worker, distinguishing captives when a 1 is rolled.",
       "effect": "Roll one die per worker. Each 2–6 earns ten times its face. On 1 a line member enters recovery. A captive rolling 1 earns nothing and avoids recovery.",
       "exceptions": [],
       "refs": [
@@ -44433,7 +48162,7 @@
         "The participants are using the superseded area campaign."
       ],
       "choice": "Declare one permitted group before selecting or rolling.",
-      "check": null,
+      "check": "When acquiring randomly, roll D6 within the declared group and reroll skills already owned.",
       "effect": "Commanders, deputies, trainees and specialists use eight historical groups: mobility, physical, contact, concealment, resolve, command, ranged and logistics. Use the roster and rank access list to distinguish primary, secondary and other groups for pricing. Regardless of roster, commanders treat command as primary and deputies as secondary. Apply the purchased selection method, reroll a random skill already owned and record the resulting skill on the member.",
       "exceptions": [
         "The historical page refers to a table below that the compilation does not supply there. For random faces the executable uses the matching eight groups in the general skill table as a fallback. Their historical face order cannot be confirmed from this page."
@@ -44457,7 +48186,7 @@
         "Use the stated optional historical campaign variant."
       ],
       "choice": "The manager divides rosters between sponsored and restricted sides.",
-      "check": null,
+      "check": "Generate one random site per restricted roster.",
       "effect": "Split evenly, assigning an odd extra roster to the restricted side. Each restricted roster starts at ten area with one random special site. Sponsored rosters gain an extra 250 currency at founding. Any two rosters may fight, including those on the same side.",
       "exceptions": [],
       "refs": [
@@ -44560,7 +48289,7 @@
         "Use the stated optional historical campaign variant."
       ],
       "choice": "Generate as many special sites as participating rosters and randomly allocate one to each at founding. At cycle start choose which one to keep if holding more than one.",
-      "check": null,
+      "check": "Deal initial sites randomly. Roll D6 per owned site for additional income, or D6 for the payment after a game without a site.",
       "effect": "Rosters have no area value and cannot perform an area-work duty. Each site adds twenty times a die to its normal benefits. A roster without a site earns ten times a die after each game. A roster earning an area increase instead captures its opponent’s site if any. The winner holds the last remaining site.",
       "exceptions": [
         "The capture rule refers to one opposing site and gives no selection procedure if the opponent holds several. The manager may use permanent hazards or selected cycle events."
@@ -44606,7 +48335,7 @@
         "Use the stated optional historical campaign variant."
       ],
       "choice": null,
-      "check": null,
+      "check": "Roll D6 separately per foregone area point. Roll a random replacement site at each cycle boundary.",
       "effect": "Gain fifty times a separate die per point of area that would be gained, without adding area. Private special sites are unused. At campaign start randomly draw a site whose benefits apply to all rosters. At every cycle end replace it with a fresh random site for the next cycle. Reduce market rarity by two. The manager may associate a cycle event, hazard or custom antagonist with a newly revealed site.",
       "exceptions": [],
       "refs": [
@@ -44649,7 +48378,7 @@
         "Use the stated optional historical campaign variant."
       ],
       "choice": null,
-      "check": null,
+      "check": "Roll D3+1 for the successful attack’s area reduction.",
       "effect": "Subtract D3+1 from the region’s area and reduce its owner’s total accordingly. At zero the attacker claims the region with its three sites and adds ten area to their own total.",
       "exceptions": [],
       "refs": [
@@ -44657,6 +48386,95 @@
       ],
       "pages": [
         456
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_wall_defence",
+      "label": "Apply wall-top cover and firing-opening restrictions",
+      "pages": [
+        466
+      ],
+      "actor": "t.participant",
+      "timing": "When using the top or a protected opening during the battle.",
+      "conditions": [
+        "Use the historical wall assault."
+      ],
+      "choice": "A defender may fight from the top or use an opening directly behind the wall.",
+      "check": null,
+      "effect": "The top provides full cover. A defender using an opening cannot be engaged or attacked with contact weapons. Ranged attacks against that defender take minus three to hit. Its own shots have a twelve-inch limit and cannot use circular-area weapons.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_wall_layout",
+        "m.shot_cover",
+        "m.shot_declare"
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_wall_deploy",
+      "label": "Deploy chosen crews across the historical wall",
+      "pages": [
+        466
+      ],
+      "actor": "t.participant",
+      "timing": "After selecting the crews.",
+      "conditions": [
+        "Use the historical wall assault."
+      ],
+      "choice": "Both participants choose their crews.",
+      "check": null,
+      "effect": "Every attacker must be within six inches of the edge furthest from the wall. The defender places each member on or behind the wall.",
+      "exceptions": [],
+      "refs": [
+        "m.crew_choose",
+        "m.legacy_wall_layout",
+        "m.legacy_captive_roles"
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_wall_income",
+      "label": "Settle winning-side income and area in the historical wall attack",
+      "pages": [
+        467
+      ],
+      "actor": "t.participant",
+      "timing": "After a campaign wall assault.",
+      "conditions": [
+        "Use the historical wall assault."
+      ],
+      "choice": null,
+      "check": "For a defending victory roll D6. For an attacking victory roll D6 separately for every departing attacker and D3 once for the area gain.",
+      "effect": "Multiply the winning side’s income dice by ten. The victorious attacking roster also gains the single D3 result in area.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_exit_result",
+        "m.legacy_exit_unit",
+        "t.territory"
+      ],
+      "context": "historical_refereed_campaign"
+    },
+    {
+      "id": "m.legacy_wall_layout",
+      "label": "Build the three zones of the historical wall encounter",
+      "pages": [
+        466
+      ],
+      "actor": "t.participant",
+      "timing": "Before crew deployment.",
+      "conditions": [
+        "Use the historical wall assault."
+      ],
+      "choice": "Use either board format.",
+      "check": null,
+      "effect": "On an open board put an impassable wall within six inches of one edge, with deployment space behind and a closed locked central gate. Leave a sparsely populated strip twelve inches deep in front. Use the historical setup procedure for the remaining outer area. On a tiled board build a wall of at least three tiles with one connecting tunnel. Lock both ends and seal every other entrance. Follow it with a row of tiles, preferably open, then one or more outer rows using ordinary historical setup. On the tiled layout use either the two breached doors or a connector placed by the passage card. On the open board use the breached gate or the scaling action. All doors and solid barriers blocking tiled wall access have firing openings.",
+      "exceptions": [],
+      "refs": [
+        "m.legacy_setup_layout",
+        "m.scenario_scale_wall",
+        "m.legacy_wall_defence",
+        "m.legacy_captive_roles"
       ],
       "context": "historical_refereed_campaign"
     },

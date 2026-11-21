@@ -1235,5 +1235,29 @@
     "pages": [
       377
     ]
+  },
+  {
+    "rule": "m.quarter_search_destroy",
+    "pages": [
+      376
+    ],
+    "inputs": {
+      "state": "revealed",
+      "is_attacker": true,
+      "base_contact": true,
+      "action_slots": 2,
+      "reasoning": 7,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "state": "destroyed",
+      "permitted": true,
+      "slots_spent": 2,
+      "check_total": 7,
+      "attacker_points_added": 1
+    }
   }
 ]

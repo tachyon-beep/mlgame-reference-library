@@ -98,7 +98,11 @@ def risk_income(*, faces):
     return {"income": 10 * sum(v for v in rolls if v < 5), "lose_site": sum(v >= 5 for v in rolls) >= 3}
 
 
-def persistent_absence(*, event, face, worker, available_line_members=()):
+def persistent_absence(*, event, face=None, worker=None, available_line_members=()):
+    if event == "collect" and worker is None:
+        return {"income": 0, "mark_persistent_absence": False}
+    if not worker:
+        raise ValueError("Identify the worker")
     roll = d6(face)
     if event == "clear_absence":
         return {"worker": worker, "remains_absent": roll < 4}

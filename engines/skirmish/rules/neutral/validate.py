@@ -352,14 +352,24 @@ def check_chapter_reviews(ids):
         complete = status.startswith("Signed off")
         require(reviewer.strip(), f"Missing reviewer for {chapter}")
         seen = set()
+        locations = set()
         for line in path.read_text().splitlines() if path.exists() else ():
             row = json.loads(line, object_pairs_hook=unique_pairs)
             location = f"{chapter} page {row['page']} {row['locator']}"
             require(row['page'] in pages and row['locator'] and row['kind'] and row['rationale'],
                     f"Incomplete source location {location}")
+            identity = row['page'], row['locator']
+            require(identity not in locations, f'Duplicate source location {location}')
+            locations.add(identity)
             seen.add(row['page'])
             targets = set(row.get('ids', ()))
             require(targets <= ids, f"Unknown chapter references at {location}: {targets - ids}")
+            if row.get("exclusion"):
+                require(not targets and row["mechanical"] == row["terminology"] == "not_applicable",
+                        f"An exclusion must be justified separately from a rule mapping at {location}")
+            else:
+                require(row["mechanical"] in {"pass", "source_ambiguity", "pending"}
+                        and row["terminology"] in {"pass", "pending"}, f"Invalid chapter disposition at {location}")
             unresolved = row['mechanical'] == 'pending' or row['terminology'] == 'pending'
             pending += int(unresolved)
             require(targets or row.get('exclusion') or unresolved, f"No disposition at {location}")

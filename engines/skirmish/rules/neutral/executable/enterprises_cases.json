@@ -1708,7 +1708,8 @@
     },
     "expected": {
       "permanent_random_skill_from_contact_or_strength": false,
-      "lasting_injury_rolls": 1
+      "lasting_injury_rolls": 1,
+      "eligible_groups": []
     }
   },
   {
@@ -1723,7 +1724,8 @@
     },
     "expected": {
       "permanent_random_skill_from_contact_or_strength": false,
-      "lasting_injury_rolls": 0
+      "lasting_injury_rolls": 0,
+      "eligible_groups": []
     }
   },
   {
@@ -1738,7 +1740,11 @@
     },
     "expected": {
       "permanent_random_skill_from_contact_or_strength": true,
-      "lasting_injury_rolls": 0
+      "lasting_injury_rolls": 0,
+      "eligible_groups": [
+        "contact",
+        "physical"
+      ]
     }
   },
   {
@@ -1853,6 +1859,92 @@
     "expected": {
       "unresolved": "ace_value_unspecified",
       "multiplier": 10
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c2",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [],
+      "classification": 1,
+      "event": "claim",
+      "roster": "roster_122"
+    },
+    "expected": {
+      "may_claim": false
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c2",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [],
+      "classification": 1,
+      "event": "claim",
+      "roster": "roster_125"
+    },
+    "expected": {
+      "may_claim": false
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c2",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [],
+      "classification": 1,
+      "event": "claim",
+      "roster": "roster_132"
+    },
+    "expected": {
+      "may_claim": false
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c2",
+    "pages": [
+      191
+    ],
+    "inputs": {
+      "controlled": [],
+      "classification": 1,
+      "event": "claim",
+      "roster": "roster_109"
+    },
+    "expected": {
+      "may_claim": true
+    }
+  },
+  {
+    "rule": "m.enterprise_card_c1",
+    "pages": [
+      187,
+      191
+    ],
+    "inputs": {
+      "controlled": [
+        "c1",
+        "c2",
+        "h9"
+      ],
+      "classification": 1,
+      "event": "claim_bounty",
+      "bounty": 75,
+      "power_user": true,
+      "commander_reasoning": 7,
+      "reasoning_faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "payment": 150
     }
   }
 ]

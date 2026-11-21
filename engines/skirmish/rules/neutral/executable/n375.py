@@ -91,7 +91,7 @@ def destroy(*, state, is_attacker, base_contact, action_slots, reasoning=None, d
         if dice is not None:
             raise ValueError("No test without an eligible objective action")
         return {"state": state, "permitted": False, "attacker_points_added": 0}
-    helpers = sum(_distance(gap) <= 2 for gap in friendly_gaps)
+    helpers = sum(_distance(gap) <= 2 for gap in (friendly_gaps or ()))
     total = characteristic("t.reasoning", reasoning, dice, roll_modifier=helpers)
     return {"state": "destroyed" if total["passed"] else state, "permitted": True, "slots_spent": 2,
             "check_total": total["total"], "attacker_points_added": int(total["passed"])}

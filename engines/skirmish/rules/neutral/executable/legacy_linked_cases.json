@@ -144,5 +144,238 @@
     "pages": [
       470
     ]
+  },
+  {
+    "rule": "m.legacy_box_encounter",
+    "inputs": {
+      "face": 1
+    },
+    "expected": {
+      "encounter": "boxed_1",
+      "start_page": 473
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_encounter",
+    "inputs": {
+      "face": 2
+    },
+    "expected": {
+      "encounter": "boxed_2",
+      "start_page": 474
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_encounter",
+    "inputs": {
+      "face": 3
+    },
+    "expected": {
+      "encounter": "boxed_3",
+      "start_page": 475
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_encounter",
+    "inputs": {
+      "face": 4
+    },
+    "expected": {
+      "encounter": "boxed_4",
+      "start_page": 478
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_encounter",
+    "inputs": {
+      "face": 5
+    },
+    "expected": {
+      "encounter": "boxed_5",
+      "start_page": 480
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_encounter",
+    "inputs": {
+      "face": 6
+    },
+    "expected": {
+      "encounter": "boxed_6",
+      "start_page": 484
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_prepare_sides",
+    "inputs": {
+      "builds": [
+        "prepared",
+        "custom"
+      ],
+      "members": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "models": [
+        [
+          "a"
+        ],
+        []
+      ],
+      "cards": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ]
+    },
+    "expected": {
+      "ready": false,
+      "same_affiliation_permitted": true
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_legend",
+    "inputs": {
+      "row": 1,
+      "column": 1
+    },
+    "expected": {
+      "feature": "container"
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_legend",
+    "inputs": {
+      "row": 1,
+      "column": 2
+    },
+    "expected": {
+      "feature": "door_control"
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_legend",
+    "inputs": {
+      "row": 2,
+      "column": 1
+    },
+    "expected": {
+      "feature": "barrier"
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_legend",
+    "inputs": {
+      "row": 2,
+      "column": 2
+    },
+    "expected": {
+      "feature": "barrier"
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_legend",
+    "inputs": {
+      "row": 2,
+      "column": 3
+    },
+    "expected": {
+      "feature": "barrier"
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_legend",
+    "inputs": {
+      "row": 3,
+      "column": 1
+    },
+    "expected": {
+      "feature": "wide_door"
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_legend",
+    "inputs": {
+      "row": 3,
+      "column": 2
+    },
+    "expected": {
+      "feature": "narrow_door"
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_legend",
+    "inputs": {
+      "row": 4,
+      "column": 1
+    },
+    "expected": {
+      "feature": "wall_passage"
+    },
+    "pages": [
+      469
+    ]
+  },
+  {
+    "rule": "m.legacy_box_legend",
+    "inputs": {
+      "row": 4,
+      "column": 2
+    },
+    "expected": {
+      "feature": "stationary_hazard"
+    },
+    "pages": [
+      469
+    ]
   }
 ]

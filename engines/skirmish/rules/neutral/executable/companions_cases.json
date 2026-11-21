@@ -318,8 +318,8 @@
       "extra": {
         "powers": [
           "m.major_displace",
-          "ranged_item_gains_ignition_while_maintained",
-          "all_units_within_12_one_action_remainder_of_round",
+          "m.harvest_ranged_condition",
+          "m.harvest_action_cap",
           "m.ability_force_supply_check",
           "m.ability_induce_panic",
           "m.ability_improve_mobility"
@@ -813,7 +813,7 @@
     "inputs": {
       "face": 3
     },
-    "expected": "all_units_within_12_one_action_remainder_of_round"
+    "expected": "m.harvest_action_cap"
   },
   {
     "rule": "m.companion_guard_glitch",
@@ -914,6 +914,120 @@
     "expected": {
       "broken": true,
       "panic_destination": "owner"
+    }
+  },
+  {
+    "rule": "m.companion_feline_power",
+    "pages": [
+      259
+    ],
+    "inputs": {
+      "face": 2
+    },
+    "expected": "m.harvest_ranged_condition"
+  },
+  {
+    "rule": "m.companion_share_fear",
+    "pages": [
+      258
+    ],
+    "inputs": {
+      "state": "t.upright_free",
+      "inches": 3,
+      "event": "targeted_charge",
+      "target": "owner",
+      "resolve_rating": 7,
+      "faces": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "check_required": true,
+      "charge_action_ends": true,
+      "move_permitted": false
+    }
+  },
+  {
+    "rule": "m.companion_share_fear",
+    "pages": [
+      258
+    ],
+    "inputs": {
+      "state": "t.upright_free",
+      "inches": 4,
+      "event": "targeted_charge",
+      "target": "companion",
+      "resolve_rating": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "check_required": true,
+      "charge_action_ends": false,
+      "move_permitted": true
+    }
+  },
+  {
+    "rule": "m.harvest_ranged_condition",
+    "pages": [
+      259
+    ],
+    "inputs": {
+      "carried": true,
+      "ranged_item": true,
+      "maintained": true
+    },
+    "expected": {
+      "eligible": true,
+      "has_property": true
+    }
+  },
+  {
+    "rule": "m.harvest_ranged_condition",
+    "pages": [
+      259
+    ],
+    "inputs": {
+      "carried": true,
+      "ranged_item": false,
+      "maintained": true
+    },
+    "expected": {
+      "eligible": false,
+      "has_property": false
+    }
+  },
+  {
+    "rule": "m.harvest_ranged_condition",
+    "pages": [
+      259
+    ],
+    "inputs": {
+      "carried": false,
+      "ranged_item": true,
+      "maintained": true
+    },
+    "expected": {
+      "eligible": false,
+      "has_property": false
+    }
+  },
+  {
+    "rule": "m.harvest_ranged_condition",
+    "pages": [
+      259
+    ],
+    "inputs": {
+      "carried": true,
+      "ranged_item": true,
+      "maintained": false
+    },
+    "expected": {
+      "eligible": true,
+      "has_property": false
     }
   }
 ]
