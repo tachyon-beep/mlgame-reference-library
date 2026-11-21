@@ -356,3 +356,6 @@ When two routes look the same to the policy
 ------------------------------------------
 
 At decision 22 of Gym exhibition seed 216249992380840, Reference west against Veteran ×0, A1 moves to West stairwell. Open **Inspect decision → How the actions scored** and select West quay as the alternative. The board shows distinct destinations. The model received exactly the same 32 input values for those two actions and assigned each 10.4% probability. The inspector now states that directly. A separate `route input audit <experiments/external_gym/route_inputs/README.rst>`_ checks the original 34-game exhibition.
+
+
+For the audience question “Did choosing the stairwell help?”, the `paired continuation study <experiments/external_gym/route_inputs/continuation/README.rst>`_ forces each first walk, then resumes the same two team policies. A1 can immediately take the stairs from the stairwell or the ladder from the quay. In 4,096 paired random futures the routes produced different final results 1,012 times. Their average west-team scores were 60.39% and 60.27%, counting draws as half a point. The difference was +0.12 percentage points (paired 95% interval −0.67 to +0.93) at this one decision.
