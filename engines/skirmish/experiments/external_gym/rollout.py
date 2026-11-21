@@ -1,12 +1,12 @@
 """Run a saved external actor in Gymnasium or inspect its distribution on an exported observation."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 
+from . import parameter_digest
 from .actor import load_actor
 
 
@@ -44,7 +44,8 @@ def describe_actions(observation, probabilities, slot, identity):
         raise ValueError("Viewer node_labels must be an object")
     lines = [
         f"Decision {observation['decision']} · checkpoint {identity['replica']}:{identity['stage']}",
-        f"SHA-256 {identity['checkpoint_sha256']}",
+        f"Model SHA-256 {identity['model_sha256']}",
+        f"Pack SHA-256 {identity['checkpoint_sha256']}",
         "Slot  Checkpoint probability  Legal action",
     ]
     for index, action in enumerate(actions):
@@ -81,7 +82,8 @@ def main():
     actor = load_actor(args.checkpoint, args.replica, args.stage, expected_sha256=args.expected_sha256)
     rng = np.random.default_rng(args.seed * 8 + 1 + args.side)
     identity = {
-        "checkpoint_sha256": hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),
+        "checkpoint_sha256": actor.checkpoint_sha256,
+        "model_sha256": parameter_digest(actor.export()),
         "replica": args.replica,
         "stage": args.stage,
     }

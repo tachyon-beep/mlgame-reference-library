@@ -286,6 +286,15 @@ settings on the fixed presentation board.
     python3 -m experiments.external_gym.run evaluate --workers 2 --output my-team
     python3 demo.py --lineup scales --reference-checkpoint my-team/actors.json --reference-key 730101:trained
 
+To play the same game in Gymnasium with your newly trained team, supply
+its file and replica ID to the rollout command. Use the opponent, side and
+seed from the viewer. For example:
+
+    python3 -m experiments.external_gym.rollout --checkpoint my-team/actors.json --replica 730101 --stage trained --opponent scale_50 --side 0 --seed 944720000
+
+Match model_sha256 to the player fingerprint in Match setup. The separate
+checkpoint_sha256 identifies the entire file, shared by all its stages.
+
 For this replica, try Veteran ×0.5 with the player west and seed 944720000.
 At decision 12 trained A2 shoots B1. Launch the same command with
 730101:initial to see A2 aim in the same position. Both teams' previous

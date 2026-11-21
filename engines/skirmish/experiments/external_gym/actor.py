@@ -126,12 +126,14 @@ class MaskedActor:
 def load_actor(checkpoint, replica_seed, stage="trained", *, expected_sha256=None):
     """Load one immutable actor. probabilities() and draw() accept tensors or raw JSON lists."""
     source = Path(checkpoint).read_bytes()
-    if expected_sha256 is not None and hashlib.sha256(source).hexdigest() != expected_sha256:
+    source_sha = hashlib.sha256(source).hexdigest()
+    if expected_sha256 is not None and source_sha != expected_sha256:
         raise ValueError("Checkpoint SHA-256 differs")
     doc = json.loads(source)
     if doc.get("format") != 1 or doc.get("rules_version") != 5 or stage not in ("initial", "trained"):
         raise ValueError("Unrecognized actor format, game version or stage")
     actor = MaskedActor(doc["actors"][str(replica_seed)][stage])
+    actor.checkpoint_sha256 = source_sha
     for weights in actor.params:
         weights.setflags(write=False)
     return actor

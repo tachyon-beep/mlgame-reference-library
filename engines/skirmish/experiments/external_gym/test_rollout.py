@@ -35,7 +35,11 @@ class ObservationReportTests(unittest.TestCase):
 
             path.write_text(json.dumps(observation))
             result = json.loads(run())
+            self.assertEqual(result["model_sha256"], "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3")
+            self.assertEqual(result["checkpoint_sha256"], "80be75cf56ae02228a9ce4bd754591deebf498073f9132fcf0f8064899a8f2ef")
             report = run("--show-actions")
+            self.assertIn("Model SHA-256 " + result["model_sha256"], report)
+            self.assertIn("Pack SHA-256 " + result["checkpoint_sha256"], report)
             self.assertIn("B1 · Move to East quay", report)
             self.assertIn("The pre-action observation does not include the recorded choice.", report)
             rows = [line.split() for line in report.splitlines() if line.strip()[:1].isdigit()]

@@ -205,3 +205,10 @@ Playing the exhibited opponent through the public Gym
 The viewer exported scale_25 as the second game's opponent ID. Passing that ID to the packaged Gym rollout originally failed with “Unknown opponent”. Rules v5 Gym now loads each of the five named settings through the same checked policy pack as the viewer. The Gym archive's START-HERE.txt includes a one-command replay of the second game's 60 player decisions and draw.
 
 From a freshly extracted Gym archive, all five saved exhibition games with the player west and their five corresponding east-deployment CLI games reproduced through Gymnasium. All 958 events matched, including dice and injuries. The selected actions and full legal probability vectors agreed at all 492 player decisions. This checks reproduction across interfaces using the same policy weights. The five opponents had different match seeds, so their outcomes in this check cannot measure relative strength.
+
+A first-time developer rehearses the full Gym download
+-----------------------------------------------------
+
+An agent used the extracted release and its bundled instructions with a prepared Python environment. It trained a distinct replica (682741), watched it finish all five Veteran games on seed 76384925 with the player west, and verified all 523 recorded decisions. It needed CLI help to discover how to point the Gym rollout at its own pack. The viewer displayed the selected network fingerprint while the rollout only reported the enclosing file fingerprint.
+
+The Gym download now gives the complete custom-team rollout command. Its output distinguishes model_sha256 (the selected network) and checkpoint_sha256 (the pack). Both identify the same bytes loaded for inference or observation scoring. With the current ZIP both fingerprints matched each of the five browser replays, including the 126-decision draw against ×0.5 with 57 player decisions. The initial rehearsal took 2 minutes 33 seconds in this prepared environment. Human onboarding time remains unmeasured.

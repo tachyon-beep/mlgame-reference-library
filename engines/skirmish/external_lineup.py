@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 import re
 
+from experiments.external_gym import parameter_digest
 from engine import feature_names
 from policy_packs import load_policies, policy_path
 
@@ -50,11 +51,6 @@ def _runtime():
     return np, MaskedActor
 
 
-def _parameter_digest(parameters):
-    source = json.dumps(parameters, allow_nan=False, separators=(",", ":")).encode()
-    return hashlib.sha256(source).hexdigest()
-
-
 def _vector(data, length):
     if type(data) is not list or len(data) != length:
         raise ValueError("Invalid network parameter dimensions")
@@ -79,7 +75,7 @@ def checkpoint_actor(pack, key, source_sha, *, key_option="--policy-key"):
             or type(pack.get("input_features")) is not int or pack["input_features"] != 32
             or type(pack.get("hidden_units")) is not int or pack["hidden_units"] != 16):
         raise ValueError("Expected the v5 StandOff-v0 Gym actor with 32 inputs and 16 hidden units")
-    if _parameter_digest(names) != GYM_V5_FEATURE_SHA256 or pack.get("features", names) != names:
+    if parameter_digest(names) != GYM_V5_FEATURE_SHA256 or pack.get("features", names) != names:
         raise ValueError("Gym checkpoint features differ from the registered v5 feature order")
     entries = pack["actors"]
     if not isinstance(entries, dict) or not entries:
@@ -98,7 +94,7 @@ def checkpoint_actor(pack, key, source_sha, *, key_option="--policy-key"):
     seed, stage, raw = available[key]
     parameters = _parameters(raw)
     model = from_descriptor({"type": TYPE, "rules_version": 5, "replica_seed": seed, "stage": stage,
-                             "checkpoint_sha256": source_sha, "parameters_sha256": _parameter_digest(parameters),
+                             "checkpoint_sha256": source_sha, "parameters_sha256": parameter_digest(parameters),
                              "parameters": parameters})
     return key, model
 
@@ -117,7 +113,7 @@ def from_descriptor(document):
         if type(value) is not str or len(value) != 64 or re.fullmatch("[0-9a-f]{64}", value) is None:
             raise ValueError("Invalid network provenance digest")
     parameters = _parameters(document["parameters"])
-    checksum = _parameter_digest(parameters)
+    checksum = parameter_digest(parameters)
     if checksum != document["parameters_sha256"]:
         raise ValueError("Network parameter digest differs")
     if (
