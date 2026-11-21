@@ -1,0 +1,914 @@
+[
+  {
+    "rule": "m.open_ambush_terrain",
+    "inputs": {
+      "kind": "large",
+      "distance_to_centre": 12,
+      "defender_places_all_scatter": true
+    },
+    "expected": {
+      "permitted": false,
+      "placement_order": "normal",
+      "defender_zone_radius": 6
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_terrain",
+    "inputs": {
+      "kind": "large",
+      "distance_to_centre": 12.01,
+      "defender_places_all_scatter": false
+    },
+    "expected": {
+      "permitted": true,
+      "placement_order": "normal",
+      "defender_zone_radius": 6
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_terrain",
+    "inputs": {
+      "kind": "scatter",
+      "distance_to_centre": 0,
+      "defender_places_all_scatter": true
+    },
+    "expected": {
+      "permitted": true,
+      "placement_order": "defender_only",
+      "defender_zone_radius": 6
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_terrain",
+    "inputs": {
+      "kind": "scatter",
+      "distance_to_centre": 6,
+      "defender_places_all_scatter": false
+    },
+    "expected": {
+      "permitted": true,
+      "placement_order": "normal",
+      "defender_zone_radius": 6
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_crews",
+    "inputs": {
+      "available_attackers": [
+        "a",
+        "b"
+      ],
+      "chosen_attackers": [
+        "b"
+      ],
+      "shuffled_defenders": [
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k"
+      ],
+      "die": 1
+    },
+    "expected": {
+      "attackers": [
+        "b"
+      ],
+      "defenders": [
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_crews",
+    "inputs": {
+      "available_attackers": [
+        "a",
+        "b"
+      ],
+      "chosen_attackers": [
+        "b"
+      ],
+      "shuffled_defenders": [
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k"
+      ],
+      "die": 3
+    },
+    "expected": {
+      "attackers": [
+        "b"
+      ],
+      "defenders": [
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k"
+      ]
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_crews",
+    "inputs": {
+      "available_attackers": [
+        "a",
+        "b"
+      ],
+      "chosen_attackers": [
+        "b"
+      ],
+      "shuffled_defenders": [
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ],
+      "die": 2
+    },
+    "expected": {
+      "unresolved": "fewer_eligible_defenders_than_requested",
+      "requested": 7
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_place",
+    "inputs": {
+      "defender_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "defender_dice": [
+        1,
+        6,
+        5
+      ],
+      "first_centre_distances": {
+        "a": 6,
+        "c": 2
+      },
+      "attacker_sightlines": {
+        "x": {
+          "a": {
+            "distance": 12,
+            "visible": true
+          },
+          "c": {
+            "distance": 12,
+            "visible": false
+          }
+        },
+        "y": {
+          "a": {
+            "distance": 6,
+            "visible": false
+          },
+          "c": {
+            "distance": 7,
+            "visible": false
+          }
+        }
+      },
+      "late_engaged": {
+        "b": false
+      }
+    },
+    "expected": {
+      "first": [
+        "a",
+        "c"
+      ],
+      "deferred": [
+        "b"
+      ],
+      "illegal_first": [],
+      "illegal_attackers": [],
+      "illegal_deferred": [],
+      "permitted": true
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_place",
+    "inputs": {
+      "defender_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "defender_dice": [
+        3,
+        6,
+        5
+      ],
+      "first_centre_distances": {
+        "a": 6.01,
+        "c": 2
+      },
+      "attacker_sightlines": {
+        "x": {
+          "a": {
+            "distance": 12,
+            "visible": true
+          },
+          "c": {
+            "distance": 11.99,
+            "visible": false
+          }
+        },
+        "y": {
+          "a": {
+            "distance": 5.99,
+            "visible": false
+          },
+          "c": {
+            "distance": null,
+            "visible": false
+          }
+        }
+      },
+      "late_engaged": {
+        "b": true
+      }
+    },
+    "expected": {
+      "first": [
+        "a",
+        "c"
+      ],
+      "deferred": [
+        "b"
+      ],
+      "illegal_first": [
+        "a"
+      ],
+      "illegal_attackers": [
+        "x",
+        "y"
+      ],
+      "illegal_deferred": [
+        "b"
+      ],
+      "permitted": false
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_place",
+    "inputs": {
+      "defender_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "defender_dice": [
+        6,
+        6,
+        6
+      ],
+      "first_centre_distances": {},
+      "attacker_sightlines": {
+        "x": {}
+      },
+      "late_engaged": {
+        "a": false,
+        "b": false,
+        "c": false
+      }
+    },
+    "expected": {
+      "first": [],
+      "deferred": [
+        "a",
+        "b",
+        "c"
+      ],
+      "illegal_first": [],
+      "illegal_attackers": [],
+      "illegal_deferred": [],
+      "permitted": true
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_place",
+    "inputs": {
+      "defender_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "defender_dice": [
+        1,
+        6,
+        6
+      ],
+      "first_centre_distances": {
+        "a": 1
+      },
+      "attacker_sightlines": {
+        "x": {
+          "a": {
+            "distance": null,
+            "visible": false
+          }
+        }
+      },
+      "late_engaged": {
+        "b": false,
+        "c": true
+      }
+    },
+    "expected": {
+      "first": [
+        "a"
+      ],
+      "deferred": [
+        "b",
+        "c"
+      ],
+      "illegal_first": [],
+      "illegal_attackers": [],
+      "illegal_deferred": [
+        "c"
+      ],
+      "permitted": false
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_start",
+    "inputs": {
+      "round_number": 1,
+      "die": 1
+    },
+    "expected": {
+      "priority_holder": 0,
+      "opening_allowance": 1,
+      "first_responder": 1
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_start",
+    "inputs": {
+      "round_number": 1,
+      "die": 3
+    },
+    "expected": {
+      "priority_holder": 0,
+      "opening_allowance": 3,
+      "first_responder": 1
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_start",
+    "inputs": {
+      "round_number": 2,
+      "die": null
+    },
+    "expected": {
+      "priority_rule": "m.priority_duel",
+      "opening_allowance": null
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_escape",
+    "inputs": {
+      "side": 1,
+      "on_board": true,
+      "at_final_phase_start": true,
+      "distance_to_edge": 1,
+      "elects": true,
+      "campaign": true
+    },
+    "expected": {
+      "eligible": true,
+      "removed_from_board": true,
+      "extractions_added": 1,
+      "side_morale_casualties_added": 1,
+      "actual_casualties_added": 0,
+      "experience": 1
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_escape",
+    "inputs": {
+      "side": 1,
+      "on_board": true,
+      "at_final_phase_start": true,
+      "distance_to_edge": 0,
+      "elects": true,
+      "campaign": false
+    },
+    "expected": {
+      "eligible": true,
+      "removed_from_board": true,
+      "extractions_added": 1,
+      "side_morale_casualties_added": 1,
+      "actual_casualties_added": 0,
+      "experience": 0
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_escape",
+    "inputs": {
+      "side": 1,
+      "on_board": true,
+      "at_final_phase_start": true,
+      "distance_to_edge": 0.5,
+      "elects": false,
+      "campaign": true
+    },
+    "expected": {
+      "eligible": true,
+      "removed_from_board": false,
+      "extractions_added": 0,
+      "side_morale_casualties_added": 0,
+      "actual_casualties_added": 0,
+      "experience": 0
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_escape",
+    "inputs": {
+      "side": 1,
+      "on_board": true,
+      "at_final_phase_start": true,
+      "distance_to_edge": 1.01,
+      "elects": true,
+      "campaign": true
+    },
+    "expected": {
+      "eligible": false,
+      "removed_from_board": false,
+      "extractions_added": 0,
+      "side_morale_casualties_added": 0,
+      "actual_casualties_added": 0,
+      "experience": 0
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_escape",
+    "inputs": {
+      "side": 0,
+      "on_board": true,
+      "at_final_phase_start": true,
+      "distance_to_edge": 0.5,
+      "elects": true,
+      "campaign": true
+    },
+    "expected": {
+      "eligible": false,
+      "removed_from_board": false,
+      "extractions_added": 0,
+      "side_morale_casualties_added": 0,
+      "actual_casualties_added": 0,
+      "experience": 0
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_escape",
+    "inputs": {
+      "side": 1,
+      "on_board": false,
+      "at_final_phase_start": true,
+      "distance_to_edge": 0,
+      "elects": true,
+      "campaign": true
+    },
+    "expected": {
+      "eligible": false,
+      "removed_from_board": false,
+      "extractions_added": 0,
+      "side_morale_casualties_added": 0,
+      "actual_casualties_added": 0,
+      "experience": 0
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_escape",
+    "inputs": {
+      "side": 1,
+      "on_board": true,
+      "at_final_phase_start": false,
+      "distance_to_edge": 0,
+      "elects": true,
+      "campaign": true
+    },
+    "expected": {
+      "eligible": false,
+      "removed_from_board": false,
+      "extractions_added": 0,
+      "side_morale_casualties_added": 0,
+      "actual_casualties_added": 0,
+      "experience": 0
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_experience",
+    "inputs": {
+      "participated": true,
+      "attacking_commander": true,
+      "defender_extractions": 0
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_experience",
+    "inputs": {
+      "participated": false,
+      "attacking_commander": true,
+      "defender_extractions": 0
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_experience",
+    "inputs": {
+      "participated": false,
+      "attacking_commander": true,
+      "defender_extractions": 1
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_experience",
+    "inputs": {
+      "participated": true,
+      "attacking_commander": false,
+      "defender_extractions": 0
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_experience",
+    "inputs": {
+      "participated": true,
+      "attacking_commander": true,
+      "defender_extractions": 1
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_standing",
+    "inputs": {
+      "defender_casualties": 0,
+      "defender_extractions": 0,
+      "failed_morale": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_standing",
+    "inputs": {
+      "defender_casualties": 2,
+      "defender_extractions": 1,
+      "failed_morale": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        1,
+        -1
+      ]
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_standing",
+    "inputs": {
+      "defender_casualties": 1,
+      "defender_extractions": 2,
+      "failed_morale": [
+        true,
+        true
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        -1,
+        1
+      ]
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.open_ambush_standing",
+    "inputs": {
+      "defender_casualties": 2,
+      "defender_extractions": 2,
+      "failed_morale": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        -1,
+        0
+      ]
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_roles",
+    "inputs": {
+      "mode": "campaign",
+      "chooser": 1
+    },
+    "expected": {
+      "attacker": 1,
+      "defender": 0,
+      "pairs_used": 0
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.cross_ambush_roles",
+    "inputs": {
+      "mode": "standalone",
+      "roll_pairs": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "chosen_role": "defender"
+    },
+    "expected": {
+      "attacker": 0,
+      "defender": 1,
+      "pairs_used": 2
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "inputs": {
+      "crew_values": [
+        200,
+        499
+      ],
+      "scenario": "central_ambush"
+    },
+    "expected": {
+      "chosen": [
+        2,
+        0
+      ],
+      "mandatory_random": [
+        0,
+        2
+      ],
+      "optional_random_max": [
+        2,
+        0
+      ]
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "inputs": {
+      "crew_values": [
+        700,
+        600
+      ],
+      "scenario": "central_ambush"
+    },
+    "expected": {
+      "chosen": [
+        2,
+        0
+      ],
+      "mandatory_random": [
+        0,
+        2
+      ],
+      "optional_random_max": [
+        0,
+        1
+      ]
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "inputs": {
+      "crew_values": [
+        700,
+        799
+      ],
+      "scenario": "central_ambush"
+    },
+    "expected": {
+      "chosen": [
+        2,
+        0
+      ],
+      "mandatory_random": [
+        0,
+        2
+      ],
+      "optional_random_max": [
+        0,
+        0
+      ]
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "defender_casualties": 0,
+      "defender_extractions": 0
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "defender_casualties": 2,
+      "defender_extractions": 1
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      339
+    ]
+  },
+  {
+    "rule": "m.ambush_result",
+    "inputs": {
+      "round_end": true,
+      "on_board": [
+        0,
+        0
+      ],
+      "defender_casualties": 1,
+      "defender_extractions": 1
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      339
+    ]
+  }
+]

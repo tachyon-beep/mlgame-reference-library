@@ -99,6 +99,23 @@
   "m.action_budget": {
     "20": "Types of Action"
   },
+  "m.alarm_late": {
+    "328": "Raising the Alarm"
+  },
+  "m.alarm_marker": {
+    "328": "Raising the Alarm"
+  },
+  "m.alarm_noise": {
+    "88": "Silent",
+    "328": "Raising the Alarm"
+  },
+  "m.alarm_reserves": {
+    "341": "Reinforcements",
+    "343": "Reinforcements"
+  },
+  "m.alarm_transition": {
+    "328": "Raising the Alarm"
+  },
   "m.alternate": {
     "19": "Activate Fighters",
     "20": "Activate Fighters",
@@ -110,9 +127,16 @@
   "m.ambush_start": {
     "339": "Surprise Attack"
   },
+  "m.area_taper_place": {
+    "44": "Flame Templates / Blast Markers, Flame Templates and Cover",
+    "89": "Template"
+  },
   "m.attach_marked_effect": {
     "15": "Fighter Statuses",
     "16": "Conditions"
+  },
+  "m.automatic_reload": {
+    "87": "Plentiful"
   },
   "m.barricade_contact": {
     "28": "Close Combat Across Barricades"
@@ -130,10 +154,34 @@
     "16": "Webbed",
     "89": "Web"
   },
+  "m.border_crews": {
+    "340": "Crews"
+  },
+  "m.border_deploy_rest": {
+    "340": "Deployment"
+  },
+  "m.border_experience": {
+    "340": "Experience"
+  },
+  "m.border_income": {
+    "340": "Credits"
+  },
   "m.border_objective": {
     "25": "Defile Relic (Double)",
     "334": "Gang Relics / Defile the Relic",
     "340": "Defiling a Relic"
+  },
+  "m.border_opening_cards": {
+    "340": "Tactics Cards"
+  },
+  "m.border_reserves": {
+    "340": "Reinforcements"
+  },
+  "m.border_round_cards": {
+    "340": "Tactics Cards"
+  },
+  "m.border_standing": {
+    "340": "Reputation"
   },
   "m.break_contact": {
     "21": "Retreat (Basic)"
@@ -145,7 +193,8 @@
   },
   "m.burn_condition_apply": {
     "16": "Blaze",
-    "85": "Blaze"
+    "85": "Blaze",
+    "87": "Gunk"
   },
   "m.burn_condition_clear": {
     "16": "Blaze",
@@ -162,6 +211,49 @@
     "420": "Frag Trap",
     "422": "Melta Trap",
     "430": "Gas Trap"
+  },
+  "m.cargo_experience": {
+    "351": "Experience"
+  },
+  "m.cargo_income": {
+    "351": "Credits"
+  },
+  "m.cargo_move": {
+    "350": "Special rule: The Caravan"
+  },
+  "m.cargo_options": {
+    "350": "Designer’s note / Arbitrating the scenario"
+  },
+  "m.cargo_result": {
+    "350": "Ending the battle / Fleeing the battlefields",
+    "351": "Victory"
+  },
+  "m.cargo_setup": {
+    "350": "Battlefield / Crews / Deployment"
+  },
+  "m.cargo_standing": {
+    "351": "Reputation"
+  },
+  "m.central_exit_container_place": {
+    "345": "Deployment"
+  },
+  "m.central_exit_departure": {
+    "345": "Escaping the battlefield"
+  },
+  "m.central_exit_deploy": {
+    "345": "Deployment"
+  },
+  "m.central_exit_experience": {
+    "346": "Experience"
+  },
+  "m.central_exit_income": {
+    "346": "Credits"
+  },
+  "m.central_exit_result": {
+    "345": "Ending the battle / Victory"
+  },
+  "m.central_exit_standing": {
+    "346": "Reputation"
   },
   "m.characteristic_check": {
     "6": "Characteristics Checks"
@@ -202,8 +294,12 @@
   "m.complication_rewards": {
     "268": "Defeating a Horror of the Underhive"
   },
+  "m.contact_deflection_trait": {
+    "87": "Parry"
+  },
   "m.contact_dice": {
-    "45": "3. Determine Attack Dice"
+    "45": "3. Determine Attack Dice / 4. Declare Targets",
+    "88": "Sidearm"
   },
   "m.contact_finish_panic": {
     "45": "8. Consolidate or Coup de Grace — YAQ",
@@ -221,15 +317,30 @@
     "45": "7. Reaction Attacks"
   },
   "m.contact_select": {
-    "45": "2. Pick Weapons"
+    "45": "2. Pick Weapons",
+    "87": "Melee",
+    "88": "Sidearm",
+    "89": "Unwieldy"
   },
   "m.contact_sequence": {
     "45": "Close Combat",
     "46": "Interference",
     "47": "Resolve Hits"
   },
+  "m.container_carry": {
+    "328": "Loot Caskets"
+  },
   "m.container_end": {
     "332": "Ending the Battle"
+  },
+  "m.container_open_access": {
+    "328": "Loot Caskets"
+  },
+  "m.container_open_force": {
+    "328": "Loot Caskets"
+  },
+  "m.container_open_result": {
+    "328": "Opening Loot Caskets"
   },
   "m.container_victory": {
     "332": "Victory"
@@ -264,6 +375,9 @@
   "m.crew_sample": {
     "326": "Random Selection (X)"
   },
+  "m.cross_ambush_roles": {
+    "344": "Attacker and defender"
+  },
   "m.cross_gap": {
     "21": "Move (Simple)",
     "28": "Leaping Gaps"
@@ -273,8 +387,54 @@
     "28": "Leaping Gaps",
     "29": "Pitfalls"
   },
+  "m.crowd_damage": {
+    "347": "Special rule: Hive Dwellers"
+  },
+  "m.crowd_deploy_bystander": {
+    "347": "Deployment"
+  },
+  "m.crowd_deploy_unit": {
+    "347": "Deployment"
+  },
+  "m.crowd_drift": {
+    "347": "Special rule: Hive Dwellers"
+  },
+  "m.crowd_experience": {
+    "348": "Experience"
+  },
+  "m.crowd_extra_side": {
+    "347": "Arbitrating the scenario"
+  },
+  "m.crowd_liability": {
+    "348": "Credits"
+  },
+  "m.crowd_reaction": {
+    "347": "Special rule: Hive Dwellers"
+  },
+  "m.crowd_result": {
+    "347": "Victory"
+  },
+  "m.crowd_standing": {
+    "348": "Reputation"
+  },
+  "m.crowd_triggers": {
+    "347": "Special rule: Hive Dwellers"
+  },
   "m.danger_cross": {
     "28": "Dangerous Terrain"
+  },
+  "m.dark_conceal": {
+    "328": "Pitch Black"
+  },
+  "m.dark_range": {
+    "328": "Pitch Black"
+  },
+  "m.dark_restore": {
+    "328": "Pitch Black"
+  },
+  "m.dark_reveal": {
+    "88": "Silent",
+    "328": "Pitch Black"
   },
   "m.default_containers": {
     "325": "Battlefield Set-Up — Zone Mortalis / Sector Mechanicus",
@@ -428,9 +588,9 @@
     "319": "Equipment"
   },
   "m.event_register_members": {
-    "96": "House Gangs",
     "319": "Founding a Gang",
-    "320": "Hired Guns and Hangers-on"
+    "320": "Hired Guns and Hangers-on",
+    "96": "House Gangs"
   },
   "m.event_rescue_assignment": {
     "321": "Home Turf and Rescuing Captives",
@@ -440,8 +600,8 @@
     "323": "House War"
   },
   "m.event_top_tie": {
-    "323": "Tiebreakers",
-    "320": "Wealth"
+    "320": "Wealth",
+    "323": "Tiebreakers"
   },
   "m.exit_board": {
     "405": "Special Rule: Blasting Of"
@@ -512,7 +672,8 @@
     "20": "Group Activations"
   },
   "m.hazard_contact_burst": {
-    "42": "Xenos Nesting Chamber"
+    "42": "Xenos Nesting Chamber",
+    "88": "Rending"
   },
   "m.hire_contract_capture_fee": {
     "233": "Claiming Bounties"
@@ -549,6 +710,36 @@
   "m.holding_risky_income": {
     "155": "Collapsed Dome"
   },
+  "m.holdout_configuration": {
+    "344": "Arbitrating the scenario"
+  },
+  "m.holdout_crews": {
+    "344": "Crews"
+  },
+  "m.holdout_deploy": {
+    "344": "Deployment"
+  },
+  "m.holdout_experience": {
+    "344": "Experience"
+  },
+  "m.holdout_recycle": {
+    "344": "Outnumbered"
+  },
+  "m.holdout_result": {
+    "344": "Ending the battle / Victory"
+  },
+  "m.holdout_rewards": {
+    "344": "Rewards"
+  },
+  "m.holdout_wave": {
+    "344": "Outnumbered / Reinforcements"
+  },
+  "m.home_cohesion": {
+    "328": "Home Turf Advantage"
+  },
+  "m.home_rally": {
+    "328": "Home Turf Advantage"
+  },
   "m.hunger_compulsion": {
     "202": "Starvation"
   },
@@ -565,6 +756,9 @@
   },
   "m.impact_direct_injury": {
     "48": "Damage ‘ - ’ Weapons"
+  },
+  "m.impact_displacement_trait": {
+    "87": "Knockback"
   },
   "m.impact_save": {
     "47": "2. Make a Save Roll / Armour Penetration / Positive Save Modifiers",
@@ -626,6 +820,37 @@
     "185": "Watch from the Shadows (Eight of Spades)",
     "25": "Shadow (Double)"
   },
+  "m.narrow_approach_deploy": {
+    "349": "Deployment"
+  },
+  "m.narrow_experience": {
+    "349": "Experience"
+  },
+  "m.narrow_income": {
+    "349": "Credits"
+  },
+  "m.narrow_moderator_roster": {
+    "349": "Arbitrating the scenario"
+  },
+  "m.narrow_standing": {
+    "349": "Reputation"
+  },
+  "m.narrow_survivor_result": {
+    "349": "Victory"
+  },
+  "m.open_ambush_crews": {
+    "339": "Crews"
+  },
+  "m.open_ambush_experience": {
+    "339": "Experience"
+  },
+  "m.open_ambush_standing": {
+    "339": "Reputation"
+  },
+  "m.open_patrol_deploy": {
+    "341": "Deployment",
+    "343": "Deployment"
+  },
   "m.ordinary_move": {
     "21": "Move (Simple)",
     "27": "Moving Models"
@@ -678,6 +903,27 @@
   "m.passing_hazard_hit": {
     "39": "Walls of Spines"
   },
+  "m.patrol_contact": {
+    "327": "Spotting Attackers"
+  },
+  "m.patrol_detect": {
+    "327": "Spotting Attackers"
+  },
+  "m.patrol_draw": {
+    "327": "Sentries"
+  },
+  "m.patrol_mark": {
+    "328": "Alerted Sentries"
+  },
+  "m.patrol_move": {
+    "327": "Sentries"
+  },
+  "m.patrol_pool": {
+    "327": "Sentries"
+  },
+  "m.patrol_respond": {
+    "328": "Alerted Sentries"
+  },
   "m.presence_end": {
     "337": "Ending the Battle"
   },
@@ -708,19 +954,132 @@
   "m.priority_multiple": {
     "19": "Priority in Multi-player Games"
   },
+  "m.profile_ability_defense_bypass": {
+    "87": "Hexagrammatic"
+  },
   "m.profile_attack_strength": {
     "9": "Strength (Str)"
+  },
+  "m.profile_automatic_wound_on_hit": {
+    "88": "Shock"
+  },
+  "m.profile_coating_condition": {
+    "87": "Gunk"
+  },
+  "m.profile_continue_hit_line": {
+    "87": "Impale"
+  },
+  "m.profile_cumbersome_use": {
+    "89": "Unwieldy"
+  },
+  "m.profile_expendable_stock": {
+    "87": "Limited"
   },
   "m.profile_extended_contact": {
     "15": "Engaged",
     "89": "Versatile",
     "9": "Range (Rng)"
   },
+  "m.profile_forced_suppression": {
+    "88": "Seismic"
+  },
+  "m.profile_overheat_supply_alert": {
+    "89": "Unstable"
+  },
+  "m.profile_paired_contact_rating": {
+    "45": "Determine Attack Dice",
+    "87": "Paired"
+  },
+  "m.profile_posthit_minor_injury": {
+    "88": "Rad-Phage"
+  },
+  "m.profile_powered_contact_hit": {
+    "87": "Power"
+  },
+  "m.profile_random_wound_count": {
+    "88": "Scattershot"
+  },
   "m.profile_range_encoding": {
     "9": "Range (Rng)"
   },
+  "m.profile_reserve_bypassing_injury": {
+    "47": "2. Make a Save Roll",
+    "48": "Damage ‘-’ Weapons",
+    "89": "Toxin"
+  },
+  "m.profile_shield_disruption": {
+    "88": "Shield Breaker"
+  },
+  "m.profile_sight_blocking_cloud": {
+    "88": "Smoke"
+  },
+  "m.profile_single_use": {
+    "88": "Single Shot"
+  },
+  "m.profile_six_wound_damage": {
+    "88": "Rending"
+  },
+  "m.profile_six_wound_penetration": {
+    "88": "Shred"
+  },
+  "m.profile_throw_range": {
+    "313": "Old Cache — Effects"
+  },
+  "m.profile_zero_reserve_casualty": {
+    "87": "Melta",
+    "88": "Sever"
+  },
   "m.prone_crawl": {
     "22": "Crawl (Double)"
+  },
+  "m.property_auxiliary_item": {
+    "86": "Digi"
+  },
+  "m.property_contact_scenery_throw": {
+    "86": "Demolitions"
+  },
+  "m.property_delayed_area": {
+    "85": "Burrowing"
+  },
+  "m.property_deliver_consumable": {
+    "85": "Chem Delivery"
+  },
+  "m.property_entangle_response": {
+    "86": "Entangle"
+  },
+  "m.property_frontal_protection": {
+    "85": "Assault Shield/Energy Shield"
+  },
+  "m.property_panic_instead_of_injury": {
+    "48": "Nerve Tests",
+    "86": "Fear"
+  },
+  "m.property_pull_after_hit": {
+    "86": "Drag",
+    "87": "Impale"
+  },
+  "m.property_rear_strength": {
+    "85": "Backstab"
+  },
+  "m.property_special_target_damage": {
+    "39": "Designer’s Note: Destroying Carnivorous Plants",
+    "86": "Defoliate",
+    "408": "Brainleaf Zombies — Resilient"
+  },
+  "m.property_strength_area": {
+    "86": "Graviton Pulse"
+  },
+  "m.property_unstable_on_hit": {
+    "22": "Insanity",
+    "86": "Cursed"
+  },
+  "m.proximity_place": {
+    "329": "The Beast’s Lair",
+    "407": "The Beast’s Lair"
+  },
+  "m.proximity_trigger": {
+    "329": "The Beast’s Lair",
+    "407": "The Beast’s Lair"
   },
   "m.pursuing_feature_move": {
     "38": "Crawling Horror"
@@ -731,8 +1090,26 @@
   "m.raid_escape": {
     "338": "Claiming Caskets and Escaping"
   },
+  "m.raid_experience": {
+    "338": "Experience"
+  },
+  "m.raid_increasing_reserve": {
+    "338": "Reinforcements"
+  },
+  "m.raid_initial_crews": {
+    "338": "Crews"
+  },
+  "m.raid_initial_placement": {
+    "338": "Deployment"
+  },
   "m.raid_result": {
     "338": "Victory"
+  },
+  "m.raid_roster_cards": {
+    "338": "Tactics Cards"
+  },
+  "m.raid_standing": {
+    "338": "Reputation"
   },
   "m.random_visible_recipient": {
     "88": "Reckless"
@@ -759,6 +1136,14 @@
   "m.relay_group_range": {
     "36": "Vox Relay"
   },
+  "m.relic_cards": {
+    "341": "Tactics Cards",
+    "343": "Tactics Cards"
+  },
+  "m.relic_crews": {
+    "341": "Crews",
+    "343": "Crews"
+  },
   "m.reroll": {
     "10": "Re-rolling and Rolling Off"
   },
@@ -769,8 +1154,14 @@
   "m.rescue_escape": {
     "343": "Taking Flight"
   },
+  "m.rescue_experience": {
+    "343": "Experience"
+  },
   "m.rescue_result": {
     "343": "Victory"
+  },
+  "m.rescue_standing": {
+    "343": "Reputation"
   },
   "m.reserve_deploy": {
     "327": "Reinforcements"
@@ -794,8 +1185,20 @@
     "19": "Round Sequence",
     "49": "End Phase"
   },
+  "m.sabotage_escape": {
+    "341": "Taking Flight"
+  },
+  "m.sabotage_experience": {
+    "342": "Experience"
+  },
+  "m.sabotage_income": {
+    "342": "Credits"
+  },
   "m.sabotage_score": {
     "341": "Victory"
+  },
+  "m.sabotage_standing": {
+    "342": "Reputation"
   },
   "m.sabotage_target": {
     "341": "Destroying the Target"
@@ -814,7 +1217,8 @@
   },
   "m.scenario_campaign_settlement": {
     "149": "Assign/Reassign Territory / Receive Rewards",
-    "325": "Designer’s Note: Campaign Rewards"
+    "325": "Designer’s Note: Campaign Rewards",
+    "329": "Campaign Rewards in Uprising Campaigns versus Other Campaigns"
   },
   "m.scenario_collect_transport_cargo": {
     "25": "Loot Caravan (Simple)",
@@ -924,7 +1328,9 @@
   },
   "m.shot_supply": {
     "10": "Firepower Dice",
-    "44": "The Firepower Dice"
+    "44": "The Firepower Dice",
+    "88": "Rapid Fire (X) / Single Shot",
+    "89": "Unstable"
   },
   "m.shot_unlikely": {
     "43": "Improbable Shots"
@@ -980,13 +1386,18 @@
     "24": "Grapnel (Double)",
     "73": "Grapnel-Launcher — Grapnel (Double)"
   },
+  "m.supply_cache_use": {
+    "328": "Ammo Cache"
+  },
   "m.supply_check": {
-    "44": "The Firepower Dice",
-    "9": "Ammo (Ammo)"
+    "9": "Ammo (Ammo)",
+    "44": "Multiple Weapon Profiles",
+    "88": "Scarce"
   },
   "m.supply_reload": {
     "21": "Reload (Simple)",
-    "22": "Reload (Simple)"
+    "22": "Reload (Simple)",
+    "88": "Scarce"
   },
   "m.support_supply_rerolls": {
     "244": "Ammo-Jack"
@@ -1174,12 +1585,16 @@
     "63": "Grenades — Frag grenades",
     "87": "Knockback"
   },
+  "m.tile_deploy": {
+    "327": "Zone Mortalis"
+  },
   "m.tile_place": {
     "325": "Battlefield Set-Up — Zone Mortalis"
   },
   "m.tile_ranked_cards": {
     "330": "Tactics Cards",
-    "331": "Tactics Cards"
+    "331": "Tactics Cards",
+    "339": "Tactics Cards"
   },
   "m.tile_ranked_experience": {
     "330": "Rewards — Experience",

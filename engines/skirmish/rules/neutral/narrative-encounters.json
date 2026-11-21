@@ -1,0 +1,158 @@
+{
+  "encounters": [
+    {
+      "id": "scenario.central_defence",
+      "pages": [
+        344
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "central_defence"
+        }
+      },
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.holdout_configuration",
+        "m.holdout_crews",
+        "m.tile_ranked_cards",
+        "m.holdout_deploy"
+      ],
+      "during_battle": [
+        "m.holdout_recycle",
+        "m.holdout_wave"
+      ],
+      "ending": [
+        "m.holdout_result"
+      ],
+      "campaign_rewards": [
+        "m.holdout_rewards",
+        "m.holdout_experience"
+      ]
+    },
+    {
+      "id": "scenario.central_exit",
+      "pages": [
+        345,
+        346
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "central_exit"
+        }
+      },
+      "setup": [
+        "m.central_exit_setup",
+        "m.tile_ranked_cards",
+        "m.central_exit_container_place",
+        "m.central_exit_deploy",
+        "m.central_exit_moderator_entities"
+      ],
+      "during_battle": [
+        "m.central_exit_contraction",
+        "m.central_exit_tile_loss",
+        "m.central_exit_strip_loss",
+        "m.central_exit_displacement",
+        "m.central_exit_departure"
+      ],
+      "ending": [
+        "m.central_exit_result"
+      ],
+      "campaign_rewards": [
+        "m.central_exit_income",
+        "m.central_exit_experience",
+        "m.central_exit_standing"
+      ]
+    },
+    {
+      "id": "scenario.crowded_board",
+      "pages": [
+        347,
+        348
+      ],
+      "arguments": {},
+      "setup": [
+        "m.crowd_setup",
+        "m.crowd_deploy_unit",
+        "m.crowd_deploy_bystander",
+        "m.crowd_profile"
+      ],
+      "during_battle": [
+        "m.crowd_damage",
+        "m.crowd_triggers",
+        "m.crowd_reaction",
+        "m.crowd_drift",
+        "m.crowd_extra_side"
+      ],
+      "ending": [
+        "m.crowd_result"
+      ],
+      "campaign_rewards": [
+        "m.crowd_liability",
+        "m.crowd_experience",
+        "m.crowd_standing"
+      ]
+    },
+    {
+      "id": "scenario.narrow_approach",
+      "pages": [
+        349
+      ],
+      "arguments": {},
+      "setup": [
+        "m.narrow_approach_setup",
+        "m.narrow_approach_deploy",
+        "m.narrow_moderator_roster"
+      ],
+      "during_battle": [
+        "m.narrow_approach_test",
+        "m.narrow_approach_move",
+        "m.narrow_approach_trigger",
+        "m.narrow_reflex_check",
+        "m.narrow_activation_order"
+      ],
+      "ending": [
+        "m.narrow_survivor_result"
+      ],
+      "campaign_rewards": [
+        "m.narrow_income",
+        "m.narrow_experience",
+        "m.narrow_standing"
+      ]
+    },
+    {
+      "id": "scenario.moving_cargo",
+      "pages": [
+        350,
+        351
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        },
+        "m.defender_withdraw_override": {
+          "encounter": "moving_objective"
+        }
+      },
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.cargo_setup",
+        "m.tile_ranked_cards",
+        "m.cargo_options"
+      ],
+      "during_battle": [
+        "m.cargo_move",
+        "m.scenario_board_transport",
+        "m.scenario_collect_transport_cargo",
+        "m.defender_withdraw_override"
+      ],
+      "ending": [
+        "m.cargo_result"
+      ],
+      "campaign_rewards": [
+        "m.cargo_income",
+        "m.cargo_experience",
+        "m.cargo_standing"
+      ]
+    }
+  ]
+}

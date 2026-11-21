@@ -17,10 +17,13 @@ t.binding_condition,Binding condition,Webbed,16 49 89
 t.board,Board,Battlefield,14 325
 t.board_tile,Walled tile,Zone Mortalis tile,13 17 325 327
 t.burning_condition,Burning condition,Blaze,16 85
+t.bystander,Bystander,Hive Dweller,266 347 348 406
 t.campaign,Campaign,Campaign,137 140
 t.campaign_absence,Injury absence,In Recovery,145 149
 t.campaign_influence,Weekly advantage,Ascendant side in the campaign week,198 199 201
 t.campaign_manager,Campaign organizer,Arbitrator,138 263
+t.cargo_marker,Cargo marker,Loot marker on fighter card,25 350 351
+t.cargo_transport,Cargo transport,Guilder Caravan,25 350 351
 t.casualty,Casualty removal,Out of Action,20 47 48
 t.classification_series,Two-market campaign,Law and Misrule Campaign,162 163
 t.combat_auxiliary,Combat auxiliary,Brute,243

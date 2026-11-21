@@ -2,6 +2,8 @@
 from collections import Counter
 
 from demo import Match, lineup_for
+from rules.neutral.executable.activation import ready_board
+from rules.neutral.executable.rounds import priority
 from rules.neutral.executable.scenarios import presence_end, presence_result
 from rules.neutral.executable.supply import shot_supply, supply_check, supply_reload
 from rules.neutral.executable.impact import (
@@ -16,6 +18,19 @@ def posture(unit):
     if unit["seriously_injured"]:
         return INCAPACITATED
     return SUPPRESSED if unit["pinned"] else UPRIGHT_FREE
+
+
+def compare_round_start(state, previous, counts):
+    sides = ("A", "B")
+    pairs = state["priority_rolls"]
+    expected = priority(None if previous is None else sides[previous], pairs)
+    assert expected["pairs_used"] == len(pairs)
+    assert expected["holder"] == sides[state["priority"]] == sides[state["turn"]]
+    deployed = [f["name"] for f in state["fighters"] if f["alive"]]
+    assert ready_board(on_board=deployed)["ready"] == [f["name"] for f in state["fighters"] if f["ready"]]
+    counts["round starts"] += 1
+    if pairs[0][0] == pairs[0][1]:
+        counts["opening tie rerolls" if previous is None else "later tie transfers"] += 1
 
 
 def compare(before, frame, counts):
@@ -93,10 +108,14 @@ def main():
             for seat in (0, 1):
                 match = Match(tier, seed, models, reference_side=seat, rules_version=5)
                 state = match.initial
+                compare_round_start(state, None, counts)
                 while not match.game.done:
                     frame = match.advance(None)
                     try:
                         compare(state, frame, counts)
+                        if frame["state"]["round"] != state["round"]:
+                            assert frame["state"]["round"] == state["round"] + 1
+                            compare_round_start(frame["state"], state["priority"], counts)
                     except (AssertionError, ValueError) as exc:
                         raise RuntimeError(f"seed={seed}, tier={tier}, reference={seat}, decision={frame['sequence']}") from exc
                     state = frame["state"]

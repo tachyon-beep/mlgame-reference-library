@@ -101,15 +101,21 @@ def render(groups, locators, uncertainties, compilation_notes):
                            f'<p class="source">Original rule · {links}</p><dl>{"".join(fields)}</dl>'
                            f'<small>{escape(key)}</small></article>')
         records.append('</section>')
+    search_script = (HERE / "review_search.js").read_text(encoding="utf-8")
     return '''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Neutral rules · Source review</title>
 <style>body{font:1rem/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#202b33}
 a{color:#125a7c}h1,h2,h3{line-height:1.2}article{padding:1rem 0;border-top:1px solid #c7d2d6}
 article h3{margin:0}article p{margin:.5rem 0}dt{font-weight:600}dd{margin:0 0 .4rem}ul{margin:.15rem 0}
-small,.source{color:#40515a}article:target{background:#f2f8fa}nav a{margin-right:1rem}</style>
+small,.source{color:#40515a}article:target{background:#f2f8fa}nav a{margin-right:1rem}
+#search-tools{margin:1rem 0}#rule-search{font:inherit;width:100%;max-width:32rem;padding:.4rem}
+#search-tools label{display:block;font-weight:600}#matches{display:block}</style>
 <main><h1>Neutral rules</h1><p>Review each entry against the cited page of the supplied local PDF.</p>
+<div id="search-tools" hidden><label for="rule-search">Search entries</label>
+<input id="rule-search" type="search" placeholder="Term, rule ID or page (e.g. p. 28)">
+<output id="matches" aria-live="polite"></output></div>
 <nav aria-label="Collections"><a href="#mechanics">Mechanics</a><a href="#terms">Terms</a>
-<a href="#relationships">Relationships</a><a href="coverage.csv">Coverage ledger</a></nav>''' + ''.join(records) + '</main></html>\n'
+<a href="#relationships">Relationships</a><a href="coverage.csv">Coverage ledger</a></nav>''' + ''.join(records) + f'</main><script>{search_script}</script></html>\n'
 
 
 def publish(filename, content):

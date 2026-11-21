@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MODULES = ("rounds", "checks", "tables", "skills", "activation", "supply", "holdings", "impact", "progression",
-           "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence")
+           "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence", "open_patrol", "open338", "open339", "open340", "holdout", "n345", "n347", "n349", "moving_cargo")
 
 
 def registry():
@@ -65,7 +65,8 @@ def main():
     if args.command == "list":
         out = sorted(rules)
     elif args.command == "encounter":
-        scenarios = json.loads((HERE.parent / "walled-encounters.json").read_text())["encounters"]
+        scenarios = [row for name in ("walled-encounters", "open-encounters", "narrative-encounters")
+                     for row in json.loads((HERE.parent / f"{name}.json").read_text())["encounters"]]
         record = next((row for row in scenarios if row["id"] == args.encounter_id), None)
         if record is None:
             parser.error("Unknown encounter. Choose " + ", ".join(row["id"] for row in scenarios))

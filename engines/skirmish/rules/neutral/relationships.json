@@ -192,6 +192,26 @@
       ]
     },
     {
+      "id": "r.cargo_carriage",
+      "description": "Each awarded cargo marker belongs to one carrier. A carrier may accumulate multiple markers and loses all of them on casualty removal.",
+      "roles": [
+        {
+          "role": "carrier",
+          "term": "t.unit",
+          "cardinality": "1"
+        },
+        {
+          "role": "marker",
+          "term": "t.cargo_marker",
+          "cardinality": "0..*"
+        }
+      ],
+      "pages": [
+        350,
+        351
+      ]
+    },
+    {
       "id": "r.command_group",
       "description": "Nomination binds the leading unit to up to two other units for consecutive individual activations.",
       "roles": [

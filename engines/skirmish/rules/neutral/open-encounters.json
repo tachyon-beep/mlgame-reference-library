@@ -1,0 +1,165 @@
+{
+  "encounters": [
+    {
+      "id": "scenario.open_presence",
+      "pages": [
+        337
+      ],
+      "arguments": {},
+      "setup": [
+        "m.presence_setup"
+      ],
+      "during_battle": [
+        "m.presence_points"
+      ],
+      "ending": [
+        "m.presence_end",
+        "m.presence_result"
+      ],
+      "campaign_rewards": [
+        "m.presence_income",
+        "m.presence_experience",
+        "m.presence_standing"
+      ]
+    },
+    {
+      "id": "scenario.container_raid",
+      "pages": [
+        338
+      ],
+      "arguments": {},
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.raid_initial_crews",
+        "m.raid_roster_cards",
+        "m.raid_initial_placement"
+      ],
+      "during_battle": [
+        "m.raid_claim",
+        "m.raid_escape",
+        "m.raid_increasing_reserve"
+      ],
+      "ending": [
+        "m.raid_result"
+      ],
+      "campaign_rewards": [
+        "m.raid_experience",
+        "m.raid_standing"
+      ]
+    },
+    {
+      "id": "scenario.open_ambush",
+      "pages": [
+        339
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "central_ambush"
+        }
+      },
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.open_ambush_terrain",
+        "m.open_ambush_crews",
+        "m.tile_ranked_cards",
+        "m.ambush_place",
+        "m.ambush_start"
+      ],
+      "during_battle": [
+        "m.ambush_limit",
+        "m.open_ambush_escape"
+      ],
+      "ending": [
+        "m.ambush_result"
+      ],
+      "campaign_rewards": [
+        "m.open_ambush_experience",
+        "m.open_ambush_standing"
+      ]
+    },
+    {
+      "id": "scenario.opposed_markers",
+      "pages": [
+        340
+      ],
+      "arguments": {},
+      "setup": [
+        "m.border_crews",
+        "m.border_opening_cards",
+        "m.border_centre_pair",
+        "m.border_deploy_rest"
+      ],
+      "during_battle": [
+        "m.border_round_cards",
+        "m.border_objective",
+        "m.border_reserves"
+      ],
+      "ending": [
+        "m.border_result"
+      ],
+      "campaign_rewards": [
+        "m.border_income",
+        "m.border_experience",
+        "m.border_standing"
+      ]
+    },
+    {
+      "id": "scenario.structure_destruction",
+      "pages": [
+        341,
+        342
+      ],
+      "arguments": {},
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.sabotage_setup",
+        "m.relic_crews",
+        "m.relic_cards",
+        "m.open_patrol_deploy"
+      ],
+      "during_battle": [
+        "m.relic_card_gate",
+        "m.sabotage_target",
+        "m.sabotage_escape",
+        "m.alarm_reserves"
+      ],
+      "ending": [
+        "m.sabotage_score"
+      ],
+      "campaign_rewards": [
+        "m.sabotage_income",
+        "m.sabotage_experience",
+        "m.sabotage_standing"
+      ]
+    },
+    {
+      "id": "scenario.captive_release",
+      "pages": [
+        343
+      ],
+      "arguments": {},
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.rescue_setup",
+        "m.relic_crews",
+        "m.relic_cards",
+        "m.open_patrol_deploy"
+      ],
+      "during_battle": [
+        "m.relic_card_gate",
+        "m.rescue_assisted",
+        "m.rescue_self",
+        "m.rescue_return",
+        "m.rescue_escape",
+        "m.alarm_reserves"
+      ],
+      "ending": [
+        "m.rescue_result"
+      ],
+      "campaign_rewards": [
+        "m.rescue_experience",
+        "m.rescue_standing"
+      ]
+    }
+  ]
+}

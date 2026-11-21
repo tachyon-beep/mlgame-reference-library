@@ -155,10 +155,10 @@ def check_ledger(mechanics, audit):
     require(next_page == 491, "Incomplete book inventory")
 
 
-def check_encounters(mechanics):
-    seen = set()
+def check_encounters(mechanics, name, first_page, last_page, seen, expected_count=6):
     covered = []
-    for encounter in load("walled-encounters")["encounters"]:
+    encounters = load(name)["encounters"]
+    for encounter in encounters:
         key = encounter["id"]
         require(key.startswith("scenario.") and key not in seen, f"Invalid encounter ID {key}")
         seen.add(key)
@@ -173,7 +173,7 @@ def check_encounters(mechanics):
                         f"Missing encounter evidence for {rule} in {key}")
             local.update(ids)
         require(set(encounter["arguments"]) <= local, f"Unused rule arguments in {key}")
-    require(len(seen) == 6 and covered == list(range(330, 337)), "Incomplete walled encounter set")
+    require(len(encounters) == expected_count and covered == list(range(first_page, last_page + 1)), f"Incomplete {name} set")
 
 
 def check_example(terms, mechanics):
@@ -231,7 +231,10 @@ def main():
     audit = check_review(terms, mechanics)
     check_ledger(mechanics, audit)
     check_example(terms, mechanics)
-    check_encounters(mechanics)
+    encounter_ids = set()
+    check_encounters(mechanics, "walled-encounters", 330, 336, encounter_ids)
+    check_encounters(mechanics, "open-encounters", 337, 343, encounter_ids)
+    check_encounters(mechanics, "narrative-encounters", 344, 351, encounter_ids, expected_count=5)
     for filename, expected in review_files(dict(mechanics=mechanics, terms=terms, relationships=relations)).items():
         require((HERE / filename).read_bytes() == expected.encode("utf-8"),
                 f"{filename} is stale. Run python3 rules/neutral/build_review.py")

@@ -12,7 +12,7 @@ Playing and querying
 
 A mechanic names its actor, timing, conditions, optional choice and check, state change, exceptions, references and pages. Null means that step is absent. Context identifies the kind of procedure. Its conditions and the invoking profile, card, scenario or campaign determine whether it applies. Numeric parameter tables are included for selected reusable rules. Relationship cardinality counts participants in one relationship instance. For example, a one-to-one attacker/recipient pair can occur many times during a battle. Cross-references can be cyclic because trigger and response rules link in both directions.
 
-Open the `offline review <review.html>`_ to navigate entries and their PDF pages. To retrieve a rule from the machine-readable collection with Python, run from this directory::
+Open the `offline review <review.html>`_ to search by words, a stable rule ID or an exact PDF page such as ``p. 28``. Each result links to its source. To retrieve a rule from the machine-readable collection with Python, run from this directory::
 
     import json
     from pathlib import Path
@@ -21,10 +21,14 @@ Open the `offline review <review.html>`_ to navigate entries and their PDF pages
     by_id = {rule["id"]: rule for rule in rules}
     print(by_id["m.recovery_outcome"])
 
-Walled encounters
------------------
+Encounter collections
+---------------------
 
 The `walled encounter collection <walled-encounters.json>`_ maps the six encounters on pages 330–336 to their setup, battle events, ending and campaign rewards. The argument map supplies encounter-specific parameters for shared procedures. When the late scarcity phase applies, pass the regular rewards through ``m.scarcity_reward_override`` after resolving ownership and victory. Use the collection with the ordinary battle sequence. Page 332, for example, counts containers to determine victory, but uses objective points when awarding command experience. Page 335 mentions a point leader without providing a scoring system. Its experience procedure reports the unresolved award.
+
+The `open-board encounter collection <open-encounters.json>`_ covers pages 337–343. Look up a sequence with ``python3 -m rules.neutral.executable encounter scenario.open_presence``. Its verdict uses the remaining units on the board while its currency wording combines objective points and the battle result. When those give different rankings the currency procedure reports the mismatch. For the container raid, the ending procedure can settle the transfer from the defender’s available currency. For the captive release, standing uses the number freed and commander experience uses the number who also left the board.
+
+The `narrative encounters <narrative-encounters.json>`_ currently cover the first five configurations on pages 344–351. For the central defence, inspect ``m.holdout_wave`` for the two reserve instructions, their differing timing, and the multiplayer exception. For the moving cargo encounter, a carrier that fled still contributes its markers to income. A carrier removed as a casualty loses them.
 
 Skill acquisition
 -----------------
@@ -43,7 +47,7 @@ Scope and verification
 
 Every mechanic has two findings in `rule-audit.csv <rule-audit.csv>`_. The mechanical review checks the complete operation within its stated scope, including roll direction, timing, thresholds, actor or recipient, exceptions and state changes. The expression review checks the labels against the glossary, removes setting names and fiction, and checks that descriptions and examples use original wording. The record digest binds both findings to the exact reviewed JSON object. Run the validator for the current number of passes and qualified records. The ledger distinguishes the two sets. Review text and lookups live outside the neutral entries.
 
-The supplementary source checks cover `28 sampled entries <review-data/sample-audit.csv>`_ and `12 movement and activation entries <review-data/movement-sample.csv>`_. The `compilation notes <review-data/compilation-notes.json>`_ preserve four clarifications labelled YAQ by the source. The offline reviewer attaches each to the relevant mechanic and identifies its origin.
+The supplementary source checks cover `28 sampled entries <review-data/sample-audit.csv>`_ and `12 movement and activation entries <review-data/movement-sample.csv>`_. The `compilation notes <review-data/compilation-notes.json>`_ contain 8 entries for clarifications labelled YAQ by the source. The offline reviewer attaches each to the relevant mechanic and identifies its origin.
 
 For maintenance, identify the glossary concept before writing a rule. Reuse its ID for the same state or quantity. Introduce a new concept when substitution would change an actor, permissible action, check, timing or outcome. Record its source lookup and reconcile affected records before reviewing them. Check both review questions again after changing a mechanic.
 

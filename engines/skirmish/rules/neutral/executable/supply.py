@@ -94,7 +94,9 @@ def shot_supply(has_supply_rating, face=None, single_use=False, variable_hits=Fa
 
     Symbols are raw face data. An ordinary profile ignores them when calculating
     hits. A single-use mode always incurs automatic depletion after use, and
-    only rolls this die if it also has the variable-hit property.
+    only rolls this die if it also has the variable-hit property. For an
+    overload profile, the returned alert also triggers the separate overload
+    check in m.profile_overheat_supply_alert.
     """
     for flag in (has_supply_rating, single_use, variable_hits):
         _flag(flag)
@@ -110,7 +112,7 @@ def shot_supply(has_supply_rating, face=None, single_use=False, variable_hits=Fa
 
 def supply_check(profiles, selected, supply_target, dice, stock="ordinary", modifier=0,
                  independent=False):
-    """pp9,44,85. Resolve an alert from a usable item. The current attack continues."""
+    """pp9,44,85,88. Resolve an alert from a usable item. The current attack continues."""
     _profiles(profiles, selected, independent)
     if stock not in _STOCK or profiles[selected] != "ready":
         raise ValueError("An attack alert needs a usable selected mode and valid stock property")
@@ -164,7 +166,12 @@ def profile_independent_supply(profiles, selected, supply_target, dice, stock="o
 
 
 def profile_expendable_stock(profiles, selected, independent=False):
-    """pp44,87. Apply a confirmed failed check with purchased expendable stock."""
+    """pp44,87. Mark failed expendable stock for repurchase at the primary market.
+
+    The returned mapping describes the current item's supply. Market purchases
+    and optional compilation adjustments to roster value or carriage limits
+    are handled outside this procedure.
+    """
     _profiles(profiles, selected, independent)
     if profiles[selected] not in ("ready", "depleted"):
         raise ValueError("The selected stock must still exist for this check")

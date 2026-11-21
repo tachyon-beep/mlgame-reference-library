@@ -34,6 +34,42 @@
       "source_label": "YAQ",
       "source_heading": "Vision Arc",
       "explanation": "For vertical visibility, the annotation gives the unit a 180-degree span in front of it, extending upward and downward."
+    },
+    {
+      "id": "m.profile_expendable_stock",
+      "pages": [
+        87
+      ],
+      "source_label": "YAQ",
+      "source_heading": "Limited",
+      "explanation": "When the purchased supply type is deleted, subtract its cost from the fighter’s value. Each fighter may carry at most one dose of the same supply type at a time."
+    },
+    {
+      "id": "m.profile_posthit_minor_injury",
+      "pages": [
+        88
+      ],
+      "source_label": "YAQ",
+      "source_heading": "Rad-Phage",
+      "explanation": "Make the additional minor-injury check after resolving the hit, whatever outcome the hit produced."
+    },
+    {
+      "id": "m.area_taper_place",
+      "pages": [
+        89
+      ],
+      "source_label": "YAQ",
+      "source_heading": "Template",
+      "explanation": "The marked interpretation permits this area attack to affect a prone target hidden by cover. Placing the template bypasses ordinary target priority and the cover penalty to hit. Ordinary cover bonuses on protection rolls are a separate step."
+    },
+    {
+      "id": "m.profile_reserve_bypassing_injury",
+      "pages": [
+        89
+      ],
+      "source_label": "YAQ",
+      "source_heading": "Toxin",
+      "explanation": "The note permits an armoured target to save after an incapacitation or removal result; success cancels that result. Reserve points remain intact even if the target is incapacitated. Against an inorganic object such as a door, resolve an ordinary wound check using the profile’s strength. The note’s save timing differs from the ordinary pre-injury procedure on page 47."
     }
   ]
 }

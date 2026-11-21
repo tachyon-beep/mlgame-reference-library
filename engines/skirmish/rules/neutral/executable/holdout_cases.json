@@ -1,0 +1,731 @@
+[
+  {
+    "rule": "m.holdout_crews",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "attacker_pool": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "chosen": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      "defender_deck": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "attacker_d3": 1,
+      "defender_d3": 1
+    },
+    "expected": {
+      "attackers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      "attacker_reserve": [
+        "h"
+      ],
+      "defenders": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "home_side": "defender"
+    }
+  },
+  {
+    "rule": "m.holdout_crews",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "attacker_pool": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "chosen": [],
+      "defender_deck": [
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "attacker_d3": 3,
+      "defender_d3": 2
+    },
+    "expected": {
+      "unresolved": "short_starting_crew",
+      "required": [
+        9,
+        7
+      ]
+    }
+  },
+  {
+    "rule": "m.holdout_deploy",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "defender_centre_distances": [
+        6
+      ],
+      "attacker_edge_distances": [
+        2
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "defenders_first": true
+    }
+  },
+  {
+    "rule": "m.holdout_deploy",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "defender_centre_distances": [
+        6.01
+      ],
+      "attacker_edge_distances": [
+        1
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "defenders_first": true
+    }
+  },
+  {
+    "rule": "m.holdout_deploy",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "defender_centre_distances": [
+        2
+      ],
+      "attacker_edge_distances": [
+        2.01
+      ]
+    },
+    "expected": {
+      "legal": false,
+      "defenders_first": true
+    }
+  },
+  {
+    "rule": "m.holdout_configuration",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "attacking_roster_values": [
+        200
+      ],
+      "defender_value": 100,
+      "moderator_attacks": true
+    },
+    "expected": {
+      "recycle_and_optional_wave": true,
+      "start_phase_wave_listed": true,
+      "approximate_moderator_budget": 100
+    }
+  },
+  {
+    "rule": "m.holdout_configuration",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "attacking_roster_values": [
+        99,
+        100
+      ],
+      "defender_value": 100,
+      "moderator_attacks": false
+    },
+    "expected": {
+      "recycle_and_optional_wave": true,
+      "start_phase_wave_listed": true,
+      "approximate_moderator_budget": null
+    }
+  },
+  {
+    "rule": "m.holdout_configuration",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "attacking_roster_values": [
+        99,
+        101
+      ],
+      "defender_value": 100,
+      "moderator_attacks": false
+    },
+    "expected": {
+      "recycle_and_optional_wave": false,
+      "start_phase_wave_listed": true,
+      "approximate_moderator_budget": null
+    }
+  },
+  {
+    "rule": "m.holdout_recycle",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "unit": "u",
+      "reserve": [
+        "r"
+      ],
+      "attacking_casualty": true,
+      "special_enabled": true
+    },
+    "expected": {
+      "reserve": [
+        "r",
+        "u"
+      ],
+      "replace_lasting_roll": true,
+      "fresh_on_return": true,
+      "clear_prior_conditions": true
+    }
+  },
+  {
+    "rule": "m.holdout_recycle",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "unit": "u",
+      "reserve": [
+        "r"
+      ],
+      "attacking_casualty": false,
+      "special_enabled": true
+    },
+    "expected": {
+      "reserve": [
+        "r"
+      ],
+      "replace_lasting_roll": false,
+      "fresh_on_return": false,
+      "clear_prior_conditions": false
+    }
+  },
+  {
+    "rule": "m.holdout_recycle",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "unit": "u",
+      "reserve": [
+        "r"
+      ],
+      "attacking_casualty": true,
+      "special_enabled": false
+    },
+    "expected": {
+      "reserve": [
+        "r"
+      ],
+      "replace_lasting_roll": false,
+      "fresh_on_return": false,
+      "clear_prior_conditions": false
+    }
+  },
+  {
+    "rule": "m.holdout_wave",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "window": "final_phase_start",
+      "special_enabled": true,
+      "reading": null,
+      "take_optional": true,
+      "randomized_reserve": [
+        "r"
+      ],
+      "count_die": 3,
+      "placement_die": 4
+    },
+    "expected": {
+      "unresolved": "overlapping_arrival_instructions",
+      "readings": [
+        "phase_start_only",
+        "round_end_only",
+        "both"
+      ]
+    }
+  },
+  {
+    "rule": "m.holdout_wave",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "window": "round_end",
+      "special_enabled": true,
+      "reading": "both",
+      "take_optional": false,
+      "randomized_reserve": [
+        "r"
+      ],
+      "count_die": 3,
+      "placement_die": 4
+    },
+    "expected": {
+      "due": false
+    }
+  },
+  {
+    "rule": "m.holdout_wave",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "window": "round_end",
+      "special_enabled": false,
+      "reading": null,
+      "take_optional": true,
+      "randomized_reserve": [
+        "r"
+      ],
+      "count_die": 3,
+      "placement_die": 4
+    },
+    "expected": {
+      "due": false
+    }
+  },
+  {
+    "rule": "m.holdout_wave",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "window": "final_phase_start",
+      "special_enabled": false,
+      "reading": null,
+      "take_optional": false,
+      "randomized_reserve": [
+        "r"
+      ],
+      "count_die": 3,
+      "placement_die": 4
+    },
+    "expected": {
+      "due": true,
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.holdout_wave",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "window": "round_end",
+      "special_enabled": true,
+      "reading": "round_end_only",
+      "take_optional": true,
+      "randomized_reserve": [
+        "r"
+      ],
+      "count_die": 3,
+      "placement_die": 4
+    },
+    "expected": {
+      "due": true,
+      "entering": [
+        "r"
+      ],
+      "reserve_deck": [],
+      "placer": "owner",
+      "placement_legal": null
+    }
+  },
+  {
+    "rule": "m.holdout_result",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "round_number": 6,
+      "window": "round_end",
+      "attacker_present": 1,
+      "defender_present": 1,
+      "eligible_defenders": 1
+    },
+    "expected": {
+      "ended": false
+    }
+  },
+  {
+    "rule": "m.holdout_result",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "round_number": 3,
+      "window": "round_end",
+      "attacker_present": 0,
+      "defender_present": 2,
+      "eligible_defenders": 2
+    },
+    "expected": {
+      "ended": true,
+      "unresolved": "defenders_present_before_round_seven"
+    }
+  },
+  {
+    "rule": "m.holdout_result",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "round_number": 2,
+      "window": "round_end",
+      "attacker_present": 2,
+      "defender_present": 0,
+      "eligible_defenders": 0
+    },
+    "expected": {
+      "ended": true,
+      "victor": "attacker"
+    }
+  },
+  {
+    "rule": "m.holdout_result",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "round_number": 7,
+      "window": "round_start",
+      "attacker_present": 1,
+      "defender_present": 2,
+      "eligible_defenders": 0
+    },
+    "expected": {
+      "victor": "attacker",
+      "verdict_due": true
+    }
+  },
+  {
+    "rule": "m.holdout_result",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "round_number": 7,
+      "window": "round_start",
+      "attacker_present": 1,
+      "defender_present": 2,
+      "eligible_defenders": 1
+    },
+    "expected": {
+      "victor": "defender",
+      "verdict_due": true
+    }
+  },
+  {
+    "rule": "m.holdout_rewards",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "holdout_round": 1,
+      "attacker_dice": [
+        1,
+        6
+      ],
+      "defender_dice": []
+    },
+    "expected": {
+      "standing_delta": [
+        3,
+        -3
+      ],
+      "currency": [
+        70,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.holdout_rewards",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "holdout_round": 2,
+      "attacker_dice": [
+        2,
+        2
+      ],
+      "defender_dice": []
+    },
+    "expected": {
+      "standing_delta": [
+        3,
+        -3
+      ],
+      "currency": [
+        40,
+        0
+      ]
+    }
+  },
+  {
+    "rule": "m.holdout_rewards",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "holdout_round": 3,
+      "attacker_dice": [
+        6
+      ],
+      "defender_dice": [
+        1
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        2,
+        1
+      ],
+      "currency": [
+        60,
+        10
+      ]
+    }
+  },
+  {
+    "rule": "m.holdout_rewards",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "holdout_round": 4,
+      "attacker_dice": [
+        2
+      ],
+      "defender_dice": [
+        3
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        2,
+        1
+      ],
+      "currency": [
+        20,
+        30
+      ]
+    }
+  },
+  {
+    "rule": "m.holdout_rewards",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "holdout_round": 5,
+      "attacker_dice": [
+        3
+      ],
+      "defender_dice": [
+        6
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        1,
+        2
+      ],
+      "currency": [
+        30,
+        60
+      ]
+    }
+  },
+  {
+    "rule": "m.holdout_rewards",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "holdout_round": 6,
+      "attacker_dice": [
+        1
+      ],
+      "defender_dice": [
+        1
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        1,
+        2
+      ],
+      "currency": [
+        10,
+        10
+      ]
+    }
+  },
+  {
+    "rule": "m.holdout_rewards",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "holdout_round": 7,
+      "attacker_dice": [],
+      "defender_dice": [
+        6,
+        6
+      ]
+    },
+    "expected": {
+      "standing_delta": [
+        -3,
+        3
+      ],
+      "currency": [
+        0,
+        120
+      ]
+    }
+  },
+  {
+    "rule": "m.holdout_experience",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "participated": true,
+      "eligible_defender_at_seven": true,
+      "bonus_die": 3
+    },
+    "expected": {
+      "experience": 4
+    }
+  },
+  {
+    "rule": "m.holdout_experience",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "participated": true,
+      "eligible_defender_at_seven": false,
+      "bonus_die": null
+    },
+    "expected": {
+      "experience": 1
+    }
+  },
+  {
+    "rule": "m.holdout_experience",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "participated": false,
+      "eligible_defender_at_seven": false,
+      "bonus_die": null
+    },
+    "expected": {
+      "experience": 0
+    }
+  },
+  {
+    "rule": "m.holdout_experience",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "participated": true,
+      "eligible_defender_at_seven": true,
+      "bonus_die": null
+    },
+    "expected": {
+      "request": "d3_experience"
+    }
+  },
+  {
+    "rule": "m.tile_ranked_cards",
+    "pages": [
+      344
+    ],
+    "inputs": {
+      "scenario": "central_defence",
+      "crew_values": [
+        499,
+        600
+      ]
+    },
+    "expected": {
+      "chosen": [
+        2,
+        0
+      ],
+      "mandatory_random": [
+        0,
+        2
+      ],
+      "optional_random_max": [
+        1,
+        0
+      ]
+    }
+  }
+]

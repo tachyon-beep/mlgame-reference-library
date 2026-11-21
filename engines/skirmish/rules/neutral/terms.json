@@ -163,6 +163,17 @@
       ]
     },
     {
+      "id": "t.bystander",
+      "label": "Bystander",
+      "description": "An external unit that reacts to qualifying nearby events and moves in the final phase. Removing it or causing panic can affect scenario victory and awards.",
+      "pages": [
+        266,
+        347,
+        348,
+        406
+      ]
+    },
+    {
       "id": "t.campaign",
       "label": "Campaign",
       "description": "A series of battles with shared scheduling and persistent side and unit records.",
@@ -197,6 +208,26 @@
       "pages": [
         138,
         263
+      ]
+    },
+    {
+      "id": "t.cargo_marker",
+      "label": "Cargo marker",
+      "description": "A count recorded for one attacking unit after a successful cargo-taking action or a scenario award. The carrier’s disposition determines whether its count survives to settlement.",
+      "pages": [
+        25,
+        350,
+        351
+      ]
+    },
+    {
+      "id": "t.cargo_transport",
+      "label": "Cargo transport",
+      "description": "A moving objective with a route across the board. Units may ride it, and eligible attackers may collect cargo from it.",
+      "pages": [
+        25,
+        350,
+        351
       ]
     },
     {

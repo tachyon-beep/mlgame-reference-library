@@ -1,0 +1,1145 @@
+[
+  {
+    "rule": "m.central_exit_setup",
+    "inputs": {
+      "board_format": "tile",
+      "elevated_site_available": true,
+      "shuffled_crews": [
+        [
+          "u0",
+          "u1",
+          "u2",
+          "u3",
+          "u4",
+          "u5",
+          "u6"
+        ],
+        [
+          "v0",
+          "v1",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6"
+        ]
+      ],
+      "size_d3": [
+        1,
+        3
+      ],
+      "starting_crew_values": [
+        500,
+        699
+      ]
+    },
+    "expected": {
+      "board_rule": "m.tile_place",
+      "exit_location": "board_centre",
+      "prefer_elevated": false,
+      "crews": [
+        [
+          "u0",
+          "u1",
+          "u2",
+          "u3",
+          "u4"
+        ],
+        [
+          "v0",
+          "v1",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6"
+        ]
+      ],
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          1,
+          0
+        ]
+      }
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_setup",
+    "inputs": {
+      "board_format": "open",
+      "elevated_site_available": true,
+      "shuffled_crews": [
+        [
+          "u0",
+          "u1",
+          "u2",
+          "u3",
+          "u4",
+          "u5",
+          "u6"
+        ],
+        [
+          "v0",
+          "v1",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6"
+        ]
+      ],
+      "size_d3": [
+        1,
+        3
+      ],
+      "starting_crew_values": [
+        500,
+        699
+      ]
+    },
+    "expected": {
+      "board_rule": "m.terrain_open_board",
+      "exit_location": "board_centre",
+      "prefer_elevated": true,
+      "crews": [
+        [
+          "u0",
+          "u1",
+          "u2",
+          "u3",
+          "u4"
+        ],
+        [
+          "v0",
+          "v1",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6"
+        ]
+      ],
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          1,
+          0
+        ]
+      }
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_setup",
+    "inputs": {
+      "board_format": "open",
+      "elevated_site_available": false,
+      "shuffled_crews": [
+        [
+          "u0",
+          "u1",
+          "u2",
+          "u3",
+          "u4",
+          "u5",
+          "u6"
+        ],
+        [
+          "v0",
+          "v1",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6"
+        ]
+      ],
+      "size_d3": [
+        1,
+        3
+      ],
+      "starting_crew_values": [
+        500,
+        699
+      ]
+    },
+    "expected": {
+      "board_rule": "m.terrain_open_board",
+      "exit_location": "board_centre",
+      "prefer_elevated": false,
+      "crews": [
+        [
+          "u0",
+          "u1",
+          "u2",
+          "u3",
+          "u4"
+        ],
+        [
+          "v0",
+          "v1",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6"
+        ]
+      ],
+      "cards": {
+        "chosen": [
+          2,
+          2
+        ],
+        "mandatory_random": [
+          0,
+          0
+        ],
+        "optional_random_max": [
+          1,
+          0
+        ]
+      }
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_container_place",
+    "inputs": {
+      "placement_roll_pairs": [
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "existing_count": 0,
+      "nearest_edge_in": 8,
+      "nearest_container_in": null,
+      "exit_distance_in": 12
+    },
+    "expected": {
+      "placer": 1,
+      "legal": true
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_container_place",
+    "inputs": {
+      "placement_roll_pairs": [
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "existing_count": 1,
+      "nearest_edge_in": 8,
+      "nearest_container_in": 8,
+      "exit_distance_in": 12
+    },
+    "expected": {
+      "placer": 0,
+      "legal": true
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_container_place",
+    "inputs": {
+      "placement_roll_pairs": [
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "existing_count": 2,
+      "nearest_edge_in": 8,
+      "nearest_container_in": 7.9,
+      "exit_distance_in": 12
+    },
+    "expected": {
+      "placer": 1,
+      "legal": false
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_container_place",
+    "inputs": {
+      "placement_roll_pairs": [
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "existing_count": 0,
+      "nearest_edge_in": 8,
+      "nearest_container_in": null,
+      "exit_distance_in": 11.9
+    },
+    "expected": {
+      "placer": 1,
+      "legal": false
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_container_place",
+    "inputs": {
+      "placement_roll_pairs": [
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "existing_count": 0,
+      "nearest_edge_in": 7.9,
+      "nearest_container_in": null,
+      "exit_distance_in": 12
+    },
+    "expected": {
+      "placer": 1,
+      "legal": false
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_container_place",
+    "inputs": {
+      "placement_roll_pairs": [
+        [
+          4,
+          4
+        ]
+      ],
+      "existing_count": 0,
+      "nearest_edge_in": 8,
+      "nearest_container_in": null,
+      "exit_distance_in": 12
+    },
+    "expected": {
+      "request": "rolloff_pair",
+      "pairs_used": 1
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_deploy",
+    "inputs": {
+      "deployment_roll_pairs": [
+        [
+          6,
+          3
+        ]
+      ],
+      "chosen_edge": "east",
+      "other_chosen_edge": "west",
+      "chosen_side_gaps": [
+        0,
+        6
+      ],
+      "other_side_gaps": [
+        5.5
+      ]
+    },
+    "expected": {
+      "first_side": 0,
+      "first_edge": "east",
+      "other_edge": "west",
+      "legal": true
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_deploy",
+    "inputs": {
+      "deployment_roll_pairs": [
+        [
+          6,
+          3
+        ]
+      ],
+      "chosen_edge": "east",
+      "other_chosen_edge": "south",
+      "chosen_side_gaps": [
+        0,
+        6
+      ],
+      "other_side_gaps": [
+        5.5
+      ]
+    },
+    "expected": {
+      "first_side": 0,
+      "first_edge": "east",
+      "other_edge": "west",
+      "legal": false
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_deploy",
+    "inputs": {
+      "deployment_roll_pairs": [
+        [
+          6,
+          3
+        ]
+      ],
+      "chosen_edge": "east",
+      "other_chosen_edge": "west",
+      "chosen_side_gaps": [
+        0,
+        6
+      ],
+      "other_side_gaps": [
+        6.01
+      ]
+    },
+    "expected": {
+      "first_side": 0,
+      "first_edge": "east",
+      "other_edge": "west",
+      "legal": false
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_contraction",
+    "inputs": {
+      "round_number": 2
+    },
+    "expected": {
+      "closes": false,
+      "dice_used": 0
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_contraction",
+    "inputs": {
+      "round_number": 3,
+      "die": 2
+    },
+    "expected": {
+      "closes": false,
+      "dice_used": 1
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_contraction",
+    "inputs": {
+      "round_number": 4,
+      "die": 3
+    },
+    "expected": {
+      "closes": true,
+      "dice_used": 1
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_contraction",
+    "inputs": {
+      "round_number": 4,
+      "moderator_closes": true
+    },
+    "expected": {
+      "closes": true,
+      "dice_used": 0
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_contraction",
+    "inputs": {
+      "round_number": 1,
+      "moderator_closes": true
+    },
+    "expected": {
+      "unresolved": "moderated_contraction_before_round_three"
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_tile_loss",
+    "inputs": {
+      "surviving_tiles": [
+        "centre",
+        "left",
+        "right"
+      ],
+      "perimeter_tiles": [
+        "centre",
+        "right"
+      ],
+      "exit_tile": "centre"
+    },
+    "expected": {
+      "request": "random_perimeter_tile",
+      "eligible": [
+        "right"
+      ]
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_tile_loss",
+    "inputs": {
+      "surviving_tiles": [
+        "centre",
+        "left",
+        "right"
+      ],
+      "perimeter_tiles": [
+        "centre",
+        "right"
+      ],
+      "exit_tile": "centre",
+      "sampled_tile": "right"
+    },
+    "expected": {
+      "removed_tile": "right",
+      "surviving_tiles": [
+        "centre",
+        "left"
+      ],
+      "board_empty": false
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_tile_loss",
+    "inputs": {
+      "surviving_tiles": [
+        "centre"
+      ],
+      "perimeter_tiles": [
+        "centre"
+      ],
+      "exit_tile": "centre",
+      "sampled_tile": "centre"
+    },
+    "expected": {
+      "removed_tile": "centre",
+      "surviving_tiles": [],
+      "board_empty": true
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_strip_loss",
+    "inputs": {
+      "width_in": 24,
+      "depth_in": 15,
+      "sampled_edge": "west",
+      "distances_to_edge_pair": {
+        "structure": [
+          6,
+          18
+        ],
+        "unit": [
+          21,
+          3
+        ],
+        "centre": [
+          12,
+          12
+        ]
+      }
+    },
+    "expected": {
+      "width_in": 12,
+      "depth_in": 15,
+      "strip_each_edge_in": 6,
+      "affected": [
+        "structure",
+        "unit"
+      ],
+      "board_empty": false
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_strip_loss",
+    "inputs": {
+      "width_in": 24,
+      "depth_in": 11,
+      "sampled_edge": "south",
+      "distances_to_edge_pair": {
+        "last": [
+          5,
+          6
+        ]
+      }
+    },
+    "expected": {
+      "width_in": 24,
+      "depth_in": 0,
+      "strip_each_edge_in": 6,
+      "affected": [
+        "last"
+      ],
+      "board_empty": true
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_displacement",
+    "inputs": {
+      "caught": false
+    },
+    "expected": {
+      "tested": false,
+      "removed": false
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_displacement",
+    "inputs": {
+      "caught": true,
+      "reflex": 4,
+      "die": 3
+    },
+    "expected": {
+      "tested": true,
+      "passed": false,
+      "removed": true
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_displacement",
+    "inputs": {
+      "caught": true,
+      "reflex": 4,
+      "die": 4,
+      "surviving_destination_gaps": {
+        "x": 2.0,
+        "y": 3.1,
+        "z": 2.0
+      }
+    },
+    "expected": {
+      "tested": true,
+      "passed": true,
+      "removed": false,
+      "possible_destinations": [
+        "x",
+        "z"
+      ]
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_displacement",
+    "inputs": {
+      "caught": true,
+      "reflex": 4,
+      "die": 4,
+      "surviving_destination_gaps": {}
+    },
+    "expected": {
+      "tested": true,
+      "passed": true,
+      "unresolved": "no_surviving_destination"
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_moderator_entities",
+    "inputs": {
+      "at_round_start": true,
+      "place_stationary_marker": true,
+      "add_mobile_units": false
+    },
+    "expected": {
+      "placed_marker": true,
+      "marker_location": "anywhere",
+      "marker_trigger": "m.proximity_trigger",
+      "introduce_profiled_units_toward_exit": false
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_moderator_entities",
+    "inputs": {
+      "at_round_start": false,
+      "place_stationary_marker": false,
+      "add_mobile_units": true
+    },
+    "expected": {
+      "placed_marker": false,
+      "marker_location": null,
+      "marker_trigger": null,
+      "introduce_profiled_units_toward_exit": true
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_departure",
+    "inputs": {
+      "posture": "t.incapacitated",
+      "distance_to_exit_in": 1,
+      "take_exit": true,
+      "carrying_container": true
+    },
+    "expected": {
+      "eligible": true,
+      "escaped": true,
+      "count_as_morale_casualty": true,
+      "units_through_exit": 1,
+      "containers_through_exit": 1
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_departure",
+    "inputs": {
+      "posture": "t.upright_free",
+      "distance_to_exit_in": 1.01,
+      "take_exit": true,
+      "carrying_container": true
+    },
+    "expected": {
+      "eligible": false,
+      "escaped": false,
+      "count_as_morale_casualty": false,
+      "units_through_exit": 0,
+      "containers_through_exit": 0
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_departure",
+    "inputs": {
+      "posture": "t.suppressed",
+      "distance_to_exit_in": 0,
+      "take_exit": false,
+      "carrying_container": true
+    },
+    "expected": {
+      "eligible": true,
+      "escaped": false,
+      "count_as_morale_casualty": false,
+      "units_through_exit": 0,
+      "containers_through_exit": 0
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_result",
+    "inputs": {
+      "round_start": false,
+      "round_end": true,
+      "contracted_to_empty": false,
+      "on_board": [
+        0,
+        2
+      ],
+      "carried_out": [
+        2,
+        1
+      ],
+      "units_through_exit": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_result",
+    "inputs": {
+      "round_start": false,
+      "round_end": true,
+      "contracted_to_empty": false,
+      "on_board": [
+        0,
+        2
+      ],
+      "carried_out": [
+        1,
+        1
+      ],
+      "units_through_exit": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_result",
+    "inputs": {
+      "round_start": false,
+      "round_end": true,
+      "contracted_to_empty": false,
+      "on_board": [
+        0,
+        2
+      ],
+      "carried_out": [
+        1,
+        1
+      ],
+      "units_through_exit": [
+        3,
+        3
+      ]
+    },
+    "expected": {
+      "status": "draw",
+      "winner": null
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_result",
+    "inputs": {
+      "round_start": true,
+      "round_end": false,
+      "contracted_to_empty": false,
+      "on_board": [
+        0,
+        2
+      ],
+      "carried_out": [
+        2,
+        1
+      ],
+      "units_through_exit": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_result",
+    "inputs": {
+      "round_start": true,
+      "round_end": false,
+      "contracted_to_empty": true,
+      "on_board": [
+        1,
+        2
+      ],
+      "carried_out": [
+        2,
+        1
+      ],
+      "units_through_exit": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "status": "win",
+      "winner": 0
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_result",
+    "inputs": {
+      "round_start": false,
+      "round_end": true,
+      "contracted_to_empty": false,
+      "on_board": [
+        1,
+        1
+      ],
+      "carried_out": [
+        2,
+        1
+      ],
+      "units_through_exit": [
+        2,
+        4
+      ]
+    },
+    "expected": {
+      "status": "ongoing",
+      "winner": null
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_result",
+    "inputs": {
+      "round_start": false,
+      "round_end": true,
+      "contracted_to_empty": false,
+      "on_board": [
+        0,
+        2
+      ],
+      "carried_out": [
+        2,
+        1
+      ],
+      "units_through_exit": [
+        2,
+        4
+      ],
+      "withdrawing_side": 0,
+      "remaining_containers": 3
+    },
+    "expected": {
+      "status": "win",
+      "winner": 1,
+      "claimed_remaining": 3
+    },
+    "pages": [
+      345
+    ]
+  },
+  {
+    "rule": "m.central_exit_income",
+    "inputs": {
+      "physically_carried": 0,
+      "payment_d3": []
+    },
+    "expected": {
+      "currency": 0
+    },
+    "pages": [
+      346
+    ]
+  },
+  {
+    "rule": "m.central_exit_income",
+    "inputs": {
+      "physically_carried": 2,
+      "payment_d3": [
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "currency": 40
+    },
+    "pages": [
+      346
+    ]
+  },
+  {
+    "rule": "m.central_exit_experience",
+    "inputs": {
+      "participated": false,
+      "used_exit": false,
+      "carried_container_through_exit": false
+    },
+    "expected": {
+      "experience": 0
+    },
+    "pages": [
+      346
+    ]
+  },
+  {
+    "rule": "m.central_exit_experience",
+    "inputs": {
+      "participated": true,
+      "used_exit": false,
+      "carried_container_through_exit": false
+    },
+    "expected": {
+      "experience": 1
+    },
+    "pages": [
+      346
+    ]
+  },
+  {
+    "rule": "m.central_exit_experience",
+    "inputs": {
+      "participated": true,
+      "used_exit": true,
+      "carried_container_through_exit": false
+    },
+    "expected": {
+      "experience": 2
+    },
+    "pages": [
+      346
+    ]
+  },
+  {
+    "rule": "m.central_exit_experience",
+    "inputs": {
+      "participated": true,
+      "used_exit": true,
+      "carried_container_through_exit": true
+    },
+    "expected": {
+      "experience": 3
+    },
+    "pages": [
+      346
+    ]
+  },
+  {
+    "rule": "m.central_exit_standing",
+    "inputs": {
+      "units_through_exit": 0,
+      "containers_carried_out": 0
+    },
+    "expected": {
+      "standing": 0
+    },
+    "pages": [
+      346
+    ]
+  },
+  {
+    "rule": "m.central_exit_standing",
+    "inputs": {
+      "units_through_exit": 4,
+      "containers_carried_out": 0
+    },
+    "expected": {
+      "standing": 1
+    },
+    "pages": [
+      346
+    ]
+  },
+  {
+    "rule": "m.central_exit_standing",
+    "inputs": {
+      "units_through_exit": 4,
+      "containers_carried_out": 2
+    },
+    "expected": {
+      "standing": 3
+    },
+    "pages": [
+      346
+    ]
+  }
+]
