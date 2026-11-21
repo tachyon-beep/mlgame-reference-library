@@ -77701,23 +77701,26 @@
       "id": "m.terrain_claw_climb",
       "label": "Use a suspended lifting point to climb",
       "pages": [
+        28,
+        31,
         32
       ],
       "actor": "t.unit",
       "timing": "During an activation.",
       "conditions": [
-        "The unit is within 3 inches of the vertical line from the suspended fitting, or its point of attachment, to ground level."
+        "The feature is active. The unit is within 3 inches of the vertical segment from the fitting, or its attachment to the structure, down to ground level."
       ],
       "choice": "Spend a repeatable action to climb up or down.",
       "check": null,
       "effect": "Resolve the climb using the ordinary elevation procedure.",
       "exceptions": [
-        "The fixture supplies access to the climb. The text gives no separate movement rate."
+        "Use ordinary climb costs and landing conditions. The fixture supplies access and gives no separate movement rate. A shut-down feature grants no special climb access."
       ],
       "refs": [
         "m.climb",
         "t.terrain_piece",
-        "t.repeatable_action"
+        "t.repeatable_action",
+        "m.panel_use"
       ],
       "context": "optional_environment"
     },
@@ -78304,7 +78307,8 @@
       "check": null,
       "effect": "Lift or lower it to a point within 3 inches of the hook that has room for the piece.",
       "exceptions": [
-        "A successful linked panel operation can trigger a hook effect. A shut-down feature supplies no special hook effects."
+        "A successful linked panel operation may trigger a hook effect immediately. Page 23 also states the operator-to-hook range in its panel listing. The interaction does not explicitly say whether remote triggering waives that range. A shut-down feature grants no special hook effects.",
+        "No numerical pickup radius or requirement that the unit belong to the operator’s side is stated. The 3-inch destination limit is measured from the hook."
       ],
       "refs": [
         "t.terrain_piece",

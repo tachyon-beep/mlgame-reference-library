@@ -4016,6 +4016,8 @@
     "36": "Designer’s Note: High Value Targets"
   },
   "m.terrain_claw_climb": {
+    "28": "Climbing",
+    "31": "Control Panels & Consoles",
     "32": "Quick Climbing"
   },
   "m.terrain_compactor_cycle": {

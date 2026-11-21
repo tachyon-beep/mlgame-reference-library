@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MODULES = ("terrain_objectives", "containers", "panel_controls", "hatches", "doors", "rounds", "checks", "tables", "skills", "activation", "supply", "holdings", "impact", "progression",
+MODULES = ("terrain_lifts", "terrain_objectives", "containers", "panel_controls", "hatches", "doors", "rounds", "checks", "tables", "skills", "activation", "supply", "holdings", "impact", "progression",
            "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence", "open_patrol", "open338", "open339", "open340", "holdout", "n345", "n347", "n349", "moving_cargo", "harvest", "n354", "n355", "n356", "leader_encounter", "crossing", "n358", "n361", "n363", "bridge", "series_selection", "witnessed", "n367", "n368", "n369", "recruitment", "supply_search", "n374", "n375", "n377", "offering", "multiplayer", "surrounded", "n383", "n385", "n388", "collapse", "retirement", "independent", "n396", "n398", "n401", "compensation", "general_cards", "n417", "later_cards", "n408", "n413", "n421", "roster_cards", "card_deck", "n426", "n429", "n316", "territories", "enterprise_cycle", "n137", "n143", "enterprises", "n147", "n181", "scarcity_cycle", "n173", "conflict_variants", "n212", "market_offers", "assistance", "complications", "n195", "n218", "n232", "companions", "field_events", "alternative_partners", "n273", "n243", "n282", "profile_catalogue", "founding_tables", "n301", "n008x", "n066x", "round_extensions", "dice", "measurement", "event_formats")
 
 

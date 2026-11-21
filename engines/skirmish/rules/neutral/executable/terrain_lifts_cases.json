@@ -1,0 +1,1287 @@
+[
+  {
+    "rule": "m.terrain_claw_climb",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "active": true,
+      "line_origin": "attachment",
+      "line_gap": 3,
+      "action_available": true,
+      "vertical": 3,
+      "upward": true,
+      "overhang": 1,
+      "landing_fits_base": true,
+      "current_allowance": 4,
+      "immediate_next_allowance": 2
+    },
+    "expected": {
+      "eligible": true,
+      "action": "repeatable",
+      "climb": {
+        "reaches_landing": true,
+        "stay_at_declaration_point": false,
+        "cost_this_action": 4,
+        "cost_immediate_next_action": 2
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_claw_climb",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "active": true,
+      "line_origin": "attachment",
+      "line_gap": 3.01,
+      "action_available": true,
+      "vertical": 3,
+      "upward": true,
+      "overhang": 1,
+      "landing_fits_base": true,
+      "current_allowance": 4,
+      "immediate_next_allowance": 2
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_claw_climb",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "active": false,
+      "line_origin": "attachment",
+      "line_gap": 3,
+      "action_available": true,
+      "vertical": 3,
+      "upward": true,
+      "overhang": 1,
+      "landing_fits_base": true,
+      "current_allowance": 4,
+      "immediate_next_allowance": 2
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_claw_climb",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "active": true,
+      "line_origin": "attachment",
+      "line_gap": 3,
+      "action_available": false,
+      "vertical": 3,
+      "upward": true,
+      "overhang": 1,
+      "landing_fits_base": true,
+      "current_allowance": 4,
+      "immediate_next_allowance": 2
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_claw_climb",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "active": true,
+      "line_origin": "attachment",
+      "line_gap": 3,
+      "action_available": true,
+      "vertical": 3,
+      "upward": true,
+      "overhang": 1.01,
+      "landing_fits_base": true,
+      "current_allowance": 4,
+      "immediate_next_allowance": 2
+    },
+    "expected": {
+      "eligible": true,
+      "action": "repeatable",
+      "climb": {
+        "reaches_landing": false,
+        "stay_at_declaration_point": true,
+        "cost_this_action": 0,
+        "cost_immediate_next_action": 0
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_claw_climb",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "active": true,
+      "line_origin": "attachment",
+      "line_gap": 3,
+      "action_available": true,
+      "vertical": 3,
+      "upward": true,
+      "overhang": 1,
+      "landing_fits_base": false,
+      "current_allowance": 4,
+      "immediate_next_allowance": 2
+    },
+    "expected": {
+      "eligible": true,
+      "action": "repeatable",
+      "climb": {
+        "reaches_landing": false,
+        "stay_at_declaration_point": true,
+        "cost_this_action": 0,
+        "cost_immediate_next_action": 0
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_claw_climb",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "active": true,
+      "line_origin": "attachment",
+      "line_gap": 3,
+      "action_available": true,
+      "vertical": 3,
+      "upward": true,
+      "overhang": 1,
+      "landing_fits_base": true,
+      "current_allowance": 4,
+      "immediate_next_allowance": 1.99
+    },
+    "expected": {
+      "eligible": true,
+      "action": "repeatable",
+      "climb": {
+        "reaches_landing": false,
+        "stay_at_declaration_point": true,
+        "cost_this_action": 0,
+        "cost_immediate_next_action": 0
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_claw_climb",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "active": true,
+      "line_origin": "fitting",
+      "line_gap": 3,
+      "action_available": true,
+      "vertical": 2,
+      "upward": false,
+      "overhang": 1,
+      "landing_fits_base": true,
+      "current_allowance": 4,
+      "immediate_next_allowance": 2
+    },
+    "expected": {
+      "eligible": true,
+      "action": "repeatable",
+      "climb": {
+        "reaches_landing": true,
+        "stay_at_declaration_point": false,
+        "cost_this_action": 4,
+        "cost_immediate_next_action": 0
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_claw_climb",
+    "pages": [
+      32
+    ],
+    "inputs": {
+      "active": true,
+      "line_origin": "attachment",
+      "line_gap": 3,
+      "action_available": true,
+      "vertical": 0.5,
+      "upward": true,
+      "overhang": 1,
+      "landing_fits_base": true,
+      "current_allowance": 4,
+      "immediate_next_allowance": 2
+    },
+    "expected": {
+      "eligible": true,
+      "action": "repeatable",
+      "climb": {
+        "reaches_landing": true,
+        "stay_at_declaration_point": false,
+        "cost_this_action": 0,
+        "cost_immediate_next_action": 0
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true
+    },
+    "expected": {
+      "action": "repeatable",
+      "eligible": true,
+      "direction": "up",
+      "new_height": 2
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "container",
+      "pickup_available": true,
+      "start_height": 3,
+      "end_height": 1,
+      "destination_gap": 3,
+      "room": true
+    },
+    "expected": {
+      "action": "repeatable",
+      "eligible": true,
+      "direction": "down",
+      "new_height": 1
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "comparable_portable_item",
+      "pickup_available": true,
+      "start_height": 3,
+      "end_height": 1,
+      "destination_gap": 3,
+      "room": true
+    },
+    "expected": {
+      "action": "repeatable",
+      "eligible": true,
+      "direction": "down",
+      "new_height": 1
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true,
+      "active": false
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3.01,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.incapacitated",
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true,
+      "action_available": false
+    },
+    "expected": {
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "ordinary_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true
+    },
+    "expected": {
+      "action": "repeatable",
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3.01,
+      "room": true
+    },
+    "expected": {
+      "action": "repeatable",
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": false
+    },
+    "expected": {
+      "action": "repeatable",
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 1,
+      "destination_gap": 3,
+      "room": true
+    },
+    "expected": {
+      "action": "repeatable",
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": false,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true
+    },
+    "expected": {
+      "action": "repeatable",
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      32
+    ],
+    "inputs": {
+      "source": "direct",
+      "operator_gap": 3,
+      "posture": "t.upright_engaged",
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": null,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true
+    },
+    "expected": {
+      "action": "repeatable",
+      "request": "agreed_pickup_geometry"
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      31,
+      32
+    ],
+    "inputs": {
+      "source": "panel",
+      "operator_gap": 3,
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true,
+      "panel": {
+        "round_number": 4,
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1,
+        "reasoning": 7,
+        "faces": [
+          4,
+          5
+        ]
+      }
+    },
+    "expected": {
+      "eligible": true,
+      "panel": {
+        "shutdown_until": null,
+        "available_effects": [
+          "m.terrain_lift_cargo"
+        ],
+        "legal": true,
+        "action": "once",
+        "check": {
+          "passed": true,
+          "total": 7,
+          "threshold": 7,
+          "dice_used": 2
+        },
+        "trigger_now": "m.terrain_lift_cargo"
+      },
+      "direction": "up",
+      "new_height": 2
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      31,
+      32
+    ],
+    "inputs": {
+      "source": "panel",
+      "operator_gap": 4,
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true,
+      "panel": {
+        "round_number": 4,
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1,
+        "reasoning": 7,
+        "faces": [
+          4,
+          5
+        ]
+      }
+    },
+    "expected": {
+      "panel": {
+        "shutdown_until": null,
+        "available_effects": [
+          "m.terrain_lift_cargo"
+        ],
+        "legal": true,
+        "action": "once",
+        "check": {
+          "passed": true,
+          "total": 7,
+          "threshold": 7,
+          "dice_used": 2
+        },
+        "trigger_now": "m.terrain_lift_cargo"
+      },
+      "unresolved": "whether_panel_waives_direct_operator_range"
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      31,
+      32
+    ],
+    "inputs": {
+      "source": "panel",
+      "operator_gap": 4,
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true,
+      "panel": {
+        "round_number": 4,
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1,
+        "reasoning": 7,
+        "faces": [
+          4,
+          5
+        ]
+      },
+      "remote_range_ruling": false
+    },
+    "expected": {
+      "panel": {
+        "shutdown_until": null,
+        "available_effects": [
+          "m.terrain_lift_cargo"
+        ],
+        "legal": true,
+        "action": "once",
+        "check": {
+          "passed": true,
+          "total": 7,
+          "threshold": 7,
+          "dice_used": 2
+        },
+        "trigger_now": "m.terrain_lift_cargo"
+      },
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      23,
+      31,
+      32
+    ],
+    "inputs": {
+      "source": "panel",
+      "operator_gap": 4,
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true,
+      "panel": {
+        "round_number": 4,
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1,
+        "reasoning": 7,
+        "faces": [
+          4,
+          5
+        ]
+      },
+      "remote_range_ruling": true
+    },
+    "expected": {
+      "panel": {
+        "shutdown_until": null,
+        "available_effects": [
+          "m.terrain_lift_cargo"
+        ],
+        "legal": true,
+        "action": "once",
+        "check": {
+          "passed": true,
+          "total": 7,
+          "threshold": 7,
+          "dice_used": 2
+        },
+        "trigger_now": "m.terrain_lift_cargo"
+      },
+      "eligible": true,
+      "direction": "up",
+      "new_height": 2
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      31
+    ],
+    "inputs": {
+      "source": "panel",
+      "operator_gap": 3,
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true,
+      "panel": {
+        "round_number": 4,
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1,
+        "reasoning": 7,
+        "faces": [
+          4,
+          5
+        ],
+        "shutdown_until": 5
+      }
+    },
+    "expected": {
+      "eligible": false,
+      "panel": {
+        "shutdown_until": 5,
+        "available_effects": []
+      }
+    }
+  },
+  {
+    "rule": "m.terrain_lift_cargo",
+    "pages": [
+      31
+    ],
+    "inputs": {
+      "source": "panel",
+      "operator_gap": 3,
+      "cargo_kind": "incapacitated_unit",
+      "pickup_available": true,
+      "start_height": 1,
+      "end_height": 2,
+      "destination_gap": 3,
+      "room": true,
+      "panel": {
+        "round_number": 4,
+        "linked_panel": true,
+        "posture": "t.upright_free",
+        "panel_gap": 1,
+        "reasoning": 7,
+        "faces": [
+          4,
+          4
+        ]
+      }
+    },
+    "expected": {
+      "panel": {
+        "shutdown_until": null,
+        "available_effects": [
+          "m.terrain_lift_cargo"
+        ],
+        "legal": true,
+        "action": "once",
+        "check": {
+          "passed": false,
+          "total": 6,
+          "threshold": 7,
+          "dice_used": 2
+        }
+      },
+      "eligible": false
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0.01,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.incapacitated",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 1,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": null
+    },
+    "expected": {
+      "legal": true,
+      "request": "reasoning_2d6"
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 5,
+        "threshold": 7,
+        "passed": false,
+        "dice_used": 2
+      },
+      "device_moves": false
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "choices": [
+        "decline",
+        "move"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      32,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "fitted_claw": true
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "choices": [
+        "decline",
+        "move",
+        "use_claw"
+      ]
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "choice": "decline"
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "device_moves": false
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      32,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "choice": "use_claw",
+      "fitted_claw": true
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "choice_legal": true,
+      "device_moves": false,
+      "use_fitted_claw": true
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      32,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "choice": "use_claw",
+      "fitted_claw": false
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "choice_legal": false,
+      "device_moves": false,
+      "use_fitted_claw": false
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "choice": "move",
+      "route_kinds": [
+        "ground",
+        "ramp"
+      ],
+      "travel": 10,
+      "accompany": true
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "choice_legal": true,
+      "distance": 10,
+      "operator_accompanies": true,
+      "resolve_fall": null
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "choice": "move",
+      "route_kinds": [
+        "ground"
+      ],
+      "travel": 1,
+      "accompany": false
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "choice_legal": true,
+      "distance": 1,
+      "operator_accompanies": false,
+      "resolve_fall": null
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "choice": "move",
+      "route_kinds": [
+        "ramp",
+        "off_ledge"
+      ],
+      "travel": 4,
+      "accompany": false
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "choice_legal": true,
+      "distance": 4,
+      "operator_accompanies": false,
+      "resolve_fall": "m.fall"
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "choice": "move",
+      "travel": 0.5,
+      "route_kinds": [
+        "ladder"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "choice_legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "hauler",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "choice": "move",
+      "travel": 10.01,
+      "route_kinds": [
+        "ground"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "choice_legal": false
+    }
+  },
+  {
+    "rule": "m.terrain_mobile_lift",
+    "pages": [
+      23,
+      36
+    ],
+    "inputs": {
+      "device": "crane",
+      "posture": "t.upright_free",
+      "device_gap": 0,
+      "available_actions": 2,
+      "reasoning": 7,
+      "faces": [
+        3,
+        4
+      ],
+      "choice": "move",
+      "travel": 3,
+      "route_kinds": [
+        "off_ledge"
+      ]
+    },
+    "expected": {
+      "legal": true,
+      "actions_spent": 2,
+      "check": {
+        "total": 7,
+        "threshold": 7,
+        "passed": true,
+        "dice_used": 2
+      },
+      "unresolved": "special_ladder_and_ledge_rules_specify_haulers"
+    }
+  }
+]
