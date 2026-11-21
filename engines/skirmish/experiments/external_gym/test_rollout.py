@@ -1,0 +1,65 @@
+import contextlib
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+try:
+    from .rollout import action_label, main
+except ModuleNotFoundError as error:
+    if error.name != "numpy":
+        raise
+    raise unittest.SkipTest("optional NumPy learner dependency") from error
+
+from demo import export_observation
+from engine import Game
+
+
+class ObservationReportTests(unittest.TestCase):
+    def test_cli_uses_legal_slots_and_preserves_default_json(self):
+        observation = export_observation(Game(seed=11, rules_version=5), 1)
+        nodes = {"dock": "East quay"}
+        observation["node_labels"] = nodes
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "decision.json"
+
+            def run(*args):
+                output = io.StringIO()
+                with patch.object(sys, "argv", ["rollout", "--observation", str(path), *args]):
+                    with contextlib.redirect_stdout(output):
+                        main()
+                return output.getvalue()
+
+            path.write_text(json.dumps(observation))
+            result = json.loads(run())
+            report = run("--show-actions")
+            self.assertIn("B1 · Move to East quay", report)
+            self.assertIn("The pre-action observation does not include the recorded choice.", report)
+            rows = [line.split() for line in report.splitlines() if line.strip()[:1].isdigit()]
+            self.assertEqual(len(rows), len(observation["actions"]))
+            for index, row in enumerate(rows):
+                self.assertEqual(int(row[0]), index)
+                self.assertEqual(row[1], format(result["probabilities"][index], ".3%"))
+                self.assertEqual("←" in row, index == result["slot"])
+            del observation["node_labels"]
+            path.write_text(json.dumps(observation))
+            self.assertIn("B1 · Move to node dock", run("--show-actions"))
+            raw = {key: observation[key] for key in ("features", "action_mask")}
+            path.write_text(json.dumps(raw))
+            self.assertEqual(json.loads(run()), result)
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                run("--show-actions")
+
+    def test_targets_have_action_specific_meanings(self):
+        def label(kind, target):
+            return action_label({"fighter": 0, "kind": kind, "target": target}, {"west": "West floor station"})
+
+        self.assertEqual(label("crawl", "west"), "A1 · Crawl to West floor station")
+        self.assertEqual(label("shoot", 2), "A1 · Shoot B1")
+        self.assertEqual(label("blind_fire", 3), "A1 · Blind fire at B2")
+        self.assertEqual(label("recover", None), "A1 · Recover alone")
+        self.assertEqual(label("recover", 1), "A1 · Get assistance from A2")
+        self.assertEqual(label("choose_injury", 1), "A1 · Keep die 2")

@@ -227,6 +227,12 @@ environment before going offline, run
     python3 -m pip install gymnasium==1.4.0 numpy==2.5.5
     python3 -m experiments.external_gym.rollout --opponent reference --seed 4321
 
+To inspect a decision from the viewer, use Inspect decision → Save observation.
+Pass the downloaded filename to the scorer. Each row names one legal action
+with its checkpoint probability. The arrow marks a fresh sample.
+
+    python3 -m experiments.external_gym.rollout --observation decision.json --show-actions
+
 For a fresh training run, choose a new output directory (my-gym-run below).
 Fit saves initial and trained weights together in actors.json and records the
 training run in fit.json. Evaluate reads both files and writes evaluation.json.

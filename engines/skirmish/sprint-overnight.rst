@@ -11,3 +11,13 @@ First spectator observations
 In seed 10195216629727, choose Veteran ×0.75 with Reference east. At decision three B1 arrives at East stairwell. Ask a spectator to pick the next route before pressing Step. B1 walks to East barricade at four. The complete 56-decision match verified from its replay.
 
 A second fresh game, seed 126993041228380, put Reference west against Veteran ×1. All 90 decisions ran in the ordinary viewer. At decision 78 the last Reference fighter blind-fired and seriously injured B2. The caption showed the hit and wound rolls. The replay also recorded the injury die, a 5. The current archives show the recorded injury die after the hit and wound rolls in the presenter and the decision inspector. Decision 17 shows a flesh wound on a 1, and decision 77 shows the separate compulsory recovery roll. Older replays without a recorded shot injury keep the hit and wound caption. These observations come from automated walkthroughs. First-time human reactions remain unmeasured.
+
+Reproducing a spectator decision in Gym
+---------------------------------------
+
+Open the same seed at decision 78 in the `injury-die presenter <http://127.0.0.1:8001/>`_ (release 477d352). Save the observation under Inspect decision. In the optional Gym archive, run ``python3 -m experiments.external_gym.rollout --observation decision-126993041228380-78.json --show-actions``. The trained 516101 checkpoint gave A1 12.374% to hold, 13.840% to stand and 73.786% to blind-fire at B2. All three underlying probabilities exactly matched the same checkpoint in the viewer’s comparison. The acting Reference policy had assigned 71.1% to the shot. The external sample uses its own seed. To inspect an unfamiliar movement decision, use an observation from the current archives to see the destination labels for that particular board.
+
+Bounded projector rehearsal
+---------------------------
+
+One fresh headed game on f03c4b0 at 1× used seed 238239089369786, Reference west against Veteran ×0. The presenter ran for 121 seconds and issued 76 step requests. Reference won. The exported replay independently verified all 76 decisions (SHA-256 97cd42db63b374776b8fe0957c5aeef4aff927ee9f3ee7c9bd87fedc67361a18). The isolated service reported a 389.7 MiB memory peak, zero swap use and successful exit. Host available memory exceeded 36 GiB at both endpoints. The earlier projector failure occurred during a host-wide out-of-memory event. This rehearsal establishes single-match operation under the observed load.

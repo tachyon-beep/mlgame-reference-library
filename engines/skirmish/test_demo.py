@@ -209,6 +209,15 @@ class DemoIntegrationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify_replay(export)
 
+    def test_observation_names_legal_destinations_from_current_arena(self):
+        for arena, label in [("demo", "East barricade"), ("workshop-v2-27", "East floor station")]:
+            game = Game(arena, 11, rules_version=5)
+            game.step(next(a for a in game.legal_actions() if a["kind"] == "move" and a["target"] == "dock"))
+            obs = export_observation(game, 2)
+            self.assertEqual(obs["node_labels"]["east"], label)
+            destinations = {a["target"] for a in obs["actions"] if a["kind"] in ("crawl", "move")}
+            self.assertEqual(set(obs["node_labels"]), destinations)
+
     def test_archive_comparison_uses_recorded_seat_and_installed_content(self):
         from spectator_policies import model_provenance
         with patch("demo.ThreadingHTTPServer.__init__", return_value=None):

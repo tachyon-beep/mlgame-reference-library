@@ -384,9 +384,12 @@ def export_observation(game, sequence):
     observation = action_observation(game)
     # Match the float32 feature matrix exposed by Gymnasium before JSON encoding.
     rows = [array("f", row).tolist() for row in observation["features"]]
+    actions = game.legal_actions()
+    node_labels = {a["target"]: game.map.nodes[a["target"]]["label"] for a in actions
+                   if a["kind"] in ("move", "crawl")}
     return {"format": "underhive-observation-v1", "rules_version": game.rules_version,
             "decision": sequence, "side": game.turn, "feature_names": list(game.feature_names),
-            "actions": game.legal_actions(), "features": rows, "action_mask": observation["action_mask"]}
+            "actions": actions, "node_labels": node_labels, "features": rows, "action_mask": observation["action_mask"]}
 
 
 def shot_previews(game, state, legal):
