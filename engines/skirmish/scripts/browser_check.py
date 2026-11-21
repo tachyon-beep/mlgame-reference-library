@@ -24,11 +24,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rules-version", type=int, default=LIVE_RULES_VERSION)
     parser.add_argument("--lineup", choices=("tiers", "legacy", "gym"), default="tiers")
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--policy-key")
     parser.add_argument("--quiet-http", action="store_true", help="Suppress per-request access lines during long runs")
     parser.add_argument("check", type=Path)
     parser.add_argument("arguments", nargs="*")
     args = parser.parse_args()
-    with Server(("127.0.0.1", 0), rules_version=args.rules_version, lineup=args.lineup) as server:
+    with Server(("127.0.0.1", 0), rules_version=args.rules_version, lineup=args.lineup,
+                checkpoint=args.checkpoint, policy_key=args.policy_key) as server:
         if args.quiet_http:
             server.RequestHandlerClass = QuietRequests
         thread = Thread(target=server.serve_forever, daemon=True)

@@ -71,6 +71,26 @@ A separate v3 experiment compared training on three small workshop maps with tra
 
 Turning the whole arena has a simpler answer for this policy. It sees graph routes, cover, height, distance and line of sight. Turning the stations, deployment and pillars together preserves those relationships. We rebuilt 16 maps under seven rotations and reflections. All 19,614 decisions across 224 matched game pairs retained their legal actions, features and outcomes. Run ``python3 -m experiments.arena_rotation`` to reproduce the check. Moving a stair connection or a cover position can change the choices the model sees.
 
+Watch your own linear checkpoint
+--------------------------------
+
+Load a saved training pack alongside the installed lineup. This example opens the actual v5 pack from the middle-checkpoint study and selects its Regular weights::
+
+    python3 demo.py --checkpoint experiments/middle_v5/results/policies.json --policy-key regular
+
+At http://127.0.0.1:8000, **Local checkpoint** starts selected. Click **Fight** to watch it play the installed Reference on the fixed arena. The setup shows the filename, selected key and model fingerprint. Its held-out win rate stays blank. **Match series** measures the games you run and reports their wins, draws and losses. The installed tiers retain their published evaluation figures.
+
+For a seeded game with Reference in the east, save a replay to a new file and verify it independently::
+
+    python3 demo.py --checkpoint experiments/middle_v5/results/policies.json --policy-key regular --play local --seed 42 --reference-side 1 --output local-fight.json
+    python3 demo.py --verify local-fight.json
+
+To produce a new compatible pack, run ``python3 -m experiments.ammo_v5 fit --workers 2 --output /tmp/necro-v5-fit`` and point ``--checkpoint`` at its ``policies.json`` with ``--policy-key veteran``. The v3 trainer ``python3 train.py --workers 2 --output /tmp/necro-v3-fit`` also writes ``policies.json``; use ``--rules-version 3`` to play that pack. A single-entry pack selects its only policy automatically, for example::
+
+    python3 demo.py --rules-version 3 --checkpoint experiments/challenger-results/challenger.json
+
+The loader reads format-1 JSON containing ``rules_version``, the engine’s ordered ``features`` list and ``policies``, an object that maps each key to an object with a numeric ``weights`` array. Each selected model needs one finite weight per feature. Pack size is limited to 2 MiB, and the sum of absolute weights must fit in a finite float. If a pack has multiple keys, starting without ``--policy-key`` lists the choices. The server reads the pack once at startup. A saved replay embeds its weights and can be reopened without the pack. Continuing a partial match requires the matching installed models and rules.
+
 Watch an external learner
 -------------------------
 

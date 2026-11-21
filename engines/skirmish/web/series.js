@@ -194,7 +194,7 @@ async function initialize(){
     }
     catalog=data;
     if(catalog.rules_version)$("rules-version").textContent="Rules v"+catalog.rules_version;
-    if(catalog.lineup==="gym"&&catalog.study){
+    if(catalog.lineup==="gym"&&catalog.study&&!catalog.local_opponent){
       document.querySelector(".series-intro").textContent="Compare the same Gymnasium learner before and after "+
         catalog.study.training_games_per_replica.toLocaleString("en-US")+" training games. Each seed plays four games against Reference, with each checkpoint taking both sides of the arena.";
     }

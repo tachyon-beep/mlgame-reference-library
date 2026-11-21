@@ -18,6 +18,7 @@ const refName=()=>policies?.reference.label||"Reference";
 function oppName(){
   const id=match.opponent??$("opponent").value;
   const archivedNames={initial:"Initial learner",trained:"Trained learner",rookie:"Rookie",veteran:"Veteran"};
+  if(!opponentById(id)&&/^local-[a-f0-9]{64}$/.test(id))return "Local checkpoint "+id.slice(6,14);
   return opponentById(id)?.label??(Object.hasOwn(archivedNames,id)?archivedNames[id]:id||"Opponent");
 }
 const referenceSide=()=>current()?match.referenceSide:setupSide;
@@ -93,19 +94,24 @@ function updateBenchmark(){
   $("rate").textContent=n?Math.round(wins*100/n)+"%":"—";
   const study=policies.study;
   const provenance=$("learner-provenance");
-  const guest=policies.lineup==="gym"&&study;
+  const local=o.checkpoint;
+  const guest=!local&&policies.lineup==="gym"&&study;
   const updates=Number.isInteger(o.training_update)&&Number.isInteger(policies.reference.training_update);
-  provenance.hidden=!guest&&!updates;
-  if(guest){
+  provenance.hidden=!local&&!guest&&!updates;
+  provenance.title=local?"File SHA-256: "+local.file_sha256+" · Model SHA-256: "+local.model_sha256:"";
+  if(local){
+    provenance.textContent=local.file+" · "+local.key+" · model "+local.model_sha256.slice(0,12);
+  }else if(guest){
     const stage=o.id==="initial"?"before training":"after "+study.training_games_per_replica.toLocaleString("en-US")+" training games";
     provenance.textContent="Gymnasium learner "+stage+". Both checkpoints use replica "+study.replica_seed+" and face the same Reference.";
   }else if(updates){
     provenance.textContent=o.label+" uses training update "+o.training_update+". Reference uses update "+
       policies.reference.training_update+" from the same run.";
   }
-  $("sample").textContent=n?"in "+n+" held-out games"+(study?" on "+study.held_out_layouts+" layouts":""):"Awaiting evaluation";
+  $("sample").textContent=n?"in "+n+" held-out games"+(study?" on "+study.held_out_layouts+" layouts":""):
+    local?"No held-out evaluation supplied":"Awaiting evaluation";
   for(const [key,val] of [["win",wins],["draw",draws],["loss",losses]])$(key+"-bar").style.width=(n?100*val/n:0)+"%";
-  $("wins").textContent=wins+" W";$("draws").textContent=draws+" D";$("losses").textContent=losses+" L";
+  $("wins").textContent=(wins??"—")+" W";$("draws").textContent=(draws??"—")+" D";$("losses").textContent=(losses??"—")+" L";
   if(!current())$("opp-name").textContent=o.label;
 }
 function status(){
@@ -742,6 +748,7 @@ async function initialize(){
       const option=document.createElement("option");option.value=o.id;option.textContent=o.label;return option;
     }));
     $("opponent").disabled=!policies.opponents.length;
+    if(policies.local_opponent)$("opponent").value=policies.local_opponent;
     const setup=new URLSearchParams(location.search);
     if(opponentById(setup.get("opponent")))$("opponent").value=setup.get("opponent");
     const seed=setup.get("seed");

@@ -1,9 +1,58 @@
 """Sample live policies and rebuild their portable replay descriptors."""
+import hashlib
+import json
 import math
 import random
+from pathlib import Path
 
 from engine import feature_names
 from policy import decision, distribution
+
+
+def local_checkpoint(path, key, rules):
+    """Read one linear model from a training pack and identify its actual weights."""
+    path = Path(path)
+    limit = 2 * 1024 * 1024
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(limit + 1)
+        if len(raw) > limit:
+            raise ValueError("Local checkpoint packs must fit within 2 MiB")
+        data = json.loads(raw)
+    except (OSError, RecursionError, UnicodeError, json.JSONDecodeError) as error:
+        raise ValueError(f"Could not read checkpoint {path.name}: {error}") from error
+    if not isinstance(data, dict) or type(data.get("format")) is not int or data["format"] != 1:
+        raise ValueError("Expected a format-1 linear policy pack")
+    if type(data.get("rules_version")) is not int or data["rules_version"] != rules:
+        raise ValueError(f"Checkpoint must declare the selected rules version ({rules})")
+    if data.get("features") != list(feature_names(rules)):
+        raise ValueError("Checkpoint features must match the engine names and order")
+    policies = data.get("policies")
+    if not isinstance(policies, dict) or not policies:
+        raise ValueError("Expected a nonempty policies object in the checkpoint")
+    if key is None and len(policies) == 1:
+        key = next(iter(policies))
+    if key not in policies:
+        raise ValueError("Select a checkpoint entry using --policy-key: " + ", ".join(policies))
+    entry = policies[key]
+    weights = entry.get("weights") if isinstance(entry, dict) else None
+    if not isinstance(weights, list) or len(weights) != len(data["features"]):
+        raise ValueError("The selected checkpoint needs one weight per feature")
+    if any(type(w) not in (int, float) for w in weights):
+        raise ValueError("Checkpoint weights must be finite numbers")
+    try:
+        model = tuple(float(w) for w in weights)
+        # Each feature lies within [-1, 1]. Bound the resulting weighted sum.
+        if not math.isfinite(math.fsum(abs(w) for w in model)):
+            raise ValueError("Checkpoint weights must yield finite model scores")
+    except OverflowError as error:
+        raise ValueError("Checkpoint weights exceed the supported floating-point range") from error
+    validate_model(model, rules)
+    encoded = json.dumps(descriptor(model), sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    digest = hashlib.sha256(encoded).hexdigest()
+    return model, {"id": "local-" + digest, "label": "Local checkpoint",
+                   "checkpoint": {"file": path.name, "key": key,
+                                  "file_sha256": hashlib.sha256(raw).hexdigest(), "model_sha256": digest}}
 
 
 def validate_model(model, rules):
