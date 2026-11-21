@@ -288,3 +288,10 @@ Recovering an exported game after the live cache fills
 One presenter tab completed 34 fresh games in 81 minutes 8 seconds at normal speed on the fixed arena. Gym checkpoint 516101:trained played west while the opponent cycled through the five Veteran settings. The pinned Gym archive from ``cfb44b4`` served all 33 handoffs and 3,039 decisions. The service exited successfully, peaked at 555 MiB and used zero swap. The current Gym archive independently verified all 34 exports. The `match ledger <experiments/projector_pacing/gym-retention.csv>`_ contains the seeds, outcomes and SHA-256 hashes of the exported JSON.
 
 The first live ID was still present at game 32. On creating game 33 it returned HTTP 404. Its saved export reopened at decision zero in a fresh packaged browser, where pressing End on the decision slider reached the original Reference win at 115/115 without requesting a live step. For a game you want to revisit after a long exhibition, save the replay while the game is open. To play this example live, use seed 216249992380840, the Gym player above and Veteran ×0.
+
+Saving a finished fight from Presenter
+--------------------------------------
+
+The exhibition exposed a gap in the handoff between games. Presenter offered the next opponent but hid the replay download. A completed live result now shows **Save replay** beside the new-fight control. This uses the existing replay export. On a phone, tapping it kept the result open and downloaded the exact 80 decisions in the independently fetched record. Reviewing a removal and starting the next game both hid the link again.
+
+A separate fresh Gym game illustrates an uneven draw. With Reference west, Veteran ×0 and seed 108602403621635, the final-round cue appeared at decision 104. At decision 108 two Reference fighters and one opponent remained. The result explained why reaching round 18 with both teams present meant a draw. The explanation and both counts were readable at 390×844 and 1280×720.
