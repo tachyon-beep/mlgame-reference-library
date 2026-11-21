@@ -327,3 +327,8 @@ One live exhibition game offers a short audience prediction about teamwork. Open
 In this game, keeping the 2 leaves B1 on the board with one Toughness. Keeping the 6 removes B1. The opponent assigned 73.1% to keeping the 2 and 26.9% to keeping the 6. It sampled the 6. Both immediate outcomes were verified by applying the two legal choices to copies of the same pre-choice engine state. The live phone viewer reproduced the actual removal and recorded the spectator's prediction.
 
 The `independent recovery study <experiments/team_support_v5/recovery_choice/README.rst>`_ tested the original Gym team on 140 menus where exactly one die kept the patient on the board. Training raised the probability given to that die from 44.30% to 54.87%. In the first study fixture the portable scorer identified both the roll and its immediate consequence for each option. All 140 menus were checked against verified replays. The result concerns this checkpoint pair's preference on those menus.
+
+Following adjacent fighters on a phone
+--------------------------------------
+
+In a fresh match at seed 260614797891687, Reference west against Veteran ×0.5, pause at decision seven. B2 holds on the eastern side. On the opposite side, A2’s name sat across A1’s figure even though the teammates occupied different stations. The phone viewer now shifts a crowded name to the side and draws a short line to its fighter. The same position at projector width keeps the ordinary name placement.

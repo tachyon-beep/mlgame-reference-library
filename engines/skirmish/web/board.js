@@ -233,7 +233,8 @@ export class Board {
     // Give each distinct vertical route one label, even if its flight spans multiple edges.
     const unit=Math.min(1.2,Math.max(.82,scale/43));
     const tagSize=Math.max(12,labelSize);
-    const occupied=s.fighters.filter(f=>f.alive).map(f=>{
+    const liveFighters=s.fighters.filter(f=>f.alive);
+    const occupied=liveFighters.map(f=>{
       const p=at(nodes.get(String(f.node)));
       return {left:p.x-18,right:p.x+18,top:p.y-33*unit-tagSize-2,bottom:p.y+5};
     });
@@ -288,8 +289,38 @@ export class Board {
       }
       actors.push({f,i,p,actor,removed});
     }
+    // Resolve label offsets in roster order at destination stations so animations
+    // do not reorder the layout. Uncrowded IDs stay directly above their figure.
+    const obstacles=occupied.slice(liveFighters.length);
+    if(w<600){
+      for(const f of liveFighters){
+        const p=at(nodes.get(String(f.node))), prone=f.pinned||f.seriously_injured;
+        obstacles.push({fighter:f.id,left:p.x-(prone?18:10)*unit,right:p.x+(prone?18:10)*unit,
+          top:p.y-(prone?11:30)*unit,bottom:p.y+3*unit});
+      }
+    }
+    for(const item of actors){
+      const {f,i}=item, aimed=s.active===f.id&&s.aimed;
+      const name=f.name??((f.team===0?"A":"B")+(s.fighters.slice(0,i+1).filter(g=>g.team===f.team).length));
+      item.tag=name+(f.seriously_injured?" ✚":f.pinned?" ↓":aimed?" ◎":"");
+      item.ty=f.pinned||f.seriously_injured?-11:-33;
+      item.tagX=0;
+      if(w>=600||!f.alive)continue;
+      const dest=at(nodes.get(String(f.node)));
+      c.font="bold "+tagSize+"px monospace";
+      const half=c.measureText(item.tag).width/2+2, side=half+12*unit;
+      const baseline=dest.y+item.ty*unit,top=baseline-tagSize,bottom=baseline+2;
+      for(const offset of [0,side,-side]){
+        const left=dest.x+offset-half,right=dest.x+offset+half;
+        if(left<2||right>w-2||obstacles.some(b=>b.fighter!==f.id&&left<b.right&&right>b.left&&top<b.bottom&&bottom>b.top))continue;
+        item.tagX=offset/unit;
+        break;
+      }
+      const x=dest.x+item.tagX*unit;
+      obstacles.push({left:x-half,right:x+half,top,bottom});
+    }
     actors.sort((l,r)=>l.p.y-r.p.y);
-    for(const {f,i,p,actor,removed} of actors){
+    for(const {f,p,actor,removed,tag,ty,tagX} of actors){
       c.save();c.translate(p.x,p.y);c.scale(unit,unit);
       if(removed)c.globalAlpha=1-progress;
       const ink=TEAM[f.team]||REF,sign=f.team===0?1:-1;
@@ -300,7 +331,6 @@ export class Board {
         c.strokeStyle=ink;c.lineWidth=1.8;c.stroke();
       }
       if(actor){c.beginPath();c.ellipse(0,0,13,4.8,0,0,Math.PI*2);c.strokeStyle=ink;c.lineWidth=1.9;c.stroke()}
-      const aimed=s.active===f.id&&s.aimed;
       c.save();
       // Turn the articulated figure onto its side. Keep its ID and status upright.
       const prone=f.pinned||f.seriously_injured;
@@ -317,10 +347,15 @@ export class Board {
       oval(head,3.9,4.2,"#1a2420");oval(head,3.05,3.4,ink);
       c.restore();
       c.lineCap="butt";
-      const name=f.name??((f.team===0?"A":"B")+(s.fighters.slice(0,i+1).filter(g=>g.team===f.team).length));
-      const tag=name+(f.seriously_injured?" ✚":f.pinned?" ↓":aimed?" ◎":"");
-      const ty=prone?-11:-33;
-      c.font="bold "+(tagSize/unit)+"px monospace";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#1b251f";c.strokeText(tag,0,ty);c.fillStyle=f.seriously_injured?"#ffaaa0":f.pinned?"#f7d37d":ink;c.fillText(tag,0,ty);
+      c.font="bold "+(tagSize/unit)+"px monospace";c.textAlign="center";
+      if(tagX){
+        const half=c.measureText(tag).width/2+2/unit;
+        const end={x:tagX-Math.sign(tagX)*half,y:ty-2};
+        const start={x:Math.sign(tagX)*4,y:prone?-5:-25};
+        line(start,end,"#19231e",3);line(start,end,ink,1);
+      }
+      c.lineWidth=3;c.strokeStyle="#1b251f";c.strokeText(tag,tagX,ty);
+      c.fillStyle=f.seriously_injured?"#ffaaa0":f.pinned?"#f7d37d":ink;c.fillText(tag,tagX,ty);
       c.restore();
     }
     if(ev?.kind==="shoot"||ev?.kind==="blind_fire"){
