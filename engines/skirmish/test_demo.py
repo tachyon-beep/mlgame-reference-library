@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from demo import (LIVE_RULES_VERSION, Handler, Match, Server, dynamic_state, export_observation, inspect_replay, lineup_for,
+from demo import (ApiError, LIVE_RULES_VERSION, Handler, Match, Server, dynamic_state, export_observation, inspect_replay, lineup_for,
                   play_fixture, policy_catalog, replay_observation, verify_replay)
 from engine import Game
 from policy import load_policies
@@ -206,6 +206,45 @@ class DemoIntegrationTests(unittest.TestCase):
             export["models"][1-side]["parameters"][1][0] += 1
             with self.assertRaises(ValueError):
                 verify_replay(export)
+
+    def test_archive_comparison_uses_recorded_seat_and_installed_content(self):
+        from spectator_policies import model_provenance
+        with patch("demo.ThreadingHTTPServer.__init__", return_value=None):
+            server = Server(("127.0.0.1", 0))
+        installed = server.catalog["policy_provenance"]
+        archive_models = {**server.models, "reference": server.models["rookie"]}
+        for side in (0, 1):
+            match = Match("veteran", 128, archive_models, reference_side=side, rules_version=5)
+            for _ in range(12):
+                match.advance(None)
+            replay = match.replay()
+            for team in (0, 1):
+                seq = next(i for i, record in enumerate(match.history, 1) if record["side"] == team)
+                comparison = server.replay_comparison(replay, seq, "reference", installed["reference"]["model_sha256"])
+                self.assertEqual(comparison["side"], team)
+                self.assertEqual(comparison["recorded"], model_provenance(match.models[team]))
+                self.assertEqual(comparison["installed"], installed["reference"])
+                self.assertEqual(comparison["choices"], match.compare(seq, "reference", server.models)["choices"])
+                alias = "rookie" if side == team else "veteran"
+                with self.assertRaisesRegex(ValueError, "different from the recorded"):
+                    server.replay_comparison(replay, seq, alias, installed[alias]["model_sha256"])
+            with self.assertRaises(ApiError) as changed:
+                server.replay_comparison(replay, 1, "reference", installed["rookie"]["model_sha256"])
+            self.assertEqual(changed.exception.status, 409)
+            broken = copy.deepcopy(replay)
+            broken["decisions"][-1]["state"]["round"] += 1
+            with self.assertRaisesRegex(ValueError, "different state"):
+                server.replay_comparison(broken, 1, "reference", installed["reference"]["model_sha256"])
+            self.assertEqual(replay, match.replay())
+        old = Match("veteran", 123, self.policies, rules_version=4)
+        old.advance(None)
+        with self.assertRaisesRegex(ValueError, "same rules version"):
+            server.replay_comparison(old.replay(), 1, "reference", installed["reference"]["model_sha256"])
+        broken_schema = copy.deepcopy(replay)
+        broken_schema["features"].reverse()
+        with self.assertRaisesRegex(ValueError, "schema differs"):
+            server.replay_comparison(broken_schema, 1, "reference", installed["reference"]["model_sha256"])
+        self.assertFalse(server.matches)
 
     def test_observation_reconstructs_precise_playhead_and_checks_entire_export(self):
         match = Match("rookie", 38, self.policies, rules_version=4)
@@ -411,6 +450,11 @@ class DemoIntegrationTests(unittest.TestCase):
         initial = Game(seed=42, rules_version=1)
         self.assertEqual(observation, export_observation(initial, 1))
         self.assertEqual(observation["feature_names"], list(initial.feature_names))
+        with patch("demo.ThreadingHTTPServer.__init__", return_value=None):
+            server = Server(("127.0.0.1", 0))
+        sha = server.catalog["policy_provenance"]["reference"]["model_sha256"]
+        with self.assertRaisesRegex(ValueError, "no recorded policy identity"):
+            server.replay_comparison(replay, 1, "reference", sha)
 
         unavailable = {"type": "unavailable", "model_sha256": None, "checkpoint_sha256": None}
         # Format 1 never embeds a verified model, even if a file carries an extra label.

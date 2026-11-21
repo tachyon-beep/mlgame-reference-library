@@ -17,6 +17,7 @@ async function main() {
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
   try {
     const page = await browser.newPage({viewport: {width: 1220, height: 810}, reducedMotion:"reduce"});
+    const catalog=await(await page.request.get(new URL("/api/policies",origin).href)).json();
     const errors = [];
     page.on("pageerror", err => errors.push(err.message));
     await page.goto(origin);
@@ -83,6 +84,7 @@ async function main() {
     await open(v2, "Saved replay"); await scrub(6);
     await page.locator("#decisions summary").click();
     assert.ok(await page.locator(".choices-list strong").count()>0);
+    assert.ok(await page.locator("#compare-controls").isHidden());
     if(v1Path) {
       const v1=JSON.parse(fs.readFileSync(v1Path));
       await open(v1, "Saved replay"); await scrub(3); await page.locator("#decisions summary").click();
@@ -111,7 +113,7 @@ async function main() {
     await compare.selectOption(alternative);await pending;
     await open(partial,"Partial replay");release();
     await scrub(1); await page.locator("#decisions summary").click();
-    assert.ok(await page.locator("#compare-controls").isHidden());
+    assert.equal(await page.locator("#compare-controls").isVisible(),partial.format>=2&&partial.rules_version===catalog.rules_version);
     assert.equal(await page.locator(".policy-table").count(),0);
     await page.setViewportSize({width:375,height:812});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

@@ -188,22 +188,35 @@ function controls(){
   $("moment-go").disabled=starting||(momentSearch?momentSearch.cancelled:busy);
   $("moment-go").textContent=momentSearch?"Cancel":"Find next";
 }
+function recordedActor(frame){
+  const role=frame.event.team===referenceSide()?"reference":"opponent";
+  return match.imported.policyProvenance?.[role];
+}
 function updateCompareControl(frame){
   const control=$("compare-policy");
-  $("compare-controls").hidden=!match.id||!frame?.choices?.length;
-  if(!match.id||!frame?.choices?.length)return;
+  const archived=match.imported;
+  const actor=archived&&frame?.event?recordedActor(frame):null;
+  const compatible=archived?.source&&actor?.model_sha256&&match.rulesVersion===policies?.rules_version;
+  const available=policies&&frame?.choices?.length&&(match.id||compatible);
+  $("compare-controls").hidden=!available;
+  if(!available)return;
   const acting=frame.event.team===referenceSide()?policies.reference.id:match.opponent;
-  const candidates=catalog().filter(p=>p.id!==acting);
-  if(control.dataset.acting!==acting){
-    control.replaceChildren(new Option("Choose another policy",""),...candidates.map(p=>new Option(p.label,p.id)));
-    control.dataset.acting=acting;
+  const key=archived?"archived:"+actor.type+":"+actor.model_sha256:"live:"+acting;
+  if(control.dataset.acting!==key){
+    const options=catalog().filter(p=>{
+      if(!archived)return p.id!==acting;
+      const other=policies.policy_provenance[p.id];
+      return other.type!==actor.type||other.model_sha256!==actor.model_sha256;
+    }).map(p=>new Option(archived?"Installed "+p.label:p.label,p.id));
+    control.replaceChildren(new Option("Choose another policy",""),...options);
+    control.dataset.acting=key;
   }
   control.value=frame.comparison?.policy||"";
   $("compare-message").textContent=frame.comparison?.message||"";
 }
 async function compareCurrent(){
-  const frame=current(), id=match.id, sequence=match.index;
-  if(!frame?.choices||!id||!sequence)return;
+  const frame=current(), id=match.id, archive=match.imported, sequence=match.index;
+  if(!frame?.choices||(!id&&!archive?.source)||!sequence)return;
   stop();
   const policy=$("compare-policy").value;
   if(!policy){
@@ -214,14 +227,26 @@ async function compareCurrent(){
   frame.comparison=comparison;
   renderChoices(frame);
   try{
-    const data=await api("/api/matches/"+encodeURIComponent(id)+"/decisions/"+sequence+"/compare?policy="+encodeURIComponent(policy));
+    const query=new URLSearchParams({policy});
+    let data;
+    if(archive){
+      const installed=policies.policy_provenance[policy],actor=recordedActor(frame);
+      query.set("model_sha256",installed.model_sha256);
+      data=await api("/api/replays/decisions/"+sequence+"/compare?"+query,archive.source,AbortSignal.timeout(60000));
+      if(data.side!==frame.event.team||data.recorded.model_sha256!==actor.model_sha256||
+         data.installed.model_sha256!==installed.model_sha256)throw new Error("Policy or seat changed");
+      comparison.message="Decision "+sequence+" · Recorded model "+actor.model_sha256.slice(0,12)+
+        " · Installed model "+installed.model_sha256.slice(0,12);
+    }else{
+      data=await api("/api/matches/"+encodeURIComponent(id)+"/decisions/"+sequence+"/compare?"+query);
+      comparison.message="Decision "+sequence+" · Both policies see the same pre-action state.";
+    }
     if(data.sequence!==sequence||data.policy!==policy)throw new Error("Unexpected decision returned");
     comparison.choices=data.choices;
-    comparison.message="Decision "+sequence+" · Both policies see the same pre-action state.";
   }catch(e){
-    comparison.message="Comparison unavailable. "+e.message+".";
+    comparison.message="Comparison unavailable. "+e.message;
   }
-  if(id===match.id&&frame===current()&&frame.comparison===comparison)renderChoices(frame);
+  if(id===match.id&&archive===match.imported&&frame===current()&&frame.comparison===comparison)renderChoices(frame);
 }
 function percentText(value){
   const percent=100*value;
@@ -281,6 +306,13 @@ function renderChoices(frame){
   updateCompareControl(frame);
   if(!frame?.event)return;
   const {state,legal,event,choices}=frame;
+  if(match.imported&&policies&&(!choices?.length||match.rulesVersion!==policies.rules_version)){
+    const note=document.createElement("p");note.className="choice-note";
+    note.textContent=choices?.length?"This recording uses rules v"+match.rulesVersion+
+      ". Installed comparisons use rules v"+policies.rules_version+".":
+      "This archive records legal actions without model identities or probabilities for comparison.";
+    el.append(note);
+  }
   const fighter=id=>state.fighters.find(f=>same(f.id,id))?.name??id;
   const node=id=>state.nodes.find(n=>same(n.id,id))?.label??id;
   const pre=match.frames[match.index-1]?.state;
@@ -342,7 +374,10 @@ function renderChoices(frame){
     const caption=table.createCaption();
     caption.textContent="Chance of choosing each legal action";
     const header=table.createTHead().insertRow();
-    for(const value of ["Action",names()[event.team],policyName(frame.comparison.policy)]){
+    const actorLabel=names()[event.team], comparedLabel=policyName(frame.comparison.policy);
+    const headings=match.imported?["Action","Recorded "+actorLabel,"Installed "+comparedLabel]
+      :["Action",actorLabel,comparedLabel];
+    for(const value of headings){
       const th=document.createElement("th");th.scope="col";th.textContent=value;header.append(th);
     }
     const rows=table.createTBody();

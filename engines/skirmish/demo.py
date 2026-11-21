@@ -263,7 +263,7 @@ class _VerifiedPrefix:
     rngs: list | None
     models: list
     history: list
-    observation: dict | None
+    decision_result: dict | None
 
     def viewer_payload(self, replay):
         reference_side = replay.get("reference_side", 0)
@@ -275,7 +275,7 @@ class _VerifiedPrefix:
                 "rules_version": self.game.rules_version, "complete": self.game.done}
 
 
-def _verified_prefix(replay, *, keep_history, observation_at=None):
+def _verified_prefix(replay, *, keep_history, decision_at=None, capture=None):
     if not isinstance(replay, dict):
         raise ValueError("Expected a replay object")
     decisions = replay.get("decisions")
@@ -310,12 +310,10 @@ def _verified_prefix(replay, *, keep_history, observation_at=None):
     if not same_json(initial, replay["initial"]):
         raise ValueError("Initial state differs")
     history = []
-    observation = None
+    decision_result = None
     for i, record in enumerate(decisions, 1):
         if game.done:
             raise ValueError(f"Decision {i}: match already ended")
-        if i == observation_at:
-            observation = export_observation(game, i)
         side = game.turn
         legal = game.legal_actions()
         if checked_side(record["side"]) != side or not same_json(legal, record["legal"]):
@@ -333,6 +331,8 @@ def _verified_prefix(replay, *, keep_history, observation_at=None):
             action = next((a for a in legal if same_json(a, record["action"])), None)
             if action is None:
                 raise ValueError(f"Decision {i}: illegal action")
+        if i == decision_at:
+            decision_result = capture(game, models[side], choices)
         event = game.step(action)
         if not same_json(event, record["event"]):
             raise ValueError(f"Decision {i}: different outcome")
@@ -344,12 +344,12 @@ def _verified_prefix(replay, *, keep_history, observation_at=None):
             if choices is not None:
                 verified["choices"] = choices
             history.append(verified)
-    return _VerifiedPrefix(game, initial, rngs, models, history, observation)
+    return _VerifiedPrefix(game, initial, rngs, models, history, decision_result)
 
 
-def _read_replay(replay, *, keep_history=False, observation_at=None):
+def _read_replay(replay, *, keep_history=False, decision_at=None, capture=None):
     try:
-        return _verified_prefix(replay, keep_history=keep_history, observation_at=observation_at)
+        return _verified_prefix(replay, keep_history=keep_history, decision_at=decision_at, capture=capture)
     except (KeyError, TypeError, AttributeError, IndexError, OverflowError) as error:
         raise ValueError("Malformed replay record") from error
 
@@ -361,13 +361,18 @@ def verify_replay(replay, timeline=None):
     return prefix.game
 
 
-def replay_observation(replay, sequence):
+def _verified_decision(replay, sequence, capture):
+    """Capture a pre-action value and return it only after the entire recording verifies."""
     if type(sequence) is not int or sequence < 1:
         raise ValueError("Choose a decision recorded in the replay")
-    observation = _read_replay(replay, observation_at=sequence).observation
-    if observation is None:
+    result = _read_replay(replay, decision_at=sequence, capture=capture).decision_result
+    if result is None:
         raise ValueError("Choose a decision recorded in the replay")
-    return observation
+    return result
+
+
+def replay_observation(replay, sequence):
+    return _verified_decision(replay, sequence, lambda game, model, choices: export_observation(game, sequence))
 
 
 def inspect_replay(replay):
@@ -625,6 +630,27 @@ class Server(ThreadingHTTPServer):
                 self.matches.popitem(last=False)
         return match
 
+    def replay_comparison(self, replay, sequence, policy, expected_sha):
+        installed = self.catalog["policy_provenance"].get(policy)
+        if installed is None:
+            raise ValueError("Select a listed installed policy")
+        if expected_sha != installed["model_sha256"]:
+            raise ApiError(409, "The selected installed model changed. Refresh the arena and reopen the replay.")
+
+        def compare(game, actor, recorded_choices):
+            if actor is None or not recorded_choices:
+                raise ValueError("This replay has no recorded policy identity or probabilities")
+            if game.rules_version != self.rules_version:
+                raise ValueError("The recording and installed policies require the same rules version")
+            recorded = model_provenance(actor)
+            if (recorded["type"], recorded["model_sha256"]) == (installed["type"], expected_sha):
+                raise ValueError("Select weights different from the recorded acting policy")
+            return {"sequence": sequence, "policy": policy, "side": game.turn,
+                    "recorded": recorded, "installed": installed,
+                    "choices": probabilities(game, self.models[policy])}
+
+        return _verified_decision(replay, sequence, compare)
+
     def replay_request(self, replay, *, continue_live=False):
         prefix = _read_replay(replay, keep_history=True)
         match = None
@@ -722,9 +748,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(_verify_series_fixtures(document, self.server.models, catalog))
             if parts == ["api", "series", "fixture"]:
                 return self.respond(self.server.series_fixture(self.request_body(limit=MAX_SERIES_BYTES)))
-            if len(parts) == 5 and parts[:3] == ["api", "replays", "decisions"] and parts[4] == "observation":
+            if len(parts) == 5 and parts[:3] == ["api", "replays", "decisions"] and parts[4] in ("compare", "observation"):
                 sequence = int(parts[3])
                 replay = self.request_body(limit=MAX_REPLAY_BYTES)
+                if parts[4] == "compare":
+                    query = parse_qs(url.query)
+                    policy = query.get("policy", [""])[0]
+                    expected_sha = query.get("model_sha256", [""])[0]
+                    return self.respond(self.server.replay_comparison(replay, sequence, policy, expected_sha))
                 observation = replay_observation(replay, sequence)
                 return self.respond(observation, filename=f"decision-{replay['seed']}-{sequence}.json")
             if len(parts) == 3 and parts[:2] == ["api", "replays"] and parts[2] in ("inspect", "continue"):

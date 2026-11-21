@@ -54,8 +54,8 @@ async function run(){
       const downloaded=page.waitForEvent("download");await page.getByRole("link",{name:/Save replay/}).click();
       await(await downloaded).saveAs(archive);
     }else{
-      assert.ok(await page.locator("#learner-provenance").isHidden());
-      assert.deepEqual(cat.opponents.map(o=>o.id).sort(),["rookie","veteran"]);
+      assert.doesNotMatch(await page.locator("#learner-provenance").innerText(),/Gymnasium learner/);
+      assert.ok(stage("rookie")&&stage("veteran"));
     }
     const doc=JSON.parse(fs.readFileSync(archive));assert.equal(doc.format,3);assert.equal(doc.opponent,"trained");
     await page.getByLabel("Open replay").setInputFiles(archive);
@@ -66,11 +66,16 @@ async function run(){
       return;
     }
     await at("Partial replay",0);
-    assert.equal(await page.locator("#opp-name").textContent(),gym?stage("trained").label:"Trained learner");
+    assert.equal(await page.locator("#opp-name").textContent(),gym?stage("trained").label:"Trained weights");
     await page.getByRole("slider",{name:/Decision/}).fill("1");await at("Partial replay",1);
     await page.locator("#decisions summary").click();
     assert.equal(await page.locator(".choices-list li").count(),doc.decisions[0].legal.length);
-    assert.ok(await page.getByLabel("Compare policies here").isHidden());
+    const comparison=page.getByLabel("Compare policies here");
+    assert.ok(await comparison.isVisible());
+    const installed=gym?"initial":"rookie";
+    await comparison.selectOption(installed);await page.locator(".policy-table").waitFor();
+    assert.match(await page.locator(".policy-table th").nth(1).textContent(),/^Recorded /);
+    assert.equal(await page.locator(".policy-table th").nth(2).textContent(),"Installed "+stage(installed).label);
     if(gym){
       await page.getByRole("link",{name:"Match series"}).click();
       await page.waitForSelector("#run:enabled");assert.match(await page.locator(".series-intro").textContent(),/3,072 training games/);

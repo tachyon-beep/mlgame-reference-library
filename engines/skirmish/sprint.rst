@@ -14,6 +14,8 @@ The current offline archives also support preparing a comparison from a terminal
 
 At 5:00 pm Sydney, private main had the six setup and deployment procedures through commit ``14e5aa9``. Five further terrain changes await shared rules modules. The hatch-angle and container-proximity additions and the connector, vault and climbing procedures in ``terrain_access`` use ``combat_core``. The autonomous terrain procedures in ``terrain_turns`` use ``combat_properties``. The smoke and lighting procedures in ``terrain_visibility`` use ``darkness``. Their source corrections are on main. Verify the combined procedures from a clean checkout before publishing their runtime files.
 
+Replay inspection now supports comparing an installed checkpoint with the model that took a recorded action. The comparison checks both the rules version and model identities. A clean browser rehearsal of the preceding observation release also reproduced the CLI downloads for all five rules revisions (11, 16, 28, 28 and 32 feature columns). Timer and path procedures in ``terrain_clocks`` join the terrain modules awaiting ``combat_core``.
+
 For the remaining observation window, the sprint host records one completed game per line in the following files. The standard run uses ``/tmp/necro-soak-resumed-20261121.jsonl``, the first Gym segment uses ``/tmp/necro-gym-soak-resumed-20261121.jsonl``, and the browser uses ``/tmp/necro-browser-endurance-resumed-20261121.jsonl``. The Gym continuation uses ``/tmp/necro-gym-soak-resumed2-20261121.jsonl``. The scheduled end of monitoring is 11:05 UTC, leaving 12 minutes to verify logs, portable archives and the private remote before handoff.
 
 Resumed at 3:32 pm AEDT

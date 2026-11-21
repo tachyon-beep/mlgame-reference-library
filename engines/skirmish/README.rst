@@ -168,6 +168,8 @@ The displayed network trained for 3,072 games. On 384 held-out battles against R
 Saving a policy input
 ---------------------
 
+To compare a new model against an earlier one, open the earlier replay and pause at a decision. Under **Inspect decision**, choose an installed policy in **Compare policies here**. Both columns score the legal actions from the same position. The recorded choice stays visible, so a presenter can point out where the new model would assign a different probability. This requires embedded model weights and a viewer using the recording’s rules version. The model hashes distinguish checkpoints even when both are called Reference.
+
 In a live battle or a verified replay, pause at a decision, expand **Inspect decision** and choose **Save observation**. To inspect a saved match, use **Open replay** first. The viewer can recover the input even when the recorded models are absent from the current lineup. The JSON contains the acting gang's feature rows and action mask immediately before that decision, plus the corresponding fighter/action pairs. To export the same input from a verified saved match, use ``python3 demo.py --verify example.json --observation 37 --output decision.json``. The feature rows use the precision seen by Gymnasium. An external learner can score this file directly. See ``experiments/external_gym/rollout.py``.
 
 Gym and training
