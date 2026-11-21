@@ -58,13 +58,16 @@ def channel_table(*, tokens, final_phase, leader_posture=None, die=None):
             "check_all_attackers_then_end": total >= 13}
 
 
-def host(*, onboard, random_index):
+def host(*, onboard, random_index, already_occupied=None):
     units = _unit_ids(onboard)
     if not units:
         return {"unresolved": "no_unit_available_for_host_effect"}
     if type(random_index) is not int or not 0 <= random_index < len(units):
         raise ValueError("supply a random index across all on-board units")
-    return {"host": units[random_index], "effect": "manifested_host"}
+    selected = units[random_index]
+    if selected in _unit_ids(already_occupied or []):
+        return {"host": selected, "unresolved": "selected_unit_already_occupied"}
+    return {"host": selected, "effect": "manifested_host"}
 
 
 def host_profile(*, ability_risk_total=None):
@@ -155,7 +158,7 @@ def compelled(*, strength, dice, targets, chosen_nearest=None, posture=None, res
         raise ValueError("classify each other unit")
     severe = total >= 14
     considered = [item for item in targets if severe or item["side_relative"] == "enemy"]
-    if severe and not any(_flag(item["charge_possible"]) for item in considered):
+    if severe and not any(_flag(item.get("in_charge_range", item["charge_possible"])) for item in considered):
         return {"total": total, "injury": injury_outcome(posture, resistance, [d6(injury_face)])}
     if not considered:
         return {"total": total, "unresolved": "no_enemy_target"}
@@ -171,7 +174,7 @@ def compelled(*, strength, dice, targets, chosen_nearest=None, posture=None, res
     possible = _flag(target["charge_possible"])
     if severe:
         if not possible:
-            return {"total": total, "unresolved": "nearest_unreachable_but_other_in_range"}
+            return {"total": total, "unresolved": "nearest_unreachable_with_unit_in_charge_range"}
         return {"total": total, "charge_and_attack": target["id"]}
     options = ["charge", "spend_both_actions_approaching"] if possible else ["spend_both_actions_approaching"]
     return {"total": total, "nearest_enemy": target["id"], "options": options}

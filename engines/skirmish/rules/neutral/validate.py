@@ -236,13 +236,15 @@ def main():
     check_encounters(mechanics, "open-encounters", 337, 343, encounter_ids)
     check_encounters(mechanics, "narrative-encounters", 344, 364, encounter_ids, expected_count=13)
     check_encounters(mechanics, "environment-encounters", 365, 371, encounter_ids, expected_count=5)
-    check_encounters(mechanics, "campaign-encounters", 372, 382, encounter_ids, expected_count=6)
+    check_encounters(mechanics, "campaign-encounters", 372, 391, encounter_ids, expected_count=12)
+    check_encounters(mechanics, "multiplayer-encounters", 392, 393, encounter_ids, expected_count=2)
+    check_encounters(mechanics, "campaign-multiplayer-encounters", 394, 396, encounter_ids, expected_count=1)
     selector_rows = mechanics["m.campaign_encounter_select"]["parameters"]["rows"]
     expected_codes = [10 * tens + units for tens in range(1, 4) for units in range(1, 7)]
     require([row["code"] for row in selector_rows] == expected_codes, "Campaign selector dice table")
     destinations = {row["encounter"]: row["first_page"] for row in selector_rows}
     require(len(destinations) == len(expected_codes), "Duplicate campaign selection destination")
-    for encounter in load("campaign-encounters")["encounters"]:
+    for encounter in load("campaign-encounters")["encounters"] + load("campaign-multiplayer-encounters")["encounters"]:
         key = encounter["id"].removeprefix("scenario.")
         require(destinations.get(key) in encounter["pages"], f"Campaign selection page mismatch for {key}")
     for filename, expected in review_files(dict(mechanics=mechanics, terms=terms, relationships=relations)).items():

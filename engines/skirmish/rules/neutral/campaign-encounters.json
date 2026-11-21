@@ -184,6 +184,190 @@
           "scenario": "ranked_departures"
         }
       }
+    },
+    {
+      "id": "scenario.timed_release",
+      "pages": [
+        383,
+        384
+      ],
+      "setup": [
+        "m.guided_roles",
+        "m.timed_release_setup",
+        "m.timed_release_crews",
+        "m.timed_release_deploy",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.timed_release_clock",
+        "m.timed_release_terminal",
+        "m.timed_release_free",
+        "m.timed_release_flight",
+        "m.timed_release_roster",
+        "m.quarter_search_reserves"
+      ],
+      "ending": [
+        "m.timed_release_result"
+      ],
+      "campaign_rewards": [
+        "m.timed_release_roster",
+        "m.timed_release_resources",
+        "m.timed_release_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    },
+    {
+      "id": "scenario.landmark_control",
+      "pages": [
+        385
+      ],
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.landmark_contest_setup",
+        "m.landmark_contest_place",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.landmark_contest_capture"
+      ],
+      "ending": [
+        "m.landmark_contest_result"
+      ],
+      "campaign_rewards": [
+        "m.landmark_contest_resources",
+        "m.landmark_contest_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    },
+    {
+      "id": "scenario.corridor_pursuit",
+      "pages": [
+        386,
+        387
+      ],
+      "setup": [
+        "m.cross_ambush_roles",
+        "m.rolling_board_setup",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.rolling_board_advance",
+        "m.rolling_board_wave",
+        "m.rolling_board_arrival"
+      ],
+      "ending": [
+        "m.rolling_board_result"
+      ],
+      "campaign_rewards": [
+        "m.rolling_board_resources",
+        "m.rolling_board_experience",
+        "m.rolling_board_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    },
+    {
+      "id": "scenario.breach_creation",
+      "pages": [
+        388,
+        389
+      ],
+      "setup": [
+        "m.counter_roles",
+        "m.counter_setup",
+        "m.counter_deployment",
+        "m.counter_designation",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.counter_designation",
+        "m.counter_table",
+        "m.counter_host",
+        "m.counter_terminal_check"
+      ],
+      "ending": [
+        "m.counter_end"
+      ],
+      "campaign_rewards": [
+        "m.counter_compulsory_resources",
+        "m.counter_compulsory_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    },
+    {
+      "id": "scenario.offering_contest",
+      "pages": [
+        390
+      ],
+      "setup": [
+        "m.guided_roles",
+        "m.offering_setup",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.scenario_retain_casualty",
+        "m.scenario_drag_casualty",
+        "m.scenario_score_casualty",
+        "m.offering_reserve"
+      ],
+      "ending": [
+        "m.offering_result"
+      ],
+      "campaign_rewards": [
+        "m.offering_resources",
+        "m.offering_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
+    },
+    {
+      "id": "scenario.close_engagement",
+      "pages": [
+        391
+      ],
+      "setup": [
+        "m.compulsory_setup",
+        "m.tile_ranked_cards"
+      ],
+      "during_battle": [
+        "m.compulsory_activation",
+        "m.compulsory_ranged"
+      ],
+      "ending": [
+        "m.compulsory_end"
+      ],
+      "campaign_rewards": [
+        "m.counter_compulsory_resources",
+        "m.counter_compulsory_experience",
+        "m.witness_standing"
+      ],
+      "arguments": {
+        "m.tile_ranked_cards": {
+          "scenario": "ranked_departures"
+        }
+      }
     }
   ]
 }

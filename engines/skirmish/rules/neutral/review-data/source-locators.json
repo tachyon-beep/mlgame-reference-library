@@ -674,14 +674,29 @@
     "29": "Falling",
     "48": "Falling"
   },
+  "m.field_burnout": {
+    "68": "Refractor Field"
+  },
   "m.field_cache_search": {
     "23": "Scavenge (Double)",
     "313": "Old Cache — Effects"
+  },
+  "m.field_displace": {
+    "68": "Displacer Field"
   },
   "m.field_environment_generate": {
     "305": "Generating an Environment",
     "306": "Dome Jungle / Warp-Tainted / Unstable Dome",
     "325": "Badzones Battlefields"
+  },
+  "m.field_flash": {
+    "68": "Conversion Field"
+  },
+  "m.field_landing": {
+    "68": "Displacer Field"
+  },
+  "m.field_select": {
+    "68": "Field Armour"
   },
   "m.finish_injured": {
     "21": "Coup de Grace (Simple)"
@@ -1109,6 +1124,67 @@
     "22": "Insanity",
     "86": "Cursed"
   },
+  "m.protection_ability_mantle": {
+    "67": "Mantle Malifica"
+  },
+  "m.protection_area_layers": {
+    "66": "Flak",
+    "67": "Layered Flak Armour / Hardened Flak Armour / Hardened Layered Flak Armour"
+  },
+  "m.protection_armoured_underlayer": {
+    "66": "Armoured Bodyglove",
+    "70": "Armoured Undersuit",
+    "88": "Rad-phage"
+  },
+  "m.protection_directional_plates": {
+    "66": "Carapace",
+    "67": "Furnace Plates / Plate Mail"
+  },
+  "m.protection_energy_shroud": {
+    "67": "Reflec Shroud"
+  },
+  "m.protection_environment_cloak": {
+    "67": "Gutterforged Cloak"
+  },
+  "m.protection_equip": {
+    "66": "Armour",
+    "68": "Field Armour"
+  },
+  "m.protection_fixed_targets": {
+    "66": "Carapace",
+    "67": "Mesh"
+  },
+  "m.protection_hazard_suit": {
+    "67": "Hazard Suit",
+    "76": "Respirator"
+  },
+  "m.protection_heavy_charge": {
+    "66": "Carapace"
+  },
+  "m.protection_implant_count": {
+    "66": "Archaeo-carapace"
+  },
+  "m.protection_integrated_implant": {
+    "66": "Archaeo-carapace",
+    "82": "Bionics",
+    "145": "Lasting Injuries"
+  },
+  "m.protection_overlay": {
+    "66": "Ablative Overlay"
+  },
+  "m.protection_ranged_penetration_limit": {
+    "67": "Hardened Flak Armour / Hardened Layered Flak Armour"
+  },
+  "m.protection_reaction_shield": {
+    "67": "Scrap Shield"
+  },
+  "m.protection_save_floor": {
+    "66": "Armourweave"
+  },
+  "m.protection_sight_shield": {
+    "66": "Ceramite Shield",
+    "87": "Melta"
+  },
   "m.proximity_place": {
     "329": "The Beast’s Lair",
     "407": "The Beast’s Lair"
@@ -1238,6 +1314,9 @@
   },
   "m.sabotage_target": {
     "341": "Destroying the Target"
+  },
+  "m.sample_defense": {
+    "66": "Flak"
   },
   "m.scarcity_reward_override": {
     "325": "Designer’s Note: Campaign Rewards",
@@ -1723,10 +1802,11 @@
     "69": "Corpse Grinder Masks"
   },
   "m.variant_headgear_save": {
-    "69": "Corpse Grinder Masks"
+    "69": "Initiate’s Mask / Skinner’s Mask / Cutter’s Mask / Butcher’s Mask",
+    "47": "Positive Save Modifiers"
   },
   "m.variant_headgear_target": {
-    "69": "Terrifying"
+    "69": "Cutter’s Mask / Butcher’s Mask"
   },
   "m.water_casualty": {
     "41": "Flooded Passage"

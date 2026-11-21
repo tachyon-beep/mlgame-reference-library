@@ -220,8 +220,8 @@ def pursuit_standing(*, won, face=None):
 
 
 RULES = {
-    "m.three_site_setup": site_setup, "m.three_site_place": landmarks, "m.three_site_capture": capture,
-    "m.three_site_result": site_result, "m.three_site_resources": site_resources, "m.three_site_experience": site_experience,
+    "m.landmark_contest_setup": site_setup, "m.landmark_contest_place": landmarks, "m.landmark_contest_capture": capture,
+    "m.landmark_contest_result": site_result, "m.landmark_contest_resources": site_resources, "m.landmark_contest_experience": site_experience,
     "m.rolling_board_setup": pursuit_setup, "m.rolling_board_advance": advance, "m.rolling_board_wave": wave,
     "m.rolling_board_arrival": arrival_position, "m.rolling_board_result": pursuit_result,
     "m.rolling_board_resources": pursuit_resources, "m.rolling_board_experience": pursuit_experience,

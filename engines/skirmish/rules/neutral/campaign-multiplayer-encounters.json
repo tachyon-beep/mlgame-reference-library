@@ -1,0 +1,33 @@
+{
+  "encounters": [
+    {
+      "id": "scenario.surrounded_groups",
+      "pages": [
+        394,
+        395,
+        396
+      ],
+      "setup": [
+        "m.multiparticipant_setup_option",
+        "m.surrounded_setup",
+        "m.surrounded_placement",
+        "m.surrounded_cards"
+      ],
+      "during_battle": [
+        "m.external_schedule",
+        "m.external_pursuit",
+        "m.surrounded_arrivals",
+        "m.surrounded_placement"
+      ],
+      "ending": [
+        "m.external_end"
+      ],
+      "campaign_rewards": [
+        "m.offering_resources",
+        "m.surrounded_experience",
+        "m.surrounded_standing"
+      ],
+      "arguments": {}
+    }
+  ]
+}
