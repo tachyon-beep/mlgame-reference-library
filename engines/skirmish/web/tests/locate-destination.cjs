@@ -1,7 +1,7 @@
-// scripts/browser_check.py --lineup scales web/tests/locate-destination.cjs [path to save phone screenshot]
+// scripts/browser_check.py --lineup scales web/tests/locate-destination.cjs [phone screenshot] [exhibition replay .json.gz]
 const assert=require("node:assert/strict");
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
-const [base,phoneShot]=process.argv.slice(2);
+const [base,phoneShot,exhibition]=process.argv.slice(2);
 async function run(){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   try{
@@ -22,7 +22,7 @@ async function run(){
       await page.getByRole("button",{name:"Start & step"}).click();await at(1);
       return new URL(await page.locator("#replay").getAttribute("href"),base).href;
     }
-    async function locate(label,touch=false){
+    async function locate(label,touch=false,level="stays on the ground",fighter="B1"){
       const before=requests.length;
       if(touch)await toggle.tap();else{await toggle.focus();await page.keyboard.press("Enter")}
       const choice=menu.getByRole("button",{name:"Locate on board: "+label});
@@ -32,8 +32,8 @@ async function run(){
       assert.ok(await toggle.evaluate(e=>e===document.activeElement));
       const field=await board.boundingBox(),note=await page.evaluate(()=>window.possibleLabel);
       const [kind,,...words]=label.split(" "),target=words.join(" ").replace(/ \(.*\)$/,"");
-      assert.equal(note.text,"Possible "+kind.toLowerCase()+" · "+target);
-      assert.ok((await board.getAttribute("aria-label")).endsWith("Possible "+kind.toLowerCase()+" for "+(kind==="Move"?"B1":"A1")+" to "+target+"."));
+      assert.equal(note.text,"Possible "+kind.toLowerCase()+" · "+target+" · "+level);
+      assert.ok((await board.getAttribute("aria-label")).endsWith("Possible "+kind.toLowerCase()+" for "+fighter+" to "+target+" ("+level+")."));
       assert.ok(note.x>=0&&note.x+note.w<=field.width&&note.y>0&&note.y<field.height);
       const visible=await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.id,
         {x:field.x+note.x+2,y:field.y+note.y-4});
@@ -47,7 +47,7 @@ async function run(){
     assert.equal(await board.getAttribute("aria-describedby"),"trail-summary");
     const a11y=await page.context().newCDPSession(page);
     const tree=await a11y.send("Accessibility.getFullAXTree");
-    const map=tree.nodes.find(n=>n.role?.value==="image"&&n.name?.value.includes("Possible move for B1 to East quay."));
+    const map=tree.nodes.find(n=>n.role?.value==="image"&&n.name?.value.includes("Possible move for B1 to East quay (stays on the ground)."));
     assert.ok(map);assert.match(map.description.value,/B1 at East gate/);
     await page.keyboard.press("Escape");assert.ok(!(await board.getAttribute("aria-label")).includes("Possible "));
     assert.ok(await toggle.evaluate(e=>e===document.activeElement));
@@ -67,8 +67,39 @@ async function run(){
     await slider.fill("0");assert.ok(!(await board.getAttribute("aria-label")).includes("Possible "));
     const crawl=await live(2);
     for(let i=1;i<22;i++)assert.ok((await page.request.post(crawl.replace(/replay$/,"step"),{data:{after:i}})).ok());
-    await page.reload();await at(22);await locate("Crawl to West platform (flat route)",true);
-    console.log("Verified separate possible destinations, keyboard/touch dismissal, no requests, scrub/Step clearing, replay, and a legal crawl.");
+    await page.reload();await at(22);await locate("Crawl to West platform (flat route)",true,"stays elevated","A1");
+    // Locate a legal ascent in the stock match.
+    const saved=await(await page.request.get(crawl)).json();
+    const i=saved.decisions.findIndex(r=>r.event.kind==="move"&&r.event.route==="stairs");
+    assert.ok(i>=0);
+    const move=saved.decisions[i].event,target=saved.initial.nodes.find(n=>n.id===move.to);
+    const actor=saved.initial.fighters.find(f=>f.id===move.fighter);
+    await slider.fill(String(i));await locate("Move to "+target.label+" (stairs)",true,"ascends",actor.name);
+    const missing=await page.evaluate(async state=>{
+      const {Board}=await import("/board.js");
+      const canvas=document.createElement("canvas"),fixture=new Board(canvas);
+      try{
+        const actor=state.fighters[0],edge=state.edges.find(e=>e.a===actor.node||e.b===actor.node);
+        const end=state.nodes.find(n=>n.id===(edge.a===actor.node?edge.b:edge.a));
+        delete end.z;
+        fixture.set(state,null,false);
+        fixture.locateAction({fighter:actor.id,kind:"move",target:end.id});
+        return {label:fixture.possibleAction.label,aria:canvas.getAttribute("aria-label"),name:end.label};
+      }finally{fixture.observer.disconnect()}
+    },saved.initial);
+    assert.equal(missing.label,"Possible move · "+missing.name);
+    assert.ok(missing.aria.endsWith("to "+missing.name+"."));
+    if(exhibition){
+      const {gunzipSync}=require("node:zlib"),fs=require("node:fs");
+      await page.getByLabel("Open replay").setInputFiles({name:"game.json",mimeType:"application/json",
+        buffer:gunzipSync(fs.readFileSync(exhibition))});
+      await at(0);await slider.fill("32");
+      for(const [label,level] of [["West gantry (flat route)","stays elevated"],["Skybridge (flat route)","stays elevated"],["West stairwell (stairs)","descends"]]){
+        await locate("Move to "+label,true,level,"A1");
+      }
+      await slider.fill("33");assert.match(await page.locator("#caption-action").textContent(),/West gantry/);
+    }
+    console.log("Verified elevation on the painted and accessible Locate previews, phone fit, keyboard/touch dismissal, no requests, scrub/Step clearing, replay, legal crawl and missing height.");
   }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

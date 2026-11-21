@@ -56,6 +56,7 @@ GYM = (
     "experiments/external_gym/results/actors.json",
     "experiments/external_gym/results/evaluation.json",
     "experiments/external_gym/results/fit.json",
+    "experiments/external_gym/height_input/results/ablated.json",
 )
 
 START = """Stand-Off offline demo
@@ -248,6 +249,19 @@ to compare both choices using the original draw.
 Open Match series to play both opponents from both deployments. At seed 11
 their native samplers give different first steps, but the two policies choose
 the same step when either random draw is held fixed.
+
+Does the player use height when choosing a route?
+-------------------------------------------------
+
+Load the trained player and a copy with its direct height input switched off:
+
+    python3 demo.py --lineup scales --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained --add-opponent NoHeight experiments/external_gym/height_input/results/ablated.json 516101:trained
+
+Select Veteran ×0, Reference east and seed 974830023. Choose Start & step,
+then step to decision 4. B1 takes the stairs to East platform. Open Inspect
+decision and choose NoHeight in Compare policies here. With the same draw,
+B1 would walk to East barricade. The two networks assign the platform move
+24.0% and 19.4% respectively. Every other model input stays available.
 
 Train your own copy of the Gym actor
 -----------------------------------

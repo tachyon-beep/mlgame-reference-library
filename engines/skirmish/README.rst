@@ -235,6 +235,12 @@ Choose Veteran ×0, Reference west and seed **131736972230440**. At decision two
 
 The inspector starts with the most likely unplayed action. If the recorded menu has other choices, select the fighter and action you want to compare. For example, keep the same Gym player, switch to Veteran ×0.25 and open seed **198205152417100**. At decision 42 A1 reloaded (34.9%). The default comparison is A2 crawling to West platform (16.6%). Select **A1 · Aim** (11.1%) to compare two actions by the same fighter. The empty rifle is common to both rows. A shot opportunity after reloading accounts for +0.532 of the +1.150 score difference.
 
+Does the trained player use height? In the Gym archive, add the comparison copy with the direct height input set to zero::
+
+    python3 demo.py --lineup scales --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained --add-opponent NoHeight experiments/external_gym/height_input/results/ablated.json 516101:trained
+
+Choose Veteran ×0, Reference east and seed **974830023**. At decision four B1 takes the stairs. Under **Inspect decision → Compare policies here**, choose **NoHeight**. With the same random draw B1 would walk to East barricade. Across 128 seeds in both seats, the original team made 0.85 more moves to elevated destinations per game than the modified team (paired 95% interval 0.43–1.27). The `height-input study <experiments/external_gym/height_input/README.rst>`_ includes the per-seat counts and model fingerprints.
+
 The neural comparison uses straight-line integrated gradients between the two inputs to allocate their score difference. The calculation interpolates feature values, including binary flags, and is specific to the selected pair and interpolation path. The `original integrated-gradients paper <https://proceedings.mlr.press/v70/sundararajan17a.html>`_ describes the method.
 
 The optional Gym archive includes the Gymnasium adapter and trainer. Its ``START-HERE.txt`` walks through a one-game installation check, a full fit into a new directory, held-out evaluation, and loading the resulting weights in the viewer.

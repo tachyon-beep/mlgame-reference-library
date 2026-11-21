@@ -61,14 +61,21 @@ export class Board {
       const shot=action.kind==="shoot"||action.kind==="blind_fire";
       const target=shot?this.state.fighters.find(f=>same(f.id,action.target)):
         this.state.nodes.find(n=>same(n.id,action.target));
-      if(fighter&&target){
+      const source=this.state.nodes.find(n=>same(n.id,fighter?.node));
+      if(source&&target){
         const kind=action.kind==="blind_fire"?"blind fire":shot?"shot":action.kind;
         const detail=shot?fighter.name+" → "+target.name:target.label;
-        const label="Possible "+kind+" · "+detail+(odds?" · "+odds:"");
+        let level="";
+        if((kind==="move"||kind==="crawl")&&Number.isFinite(source.z)&&Number.isFinite(target.z)){
+          if(target.z>source.z)level="ascends";
+          else if(target.z<source.z)level="descends";
+          else level=source.z===0?"stays on the ground":source.z>0?"stays elevated":"stays level";
+        }
+        const label="Possible "+kind+" · "+detail+(level?" · "+level:"")+(odds?" · "+odds:"");
         this.possibleAction={from:fighter.node,to:shot?target.node:target.id,label,shot,
           actorProne:fighter.pinned||fighter.seriously_injured,targetProne:target.pinned||target.seriously_injured};
         description+=shot?" Possible "+kind+" by "+fighter.name+" at "+target.name+"."+(odds?" "+odds+".":""):
-          " Possible "+kind+" for "+fighter.name+" to "+target.label+".";
+          " Possible "+kind+" for "+fighter.name+" to "+target.label+(level?" ("+level+")":"")+".";
       }
     }
     this.canvas.setAttribute("aria-label",description);
