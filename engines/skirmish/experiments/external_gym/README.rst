@@ -156,3 +156,20 @@ Use one ``--training-layout`` per Workshop-v1 board. For example, train one team
 A single layout ID keeps the same board for every training episode. A bank cycles through its IDs, with assignments shuffled within each update. Training still uses both deployments and 3,072 games per team. The evaluation reserves layout IDs 720000 through 720015. Different IDs can share geometry. The live viewer uses the fixed demo arena.
 
 In the `matched Gym layout-count study <training_layouts/README.rst>`_, one and four boards produced similar average fixed-demo scores. The paired interval was too wide to resolve the three-point practical margin, so the study leaves the registered default schedule in place.
+
+How long until a newly trained team plays?
+-----------------------------------------
+
+With the Gym ZIP from ``fef1aa9`` already extracted and its dependencies installed, the two-board example above took a median **18.43 seconds to fit 3,072 games**. The optional 1,536-game evaluation added 7.62 seconds. Starting the server, opening a new Chromium process and automatically stepping to the first displayed action added 0.52 seconds. That gives about **19 seconds from fit to first move**, or 26.6 seconds including evaluation, when the commands run back to back. This measurement excludes environment setup, human interaction time, and the earlier work to build the simulator and trainer.
+
+===================  =======  =======  =======
+Phase (seconds)        Run 1    Run 2    Run 3
+===================  =======  =======  =======
+Fit                    19.04    18.43    18.43
+Evaluate                7.66     7.62     7.61
+Launch to action        0.53     0.52     0.50
+===================  =======  =======  =======
+
+All runs used a fresh output directory and the same initialization, layouts and training schedule. Linux pinned the trainer, evaluator and viewer server to logical CPU 0 of an AMD Ryzen 9 7900X3D; Chromium used its normal CPU affinity. Python was 3.14.4, NumPy 2.5.5 and Gymnasium 1.4.0. On Linux the fit and evaluation measurements can be repeated by prefixing the commands above with ``/usr/bin/time -f '%e %U %S %M' taskset -c 0``. The largest recorded peak resident memory for either Python training or evaluation was 42.7 MiB.
+
+Each fit made 158,565 learner decisions and produced the identical actor pack, SHA-256 ``6e6bb4beff576b187d9c4a33e6562388526dfa97aa41ba0c5fbfbd192adc513c``. Each evaluation also reproduced the same bytes. With that team west against Veteran ×0.75 on seed 3568181008, each browser displayed A1 taking aim at decision one.
