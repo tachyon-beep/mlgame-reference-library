@@ -40,3 +40,8 @@ Following the last fighter
 --------------------------
 
 In the three-game rehearsal, seed 223232959553753 put Reference west against Veteran ×0. At decision 65 B1 was the last Veteran fighter. A flesh wound took B1 from two Toughness to one. In the current viewer the caption explains that a further flesh wound would remove B1. Step again. A2 hits but fails to wound, and at decision 68 B1 blind-fires and seriously injures A1. The Veteran policy gave that attack one chance in five. The shot then needed a 5+ to hit. B1 survived until the round-limit draw.
+
+Why a fighter can act twice across rounds
+-----------------------------------------
+
+In the same match A2 fired at decision 65 to end round 10. Reference won priority for round 11 by 5–1 and chose A2 again at 66. The viewer now shows the new round, priority winner and rolled values alongside the next actor. For a tied roll use seed 64205230040840, ×0.25 against Reference west. B1 climbs at decision 15. On a 4–4 tie the rules pass priority from Reference to Veteran, so B1 can act again at 16. Of 478 round transitions in the previous sprint’s 32 verified projector matches, 254 had consecutive decisions from the same side and 116 from the same fighter. These counts include end-phase recoveries. The cue matched all 478 transitions, including 84 ties.

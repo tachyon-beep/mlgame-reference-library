@@ -75,14 +75,29 @@ function oppName(){
 }
 const referenceSide=()=>current()?match.referenceSide:setupSide();
 const names=()=>referenceSide()===0?[refName(),oppName()]:[oppName(),refName()];
-function nextActor(state){
+function roundPriority(state,event,before){
+  if(!Number.isInteger(before?.round)||event?.round!==before.round||state.round!==before.round+1||
+      event.new_round!==state.round||![0,1].includes(before.priority)||state.priority!==state.turn||
+      state.recovery||state.active!=null)return "";
+  const rolls=event.priority_rolls;
+  if(!Array.isArray(rolls)||rolls.length!==1||!Array.isArray(rolls[0])||rolls[0].length!==2||
+      !rolls[0].every(die=>Number.isInteger(die)&&die>=1&&die<=6)||
+      JSON.stringify(rolls)!==JSON.stringify(state.priority_rolls))return "";
+  const [a,b]=rolls[0],tied=a===b,winner=tied?1-before.priority:Number(b>a);
+  if(winner!==state.priority)return "";
+  const name=names()[winner],prefix="Round "+state.round+" · ";
+  return tied?prefix+a+"–"+b+" tie passes priority to "+name:
+    prefix+name+" wins priority "+rolls[0][winner]+"–"+rolls[0][1-winner];
+}
+function nextActor(state,event,before){
   if(!state||state.done||![0,1].includes(state.turn))return "";
   const team=state.fighters.filter(f=>f.team===state.turn&&f.alive);
   const patient=state.recovery;
   const eligible=patient?team.filter(f=>f.id===patient.fighter):
     state.active!=null?team.filter(f=>f.id===state.active):team.filter(f=>f.ready);
   const label=patient?(patient.rolls.length?"Next recovery die choice":"Next recovery"):"Next";
-  return [label,names()[state.turn],eligible.length===1?eligible[0].name:null].filter(Boolean).join(" · ");
+  const turn=roundPriority(state,event,before)||label+" · "+names()[state.turn];
+  return eligible.length===1?turn+" · "+eligible[0].name:turn;
 }
 const catalog=()=>[policies.reference,...policies.opponents];
 const policyName=id=>catalog().find(p=>p.id===id)?.label??id;
@@ -896,7 +911,7 @@ function render(animate=true){
   $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";
   $("caption-byline").classList.toggle("opponent",ev?.team!==undefined&&ev.team!==referenceSide());
   const next=$("next-actor");
-  next.textContent=nextActor(frame?.state);next.hidden=!next.textContent;
+  next.textContent=nextActor(frame?.state,ev,match.frames[match.index-1]?.state);next.hidden=!next.textContent;
   next.classList.toggle("opponent",s.turn!==referenceSide());
   describeInjuries(s,ev);
   $("replay").hidden=!match.id;if(match.id)$("replay").href="/api/matches/"+encodeURIComponent(match.id)+"/replay";
