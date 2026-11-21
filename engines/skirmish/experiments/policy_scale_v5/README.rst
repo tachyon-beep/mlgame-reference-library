@@ -81,8 +81,9 @@ Pause both games after decision nine. A1 has just climbed to West platform in
 both games. At ×1, B1 is at East barricade and the model gives shooting A1 an
 83.8% chance of selection. Step once and B1 pins A1 without wounding it.
 At ×0, B1 is still at East quay. Shooting A1 is absent from its legal menu.
-At decision ten it takes aim. The change in available actions is visible on
-the board as well as in the inspector.
+The rifle reaches five board units. West platform is 5.90 units from East quay
+and 4.34 units from East barricade. Check **Available actions** while paused
+at decision nine, then step. The ×0 fighter takes aim at decision ten.
 
 For a later surprise, pause the ×0 game at decision 47. B1 is pinned at West
 barricade below A1 on West gantry. At decision 48 it chooses Blind Fire with

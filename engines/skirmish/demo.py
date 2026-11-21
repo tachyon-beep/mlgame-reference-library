@@ -210,9 +210,16 @@ class Match:
         self.rngs = [sampler(model, seed, side) for side, model in enumerate(self.models)]
         self.lock = Lock()
 
+    def _legal_at(self, sequence):
+        """Post-decision menu for a cursor, with the match lock held."""
+        if sequence < len(self.history):
+            return [action.copy() for action in self.history[sequence]["legal"]]
+        return self.game.legal_actions()
+
     def start(self):
-        return {"id": self.id, "seed": self.seed, "opponent": self.opponent, "reference_side": self.reference_side,
-                "state": self.initial, "history": []}
+        with self.lock:
+            return {"id": self.id, "seed": self.seed, "opponent": self.opponent, "reference_side": self.reference_side,
+                    "state": self.initial, "history": [], "next_legal": self._legal_at(0)}
 
     def advance(self, after):
         with self.lock:
@@ -222,7 +229,7 @@ class Match:
                 raise ValueError("Invalid event cursor")
             if after == len(self.history):
                 if self.game.done:
-                    return {"state": self.game.snapshot(), "event": None, "sequence": after}
+                    return {"state": self.game.snapshot(), "event": None, "sequence": after, "next_legal": []}
                 side = self.game.turn
                 action, choices = select(self.game, self.models[side], self.rngs[side])
                 legal = [entry["action"] for entry in choices]
@@ -231,7 +238,7 @@ class Match:
                                      "state": dynamic_state(self.game.snapshot())})
             record = self.history[after]
             return {"state": {**self.initial, **record["state"]}, "event": record["event"], "legal": record["legal"],
-                    "choices": record["choices"], "sequence": after + 1}
+                    "choices": record["choices"], "sequence": after + 1, "next_legal": self._legal_at(after + 1)}
 
     def replay(self):
         with self.lock:
@@ -250,7 +257,7 @@ class Match:
             return {"id": self.id, "seed": self.seed, "opponent": self.opponent,
                     "reference_side": self.reference_side, "rules_version": self.game.rules_version,
                     "complete": self.game.done, "initial": self.initial,
-                    "decisions": viewer_decisions(self.history)}
+                    "decisions": viewer_decisions(self.history), "next_legal": self.game.legal_actions()}
 
     def before_decision(self, sequence):
         with self.lock:
@@ -312,7 +319,7 @@ class _VerifiedPrefix:
         return {"initial": self.initial, "decisions": viewer_decisions(self.history),
                 "seed": replay["seed"], "opponent": replay["opponent"],
                 "reference_side": reference_side, "policy_provenance": policies,
-                "rules_version": self.game.rules_version, "complete": self.game.done}
+                "rules_version": self.game.rules_version, "complete": self.game.done, "next_legal": self.game.legal_actions()}
 
 
 def _verified_prefix(replay, *, keep_history, decision_at=None, capture=None):

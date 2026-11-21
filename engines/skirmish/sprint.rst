@@ -8,6 +8,8 @@ Current handoff
 
 The sprint resumed after the afternoon pause. To reproduce the current presentation from any checkout, run ``python3 demo.py``, open the address printed by that process, select **Try Veteran’s openings**, and use **Start & step**. The release is also in ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with. Port numbers below identify historical rehearsals.
 
+A paused spectator can open **Available actions** and predict the next move. In the five-setting lineup with Reference west on seed 11, pause at decision nine. At ×1 both B fighters can shoot A1. At ×0 neither can. Opening the menu runs no game actions. The current release reproduced the previous 20 complete replay digests across both seats and three rule versions. All 1,814 live menus and 1,794 old-cursor retries matched the engine. Both offline archives include the control.
+
 To see whose move comes next, select Regular with Reference west and use seed 216985041207786. At decision four B1 moves and still has an action. At five it holds and Reference's A1 gets the turn. The cue names a fighter only when the state determines who can act. The browser also checks pending recovery and an assisted recovery die choice. The cue matched the engine's legal fighter sets over all 1,325 snapshots in 20 complete matches across rules v1–v5 and both seats.
 
 In the Veteran game below, A1 takes aim at decisions four and nine. The fourth decision spends its final action and the bonus expires immediately. On the ninth it keeps the bonus. The caption now distinguishes the two outcomes from the recorded state. The earlier paired study of filtering unusable Aim choices is in ``experiments/aim-counterfactual-v5.rst``.

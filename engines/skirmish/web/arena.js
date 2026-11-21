@@ -215,6 +215,10 @@ function controls(){
   $("foot-status").textContent=match.imported
     ?mode+" · "+(match.running?"Playing":review?"Paused":"End of recording")
     :mode+(match.id?" · "+match.index+" decision"+(match.index===1?"":"s"):"");
+  const available=$("available-actions"),menu=match.frames[match.index+1]?.legal??frame?.nextLegal;
+  available.hidden=!frame||state.done||match.running||!!momentSearch||busy||starting||!menu?.length;
+  if(available.hidden)available.open=false;
+  else if(available.open)renderAvailable(menu,state);
   $("timeline").hidden=!frame;
   $("present").hidden=!frame;
   const slider=$("decision-position");
@@ -337,6 +341,31 @@ function describeInjuries(state,event){
     container.append(prompt);
   }
 }
+function describeAction(action,state){
+  if(action.kind==="move"||action.kind==="crawl"){
+    const from=state.fighters.find(f=>same(f.id,action.fighter))?.node;
+    const target=state.nodes.find(n=>same(n.id,action.target))?.label??action.target;
+    const edge=state.edges.find(e=>(same(e.a,from)&&same(e.b,action.target))||(same(e.b,from)&&same(e.a,action.target)));
+    return actionLabel(action,target,edge?.kind);
+  }
+  const target=state.fighters.find(f=>same(f.id,action.target))?.name??action.target;
+  return actionLabel(action,target,null,state.recovery?.rolls?.[action.target]);
+}
+function renderAvailable(menu,state){
+  const groups=[];
+  for(const fighter of state.fighters){
+    const actions=menu.filter(a=>same(a.fighter,fighter.id));
+    if(!actions.length)continue;
+    const section=document.createElement("section"),title=document.createElement("h3"),options=document.createElement("ul");
+    title.textContent=fighter.name;
+    for(const action of actions){
+      const option=document.createElement("li");option.textContent=describeAction(action,state);options.append(option);
+    }
+    section.append(title,options);groups.push(section);
+  }
+  $("action-menu").replaceChildren(...groups);
+}
+$("available-actions").ontoggle=()=>{if($("available-actions").open)controls()};
 function renderChoices(frame){
   const el=$("choice-content");el.replaceChildren();
   const observation=$("observation");
@@ -355,17 +384,9 @@ function renderChoices(frame){
     el.append(note);
   }
   const fighter=id=>state.fighters.find(f=>same(f.id,id))?.name??id;
-  const node=id=>state.nodes.find(n=>same(n.id,id))?.label??id;
   const pre=match.frames[match.index-1]?.state;
   const actor=pre?.fighters.find(f=>same(f.id,event.fighter));
-  const describe=a=>{
-    if(a.kind==="move"||a.kind==="crawl"){
-      const from=pre?.fighters.find(f=>same(f.id,a.fighter))?.node;
-      const edge=pre?.edges.find(e=>(same(e.a,from)&&same(e.b,a.target))||(same(e.b,from)&&same(e.a,a.target)));
-      return actionLabel(a,node(a.target),edge?.kind);
-    }
-    return actionLabel(a,fighter(a.target),null,pre?.recovery?.rolls?.[a.target]);
-  };
+  const describe=a=>describeAction(a,pre??state);
   if(actor?.pinned){
     const note=document.createElement("p");
     note.className="choice-note";
@@ -586,7 +607,7 @@ function schedule(delay=Math.round(1600/Number($("speed").value))){
 async function nextLiveFrame(id,after){
   const data=await api("/api/matches/"+encodeURIComponent(id)+"/step",{after});
   if(data.sequence!==after+1||!data.event)throw new Error("Unexpected live decision cursor");
-  return {state:data.state,event:data.event,legal:data.legal,choices:data.choices};
+  return {state:data.state,event:data.event,legal:data.legal,choices:data.choices,nextLegal:data.next_legal};
 }
 function isMoment(frame,type){
   const event=frame.event;
@@ -732,7 +753,7 @@ async function start(autoplay=true){
     if(text)request.seed=Number(text);
     const data=await api("/api/matches",request);if(epoch!==generation)return;
     Object.assign(match,{id:data.id,imported:null,seed:data.seed,opponent:data.opponent??opponent,referenceSide:data.reference_side??0,
-      rulesVersion:data.state.rules_version??policies.rules_version,frames:[{state:data.state}],index:0,running:autoplay&&!data.state.done});
+      rulesVersion:data.state.rules_version??policies.rules_version,frames:[{state:data.state,nextLegal:data.next_legal}],index:0,running:autoplay&&!data.state.done});
     rememberMatch(data.id);
     $("decisions").open=false;connect(true);render(false);
     return data.id;
@@ -778,9 +799,11 @@ function cancelImport(){
 function recordedFrames(data){
   // Only the map graph is omitted from per-decision snapshots.
   const {nodes,edges}=data.initial;
-  return [{state:data.initial},...data.decisions.map(record=>({
+  const frames=[{state:data.initial},...data.decisions.map(record=>({
     state:{nodes,edges,...record.state},event:record.event,legal:record.legal,choices:record.choices
   }))];
+  frames.at(-1).nextLegal=data.next_legal;
+  return frames;
 }
 function showLiveRecord(data){
   const frames=recordedFrames(data);
@@ -910,6 +933,9 @@ function setPresenter(enabled){
 }
 $("present").onclick=()=>setPresenter(!document.body.classList.contains("presenting"));
 document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&$("available-actions").open){
+    $("available-actions").open=false;$("available-actions").querySelector("summary").focus({preventScroll:true});return;
+  }
   if(event.key==="Escape"&&document.body.classList.contains("presenting")&&
       !event.defaultPrevented&&!event.target.closest("input,select,textarea,[contenteditable]")){
     setPresenter(false);

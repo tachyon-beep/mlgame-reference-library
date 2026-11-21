@@ -145,6 +145,8 @@ class DemoIntegrationTests(unittest.TestCase):
         self.assertFalse(server.matches)
         data = server.replay_request(exported, continue_live=True)
         restored = server.match(data["id"])
+        self.assertEqual(data["next_legal"], initial.game.legal_actions())
+        self.assertEqual(server.replay_request(exported)["next_legal"], data["next_legal"])
         while not initial.game.done:
             self.assertEqual(restored.advance(None), initial.advance(None))
         self.assertEqual(restored.replay(), initial.replay())
@@ -285,6 +287,36 @@ class DemoIntegrationTests(unittest.TestCase):
         resumed = match.resume()
         self.assertTrue(resumed["complete"])
         self.assertEqual(resumed["decisions"], inspect_replay(match.replay())["decisions"])
+
+    def test_paused_legal_actions_follow_the_returned_cursor_without_changing_exports(self):
+        models, _ = lineup_for(5, "scales")
+        shot = {"fighter": 2, "kind": "shoot", "target": 0}
+        expected_hashes = {"scale_0": "29cf7e876c9a33e6ae06b5081150efe4bbcb2a3129b54ca43f78858fd84ec219",
+                           "scale_100": "3abdc6ead86ce13c64323b011b6db4d75ad9b50a29fcbedbae4cc7c0878d6ab7"}
+        for opponent, expected_hash in expected_hashes.items():
+            with self.subTest(opponent=opponent):
+                match = Match(opponent, 11, models, rules_version=5)
+                start = match.start()
+                self.assertEqual(start["next_legal"], match.game.legal_actions())
+                for cursor in range(9):
+                    frame = match.advance(cursor)
+                    self.assertEqual(frame["next_legal"], match.game.legal_actions())
+                self.assertEqual(shot in frame["next_legal"], opponent == "scale_100")
+                prefix = match.replay()
+                self.assertEqual(inspect_replay(prefix)["next_legal"], frame["next_legal"])
+                self.assertEqual(match.resume()["next_legal"], frame["next_legal"])
+                while not match.game.done:
+                    frame_after = match.advance(None)
+                    self.assertEqual(frame_after["next_legal"], match.game.legal_actions())
+                self.assertEqual(match.start(), start)
+                self.assertEqual(match.advance(8), frame)
+                self.assertEqual(match.history[9]["legal"], frame["next_legal"])
+                self.assertEqual(match.advance(None)["next_legal"], [])
+                self.assertEqual(match.resume()["next_legal"], [])
+                self.assertEqual(inspect_replay(match.replay())["next_legal"], [])
+                match.advance(8)["next_legal"][0]["kind"] = "changed"
+                payload = json.dumps(match.replay(), sort_keys=True, separators=(",", ":")).encode()
+                self.assertEqual(hashlib.sha256(payload).hexdigest(), expected_hash)
 
     def test_model_swap_preserves_battle_setup(self):
         catalog = policy_catalog(self.policies)
@@ -446,6 +478,8 @@ class DemoIntegrationTests(unittest.TestCase):
         digest = hashlib.sha256(json.dumps(replay, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         self.assertEqual(digest, "f18c1bcbf056653c44b0e9e0f55ef7344df4aff90280aaa2a9f9084199bd1a94")
         verify_replay(replay)
+        partial = {**replay, "decisions": replay["decisions"][:1], "next_legal": []}
+        self.assertEqual(inspect_replay(partial)["next_legal"], replay["decisions"][1]["legal"])
         observation = replay_observation(replay, 1)
         initial = Game(seed=42, rules_version=1)
         self.assertEqual(observation, export_observation(initial, 1))
