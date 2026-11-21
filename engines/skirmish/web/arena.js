@@ -24,6 +24,7 @@ let trailFighter="",trailRoster;
 let policies, preview, timer, generation=0, busy=false, starting=false, cursorRevision=0;
 let importRequest=0, importController, continuing=false, observationRequest;
 let momentSearch, linkedDecision, seriesBinding, breakdownFrame, breakdownRequest;
+let renderedActionMenu;
 const current=()=>match.frames[match.index];
 const head=()=>match.frames.length-1;
 const same=(a,b)=>String(a)===String(b);
@@ -261,7 +262,11 @@ function controls(){
   if(available.hidden){
     available.open=false;if(board.possibleAction)board.locateAction();
   }
-  else if(available.open)renderAvailable(menu,state,following?.shots??frame?.nextShots);
+  else if(menu!==renderedActionMenu){
+    // Native details can paint its contents before the toggle event is dispatched.
+    renderAvailable(menu,state,following?.shots??frame?.nextShots);
+    renderedActionMenu=menu;
+  }
   $("timeline").hidden=!frame;
   $("present").hidden=!frame;
   const slider=$("decision-position");
@@ -415,6 +420,21 @@ function describeAction(action,state){
 }
 const shotPercent=new Intl.NumberFormat("en",{style:"percent",maximumFractionDigits:1});
 const locatable=a=>["move","crawl","shoot","blind_fire"].includes(a.kind);
+function postureCue(fighter,actions,state){
+  if(state.phase==="End"&&same(state.recovery?.fighter,fighter.id))return "End phase · Recovery";
+  if(state.phase!=="Action"||!(fighter.seriously_injured||fighter.pinned))return "";
+  const kinds=new Set(actions.map(a=>a.kind));
+  if(fighter.seriously_injured){
+    if(kinds.size===2&&kinds.has("hold")&&kinds.has("crawl"))return "Seriously injured. May hold or crawl. Crawl uses both actions.";
+    return "Seriously injured.";
+  }
+  const costs=["Pinned."];
+  if(kinds.has("stand_up"))costs.push("Stand up uses one action.");
+  if(kinds.has("crawl")&&kinds.has("blind_fire"))costs.push("Crawl and blind fire each use both actions.");
+  else if(kinds.has("crawl"))costs.push("Crawl uses both actions.");
+  else if(kinds.has("blind_fire"))costs.push("Blind fire uses both actions.");
+  return costs.join(" ");
+}
 function renderAvailable(menu,state,shots){
   const groups=[];
   if(menu.some(locatable)){
@@ -445,16 +465,18 @@ function renderAvailable(menu,state,shots){
       }else option.textContent=label;
       options.append(option);
     }
-    section.append(title,options);groups.push(section);
+    section.append(title);
+    const cue=postureCue(fighter,actions,state);
+    if(cue){
+      const note=document.createElement("p");note.textContent=cue;section.append(note);
+    }
+    section.append(options);groups.push(section);
   }
   $("action-menu").replaceChildren(...groups);
 }
 $("board").onclick=()=>{if(board.possibleAction)board.locateAction()};
 $("available-actions").ontoggle=()=>{
-  if($("available-actions").open){
-    if(board.possibleAction)board.locateAction();
-    controls();
-  }
+  if($("available-actions").open&&board.possibleAction)board.locateAction();
 };
 const scoreFeatures={
   bias:"Constant",hit_chance:"Chance to hit",height:"Elevation",closing:"Closing distance to nearest enemy",

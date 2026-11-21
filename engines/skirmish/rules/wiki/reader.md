@@ -44,6 +44,16 @@ Find the check called for by the action. Some checks succeed on a single die at 
 
 **Try it.** A result of 4 passes both an “at most 4” check and an “at least 4” check. A result of 5 passes only the second.
 
+## Which opposing counter can I choose
+
+For an ordinary shot from upright Blue, start at the centre of its base and check the quarter circle facing forward. An Orange counter behind Blue can be visible yet outside that arc.
+
+On a board with modelled terrain, look from Blue’s position. Part of the opposing figure itself must be visible. Its base or a decorative tip alone is insufficient. Solid terrain, including a floor between levels, can block sight. Intervening figures can screen Orange, although prone ones normally do not. For cover, disregard friendly figures touching Blue’s base. An entirely exposed figure is open. If some of it is hidden, it has partial cover below the halfway mark and full cover at or above it. An upright figure exactly half behind a screen is visible, in full cover.
+
+On flat tiles, trace from Blue’s base centre to Orange’s base. One straight line clear of walls and closed doors establishes sight. Crates and counters do not block this check. For cover, they can obstruct part of Orange’s base. Ignore friends touching Blue and obstacles within one inch of Blue. The whole base reachable means open. At least half but less than all reachable means partial cover. Less than half means full cover. Here, exactly half reachable around a crate gives partial cover. A closed door cutting off every sight line prevents the shot altogether.
+
+A prone opponent with either grade of cover is ineligible. From the remaining opponents, the nearest normally has priority. Try two upright Orange counters equally easy to hit. To choose the farther one, Blue tests composure. At a threshold of seven, rolls of 2 and 5 permit that choice. A 2 and a 4 leave the nearer target. Make the nearer counter harder to hit than the farther one, and Blue may skip the check. The same exemption applies if the nearer counter is incapacitated but still eligible, for example lying in the open. A special ability can also waive this test. None of these exceptions makes an ineligible counter a target.
+
 ## When a hit becomes a wound
 
 An upright unit outside close contact can spend one slot on an ordinary shot, once in its activation. Choose a usable ranged profile and an eligible target before measuring. A target beyond the profile’s maximum range is a miss. In range, apply the accuracy modifier for that distance.

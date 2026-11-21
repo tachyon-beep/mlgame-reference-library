@@ -82,6 +82,10 @@ On the fixed board the five settings won 4.1%, 17.4%, 30.0%, 39.8% and 42.9% of 
 
 The policy also changes what a spectator sees early in a fight. With the same weapons and arena, ×1 attempted a shot within twenty decisions in 366 of 512 games (71.5%), compared with 119 of 512 (23.2%) at ×0. The `opening study <experiments/policy_scale_v5/opening_tempo/README.rst>`_ gives examples in both directions.
 
+For a game that already samples legal actions from softmax scores, there is a smaller implementation. Keep one checkpoint, multiply its legal-action scores by the chosen setting immediately before softmax, and sample as usual. A multiplier of 0 makes all legal actions equally likely. A positive multiplier is an inverse temperature: ×0.5 is temperature 2. Positive scaling preserves the ordering, so a game that always selects its highest-scoring action would keep making the same choice. The exported checkpoint files here give each setting a stable identity for matches, replays and studies.
+
+This equivalence also holds for the demo’s neural actor because its final output layer is linear. Across 733 positions from eight live-engine games, all five exported settings of each model reproduced the score-scaling distribution within 3 × 10⁻¹⁶ absolute probability. Whether a setting makes a better opponent still depends on measured match outcomes against the chosen Reference.
+
 To try a checkpoint of your own, select its entry and write a scaled copy. For the bundled single-entry candidate::
 
     python3 scale_checkpoint.py experiments/local_checkpoint_v5/results/candidate.json --scale 0.5 --output half-candidate.json

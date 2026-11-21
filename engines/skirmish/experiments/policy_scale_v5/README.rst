@@ -137,3 +137,24 @@ includes both deployment splits and the per-contrast layout direction counts.
 ``results/reconciliation.json`` covers 40 endpoint games and 3,785 decisions
 cross-checked against the live simulator. ``results/provenance.json`` records
 the checkpoint, protocol, implementation and ledger identities.
+
+One checkpoint in a game runtime
+--------------------------------
+
+For this policy, export-time scaling and multiplying the legal-action logits
+immediately before sampling give the same mathematical distribution. If an
+action has full-weight probability ``p[i]``, its probability at multiplier
+``s`` is ``p[i] ** s / sum(p[j] ** s for j in legal)``. At zero, assign
+uniform mass to all legal actions. For implementation, scale logits directly
+so that tiny full-weight probabilities need not be rounded or exponentiated.
+Keep invalid actions masked.
+
+The check used seeds 11, 2170883519, 417082001 and 417082004, with Reference
+in each seat against the full-weight Veteran. At each of the 733 decision
+positions, compute the probability transformation above from the full-weight
+model's unrounded distribution and compare all legal-action entries with each
+of the five exported policies. Repeat on those same positions with the trained
+Gym actor and its five output-layer variants. The largest absolute differences
+were 2.78e-16 for the linear model and 1.67e-16 for the Gym actor. This checks
+numerical agreement on the measured positions. Floating-point arithmetic can
+still affect a sampled action at a cumulative-probability boundary.
