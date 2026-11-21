@@ -17,8 +17,8 @@ def read_register():
 
 
 def source_pages(citation):
-    """Expand the register's printed page numbers, preserving disjoint citations."""
-    match = re.match(r"^PDF pp?\. (\d+(?:(?:\s*(?:[–-]|,|and)\s*)\d+)*)", citation)
+    """Expand the register's physical PDF page numbers, preserving disjoint citations."""
+    match = re.search(r"\bpp?\. (\d+(?:(?:\s*(?:[–-]|,|and)\s*)\d+)*)", citation)
     if not match:
         return []
     pages = []
@@ -56,19 +56,27 @@ def evidence(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="*", metavar="ID", help="e.g. R25 or D15; omit to check all evidence")
+    parser.add_argument("--page", type=int, help="look up engineering requirements and demo adaptations citing this PDF page")
     parser.add_argument("--run", action="store_true", help="execute the matching Python acceptance tests")
     args = parser.parse_args()
     rows = read_register()
     by_id = {r["ID"]: r for r in rows}
     if len(by_id) != len(rows):
         parser.error("Duplicate ID in the requirements register")
+    if args.page is not None:
+        if args.ids or args.page < 1:
+            parser.error("Use --page with a positive page number and no requirement IDs")
+        rows = [row for row in rows if args.page in source_pages(row["Source"])]
+        if not rows:
+            print(f"No engineering requirement or demo adaptation cites PDF page {args.page} in this register.")
+            return 0
     try:
         if args.ids:
-            rows = [by_id[i.upper()] for i in dict.fromkeys(args.ids)]
+            rows = [by_id[key] for key in dict.fromkeys(i.upper() for i in args.ids)]
         tests, files = evidence(rows)
     except (KeyError, ValueError) as error:
         parser.error(str(error))
-    if args.ids:
+    if args.ids or args.page is not None:
         for row in rows:
             print(f'{row["ID"]}   {row["Source"]}\n{row["Requirement"]}\n'
                   f'Acceptance example\n{row["Acceptance example"]}\n')
@@ -78,7 +86,7 @@ def main():
             for key in row["Neutral mechanics"].split():
                 print(f'{(ROOT / "rules/neutral/review.html").as_uri()}#{key}')
     print(f"Verified references for {len(rows)} requirements, {len(tests)} Python tests and {len(files)} evidence files.")
-    if args.ids:
+    if args.ids or args.page is not None:
         for entry in [*tests, *files]:
             print(entry)
     if args.run and tests:

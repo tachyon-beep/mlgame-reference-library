@@ -13,14 +13,14 @@ The second aim is a reusable library of game mechanics for machine-learning expe
 Handoff for a new session
 -------------------------
 
-Start with the `platform handoff <sprint.rst>`_ for the verified checkpoint and the endurance runs stopped early. The `corpus handoff <rules/neutral/STATUS.md>`_ lists outstanding mechanics and source ambiguities. The `requirements register <requirements.csv>`_ links engineering requirements to evidence, and the `scope register <scope.csv>`_ records decisions about what to build and what to defer.
+Start with the `platform handoff <sprint.rst>`_ for the latest verified checkpoint, sprint window and endurance log. The `corpus handoff <rules/neutral/STATUS.md>`_ lists outstanding mechanics and source ambiguities. The `requirements register <requirements.csv>`_ links engineering requirements to evidence, and the `scope register <scope.csv>`_ records decisions about what to build and what to defer.
 
 To see the last experiment from a fresh checkout, run these commands from the repository root with Python 3.10 or newer::
 
     python3 scripts/requirements_check.py
     python3 demo.py --checkpoint experiments/local_checkpoint_v5/results/candidate.json
 
-Open http://127.0.0.1:8000, leave Reference in the west, enter seed **3970000002** and click **Fight**. The local candidate wins that opening and Veteran draws. On **3970000000**, Veteran wins and the candidate loses. The `paired evaluation <experiments/local_checkpoint_v5/README.rst>`_ gives the aggregate results and reproduction commands. To inspect the rules independently, open the `offline review <rules/neutral/review.html>`_ from the local checkout and follow a page citation.
+Open the address printed by the launcher, leave Reference in the west, enter seed **3970000002** and click **Fight**. The local candidate wins that opening and Veteran draws. On **3970000000**, Veteran wins and the candidate loses. The `paired evaluation <experiments/local_checkpoint_v5/README.rst>`_ gives the aggregate results and reproduction commands. To inspect the rules independently, open the `offline review <rules/neutral/review.html>`_ from the local checkout and follow a page citation.
 
 Run a battle
 ------------
@@ -235,7 +235,7 @@ The supplied 490-page *Necromunda Comprehensive Rulebook*, revision 7.03 (p. 2),
 
 ``requirements.csv`` contains testable rules and demo decisions with acceptance examples. ``rules/coverage.csv`` maps the whole book to this milestone. ``scope.csv`` records product decisions and future work.
 
-Each PDF-derived requirement lists its stable IDs in the ``Neutral mechanics`` column. Looking up a requirement prints a direct link to each cited PDF page alongside links to its neutral entries. The ``Verification`` column names runnable Python tests, browser checks or published evidence for each requirement. Run ``python3 scripts/requirements_check.py R26 R27 --run`` to see the ammunition rules and exercise their acceptance tests. Omitting the IDs validates the entire register. For example, ``python3 -m unittest test_ammo.AmmunitionTests.test_depletion_keeps_hit_wound_and_injury`` exercises the attack that empties a rifle.
+Each PDF-derived requirement lists its stable IDs in the ``Neutral mechanics`` column. Looking up a requirement prints a direct link to each cited PDF page alongside links to its neutral entries. The ``Verification`` column names runnable Python tests, browser checks or published evidence for each requirement. Run ``python3 scripts/requirements_check.py R26 R27 --run`` to see the ammunition rules and exercise their acceptance tests. Use ``python3 scripts/requirements_check.py --page 44 --run`` to find and exercise both the source-derived ammunition rule and the demo adaptation for that page. Omitting the IDs and page validates the entire register. For example, ``python3 -m unittest test_ammo.AmmunitionTests.test_depletion_keeps_hit_wound_and_injury`` exercises the attack that empties a rifle.
 
 Stand-Off (p. 337) supplies the round-end victory condition. The live version uses fixed crews, deployment and battlefield. Points for casualties, campaign rewards and cards have no effect. The gym adds a draw at the end of round 18 if both gangs still have fighters.
 
