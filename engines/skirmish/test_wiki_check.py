@@ -1,6 +1,7 @@
 """Synthetic editorial fixtures. No excerpts or derived text from the real source."""
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+import hashlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -14,6 +15,19 @@ CLEAN = "Turn the violet tile clockwise and move it into the empty circle."
 
 
 class PreflightTests(unittest.TestCase):
+    def test_short_private_headings_and_citations_are_redacted(self):
+        pair = hashlib.sha256(b"marmalade telescopes").hexdigest()
+        with patch.object(wiki_check, "PRIVATE_HEADING_PAIRS", {pair}):
+            _, findings = wiki_check.screen("MARMALADE–Telescopes\nSee pp. 17–18", [(1, CLEAN)])
+        self.assertEqual(findings, [(1, "private item heading", 0, 0), (2, "source locator", 0, 0)])
+
+    def test_wrong_source_revision_is_rejected_before_extraction(self):
+        with TemporaryDirectory() as directory:
+            other = Path(directory) / "other.pdf"
+            other.write_bytes(b"A different file")
+            with self.assertRaisesRegex(ValueError, "Unexpected source revision"):
+                list(wiki_check.source_pages(other))
+
     def test_normalized_boundary_and_first_draft_line(self):
         text = "An independent heading.\nMARMALADE, TELESCOPES invite\nquiet daisies past the lilac."
         self.assertEqual(wiki_check.screen(text, [(6, FIXTURE)]), (1, [(2, "word overlap", 6, 6)]))

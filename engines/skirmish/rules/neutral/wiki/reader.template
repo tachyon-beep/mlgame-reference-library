@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Neutral rules wiki</title>
+<style>WIKI_STYLE</style>
+<header><div><a href="#">Neutral rules wiki</a><span>Skirmish game reference</span></div></header>
+<main>
+<div id="catalog" class="library">
+<aside class="rail"><h2>Browse by subject</h2><nav aria-label="Subjects" id="subjects"></nav>
+<label>Procedure features<select id="feature"><option value="">All procedures</option><option value="choice">Recorded decision</option><option value="check">Recorded check</option><option value="qualified">Qualified interpretation</option></select></label></aside>
+<section><h1 id="heading">Rule library</h1><p>Look up a procedure during play, or trace the decisions, checks and outcomes used in an experiment.</p>
+<div class="filters"><label>Search rules<input id="query" type="search" placeholder="Rule, item or mechanic ID"></label><label>Topic<select id="topic"></select></label></div>
+<label><input type="checkbox" id="tablesOnly"> Rules with play tables</label>
+<p id="count" role="status"></p><ul id="results" class="results"></ul><nav aria-label="Result pages"><button id="prev">Previous</button><button id="next">Next</button></nav></section></div>
+<article hidden id="article"></article><noscript>Enable JavaScript to browse the offline rule library.</noscript></main>
+<script type="application/json" id="data">WIKI_ENTRIES</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const rules=JSON.parse(el('data').textContent).sort((a,b)=>a.label.localeCompare(b.label));
+const byId=new Map(rules.map(r=>[r.id,r]));
+const words=s=>s.replaceAll('_',' ');
+const topicName=s=>words(s).replace(/^./,c=>c.toUpperCase());
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function link(r){const a=node('a',r.label);a.href='#'+r.id;return a}
+const subjects=WIKI_SUBJECTS;
+const subjectOf=new Map(Object.entries(subjects).flatMap(([name,topics])=>topics.map(topic=>[topic,name])));
+let subject='';
+function selectSubject(name){
+  subject=name;
+  const topics=name?subjects[name]:[...subjectOf.keys()];
+  el('topic').replaceChildren(new Option('All topics',''),...topics.slice().sort().map(t=>new Option(topicName(t),t)));
+  el('heading').textContent=name||'Rule library';
+  for(const button of el('subjects').children)button.setAttribute('aria-pressed',String(button.dataset.subject===name));
+  page=0;list();
+}
+for(const name of ['',...Object.keys(subjects)]){
+  const button=node('button',name||'All subjects');button.dataset.subject=name;
+  button.append(node('small',name?rules.filter(r=>subjectOf.get(r.context)===name).length:rules.length));
+  button.onclick=()=>selectSubject(name);el('subjects').append(button);
+}
+const searchText=rules.map(r=>[r.id,r.label,words(r.context),r.timing,...r.conditions,r.choice,r.check,r.effect,...r.exceptions,words(JSON.stringify(r.table||''))].join(' ').toLowerCase());
+let page=0;
+function list(){
+  const terms=el('query').value.trim().toLowerCase().split(/\s+/);
+  const found=rules.filter((r,i)=> (!subject||subjectOf.get(r.context)===subject)&&(!el('feature').value||r[el('feature').value])&&(!el('tablesOnly').checked||r.table)&&(!el('topic').value||r.context===el('topic').value)&&terms.every(term=>searchText[i].includes(term)));
+  const start=page*30;
+  el('count').textContent=found.length?String(start+1)+'–'+Math.min(start+30,found.length)+' of '+found.length+' rules':'No matching rules. Try a broader search or another topic.';
+  el('results').replaceChildren(...found.slice(start,start+30).map(r=>{const li=node('li','');li.append(link(r),node('small',topicName(r.context)));return li}));
+  el('prev').disabled=page===0;el('next').disabled=start+30>=found.length;
+}
+function section(title,values){
+  const items=[values].flat().filter(Boolean);
+  if(!items.length)return;
+  const s=node('section','');s.append(node('h2',title),...items.map(v=>node('p',v)));el('procedure').append(s);
+}
+function playLabel(value){
+  return topicName(String(value));
+}
+function scalar(value){
+  if(byId.has(value))return link(byId.get(value));
+  const display=value===null?'Unlisted':value===true?'Yes':value===false?'No':words(String(value));
+  return node('span',display);
+}
+function grid(headers,rows){
+  const wrapper=node('div',''), table=node('table',''), heading=table.createTHead().insertRow();
+  wrapper.className='scroll';
+  for(const key of headers){
+    const th=node('th','');th.scope='col';
+    th.append(byId.has(key)?link(byId.get(key)):playLabel(key));heading.append(th);
+  }
+  const body=table.createTBody();
+  for(const row of rows){
+    const tr=body.insertRow();
+    for(const key of headers){
+      const cell=tr.insertCell();
+      if(Object.hasOwn(row,key))cell.append(tableValue(row[key],key));
+      else cell.textContent='—';
+    }
+  }
+  wrapper.append(table);return wrapper;
+}
+function record(value){return value!==null&&typeof value==='object'&&!Array.isArray(value)}
+function tableValue(value,key){
+  if(Array.isArray(value)){
+    if(!value.length)return node('span','None');
+    if(value.every(record)){
+      return grid([...new Set(value.flatMap(row=>Object.keys(row)))],value);
+    }
+    if(key==='d6_bands'&&value.every(row=>Array.isArray(row)&&row.length===3)){
+      return grid(['from','through','result'],value.map(([from,through,result])=>({from,through,result})));
+    }
+    if(value.every(item=>item===null||typeof item!=='object')){
+      const span=node('span','');
+      value.forEach((item,i)=>{if(i)span.append(', ');span.append(scalar(item))});return span;
+    }
+    const list=node('ol','');
+    for(const item of value){const li=node('li','');li.append(tableValue(item,''));list.append(li)}
+    return list;
+  }
+  if(record(value)){
+    const pairs=Object.entries(value);
+    if(!pairs.length)return node('span','None');
+    if(pairs.length>1&&pairs.every(([,item])=>record(item))){
+      const keys=[...new Set(pairs.flatMap(([,item])=>Object.keys(item)))];
+      if(keys.length<=14&&!keys.includes('option')){
+        return grid(['option',...keys],pairs.map(([option,item])=>({option,...item})));
+      }
+    }
+    const dl=node('dl','');
+    for(const [field,item] of pairs){
+      const dt=node('dt',''),dd=node('dd','');
+      dt.append(byId.has(field)?link(byId.get(field)):playLabel(field));
+      dd.append(tableValue(item,field));dl.append(dt,dd);
+    }
+    return dl;
+  }
+  return scalar(value);
+}
+function route(){
+  const r=byId.get(location.hash.slice(1)), a=el('article');
+  el('catalog').hidden=!!r;a.hidden=!r;
+  document.title=r?r.label+' · Neutral rules wiki':'Neutral rules wiki';
+  if(!r){list();return}
+  const name=subjectOf.get(r.context),crumb=node('nav','');
+  crumb.className='crumb';crumb.setAttribute('aria-label','Location');
+  const home=node('a','Library');home.href='#';
+  const back=node('button',name);
+  back.onclick=()=>{
+    el('feature').value='';el('tablesOnly').checked=false;el('query').value='';
+    selectSubject(name);location.hash='';
+  };
+  crumb.append(home,' / ',back,' / ',topicName(r.context));
+  const layout=node('div',''),procedure=node('div',''),box=node('aside','');
+  layout.className='article-grid';procedure.id='procedure';box.className='infobox';
+  box.append(node('h2','Experiment reference'));
+  const facts=node('dl','');
+  function fact(key,value){const dd=node('dd','');dd.append(value);facts.append(node('dt',key),dd)}
+  fact('Mechanic ID',node('code',r.id));
+  fact('Acting role',topicName(r.actor.replace(/^t\./,'')));
+  fact('Trigger',r.timing);
+  fact('Review',r.qualified?'Qualified interpretation':'Reviewed procedure');
+  box.append(facts);layout.append(procedure,box);
+  a.replaceChildren(crumb,node('h1',r.label),layout);
+  section('Requirements',r.conditions);section('Decision',r.choice);section('Check',r.check);
+  section('Outcome',r.effect);section('Exceptions',r.exceptions);
+  if(r.table){
+    const view=node('section','');view.className='lookup';view.append(node('h2','Play tables'));
+    if(r.id==='m.legacy_box_diagram')view.append(node('p','Use these counts to gather the pieces for each setup.'));
+    view.append(tableValue(r.table,''));a.append(view);
+  }
+  if(r.qualified)section('Interpretation','The mechanical review records a qualification for this procedure.');
+  if(r.related.length){
+    const ul=node('ul','');a.append(node('h2','Related rules'),ul);
+    for(const id of new Set(r.related)){const li=node('li','');li.append(link(byId.get(id)));ul.append(li)}
+  }
+  window.scrollTo(0,0);
+}
+el('query').oninput=el('topic').onchange=el('feature').onchange=el('tablesOnly').onchange=()=>{page=0;list()};
+el('prev').onclick=()=>{page--;list()};el('next').onclick=()=>{page++;list()};
+window.addEventListener('hashchange',route);selectSubject('');route();
+</script></html>

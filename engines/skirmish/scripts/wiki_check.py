@@ -4,7 +4,7 @@ Usage (with pypdfium2 installed in the chosen Python environment):
     python scripts/wiki_check.py draft.txt
 
 Exit 0 means no configured marker or eight-word match was found in extractable
-text. Exit 1 reports findings. Exit 2 means the check could not be completed.
+text of the pinned PDF revision. Exit 1 reports findings. Exit 2 means the check could not be completed.
 The screen does not establish originality, permission or rules accuracy.
 """
 
@@ -12,6 +12,7 @@ import argparse
 from bisect import bisect_right
 from collections import defaultdict, deque
 from contextlib import closing
+import hashlib
 from pathlib import Path
 import re
 import sys
@@ -19,6 +20,16 @@ import unicodedata
 
 
 SOURCE = Path(__file__).resolve().parents[1] / "rules" / "necromunda_Official-Rules.pdf"
+SOURCE_SHA256 = "2a2a744a87c8b13fec9d359664574fb602bcbfc8c818016d5d916b8692f94d78"
+SOURCE_PAGES = 490
+# Four verified two-word headings from the private market tables. Store only
+# the digests of normalized word pairs so diagnostics and tests need no names.
+PRIVATE_HEADING_PAIRS = {
+    "ece40c96bcbfd922944e5d52b09ac21fb259b9f18f45d89e35d8b5a532dc154f",
+    "9b98007bbf53dbe273323b10fd422fd83efe59f030e8b79125b0f6d19dd91112",
+    "8e6360a0af2efcfc6a98e9f5e6c149457b851411787db7223c44e9fda1b349a3",
+    "1e7efd5a8c33e7e3c94bf32f28161495ac80a62659bf415988996209727e2b6a",
+}
 RUN = 8
 WORD = r"[^\W_]+"
 WORDS = re.compile(WORD)
@@ -46,6 +57,7 @@ MARKERS = {
         r"webp|bmp|tiff?|mp[34]|mov|webm|wav|odt|pptx?|xlsx?)\b)", re.I),
     "internal rule reference": re.compile(r"\b[mrt]\.[a-z]+(?:_[a-z0-9]+)+\b"),
     "product or setting identifier": NAMES,
+    "source locator": re.compile(r"\b(?:pages?\s+|pp?\.?\s*)\d+\b"),
 }
 
 
@@ -74,9 +86,14 @@ def candidate_index(text):
 
 def source_pages(path):
     """Extract directly from the supplied local PDF. Never write the extraction to disk."""
+    pdf_bytes = path.read_bytes()
+    if hashlib.sha256(pdf_bytes).hexdigest() != SOURCE_SHA256:
+        raise ValueError("Unexpected source revision")
     import pypdfium2
 
-    with closing(pypdfium2.PdfDocument(str(path))) as document:
+    with closing(pypdfium2.PdfDocument(pdf_bytes)) as document:
+        if len(document) != SOURCE_PAGES:
+            raise ValueError("Unexpected source page count")
         for page_index in range(len(document)):
             with closing(document[page_index]) as page, closing(page.get_textpage()) as text:
                 yield page_index + 1, text.get_text_bounded()
@@ -87,6 +104,13 @@ def screen(draft, pages):
     if not WORDS.search(text):
         raise ValueError("Empty draft")
     findings = set()
+    previous = None
+    for word, line in tokens(text, join_wraps=True):
+        if previous is not None:
+            pair = previous[0] + " " + word
+            if hashlib.sha256(pair.encode()).hexdigest() in PRIVATE_HEADING_PAIRS:
+                findings.add((previous[1], "private item heading", 0, 0))
+        previous = word, line
     for label, pattern in MARKERS.items():
         for match in pattern.finditer(text):
             line = text.count("\n", 0, match.start()) + 1
@@ -131,7 +155,7 @@ def main(argv=None):
         return 2
     except Exception:
         # Native parser exceptions or malformed input paths can include source text.
-        print("Not checked: the supplied PDF could not be fully extracted.", file=sys.stderr)
+        print("Not checked: the supplied PDF could not be validated and fully extracted.", file=sys.stderr)
         return 2
     for line, kind, first_page, last_page in findings:
         location = ""
