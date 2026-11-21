@@ -180,18 +180,20 @@ This archive also includes the frozen Gym lineup. With NumPy already available
 
 Open Compare before and after training. Choose Before training, then After
 3,072 games. Each checkpoint plays its first decision live from the same
-position, with Reference west.
+position, with Reference west. Gymnasium is optional for spectators.
 
 To compare two checkpoints you supply against the same Reference, run
 
     python3 scale_checkpoint.py experiments/external_gym/results/actors.json --policy-key 516101:trained --scale 0.5 --output gym-half.json
     python3 demo.py --add-opponent linear-half experiments/policy_scale_v5/results/policies.json 0.5 --add-opponent gym-half gym-half.json
 
-Open Match series to play both opponents from both deployments. At seed 11 with
-Reference west, B1 takes different first steps with the two half-scale models.
+Use seed 1024 with Reference west. At decision one linear-half moves B1 to
+East quay and gym-half holds. Under Inspect decision, choose the other model
+to compare both choices using the original draw.
 
-Choose Initial weights or Trained weights to watch the same network before or
-after training play against Reference. Gymnasium is optional for spectators.
+Open Match series to play both opponents from both deployments. At seed 11
+their native samplers give different first steps, but the two policies choose
+the same step when either random draw is held fixed.
 """
 
 CORE_START = """

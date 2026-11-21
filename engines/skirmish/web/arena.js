@@ -318,11 +318,30 @@ async function compareCurrent(){
       comparison.message="Decision "+sequence+" · Both policies see the same pre-action state.";
     }
     if(data.sequence!==sequence||data.policy!==policy)throw new Error("Unexpected decision returned");
-    comparison.choices=data.choices;
+    comparison.choices=data.choices;comparison.sameDraw=data.same_draw;
   }catch(e){
     comparison.message="Comparison unavailable. "+e.message;
   }
   if(id===match.id&&archive===match.imported&&frame===current()&&frame.comparison===comparison)renderChoices(frame);
+}
+function sameDrawText(frame,actor,other,state){
+  const {sameDraw:draw,choices}=frame.comparison;
+  if(!draw)return "";
+  if(draw.status==="unknown")return "The original draw is unavailable for this decision.";
+  if(!draw.original_action||!draw.alternative_action||actionKey(draw.original_action)!==actionKey(frame.event)||
+      !choices.some(c=>actionKey(c.action)===actionKey(draw.alternative_action)))return "";
+  const label=a=>(state.fighters.find(f=>same(f.id,a.fighter))?.name??a.fighter)+" · "+describeAction(a,state);
+  const selected=label(draw.original_action),alternative=label(draw.alternative_action);
+  if(draw.status==="forced"&&draw.uniform===null&&choices.length===1&&actionKey(draw.original_action)===actionKey(draw.alternative_action)){
+    return actor+" played "+selected+". "+other+" would also play "+alternative+", the only legal action. No random draw was needed.";
+  }
+  if(draw.status==="sampled"&&Number.isFinite(draw.uniform)&&draw.uniform>=0&&draw.uniform<1){
+    const rounded=draw.uniform.toFixed(6);
+    const display="≈"+rounded+(rounded==="1.000000"?", below 1":"");
+    return actor+" played "+selected+". For this decision, "+other+" would play "+alternative+
+      " using the same random draw ("+display+").";
+  }
+  return "";
 }
 function percentText(value){
   const percent=100*value;
@@ -580,6 +599,12 @@ function renderChoices(frame){
     const actorLabel=names()[event.team], comparedLabel=policyName(frame.comparison.policy);
     const headings=match.imported?["Action","Recorded "+actorLabel,"Installed "+comparedLabel]
       :["Action",actorLabel,comparedLabel];
+    const text=sameDrawText(frame,headings[1],headings[2],pre);
+    if(text){
+      const note=document.createElement("p");note.className="same-draw decision-pick";note.textContent=text;
+      if(frame.comparison.sameDraw.status==="sampled")note.title="Exact random draw "+frame.comparison.sameDraw.uniform;
+      el.append(note);
+    }
     for(const value of headings){
       const th=document.createElement("th");th.scope="col";th.textContent=value;header.append(th);
     }

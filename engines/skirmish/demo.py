@@ -19,7 +19,7 @@ from urllib.parse import parse_qs, urlsplit
 from engine import AMMO_RULES_VERSION, CYLINDER_LOS_RULES_VERSION, Game, feature_names
 from gym_env import action_observation
 from policy_packs import load_policies, policy_path
-from spectator_policies import (descriptor, local_checkpoint, model_provenance, probabilities, rebuild, sampler,
+from spectator_policies import (descriptor, local_checkpoint, model_provenance, rebuild, sampler,
                                 select, validate_model)
 
 
@@ -276,7 +276,11 @@ class Match:
         if policy_id not in models:
             raise ValueError("Select a listed policy")
         game = self.before_decision(sequence)
-        return {"sequence": sequence, "policy": policy_id, "choices": probabilities(game, models[policy_id])}
+        with self.lock:
+            past = self.history[:sequence - 1]
+            action = self.history[sequence - 1]["action"]
+        comparison = compare_same_draw(game, self.models[game.turn], models[policy_id], self.seed, past, action)
+        return {"sequence": sequence, "policy": policy_id, **comparison}
 
     def breakdown(self, sequence):
         game = self.before_decision(sequence)
@@ -284,6 +288,44 @@ class Match:
             record = self.history[sequence - 1]
         return score_breakdown(game, self.models[game.turn], record["action"], record["choices"],
                                sequence, self.reference_side, self.opponent)
+
+
+class _FixedUniform:
+    """Supply the original uniform to an unchanged policy selector, at most once."""
+
+    def __init__(self, value):
+        self.value = value
+
+    def random(self):
+        if self.value is None:
+            raise ValueError("The policy requested an unexpected sampling draw")
+        value, self.value = self.value, None
+        return value
+
+
+def compare_same_draw(game, original, alternative, seed, past, action):
+    uniform = None
+    if len(game.legal_actions()) > 1:
+        # Only the acting seat's nonforced decisions advance its policy RNG.
+        # A Gym actor owns a NumPy generator; a linear policy uses Python Random.
+        rng = sampler(original, seed, game.turn)
+        for record in past:
+            if record["side"] == game.turn and len(record["legal"]) > 1:
+                rng.random()
+        uniform = float(rng.random())
+
+    # Run the native selectors rather than sampling their displayed probabilities.
+    # The linear selector subtracts unnormalized weights; the network uses a CDF.
+    recorded_draw, other_draw = _FixedUniform(uniform), _FixedUniform(uniform)
+    reproduced, _ = select(game, original, recorded_draw)
+    if reproduced != action or recorded_draw.value is not None:
+        raise ValueError("The reconstructed sampling draw differs from the recorded decision")
+    alternate_action, choices = select(game, alternative, other_draw)
+    if other_draw.value is not None:
+        raise ValueError("The alternative policy did not use the sampling draw")
+    return {"choices": choices, "same_draw": {
+        "status": "forced" if uniform is None else "sampled", "uniform": uniform,
+        "original_action": reproduced, "alternative_action": alternate_action}}
 
 
 def score_breakdown(game, model, action, choices, sequence, reference_side, opponent):
@@ -688,6 +730,12 @@ class ApiError(Exception):
         self.status, self.message = status, message
 
 
+class UnrecordedPolicyDraw(ValueError):
+    def __init__(self, same_draw):
+        super().__init__("This replay has no recorded policy identity or probabilities")
+        self.same_draw = same_draw
+
+
 class Server(ThreadingHTTPServer):
     def __init__(self, address, rules_version=LIVE_RULES_VERSION, lineup="tiers", checkpoint=None, policy_key=None,
                  *, reference_checkpoint=None, reference_key=None, add_opponents=()):
@@ -748,17 +796,23 @@ class Server(ThreadingHTTPServer):
 
         def compare(game, actor, recorded_choices, action):
             if actor is None or not recorded_choices:
-                raise ValueError("This replay has no recorded policy identity or probabilities")
+                # Return this limitation only after the remaining archive verifies.
+                return {"same_draw": {"status": "unknown", "uniform": None,
+                                      "original_action": action, "alternative_action": None}}
             if game.rules_version != self.rules_version:
                 raise ValueError("The recording and installed policies require the same rules version")
             recorded = model_provenance(actor)
             if (recorded["type"], recorded["model_sha256"]) == (installed["type"], expected_sha):
                 raise ValueError("Select weights different from the recorded acting policy")
+            comparison = compare_same_draw(game, actor, self.models[policy], replay["seed"],
+                                           replay["decisions"][:sequence - 1], action)
             return {"sequence": sequence, "policy": policy, "side": game.turn,
-                    "recorded": recorded, "installed": installed,
-                    "choices": probabilities(game, self.models[policy])}
+                    "recorded": recorded, "installed": installed, **comparison}
 
-        return _verified_decision(replay, sequence, compare)
+        result = _verified_decision(replay, sequence, compare)
+        if result["same_draw"]["status"] == "unknown":
+            raise UnrecordedPolicyDraw(result["same_draw"])
+        return result
 
     def replay_request(self, replay, *, continue_live=False):
         prefix = _read_replay(replay, keep_history=True)
@@ -889,6 +943,8 @@ class Handler(BaseHTTPRequestHandler):
             self.serve_request()
         except ApiError as error:
             self.respond({"error": error.message}, error.status)
+        except UnrecordedPolicyDraw as error:
+            self.respond({"error": str(error), "same_draw": error.same_draw}, 400)
         except (ValueError, UnicodeError) as error:
             self.respond({"error": str(error)}, 400)
         except (BrokenPipeError, ConnectionResetError):

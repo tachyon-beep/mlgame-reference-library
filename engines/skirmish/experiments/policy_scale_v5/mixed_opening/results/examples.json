@@ -1,0 +1,248 @@
+{
+  "examples": [
+    {
+      "seed": 11,
+      "status": "a model changes action when the draw swaps",
+      "rng_seed": 90,
+      "draws": {
+        "linear-half": 0.20367044742105156,
+        "gym-half": 0.3723327798432471
+      },
+      "selected": {
+        "linear-half": {
+          "linear-half": {
+            "fighter": 2,
+            "kind": "move",
+            "target": "dock"
+          },
+          "gym-half": {
+            "fighter": 2,
+            "kind": "move",
+            "target": "stair"
+          }
+        },
+        "gym-half": {
+          "linear-half": {
+            "fighter": 2,
+            "kind": "move",
+            "target": "dock"
+          },
+          "gym-half": {
+            "fighter": 2,
+            "kind": "move",
+            "target": "stair"
+          }
+        }
+      },
+      "actions": [
+        {
+          "fighter": 2,
+          "kind": "hold",
+          "target": null
+        },
+        {
+          "fighter": 2,
+          "kind": "move",
+          "target": "dock"
+        },
+        {
+          "fighter": 2,
+          "kind": "move",
+          "target": "stair"
+        },
+        {
+          "fighter": 2,
+          "kind": "aim",
+          "target": null
+        },
+        {
+          "fighter": 3,
+          "kind": "hold",
+          "target": null
+        },
+        {
+          "fighter": 3,
+          "kind": "move",
+          "target": "dock"
+        },
+        {
+          "fighter": 3,
+          "kind": "aim",
+          "target": null
+        }
+      ],
+      "probabilities": {
+        "linear-half": [
+          0.10101965585061369,
+          0.18563222181864092,
+          0.18563222181864092,
+          0.12053201142142492,
+          0.10101965585061369,
+          0.18563222181864092,
+          0.12053201142142492
+        ],
+        "gym-half": [
+          0.13325724726304453,
+          0.14681445410185726,
+          0.14681445410185726,
+          0.14652107158416958,
+          0.13325724726304453,
+          0.14681445410185726,
+          0.14652107158416958
+        ]
+      },
+      "http": {
+        "native_events": {
+          "linear-half": "B1 moves to East quay via walk.",
+          "gym-half": "B1 moves to East stairwell via walk."
+        },
+        "initial_sha256": "ad965575c0f22b8aed722c77172ef39b14212ef259c828045296506fe600def8",
+        "observation_sha256": "3235c4d447bbf58de95fd86c3fc3cfd3307fe0c1a20a02f4d4949cc1449420e9",
+        "priority_rolls": [
+          [
+            4,
+            5
+          ]
+        ],
+        "action_rolls": [],
+        "legal_rows": 7,
+        "feature_count": 32
+      }
+    },
+    {
+      "seed": 1024,
+      "status": "qualifies",
+      "rng_seed": 8194,
+      "draws": {
+        "linear-half": 0.10204894199809655,
+        "gym-half": 0.12060069534742024
+      },
+      "selected": {
+        "linear-half": {
+          "linear-half": {
+            "fighter": 2,
+            "kind": "move",
+            "target": "dock"
+          },
+          "gym-half": {
+            "fighter": 2,
+            "kind": "move",
+            "target": "dock"
+          }
+        },
+        "gym-half": {
+          "linear-half": {
+            "fighter": 2,
+            "kind": "hold",
+            "target": null
+          },
+          "gym-half": {
+            "fighter": 2,
+            "kind": "hold",
+            "target": null
+          }
+        }
+      },
+      "actions": [
+        {
+          "fighter": 2,
+          "kind": "hold",
+          "target": null
+        },
+        {
+          "fighter": 2,
+          "kind": "move",
+          "target": "dock"
+        },
+        {
+          "fighter": 2,
+          "kind": "move",
+          "target": "stair"
+        },
+        {
+          "fighter": 2,
+          "kind": "aim",
+          "target": null
+        },
+        {
+          "fighter": 3,
+          "kind": "hold",
+          "target": null
+        },
+        {
+          "fighter": 3,
+          "kind": "move",
+          "target": "dock"
+        },
+        {
+          "fighter": 3,
+          "kind": "aim",
+          "target": null
+        }
+      ],
+      "probabilities": {
+        "linear-half": [
+          0.10101965585061369,
+          0.18563222181864092,
+          0.18563222181864092,
+          0.12053201142142492,
+          0.10101965585061369,
+          0.18563222181864092,
+          0.12053201142142492
+        ],
+        "gym-half": [
+          0.13325724726304453,
+          0.14681445410185726,
+          0.14681445410185726,
+          0.14652107158416958,
+          0.13325724726304453,
+          0.14681445410185726,
+          0.14652107158416958
+        ]
+      },
+      "http": {
+        "native_events": {
+          "linear-half": "B1 moves to East quay via walk.",
+          "gym-half": "B1 holds position."
+        },
+        "initial_sha256": "16df2abdeecea8f0714b45e5fcfba1ff615d3e5acf0df53510ece05e84182d8b",
+        "observation_sha256": "3235c4d447bbf58de95fd86c3fc3cfd3307fe0c1a20a02f4d4949cc1449420e9",
+        "priority_rolls": [
+          [
+            1,
+            4
+          ]
+        ],
+        "action_rolls": [],
+        "legal_rows": 7,
+        "feature_count": 32
+      }
+    }
+  ],
+  "policy_provenance": {
+    "linear-half": {
+      "id": "linear-half",
+      "label": "linear-half",
+      "type": "linear",
+      "model_sha256": "6bffd01482230abb0a96407e062045e37e3ac464349f93a40b88d45f1087deb9",
+      "checkpoint_sha256": "77755cc94feea36dcdcdcb4f6fe326f87ca18cf93d4f49445aee9a255b9f9c9e",
+      "file": "policies.json",
+      "key": "0.5"
+    },
+    "gym-half": {
+      "id": "gym-half",
+      "label": "gym-half",
+      "type": "numpy_tanh_v1",
+      "model_sha256": "3809387343e8b364bb76835ddb0002dad39ef06fd6c831368f4be7d6fa0f6f91",
+      "checkpoint_sha256": "17e1f8b99894607f827ae1af10ec092980199b7092e4c3e482c9acc1f1350ebf",
+      "replica_seed": 516101,
+      "stage": "trained",
+      "file": "gym-scale-0.5.json",
+      "key": "516101:trained"
+    }
+  },
+  "presenter_links": {
+    "linear-half": "/?opponent=linear-half&seed=1024&reference_side=0&series_identity=9fe5d0d9a062652d5738197b747cb8e012a32ab8aca0654831891ddca993a9f7&decision=1&choice=%5B2%2C%22move%22%2C%22dock%22%5D",
+    "gym-half": "/?opponent=gym-half&seed=1024&reference_side=0&series_identity=9fe5d0d9a062652d5738197b747cb8e012a32ab8aca0654831891ddca993a9f7&decision=1&choice=%5B2%2C%22hold%22%2Cnull%5D"
+  }
+}
