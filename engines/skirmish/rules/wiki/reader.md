@@ -126,6 +126,16 @@ Reset the counters. This time Blue rolls 1 and has five inches available. That f
 
 If Orange starts suppressed, reaching its base stands it up immediately. Falling short leaves it down. An incapacitated counter stays down even when touched. In these examples the board is clear and neither unit has a special rule that extends engagement beyond base contact.
 
+## Who rolls first when two counters fight in contact
+
+Blue has just charged into contact with Orange. Both are upright and facing each other. Each has one base attack, contact accuracy of 4+, strength 3 and resistance 3. Use the ordinary unarmed profile for both. There are no other counters or special abilities in this example.
+
+Blue chooses the free attack. It assigns both dice to Orange before rolling. One die comes from Blue’s attack rating and the other comes from charging. Blue rolls 5 and 2, scoring one hit. Equal strength and resistance require 4+ to wound. The wound roll is 2, so Orange stays upright.
+
+Finish resolving all of Blue’s attacks, then check Orange. Orange is still upright and engaged with Blue, so it may reply. It would have the same choice if both of Blue’s hit rolls had missed. Orange did not charge and has one attack die. It rolls 3 and misses. Both counters remain engaged. Orange’s reply ends here. Blue does not get another reply.
+
+Change just the outcome of Blue’s attack. If it removes Orange or leaves Orange incapacitated, Orange loses this ordinary opportunity to reply. Check eligibility after the attack has been resolved.
+
 ## Can a counter move away from an opponent it is touching
 
 Blue and Orange are upright and in close contact. Blue wants to leave the contact and stay in the battle. Blue spends one action slot on the attempt. It can try this action once during its activation. Both counters have a reflex threshold of 4+.
