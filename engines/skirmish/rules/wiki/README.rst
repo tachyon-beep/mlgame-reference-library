@@ -5,7 +5,7 @@ Use `coverage.csv <coverage.csv>`_ to choose the next question for the private r
 
 Read the `offline guide <reader.md>`_ directly in this private checkout. It carries the saved reader Page’s title, section order and text. For each Page update, confirm the canonical saved blocks, refresh the offline guide, and run ``python scripts/wiki_check.py rules/wiki/reader.md`` with the PDF text extractor installed. Keep the Page title as the sole level-one Markdown heading and render its sections one level beneath it.
 
-The corpus inventory was established at commit `ff62561`. The latest Page readback contains 15 section headings in 59 blocks. The register has **33 reader questions**. Nine are published within the scope stated, four are partly answered and 20 are pending. The 13 questions with published material touch 43 named mechanics. For example, the worked shot uses equal strength and resistance; the rest of the strength comparison is still queued. A reference to a mechanic does not establish full treatment of that record or of its context.
+The corpus inventory was established at commit `ff62561`. The latest Page readback contains 16 section headings in 63 blocks. The register has **33 reader questions**. Nine are published within the scope stated, four are partly answered and 20 are pending. The 13 questions with published material touch 44 named mechanics. For example, the worked shot uses equal strength and resistance; the rest of the strength comparison is still queued. A reference to a mechanic does not establish full treatment of that record or of its context.
 
 Choosing the next chapter
 -------------------------
@@ -20,7 +20,7 @@ Reading and maintaining the CSV
 * ``order`` identifies the row. ``status`` is ``published``, ``partial`` or ``pending`` for the particular reader question and ``scope``.
 * ``page_headings`` uses the visible saved section titles, separated by a vertical bar. ``page_ids`` identifies mechanics the saved text actually teaches, sometimes only one branch. ``queued_ids`` names specific mechanics to develop. A row can include both.
 * ``other_contexts`` routes remaining records from the listed corpus contexts to that question. An explicit ID always wins. Every mechanic has one primary row; cross-topic relationships still belong in the reader explanation where relevant.
-* ``assigned_count`` counts all records routed to the row. Of the 118 explicit assignments, 43 have published material and 75 are named in the queue. The remaining 2,268 use their context. All **2,386 mechanics** across 104 contexts are accounted for. This count measures inventory assignment only. Separate glossary, relationship, encounter and card-table rows are outside this denominator. Check those materials when an assigned mechanic depends on them.
+* ``assigned_count`` counts all records routed to the row. Of the 118 explicit assignments, 44 have published material and 74 are named in the queue. The remaining 2,268 use their context. All **2,386 mechanics** across 104 contexts are accounted for. This count measures inventory assignment only. Separate glossary, relationship, encounter and card-table rows are outside this denominator. Check those materials when an assigned mechanic depends on them.
 * Before writing, read the saved Page, the linked rules by ID and applicable private qualifications. Write an independent example and check it against an executable procedure when available. Keep citations, rule IDs, source-specific wording and visual material out of the reader draft. Use the editorial preflight described in the sprint handoff.
 * Change a row’s published scope only after reading the saved Page back. Recheck its headings when they move or change. Move newly taught IDs from the queue or context group to their own explicit row if useful. Recalculate the counts when the corpus changes; a newly added record starts in the queue.
 
@@ -65,3 +65,18 @@ Run this from the project root. It reads the committed mechanics and the working
     print(len(rules), "mechanics assigned once across", len(rows), "reader questions")
     print(dict(Counter(row["status"] for row in rows)))
     PY
+
+Screening the searchable library
+--------------------------------
+
+Use the plain-text preflight above for the reader guide. For the separate searchable library, run this command from the project root with pypdfium2 installed in the chosen Python environment, Node, Playwright and Chromium available locally::
+
+    python scripts/wiki_overlap_audit.py
+
+The normal Playwright installation supplies Chromium. For an existing installation, set ``PLAYWRIGHT_MODULE`` to the Playwright package path and ``CHROMIUM_PATH`` to the browser executable, as for the viewer checks. Use ``--html PATH`` to check another build against the current registered inventory. The browser runs offline. The report gives rule IDs or catalogue page numbers, token positions, match lengths and source page numbers without printing the matched words.
+
+The audit compares consecutive eight-token runs with the pinned 490-page source. It extends each hit to its full consecutive length at a source location. It checks the embedded JSON, individual string values, text visible on every article, and every unfiltered catalogue result page. It also applies the plain-text preflight’s known product and setting names and four verified two-word item headings to individual field values and rendered text. The browser checks document titles, accessible labels, tooltips, image descriptions, placeholders and selectable option labels separately from the body text. Diagnostics identify the field or route and line without repeating the flagged name. The audit verifies the loaded file digest, article headings and IDs, and the IDs returned by pagination. Search-specific result permutations, image contents, other wording shorter than eight tokens and paraphrases fall outside this screen.
+
+For library SHA-256 ``5df77b77e440522d3baa7a976e2d382a707d6e659288c0f065ad26e204d2e889``, all 33,651 string values, 2,386 articles and 80 catalogue pages were checked. Twelve matching runs appear in the embedded table data. The rendered articles contain those twelve plus two further eight-number runs created by the displayed cell order. The longest run contains 48 numbers. One run includes a dice expression alongside eleven numbers. No run contained other words. The numbered catalogue pages produced no hits. The short-name and private-heading checks returned zero hits across the fields, articles, catalogue and interface labels.
+
+Exit 0 means every reported match consists entirely of numbers or dice expressions. Exit 1 flags a checked name, a private item heading or another matched text run for editorial review. Exit 2 means the scan was incomplete. Numeric matches are reported for review of the tables themselves. The result is a textual screen with a specific source and scope.

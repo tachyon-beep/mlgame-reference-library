@@ -18,6 +18,14 @@ At the start of a round, mark each eligible unit on the board as ready. A unit t
 
 **Try it.** Blue has two ready counters and Orange has one. Blue goes first. After Blue chooses one counter and Orange uses its only counter, Blue still gets to use its second counter.
 
+## When can several counters act before play passes
+
+Orange has a ready counter waiting. Blue chooses its ready commander. A ready deputy is two inches away, a ready triangle is exactly three inches away, and a ready circle is four inches away. Blue wants the triangle to act first. Which counters can take part?
+
+Blue can name the deputy and triangle before anyone acts. The commander may bring up to two ready friendly units within three inches, measured from the commander. The circle is too far away. Blue can finish the triangle’s activation, then the commander’s, then the deputy’s. Orange gets its turn after the group has finished.
+
+A deputy chosen to start a group can bring one eligible friend. A deputy included in the commander’s group cannot start another group during that activation. Moving the deputy closer to the circle does not add the circle to the group already declared.
+
 ## What one unit can do
 
 An ordinary activation gives a unit two action slots. A repeatable action uses one slot each time. A once-per-activation action also uses one slot, but choosing it removes that option for the rest of this activation. A two-slot action requires both slots together. After each action, check the unit’s new position and condition before choosing again.

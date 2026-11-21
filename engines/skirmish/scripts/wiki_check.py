@@ -56,7 +56,6 @@ MARKERS = {
         r"\b[\w.-]+\.(?:pdf|rtf|txt|docx?|md|rst|html?|json|csv|ya?ml|zip|jpe?g|png|svg|gif|"
         r"webp|bmp|tiff?|mp[34]|mov|webm|wav|odt|pptx?|xlsx?)\b)", re.I),
     "internal rule reference": re.compile(r"\b[mrt]\.[a-z]+(?:_[a-z0-9]+)+\b"),
-    "product or setting identifier": NAMES,
     "source locator": re.compile(r"\b(?:pages?\s+|pp?\.?\s*)\d+\b"),
 }
 
@@ -99,18 +98,24 @@ def source_pages(path):
                 yield page_index + 1, text.get_text_bounded()
 
 
-def screen(draft, pages):
-    text = normalized(draft)
-    if not WORDS.search(text):
-        raise ValueError("Empty draft")
-    findings = set()
+def named_markers(text):
+    """Yield only line numbers and marker classes from normalized candidate text."""
+    for match in NAMES.finditer(text):
+        yield text.count("\n", 0, match.start()) + 1, "product or setting identifier"
     previous = None
     for word, line in tokens(text, join_wraps=True):
         if previous is not None:
             pair = previous[0] + " " + word
             if hashlib.sha256(pair.encode()).hexdigest() in PRIVATE_HEADING_PAIRS:
-                findings.add((previous[1], "private item heading", 0, 0))
+                yield previous[1], "private item heading"
         previous = word, line
+
+
+def screen(draft, pages):
+    text = normalized(draft)
+    if not WORDS.search(text):
+        raise ValueError("Empty draft")
+    findings = {(line, label, 0, 0) for line, label in named_markers(text)}
     for label, pattern in MARKERS.items():
         for match in pattern.finditer(text):
             line = text.count("\n", 0, match.start()) + 1
