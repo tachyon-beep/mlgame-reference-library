@@ -24,6 +24,13 @@ function holdAlternatives(frame){
   if(![...kinds].every(kind=>Object.hasOwn(verbs,kind)))return "";
   return "Could "+alternativesList.format([...kinds].map(kind=>verbs[kind]))+".";
 }
+function aimExpiry(frame,before){
+  if(frame?.event?.kind!=="aim"||before?.actions_left!==1||before.aimed!==false||
+      before.active!==frame.event.fighter)return "";
+  const after=frame.state;
+  return after.active===null&&after.actions_left===0&&after.aimed===false
+    ?"Aim expired as the activation ended.":"";
+}
 const opponentById=id=>policies?.opponents.find(o=>same(o.id,id));
 const refName=()=>policies?.reference.label||"Reference";
 function oppName(){
@@ -544,7 +551,7 @@ function render(animate=true){
   $("result").hidden=!s.done;
   if(s.done)$("result").textContent=s.winner==null?(s.reason==="round_limit"?"Draw · round limit":"Draw"):names()[s.winner]+" wins";
   $("caption-action").textContent=ev?.text??(frame?"Priority to "+names()[s.turn]+".":"Fighters at their starting positions.");
-  $("caption-alternatives").textContent=holdAlternatives(frame);
+  $("caption-alternatives").textContent=holdAlternatives(frame)||aimExpiry(frame,match.frames[match.index-1]?.state);
   $("caption-dice").textContent=[shotRolls(ev),ammoRolls(ev)].filter(Boolean).join(" ");
   $("caption-byline").textContent=ev?"Decision "+match.index+" · "+names()[ev.team]:"Opening position";
   $("caption-byline").classList.toggle("opponent",ev?.team!==undefined&&ev.team!==referenceSide());
@@ -757,8 +764,10 @@ function cancelImport(){
   controls();
 }
 function recordedFrames(data){
+  // Only the map graph is omitted from per-decision snapshots.
+  const {nodes,edges}=data.initial;
   return [{state:data.initial},...data.decisions.map(record=>({
-    state:{...data.initial,...record.state},event:record.event,legal:record.legal,choices:record.choices
+    state:{nodes,edges,...record.state},event:record.event,legal:record.legal,choices:record.choices
   }))];
 }
 function showLiveRecord(data){

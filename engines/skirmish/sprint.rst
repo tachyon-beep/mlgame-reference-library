@@ -8,6 +8,8 @@ Current handoff
 
 The sprint resumed after the afternoon pause. To reproduce the current presentation from any checkout, run ``python3 demo.py``, open the address printed by that process, select **Try Veteran’s openings**, and use **Start & step**. The release is also in ``dist/stand-off-demo.zip``. Each running server retains the code and models it started with. Port numbers below identify historical rehearsals.
 
+In the Veteran game below, A1 takes aim at decisions four and nine. The fourth decision spends its final action and the bonus expires immediately. On the ninth it keeps the bonus. The caption now distinguishes the two outcomes from the recorded state. The earlier paired study of filtering unusable Aim choices is in ``experiments/aim-counterfactual-v5.rst``.
+
 In fresh game 162407559848276, B1 was the last fighter on its side. Its final recovery roll cost it the game at decision 110. During round 18 the viewer now explains what survival is worth. If both gangs still have a fighter on the board at round end, they draw. To watch the same stakes in a standard live game, run ``python3 demo.py``, select Veteran with Reference west, and enter seed 122887074044867. Both gangs survive in that game.
 
 In fresh game 36175994386224, A1 held on the first decision despite having Move and Aim available. The board caption now shows the alternatives that fighter actually had when it held. To see both an optional and a forced Hold, open http://127.0.0.1:8794, leave linear-half selected, enter seed 11, and step to decisions two and five. The explanation comes directly from the pre-action menu.
