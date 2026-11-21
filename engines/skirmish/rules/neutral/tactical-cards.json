@@ -1,0 +1,1643 @@
+{
+  "cards": [
+    {
+      "id": "card.p419.r01",
+      "deck": "general",
+      "page": 419,
+      "row": 1,
+      "rule": "m.card_empty_weapon"
+    },
+    {
+      "id": "card.p419.r02",
+      "deck": "general",
+      "page": 419,
+      "row": 2,
+      "rule": "m.card_command_composure_aura"
+    },
+    {
+      "id": "card.p419.r03",
+      "deck": "general",
+      "page": 419,
+      "row": 3,
+      "rule": "m.card_extra_action"
+    },
+    {
+      "id": "card.p419.r04",
+      "deck": "general",
+      "page": 419,
+      "row": 4,
+      "rule": "m.card_readiness_transfer"
+    },
+    {
+      "id": "card.p419.r05",
+      "deck": "general",
+      "page": 419,
+      "row": 5,
+      "rule": "m.card_panic_attack"
+    },
+    {
+      "id": "card.p419.r06",
+      "deck": "general",
+      "page": 419,
+      "row": 6,
+      "rule": "m.card_marker_lure"
+    },
+    {
+      "id": "card.p419.r07",
+      "deck": "general",
+      "page": 419,
+      "row": 7,
+      "rule": "m.card_marker_immunity"
+    },
+    {
+      "id": "card.p419.r08",
+      "deck": "general",
+      "page": 419,
+      "row": 8,
+      "rule": "m.card_darkness_range"
+    },
+    {
+      "id": "card.p419.r09",
+      "deck": "general",
+      "page": 419,
+      "row": 9,
+      "rule": "m.card_once_to_repeat"
+    },
+    {
+      "id": "card.p419.r10",
+      "deck": "general",
+      "page": 419,
+      "row": 10,
+      "rule": "m.card_retaliation"
+    },
+    {
+      "id": "card.p419.r11",
+      "deck": "general",
+      "page": 419,
+      "row": 11,
+      "rule": "m.card_door_shot"
+    },
+    {
+      "id": "card.p419.r12",
+      "deck": "general",
+      "page": 419,
+      "row": 12,
+      "rule": "m.card_multishot_hits"
+    },
+    {
+      "id": "card.p419.r13",
+      "deck": "general",
+      "page": 419,
+      "row": 13,
+      "rule": "m.card_composure_round"
+    },
+    {
+      "id": "card.p419.r14",
+      "deck": "general",
+      "page": 419,
+      "row": 14,
+      "rule": "m.card_contact_followup"
+    },
+    {
+      "id": "card.p419.r15",
+      "deck": "general",
+      "page": 419,
+      "row": 15,
+      "rule": "m.card_commander_doubt"
+    },
+    {
+      "id": "card.p419.r16",
+      "deck": "general",
+      "page": 419,
+      "row": 16,
+      "rule": "m.card_contact_surge"
+    },
+    {
+      "id": "card.p419.r17",
+      "deck": "general",
+      "page": 419,
+      "row": 17,
+      "rule": "m.card_reaction_bonus"
+    },
+    {
+      "id": "card.p420.r01",
+      "deck": "general",
+      "page": 420,
+      "row": 1,
+      "rule": "m.card_prior_shot"
+    },
+    {
+      "id": "card.p420.r02",
+      "deck": "general",
+      "page": 420,
+      "row": 2,
+      "rule": "m.card_supply_restriction"
+    },
+    {
+      "id": "card.p420.r03",
+      "deck": "general",
+      "page": 420,
+      "row": 3,
+      "rule": "m.card_pit_under_unit"
+    },
+    {
+      "id": "card.p420.r04",
+      "deck": "general",
+      "page": 420,
+      "row": 4,
+      "rule": "m.card_seal_access",
+      "board": "walled"
+    },
+    {
+      "id": "card.p420.r05",
+      "deck": "general",
+      "page": 420,
+      "row": 5,
+      "rule": "m.card_doorway_test",
+      "board": "walled"
+    },
+    {
+      "id": "card.p420.r06",
+      "deck": "general",
+      "page": 420,
+      "row": 6,
+      "rule": "m.card_automatic_morale"
+    },
+    {
+      "id": "card.p420.r07",
+      "deck": "general",
+      "page": 420,
+      "row": 7,
+      "rule": "m.card_exhausted_activation"
+    },
+    {
+      "id": "card.p420.r08",
+      "deck": "general",
+      "page": 420,
+      "row": 8,
+      "rule": "m.card_shadow_penalty"
+    },
+    {
+      "id": "card.p420.r09",
+      "deck": "general",
+      "page": 420,
+      "row": 9,
+      "rule": "m.card_distract"
+    },
+    {
+      "id": "card.p420.r10",
+      "deck": "general",
+      "page": 420,
+      "row": 10,
+      "rule": "m.card_free_move"
+    },
+    {
+      "id": "card.p420.r11",
+      "deck": "general",
+      "page": 420,
+      "row": 11,
+      "rule": "m.card_paired_shots"
+    },
+    {
+      "id": "card.p420.r12",
+      "deck": "general",
+      "page": 420,
+      "row": 12,
+      "rule": "m.card_double_then_move"
+    },
+    {
+      "id": "card.p420.r13",
+      "deck": "general",
+      "page": 420,
+      "row": 13,
+      "rule": "m.card_close_ducts",
+      "board": "walled"
+    },
+    {
+      "id": "card.p420.r14",
+      "deck": "general",
+      "page": 420,
+      "row": 14,
+      "rule": "m.card_escape_reactions"
+    },
+    {
+      "id": "card.p420.r15",
+      "deck": "general",
+      "page": 420,
+      "row": 15,
+      "rule": "m.card_casualty_aura"
+    },
+    {
+      "id": "card.p420.r16",
+      "deck": "general",
+      "page": 420,
+      "row": 16,
+      "rule": "m.card_disciplined_supply"
+    },
+    {
+      "id": "card.p420.r17",
+      "deck": "general",
+      "page": 420,
+      "row": 17,
+      "rule": "m.card_initial_moves"
+    },
+    {
+      "id": "card.p420.r18",
+      "deck": "general",
+      "page": 420,
+      "row": 18,
+      "rule": "m.card_place_carried_hazard",
+      "arguments": {
+        "kind": "area_impact"
+      }
+    },
+    {
+      "id": "card.p421.r01",
+      "deck": "general",
+      "page": 421,
+      "row": 1,
+      "rule": "m.card_contact_assist"
+    },
+    {
+      "id": "card.p421.r02",
+      "deck": "general",
+      "page": 421,
+      "row": 2,
+      "rule": "m.card_triple_scatter"
+    },
+    {
+      "id": "card.p421.r03",
+      "deck": "general",
+      "page": 421,
+      "row": 3,
+      "rule": "m.card_group_three"
+    },
+    {
+      "id": "card.p421.r04",
+      "deck": "general",
+      "page": 421,
+      "row": 4,
+      "rule": "m.card_charge_interrupt"
+    },
+    {
+      "id": "card.p421.r05",
+      "deck": "general",
+      "page": 421,
+      "row": 5,
+      "rule": "m.card_opposing_composure_aura"
+    },
+    {
+      "id": "card.p421.r06",
+      "deck": "general",
+      "page": 421,
+      "row": 6,
+      "rule": "m.card_all_around_vision"
+    },
+    {
+      "id": "card.p421.r07",
+      "deck": "general",
+      "page": 421,
+      "row": 7,
+      "rule": "m.card_contact_rating"
+    },
+    {
+      "id": "card.p421.r08",
+      "deck": "general",
+      "page": 421,
+      "row": 8,
+      "rule": "m.card_new_connector",
+      "board": "walled"
+    },
+    {
+      "id": "card.p421.r09",
+      "deck": "general",
+      "page": 421,
+      "row": 9,
+      "rule": "m.card_crew_exclusion"
+    },
+    {
+      "id": "card.p421.r10",
+      "deck": "general",
+      "page": 421,
+      "row": 10,
+      "rule": "m.card_board_tremor"
+    },
+    {
+      "id": "card.p421.r11",
+      "deck": "general",
+      "page": 421,
+      "row": 11,
+      "rule": "m.card_expand_area"
+    },
+    {
+      "id": "card.p421.r12",
+      "deck": "general",
+      "page": 421,
+      "row": 12,
+      "rule": "m.card_casualty_attack"
+    },
+    {
+      "id": "card.p421.r13",
+      "deck": "general",
+      "page": 421,
+      "row": 13,
+      "rule": "m.card_depleted_shot"
+    },
+    {
+      "id": "card.p421.r14",
+      "deck": "general",
+      "page": 421,
+      "row": 14,
+      "rule": "m.card_long_throw"
+    },
+    {
+      "id": "card.p421.r15",
+      "deck": "general",
+      "page": 421,
+      "row": 15,
+      "rule": "m.card_sentry_turn"
+    },
+    {
+      "id": "card.p421.r16",
+      "deck": "general",
+      "page": 421,
+      "row": 16,
+      "rule": "m.card_repeat_penalty"
+    },
+    {
+      "id": "card.p421.r17",
+      "deck": "general",
+      "page": 421,
+      "row": 17,
+      "rule": "m.card_attach_throw"
+    },
+    {
+      "id": "card.p421.r18",
+      "deck": "general",
+      "page": 421,
+      "row": 18,
+      "rule": "m.card_paid_reload"
+    },
+    {
+      "id": "card.p422.r01",
+      "deck": "general",
+      "page": 422,
+      "row": 1,
+      "rule": "m.card_protection_retry"
+    },
+    {
+      "id": "card.p422.r02",
+      "deck": "general",
+      "page": 422,
+      "row": 2,
+      "rule": "m.card_repeat_pool"
+    },
+    {
+      "id": "card.p422.r03",
+      "deck": "general",
+      "page": 422,
+      "row": 3,
+      "rule": "m.card_enemy_supply_checks"
+    },
+    {
+      "id": "card.p422.r04",
+      "deck": "general",
+      "page": 422,
+      "row": 4,
+      "rule": "m.card_temporary_armour"
+    },
+    {
+      "id": "card.p422.r05",
+      "deck": "general",
+      "page": 422,
+      "row": 5,
+      "rule": "m.card_new_barricades"
+    },
+    {
+      "id": "card.p422.r06",
+      "deck": "general",
+      "page": 422,
+      "row": 6,
+      "rule": "m.card_open_uncontrolled_doors",
+      "board": "walled"
+    },
+    {
+      "id": "card.p422.r07",
+      "deck": "general",
+      "page": 422,
+      "row": 7,
+      "rule": "m.card_place_carried_hazard",
+      "arguments": {
+        "kind": "area_thermal"
+      }
+    },
+    {
+      "id": "card.p422.r08",
+      "deck": "general",
+      "page": 422,
+      "row": 8,
+      "rule": "m.card_ignore_priority"
+    },
+    {
+      "id": "card.p422.r09",
+      "deck": "general",
+      "page": 422,
+      "row": 9,
+      "rule": "m.card_opening_shots"
+    },
+    {
+      "id": "card.p422.r10",
+      "deck": "general",
+      "page": 422,
+      "row": 10,
+      "rule": "m.card_contact_sidearm"
+    },
+    {
+      "id": "card.p422.r11",
+      "deck": "general",
+      "page": 422,
+      "row": 11,
+      "rule": "m.card_prepriority_moves"
+    },
+    {
+      "id": "card.p422.r12",
+      "deck": "general",
+      "page": 422,
+      "row": 12,
+      "rule": "m.card_prepared_supplies"
+    },
+    {
+      "id": "card.p422.r13",
+      "deck": "general",
+      "page": 422,
+      "row": 13,
+      "rule": "m.card_temporary_speed"
+    },
+    {
+      "id": "card.p422.r14",
+      "deck": "general",
+      "page": 422,
+      "row": 14,
+      "rule": "m.card_same_item_pair"
+    },
+    {
+      "id": "card.p422.r15",
+      "deck": "general",
+      "page": 422,
+      "row": 15,
+      "rule": "m.card_single_restore"
+    },
+    {
+      "id": "card.p422.r16",
+      "deck": "general",
+      "page": 422,
+      "row": 16,
+      "rule": "m.card_interrupt_shot"
+    },
+    {
+      "id": "card.p422.r17",
+      "deck": "general",
+      "page": 422,
+      "row": 17,
+      "rule": "m.card_maximum_charge"
+    },
+    {
+      "id": "card.p422.r18",
+      "deck": "general",
+      "page": 422,
+      "row": 18,
+      "rule": "m.card_full_restore"
+    },
+    {
+      "id": "card.p422.r19",
+      "deck": "general",
+      "page": 422,
+      "row": 19,
+      "rule": "m.card_end_phase_reload"
+    },
+    {
+      "id": "card.p423.r01",
+      "deck": "general",
+      "page": 423,
+      "row": 1,
+      "rule": "m.card_miss_redirect"
+    },
+    {
+      "id": "card.p423.r02",
+      "deck": "general",
+      "page": 423,
+      "row": 2,
+      "rule": "m.card_remote_door",
+      "board": "walled"
+    },
+    {
+      "id": "card.p423.r03",
+      "deck": "general",
+      "page": 423,
+      "row": 3,
+      "rule": "m.card_line_group"
+    },
+    {
+      "id": "card.p423.r04",
+      "deck": "general",
+      "page": 423,
+      "row": 4,
+      "rule": "m.card_nearby_intercept"
+    },
+    {
+      "id": "card.p423.r05",
+      "deck": "general",
+      "page": 423,
+      "row": 5,
+      "rule": "m.card_add_supply_cache"
+    },
+    {
+      "id": "card.p423.r06",
+      "deck": "general",
+      "page": 423,
+      "row": 6,
+      "rule": "m.card_immediate_priority"
+    },
+    {
+      "id": "card.p423.r07",
+      "deck": "general",
+      "page": 423,
+      "row": 7,
+      "rule": "m.card_temporary_infiltration"
+    },
+    {
+      "id": "card.p423.r08",
+      "deck": "general",
+      "page": 423,
+      "row": 8,
+      "rule": "m.card_arc_save"
+    },
+    {
+      "id": "card.p423.r09",
+      "deck": "general",
+      "page": 423,
+      "row": 9,
+      "rule": "m.card_duct_discount"
+    },
+    {
+      "id": "card.p423.r10",
+      "deck": "general",
+      "page": 423,
+      "row": 10,
+      "rule": "m.card_answer_shot"
+    },
+    {
+      "id": "card.p423.r11",
+      "deck": "general",
+      "page": 423,
+      "row": 11,
+      "rule": "m.card_retry_recovery"
+    },
+    {
+      "id": "card.p423.r12",
+      "deck": "general",
+      "page": 423,
+      "row": 12,
+      "rule": "m.card_crew_impairment"
+    },
+    {
+      "id": "card.p423.r13",
+      "deck": "general",
+      "page": 423,
+      "row": 13,
+      "rule": "m.card_ignition_aura"
+    },
+    {
+      "id": "card.p423.r14",
+      "deck": "general",
+      "page": 423,
+      "row": 14,
+      "rule": "m.card_round_morale"
+    },
+    {
+      "id": "card.p423.r15",
+      "deck": "general",
+      "page": 423,
+      "row": 15,
+      "rule": "m.card_repeat_contact"
+    },
+    {
+      "id": "card.p423.r16",
+      "deck": "general",
+      "page": 423,
+      "row": 16,
+      "rule": "m.card_mass_rally"
+    },
+    {
+      "id": "card.p423.r17",
+      "deck": "general",
+      "page": 423,
+      "row": 17,
+      "rule": "m.card_deny_reactions"
+    },
+    {
+      "id": "card.p423.r18",
+      "deck": "general",
+      "page": 423,
+      "row": 18,
+      "rule": "m.card_remove_barriers"
+    },
+    {
+      "id": "card.p423.r19",
+      "deck": "general",
+      "page": 423,
+      "row": 19,
+      "rule": "m.card_suppress_miss"
+    },
+    {
+      "id": "card.p423.r20",
+      "deck": "general",
+      "page": 423,
+      "row": 20,
+      "rule": "m.card_return_fire"
+    },
+    {
+      "id": "card.p423.r21",
+      "deck": "general",
+      "page": 423,
+      "row": 21,
+      "rule": "m.card_optional_redraw"
+    },
+    {
+      "id": "card.p424.r01",
+      "deck": "general",
+      "page": 424,
+      "row": 1,
+      "rule": "m.card_priority_override"
+    },
+    {
+      "id": "card.p424.r02",
+      "deck": "general",
+      "page": 424,
+      "row": 2,
+      "rule": "m.card_control_test"
+    },
+    {
+      "id": "card.p424.r03",
+      "deck": "general",
+      "page": 424,
+      "row": 3,
+      "rule": "m.card_surround_check"
+    },
+    {
+      "id": "card.p424.r04",
+      "deck": "general",
+      "page": 424,
+      "row": 4,
+      "rule": "m.card_double_charge"
+    },
+    {
+      "id": "card.p424.r05",
+      "deck": "general",
+      "page": 424,
+      "row": 5,
+      "rule": "m.card_random_duct"
+    },
+    {
+      "id": "card.p424.r06",
+      "deck": "general",
+      "page": 424,
+      "row": 6,
+      "rule": "m.card_console_burst"
+    },
+    {
+      "id": "card.p424.r07",
+      "deck": "general",
+      "page": 424,
+      "row": 7,
+      "rule": "m.card_spare_sidearm"
+    },
+    {
+      "id": "card.p424.r08",
+      "deck": "general",
+      "page": 424,
+      "row": 8,
+      "rule": "m.card_energy_instability"
+    },
+    {
+      "id": "card.p424.r09",
+      "deck": "general",
+      "page": 424,
+      "row": 9,
+      "rule": "m.card_door_pressure",
+      "board": "walled"
+    },
+    {
+      "id": "card.p424.r10",
+      "deck": "general",
+      "page": 424,
+      "row": 10,
+      "rule": "m.card_aggressive_extra"
+    },
+    {
+      "id": "card.p424.r11",
+      "deck": "general",
+      "page": 424,
+      "row": 11,
+      "rule": "m.card_ignore_minor"
+    },
+    {
+      "id": "card.p424.r12",
+      "deck": "general",
+      "page": 424,
+      "row": 12,
+      "rule": "m.card_range_intercept"
+    },
+    {
+      "id": "card.p424.r13",
+      "deck": "general",
+      "page": 424,
+      "row": 13,
+      "rule": "m.card_single_challenge"
+    },
+    {
+      "id": "card.p424.r14",
+      "deck": "general",
+      "page": 424,
+      "row": 14,
+      "rule": "m.card_last_strike"
+    },
+    {
+      "id": "card.p425.r01",
+      "deck": "compensation",
+      "page": 425,
+      "row": 1,
+      "rule": "m.card_assignee_bounty"
+    },
+    {
+      "id": "card.p425.r02",
+      "deck": "compensation",
+      "page": 425,
+      "row": 2,
+      "rule": "m.card_bonus_removal_xp"
+    },
+    {
+      "id": "card.p425.r03",
+      "deck": "compensation",
+      "page": 425,
+      "row": 3,
+      "rule": "m.card_market_loan"
+    },
+    {
+      "id": "card.p425.r04",
+      "deck": "compensation",
+      "page": 425,
+      "row": 4,
+      "rule": "m.card_first_training"
+    },
+    {
+      "id": "card.p425.r05",
+      "deck": "compensation",
+      "page": 425,
+      "row": 5,
+      "rule": "m.card_clear_absence"
+    },
+    {
+      "id": "card.p425.r06",
+      "deck": "compensation",
+      "page": 425,
+      "row": 6,
+      "rule": "m.card_start_injury"
+    },
+    {
+      "id": "card.p425.r07",
+      "deck": "compensation",
+      "page": 425,
+      "row": 7,
+      "rule": "m.card_outcome_income"
+    },
+    {
+      "id": "card.p425.r08",
+      "deck": "compensation",
+      "page": 425,
+      "row": 8,
+      "rule": "m.card_survivor_income"
+    },
+    {
+      "id": "card.p425.r09",
+      "deck": "compensation",
+      "page": 425,
+      "row": 9,
+      "rule": "m.card_command_credit"
+    },
+    {
+      "id": "card.p425.r10",
+      "deck": "compensation",
+      "page": 425,
+      "row": 10,
+      "rule": "m.card_survivor_xp"
+    },
+    {
+      "id": "card.p425.r11",
+      "deck": "compensation",
+      "page": 425,
+      "row": 11,
+      "rule": "m.card_medical_waiver"
+    },
+    {
+      "id": "card.p425.r12",
+      "deck": "compensation",
+      "page": 425,
+      "row": 12,
+      "rule": "m.card_hire_allowance"
+    },
+    {
+      "id": "card.p425.r13",
+      "deck": "compensation",
+      "page": 425,
+      "row": 13,
+      "rule": "m.card_hire_allowance"
+    },
+    {
+      "id": "card.p426.r01",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 1,
+      "rule": "m.card_restricted_accuracy",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r02",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 2,
+      "rule": "m.card_crew_expansion",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r03",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 3,
+      "rule": "m.card_phase_morale_pass",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r04",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 4,
+      "rule": "m.card_commander_composure",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r05",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 5,
+      "rule": "m.card_exposure_site",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r06",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 6,
+      "rule": "m.card_failed_check_charge",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r07",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 7,
+      "rule": "m.card_act_while_burning",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r08",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 8,
+      "rule": "m.card_casualty_rank_bonus",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r09",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 9,
+      "rule": "m.card_ranged_burning",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r10",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 10,
+      "rule": "m.card_worst_recovery",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r11",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 11,
+      "rule": "m.card_casualty_area_hit",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r12",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 12,
+      "rule": "m.card_forced_advance_and_retry",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p426.r13",
+      "deck": "roster_097",
+      "page": 426,
+      "row": 13,
+      "rule": "m.card_visible_command",
+      "arguments": {
+        "roster_id": "roster_097"
+      }
+    },
+    {
+      "id": "card.p427.r01",
+      "deck": "roster_122",
+      "page": 427,
+      "row": 1,
+      "rule": "m.card_contact_advancement",
+      "arguments": {
+        "roster_id": "roster_122"
+      }
+    },
+    {
+      "id": "card.p427.r02",
+      "deck": "roster_122",
+      "page": 427,
+      "row": 2,
+      "rule": "m.card_ranged_hit_free_move",
+      "arguments": {
+        "roster_id": "roster_122"
+      }
+    },
+    {
+      "id": "card.p427.r03",
+      "deck": "roster_122",
+      "page": 427,
+      "row": 3,
+      "rule": "m.card_finisher_restoration",
+      "arguments": {
+        "roster_id": "roster_122"
+      }
+    },
+    {
+      "id": "card.p427.r04",
+      "deck": "roster_122",
+      "page": 427,
+      "row": 4,
+      "rule": "m.card_remove_enemy_readiness",
+      "arguments": {
+        "roster_id": "roster_122"
+      }
+    },
+    {
+      "id": "card.p427.r05",
+      "deck": "roster_122",
+      "page": 427,
+      "row": 5,
+      "rule": "m.card_contact_critical_damage",
+      "arguments": {
+        "roster_id": "roster_122"
+      }
+    },
+    {
+      "id": "card.p427.r06",
+      "deck": "roster_122",
+      "page": 427,
+      "row": 6,
+      "rule": "m.card_nearby_casualty_fight",
+      "arguments": {
+        "roster_id": "roster_122"
+      }
+    },
+    {
+      "id": "card.p427.r07",
+      "deck": "roster_122",
+      "page": 427,
+      "row": 7,
+      "rule": "m.card_basic_charge_cost",
+      "arguments": {
+        "roster_id": "roster_122"
+      }
+    },
+    {
+      "id": "card.p427.r08",
+      "deck": "roster_122",
+      "page": 427,
+      "row": 8,
+      "rule": "m.card_engagement_attack_bonus",
+      "arguments": {
+        "roster_id": "roster_122"
+      }
+    },
+    {
+      "id": "card.p428.r01",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 1,
+      "rule": "m.card_outside_arc_ranged_bonus",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r02",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 2,
+      "rule": "m.card_stop_shot",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r03",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 3,
+      "rule": "m.card_round_darkness",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r04",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 4,
+      "rule": "m.card_opposing_commander_penalty",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r05",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 5,
+      "rule": "m.card_temporary_optics",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r06",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 6,
+      "rule": "m.card_swap_two_units",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r07",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 7,
+      "rule": "m.card_temporary_untargetable",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r08",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 8,
+      "rule": "m.card_temporary_ranged_evasion",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r09",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 9,
+      "rule": "m.card_alter_obstacles",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r10",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 10,
+      "rule": "m.card_grant_group_deployment",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r11",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 11,
+      "rule": "m.card_redirect_enemy_move",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r12",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 12,
+      "rule": "m.card_expand_random_cap",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p428.r13",
+      "deck": "roster_099",
+      "page": 428,
+      "row": 13,
+      "rule": "m.card_end_on_failed_morale",
+      "arguments": {
+        "roster_id": "roster_099"
+      }
+    },
+    {
+      "id": "card.p429.r01",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 1,
+      "rule": "m.card_designated_sidearm"
+    },
+    {
+      "id": "card.p429.r02",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 2,
+      "rule": "m.card_bonus_contact_die"
+    },
+    {
+      "id": "card.p429.r03",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 3,
+      "rule": "m.card_force_passage_round"
+    },
+    {
+      "id": "card.p429.r04",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 4,
+      "rule": "m.card_contact_reflex_property"
+    },
+    {
+      "id": "card.p429.r05",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 5,
+      "rule": "m.card_enemy_climb_return"
+    },
+    {
+      "id": "card.p429.r06",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 6,
+      "rule": "m.card_convert_failed_save"
+    },
+    {
+      "id": "card.p429.r07",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 7,
+      "rule": "m.card_branch_deployment"
+    },
+    {
+      "id": "card.p429.r08",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 8,
+      "rule": "m.card_relocate_enemy"
+    },
+    {
+      "id": "card.p429.r09",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 9,
+      "rule": "m.card_deployment_panic_immunity"
+    },
+    {
+      "id": "card.p429.r10",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 10,
+      "rule": "m.card_lock_uncontrolled_passages"
+    },
+    {
+      "id": "card.p429.r11",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 11,
+      "rule": "m.card_distribute_charge_gate"
+    },
+    {
+      "id": "card.p429.r12",
+      "deck": "roster_113",
+      "page": 429,
+      "row": 12,
+      "rule": "m.card_restraint_income"
+    },
+    {
+      "id": "card.p430.r01",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 1,
+      "rule": "m.card_gas_roll_bonus"
+    },
+    {
+      "id": "card.p430.r02",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 2,
+      "rule": "m.card_intercept_charge"
+    },
+    {
+      "id": "card.p430.r03",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 3,
+      "rule": "m.card_place_carried_hazard",
+      "arguments": {
+        "kind": "area_gas"
+      }
+    },
+    {
+      "id": "card.p430.r04",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 4,
+      "rule": "m.card_proximate_flight_penalty"
+    },
+    {
+      "id": "card.p430.r05",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 5,
+      "rule": "m.card_proximate_incapacitated_removal"
+    },
+    {
+      "id": "card.p430.r06",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 6,
+      "rule": "m.card_contact_witness_radius"
+    },
+    {
+      "id": "card.p430.r07",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 7,
+      "rule": "m.card_double_assist_bonus"
+    },
+    {
+      "id": "card.p430.r08",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 8,
+      "rule": "m.card_morale_and_rally_window"
+    },
+    {
+      "id": "card.p430.r09",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 9,
+      "rule": "m.card_opening_half_move"
+    },
+    {
+      "id": "card.p430.r10",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 10,
+      "rule": "m.card_shared_move_distance"
+    },
+    {
+      "id": "card.p430.r11",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 11,
+      "rule": "m.card_open_board_fall",
+      "board": "open"
+    },
+    {
+      "id": "card.p430.r12",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 12,
+      "rule": "m.card_walled_terrain_passage",
+      "board": "walled"
+    },
+    {
+      "id": "card.p430.r13",
+      "deck": "roster_101",
+      "page": 430,
+      "row": 13,
+      "rule": "m.card_contact_deflection_penetration"
+    },
+    {
+      "id": "card.p431.r01",
+      "deck": "roster_132",
+      "page": 431,
+      "row": 1,
+      "rule": "m.card_expand_zone"
+    },
+    {
+      "id": "card.p431.r02",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 2,
+      "rule": "m.card_unarmed_profile"
+    },
+    {
+      "id": "card.p431.r03",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 3,
+      "rule": "m.card_disable_contact_item"
+    },
+    {
+      "id": "card.p431.r04",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 4,
+      "rule": "m.card_enhanced_charge_profile"
+    },
+    {
+      "id": "card.p431.r05",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 5,
+      "rule": "m.card_cancel_burning_hit"
+    },
+    {
+      "id": "card.p431.r06",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 6,
+      "rule": "m.card_stand_then_recover"
+    },
+    {
+      "id": "card.p431.r07",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 7,
+      "rule": "m.card_cap_incoming_damage"
+    },
+    {
+      "id": "card.p431.r08",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 8,
+      "rule": "m.card_automatic_contact_wounds"
+    },
+    {
+      "id": "card.p431.r09",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 9,
+      "rule": "m.card_defer_casualty_removal"
+    },
+    {
+      "id": "card.p431.r10",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 10,
+      "rule": "m.card_remove_existing_minor"
+    },
+    {
+      "id": "card.p431.r11",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 11,
+      "rule": "m.card_full_physical_ratings"
+    },
+    {
+      "id": "card.p431.r12",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 12,
+      "rule": "m.card_single_slot_charge"
+    },
+    {
+      "id": "card.p431.r13",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 13,
+      "rule": "m.card_unstable_three_rating_boost"
+    },
+    {
+      "id": "card.p431.r14",
+      "deck": "roster_103",
+      "page": 431,
+      "row": 14,
+      "rule": "m.card_stop_attack_before_injury"
+    },
+    {
+      "id": "card.p431.r15",
+      "deck": "roster_125",
+      "page": 431,
+      "row": 15,
+      "rule": "m.card_temporary_commander_substitute"
+    },
+    {
+      "id": "card.p432.r01",
+      "deck": "roster_105",
+      "page": 432,
+      "row": 1,
+      "rule": "m.card_temporary_command"
+    },
+    {
+      "id": "card.p432.r02",
+      "deck": "roster_105",
+      "page": 432,
+      "row": 2,
+      "rule": "m.card_unarmed_minor"
+    },
+    {
+      "id": "card.p432.r03",
+      "deck": "roster_105",
+      "page": 432,
+      "row": 3,
+      "rule": "m.card_aid_attack"
+    },
+    {
+      "id": "card.p432.r04",
+      "deck": "roster_105",
+      "page": 432,
+      "row": 4,
+      "rule": "m.card_prone_support"
+    },
+    {
+      "id": "card.p432.r05",
+      "deck": "roster_105",
+      "page": 432,
+      "row": 5,
+      "rule": "m.card_scatter_item"
+    },
+    {
+      "id": "card.p432.r06",
+      "deck": "roster_105",
+      "page": 432,
+      "row": 6,
+      "rule": "m.card_cover_flight"
+    },
+    {
+      "id": "card.p432.r07",
+      "deck": "roster_105",
+      "page": 432,
+      "row": 7,
+      "rule": "m.card_last_activation"
+    },
+    {
+      "id": "card.p432.r08",
+      "deck": "roster_105",
+      "page": 432,
+      "row": 8,
+      "rule": "m.card_command_recovery"
+    },
+    {
+      "id": "card.p432.r09",
+      "deck": "roster_105",
+      "page": 432,
+      "row": 9,
+      "rule": "m.card_neighbor_composure"
+    },
+    {
+      "id": "card.p433.r01",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 1,
+      "rule": "m.card_replace_recovery"
+    },
+    {
+      "id": "card.p433.r02",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 2,
+      "rule": "m.card_chemical_resistance"
+    },
+    {
+      "id": "card.p433.r03",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 3,
+      "rule": "m.card_extended_rally"
+    },
+    {
+      "id": "card.p433.r04",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 4,
+      "rule": "m.card_prepared_reasoning"
+    },
+    {
+      "id": "card.p433.r05",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 5,
+      "rule": "m.card_obscured_shot"
+    },
+    {
+      "id": "card.p433.r06",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 6,
+      "rule": "m.card_extend_item"
+    },
+    {
+      "id": "card.p433.r07",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 7,
+      "rule": "m.card_extra_supply_dice"
+    },
+    {
+      "id": "card.p433.r08",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 8,
+      "rule": "m.card_assist_recovery"
+    },
+    {
+      "id": "card.p433.r09",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 9,
+      "rule": "m.card_ignore_ranged_penetration"
+    },
+    {
+      "id": "card.p433.r10",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 10,
+      "rule": "m.card_energy_strength"
+    },
+    {
+      "id": "card.p433.r11",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 11,
+      "rule": "m.card_contact_strength"
+    },
+    {
+      "id": "card.p433.r12",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 12,
+      "rule": "m.card_free_shot"
+    },
+    {
+      "id": "card.p433.r13",
+      "deck": "roster_107",
+      "page": 433,
+      "row": 13,
+      "rule": "m.card_supply_bonus"
+    },
+    {
+      "id": "card.p433.r14",
+      "deck": "roster_109",
+      "page": 433,
+      "row": 14,
+      "rule": "m.card_half_command_cost"
+    }
+  ]
+}

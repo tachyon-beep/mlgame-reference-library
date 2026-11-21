@@ -1204,6 +1204,17 @@
       ]
     },
     {
+      "id": "t.tactical_deck",
+      "label": "Tactical deck",
+      "description": "A collection of physical card copies from which a participant can select or draw when a procedure allows. Its contents depend on deck access and any encounter restrictions.",
+      "pages": [
+        326,
+        419,
+        425,
+        433
+      ]
+    },
+    {
       "id": "t.temporary_hire",
       "label": "Temporary hire",
       "description": "A unit engaged by a side for a battle; a contract or holding benefit can change its period of service.",

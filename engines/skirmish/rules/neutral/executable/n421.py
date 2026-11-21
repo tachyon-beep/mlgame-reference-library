@@ -186,7 +186,8 @@ def contact_item(*, trigger, ranged_item, circular, template):
 
 def early_moves(*, before_priority_roll, selected):
     ids=_unit_ids(selected)
-    return {"permitted":_flag(before_priority_roll) and len(ids)<=2,"free_repeatable_moves":len(ids)}
+    ok=_flag(before_priority_roll) and len(ids)<=2
+    return {"permitted":ok,"free_repeatable_moves":len(ids) if ok else 0}
 
 
 def supplies(*, profiles):

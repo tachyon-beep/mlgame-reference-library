@@ -63,6 +63,29 @@ def embedded_ids(value):
         yield value
 
 
+def check_profile_catalogue(mechanics):
+    fields = {"source_row", "short_range_inches", "long_range_inches", "short_hit_modifier",
+              "long_hit_modifier", "strength", "penetration", "damage", "ammo_target", "properties"}
+    printed_counts = {55: 29, 56: 11, 57: 40, 58: 33, 59: 37, 60: 10, 61: 36, 63: 22, 64: 41, 65: 32}
+    rows_by_page = {}
+    for key, rule in mechanics.items():
+        if not key.startswith("m.profile_catalogue_"):
+            continue
+        require(len(rule["pages"]) == 1, f"Expected one catalogue table page for {key}")
+        page = rule["pages"][0]
+        seen = rows_by_page.setdefault(page, set())
+        for mode, row in rule["parameters"].items():
+            require(fields <= row.keys(), f"Missing profile columns for {key} / {mode}")
+            ordinal = row["source_row"]
+            require(type(ordinal) is int and ordinal > 0 and ordinal not in seen,
+                    f"Invalid or duplicate profile row on page {page}: {ordinal}")
+            seen.add(ordinal)
+            require(isinstance(row["properties"], list) and all(prop in mechanics for prop in row["properties"]),
+                    f"Unknown profile property for {key} / {mode}")
+    for page, count in printed_counts.items():
+        require(rows_by_page.get(page) == set(range(1, count + 1)), f"Incomplete profile table on page {page}")
+
+
 def check_collections():
     collections = {}
     for category, prefix in (("terms", "t"), ("relationships", "r"), ("mechanics", "m")):
@@ -110,6 +133,7 @@ def check_collections():
             require(alias not in alias_ids | ids, f"Duplicate alias {alias}")
             alias_ids.add(alias)
     require(set(terms) | set(relations) <= reachable, "Term or relationship has no connection")
+    check_profile_catalogue(mechanics)
     return terms, relations, mechanics
 
 
@@ -153,6 +177,26 @@ def check_ledger(mechanics, audit):
                     f"Range state {start}")
         require(row["status"] == "complete" or row["pending"].strip(), f"Missing range limits {start}")
     require(next_page == 491, "Incomplete book inventory")
+
+
+def check_card_catalogue(mechanics):
+    page_counts = [17, 18, 18, 19, 21, 14, 13, 13, 8, 13, 12, 13, 15, 9, 14]
+    expected = [(p, row) for p, count in enumerate(page_counts, 419) for row in range(1, count + 1)]
+    cards = load("tactical-cards")["cards"]
+    require([(c["page"], c["row"]) for c in cards] == expected, "Missing or misplaced tactical card row")
+    cues = load("review-data/card-concordance")["cards"]
+    require([r["card_id"] for r in cues] == [r["id"] for r in cards], "Card lookup order mismatch")
+    require(all(r["source_lookup"] and r["pack_code"] for r in cues), "Empty card lookup cue")
+    for c in cards:
+        page, row, key = c["page"], c["row"], c["rule"]
+        require(c["id"] == f"card.p{page}.r{row:02}", "Card copy ID does not match the printed location")
+        require(key in mechanics and page in mechanics[key]["pages"], f"Missing card evidence for {key}")
+        require(c.get("board") in (None, "walled", "open"), f"Invalid board restriction on {key}")
+        require(c["deck"] in ("general", "compensation") or re.fullmatch(r"roster_[0-9]{3}", c["deck"]),
+                f"Unknown deck format for {key}")
+    compensation = [c["rule"] for c in cards if c["deck"] == "compensation"]
+    require(compensation == mechanics["m.compensation_deck_build"]["parameters"]["card_ids"],
+            "Physical compensation cards differ from the deck procedure")
 
 
 def check_encounters(mechanics, name, first_page, last_page, seen, expected_count=6):
@@ -233,6 +277,7 @@ def main():
     audit = check_review(terms, mechanics)
     check_ledger(mechanics, audit)
     check_example(terms, mechanics)
+    check_card_catalogue(mechanics)
     encounter_ids = set()
     check_encounters(mechanics, "walled-encounters", 330, 336, encounter_ids)
     check_encounters(mechanics, "open-encounters", 337, 343, encounter_ids)

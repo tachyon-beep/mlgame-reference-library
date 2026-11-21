@@ -110,8 +110,8 @@
     "72": "Falsehood"
   },
   "m.alarm_noise": {
-    "88": "Silent",
-    "328": "Raising the Alarm"
+    "328": "Raising the Alarm",
+    "88": "Silent"
   },
   "m.alarm_reserves": {
     "341": "Reinforcements",
@@ -138,6 +138,16 @@
   "m.attach_marked_effect": {
     "15": "Fighter Statuses",
     "16": "Conditions"
+  },
+  "m.attachment_attachment_market": {
+    "226": "Weapon Accessories",
+    "62": "Weapon Accessories"
+  },
+  "m.attachment_pack": {
+    "62": "Hotshot Las Pack"
+  },
+  "m.attachment_quiet": {
+    "62": "Gunshroud"
   },
   "m.attack_connector": {
     "21": "Fire Through Ductway (Basic) / YAQ"
@@ -208,17 +218,656 @@
     "16": "Blaze",
     "85": "Blaze"
   },
+  "m.card_act_while_burning": {
+    "426": "Card table row 7 / Faith Through Fire"
+  },
+  "m.card_add_supply_cache": {
+    "423": "Card table row 5 / Secret Cache"
+  },
+  "m.card_aggressive_extra": {
+    "424": "Card table row 10 / Violent-Minded"
+  },
+  "m.card_aid_attack": {
+    "432": "Card table row 3 / Bond of Brotherhood"
+  },
+  "m.card_all_around_vision": {
+    "421": "Card table row 6 / Healthy Paranoia"
+  },
+  "m.card_alter_obstacles": {
+    "428": "Card table row 9 / Labyrinth"
+  },
+  "m.card_answer_shot": {
+    "423": "Card table row 10 / Snap Fire"
+  },
+  "m.card_arc_save": {
+    "423": "Card table row 8 / Shield Wall"
+  },
+  "m.card_assignee_bounty": {
+    "425": "Card table row 1 / Decoy"
+  },
+  "m.card_assist_recovery": {
+    "433": "Card table row 8 / Medical Protocols"
+  },
+  "m.card_attach_throw": {
+    "421": "Card table row 17 / Loud and Clear"
+  },
+  "m.card_automatic_contact_wounds": {
+    "431": "Card table row 8 / Knockout Blow"
+  },
+  "m.card_automatic_morale": {
+    "420": "Card table row 6 / Dedicated to Duty"
+  },
+  "m.card_basic_charge_cost": {
+    "427": "Card table row 7 / Visions of Slaughter"
+  },
+  "m.card_board_tremor": {
+    "421": "Card table row 10 / Hive Tremors"
+  },
+  "m.card_bonus_contact_die": {
+    "429": "Card table row 2 / Appropriate Force"
+  },
+  "m.card_bonus_removal_xp": {
+    "425": "Card table row 2 / Giant Killer"
+  },
+  "m.card_branch_deployment": {
+    "429": "Card table row 7 / Excellent Reconnaissance"
+  },
+  "m.card_cancel_burning_hit": {
+    "431": "Card table row 5 / Ceramite Skin"
+  },
+  "m.card_cap_incoming_damage": {
+    "431": "Card table row 7 / Ironhide"
+  },
+  "m.card_casualty_area_hit": {
+    "426": "Card table row 11 / Redemption"
+  },
+  "m.card_casualty_attack": {
+    "421": "Card table row 12 / Last Gasp"
+  },
+  "m.card_casualty_aura": {
+    "420": "Card table row 15 / Fearsome Reputation"
+  },
+  "m.card_casualty_rank_bonus": {
+    "426": "Card table row 8 / For The Lost!"
+  },
+  "m.card_charge_interrupt": {
+    "421": "Card table row 4 / Hard Stop"
+  },
+  "m.card_chemical_resistance": {
+    "433": "Card table row 2 / Blood Cleansers"
+  },
+  "m.card_clear_absence": {
+    "425": "Card table row 5 / Miraculous Recovery"
+  },
+  "m.card_close_ducts": {
+    "420": "Card table row 13 / Emergency Seal"
+  },
+  "m.card_command_composure_aura": {
+    "419": "Card table row 2 / A Good Day"
+  },
+  "m.card_command_credit": {
+    "425": "Card table row 9 / Sudden Death"
+  },
+  "m.card_command_recovery": {
+    "432": "Card table row 8 / Lead by Example"
+  },
+  "m.card_commander_composure": {
+    "426": "Card table row 4 / Divine Motivation"
+  },
+  "m.card_commander_doubt": {
+    "419": "Card table row 15 / Close to Retirement"
+  },
+  "m.card_composure_round": {
+    "419": "Card table row 13 / Burst of Courage"
+  },
+  "m.card_console_burst": {
+    "424": "Card table row 6 / Trapped Console"
+  },
+  "m.card_contact_advancement": {
+    "427": "Card table row 1 / Blessed by Death"
+  },
+  "m.card_contact_assist": {
+    "421": "Card table row 1 / Got Your Back"
+  },
+  "m.card_contact_critical_damage": {
+    "427": "Card table row 5 / Rend and Tear"
+  },
+  "m.card_contact_deflection_penetration": {
+    "430": "Card table row 13 / Ultra-Violence"
+  },
+  "m.card_contact_followup": {
+    "419": "Card table row 14 / Chain Attacks"
+  },
+  "m.card_contact_rating": {
+    "421": "Card table row 7 / Hidden Blade"
+  },
+  "m.card_contact_reflex_property": {
+    "429": "Card table row 4 / Crackdown"
+  },
+  "m.card_contact_sidearm": {
+    "422": "Card table row 10 / Point-Blank Shot"
+  },
+  "m.card_contact_strength": {
+    "433": "Card table row 11 / Pneumatic Injectors"
+  },
+  "m.card_contact_surge": {
+    "419": "Card table row 16 / Combat Drugs"
+  },
+  "m.card_contact_witness_radius": {
+    "430": "Card table row 6 / Scrag"
+  },
+  "m.card_control_test": {
+    "424": "Card table row 2 / Tech Override"
+  },
+  "m.card_convert_failed_save": {
+    "429": "Card table row 6 / Extra Vest"
+  },
+  "m.card_cover_flight": {
+    "432": "Card table row 6 / Intimidation"
+  },
+  "m.card_crew_exclusion": {
+    "421": "Card table row 9 / History of Violence"
+  },
+  "m.card_crew_expansion": {
+    "426": "Card table row 2 / Call the Faithful"
+  },
+  "m.card_crew_impairment": {
+    "423": "Card table row 12 / Spiked Drinks"
+  },
+  "m.card_darkness_range": {
+    "419": "Card table row 8 / Blackout"
+  },
   "m.card_deck": {
     "326": "Tactics Cards"
+  },
+  "m.card_defer_casualty_removal": {
+    "431": "Card table row 9 / Not Done Yet"
+  },
+  "m.card_deny_reactions": {
+    "423": "Card table row 17 / Stop Resisting"
+  },
+  "m.card_depleted_shot": {
+    "421": "Card table row 13 / Last Round"
+  },
+  "m.card_deployment_panic_immunity": {
+    "429": "Card table row 9 / Jaded Veteran"
+  },
+  "m.card_designated_sidearm": {
+    "429": "Card table row 1 / Ankle Holster"
+  },
+  "m.card_disable_contact_item": {
+    "431": "Card table row 3 / Blade Breaker"
+  },
+  "m.card_disciplined_supply": {
+    "420": "Card table row 16 / Fire Discipline"
+  },
+  "m.card_distract": {
+    "420": "Card table row 9 / Distraction"
+  },
+  "m.card_distribute_charge_gate": {
+    "429": "Card table row 11 / Shock and Awe"
+  },
+  "m.card_door_pressure": {
+    "424": "Card table row 9 / Vacuum Chamber"
+  },
+  "m.card_door_shot": {
+    "419": "Card table row 11 / Breach and Clear"
+  },
+  "m.card_doorway_test": {
+    "420": "Card table row 5 / Death Trap"
+  },
+  "m.card_double_assist_bonus": {
+    "430": "Card table row 7 / Side by Side"
+  },
+  "m.card_double_charge": {
+    "424": "Card table row 4 / Thundering Charge"
+  },
+  "m.card_double_then_move": {
+    "420": "Card table row 12 / Duck and Cover"
+  },
+  "m.card_duct_discount": {
+    "423": "Card table row 9 / Slippery"
+  },
+  "m.card_empty_weapon": {
+    "419": "Card table row 1 / ...Click"
+  },
+  "m.card_end_on_failed_morale": {
+    "428": "Card table row 13 / Vanish"
+  },
+  "m.card_end_phase_reload": {
+    "422": "Card table row 19 / Reload!"
+  },
+  "m.card_enemy_climb_return": {
+    "429": "Card table row 5 / “Don’t Trip!”"
+  },
+  "m.card_enemy_supply_checks": {
+    "422": "Card table row 3 / Machine Curse"
+  },
+  "m.card_energy_instability": {
+    "424": "Card table row 8 / Unstable Energy"
+  },
+  "m.card_energy_strength": {
+    "433": "Card table row 10 / Overcharge"
+  },
+  "m.card_engagement_attack_bonus": {
+    "427": "Card table row 8 / Whirlwind of Blows"
+  },
+  "m.card_enhanced_charge_profile": {
+    "431": "Card table row 4 / Brutal Charge"
+  },
+  "m.card_escape_reactions": {
+    "420": "Card table row 14 / Fall Back"
+  },
+  "m.card_exhausted_activation": {
+    "420": "Card table row 7 / Desperate Effort"
+  },
+  "m.card_expand_area": {
+    "421": "Card table row 11 / Just Add Nails"
+  },
+  "m.card_expand_random_cap": {
+    "428": "Card table row 12 / Perfect Disguises"
+  },
+  "m.card_expand_zone": {
+    "431": "Card table row 1 / Cult Ambush"
+  },
+  "m.card_exposure_site": {
+    "426": "Card table row 5 / Effigy of the Damned"
+  },
+  "m.card_extend_item": {
+    "433": "Card table row 6 / Experimental Rig"
+  },
+  "m.card_extended_rally": {
+    "433": "Card table row 3 / Comm Burst"
+  },
+  "m.card_extra_action": {
+    "419": "Card table row 3 / Adrenaline Surge"
+  },
+  "m.card_extra_supply_dice": {
+    "433": "Card table row 7 / Hyper Auto-Loader"
+  },
+  "m.card_failed_check_charge": {
+    "426": "Card table row 6 / Faith Through Fear"
+  },
+  "m.card_finisher_restoration": {
+    "427": "Card table row 3 / Bountiful Feast"
+  },
+  "m.card_first_training": {
+    "425": "Card table row 4 / Hard Training"
+  },
+  "m.card_force_passage_round": {
+    "429": "Card table row 3 / Big Red Key"
+  },
+  "m.card_forced_advance_and_retry": {
+    "426": "Card table row 12 / Righteous Day"
+  },
+  "m.card_free_move": {
+    "420": "Card table row 10 / Double Time"
+  },
+  "m.card_free_shot": {
+    "433": "Card table row 12 / Rapid Fire"
+  },
+  "m.card_full_physical_ratings": {
+    "431": "Card table row 11 / Steel Constitution"
+  },
+  "m.card_full_restore": {
+    "422": "Card table row 18 / Rejuve Stimm"
+  },
+  "m.card_gas_roll_bonus": {
+    "430": "Card table row 1 / A New Strain"
+  },
+  "m.card_grant_group_deployment": {
+    "428": "Card table row 10 / Mass Infiltration"
+  },
+  "m.card_group_three": {
+    "421": "Card table row 3 / Group Tactics"
+  },
+  "m.card_half_command_cost": {
+    "433": "Card table row 14 / Blood Money"
   },
   "m.card_hand": {
     "326": "Tactics Cards"
   },
+  "m.card_hire_allowance": {
+    "425": "Card table rows 12–13 / Welcome Stranger"
+  },
+  "m.card_ignition_aura": {
+    "423": "Card table row 13 / Spreading Conflagration"
+  },
+  "m.card_ignore_minor": {
+    "424": "Card table row 11 / What’s a few Teeth ?"
+  },
+  "m.card_ignore_priority": {
+    "422": "Card table row 8 / Nerves of Steel"
+  },
+  "m.card_ignore_ranged_penetration": {
+    "433": "Card table row 9 / Mesh Underlay"
+  },
+  "m.card_immediate_priority": {
+    "423": "Card table row 6 / Seize the Initiative"
+  },
+  "m.card_initial_moves": {
+    "420": "Card table row 17 / Forward Planning"
+  },
+  "m.card_intercept_charge": {
+    "430": "Card table row 2 / Counter-Charge"
+  },
+  "m.card_interrupt_shot": {
+    "422": "Card table row 16 / Reaction Fire"
+  },
+  "m.card_last_activation": {
+    "432": "Card table row 7 / Last Gap"
+  },
+  "m.card_last_strike": {
+    "424": "Card table row 14 / You’re coming with Me !"
+  },
+  "m.card_line_group": {
+    "423": "Card table row 3 / Roger That !"
+  },
+  "m.card_lock_uncontrolled_passages": {
+    "429": "Card table row 10 / Lockdown"
+  },
+  "m.card_long_throw": {
+    "421": "Card table row 14 / Long Arm"
+  },
+  "m.card_marker_immunity": {
+    "419": "Card table row 7 / Beast Repellent"
+  },
+  "m.card_marker_lure": {
+    "419": "Card table row 6 / Beast Lure"
+  },
+  "m.card_market_loan": {
+    "425": "Card table row 3 / Grateful Trader"
+  },
+  "m.card_mass_rally": {
+    "423": "Card table row 16 / Sterner Stuff"
+  },
+  "m.card_maximum_charge": {
+    "422": "Card table row 17 / Reckless Charge"
+  },
+  "m.card_medical_waiver": {
+    "425": "Card table row 11 / Wandering Doc"
+  },
+  "m.card_miss_redirect": {
+    "423": "Card table row 1 / Ricochet"
+  },
+  "m.card_morale_and_rally_window": {
+    "430": "Card table row 8 / Siren Howls"
+  },
+  "m.card_multishot_hits": {
+    "419": "Card table row 12 / Bullet Magnet"
+  },
+  "m.card_nearby_casualty_fight": {
+    "427": "Card table row 6 / Scent of Blood"
+  },
+  "m.card_nearby_intercept": {
+    "423": "Card table row 4 / Sacrifice"
+  },
+  "m.card_neighbor_composure": {
+    "432": "Card table row 9 / Solidarity"
+  },
+  "m.card_new_barricades": {
+    "422": "Card table row 5 / Makeshift Cover"
+  },
+  "m.card_new_connector": {
+    "421": "Card table row 8 / Hidden Passage"
+  },
+  "m.card_obscured_shot": {
+    "433": "Card table row 5 / Enhanced Auspexes"
+  },
+  "m.card_once_to_repeat": {
+    "419": "Card table row 9 / Blazing Fury"
+  },
+  "m.card_open_board_fall": {
+    "430": "Card table row 11 / Three-Point Landing"
+  },
+  "m.card_open_uncontrolled_doors": {
+    "422": "Card table row 6 / Master Switch"
+  },
+  "m.card_opening_half_move": {
+    "430": "Card table row 9 / Stealthy Advance"
+  },
+  "m.card_opening_shots": {
+    "422": "Card table row 9 / Opening Volley"
+  },
+  "m.card_opposing_commander_penalty": {
+    "428": "Card table row 4 / Dirt on You"
+  },
+  "m.card_opposing_composure_aura": {
+    "421": "Card table row 5 / Having a Bad Day"
+  },
+  "m.card_optional_redraw": {
+    "423": "Card table row 21 / Tactical Deployment"
+  },
+  "m.card_outcome_income": {
+    "425": "Card table row 7 / Paid in Full"
+  },
+  "m.card_outside_arc_ranged_bonus": {
+    "428": "Card table row 1 / Assassins"
+  },
+  "m.card_paid_reload": {
+    "421": "Card table row 18 / Lucky Find"
+  },
+  "m.card_paired_shots": {
+    "420": "Card table row 11 / Double-Fisted"
+  },
+  "m.card_panic_attack": {
+    "419": "Card table row 5 / Battle Madness"
+  },
+  "m.card_phase_morale_pass": {
+    "426": "Card table row 3 / Deadmen Walking"
+  },
+  "m.card_pit_under_unit": {
+    "420": "Card table row 3 / Dangerous Footing"
+  },
   "m.card_place_carried_hazard": {
     "24": "Set (X) Trap",
-    "420": "Frag Trap",
-    "422": "Melta Trap",
-    "430": "Gas Trap"
+    "420": "Card table row 18 / Frag Trap",
+    "422": "Card table row 7 / Melta Trap",
+    "430": "Card table row 3 / Gas Trap"
+  },
+  "m.card_prepared_reasoning": {
+    "433": "Card table row 4 / Cortical Stimulants"
+  },
+  "m.card_prepared_supplies": {
+    "422": "Card table row 12 / Proper Preparation"
+  },
+  "m.card_prepriority_moves": {
+    "422": "Card table row 11 / Preemptive Measures"
+  },
+  "m.card_prior_shot": {
+    "420": "Card table row 1 / Crossfire"
+  },
+  "m.card_priority_override": {
+    "424": "Card table row 1 / Take the Initiative"
+  },
+  "m.card_prone_support": {
+    "432": "Card table row 4 / Die Trying"
+  },
+  "m.card_protection_retry": {
+    "422": "Card table row 1 / Lucky Lho-stick Case"
+  },
+  "m.card_proximate_flight_penalty": {
+    "430": "Card table row 4 / Not so Easy..."
+  },
+  "m.card_proximate_incapacitated_removal": {
+    "430": "Card table row 5 / Put Them Down !"
+  },
+  "m.card_random_duct": {
+    "424": "Card table row 5 / Trap Chute"
+  },
+  "m.card_range_intercept": {
+    "424": "Card table row 12 / Wrong Again"
+  },
+  "m.card_ranged_burning": {
+    "426": "Card table row 9 / Let It Burn!"
+  },
+  "m.card_ranged_hit_free_move": {
+    "427": "Card table row 2 / Blood Surge"
+  },
+  "m.card_reaction_bonus": {
+    "419": "Card table row 17 / Counter-Assault"
+  },
+  "m.card_readiness_transfer": {
+    "419": "Card table row 4 / Bait and Switch"
+  },
+  "m.card_redirect_enemy_move": {
+    "428": "Card table row 11 / Over Here..."
+  },
+  "m.card_relocate_enemy": {
+    "429": "Card table row 8 / Informant"
+  },
+  "m.card_remote_door": {
+    "423": "Card table row 2 / Rigged Door"
+  },
+  "m.card_remove_barriers": {
+    "423": "Card table row 18 / Sump Slump"
+  },
+  "m.card_remove_enemy_readiness": {
+    "427": "Card table row 4 / Frenzy"
+  },
+  "m.card_remove_existing_minor": {
+    "431": "Card table row 10 / Second Wind"
+  },
+  "m.card_repeat_contact": {
+    "423": "Card table row 15 / Steel Fury"
+  },
+  "m.card_repeat_penalty": {
+    "421": "Card table row 16 / Loose cannon"
+  },
+  "m.card_repeat_pool": {
+    "422": "Card table row 2 / Lucky Shot"
+  },
+  "m.card_replace_recovery": {
+    "433": "Card table row 1 / Auto-Healer"
+  },
+  "m.card_restraint_income": {
+    "429": "Card table row 12 / Stop and Search"
+  },
+  "m.card_restricted_accuracy": {
+    "426": "Card table row 1 / Blessed Visions"
+  },
+  "m.card_retaliation": {
+    "419": "Card table row 10 / Blood Debt"
+  },
+  "m.card_retry_recovery": {
+    "423": "Card table row 11 / Speedy Recovery"
+  },
+  "m.card_return_fire": {
+    "423": "Card table row 20 / Swift Justice"
+  },
+  "m.card_round_darkness": {
+    "428": "Card table row 3 / Darkness Descends"
+  },
+  "m.card_round_morale": {
+    "423": "Card table row 14 / Stand Firm"
+  },
+  "m.card_same_item_pair": {
+    "422": "Card table row 14 / Rapid Fire"
+  },
+  "m.card_scatter_item": {
+    "432": "Card table row 5 / For Close Encounters"
+  },
+  "m.card_seal_access": {
+    "420": "Card table row 4 / Deadlock"
+  },
+  "m.card_sentry_turn": {
+    "421": "Card table row 15 / Look the Other Way"
+  },
+  "m.card_shadow_penalty": {
+    "420": "Card table row 8 / Disorienting Shadows"
+  },
+  "m.card_shared_move_distance": {
+    "430": "Card table row 10 / Swift Redeployment"
+  },
+  "m.card_single_challenge": {
+    "424": "Card table row 13 / You !"
+  },
+  "m.card_single_restore": {
+    "422": "Card table row 15 / Rapid Healing"
+  },
+  "m.card_single_slot_charge": {
+    "431": "Card table row 12 / Stimm Overload"
+  },
+  "m.card_spare_sidearm": {
+    "424": "Card table row 7 / Trusty Backup"
+  },
+  "m.card_stand_then_recover": {
+    "431": "Card table row 6 / Inhuman Resilience"
+  },
+  "m.card_start_injury": {
+    "425": "Card table row 6 / Old Wound"
+  },
+  "m.card_stop_attack_before_injury": {
+    "431": "Card table row 14 / Unstoppable Behemoth"
+  },
+  "m.card_stop_shot": {
+    "428": "Card table row 2 / Dancing Shadows"
+  },
+  "m.card_supply_bonus": {
+    "433": "Card table row 13 / Warforge"
+  },
+  "m.card_supply_restriction": {
+    "420": "Card table row 2 / Cut Their Supply"
+  },
+  "m.card_suppress_miss": {
+    "423": "Card table row 19 / Suppressing Fire"
+  },
+  "m.card_surround_check": {
+    "424": "Card table row 3 / They’re Everywhere !"
+  },
+  "m.card_survivor_income": {
+    "425": "Card table row 8 / Secret Stash"
+  },
+  "m.card_survivor_xp": {
+    "425": "Card table row 10 / Survivalist"
+  },
+  "m.card_swap_two_units": {
+    "428": "Card table row 6 / Faceless"
+  },
+  "m.card_temporary_armour": {
+    "422": "Card table row 4 / Makeshift Armour"
+  },
+  "m.card_temporary_command": {
+    "432": "Card table row 1 / Ambition"
+  },
+  "m.card_temporary_commander_substitute": {
+    "431": "Card table row 15 / Dark Blessings"
+  },
+  "m.card_temporary_infiltration": {
+    "423": "Card table row 7 / Service Tunnels"
+  },
+  "m.card_temporary_optics": {
+    "428": "Card table row 5 / Eyes in the Dark"
+  },
+  "m.card_temporary_ranged_evasion": {
+    "428": "Card table row 8 / Ghostly"
+  },
+  "m.card_temporary_speed": {
+    "422": "Card table row 13 / Quick Time"
+  },
+  "m.card_temporary_untargetable": {
+    "428": "Card table row 7 / Friend or Foe?"
+  },
+  "m.card_triple_scatter": {
+    "421": "Card table row 2 / Grenade Bouquet"
+  },
+  "m.card_unarmed_minor": {
+    "432": "Card table row 2 / Beat Down"
+  },
+  "m.card_unarmed_profile": {
+    "431": "Card table row 2 / Anything’s a Weapon"
+  },
+  "m.card_unstable_three_rating_boost": {
+    "431": "Card table row 13 / Stimm Surge"
+  },
+  "m.card_visible_command": {
+    "426": "Card table row 13 / Stirring Oration"
+  },
+  "m.card_walled_terrain_passage": {
+    "430": "Card table row 12 / Tunnel Runners"
+  },
+  "m.card_worst_recovery": {
+    "426": "Card table row 10 / No Prisoners!"
   },
   "m.cargo_experience": {
     "351": "Experience"
@@ -501,8 +1150,8 @@
     "75": "Photo-Lumens"
   },
   "m.dark_reveal": {
-    "88": "Silent",
-    "328": "Pitch Black"
+    "328": "Pitch Black",
+    "88": "Silent"
   },
   "m.default_containers": {
     "325": "Battlefield Set-Up — Zone Mortalis / Sector Mechanicus",
@@ -616,9 +1265,9 @@
     "74": "Lho Sticks"
   },
   "m.equipment_breathing_protection": {
-    "76": "Respirator",
+    "67": "Hazard Suit",
     "74": "Industrial Respirator",
-    "67": "Hazard Suit"
+    "76": "Respirator"
   },
   "m.equipment_breathing_reserve": {
     "74": "Industrial Respirator"
@@ -737,8 +1386,8 @@
     "75": "Radcounter"
   },
   "m.equipment_ratings_harness": {
-    "76": "Servo Harness – Partial / Servo Harness – Full",
-    "62": "Suspensor"
+    "62": "Suspensor",
+    "76": "Servo Harness – Partial / Servo Harness – Full"
   },
   "m.equipment_redirect_persistent_injury": {
     "73": "Halo Device"
@@ -1071,9 +1720,9 @@
     "25": "Shadow (Double)"
   },
   "m.mission_visit_counter": {
-    "24": "Vandalise (Basic) / Graffiti (Basic)",
     "181": "Claiming Intrigues",
-    "182": "Wreck the Place / Seed the Rebellion"
+    "182": "Wreck the Place / Seed the Rebellion",
+    "24": "Vandalise (Basic) / Graffiti (Basic)"
   },
   "m.narrow_approach_deploy": {
     "349": "Deployment"
@@ -1222,38 +1871,539 @@
   "m.profile_automatic_wound_on_hit": {
     "88": "Shock"
   },
+  "m.profile_catalogue_alternate_reach_removal": {
+    "59": "Necrotic Beamer"
+  },
+  "m.profile_catalogue_anti_ability_silent": {
+    "58": "Stake-Crossbow"
+  },
+  "m.profile_catalogue_attached_auto": {
+    "65": "Shock tendrils (Delaque Cephalopod Spekter)"
+  },
+  "m.profile_catalogue_auxiliary_three_inch_reach": {
+    "64": "Digi laser"
+  },
+  "m.profile_catalogue_bind_rear": {
+    "65": "Web gauntlet"
+  },
+  "m.profile_catalogue_boosted_contact_deflect_damage": {
+    "64": "Chainsword"
+  },
+  "m.profile_catalogue_boosted_contact_deflect_disarm": {
+    "64": "Chainaxe"
+  },
+  "m.profile_catalogue_boosted_contact_zero_reserve": {
+    "64": "Heavy Chain Cleaver"
+  },
+  "m.profile_catalogue_boosted_reaction_penalty": {
+    "64": "Flail"
+  },
   "m.profile_catalogue_burning": {
     "55": "Hand flamer"
   },
   "m.profile_catalogue_burst": {
     "55": "Autopistol"
   },
+  "m.profile_catalogue_carried_push": {
+    "65": "Servitor combat weapon (Lugger)"
+  },
   "m.profile_catalogue_close_damage": {
     "55": "Inferno pistol"
+  },
+  "m.profile_catalogue_compact_double_burst": {
+    "60": "Special Weapons — Storm bolter"
+  },
+  "m.profile_catalogue_compact_multi_hit": {
+    "58": "Sawn-off shotgun"
+  },
+  "m.profile_catalogue_companion_binding_template": {
+    "56": "Web projector (Van Saar Cyberachnid)"
+  },
+  "m.profile_catalogue_companion_burning_contact": {
+    "64": "Arc welder (‘Jotunn’ Servitor)"
+  },
+  "m.profile_catalogue_companion_circle": {
+    "59": "Chemical cloud breath (Escher Khimerix)"
+  },
+  "m.profile_catalogue_companion_contact_displacement": {
+    "64": "Open fists (Goliath ‘Zerker)"
+  },
+  "m.profile_catalogue_companion_contact_slow_area": {
+    "64": "Grav-fist (Ambot)"
+  },
+  "m.profile_catalogue_companion_direct_template": {
+    "59": "Gaseous eruption breath (Escher Khimerix)"
+  },
+  "m.profile_catalogue_companion_flat_two_damage": {
+    "64": "Heavy club (Cawdor Stig-shambler)"
+  },
+  "m.profile_catalogue_companion_reach_injury_upgrade": {
+    "64": "Mutated fists & bone Spurs (Goliath ‘Zerker)"
+  },
+  "m.profile_catalogue_companion_strength_displacement": {
+    "64": "Augmetic fist (‘Jotunn’ Servitor)"
+  },
+  "m.profile_catalogue_companion_two_damage_rending": {
+    "64": "Beak & talons (Cawdor Sheen bird)"
+  },
+  "m.profile_catalogue_companion_twohand_reach": {
+    "64": "Cawdor polearm (Stig-shambler)"
+  },
+  "m.profile_catalogue_companion_wound_damage": {
+    "64": "Ferocious jaws (Goliath Sumpkroc)"
+  },
+  "m.profile_catalogue_contact_area_pair": {
+    "57": "Polearm/blunderbuss"
+  },
+  "m.profile_catalogue_contact_auxiliary_area": {
+    "61": "Heavy Weapons — SLHG pattern assault ram ‘Sledge hammer’ - Assault ram / - Auxiliary grenade launcher: - with choke gas grenades / - with frag grenades"
+  },
+  "m.profile_catalogue_contact_burst_pair": {
+    "57": "Polearm/autogun"
+  },
+  "m.profile_catalogue_contact_penetration_disarm": {
+    "64": "Brute cleaver"
+  },
+  "m.profile_catalogue_contact_strength_penetration_disarm": {
+    "64": "Butcher’s cleaver"
+  },
+  "m.profile_catalogue_contact_unstable_deflection": {
+    "64": "Hex’iron blade"
+  },
+  "m.profile_catalogue_defensive_basic": {
+    "65": "Sword"
+  },
+  "m.profile_catalogue_defensive_injury": {
+    "65": "Stiletto Sword"
+  },
+  "m.profile_catalogue_deflect_auto": {
+    "65": "Shock baton"
+  },
+  "m.profile_catalogue_deflect_power": {
+    "65": "Power sword"
+  },
+  "m.profile_catalogue_delayed_reflex_area": {
+    "61": "Heavy Weapons — Mole launcher"
+  },
+  "m.profile_catalogue_direct_injury": {
+    "65": "Stiletto Knife"
+  },
+  "m.profile_catalogue_displacing_repeater": {
+    "61": "Heavy Weapons — Autocannon"
+  },
+  "m.profile_catalogue_disruptive_templates": {
+    "60": "Special Weapons — Neural Flayer - short Blast / - full blast (printed trait: Concussive; see p85 Concussion)"
+  },
+  "m.profile_catalogue_distant_displacement": {
+    "60": "Special Weapons — Sniper rifle"
+  },
+  "m.profile_catalogue_double_band_area_choice": {
+    "61": "Heavy Weapons — Heavy crossbow - frag / - krak"
+  },
+  "m.profile_catalogue_double_damage": {
+    "65": "Servo-claw"
   },
   "m.profile_catalogue_dual": {
     "55": "Combi-pistol"
   },
+  "m.profile_catalogue_extended_arm": {
+    "65": "Servo arm (Van Saar Servo-suit)"
+  },
+  "m.profile_catalogue_extended_auto": {
+    "65": "Shock stave"
+  },
+  "m.profile_catalogue_extended_entangle": {
+    "65": "Tenebrous scourge"
+  },
+  "m.profile_catalogue_extended_strength_area": {
+    "61": "Heavy Weapons — Grav cannon"
+  },
+  "m.profile_catalogue_fixed_strength_nine_reach": {
+    "64": "Las cutter"
+  },
+  "m.profile_catalogue_frontal_displacement_contact": {
+    "64": "‘Hystrar’ pattern energy shield"
+  },
+  "m.profile_catalogue_heavy_auto": {
+    "65": "Thunder hammer"
+  },
   "m.profile_catalogue_high_damage": {
     "55": "Bolt pistol"
+  },
+  "m.profile_catalogue_impact_power": {
+    "65": "Power maul"
   },
   "m.profile_catalogue_injection": {
     "55": "Needle Pistol"
   },
+  "m.profile_catalogue_injury_power": {
+    "65": "Power pick"
+  },
+  "m.profile_catalogue_innate_damage": {
+    "65": "Razor Sharp Talons (Escher Khimerix)"
+  },
+  "m.profile_catalogue_innate_direct": {
+    "65": "Venomous bite (Cyberachnid)"
+  },
+  "m.profile_catalogue_innate_disarm": {
+    "65": "Savage Bite (Cyber-mastiff)"
+  },
+  "m.profile_catalogue_innate_upgrade": {
+    "65": "Talons (Khimerix and Phyrr Cat)"
+  },
+  "m.profile_catalogue_large_upgrade": {
+    "65": "‘Renderizer’ serrated axe"
+  },
+  "m.profile_catalogue_line_injury_upgrade": {
+    "59": "Kai Hellspear"
+  },
+  "m.profile_catalogue_long_area_choice": {
+    "61": "Heavy Weapons — Missile launcher - frag missile / - krak missile"
+  },
+  "m.profile_catalogue_long_auto": {
+    "65": "Shock whip"
+  },
+  "m.profile_catalogue_long_burst_options": {
+    "57": "Autogun"
+  },
+  "m.profile_catalogue_long_combined_components": {
+    "59": "Combi-weapon"
+  },
+  "m.profile_catalogue_long_contact_disarm": {
+    "57": "Kroot long rifle"
+  },
+  "m.profile_catalogue_long_direct_injury": {
+    "59": "Needle long rifle"
+  },
+  "m.profile_catalogue_long_displacement_accuracy": {
+    "59": "Long rifle"
+  },
+  "m.profile_catalogue_long_double_burst_injury": {
+    "57": "Rak’Gol Razor Gun"
+  },
+  "m.profile_catalogue_long_easy_supply": {
+    "57": "Lasgun"
+  },
+  "m.profile_catalogue_long_electrical_burst": {
+    "57": "Arc rifle"
+  },
+  "m.profile_catalogue_long_high_damage_options": {
+    "57": "Boltgun"
+  },
+  "m.profile_catalogue_long_reduced_supply_burst": {
+    "57": "Reclaimed autogun"
+  },
+  "m.profile_catalogue_long_repeat_variants": {
+    "61": "Heavy Weapons — Assault stubber - standard ammo / - tracer ammo"
+  },
+  "m.profile_catalogue_long_repeater_options": {
+    "61": "Heavy Weapons — Heavy stubber / - phosphor rounds / - plantbuster rounds / - rad rounds / - static rounds / - warp rounds"
+  },
+  "m.profile_catalogue_long_replenished_accuracy": {
+    "59": "Long las"
+  },
+  "m.profile_catalogue_long_shred": {
+    "65": "Rotary Flensing Saw"
+  },
   "m.profile_catalogue_marker": {
     "55": "Compact autopistol (gun skull)"
+  },
+  "m.profile_catalogue_marker_displacement": {
+    "63": "Frag trap"
+  },
+  "m.profile_catalogue_marker_gas": {
+    "63": "Gas Trap"
+  },
+  "m.profile_catalogue_marker_short_property": {
+    "63": "Melta trap"
+  },
+  "m.profile_catalogue_maximum_strength_displacement": {
+    "61": "Heavy Weapons — Lascannon"
+  },
+  "m.profile_catalogue_mid_easy_supply_repeat": {
+    "57": "Las carbine"
+  },
+  "m.profile_catalogue_minor_injury_circle": {
+    "61": "Heavy Weapons — Rad cannon"
+  },
+  "m.profile_catalogue_minor_injury_template": {
+    "60": "Special Weapons — Rad gun"
+  },
+  "m.profile_catalogue_mixed_area_eight_modes": {
+    "57": "Combat Shotgun"
+  },
+  "m.profile_catalogue_mixed_spread_supply": {
+    "58": "Shotgun"
+  },
+  "m.profile_catalogue_mixed_supply_bands": {
+    "58": "Suppression laser"
+  },
+  "m.profile_catalogue_multi_wound": {
+    "65": "Whisperbane knife"
+  },
+  "m.profile_catalogue_near_removal_area": {
+    "61": "Heavy Weapons — Multi-melta"
+  },
+  "m.profile_catalogue_nine_inch_direct_injury": {
+    "59": "Needle Rifle"
+  },
+  "m.profile_catalogue_nine_inch_displacement": {
+    "58": "Stub cannon"
+  },
+  "m.profile_catalogue_nine_projected_areas": {
+    "59": "Grenade Launcher"
+  },
+  "m.profile_catalogue_ordinary_staff": {
+    "65": "Staff of office"
+  },
+  "m.profile_catalogue_paired_contact_wound_penetration": {
+    "64": "Paired Butcher’s Chain Cleavers"
+  },
+  "m.profile_catalogue_paired_contact_zero_reserve": {
+    "64": "Paired Heavy Chain Cleavers"
+  },
+  "m.profile_catalogue_patrol_long_high_damage": {
+    "57": "Enforcer Boltgun"
+  },
+  "m.profile_catalogue_patrol_mixed_area": {
+    "57": "Enforcer Shotgun"
+  },
+  "m.profile_catalogue_penetrating_long_rating": {
+    "61": "Heavy Weapons — Mining laser"
+  },
+  "m.profile_catalogue_platform_double_damage_repeat": {
+    "61": "Heavy Weapons — Twin-linked heavy stubber (Cawdor Stig-Shambler)"
+  },
+  "m.profile_catalogue_platform_replenished_repeat": {
+    "61": "Heavy Weapons — Twin-linked heavy las carbine (Van Saar Arachni-rig)"
+  },
+  "m.profile_catalogue_positive_armour_contact": {
+    "64": "Maul (club)"
+  },
+  "m.profile_catalogue_powered_boosted_contact_deflection": {
+    "64": "Lightning claw"
+  },
+  "m.profile_catalogue_powered_contact_delivery": {
+    "64": "Desire’s Needle"
+  },
+  "m.profile_catalogue_powered_strength_disarm": {
+    "64": "Power axe"
+  },
+  "m.profile_catalogue_powered_two_damage_contact": {
+    "64": "Power hammer"
+  },
+  "m.profile_catalogue_powered_twohand_injury_upgrade": {
+    "64": "Power fist"
+  },
+  "m.profile_catalogue_pull_through_target": {
+    "61": "Heavy Weapons — Harpoon launcher"
+  },
+  "m.profile_catalogue_quiet_binding_template": {
+    "60": "Special Weapons — Web gun"
+  },
+  "m.profile_catalogue_quiet_resistance_template": {
+    "60": "Special Weapons — “Nightshade” Chem-Thrower"
+  },
+  "m.profile_catalogue_random_contact_high_strength": {
+    "64": "Goredrinker axe"
+  },
+  "m.profile_catalogue_rapid_reach": {
+    "65": "Xenarch Death-arc"
+  },
+  "m.profile_catalogue_reach_reaction_restriction": {
+    "64": "Grab hook"
+  },
+  "m.profile_catalogue_rear_contact_penetration": {
+    "64": "Fighting knife"
+  },
+  "m.profile_catalogue_rear_power": {
+    "65": "Power knife"
+  },
+  "m.profile_catalogue_reflex_reduction_circle": {
+    "59": "Concussion carbine"
+  },
+  "m.profile_catalogue_repeat_coating": {
+    "61": "Heavy Weapons — Heavy bolter / - gunk bolts"
+  },
+  "m.profile_catalogue_repeat_or_area_surge": {
+    "61": "Heavy Weapons — Plasma cannon - low / - maximal"
+  },
+  "m.profile_catalogue_repeat_or_surge": {
+    "60": "Special Weapons — Plasma gun - low / - maximal"
+  },
+  "m.profile_catalogue_repeating_high_output": {
+    "59": "Hrud fusil"
   },
   "m.profile_catalogue_repeating_supply": {
     "55": "Las sub-carbine"
   },
+  "m.profile_catalogue_repeating_suppression_modes": {
+    "61": "Heavy Weapons — Seismic cannon - short wave / - long wave"
+  },
+  "m.profile_catalogue_seven_projected_areas": {
+    "58": "Subjugation pattern grenade launcher"
+  },
+  "m.profile_catalogue_shield_push": {
+    "65": "Vigilance pattern assault shield"
+  },
+  "m.profile_catalogue_short_burst_penetration": {
+    "58": "Sling gun"
+  },
+  "m.profile_catalogue_short_critical_modes": {
+    "61": "Heavy Weapons — Krumper \"Rivet\" Cannon - rapid Fire / - super-heated rivet"
+  },
+  "m.profile_catalogue_short_line_penetration": {
+    "61": "Heavy Weapons — Demiurg Energy Drill"
+  },
+  "m.profile_catalogue_short_multi_hit": {
+    "60": "Special Weapons — Yu’vath Puzzle Box"
+  },
+  "m.profile_catalogue_sidearm_reduced_supply_burst": {
+    "56": "Reclaimed autopistol"
+  },
+  "m.profile_catalogue_sidearm_silent_binding": {
+    "56": "Web pistol"
+  },
+  "m.profile_catalogue_sidearm_silent_close_injury": {
+    "56": "Withertouch pistol"
+  },
+  "m.profile_catalogue_sidearm_variable_output": {
+    "56": "Plasma Pistol"
+  },
+  "m.profile_catalogue_sidearm_variable_strength": {
+    "56": "Stub gun"
+  },
   "m.profile_catalogue_silent": {
     "55": "Flechette pistol"
+  },
+  "m.profile_catalogue_single_contact_wound_bonus": {
+    "64": "Flensing Knife"
+  },
+  "m.profile_catalogue_slow_area_special_strength": {
+    "59": "Grav-gun"
+  },
+  "m.profile_catalogue_small_push": {
+    "65": "Spud-jacker"
+  },
+  "m.profile_catalogue_strength_four_template": {
+    "59": "Flamer"
+  },
+  "m.profile_catalogue_strength_scaled_direct_injury": {
+    "58": "Throwing knives"
+  },
+  "m.profile_catalogue_strength_suppress_reaction": {
+    "64": "Axe"
+  },
+  "m.profile_catalogue_strength_wound_penetration": {
+    "64": "Butcher’s chain cleaver"
+  },
+  "m.profile_catalogue_strong_burning_template": {
+    "61": "Heavy Weapons — Heavy flamer"
   },
   "m.profile_catalogue_supply": {
     "55": "Laspistol"
   },
+  "m.profile_catalogue_suppress_and_displace": {
+    "61": "Heavy Weapons — Heavy concussion ram"
+  },
+  "m.profile_catalogue_three_damage_short_removal": {
+    "59": "Meltagun"
+  },
+  "m.profile_catalogue_throw_additional_injury": {
+    "63": "Rad grenades"
+  },
+  "m.profile_catalogue_throw_cloud": {
+    "63": "Smoke grenades"
+  },
+  "m.profile_catalogue_throw_coating": {
+    "63": "Gunk bombs"
+  },
+  "m.profile_catalogue_throw_contact_scenery": {
+    "63": "Krak grenades"
+  },
+  "m.profile_catalogue_throw_contact_short_property": {
+    "63": "Melta bombs"
+  },
+  "m.profile_catalogue_throw_flash": {
+    "63": "Photon flash grenades"
+  },
+  "m.profile_catalogue_throw_gas": {
+    "63": "Choke gas grenades"
+  },
+  "m.profile_catalogue_throw_gas_panic": {
+    "63": "Scare gas grenades"
+  },
+  "m.profile_catalogue_throw_illumination": {
+    "63": "Flare grenades"
+  },
+  "m.profile_catalogue_throw_instability": {
+    "63": "Mindflect shard"
+  },
+  "m.profile_catalogue_throw_instability_damage": {
+    "63": "Shard grenades"
+  },
+  "m.profile_catalogue_throw_large_burning": {
+    "63": "Incendiary charges"
+  },
+  "m.profile_catalogue_throw_large_displacement": {
+    "63": "Blasting charges"
+  },
+  "m.profile_catalogue_throw_one_use_large_area": {
+    "63": "Demolitions charges"
+  },
+  "m.profile_catalogue_throw_overheat": {
+    "63": "Plasma grenade"
+  },
+  "m.profile_catalogue_throw_reflex": {
+    "63": "Stun grenades"
+  },
+  "m.profile_catalogue_throw_small_burning": {
+    "63": "Phosphor canister"
+  },
+  "m.profile_catalogue_throw_small_displacement": {
+    "63": "Frag grenades"
+  },
+  "m.profile_catalogue_throw_vegetation": {
+    "63": "Anti-plant grenades"
+  },
+  "m.profile_catalogue_twin_purpose": {
+    "65": "Tunnelling claw (Ambot)"
+  },
+  "m.profile_catalogue_two_damage_contact_deflect": {
+    "64": "Boning Sword"
+  },
+  "m.profile_catalogue_twohand_boosted_wound_damage": {
+    "64": "Heavy rock saw"
+  },
+  "m.profile_catalogue_twohand_contact_injury_upgrade": {
+    "64": "Heavy rock drill"
+  },
+  "m.profile_catalogue_twohand_high_penetration": {
+    "64": "Heavy rock cutter"
+  },
+  "m.profile_catalogue_twohand_penetrating_reach": {
+    "64": "Chain glaive"
+  },
+  "m.profile_catalogue_twohand_push": {
+    "65": "Two-handed hammer"
+  },
+  "m.profile_catalogue_twohand_strong": {
+    "65": "Two-handed axe"
+  },
   "m.profile_catalogue_unique_injector": {
     "55": "Artisan needle pistol with auto loader"
+  },
+  "m.profile_catalogue_unique_two_inch_reach": {
+    "64": "Bone Sceptre (Queen Lorsha)"
+  },
+  "m.profile_catalogue_unstable_control_burst": {
+    "58": "Warp storm Bolter"
+  },
+  "m.profile_catalogue_unstable_control_template": {
+    "59": "Balefire thrower"
+  },
+  "m.profile_catalogue_user_strength_two_inch_reach": {
+    "64": "Lash whip"
   },
   "m.profile_coating_condition": {
     "87": "Gunk"
@@ -1305,6 +2455,9 @@
   "m.profile_sight_blocking_cloud": {
     "88": "Smoke"
   },
+  "m.profile_single_contact_attack": {
+    "88": "Sidearm"
+  },
   "m.profile_single_use": {
     "88": "Single Shot"
   },
@@ -1355,8 +2508,8 @@
   },
   "m.property_special_target_damage": {
     "39": "Designer’s Note: Destroying Carnivorous Plants",
-    "86": "Defoliate",
-    "408": "Brainleaf Zombies — Resilient"
+    "408": "Brainleaf Zombies — Resilient",
+    "86": "Defoliate"
   },
   "m.property_strength_area": {
     "86": "Graviton Pulse"
@@ -1406,9 +2559,9 @@
     "66": "Archaeo-carapace"
   },
   "m.protection_integrated_implant": {
+    "145": "Lasting Injuries",
     "66": "Archaeo-carapace",
-    "82": "Bionics",
-    "145": "Lasting Injuries"
+    "82": "Bionics"
   },
   "m.protection_overlay": {
     "66": "Ablative Overlay"
@@ -1501,9 +2654,9 @@
     "343": "Crews"
   },
   "m.repair_implant_attributes": {
+    "145": "Lasting Injuries",
     "48": "Lasting Injuries",
-    "82": "Bionics",
-    "145": "Lasting Injuries"
+    "82": "Bionics"
   },
   "m.reroll": {
     "10": "Re-rolling and Rolling Off"
@@ -1768,12 +2921,12 @@
     "84": "Medi Skull"
   },
   "m.status_item_marker_sensor": {
-    "84": "Sensor Skull",
-    "71": "Bio-Scanner"
+    "71": "Bio-Scanner",
+    "84": "Sensor Skull"
   },
   "m.status_item_marker_shot": {
-    "84": "Gun Skull",
-    "55": "Compact autopistol (gun skull)"
+    "55": "Compact autopistol (gun skull)",
+    "84": "Gun Skull"
   },
   "m.status_item_medical_fee": {
     "83": "Opulent Jewellery"
@@ -1798,9 +2951,9 @@
     "328": "Ammo Cache"
   },
   "m.supply_check": {
-    "9": "Ammo (Ammo)",
     "44": "Multiple Weapon Profiles",
-    "88": "Scarce"
+    "88": "Scarce",
+    "9": "Ammo (Ammo)"
   },
   "m.supply_reload": {
     "21": "Reload (Simple)",
@@ -1825,9 +2978,9 @@
     "85": "Concussion"
   },
   "m.terrain_bonus_delivery": {
-    "36": "Designer’s Note: High Value Targets",
     "355": "Special Rule: The Agent",
-    "356": "Special Rule: The Wounded Fighter"
+    "356": "Special Rule: The Wounded Fighter",
+    "36": "Designer’s Note: High Value Targets"
   },
   "m.terrain_claw_climb": {
     "32": "Quick Climbing"
@@ -2003,10 +3156,10 @@
     "34": "Sludge Farm"
   },
   "m.terrain_volatile_stack": {
+    "31": "Dangerous Industrial Terrain",
     "37": "Forgotten Ordnance — Fuel Drums and Ammo Crates",
     "63": "Grenades — Frag grenades",
-    "87": "Knockback",
-    "31": "Dangerous Industrial Terrain"
+    "87": "Knockback"
   },
   "m.tile_deploy": {
     "327": "Zone Mortalis"
@@ -2051,8 +3204,8 @@
     "37": "Unexploded Ordnance"
   },
   "m.timed_release_clock": {
-    "72": "Chrono-Crystal",
-    "383": "Execution Clock"
+    "383": "Execution Clock",
+    "72": "Chrono-Crystal"
   },
   "m.traverse_connector": {
     "21": "Crawl Through Ductway (Double)",
@@ -2099,8 +3252,8 @@
     "69": "Corpse Grinder Masks"
   },
   "m.variant_headgear_save": {
-    "69": "Initiate’s Mask / Skinner’s Mask / Cutter’s Mask / Butcher’s Mask",
-    "47": "Positive Save Modifiers"
+    "47": "Positive Save Modifiers",
+    "69": "Initiate’s Mask / Skinner’s Mask / Cutter’s Mask / Butcher’s Mask"
   },
   "m.variant_headgear_target": {
     "69": "Cutter’s Mask / Butcher’s Mask"
@@ -2201,8 +3354,8 @@
     "6": "Move (M)"
   },
   "t.obstacle": {
-    "28": "Obstacles",
     "18": "Obstacles and Structures",
+    "28": "Obstacles",
     "325": "Sector Mechanicus"
   },
   "t.once_action": {
@@ -2270,8 +3423,8 @@
     "9": "Strength (Str)"
   },
   "t.structure": {
-    "28": "Structures",
     "18": "Obstacles and Structures",
+    "28": "Structures",
     "325": "Sector Mechanicus"
   },
   "t.unit_rank": {

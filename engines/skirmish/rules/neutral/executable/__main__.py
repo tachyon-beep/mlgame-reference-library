@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MODULES = ("rounds", "checks", "tables", "skills", "activation", "supply", "holdings", "impact", "progression",
-           "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence", "open_patrol", "open338", "open339", "open340", "holdout", "n345", "n347", "n349", "moving_cargo", "harvest", "n354", "n355", "n356", "leader_encounter", "crossing", "n358", "n361", "n363", "bridge", "series_selection", "witnessed", "n367", "n368", "n369", "recruitment", "supply_search", "n374", "n375", "n377", "offering", "multiplayer", "surrounded", "n383", "n385", "n388", "collapse", "retirement", "independent", "n396", "n398", "n401", "compensation", "general_cards", "n417", "later_cards")
+           "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence", "open_patrol", "open338", "open339", "open340", "holdout", "n345", "n347", "n349", "moving_cargo", "harvest", "n354", "n355", "n356", "leader_encounter", "crossing", "n358", "n361", "n363", "bridge", "series_selection", "witnessed", "n367", "n368", "n369", "recruitment", "supply_search", "n374", "n375", "n377", "offering", "multiplayer", "surrounded", "n383", "n385", "n388", "collapse", "retirement", "independent", "n396", "n398", "n401", "compensation", "general_cards", "n417", "later_cards", "n408", "n413", "n421", "roster_cards", "card_deck", "n426", "n429", "n316")
 
 
 def registry():
@@ -50,6 +50,9 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("list")
     sub.add_parser("encounter").add_argument("encounter_id")
+    card_parser = sub.add_parser("card")
+    card_parser.add_argument("page", type=int)
+    card_parser.add_argument("row", type=int)
     sub.add_parser("coverage")
     sub.add_parser("replay")
     sub.add_parser("check")
@@ -64,6 +67,14 @@ def main():
         audits = {r["id"]: r for r in csv.DictReader(stream)}
     if args.command == "list":
         out = sorted(rules)
+    elif args.command == "card":
+        index = json.loads((HERE.parent / "tactical-cards.json").read_text())["cards"]
+        card = next((row for row in index if (row["page"], row["row"]) == (args.page, args.row)), None)
+        if card is None:
+            parser.error("No card at that printed page and row")
+        key = card["rule"]
+        out = {**card, "mechanic": entries[key], "mechanical_review": audits[key]["mechanical"],
+               "examples": [case for case in fixtures() if case["rule"] == key and args.page in case["pages"]]}
     elif args.command == "encounter":
         scenarios = [row for name in ("walled-encounters", "open-encounters", "narrative-encounters", "environment-encounters", "campaign-encounters",
                                     "campaign-multiplayer-encounters", "multiplayer-encounters", "retirement-encounter")
@@ -87,6 +98,7 @@ def main():
         out = replay()
     elif args.command == "check":
         covered = set()
+        page_examples = {}
         count = 0
         for case in fixtures():
             key = case["rule"]
@@ -98,11 +110,20 @@ def main():
                 raise ValueError(f"{key} mutated the supplied inputs")
             if json.dumps(actual, sort_keys=True) != json.dumps(case["expected"], sort_keys=True):
                 raise ValueError(f"{key} {case['inputs']} returned {actual}, expected {case['expected']}")
+            for page in case["pages"]:
+                page_examples.setdefault((key, page), []).append(case["inputs"])
             covered.add(key)
             count += 1
         if covered != rules.keys():
             raise ValueError(f"Missing cases for {sorted(rules.keys()-covered)}")
-        out = {"executables": len(rules), "passing_cases": count, "english_entries": len(entries)}
+        cards = json.loads((HERE.parent / "tactical-cards.json").read_text())["cards"]
+        for card in cards:
+            requested = card.get("arguments", {})
+            examples = page_examples.get((card["rule"], card["page"]), [])
+            if not any(all(kwargs.get(k) == v for k, v in requested.items()) for kwargs in examples):
+                raise ValueError(f"No matching case for card copy {card['id']}")
+        out = {"executables": len(rules), "passing_cases": count, "english_entries": len(entries),
+               "card_rows_checked": len(cards)}
     else:
         if args.rule not in rules:
             parser.error(f"No executable registered for {args.rule}")

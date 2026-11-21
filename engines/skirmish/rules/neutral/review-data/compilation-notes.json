@@ -88,6 +88,15 @@
       "source_heading": "Retreat / Running for cover",
       "source_label": "YAQ",
       "explanation": "Resolve the qualifying enemy reactions before moving. If those reactions seriously injure the withdrawing unit, it still moves as upright for this withdrawal. Ordinary voluntary withdrawal permits up to the rolled D6 inches. The separate compulsory escape uses its 2D6-inch upright distance."
+    },
+    {
+      "id": "m.attachment_exclusion",
+      "pages": [
+        62
+      ],
+      "source_label": "YAQ",
+      "source_heading": "YAQ guidance on attachments",
+      "explanation": "The compilation excludes the thrown-blade item and any profile for which an attachment has no benefit or has a negative effect. With multiple profiles, at least one must qualify and ineligible profiles ignore the attachment. Classify a combined ranged item as standard/specialist and a pole-mounted item as contact/standard for this test. Sidearms must qualify under both sidearm and their second class. The six designated standard sidearms are the ordinary and reclaimed repeating models, the high-damage model, the replenishing model, its short repeating variant, and the basic stub model. Other sidearms use the specialist class."
     }
   ]
 }

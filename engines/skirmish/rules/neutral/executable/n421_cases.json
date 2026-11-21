@@ -1,0 +1,1622 @@
+[
+  {
+    "rule": "m.card_contact_assist",
+    "inputs": {
+      "before_final_phase": true,
+      "other_engagement_same_side": true,
+      "special_assists_already": 0
+    },
+    "expected": {
+      "eligible_for_exception": true
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_contact_assist",
+    "inputs": {
+      "before_final_phase": true,
+      "other_engagement_same_side": true,
+      "special_assists_already": 1
+    },
+    "expected": {
+      "eligible_for_exception": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_contact_assist",
+    "inputs": {
+      "before_final_phase": true,
+      "other_engagement_same_side": false,
+      "special_assists_already": 0
+    },
+    "expected": {
+      "eligible_for_exception": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_triple_scatter",
+    "inputs": {
+      "thrown_item": true,
+      "circular": true
+    },
+    "expected": {
+      "eligible": true,
+      "automatic_misses_to_scatter": 3,
+      "deplete_type_after_all": true
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_triple_scatter",
+    "inputs": {
+      "thrown_item": true,
+      "circular": false
+    },
+    "expected": {
+      "eligible": false,
+      "automatic_misses_to_scatter": 0,
+      "deplete_type_after_all": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_triple_scatter",
+    "inputs": {
+      "thrown_item": false,
+      "circular": true
+    },
+    "expected": {
+      "eligible": false,
+      "automatic_misses_to_scatter": 0,
+      "deplete_type_after_all": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_group_three",
+    "inputs": {
+      "own_turn": true,
+      "before_any_activation": true,
+      "selected": [
+        "a",
+        "b",
+        "c"
+      ],
+      "all_other_group_rules_met": true
+    },
+    "expected": {
+      "permitted": true,
+      "selected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_group_three",
+    "inputs": {
+      "own_turn": true,
+      "before_any_activation": true,
+      "selected": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "all_other_group_rules_met": true
+    },
+    "expected": {
+      "permitted": false,
+      "selected": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_group_three",
+    "inputs": {
+      "own_turn": true,
+      "before_any_activation": false,
+      "selected": [
+        "a"
+      ],
+      "all_other_group_rules_met": true
+    },
+    "expected": {
+      "permitted": false,
+      "selected": [
+        "a"
+      ]
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_charge_interrupt",
+    "inputs": {
+      "enemy_charge": true,
+      "became_engaged": true
+    },
+    "expected": {
+      "free_contact_action_before_enemy_continues": true
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_charge_interrupt",
+    "inputs": {
+      "enemy_charge": true,
+      "became_engaged": false
+    },
+    "expected": {
+      "free_contact_action_before_enemy_continues": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_opposing_composure_aura",
+    "inputs": {
+      "selected_enemy_rank": "commander",
+      "other_unit_same_side": true,
+      "distance": 3
+    },
+    "expected": {
+      "composure_roll_modifier": -2
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_opposing_composure_aura",
+    "inputs": {
+      "selected_enemy_rank": "deputy",
+      "other_unit_same_side": false,
+      "distance": 0
+    },
+    "expected": {
+      "composure_roll_modifier": 0
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_opposing_composure_aura",
+    "inputs": {
+      "selected_enemy_rank": "line",
+      "other_unit_same_side": true,
+      "distance": 1
+    },
+    "expected": {
+      "composure_roll_modifier": 0
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_opposing_composure_aura",
+    "inputs": {
+      "selected_enemy_rank": "deputy",
+      "other_unit_same_side": true,
+      "distance": 3.1
+    },
+    "expected": {
+      "composure_roll_modifier": 0
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_all_around_vision",
+    "inputs": {
+      "activating": true
+    },
+    "expected": {
+      "vision_arc_degrees": 360,
+      "expires": "battle_end"
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_contact_rating",
+    "inputs": {
+      "contact_action": true,
+      "attack_count": 2,
+      "die": 3
+    },
+    "expected": {
+      "attack_count_for_action": 5
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_contact_rating",
+    "inputs": {
+      "contact_action": false,
+      "attack_count": 2,
+      "die": null
+    },
+    "expected": {
+      "attack_count_for_action": 2
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_new_connector",
+    "inputs": {
+      "walled": true,
+      "before_own_activation": true,
+      "spare": true,
+      "ordinarily_legal": true
+    },
+    "expected": {
+      "place_connector": true
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_new_connector",
+    "inputs": {
+      "walled": false,
+      "before_own_activation": true,
+      "spare": true,
+      "ordinarily_legal": true
+    },
+    "expected": {
+      "place_connector": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_new_connector",
+    "inputs": {
+      "walled": true,
+      "before_own_activation": true,
+      "spare": false,
+      "ordinarily_legal": true
+    },
+    "expected": {
+      "place_connector": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_crew_exclusion",
+    "inputs": {
+      "selection_method": "random",
+      "selected_enemy": [
+        "a",
+        "b"
+      ],
+      "identified_unit": null
+    },
+    "expected": {
+      "unresolved": "target_not_identified_by_card_text"
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_crew_exclusion",
+    "inputs": {
+      "selection_method": "random",
+      "selected_enemy": [
+        "a",
+        "b"
+      ],
+      "identified_unit": "a"
+    },
+    "expected": {
+      "exclude_for_battle": "a",
+      "replace_immediately_by": "random"
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_crew_exclusion",
+    "inputs": {
+      "selection_method": "chosen",
+      "selected_enemy": [
+        "a",
+        "b"
+      ],
+      "identified_unit": "q"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_board_tremor",
+    "inputs": {
+      "board": "walled",
+      "active_units": [
+        "u",
+        "v"
+      ],
+      "checks": {
+        "u": {
+          "reflex": 4,
+          "dice": [
+            3
+          ]
+        },
+        "v": {
+          "reflex": 4,
+          "dice": [
+            4
+          ]
+        }
+      },
+      "container_die": 3,
+      "container_nearest_units": [
+        null,
+        6,
+        6.01
+      ],
+      "terrain_die": 2,
+      "terrain_targets": [
+        "w1",
+        "w2"
+      ]
+    },
+    "expected": {
+      "suppress": [
+        "u"
+      ],
+      "container_count": 3,
+      "invalid_container_indices": [
+        1
+      ],
+      "terrain_change": "place_wall_connectors",
+      "terrain_count": 2,
+      "terrain_selection_complete": true
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_board_tremor",
+    "inputs": {
+      "board": "open",
+      "active_units": [
+        "u",
+        "v"
+      ],
+      "checks": {
+        "u": {
+          "reflex": 4,
+          "dice": [
+            3
+          ]
+        },
+        "v": {
+          "reflex": 4,
+          "dice": [
+            4
+          ]
+        }
+      },
+      "container_die": 3,
+      "container_nearest_units": [
+        null,
+        6,
+        6.01
+      ],
+      "terrain_die": 2,
+      "terrain_targets": [
+        "l1"
+      ]
+    },
+    "expected": {
+      "suppress": [
+        "u"
+      ],
+      "container_count": 3,
+      "invalid_container_indices": [
+        1
+      ],
+      "terrain_change": "remove_ladders",
+      "terrain_count": 2,
+      "terrain_selection_complete": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_expand_area",
+    "inputs": {
+      "specified_fragmentation_item": true,
+      "before_hit_roll": true,
+      "diameter": 3
+    },
+    "expected": {
+      "diameter_in": 5
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_expand_area",
+    "inputs": {
+      "specified_fragmentation_item": false,
+      "before_hit_roll": true,
+      "diameter": 3
+    },
+    "expected": {
+      "diameter_in": 3
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_expand_area",
+    "inputs": {
+      "specified_fragmentation_item": true,
+      "before_hit_roll": false,
+      "diameter": 3
+    },
+    "expected": {
+      "diameter_in": 3
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_casualty_attack",
+    "inputs": {
+      "triggering_casualty": true,
+      "active_for_card": null,
+      "engaged": true,
+      "self_centred_circular_throw": false
+    },
+    "expected": {
+      "unresolved": "meaning_of_active_for_trigger"
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_casualty_attack",
+    "inputs": {
+      "triggering_casualty": true,
+      "active_for_card": false,
+      "engaged": true,
+      "self_centred_circular_throw": false
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_casualty_attack",
+    "inputs": {
+      "triggering_casualty": true,
+      "active_for_card": true,
+      "engaged": true,
+      "self_centred_circular_throw": false
+    },
+    "expected": {
+      "attack": "contact",
+      "scatter_suppressed": false,
+      "remove_after_attack": true
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_casualty_attack",
+    "inputs": {
+      "triggering_casualty": true,
+      "active_for_card": true,
+      "engaged": false,
+      "self_centred_circular_throw": true
+    },
+    "expected": {
+      "attack": "ranged",
+      "scatter_suppressed": true,
+      "remove_after_attack": true
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_depleted_shot",
+    "inputs": {
+      "activating": true,
+      "item_depleted": true,
+      "is_ranged": true
+    },
+    "expected": {
+      "permitted": true,
+      "automatic_hits": 1,
+      "supply_die_rolled": false,
+      "remains_depleted": true
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_depleted_shot",
+    "inputs": {
+      "activating": true,
+      "item_depleted": false,
+      "is_ranged": true
+    },
+    "expected": {
+      "permitted": false,
+      "automatic_hits": 0,
+      "supply_die_rolled": false,
+      "remains_depleted": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_long_throw",
+    "inputs": {
+      "strength": 4,
+      "friendly": true,
+      "before_final_phase": true,
+      "determining_long_throw_range": true
+    },
+    "expected": {
+      "strength_for_long_range": 5
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_long_throw",
+    "inputs": {
+      "strength": 4,
+      "friendly": true,
+      "before_final_phase": true,
+      "determining_long_throw_range": false
+    },
+    "expected": {
+      "strength_for_long_range": 4
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_long_throw",
+    "inputs": {
+      "strength": 4,
+      "friendly": true,
+      "before_final_phase": false,
+      "determining_long_throw_range": true
+    },
+    "expected": {
+      "strength_for_long_range": 4
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_sentry_turn",
+    "inputs": {
+      "sentry_detected_attacker": true,
+      "facing": 135
+    },
+    "expected": {
+      "gain_readiness": false,
+      "chosen_facing": 135
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_repeat_penalty",
+    "inputs": {
+      "before_final_phase": true,
+      "ranged_accuracy_target": 4
+    },
+    "expected": {
+      "shot_action": "repeatable",
+      "ranged_accuracy_target": 5
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_repeat_penalty",
+    "inputs": {
+      "before_final_phase": false,
+      "ranged_accuracy_target": 4
+    },
+    "expected": {
+      "shot_action": "ordinary",
+      "ranged_accuracy_target": 4
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_attach_throw",
+    "inputs": {
+      "deployment_step": true,
+      "selected_unit": "x"
+    },
+    "expected": {
+      "attached_to": "x",
+      "until": "battle_end",
+      "profile": {
+        "long_range_strength_multiple": 3,
+        "strength": 2,
+        "penetration": -1,
+        "damage": 1,
+        "supply_target": 4,
+        "concussive": true,
+        "thrown": true
+      }
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_paid_reload",
+    "inputs": {
+      "activating": true,
+      "available_action_slots": 0,
+      "depleted": true
+    },
+    "expected": {
+      "permitted": false,
+      "actions_spent": 0,
+      "reloaded": false,
+      "supply_roll": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_paid_reload",
+    "inputs": {
+      "activating": true,
+      "available_action_slots": 1,
+      "depleted": true
+    },
+    "expected": {
+      "permitted": true,
+      "actions_spent": 1,
+      "reloaded": true,
+      "supply_roll": false
+    },
+    "pages": [
+      421
+    ]
+  },
+  {
+    "rule": "m.card_protection_retry",
+    "inputs": {
+      "friendly_failed_armour": true,
+      "armour_target": 4,
+      "signed_modifiers": [
+        -3,
+        1,
+        -1
+      ],
+      "die": 3
+    },
+    "expected": {
+      "required": 3,
+      "roll_available": true,
+      "saved": true
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_protection_retry",
+    "inputs": {
+      "friendly_failed_armour": true,
+      "armour_target": 4,
+      "signed_modifiers": [
+        -3,
+        1,
+        -1
+      ],
+      "die": 2
+    },
+    "expected": {
+      "required": 3,
+      "roll_available": true,
+      "saved": false
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_repeat_pool",
+    "inputs": {
+      "roll_type": "hit",
+      "original": [
+        5,
+        6
+      ],
+      "replacement": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "accepted": [
+        1,
+        3
+      ],
+      "final": true
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_repeat_pool",
+    "inputs": {
+      "roll_type": "wound",
+      "original": [
+        5,
+        6
+      ],
+      "replacement": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "accepted": [
+        1,
+        3
+      ],
+      "final": true
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_repeat_pool",
+    "inputs": {
+      "roll_type": "injury",
+      "original": [
+        5,
+        6
+      ],
+      "replacement": [
+        1,
+        3
+      ]
+    },
+    "expected": {
+      "accepted": [
+        1,
+        3
+      ],
+      "final": true
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_enemy_supply_checks",
+    "inputs": {
+      "replaces_activation": true,
+      "enemy_ranged_items": [
+        "r",
+        "s"
+      ],
+      "check_results": {
+        "r": true,
+        "s": false
+      }
+    },
+    "expected": {
+      "checked": [
+        "r",
+        "s"
+      ],
+      "failed": [
+        "s"
+      ]
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_temporary_armour",
+    "inputs": {
+      "stage": "attach",
+      "action_slots": 1,
+      "raw_save_dice": null
+    },
+    "expected": {
+      "attached": true,
+      "slots_spent": 1
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_temporary_armour",
+    "inputs": {
+      "stage": "resolve",
+      "action_slots": 0,
+      "raw_save_dice": [
+        5,
+        1,
+        6
+      ]
+    },
+    "expected": {
+      "armour_improvement": 1,
+      "discard_after_attacks": true
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_temporary_armour",
+    "inputs": {
+      "stage": "resolve",
+      "action_slots": 0,
+      "raw_save_dice": [
+        3
+      ]
+    },
+    "expected": {
+      "armour_improvement": 1,
+      "discard_after_attacks": false
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_new_barricades",
+    "inputs": {
+      "at_round_start": true,
+      "die": 3,
+      "nearest_friendly": [
+        3,
+        0,
+        2
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "count": 3
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_new_barricades",
+    "inputs": {
+      "at_round_start": true,
+      "die": 3,
+      "nearest_friendly": [
+        3.01,
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "count": 3
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_open_uncontrolled_doors",
+    "inputs": {
+      "walled": true,
+      "opens": true,
+      "doors_with_terminal": {
+        "a": true,
+        "b": false,
+        "c": false
+      },
+      "current_open": {
+        "a": false,
+        "b": false,
+        "c": true
+      }
+    },
+    "expected": {
+      "open_after": {
+        "a": false,
+        "b": true,
+        "c": true
+      }
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_open_uncontrolled_doors",
+    "inputs": {
+      "walled": true,
+      "opens": false,
+      "doors_with_terminal": {
+        "a": true,
+        "b": false,
+        "c": false
+      },
+      "current_open": {
+        "a": false,
+        "b": false,
+        "c": true
+      }
+    },
+    "expected": {
+      "open_after": {
+        "a": false,
+        "b": false,
+        "c": false
+      }
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "inputs": {
+      "stage": "place",
+      "kind": "area_thermal",
+      "unused": true,
+      "upright_free": true,
+      "gap": 1,
+      "face": 4
+    },
+    "expected": {
+      "place_marker": "area_thermal",
+      "optional_move_max": 4,
+      "actions_spent": 2
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "inputs": {
+      "stage": "casualty_before_placement",
+      "kind": "area_thermal",
+      "unused": true,
+      "face": 1
+    },
+    "expected": {
+      "carrier_position": "trigger",
+      "profile": "area_thermal"
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "inputs": {
+      "stage": "casualty_before_placement",
+      "kind": "area_thermal",
+      "unused": true,
+      "face": 2
+    },
+    "expected": {
+      "carrier_position": "place_marker",
+      "profile": "area_thermal"
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "inputs": {
+      "stage": "casualty_before_placement",
+      "kind": "area_thermal",
+      "unused": true,
+      "face": 3
+    },
+    "expected": {
+      "carrier_position": "place_marker",
+      "profile": "area_thermal"
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_place_carried_hazard",
+    "inputs": {
+      "stage": "casualty_before_placement",
+      "kind": "area_thermal",
+      "unused": true,
+      "face": 4
+    },
+    "expected": {
+      "carrier_position": "discard",
+      "profile": "area_thermal"
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_ignore_priority",
+    "inputs": {
+      "ranged_attack": true,
+      "eligible_target": true
+    },
+    "expected": {
+      "permitted": true,
+      "ordinary_priority_check_required": false
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_ignore_priority",
+    "inputs": {
+      "ranged_attack": true,
+      "eligible_target": false
+    },
+    "expected": {
+      "permitted": false,
+      "ordinary_priority_check_required": null
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_opening_shots",
+    "inputs": {
+      "both_deployed": true,
+      "selected_action_types": {
+        "a": "once",
+        "b": "once",
+        "c": "once"
+      }
+    },
+    "expected": {
+      "permitted": true,
+      "selected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_opening_shots",
+    "inputs": {
+      "both_deployed": true,
+      "selected_action_types": {
+        "a": "double"
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "selected": [
+        "a"
+      ]
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_opening_shots",
+    "inputs": {
+      "both_deployed": true,
+      "selected_action_types": {
+        "a": "repeatable"
+      }
+    },
+    "expected": {
+      "permitted": false,
+      "selected": [
+        "a"
+      ]
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_contact_sidearm",
+    "inputs": {
+      "trigger": "contact",
+      "ranged_item": true,
+      "circular": false,
+      "template": false
+    },
+    "expected": {
+      "permitted": true,
+      "use_as_contact_sidearm_this_turn": true
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_contact_sidearm",
+    "inputs": {
+      "trigger": "charge",
+      "ranged_item": true,
+      "circular": true,
+      "template": false
+    },
+    "expected": {
+      "permitted": false,
+      "use_as_contact_sidearm_this_turn": false
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_contact_sidearm",
+    "inputs": {
+      "trigger": "charge",
+      "ranged_item": true,
+      "circular": false,
+      "template": true
+    },
+    "expected": {
+      "permitted": false,
+      "use_as_contact_sidearm_this_turn": false
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_prepriority_moves",
+    "inputs": {
+      "before_priority_roll": true,
+      "selected": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "free_repeatable_moves": 2
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_prepriority_moves",
+    "inputs": {
+      "before_priority_roll": false,
+      "selected": [
+        "a"
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "free_repeatable_moves": 0
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_prepriority_moves",
+    "inputs": {
+      "before_priority_roll": true,
+      "selected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "free_repeatable_moves": 0
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_prepared_supplies",
+    "inputs": {
+      "profiles": {
+        "a": {
+          "scarce": false
+        },
+        "b": {
+          "scarce": true
+        }
+      }
+    },
+    "expected": {
+      "profiles": {
+        "a": {
+          "scarce": false,
+          "automatic_reload_trait": true
+        },
+        "b": {
+          "scarce": false,
+          "automatic_reload_trait": false
+        }
+      }
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_temporary_speed",
+    "inputs": {
+      "stage": "activation",
+      "movement": 5,
+      "die": null
+    },
+    "expected": {
+      "movement": 7,
+      "attached": true
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_temporary_speed",
+    "inputs": {
+      "stage": "final_phase",
+      "movement": 5,
+      "die": 1
+    },
+    "expected": {
+      "movement": 5,
+      "attached": false
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_temporary_speed",
+    "inputs": {
+      "stage": "final_phase",
+      "movement": 5,
+      "die": 2
+    },
+    "expected": {
+      "movement": 7,
+      "attached": true
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_same_item_pair",
+    "inputs": {
+      "first_item": "r",
+      "second_item": "r",
+      "other_actions": 0,
+      "both_once": true
+    },
+    "expected": {
+      "permitted": true,
+      "shot_actions": 2,
+      "deplete_item_at_activation_end": "r"
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_same_item_pair",
+    "inputs": {
+      "first_item": "r",
+      "second_item": "s",
+      "other_actions": 0,
+      "both_once": true
+    },
+    "expected": {
+      "permitted": false,
+      "shot_actions": 0,
+      "deplete_item_at_activation_end": null
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_same_item_pair",
+    "inputs": {
+      "first_item": "r",
+      "second_item": "r",
+      "other_actions": 1,
+      "both_once": true
+    },
+    "expected": {
+      "permitted": false,
+      "shot_actions": 0,
+      "deplete_item_at_activation_end": null
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_single_restore",
+    "inputs": {
+      "choice": "reserve",
+      "current_reserve": 1,
+      "maximum_reserve": 3,
+      "minor_injuries": 2
+    },
+    "expected": {
+      "reserve": 2,
+      "minor_injuries": 2
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_single_restore",
+    "inputs": {
+      "choice": "minor",
+      "current_reserve": 1,
+      "maximum_reserve": 3,
+      "minor_injuries": 2
+    },
+    "expected": {
+      "reserve": 1,
+      "minor_injuries": 1
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_interrupt_shot",
+    "inputs": {
+      "enemy_activated": true,
+      "before_first_action": true,
+      "in_range": true,
+      "visible": true
+    },
+    "expected": {
+      "free_once_shot_at_activating_enemy": true
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_interrupt_shot",
+    "inputs": {
+      "enemy_activated": true,
+      "before_first_action": true,
+      "in_range": true,
+      "visible": false
+    },
+    "expected": {
+      "free_once_shot_at_activating_enemy": false
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_interrupt_shot",
+    "inputs": {
+      "enemy_activated": true,
+      "before_first_action": true,
+      "in_range": false,
+      "visible": true
+    },
+    "expected": {
+      "free_once_shot_at_activating_enemy": false
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_maximum_charge",
+    "inputs": {
+      "charge_action": true,
+      "movement": 5
+    },
+    "expected": {
+      "charge_allowance": 8
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_full_restore",
+    "inputs": {
+      "friendly": true,
+      "current_reserve": 1,
+      "maximum_reserve": 4
+    },
+    "expected": {
+      "permitted": true,
+      "reserve": 4
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_full_restore",
+    "inputs": {
+      "friendly": true,
+      "current_reserve": 4,
+      "maximum_reserve": 4
+    },
+    "expected": {
+      "permitted": false,
+      "reserve": 4
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_end_phase_reload",
+    "inputs": {
+      "final_phase": true,
+      "friendly": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selected": [
+        "b",
+        "c"
+      ]
+    },
+    "expected": {
+      "permitted": true,
+      "one_ordinary_reload_action_each": [
+        "b",
+        "c"
+      ]
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_end_phase_reload",
+    "inputs": {
+      "final_phase": true,
+      "friendly": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selected": []
+    },
+    "expected": {
+      "permitted": true,
+      "one_ordinary_reload_action_each": []
+    },
+    "pages": [
+      422
+    ]
+  },
+  {
+    "rule": "m.card_end_phase_reload",
+    "inputs": {
+      "final_phase": false,
+      "friendly": [
+        "a",
+        "b",
+        "c"
+      ],
+      "selected": [
+        "a"
+      ]
+    },
+    "expected": {
+      "permitted": false,
+      "one_ordinary_reload_action_each": []
+    },
+    "pages": [
+      422
+    ]
+  }
+]

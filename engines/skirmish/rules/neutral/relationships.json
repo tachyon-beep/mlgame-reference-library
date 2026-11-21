@@ -397,6 +397,26 @@
       ]
     },
     {
+      "id": "r.deck_card_copy",
+      "description": "One physical card copy occupies one place in a deck. Several copies may invoke the same effect, so drawing one copy can leave another copy available.",
+      "roles": [
+        {
+          "role": "deck",
+          "term": "t.tactical_deck",
+          "cardinality": "1"
+        },
+        {
+          "role": "included_copy",
+          "term": "t.tactical_card",
+          "cardinality": "1"
+        }
+      ],
+      "pages": [
+        326,
+        425
+      ]
+    },
+    {
       "id": "r.device_control",
       "description": "The active device belongs temporarily to the side of the unit that started it. Its controller slot empties when the device shuts down.",
       "roles": [

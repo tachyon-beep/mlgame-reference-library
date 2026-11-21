@@ -129,6 +129,7 @@ t.supply_die,Supply die,Firepower dice,9 10 44 88
 t.support_member,Support member,Hanger-on,243
 t.suppressed,Suppressed,Pinned,15 22
 t.tactical_card,Tactical card,Tactics card,326 419 425
+t.tactical_deck,Tactical deck,Tactics deck / Underdog deck,326 419 425 433
 t.temporary_hire,Temporary hire,Hired gun,153 232 233
 t.terrain_piece,Terrain piece,Terrain feature,17 18 28
 t.territory_series,Asset-control campaign,Dominion Campaign,137 141 142
