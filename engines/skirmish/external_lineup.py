@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 import re
 
+from engine import feature_names
 from policy_packs import load_policies, policy_path
 
 
@@ -33,6 +34,8 @@ DESCRIPTOR_FIELDS = {
     "parameters",
 }
 SLOTS = 48
+# Format 1 from this registered environment declares the width but omits the column names.
+GYM_V5_FEATURE_SHA256 = "4961c587a8e11138311d23e329ca4954dc8a4c7fa88fe8fd8b1ec8b66cf220ad"
 
 
 def _runtime():
@@ -63,6 +66,43 @@ def _vector(data, length):
     return result
 
 
+def _parameters(raw):
+    if type(raw) is not list or len(raw) != 3 or type(raw[0]) is not list or len(raw[0]) != 32:
+        raise ValueError("Invalid network parameter dimensions")
+    return [[_vector(row, 16) for row in raw[0]], _vector(raw[1], 16), _vector(raw[2], 16)]
+
+
+def checkpoint_actor(pack, key, source_sha):
+    """Load one seed:stage from the Gymnasium trainer's format-1 JSON pack."""
+    names = list(feature_names(5))
+    if (pack.get("rules_version") != 5 or pack.get("registered_environment") != "gymnasium_env:Underhive/StandOff-v0"
+            or type(pack.get("input_features")) is not int or pack["input_features"] != 32
+            or type(pack.get("hidden_units")) is not int or pack["hidden_units"] != 16):
+        raise ValueError("Expected the v5 StandOff-v0 Gym actor with 32 inputs and 16 hidden units")
+    if _parameter_digest(names) != GYM_V5_FEATURE_SHA256 or pack.get("features", names) != names:
+        raise ValueError("Gym checkpoint features differ from the registered v5 feature order")
+    entries = pack["actors"]
+    if not isinstance(entries, dict) or not entries:
+        raise ValueError("Expected a nonempty actors object in the Gym checkpoint")
+    available = {}
+    for seed, stages in entries.items():
+        if (not re.fullmatch(r"0|[1-9][0-9]{0,15}", seed) or int(seed) >= 2**53
+                or not isinstance(stages, dict) or not stages or not stages.keys() <= {"initial", "trained"}):
+            raise ValueError("Expected Gym actor entries indexed by replica seed and initial or trained stage")
+        for stage, params in stages.items():
+            available[f"{seed}:{stage}"] = (int(seed), stage, params)
+    if key is None and len(available) == 1:
+        key = next(iter(available))
+    if key not in available:
+        raise ValueError("Select a Gym checkpoint using --policy-key: " + ", ".join(available))
+    seed, stage, raw = available[key]
+    parameters = _parameters(raw)
+    model = from_descriptor({"type": TYPE, "rules_version": 5, "replica_seed": seed, "stage": stage,
+                             "checkpoint_sha256": source_sha, "parameters_sha256": _parameter_digest(parameters),
+                             "parameters": parameters})
+    return key, model
+
+
 def from_descriptor(document):
     """Construct a v5 model solely from a bounded JSON descriptor embedded in the replay."""
     if type(document) is not dict or document.keys() != DESCRIPTOR_FIELDS or document["type"] != TYPE:
@@ -76,10 +116,7 @@ def from_descriptor(document):
         value = document[key]
         if type(value) is not str or len(value) != 64 or re.fullmatch("[0-9a-f]{64}", value) is None:
             raise ValueError("Invalid network provenance digest")
-    raw = document["parameters"]
-    if type(raw) is not list or len(raw) != 3 or type(raw[0]) is not list or len(raw[0]) != 32:
-        raise ValueError("Invalid network parameter dimensions")
-    parameters = [[_vector(row, 16) for row in raw[0]], _vector(raw[1], 16), _vector(raw[2], 16)]
+    parameters = _parameters(document["parameters"])
     checksum = _parameter_digest(parameters)
     if checksum != document["parameters_sha256"]:
         raise ValueError("Network parameter digest differs")

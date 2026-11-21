@@ -3,6 +3,15 @@
 
 Sprint window: 10:17 am to 10:17 pm AEDT on Saturday 21 November 2026 in Sydney (12 hours, ending at 11:17 UTC). The fixed presentation arena, reproducible live matches and common policy interface are the release baseline.
 
+Resumed at 3:32 pm AEDT
+-----------------------
+
+John resumed the sprint with the original 10:17 pm Sydney finish. The afternoon work picks up spectator checkpoint loading, offline presentation, source-linked terrain procedures and the interrupted endurance runs. The earlier halt below records the end of the first observation period.
+
+The restarted endurance runs use separate logs and fresh seed ranges for the default lineup, Gym lineup and Chromium. The live spectator on port 8786 includes the optional outright-win candidate. The rebuilt core and Gym archives contain the candidate and instructions for comparing it with Veteran. The offline quick-start examples reproduced all four stated outcomes from a clean extraction.
+
+The spectator also accepts a Gym trainer actor pack with a replica and stage selector. Series fixtures now identify the first different decision for each seat. A clean-environment test run passed 94 tests. Chromium verified the series view and the Gym import. The short-series study reproduced each of its 12 counts from 4,608 newly simulated games against the public fixture API.
+
 Halt checkpoint, 1:34 pm AEDT
 -----------------------------
 

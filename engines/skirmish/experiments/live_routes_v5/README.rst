@@ -46,6 +46,15 @@ Yes on this independently seeded fixed-board sample. All eight adjacent differen
 
 The smallest lower bound on an adjacent win-rate gap was 7.81 percentage points. The corresponding minimum for draw-adjusted score was 5.59 points. Swapping the Reference seat exchanges the policy controlling each deployment. The arena geometry stays fixed. Intervals resample shared match seeds and condition on the board and checkpoints.
 
+How many games to show
+----------------------
+
+For a short live demonstration, start with Rookie and Veteran and use the default four seeds. Each seed plays both opponents against Reference from each seat, giving 16 games. Across all 381 consecutive four-seed windows in the recorded 384-seed sample, Veteran won more games than Rookie in 357 windows (93.7%), tied in 17 and won fewer in seven. Looking at one seed alone, the two opponents tied in 131 of 384 windows.
+
+Adjacent tiers are harder to distinguish in a short series. Across those same four-seed windows, Regular beat Rookie on outright win count in 267 (70.1%), and Veteran beat Regular in 263 (69.0%). Showing both seats lets the audience see decisions diverge even when the win counts tie. These figures describe the observed fixed-board windows. Consecutive windows overlap and a fresh live series can give a different ordering.
+
+Run ``python3 -m experiments.live_routes_v5.short_series`` to recalculate the counts for 1, 4, 8 and 24 consecutive seeds from the fixture ledger.
+
 Reproduce
 ---------
 

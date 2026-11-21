@@ -12,9 +12,12 @@ async function check() {
     const catalog = await (await page.request.get(base + "/api/policies")).json();
     const local = catalog.local_opponent;
     assert.match(local, /^local-[0-9a-f]{64}$/);
+    const entry = catalog.opponents.find(row => row.id === local);
+    const network = entry.label === "Local Gym actor";
     await page.goto(base);
     await page.waitForFunction(id => document.querySelector("#opponent").value === id, local);
-    assert.match(await page.locator("#learner-provenance").textContent(), /policies\.json · regular/);
+    assert.equal(await page.locator("#learner-provenance").textContent(),
+      entry.checkpoint.file + " · " + entry.checkpoint.key + " · model " + entry.checkpoint.model_sha256.slice(0, 12));
     assert.equal(await page.locator("#wins").textContent(), "— W");
     assert.equal(await page.locator("#sample").textContent(), "No held-out evaluation supplied");
     await page.locator("#opponent").selectOption("regular");
@@ -26,6 +29,8 @@ async function check() {
     const replayURL = await page.locator("#replay").getAttribute("href");
     const replay = await (await page.request.get(new URL(replayURL, base).href)).json();
     assert.equal(replay.opponent, local);
+    assert.equal(replay.format, network ? 3 : 2);
+    if (network) assert.equal(replay.models[1 - replay.reference_side].type, "numpy_tanh_v1");
     await page.locator("#replay-file").setInputFiles({
       name: "local-fight.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(replay))
     });

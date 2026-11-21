@@ -13,7 +13,7 @@ The second aim is a reusable library of game mechanics for machine-learning expe
 Handoff for a new session
 -------------------------
 
-The sprint is paused. Start with the `platform handoff <sprint.rst>`_ for the verified checkpoint and the endurance runs stopped early. The `corpus handoff <rules/neutral/STATUS.md>`_ lists outstanding mechanics and source ambiguities. The `requirements register <requirements.csv>`_ links engineering requirements to evidence, and the `scope register <scope.csv>`_ records decisions about what to build and what to defer. Resume work when the owner asks.
+Start with the `platform handoff <sprint.rst>`_ for the verified checkpoint and the endurance runs stopped early. The `corpus handoff <rules/neutral/STATUS.md>`_ lists outstanding mechanics and source ambiguities. The `requirements register <requirements.csv>`_ links engineering requirements to evidence, and the `scope register <scope.csv>`_ records decisions about what to build and what to defer.
 
 To see the last experiment from a fresh checkout, run these commands from the repository root with Python 3.10 or newer::
 
@@ -33,7 +33,7 @@ Select an opponent and click **Fight**. Leave the seed blank for a fresh match, 
 
 Pause or single-step to see each fighter's stance. Click a previous decision in the action feed to see the policy's action probabilities before it acted, with its sampled choice marked. **Save replay** exports the match so far. The file includes the rules version, model weights, legal choices, probabilities, rolls and resulting states. Verify it with ``python3 demo.py --verify path/to/replay.json``. Historical matches retain the observation schema and rules that produced them. The server retains the 32 most recently used matches in memory.
 
-**Match series** opens a comparison on the same board. Each seed runs four complete games, matching two selected checkpoints against Reference from both deployment sides. The opening selection pairs Rookie with Veteran. Regular can take either opponent slot. Pause between fixtures or open a result to play that exact seed, opponent and side live. Refreshing the same tab restores completed four-game fixtures when the installed rules and checkpoints match. Click **Resume** to continue at the first unfinished seed.
+**Match series** opens a comparison on the same board. Each seed runs four complete games, matching two selected checkpoints against Reference from both deployment sides. The opening selection pairs Rookie with Veteran. In the recorded fixed-board sample, Veteran won more games in 357 of 381 four-seed windows, tied in 17 and won fewer in seven. See the `short-series analysis <experiments/live_routes_v5/README.rst#how-many-games-to-show>`_. Regular can take either opponent slot. Expand **First different decisions** under a seed to see the round, decision number and two actions for each deployment. Pause between fixtures or open a result to play that exact seed, opponent and side live. Refreshing the same tab restores completed four-game fixtures when the installed rules and checkpoints match. Click **Resume** to continue at the first unfinished seed.
 
 On 64 fresh generated arenas, the same Reference played 3,072 games per opponent with both starting sides represented. Rookie won 6.5%, Regular 24.9% and Veteran 40.7%. Counting draws as half a point, their scores were 38.0%, 54.8% and 67.4%. The stronger tier did not always lead on an individual map. The `generated-arena study <experiments/workshop_v2_tiers/README.rst>`_ includes the paired results and uncertainty.
 
@@ -112,6 +112,14 @@ The loader reads format-1 JSON containing ``rules_version``, the engine’s orde
 
 Watch an external learner
 -------------------------
+
+To play a specific checkpoint from the external Gym trainer against the installed Reference, select its replica and training stage::
+
+    python3 demo.py --checkpoint experiments/external_gym/results/actors.json --policy-key 516103:trained
+
+This adds **Local Gym actor** to the ordinary lineup. The setup shows the file, replica and stage, and leaves the held-out figures blank. Use ``516103:initial`` to watch the same replica before training. For a terminal game append ``--play local --seed 42 --output actor-fight.json``. Replay verification needs NumPy and the saved replay file. Continuing a partial match also requires the original actor pack and selected entry.
+
+The trainer command ``python3 -m experiments.external_gym.run fit --workers 2 --output /tmp/necro-gym-fit`` writes a directly loadable ``actors.json``. Training requires Gymnasium and NumPy. Spectating a saved network needs only NumPy in addition to Python. Format 1 identifies the registered v5 Gym environment, 32 input features and 16 hidden units. The loader checks that environment’s fixed feature order and validates the selected network’s parameter shapes and values. A pack containing several entries lists its ``replica:stage`` options if you omit ``--policy-key``.
 
 With NumPy installed, run ``python3 demo.py --lineup gym``. This uses a separate network trained through the public Gymnasium interface. Select **Initial weights** or **Trained weights** and keep the match seed to compare them against the same v5 Reference. The external learner's architecture and the game rules stay fixed.
 

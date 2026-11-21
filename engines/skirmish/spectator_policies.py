@@ -10,7 +10,7 @@ from policy import decision, distribution
 
 
 def local_checkpoint(path, key, rules):
-    """Read one linear model from a training pack and identify its actual weights."""
+    """Read one model from a local trainer export without loading executable code from it."""
     path = Path(path)
     limit = 2 * 1024 * 1024
     try:
@@ -22,9 +22,28 @@ def local_checkpoint(path, key, rules):
     except (OSError, RecursionError, UnicodeError, json.JSONDecodeError) as error:
         raise ValueError(f"Could not read checkpoint {path.name}: {error}") from error
     if not isinstance(data, dict) or type(data.get("format")) is not int or data["format"] != 1:
-        raise ValueError("Expected a format-1 linear policy pack")
+        raise ValueError("Expected a format-1 linear or Gym actor checkpoint")
     if type(data.get("rules_version")) is not int or data["rules_version"] != rules:
         raise ValueError(f"Checkpoint must declare the selected rules version ({rules})")
+    source_sha = hashlib.sha256(raw).hexdigest()
+    if "actors" in data and "policies" in data:
+        raise ValueError("A checkpoint cannot mix linear policies with Gym actors")
+    if "actors" in data:
+        from external_lineup import checkpoint_actor
+        key, model = checkpoint_actor(data, key, source_sha)
+        label = "Local Gym actor"
+    else:
+        key, model = _linear_checkpoint(data, key, rules)
+        label = "Local checkpoint"
+    details = descriptor(model)
+    encoded = json.dumps(details, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    digest = hashlib.sha256(encoded).hexdigest()
+    return model, {"id": "local-" + digest, "label": label,
+                   "checkpoint": {"file": path.name, "key": key, "file_sha256": source_sha,
+                                  "model_sha256": details.get("parameters_sha256", digest)}}
+
+
+def _linear_checkpoint(data, key, rules):
     if data.get("features") != list(feature_names(rules)):
         raise ValueError("Checkpoint features must match the engine names and order")
     policies = data.get("policies")
@@ -48,11 +67,7 @@ def local_checkpoint(path, key, rules):
     except OverflowError as error:
         raise ValueError("Checkpoint weights exceed the supported floating-point range") from error
     validate_model(model, rules)
-    encoded = json.dumps(descriptor(model), sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
-    digest = hashlib.sha256(encoded).hexdigest()
-    return model, {"id": "local-" + digest, "label": "Local checkpoint",
-                   "checkpoint": {"file": path.name, "key": key,
-                                  "file_sha256": hashlib.sha256(raw).hexdigest(), "model_sha256": digest}}
+    return key, model
 
 
 def validate_model(model, rules):

@@ -22,5 +22,9 @@
 .game-result{display:grid;gap:3px;border:1px solid var(--line);border-radius:5px;background:var(--panel);padding:9px 11px;color:var(--white);text-decoration:none}
 .game-result:hover{border-color:var(--lime)}.game-result b{font-size:14px}.game-result b span{font-size:11px;color:var(--muted);margin-left:4px}
 .game-deploy,.game-result small{font-size:10px}
+.fixture details{margin-top:9px;font-size:13px}
+.fixture summary{cursor:pointer;color:var(--white)}
+.fixture details div{margin:10px 0 0 12px}
+.fixture details p{margin:3px 0}
 @media(max-width:900px){#series-form{grid-template-columns:repeat(2,minmax(0,1fr))}.run-controls{grid-column:1/-1;justify-self:start}.series-setup{padding:16px}.fixture-games{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.series-intro{font-size:13px;margin-top:0}.summaries{gap:6px}.summary-card{padding:10px}.summary-head{display:block}.series-rate{font-size:26px}.summary-record{gap:5px;font-size:10px}.summary-total{font-size:10px}.series-rate small{display:block;margin:2px 0 4px}.game-result{padding:8px}.series-setup{padding:12px}.fixtures-heading{gap:3px}.fixtures-heading p{width:100%}.summary-metrics{margin:5px 0}.metric-note{font-size:12px}}

@@ -1,5 +1,6 @@
 """Play actual training-pack exports and verify portable checkpoint identity."""
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,6 +12,7 @@ from spectator_policies import local_checkpoint
 
 ROOT = Path(__file__).resolve().parent
 PACK = ROOT / 'experiments/middle_v5/results/policies.json'
+ACTORS = ROOT / 'experiments/external_gym/results/actors.json'
 
 
 def server(checkpoint=None, key=None):
@@ -19,6 +21,77 @@ def server(checkpoint=None, key=None):
 
 
 class LocalCheckpointTests(unittest.TestCase):
+    def test_gym_checkpoint_selection_schema_and_dependency(self):
+        from engine import feature_names
+        data = json.loads(ACTORS.read_bytes())
+        with self.assertRaisesRegex(ValueError, '--policy-key.*516103:trained'):
+            local_checkpoint(ACTORS, None, 5)
+        with self.assertRaisesRegex(ValueError, 'rules version'):
+            local_checkpoint(ACTORS, '516103:trained', 3)
+        with patch.dict('sys.modules', {'numpy': None}):
+            with self.assertRaisesRegex(ValueError, 'pip install numpy'):
+                local_checkpoint(ACTORS, '516103:trained', 5)
+            self.assertIsNotNone(local_checkpoint(PACK, 'regular', 5))
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'actors.json'
+            for invalid in [
+                {'actors': []}, {'actors': {'7': {'arbitrary': []}}}, {'policies': {}},
+                {'features': list(reversed(feature_names(5)))}, {'input_features': 32.0}, {'hidden_units': 15},
+                {'registered_environment': 'other-environment'}, {'actors': {'516103': {'trained': [[], [], []]}}},
+            ]:
+                with self.subTest(fields=list(invalid)):
+                    path.write_text(json.dumps(dict(data, **invalid)))
+                    with self.assertRaises(ValueError):
+                        local_checkpoint(path, '516103:trained', 5)
+            for value in [True, float('nan'), 1_000_001, 10**500]:
+                data['actors']['516103']['trained'][0][0][0] = value
+                path.write_text(json.dumps(data))
+                with self.assertRaisesRegex(ValueError, 'parameter value'):
+                    local_checkpoint(path, '516103:trained', 5)
+
+    @unittest.skipUnless(importlib.util.find_spec('numpy'), 'NumPy required for a local Gym actor')
+    def test_real_nondefault_actor_and_standalone_replay(self):
+        import numpy as np
+        from experiments.external_gym.actor import load_actor
+        from gym_env import action_observation
+        for stage in ('initial', 'trained'):
+            entry = '516103:' + stage
+            loaded = server(ACTORS, entry)
+            independent = load_actor(ACTORS, 516103, stage)
+            key = loaded.catalog['local_opponent']
+            row = loaded.catalog['opponents'][-1]
+            self.assertNotIn('games', row)
+            self.assertEqual(loaded.models[key].descriptor()['parameters'], independent.export())
+            self.assertEqual(row['checkpoint']['model_sha256'], loaded.models[key].descriptor()['parameters_sha256'])
+            for side in (0, 1):
+                seed = 42
+                match = loaded.add_match({'opponent': key, 'reference_side': 1-side, 'seed': seed})
+                guest_rng = np.random.default_rng(seed*8 + 1 + side)
+                count = 0
+                while not match.game.done:
+                    if match.game.turn == side:
+                        obs = action_observation(match.game)
+                        obs['features'] = np.asarray(obs['features'], dtype=np.float32)
+                        legal = match.game.legal_actions()
+                        expected = legal[independent.draw(obs, guest_rng)]
+                        match.advance(None)
+                        self.assertEqual(match.history[-1]['action'], expected)
+                        count += 1
+                    else:
+                        match.advance(None)
+                    if len(match.history) == 3:
+                        partial = match.replay()
+                        fresh = server(ACTORS, entry)
+                        self.assertTrue(fresh.replay_request(partial)['can_continue'])
+                        resumed = fresh.match(fresh.replay_request(partial, continue_live=True)['id'])
+                        self.assertFalse(server(ACTORS, '516107:'+stage).replay_request(partial)['can_continue'])
+                self.assertGreater(count, 0)
+                while not resumed.game.done:
+                    resumed.advance(None)
+                self.assertEqual(match.replay(), resumed.replay())
+                with patch.object(Path, 'open', side_effect=AssertionError('read the source pack')):
+                    verify_replay(match.replay())
+
     def test_local_export_preserves_release_and_replays(self):
         baseline = server()
         loaded = server(PACK, 'regular')

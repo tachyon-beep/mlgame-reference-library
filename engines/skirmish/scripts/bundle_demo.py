@@ -21,6 +21,7 @@ CORE = (
     "experiments/__init__.py",
     "experiments/external_gym/__init__.py",
     "experiments/external_gym/actor.py",
+    "experiments/local_checkpoint_v5/results/candidate.json",
     "experiments/middle_v5/protocol.rst",
     "experiments/middle_v5/results/policies.json",
     "experiments/middle_v5/results/evaluation.json",
@@ -53,6 +54,16 @@ Open http://127.0.0.1:8000 in a browser on the same laptop. The viewer uses
 local assets and runs battles live. Choose Rookie, Regular or Veteran and start a fight.
 For a matched comparison, keep the same seed and Reference side when switching
 opponents. Match series plays both seats. Stop the server with Ctrl+C.
+
+To try the optional model trained to win outright, start the viewer with
+
+    python3 demo.py --checkpoint experiments/local_checkpoint_v5/results/candidate.json
+
+Leave Reference west and compare Local checkpoint and Veteran on seed
+3970000002. The candidate wins and Veteran draws. Repeat on 3970000000
+to see the candidate lose a game that Veteran wins. Across 2,048 games per
+opponent against Reference on this board, the candidate won 67.72% and
+lost 19.14%. Veteran won 43.60% and lost 7.67%.
 
 For a live two-decision comparison, leave Reference west, enter seed
 641000021 and choose Rookie. Click Start & step and then Step. B1 takes aim.

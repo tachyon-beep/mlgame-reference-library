@@ -328,16 +328,31 @@ def play_fixture(models, opponents, seed, rules_version=CYLINDER_LOS_RULES_VERSI
             or opponents[0] == opponents[1]):
         raise ValueError("Choose two different installed opponent policies")
     games = []
+    opening_traces = {}
+    differences = []
     for opponent in opponents:
         for side in (0, 1):
             match = Match(opponent, seed, models, reference_side=side, rules_version=rules_version)
             while not match.game.done:
                 match.advance(None)
+            trace = [(entry["action"], entry["event"]["round"], entry["event"]["text"])
+                     for entry in match.history]
+            if side in opening_traces:
+                difference = None
+                for decision, (first, second) in enumerate(zip(opening_traces[side], trace), 1):
+                    if first[0] != second[0]:
+                        difference = {"decision": decision, "round": first[1],
+                                      "events": [first[2], second[2]]}
+                        break
+                differences.append(difference)
+            else:
+                opening_traces[side] = trace
             winner = match.game.winner
             games.append({"opponent": opponent, "reference_side": side, "rounds": match.game.round,
                           "winner": None if winner is None else ("reference" if winner == side else "opponent"),
                           "reason": match.game.reason, "decisions": len(match.history)})
-    return {"seed": seed, "rules_version": rules_version, "games": games}
+    return {"seed": seed, "rules_version": rules_version, "games": games,
+            "first_differences": differences}
 
 
 class ApiError(Exception):
@@ -501,8 +516,8 @@ def main():
     parser.add_argument("--lineup", choices=("tiers", "legacy", "gym"), default="tiers",
                         help="current difficulty checkpoints, original tier pack or external Gymnasium learner")
     parser.add_argument("--checkpoint", type=Path, metavar="PACK.json",
-                        help="add a local linear policy pack to the lineup (use --play local for a terminal game)")
-    parser.add_argument("--policy-key", help="entry in --checkpoint; required when a pack contains several policies")
+                        help="add a local linear or Gym actor checkpoint (use --play local for a terminal game)")
+    parser.add_argument("--policy-key", help="linear policy name or Gym replica:stage; required for multiple entries")
     parser.add_argument("--rules-version", type=int, choices=tuple(EVALUATIONS), default=LIVE_RULES_VERSION,
                         help="rules for the live server or headless game")
     mode = parser.add_mutually_exclusive_group()
@@ -564,7 +579,7 @@ def main():
                               rules_version=args.rules_version)
             except KeyError as error:
                 raise ValueError(f"Unknown arena {args.arena!r}") from error
-            label = "Local checkpoint" if args.play == catalog.get("local_opponent") else args.play.title()
+            label = next(row["label"] for row in catalog["opponents"] if row["id"] == args.play)
             print(f"Reference vs {label} | {match.initial['arena']} | seed {seed}")
             while not match.game.done:
                 frame = match.advance(None)

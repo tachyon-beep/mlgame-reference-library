@@ -74,6 +74,19 @@ class OfflineBundleTests(unittest.TestCase):
         with gzip.open(ROOT / "testdata/v2-veteran-79.json.gz", "rt") as src:
             self.verify_sizes(core, json.load(src))
 
+    def test_packaged_checkpoint_presentation_seeds(self):
+        folder = self.unpack(False)
+        candidate = folder / "experiments/local_checkpoint_v5/results/candidate.json"
+        for seed, winners in (("3970000002", (1, None)), ("3970000000", (0, 1))):
+            for opponent, winner in zip(("local", "veteran"), winners):
+                with self.subTest(seed=seed, opponent=opponent):
+                    path = self.temp / f"{opponent}-{seed}.json"
+                    self.run_demo(folder, "--checkpoint", candidate, "--play", opponent,
+                                  "--seed", seed, "--output", path)
+                    replay = json.loads(path.read_bytes())
+                    self.assertEqual(replay["decisions"][-1]["state"]["winner"], winner)
+                    self.verify_sizes(folder, replay)
+
     def test_calibrated_tiers_legacy_and_observation(self):
         core = self.unpack(False)
         for lineup, opponents in [

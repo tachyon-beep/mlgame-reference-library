@@ -117,6 +117,16 @@ async function main(){
       assert.deepEqual(counts.map(t=>parseInt(t,10)),["opponent",null,"reference"].map(w=>mine.filter(g=>g.winner===w).length));
     }
     assert.equal(await page.locator(".game-result").count(),12);
+    const comparison=page.locator(".fixture details").first();
+    await comparison.locator("summary").click();
+    for(const [side,difference] of completed[0].first_differences.entries()){
+      const section=comparison.locator("div").nth(side);
+      assert.match(await section.textContent(),side===0?/Reference west/:/Reference east/);
+      if(difference){
+        assert.ok((await section.textContent()).includes("decision "+difference.decision));
+        for(const event of difference.events)assert.ok((await section.textContent()).includes(event));
+      }else assert.match(await section.textContent(),/same actions throughout/);
+    }
     for(const [i,game] of games.entries()){
       const href=new URL(await page.locator(".game-result").nth(i).getAttribute("href"),base);
       assert.equal(href.searchParams.get("opponent"),game.opponent);

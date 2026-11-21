@@ -307,6 +307,17 @@ class DemoIntegrationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 play_fixture(self.policies, bad, 417)
 
+    def test_series_reports_first_real_decision_difference_per_seat(self):
+        models, _ = lineup_for(5, "tiers")
+        fixture = play_fixture(models, ["rookie", "regular"], 641000021, 5)
+        west, east = fixture["first_differences"]
+        self.assertEqual(west, {"round": 1, "decision": 2,
+                                "events": ["B1 takes aim.", "B1 moves to East platform via stairs."]})
+        self.assertEqual(east["decision"], 10)
+        identical = dict(models, clone=models["regular"])
+        fixture = play_fixture(identical, ["regular", "clone"], 641000021, 5)
+        self.assertEqual(fixture["first_differences"], [None, None])
+
     def test_complete_live_matches_replay_and_retry(self):
         for opponent in policy_catalog(self.policies)["opponents"]:
             match = Match(opponent["id"], 552, self.policies)

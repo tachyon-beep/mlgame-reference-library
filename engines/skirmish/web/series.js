@@ -70,7 +70,29 @@ function renderFixture(fixture){
     const duration=document.createElement("small");duration.textContent=game.rounds+" rounds · "+game.decisions+" decisions";
     link.append(seat,outcome,duration);games.append(link);
   }
-  row.append(header,games);$("fixtures").append(row);
+  row.append(header,games);
+  if(fixture.first_differences){
+    const details=document.createElement("details");
+    const summary=document.createElement("summary");
+    summary.textContent="First different decisions";
+    details.append(summary);
+    fixture.first_differences.forEach((difference,side)=>{
+      const section=document.createElement("div");
+      const heading=document.createElement("strong");
+      heading.textContent="Reference "+(side===0?"west":"east")+" · "+(difference
+        ?"Round "+difference.round+", decision "+difference.decision
+        :"Both games chose the same actions throughout");
+      section.append(heading);
+      difference?.events.forEach((event,index)=>{
+        const line=document.createElement("p");
+        line.textContent=label(fixture.games[2*index].opponent)+" — "+event;
+        section.append(line);
+      });
+      details.append(section);
+    });
+    row.append(details);
+  }
+  $("fixtures").append(row);
 }
 async function request(path,body){
   const options=body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{};
@@ -89,6 +111,15 @@ function validateFixture(fixture,seed,opponents){
        !Number.isSafeInteger(game.decisions)||game.decisions<1||typeof game.reason!=="string"||!game.reason){
       throw new Error("Unexpected game in seed results");
     }
+  }
+  // Saved fixtures from earlier viewers have outcomes only.
+  const differences=fixture.first_differences;
+  if(differences!==undefined&&(!Array.isArray(differences)||differences.length!==2||
+      !differences.every((d,side)=>d===null||(d&&Number.isSafeInteger(d.decision)&&d.decision>=1&&
+        d.decision<=Math.min(fixture.games[side].decisions,fixture.games[side+2].decisions)&&
+        Number.isSafeInteger(d.round)&&d.round>=1&&Array.isArray(d.events)&&d.events.length===2&&
+        d.events.every(event=>typeof event==="string"&&event.length))))){
+    throw new Error("Invalid paired decision comparison");
   }
 }
 function clearSaved(){
