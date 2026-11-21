@@ -51,7 +51,12 @@
         <div class="caption-wrap">
           <div class="caption-meta">
             <p id="caption-byline"></p><p id="next-actor" hidden></p>
-            <details id="available-actions" hidden><summary>Available actions</summary><div id="action-menu" role="region" aria-label="Legal actions by fighter" tabindex="0"></div></details>
+            <details id="available-actions" hidden><summary>Available actions</summary><div id="action-menu" role="region" aria-label="Legal actions by fighter" tabindex="0">
+              <label id="live-prediction" class="prediction-picker" hidden>Predict next action
+                <select id="live-prediction-action"></select>
+              </label>
+              <div id="action-groups"></div>
+            </div></details>
           </div>
           <p class="live-caption" id="caption" aria-live="off"><span id="caption-action">Fighters ready for deployment.</span> <span id="caption-alternatives"></span> <span id="caption-dice"></span></p>
           <label class="prediction-picker" id="prediction-picker" hidden>Your prediction

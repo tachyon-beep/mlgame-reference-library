@@ -228,3 +228,10 @@ The Gym archive includes a copy of trained player 516101 with its direct height 
 In the 512 preregistered matches, preserving height produced 0.85 additional moves to elevated destinations per game (95% paired interval 0.43–1.27). Moves along an elevated platform count, as do climbs. Both actors still observed cover, shot opportunities and other terrain-related features. The `study <experiments/external_gym/height_input/README.rst>`_ contains the move counts, full intervention and per-seat results.
 
 In a different exhibition game (seed 216249992380840, player west against ×0), two A1 movement candidates at decision 33 differed only in height among their 32 input values. The trained model assigned 7.42% to West gantry versus 5.67% to West stairwell. With the height input zeroed the two probabilities were equal. To see the physical routes before the choice, pause at 32 and select Available actions → Locate. The canvas and its accessible description now identify the gantry and Skybridge as staying elevated, and the stairwell as descending. Both portable archives and 186 tests verified.
+
+Predicting an action in an unfamiliar live game
+-----------------------------------------------
+
+The guided East quay exercise accepted a spectator prediction, while a fresh game with five legal actions at the same point only offered Locate. In both current releases, pause an ordinary live match and open Available actions → Predict next action. Choose a fighter and action and press Step. A correct guess confirms the match; an incorrect guess names both the prediction and the actual action. The choice stays in this page's memory and has no effect on the policy or dice. Forced moves, old frames and imported replays do not accept guesses.
+
+The browser rehearsed a correct and an incorrect prediction with a custom player across both deployments, checked phone and projector sizes, and made a prediction in a fresh randomly seeded game. The separate guided opening, route preview, scrub, import and new-match checks passed. These are automated interaction checks.

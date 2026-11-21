@@ -315,7 +315,26 @@ function watchingPredictionMatch(){
   return linkedDecision?.predict&&match.id&&match.id===linkedDecision.matchId&&
     String(match.seed)===linkedDecision.seed&&match.referenceSide===linkedDecision.side&&match.opponent===linkedDecision.opponent;
 }
-let predictionMenu;
+let predictionMenu,livePredictionMenu,livePrediction;
+function predictionLabel(action,state){
+  const fighter=state.fighters.find(f=>same(f.id,action.fighter));
+  return (fighter?.name??action.fighter)+" · "+describeAction(action,state);
+}
+function predictionOptions(menu,state,placeholder="Choose an action (optional)"){
+  return [new Option(placeholder,""),...menu.map(action=>
+    new Option(predictionLabel(action,state),actionKey(action)))];
+}
+function canPredictLive(menu){
+  return match.id&&!match.imported&&!match.expired&&match.index===head()&&
+    !current()?.state.done&&!match.running&&!starting&&!busy&&!momentSearch&&menu?.length>1&&
+    !(watchingPredictionMatch()&&match.index===1);
+}
+$("live-prediction-action").onchange=e=>{
+  const menu=legalAtCursor();
+  if(!canPredictLive(menu))return;
+  const action=menu.find(a=>actionKey(a)===e.target.value);
+  livePrediction=action?{id:match.id,index:match.index,choice:actionKey(action)}:null;
+};
 function updatePrediction(frame,menu){
   const preset=watchingPredictionMatch(),picker=$("prediction-picker"),select=$("prediction-action");
   picker.hidden=!(preset&&match.index===1&&head()===1&&menu?.length&&!match.running&&!busy&&!starting&&!momentSearch);
@@ -323,14 +342,20 @@ function updatePrediction(frame,menu){
   const selected=saved?.matchId===match.id?saved.choice:"";
   if(!picker.hidden){
     if(menu!==predictionMenu){
-      const options=menu.map(action=>{
-        const fighter=frame.state.fighters.find(f=>same(f.id,action.fighter));
-        return new Option(fighter.name+" · "+describeAction(action,frame.state),actionKey(action));
-      });
-      select.replaceChildren(new Option("Choose an action (optional)",""),...options);
+      select.replaceChildren(...predictionOptions(menu,frame.state));
       predictionMenu=menu;
     }
     select.value=selected||"";
+  }
+  if(livePrediction&&livePrediction.id!==match.id)livePrediction=null;
+  const livePicker=$("live-prediction"),liveSelect=$("live-prediction-action");
+  livePicker.hidden=!canPredictLive(menu);
+  if(!livePicker.hidden){
+    if(menu!==livePredictionMenu){
+      liveSelect.replaceChildren(...predictionOptions(menu,frame.state,"Choose, then press Step (optional)"));
+      livePredictionMenu=menu;
+    }
+    liveSelect.value=livePrediction?.index===match.index?livePrediction.choice:"";
   }
   const result=$("prediction-result");
   const prediction=preset&&match.index===2&&selected&&frame.legal?.find(a=>actionKey(a)===selected);
@@ -340,6 +365,14 @@ function updatePrediction(frame,menu){
     const action=describeAction(prediction,before);
     message="You predicted "+fighter.name+" would "+action[0].toLowerCase()+action.slice(1)+". "+
       (selected===actionKey(frame.event)?"That matched.":fighter.name+" chose differently.");
+  }
+  if(!message&&livePrediction?.index===match.index-1&&frame?.event&&livePrediction.id===match.id){
+    const guessed=frame.legal?.find(a=>actionKey(a)===livePrediction.choice);
+    if(guessed){
+      const state=match.frames[match.index-1].state;
+      message="You predicted "+predictionLabel(guessed,state)+". "+
+        (livePrediction.choice===actionKey(frame.event)?"That matched.":"The policy chose "+predictionLabel(frame.event,state)+".");
+    }
   }
   if(result.textContent!==message)result.textContent=message;
 }
@@ -653,7 +686,7 @@ function renderAvailable(menu,state,shots){
     }
     section.append(options);groups.push(section);
   }
-  $("action-menu").replaceChildren(...groups);
+  $("action-groups").replaceChildren(...groups);
 }
 $("board").onclick=()=>{if(board.possibleAction)board.locateAction()};
 $("available-actions").ontoggle=()=>{

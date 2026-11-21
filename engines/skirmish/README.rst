@@ -10,6 +10,8 @@ Run ``python3 demo.py --lineup scales`` and open the address it prints. Expand *
 
 For a second audience question, follow B1 with **Movement trail**. The presenter keeps B1’s last route and decision number on screen while other fighters act. In each seed-11 game, stop after decision nine when A1 climbs the stairs onto West platform. Can B1 shoot A1 from here? Use **Available actions** to check, then press **Step**. At decision ten, return to Match setup and pick the other opening. It starts a new live game at East quay. To play an unfamiliar match afterward, clear the seed and start a new fight.
 
+In a fresh game, pause and open **Available actions → Predict next action**. Choose a fighter and action, then press **Step**. The viewer compares your prediction with the sampled move. The picker appears at the latest unplayed choice when the team has at least two legal actions.
+
 For a first audience rehearsal, let a spectator pick a side and name the fighter they are following. Pause at East quay and ask where they expect B1 to go. After both openings, give them the controls for a fresh game and ask them to pause at a moment they would show someone else. Record the seed, decision and their reason in their own words. A surprising roll, a route choice and losing track of a fighter point to different improvements.
 
 Why this project exists

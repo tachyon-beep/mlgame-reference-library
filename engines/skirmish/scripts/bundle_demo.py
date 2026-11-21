@@ -81,7 +81,9 @@ which measured features favoured one route over the other. To keep the
 model fixed, choose Veteran ×1 · different seed. B1 reaches the same quay.
 Predict its route and press Step.
 
-For an unfamiliar game, clear the seed and start a new fight. Presenter view
+For an unfamiliar game, clear the seed and start a new fight. Pause and open
+Available actions → Predict next action to choose the next fighter and action.
+Step reveals what the team actually did. Presenter view
 offers another fresh fight when this one ends. Keep the same seed and Reference
 side to compare two policies from the same opening. Use the Reference deployment
 selector to swap the teams for the next fight. Match series uses both

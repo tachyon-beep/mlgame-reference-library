@@ -203,6 +203,7 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 #available-actions summary:focus-visible,#action-menu:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
 #action-menu{position:absolute;z-index:2;right:0;bottom:100%;width:min(100%,34rem);max-height:36vh;overflow:auto;overscroll-behavior:contain;padding:10px 14px;background:#202a23;border:1px solid #889582;border-radius:5px}
 #action-menu section+section{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+#action-menu .prediction-picker{display:block;margin:0 0 8px;padding:0}
 #action-menu p{margin:0 0 6px;color:var(--muted)}
 #action-menu button{background:none;border:0;padding:3px 0;color:var(--white);text-align:left;line-height:inherit;text-decoration:underline;text-underline-offset:3px}
 #action-menu h3{font-size:1em;margin:0 0 3px}
