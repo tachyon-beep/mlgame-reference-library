@@ -1,4 +1,5 @@
-"""Compare fixed-arena spectator outcomes with independent neutral rule procedures."""
+"""Compare live spectator decisions with independent neutral tabletop procedures."""
+import argparse
 from collections import Counter
 from math import dist
 
@@ -112,6 +113,7 @@ def compare_activation(before, frame, spent_once, counts, routes):
     if before["phase"] == "End":
         # Recovery choices belong to the patient, without starting a new activation.
         assert kind in ("recover", "choose_injury") and before["recovery"]["fighter"] == actor["id"]
+        assert all(action["kind"] in ("recover", "choose_injury") for action in frame["legal"])
         assert not any(ready.values()) and not spent_once
         assert before["active"] is None and before["actions_left"] == 0
         remaining = 0
@@ -275,15 +277,12 @@ def compare(before, frame, counts):
         counts["assisted recoveries" if assisted else "unassisted recoveries"] += 1
 
 
-def main():
-    if not __debug__:
-        raise RuntimeError("Run with Python assertions enabled")
-    models, _ = lineup_for(5, "tiers")
+def audit_arena(models, arena, seeds):
     counts = Counter()
-    for seed in range(651000000, 651000032):
+    for seed in seeds:
         for tier in ("rookie", "regular", "veteran"):
             for seat in (0, 1):
-                match = Match(tier, seed, models, reference_side=seat, rules_version=5)
+                match = Match(tier, seed, models, arena=arena, reference_side=seat, rules_version=5)
                 state = match.initial
                 routes = board_routes(state)
                 spent_once = []
@@ -297,9 +296,11 @@ def main():
                             assert frame["state"]["round"] == state["round"] + 1
                             compare_round_start(frame["state"], state["priority"], counts)
                     except (AssertionError, ValueError) as exc:
-                        raise RuntimeError(f"seed={seed}, tier={tier}, reference={seat}, decision={frame['sequence']}") from exc
+                        raise RuntimeError(f"arena={arena}, seed={seed}, tier={tier}, reference={seat}, decision={frame['sequence']}") from exc
                     state = frame["state"]
                     counts["decisions"] += 1
+                    counts["movement options"] += sum(a["kind"] in ("move", "crawl") for a in frame["legal"])
+                assert not match.game.legal_actions()
                 board = [sum(f["alive"] for f in state["fighters"] if f["team"] == side) for side in (0, 1)]
                 verdict = presence_result(on_board=board)
                 if presence_end(round_end=True, on_board=board)["ended"]:
@@ -310,6 +311,32 @@ def main():
                     assert state["reason"] == "round_limit" and state["winner"] is None
                     counts["demo cap endings"] += 1
                 counts["battles"] += 1
+    return counts
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Run with Python assertions enabled")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workshop", action="store_true",
+                        help="audit three held-out Workshop v2 layouts, eight paired seeds each")
+    args = parser.parse_args()
+    models, _ = lineup_for(5, "tiers")
+    if args.workshop:
+        print("Workshop v2 difficulty-validation fixtures, rules v5. Reference in both seats against Rookie, Regular and Veteran.")
+        print("One adjacent station per action. Straight 3D edge lengths in demo board units, Move 4, Crawl 2.")
+        counts = Counter()
+        for layout in (29471000, 29471031, 29471063):
+            # The validation protocol reserves 24 paired seeds per consecutive layout.
+            first = 791410000 + 24 * (layout - 29471000)
+            arena = f"workshop-v2-{layout}"
+            results = audit_arena(models, arena, range(first, first + 8))
+            print(f"{arena}, seeds {first}–{first + 7}: {results['battles']} battles, "
+                  f"{results['decisions']} decisions, {results['movement options']} movement options")
+            counts.update(results)
+    else:
+        counts = audit_arena(models, "demo", range(651000000, 651000032))
+        del counts["movement options"]  # Keep the original fixed-arena report format.
     for metric, number in sorted(counts.items()):
         print(f"{metric}: {number}")
 

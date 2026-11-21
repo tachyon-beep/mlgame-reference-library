@@ -56,6 +56,8 @@ below list opponent scores in increasing policy order.
    Workshop west,40.76%,47.66%,55.08%,62.24%,67.45%
    Workshop east,40.49%,48.44%,54.17%,63.28%,66.41%
 
+The `deployment follow-up <deployment.rst>`_ gives the win, draw and loss counts and paired intervals separately for each side. On the fixed board all four adjacent score differences were positive from both deployments. In this descriptive split, each pointwise 95% interval excluded zero. On the pooled Workshop boards the Upper midpoint to Veteran interval included zero with Reference east.
+
 Each individual Workshop board had 32 games per policy. For score, 11 boards
 preserved the strict five-way order, four had ties without a reversal, and nine
 had at least one reversal. For outright wins the corresponding counts were
