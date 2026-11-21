@@ -1,0 +1,20 @@
+{
+  "first_action": "A1 takes aim.",
+  "example": {
+    "opponent": "Target",
+    "seed": 912580000,
+    "reference_side": 0,
+    "series_identity": "c2ab9ceb2654cdd8cfa8c7ae920d597db8d484f8a59ab3d5516fcb9e9d9ad9ee",
+    "winner": null,
+    "rounds": 18,
+    "reason": "round_limit",
+    "decisions": 103,
+    "viewer_path": "/?opponent=Target&seed=912580000&reference_side=0&series_identity=c2ab9ceb2654cdd8cfa8c7ae920d597db8d484f8a59ab3d5516fcb9e9d9ad9ee"
+  },
+  "west_east_model_digests": [
+    "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683",
+    "ee3d66efef3321cc4e7f5fc70c846d1222433612766a076e0c16ae86e8964683"
+  ],
+  "verified": "Verified 103 decisions from seed 912580000.",
+  "replay_sha256": "636b1e384edd0902ea5532cf116a6a98c1a977208c50fbacfbbe5908af15d12c"
+}

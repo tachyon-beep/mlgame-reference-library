@@ -1,0 +1,53 @@
+{
+  "archive_sha256": "917a9e4d0c35a7633870534a2f8387f1dbca54c6576b964e29854c8ad7c69857",
+  "protocol_sha256": "305922eeb8624cfa9257dc705ce08633a72b5277e6107c5518ea8d1556520bdc",
+  "players": {
+    "rookie": {
+      "selected_scale": 0.21,
+      "pooled": {
+        "games": 4096,
+        "wins": 847,
+        "draws": 2973,
+        "losses": 276,
+        "outright_win_rate": 0.206787109375
+      },
+      "simultaneous": [
+        0.17407884250932937,
+        0.23949537624067063
+      ],
+      "status": "overlapping",
+      "comparator": {
+        "games": 4096,
+        "wins": 1347,
+        "draws": 2586,
+        "losses": 163,
+        "outright_win_rate": 0.328857421875
+      },
+      "rate_difference": -0.1220703125
+    },
+    "veteran": {
+      "selected_scale": 1.0,
+      "pooled": {
+        "games": 4096,
+        "wins": 786,
+        "draws": 2524,
+        "losses": 786,
+        "outright_win_rate": 0.19189453125
+      },
+      "simultaneous": [
+        0.15918626438432937,
+        0.22460279811567063
+      ],
+      "status": "overlapping",
+      "comparator": {
+        "games": 4096,
+        "wins": 419,
+        "draws": 2256,
+        "losses": 1421,
+        "outright_win_rate": 0.102294921875
+      },
+      "rate_difference": 0.089599609375
+    }
+  },
+  "both_inside": false
+}
