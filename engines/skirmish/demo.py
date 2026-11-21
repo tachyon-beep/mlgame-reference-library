@@ -288,12 +288,12 @@ class Match:
         comparison = compare_same_draw(game, self.models[game.turn], models[policy_id], self.seed, past, action)
         return {"sequence": sequence, "policy": policy_id, **comparison}
 
-    def breakdown(self, sequence):
+    def breakdown(self, sequence, alternative_slot=None):
         game = self.before_decision(sequence)
         with self.lock:
             record = self.history[sequence - 1]
         return score_breakdown(game, self.models[game.turn], record["action"], record["choices"],
-                               sequence, self.reference_side, self.opponent)
+                               sequence, self.reference_side, self.opponent, alternative_slot)
 
 
 class _FixedUniform:
@@ -334,16 +334,29 @@ def compare_same_draw(game, original, alternative, seed, past, action):
         "original_action": reproduced, "alternative_action": alternate_action}}
 
 
-def score_breakdown(game, model, action, choices, sequence, reference_side, opponent):
-    """Describe a recorded draw versus its most probable unpicked legal action."""
+def score_breakdown(game, model, action, choices, sequence, reference_side, opponent, alternative_slot=None):
+    """Contrast the recorded action with a requested legal slot or the most probable unpicked action."""
     policy = "reference" if game.turn == reference_side else opponent
     result = dict(sequence=sequence, side=game.turn, policy=policy, model=model_provenance(model),
                   chosen={"action": action.copy(), "probability": None}, alternative=None,
                   status="unknown_model", gap=None, terms=[])
+    if alternative_slot is not None:
+        legal = game.legal_actions()
+        if type(alternative_slot) is not int or not 0 <= alternative_slot < len(legal):
+            raise ValueError("Alternative slot is outside the recorded legal menu")
+        requested = legal[alternative_slot]
+        if requested == action:
+            raise ValueError("Alternative slot must differ from the played action")
+        result["alternative"] = {"action": requested.copy(), "probability": None}
     if model is None or choices is None:
         return result
     result["chosen"]["probability"] = next(c["probability"] for c in choices if c["action"] == action)
-    alternative = max((c for c in choices if c["action"] != action), key=lambda c: c["probability"], default=None)
+    if alternative_slot is None:
+        alternative = max((c for c in choices if c["action"] != action), key=lambda c: c["probability"], default=None)
+    else:
+        if alternative_slot >= len(choices) or choices[alternative_slot]["action"] != requested:
+            raise ValueError("Recorded choice is unavailable at that alternative slot")
+        alternative = choices[alternative_slot]
     if alternative is None:
         return {**result, "status": "only_action"}
     result["alternative"] = {**alternative, "action": alternative["action"].copy()}
@@ -550,9 +563,10 @@ def replay_observation(replay, sequence):
     return _verified_decision(replay, sequence, lambda game, model, choices, action: export_observation(game, sequence))
 
 
-def replay_breakdown(replay, sequence):
+def replay_breakdown(replay, sequence, alternative_slot=None):
     def capture(game, model, choices, action):
-        return score_breakdown(game, model, action, choices, sequence, replay.get("reference_side", 0), replay["opponent"])
+        return score_breakdown(game, model, action, choices, sequence, replay.get("reference_side", 0),
+                               replay["opponent"], alternative_slot)
 
     return _verified_decision(replay, sequence, capture)
 
@@ -882,6 +896,18 @@ def load_viewer(root):
             for p in root.rglob("*") if p.is_file() and p.suffix in STATIC_TYPES}
 
 
+def _alternative_slot(query):
+    slots = parse_qs(query, keep_blank_values=True).get("alternative_slot")
+    if slots is None:
+        return None
+    if len(slots) != 1 or not re.fullmatch(r"0|[1-9][0-9]*", slots[0]):
+        raise ValueError("Specify one zero-based integer alternative_slot")
+    # Compare the length before parsing arbitrary-size integers from HTTP.
+    if len(slots[0]) > 16:
+        raise ValueError("Alternative slot is outside the recorded legal menu")
+    return int(slots[0])
+
+
 class Handler(BaseHTTPRequestHandler):
     def send_bytes(self, status, body, content_type, filename=None):
         self.send_response(status)
@@ -926,7 +952,7 @@ class Handler(BaseHTTPRequestHandler):
                 match = self.server.match(parts[2])
                 sequence = int(parts[4])
                 if parts[5] == "breakdown":
-                    return self.respond(match.breakdown(sequence))
+                    return self.respond(match.breakdown(sequence, _alternative_slot(url.query)))
                 if parts[5] == "observation":
                     return self.respond(export_observation(match.before_decision(sequence), sequence),
                                         filename=f"decision-{match.seed}-{sequence}.json")
@@ -950,7 +976,7 @@ class Handler(BaseHTTPRequestHandler):
                 sequence = int(parts[3])
                 replay = self.request_body(limit=MAX_REPLAY_BYTES)
                 if parts[4] == "breakdown":
-                    return self.respond(replay_breakdown(replay, sequence))
+                    return self.respond(replay_breakdown(replay, sequence, _alternative_slot(url.query)))
                 if parts[4] == "compare":
                     query = parse_qs(url.query)
                     policy = query.get("policy", [""])[0]

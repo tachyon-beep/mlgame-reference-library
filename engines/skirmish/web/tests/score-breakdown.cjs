@@ -39,6 +39,11 @@ async function run(){
     }
     assert.match(await detail.innerText(),/Net weighted score difference .*\+2.205 · Higher for selected/);
     await page.setViewportSize({width:390,height:844});assert.ok(await table.evaluate(el=>el.getBoundingClientRect().right<=innerWidth&&el.scrollWidth<=el.clientWidth+1));
+    const picker=page.getByRole("combobox",{name:"Compare action scores with"});
+    await picker.selectOption({label:"B1 · Hold position"});
+    await detail.getByText(/^Your alternative — B1 · Hold position/).waitFor();
+    assert.match(await detail.innerText(),/Net weighted score difference/);
+    await picker.selectOption("");await detail.getByText(/^Most likely alternative/).waitFor();
     const bytes=await(await page.request.get(new URL(await page.locator("#replay").getAttribute("href"),base).href)).body();
     await archive(bytes,2);await ask("ok");assert.equal(requests.at(-1).method(),"POST");assert.match(await detail.innerText(),/\+2.205/);
     await live("scale_100",7,8);await ask("ok");
@@ -47,7 +52,7 @@ async function run(){
     assert.match(await detail.innerText(),/−3.439 · Higher for alternative/);
     await live("scale_0",0,2);await ask("ok");assert.match(await detail.innerText(),/0.000 · Equal/);
     assert.equal((await table.locator("tbody tr").allInnerTexts()).every(t=>t.includes("0.000")&&t.includes("Equal")),true);
-    await live("scale_100",1,6);await ask("only_action");assert.match(await detail.innerText(),/only legal action/);assert.ok(await table.count()===0);
+    await live("scale_100",1,6);await ask("only_action");assert.match(await detail.innerText(),/only legal action/);assert.ok(await table.count()===0);assert.ok(await picker.isHidden());
     await live("scale_100",11,2);
     await page.route("**/breakdown",route=>route.fulfill({status:503,json:{error:"Temporary service issue"}}),{times:1});
     await scores.click();await detail.getByRole("button",{name:"Retry score breakdown"}).click();await table.waitFor();

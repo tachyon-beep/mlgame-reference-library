@@ -628,8 +628,8 @@ function signedScore(value){
   const magnitude=Math.abs(value);
   return (value>0?"+":"−")+(magnitude<0.0005||magnitude>=1e6?magnitude.toExponential(2):magnitude.toFixed(3));
 }
-function displayBreakdown(data,pre){
-  const area=$("score-details");area.replaceChildren();
+function displayBreakdown(data,pre,explicit){
+  const area=$("score-output");area.replaceChildren();
   function paragraph(text){
     const row=document.createElement("p");row.textContent=text;area.append(row);
   }
@@ -639,7 +639,7 @@ function displayBreakdown(data,pre){
     return (f?.name??item.action.fighter)+" · "+describeAction(item.action,pre)+chance;
   }
   paragraph("Selected — "+describe(data.chosen));
-  if(data.alternative)paragraph("Most likely alternative — "+describe(data.alternative));
+  if(data.alternative)paragraph((explicit?"Your alternative — ":"Most likely alternative — ")+describe(data.alternative));
   const unavailable={
     only_action:"This was the only legal action.",
     unknown_model:"This recording has no policy weights or selection probabilities for this decision.",
@@ -682,32 +682,55 @@ function displayBreakdown(data,pre){
 function closeBreakdown(){
   breakdownRequest?.abort();breakdownRequest=null;
   $("score-toggle").setAttribute("aria-expanded","false");
-  $("score-details").hidden=true;$("score-details").replaceChildren();
+  $("score-details").hidden=true;$("score-output").replaceChildren();
+  $("score-pair").hidden=true;$("score-alternative").replaceChildren();
+}
+function showScoreAlternatives(frame,pre,data){
+  const picker=$("score-alternative");
+  if(picker.options.length||!data.alternative||!Array.isArray(frame.legal)||frame.legal.length<3)return;
+  const selected=actionKey(data.chosen.action),likely=actionKey(data.alternative.action);
+  const label=action=>(pre.fighters.find(f=>same(f.id,action.fighter))?.name??action.fighter)+" · "+describeAction(action,pre);
+  picker.add(new Option("Most likely · "+label(data.alternative.action),""));
+  frame.legal.forEach((action,slot)=>{
+    const key=actionKey(action);
+    if(key!==selected&&key!==likely)picker.add(new Option(label(action),String(slot)));
+  });
+  $("score-pair").hidden=picker.options.length<2;
 }
 async function loadBreakdown(){
   const frame=current(),sequence=match.index;
   if(!$("decisions").open||$("score-details").hidden||!frame?.event||breakdownRequest)return;
   stop();
   const pre=match.frames[sequence-1].state;
-  if(frame.scoreBreakdown){displayBreakdown(frame.scoreBreakdown,pre);return}
+  const slot=$("score-alternative").value;
+  if(slot===""&&frame.scoreBreakdown){
+    showScoreAlternatives(frame,pre,frame.scoreBreakdown);displayBreakdown(frame.scoreBreakdown,pre,false);return;
+  }
   const controller=breakdownRequest=new AbortController();
-  $("score-details").textContent="Loading scores…";
+  $("score-output").textContent="Loading scores…";
   try{
     const archived=match.imported;
     const source=archived?"/api/replays":"/api/matches/"+encodeURIComponent(match.id);
-    const data=await api(source+"/decisions/"+sequence+"/breakdown",archived?.source,
+    const suffix=slot===""?"":"?alternative_slot="+encodeURIComponent(slot);
+    const data=await api(source+"/decisions/"+sequence+"/breakdown"+suffix,archived?.source,
       AbortSignal.any([controller.signal,AbortSignal.timeout(60000)]));
     if(controller!==breakdownRequest||current()!==frame||$("score-details").hidden)return;
     if(data.sequence!==sequence||data.side!==frame.event.team||actionKey(data.chosen.action)!==actionKey(frame.event))
       throw new Error("Unexpected recorded decision");
-    frame.scoreBreakdown=data;displayBreakdown(data,pre);
+    if(slot!==""&&(!data.alternative||actionKey(data.alternative.action)!==actionKey(frame.legal[Number(slot)])))
+      throw new Error("Unexpected comparison action");
+    if(slot===""){frame.scoreBreakdown=data;showScoreAlternatives(frame,pre,data)}
+    displayBreakdown(data,pre,slot!=="");
   }catch(e){
     if(controller!==breakdownRequest||current()!==frame||$("score-details").hidden)return;
-    const area=$("score-details");area.textContent="Could not load scores. "+e.message+" ";
+    const area=$("score-output");area.textContent="Could not load scores. "+e.message+" ";
     const retry=document.createElement("button");retry.type="button";retry.className="secondary";
     retry.textContent="Retry score breakdown";retry.onclick=loadBreakdown;area.append(retry);
   }finally{if(breakdownRequest===controller)breakdownRequest=null}
 }
+$("score-alternative").onchange=()=>{
+  breakdownRequest?.abort();breakdownRequest=null;loadBreakdown();
+};
 $("score-toggle").onclick=()=>{
   if(!$("score-details").hidden){closeBreakdown();return}
   $("score-details").hidden=false;$("score-toggle").setAttribute("aria-expanded","true");loadBreakdown();

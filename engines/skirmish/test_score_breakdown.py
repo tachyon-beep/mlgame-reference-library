@@ -96,7 +96,23 @@ class ScoreBreakdownTests(unittest.TestCase):
             return handler.respond.call_args.args
 
         result, = request(live, f"/api/matches/{match.id}/decisions/2/breakdown")
+        live_path = f"/api/matches/{match.id}/decisions/2/breakdown"
         archive_path = "/api/replays/decisions/2/breakdown"
+        legal = match.history[1]["legal"]
+        i = next(i for i, a in enumerate(legal)
+                 if a not in (result["alternative"]["action"], result["chosen"]["action"]))
+        query = f"?alternative_slot={i}"
+        custom, = request(live, live_path + query)
+        self.assertEqual(custom, request(foreign, archive_path + query, match.replay())[0])
+        self.assertEqual(custom["alternative"], match.history[1]["choices"][i])
+        self.assertNotEqual(custom["gap"], result["gap"])
+        selected = legal.index(result["chosen"]["action"])
+        for raw in (str(selected), str(len(legal)), "-1", "1.5", "", "true", "1&alternative_slot=2", "%2B1"):
+            with self.subTest(query=raw):
+                bad = "?alternative_slot=" + raw
+                for error, status in (request(live,live_path+bad), request(foreign,archive_path+bad,match.replay())):
+                    self.assertEqual(status,400)
+                    self.assertIn("slot",error["error"].lower())
         self.assertEqual(request(foreign, archive_path, match.replay()), (result,))
         damaged = copy.deepcopy(match.replay())
         damaged["decisions"][-1]["event"]["round"] += 1
@@ -122,6 +138,13 @@ class ScoreBreakdownTests(unittest.TestCase):
         self.assertEqual(old_result["chosen"], {"action": legal[0], "probability": None})
         self.assertIsNone(old_result["alternative"])
         self.assertEqual(old_result["terms"], [])
+        legacy_pair = replay_breakdown(old, 1, alternative_slot=1)
+        self.assertEqual(legacy_pair["status"], "unknown_model")
+        self.assertEqual(legacy_pair["alternative"], {"action": legal[1], "probability": None})
+        with self.assertRaisesRegex(ValueError, "slot"):
+            replay_breakdown(old, 1, alternative_slot=0)
+        with self.assertRaisesRegex(ValueError, "slot"):
+            match.breakdown(47, alternative_slot=0)
 
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy required for the Gym actor")
     def test_verified_gym_contrast_agrees_with_integration_and_recorded_odds(self):
@@ -161,6 +184,14 @@ class ScoreBreakdownTests(unittest.TestCase):
                     self.assertAlmostEqual(terms[feature]["contribution"],numerical[i], places=13)
             self.assertTrue(any(t["contribution"] > 0 for t in terms.values()))
             self.assertTrue(any(t["contribution"] < 0 for t in terms.values()))
+        legal = match.history[7]["legal"]
+        slot = next(i for i,a in enumerate(legal) if a["kind"] == "hold")
+        custom = match.breakdown(8, alternative_slot=slot)
+        self.assertEqual(custom, replay_breakdown(replay, 8, alternative_slot=slot))
+        self.assertEqual(custom["method"], "integrated_gradients")
+        self.assertEqual(custom["alternative"]["action"], legal[slot])
+        self.assertAlmostEqual(custom["gap"], math.log(custom["chosen"]["probability"] /
+                                                       custom["alternative"]["probability"]), places=13)
         self.assertEqual(json.dumps(match.replay()),before)
 
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy required for the Gym actor")
@@ -223,6 +254,21 @@ class ScoreBreakdownTests(unittest.TestCase):
 
             def features(self, action):
                 return self.rows[action["target"]]
+
+        # The requested pair can be numerically unexplainable even when the default is usable.
+        game = Position([[0], [1], [-1000]])
+        game.feature_names = ["value"]
+        choices = distribution(game, [1.])
+        chosen = choices[1]["action"]
+        self.assertEqual(score_breakdown(game, [1.], chosen, choices, 1, 0, "test")["status"], "ok")
+        requested = score_breakdown(game, [1.], chosen, choices, 1, 0, "test", alternative_slot=2)
+        self.assertEqual(requested["status"], "numeric_limit")
+        self.assertEqual(requested["alternative"], choices[2])
+        for missing in (choices[:2], [choices[2], choices[1], choices[0]]):
+            with self.assertRaisesRegex(ValueError, "unavailable"):
+                score_breakdown(game, [1.], chosen, missing, 1, 0, "test", alternative_slot=2)
+        with self.assertRaisesRegex(ValueError, "slot"):
+            score_breakdown(game, [1.], chosen, choices, 1, 0, "test", alternative_slot=False)
 
         huge = sys.float_info.max
         for rows, weights, status in (

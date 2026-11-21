@@ -105,7 +105,12 @@
         <details id="decisions" hidden>
           <summary>Inspect decision</summary>
           <div id="breakdown"><button type="button" id="score-toggle" class="secondary" aria-controls="score-details" aria-expanded="false">How the actions scored</button>
-            <div id="score-details" aria-live="polite" hidden></div>
+            <div id="score-details" hidden>
+              <div id="score-pair" class="compare-controls" hidden>
+                <label for="score-alternative">Compare action scores with</label><select id="score-alternative"></select>
+              </div>
+              <div id="score-output" aria-live="polite"></div>
+            </div>
           </div>
           <div class="compare-controls" id="compare-controls" hidden>
             <label for="compare-policy">Compare policies here</label>
