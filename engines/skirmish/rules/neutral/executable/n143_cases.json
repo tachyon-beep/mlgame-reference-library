@@ -1,0 +1,2050 @@
+[
+  {
+    "rule": "m.market_chosen_upgrade",
+    "inputs": {
+      "role": "t.trainee",
+      "choice": "t.reflex",
+      "current": 4,
+      "base": 4,
+      "previous_purchases": 2,
+      "experience": 12,
+      "value": 80,
+      "advancements": 4
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.trainee",
+      "experience": 7,
+      "value": 90,
+      "advancements": 5,
+      "rating": "t.reflex",
+      "new_rating": 3,
+      "purchases_for_rating": 3
+    },
+    "pages": [
+      168,
+      169,
+      170
+    ]
+  },
+  {
+    "rule": "m.qualified_line_purchase",
+    "inputs": {
+      "campaign": "asset_control",
+      "profile_eligible": true,
+      "purchase": {
+        "choice": "t.reflex",
+        "current": 4,
+        "base": 4,
+        "previous_purchases": 2,
+        "experience": 12,
+        "value": 80,
+        "advancements": 4
+      }
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.line_member",
+      "experience": 3,
+      "value": 90,
+      "advancements": 5,
+      "rating": "t.reflex",
+      "new_rating": 3,
+      "purchases_for_rating": 3
+    },
+    "pages": [
+      143
+    ]
+  },
+  {
+    "rule": "m.qualified_line_purchase",
+    "inputs": {
+      "campaign": "two_market",
+      "profile_eligible": false,
+      "purchase": {
+        "choice": "t.reflex",
+        "current": 4,
+        "base": 4,
+        "previous_purchases": 2,
+        "experience": 12,
+        "value": 80,
+        "advancements": 4
+      }
+    },
+    "expected": {
+      "applied": false,
+      "use_rule": "m.line_upgrade_reset"
+    },
+    "pages": [
+      168,
+      169
+    ]
+  },
+  {
+    "rule": "m.qualified_line_purchase",
+    "inputs": {
+      "campaign": "two_market",
+      "profile_eligible": true,
+      "purchase": {
+        "choice": "specialist_to_deputy_plus_random_primary_skill"
+      }
+    },
+    "expected": {
+      "applied": false,
+      "reason": "promotion_requires_specialist"
+    },
+    "pages": [
+      168,
+      169
+    ]
+  },
+  {
+    "rule": "m.market_chosen_upgrade",
+    "inputs": {
+      "role": "t.deputy",
+      "choice": "random_primary_skill",
+      "group": "mobility",
+      "tier": "primary",
+      "owned": [
+        "skill.mobility.1"
+      ],
+      "unusable": [
+        "skill.mobility.2"
+      ],
+      "faces": [
+        2,
+        1,
+        3
+      ],
+      "experience": 12,
+      "value": 80,
+      "advancements": 4
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.deputy",
+      "experience": 6,
+      "value": 100,
+      "advancements": 5,
+      "skill": "skill.mobility.3",
+      "dice_used": 3,
+      "effects": [
+        "m.skill_avoid_wound"
+      ]
+    },
+    "pages": [
+      168,
+      169,
+      170
+    ]
+  },
+  {
+    "rule": "m.market_chosen_upgrade",
+    "inputs": {
+      "role": "t.specialist",
+      "choice": "specialist_to_deputy_plus_random_primary_skill",
+      "group": "mobility",
+      "tier": "primary",
+      "faces": [
+        2
+      ],
+      "experience": 12,
+      "value": 80,
+      "advancements": 4
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.deputy",
+      "experience": 0,
+      "value": 120,
+      "advancements": 5,
+      "skill": "skill.mobility.2",
+      "dice_used": 1,
+      "effects": [
+        "m.skill_climb"
+      ]
+    },
+    "pages": [
+      169,
+      170
+    ]
+  },
+  {
+    "rule": "m.specialist_access",
+    "inputs": {
+      "unit_role": "t.line_member"
+    },
+    "expected": {
+      "counts_as_line_member": true,
+      "equipment_role": "t.line_member",
+      "uses_chosen_advancements": false,
+      "skill_access_role": "t.line_member"
+    },
+    "pages": [
+      143,
+      169
+    ]
+  },
+  {
+    "rule": "m.specialist_access",
+    "inputs": {
+      "unit_role": "t.specialist"
+    },
+    "expected": {
+      "counts_as_line_member": true,
+      "equipment_role": "t.line_member",
+      "uses_chosen_advancements": true,
+      "skill_access_role": "t.specialist"
+    },
+    "pages": [
+      143,
+      169
+    ]
+  },
+  {
+    "rule": "m.campaign_absence_duration",
+    "inputs": {
+      "step": "injury",
+      "was_absent": false,
+      "new_absence": true
+    },
+    "expected": {
+      "absent": true,
+      "eligible_under_injury_rule": false,
+      "games_remaining": 1
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.campaign_absence_duration",
+    "inputs": {
+      "step": "injury",
+      "was_absent": true,
+      "new_absence": true
+    },
+    "expected": {
+      "absent": true,
+      "eligible_under_injury_rule": false,
+      "games_remaining": 1
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.campaign_absence_duration",
+    "inputs": {
+      "step": "intervening",
+      "was_absent": true,
+      "new_absence": false
+    },
+    "expected": {
+      "absent": true,
+      "eligible_under_injury_rule": false,
+      "games_remaining": 1
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.campaign_absence_duration",
+    "inputs": {
+      "step": "next_side_battle_wrap",
+      "was_absent": true,
+      "new_absence": false
+    },
+    "expected": {
+      "absent": false,
+      "eligible_under_injury_rule": true,
+      "games_remaining": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.campaign_line_upgrade",
+    "inputs": {
+      "experience": 8,
+      "value": 70,
+      "dice": [
+        1,
+        2
+      ],
+      "ratings": {
+        "t.contact_accuracy": 2,
+        "t.ranged_accuracy": 2
+      },
+      "base_ratings": {
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": 3
+      }
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.specialist",
+      "experience": 2,
+      "value": 70
+    },
+    "pages": [
+      143,
+      144
+    ]
+  },
+  {
+    "rule": "m.line_upgrade_reset",
+    "inputs": {
+      "experience": 8,
+      "value": 70,
+      "dice": [
+        1,
+        2
+      ],
+      "ratings": {
+        "t.contact_accuracy": 2,
+        "t.ranged_accuracy": 2
+      },
+      "base_ratings": {
+        "t.contact_accuracy": 3,
+        "t.ranged_accuracy": 3
+      }
+    },
+    "expected": {
+      "applied": true,
+      "role": "t.specialist",
+      "experience": 0,
+      "value": 70
+    },
+    "pages": [
+      169,
+      170
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 11,
+      "caused_by_attack_action": true,
+      "experience_die": 3
+    },
+    "expected": {
+      "result": 11,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 3,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 12,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 12,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 13,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 13,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 14,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 14,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 15,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 15,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 16,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 16,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 21,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 21,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 22,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 22,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 23,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 23,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 24,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 24,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 25,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 25,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 26,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 26,
+      "consequence": "no_lasting_effect",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 31,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 31,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 32,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 32,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 33,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 33,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 34,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 34,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 35,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 35,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 36,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 36,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 41,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 41,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 42,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 42,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 43,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 43,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 44,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 44,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 45,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 45,
+      "consequence": "t.campaign_absence",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 46,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 46,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.command",
+        "t.composure"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 51,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 51,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.reasoning",
+        "t.resolve"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 52,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 52,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.ranged_accuracy"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 53,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 53,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.contact_accuracy"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 54,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 54,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.movement_allowance"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 55,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 55,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.strength"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 56,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 56,
+      "consequence": "t.campaign_absence",
+      "worsen": [
+        "t.resistance"
+      ],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 61,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 61,
+      "consequence": "needs_critical_care",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 62,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 62,
+      "consequence": "needs_critical_care",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 63,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 63,
+      "consequence": "needs_critical_care",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 64,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 64,
+      "consequence": "needs_critical_care",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 65,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 65,
+      "consequence": "needs_critical_care",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_persistent_table",
+    "inputs": {
+      "result": 66,
+      "caused_by_attack_action": true
+    },
+    "expected": {
+      "result": 66,
+      "consequence": "permanent_removal",
+      "worsen": [],
+      "recipient_experience": 0,
+      "attacker_experience": 1
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_wrap_check",
+    "inputs": {
+      "incapacitated_at_end": true,
+      "die": 2
+    },
+    "expected": {
+      "new_casualty": true,
+      "persistent_rolls": 1
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_wrap_check",
+    "inputs": {
+      "incapacitated_at_end": true,
+      "die": 3
+    },
+    "expected": {
+      "new_casualty": false,
+      "persistent_rolls": 0
+    },
+    "pages": [
+      145,
+      171
+    ]
+  },
+  {
+    "rule": "m.market_injury_floors",
+    "inputs": {
+      "profile": {
+        "t.reserve_points": 1
+      },
+      "worsen": [
+        "t.reserve_points"
+      ],
+      "injury_result": 46
+    },
+    "expected": {
+      "profile": {
+        "t.reserve_points": 1
+      },
+      "mark_absence": true,
+      "value_change": 0,
+      "record_injury_code": 46
+    },
+    "pages": [
+      171
+    ]
+  },
+  {
+    "rule": "m.market_injury_floors",
+    "inputs": {
+      "profile": {
+        "t.attack_count": 3
+      },
+      "worsen": [
+        "t.attack_count"
+      ],
+      "injury_result": 46
+    },
+    "expected": {
+      "profile": {
+        "t.attack_count": 2
+      },
+      "mark_absence": true,
+      "value_change": 0,
+      "record_injury_code": 46
+    },
+    "pages": [
+      171
+    ]
+  },
+  {
+    "rule": "m.market_injury_floors",
+    "inputs": {
+      "profile": {
+        "t.reflex": 6
+      },
+      "worsen": [
+        "t.reflex"
+      ],
+      "injury_result": 46
+    },
+    "expected": {
+      "profile": {
+        "t.reflex": 6
+      },
+      "mark_absence": true,
+      "value_change": 0,
+      "record_injury_code": 46
+    },
+    "pages": [
+      171
+    ]
+  },
+  {
+    "rule": "m.market_injury_floors",
+    "inputs": {
+      "profile": {
+        "t.command": 11
+      },
+      "worsen": [
+        "t.command"
+      ],
+      "injury_result": 46
+    },
+    "expected": {
+      "profile": {
+        "t.command": 12
+      },
+      "mark_absence": true,
+      "value_change": 0,
+      "record_injury_code": 46
+    },
+    "pages": [
+      171
+    ]
+  },
+  {
+    "rule": "m.injury_critical_care",
+    "inputs": {
+      "escorted": true,
+      "phase": "ordinary",
+      "funds": 116,
+      "pay": true,
+      "fee_faces": [
+        4,
+        3
+      ],
+      "treatment_face": 1
+    },
+    "expected": {
+      "paid": 70,
+      "balance": 46,
+      "outcome": "dead"
+    },
+    "pages": [
+      145,
+      149,
+      171,
+      176
+    ]
+  },
+  {
+    "rule": "m.injury_critical_care",
+    "inputs": {
+      "escorted": true,
+      "phase": "ordinary",
+      "funds": 116,
+      "pay": true,
+      "fee_faces": [
+        4,
+        3
+      ],
+      "treatment_face": 2,
+      "injury_units_face": 4
+    },
+    "expected": {
+      "paid": 70,
+      "balance": 46,
+      "outcome": "apply_injury",
+      "injury_code": 54,
+      "injury": {
+        "result": 54,
+        "consequence": "t.campaign_absence",
+        "worsen": [
+          "t.movement_allowance"
+        ],
+        "recipient_experience": 0,
+        "attacker_experience": 0
+      }
+    },
+    "pages": [
+      145,
+      149,
+      171,
+      176
+    ]
+  },
+  {
+    "rule": "m.injury_critical_care",
+    "inputs": {
+      "escorted": true,
+      "phase": "ordinary",
+      "funds": 69,
+      "pay": true,
+      "fee_faces": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "outcome": "dead",
+      "paid": 0,
+      "balance": 69
+    },
+    "pages": [
+      145,
+      149,
+      171,
+      176
+    ]
+  },
+  {
+    "rule": "m.injury_critical_care",
+    "inputs": {
+      "escorted": true,
+      "phase": "late",
+      "funds": 116,
+      "pay": true,
+      "fee_faces": [
+        3
+      ],
+      "treatment_face": 6
+    },
+    "expected": {
+      "paid": 3,
+      "balance": 113,
+      "outcome": "absence_without_penalty"
+    },
+    "pages": [
+      201,
+      209,
+      210
+    ]
+  },
+  {
+    "rule": "m.market_custody_check",
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {
+        "a": [
+          12
+        ],
+        "b": [
+          31,
+          61
+        ]
+      },
+      "capture_bonus_hires": 2,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "request": "random_draw",
+      "pool": [
+        "a"
+      ],
+      "total": 11
+    },
+    "pages": [
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_check",
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {
+        "a": [
+          12
+        ],
+        "b": [
+          31,
+          61
+        ]
+      },
+      "capture_bonus_hires": 2,
+      "dice": [
+        3,
+        4
+      ],
+      "drawn_unit": "a"
+    },
+    "expected": {
+      "rolled": true,
+      "capture": "a",
+      "total": 11
+    },
+    "pages": [
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_check",
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {
+        "a": [
+          12
+        ],
+        "b": [
+          31,
+          61
+        ]
+      },
+      "capture_bonus_hires": 1,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "rolled": true,
+      "capture": null,
+      "total": 10
+    },
+    "pages": [
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_check",
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {
+        "b": [
+          66
+        ]
+      },
+      "capture_bonus_hires": 2,
+      "dice": [
+        3,
+        4
+      ],
+      "bound_enemy_ids": [
+        "c"
+      ],
+      "drawn_unit": "c"
+    },
+    "expected": {
+      "rolled": true,
+      "capture": "c",
+      "total": 11
+    },
+    "pages": [
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_check",
+    "inputs": {
+      "sole_side_present": true,
+      "removed": {
+        "a": [
+          65
+        ],
+        "b": [
+          66
+        ]
+      },
+      "capture_bonus_hires": 2,
+      "dice": [
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "rolled": true,
+      "capture": null,
+      "total": 11
+    },
+    "pages": [
+      172
+    ]
+  },
+  {
+    "rule": "m.custody_unavailability",
+    "inputs": {
+      "unit": "u",
+      "owner": "a",
+      "holder": "b"
+    },
+    "expected": {
+      "owner_unit_record": {
+        "unit": "u",
+        "held_by": "b"
+      },
+      "holder_inventory_entry": {
+        "unit": "u",
+        "owner": "a"
+      },
+      "battle_allowed_by_custody": false,
+      "post_battle_allowed_by_custody": false
+    },
+    "pages": [
+      146,
+      172
+    ]
+  },
+  {
+    "rule": "m.custody_unavailability",
+    "inputs": {
+      "unit": "u",
+      "owner": "a",
+      "holder": null
+    },
+    "expected": {
+      "owner_unit_record": {
+        "unit": "u",
+        "held_by": null
+      },
+      "holder_inventory_entry": null,
+      "battle_allowed_by_custody": true,
+      "post_battle_allowed_by_custody": true
+    },
+    "pages": [
+      146,
+      172
+    ]
+  },
+  {
+    "rule": "m.custody_rescue",
+    "inputs": {
+      "held": true,
+      "mode": "asset_control",
+      "owner_elects": true,
+      "matching_sides": true,
+      "captor_accepts": true
+    },
+    "expected": {
+      "replace_scenario": true,
+      "release": false,
+      "stake": "captive_only"
+    },
+    "pages": [
+      146,
+      148
+    ]
+  },
+  {
+    "rule": "m.custody_rescue",
+    "inputs": {
+      "held": true,
+      "mode": "asset_control",
+      "owner_elects": true,
+      "matching_sides": true,
+      "captor_accepts": false
+    },
+    "expected": {
+      "replace_scenario": false,
+      "release": true
+    },
+    "pages": [
+      146,
+      148
+    ]
+  },
+  {
+    "rule": "m.custody_rescue",
+    "inputs": {
+      "held": true,
+      "mode": "two_market",
+      "owner_elects": true,
+      "matching_sides": true,
+      "captor_accepts": true
+    },
+    "expected": {
+      "replace_scenario": true,
+      "release": false,
+      "stake": "captive_only"
+    },
+    "pages": [
+      172,
+      174
+    ]
+  },
+  {
+    "rule": "m.custody_rescue",
+    "inputs": {
+      "held": true,
+      "mode": "two_market",
+      "owner_elects": true,
+      "matching_sides": true,
+      "captor_accepts": false
+    },
+    "expected": {
+      "replace_scenario": false,
+      "release": true
+    },
+    "pages": [
+      172,
+      174
+    ]
+  },
+  {
+    "rule": "m.custody_exchange",
+    "inputs": {
+      "holder_accepts": true,
+      "owner_accepts": true,
+      "agreed_consideration": {
+        "currency": 10,
+        "item": "a"
+      },
+      "campaign": "two_market",
+      "holder_class": 1,
+      "owner_class": 1
+    },
+    "expected": {
+      "released_to_owner": true,
+      "transfer_agreed_consideration": {
+        "currency": 10,
+        "item": "a"
+      }
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.custody_exchange",
+    "inputs": {
+      "holder_accepts": true,
+      "owner_accepts": true,
+      "agreed_consideration": {
+        "currency": 10,
+        "item": "a"
+      },
+      "campaign": "two_market",
+      "holder_class": 2,
+      "owner_class": 1
+    },
+    "expected": {
+      "released_to_owner": true,
+      "transfer_agreed_consideration": {
+        "currency": 10,
+        "item": "a"
+      }
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.custody_exchange",
+    "inputs": {
+      "holder_accepts": true,
+      "owner_accepts": true,
+      "agreed_consideration": {
+        "currency": 10,
+        "item": "a"
+      },
+      "campaign": "two_market",
+      "holder_class": 1,
+      "owner_class": 2
+    },
+    "expected": {
+      "released_to_owner": false,
+      "transfer_agreed_consideration": null
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.custody_exchange",
+    "inputs": {
+      "holder_accepts": true,
+      "owner_accepts": true,
+      "agreed_consideration": {
+        "currency": 10,
+        "item": "a"
+      },
+      "campaign": "two_market",
+      "holder_class": 2,
+      "owner_class": 2
+    },
+    "expected": {
+      "released_to_owner": true,
+      "transfer_agreed_consideration": {
+        "currency": 10,
+        "item": "a"
+      }
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.custody_exchange",
+    "inputs": {
+      "holder_accepts": false,
+      "owner_accepts": true,
+      "agreed_consideration": {
+        "currency": 10,
+        "item": "a"
+      },
+      "campaign": "two_market",
+      "holder_class": 2,
+      "owner_class": 2
+    },
+    "expected": {
+      "released_to_owner": false,
+      "transfer_agreed_consideration": null
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_disposition",
+    "inputs": {
+      "holder_class": 1,
+      "captive_owner_class": 2,
+      "rescue_status": "declined",
+      "option": "bounty"
+    },
+    "expected": {
+      "permitted": true,
+      "result": "m.market_class_bounty"
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_disposition",
+    "inputs": {
+      "holder_class": 1,
+      "captive_owner_class": 2,
+      "rescue_status": "declined",
+      "option": "owner_trade",
+      "both_accept": true
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_disposition",
+    "inputs": {
+      "holder_class": 1,
+      "captive_owner_class": 2,
+      "rescue_status": "declined",
+      "option": "sacrifice"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_disposition",
+    "inputs": {
+      "holder_class": 2,
+      "captive_owner_class": 2,
+      "rescue_status": "declined",
+      "option": "sacrifice",
+      "sacrifice_eligible": true
+    },
+    "expected": {
+      "permitted": true,
+      "result": "sacrifice_captive"
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_disposition",
+    "inputs": {
+      "holder_class": 2,
+      "captive_owner_class": 2,
+      "rescue_status": "declined",
+      "option": "dispose"
+    },
+    "expected": {
+      "permitted": true,
+      "result": "dispose_of_captive"
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_disposition",
+    "inputs": {
+      "holder_class": 1,
+      "captive_owner_class": 2,
+      "rescue_status": "declined",
+      "option": "third_party_trade",
+      "recipient_class": 1
+    },
+    "expected": {
+      "unresolved": "decline_versus_failed_rescue_for_third_party"
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_disposition",
+    "inputs": {
+      "holder_class": 1,
+      "captive_owner_class": 2,
+      "rescue_status": "failed",
+      "option": "third_party_trade",
+      "recipient_class": 2
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_disposition",
+    "inputs": {
+      "holder_class": 2,
+      "captive_owner_class": 2,
+      "rescue_status": "failed",
+      "option": "third_party_trade",
+      "recipient_class": 2,
+      "both_accept": true
+    },
+    "expected": {
+      "permitted": true,
+      "result": "transfer_custody"
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_disposition",
+    "inputs": {
+      "holder_class": 1,
+      "captive_owner_class": 2,
+      "rescue_status": "declined",
+      "option": "third_party_trade",
+      "recipient_class": 1,
+      "both_accept": true,
+      "declined_third_party_reading": "allow_decline"
+    },
+    "expected": {
+      "permitted": true,
+      "result": "transfer_custody"
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_disposition",
+    "inputs": {
+      "holder_class": 1,
+      "captive_owner_class": 2,
+      "rescue_status": "declined",
+      "option": "third_party_trade",
+      "recipient_class": 1,
+      "both_accept": true,
+      "declined_third_party_reading": "require_failure"
+    },
+    "expected": {
+      "permitted": false
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_custody_disposition",
+    "inputs": {
+      "holder_class": 2,
+      "captive_owner_class": 2,
+      "rescue_status": "not_offered",
+      "option": "owner_trade",
+      "both_accept": true
+    },
+    "expected": {
+      "permitted": true,
+      "result": "release_to_owner"
+    },
+    "pages": [
+      163,
+      172
+    ]
+  },
+  {
+    "rule": "m.market_class_bounty",
+    "inputs": {
+      "holder_class": 1,
+      "opposing_class": 2,
+      "standing": 10,
+      "kind": "captive",
+      "rescue_opportunity": true,
+      "value": 75,
+      "faces": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "currency": 113,
+      "notify_owner_and_delete_captive": true
+    },
+    "pages": [
+      10,
+      172,
+      176,
+      179
+    ]
+  },
+  {
+    "rule": "m.market_class_bounty",
+    "inputs": {
+      "holder_class": 1,
+      "opposing_class": 2,
+      "standing": 20,
+      "kind": "captive",
+      "rescue_opportunity": true,
+      "value": 75,
+      "faces": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "currency": 150,
+      "notify_owner_and_delete_captive": true
+    },
+    "pages": [
+      10,
+      172,
+      176,
+      179
+    ]
+  },
+  {
+    "rule": "m.market_class_bounty",
+    "inputs": {
+      "holder_class": 1,
+      "opposing_class": 2,
+      "standing": 25,
+      "kind": "captive",
+      "rescue_opportunity": false,
+      "value": 75,
+      "faces": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "eligible": false
+    },
+    "pages": [
+      10,
+      172,
+      176,
+      179
+    ]
+  },
+  {
+    "rule": "m.market_class_bounty",
+    "inputs": {
+      "holder_class": 1,
+      "opposing_class": 2,
+      "standing": 9,
+      "kind": "immediate_death",
+      "rescue_opportunity": false,
+      "value": 75,
+      "faces": [
+        4,
+        3
+      ]
+    },
+    "expected": {
+      "eligible": true,
+      "currency": 70,
+      "notify_owner_and_delete_captive": false
+    },
+    "pages": [
+      10,
+      172,
+      176,
+      179
+    ]
+  },
+  {
+    "rule": "m.withdraw_elect_failure",
+    "inputs": {
+      "test_required": true,
+      "elect_failure": true
+    },
+    "expected": {
+      "failed_without_roll": true,
+      "must_roll": false
+    },
+    "pages": [
+      146,
+      172
+    ]
+  },
+  {
+    "rule": "m.withdraw_elect_failure",
+    "inputs": {
+      "test_required": false,
+      "elect_failure": true
+    },
+    "expected": {
+      "failed_without_roll": false,
+      "must_roll": false
+    },
+    "pages": [
+      146,
+      172
+    ]
+  },
+  {
+    "rule": "m.withdraw_elect_failure",
+    "inputs": {
+      "test_required": true,
+      "elect_failure": false
+    },
+    "expected": {
+      "failed_without_roll": false,
+      "must_roll": true
+    },
+    "pages": [
+      146,
+      172
+    ]
+  },
+  {
+    "rule": "m.withdraw_declare",
+    "inputs": {
+      "action_phase_start": true,
+      "side_failed": true,
+      "declare_flight": true,
+      "units": {
+        "1": "t.upright_free",
+        "2": "t.upright_engaged",
+        "3": "t.suppressed",
+        "4": "t.incapacitated"
+      }
+    },
+    "expected": {
+      "declared": true,
+      "immediate_flight": [
+        "1",
+        "3"
+      ],
+      "breakaway_check": [
+        "2"
+      ],
+      "remain_incapacitated": [
+        "4"
+      ]
+    },
+    "pages": [
+      146,
+      172
+    ]
+  },
+  {
+    "rule": "m.withdraw_contact",
+    "inputs": {
+      "engaged": true,
+      "withdrawal_declared": true,
+      "reflex": 4,
+      "face": 3
+    },
+    "expected": {
+      "checked": true,
+      "flees": false,
+      "posture": "t.incapacitated"
+    },
+    "pages": [
+      146,
+      172
+    ]
+  },
+  {
+    "rule": "m.withdraw_contact",
+    "inputs": {
+      "engaged": true,
+      "withdrawal_declared": true,
+      "reflex": 4,
+      "face": 4
+    },
+    "expected": {
+      "checked": true,
+      "flees": true,
+      "posture": null
+    },
+    "pages": [
+      146,
+      172
+    ]
+  },
+  {
+    "rule": "m.withdraw_close",
+    "inputs": {
+      "declared": true,
+      "remaining": {
+        "x": "t.incapacitated"
+      }
+    },
+    "expected": {
+      "ended": true,
+      "wrap_injury_checks": [
+        "x"
+      ]
+    },
+    "pages": [
+      146,
+      172
+    ]
+  },
+  {
+    "rule": "m.withdraw_close",
+    "inputs": {
+      "declared": true,
+      "remaining": {
+        "x": "t.upright_engaged"
+      }
+    },
+    "expected": {
+      "ended": false,
+      "wrap_injury_checks": []
+    },
+    "pages": [
+      146,
+      172
+    ]
+  }
+]

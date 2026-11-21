@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MODULES = ("rounds", "checks", "tables", "skills", "activation", "supply", "holdings", "impact", "progression",
-           "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence", "open_patrol", "open338", "open339", "open340", "holdout", "n345", "n347", "n349", "moving_cargo", "harvest", "n354", "n355", "n356", "leader_encounter", "crossing", "n358", "n361", "n363", "bridge", "series_selection", "witnessed", "n367", "n368", "n369", "recruitment", "supply_search", "n374", "n375", "n377", "offering", "multiplayer", "surrounded", "n383", "n385", "n388", "collapse", "retirement", "independent", "n396", "n398", "n401", "compensation", "general_cards", "n417", "later_cards", "n408", "n413", "n421", "roster_cards", "card_deck", "n426", "n429", "n316")
+           "scenarios", "lasting", "binding", "burning", "panic", "walled", "guarded", "ambush", "cachebattle", "disguise", "tilethird", "relic", "stealth", "open_presence", "open_patrol", "open338", "open339", "open340", "holdout", "n345", "n347", "n349", "moving_cargo", "harvest", "n354", "n355", "n356", "leader_encounter", "crossing", "n358", "n361", "n363", "bridge", "series_selection", "witnessed", "n367", "n368", "n369", "recruitment", "supply_search", "n374", "n375", "n377", "offering", "multiplayer", "surrounded", "n383", "n385", "n388", "collapse", "retirement", "independent", "n396", "n398", "n401", "compensation", "general_cards", "n417", "later_cards", "n408", "n413", "n421", "roster_cards", "card_deck", "n426", "n429", "n316", "territories", "enterprise_cycle", "n137", "n143", "enterprises")
 
 
 def registry():
@@ -53,6 +53,10 @@ def main():
     card_parser = sub.add_parser("card")
     card_parser.add_argument("page", type=int)
     card_parser.add_argument("row", type=int)
+    territory = sub.add_parser("territory")
+    territory.add_argument("suit", choices=("diamonds","spades"))
+    territory.add_argument("rank", type=int, choices=range(1,14))
+    territory.add_argument("--roster")
     sub.add_parser("coverage")
     sub.add_parser("replay")
     sub.add_parser("check")
@@ -67,6 +71,11 @@ def main():
         audits = {r["id"]: r for r in csv.DictReader(stream)}
     if args.command == "list":
         out = sorted(rules)
+    elif args.command == "territory":
+        row = entries["m.campaign_holding_card_key"]["parameters"]["by_suit"][args.suit][args.rank-1]
+        key = row["benefit_rule"]
+        out = {**row, "suit": args.suit, "pages": entries[key]["pages"],
+               "mechanic": entries[key], **rules[key](roster=args.roster)}
     elif args.command == "card":
         index = json.loads((HERE.parent / "tactical-cards.json").read_text())["cards"]
         card = next((row for row in index if (row["page"], row["row"]) == (args.page, args.row)), None)

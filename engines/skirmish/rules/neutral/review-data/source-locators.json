@@ -2686,8 +2686,77 @@
   "m.rolloff": {
     "10": "Re-rolling and Rolling Off"
   },
+  "m.roster_a_founding_prices": {
+    "96": "Gang Composition",
+    "98": "House Cawdor Equipment List"
+  },
+  "m.roster_assign_stock": {
+    "96": "Gang Composition"
+  },
+  "m.roster_b_founding_prices": {
+    "96": "Gang Composition",
+    "100": "House Delaque Equipment List"
+  },
+  "m.roster_c_founding_prices": {
+    "96": "Gang Composition",
+    "102": "House Escher Equipment List"
+  },
   "m.roster_custody_price_override": {
     "133": "Captured Fighters"
+  },
+  "m.roster_d_founding_prices": {
+    "96": "Gang Composition",
+    "104": "House Goliath Equipment List"
+  },
+  "m.roster_e_founding_prices": {
+    "96": "Gang Composition",
+    "106": "House Orlock Equipment List"
+  },
+  "m.roster_f_founding_prices": {
+    "96": "Gang Composition",
+    "108": "House Van Saar Equipment List"
+  },
+  "m.roster_record_members": {
+    "96": "House Gangs"
+  },
+  "m.roster_select_founders": {
+    "96": "House Gangs"
+  },
+  "m.roster_standard_a_profiles": {
+    "97": "House Cawdor Gangs — Fighters"
+  },
+  "m.roster_standard_a_skills": {
+    "98": "House Cawdor Skill Access"
+  },
+  "m.roster_standard_b_profiles": {
+    "99": "House Delaque Gangs — Fighters"
+  },
+  "m.roster_standard_b_skills": {
+    "100": "House Delaque Skill Access"
+  },
+  "m.roster_standard_c_profiles": {
+    "101": "House Escher Gangs — Fighters"
+  },
+  "m.roster_standard_c_skills": {
+    "102": "House Escher Skill Access"
+  },
+  "m.roster_standard_d_profiles": {
+    "103": "House Goliath Gangs — Fighters"
+  },
+  "m.roster_standard_d_skills": {
+    "104": "House Goliath Skill Access"
+  },
+  "m.roster_standard_e_profiles": {
+    "105": "House Orlock Gangs — Fighters"
+  },
+  "m.roster_standard_e_skills": {
+    "106": "House Orlock Skill Access"
+  },
+  "m.roster_standard_f_profiles": {
+    "107": "House Van Saar Gangs — Fighters"
+  },
+  "m.roster_standard_f_skills": {
+    "108": "House Van Saar Skill Access"
   },
   "m.roster_template_support_cap": {
     "133": "Hangers-on, Hired Guns and Dramatis Personae"
