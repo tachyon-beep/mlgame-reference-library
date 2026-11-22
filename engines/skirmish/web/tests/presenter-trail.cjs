@@ -53,12 +53,17 @@ async function run() {
     assert.match(await trail.innerText(),/B1 out of action · flat 3 · stairs 1 \| Last (?:move|crawl)/);
     // A1 has crossed the gate/stairwell edge three times, including a return.
     await picker.selectOption({label:"A1"});
-    assert.match(await trail.innerText(),/A1 · flat 7 · stairs 1 · ladder 1 \| Last crawl #61/);
+    assert.match(await trail.innerText(),/A1 pinned · flat 7 · stairs 1 · ladder 1 \| Last crawl #61/);
     const fits=await trail.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1);
     assert.ok(fits,"The full route summary wraps inside the 390px presenter");
     await picker.selectOption({label:"B1"});
     await page.locator("#present").click();await slider.fill("71");
     assert.doesNotMatch(await trail.innerText(),/out of action/);
+    await picker.selectOption({label:"A2"});
+    for(const [decision,label] of [[55,"A2 out of action"],[54,"A2 seriously injured"],[52,"A2"]]){
+      await slider.fill(String(decision));
+      assert.equal((await trail.innerText()).split(" · ")[0],label);
+    }
     console.log("Both live prediction presets retain their selected fighter’s last route in Presenter; Off, rewind and removal verified on phone and desktop.");
   }finally{await browser.close();}
 }

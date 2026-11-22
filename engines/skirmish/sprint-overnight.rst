@@ -27,6 +27,12 @@ finished ahead of Initial on outright wins in 253, tied in 219 and finished
 behind in 40. See the training-stage study for reproduction and other pairs.
 The publishing workflow for wiki checkpoint 04312a3 also completed successfully.
 
+To see what a fighter is doing between moves, choose Halfway, set the seed
+to 115205811371518 and deploy Reference west. Follow A2 with Movement
+trail. At decision 39 A2 is pinned at West barricade. By decision 41 the
+caption describes A1 holding position; the trail still names A2's current
+posture beside the last route. Rewind before the hit to see the status change.
+
 Earlier pause at John's request — 22 November, about 2:33 am Sydney
 -------------------------------------------------------------
 
