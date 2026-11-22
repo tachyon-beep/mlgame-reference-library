@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Skirmish | ML Game Reference Library</title>
+<style>:root{--ink:#202823;--green:#305448;--line:#c4cdc6;--paper:#fcfbf6;--quiet:#4d5a53;font-family:"Source Sans 3","Liberation Sans",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main,.bar{max-width:58rem;margin:auto;padding:0 3.5rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:1em;padding-top:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line);font-size:.86rem}.bar i{color:#829087;padding:0 .5em}.bar a{margin-left:1em}
+article{padding:2.25rem 0 5rem}p,li{font:1.07rem/1.56 "Source Serif 4","Liberation Serif",Georgia,serif}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.15em}a:hover{color:#142b22}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.cover{border-top:.65rem solid var(--green);border-bottom:1px solid var(--green);padding:1.1rem 0 1.3rem;margin-bottom:2.4rem}.series,.imprint,.number,.spec{font:600 .78rem/1.5 "IBM Plex Mono","Liberation Mono",monospace;letter-spacing:.07em}.series{display:flex;justify-content:space-between}.series span,.number,.spec{text-transform:uppercase;color:var(--green)}.titleblock{padding:5.6rem 0 4rem}.titleblock h1{font:normal clamp(4.4rem,10vw,7.2rem)/1 "Baskervville","Liberation Serif",Georgia,serif;letter-spacing:-.055em;margin:0}.titleblock p{font:1.35rem/1.3 "Source Sans 3",Arial,sans-serif;margin:.7rem 0}.imprint{display:flex;justify-content:space-between;gap:1em;font-size:.72rem;letter-spacing:0;font-weight:normal}
+.chapter{border-top:5px solid var(--green);padding-top:1.25rem}.chapter h1{font:normal 3.5rem/1.06 "Baskervville","Liberation Serif",Georgia,serif;letter-spacing:-.035em;max-width:18em;margin:1.15rem 0 2rem}.topics{font-size:.85rem;line-height:1.8;border-block:1px solid var(--line);padding:.9rem 0}
+h2{font:normal 2rem/1.15 "Baskervville","Liberation Serif",Georgia,serif;border-top:1px solid var(--green);padding-top:.65em;margin:2.1em 0 .6em}h3{font-size:1.2rem}.spec{border-left:4px solid var(--green);padding:.55em .9em;background:#e8ede7;margin:1.6em 0 .7em}h4{font-size:1.22rem;margin:1.6em 0 .65em}p strong{font:600 .92em/1.3 "Source Sans 3",Arial,sans-serif}.identifier,.refs{font:normal .82rem/1.55 "Source Sans 3",Arial,sans-serif;color:var(--quiet)}code{font-family:"IBM Plex Mono","Liberation Mono",monospace;overflow-wrap:anywhere}.identifier{border-bottom:1px solid var(--line);padding-bottom:1em}
+.table-wrap{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.37;font-variant-numeric:tabular-nums}td,th{padding:.42em .55em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#e8ede7;border-top:1px solid var(--green);font-weight:600}.wide{font-size:.79rem}tr:nth-child(even){background:#f4f5ef}
+@media(max-width:640px){main,.bar{padding-inline:1.1rem}.chapter h1{font-size:2.5rem}.titleblock{padding:4rem 0}.imprint{flex-direction:column}.bar a{margin-left:.6em}}
+@page{size:A4;margin:18mm 17mm 17mm;@top-left{content:"ML GAME   /   REFERENCE LIBRARY";font:8pt monospace;color:#45574a}@top-right{content:"Skirmish";font:italic 10pt serif}@bottom-right{content:counter(page);font:8pt monospace}}
+@page:first{@top-left{content:none}@top-right{content:none}@bottom-right{content:none}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:white;font-size:10.5pt}main{max-width:none;padding:0}.bar{display:none}article{padding:0;break-before:page}article:first-child{break-before:auto}.cover{height:247mm;display:flex;flex-direction:column;break-after:page;margin:0}.titleblock{margin:auto 0}.cover h1{font-size:74pt}.imprint{margin-bottom:5mm}.chapter h1{font-size:33pt}.topics{font-size:8pt}p,li{font-size:10.5pt;line-height:1.35;orphans:2;widows:2}h2,h3,h4,thead{break-after:avoid}h2{margin-top:1.3em}h4{margin-top:1.1em}p{margin:.55em 0}a{text-decoration:none}.table-wrap{overflow:visible}table{font-size:8.5pt;overflow-wrap:anywhere}.wide{font-size:7pt}td,th{padding:.27em .37em}tr{break-inside:avoid}.identifier,.refs{font-size:8pt}.identifier{margin-bottom:1em}.spec{margin-top:1em}}
+@media print{#contents h2{margin:1em 0 .3em;font-size:16pt}#contents li{line-height:1.3}#contents ul{padding-left:0;list-style:none}#contents li:has(.folio){display:flex;align-items:baseline;gap:.6em}#contents li:has(.folio):after{content:"";order:1;flex:1;border-bottom:1px dotted #b4bcb5}.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
+.series{align-items:baseline}.series strong{font:600 1.4rem/1.1 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:-.04em}
+@media print{:root{background:white}}
+</style></head><body><nav class="bar" aria-label="Book navigation"><b>ML Game <i>/</i> Skirmish</b><div><a href="ML%20Game%20-%20Skirmish.pdf">Download PDF</a> <a href="01-battle.html">Next</a></div></nav><main><article id="contents"><header class="cover"><div class="series"><strong>ML Game</strong> <span>Reference Library</span></div>
+    <div class="titleblock"><h1>Skirmish</h1><p>Standard Reference Rulebook</p></div>
+    <div class="imprint"><span>Reference edition for machine learning experiments</span>
+    <span>Source revision 7.03</span></div></header><p>Two or more participants control units on a measured battlefield. Each encounter defines the forces, the objective and the condition that ends play. Campaigns carry the result forward into the next game.</p>
+<p><strong>First battle.</strong> Start with the <a href="appendix-d-example.html">worked open-board encounter</a>. It supplies two crews, the board layout and an example that follows movement, attacks, recovery and withdrawal through to the verdict. For a campaign, choose the campaign framework before founding a roster.</p>
+<h2>Playing the open-board encounter</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>At the table</th>
+<th>Procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before round one</td>
+<td>Each side chooses ten eligible units and may choose two eligible general cards. Compare the starting crews’ values for extra draws. Set up the open board and deploy on opposite halves. <a href="06-encounters.html#m.presence_setup">Encounter setup</a> · <a href="06-encounters.html#m.deploy_halves">Deployment</a></td>
+</tr>
+<tr>
+<td>At the start of a round</td>
+<td>Determine priority, ready the units and resolve any required flight before the first activation. <a href="01-battle.html#m.round_order">Round order</a></td>
+</tr>
+<tr>
+<td>During activations</td>
+<td>The sides alternate selecting a ready unit. Spend its action allowance on actions legal for its posture and circumstances. Resolve one action before choosing the next. <a href="01-battle.html#m.alternate">Activation</a> · <a href="01-battle.html#m.action_budget">Action allowance</a></td>
+</tr>
+<tr>
+<td>When an opponent flees or becomes a casualty</td>
+<td>Score 3 for a commander, 2 for a deputy or 1 for another unit. Keep these points for campaign awards. The battle verdict depends on board presence. <a href="06-encounters.html#m.presence_points">Scoring</a></td>
+</tr>
+<tr>
+<td>At round end</td>
+<td>Resolve side morale, recovery and rally in order. Then check whether either side has any units still on the board. An incapacitated unit still counts as present. A sole remaining side wins. If both sides have emptied, the game is a draw. <a href="01-battle.html#m.round_order">Round closure</a> · <a href="06-encounters.html#m.presence_end">Ending test</a> · <a href="06-encounters.html#m.presence_result">Verdict</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Other encounters can replace crew selection, deployment, scoring or the ending test. Start with their own setup row in <a href="appendix-c-encounters.html">Appendix C</a>.</p>
+<h2>Chapters</h2>
+<ul>
+<li><a href="01-battle.html">Chapter I · Battle rules</a></li>
+<li><a href="02-rosters.html">Chapter II · Roster construction</a></li>
+<li><a href="03-campaigns.html">Chapter III · Campaign play and roster development</a></li>
+<li><a href="04-moderated-play.html">Chapter IV · Moderated play and campaign options</a></li>
+<li><a href="05-standalone.html">Chapter V · Standalone games and organized events</a></li>
+<li><a href="06-encounters.html">Chapter VI · Battlefields and encounters</a></li>
+<li><a href="07-independent-units.html">Chapter VII · Independent units and devices</a></li>
+<li><a href="08-tactical-cards.html">Chapter VIII · Tactical cards</a></li>
+<li><a href="09-historical.html">Chapter IX · Historical campaigns and encounters</a></li>
+<li><a href="10-edition.html">Chapter X · Edition and revision history</a></li>
+</ul>
+<h2>Appendices</h2>
+<ul>
+<li><a href="appendix-a-glossary.html">Appendix A · Glossary and relationships</a></li>
+<li><a href="appendix-b-lookups.html">Appendix B · Skill and card lookup tables</a></li>
+<li><a href="appendix-c-encounters.html">Appendix C · Encounter sequences</a></li>
+<li><a href="appendix-d-example.html">Appendix D · Worked battle</a></li>
+</ul>
+<h2>Reading a rule</h2>
+<p>Each topic opens with a discussion of the decisions at the table. Its specification gives the actor, timing, applicable conditions, checks, results and exceptions. Follow a related rule when the current procedure invokes it. A reference to an optional or historical rule applies only when the selected format uses it. Keep the source qualification with the rule when recording an experiment.</p>
+<p>The book uses the neutral corpus vocabulary and stable rule IDs. Page numbers refer to the verified source compilation, revision 7.03. In tables, a dash represents an explicitly empty value, a middle dot an absent field and ∅ an empty collection. Numeric zero is printed as 0.</p>
+</article></main></body></html>

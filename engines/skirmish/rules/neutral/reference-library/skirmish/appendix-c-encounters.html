@@ -1,0 +1,1915 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Appendix C · Encounter sequences | ML Game Reference Library</title>
+<style>:root{--ink:#202823;--green:#305448;--line:#c4cdc6;--paper:#fcfbf6;--quiet:#4d5a53;font-family:"Source Sans 3","Liberation Sans",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main,.bar{max-width:58rem;margin:auto;padding:0 3.5rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:1em;padding-top:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line);font-size:.86rem}.bar i{color:#829087;padding:0 .5em}.bar a{margin-left:1em}
+article{padding:2.25rem 0 5rem}p,li{font:1.07rem/1.56 "Source Serif 4","Liberation Serif",Georgia,serif}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.15em}a:hover{color:#142b22}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.cover{border-top:.65rem solid var(--green);border-bottom:1px solid var(--green);padding:1.1rem 0 1.3rem;margin-bottom:2.4rem}.series,.imprint,.number,.spec{font:600 .78rem/1.5 "IBM Plex Mono","Liberation Mono",monospace;letter-spacing:.07em}.series{display:flex;justify-content:space-between}.series span,.number,.spec{text-transform:uppercase;color:var(--green)}.titleblock{padding:5.6rem 0 4rem}.titleblock h1{font:normal clamp(4.4rem,10vw,7.2rem)/1 "Baskervville","Liberation Serif",Georgia,serif;letter-spacing:-.055em;margin:0}.titleblock p{font:1.35rem/1.3 "Source Sans 3",Arial,sans-serif;margin:.7rem 0}.imprint{display:flex;justify-content:space-between;gap:1em;font-size:.72rem;letter-spacing:0;font-weight:normal}
+.chapter{border-top:5px solid var(--green);padding-top:1.25rem}.chapter h1{font:normal 3.5rem/1.06 "Baskervville","Liberation Serif",Georgia,serif;letter-spacing:-.035em;max-width:18em;margin:1.15rem 0 2rem}.topics{font-size:.85rem;line-height:1.8;border-block:1px solid var(--line);padding:.9rem 0}
+h2{font:normal 2rem/1.15 "Baskervville","Liberation Serif",Georgia,serif;border-top:1px solid var(--green);padding-top:.65em;margin:2.1em 0 .6em}h3{font-size:1.2rem}.spec{border-left:4px solid var(--green);padding:.55em .9em;background:#e8ede7;margin:1.6em 0 .7em}h4{font-size:1.22rem;margin:1.6em 0 .65em}p strong{font:600 .92em/1.3 "Source Sans 3",Arial,sans-serif}.identifier,.refs{font:normal .82rem/1.55 "Source Sans 3",Arial,sans-serif;color:var(--quiet)}code{font-family:"IBM Plex Mono","Liberation Mono",monospace;overflow-wrap:anywhere}.identifier{border-bottom:1px solid var(--line);padding-bottom:1em}
+.table-wrap{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.37;font-variant-numeric:tabular-nums}td,th{padding:.42em .55em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#e8ede7;border-top:1px solid var(--green);font-weight:600}.wide{font-size:.79rem}tr:nth-child(even){background:#f4f5ef}
+@media(max-width:640px){main,.bar{padding-inline:1.1rem}.chapter h1{font-size:2.5rem}.titleblock{padding:4rem 0}.imprint{flex-direction:column}.bar a{margin-left:.6em}}
+@page{size:A4;margin:18mm 17mm 17mm;@top-left{content:"ML GAME   /   REFERENCE LIBRARY";font:8pt monospace;color:#45574a}@top-right{content:"Skirmish";font:italic 10pt serif}@bottom-right{content:counter(page);font:8pt monospace}}
+@page:first{@top-left{content:none}@top-right{content:none}@bottom-right{content:none}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:white;font-size:10.5pt}main{max-width:none;padding:0}.bar{display:none}article{padding:0;break-before:page}article:first-child{break-before:auto}.cover{height:247mm;display:flex;flex-direction:column;break-after:page;margin:0}.titleblock{margin:auto 0}.cover h1{font-size:74pt}.imprint{margin-bottom:5mm}.chapter h1{font-size:33pt}.topics{font-size:8pt}p,li{font-size:10.5pt;line-height:1.35;orphans:2;widows:2}h2,h3,h4,thead{break-after:avoid}h2{margin-top:1.3em}h4{margin-top:1.1em}p{margin:.55em 0}a{text-decoration:none}.table-wrap{overflow:visible}table{font-size:8.5pt;overflow-wrap:anywhere}.wide{font-size:7pt}td,th{padding:.27em .37em}tr{break-inside:avoid}.identifier,.refs{font-size:8pt}.identifier{margin-bottom:1em}.spec{margin-top:1em}}
+@media print{#contents h2{margin:1em 0 .3em;font-size:16pt}#contents li{line-height:1.3}#contents ul{padding-left:0;list-style:none}#contents li:has(.folio){display:flex;align-items:baseline;gap:.6em}#contents li:has(.folio):after{content:"";order:1;flex:1;border-bottom:1px dotted #b4bcb5}.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
+.series{align-items:baseline}.series strong{font:600 1.4rem/1.1 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:-.04em}
+@media print{:root{background:white}}
+</style></head><body><nav class="bar" aria-label="Book navigation"><b>ML Game <i>/</i> Skirmish</b><div><a href="index.html">Contents</a> <a href="appendix-b-lookups.html">Previous</a> <a href="appendix-d-example.html">Next</a></div></nav><main><article id="appendix-c-encounters"><header class="chapter"><div class="number">Appendix C</div><h1>Encounter sequences</h1></header><p>Select the agreed encounter and follow each row from left to right. During play, test the ending at its specified window. In a campaign, settle awards after establishing the verdict.</p>
+<h2 id="ranked-departures">Ranked departures</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.tile_ranked_setup">Select the board size and matching crews</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.tile_score">Score ranked opposing departures</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.tile_score_end">Compare points when a side empties</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.tile_ranked_income">Pay currency by encounter and point rank</a> · <a href="06-encounters.html#m.tile_ranked_experience">Award experience for participation and command</a> · <a href="06-encounters.html#m.tile_ranked_standing">Combine score, first meeting and morale standing awards</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Entry</th>
+<th>Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>ranked departures</td>
+</tr>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_income">Pay currency by encounter and point rank</a></td>
+<td>ranked departures</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 330</p>
+<h2 id="central-ambush">Central ambush</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.cross_ambush_setup">Set up a five-tile cross and select crews</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.cross_ambush_first_group">Place the first group of defenders</a> · <a href="06-encounters.html#m.cross_ambush_outer">Place the ambushing crew</a> · <a href="06-encounters.html#m.cross_ambush_later_group">Resolve placement for one remaining defender group</a> · <a href="06-encounters.html#m.cross_ambush_priority">Set opening priority from dispersed defenders</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.ambush_limit">Check first-round action capacity</a> · <a href="06-encounters.html#m.cross_ambush_points">Score opposing casualties in the central ambush</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.cross_ambush_end">Add the empty-side bonus and compare objective points</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.tile_ranked_income">Pay currency by encounter and point rank</a> · <a href="06-encounters.html#m.tile_ranked_experience">Award experience for participation and command</a> · <a href="06-encounters.html#m.tile_ranked_standing">Combine score, first meeting and morale standing awards</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Entry</th>
+<th>Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>central ambush</td>
+</tr>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_income">Pay currency by encounter and point rank</a></td>
+<td>central ambush</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 331</p>
+<h2 id="container-collection">Container collection</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.collection_layout">Build the seven-tile collection board</a> · <a href="06-encounters.html#m.collection_crew_cap">Determine the chosen crew limit</a> · <a href="06-encounters.html#m.collection_cards">Allocate the collection encounter’s cards</a> · <a href="06-encounters.html#m.collection_place_containers">Place collection objectives</a> · <a href="06-encounters.html#m.collection_deploy">Deploy from the two empty collection tiles</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.isolation_event">Resolve an isolated activation</a> · <a href="06-encounters.html#m.container_score">Score secured containers</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.container_end">End the collection scenario</a> · <a href="06-encounters.html#m.container_victory">Compare collections</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.collection_income">Pay for secured containers</a> · <a href="06-encounters.html#m.collection_experience">Award collection experience</a> · <a href="06-encounters.html#m.collection_standing">Award collection standing</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 332</p>
+<h2 id="variable-objective">Variable objective</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.tile_raider_setup">Choose and draw crews on a six-tile board</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.tile_raider_objective">Determine the attacking side’s additional objective</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.tile_raider_casualty_points">Score opposing casualties under the selected objective</a> · <a href="06-encounters.html#m.tile_raider_qualified_exit">Extract an individually qualified attacker</a> · <a href="06-encounters.html#m.defender_withdraw_override">Override defender morale in specified encounters</a> · <a href="06-encounters.html#m.tile_defender_reserves">Draw recurring defender reserves at the start of closure</a> · <a href="06-encounters.html#m.tile_defender_reentry">Place a defender reserve near an edge</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.cross_ambush_end">Add the empty-side bonus and compare objective points</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.tile_ranked_income">Pay currency by encounter and point rank</a> · <a href="06-encounters.html#m.tile_ranked_experience">Award experience for participation and command</a> · <a href="06-encounters.html#m.tile_ranked_standing">Combine score, first meeting and morale standing awards</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Entry</th>
+<th>Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>variable objective</td>
+</tr>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_income">Pay currency by encounter and point rank</a></td>
+<td>raider</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 333</p>
+<h2 id="defended-marker">Defended marker</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.relic_layout">Assemble the defended-marker board</a> · <a href="06-encounters.html#m.relic_crews">Choose attackers and sample the defender patrol</a> · <a href="06-encounters.html#m.relic_cards">Allocate the single-marker encounter hand</a> · <a href="06-encounters.html#m.relic_defender_deploy">Deploy patrol and defended marker</a> · <a href="06-encounters.html#m.relic_attacker_deploy">Deploy mutually supported attackers along the edges</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.relic_card_gate">Unlock defending tactical cards on alarm</a> · <a href="06-encounters.html#m.patrol_pool">Form the patrol pool</a> · <a href="06-encounters.html#m.border_objective">Disable an opposing local bonus</a> · <a href="06-encounters.html#m.tile_defender_reserves">Draw recurring defender reserves at the start of closure</a> · <a href="06-encounters.html#m.tile_defender_reentry">Place a defender reserve near an edge</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.relic_end">Resolve the single defended-marker encounter</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.relic_income">Pay both sides according to defended marker state</a> · <a href="06-encounters.html#m.relic_experience">Credit participation and qualify an unspecified command bonus</a> · <a href="06-encounters.html#m.relic_standing">Apply defended-marker standing changes</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 334, 335</p>
+<h2 id="guarded-supplies">Guarded supplies</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.guarded_setup">Prepare opposed crews on six tiles</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.guarded_place">Conceal the contents of five guarded containers</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.container_fixed">Reveal predetermined contents</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.guarded_result">Determine control of the guarded supplies</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.guarded_income">Pay per supply-bearing container</a> · <a href="06-encounters.html#m.guarded_experience">Award experience for the guarded encounter</a> · <a href="06-encounters.html#m.guarded_standing">Award standing for opened supplies and the hazard</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = guarded supplies</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 336</p>
+<h2 id="open-presence">Open presence</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.presence_setup">Set up the board-presence scenario</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.presence_points">Credit ranked enemy departures</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.presence_end">Test for an empty side</a> · <a href="06-encounters.html#m.presence_result">Determine the survivor result</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.presence_income">Pay encounter income</a> · <a href="06-encounters.html#m.presence_experience">Award participation and command experience</a> · <a href="06-encounters.html#m.presence_standing">Update standing after this scenario</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 337</p>
+<h2 id="container-raid">Container raid</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.raid_initial_crews">Select the crews for a four-object raid</a> · <a href="06-encounters.html#m.raid_roster_cards">Allocate raid cards using the two roster ratings</a> · <a href="06-encounters.html#m.raid_initial_placement">Place the four raid objects and deploy the crews</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.raid_claim">Claim designated containers</a> · <a href="06-encounters.html#m.raid_escape">Leave through the raid edge</a> · <a href="06-encounters.html#m.raid_increasing_reserve">Increase the defending reserve wave each round</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.raid_result">Resolve the raid and transfer currency</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.raid_experience">Award participation and objective experience</a> · <a href="06-encounters.html#m.raid_standing">Count claimed and remaining objectives for standing</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 338</p>
+<h2 id="open-ambush">Open ambush</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.open_ambush_terrain">Reserve the centre of an open board</a> · <a href="06-encounters.html#m.open_ambush_crews">Choose the attackers and draw the defenders</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.ambush_place">Set up a delayed defensive reserve</a> · <a href="06-encounters.html#m.ambush_start">Grant a first-round activation lead</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.ambush_limit">Check first-round action capacity</a> · <a href="06-encounters.html#m.open_ambush_escape">Extract a defender at a board edge</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.ambush_result">Compare defender losses with extractions</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.open_ambush_experience">Award participation and prevention of extraction</a> · <a href="06-encounters.html#m.open_ambush_standing">Compare losses and extractions for campaign standing</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = open ambush</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 339</p>
+<h2 id="opposed-markers">Opposed markers</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.border_crews">Draw two crews and reserve the remaining units</a> · <a href="06-encounters.html#m.border_opening_cards">Determine the initial tactical draw allowance</a> · <a href="06-encounters.html#m.border_centre_pair">Place one randomly drawn unit per side near the centre</a> · <a href="06-encounters.html#m.border_deploy_rest">Alternate remaining deployments before placing two markers</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.border_round_cards">Accumulate a tactical card after the opening round</a> · <a href="06-encounters.html#m.border_objective">Disable an opposing local bonus</a> · <a href="06-encounters.html#m.border_reserves">Alternate random arrivals in priority order</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.border_result">Resolve the two-objective border battle</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.border_income">Calculate two-marker campaign income</a> · <a href="06-encounters.html#m.border_experience">Award two-marker battle experience</a> · <a href="06-encounters.html#m.border_standing">Settle standing from meetings, markers and failed morale</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 340</p>
+<h2 id="structure-destruction">Structure destruction</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.sabotage_setup">Designate the structure and lay out the board</a> · <a href="06-encounters.html#m.relic_crews">Choose attackers and sample the defender patrol</a> · <a href="06-encounters.html#m.relic_cards">Allocate the single-marker encounter hand</a> · <a href="06-encounters.html#m.open_patrol_deploy">Deploy patrol first and attackers along the board edges</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.relic_card_gate">Unlock defending tactical cards on alarm</a> · <a href="06-encounters.html#m.sabotage_target">Damage the fixed raid target</a> · <a href="06-encounters.html#m.sabotage_escape">Extract after objective destruction</a> · <a href="06-encounters.html#m.alarm_reserves">Schedule defending reserves on alarm</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.sabotage_score">Check damage objective and attacker losses</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.sabotage_income">Pay for the structure outcome</a> · <a href="06-encounters.html#m.sabotage_experience">Distribute experience for the structure encounter</a> · <a href="06-encounters.html#m.sabotage_standing">Update standing for the structure encounter</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 341, 342</p>
+<h2 id="captive-release">Captive release</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.rescue_setup">Assign detained units and patrol</a> · <a href="06-encounters.html#m.relic_crews">Choose attackers and sample the defender patrol</a> · <a href="06-encounters.html#m.relic_cards">Allocate the single-marker encounter hand</a> · <a href="06-encounters.html#m.open_patrol_deploy">Deploy patrol first and attackers along the board edges</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.relic_card_gate">Unlock defending tactical cards on alarm</a> · <a href="06-encounters.html#m.rescue_assisted">Free an adjacent detainee</a> · <a href="06-encounters.html#m.rescue_self">Attempt unaided release</a> · <a href="06-encounters.html#m.rescue_return">Restore equipment and readiness after release</a> · <a href="06-encounters.html#m.rescue_escape">Extract released units and their rescuers</a> · <a href="06-encounters.html#m.alarm_reserves">Schedule defending reserves on alarm</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.rescue_result">Compare freed and extracted detainees</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.rescue_experience">Distribute experience for the release encounter</a> · <a href="06-encounters.html#m.rescue_standing">Update standing for the release encounter</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 343</p>
+<h2 id="central-defence">Central defence</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.holdout_configuration">Set the participants and special rule for central defence</a> · <a href="06-encounters.html#m.holdout_crews">Select attackers and sample the defending crew</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.holdout_deploy">Place defenders near the centre before placing attackers</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.holdout_recycle">Return an attacking casualty to its reserve pool</a> · <a href="06-encounters.html#m.holdout_wave">Schedule successive attacking reserves</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.holdout_result">Check board presence and the seventh-round defence</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.holdout_rewards">Pay currency and adjust standing by duration</a> · <a href="06-encounters.html#m.holdout_experience">Award participation and surviving-defender experience</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = central defence</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 344</p>
+<h2 id="central-exit">Central exit</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.central_exit_setup">Establish a central exit and draw crews</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.central_exit_container_place">Place spaced objects before crew deployment</a> · <a href="06-encounters.html#m.central_exit_deploy">Deploy the crews along opposite edges</a> · <a href="06-encounters.html#m.central_exit_moderator_entities">Introduce optional independent units near a contraction</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.central_exit_contraction">Decide whether the board contracts this round</a> · <a href="06-encounters.html#m.central_exit_tile_loss">Remove one outside tile on contraction</a> · <a href="06-encounters.html#m.central_exit_strip_loss">Remove opposing board strips on contraction</a> · <a href="06-encounters.html#m.central_exit_displacement">Test a unit caught in a vanishing area</a> · <a href="06-encounters.html#m.central_exit_departure">Leave through the central exit</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.central_exit_result">Resolve contraction, round-end presence and central-exit victory</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.central_exit_income">Pay for containers carried through the centre</a> · <a href="06-encounters.html#m.central_exit_experience">Award participation, escape and carrying experience</a> · <a href="06-encounters.html#m.central_exit_standing">Award standing for successful extraction</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = central exit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 345, 346</p>
+<h2 id="crowded-board">Crowded board</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.crowd_setup">Prepare two crews for an encounter with bystanders</a> · <a href="06-encounters.html#m.crowd_deploy_unit">Alternate deployment across the board</a> · <a href="06-encounters.html#m.crowd_deploy_bystander">Place the encountered population</a> · <a href="06-encounters.html#m.crowd_profile">Use the bystander profile in the crowd encounter</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.crowd_damage">Remove a bystander upon loss of its last reserve point</a> · <a href="06-encounters.html#m.crowd_triggers">Identify bystanders reacting to one resolved action</a> · <a href="06-encounters.html#m.crowd_reaction">Resolve a triggered bystander’s response</a> · <a href="06-encounters.html#m.crowd_drift">Move each bystander in the final phase</a> · <a href="06-encounters.html#m.crowd_extra_side">Allow an optional referee-controlled side to enter</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.crowd_result">End the encounter and test the surviving population</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.crowd_liability">Settle the penalty for one attributable bystander casualty</a> · <a href="06-encounters.html#m.crowd_experience">Award experience for participation and bystander outcomes</a> · <a href="06-encounters.html#m.crowd_standing">Award side standing for attendance and a qualifying victory</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 347, 348</p>
+<h2 id="narrow-approach">Narrow approach</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.narrow_approach_setup">Set up the narrow board and small crews</a> · <a href="06-encounters.html#m.narrow_approach_deploy">Deploy each crew as a group at a short edge</a> · <a href="06-encounters.html#m.narrow_moderator_roster">Assign the optional organizer force and nominated units</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.narrow_approach_test">Accumulate composure failures by unit and crew</a> · <a href="06-encounters.html#m.narrow_approach_move">Restrict approach movement before the trigger</a> · <a href="06-encounters.html#m.narrow_approach_trigger">Restore all on-board units to readiness</a> · <a href="06-encounters.html#m.narrow_reflex_check">Test reflex with the currently used item</a> · <a href="06-encounters.html#m.narrow_activation_order">Resolve the synchronized activation groups</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.narrow_survivor_result">Check round-end presence in the narrow encounter</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.narrow_income">Pay the winning side for enemy casualties</a> · <a href="06-encounters.html#m.narrow_experience">Reward participation and an unbroken approach record</a> · <a href="06-encounters.html#m.narrow_standing">Reward participation and the second side’s remaining composure margin</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 349</p>
+<h2 id="moving-cargo">Moving cargo</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.cargo_setup">Prepare an unobstructed route and deploy both crews</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.cargo_options">Select moderator and mounted-item permissions</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.cargo_move">Move the cargo transport before priority</a> · <a href="06-encounters.html#m.scenario_board_transport">Get onto or leave a scenario transport</a> · <a href="06-encounters.html#m.scenario_collect_transport_cargo">Take cargo from a moving objective</a> · <a href="06-encounters.html#m.defender_withdraw_override">Override defender morale in specified encounters</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.cargo_result">Resolve the moving transport encounter</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.cargo_income">Pay for cargo carried at battle end</a> · <a href="06-encounters.html#m.cargo_experience">Award campaign experience for cargo and interception</a> · <a href="06-encounters.html#m.cargo_standing">Reward cargo milestones for each participating side</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Entry</th>
+<th>Scenario</th>
+<th>Encounter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>moving cargo</td>
+<td>·</td>
+</tr>
+<tr>
+<td><a href="06-encounters.html#m.defender_withdraw_override">Override defender morale in specified encounters</a></td>
+<td>·</td>
+<td>moving objective</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 350, 351</p>
+<h2 id="resource-harvest">Resource harvest</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.harvest_setup">Select harvest crews and place deposits</a> · <a href="06-encounters.html#m.harvest_defences">Place optional patrols and fixed defences</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.harvest_card">Check whether a tactical card works</a> · <a href="06-encounters.html#m.scenario_harvest_deposit">Collect a resource from a deposit</a> · <a href="06-encounters.html#m.harvest_resistance">Test exposure after attempting a harvest</a> · <a href="06-encounters.html#m.scenario_harvest_exposure">Resolve exposure after a harvest attempt</a> · <a href="06-encounters.html#m.harvest_power">Draw the temporary ability from the encounter list</a> · <a href="06-encounters.html#m.harvest_displace">Resolve the encounter displacement ability</a> · <a href="01-battle.html#m.harvest_ranged_condition">Give a carried ranged item the burning property</a> · <a href="01-battle.html#m.harvest_action_cap">Limit nearby activations for the rest of this round</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.harvest_result">Compare retained harvest markers at battle end</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.harvest_store">Sell or store retained resources</a> · <a href="06-encounters.html#m.harvest_consume">Spend a retained resource bag during an activation</a> · <a href="06-encounters.html#m.harvest_experience">Award participation, resource and ability experience</a> · <a href="06-encounters.html#m.harvest_standing">Award standing for participation and harvest yield</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 352, 353</p>
+<h2 id="vault-entry">Vault entry</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.vault_setup">Prepare the board and choose the two crews</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.vault_markers">Place the controlled device and the entry door</a> · <a href="06-encounters.html#m.vault_profile">Apply the device ratings, loadout and suppression immunity</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.device_start">Take temporary control of an inactive device</a> · <a href="06-encounters.html#m.device_shutdown">Release the default device</a> · <a href="06-encounters.html#m.device_door">Open the extraction route</a> · <a href="06-encounters.html#m.vault_enter">Move a crew unit through the opened objective door</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.vault_end">Test the terminal condition and compare entries</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.vault_income">Pay for entries and eligible survivors after opponent withdrawal</a> · <a href="06-encounters.html#m.vault_experience">Award crew and device-removal experience</a> · <a href="06-encounters.html#m.vault_standing">Award attendance and a strict entry lead</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = vault entry</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 354</p>
+<h2 id="protected-unit">Protected unit</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.protected_setup">Prepare an encounter with a protected defender</a> · <a href="06-encounters.html#m.protected_crews">Select unequal crews and add one protected member</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.protected_profile">Assign the protected member its profile and equipment</a> · <a href="06-encounters.html#m.protected_moderator">Choose a moderator-controlled protection team</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.protected_extract">Attempt an increasingly likely extraction</a> · <a href="06-encounters.html#m.protected_reserves">Draw one attacking reserve from the second round onward</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.protected_result">End play on extraction, loss or an empty side</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.protected_income">Award currency for causing the protected objective outcome</a> · <a href="06-encounters.html#m.protected_experience">Credit participation and the individual causing removal</a> · <a href="06-encounters.html#m.protected_standing">Adjust standing for the objective and failed side morale</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = protected unit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 355</p>
+<h2 id="injured-search">Injured search</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.injured_search_setup">Assign roles and prepare the recovery encounter board</a> · <a href="06-encounters.html#m.injured_search_crews">Draw the injured member before the rest of the crews</a> · <a href="06-encounters.html#m.injured_search_cards">Assign tactical choices and draws in the recovery encounter</a> · <a href="06-encounters.html#m.injured_search_state">Place the injured objective and suspend ordinary recovery</a> · <a href="06-encounters.html#m.injured_search_profile">Use the standard independent unit profile</a> · <a href="06-encounters.html#m.injured_search_place">Place independent units after both crews</a> · <a href="06-encounters.html#m.injured_search_organizer">Apply optional organizer control, hidden markers or defending roster</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.injured_search_carry">Move a friendly unit together with the injured objective</a> · <a href="06-encounters.html#m.injured_search_exit">Allow the injured objective to leave at its own activation</a> · <a href="06-encounters.html#m.injured_search_moves">Alternate control of independent-unit movement</a> · <a href="06-encounters.html#m.injured_search_contact">Resolve an independent unit’s contact and retreat</a> · <a href="06-encounters.html#m.injured_search_reserves">Draw reserves for both sides starting in round two</a> · <a href="06-encounters.html#m.injured_search_reserve_position">Place each arrival clear of attacking units</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.injured_search_result">End the recovery encounter on objective removal, escape or absence</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.injured_search_experience">Award participation and the individual removal bonus</a> · <a href="06-encounters.html#m.injured_search_standing">Settle standing for retrieval, credited removal and morale</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 356, 357</p>
+<h2 id="concealed-unit">Concealed unit</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.infiltrator_setup">Prepare the concealed-unit encounter</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.infiltrator_profile">Instantiate the revealed independent unit</a> · <a href="06-encounters.html#m.infiltrator_organizer_force">Create the optional concealed-host force</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.infiltrator_reveal">Reveal a hidden independent unit</a> · <a href="06-encounters.html#m.infiltrator_encounter_injury">Use the encounter version of independent-unit injury and recovery</a> · <a href="06-encounters.html#m.infiltrator_directive">Assign the infiltrator’s objective</a> · <a href="06-encounters.html#m.infiltrator_attack">Execute an attack directive</a> · <a href="06-encounters.html#m.infiltrator_extract">Execute an exit directive</a> · <a href="06-encounters.html#m.infiltrator_host_reveal">Replace a removed host with another independent unit</a> · <a href="06-encounters.html#m.infiltrator_host_actions">Check attack permission at host activation</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.infiltrator_result">End the concealed-unit battle and identify the destroyer</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.infiltrator_income">Pay currency to the side delivering the finishing action</a> · <a href="06-encounters.html#m.infiltrator_experience">Award experience for participation and wounding the independent unit</a> · <a href="06-encounters.html#m.infiltrator_standing">Settle finishing-action standing and morale losses</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = concealed unit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 358, 359</p>
+<h2 id="designated-commander">Designated commander</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.leader_encounter_crews">Choose attackers and add a commander to the sampled defence</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.leader_encounter_placement">Place the commander and supporting units</a> · <a href="06-encounters.html#m.leader_encounter_moderator">Allow a moderator-built attacking crew</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.leader_encounter_opening">Assign opening priority and restrict defending actions</a> · <a href="06-encounters.html#m.leader_encounter_arrivals">Schedule the single reserve from round two</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.leader_encounter_ending">Check the commander’s condition at battle end</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.leader_encounter_experience">Award experience for participation and commander wounds</a> · <a href="06-encounters.html#m.leader_encounter_standing">Apply commander-based standing awards</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = designated commander</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 360</p>
+<h2 id="hazard-course">Hazard course</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.course_board">Assemble the five-tile course</a> · <a href="06-encounters.html#m.course_crews">Choose one crew and draw the other for the course</a> · <a href="06-encounters.html#m.course_deployment">Place the attackers first and assign opening priority</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.course_hidden_turn">Choose the defender’s off-board or activation option</a> · <a href="06-encounters.html#m.course_withdraw_gate">Open a loss-dependent withdrawal window</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.course_end">End the course and award the objective result</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.course_income">Pay ranked opposing casualties and optionally sell the prize</a> · <a href="06-encounters.html#m.course_experience">Award role-specific course experience</a> · <a href="06-encounters.html#m.course_standing">Award course participation and victory standing</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = hazard course</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 361, 362</p>
+<h2 id="emerging-target">Emerging target</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.hunt_setup">Draw crews and select compensation cards</a> · <a href="06-encounters.html#m.hunt_moderator">Control an independent target or use multiple roaming targets</a> · <a href="06-encounters.html#m.hunt_profile">Apply the primary or optional replacement profile</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.hunt_marker_injury">Place a proximity marker on a qualifying injury</a> · <a href="06-encounters.html#m.hunt_marker_target">Restrict shooting at an encounter marker</a> · <a href="06-encounters.html#m.hunt_emergence">Replace the sixth destroyed marker with the primary target</a> · <a href="06-encounters.html#m.hunt_behaviour">Resolve the primary target’s final-phase action</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.hunt_result">Determine victory from independent target removals</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.hunt_income">Pay the side credited with the primary target</a> · <a href="06-encounters.html#m.hunt_experience">Award participation, marker and target experience</a> · <a href="06-encounters.html#m.hunt_standing">Award standing for participation and a primary kill</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 363, 364</p>
+<h2 id="environment-crossing">Environment crossing</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.hostile_layout_option">Adapt the board to an optional environment</a> · <a href="06-encounters.html#m.crossing_setup">Set up a crossing with four extractable containers</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.event_expiry_override">Expire the environmental event</a> · <a href="06-encounters.html#m.edge_extract">Extract a unit and adjacent container</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.edge_extract_result">Compare escapes</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.crossing_income">Pay for containers taken off the board</a> · <a href="06-encounters.html#m.crossing_experience">Award participation and escape experience</a> · <a href="06-encounters.html#m.crossing_standing">Award standing for extracting at least half a crew</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = environment crossing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 365, 366</p>
+<h2 id="three-sites">Three sites</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.three_site_setup">Assign the three-site encounter roles and board</a> · <a href="06-encounters.html#m.three_site_crews">Select the attacking crew and sample the defending crew</a> · <a href="06-encounters.html#m.three_site_cards">Allow chosen tactical cards plus a crew-value adjustment</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.scenario_arm_timer">Arm a marked raid objective</a> · <a href="06-encounters.html#m.scenario_raid_timer_check">Advance or trigger an armed raid marker</a> · <a href="06-encounters.html#m.scenario_disarm_timer">Deactivate an armed raid objective</a> · <a href="06-encounters.html#m.three_site_terrain">Lower the activation threshold of working terrain</a> · <a href="06-encounters.html#m.three_site_reserves">Bring in defending reserves from round two</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.three_site_result">Resolve the three-site victory condition</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.three_site_income">Pay the successful defender</a> · <a href="06-encounters.html#m.three_site_experience">Credit participation in the three-site encounter</a> · <a href="06-encounters.html#m.three_site_standing">Settle standing according to the number of triggered sites</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 367</p>
+<h2 id="moving-platform">Moving platform</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.platform_board">Place a central platform and four surrounding objectives</a> · <a href="06-encounters.html#m.platform_crews">Choose two ten-unit crews and allocate cards</a> · <a href="06-encounters.html#m.platform_deployment">Place the defenders on the platform and attackers at a distance</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.platform_referee">Choose referee control of attackers or successive environments</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.platform_transition">Test whether the platform changes levels</a> · <a href="06-encounters.html#m.platform_rebuild">Replace the surroundings after a platform move</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.platform_end">End on defender absence or the ninth completed round</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.platform_income">Pay the winning defender for objectives aboard</a> · <a href="06-encounters.html#m.platform_experience">Award platform experience by role and timing</a> · <a href="06-encounters.html#m.platform_standing">Award standing according to the ending round</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = moving platform</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 368</p>
+<h2 id="spreading-area">Spreading area</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.spreading_area_setup">Prepare the spreading-area encounter and starting crews</a> · <a href="06-encounters.html#m.spreading_area_moderator">Replace area markers with destructible hazard terrain</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.spreading_area_coverage">Identify the area affected by a marker</a> · <a href="06-encounters.html#m.spreading_area_exposure">Test the persistent condition at activation boundaries</a> · <a href="06-encounters.html#m.spreading_area_restriction">Limit Move actions and remove severely incapacitated units</a> · <a href="06-encounters.html#m.spreading_area_sight">Limit sight through the affected area</a> · <a href="06-encounters.html#m.spreading_area_spread">Roll once for each existing area marker</a> · <a href="06-encounters.html#m.spreading_area_placement">Place a new marker in the indicated direction</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.spreading_area_result">Resolve two timing windows and compare remaining sides</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.spreading_area_experience">Award participation experience</a> · <a href="06-encounters.html#m.spreading_area_standing">Apply sole-side standing and morale adjustments</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 369</p>
+<h2 id="rotating-bridge">Rotating bridge</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.bridge_setup">Set the crews on opposite banks</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a> · <a href="06-encounters.html#m.bridge_moderated">Enable a defended crossing and pay for exits</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.scenario_debris_crossing">Cross the scenario river on floating terrain</a> · <a href="06-encounters.html#m.bridge_pivot">Rotate the bridge in the final phase</a> · <a href="06-encounters.html#m.bridge_end_fall">Test units near an end of the rotating bridge</a> · <a href="06-encounters.html#m.bridge_flight">Suspend ordinary flight checks on a disconnected bridge</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.bridge_result">Resolve bridge control or loss of board presence</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.bridge_income">Pay the side controlling the bridge</a> · <a href="06-encounters.html#m.bridge_experience">Award experience for crossing the river</a> · <a href="06-encounters.html#m.bridge_standing">Award standing for participation and bridge victory</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = rotating bridge</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 370, 371</p>
+<h2 id="witnessed-removal">Witnessed removal</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.campaign_encounter_select">Choose or roll a campaign-series encounter</a> · <a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.asymmetric_reserve">Schedule recurring attacking reserves</a> · <a href="06-encounters.html#m.witness_deploy">Place commanders before the remainder of both crews</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.witness_score">Score a witnessed opposing removal</a> · <a href="06-encounters.html#m.witness_escape">Credit an eligible defender leaving at the opposing edge</a> · <a href="06-encounters.html#m.witness_defender_score">Score casualty removals for the defender</a> · <a href="06-encounters.html#m.asymmetric_reserve">Schedule recurring attacking reserves</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.witness_result">Compare points after board presence drops to one side</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.witness_resources">Pay resources for casualties according to the campaign phase</a> · <a href="06-encounters.html#m.witness_experience">Award participant and defender-escape experience</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = witnessed removal</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 372, 373</p>
+<h2 id="quick-raid">Quick raid</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.centre_spot_setup">Assign roles, select the board and allocate tactical cards</a> · <a href="06-encounters.html#m.centre_spot_crews">Choose attackers and draw defenders for the centre-spotting encounter</a> · <a href="06-encounters.html#m.centre_spot_deploy">Deploy defenders centrally and attackers outside their exclusion distance</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.centre_spot_check">Test each eligible defender for one opening action</a> · <a href="06-encounters.html#m.centre_spot_exit">Attempt an unseen attacking-unit exit</a> · <a href="06-encounters.html#m.centre_spot_points">Award objective points for an opposing casualty</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.witness_result">Compare points after board presence drops to one side</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.witness_resources">Pay resources for casualties according to the campaign phase</a> · <a href="06-encounters.html#m.centre_spot_experience">Award participation and the defending unit’s commander-removal bonus</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = quick raid</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 374, 375</p>
+<h2 id="area-clearance">Area clearance</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.quarter_search_setup">Prepare four hidden objectives and unequal crews</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.quarter_search_declare">Commit units to area searches in place of activation</a> · <a href="06-encounters.html#m.quarter_search_reveal">Resolve searchers by area and priority</a> · <a href="06-encounters.html#m.quarter_search_recover">Recover a searched objective in the defending zone</a> · <a href="06-encounters.html#m.quarter_search_destroy">Destroy a contacted objective with assistance</a> · <a href="06-encounters.html#m.quarter_search_reserves">Draw one defending reserve each round from round two</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.quarter_search_result">Compare objective points when the search encounter ends</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.quarter_search_resources">Pay for objective outcomes according to campaign phase</a> · <a href="06-encounters.html#m.quarter_search_experience">Award participation and personal objective experience</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = area clearance</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 376, 377</p>
+<h2 id="bystander-collection">Bystander collection</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.guided_roles">Assign roles with a roster-category override</a> · <a href="06-encounters.html#m.guided_setup">Draw two small crews and set aside the other units</a> · <a href="06-encounters.html#m.guided_placement">Place twelve profileless bystander markers</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.guided_impact">Resolve a listed impact on a bystander marker</a> · <a href="06-encounters.html#m.guided_drift">Move isolated bystander markers in the final phase</a> · <a href="06-encounters.html#m.guided_action">Draw nearby markers toward a defending unit</a> · <a href="06-encounters.html#m.guided_extraction">Remove a guided marker for defender points</a> · <a href="06-encounters.html#m.guided_reserves">Draw one reinforcement for each side from round two</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.guided_end">End on marker depletion or a sole remaining side</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.guided_resources">Settle marker-related currency, rations and salvage</a> · <a href="06-encounters.html#m.guided_experience">Award participation experience in either campaign mode</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = bystander collection</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 378, 379</p>
+<h2 id="recruitment-contest">Recruitment contest</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.recruit_setup">Select four units on each side and agree on recruit profiles</a> · <a href="06-encounters.html#m.recruit_placement">Alternate twelve recruit placements</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.scenario_convert_bystander">Recruit or turn an unaffiliated scenario unit</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.recruit_result">Decide the recruitment contest by remaining presence</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.recruit_resources">Settle recruit control or late-phase casualties</a> · <a href="06-encounters.html#m.recruit_experience">Award experience for turning an opposing recruit</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = recruitment contest</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 380, 381</p>
+<h2 id="supply-search">Supply search</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.supply_search_setup">Choose variable crews and count search objects</a> · <a href="06-encounters.html#m.supply_search_placement">Alternate legal search-site placements</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.supply_search_action">Search a site once and remove it</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.supply_search_result">Compare search points when sites or opposing presence run out</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.supply_search_settlement">Pay search points in currency or salvage entitlements</a> · <a href="06-encounters.html#m.spreading_area_experience">Award participation experience</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = supply search</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 382</p>
+<h2 id="timed-release">Timed release</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.guided_roles">Assign roles with a roster-category override</a> · <a href="06-encounters.html#m.timed_release_setup">Prepare the timed release encounter</a> · <a href="06-encounters.html#m.timed_release_crews">Select rescue crews and set aside the defending reserves</a> · <a href="06-encounters.html#m.timed_release_deploy">Place the detainee before the crews and initialize the clock</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.timed_release_clock">Pause or decrement the detainee clock</a> · <a href="06-encounters.html#m.timed_release_terminal">Resolve the expired counter and growing test pool</a> · <a href="06-encounters.html#m.timed_release_free">Release the detainee at the start of an adjacent activation</a> · <a href="06-encounters.html#m.timed_release_flight">Move the ordinary released detainee toward an edge</a> · <a href="06-encounters.html#m.timed_release_roster">Apply the optional captured-roster recovery variant</a> · <a href="06-encounters.html#m.quarter_search_reserves">Draw one defending reserve each round from round two</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.timed_release_result">Resolve the timed release ending</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.timed_release_roster">Apply the optional captured-roster recovery variant</a> · <a href="06-encounters.html#m.timed_release_resources">Pay custody-outcome currency or late-phase supplies</a> · <a href="06-encounters.html#m.timed_release_experience">Credit participation and personal release</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = timed release</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 383, 384</p>
+<h2 id="landmark-control">Landmark control</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.landmark_contest_setup">Choose crews and deploy the attacker first</a> · <a href="06-encounters.html#m.landmark_contest_place">Place three defendable control sites</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.landmark_contest_capture">Capture a site permanently by local numerical superiority</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.landmark_contest_result">End play by site capture, round limit or board presence</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.landmark_contest_resources">Settle resources for site control by campaign phase</a> · <a href="06-encounters.html#m.landmark_contest_experience">Award experience for participation and contributing to a capture</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = landmark control</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 385</p>
+<h2 id="corridor-pursuit">Corridor pursuit</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.cross_ambush_roles">Assign attacker and defender by play mode</a> · <a href="06-encounters.html#m.rolling_board_setup">Prepare a traversable six-tile pursuit board</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.rolling_board_advance">Replace the rear tile row when defenders approach the front</a> · <a href="06-encounters.html#m.rolling_board_wave">Enter attackers in staged waves and allow recycling</a> · <a href="06-encounters.html#m.rolling_board_arrival">Place arriving attackers against a legal board edge</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.rolling_board_result">Resolve the round cap and sole-side ending in a delayed-entry encounter</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.rolling_board_resources">Award late-phase rations and optional victory salvage</a> · <a href="06-encounters.html#m.rolling_board_experience">Award participation and role-specific individual bonuses</a> · <a href="06-encounters.html#m.rolling_board_standing">Award pursuit standing to the victorious side</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = corridor pursuit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 386, 387</p>
+<h2 id="breach-creation">Breach creation</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.counter_roles">Assign the designated roster to defence</a> · <a href="06-encounters.html#m.counter_setup">Select asymmetric ten-unit crews</a> · <a href="06-encounters.html#m.counter_deployment">Deploy defenders centrally and attackers along edges</a> · <a href="06-encounters.html#m.counter_designation">Designate a defending unit to generate progress</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.counter_designation">Designate a defending unit to generate progress</a> · <a href="06-encounters.html#m.counter_table">Advance the counter and resolve a cumulative event table</a> · <a href="06-encounters.html#m.counter_host">Select the unit receiving the host effect</a> · <a href="06-encounters.html#m.counter_terminal_check">Resolve terminal checks for all attackers</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.counter_end">Award the counter finish or sole presence at round start</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.counter_compulsory_resources">Settle late-phase rations and salvage</a> · <a href="06-encounters.html#m.counter_compulsory_experience">Award participation, survival and special-removal experience</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = breach creation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 388, 389</p>
+<h2 id="offering-contest">Offering contest</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.guided_roles">Assign roles with a roster-category override</a> · <a href="06-encounters.html#m.offering_setup">Select a fixed attack crew and reserve the remaining defenders</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.scenario_retain_casualty">Leave a removed unit available as an objective</a> · <a href="06-encounters.html#m.scenario_drag_casualty">Move a retained casualty with the acting unit</a> · <a href="06-encounters.html#m.scenario_score_casualty">Score from contact with a retained casualty</a> · <a href="06-encounters.html#m.offering_reserve">Bring in a random defender from round two onward</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.offering_result">Separate the round boundary that ends play from the boundary that awards victory</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.offering_resources">Settle late-phase casualty rations and optional victory salvage</a> · <a href="06-encounters.html#m.offering_experience">Credit participation and successful token generation</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = offering contest</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 390</p>
+<h2 id="close-engagement">Close engagement</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.compulsory_setup">Draw crews for the compulsory-movement encounter</a> · <a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.compulsory_activation">Check compulsory movement at unit activation</a> · <a href="06-encounters.html#m.compulsory_ranged">Apply the ranged penalty and check a declared ranged action</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.compulsory_end">Award sole board presence at round start</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.counter_compulsory_resources">Settle late-phase rations and salvage</a> · <a href="06-encounters.html#m.counter_compulsory_experience">Award participation, survival and special-removal experience</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.tile_ranked_cards">Allocate cards by encounter role and crew value</a></td>
+<td>scenario = close engagement</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 391</p>
+<h2 id="commander-meeting">Commander meeting</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.conference_setup">Start with one commander ready per crew</a> · <a href="06-encounters.html#m.conference_deploy">Deploy all commanders before other meeting participants</a> · <a href="06-encounters.html#m.multiplayer_moderator">Select encounter-specific moderator interventions</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.parley_alert">Alert nearby inactive units</a> · <a href="06-encounters.html#m.parley_reposition">Move an unaware unit</a> · <a href="06-encounters.html#m.multiplayer_moderator">Select encounter-specific moderator interventions</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.conference_result">Test sole board presence and the remaining commander</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.conference_experience">Pay participation, casualty and last-commander experience</a> · <a href="06-encounters.html#m.conference_standing">Award attendance and commander-related standing</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.multiplayer_moderator">Select encounter-specific moderator interventions</a></td>
+<td>encounter = conference</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 392</p>
+<h2 id="deputy-contest">Deputy contest</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.arena_setup">Field one deputy from each side</a> · <a href="06-encounters.html#m.multiplayer_moderator">Select encounter-specific moderator interventions</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.arena_injury">Replace two injury-die outcomes in the deputy contest</a> · <a href="06-encounters.html#m.arena_item">Lift equipment restrictions in three round bands</a> · <a href="06-encounters.html#m.multiplayer_moderator">Select encounter-specific moderator interventions</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.arena_result">End immediately for one remaining deputy or later for none</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.arena_awards">Settle currency, experience and standing for the deputy contest</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Encounter-specific settings</strong></p>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="06-encounters.html#m.multiplayer_moderator">Select encounter-specific moderator interventions</a></td>
+<td>encounter = arena</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 393</p>
+<h2 id="surrounded-groups">Surrounded groups</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.multiparticipant_setup_option">Adjust multiplayer setup for unequal roster strength</a> · <a href="06-encounters.html#m.surrounded_setup">Deal small crews and count the independent units</a> · <a href="06-encounters.html#m.surrounded_placement">Use centre and edge placement bands in sequence</a> · <a href="06-encounters.html#m.surrounded_cards">Assign lowest-value draws and identify the referenced defender</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.external_schedule">Activate independent units in rotation</a> · <a href="06-encounters.html#m.external_pursuit">Resolve compulsory pursuit</a> · <a href="06-encounters.html#m.surrounded_arrivals">Add a fresh group before independent activations</a> · <a href="06-encounters.html#m.surrounded_placement">Use centre and edge placement bands in sequence</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.external_end">End the timed survival scenario</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.offering_resources">Settle late-phase casualty rations and optional victory salvage</a> · <a href="06-encounters.html#m.surrounded_experience">Pay additional experience to units still present</a> · <a href="06-encounters.html#m.surrounded_standing">Award standing separately to each side still present</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 394, 395, 396</p>
+<h2 id="transferred-host">Transferred host</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.transfer_encounter_setup">Deal the host-transfer crews and prepare the board</a> · <a href="06-encounters.html#m.transfer_encounter_cards">Assign selected cards and the lowest-rating bonus</a> · <a href="06-encounters.html#m.transfer_initial_host">Privately identify the initial host</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.transfer_first_manifestation">Reveal or transfer the host effect at a final phase</a> · <a href="06-encounters.html#m.manifested_host_profile">Apply the transferable host profile</a> · <a href="06-encounters.html#m.manifested_host_exit">Transfer or remove an occupying entity</a> · <a href="06-encounters.html#m.transfer_participant_score">Credit the controlling participant for enemy removals and credit removal of the entity</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.transfer_result">Close the battle and break point ties by board presence</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.offering_resources">Settle late-phase casualty rations and optional victory salvage</a> · <a href="06-encounters.html#m.transfer_experience">Pay individual host-encounter experience</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 396, 397</p>
+<h2 id="lowest-cost-crew">Lowest cost crew</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.temporary_arms_crew">Select the three least expensive eligible units</a> · <a href="06-encounters.html#m.temporary_arms_setup">Set up the board and draw cards for low-rated crews</a> · <a href="06-encounters.html#m.temporary_arms_kit">Store normal equipment and temporarily grant three skills</a> · <a href="06-encounters.html#m.temporary_arms_sites">Alternate placement of two equipment sites per participant</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.temporary_arms_pickup">Use a once-per-activation action to collect an item</a> · <a href="06-encounters.html#m.temporary_arms_table">Determine a retrieved item and its allowed profiles</a> · <a href="06-encounters.html#m.temporary_arms_supply">Apply automatic supply failure after using retrieved equipment</a> · <a href="06-encounters.html#m.temporary_arms_drop">Leave a recorded item where its carrier is removed</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.temporary_arms_result">Determine the last side present or apply campaign affiliation</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.temporary_arms_sale">Sell the temporary items as one campaign reward</a> · <a href="06-encounters.html#m.temporary_arms_experience">Award experience for participation and end presence</a> · <a href="06-encounters.html#m.offering_resources">Settle late-phase casualty rations and optional victory salvage</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 398, 399</p>
+<h2 id="structure-collapse">Structure collapse</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.collapse_setup">Place the shared structure and select six per side</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.structure_damage">Attack the central structure</a> · <a href="06-encounters.html#m.structure_shock">Test all units after structural damage</a> · <a href="06-encounters.html#m.collapse_expand">Advance the impassable area</a> · <a href="06-encounters.html#m.collapse_escape">Allow edge escape after structural destruction</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.collapse_end">Stop the collapse scenario</a> · <a href="06-encounters.html#m.collapse_victory">Compare escape counts and damage</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.offering_resources">Settle late-phase casualty rations and optional victory salvage</a> · <a href="06-encounters.html#m.collapse_experience">Award individual damage and escape experience</a> · <a href="06-encounters.html#m.collapse_standing">Combine victory, escape and morale standing changes</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 400</p>
+<h2 id="advance-units">Advance units</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.single_scout_setup">Choose one eligible scout and hold the rest in reserve</a> · <a href="06-encounters.html#m.single_scout_entry">Place and optionally activate a scout</a> · <a href="06-encounters.html#m.single_scout_cards">Allocate scout encounter cards by lowest crew rating</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.single_scout_reserve">Bring a reinforcement to a concealed friendly position</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.single_scout_end">Finish the tenth round or stop for sole presence and compare sides</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.offering_resources">Settle late-phase casualty rations and optional victory salvage</a> · <a href="06-encounters.html#m.guided_experience">Award participation experience in either campaign mode</a> · <a href="06-encounters.html#m.witness_standing">Award victory standing and apply the morale penalty</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 401</p>
+<h2 id="terminal-evacuation">Terminal evacuation</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.final_transport_setup">Prepare crews, board and cards for the departing transport</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.final_transport_round">Apply cumulative round hazards and temporary bonuses</a> · <a href="06-encounters.html#m.final_transport_burst">Apply the fixed host effect around a casualty</a> · <a href="06-encounters.html#m.final_transport_host">Keep each host effect fixed until removed</a> · <a href="06-encounters.html#m.final_transport_arrive">Test for arrival and position the transport entrance</a> · <a href="06-encounters.html#m.final_transport_transfer">Embark or disembark a unit in contact with the entrance</a> · <a href="06-encounters.html#m.final_transport_control">Determine who controls the departure choice</a> · <a href="06-encounters.html#m.final_transport_depart">Attempt launch with one passenger</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.final_transport_end">End for departure or one side left on the board</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.offering_resources">Settle late-phase casualty rations and optional victory salvage</a> · <a href="06-encounters.html#m.final_transport_experience">Award transport arrival and entity-removal experience</a> · <a href="06-encounters.html#m.final_transport_standing">Award standing for victory and transport presence</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 402, 403</p>
+<h2 id="roster-retirement">Roster retirement</h2>
+<div class="table-wrap"><table class="ordinary">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Procedures in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><a href="06-encounters.html#m.exit_setup">Build the retirement encounter crews</a> · <a href="06-encounters.html#m.exit_layout">Build an enclosed transport area across a twelve-inch approach</a> · <a href="06-encounters.html#m.exit_deployment">Place defending observers before the retiring crew</a> · <a href="06-encounters.html#m.exit_defender_options">Assemble the defending side against a retiring roster</a></td>
+</tr>
+<tr>
+<td>During play</td>
+<td><a href="06-encounters.html#m.exit_gates">Set and operate the transport gates</a> · <a href="06-encounters.html#m.exit_arrivals">Bring defender reserves on from round three</a> · <a href="06-encounters.html#m.exit_board">Add a unit to the transport manifest</a> · <a href="06-encounters.html#m.exit_start_transport">Attempt launch authorization</a> · <a href="06-encounters.html#m.exit_deadline">Advance the closure deadline</a></td>
+</tr>
+<tr>
+<td>Ending</td>
+<td><a href="06-encounters.html#m.exit_final_result">Close the retirement campaign</a></td>
+</tr>
+<tr>
+<td>Campaign awards</td>
+<td><a href="06-encounters.html#m.exit_final_result">Close the retirement campaign</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Source pp. 404, 405</p>
+</article></main></body></html>
