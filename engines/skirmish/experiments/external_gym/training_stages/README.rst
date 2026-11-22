@@ -110,3 +110,33 @@ one. Both scored four points if each draw earns half a point.
 Recalculate all six rows with Python's standard library::
 
     python3 experiments/external_gym/training_stages/short_series.py
+
+How soon can you see the policies choose differently?
+-----------------------------------------------------
+
+For each stage pair, Match series played 64 fresh consecutive seeds starting
+at 3965290000, with the fixed player in both deployments. On all 128
+matched openings in each row the opponents eventually chose different
+actions. Decision numbers count both teams. The counts below describe this
+sample of games and measure the first change in sampled action.
+
+==================  ===============  =============  ==================
+Pair                Median decision  By decision 5  Before decision 22
+==================  ===============  =============  ==================
+Initial vs Halfway               11             37                 103
+Halfway vs Final                 20             15                  68
+Initial vs Final                  9             40                 111
+==================  ===============  =============  ==================
+
+For a quick presentation, open Match series with Initial and Trained at
+seed 3965290000. Expand **First different decisions**. With Reference west,
+Initial held with B1 at decision 9; Trained walked B1 to East stairwell.
+With Reference east, the first difference came at decision 18: A1 walked
+to West gate under Initial and to West barricade under Trained. To show
+the action live, follow **Inspect decision** under the appropriate stage.
+For a blind audience prediction, use the separate **Compare training
+stages** walkthrough: the series table reveals the moves.
+
+Reproduce using NumPy from the checkout root::
+
+    python3 -m experiments.external_gym.training_stages.opening_decisions
