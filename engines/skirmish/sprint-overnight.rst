@@ -3,6 +3,33 @@ Overnight developer demo sprint
 
 Saturday 21 November 2026, 10:23:38 pm to Sunday 22 November, 10:23:38 am in Sydney (AEDT). The private baseline is ``f03c4b0``. The earlier sprint and its final pacing ledger are in `sprint.rst <sprint.rst>`_.
 
+Paused again at John's request — Monday 23 November, 12:28 am AEDT
+-----------------------------------------------------------------
+
+Wait for John's explicit go. The resumed sprint stopped with about 7h30
+left before its scheduled cutoff. The audience presenter was stopped and
+ports 8000–8006 checked clear. Before shutdown, the live game matched
+the committed one-decision audience recording; the next choice remains
+unrevealed. Use the recovery instructions under “Unanswered audience
+question and next decision” below when resuming.
+
+The last verified demo checkpoint is 06b02bb. Its portable Gym includes
+the training-stage launcher, chronological menus, tracked fighter posture,
+and Gym rollout opponent and timeline reporting. The full suite passed 203
+tests at the last runtime change. The later opening study measured a median
+first different action at decision 9 for Initial vs Trained on 128 matched
+openings. The separate wiki has its own editing process.
+
+An **unverified draft** of spoiler-free Match series prediction links is on
+the private branch codex/paused-series-prediction-20261123 at 10a63cb.
+Both shipped ZIPs remain at their verified versions. To resume the draft,
+inspect its six-file diff against 06b02bb, then bring just that diff to a
+new working branch. Keep later handoff edits when integrating. Before
+shipping, check a fresh link for decision 1 and a later decision, stale
+catalog rejection, refresh with an unanswered pick, refresh after revealing
+and continuing, and a round trip through Match series. Rebuild both ZIPs
+and run the browser regression plus existing prediction and series checks.
+
 Resumed on Monday 23 November
 -----------------------------
 
