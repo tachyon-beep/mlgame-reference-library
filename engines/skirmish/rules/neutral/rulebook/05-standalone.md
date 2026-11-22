@@ -8,30 +8,13 @@
 
 ## Standalone rosters and games
 
-For a standalone game, agree on the founding budget and permitted roster options. Construct the crews for this game and use the encounter’s own ending and scoring rules.
+1. **Agree funding and roster limits.** Set a common founding budget, roster-size bounds if used, and starting standing. Decide which extra market purchases are available. At an event, use the published pack. [Standalone funding](#m.event_founding_limit "Book page") · [Example event packs](#topic-322 "Book page")
+2. **Build and register the roster.** Recruit and equip members under their founding list. Temporary hires and support count toward any maximum and are excluded from any minimum. Record each member’s profile and equipment and supply a model. Forfeit unspent founding funds.
+3. **Record ordinary starting skills.** Give each commander and deputy the template’s usual free skill or ability. Record it on the member’s card before allocating any extras.
+4. **Allocate optional improvements.** Use the agreed skill pool, recipients and increases, or the event pack’s allowances. Free additions leave roster rating unchanged. [Budget-based extra skills](#m.event_extra_skills "Book page") · [Statistic increases](#m.event_extra_stats "Book page")
+5. **Select crews and play.** Apply the agreed crew-size policy and use the encounter’s ending and scoring rules.
 
 ### Specification
-
-<a id="m.event_extra_skills"></a>
-
-#### Allocate starting skills by budget
-
-**When** — When building independent rosters  
-**Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — Using the suggested budget-based option.
-
-**Choice** — Allocate to eligible commanders, deputies, trainees or designated specialists. Agree the number of specialists beforehand.
-
-**Result** — Allow five primary skills up to 1,300 currency, six at 1,301–1,500, or five primary plus one secondary from 1,501 upward. These choices add no roster value and supplement ordinary free starting skills or abilities.
-
-**Exceptions and limits**
-
-- Suggested extra-skill limits per unit are two for a commander and one for a deputy, trainee or specialist.
-
-**Related rules** — [Event format](appendix-a-glossary.md#t.event_format) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Set independent-game parameters](05-standalone.md#m.event_founding_limit)
-
-`m.event_extra_skills` · Source pp. 319, 320
 
 <a id="m.event_founding_limit"></a>
 
@@ -54,6 +37,46 @@ For a standalone game, agree on the founding budget and permitted roster options
 
 `m.event_founding_limit` · Source pp. 319, 320
 
+<a id="m.event_standing"></a>
+
+#### Assign independent-game standing
+
+**When** — Before independent play; publish the starting value in an organized event’s rules pack.  
+**Actor** — [Participant](appendix-a-glossary.md#t.participant)
+
+**Applies when** — The event uses starting standing and auxiliary purchases.
+
+**Choice** — Players agree the starting standing before an independent game. At an organized event the organizer sets a common value.
+
+**Result** — Ordinary starting standing is one. Suggested higher starting scores are five, ten and fifteen. Use the starting score to determine the shared capacity for support members and combat auxiliaries. The general table allows two at standing 5, three at 10 and four at 15. The example packs print their own support limits.
+
+**Exceptions and limits**
+
+- If event standings later use scenario-earned standing as a tiebreaker, a drop between games does not remove already purchased auxiliaries.
+
+**Related rules** — [Event format](appendix-a-glossary.md#t.event_format) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary) · [Support member](appendix-a-glossary.md#t.support_member)
+
+`m.event_standing` · Source pp. 243, 320, 324
+
+<a id="m.event_register_members"></a>
+
+#### Register and represent every independent roster member
+
+**When** — When registering a side for independent play.  
+**Actor** — [Participant](appendix-a-glossary.md#t.participant)
+
+**Applies when** — The side uses its selected founding list.
+
+**Result** — Enforce the ordinary composition restrictions of the selected list. Create an individual record for each roster member, temporary hire and support member. Record the unit’s profile and equipment, and provide an appropriate playing piece for each.
+
+**Exceptions and limits**
+
+- The representation requirement includes support members expected to spend little time on the board.
+
+**Related rules** — [Roster template](appendix-a-glossary.md#t.founding_list) · [Roster](appendix-a-glossary.md#t.roster) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Support member](appendix-a-glossary.md#t.support_member) · [Validate core membership](02-rosters.md#m.roster_line_ratio)
+
+`m.event_register_members` · Source pp. 96, 319, 320
+
 <a id="m.event_rare_equipment"></a>
 
 #### Permit a capped rare-item purchase at founding
@@ -74,25 +97,6 @@ For a standalone game, agree on the founding budget and permitted roster options
 **Related rules** — [Market entry](appendix-a-glossary.md#t.market_offer) · [Reserve inventory](appendix-a-glossary.md#t.reserve_inventory) · [Roster template](appendix-a-glossary.md#t.founding_list) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Validate carried items](02-rosters.md#m.roster_slot_budget) · [Allocate founding funds](02-rosters.md#m.roster_budget) · [Set independent-game parameters](05-standalone.md#m.event_founding_limit)
 
 `m.event_rare_equipment` · Source pp. 319
-
-<a id="m.event_register_members"></a>
-
-#### Register and represent every independent roster member
-
-**When** — When registering a side for independent play.  
-**Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side uses its selected founding list.
-
-**Result** — Enforce the ordinary composition restrictions of the selected list. Create an individual record for each roster member, temporary hire and support member. Record the unit’s profile and equipment, and provide an appropriate playing piece for each.
-
-**Exceptions and limits**
-
-- The representation requirement includes support members expected to spend little time on the board.
-
-**Related rules** — [Roster template](appendix-a-glossary.md#t.founding_list) · [Roster](appendix-a-glossary.md#t.roster) · [Equipment set](appendix-a-glossary.md#t.unit_loadout) · [Temporary hire](appendix-a-glossary.md#t.temporary_hire) · [Support member](appendix-a-glossary.md#t.support_member) · [Validate core membership](02-rosters.md#m.roster_line_ratio)
-
-`m.event_register_members` · Source pp. 96, 319, 320
 
 <a id="m.event_base_skill"></a>
 
@@ -115,26 +119,43 @@ For a standalone game, agree on the founding budget and permitted roster options
 
 `m.event_base_skill` · Source pp. 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 319
 
-<a id="m.event_standing"></a>
+<a id="m.event_extra_skills"></a>
 
-#### Assign independent-game standing
+#### Allocate starting skills by budget
 
-**When** — Before independent play; publish the starting value in an organized event’s rules pack.  
+**When** — When building independent rosters  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
-**Applies when** — The event uses starting standing and auxiliary purchases.
+**Applies when** — Using the suggested budget-based option.
 
-**Choice** — Players agree the starting standing before an independent game. At an organized event the organizer sets a common value.
+**Choice** — Allocate to eligible commanders, deputies, trainees or designated specialists. Agree the number of specialists beforehand.
 
-**Result** — Ordinary starting standing is one. Suggested higher starting scores are five, ten and fifteen. Use the starting score to determine the shared capacity for support members and combat auxiliaries. The general table allows two at standing 5, three at 10 and four at 15. The example packs print their own support limits.
+**Result** — Allow five primary skills up to 1,300 currency, six at 1,301–1,500, or five primary plus one secondary from 1,501 upward. These choices add no roster value and supplement ordinary free starting skills or abilities.
 
 **Exceptions and limits**
 
-- If event standings later use scenario-earned standing as a tiebreaker, a drop between games does not remove already purchased auxiliaries.
+- Suggested extra-skill limits per unit are two for a commander and one for a deputy, trainee or specialist.
 
-**Related rules** — [Event format](appendix-a-glossary.md#t.event_format) · [Standing score](appendix-a-glossary.md#t.standing_score) · [Combat auxiliary](appendix-a-glossary.md#t.combat_auxiliary) · [Support member](appendix-a-glossary.md#t.support_member)
+**Related rules** — [Event format](appendix-a-glossary.md#t.event_format) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Set independent-game parameters](05-standalone.md#m.event_founding_limit)
 
-`m.event_standing` · Source pp. 243, 320, 324
+`m.event_extra_skills` · Source pp. 319, 320
+
+<a id="m.event_extra_stats"></a>
+
+#### Allocate starting statistic increases
+
+**When** — When building independent rosters  
+**Actor** — [Participant](appendix-a-glossary.md#t.participant)
+
+**Applies when** — The group adopts the suggested free statistic increases. Only commanders, deputies, trainees, specialists and line members can receive these increases.
+
+**Choice** — Choose a distinct roster member and rating for each increase. When using ordinary campaign caps, apply the profile type’s relevant limit and the improvement direction for that rating.
+
+**Result** — Allow floor(number of extra skills / 2) free statistic increases. Assign at most one to a unit and leave roster rating unchanged. Ordinary line units can receive an increase.
+
+**Related rules** — [Allocate starting skills by budget](05-standalone.md#m.event_extra_skills) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Profile](appendix-a-glossary.md#t.profile) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps)
+
+`m.event_extra_stats` · Source pp. 144, 320
 
 <a id="m.event_fixed_rating"></a>
 
@@ -154,60 +175,6 @@ For a standalone game, agree on the founding budget and permitted roster options
 **Related rules** — [Roster rating](appendix-a-glossary.md#t.roster_value) · [Roster](appendix-a-glossary.md#t.roster) · [Event format](appendix-a-glossary.md#t.event_format) · [Allocate starting statistic increases](05-standalone.md#m.event_extra_stats) · [Allocate starting skills by budget](05-standalone.md#m.event_extra_skills) · [Separate tied leaders by roster results](05-standalone.md#m.event_top_tie)
 
 `m.event_fixed_rating` · Source pp. 320
-
-<a id="m.event_top_tie"></a>
-
-#### Separate tied leaders by roster results
-
-**When** — After event points are tallied.  
-**Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
-
-**Applies when** — The event uses the suggested tie procedure. 
-
-**Result** — During each game’s wrap-up, record the scenario’s gains and losses to standing, any changes to territory size and the outcome of the capture check. Start wealth at zero and accumulate the scenario’s financial rewards. After the final round, rank by total event points. If the leaders tie on points, compare standing, higher first. If still tied, compare wealth, higher first. Lower-ranked ties may stand.
-
-**Exceptions and limits**
-
-- The printed sequence ends with wealth. It supplies no further deciding criterion if the leaders remain level. Territory size is recorded during wrap-up and has no place in this individual ranking.
-- The example covers two tied leaders. Applying the same comparison to a larger tie requires an organizer decision.
-
-*Qualified ruling.* See the stated limits and the source pages below.
-
-**Related rules** — [Convert game results to event points](05-standalone.md#m.event_scoring) · [Check for a captive](03-campaigns.md#m.custody_check) · [Allocate founding funds](02-rosters.md#m.roster_budget)
-
-`m.event_top_tie` · Source pp. 320, 323
-
-<a id="m.event_extra_stats"></a>
-
-#### Allocate starting statistic increases
-
-**When** — When building independent rosters  
-**Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The group adopts the suggested free statistic increases. Only commanders, deputies, trainees, specialists and line members can receive these increases.
-
-**Choice** — Choose a distinct roster member and rating for each increase. When using ordinary campaign caps, apply the profile type’s relevant limit and the improvement direction for that rating.
-
-**Result** — Allow floor(number of extra skills / 2) free statistic increases. Assign at most one to a unit and leave roster rating unchanged. Ordinary line units can receive an increase.
-
-**Related rules** — [Allocate starting skills by budget](05-standalone.md#m.event_extra_skills) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Profile](appendix-a-glossary.md#t.profile) · [Bound permanent improvements](03-campaigns.md#m.campaign_stat_caps)
-
-`m.event_extra_stats` · Source pp. 144, 320
-
-<a id="m.event_reset_units"></a>
-
-#### Restore between event games
-
-**When** — At transition between games  
-**Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — Playing independent games under the reset format.
-
-**Result** — Return removed units with their previous skills and characteristics and clear injury effects for the next game. Use the injury table’s 12–26 outcome for every removal. Participants may roll a lasting injury for interest, but the unit still returns healthy. Units gain no experience in independent games.
-
-**Related rules** — [Event format](appendix-a-glossary.md#t.event_format) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Injury absence](appendix-a-glossary.md#t.campaign_absence)
-
-`m.event_reset_units` · Source pp. 320, 322
 
 <a id="m.event_crew_policy"></a>
 
@@ -321,11 +288,69 @@ For a standalone game, agree on the founding budget and permitted roster options
 
 `m.event_moderated_play` · Source pp. 321, 323
 
+<a id="m.event_reset_units"></a>
+
+#### Restore between event games
+
+**When** — At transition between games  
+**Actor** — [Participant](appendix-a-glossary.md#t.participant)
+
+**Applies when** — Playing independent games under the reset format.
+
+**Result** — Return removed units with their previous skills and characteristics and clear injury effects for the next game. Use the injury table’s 12–26 outcome for every removal. Participants may roll a lasting injury for interest, but the unit still returns healthy. Units gain no experience in independent games.
+
+**Related rules** — [Event format](appendix-a-glossary.md#t.event_format) · [Experience balance](appendix-a-glossary.md#t.unit_experience) · [Injury absence](appendix-a-glossary.md#t.campaign_absence)
+
+`m.event_reset_units` · Source pp. 320, 322
+
+<a id="m.event_top_tie"></a>
+
+#### Separate tied leaders by roster results
+
+**When** — After event points are tallied.  
+**Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
+
+**Applies when** — The event uses the suggested tie procedure. 
+
+**Result** — During each game’s wrap-up, record the scenario’s gains and losses to standing, any changes to territory size and the outcome of the capture check. Start wealth at zero and accumulate the scenario’s financial rewards. After the final round, rank by total event points. If the leaders tie on points, compare standing, higher first. If still tied, compare wealth, higher first. Lower-ranked ties may stand.
+
+**Exceptions and limits**
+
+- The printed sequence ends with wealth. It supplies no further deciding criterion if the leaders remain level. Territory size is recorded during wrap-up and has no place in this individual ranking.
+- The example covers two tied leaders. Applying the same comparison to a larger tie requires an organizer decision.
+
+*Qualified ruling.* See the stated limits and the source pages below.
+
+**Related rules** — [Convert game results to event points](05-standalone.md#m.event_scoring) · [Check for a captive](03-campaigns.md#m.custody_check) · [Allocate founding funds](02-rosters.md#m.roster_budget)
+
+`m.event_top_tie` · Source pp. 320, 323
+
 <a id="topic-322"></a>
 
 ## Tournament guidance and example event packs
 
 The organizer selects the roster pack, scenarios, scoring bonuses and tiebreakers. Use the first-round draw to open play. After each game, record the scenario result, event points, standing and wealth, then restore units for the next game. Use cumulative results to pair subsequent rounds and rank the field after the last round. The one-day and two-day packs below specify roster rules. The organizer sets the round count.
+
+**Example event packs · Source p. 324**
+
+| Roster limit or allowance | One day | Two days |
+| --- | --- | --- |
+| Founding budget (currency) | 1,250 | 1,750 |
+| Minimum ordinary roster members, excluding temporary hires and support | 8 | 10 |
+| Maximum members, including temporary hires and support | 12 | 20 |
+| Line members who may be designated specialists | Up to 3 | Up to 4 |
+| Starting standing / wealth | 5 / 0 | 15 / 0 |
+| Support members (pack cap) | Up to 1 | Up to 3 |
+| Extra skills for the roster | Up to 5 primary | Up to 5 primary |
+| Total skills per commander / deputy / other eligible member, including the usual free starting skill | 2 / 1 / 1 | 3 / 2 / 1 |
+| Free statistic increases, each on a different member | Up to 2 | Up to 3 |
+| Additional market purchases at listed price | Common and rare up to rarity 9 | Common and rare up to rarity 11 |
+
+Use ordinary founding lists. Give each support member a model and card. The pack’s support caps apply even though the general standing table gives two shared auxiliary places at standing 5 and four at standing 15. The packs give no separate combat-auxiliary cap. [Roster and support limits](#m.event_example_roster "Book page")
+
+Count a commander’s or deputy’s usual free starting skill toward the individual cap. A deputy with that skill has already filled the one-day allowance. Under the general eligibility guidance, commanders, deputies, trainees and designated specialists may receive extra skills. Ordinary line members can also receive statistic increases. The two-day pack explicitly grants up to three increases. [Pack skills and statistic increases](#m.event_example_advances "Book page")
+
+For each market purchase enforce the recipient’s ordinary equipment types and weapon allowance. [Pack equipment eligibility](#m.event_example_market "Book page")
 
 ### Specification
 

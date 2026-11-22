@@ -15,6 +15,7 @@
 <h2 id="guides-title">At the table</h2><div class="guide-grid" id="guide-list"></div>
 <p class="example-link"><a href="#example-activation">Worked example · One activation and its experiment log</a></p>
 <p class="example-link"><a href="#example-ranged">Worked example · Replay a ranged attack</a></p>
+<p class="example-link"><a href="#example-ranged-hit">Worked example · From a ranged hit to damage</a></p>
 </section>
 <p id="count" role="status"></p><ul id="results" class="results"></ul><nav aria-label="Result pages"><button id="prev">Previous</button><button id="next">Next</button></nav></section></div>
 <article hidden id="example-view" class="worked">
@@ -47,12 +48,29 @@
 <p><button id="replay-ranged" type="button">Replay recorded dice</button></p><p role="status" id="ranged-result"></p>
 <details class="backlinks"><summary>Inspect the ranged attack record (JSON)</summary><pre id="ranged-record"></pre></details>
 </article>
+<article hidden id="hit-view" class="worked">
+<nav class="crumb" aria-label="Location"><a href="#">Rule library</a> / Worked example</nav>
+<h1 tabindex="-1">From a ranged hit to damage</h1>
+<p>Use the same target and profile as the <a href="#example-ranged">ranged miss</a>. Here the hit die shows 5. B1 starts upright, free of contact, with resistance 4, ordinary protection of 4+ and three reserve points.</p>
+<div class="article-grid"><div>
+<section><h2>Declare, then measure</h2><p>A1 has one action slot and an unused ordinary shot. Both opponents are visible, in arc and in the open. The policy selects B1, the nearest eligible opponent, so it needs no priority check. It declares the direct penetration mode before measuring 5 inches. That falls inside the mode’s 6-inch short band. <a href="#m.shot_priority">Target priority</a> · <a href="#m.shot_sight">Sight</a> · <a href="#m.shot_cover">Cover</a> · <a href="#m.shot_declare">Declaration</a> · <a href="#m.shot_range">Range</a> · <a href="#m.profile_catalogue_seven_projected_areas">Profile</a></p></section>
+<section><h2>Hit and suppress</h2><p>The hit die shows 5. The short-range adjustment of −1 gives 4, exactly A1’s accuracy target. The supply die rolled alongside it shows 4, so the item remains usable. B1 immediately becomes prone and suppressed. That change would persist even if protection later cancelled the wound. <a href="#m.shot_roll">Hit check</a> · <a href="#m.shot_supply">Supply die</a> · <a href="#m.shot_pin">Suppression</a></p></section>
+<section><h2>Wound and test protection</h2><p>Strength 6 exceeds resistance 4 but is less than twice it, so the wound needs 3+. The die shows 3 and succeeds. B1 chooses its ordinary 4+ protection. Its save die shows 5, but penetration of −2 reduces the total to 3. The save fails. <a href="#m.impact_wound">Wound check</a> · <a href="#m.impact_save">Protection check</a></p></section>
+<section><h2>Apply the outcome</h2><p>The unsaved hit deals 2 damage. B1 goes from three reserve points to one. Its reserve stays above zero, so the attack ends without an injury die. B1 remains prone and suppressed. A1 has spent its final slot and its item is still usable. <a href="#m.impact_damage">Numeric damage</a></p></section>
+</div><aside class="infobox"><h2>What the replay needs</h2><dl>
+<dt>Before either decision</dt><dd>Log the policy version, rule hashes, eligible targets, priority order and profile mode. Include B1’s posture, resistance, reserve and available protection.</dd>
+<dt>At each decision</dt><dd>Store A1’s declared target separately from the subsequent measurement. Store B1’s protection choice at the wound step.</dd>
+<dt>At each roll</dt><dd>Keep the raw D6 faces in purpose-labelled order: hit 5, supply 4, wound 3, save 5. Compute modifiers during replay.</dd>
+<dt>At the end</dt><dd>Check the intermediate hit, wound and save results as well as reserve, posture, suppression, action cost, item availability and dice consumed.</dd></dl></aside></div>
+<p><button id="replay-hit" type="button">Replay recorded dice</button></p><p role="status" id="hit-result"></p>
+<details class="backlinks"><summary>Inspect the ranged hit record (JSON)</summary><pre id="hit-record"></pre></details>
+</article>
 <article hidden id="article"></article><noscript>Enable JavaScript to browse the offline rule library.</noscript></main>
 <script type="application/json" id="data">WIKI_ENTRIES</script>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
-const exampleViews=new Map([['#example-activation','example-view'],['#example-ranged','ranged-view']]);
+const exampleViews=new Map([['#example-activation','example-view'],['#example-ranged','ranged-view'],['#example-ranged-hit','hit-view']]);
 el('example-record').textContent=JSON.stringify(WIKI_EXAMPLE,null,2);
 const rules=JSON.parse(el('data').textContent).sort((a,b)=>a.label.localeCompare(b.label));
 const byId=new Map(rules.map(r=>[r.id,r]));
@@ -85,14 +103,16 @@ for(const rule of rules){
   }
 }
 const shot=WIKI_RANGED;
+const hitTrace=WIKI_HIT;
+el('hit-record').textContent=JSON.stringify(hitTrace,null,2);
 el('ranged-record').textContent=JSON.stringify(shot,null,2);
-el('replay-ranged').onclick=()=>{
+function replayShot(shot){
   const obs=shot.observation, decision=shot.decision;
   const mode=byId.get(decision.item_profile).table[decision.mode];
   const distance=shot.after_declaration.closest_base_distance_inches;
   const band=distance<=mode.short_range_inches?'short':'long';
   const modifier=mode[band+'_hit_modifier'];
-  // Replay the ordinary miss branch illustrated here; other outcomes need further rules.
+  // Both examples use an ordinary, single-hit profile and an open, unengaged target.
   let consumed=0;
   function draw(check){
     const die=shot.dice[consumed++];
@@ -105,12 +125,42 @@ el('replay-ranged').onclick=()=>{
   const result={band,range_modifier:modifier,hit_total:total,target_hit:landed,
     redirected_hits:0,supply_check_required:supplyCheck,item_usable:obs.item_usable&&!supplyCheck,
     slots_remaining:obs.slots_available-1,ordinary_shot_used:true,target_state_changed:landed,dice_consumed:consumed};
-  const matches=obs.candidates.find(c=>c.id===decision.target)?.priority_order===1
-    &&shot.after_declaration.at_risk_units.length===0&&!landed&&!supplyCheck
+  if(landed&&obs.defender){
+    const defender=obs.defender;
+    const protection=defender.protection_options.find(p=>p.id===shot.defender_decision.selected_protection);
+    if(defender.id!==decision.target||!protection)return false;
+    const strength=mode.strength, resistance=defender.resistance;
+    let threshold=4;
+    if(strength>=2*resistance)threshold=2;
+    else if(strength>resistance)threshold=3;
+    else if(strength*2<=resistance)threshold=6;
+    else if(strength<resistance)threshold=5;
+    const wound=draw('wound');
+    if(!Number.isFinite(wound)||wound<threshold)return false;
+    const save=draw('save');
+    if(!Number.isFinite(save))return false;
+    const saveTotal=save+mode.penetration+defender.save_bonus;
+    const saved=saveTotal>=protection.threshold;
+    const damage=saved?0:mode.damage;
+    const reserve=Math.max(0,defender.reserve_points-damage);
+    const pinned=obs.both_candidates.upright&&!obs.both_candidates.engaged;
+    Object.assign(result,{wound_target:threshold,wounded:true,save_total:saveTotal,saved,
+      damage_applied:damage,reserve_points:reserve,injury_dice:Math.min(damage,Math.max(0,damage-defender.reserve_points+1)),
+      posture:pinned?'prone':'upright',suppressed:pinned||defender.suppressed,dice_consumed:consumed});
+  }
+  return obs.candidates.find(c=>c.id===decision.target)?.priority_order===1
+    &&shot.after_declaration.at_risk_units.length===0&&!supplyCheck
     &&Number.isFinite(hit)&&Number.isFinite(supply)&&shot.dice.length===consumed
     &&Object.entries(shot.expected).every(([key,value])=>result[key]===value);
-  el('ranged-result').textContent=matches?
-    'Replay matched. '+decision.target+' was missed ('+total+' against '+obs.accuracy_target+'). Both dice were consumed. No supply check was triggered.':
+}
+el('replay-hit').onclick=()=>{
+  el('hit-result').textContent=replayShot(hitTrace)?
+    'Replay matched. The hit and wound succeeded, the save failed, and B1 ends prone and suppressed with one reserve point. Four dice consumed.':
+    'Replay differs from the expected record.';
+};
+el('replay-ranged').onclick=()=>{
+  el('ranged-result').textContent=replayShot(shot)?
+    'Replay matched. '+shot.decision.target+' was missed ('+shot.expected.hit_total+' against '+shot.observation.accuracy_target+'). Both dice were consumed. No supply check was triggered.':
     'Replay differs from the expected record.';
 };
 const subjects=WIKI_SUBJECTS;
@@ -213,7 +263,7 @@ document.querySelector('main').addEventListener('click',event=>{
   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   const anchor=event.target.closest('a[href^="#"]');
   if(!anchor||(!byId.has(anchor.hash.slice(1))&&!exampleViews.has(anchor.hash))||anchor.hash===location.hash)return;
-  const scope=anchor.closest('#guides,#results,#article,#example-view,#ranged-view');
+  const scope=anchor.closest('#guides,#results,#article,#example-view,#ranged-view,#hit-view');
   if(scope)history.replaceState({readerFocus:{scope:scope.id,route:location.hash,href:anchor.hash,index:[...scope.querySelectorAll('a')].indexOf(anchor)}},'');
 });
 function focusView(scope,heading){

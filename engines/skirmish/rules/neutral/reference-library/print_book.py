@@ -1,51 +1,77 @@
-"""Produce the paginated edition. Requires pypdfium2, Node and Playwright Chromium."""
+"""Build and validate the offline HTML and paginated Skirmish edition."""
 from pathlib import Path
+import json
 import re
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 import pypdfium2 as pdfium
+import pypdfium2.raw as raw
 
-from build import CHAPTERS, HERE, OUTPUT, TITLES, build, key
+from build import HERE, OUTPUT, SOURCE, build
 
 
-def chapter_pages(pdf):
-    headings = {TITLES[path].split(" · ")[0].upper(): key(path) for path in CHAPTERS}
-    pages = {}
+def folios(pdf, targets):
     with pdfium.PdfDocument(pdf) as doc:
-        for index in range(len(doc)):
-            page = doc[index]
-            text = page.get_textpage()
-            try:
-                for line in text.get_text_range(0, min(220, text.count_chars())).splitlines()[:5]:
-                    if line in headings:
-                        chapter = headings[line]
-                        if chapter in pages:
-                            raise ValueError(f"Repeated chapter opening for {chapter}")
-                        pages[chapter] = index + 1
-            finally:
-                text.close()
-                page.close()
-    if set(pages) != set(headings.values()):
-        raise ValueError("Could not locate every chapter and appendix in print")
-    return pages
+        pages = {}
+        for target in targets:
+            dest = raw.FPDF_GetNamedDestByName(doc, target.encode())
+            page = raw.FPDFDest_GetDestPageIndex(doc, dest)
+            if not dest or not 0 <= page < len(doc):
+                raise ValueError(f"Missing PDF destination: {target}")
+            pages[target] = page + 1
+        return pages, len(doc)
+
+
+def validate_html(output):
+    ids, links = {}, {}
+    for file in output.glob("*.html"):
+        body = file.read_text()
+        anchors = re.findall(r' id="([^"]+)"', body)
+        ids[file.name] = set(anchors)
+        if len(ids[file.name]) != len(anchors):
+            raise ValueError(f"Duplicate destination in {file.name}")
+        links[file.name] = re.findall(r'<a href="([^"]+)"', body)
+    for file, hrefs in links.items():
+        for href in hrefs:
+            if href == "ML%20Game%20-%20Skirmish.pdf":
+                continue
+            name, _, anchor = href.partition("#")
+            dest = ids.get(name or file)
+            if dest is None or (anchor and anchor not in dest):
+                raise ValueError(f"Broken link in {file}: {href}")
+    records = json.loads((SOURCE.parent / "mechanics.json").read_text())["mechanics"]
+    missing = {record["id"] for record in records} - set.union(*ids.values())
+    if missing:
+        raise ValueError(f"Rules missing from edition: {sorted(missing)}")
 
 
 def publish():
+    subprocess.run([sys.executable, str(SOURCE.parent / "build_rulebook.py"), "--check"], check=True)
     with TemporaryDirectory(dir=HERE) as directory:
+        stage = Path(directory) / "skirmish"
         master = Path(directory) / "print.html"
-        pdf = Path(directory) / "book.pdf"
-        build(master)
-        command = ["node", str(HERE / "print.cjs"), str(master), str(pdf)]
-        subprocess.run(command, check=True)
-        pages = chapter_pages(pdf)
-        body = re.sub(r'(data-folio="([^"]+)">)</span>',
-                      lambda m: f"{m[1]}{pages[m[2]]}</span>", master.read_text())
-        master.write_text(body)
-        subprocess.run(command, check=True)
-        if chapter_pages(pdf) != pages:
-            raise ValueError("Final pagination differs from contents")
-        pdf.replace(OUTPUT / "ML Game - Skirmish.pdf")
+        pdf = stage / "ML Game - Skirmish.pdf"
+        build(master, stage)
+        validate_html(stage)
+        template = master.read_text()
+        pattern = re.compile(r'(data-folio="([^"]+)">)\d*</span>')
+        targets = {match[2] for match in pattern.finditer(template)}
+        previous = {}
+        for _ in range(5):
+            subprocess.run(["node", str(HERE / "print.cjs"), str(master), str(pdf)], check=True)
+            pages, count = folios(pdf, targets)
+            if pages == previous:
+                break
+            master.write_text(pattern.sub(lambda m: f"{m[1]}{pages[m[2]]}</span>", template))
+            previous = pages
+        else:
+            raise ValueError("Print pagination did not stabilize")
+        OUTPUT.mkdir(exist_ok=True)
+        for file in stage.iterdir():
+            file.replace(OUTPUT / file.name)
+        print(f"Published {count} pages with {len(targets)} verified folios.")
 
 
 if __name__ == "__main__":

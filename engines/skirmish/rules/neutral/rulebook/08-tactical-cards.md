@@ -2,19 +2,371 @@
 
 [Contents](README.md)
 
-[General tactical cards](#topic-419) · [Compensation deck](#topic-425) · [Affiliation-restricted tactical decks](#topic-426)
+[Find a card by play window](#topic-card-windows) · [General tactical cards](#topic-419) · [Compensation deck](#topic-425) · [Affiliation-restricted tactical decks](#topic-426)
 
-Use [Appendix B · Skill and card lookup tables](appendix-b-lookups.md) for deck membership and duplicate card copies.
+Start with the play window to find an effect you can use now. For deck construction and physical copies, use the [card decks in Appendix B](appendix-b-lookups.md#card-decks "Book page").
+
+<a id="topic-card-windows"></a>
+
+## Find a card by play window
+
+Use the finder for a card you hold. Read its trigger, then follow the effect for targets, checks and duration. The deck column includes any printed board restriction. A roster number identifies the first source page of that roster’s rules.
+
+[Choose starting crews](#card-window-crew-selection "Book page") · [Assign cards at setup](#card-window-card-assignment "Book page") · [Before and during deployment](#card-window-deployment "Book page") · [After setup or before round one](#card-window-opening "Book page") · [At round start](#card-window-round-start "Book page") · [Before or after the priority roll](#card-window-priority "Book page") · [Action phase and turn boundaries](#card-window-phase-and-turn "Book page") · [Instead of activating a unit](#card-window-instead-of-activation "Book page") · [When a unit activates](#card-window-activation "Book page") · [During an activation, movement or board interaction](#card-window-actions-and-movement "Book page") · [When charging or fighting in contact](#card-window-contact "Book page") · [When making or completing a ranged attack](#card-window-shooting "Book page") · [Hit, wound, save and injury rolls](#card-window-attack-rolls "Book page") · [Casualties and incapacity](#card-window-casualties "Book page") · [Composure, morale, recovery and the final phase](#card-window-morale-and-recovery "Book page") · [Settlement](#card-window-settlement "Book page")
+
+<a id="card-window-crew-selection"></a>
+
+### Choose starting crews
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| At the crew-selection step of pre-battle preparation | [Exclude and replace an opposing crew selection](08-tactical-cards.md#m.card_crew_exclusion "Book page") | General |
+| During preparation step five, when selecting crews | [Alter four characteristics of an opposing crew member](08-tactical-cards.md#m.card_crew_impairment "Book page") | General |
+| During crew selection in preparation step five | [Redraw selected members of a randomly chosen crew](08-tactical-cards.md#m.card_optional_redraw "Book page") | General |
+| During pre-battle step five, when crews are chosen | [Increase the size of a random starting crew](08-tactical-cards.md#m.card_expand_random_cap "Book page") | Roster 099 |
+
+
+<a id="card-window-card-assignment"></a>
+
+### Assign cards at setup
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| At battle setup, then during the designated carrier’s activation | [Five-inch displacement marker](01-battle.md#m.card_place_carried_hazard "Book page") | General |
+| At battle setup, then during the designated carrier’s activation | [Five-inch high-penetration marker](01-battle.md#m.card_place_carried_hazard "Book page") | General |
+| At battle setup, then during the designated carrier’s activation | [Five-inch direct-injury marker](01-battle.md#m.card_place_carried_hazard "Book page") | Roster 101 |
+| Secretly assign the card to one friendly unit during preparation step seven | [Reward a designated casualty removed by enemy command](08-tactical-cards.md#m.card_assignee_bounty "Book page") | Compensation |
+| In preparation step seven | [Equip a market item with a conditional permanent award](08-tactical-cards.md#m.card_market_loan "Book page") | Compensation |
+| Secretly assign the card to one friendly unit during preparation step seven | [Reveal temporary skill choices at the first activation](08-tactical-cards.md#m.card_first_training "Book page") | Compensation |
+| In preparation step seven | [Clear a recovering unit for an optional crew swap](08-tactical-cards.md#m.card_clear_absence "Book page") | Compensation |
+| In preparation step seven | [Give one opposing unit an initial minor injury](08-tactical-cards.md#m.card_start_injury "Book page") | Compensation |
+| Secretly assign the card to one friendly unit during preparation step seven | [Gain standing for a designated unit removing enemy command](08-tactical-cards.md#m.card_command_credit "Book page") | Compensation |
+| Secretly assign the card to one friendly unit during preparation step seven | [Reward a hidden assignee that survives](08-tactical-cards.md#m.card_survivor_xp "Book page") | Compensation |
+| In preparation step seven | [Add a free contract unit before deployment](08-tactical-cards.md#m.card_hire_allowance "Book page") | Compensation |
+
+
+<a id="card-window-deployment"></a>
+
+### Before and during deployment
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| Immediately before deployment | [Expand one deployment area](08-tactical-cards.md#m.card_expand_zone "Book page") | Roster 132 |
+| Before setting up the friendly side at battle start | [Improve supply properties before deployment](08-tactical-cards.md#m.card_prepared_supplies "Book page") | General |
+| At the start of deployment, before any unit is placed | [Grant deferred deployment to one eligible branch unit](08-tactical-cards.md#m.card_branch_deployment "Book page") | Roster 113 |
+| At the start of deployment, before the first unit is placed | [Prevent one selected unit from acquiring panic](08-tactical-cards.md#m.card_deployment_panic_immunity "Book page") | Roster 113 |
+| During deployment, step 8 of preparation | [Attach a temporary concussive thrown profile](08-tactical-cards.md#m.card_attach_throw "Book page") | General |
+| When deploying a crew | [Grant one starting unit deferred deployment](08-tactical-cards.md#m.card_temporary_infiltration "Book page") | General |
+| During deployment | [Grant deferred deployment to several chosen crew members](08-tactical-cards.md#m.card_grant_group_deployment "Book page") | Roster 099 |
+| During pre-battle deployment, step eight | [Redeploy a member of the enemy starting crew](08-tactical-cards.md#m.card_relocate_enemy "Book page") | Roster 113 |
+
+
+<a id="card-window-opening"></a>
+
+### After setup or before round one
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| After setting up the friendly side at battle start | [Require a successful ranged hit before a supply check](08-tactical-cards.md#m.card_disciplined_supply "Book page") | General |
+| After both sides deploy at battle start | [Support nearby allies’ composure](08-tactical-cards.md#m.card_command_composure_aura "Book page") | General |
+| After both sides have deployed at battle start | [Make an opposing item harder to resupply](08-tactical-cards.md#m.card_supply_restriction "Book page") | General |
+| After both sides have deployed | [Offer up to three free pre-battle moves](08-tactical-cards.md#m.card_initial_moves "Book page") | General |
+| At battle start after both sides have set up | [Penalize other units near a designated opposing commander](08-tactical-cards.md#m.card_opposing_composure_aura "Book page") | General |
+| At battle start after both crews deploy | [Take up to three free standard shots after deployment](08-tactical-cards.md#m.card_opening_shots "Book page") | General |
+| At battle start after both sides have deployed | [Use normal accuracy in two restricted shooting situations](08-tactical-cards.md#m.card_restricted_accuracy "Book page") | Roster 097 |
+| After both sides deploy | [Draw extra units after deployment](08-tactical-cards.md#m.card_crew_expansion "Book page") | Roster 097 |
+| At battle start after both sides have deployed | [Support commander composure and test allies after removal](08-tactical-cards.md#m.card_commander_composure "Book page") | Roster 097 |
+| At battle start after both sides have deployed | [Penalize an opposing commander’s composure](08-tactical-cards.md#m.card_opposing_commander_penalty "Book page") | Roster 099 |
+| At battle start after both sides have deployed | [Move, add or remove obstacles after deployment](08-tactical-cards.md#m.card_alter_obstacles "Book page") | Roster 099 |
+| After both sides have deployed, before the first round | [Move up to half the crew before round one](08-tactical-cards.md#m.card_opening_half_move "Book page") | Roster 101 |
+| At battle start after deployment | [Give one unit automatic reasoning success](08-tactical-cards.md#m.card_prepared_reasoning "Book page") | Roster 107 |
+| After both sides deploy at battle start | [Extend range and strength at the cost of reloadability](08-tactical-cards.md#m.card_extend_item "Book page") | Roster 107 |
+| After both sides deploy at battle start | [Improve supply checks for an entire side](08-tactical-cards.md#m.card_supply_bonus "Book page") | Roster 107 |
+| Before the first round begins | [Increase experience for opposing casualties](08-tactical-cards.md#m.card_bonus_removal_xp "Book page") | Compensation |
+
+
+<a id="card-window-round-start"></a>
+
+### At round start
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| At a round start | [Apply round-long ranged penalties by distance](08-tactical-cards.md#m.card_darkness_range "Book page") | General |
+| At the start of a round | [Reduce an opposing commander’s composure](08-tactical-cards.md#m.card_commander_doubt "Book page") | General |
+| At the start of any round | [Seal a closed door for one round](08-tactical-cards.md#m.card_seal_access "Book page") | General · walled board |
+| At the start of any round | [Allow one otherwise engaged helper](08-tactical-cards.md#m.card_contact_assist "Book page") | General |
+| At the beginning of any round | [Test upright units and change board features](08-tactical-cards.md#m.card_board_tremor "Book page") | General |
+| At the beginning of any round | [Increase strength only for long throw range](08-tactical-cards.md#m.card_long_throw "Book page") | General |
+| At round start | [Place obstacles near friendly units](08-tactical-cards.md#m.card_new_barricades "Book page") | General |
+| At round start | [Give a ready line member a limited group activation](08-tactical-cards.md#m.card_line_group "Book page") | General |
+| Play at round start. Test affected units when they activate that round | [Test for ignition near a burning unit](08-tactical-cards.md#m.card_ignition_aura "Book page") | General |
+| At round start | [Make contact attack actions repeatable for the side](08-tactical-cards.md#m.card_repeat_contact "Book page") | General |
+| At the start of any round | [Allow friendly units to act normally while burning](08-tactical-cards.md#m.card_act_while_burning "Book page") | Roster 097 |
+| At the start of any round | [Increase a senior unit’s strength and attacks for friendly casualties](08-tactical-cards.md#m.card_casualty_rank_bonus "Book page") | Roster 097 |
+| At the start of any round | [Grant burning to friendly ranged items](08-tactical-cards.md#m.card_ranged_burning "Book page") | Roster 097 |
+| At the start of any round | [Repeat successful wounds against allies and require a forward activation](08-tactical-cards.md#m.card_forced_advance_and_retry "Book page") | Roster 097 |
+| At the start of any round | [Use sight to extend command support and forgo cover](08-tactical-cards.md#m.card_visible_command "Book page") | Roster 097 |
+| At the start of a round | [Automatically force passages for one round](08-tactical-cards.md#m.card_force_passage_round "Book page") | Roster 113 |
+| At the start of a round | [Grant the reflex-reduction property to friendly contact items](08-tactical-cards.md#m.card_contact_reflex_property "Book page") | Roster 113 |
+| At the start of a round | [Close or lock doors without terminals](08-tactical-cards.md#m.card_lock_uncontrolled_passages "Book page") | Roster 113 |
+| At the start of a round | [Give selected units the charge-deterrent skill](08-tactical-cards.md#m.card_distribute_charge_gate "Book page") | Roster 113 |
+| At round start after the opposing side has failed collective morale | [Penalize a nearby opponent’s test to flee](08-tactical-cards.md#m.card_proximate_flight_penalty "Book page") | Roster 101 |
+| At round start on the walled board format | [Cross pits and ducts as clear terrain](08-tactical-cards.md#m.card_walled_terrain_passage "Book page") | Roster 101 · walled board |
+| At round start | [Resolve unarmed hits as direct minor injuries](08-tactical-cards.md#m.card_unarmed_minor "Book page") | Roster 105 |
+| At round start | [Allow incapacitated units to influence contact attacks](08-tactical-cards.md#m.card_prone_support "Book page") | Roster 105 |
+| At round start | [Pass composure near another friendly unit](08-tactical-cards.md#m.card_neighbor_composure "Book page") | Roster 105 |
+
+
+<a id="card-window-priority"></a>
+
+### Before or after the priority roll
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| At round start before rolling for priority | [Move up to two units before the priority roll](08-tactical-cards.md#m.card_prepriority_moves "Book page") | General |
+| At round start before priority dice | [Take priority before the ordinary roll](08-tactical-cards.md#m.card_immediate_priority "Book page") | General |
+| At round start before rolling priority | [Take first turn before priority dice](08-tactical-cards.md#m.card_priority_override "Book page") | General |
+| After priority is resolved at round start | [Reduce enemy speed and ranged accuracy for a round](08-tactical-cards.md#m.card_shadow_penalty "Book page") | General |
+| After priority is rolled at the start of round two or later | [Apply the low-light rules until the opponent restores visibility](08-tactical-cards.md#m.card_round_darkness "Book page") | Roster 099 |
+| At round start after priority is resolved | [Grant optical equipment or a restricted cover exception](08-tactical-cards.md#m.card_temporary_optics "Book page") | Roster 099 |
+| At round start after priority is resolved | [Exchange two eligible friendly units’ positions](08-tactical-cards.md#m.card_swap_two_units "Book page") | Roster 099 |
+| At round start after priority is resolved | [Protect one friendly unit until it attacks an enemy](08-tactical-cards.md#m.card_temporary_untargetable "Book page") | Roster 099 |
+
+
+<a id="card-window-phase-and-turn"></a>
+
+### Action phase and turn boundaries
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| At the start of any action phase | [Increase damage on qualifying contact wound rolls](08-tactical-cards.md#m.card_contact_critical_damage "Book page") | Roster 122 |
+| At the start of any action phase | [Allow a once-per-activation charge with a contact accuracy penalty](08-tactical-cards.md#m.card_basic_charge_cost "Book page") | Roster 122 |
+| At the end of any action phase | [Remove incapacitated opponents next to upright free units](08-tactical-cards.md#m.card_proximate_incapacitated_removal "Book page") | Roster 101 |
+| At the beginning of any turn | [Remove a rolled number of barriers from the board](08-tactical-cards.md#m.card_remove_barriers "Book page") | General |
+| At the start of any turn | [Expose units entering a designated area](08-tactical-cards.md#m.card_exposure_site "Book page") | Roster 097 |
+| At the start of any turn | [Increase resistance against two attack traits](08-tactical-cards.md#m.card_chemical_resistance "Book page") | Roster 107 |
+| At the start of any turn | [Extend command-based rally and example ranges](08-tactical-cards.md#m.card_extended_rally "Book page") | Roster 107 |
+| During the player’s turn before any unit activates | [Activate up to three units as a group](08-tactical-cards.md#m.card_group_three "Book page") | General |
+| At the start of the participant’s turn immediately before activating a unit | [Add a spare narrow passage](08-tactical-cards.md#m.card_new_connector "Book page") | General · walled board |
+| When the cardholder is due an activation. An eligible trainee or ordinary line member must be ready. | [Temporarily grant group activation authority](08-tactical-cards.md#m.card_temporary_command "Book page") | Roster 105 |
+| When the side would activate but none of its units has readiness | [Activate without readiness and then suppress the unit](08-tactical-cards.md#m.card_exhausted_activation "Book page") | General |
+| At the end of a friendly unit’s turn within three inches of an incapacitated friendly unit | [Offer an extra attack near an incapacitated ally](08-tactical-cards.md#m.card_aid_attack "Book page") | Roster 105 |
+
+
+<a id="card-window-instead-of-activation"></a>
+
+### Instead of activating a unit
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| In place of a normal activation. Use a friendly ready donor and a recipient already activated this round. | [Transfer unused readiness](08-tactical-cards.md#m.card_readiness_transfer "Book page") | General |
+| In place of activating a unit | [Force a withdrawing unit to attack](08-tactical-cards.md#m.card_panic_attack "Book page") | General |
+| In place of a unit activation on a walled board | [Temporarily remove all board ducts from play](08-tactical-cards.md#m.card_close_ducts "Book page") | General · walled board |
+| Instead of activating a unit | [Test every ranged item on one opposing unit](08-tactical-cards.md#m.card_enemy_supply_checks "Book page") | General |
+| Instead of activating a unit on a walled board | [Set all terminal-free doors to the same state](08-tactical-cards.md#m.card_open_uncontrolled_doors "Book page") | General · walled board |
+| Instead of activating a unit | [Restore one reserve point or one minor injury](08-tactical-cards.md#m.card_single_restore "Book page") | General |
+| Instead of activating a unit | [Restore all lost reserve points](08-tactical-cards.md#m.card_full_restore "Book page") | General |
+| Instead of activating a unit | [Place a supply cache anywhere on the board](08-tactical-cards.md#m.card_add_supply_cache "Book page") | General |
+| Instead of activating a unit | [Improve saves within an assigned defender’s forward arc](08-tactical-cards.md#m.card_arc_save "Book page") | General |
+| Instead of activating a unit | [Offer the usual rally checks immediately](08-tactical-cards.md#m.card_mass_rally "Book page") | General |
+| Instead of activating a unit | [Test nearby opponents for suppression](08-tactical-cards.md#m.card_surround_check "Book page") | General |
+| Instead of activating one of your units | [Consume an enemy readiness marker and force a panic-style move](08-tactical-cards.md#m.card_remove_enemy_readiness "Book page") | Roster 122 |
+| Instead of activating a unit | [Increase a ranged hit roll from outside the target’s forward arc](08-tactical-cards.md#m.card_outside_arc_ranged_bonus "Book page") | Roster 099 |
+| In place of activating a unit | [Increase friendly assists to two](08-tactical-cards.md#m.card_double_assist_bonus "Book page") | Roster 101 |
+| In place of activating a unit | [Offer every friendly unit the same rolled move](08-tactical-cards.md#m.card_shared_move_distance "Book page") | Roster 101 |
+| In place of activating a unit | [Give contact items deflection and improve penetration](08-tactical-cards.md#m.card_contact_deflection_penetration "Book page") | Roster 101 |
+| On the cardholder’s turn in place of activating a unit | [Stand suppressed units and immediately test recovery](08-tactical-cards.md#m.card_stand_then_recover "Book page") | Roster 103 |
+| In place of activating a unit | [Remove one recorded minor injury](08-tactical-cards.md#m.card_remove_existing_minor "Book page") | Roster 103 |
+| In place of activating a unit | [Use full physical ratings and ignore two direct-injury traits](08-tactical-cards.md#m.card_full_physical_ratings "Book page") | Roster 103 |
+| In place of an activation | [Force enemy movement without applying the broken condition](08-tactical-cards.md#m.card_cover_flight "Book page") | Roster 105 |
+| Instead of activating a unit | [Allow shots through passable sight-blocking terrain](08-tactical-cards.md#m.card_obscured_shot "Book page") | Roster 107 |
+
+
+<a id="card-window-activation"></a>
+
+### When a unit activates
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| When the cardholder activates a unit | [Grant a temporary extra action](08-tactical-cards.md#m.card_extra_action "Book page") | General |
+| When activating a unit | [Ignore proximity-trigger risk during one activation](08-tactical-cards.md#m.card_marker_immunity "Book page") | General |
+| When activating a unit | [Make a once-per-activation action repeatable](08-tactical-cards.md#m.card_once_to_repeat "Book page") | General |
+| When activating a unit | [Grant one free move in addition to ordinary actions](08-tactical-cards.md#m.card_free_move "Book page") | General |
+| When activating a unit | [Fire twice with one item and then reposition](08-tactical-cards.md#m.card_double_then_move "Book page") | General |
+| When a unit activates | [Retreat without a reflex test or opposing reactions](08-tactical-cards.md#m.card_escape_reactions "Book page") | General |
+| When a unit activates | [Give a unit full-circle vision](08-tactical-cards.md#m.card_all_around_vision "Book page") | General |
+| When activating a unit with at least one depletion marker | [Take one automatic hit with a depleted ranged item](08-tactical-cards.md#m.card_depleted_shot "Book page") | General |
+| When a unit activates | [Permit repeated shots with reduced ranged accuracy](08-tactical-cards.md#m.card_repeat_penalty "Book page") | General |
+| When activating a unit carrying a depleted item | [Reload one item by spending an action](08-tactical-cards.md#m.card_paid_reload "Book page") | General |
+| When a unit activates | [Increase movement while an attached card lasts](08-tactical-cards.md#m.card_temporary_speed "Book page") | General |
+| When a unit activates | [Use the same item for two ranged actions](08-tactical-cards.md#m.card_same_item_pair "Book page") | General |
+| When activating the nominated unit | [Reduce the action cost of duct passage](08-tactical-cards.md#m.card_duct_discount "Book page") | General |
+| When activating a unit | [Add a spare sidearm for one battle](08-tactical-cards.md#m.card_spare_sidearm "Book page") | General |
+| When activating a unit | [Grant an action conditional on attacking](08-tactical-cards.md#m.card_aggressive_extra "Book page") | General |
+| When activating a unit | [Restrict attacks to a nominated opponent](08-tactical-cards.md#m.card_single_challenge "Book page") | General |
+| When activating a friendly upright, engaged unit | [Add one attack per engaged enemy](08-tactical-cards.md#m.card_engagement_attack_bonus "Book page") | Roster 122 |
+| When activating a unit | [Attach a temporary penalty against incoming ranged attacks](08-tactical-cards.md#m.card_temporary_ranged_evasion "Book page") | Roster 099 |
+| When activating a unit | [Attach a repeatable shot with the specified sidearm](08-tactical-cards.md#m.card_designated_sidearm "Book page") | Roster 113 |
+| When activating one unit | [Add a separately resolved contact attack](08-tactical-cards.md#m.card_bonus_contact_die "Book page") | Roster 113 |
+| When activating a unit | [Count a charge as an ordinary one-slot action](08-tactical-cards.md#m.card_single_slot_charge "Book page") | Roster 103 |
+| When activating a unit, then in each final phase while attached | [Attach a three-rating boost with a final-phase roll](08-tactical-cards.md#m.card_unstable_three_rating_boost "Book page") | Roster 103 |
+| When a friendly unit activates | [Equip a temporary short-range scatter item](08-tactical-cards.md#m.card_scatter_item "Book page") | Roster 105 |
+| When activating an incapacitated unit | [Give an incapacitated unit one final activation](08-tactical-cards.md#m.card_last_activation "Book page") | Roster 105 |
+| When activating a friendly unit | [Offer a free standard shooting action](08-tactical-cards.md#m.card_free_shot "Book page") | Roster 107 |
+| When an opposing unit activates | [Open a persistent pit under an activating opponent](08-tactical-cards.md#m.card_pit_under_unit "Book page") | General |
+| When an opposing unit activates | [Limit an opposing activation on a failed resolve check](08-tactical-cards.md#m.card_distract "Book page") | General |
+| Immediately upon an enemy activation and before its first action | [Shoot an activating enemy before its first action](08-tactical-cards.md#m.card_interrupt_shot "Book page") | General |
+
+
+<a id="card-window-actions-and-movement"></a>
+
+### During an activation, movement or board interaction
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| During the acting unit’s activation. Spend one action. | [Place a stationary hazard and move away](08-tactical-cards.md#m.card_marker_lure "Book page") | General |
+| During a friendly unit’s activation. Spend one action. | [Attach an armour bonus until an unmodified one](08-tactical-cards.md#m.card_temporary_armour "Book page") | General |
+| When a friendly unit spends an action to use this card | [Improve unarmed strength and penetration while attached](08-tactical-cards.md#m.card_unarmed_profile "Book page") | Roster 103 |
+| After a friendly unit operates a door or succeeds in forcing it | [Offer an immediate shot after a door action](08-tactical-cards.md#m.card_door_shot "Book page") | General |
+| When an opponent operates a door on a walled board | [Test an operating unit against door closure](08-tactical-cards.md#m.card_doorway_test "Book page") | General · walled board |
+| When a sentry detects an attacker | [Cancel detection readiness and choose sentry facing](08-tactical-cards.md#m.card_sentry_turn "Book page") | General |
+| Immediately after an enemy unit completes an action on a walled board | [Toggle a door after an opposing action](08-tactical-cards.md#m.card_remote_door "Book page") | General · walled board |
+| During a friendly terminal, lock bypass or hazard-trigger check | [Choose a trigger result or pass an access check](08-tactical-cards.md#m.card_control_test "Book page") | General |
+| When an enemy crawls through a duct | [Reroute a unit traversing a duct](08-tactical-cards.md#m.card_random_duct "Book page") | General |
+| Before an enemy finishes interacting with a console | [Centre an impact area on a console user](08-tactical-cards.md#m.card_console_burst "Book page") | General |
+| When a door opens on a walled board | [Pull nearby units toward an opening door](08-tactical-cards.md#m.card_door_pressure "Book page") | General · walled board |
+| When an enemy makes a repeatable Move action | [Redirect an opposing repeatable movement action](08-tactical-cards.md#m.card_redirect_enemy_move "Book page") | Roster 099 |
+| As soon as an enemy completes a repeatable move action used to climb | [Test an opposing unit after a climb](08-tactical-cards.md#m.card_enemy_climb_return "Book page") | Roster 113 |
+| Immediately after a friendly unit performs the repeatable finishing or restraint action | [Gain reserve currency after a finishing or restraint action](08-tactical-cards.md#m.card_restraint_income "Book page") | Roster 113 |
+| Immediately after a friendly unit completes the repeatable finishing action | [Remove minor injuries after a finishing action](08-tactical-cards.md#m.card_finisher_restoration "Book page") | Roster 122 |
+| When a unit falls on the open three-dimensional board format | [Ignore the hit and suppression from a fall](08-tactical-cards.md#m.card_open_board_fall "Book page") | Roster 101 · open board |
+
+
+<a id="card-window-contact"></a>
+
+### When charging or fighting in contact
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| On declaring a charge, before movement | [Double a charge movement allowance](08-tactical-cards.md#m.card_double_charge "Book page") | General |
+| When taking the two-slot charge action | [Use the maximum charge-distance die result](08-tactical-cards.md#m.card_maximum_charge "Book page") | General |
+| When a friendly unit charges | [Improve movement and attack count during one charge](08-tactical-cards.md#m.card_enhanced_charge_profile "Book page") | Roster 103 |
+| When the charge makes a friendly unit engaged | [Interrupt an enemy charge with a contact action](08-tactical-cards.md#m.card_charge_interrupt "Book page") | General |
+| After an enemy moves on its charge and before it attacks | [Move an ally between charge movement and attacks](08-tactical-cards.md#m.card_intercept_charge "Book page") | Roster 101 |
+| When a unit makes a contact attack | [Gain extra contact attacks at risk of minor injury](08-tactical-cards.md#m.card_contact_surge "Book page") | General |
+| When a unit makes its once-per-activation contact attack | [Raise attack count for one contact action](08-tactical-cards.md#m.card_contact_rating "Book page") | General |
+| When a unit takes a contact attack action or a charge | [Treat a selected ranged item as a sidearm in contact](08-tactical-cards.md#m.card_contact_sidearm "Book page") | General |
+| When a friendly standing, engaged unit takes the standard contact attack action, including during a charge | [Block reactions against an engaged attacking unit](08-tactical-cards.md#m.card_deny_reactions "Book page") | General |
+| When a unit makes contact attacks, before its hit rolls | [Automatically pass wound rolls following contact hits](08-tactical-cards.md#m.card_automatic_contact_wounds "Book page") | Roster 103 |
+| When making a contact attack | [Increase the strength of one selected contact item](08-tactical-cards.md#m.card_contact_strength "Book page") | Roster 107 |
+| When a friendly unit makes a reaction attack | [Improve reaction attacks and bypass a disengagement check](08-tactical-cards.md#m.card_reaction_bonus "Book page") | General |
+
+
+<a id="card-window-shooting"></a>
+
+### When making or completing a ranged attack
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| When firing an item with the multi-hit trait | [Increase each multi-hit die result](08-tactical-cards.md#m.card_multishot_hits "Book page") | General |
+| When a friendly unit makes a ranged attack. A friendly unit has already shot at this target. | [Automatically hit a previously targeted unit](08-tactical-cards.md#m.card_prior_shot "Book page") | General |
+| When a unit makes a ranged attack | [Resolve two full ranged attacks against one target](08-tactical-cards.md#m.card_paired_shots "Book page") | General |
+| When a unit attacks with a thrown item that has a circular area | [Replace a circular throw with three scattered attacks](08-tactical-cards.md#m.card_triple_scatter "Book page") | General |
+| When attacking with the designated fragmentation-type thrown item and before the hit roll | [Enlarge one fragmentation-item area](08-tactical-cards.md#m.card_expand_area "Book page") | General |
+| When a unit makes a ranged attack | [Target any eligible enemy without a priority check](08-tactical-cards.md#m.card_ignore_priority "Book page") | General |
+| When an enemy attacks using a light-beam, plasma or thermal item | [Add instability to one attacking item family](08-tactical-cards.md#m.card_energy_instability "Book page") | General |
+| When an opposing unit makes a ranged attack | [Interrupt an opposing ranged attack with a reasoning check](08-tactical-cards.md#m.card_stop_shot "Book page") | Roster 099 |
+| When a friendly unit attacks with a multi-hit ranged item | [Trade lasting supply for two extra multi-hit dice](08-tactical-cards.md#m.card_extra_supply_dice "Book page") | Roster 107 |
+| When making a ranged attack | [Increase the strength of one selected ranged item](08-tactical-cards.md#m.card_energy_strength "Book page") | Roster 107 |
+| Immediately after an opposing unit completes an attack using a ranged item | [Deplete the equipment used](08-tactical-cards.md#m.card_empty_weapon "Book page") | General |
+| After an opposing unit finishes a ranged attack | [Offer a ready unit an immediate answering shot](08-tactical-cards.md#m.card_answer_shot "Book page") | General |
+
+
+<a id="card-window-attack-rolls"></a>
+
+### Hit, wound, save and injury rolls
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| Immediately after the player’s hit, wound or injury roll | [Reroll every die of the previous roll](08-tactical-cards.md#m.card_repeat_pool "Book page") | General |
+| After a ranged hit check fails. Exclude circular and tapered area attacks. | [Retarget a failed accuracy check](08-tactical-cards.md#m.card_miss_redirect "Book page") | General |
+| After a failed ranged hit roll | [Suppress the target of a missed ranged attack](08-tactical-cards.md#m.card_suppress_miss "Book page") | General |
+| When a unit is hit by a ranged attack | [Substitute a nearby friendly recipient for a ranged hit](08-tactical-cards.md#m.card_nearby_intercept "Book page") | General |
+| When a friendly unit is hit by a ranged attack | [Substitute a target in the attacker’s range and sight](08-tactical-cards.md#m.card_range_intercept "Book page") | General |
+| When an upright, unengaged friendly unit is hit by a ranged attack | [Replace suppression from a ranged hit with an optional move](08-tactical-cards.md#m.card_ranged_hit_free_move "Book page") | Roster 122 |
+| When a unit receives a ranged hit | [Ignore penetration on ranged armour saves](08-tactical-cards.md#m.card_ignore_ranged_penetration "Book page") | Roster 107 |
+| Immediately after a friendly unit is hit but not wounded by a contact item without the powered property | [Disable a qualifying opposing contact item](08-tactical-cards.md#m.card_disable_contact_item "Book page") | Roster 103 |
+| When a unit is hit by an attack with the burning property | [Prevent damage and suppression from a burning-property hit](08-tactical-cards.md#m.card_cancel_burning_hit "Book page") | Roster 103 |
+| Immediately before the susceptibility roll for a gas-property item | [Improve a direct-injury susceptibility roll](08-tactical-cards.md#m.card_gas_roll_bonus "Book page") | Roster 101 |
+| When a friendly unit is wounded by an attack dealing more than one damage | [Limit incoming damage and stand after resolution](08-tactical-cards.md#m.card_cap_incoming_damage "Book page") | Roster 103 |
+| Immediately after a friendly unit fails an armour save | [Repeat a failed armour check](08-tactical-cards.md#m.card_protection_retry "Book page") | General |
+| Immediately after a unit fails a save | [Convert a failed save on a six](08-tactical-cards.md#m.card_convert_failed_save "Book page") | Roster 113 |
+| After an attack against a friendly unit, before making any injury roll | [Stop all remaining attack effects before injury](08-tactical-cards.md#m.card_stop_attack_before_injury "Book page") | Roster 103 |
+| When a friendly unit suffers a minor injury | [Cancel one minor injury](08-tactical-cards.md#m.card_ignore_minor "Book page") | General |
+
+
+<a id="card-window-casualties"></a>
+
+### Casualties and incapacity
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| When an enemy attack removes a friendly unit as a casualty | [Mark the enemy responsible for a casualty](08-tactical-cards.md#m.card_retaliation "Book page") | General |
+| When the active unit removes an enemy through a contact attack | [Follow a contact casualty with movement and another attack](08-tactical-cards.md#m.card_contact_followup "Book page") | General |
+| After a friendly unit removes an enemy as a casualty | [Penalize nearby enemy panic checks](08-tactical-cards.md#m.card_casualty_aura "Book page") | General |
+| When a friendly active unit would leave play as a casualty | [Make a final attack before removal](08-tactical-cards.md#m.card_casualty_attack "Book page") | General |
+| When an enemy attack removes a friendly unit as a casualty | [Shoot back at the unit responsible for a friendly casualty](08-tactical-cards.md#m.card_return_fire "Book page") | General |
+| When a contact attack removes a unit as a casualty | [Make one contact attack before casualty removal](08-tactical-cards.md#m.card_last_strike "Book page") | General |
+| When a friendly unit becomes a casualty | [Apply a circular hit around a friendly casualty](08-tactical-cards.md#m.card_casualty_area_hit "Book page") | Roster 097 |
+| When a friendly unit uses an item with the contact property to remove an opposing unit as a casualty | [Improve contact accuracy after a qualifying contact casualty](08-tactical-cards.md#m.card_contact_advancement "Book page") | Roster 122 |
+| When a friendly unit is removed as a casualty | [Let a nearby engaged ally fight after a friendly casualty](08-tactical-cards.md#m.card_nearby_casualty_fight "Book page") | Roster 122 |
+| After a friendly unit removes an opponent as a casualty in contact combat | [Expand panic checks after a contact casualty](08-tactical-cards.md#m.card_contact_witness_radius "Book page") | Roster 101 |
+| When a friendly unit is removed as a casualty | [Delay removal until a subsequent wound or completed turn](08-tactical-cards.md#m.card_defer_casualty_removal "Book page") | Roster 103 |
+| When this affiliation’s commander becomes incapacitated or is removed as a casualty, before taking the unit off the board | [Temporarily replace an incapacitated or removed commander](08-tactical-cards.md#m.card_temporary_commander_substitute "Book page") | Roster 125 |
+| When a friendly commander or deputy removes an enemy in contact combat | [Rally allies and offer nearby units a stand](08-tactical-cards.md#m.card_command_recovery "Book page") | Roster 105 |
+| When an opposing commander or deputy is removed as a casualty | [Collect half of a removed opposing command unit’s cost](08-tactical-cards.md#m.card_half_command_cost "Book page") | Roster 109 |
+
+
+<a id="card-window-morale-and-recovery"></a>
+
+### Composure, morale, recovery and the final phase
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| When a unit makes a composure check | [Pass composure checks through round end](08-tactical-cards.md#m.card_composure_round "Book page") | General |
+| When a unit fails a composure check | [Replace a failed composure check with a charge or suppression](08-tactical-cards.md#m.card_failed_check_charge "Book page") | Roster 097 |
+| At the start of any final phase | [Pass this final phase’s required side morale test](08-tactical-cards.md#m.card_phase_morale_pass "Book page") | Roster 097 |
+| At the start of any final phase | [Make incapacitated enemies take the worse of two recovery outcomes](08-tactical-cards.md#m.card_worst_recovery "Book page") | Roster 097 |
+| At the start of any final phase | [Worsen opposing collective morale and prevent rally](08-tactical-cards.md#m.card_morale_and_rally_window "Book page") | Roster 101 |
+| At the beginning of a final phase | [Substitute a fixed recovery outcome](08-tactical-cards.md#m.card_replace_recovery "Book page") | Roster 107 |
+| At the start of a final phase | [Add a die to assisted recovery](08-tactical-cards.md#m.card_assist_recovery "Book page") | Roster 107 |
+| During the final phase before the side takes its morale test | [Pass the current side morale test](08-tactical-cards.md#m.card_automatic_morale "Book page") | General |
+| Instead of taking a side morale test | [Replace the collective morale test with a pass](08-tactical-cards.md#m.card_round_morale "Book page") | General |
+| In any final phase immediately after the side fails its collective morale test | [Remove the entire side immediately after failed morale](08-tactical-cards.md#m.card_end_on_failed_morale "Book page") | Roster 099 |
+| When a friendly unit makes a recovery test | [Reroll one recovery die](08-tactical-cards.md#m.card_retry_recovery "Book page") | General |
+| In the final phase of any round | [Give any selected friendly units an ordinary reload](08-tactical-cards.md#m.card_end_phase_reload "Book page") | General |
+
+
+<a id="card-window-settlement"></a>
+
+### Settlement
+
+| Play window | Card effect | Eligible deck |
+| --- | --- | --- |
+| In the third step of the post-battle sequence | [Grant compensation for lost units](08-tactical-cards.md#m.card_outcome_income "Book page") | Compensation |
+| In settlement step three | [Award a single payment for an unremoved survivor](08-tactical-cards.md#m.card_survivor_income "Book page") | Compensation |
+| During settlement step five | [Waive the fee for one treatment visit](08-tactical-cards.md#m.card_medical_waiver "Book page") | Compensation |
+
 
 <a id="topic-419"></a>
 
 ## General tactical cards
 
-Before selecting cards, build one regular deck per side. Start with one copy of each general card and one of each restricted card for that roster, including eligible additions. Remove cards marked for the other board format. The scenario sets each side’s hand size and tells the player whether to choose or draw at random. The general table has 107 entries before board filtering (pp. 326, 419–424). [Deck preparation](06-encounters.md#m.card_deck) · [Hand allocation](06-encounters.md#m.card_hand)
+Before selecting cards, build one regular deck per side. Start with one copy of each general card and one of each restricted card for that roster, including eligible additions. Remove cards marked for the other board format. The scenario sets each side’s hand size and tells the player whether to choose or draw at random. The general table has 107 entries before board filtering (Source pp. 326, 419–424). [Deck preparation](06-encounters.md#m.card_deck "Book page") · [Hand allocation](06-encounters.md#m.card_hand "Book page")
 
 Read the timing before the effect. For example, depleting an opponent’s item after its attack leaves the completed attack intact. Another card takes the place of your activation opportunity and moves a ready marker between two units. If a card attaches to a unit, record the assignee, any reveal condition and the expiry with that unit.
 
-Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard). The general card on p. 420, row 18 uses the [displacement marker](01-battle.md#m.profile_catalogue_marker_displacement). The general card on p. 422, row 7 uses the [high-penetration marker](01-battle.md#m.profile_catalogue_marker_short_property). The restricted card on p. 430, row 3 uses the [direct-injury marker](01-battle.md#m.profile_catalogue_marker_gas).
+Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard "Book page"). The general card on Source p. 420, row 18 uses the [displacement marker](01-battle.md#m.profile_catalogue_marker_displacement "Book page"). The general card on Source p. 422, row 7 uses the [high-penetration marker](01-battle.md#m.profile_catalogue_marker_short_property "Book page"). The restricted card on Source p. 430, row 3 uses the [direct-injury marker](01-battle.md#m.profile_catalogue_marker_gas "Book page").
 
 ### Specification
 
@@ -22,10 +374,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Deplete the equipment used
 
+General · Source p. 419, row 1
+
 **When** — Immediately after an opposing unit completes an attack using a ranged item.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The matching general tactical card is available.
 
 **Choice** — Play it against the equipment that made the completed attack.
 
@@ -39,10 +391,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Support nearby allies’ composure
 
+General · Source p. 419, row 2
+
 **When** — After both sides deploy at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — Choose a friendly commander or deputy and keep the assignment with that unit.
 
@@ -56,10 +408,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Grant a temporary extra action
 
+General · Source p. 419, row 3
+
 **When** — When the cardholder activates a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The matching general tactical card is available.
 
 **Choice** — Play the card on this activation.
 
@@ -72,6 +424,8 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 <a id="m.card_readiness_transfer"></a>
 
 #### Transfer unused readiness
+
+General · Source p. 419, row 4
 
 **When** — In place of a normal activation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
@@ -90,10 +444,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Force a withdrawing unit to attack
 
+General · Source p. 419, row 5
+
 **When** — In place of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — Select a panicked unit from either side.
 
@@ -107,10 +461,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Place a stationary hazard and move away
 
+General · Source p. 419, row 6
+
 **When** — During the acting unit’s activation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — Spend one action. Place the marker within three inches of the actor.
 
@@ -126,10 +480,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Ignore proximity-trigger risk during one activation
 
+General · Source p. 419, row 7
+
 **When** — When activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — The stationary hazard cannot be roused by this unit during its current activation, even at zero distance.
 
@@ -141,10 +495,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Apply round-long ranged penalties by distance
 
+General · Source p. 419, row 8
+
 **When** — At a round start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — Add a ranged hit penalty of one at 6–12 inches inclusive or two beyond 12 inches. A shooter using an obscuration optic or low-light goggles ignores this penalty. Shots at a burning target also ignore it.
 
@@ -156,10 +510,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Make a once-per-activation action repeatable
 
+General · Source p. 419, row 9
+
 **When** — When activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The matching general tactical card is available.
 
 **Choice** — Play the card on that unit.
 
@@ -173,10 +527,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Mark the enemy responsible for a casualty
 
+General · Source p. 419, row 10
+
 **When** — When an enemy attack removes a friendly unit as a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — Keep the card with the attacker’s record.
 
@@ -190,10 +544,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Offer an immediate shot after a door action
 
+General · Source p. 419, row 11
+
 **When** — After a friendly unit operates a door or succeeds in forcing it.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — That unit may immediately take a free standard shooting action.
 
@@ -205,10 +559,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Increase each multi-hit die result
 
+General · Source p. 419, row 12
+
 **When** — When firing an item with the multi-hit trait.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — Add one hit to each individual supply/fire die’s hit count before combining the dice.
 
@@ -220,10 +574,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Pass composure checks through round end
 
+General · Source p. 419, row 13
+
 **When** — When a unit makes a composure check.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — Automatically pass that check and all later composure checks for that unit in this round.
 
@@ -235,10 +589,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Follow a contact casualty with movement and another attack
 
+General · Source p. 419, row 14
+
 **When** — When the active unit removes an enemy through a contact attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Check** — Roll D6 for the maximum follow-up move.
 
@@ -252,10 +606,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Reduce an opposing commander’s composure
 
+General · Source p. 419, row 15
+
 **When** — At the start of a round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — Until the final phase the opposing commander subtracts two from composure checks. Discard the card if the commander is unavailable for this battle.
 
@@ -267,10 +621,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Gain extra contact attacks at risk of minor injury
 
+General · Source p. 419, row 16
+
 **When** — When a unit makes a contact attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Check** — Roll D3.
 
@@ -284,10 +638,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Improve reaction attacks and bypass a disengagement check
 
+General · Source p. 419, row 17
+
 **When** — When a friendly unit makes a reaction attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — Add one to reaction hit rolls. Automatically pass the reflex check for reacting to a disengaging enemy.
 
@@ -299,10 +653,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Automatically hit a previously targeted unit
 
+General · Source p. 420, row 1
+
 **When** — When a friendly unit makes a ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — Use if a friendly unit has already shot at this target.
 
@@ -316,10 +670,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Make an opposing item harder to resupply
 
+General · Source p. 420, row 2
+
 **When** — After both sides have deployed at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — Choose a weapon carried by an opposing unit. It can be selected before the unit has attacked.
 
@@ -333,10 +687,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Open a persistent pit under an activating opponent
 
+General · Source p. 420, row 3
+
 **When** — When an opposing unit activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Check** — Place a pit beneath the unit and test its reflex.
 
@@ -350,10 +704,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Seal a closed door for one round
 
+General · walled board · Source p. 420, row 4
+
 **When** — At the start of any round  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant has the corresponding general tactical card. Use the walled tile format.
 
 **Choice** — Play the card and choose any closed door on the board.
 
@@ -367,10 +721,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Test an operating unit against door closure
 
+General · walled board · Source p. 420, row 5
+
 **When** — When an opponent operates a door on a walled board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — Apply the ordinary doorway strike test to the operating unit as if it occupied a closing doorway. This applies when operating the door in either direction.
 
@@ -382,10 +736,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Pass the current side morale test
 
+General · Source p. 420, row 6
+
 **When** — During the final phase before the side takes its morale test.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — Resolve that one collective morale check as a success.
 
@@ -397,10 +751,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Activate without readiness and then suppress the unit
 
+General · Source p. 420, row 7
+
 **When** — When the side would activate but none of its units has readiness.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — Choose one of its units.
 
@@ -416,10 +770,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Reduce enemy speed and ranged accuracy for a round
 
+General · Source p. 420, row 8
+
 **When** — After priority is resolved at round start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — Choose the rolled number of opposing units.
 
@@ -435,10 +789,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Limit an opposing activation on a failed resolve check
 
+General · Source p. 420, row 9
+
 **When** — When an opposing unit activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Check** — Its controller tests its resolve.
 
@@ -452,10 +806,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Grant one free move in addition to ordinary actions
 
+General · Source p. 420, row 10
+
 **When** — When activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — During this activation it may make one repeatable movement action without spending either ordinary action.
 
@@ -467,10 +821,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Resolve two full ranged attacks against one target
 
+General · Source p. 420, row 11
+
 **When** — When a unit makes a ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — Select two different ranged items and one target.
 
@@ -484,10 +838,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Fire twice with one item and then reposition
 
+General · Source p. 420, row 12
+
 **When** — When activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — Use the same basic ranged item or sidearm for both standard shooting actions.
 
@@ -503,10 +857,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Temporarily remove all board ducts from play
 
+General · walled board · Source p. 420, row 13
+
 **When** — In place of a unit activation on a walled board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — Treat every duct as absent for the rest of the round, preventing travel through any of them.
 
@@ -518,10 +872,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Retreat without a reflex test or opposing reactions
 
+General · Source p. 420, row 14
+
 **When** — When a unit activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — The unit may immediately retreat.
 
@@ -535,10 +889,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Penalize nearby enemy panic checks
 
+General · Source p. 420, row 15
+
 **When** — After a friendly unit removes an enemy as a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — For the rest of the battle, subtract two from enemy local panic checks taken within eight inches of the unit that caused the casualty.
 
@@ -550,10 +904,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Require a successful ranged hit before a supply check
 
+General · Source p. 420, row 16
+
 **When** — After setting up the friendly side at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Result** — For all friendly ranged attacks this battle, an ammunition symbol triggers a supply check only if the hit roll also succeeded.
 
@@ -565,10 +919,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Offer up to three free pre-battle moves
 
+General · Source p. 420, row 17
+
 **When** — After both sides have deployed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant plays the corresponding general tactical card.
 
 **Choice** — Choose up to three friendly units.
 
@@ -582,10 +936,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Allow one otherwise engaged helper
 
+General · Source p. 421, row 1
+
 **When** — At the start of any round  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant has the corresponding general tactical card.
 
 **Choice** — Play the card for this side.
 
@@ -599,10 +953,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Replace a circular throw with three scattered attacks
 
+General · Source p. 421, row 2
+
 **When** — When a unit attacks with a thrown item that has a circular area.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Replace the usual single attack with three attacks of that same type.
 
@@ -622,10 +976,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Activate up to three units as a group
 
+General · Source p. 421, row 3
+
 **When** — During the player’s turn before any unit activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Select up to three eligible units.
 
@@ -644,10 +998,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Interrupt an enemy charge with a contact action
 
+General · Source p. 421, row 4
+
 **When** — When the charge makes a friendly unit engaged.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Have that unit immediately perform a free once-per-activation contact attack.
 
@@ -666,10 +1020,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Penalize other units near a designated opposing commander
 
+General · Source p. 421, row 5
+
 **When** — At battle start after both sides have set up.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Select one opposing commander or deputy.
 
@@ -689,10 +1043,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Give a unit full-circle vision
 
+General · Source p. 421, row 6
+
 **When** — When a unit activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Select the activating unit.
 
@@ -711,10 +1065,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Raise attack count for one contact action
 
+General · Source p. 421, row 7
+
 **When** — When a unit makes its once-per-activation contact attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Check** — Roll D3.
 
@@ -733,19 +1087,14 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Add a spare narrow passage
 
+General · walled board · Source p. 421, row 8
+
 **When** — At the start of the participant’s turn immediately before activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Choose a legal location on a walled board for an unused passage marker.
 
 **Result** — Install the passage under the ordinary placement rules.
-
-| Field | Value |
-| --- | --- |
-| walled only | Yes |
-
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Site a narrow terrain connector](01-battle.md#m.site_connector) · [Door](appendix-a-glossary.md#t.passage)
 
@@ -755,10 +1104,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Exclude and replace an opposing crew selection
 
+General · Source p. 421, row 9
+
 **When** — At the crew-selection step of pre-battle preparation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Result** — Exclude the designated opposing unit for this battle. Its owner must immediately discard that selection and choose or draw a replacement using the same method previously used.
 
@@ -781,10 +1130,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Test upright units and change board features
 
+General · Source p. 421, row 10
+
 **When** — At the beginning of any round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Place the new containers outside every unit’s six-inch radius. On a walled board select walls for the new connectors. On an open board choose ladders to remove.
 
@@ -813,10 +1162,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Enlarge one fragmentation-item area
 
+General · Source p. 421, row 11
+
 **When** — When attacking with the designated fragmentation-type thrown item and before the hit roll.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Result** — For this attack increase its printed circular diameter from 3 inches to 5 inches.
 
@@ -834,10 +1183,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Make a final attack before removal
 
+General · Source p. 421, row 12
+
 **When** — When a friendly active unit would leave play as a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — The unit may make an immediate attack before leaving.
 
@@ -862,10 +1211,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Take one automatic hit with a depleted ranged item
 
+General · Source p. 421, row 13
+
 **When** — When activating a unit with at least one depletion marker.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Choose one of its depleted ranged items.
 
@@ -886,10 +1235,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Increase strength only for long throw range
 
+General · Source p. 421, row 14
+
 **When** — At the beginning of any round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Result** — Until the final phase of the round, treat friendly units’ strength as one higher solely when determining the long range of thrown items.
 
@@ -906,10 +1255,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Cancel detection readiness and choose sentry facing
 
+General · Source p. 421, row 15
+
 **When** — When a sentry detects an attacker.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — The participant playing the card may change the detecting sentry’s facing.
 
@@ -928,10 +1277,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Permit repeated shots with reduced ranged accuracy
 
+General · Source p. 421, row 16
+
 **When** — When a unit activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Result** — Until the final phase of this round, its ordinary ranged action is repeatable. Worsen its ranged accuracy characteristic by one over that same interval.
 
@@ -948,10 +1297,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Attach a temporary concussive thrown profile
 
+General · Source p. 421, row 17
+
 **When** — During deployment, step 8 of preparation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Assign the card to a friendly unit record.
 
@@ -974,10 +1323,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Reload one item by spending an action
 
+General · Source p. 421, row 18
+
 **When** — When activating a unit carrying a depleted item.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Spend one action and select one item to reload.
 
@@ -996,10 +1345,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Repeat a failed armour check
 
+General · Source p. 422, row 1
+
 **When** — Immediately after a friendly unit fails an armour save  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant has the corresponding general tactical card.
 
 **Choice** — Play the card on that unit.
 
@@ -1015,10 +1364,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Reroll every die of the previous roll
 
+General · Source p. 422, row 2
+
 **When** — Immediately after the player’s hit, wound or injury roll.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Reroll the entire pool or decline.
 
@@ -1038,10 +1387,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Test every ranged item on one opposing unit
 
+General · Source p. 422, row 3
+
 **When** — Instead of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Select an enemy unit.
 
@@ -1060,10 +1409,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Attach an armour bonus until an unmodified one
 
+General · Source p. 422, row 4
+
 **When** — During a friendly unit’s activation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Spend one action to attach this card to the acting unit.
 
@@ -1084,10 +1433,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Place obstacles near friendly units
 
+General · Source p. 422, row 5
+
 **When** — At round start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Choose a barricade or equivalent terrain for each placement.
 
@@ -1109,10 +1458,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Set all terminal-free doors to the same state
 
+General · walled board · Source p. 422, row 6
+
 **When** — Instead of activating a unit on a walled board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Choose open or closed once for all eligible doors.
 
@@ -1120,7 +1469,6 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 | Field | Value |
 | --- | --- |
-| walled only | Yes |
 | uniform choice | Yes |
 
 
@@ -1132,10 +1480,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Target any eligible enemy without a priority check
 
+General · Source p. 422, row 8
+
 **When** — When a unit makes a ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Select any normally eligible enemy.
 
@@ -1154,10 +1502,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Take up to three free standard shots after deployment
 
+General · Source p. 422, row 9
+
 **When** — At battle start after both crews deploy.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Select up to three units.
 
@@ -1176,10 +1524,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Treat a selected ranged item as a sidearm in contact
 
+General · Source p. 422, row 10
+
 **When** — When a unit takes a contact attack action or a charge.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Select one carried ranged item with neither a circular-area nor a template property.
 
@@ -1198,10 +1546,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Move up to two units before the priority roll
 
+General · Source p. 422, row 11
+
 **When** — At round start before rolling for priority.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Select no more than two friendly units.
 
@@ -1220,10 +1568,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Improve supply properties before deployment
 
+General · Source p. 422, row 12
+
 **When** — Before setting up the friendly side at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Assign the card to one friendly unit.
 
@@ -1243,10 +1591,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Increase movement while an attached card lasts
 
+General · Source p. 422, row 13
+
 **When** — When a unit activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Attach the card to the unit.
 
@@ -1268,10 +1616,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Use the same item for two ranged actions
 
+General · Source p. 422, row 14
+
 **When** — When a unit activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Use one item for both standard ranged actions and take no other actions during this turn.
 
@@ -1291,10 +1639,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Restore one reserve point or one minor injury
 
+General · Source p. 422, row 15
+
 **When** — Instead of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Select one friendly unit and choose one of the two recoveries.
 
@@ -1313,10 +1661,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Shoot an activating enemy before its first action
 
+General · Source p. 422, row 16
+
 **When** — Immediately upon an enemy activation and before its first action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Select a friendly unit that has both range and sight to the activating enemy.
 
@@ -1335,10 +1683,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Use the maximum charge-distance die result
 
+General · Source p. 422, row 17
+
 **When** — When taking the two-slot charge action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Result** — Treat the D3 for the unit’s maximum charge distance as a 3. Other movement and charge restrictions continue to apply.
 
@@ -1355,10 +1703,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Restore all lost reserve points
 
+General · Source p. 422, row 18
+
 **When** — Instead of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Select one friendly unit that has lost at least one reserve point.
 
@@ -1377,10 +1725,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Give any selected friendly units an ordinary reload
 
+General · Source p. 422, row 19
+
 **When** — In the final phase of any round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The corresponding tactical card is available.
 
 **Choice** — Choose any or all friendly units able to take the reload action.
 
@@ -1399,10 +1747,12 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Retarget a failed accuracy check
 
+General · Source p. 423, row 1
+
 **When** — After a ranged hit check fails  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
-**Applies when** — The participant has the corresponding general tactical card. The attack uses neither a circular nor a tapered area.
+**Applies when** — The attack uses neither a circular nor a tapered area.
 
 **Choice** — Choose another unit within 5 inches of the original target, even one the attacker cannot see.
 
@@ -1418,10 +1768,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Toggle a door after an opposing action
 
+General · walled board · Source p. 423, row 2
+
 **When** — Immediately after an enemy unit completes an action on a walled board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Choice** — Choose the door and whether it opens or closes.
 
@@ -1435,10 +1785,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Give a ready line member a limited group activation
 
+General · Source p. 423, row 3
+
 **When** — At round start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Choice** — Select one ready line member.
 
@@ -1452,10 +1802,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Substitute a nearby friendly recipient for a ranged hit
 
+General · Source p. 423, row 4
+
 **When** — When a unit is hit by a ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Choice** — Choose a friendly unit within two inches of the hit unit.
 
@@ -1469,10 +1819,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Place a supply cache anywhere on the board
 
+General · Source p. 423, row 5
+
 **When** — Instead of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Choice** — Choose its position.
 
@@ -1486,10 +1836,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Take priority before the ordinary roll
 
+General · Source p. 423, row 6
+
 **When** — At round start before priority dice.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Give priority to the cardholder without rolling. This card supplies no multi-card tie procedure.
 
@@ -1501,10 +1851,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Grant one starting unit deferred deployment
 
+General · Source p. 423, row 7
+
 **When** — When deploying a crew.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Choice** — Choose one crew member.
 
@@ -1518,10 +1868,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Improve saves within an assigned defender’s forward arc
 
+General · Source p. 423, row 8
+
 **When** — Instead of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Choice** — Attach the card to a unit.
 
@@ -1539,10 +1889,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Reduce the action cost of duct passage
 
+General · Source p. 423, row 9
+
 **When** — When activating the nominated unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Through battle end this unit treats duct traversal as a once-per-activation one-slot action.
 
@@ -1554,10 +1904,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Offer a ready unit an immediate answering shot
 
+General · Source p. 423, row 10
+
 **When** — After an opposing unit finishes a ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — A ready friendly unit may immediately attack the shooter with a sidearm or basic ranged item. Subtract one from its hit roll.
 
@@ -1569,10 +1919,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Reroll one recovery die
 
+General · Source p. 423, row 11
+
 **When** — When a friendly unit makes a recovery test.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Choose exactly one die in the recovery pool to reroll. Use the new result.
 
@@ -1584,10 +1934,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Alter four characteristics of an opposing crew member
 
+General · Source p. 423, row 12
+
 **When** — During preparation step five, when selecting crews.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Choice** — Select one opposing starting unit.
 
@@ -1601,10 +1951,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Test for ignition near a burning unit
 
+General · Source p. 423, row 13
+
 **When** — Play at round start. Test affected units when they activate that round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — A unit activating within three inches of a burning unit takes the ordinary ignition test as if struck by a burning-trait attack.
 
@@ -1616,10 +1966,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Replace the collective morale test with a pass
 
+General · Source p. 423, row 14
+
 **When** — Instead of taking a side morale test.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — The side passes its morale test for this round.
 
@@ -1631,10 +1981,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Make contact attack actions repeatable for the side
 
+General · Source p. 423, row 15
+
 **When** — At round start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — For this round each friendly unit treats its standard contact attack as repeatable for one action slot.
 
@@ -1646,10 +1996,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Offer the usual rally checks immediately
 
+General · Source p. 423, row 16
+
 **When** — Instead of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Make a rally check for every broken unit on the side using the ordinary final-phase rules.
 
@@ -1661,10 +2011,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Block reactions against an engaged attacking unit
 
+General · Source p. 423, row 17
+
 **When** — When a friendly standing, engaged unit takes the standard contact attack action, including during a charge.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Opposing units cannot make reaction attacks against this unit until the final phase of the current round.
 
@@ -1676,10 +2026,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Remove a rolled number of barriers from the board
 
+General · Source p. 423, row 18
+
 **When** — At the beginning of any turn.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Choice** — The cardholder selects which barriers.
 
@@ -1695,10 +2045,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Suppress the target of a missed ranged attack
 
+General · Source p. 423, row 19
+
 **When** — After a failed ranged hit roll.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Suppress the original target despite the miss. The card does not turn the roll into a successful hit.
 
@@ -1710,10 +2060,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Shoot back at the unit responsible for a friendly casualty
 
+General · Source p. 423, row 20
+
 **When** — When an enemy attack removes a friendly unit as a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — One friendly unit may immediately make a free standard ranged attack against the enemy that caused the casualty.
 
@@ -1725,10 +2075,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Redraw selected members of a randomly chosen crew
 
+General · Source p. 423, row 21
+
 **When** — During crew selection in preparation step five.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Choice** — Only for a randomly drawn starting crew, choose any subset to return.
 
@@ -1742,10 +2092,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Take first turn before priority dice
 
+General · Source p. 424, row 1
+
 **When** — At round start before rolling priority  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant has the corresponding general tactical card.
 
 **Choice** — Play the card before the priority roll.
 
@@ -1759,10 +2109,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Choose a trigger result or pass an access check
 
+General · Source p. 424, row 2
+
 **When** — During a friendly terminal, lock bypass or hazard-trigger check.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — For the access actions, automatically pass the reasoning test. For a hazard trigger, the player chooses a die result in place of rolling.
 
@@ -1774,10 +2124,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Test nearby opponents for suppression
 
+General · Source p. 424, row 3
+
 **When** — Instead of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Each enemy within four inches of at least two friendly units tests composure. Suppress each enemy that fails.
 
@@ -1789,10 +2139,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Double a charge movement allowance
 
+General · Source p. 424, row 4
+
 **When** — On declaring a charge, before movement.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Use twice the normal movement allowance instead of adding the ordinary D3 charge bonus.
 
@@ -1804,10 +2154,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Reroute a unit traversing a duct
 
+General · Source p. 424, row 5
+
 **When** — When an enemy crawls through a duct.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Its controller places it within one inch of a randomly chosen other duct within eighteen inches of the unit’s position. If none qualifies, remove it for D3 rounds. It returns within one inch of the original duct.
 
@@ -1819,10 +2169,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Centre an impact area on a console user
 
+General · Source p. 424, row 6
+
 **When** — Before an enemy finishes interacting with a console.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Centre a three-inch area on that unit. Every covered model suffers one strength-three hit with no penetration adjustment and damage one.
 
@@ -1834,10 +2184,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Add a spare sidearm for one battle
 
+General · Source p. 424, row 7
+
 **When** — When activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Attach this card to the unit. It carries the ordinary sidearm whose base profile is identified by the seven row in the temporary-arms table for the remainder of this battle. Apply the ordinary item profile only.
 
@@ -1849,10 +2199,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Add instability to one attacking item family
 
+General · Source p. 424, row 8
+
 **When** — When an enemy attacks using a light-beam, plasma or thermal item.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — For this round all opposing items in the same family gain instability. Any that already have instability gain the reload prohibition instead.
 
@@ -1864,10 +2214,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Pull nearby units toward an opening door
 
+General · walled board · Source p. 424, row 9
+
 **When** — When a door opens on a walled board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Every model within twelve inches immediately moves D6 inches toward that doorway. The passage does not specify whether to share a distance roll between multiple models.
 
@@ -1881,10 +2231,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Grant an action conditional on attacking
 
+General · Source p. 424, row 10
+
 **When** — When activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — The unit may perform one more action this turn if at least one action is a ranged or contact attack.
 
@@ -1896,10 +2246,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Cancel one minor injury
 
+General · Source p. 424, row 11
+
 **When** — When a friendly unit suffers a minor injury.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Ignore that one minor injury and keep all other effects of the injury event.
 
@@ -1911,10 +2261,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Substitute a target in the attacker’s range and sight
 
+General · Source p. 424, row 12
+
 **When** — When a friendly unit is hit by a ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Pick a different friendly unit that the shooter can see and reach with the current attack. Substitute it for the hit recipient and finish the attack normally.
 
@@ -1926,10 +2276,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Restrict attacks to a nominated opponent
 
+General · Source p. 424, row 13
+
 **When** — When activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — Choose an enemy that can see the activated unit. For the battle add one to wound rolls with its ranged and contact attacks against that enemy. Until the nominee becomes a casualty the actor may make ranged and contact attacks only against it.
 
@@ -1941,10 +2291,10 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 #### Make one contact attack before casualty removal
 
+General · Source p. 424, row 14
+
 **When** — When a contact attack removes a unit as a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds and plays this general tactical card.
 
 **Result** — It may make a single contact attack against the enemy responsible, then complete its removal.
 
@@ -1960,9 +2310,9 @@ Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard)
 
 ## Compensation deck
 
-Compare full roster ratings. A side at least 400 currency units below its opponent may exchange two regular tactical draws for one random draw from a separately shuffled compensation deck. The exchange is optional. For example, with a 410-point deficit and three regular draws, a side can take all three or take one regular draw and one compensation draw. [Draw exchange, pp. 326, 425](06-encounters.md#m.compensation_draw)
+Compare full roster ratings. A side at least 400 currency units below its opponent may exchange two regular tactical draws for one random draw from a separately shuffled compensation deck (Source pp. 326, 425). The exchange is optional. For example, with a 410-point deficit and three regular draws, a side can take all three or take one regular draw and one compensation draw. [Draw exchange](06-encounters.md#m.compensation_draw "Book page")
 
-Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary contract unit, so drawing both can supply two units. Check when to use the card. Several require a concealed assignment during preparation step 7, while others pay out during settlement or waive a later treatment fee. [Compensation deck list](appendix-b-lookups.md#compensation)
+Shuffle all 13 copies listed on Source p. 425. Rows 12 and 13 each grant a temporary contract unit, so drawing both can supply two units. Check when to use the card. Several require a concealed assignment during preparation step 7, while others pay out during settlement or waive a later treatment fee. [Compensation deck list](appendix-b-lookups.md#compensation "Book page")
 
 ### Specification
 
@@ -1970,10 +2320,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Reward a designated casualty removed by enemy command
 
+Compensation · Source p. 425, row 1
+
 **When** — Secretly assign the card to one friendly unit during preparation step seven.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds the matching compensation card.
 
 **Choice** — Keep the assignment concealed until resolving its reward.
 
@@ -1989,10 +2339,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Increase experience for opposing casualties
 
+Compensation · Source p. 425, row 2
+
 **When** — Before the first round begins.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds the matching compensation card.
 
 **Choice** — Apply to every friendly unit.
 
@@ -2006,10 +2356,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Equip a market item with a conditional permanent award
 
+Compensation · Source p. 425, row 3
+
 **When** — In preparation step seven.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds the matching compensation card.
 
 **Choice** — Choose one market equipment item and equip one friendly unit with it.
 
@@ -2025,10 +2375,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Reveal temporary skill choices at the first activation
 
+Compensation · Source p. 425, row 4
+
 **When** — Secretly assign the card to one friendly unit during preparation step seven.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds the matching compensation card.
 
 **Choice** — Reveal on the assigned unit’s first activation. The player may then choose one primary and one secondary skill.
 
@@ -2042,10 +2392,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Clear a recovering unit for an optional crew swap
 
+Compensation · Source p. 425, row 5
+
 **When** — In preparation step seven.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds the matching compensation card.
 
 **Choice** — Choose one friendly unit currently recovering.
 
@@ -2059,10 +2409,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Give one opposing unit an initial minor injury
 
+Compensation · Source p. 425, row 6
+
 **When** — In preparation step seven.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds the matching compensation card.
 
 **Choice** — Nominate one opposing unit.
 
@@ -2076,10 +2426,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Grant compensation for lost units
 
+Compensation · Source p. 425, row 7
+
 **When** — In the third step of the post-battle sequence.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side holds the applicable compensation card.
 
 **Choice** — Play the card.
 
@@ -2095,10 +2445,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Award a single payment for an unremoved survivor
 
+Compensation · Source p. 425, row 8
+
 **When** — In settlement step three.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds the matching compensation card.
 
 **Check** — Check for at least one friendly unit that survived without casualty removal.
 
@@ -2112,10 +2462,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Gain standing for a designated unit removing enemy command
 
+Compensation · Source p. 425, row 9
+
 **When** — Secretly assign the card to one friendly unit during preparation step seven.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds the matching compensation card.
 
 **Choice** — Conceal the identity of the friendly unit holding the card.
 
@@ -2129,10 +2479,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Reward a hidden assignee that survives
 
+Compensation · Source p. 425, row 10
+
 **When** — Secretly assign the card to one friendly unit during preparation step seven.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds the matching compensation card.
 
 **Choice** — Keep the card under the assigned unit’s record until settlement.
 
@@ -2146,10 +2496,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Waive the fee for one treatment visit
 
+Compensation · Source p. 425, row 11
+
 **When** — During settlement step five.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds the matching compensation card.
 
 **Choice** — The player may take one medical escort action.
 
@@ -2163,10 +2513,10 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 #### Add a free contract unit before deployment
 
+Compensation · Source p. 425, rows 12, 13
+
 **When** — In preparation step seven.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds the matching compensation card.
 
 **Choice** — The player may hire a single contract unit costing at most 200 currency.
 
@@ -2184,32 +2534,30 @@ Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary co
 
 ## Affiliation-restricted tactical decks
 
-Find your roster’s numbered subsection in Appendix B. Add those entries to its regular deck before applying the board filter and selecting the scenario hand. The roster number identifies the roster’s source page. A card’s pack of origin alone does not establish eligibility. Pages 431 and 433 cover multiple rosters, so match the subsection as well as the page. [Deck lists](appendix-b-lookups.md#card-decks)
+Use the numbered sections below to find the cards eligible for your roster. The roster number is the first source page of its roster rules. Add its cards to the regular deck before applying board restrictions and selecting the scenario hand. On Source pp. 431 and 433, the subsection heading determines which roster can take each row. Appendix B lists [each physical copy by deck](appendix-b-lookups.md#card-decks "Book page").
 
-For example, roster 101 has 13 entries on p. 430. On an open board include the fall-protection card in row 11 and omit the walled-terrain movement card in row 12. Reverse those choices on a walled board. [Roster 101](appendix-b-lookups.md#roster-101)
+For example, roster 101 has 13 entries on Source p. 430. On an open board include the fall-protection card in row 11 and omit the walled-terrain movement card in row 12. Reverse those choices on a walled board. [Roster 101](appendix-b-lookups.md#roster-101 "Book page")
 
-### Specification
+[Roster 097](#cards-roster-097 "Book page") · [Roster 099](#cards-roster-099 "Book page") · [Roster 101](#cards-roster-101 "Book page") · [Roster 103](#cards-roster-103 "Book page") · [Roster 105](#cards-roster-105 "Book page") · [Roster 107](#cards-roster-107 "Book page") · [Roster 109](#cards-roster-109 "Book page") · [Roster 113](#cards-roster-113 "Book page") · [Roster 122](#cards-roster-122 "Book page") · [Roster 125](#cards-roster-125 "Book page") · [Roster 132](#cards-roster-132 "Book page")
+
+<a id="cards-roster-097"></a>
+
+### Roster 097
 
 <a id="m.card_restricted_accuracy"></a>
 
 #### Use normal accuracy in two restricted shooting situations
 
+Roster 097 · Source p. 426, row 1
+
 **When** — At battle start after both sides have deployed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Result** — For the rest of the battle, the side may use each unit’s ordinary ranged accuracy for blind shooting or a shot through a duct connection.
 
 **Exceptions and limits**
 
 - The card says to use the normal characteristic. The ordinary blind-shot entry expresses a penalty on the hit roll; the card does not expressly reconcile these wordings. It does not waive unrelated hit modifiers.
-
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 1 |
-
 
 *Qualified ruling.* See the stated limits and the source pages below.
 
@@ -2221,10 +2569,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Draw extra units after deployment
 
+Roster 097 · Source p. 426, row 2
+
 **When** — After both sides deploy.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Choice** — Play the card.
 
@@ -2236,12 +2584,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The card gives no placement method or rule for an insufficient pool.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 2 |
-
-
 *Qualified ruling.* See the stated limits and the source pages below.
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Draw a crew](06-encounters.md#m.crew_sample) · [Roster](appendix-a-glossary.md#t.roster) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
@@ -2252,22 +2594,16 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Pass this final phase’s required side morale test
 
+Roster 097 · Source p. 426, row 3
+
 **When** — At the start of any final phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Result** — If the side must test its collective morale during this final phase, it passes automatically.
 
 **Exceptions and limits**
 
 - The card does not create a test when the side need not take one or automatically pass separate individual checks.
-
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 3 |
-
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test collective morale](01-battle.md#m.side_morale_test)
 
@@ -2277,10 +2613,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Support commander composure and test allies after removal
 
+Roster 097 · Source p. 426, row 4
+
 **When** — At battle start after both sides have deployed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Check** — For the rest of the battle add two to the commander’s composure-check rolls.
 
@@ -2290,12 +2626,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The plus-two modifies the commander’s own rolls, not the allies’ immediate tests.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 4 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Composure](appendix-a-glossary.md#t.composure) · [Make a compulsory cover move](01-battle.md#m.panic_move)
 
 `m.card_commander_composure` · Source pp. 7, 426
@@ -2304,10 +2634,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Expose units entering a designated area
 
+Roster 097 · Source p. 426, row 5
+
 **When** — At the start of any turn.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Choice** — Choose a tile or a terrain feature at least six inches across.
 
@@ -2319,12 +2649,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The text uses turn for duration and triggering starts, without mapping it to a round or individual activation. Preserve that window as declared.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 5 |
-
-
 *Qualified ruling.* See the stated limits and the source pages below.
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece)
@@ -2335,10 +2659,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Replace a failed composure check with a charge or suppression
 
+Roster 097 · Source p. 426, row 6
+
 **When** — When a unit fails a composure check.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Choice** — Replace the ordinary failure consequence.
 
@@ -2348,12 +2672,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The card does not require readiness or specify how to choose among tied nearest enemies.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 6 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Close into contact](01-battle.md#m.charge_in) · [Composure](appendix-a-glossary.md#t.composure) · [Suppressed](appendix-a-glossary.md#t.suppressed)
 
 `m.card_failed_check_charge` · Source pp. 426
@@ -2362,22 +2680,16 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Allow friendly units to act normally while burning
 
+Roster 097 · Source p. 426, row 7
+
 **When** — At the start of any round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Result** — For this round, friendly units carrying a burning marker may move and act normally, still take the ordinary burning damage, and gain the burning property on all their contact attacks.
 
 **Exceptions and limits**
 
 - The benefit depends on carrying the marker. The card does not say to remove it or cancel the damage.
-
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 7 |
-
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve compulsory movement while burning](01-battle.md#m.burn_condition_activation) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence)
 
@@ -2387,10 +2699,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Increase a senior unit’s strength and attacks for friendly casualties
 
+Roster 097 · Source p. 426, row 8
+
 **When** — At the start of any round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Choice** — Select one commander or deputy.
 
@@ -2402,12 +2714,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - Count at play time; this is one bonus for each of two ratings on one selected unit.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 8 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy) · [Strength](appendix-a-glossary.md#t.strength) · [Attack count](appendix-a-glossary.md#t.attack_count)
 
 `m.card_casualty_rank_bonus` · Source pp. 426
@@ -2416,22 +2722,16 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Grant burning to friendly ranged items
 
+Roster 097 · Source p. 426, row 9
+
 **When** — At the start of any round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Result** — Until round end, all ranged weapons used by friendly units gain the burning property.
 
 **Exceptions and limits**
 
 - No existing condition on the user is required.
-
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 9 |
-
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test for a persistent burning condition](01-battle.md#m.burn_condition_apply) · [Ranged item](appendix-a-glossary.md#t.ranged_item)
 
@@ -2441,10 +2741,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Make incapacitated enemies take the worse of two recovery outcomes
 
+Roster 097 · Source p. 426, row 10
+
 **When** — At the start of any final phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Check** — For each severely incapacitated enemy taking a recovery test this phase roll two injury dice.
 
@@ -2453,12 +2753,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 **Exceptions and limits**
 
 - The interaction with separately added or discarded recovery dice is not specified. When different faces both remove the patient, the procedure exposes tied casualty outcomes.
-
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 10 |
-
 
 *Qualified ruling.* See the stated limits and the source pages below.
 
@@ -2470,22 +2764,16 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Apply a circular hit around a friendly casualty
 
+Roster 097 · Source p. 426, row 11
+
 **When** — When a friendly unit becomes a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Result** — Centre a three-inch-diameter marker on the casualty. Every model covered, friendly or enemy, takes a strength-three, damage-one hit with zero penetration and the displacement property.
 
 **Exceptions and limits**
 
 - This trigger counts covered units as hit; it calls for neither a new accuracy roll nor a scattered marker.
-
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 11 |
-
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Declare a circular effect](01-battle.md#m.area_circle_declare) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait) · [Compare impact strength and resistance](01-battle.md#m.impact_wound)
 
@@ -2495,10 +2783,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Repeat successful wounds against allies and require a forward activation
 
+Roster 097 · Source p. 426, row 12
+
 **When** — At the start of any round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Check** — Reroll successful wound rolls against friendly units throughout this round.
 
@@ -2508,12 +2796,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - Contact exempts the unit from the compulsory advance but does not exempt it from the wound reroll.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 12 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Compare impact strength and resistance](01-battle.md#m.impact_wound) · [Close into contact](01-battle.md#m.charge_in) · [Activation](appendix-a-glossary.md#t.activation)
 
 `m.card_forced_advance_and_retry` · Source pp. 426
@@ -2522,10 +2804,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Use sight to extend command support and forgo cover
 
+Roster 097 · Source p. 426, row 13
+
 **When** — At the start of any round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_097.
 
 **Choice** — Choose a friendly commander or deputy.
 
@@ -2535,24 +2817,22 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - Retain the ordinary requirement that the chosen senior unit passes its own composure check and ordinary recipient-rank restrictions. The card gives sight in place of an explicit numerical range.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 097 |
-| source row | 13 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Pass flight checks by example](01-battle.md#m.flight_command) · [Commander](appendix-a-glossary.md#t.commander) · [Deputy](appendix-a-glossary.md#t.deputy)
 
 `m.card_visible_command` · Source pp. 49, 426
+
+<a id="cards-roster-122"></a>
+
+### Roster 122
 
 <a id="m.card_contact_advancement"></a>
 
 #### Improve contact accuracy after a qualifying contact casualty
 
+Roster 122 · Source p. 427, row 1
+
 **When** — When a friendly unit uses an item with the contact property to remove an opposing unit as a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_122.
 
 **Choice** — Attach the card to that unit’s record.
 
@@ -2562,12 +2842,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - Use the usual improved target-number convention. The attacking item needs the contact property.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 122 |
-| source row | 1 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) · [Resolve a contact hit](01-battle.md#m.contact_hit)
 
 `m.card_contact_advancement` · Source pp. 6, 427
@@ -2576,10 +2850,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Replace suppression from a ranged hit with an optional move
 
+Roster 122 · Source p. 427, row 2
+
 **When** — When an upright, unengaged friendly unit is hit by a ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_122.
 
 **Choice** — The target may take one immediate repeatable movement action.
 
@@ -2589,12 +2863,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - Other consequences of the hit still apply. Declining movement does not reinstate suppression.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 122 |
-| source row | 2 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Suppress an upright free unit](01-battle.md#m.shot_pin) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Readiness](appendix-a-glossary.md#t.readiness)
 
 `m.card_ranged_hit_free_move` · Source pp. 427
@@ -2603,10 +2871,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Remove minor injuries after a finishing action
 
+Roster 122 · Source p. 427, row 3
+
 **When** — Immediately after a friendly unit completes the repeatable finishing action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_122.
 
 **Check** — Read the defeated enemy’s wound characteristic.
 
@@ -2616,12 +2884,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - Use the enemy’s characteristic rather than the damage just dealt; an excess cannot create negative injury markers.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 122 |
-| source row | 3 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Remove an incapacitated opponent](01-battle.md#m.finish_injured) · [Minor injury](appendix-a-glossary.md#t.minor_injury) · [Wound reserve](appendix-a-glossary.md#t.reserve_points)
 
 `m.card_finisher_restoration` · Source pp. 427
@@ -2630,10 +2892,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Consume an enemy readiness marker and force a panic-style move
 
+Roster 122 · Source p. 427, row 4
+
 **When** — Instead of activating one of your units.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_122.
 
 **Choice** — Choose a ready enemy within nine inches and visible to a friendly unit.
 
@@ -2645,12 +2907,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The card says to move as though panicked, without itself granting the persistent condition.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 122 |
-| source row | 4 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Make a compulsory cover move](01-battle.md#m.panic_move) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Readiness](appendix-a-glossary.md#t.readiness)
 
 `m.card_remove_enemy_readiness` · Source pp. 7, 427
@@ -2659,22 +2915,16 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Increase damage on qualifying contact wound rolls
 
+Roster 122 · Source p. 427, row 5
+
 **When** — At the start of any action phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_122.
 
 **Result** — Until this round’s final phase, friendly units’ contact-trait items gain the property that adds one damage on an unmodified wound roll of six.
 
 **Exceptions and limits**
 
 - Other weapon categories do not gain the property.
-
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 122 |
-| source row | 5 |
-
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Increase damage on an unmodified wound roll of six](01-battle.md#m.profile_six_wound_damage)
 
@@ -2684,10 +2934,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Let a nearby engaged ally fight after a friendly casualty
 
+Roster 122 · Source p. 427, row 6
+
 **When** — When a friendly unit is removed as a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_122.
 
 **Choice** — Choose a friendly upright, engaged unit within nine inches that can see the casualty. It may make an immediate basic fight.
 
@@ -2697,12 +2947,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - Seeing the removed unit is a separate requirement from being in range.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 122 |
-| source row | 6 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence) · [Upright and engaged](appendix-a-glossary.md#t.upright_engaged) · [Readiness](appendix-a-glossary.md#t.readiness)
 
 `m.card_nearby_casualty_fight` · Source pp. 427
@@ -2711,22 +2955,16 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Allow a once-per-activation charge with a contact accuracy penalty
 
+Roster 122 · Source p. 427, row 7
+
 **When** — At the start of any action phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_122.
 
 **Result** — Until the final phase, a friendly unit can charge with a once-per-activation action costing one slot. A unit taking this option worsens its contact accuracy by one step until that phase.
 
 **Exceptions and limits**
 
 - The penalty applies to the unit that performed the discounted action, not to everyone when the card is played.
-
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 122 |
-| source row | 7 |
-
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Close into contact](01-battle.md#m.charge_in) · [Contact accuracy](appendix-a-glossary.md#t.contact_accuracy) · [Action](appendix-a-glossary.md#t.action)
 
@@ -2736,10 +2974,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Add one attack per engaged enemy
 
+Roster 122 · Source p. 427, row 8
+
 **When** — When activating a friendly upright, engaged unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_122.
 
 **Check** — Count enemy units engaged with that unit.
 
@@ -2749,36 +2987,28 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - Count only its own engaged opponents.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 122 |
-| source row | 8 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Attack count](appendix-a-glossary.md#t.attack_count) · [Upright and engaged](appendix-a-glossary.md#t.upright_engaged)
 
 `m.card_engagement_attack_bonus` · Source pp. 427
+
+<a id="cards-roster-099"></a>
+
+### Roster 099
 
 <a id="m.card_outside_arc_ranged_bonus"></a>
 
 #### Increase a ranged hit roll from outside the target’s forward arc
 
+Roster 099 · Source p. 428, row 1
+
 **When** — Instead of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Result** — For the rest of the round add two to ranged hit rolls made by a shooter outside its target’s forward arc.
 
 **Exceptions and limits**
 
 - The wording says any ranged attacks and does not state that the shooter must be friendly.
-
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 1 |
-
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Ranged accuracy](appendix-a-glossary.md#t.ranged_accuracy)
 
@@ -2788,10 +3018,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Interrupt an opposing ranged attack with a reasoning check
 
+Roster 099 · Source p. 428, row 2
+
 **When** — When an opposing unit makes a ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Check** — The attacking unit tests reasoning.
 
@@ -2801,12 +3031,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The failure ends the activation, not merely the attempted action.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 2 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Reasoning](appendix-a-glossary.md#t.reasoning)
 
 `m.card_stop_shot` · Source pp. 7, 428
@@ -2815,10 +3039,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Apply the low-light rules until the opponent restores visibility
 
+Roster 099 · Source p. 428, row 3
+
 **When** — After priority is rolled at the start of round two or later.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Check** — In each final phase the opponent may roll D6.
 
@@ -2828,12 +3052,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The restoration roll is optional and the card cannot start in round one.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 3 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Apply low-light concealment](06-encounters.md#m.dark_conceal) · [Check low-light target eligibility](06-encounters.md#m.dark_range) · [Expose the acting unit](06-encounters.md#m.dark_reveal)
 
 `m.card_round_darkness` · Source pp. 428
@@ -2842,22 +3060,16 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Penalize an opposing commander’s composure
 
+Roster 099 · Source p. 428, row 4
+
 **When** — At battle start after both sides have deployed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Result** — Subtract one from the opposing commander’s composure checks for the entire battle.
 
 **Exceptions and limits**
 
 - Discard the card if that commander is unavailable for this battle.
-
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 4 |
-
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Commander](appendix-a-glossary.md#t.commander) · [Composure](appendix-a-glossary.md#t.composure) · [Test a unit rating](01-battle.md#m.characteristic_check)
 
@@ -2867,22 +3079,16 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Grant optical equipment or a restricted cover exception
 
+Roster 099 · Source p. 428, row 5
+
 **When** — At round start after priority is resolved.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Result** — Friendly units count as having low-light optics for the round. Those already equipped may instead ignore cover for a basic shooting action targeting an upright, unengaged enemy.
 
 **Exceptions and limits**
 
 - The alternate benefit does not apply if the shooting action is repeatable or costs two slots for any reason.
-
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 5 |
-
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Apply the three targeting and sensory benefits of goggles](01-battle.md#m.equipment_low_light_goggles) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Upright and free](appendix-a-glossary.md#t.upright_free)
 
@@ -2892,10 +3098,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Exchange two eligible friendly units’ positions
 
+Roster 099 · Source p. 428, row 6
+
 **When** — At round start after priority is resolved.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Choice** — Choose any two friendly units on the board.
 
@@ -2905,12 +3111,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - Commanders, deputies, heavy auxiliaries, hired units, and severely incapacitated units cannot be selected.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 6 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Unit](appendix-a-glossary.md#t.unit) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Engagement](appendix-a-glossary.md#t.contact)
 
 `m.card_swap_two_units` · Source pp. 428
@@ -2919,10 +3119,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Protect one friendly unit until it attacks an enemy
 
+Roster 099 · Source p. 428, row 7
+
 **When** — At round start after priority is resolved.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Choice** — Choose one friendly unit.
 
@@ -2932,12 +3132,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The protection expires immediately if the assigned unit makes an attack targeting an enemy. The text forbids targeting it; it does not supply immunity to incidental hits.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 7 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Determine visibility](01-battle.md#m.shot_sight) · [Unit](appendix-a-glossary.md#t.unit)
 
 `m.card_temporary_untargetable` · Source pp. 428
@@ -2946,10 +3140,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Attach a temporary penalty against incoming ranged attacks
 
+Roster 099 · Source p. 428, row 8
+
 **When** — When activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Choice** — Attach the card to that unit.
 
@@ -2959,12 +3153,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - No other die face ends the card.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 8 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Check an ordinary ranged hit](01-battle.md#m.shot_roll) · [Activation](appendix-a-glossary.md#t.activation)
 
 `m.card_temporary_ranged_evasion` · Source pp. 428
@@ -2973,10 +3161,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Move, add or remove obstacles after deployment
 
+Roster 099 · Source p. 428, row 9
+
 **When** — At battle start after both sides have deployed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Choice** — Choose one of the three operations.
 
@@ -2988,12 +3176,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The alternatives cannot be combined. The card specifies no replacement or positioning rule for an insufficient obstacle supply.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 9 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece)
 
 `m.card_alter_obstacles` · Source pp. 428
@@ -3002,10 +3184,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Grant deferred deployment to several chosen crew members
 
+Roster 099 · Source p. 428, row 10
+
 **When** — During deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Choice** — Choose the rolled number of members from the current crew.
 
@@ -3017,12 +3199,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The card gives no alternative if the crew contains fewer units than the roll. Use the referenced skill’s original deployment eligibility and placement constraints.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 10 |
-
-
 *Qualified ruling.* See the stated limits and the source pages below.
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
@@ -3033,10 +3209,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Redirect an opposing repeatable movement action
 
+Roster 099 · Source p. 428, row 11
+
 **When** — When an enemy makes a repeatable Move action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Choice** — Choose the new direction.
 
@@ -3048,12 +3224,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The card specifies contact with any terrain as its stop, not just impassable terrain.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 11 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Action](appendix-a-glossary.md#t.action) · [Terrain piece](appendix-a-glossary.md#t.terrain_piece)
 
 `m.card_redirect_enemy_move` · Source pp. 428
@@ -3062,10 +3232,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Increase the size of a random starting crew
 
+Roster 099 · Source p. 428, row 12
+
 **When** — During pre-battle step five, when crews are chosen.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Choice** — For a random-selection crew, elect to increase the printed draw size.
 
@@ -3077,12 +3247,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The bonus is not available to chosen-crew selection. It does not permit selecting specific units from a random crew.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 12 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Draw a crew](06-encounters.md#m.crew_sample) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
 
 `m.card_expand_random_cap` · Source pp. 326, 428
@@ -3091,10 +3255,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Remove the entire side immediately after failed morale
 
+Roster 099 · Source p. 428, row 13
+
 **When** — In any final phase immediately after the side fails its collective morale test.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The player holds this card from restricted deck roster_099.
 
 **Result** — Remove all friendly units from the board, including those engaged, then end the battle.
 
@@ -3102,24 +3266,22 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 - The card does not state that these departures are casualties or award an automatic victory to the other side. Resolve the encounter’s own victory rule.
 
-| Field | Value |
-| --- | --- |
-| restricted roster | roster 099 |
-| source row | 13 |
-
-
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test collective morale](01-battle.md#m.side_morale_test) · [Battle](appendix-a-glossary.md#t.battle) · [Engagement](appendix-a-glossary.md#t.contact)
 
 `m.card_end_on_failed_morale` · Source pp. 428
+
+<a id="cards-roster-113"></a>
+
+### Roster 113
 
 <a id="m.card_designated_sidearm"></a>
 
 #### Attach a repeatable shot with the specified sidearm
 
+Roster 113 · affiliation key A · Source p. 429, row 1
+
 **When** — When activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation A.
 
 **Choice** — Attach the card to the activated unit.
 
@@ -3133,7 +3295,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | repeatable action cost | 1 |
 | ordinary other shot cost | 1 |
-| affiliation key | A |
 
 
 *Qualified ruling.* See the stated limits and the source pages below.
@@ -3146,10 +3307,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Add a separately resolved contact attack
 
+Roster 113 · Source p. 429, row 2
+
 **When** — When activating one unit  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant has the corresponding affiliation-restricted tactical card.
 
 **Choice** — Play the card on that unit.
 
@@ -3167,10 +3328,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Automatically force passages for one round
 
+Roster 113 · affiliation key A · Source p. 429, row 3
+
 **When** — At the start of a round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation A.
 
 **Result** — Each friendly unit automatically succeeds when it takes the ordinary action to force a door during this round.
 
@@ -3178,7 +3339,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | duration | this round |
 | automatic success | Yes |
-| affiliation key | A |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Force a locked passage](01-battle.md#m.door_force)
@@ -3189,10 +3349,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Grant the reflex-reduction property to friendly contact items
 
+Roster 113 · affiliation key A · Source p. 429, row 4
+
 **When** — At the start of a round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation A.
 
 **Result** — Until the final phase of this round, every contact-property item used by a friendly unit gains the property that worsens a recipient’s reflex on a hit.
 
@@ -3200,7 +3360,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | expires | this final phase |
 | requires contact property | Yes |
-| affiliation key | A |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Worsen the reflex threshold for this round](01-battle.md#m.temporary_reflex_reduction)
@@ -3211,10 +3370,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Test an opposing unit after a climb
 
+Roster 113 · affiliation key A · Source p. 429, row 5
+
 **When** — As soon as an enemy completes a repeatable move action used to climb.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation A.
 
 **Check** — Make an immediate reflex check. Add 2 to the check when the climb used a ladder or stairs.
 
@@ -3223,7 +3382,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | Field | Value |
 | --- | --- |
 | ladder or stair bonus | 2 |
-| affiliation key | A |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test a unit rating](01-battle.md#m.characteristic_check) · [Reflex](appendix-a-glossary.md#t.reflex) · [Resolve a fall](01-battle.md#m.fall)
@@ -3234,10 +3392,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Convert a failed save on a six
 
+Roster 113 · affiliation key A · Source p. 429, row 6
+
 **When** — Immediately after a unit fails a save.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation A.
 
 **Check** — Roll one D6.
 
@@ -3247,7 +3405,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | faces | 6 |
 | convert on | 6 |
-| affiliation key | A |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve one protection check](01-battle.md#m.impact_save)
@@ -3258,10 +3415,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Grant deferred deployment to one eligible branch unit
 
+Roster 113 · affiliation key A · Source p. 429, row 7
+
 **When** — At the start of deployment, before any unit is placed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation A.
 
 **Choice** — Choose one unit of the affiliation’s primary branch.
 
@@ -3276,7 +3433,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | eligible branch | primary |
 | units | 1 |
 | duration | battle |
-| affiliation key | A |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Deploy a unit out of sight before round one](01-battle.md#m.skill_deferred_deployment) · [Starting crew](appendix-a-glossary.md#t.starting_crew)
@@ -3287,10 +3443,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Redeploy a member of the enemy starting crew
 
+Roster 113 · affiliation key A · Source p. 429, row 8
+
 **When** — During pre-battle deployment, step eight.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation A.
 
 **Choice** — Nominate one member of the enemy starting crew and decide whether to redeploy it.
 
@@ -3300,7 +3456,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | prebattle step | 8 |
 | units | 1 |
-| affiliation key | A |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Position](appendix-a-glossary.md#t.position) · [Scenario](appendix-a-glossary.md#t.scenario)
@@ -3311,10 +3466,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Prevent one selected unit from acquiring panic
 
+Roster 113 · affiliation key A · Source p. 429, row 9
+
 **When** — At the start of deployment, before the first unit is placed.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation A.
 
 **Choice** — Choose one unit.
 
@@ -3324,7 +3479,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | units | 1 |
 | duration | battle |
-| affiliation key | A |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Interrupt for newly acquired panic](01-battle.md#m.panic_trigger)
@@ -3335,10 +3489,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Close or lock doors without terminals
 
+Roster 113 · affiliation key A · Source p. 429, row 10
+
 **When** — At the start of a round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation A.
 
 **Result** — Close each open door lacking a terminal. Lock every closed door lacking a terminal. An affected locked door can be opened only by attacking it or by the action to force it.
 
@@ -3350,7 +3504,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | terminal exempt | Yes |
 | permitted locked opening | attack, force door |
-| affiliation key | A |
 
 
 *Qualified ruling.* See the stated limits and the source pages below.
@@ -3363,10 +3516,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Give selected units the charge-deterrent skill
 
+Roster 113 · affiliation key A · Source p. 429, row 11
+
 **When** — At the start of a round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation A.
 
 **Choice** — Select the rolled number of units.
 
@@ -3379,7 +3532,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | dice | D3 |
 | extra units | 1 |
 | duration | this round |
-| affiliation key | A |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Require resolve before charging this unit](01-battle.md#m.skill_charge_gate)
@@ -3390,10 +3542,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Gain reserve currency after a finishing or restraint action
 
+Roster 113 · affiliation key A · Source p. 429, row 12
+
 **When** — Immediately after a friendly unit performs the repeatable finishing or restraint action.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation A.
 
 **Check** — Roll one D6.
 
@@ -3403,21 +3555,24 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | dice | D6 |
 | currency per pip | 10 |
-| affiliation key | A |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Record a restraint in place of a finishing action](01-battle.md#m.skill_record_restraint) · [Combine panic checks for an immediate contact finish under the optional ruling](01-battle.md#m.contact_finish_panic)
 
 `m.card_restraint_income` · Source pp. 429
 
+<a id="cards-roster-101"></a>
+
+### Roster 101
+
 <a id="m.card_gas_roll_bonus"></a>
 
 #### Improve a direct-injury susceptibility roll
 
+Roster 101 · affiliation key B · Source p. 430, row 1
+
 **When** — Immediately before the susceptibility roll for a gas-property item.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation B.
 
 **Check** — Add 2 to the gas susceptibility D6.
 
@@ -3426,7 +3581,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | Field | Value |
 | --- | --- |
 | roll bonus | 2 |
-| affiliation key | B |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a direct injury profile](01-battle.md#m.profile_direct_condition) · [Resistance](appendix-a-glossary.md#t.resistance)
@@ -3437,10 +3591,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Move an ally between charge movement and attacks
 
+Roster 101 · Source p. 430, row 2
+
 **When** — After an enemy moves on its charge and before it attacks  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant has the corresponding affiliation-restricted tactical card.
 
 **Choice** — Select a friendly ready unit to move toward the charging opponent.
 
@@ -3452,14 +3606,20 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 `m.card_intercept_charge` · Source pp. 430
 
+#### Five-inch direct-injury marker
+
+Roster 101 · Source p. 430, row 3
+
+Assign this card at setup. Use the [carrier’s placement action](01-battle.md#m.card_place_carried_hazard "Book page") for its timing and cost.
+
 <a id="m.card_proximate_flight_penalty"></a>
 
 #### Penalize a nearby opponent’s test to flee
 
+Roster 101 · affiliation key B · Source p. 430, row 4
+
 **When** — At round start after the opposing side has failed collective morale.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation B.
 
 **Result** — Subtract 2 from an opposing unit’s test to see whether it flees when it is within 3 inches of a unit on the cardholder’s side.
 
@@ -3471,7 +3631,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | inclusive radius | 3 |
 | roll modifier | -2 |
-| affiliation key | B |
 
 
 *Qualified ruling.* See the stated limits and the source pages below.
@@ -3484,17 +3643,16 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Remove incapacitated opponents next to upright free units
 
+Roster 101 · affiliation key B · Source p. 430, row 5
+
 **When** — At the end of any action phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation B.
 
 **Result** — Immediately remove each incapacitated opposing unit within 2 inches of at least one upright, unengaged friendly unit as a casualty.
 
 | Field | Value |
 | --- | --- |
 | inclusive radius | 2 |
-| affiliation key | B |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Upright and free](appendix-a-glossary.md#t.upright_free) · [Incapacitated](appendix-a-glossary.md#t.incapacitated) · [Casualty removal](appendix-a-glossary.md#t.casualty)
@@ -3505,10 +3663,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Expand panic checks after a contact casualty
 
+Roster 101 · affiliation key B · Source p. 430, row 6
+
 **When** — After a friendly unit removes an opponent as a casualty in contact combat.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation B.
 
 **Result** — Visible enemy witnesses within 9 inches of the casualty must test for panic. Subtract 2 from the roll for those within 3 inches.
 
@@ -3517,7 +3675,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | inclusive test radius | 9 |
 | inclusive penalty radius | 3 |
 | roll modifier | -2 |
-| affiliation key | B |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test individual morale after a nearby casualty](01-battle.md#m.panic_nearby) · [Resolve a contact attack and its replies in order](01-battle.md#m.contact_sequence)
@@ -3528,10 +3685,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Increase friendly assists to two
 
+Roster 101 · affiliation key B · Source p. 430, row 7
+
 **When** — In place of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation B.
 
 **Result** — For the remainder of this round each assist already granted by a friendly unit contributes +2 to the hit roll in place of its usual +1.
 
@@ -3540,7 +3697,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | ordinary bonus | 1 |
 | replacement bonus | 2 |
 | duration | this round |
-| affiliation key | B |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact hit](01-battle.md#m.contact_hit)
@@ -3551,10 +3707,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Worsen opposing collective morale and prevent rally
 
+Roster 101 · affiliation key B · Source p. 430, row 8
+
 **When** — At the start of any final phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation B.
 
 **Result** — Until the start of the next final phase, add 1 to each enemy collective morale test result. A panicked enemy unit cannot rally during that interval.
 
@@ -3562,7 +3718,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | collective modifier | 1 |
 | expires | next final phase start |
-| affiliation key | B |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Test collective morale](01-battle.md#m.side_morale_test) · [Rally an individual unit](01-battle.md#m.panic_rally)
@@ -3573,10 +3728,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Move up to half the crew before round one
 
+Roster 101 · affiliation key B · Source p. 430, row 9
+
 **When** — After both sides have deployed, before the first round.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation B.
 
 **Choice** — Select up to half of your crew, rounding the limit up.
 
@@ -3587,7 +3742,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | fraction | 1, 2 |
 | rounding | up |
 | moves each | 1 |
-| affiliation key | B |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Starting crew](appendix-a-glossary.md#t.starting_crew) · [Position](appendix-a-glossary.md#t.position)
@@ -3598,10 +3752,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Offer every friendly unit the same rolled move
 
+Roster 101 · affiliation key B · Source p. 430, row 10
+
 **When** — In place of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation B.
 
 **Check** — Roll D3 once.
 
@@ -3611,7 +3765,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | dice | D3 |
 | scope | one shared roll |
-| affiliation key | B |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Activation](appendix-a-glossary.md#t.activation) · [Position](appendix-a-glossary.md#t.position)
@@ -3622,19 +3775,17 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Ignore the hit and suppression from a fall
 
+Roster 101 · open board · affiliation key B · Source p. 430, row 11
+
 **When** — When a unit falls on the open three-dimensional board format.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation B. Use the open board format.
 
 **Result** — The fall neither suppresses the unit nor inflicts a hit. It may take any actions it has left.
 
 | Field | Value |
 | --- | --- |
-| board format | open |
 | prevent hit | Yes |
 | prevent suppression | Yes |
-| affiliation key | B |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a fall](01-battle.md#m.fall) · [Suppressed](appendix-a-glossary.md#t.suppressed)
@@ -3645,19 +3796,17 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Cross pits and ducts as clear terrain
 
+Roster 101 · walled board · affiliation key B · Source p. 430, row 12
+
 **When** — At round start on the walled board format.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation B. Use the walled board format.
 
 **Result** — During this round friendly units may move through pits and ducts as clear terrain, but cannot finish their turn on those features.
 
 | Field | Value |
 | --- | --- |
-| board format | walled |
 | features | pit, duct |
 | duration | this round |
-| affiliation key | B |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Board](appendix-a-glossary.md#t.board) · [Position](appendix-a-glossary.md#t.position)
@@ -3668,10 +3817,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Give contact items deflection and improve penetration
 
+Roster 101 · affiliation key B · Source p. 430, row 13
+
 **When** — In place of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation B.
 
 **Result** — For the remainder of the round, all contact-property items gain deflection if they lack it. Make each such item’s signed protection modifier one point more negative.
 
@@ -3679,21 +3828,24 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | penetration delta | -1 |
 | stack deflection | No |
-| affiliation key | B |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Resolve one protection check](01-battle.md#m.impact_save)
 
 `m.card_contact_deflection_penetration` · Source pp. 430
 
+<a id="cards-roster-132"></a>
+
+### Roster 132
+
 <a id="m.card_expand_zone"></a>
 
 #### Expand one deployment area
 
+Roster 132 · Source p. 431, row 1
+
 **When** — Immediately before deployment  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant has the corresponding affiliation-restricted tactical card.
 
 **Choice** — Play for the cardholder’s side.
 
@@ -3703,14 +3855,18 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 `m.card_expand_zone` · Source pp. 431
 
+<a id="cards-roster-103"></a>
+
+### Roster 103
+
 <a id="m.card_unarmed_profile"></a>
 
 #### Improve unarmed strength and penetration while attached
 
+Roster 103 · affiliation key D · Source p. 431, row 2
+
 **When** — When a friendly unit spends an action to use this card.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Result** — Attach the card to that unit. While attached its unarmed attacks use strength increased by one and a protection modifier of −1.
 
@@ -3719,7 +3875,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | action cost | 1 |
 | strength bonus | 1 |
 | penetration | -1 |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Compare impact strength and resistance](01-battle.md#m.impact_wound)
@@ -3730,10 +3885,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Disable a qualifying opposing contact item
 
+Roster 103 · affiliation key D · Source p. 431, row 3
+
 **When** — Immediately after a friendly unit is hit but not wounded by a contact item without the powered property.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Choice** — Choose one qualifying item if several hit without wounding.
 
@@ -3743,7 +3898,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | items disabled | 1 |
 | duration | remainder of battle |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Compare impact strength and resistance](01-battle.md#m.impact_wound) · [Restrict deflection and increase damage on a hit roll of six](01-battle.md#m.profile_powered_contact_hit)
@@ -3754,10 +3908,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Improve movement and attack count during one charge
 
+Roster 103 · affiliation key D · Source p. 431, row 4
+
 **When** — When a friendly unit charges.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Result** — For this action increase the charging unit’s movement rating by 2 inches and its attack count by 1. Every attack it makes during the action gains the displacement property.
 
@@ -3766,7 +3920,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | movement bonus inches | 2 |
 | attacks bonus | 1 |
 | duration | charge action |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Close into contact](01-battle.md#m.charge_in) · [Move a recipient on a qualifying impact](01-battle.md#m.impact_displacement_trait)
@@ -3777,10 +3930,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Prevent damage and suppression from a burning-property hit
 
+Roster 103 · affiliation key D · Source p. 431, row 5
+
 **When** — When a unit is hit by an attack with the burning property.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Result** — The unit is not suppressed by the hit and the attack deals no damage.
 
@@ -3788,7 +3941,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | prevent damage | Yes |
 | prevent suppression | Yes |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Suppress an upright free unit](01-battle.md#m.shot_pin) · [Apply numeric damage](01-battle.md#m.impact_damage)
@@ -3799,10 +3951,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Stand suppressed units and immediately test recovery
 
+Roster 103 · affiliation key D · Source p. 431, row 6
+
 **When** — On the cardholder’s turn in place of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Result** — First stand every friendly suppressed unit. Then resolve one immediate recovery roll for each friendly incapacitated unit, treating a casualty-removal face as an incapacitated face.
 
@@ -3810,7 +3962,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | order | stand suppressed, recover incapacitated |
 | removal face as | incapacitated |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Roll for end-of-round recovery](01-battle.md#m.recovery_roll) · [Apply the selected recovery face](01-battle.md#m.recovery_outcome)
@@ -3821,10 +3972,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Limit incoming damage and stand after resolution
 
+Roster 103 · affiliation key D · Source p. 431, row 7
+
 **When** — When a friendly unit is wounded by an attack dealing more than one damage.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Result** — The attack deals one damage. After it resolves, stand the unit if it is suppressed.
 
@@ -3832,7 +3983,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | minimum incoming damage | 2 |
 | replacement damage | 1 |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Compare impact strength and resistance](01-battle.md#m.impact_wound) · [Apply numeric damage](01-battle.md#m.impact_damage) · [Suppressed](appendix-a-glossary.md#t.suppressed)
@@ -3843,17 +3993,16 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Automatically pass wound rolls following contact hits
 
+Roster 103 · affiliation key D · Source p. 431, row 8
+
 **When** — When a unit makes contact attacks, before its hit rolls.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Result** — All wound rolls for these attacks succeed automatically. Roll to hit as usual.
 
 | Field | Value |
 | --- | --- |
 | automatic wounds on hit | Yes |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a contact hit](01-battle.md#m.contact_hit) · [Compare impact strength and resistance](01-battle.md#m.impact_wound)
@@ -3864,17 +4013,16 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Delay removal until a subsequent wound or completed turn
 
+Roster 103 · affiliation key D · Source p. 431, row 9
+
 **When** — When a friendly unit is removed as a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Result** — Attach the card and keep the unit on the board. If prone, stand it now. Remove it as a casualty as soon as it has next activated and taken a turn, or as soon as it suffers another unsaved wound, whichever happens first.
 
 | Field | Value |
 | --- | --- |
 | remove on | next turn completed, next unsaved wound |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Casualty removal](appendix-a-glossary.md#t.casualty) · [Activation](appendix-a-glossary.md#t.activation) · [Resolve one protection check](01-battle.md#m.impact_save)
@@ -3885,10 +4033,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Remove one recorded minor injury
 
+Roster 103 · affiliation key D · Source p. 431, row 10
+
 **When** — In place of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Choice** — Choose any unit with an existing minor injury.
 
@@ -3897,7 +4045,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | Field | Value |
 | --- | --- |
 | minor injuries removed | 1 |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve each injury face](01-battle.md#m.injury_outcome)
@@ -3908,10 +4055,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Use full physical ratings and ignore two direct-injury traits
 
+Roster 103 · affiliation key D · Source p. 431, row 11
+
 **When** — In place of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Choice** — Choose one friendly unit.
 
@@ -3922,7 +4069,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | ignored traits | gas, toxin |
 | full ratings | strength, resistance |
 | duration | this round |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve a direct injury profile](01-battle.md#m.profile_direct_condition) · [Replace the normal wound check with a direct injury check](01-battle.md#m.profile_reserve_bypassing_injury) · [Strength](appendix-a-glossary.md#t.strength) · [Resistance](appendix-a-glossary.md#t.resistance)
@@ -3933,10 +4079,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Count a charge as an ordinary one-slot action
 
+Roster 103 · affiliation key D · Source p. 431, row 12
+
 **When** — When activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Result** — For this turn the unit’s charge costs one action slot and uses the once-per-activation action class.
 
@@ -3945,7 +4091,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | action cost | 1 |
 | repeatable | No |
 | duration | turn |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Close into contact](01-battle.md#m.charge_in) · [Activation](appendix-a-glossary.md#t.activation)
@@ -3956,10 +4101,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Attach a three-rating boost with a final-phase roll
 
+Roster 103 · affiliation key D · Source p. 431, row 13
+
 **When** — When activating a unit, then in each final phase while attached.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Check** — Roll D6 in each final phase.
 
@@ -3972,7 +4117,6 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | injury roll damage on one | 2 |
 | discard faces | 1, 2 |
 | minor injury face | 3 |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Strength](appendix-a-glossary.md#t.strength) · [Resistance](appendix-a-glossary.md#t.resistance) · [Resolve each injury face](01-battle.md#m.injury_outcome)
@@ -3983,10 +4127,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Stop all remaining attack effects before injury
 
+Roster 103 · affiliation key D · Source p. 431, row 14
+
 **When** — After an attack against a friendly unit, before making any injury roll.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation D.
 
 **Result** — End further effects of that attack, including any injury roll. Immediately stand the friendly unit if it is suppressed.
 
@@ -3994,21 +4138,24 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | --- | --- |
 | cancel remaining effects | Yes |
 | stand if suppressed | Yes |
-| affiliation key | D |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve each injury face](01-battle.md#m.injury_outcome) · [Apply numeric damage](01-battle.md#m.impact_damage) · [Suppressed](appendix-a-glossary.md#t.suppressed)
 
 `m.card_stop_attack_before_injury` · Source pp. 431
 
+<a id="cards-roster-125"></a>
+
+### Roster 125
+
 <a id="m.card_temporary_commander_substitute"></a>
 
 #### Temporarily replace an incapacitated or removed commander
 
+Roster 125 · affiliation key E · Source p. 431, row 15
+
 **When** — When this affiliation’s commander becomes incapacitated or is removed as a casualty, before taking the unit off the board.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The participant holds this card for restricted affiliation E.
 
 **Check** — Make the commander’s resolve check.
 
@@ -4019,21 +4166,26 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 | rating | [Resolve](appendix-a-glossary.md#t.resolve) |
 | replacement | [Roll six independent permanent characteristics](02-rosters.md#m.major_rolled_profile) |
 | wrap assumed posture | [Incapacitated](appendix-a-glossary.md#t.incapacitated) |
-| affiliation key | E |
 
 
 **Related rules** — [Tactical card](appendix-a-glossary.md#t.tactical_card) · [Allocate tactical cards](06-encounters.md#m.card_hand) · [Resolve](appendix-a-glossary.md#t.resolve) · [Roll six independent permanent characteristics](02-rosters.md#m.major_rolled_profile) · [Resolve units incapacitated at battle end](03-campaigns.md#m.injury_wrap_check)
 
 `m.card_temporary_commander_substitute` · Source pp. 431
 
+<a id="cards-roster-105"></a>
+
+### Roster 105
+
 <a id="m.card_temporary_command"></a>
 
 #### Temporarily grant group activation authority
 
+Roster 105 · Source p. 432, row 1
+
 **When** — When the cardholder is due an activation  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
 
-**Applies when** — The participant has the corresponding affiliation-restricted tactical card. An eligible trainee or ordinary line member is ready.
+**Applies when** — An eligible trainee or ordinary line member is ready.
 
 **Choice** — Designate that ready unit.
 
@@ -4047,10 +4199,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Resolve unarmed hits as direct minor injuries
 
+Roster 105 · Source p. 432, row 2
+
 **When** — At round start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 105 and holds this card.
 
 **Result** — For this round each successful friendly unarmed contact hit gives the recipient one minor injury unless saved. Skip wound and injury rolls for these hits.
 
@@ -4062,10 +4214,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Offer an extra attack near an incapacitated ally
 
+Roster 105 · Source p. 432, row 3
+
 **When** — At the end of a friendly unit’s turn within three inches of an incapacitated friendly unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 105 and holds this card.
 
 **Result** — Offer that unit one immediate standard ranged or contact attack in addition to its normal actions.
 
@@ -4077,10 +4229,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Allow incapacitated units to influence contact attacks
 
+Roster 105 · Source p. 432, row 4
+
 **When** — At round start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 105 and holds this card.
 
 **Result** — Friendly incapacitated units can assist or interfere in contact as if standing. The duration clause says this turn while the play window says round start; the source does not specify an activation boundary for that turn.
 
@@ -4094,10 +4246,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Equip a temporary short-range scatter item
 
+Roster 105 · Source p. 432, row 5
+
 **When** — When a friendly unit activates.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 105 and holds this card.
 
 **Result** — Assign the additional basic ranged item to that unit for the rest of the battle. Its short and long limits are four and eight inches, with a plus two short accuracy modifier and no long modifier. It has strength three, no penetration, damage one and a 6+ supply target, with automatic reload and scatter-hit traits.
 
@@ -4109,10 +4261,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Force enemy movement without applying the broken condition
 
+Roster 105 · Source p. 432, row 6
+
 **When** — In place of an activation.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 105 and holds this card.
 
 **Choice** — Choose one active friendly unit.
 
@@ -4126,10 +4278,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Give an incapacitated unit one final activation
 
+Roster 105 · Source p. 432, row 7
+
 **When** — When activating an incapacitated unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 105 and holds this card.
 
 **Result** — It immediately stands and becomes active. At the end of this activation it becomes a casualty and leaves play.
 
@@ -4141,10 +4293,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Rally allies and offer nearby units a stand
 
+Roster 105 · Source p. 432, row 8
+
 **When** — When a friendly commander or deputy removes an enemy in contact combat.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 105 and holds this card.
 
 **Result** — Every broken friendly unit rallies immediately. Friendly suppressed units within six inches of the qualifying attacker may stand immediately.
 
@@ -4156,10 +4308,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Pass composure near another friendly unit
 
+Roster 105 · Source p. 432, row 9
+
 **When** — At round start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 105 and holds this card.
 
 **Result** — For this round a friendly unit automatically passes its composure checks while within six inches of another friendly unit.
 
@@ -4167,14 +4319,18 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 `m.card_neighbor_composure` · Source pp. 432
 
+<a id="cards-roster-107"></a>
+
+### Roster 107
+
 <a id="m.card_replace_recovery"></a>
 
 #### Substitute a fixed recovery outcome
 
+Roster 107 · Source p. 433, row 1
+
 **When** — At the beginning of a final phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The holder has access to the matching affiliation-specific card.
 
 **Choice** — Select one incapacitated unit and elect the fixed result.
 
@@ -4192,10 +4348,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Increase resistance against two attack traits
 
+Roster 107 · Source p. 433, row 2
+
 **When** — At the start of any turn.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 107 and holds this card.
 
 **Result** — For the current round treat every friendly unit’s resistance as one higher when affected by a poison- or gas-trait item.
 
@@ -4207,10 +4363,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Extend command-based rally and example ranges
 
+Roster 107 · Source p. 433, row 3
+
 **When** — At the start of any turn.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 107 and holds this card.
 
 **Result** — For this round the commander can rally broken units anywhere on the board. Extend the command example range to eighteen inches for commanders and twelve for deputies.
 
@@ -4222,10 +4378,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Give one unit automatic reasoning success
 
+Roster 107 · Source p. 433, row 4
+
 **When** — At battle start after deployment.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 107 and holds this card.
 
 **Choice** — Choose one friendly unit.
 
@@ -4239,10 +4395,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Allow shots through passable sight-blocking terrain
 
+Roster 107 · Source p. 433, row 5
+
 **When** — Instead of activating a unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 107 and holds this card.
 
 **Result** — During the rest of this round friendly units can shoot through sight-blocking terrain if it is passable. These shots take a minus two hit modifier and the recipient improves its armour save by one. Impassable terrain still blocks them.
 
@@ -4254,10 +4410,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Extend range and strength at the cost of reloadability
 
+Roster 107 · Source p. 433, row 6
+
 **When** — After both sides deploy at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 107 and holds this card.
 
 **Choice** — Choose an attack item carried by a friendly unit.
 
@@ -4271,10 +4427,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Trade lasting supply for two extra multi-hit dice
 
+Roster 107 · Source p. 433, row 7
+
 **When** — When a friendly unit attacks with a multi-hit ranged item.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 107 and holds this card.
 
 **Choice** — The player may take the boost.
 
@@ -4288,10 +4444,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Add a die to assisted recovery
 
+Roster 107 · Source p. 433, row 8
+
 **When** — At the start of a final phase.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The holder has access to the matching affiliation-specific card.
 
 **Choice** — Play the card for this phase.
 
@@ -4307,10 +4463,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Ignore penetration on ranged armour saves
 
+Roster 107 · Source p. 433, row 9
+
 **When** — When a unit receives a ranged hit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 107 and holds this card.
 
 **Result** — For the rest of the battle penetration no longer modifies that unit’s armour saves against ranged hits.
 
@@ -4322,10 +4478,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Increase the strength of one selected ranged item
 
+Roster 107 · Source p. 433, row 10
+
 **When** — When making a ranged attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 107 and holds this card.
 
 **Result** — Choose one light-beam or plasma ranged item of the attacker. Add two strength to it for the duration of the activation.
 
@@ -4337,10 +4493,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Increase the strength of one selected contact item
 
+Roster 107 · Source p. 433, row 11
+
 **When** — When making a contact attack.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 107 and holds this card.
 
 **Result** — Choose one contact item of the attacker. Add two to its strength until this activation ends.
 
@@ -4352,10 +4508,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Offer a free standard shooting action
 
+Roster 107 · Source p. 433, row 12
+
 **When** — When activating a friendly unit.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 107 and holds this card.
 
 **Result** — That unit may shoot once as a free standard action during this activation in addition to its usual two actions.
 
@@ -4367,10 +4523,10 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 #### Improve supply checks for an entire side
 
+Roster 107 · Source p. 433, row 13
+
 **When** — After both sides deploy at battle start.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 107 and holds this card.
 
 **Result** — For the battle every friendly unit adds one to its supply check rolls.
 
@@ -4378,14 +4534,18 @@ For example, roster 101 has 13 entries on p. 430. On an open board include the f
 
 `m.card_supply_bonus` · Source pp. 433
 
+<a id="cards-roster-109"></a>
+
+### Roster 109
+
 <a id="m.card_half_command_cost"></a>
 
 #### Collect half of a removed opposing command unit’s cost
 
+Roster 109 · Source p. 433, row 14
+
 **When** — When an opposing commander or deputy is removed as a casualty.  
 **Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side has access to the restricted deck for the roster on page 109 and holds this card.
 
 **Result** — Immediately add half that unit’s cost in currency to the friendly reserve, rounding a fractional currency unit up.
 

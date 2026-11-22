@@ -10,9 +10,19 @@
 
 **Bystanders.** The moderator chooses how many enter and where to put them. In the final phase the moderator or a third participant activates them and chooses their actions. Assign equipment before play. The protected agent uses a different profile and normally has a sidearm, ordinary protection and a displacement field. [Bystander ratings](06-encounters.md#m.crowd_profile) · [Agent ratings and equipment](06-encounters.md#m.protected_profile)
 
-**Compulsory pursuers.** Activate them only in the final phase. Start with the participant holding priority and take turns controlling one pursuer at a time. Fight if engaged. Otherwise charge a participant’s unit if possible. If no charge is available, spend the actions moving toward the closest participant’s unit. Use unarmed attacks and apply each of the three defensive skills whenever possible. [Ratings and skills](06-encounters.md#m.surrounded_setup) · [Activation order](06-encounters.md#m.external_schedule) · [Pursuit](06-encounters.md#m.external_pursuit)
+### Activate a compulsory pursuer
 
-Printed and PDF p. 406.
+Pursuers activate only in the final phase. The participant holding priority controls the first pursuer. Alternate control of one pursuer at a time. For each activation, use the first row that applies.
+
+| Condition, in order | Compulsory action |
+| --- | --- |
+| 1. The pursuer is engaged. | Spend its actions fighting. |
+| 2. It can charge a participant’s unit. | Charge a participant’s unit. |
+| 3. Neither condition applies. | Spend its actions moving towards the nearest participant’s unit. |
+
+Use unarmed attacks and apply each of the three defensive skills whenever able. [Injury dice](01-battle.md#m.skill_reduce_injury_pool "Book page") · [Recovery](01-battle.md#m.skill_prepare_recovery "Book page") · [Suppression](01-battle.md#m.skill_waive_suppression "Book page").
+
+[Pursuer ratings](06-encounters.md#m.surrounded_setup "Book page") · [Activation order](06-encounters.md#m.external_schedule "Book page") · [Pursuit](06-encounters.md#m.external_pursuit "Book page") · Source pp. 395, 406.
 
 ### Specification
 
@@ -91,9 +101,26 @@ Printed and PDF p. 407.
 
 ## Minor independent units and alternate profiles
 
-Choose the minor unit called for by the scenario or an appropriate substitute. Use the [six ordinary profiles and their attack tables](06-encounters.md#m.minor_ordinary_profile) for pp. 408–409. The generic unarmed unit, the evasive contact unit and the linked guardian are small targets. Only the evasive contact unit has the unmodifiable 4+ save. The concealed-deployment unit has ordinary 4+ armour, and the second armoured contact unit has ordinary 5+ armour. The moderator directs a group of resilient converters using the one-action, injury and recovery procedures below.
+### Choose an ordinary minor unit
 
-The five profiles on pp. 410–412 are optional adaptations of earlier material. Choose the [ratings, attacks and abilities](#m.minor_editorial_profile) for the individual variant. The binding climber’s quiet template skips the sentry noise check and lets a hidden user remain concealed when firing in darkness. Its binding effect still requires a successful wound check. [Quiet attacks](01-battle.md#silent-profile) · [Binding](01-battle.md#m.binding_hit)
+Use the minor unit called for by the encounter or an appropriate substitute. Against a small target, apply −1 to ranged attack rolls and exclude the unit when assigning stray hits. [Small targets](#m.small_external_target "Book page").
+
+| Ordinary profile | Small target? | Protection save | Source p. |
+| --- | --- | --- | --- |
+| Generic unarmed | Yes | None listed | 408 |
+| Armoured infiltrator | No | Ordinary 4+ | 408 |
+| Resilient converter | No | None listed | 408 |
+| Evasive contact | Yes | 4+, unaffected by penetration | 409 |
+| Armoured contact | No | Ordinary 5+ | 409 |
+| Linked guardian | Yes | None listed | 409 |
+
+Use the same profile name to find its twelve ratings and attack options in Chapter VI. For a group of resilient converters, the moderator uses the one-action movement, injury and recovery rules. [Ordinary ratings and attacks](06-encounters.md#m.minor_ordinary_profile "Book page") · [Converter movement](#m.random_contact_move "Book page") · [Injury](#m.replacement_injury "Book page") · [Recovery](#m.replacement_recovery "Book page").
+
+### Optional adaptations
+
+The editor identifies the five profiles on Source pp. 410–412 as adaptations of earlier material. If the organizer or participants choose one, use that variant’s ratings, protection, attacks and abilities. [Adapted profiles](#m.minor_editorial_profile "Book page").
+
+The binding climber’s quiet template skips the sentry noise check and lets a hidden user remain concealed when firing in darkness. Test to wound before applying binding. [Quiet attacks](01-battle.md#silent-profile "Book page") · [Binding](01-battle.md#m.binding_hit "Book page").
 
 ### Specification
 

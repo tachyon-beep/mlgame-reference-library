@@ -69,7 +69,7 @@ def render():
     if len(topics) != len(set(topics)) or set(topics) != {e["context"] for e in entries}:
         raise ValueError("Assign each reviewed topic to exactly one subject in taxonomy.json")
     traces = {}
-    for name in ("activation", "ranged"):
+    for name in ("activation", "ranged", "ranged-hit"):
         example = json.loads((HERE / f"example-{name}.json").read_text(encoding="utf-8"))
         for key, signature in example["rules"].items():
             if key not in ids or reviews[key]["record_sha256"] != signature:
@@ -77,6 +77,7 @@ def render():
         traces[name] = json.dumps(example, ensure_ascii=False).replace("<", "\\u003c")
     data = json.dumps(entries, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return (HERE / "reader.template").read_text(encoding="utf-8").replace(
+        "WIKI_HIT", traces["ranged-hit"]).replace(
         "WIKI_RANGED", traces["ranged"]).replace(
         "WIKI_EXAMPLE", traces["activation"]).replace(
         "WIKI_SUBJECTS", json.dumps(taxonomy, ensure_ascii=True)).replace(

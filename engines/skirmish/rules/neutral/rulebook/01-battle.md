@@ -2,17 +2,19 @@
 
 [Contents](README.md)
 
-[Unit characteristics, checks and unit records](#topic-6) · [Equipment profile and dice conventions](#topic-9) · [Visibility, cover and measurement](#topic-11) · [Posture, engagement and conditions](#topic-15) · [Board formats and terrain classification](#topic-17) · [Round structure, priority and activation economy](#topic-19) · [Ordinary actions by posture](#topic-21) · [Conditional and equipment-specific actions](#topic-23) · [Movement, climbing, obstacles and falls](#topic-27) · [Interactive terrain and tile hazards](#topic-30) · [Environmental scenery and optional hazards](#topic-36) · [Ranged attacks and templates](#topic-43) · [Contact attacks and reactions](#topic-45) · [Damage, protection, injury and nearby morale](#topic-47) · [End-of-round tests and withdrawal](#topic-49) · [Special ability checks, opposed use and failure](#topic-50) · [Special ability effects](#topic-52) · [Short-range attack profiles, variants and components](#topic-55) · [Ranged equipment profiles and variants](#topic-56) · [Accessory eligibility and effects](#topic-62) · [Consumables, traps and contact profiles](#topic-63) · [Protection and field effects](#topic-66) · [Shared supply, protective underlayer and unidentified equipment](#topic-70) · [Personal and shared equipment](#topic-71) · [Equipment modifiers, inventory use and persistent profile selection](#topic-74) · [Random device identification and transfer](#topic-78) · [Consumable use, effects and persistence](#topic-79) · [Attribute replacement equipment](#topic-82) · [Prestige goods and attached support markers](#topic-83) · [Attack traits](#topic-85) · [Skill groups](#topic-90)
+[Play one round](#play-one-round) · [Unit characteristics, checks and unit records](#topic-6) · [Equipment profile and dice conventions](#topic-9) · [Visibility, cover and measurement](#topic-11) · [Posture, engagement and conditions](#topic-15) · [Board formats and terrain classification](#topic-17) · [Round structure, priority and activation economy](#topic-19) · [Ordinary actions by posture](#topic-21) · [Conditional and equipment-specific actions](#topic-23) · [Movement, climbing, obstacles and falls](#topic-27) · [Interactive terrain and tile hazards](#topic-30) · [Environmental scenery and optional hazards](#topic-36) · [Ranged attacks and templates](#topic-43) · [Contact attacks and reactions](#topic-45) · [Damage, protection, injury and nearby morale](#topic-47) · [End-of-round tests and withdrawal](#topic-49) · [Special ability checks, opposed use and failure](#topic-50) · [Special ability effects](#topic-52) · [Short-range attack profiles, variants and components](#topic-55) · [Ranged equipment profiles and variants](#topic-56) · [Accessory eligibility and effects](#topic-62) · [Consumables, traps and contact profiles](#topic-63) · [Protection and field effects](#topic-66) · [Shared supply, protective underlayer and unidentified equipment](#topic-70) · [Personal and shared equipment](#topic-71) · [Equipment modifiers, inventory use and persistent profile selection](#topic-74) · [Random device identification and transfer](#topic-78) · [Consumable use, effects and persistence](#topic-79) · [Attribute replacement equipment](#topic-82) · [Prestige goods and attached support markers](#topic-83) · [Attack traits](#topic-85) · [Skill groups](#topic-90)
+
+<a id="play-one-round"></a>
 
 ## Play one round
 
 Set up the terrain, crews and objectives using the selected encounter. Keep each unit’s current resistance, wound reserve, posture and ready marker visible. A unit can have zero reserve and still be on the board.
 
-1. Each side rolls a D6 for priority. In a two-side game, reroll a first-round tie. On a later tie, the previous holder hands priority over. Give every unit on the board a ready marker, including prone units. [Priority and readiness, p. 19](#m.priority_duel)
-2. If a side has already failed collective morale, resolve its flight checks before anyone activates. Start with the priority side. A passing commander can cover allies within 12 inches, and a passing deputy can cover lower-ranked allies within 6 inches. Remove units that fail their checks. [Flight, pp. 19–20, 49](#m.flight_checks)
-3. Starting with the priority side, take turns selecting a ready unit. Spend its marker. Normally the unit gets two action slots. For example, an upright, unengaged unit can move and then shoot. Declare the move before measuring. Once the move resolves, declare the shot before measuring range. A charge spends both slots and can grant a contact attack on reaching an opponent. When only one side has ready units left, it completes those activations. [Activation allowance, p. 20](#m.action_budget) · [Action menu, pp. 21–22](#topic-21)
-4. For each side with incapacitated units or casualties, roll D6 plus their combined count. A total above the starting crew size causes collective morale failure. Then resolve recovery for each incapacitated unit on the board, followed by rally attempts for panicked units. [End phase, p. 49](#topic-49)
-5. Apply the encounter’s ending and victory rules at their stated time. In the worked encounter, check presence after the end phase. An incapacitated unit counts until it leaves the board. If either side has no units left there, the battle ends. [Board-presence ending, p. 337](06-encounters.md#m.presence_end) · [Set up and play the full example](appendix-d-example.md)
+1. **Determine priority and ready units.** In a two-side game, each side rolls a D6. Reroll a first-round tie. On a later tie the previous holder hands priority over. Use the multiplayer procedure for three or more sides. Give units on the board ready markers, including prone units, subject to scenario overrides and a missed grant after disruption. [Two-side priority](#m.priority_duel "Book page") · [Multiplayer priority](#m.priority_multiple "Book page") · [Readiness](#m.ready_board "Book page"). Source pp. 19–20.
+2. **Test flight.** If a side has already failed collective morale, resolve flight before anyone activates. Start with the priority side. A passing commander can cover allies within 12 inches, and a passing deputy can cover lower-ranked allies within 6 inches. Remove units that fail. [Flight checks](#m.flight_checks "Book page"). Source pp. 19–20, 49.
+3. **Alternate activations.** Starting with the priority side, select a ready unit and spend its marker. Normally it gets two action slots. An upright, unengaged unit can declare a move, measure and resolve it, then declare a shot before measuring range. A charge spends both slots and can grant a contact attack on reaching an opponent. When only one side has ready units left, it completes those activations. [Action allowance](#m.action_budget "Book page") · [Action menu](#topic-21 "Book page"). Source pp. 20–22.
+4. **Resolve the end phase.** For each side with incapacitated units or casualties, roll D6 plus their combined count. A total above the starting crew size causes collective morale failure. Then resolve recovery for each incapacitated unit on the board, followed by rally attempts for panicked units. [End phase](#topic-49 "Book page"). Source p. 49.
+5. **Check the encounter.** Apply ending and victory rules at their stated time. In the worked encounter, check presence after the end phase. An incapacitated unit counts until it leaves the board. If either side has no units left there, the battle ends. [Board-presence ending](06-encounters.md#m.presence_end "Book page") · [Worked battle](appendix-d-example.md "Book page"). Source p. 337.
 
 <a id="topic-6"></a>
 
@@ -1132,17 +1134,18 @@ Determine which side acts first, mark eligible units ready, then alternate activ
 
 ## Ordinary actions by posture
 
-Use the unit’s state **when it declares the action**. An upright unit can choose its facing when it activates, before taking either action. After a suppressed unit stands up, use its new posture to choose its remaining action.
+**Panicked at activation.** If the unit can move, spend both slots on the compulsory [cover move](#m.panic_move). Posture determines distance and the procedure for escaping contact.
 
-| Current state | Ordinary options, pp. 20–22 |
-| --- | --- |
-| Upright, free | Move or reload for one repeatable slot. Aim, shoot or take cover for one slot each, once per activation. Charge for two slots. Nearby doors, connectors, containers and incapacitated opponents can enable the interactions below. |
-| Upright, engaged | Spend one slot to fight or attempt to withdraw, once per activation for each action. Check opponents’ replies before moving a unit that successfully withdraws under the compilation ruling. |
-| Prone, suppressed | Stand up for one slot, reload for one repeatable slot, or spend both slots to crawl up to half the movement rating or fire in any direction with a −2 hit modifier. |
-| Prone, incapacitated | Spend both slots to crawl up to half the movement rating. |
-| Panicked | On activation, make the compulsory two-slot cover move. Its distance and the procedure for escaping contact depend on the unit’s posture. [Cover move](#m.panic_move) |
+Otherwise use the unit’s posture when it declares each action. An upright unit may choose its facing before its first action. Resolve the action completely before choosing the next.
 
-Resolve a one-slot action completely before choosing the next. Check the individual procedures below for requirements and exceptions. Skills, equipment, conditions and the encounter can alter this menu.
+| Posture at declaration | One slot · repeatable | One slot · each once per activation | Two slots |
+| --- | --- | --- | --- |
+| Upright, free | Move or reload | Aim, shoot or take cover | Charge |
+| Upright, engaged | — | Fight or attempt to withdraw. Under the compilation ruling, resolve opponents’ replies after a successful withdrawal check and before moving. | — |
+| Prone, suppressed | Reload | [Stand up](#m.suppressed_stand) and choose facing. Use the new posture for the remaining action. | Crawl up to half movement, or fire in any direction with a −2 hit modifier. |
+| Prone, incapacitated | — | — | Crawl up to half movement. |
+
+Nearby doors, connectors, containers and incapacitated opponents can enable interactions. Skills, equipment, conditions and encounter rules can change the available actions. Source pp. 20–22.
 
 ### Specification
 

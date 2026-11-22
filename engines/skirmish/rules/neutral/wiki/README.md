@@ -27,3 +27,5 @@ The reader also applies reviewed prose substitutions for document locators and f
 The worked activation is linked from **At the table**. Its example record stores the observation, offered actions, selection, resolution and resulting state. The build checks the cited rule versions against the audit ledger so a rule edit prompts a review of the walkthrough.
 
 The second worked example follows an ordinary ranged miss. **Replay recorded dice** checks the saved faces against the selected reviewed profile, then compares the result with the expected attack record. The JSON separates the pre-declaration observation from the eventual range measurement.
+
+The third worked example follows a hit through immediate suppression, a wound, a failed ordinary save and reserve loss. Its replay checks the labelled dice and the intermediate and final results against the recorded expectations.

@@ -13,8 +13,19 @@
 1. Assign rosters to regions, announce the cycle dates and found each roster with 1,000 currency, one area and one standing. During a cycle, two rosters can play across regions, but that battle cannot increase either roster’s area. [Organization and regions](#m.legacy_organization) · [Founding](#m.legacy_founding) (pp. 434–437).
 2. Before each battle, buy advances and hire, determine the encounter, build the board, draw tactical cards, select crews, then deploy. A held captive can change the encounter choice. With chosen selection, roll any variable maximum **before** secretly choosing up to that many eligible members. With random selection, draw the stated number from eligible unit cards, first reducing each officer with multiple configurations to one randomly chosen card. [Battle preparation](#m.legacy_pre_battle) · [Crew cap](#m.legacy_choose_crew) (pp. 442–446).
 3. During battle, record each member’s experience. An action that removes an enemy earns one per removal, plus one per commander or deputy removed. A later effect from an earlier action earns no such award. A member that rallies earns one. Apply the encounter’s own awards as directed. [Direct removals](03-campaigns.md#m.campaign_experience_direct) (p. 438).
-4. At settlement, resolve injuries and custody, collect eligible cycle income, apply encounter rewards, assign duties, update the roster, then report the result. Pages 437 and 447 give different timings for the same once-per-cycle income. [Settlement](#m.legacy_post_post) · [Income timing](#m.legacy_cycle_income) (pp. 437, 441–442, 447–450).
+4. At settlement, resolve injuries and custody, collect any cycle income due under the timing agreed for the season, apply encounter rewards, assign duties, update the roster, then report the result. [Settlement](#m.legacy_post_post "Book page") · Source pp. 441–442, 447–450.
 5. Apply final-cycle effects, resolve the regional final and complete the between-season roster changes before registering returning or new rosters. [Regional final](#m.legacy_final_finalists) · [Next season](#m.legacy_next_registration) · [Special sites](#m.legacy_site_draw) (pp. 451–454).
+
+### Choose when to collect area income
+
+The historical campaign pays area income once per roster per cycle after the first. Before the second cycle, the organizer chooses one timing for the season and records it for all rosters.
+
+| Timing | When to collect | Source p. |
+| --- | --- | --- |
+| Cycle start | Collect for each roster at the start of the cycle. | 437 |
+| First battle | Collect during settlement after that roster’s first battle of the cycle. | 447 |
+
+At the chosen time, multiply the roster’s current area by 10 currency units and apply any site or other income modifiers. Mark the payment against that roster and cycle. If the payment is already recorded, skip collection. [Historical area income](#m.legacy_cycle_income "Book page") · Source pp. 436–437, 447.
 
 ### Specification
 
@@ -2480,7 +2491,7 @@ Each encounter has its own campaign awards. The captive escape gives no amount f
 
 ## Superseded battle setup and tactical cards
 
-For a single game, agree on a boxed encounter or roll D6, agree on its layout and follow its crew, hand and deployment instructions. At the end compare victory points. The higher score wins, with a major victory if it is at least twice the lower score. [Encounter selection](#m.legacy_box_encounter) · [Victory grades](#m.legacy_box_result) (pp. 469–470).
+For a single game, agree on a boxed encounter or roll D6. Find the result in the [six boxed setups](#topic-473 "Book page"), agree on the layout and follow that encounter’s crew, hand and deployment instructions. At the end, the higher points total wins. The victory is major if the winner scores at least twice the lower total. [Encounter selection](#m.legacy_box_encounter "Book page") · [Victory grades](#m.legacy_box_result "Book page") · Source pp. 469–470.
 
 For a linked series, record which members went out of action. Before the next game roll D6 for each of those members except commanders. A 1–2 makes that member unavailable for this game. If the roster falls short of a required crew size, add one tactical card per missing place. For example, fielding five of a required six grants one extra card. Voluntarily choosing five under a cap of six creates no shortage. Discard the remaining hand after the game. The players may keep a series score of one point per minor win and two per major win, and may let each result determine the next encounter. [Next-game availability](#m.legacy_box_absences) · [Series scoring](#m.legacy_box_series) · [Card deck](#m.legacy_box_card_deck) (pp. 470–472).
 
@@ -2655,16 +2666,29 @@ For a linked series, record which members went out of action. Before the next ga
 
 ## Superseded walled encounters and preset rosters
 
-Use the matching crew, tactical hand, map and ending rules for the selected die face. In printed orientation, the top of each map is north. The illustrated key distinguishes containers and door controls, three barrier shapes, wide and narrow doors, wall passages and stationary hazards. [Map key](#m.legacy_box_legend) · [Coordinates and tile rotations](#m.legacy_box_diagram) · [Ordered procedures by encounter](#m.legacy_box_scenario_rules) (pp. 469, 473–485).
+Choose the row matching the encounter die. A cap is a maximum. When using a cap, roll 2D6 before secretly choosing the crew. [Crew selection and caps](#m.legacy_box_crew "Book page") · [Tactical hands](#m.legacy_box_hands "Book page").
 
-| D6 | What to prepare and track |
-| --- | --- |
-| 1 | Choose six units apiece. Alternate deployment from opposite edge strips, then score casualties by rank (p. 473). |
-| 2 | Deploy both full rosters. The defenders form groups, the attackers deploy in the outer zones, then the remaining defensive groups deploy. Check each activation in round one (pp. 474–475). |
-| 3 | Number the six outer tiles clockwise from the upper-left outer tile (the topmost tile is 2). Place the four additional containers and determine starting tiles. Track isolated activations and containers returned to the scoring side’s starting tile (pp. 476–477). |
-| 4 | Use opposite corner tiles. Generate the attacker’s objective and keep the unselected defenders in reserve. Arrival edges are west on 1, north on 2–3, south on 4–5 and east on 6 (pp. 478–479). |
-| 5 | Before the alarm, use sentry cards, patrol movement and detection. Once the alarm is raised, bring in reserves and track the guarded objective (pp. 480–483). |
-| 6 | Place the attackers in the upper band and defenders in the lower band. Only attackers may open the five containers. At settlement, award three points for each ammunition cache within six inches of the scoring side’s edge (pp. 484–485). |
+| D6 | Starting crews | Reserves | Layout record | Original map · Source p. |
+| --- | --- | --- | --- | --- |
+| 1 | Each side chooses six. On a larger board, optionally add two per side per extra tile. | None | [Layout 1](#boxed-layout-1 "Book page") | 473 |
+| 2 | Use both full rosters. | None | [Layout 2](#boxed-layout-2 "Book page") | 474 |
+| 3 | Each side rolls its own ordinary cap and chooses up to that many. | None | [Layout 3](#boxed-layout-3 "Book page") | 476 |
+| 4 | Attacker chooses up to six. Defender rolls two D6 and randomly draws as many units as the higher die. | Remaining defenders | [Layout 4](#boxed-layout-4 "Book page") | 478 |
+| 5 | Attacker rolls the ordinary cap. Defender secretly chooses up to five sentries. | Remaining defenders, after the general alarm | [Layout 5](#boxed-layout-5 "Book page") | 480 |
+| 6 | All attackers. Defender rolls the smaller cap and chooses up to that many. | None | [Layout 6](#boxed-layout-6 "Book page") | 484 |
+
+On 2D6 totals of 2–3, 4–5, 6–8, 9–10 and 11–12, the ordinary caps are 5, 6, 7, 8 and 9 respectively. For encounter 6 the defender caps are 4, 5, 6, 7 and 8.
+
+The layout records give tile faces, rotations and schematic coordinates. Use the original map on the cited source page for tile outlines and placement by eye, or agree on a modified layout. North is at the top. The illustrated source key distinguishes containers, door controls, three barrier shapes, wide and narrow doors, wall passages and stationary hazards. [Map key](#m.legacy_box_legend "Book page") · [Agree the layout](#m.legacy_box_layout "Book page") · [Ordered procedures](#m.legacy_box_scenario_rules "Book page").
+
+| D6 | Deployment and encounter procedure | Source pp. |
+| --- | --- | --- |
+| 1 | Alternate deployment from opposite edge strips, then score casualties by rank. | 473 |
+| 2 | Place the first defending group in the centre, then the attackers in the outer zones, then the remaining defending groups. Check each activation in round one. | 474–475 |
+| 3 | Number the six outer tiles clockwise from the upper-left outer tile, with the topmost tile numbered 2. Place the four additional containers and determine starting tiles. Track isolated activations and containers returned to the scoring side’s starting tile. | 476–477 |
+| 4 | Use opposite corner tiles. Generate the attacker’s objective. For arriving reserves use the west edge on 1, north on 2–3, south on 4–5 and east on 6. | 478–479 |
+| 5 | Use sentry cards, patrol movement and detection before the alarm. After the general alarm, bring in reserves and track the guarded objective. | 480–483 |
+| 6 | Deploy attackers in the upper band and defenders in the lower band. Only attackers may open the five containers. At settlement award three points per ammunition cache within 6″ of the scoring side’s edge. | 484–485 |
 
 Either side may use a preset or custom roster. The two historical roster lists specify profiles, prices, equipment restrictions and officer skill choices. [Found a roster](#m.legacy_box_found) (pp. 486–489).
 
@@ -2827,9 +2851,9 @@ Either side may use a preset or custom roster. The two historical roster lists s
 - Read each zone as (left, top, right, bottom) in squares. A clockwise quarter is a 90-degree turn from that face’s reference orientation. The diagrams give no numerical dimensions for the exact position or angle of loose pieces, irregular floor features or color-band boundaries. Their coordinates are schematic. Wall cells identify approximate solid regions at cell centres; use the printed tile for silhouettes, pool outlines and edge-level placements. Tile face identifiers refer to the ordered printed appearances.
 - Barricade axes are traced clockwise from the horizontal and rounded to five degrees.
 
-**layouts**
+<a id="boxed-layout-1"></a>
 
-**boxed 1**
+##### Boxed layout 1
 
 | Field | Value |
 | --- | --- |
@@ -2849,7 +2873,9 @@ Either side may use a preset or custom roster. The two historical roster lists s
 | stationary hazards | ∅ |
 
 
-**boxed 2**
+<a id="boxed-layout-2"></a>
+
+##### Boxed layout 2
 
 | Field | Value |
 | --- | --- |
@@ -2869,7 +2895,9 @@ Either side may use a preset or custom roster. The two historical roster lists s
 | stationary hazards | ∅ |
 
 
-**boxed 3**
+<a id="boxed-layout-3"></a>
+
+##### Boxed layout 3
 
 | Field | Value |
 | --- | --- |
@@ -2956,7 +2984,9 @@ Either side may use a preset or custom roster. The two historical roster lists s
 | stationary hazards | (2.5, 8.5) |
 
 
-**boxed 4**
+<a id="boxed-layout-4"></a>
+
+##### Boxed layout 4
 
 | Field | Value |
 | --- | --- |
@@ -3037,7 +3067,9 @@ Either side may use a preset or custom roster. The two historical roster lists s
 | stationary hazards | ∅ |
 
 
-**boxed 5**
+<a id="boxed-layout-5"></a>
+
+##### Boxed layout 5
 
 | Field | Value |
 | --- | --- |
@@ -3131,7 +3163,9 @@ Either side may use a preset or custom roster. The two historical roster lists s
 | stationary hazards | ∅ |
 
 
-**boxed 6**
+<a id="boxed-layout-6"></a>
+
+##### Boxed layout 6
 
 | Field | Value |
 | --- | --- |

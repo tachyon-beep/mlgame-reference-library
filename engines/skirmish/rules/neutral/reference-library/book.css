@@ -12,3 +12,50 @@ h2{font:normal 2rem/1.15 "Baskervville","Liberation Serif",Georgia,serif;border-
 @media print{#contents h2{margin:1em 0 .3em;font-size:16pt}#contents li{line-height:1.3}#contents ul{padding-left:0;list-style:none}#contents li:has(.folio){display:flex;align-items:baseline;gap:.6em}#contents li:has(.folio):after{content:"";order:1;flex:1;border-bottom:1px dotted #b4bcb5}.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
 .series{align-items:baseline}.series strong{font:600 1.4rem/1.1 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:-.04em}
 @media print{:root{background:white}}
+
+caption{text-align:left;font-weight:600;padding:.5em 0 .25em;caption-side:top}
+.deployment{break-inside:avoid;margin:1.25em 0}.deployment svg{display:block;width:54mm;max-width:100%;font:2.6px sans-serif;fill:currentColor}
+.deployment figcaption{font-size:.88em;margin-top:.5em}
+@media print{
+  .print-topics ul{columns:2;column-gap:2em;list-style:none;padding:0;border-block:1px solid var(--line);padding-block:.55em}
+  .print-topics li{display:flex;align-items:baseline;break-inside:avoid;gap:.65em;justify-content:space-between;font:9pt/1.3 sans-serif;padding:.22em 0}
+  .print-topics .folio{min-width:4ch}
+  caption{break-after:avoid}
+}
+
+.reference-table{font-size:.94rem;overflow-wrap:normal;word-break:normal}
+.reference-table caption{color:var(--green);font-size:.98em}
+.fields,.stages,.roles,.faces,.cards,.revisions{table-layout:fixed}
+.fields th:first-child{width:28%}.stages th:first-child{width:23%}
+.roles th:first-child{width:34%}.roles th:last-child{width:19%}
+.faces th:first-child{width:12%}.faces th:last-child{width:18%}
+.cards th:nth-child(1),.cards th:nth-child(2){width:10%}.cards th:nth-child(3){width:28%}
+.revisions th:first-child{width:13%}
+@media print{
+  .reference-table{font-size:9.5pt;line-height:1.32}
+  .reference-table th,.reference-table td{padding:.29em .45em}
+}
+
+.action-menu,.encounter-finder{table-layout:fixed}
+.action-menu th:nth-child(1){width:18%}.action-menu th:nth-child(2){width:16%}
+.action-menu th:nth-child(3){width:38%}
+.encounter-finder th:first-child{width:25%}.encounter-finder th:nth-child(2){width:13%}
+@media print{.action-lookup,.roster-finder{break-inside:avoid}}
+@media print{
+  .print-finder th:first-child{width:21%}
+  .print-finder th:nth-child(2){width:11%}
+  .print-finder th:nth-child(3){width:11%}
+}
+@media print{.revision-register{break-before:page}h5{break-after:avoid}}
+.page-reference{white-space:nowrap}
+h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
+.boxed-setups{table-layout:fixed}.boxed-setups th:nth-child(1){width:6%}.boxed-setups th:nth-child(2){width:37%}.boxed-setups th:nth-child(3){width:23%}.boxed-setups th:nth-child(4){width:19%}
+@media print{.rank-profiles,.boxed-setups,.boxed-setup-lookup{break-inside:avoid}}
+@media print{[id="01-battle--play-one-round"]{break-before:page}}
+
+.deployment svg{width:78mm;font-size:2.2px}
+@media print{.glossary-entry,.replay-step{break-inside:avoid}}
+.deck-lookup,.glossary-finder{table-layout:fixed}
+.deck-lookup th:first-child{width:16%}.deck-lookup th:nth-child(2){width:15%}
+.glossary-finder th:first-child{width:10%}.glossary-finder th:nth-child(2){width:45%}
+@media print{.faces{break-inside:avoid}}

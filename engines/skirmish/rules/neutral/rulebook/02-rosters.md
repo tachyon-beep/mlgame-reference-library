@@ -202,9 +202,9 @@ For an ordinary campaign roster, choose the members, pay their recruitment costs
 
 ## Six ordinary roster lists
 
-Use the same letter for a recruit’s profile, skill access and founding prices. The cost of the profile includes any starting protection. A commander or deputy chooses one free skill from a primary group. Read a target of 4 as 4+ when making the corresponding check. The four mental ratings use the two-die characteristic check. Movement, strength, resistance, wound reserve and attack count are quantities.
+Use the same letter for a recruit’s profile, skill access and founding prices. The cost of the profile includes any starting protection. A commander or deputy chooses one free skill from a primary group. Read a target of 4 as 4+ when making the corresponding check. The four mental ratings use the two-die characteristic check. Movement, strength, resistance, wound reserve and attack count are quantities. Use Profiles for recruits and starting protection, Skills for eligible groups, and Founding prices for local equipment.
 
-| List | Recruit and starting protection | Skill groups | Equipment and local prices | Printed/PDF pages |
+| Roster | Profiles | Skills | Founding prices | Source pp. |
 | --- | --- | --- | --- | --- |
 | A | [Profiles](#m.roster_standard_a_profiles) | [Skills](#m.roster_standard_a_skills) | [Prices](#m.roster_a_founding_prices) | 97–98 |
 | B | [Profiles](#m.roster_standard_b_profiles) | [Skills](#m.roster_standard_b_skills) | [Prices](#m.roster_b_founding_prices) | 99–100 |
@@ -233,36 +233,28 @@ Use the same letter for a recruit’s profile, skill access and founding prices.
 - Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.
 - The entry for this line role explicitly lists armour, grenades and ordinary gear as eligible.
 
-| Field | Value |
-| --- | --- |
-| commander | cost = 105 · move inches = 5 · contact target = 3 · ranged target = 4 · strength = 3 · resistance = 3 · reserve = 2 · initiative target = 4 · attack count = 2 · command target = 4 · composure target = 6 · resolve target = 5 · reasoning target = 6 · starting protection = ordinary area-resistant layer · free primary skills = 1 |
-| deputy | cost = 95 · move inches = 5 · contact target = 4 · ranged target = 3 · strength = 3 · resistance = 3 · reserve = 2 · initiative target = 4 · attack count = 2 · command target = 5 · composure target = 6 · resolve target = 7 · reasoning target = 7 · starting protection = ordinary area-resistant layer · free primary skills = 1 |
+| Attribute | Commander | Deputy | Line member | Trainee |
+| --- | --- | --- | --- | --- |
+| Recruitment cost | 105 | 95 | 45 | 20 |
+| Movement (inches) | 5 | 5 | 5 | 6 |
+| Contact accuracy | 3+ | 4+ | 4+ | 5+ |
+| Ranged accuracy | 4+ | 3+ | 4+ | 5+ |
+| Strength | 3 | 3 | 3 | 3 |
+| Resistance | 3 | 3 | 3 | 3 |
+| Wound reserve | 2 | 2 | 1 | 1 |
+| Reflex | 4+ | 4+ | 4+ | 3+ |
+| Attack count | 2 | 2 | 1 | 1 |
+| Command | 4+ | 5+ | 7+ | 8+ |
+| Composure | 6+ | 6+ | 7+ | 8+ |
+| Resolve | 5+ | 7+ | 7+ | 8+ |
+| Reasoning | 6+ | 7+ | 7+ | 9+ |
 
-
-**trainee**
-
-| Field | Value |
-| --- | --- |
-| cost | 20 |
-| move inches | 6 |
-| contact target | 5 |
-| ranged target | 5 |
-| strength | 3 |
-| resistance | 3 |
-| reserve | 1 |
-| initiative target | 3 |
-| attack count | 1 |
-| command target | 8 |
-| composure target | 8 |
-| resolve target | 8 |
-| reasoning target | 9 |
-| starting protection | none |
-| equipment restrictions | weapon categories = sidearm, contact · equipment categories = thrown, protection, personal equipment · item cost cap before first campaign advancement = 20 |
-
-
-| Field | Value |
-| --- | --- |
-| line member | cost = 45 · move inches = 5 · contact target = 4 · ranged target = 4 · strength = 3 · resistance = 3 · reserve = 1 · initiative target = 4 · attack count = 1 · command target = 7 · composure target = 7 · resolve target = 7 · reasoning target = 7 · starting protection = ordinary area-resistant layer |
+| Role at founding | Included protection | Founding choices and limits |
+| --- | --- | --- |
+| Commander | ordinary area-resistant layer | All weapon types. Free primary skills: 1. |
+| Deputy | ordinary area-resistant layer | All weapon types. Free primary skills: 1. |
+| Line member | ordinary area-resistant layer | Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign. The entry for this line role explicitly lists armour, grenades and ordinary gear as eligible. |
+| Trainee | none | Weapons: sidearm, contact. Other equipment: thrown, protection, personal equipment. Maximum cost per item before first advancement: 20. |
 
 
 **Related rules** — [Allocate founding funds](02-rosters.md#m.roster_budget) · [Select a founding roster list and starting equipment](02-rosters.md#m.roster_select_founders) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Skill eligibility for ordinary roster A](02-rosters.md#m.roster_standard_a_skills) · [Founding equipment prices for roster A](02-rosters.md#m.roster_a_founding_prices)
@@ -416,36 +408,28 @@ Use the same letter for a recruit’s profile, skill access and founding prices.
 - Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.
 - The line role’s entry makes additional specialist equipment available as further line members are added.
 
-| Field | Value |
-| --- | --- |
-| commander | cost = 110 · move inches = 5 · contact target = 3 · ranged target = 3 · strength = 3 · resistance = 3 · reserve = 2 · initiative target = 3 · attack count = 2 · command target = 6 · composure target = 6 · resolve target = 5 · reasoning target = 6 · starting protection = ordinary area-resistant layer · free primary skills = 1 |
-| deputy | cost = 95 · move inches = 5 · contact target = 3 · ranged target = 3 · strength = 3 · resistance = 3 · reserve = 2 · initiative target = 4 · attack count = 2 · command target = 7 · composure target = 6 · resolve target = 6 · reasoning target = 6 · starting protection = ordinary area-resistant layer · free primary skills = 1 |
+| Attribute | Commander | Deputy | Line member | Trainee |
+| --- | --- | --- | --- | --- |
+| Recruitment cost | 110 | 95 | 50 | 25 |
+| Movement (inches) | 5 | 5 | 5 | 6 |
+| Contact accuracy | 3+ | 3+ | 4+ | 5+ |
+| Ranged accuracy | 3+ | 3+ | 4+ | 5+ |
+| Strength | 3 | 3 | 3 | 3 |
+| Resistance | 3 | 3 | 3 | 3 |
+| Wound reserve | 2 | 2 | 1 | 1 |
+| Reflex | 3+ | 4+ | 4+ | 3+ |
+| Attack count | 2 | 2 | 1 | 1 |
+| Command | 6+ | 7+ | 7+ | 9+ |
+| Composure | 6+ | 6+ | 6+ | 7+ |
+| Resolve | 5+ | 6+ | 7+ | 8+ |
+| Reasoning | 6+ | 6+ | 7+ | 8+ |
 
-
-**trainee**
-
-| Field | Value |
-| --- | --- |
-| cost | 25 |
-| move inches | 6 |
-| contact target | 5 |
-| ranged target | 5 |
-| strength | 3 |
-| resistance | 3 |
-| reserve | 1 |
-| initiative target | 3 |
-| attack count | 1 |
-| command target | 9 |
-| composure target | 7 |
-| resolve target | 8 |
-| reasoning target | 8 |
-| starting protection | none |
-| equipment restrictions | weapon categories = sidearm, contact · equipment categories = thrown, protection, personal equipment · item cost cap before first campaign advancement = 20 |
-
-
-| Field | Value |
-| --- | --- |
-| line member | cost = 50 · move inches = 5 · contact target = 4 · ranged target = 4 · strength = 3 · resistance = 3 · reserve = 1 · initiative target = 4 · attack count = 1 · command target = 7 · composure target = 6 · resolve target = 7 · reasoning target = 7 · starting protection = ordinary area-resistant layer |
+| Role at founding | Included protection | Founding choices and limits |
+| --- | --- | --- |
+| Commander | ordinary area-resistant layer | All weapon types. Free primary skills: 1. |
+| Deputy | ordinary area-resistant layer | All weapon types. Free primary skills: 1. |
+| Line member | ordinary area-resistant layer | Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign. The line role’s entry makes additional specialist equipment available as further line members are added. |
+| Trainee | none | Weapons: sidearm, contact. Other equipment: thrown, protection, personal equipment. Maximum cost per item before first advancement: 20. |
 
 
 **Related rules** — [Allocate founding funds](02-rosters.md#m.roster_budget) · [Select a founding roster list and starting equipment](02-rosters.md#m.roster_select_founders) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Skill eligibility for ordinary roster B](02-rosters.md#m.roster_standard_b_skills) · [Founding equipment prices for roster B](02-rosters.md#m.roster_b_founding_prices)
@@ -597,36 +581,28 @@ Use the same letter for a recruit’s profile, skill access and founding prices.
 - Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.
 - The line role’s entry makes additional specialist equipment available as further line members are added.
 
-| Field | Value |
-| --- | --- |
-| commander | cost = 120 · move inches = 5 · contact target = 3 · ranged target = 3 · strength = 3 · resistance = 3 · reserve = 2 · initiative target = 2 · attack count = 3 · command target = 5 · composure target = 6 · resolve target = 6 · reasoning target = 7 · starting protection = ordinary area-resistant layer · free primary skills = 1 |
-| deputy | cost = 95 · move inches = 5 · contact target = 3 · ranged target = 3 · strength = 3 · resistance = 3 · reserve = 2 · initiative target = 2 · attack count = 2 · command target = 6 · composure target = 7 · resolve target = 6 · reasoning target = 6 · starting protection = ordinary area-resistant layer · free primary skills = 1 |
+| Attribute | Commander | Deputy | Line member | Trainee |
+| --- | --- | --- | --- | --- |
+| Recruitment cost | 120 | 95 | 50 | 20 |
+| Movement (inches) | 5 | 5 | 5 | 6 |
+| Contact accuracy | 3+ | 3+ | 4+ | 4+ |
+| Ranged accuracy | 3+ | 3+ | 4+ | 5+ |
+| Strength | 3 | 3 | 3 | 2 |
+| Resistance | 3 | 3 | 3 | 3 |
+| Wound reserve | 2 | 2 | 1 | 1 |
+| Reflex | 2+ | 2+ | 3+ | 2+ |
+| Attack count | 3 | 2 | 1 | 1 |
+| Command | 5+ | 6+ | 7+ | 8+ |
+| Composure | 6+ | 7+ | 8+ | 9+ |
+| Resolve | 6+ | 6+ | 7+ | 8+ |
+| Reasoning | 7+ | 6+ | 7+ | 8+ |
 
-
-**trainee**
-
-| Field | Value |
-| --- | --- |
-| cost | 20 |
-| move inches | 6 |
-| contact target | 4 |
-| ranged target | 5 |
-| strength | 2 |
-| resistance | 3 |
-| reserve | 1 |
-| initiative target | 2 |
-| attack count | 1 |
-| command target | 8 |
-| composure target | 9 |
-| resolve target | 8 |
-| reasoning target | 8 |
-| starting protection | none |
-| equipment restrictions | weapon categories = sidearm, contact · equipment categories = thrown, protection, personal equipment · item cost cap before first campaign advancement = 20 |
-
-
-| Field | Value |
-| --- | --- |
-| line member | cost = 50 · move inches = 5 · contact target = 4 · ranged target = 4 · strength = 3 · resistance = 3 · reserve = 1 · initiative target = 3 · attack count = 1 · command target = 7 · composure target = 8 · resolve target = 7 · reasoning target = 7 · starting protection = ordinary area-resistant layer |
+| Role at founding | Included protection | Founding choices and limits |
+| --- | --- | --- |
+| Commander | ordinary area-resistant layer | All weapon types. Free primary skills: 1. |
+| Deputy | ordinary area-resistant layer | All weapon types. Free primary skills: 1. |
+| Line member | ordinary area-resistant layer | Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign. The line role’s entry makes additional specialist equipment available as further line members are added. |
+| Trainee | none | Weapons: sidearm, contact. Other equipment: thrown, protection, personal equipment. Maximum cost per item before first advancement: 20. |
 
 
 **Related rules** — [Allocate founding funds](02-rosters.md#m.roster_budget) · [Select a founding roster list and starting equipment](02-rosters.md#m.roster_select_founders) · [Select base or area protection for reinforced light armour](01-battle.md#m.protection_area_layers) · [Skill eligibility for ordinary roster C](02-rosters.md#m.roster_standard_c_skills) · [Founding equipment prices for roster C](02-rosters.md#m.roster_c_founding_prices)
@@ -778,36 +754,28 @@ Use the same letter for a recruit’s profile, skill access and founding prices.
 - Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.
 - The line role’s entry makes additional specialist equipment available as further line members are added.
 
-| Field | Value |
-| --- | --- |
-| commander | cost = 145 · move inches = 4 · contact target = 3 · ranged target = 3 · strength = 4 · resistance = 4 · reserve = 2 · initiative target = 3 · attack count = 3 · command target = 5 · composure target = 4 · resolve target = 8 · reasoning target = 7 · starting protection = directional plate · free primary skills = 1 |
-| deputy | cost = 110 · move inches = 4 · contact target = 3 · ranged target = 4 · strength = 4 · resistance = 4 · reserve = 2 · initiative target = 4 · attack count = 2 · command target = 6 · composure target = 5 · resolve target = 8 · reasoning target = 8 · starting protection = directional plate · free primary skills = 1 |
+| Attribute | Commander | Deputy | Line member | Trainee |
+| --- | --- | --- | --- | --- |
+| Recruitment cost | 145 | 110 | 60 | 25 |
+| Movement (inches) | 4 | 4 | 4 | 5 |
+| Contact accuracy | 3+ | 3+ | 4+ | 4+ |
+| Ranged accuracy | 3+ | 4+ | 4+ | 5+ |
+| Strength | 4 | 4 | 4 | 3 |
+| Resistance | 4 | 4 | 4 | 3 |
+| Wound reserve | 2 | 2 | 1 | 1 |
+| Reflex | 3+ | 4+ | 4+ | 3+ |
+| Attack count | 3 | 2 | 1 | 1 |
+| Command | 5+ | 6+ | 8+ | 9+ |
+| Composure | 4+ | 5+ | 5+ | 5+ |
+| Resolve | 8+ | 8+ | 9+ | 10+ |
+| Reasoning | 7+ | 8+ | 8+ | 9+ |
 
-
-**trainee**
-
-| Field | Value |
-| --- | --- |
-| cost | 25 |
-| move inches | 5 |
-| contact target | 4 |
-| ranged target | 5 |
-| strength | 3 |
-| resistance | 3 |
-| reserve | 1 |
-| initiative target | 3 |
-| attack count | 1 |
-| command target | 9 |
-| composure target | 5 |
-| resolve target | 10 |
-| reasoning target | 9 |
-| starting protection | none |
-| equipment restrictions | weapon categories = sidearm, contact · equipment categories = thrown, protection, personal equipment · item cost cap before first campaign advancement = 20 |
-
-
-| Field | Value |
-| --- | --- |
-| line member | cost = 60 · move inches = 4 · contact target = 4 · ranged target = 4 · strength = 4 · resistance = 4 · reserve = 1 · initiative target = 4 · attack count = 1 · command target = 8 · composure target = 5 · resolve target = 9 · reasoning target = 8 · starting protection = directional plate |
+| Role at founding | Included protection | Founding choices and limits |
+| --- | --- | --- |
+| Commander | directional plate | All weapon types. Free primary skills: 1. |
+| Deputy | directional plate | All weapon types. Free primary skills: 1. |
+| Line member | directional plate | Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign. The line role’s entry makes additional specialist equipment available as further line members are added. |
+| Trainee | none | Weapons: sidearm, contact. Other equipment: thrown, protection, personal equipment. Maximum cost per item before first advancement: 20. |
 
 
 **Related rules** — [Allocate founding funds](02-rosters.md#m.roster_budget) · [Select a founding roster list and starting equipment](02-rosters.md#m.roster_select_founders) · [Select a directional plate threshold before suppression](01-battle.md#m.protection_directional_plates) · [Skill eligibility for ordinary roster D](02-rosters.md#m.roster_standard_d_skills) · [Founding equipment prices for roster D](02-rosters.md#m.roster_d_founding_prices)
@@ -962,36 +930,28 @@ Use the same letter for a recruit’s profile, skill access and founding prices.
 - Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.
 - The line role’s entry makes additional specialist equipment available as further line members are added.
 
-| Field | Value |
-| --- | --- |
-| commander | cost = 120 · move inches = 5 · contact target = 3 · ranged target = 3 · strength = 3 · resistance = 3 · reserve = 3 · initiative target = 4 · attack count = 2 · command target = 4 · composure target = 5 · resolve target = 5 · reasoning target = 5 · starting protection = fixed 5+ layer · free primary skills = 1 |
-| deputy | cost = 95 · move inches = 5 · contact target = 4 · ranged target = 3 · strength = 3 · resistance = 3 · reserve = 2 · initiative target = 4 · attack count = 2 · command target = 5 · composure target = 6 · resolve target = 6 · reasoning target = 6 · starting protection = fixed 5+ layer · free primary skills = 1 |
+| Attribute | Commander | Deputy | Line member | Trainee |
+| --- | --- | --- | --- | --- |
+| Recruitment cost | 120 | 95 | 55 | 30 |
+| Movement (inches) | 5 | 5 | 5 | 6 |
+| Contact accuracy | 3+ | 4+ | 4+ | 5+ |
+| Ranged accuracy | 3+ | 3+ | 4+ | 5+ |
+| Strength | 3 | 3 | 3 | 3 |
+| Resistance | 3 | 3 | 3 | 3 |
+| Wound reserve | 3 | 2 | 1 | 1 |
+| Reflex | 4+ | 4+ | 4+ | 3+ |
+| Attack count | 2 | 2 | 1 | 1 |
+| Command | 4+ | 5+ | 6+ | 7+ |
+| Composure | 5+ | 6+ | 7+ | 8+ |
+| Resolve | 5+ | 6+ | 7+ | 8+ |
+| Reasoning | 5+ | 6+ | 7+ | 8+ |
 
-
-**trainee**
-
-| Field | Value |
-| --- | --- |
-| cost | 30 |
-| move inches | 6 |
-| contact target | 5 |
-| ranged target | 5 |
-| strength | 3 |
-| resistance | 3 |
-| reserve | 1 |
-| initiative target | 3 |
-| attack count | 1 |
-| command target | 7 |
-| composure target | 8 |
-| resolve target | 8 |
-| reasoning target | 8 |
-| starting protection | none |
-| equipment restrictions | weapon categories = sidearm, contact · equipment categories = thrown, protection, personal equipment · item cost cap before first campaign advancement = 20 |
-
-
-| Field | Value |
-| --- | --- |
-| line member | cost = 55 · move inches = 5 · contact target = 4 · ranged target = 4 · strength = 3 · resistance = 3 · reserve = 1 · initiative target = 4 · attack count = 1 · command target = 6 · composure target = 7 · resolve target = 7 · reasoning target = 7 · starting protection = fixed 5+ layer |
+| Role at founding | Included protection | Founding choices and limits |
+| --- | --- | --- |
+| Commander | fixed 5+ layer | All weapon types. Free primary skills: 1. |
+| Deputy | fixed 5+ layer | All weapon types. Free primary skills: 1. |
+| Line member | fixed 5+ layer | Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign. The line role’s entry makes additional specialist equipment available as further line members are added. |
+| Trainee | none | Weapons: sidearm, contact. Other equipment: thrown, protection, personal equipment. Maximum cost per item before first advancement: 20. |
 
 
 **Related rules** — [Allocate founding funds](02-rosters.md#m.roster_budget) · [Select a founding roster list and starting equipment](02-rosters.md#m.roster_select_founders) · [Use the fixed protection threshold for a light rigid suit or mesh](01-battle.md#m.protection_fixed_targets) · [Skill eligibility for ordinary roster E](02-rosters.md#m.roster_standard_e_skills) · [Founding equipment prices for roster E](02-rosters.md#m.roster_e_founding_prices)
@@ -1145,36 +1105,28 @@ Use the same letter for a recruit’s profile, skill access and founding prices.
 - Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign.
 - The line role’s entry makes additional specialist equipment available as further line members are added.
 
-| Field | Value |
-| --- | --- |
-| commander | cost = 130 · move inches = 4 · contact target = 4 · ranged target = 2 · strength = 3 · resistance = 3 · reserve = 2 · initiative target = 5 · attack count = 2 · command target = 4 · composure target = 5 · resolve target = 5 · reasoning target = 4 · starting protection = armoured underlayer · free primary skills = 1 |
-| deputy | cost = 110 · move inches = 4 · contact target = 4 · ranged target = 2 · strength = 3 · resistance = 3 · reserve = 2 · initiative target = 4 · attack count = 1 · command target = 5 · composure target = 6 · resolve target = 6 · reasoning target = 5 · starting protection = armoured underlayer · free primary skills = 1 |
+| Attribute | Commander | Deputy | Line member | Trainee |
+| --- | --- | --- | --- | --- |
+| Recruitment cost | 130 | 110 | 65 | 35 |
+| Movement (inches) | 4 | 4 | 4 | 5 |
+| Contact accuracy | 4+ | 4+ | 4+ | 5+ |
+| Ranged accuracy | 2+ | 2+ | 3+ | 4+ |
+| Strength | 3 | 3 | 3 | 3 |
+| Resistance | 3 | 3 | 3 | 3 |
+| Wound reserve | 2 | 2 | 1 | 1 |
+| Reflex | 5+ | 4+ | 5+ | 4+ |
+| Attack count | 2 | 1 | 1 | 1 |
+| Command | 4+ | 5+ | 6+ | 9+ |
+| Composure | 5+ | 6+ | 7+ | 8+ |
+| Resolve | 5+ | 6+ | 7+ | 9+ |
+| Reasoning | 4+ | 5+ | 6+ | 7+ |
 
-
-**trainee**
-
-| Field | Value |
-| --- | --- |
-| cost | 35 |
-| move inches | 5 |
-| contact target | 5 |
-| ranged target | 4 |
-| strength | 3 |
-| resistance | 3 |
-| reserve | 1 |
-| initiative target | 4 |
-| attack count | 1 |
-| command target | 9 |
-| composure target | 8 |
-| resolve target | 9 |
-| reasoning target | 7 |
-| starting protection | armoured underlayer |
-| equipment restrictions | weapon categories = sidearm, contact · equipment categories = thrown, protection, personal equipment · item cost cap before first campaign advancement = 20 |
-
-
-| Field | Value |
-| --- | --- |
-| line member | cost = 65 · move inches = 4 · contact target = 4 · ranged target = 3 · strength = 3 · resistance = 3 · reserve = 1 · initiative target = 5 · attack count = 1 · command target = 6 · composure target = 7 · resolve target = 7 · reasoning target = 6 · starting protection = armoured underlayer |
+| Role at founding | Included protection | Founding choices and limits |
+| --- | --- | --- |
+| Commander | armoured underlayer | All weapon types. Free primary skills: 1. |
+| Deputy | armoured underlayer | All weapon types. Free primary skills: 1. |
+| Line member | armoured underlayer | Line members can use standard ranged items, sidearms and contact weapons. One line member may carry a specialist weapon at founding. Additional line members can gain access during the campaign. The line role’s entry makes additional specialist equipment available as further line members are added. |
+| Trainee | armoured underlayer | Weapons: sidearm, contact. Other equipment: thrown, protection, personal equipment. Maximum cost per item before first advancement: 20. |
 
 
 **Related rules** — [Allocate founding funds](02-rosters.md#m.roster_budget) · [Select a founding roster list and starting equipment](02-rosters.md#m.roster_select_founders) · [Combine a protective underlayer with eligible armour](01-battle.md#m.protection_armoured_underlayer) · [Skill eligibility for ordinary roster F](02-rosters.md#m.roster_standard_f_skills) · [Founding equipment prices for roster F](02-rosters.md#m.roster_f_founding_prices)

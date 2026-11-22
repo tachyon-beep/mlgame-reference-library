@@ -930,11 +930,13 @@ With both participants’ agreement, place a stationary hazard after deployment.
 
 ## Points-based walled encounter
 
-Score opposing units that flee or are removed as casualties in this enclosed-board encounter. Losing a commander gives the other side more points than losing a line member. Record the cause of each departure as it happens.
+Each side chooses six units for a four-tile board or ten for a six-tile board. Use ordinary walled deployment. [Ranked departures sequence](appendix-c-encounters.md#ranked-departures "Book page") · Source p. 330.
 
-| Encounter and source pages | How play is decided |
+| Ranked departures | Ruling |
 | --- | --- |
-| [Ranked departures](appendix-c-encounters.md#ranked-departures) · 330 | On four tiles each side chooses six units, or ten on six tiles. Score opposing departures by rank. When a side empties at round end, compare points even if the higher-scoring side has left. |
+| When to stop | At round end, stop if either side has no units on the board. An incapacitated unit still on the board counts as present. |
+| How to decide the winner | Compare departure points even if the side with more points has left the board. The higher total wins. Equal totals give a draw. |
+| What else to record | As each opposing unit flees or is removed as a casualty, record the cause and score 3 for a commander, 2 for a deputy or 1 for any other unit. For campaign rewards, also record participants, whether this was a first meeting, and whether each side failed collective morale. |
 
 ### Specification
 
@@ -1065,13 +1067,13 @@ Score opposing units that flee or are removed as casualties in this enclosed-boa
 
 These enclosed encounters share procedures but use different objectives. Select the encounter before looking up crew sizes, card hands, deployment and rewards.
 
-| Encounter and source pages | How play is decided |
-| --- | --- |
-| [Central ambush](appendix-c-encounters.md#central-ambush) · 331 | Defenders deploy in groups around the centre of a five-tile cross. Their starting positions can change opening priority. Score opposing casualties by rank and add the round-end bonus before comparing totals. |
-| [Container collection](appendix-c-encounters.md#container-collection) · 332 | Bring containers back to the edge of your starting tile. Isolated units risk a hazard when activated. The ordinary verdict counts secured containers even though the battle also records points. |
-| [Variable objective](appendix-c-encounters.md#variable-objective) · 333 | Roll for the attacker’s secondary objective on top of casualty scoring. The result can reward removing ranked opponents, removing a nominated unit, or extracting attackers who have incapacitated an opponent. |
-| [Defended marker](appendix-c-encounters.md#defended-marker) · 334–335 | The attacker approaches a single marker under patrol rules. Disabling it changes which side can win. That side also needs a unit still present that is not incapacitated. |
-| [Guarded supplies](appendix-c-encounters.md#guarded-supplies) · 336 | Defenders conceal the contents of containers. The attacker needs more opened ammunition containers than there are unopened containers left on the board. Voluntary withdrawal can settle the battle first. |
+| Encounter sequence | Source pp. | How play is decided |
+| --- | --- | --- |
+| [Central ambush](appendix-c-encounters.md#central-ambush) | 331 | Defenders deploy in groups around the centre of a five-tile cross. Their starting positions can change opening priority. Score opposing casualties by rank and add the round-end bonus before comparing totals. |
+| [Container collection](appendix-c-encounters.md#container-collection) | 332 | Bring containers back to the edge of your starting tile. Isolated units risk a hazard when activated. The ordinary verdict counts secured containers even though the battle also records points. |
+| [Variable objective](appendix-c-encounters.md#variable-objective) | 333 | Roll for the attacker’s secondary objective on top of casualty scoring. The result can reward removing ranked opponents, removing a nominated unit, or extracting attackers who have incapacitated an opponent. |
+| [Defended marker](appendix-c-encounters.md#defended-marker) | 334–335 | The attacker approaches a single marker under patrol rules. Disabling it changes which side can win. That side also needs a unit still present that is not incapacitated. |
+| [Guarded supplies](appendix-c-encounters.md#guarded-supplies) | 336 | Defenders conceal the contents of containers. The attacker needs more opened ammunition containers than there are unopened containers left on the board. Voluntary withdrawal can settle the battle first. |
 
 ### Specification
 
@@ -2150,11 +2152,15 @@ These enclosed encounters share procedures but use different objectives. Select 
 
 ## Open-board elimination encounter
 
-In the open-board elimination encounter, check which units remain present at closure. An incapacitated unit can still occupy the board and affect the verdict.
+Each side chooses ten units and uses ordinary open-board deployment. [Open presence sequence](appendix-c-encounters.md#open-presence "Book page") · Source p. 337.
 
-| Encounter and source pages | How play is decided |
+| Open presence | Ruling |
 | --- | --- |
-| [Open presence](appendix-c-encounters.md#open-presence) · 337 | Each side chooses ten units. A sole remaining side wins, including one represented only by an incapacitated unit. Track ranked opposing departures separately for campaign awards. |
+| When to stop | After the final phase at round end, count units on the board. Stop if either side has none. An incapacitated unit still on the board counts as present. |
+| How to decide the winner | The sole side with any unit on the board wins, even if its only unit is incapacitated. If both sides have left, record a draw. |
+| What else to record | Keep a separate points total for each side. For each opponent who flees or is removed as a casualty, score 3 for a commander, 2 for a deputy or 1 for any other unit. For campaign rewards, also record participants, whether this was a first meeting, and whether each side failed collective morale. |
+
+Source p. 337 uses both the points leader and the battle result in its award wording. If the two give different answers, record the campaign ruling on income and command experience. [Income](#m.presence_income "Book page") · [Command experience](#m.presence_experience "Book page").
 
 ### Specification
 
@@ -2297,13 +2303,13 @@ In the open-board elimination encounter, check which units remain present at clo
 
 Each open-board encounter defines its own objective and exit conditions. Use its procedure for victory even when its campaign reward calls for a separate comparison.
 
-| Encounter and source pages | How play is decided |
-| --- | --- |
-| [Container raid](appendix-c-encounters.md#container-raid) · 338 | Raiders take four designated containers toward their escape edge while the defender receives growing reserve waves. Compare the number claimed with the number left on the board. Defender withdrawal lets the attackers claim them all. |
-| [Open ambush](appendix-c-encounters.md#open-ambush) · 339 | Defenders caught in the ambush can escape at a board edge. The attackers need more defender casualties than escapes. Defenders who flee after morale failure contribute to neither count. |
-| [Opposed markers](appendix-c-encounters.md#opposed-markers) · 340 | Each side places a marker that helps nearby friendly units until an opponent disables it. Check the state of both markers and the condition of surviving units. Voluntary withdrawal also credits the winning commander with disabling the opposing marker. |
-| [Structure destruction](appendix-c-encounters.md#structure-destruction) · 341–342 | Raiders infiltrate to destroy a fixed structure. They win by destroying it while losing fewer than half their crew as casualties. Destroying it with heavier losses yields a draw. |
-| [Captive release](appendix-c-encounters.md#captive-release) · 343 | Rescuers must release the detainees and get them off the board. Extracting all wins, extracting none gives the defender victory, and a partial extraction yields a draw. |
+| Encounter sequence | Source pp. | How play is decided |
+| --- | --- | --- |
+| [Container raid](appendix-c-encounters.md#container-raid) | 338 | Raiders take four designated containers toward their escape edge while the defender receives growing reserve waves. Compare the number claimed with the number left on the board. Defender withdrawal lets the attackers claim them all. |
+| [Open ambush](appendix-c-encounters.md#open-ambush) | 339 | Defenders caught in the ambush can escape at a board edge. The attackers need more defender casualties than escapes. Defenders who flee after morale failure contribute to neither count. |
+| [Opposed markers](appendix-c-encounters.md#opposed-markers) | 340 | Each side places a marker that helps nearby friendly units until an opponent disables it. Check the state of both markers and the condition of surviving units. Voluntary withdrawal also credits the winning commander with disabling the opposing marker. |
+| [Structure destruction](appendix-c-encounters.md#structure-destruction) | 341–342 | Raiders infiltrate to destroy a fixed structure. They win by destroying it while losing fewer than half their crew as casualties. Destroying it with heavier losses yields a draw. |
+| [Captive release](appendix-c-encounters.md#captive-release) | 343 | Rescuers must release the detainees and get them off the board. Extracting all wins, extracting none gives the defender victory, and a partial extraction yields a draw. |
 
 ### Specification
 
@@ -3274,21 +3280,21 @@ Each open-board encounter defines its own objective and exit conditions. Use its
 
 Narrative encounters add a specific objective, object or timed event. Follow the chosen encounter’s sequence from setup through settlement, including any moderator-controlled alternative.
 
-| Encounter and source pages | How play is decided |
-| --- | --- |
-| [Central defence](appendix-c-encounters.md#central-defence) · 344 | The attacker replenishes its crew, including recycled casualties. The defender needs a unit still able to hold the position at the start of round seven. Check the separate round-end rule when either side empties. |
-| [Central exit](appendix-c-encounters.md#central-exit) · 345–346 | Both sides bring containers through the central exit as the board contracts from the outside. Count containers carried through first, then units that escaped there to break a tie. |
-| [Crowded board](appendix-c-encounters.md#crowded-board) · 347–348 | Neutral bystanders respond to the crews and move during the final phase. A sole remaining crew wins only if no more than half the bystanders have become casualties or broken. |
-| [Narrow approach](appendix-c-encounters.md#narrow-approach) · 349 | The crews approach while testing composure. Once the accumulated failures trigger the confrontation, resolve the opening activations by reflex and equipment. Sole presence decides the battle. |
-| [Moving cargo](appendix-c-encounters.md#moving-cargo) · 350–351 | The defender moves a transport along a clear route before priority each round. Upright, free attackers can collect cargo within one inch of it. The ordinary verdict requires at least ten retained markers when play ends. |
-| [Resource harvest](appendix-c-encounters.md#resource-harvest) · 352–353 | Crew members harvest four deposits while risking exposure and temporary abilities. Compare each side’s retained markers at the end. Equal totals draw. |
-| [Vault entry](appendix-c-encounters.md#vault-entry) · 354 | Both crews compete for control of a device that opens an objective door. Once it opens, send units inside. The larger group inside wins, and equal counts draw. |
-| [Protected unit](appendix-c-encounters.md#protected-unit) · 355 | The defender escorts a special crew member to an extraction edge and tests for departure. Getting there creates the opportunity to leave. Only successful extraction gives the defender victory. |
-| [Injured search](appendix-c-encounters.md#injured-search) · 356–357 | The attacker locates and escorts an injured unit amid independent units. The defender wins if the injured unit becomes a casualty. Otherwise the attacker wins when play ends. |
-| [Concealed unit](appendix-c-encounters.md#concealed-unit) · 358–359 | A concealed independent unit emerges from a host and follows a directive. The side that destroys the independent unit wins. If neither side destroys it, the result is a draw. |
-| [Designated commander](appendix-c-encounters.md#designated-commander) · 360 | The attacker targets the defending commander during a restricted opening. From round two, the reserve clause names the attacker even though setup creates a defending reserve. At the end, an incapacitated or removed commander gives the attacker victory. |
-| [Hazard course](appendix-c-encounters.md#hazard-course) · 361–362 | Attackers run a course to claim its objective while defenders may remain off board. Heavy losses can allow the attackers to withdraw. They must claim the objective to win. |
-| [Emerging target](appendix-c-encounters.md#emerging-target) · 363–364 | Injuries place hazard markers. Destroying the sixth marker brings out the primary target. Victory goes to the side that destroys that target. The optional replacement has its own profile and possible companion. |
+| Encounter sequence | Source pp. | How play is decided |
+| --- | --- | --- |
+| [Central defence](appendix-c-encounters.md#central-defence) | 344 | The attacker replenishes its crew, including recycled casualties. The defender needs a unit still able to hold the position at the start of round seven. Check the separate round-end rule when either side empties. |
+| [Central exit](appendix-c-encounters.md#central-exit) | 345–346 | Both sides bring containers through the central exit as the board contracts from the outside. Count containers carried through first, then units that escaped there to break a tie. |
+| [Crowded board](appendix-c-encounters.md#crowded-board) | 347–348 | Neutral bystanders respond to the crews and move during the final phase. A sole remaining crew wins only if no more than half the bystanders have become casualties or broken. |
+| [Narrow approach](appendix-c-encounters.md#narrow-approach) | 349 | The crews approach while testing composure. Once the accumulated failures trigger the confrontation, resolve the opening activations by reflex and equipment. Sole presence decides the battle. |
+| [Moving cargo](appendix-c-encounters.md#moving-cargo) | 350–351 | The defender moves a transport along a clear route before priority each round. Upright, free attackers can collect cargo within one inch of it. The ordinary verdict requires at least ten retained markers when play ends. |
+| [Resource harvest](appendix-c-encounters.md#resource-harvest) | 352–353 | Crew members harvest four deposits while risking exposure and temporary abilities. Compare each side’s retained markers at the end. Equal totals draw. |
+| [Vault entry](appendix-c-encounters.md#vault-entry) | 354 | Both crews compete for control of a device that opens an objective door. Once it opens, send units inside. The larger group inside wins, and equal counts draw. |
+| [Protected unit](appendix-c-encounters.md#protected-unit) | 355 | The defender escorts a special crew member to an extraction edge and tests for departure. Getting there creates the opportunity to leave. Only successful extraction gives the defender victory. |
+| [Injured search](appendix-c-encounters.md#injured-search) | 356–357 | The attacker locates and escorts an injured unit amid independent units. The defender wins if the injured unit becomes a casualty. Otherwise the attacker wins when play ends. |
+| [Concealed unit](appendix-c-encounters.md#concealed-unit) | 358–359 | A concealed independent unit emerges from a host and follows a directive. The side that destroys the independent unit wins. If neither side destroys it, the result is a draw. |
+| [Designated commander](appendix-c-encounters.md#designated-commander) | 360 | The attacker targets the defending commander during a restricted opening. From round two, the reserve clause names the attacker even though setup creates a defending reserve. At the end, an incapacitated or removed commander gives the attacker victory. |
+| [Hazard course](appendix-c-encounters.md#hazard-course) | 361–362 | Attackers run a course to claim its objective while defenders may remain off board. Heavy losses can allow the attackers to withdraw. They must claim the objective to win. |
+| [Emerging target](appendix-c-encounters.md#emerging-target) | 363–364 | Injuries place hazard markers. Destroying the sixth marker brings out the primary target. Victory goes to the side that destroys that target. The optional replacement has its own profile and possible companion. |
 
 ### Specification
 
@@ -6944,13 +6950,13 @@ Narrative encounters add a specific objective, object or timed event. Follow the
 
 Environmental encounters make the board itself part of the objective. Establish the relevant terrain and the timing of its changes before the first activation.
 
-| Encounter and source pages | How play is decided |
-| --- | --- |
-| [Environment crossing](appendix-c-encounters.md#environment-crossing) · 365–366 | Crews cross a changing environment. Escape more units to win and carry containers out for a separate campaign payment. If only one side flees after failing morale, its opponent’s remaining units count as escaped. |
-| [Three sites](appendix-c-encounters.md#three-sites) · 367 | The attacker arms three sites and the defender can disarm them. All three must detonate for an attacking victory. |
-| [Moving platform](appendix-c-encounters.md#moving-platform) · 368 | Defenders ride a platform whose movement changes the surrounding terrain. The attackers try to clear it before the defenders complete nine rounds. |
-| [Spreading area](appendix-c-encounters.md#spreading-area) · 369 | A spreading hazard impairs sight and movement and threatens units left inside. Track each marker’s growth and use the specified board-presence checks to close the battle. |
-| [Rotating bridge](appendix-c-encounters.md#rotating-bridge) · 370–371 | A rotating bridge can disconnect units from their side of the river. After round three, sole presence within twelve inches of its centre can end play even with both crews still on the board. |
+| Encounter sequence | Source pp. | How play is decided |
+| --- | --- | --- |
+| [Environment crossing](appendix-c-encounters.md#environment-crossing) | 365–366 | Crews cross a changing environment. Escape more units to win and carry containers out for a separate campaign payment. If only one side flees after failing morale, its opponent’s remaining units count as escaped. |
+| [Three sites](appendix-c-encounters.md#three-sites) | 367 | The attacker arms three sites and the defender can disarm them. All three must detonate for an attacking victory. |
+| [Moving platform](appendix-c-encounters.md#moving-platform) | 368 | Defenders ride a platform whose movement changes the surrounding terrain. The attackers try to clear it before the defenders complete nine rounds. |
+| [Spreading area](appendix-c-encounters.md#spreading-area) | 369 | A spreading hazard impairs sight and movement and threatens units left inside. Track each marker’s growth and use the specified board-presence checks to close the battle. |
+| [Rotating bridge](appendix-c-encounters.md#rotating-bridge) | 370–371 | A rotating bridge can disconnect units from their side of the river. After round three, sole presence within twelve inches of its centre can end play even with both crews still on the board. |
 
 ### Specification
 
@@ -8102,20 +8108,20 @@ Environmental encounters make the board itself part of the objective. Establish 
 
 A campaign encounter can change custody, holdings or roster resources. Record which side controls the objective, which members leave the board and which campaign records the outcome affects.
 
-| Encounter and source pages | How play is decided |
-| --- | --- |
-| [Witnessed removal](appendix-c-encounters.md#witnessed-removal) · 372–373 | The sides score different acts. Attackers benefit from witnessed removals. Defenders can score casualties or move qualifying units off the opposing edge. Compare points once only one side remains. |
-| [Quick raid](appendix-c-encounters.md#quick-raid) · 374–375 | An opening raid gives eligible defenders a chance to react. Either side scores for enemy casualties. Attackers can slip away unseen without giving the defender a casualty point. Compare points once only one side remains. |
-| [Area clearance](appendix-c-encounters.md#area-clearance) · 376–377 | Assign crew members to search defined areas. Defenders can recover the objectives, while attackers can destroy them. Compare points when the objectives are exhausted or one side remains. |
-| [Bystander collection](appendix-c-encounters.md#bystander-collection) · 378–379 | Defenders draw bystanders toward them and guide them off the board. Attackers score by removing bystanders. Track those two outcomes separately for points and campaign payment. |
-| [Recruitment contest](appendix-c-encounters.md#recruitment-contest) · 380–381 | Recruit independent units or turn an opponent’s recruit. The ordinary victory check measures each crew’s remaining presence. |
-| [Supply search](appendix-c-encounters.md#supply-search) · 382 | Search each marked site once and remove it. Its result contributes to the searching side’s total. Compare points when the sites run out or only one side remains. |
-| [Timed release](appendix-c-encounters.md#timed-release) · 383–384 | A detainee faces a countdown. Attackers can interrupt it and release the detainee. Escape and execution give opposite verdicts. A detainee still present uses the encounter’s fallback. |
-| [Landmark control](appendix-c-encounters.md#landmark-control) · 385 | The attacker captures each of three sites by local numerical superiority. Capture persists after the units move away. All three sites or sole attacking presence can win. |
-| [Corridor pursuit](appendix-c-encounters.md#corridor-pursuit) · 386–387 | Defenders move along a corridor assembled from tile rows as they advance. Attackers arrive in waves. The defender can win by surviving the nine-round pursuit. |
-| [Breach creation](appendix-c-encounters.md#breach-creation) · 388–389 | A designated defender advances a counter through a cumulative event table. Its terminal result wins for the defender. Sole presence can decide the outcome earlier at round start. |
-| [Offering contest](appendix-c-encounters.md#offering-contest) · 390 | Casualties can remain as objectives. Attackers move them and score by contact. Five tokens suffice at battle end, and sole attacking presence at round end also gives victory. |
-| [Close engagement](appendix-c-encounters.md#close-engagement) · 391 | Compulsory movement and checks on ranged actions push crews into contact. Check which side alone has units present at the start of a round. |
+| Encounter sequence | Source pp. | How play is decided |
+| --- | --- | --- |
+| [Witnessed removal](appendix-c-encounters.md#witnessed-removal) | 372–373 | The sides score different acts. Attackers benefit from witnessed removals. Defenders can score casualties or move qualifying units off the opposing edge. Compare points once only one side remains. |
+| [Quick raid](appendix-c-encounters.md#quick-raid) | 374–375 | An opening raid gives eligible defenders a chance to react. Either side scores for enemy casualties. Attackers can slip away unseen without giving the defender a casualty point. Compare points once only one side remains. |
+| [Area clearance](appendix-c-encounters.md#area-clearance) | 376–377 | Assign crew members to search defined areas. Defenders can recover the objectives, while attackers can destroy them. Compare points when the objectives are exhausted or one side remains. |
+| [Bystander collection](appendix-c-encounters.md#bystander-collection) | 378–379 | Defenders draw bystanders toward them and guide them off the board. Attackers score by removing bystanders. Track those two outcomes separately for points and campaign payment. |
+| [Recruitment contest](appendix-c-encounters.md#recruitment-contest) | 380–381 | Recruit independent units or turn an opponent’s recruit. The ordinary victory check measures each crew’s remaining presence. |
+| [Supply search](appendix-c-encounters.md#supply-search) | 382 | Search each marked site once and remove it. Its result contributes to the searching side’s total. Compare points when the sites run out or only one side remains. |
+| [Timed release](appendix-c-encounters.md#timed-release) | 383–384 | A detainee faces a countdown. Attackers can interrupt it and release the detainee. Escape and execution give opposite verdicts. A detainee still present uses the encounter’s fallback. |
+| [Landmark control](appendix-c-encounters.md#landmark-control) | 385 | The attacker captures each of three sites by local numerical superiority. Capture persists after the units move away. All three sites or sole attacking presence can win. |
+| [Corridor pursuit](appendix-c-encounters.md#corridor-pursuit) | 386–387 | Defenders move along a corridor assembled from tile rows as they advance. Attackers arrive in waves. The defender can win by surviving the nine-round pursuit. |
+| [Breach creation](appendix-c-encounters.md#breach-creation) | 388–389 | A designated defender advances a counter through a cumulative event table. Its terminal result wins for the defender. Sole presence can decide the outcome earlier at round start. |
+| [Offering contest](appendix-c-encounters.md#offering-contest) | 390 | Casualties can remain as objectives. Attackers move them and score by contact. Five tokens suffice at battle end, and sole attacking presence at round end also gives victory. |
+| [Close engagement](appendix-c-encounters.md#close-engagement) | 391 | Compulsory movement and checks on ranged actions push crews into contact. Check which side alone has units present at the start of a round. |
 
 ### Specification
 
@@ -10457,10 +10463,10 @@ A campaign encounter can change custody, holdings or roster resources. Record wh
 
 With more than two participants, identify the sides involved in each choice or check. A single event can affect turn order, hostility or rewards for several participants.
 
-| Encounter and source pages | How play is decided |
-| --- | --- |
-| [Commander meeting](appendix-c-encounters.md#commander-meeting) · 392 | Only the commanders begin ready. Nearby gunfire can alert other units, and an attacked unit can become ready directly. The sole remaining side still needs a commander present who is not incapacitated. |
-| [Deputy contest](appendix-c-encounters.md#deputy-contest) · 393 | Each side fields a deputy. Injury results change and equipment restrictions relax over successive rounds. One remaining deputy ends play immediately. If all are removed, check at round end for a draw. |
+| Encounter sequence | Source pp. | How play is decided |
+| --- | --- | --- |
+| [Commander meeting](appendix-c-encounters.md#commander-meeting) | 392 | Only the commanders begin ready. Nearby gunfire can alert other units, and an attacked unit can become ready directly. The sole remaining side still needs a commander present who is not incapacitated. |
+| [Deputy contest](appendix-c-encounters.md#deputy-contest) | 393 | Each side fields a deputy. Injury results change and equipment restrictions relax over successive rounds. One remaining deputy ends play immediately. If all are removed, check at round end for a draw. |
 
 ### Specification
 
@@ -10697,14 +10703,14 @@ With more than two participants, identify the sides involved in each choice or c
 
 These multiplayer encounters attach campaign consequences to shared objectives. Resolve each participant’s position and eligibility before assigning individual rewards.
 
-| Encounter and source pages | How play is decided |
-| --- | --- |
-| [Surrounded groups](appendix-c-encounters.md#surrounded-groups) · 394–396 | Independent units enter in waves and pursue the crews. Sole remaining presence wins. If several crews finish round nine, compare how many independent units each removed. |
-| [Transferred host](appendix-c-encounters.md#transferred-host) · 396–397 | An entity can reveal itself in a host and move between hosts. Credit casualties to the controlling participant and score removal of the entity itself. Use on-board numbers to break a points tie. |
-| [Lowest cost crew](appendix-c-encounters.md#lowest-cost-crew) · 398–399 | Each side fields its three least expensive units, with their regular equipment stored away. They recover weapons from marked sites or fallen carriers and compete to be the last crew present. |
-| [Structure collapse](appendix-c-encounters.md#structure-collapse) · 400 | Damage a central structure, then escape the spreading collapse. To win on escape count, a side must also have damaged the structure. Compare damage when escape counts tie. |
-| [Advance units](appendix-c-encounters.md#advance-units) · 401 | Each side begins with one scout. Later arrivals need a friendly unit nearby and cover from enemy sight. At the end, compare units on board, then enemy units incapacitated or removed. |
-| [Terminal evacuation](appendix-c-encounters.md#terminal-evacuation) · 402–403 | The arena becomes more dangerous while crews await a transport. Passengers contest the decision to depart. On departure, compare passengers aboard, then survivors still on the board. |
+| Encounter sequence | Source pp. | How play is decided |
+| --- | --- | --- |
+| [Surrounded groups](appendix-c-encounters.md#surrounded-groups) | 394–396 | Independent units enter in waves and pursue the crews. Sole remaining presence wins. If several crews finish round nine, compare how many independent units each removed. |
+| [Transferred host](appendix-c-encounters.md#transferred-host) | 396–397 | An entity can reveal itself in a host and move between hosts. Credit casualties to the controlling participant and score removal of the entity itself. Use on-board numbers to break a points tie. |
+| [Lowest cost crew](appendix-c-encounters.md#lowest-cost-crew) | 398–399 | Each side fields its three least expensive units, with their regular equipment stored away. They recover weapons from marked sites or fallen carriers and compete to be the last crew present. |
+| [Structure collapse](appendix-c-encounters.md#structure-collapse) | 400 | Damage a central structure, then escape the spreading collapse. To win on escape count, a side must also have damaged the structure. Compare damage when escape counts tie. |
+| [Advance units](appendix-c-encounters.md#advance-units) | 401 | Each side begins with one scout. Later arrivals need a friendly unit nearby and cover from enemy sight. At the end, compare units on board, then enemy units incapacitated or removed. |
+| [Terminal evacuation](appendix-c-encounters.md#terminal-evacuation) | 402–403 | The arena becomes more dangerous while crews await a transport. Passengers contest the decision to depart. On departure, compare passengers aboard, then survivors still on the board. |
 
 ### Specification
 
@@ -12006,9 +12012,9 @@ These multiplayer encounters attach campaign consequences to shared objectives. 
 
 A departing roster faces a final encounter with its own exit and deadline. Track arrivals, access to transport and the moment the outcome becomes final.
 
-| Encounter and source pages | How play is decided |
-| --- | --- |
-| [Roster retirement](appendix-c-encounters.md#roster-retirement) · 404–405 | The entire retiring roster attempts to reach a transport behind two locked gates. The first boarding starts a three-token deadline. A launch carrying any attacker wins. Either verdict ends the roster’s campaign. |
+| Encounter sequence | Source pp. | How play is decided |
+| --- | --- | --- |
+| [Roster retirement](appendix-c-encounters.md#roster-retirement) | 404–405 | The entire retiring roster attempts to reach a transport behind two locked gates. The first boarding starts a three-token deadline. A launch carrying any attacker wins. Either verdict ends the roster’s campaign. |
 
 ### Specification
 

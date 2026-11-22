@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Appendix D · Worked battle | ML Game Reference Library</title>
+<style>:root{--ink:#202823;--green:#305448;--line:#c4cdc6;--paper:#fcfbf6;--quiet:#4d5a53;font-family:"Source Sans 3","Liberation Sans",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main,.bar{max-width:58rem;margin:auto;padding:0 3.5rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:1em;padding-top:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line);font-size:.86rem}.bar i{color:#829087;padding:0 .5em}.bar a{margin-left:1em}
+article{padding:2.25rem 0 5rem}p,li{font:1.07rem/1.56 "Source Serif 4","Liberation Serif",Georgia,serif}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.15em}a:hover{color:#142b22}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.cover{border-top:.65rem solid var(--green);border-bottom:1px solid var(--green);padding:1.1rem 0 1.3rem;margin-bottom:2.4rem}.series,.imprint,.number,.spec{font:600 .78rem/1.5 "IBM Plex Mono","Liberation Mono",monospace;letter-spacing:.07em}.series{display:flex;justify-content:space-between}.series span,.number,.spec{text-transform:uppercase;color:var(--green)}.titleblock{padding:5.6rem 0 4rem}.titleblock h1{font:normal clamp(4.4rem,10vw,7.2rem)/1 "Baskervville","Liberation Serif",Georgia,serif;letter-spacing:-.055em;margin:0}.titleblock p{font:1.35rem/1.3 "Source Sans 3",Arial,sans-serif;margin:.7rem 0}.imprint{display:flex;justify-content:space-between;gap:1em;font-size:.72rem;letter-spacing:0;font-weight:normal}
+.chapter{border-top:5px solid var(--green);padding-top:1.25rem}.chapter h1{font:normal 3.5rem/1.06 "Baskervville","Liberation Serif",Georgia,serif;letter-spacing:-.035em;max-width:18em;margin:1.15rem 0 2rem}.topics{font-size:.85rem;line-height:1.8;border-block:1px solid var(--line);padding:.9rem 0}
+h2{font:normal 2rem/1.15 "Baskervville","Liberation Serif",Georgia,serif;border-top:1px solid var(--green);padding-top:.65em;margin:2.1em 0 .6em}h3{font-size:1.2rem}.spec{border-left:4px solid var(--green);padding:.55em .9em;background:#e8ede7;margin:1.6em 0 .7em}h4{font-size:1.22rem;margin:1.6em 0 .65em}p strong{font:600 .92em/1.3 "Source Sans 3",Arial,sans-serif}.identifier,.refs{font:normal .82rem/1.55 "Source Sans 3",Arial,sans-serif;color:var(--quiet)}code{font-family:"IBM Plex Mono","Liberation Mono",monospace;overflow-wrap:anywhere}.identifier{border-bottom:1px solid var(--line);padding-bottom:1em}
+.table-wrap{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.37;font-variant-numeric:tabular-nums}td,th{padding:.42em .55em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#e8ede7;border-top:1px solid var(--green);font-weight:600}.wide{font-size:.79rem}tr:nth-child(even){background:#f4f5ef}
+@media(max-width:640px){main,.bar{padding-inline:1.1rem}.chapter h1{font-size:2.5rem}.titleblock{padding:4rem 0}.imprint{flex-direction:column}.bar a{margin-left:.6em}}
+@page{size:A4;margin:18mm 17mm 17mm;@top-left{content:"ML GAME   /   REFERENCE LIBRARY";font:8pt monospace;color:#45574a}@top-right{content:"Skirmish";font:italic 10pt serif}@bottom-right{content:counter(page);font:8pt monospace}}
+@page:first{@top-left{content:none}@top-right{content:none}@bottom-right{content:none}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:white;font-size:10.5pt}main{max-width:none;padding:0}.bar{display:none}article{padding:0;break-before:page}article:first-child{break-before:auto}.cover{height:247mm;display:flex;flex-direction:column;break-after:page;margin:0}.titleblock{margin:auto 0}.cover h1{font-size:74pt}.imprint{margin-bottom:5mm}.chapter h1{font-size:33pt}.topics{font-size:8pt}p,li{font-size:10.5pt;line-height:1.35;orphans:2;widows:2}h2,h3,h4,thead{break-after:avoid}h2{margin-top:1.3em}h4{margin-top:1.1em}p{margin:.55em 0}a{text-decoration:none}.table-wrap{overflow:visible}table{font-size:8.5pt;overflow-wrap:anywhere}.wide{font-size:7pt}td,th{padding:.27em .37em}tr{break-inside:avoid}.identifier,.refs{font-size:8pt}.identifier{margin-bottom:1em}.spec{margin-top:1em}}
+@media print{#contents h2{margin:1em 0 .3em;font-size:16pt}#contents li{line-height:1.3}#contents ul{padding-left:0;list-style:none}#contents li:has(.folio){display:flex;align-items:baseline;gap:.6em}#contents li:has(.folio):after{content:"";order:1;flex:1;border-bottom:1px dotted #b4bcb5}.folio{order:2;min-width:3ch;text-align:right;font:8pt monospace}}
+.series{align-items:baseline}.series strong{font:600 1.4rem/1.1 "Source Sans 3","Liberation Sans",sans-serif;letter-spacing:-.04em}
+@media print{:root{background:white}}
+
+caption{text-align:left;font-weight:600;padding:.5em 0 .25em;caption-side:top}
+.deployment{break-inside:avoid;margin:1.25em 0}.deployment svg{display:block;width:54mm;max-width:100%;font:2.6px sans-serif;fill:currentColor}
+.deployment figcaption{font-size:.88em;margin-top:.5em}
+@media print{
+  .print-topics ul{columns:2;column-gap:2em;list-style:none;padding:0;border-block:1px solid var(--line);padding-block:.55em}
+  .print-topics li{display:flex;align-items:baseline;break-inside:avoid;gap:.65em;justify-content:space-between;font:9pt/1.3 sans-serif;padding:.22em 0}
+  .print-topics .folio{min-width:4ch}
+  caption{break-after:avoid}
+}
+
+.reference-table{font-size:.94rem;overflow-wrap:normal;word-break:normal}
+.reference-table caption{color:var(--green);font-size:.98em}
+.fields,.stages,.roles,.faces,.cards,.revisions{table-layout:fixed}
+.fields th:first-child{width:28%}.stages th:first-child{width:23%}
+.roles th:first-child{width:34%}.roles th:last-child{width:19%}
+.faces th:first-child{width:12%}.faces th:last-child{width:18%}
+.cards th:nth-child(1),.cards th:nth-child(2){width:10%}.cards th:nth-child(3){width:28%}
+.revisions th:first-child{width:13%}
+@media print{
+  .reference-table{font-size:9.5pt;line-height:1.32}
+  .reference-table th,.reference-table td{padding:.29em .45em}
+}
+
+.action-menu,.encounter-finder{table-layout:fixed}
+.action-menu th:nth-child(1){width:18%}.action-menu th:nth-child(2){width:16%}
+.action-menu th:nth-child(3){width:38%}
+.encounter-finder th:first-child{width:25%}.encounter-finder th:nth-child(2){width:13%}
+@media print{.action-lookup,.roster-finder{break-inside:avoid}}
+@media print{
+  .print-finder th:first-child{width:21%}
+  .print-finder th:nth-child(2){width:11%}
+  .print-finder th:nth-child(3){width:11%}
+}
+@media print{.revision-register{break-before:page}h5{break-after:avoid}}
+.page-reference{white-space:nowrap}
+h5{font:600 1rem/1.35 "Source Sans 3",Arial,sans-serif;margin:1.1em 0 .4em}
+.boxed-setups{table-layout:fixed}.boxed-setups th:nth-child(1){width:6%}.boxed-setups th:nth-child(2){width:37%}.boxed-setups th:nth-child(3){width:23%}.boxed-setups th:nth-child(4){width:19%}
+@media print{.rank-profiles,.boxed-setups,.boxed-setup-lookup{break-inside:avoid}}
+@media print{[id="01-battle--play-one-round"]{break-before:page}}
+
+.deployment svg{width:78mm;font-size:2.2px}
+@media print{.glossary-entry,.replay-step{break-inside:avoid}}
+.deck-lookup,.glossary-finder{table-layout:fixed}
+.deck-lookup th:first-child{width:16%}.deck-lookup th:nth-child(2){width:15%}
+.glossary-finder th:first-child{width:10%}.glossary-finder th:nth-child(2){width:45%}
+@media print{.faces{break-inside:avoid}}
+</style></head><body><nav class="bar" aria-label="Book navigation"><b>ML Game <i>/</i> Skirmish</b><div><a href="index.html">Contents</a> <a href="appendix-c-encounters.html">Previous</a></div></nav><main><article id="appendix-d-example"><header class="chapter"><div class="number">Appendix D</div><h1>Worked battle</h1></header><p>A playable instance of the board-presence scenario. Coordinates, decisions and dice below are original example inputs. Use the cited procedures with other legal choices and fresh rolls to play another battle.</p>
+<p>To reproduce the result, set up both crews, then follow the <a href="appendix-d-example.html#fixed-replay">fixed replay</a>. For a fresh game with the same position, use the <a href="appendix-d-example.html#play-sequence">play sequence</a> with your own choices and rolls.</p>
+<h2>Set up the crews</h2>
+<p>Each side fields ten eligible ordinary line members from an already formed roster. The commander stays off-board. The example begins at crew selection; funding and recruitment are a separate procedure.</p>
+<p>Number each side’s units 1–10. Each unit costs 55 currency and each crew is worth 550. All enter upright and free with full supply, one reserve point and no panic.</p>
+<div class="table-wrap"><table class="reference-table "><caption>Shared unit profile</caption><thead><tr><th scope="col">Rating</th><th scope="col">Value</th></tr></thead><tbody><tr><td><a href="appendix-a-glossary.html#t.movement_allowance">Movement allowance</a></td><td>5 inches</td></tr><tr><td><a href="appendix-a-glossary.html#t.contact_accuracy">Contact accuracy</a></td><td>4+</td></tr><tr><td><a href="appendix-a-glossary.html#t.ranged_accuracy">Ranged accuracy</a></td><td>4+</td></tr><tr><td><a href="appendix-a-glossary.html#t.strength">Strength</a></td><td>3</td></tr><tr><td><a href="appendix-a-glossary.html#t.resistance">Resistance</a></td><td>3</td></tr><tr><td><a href="appendix-a-glossary.html#t.reserve_points">Wound reserve</a></td><td>1</td></tr><tr><td><a href="appendix-a-glossary.html#t.reflex">Reflex</a></td><td>3+</td></tr><tr><td><a href="appendix-a-glossary.html#t.attack_count">Attack count</a></td><td>1</td></tr><tr><td><a href="appendix-a-glossary.html#t.command">Command</a></td><td>7+</td></tr><tr><td><a href="appendix-a-glossary.html#t.composure">Composure</a></td><td>8+</td></tr><tr><td><a href="appendix-a-glossary.html#t.resolve">Resolve</a></td><td>7+</td></tr><tr><td><a href="appendix-a-glossary.html#t.reasoning">Reasoning</a></td><td>7+</td></tr></tbody></table></div>
+<p><strong>Ranged item.</strong> Through 18 inches, apply +1 to hit. Beyond that distance through 24 inches, the modifier is 0. Strength 3, penetration 0, damage 1. Supply target 2+. <a href="01-battle.html#m.item_mode_example">Select the printed example or worked battle profile</a> · <a href="01-battle.html#m.automatic_reload">Restore supply without testing</a>.</p>
+<p><strong>Protection.</strong> Save on 6+ against an ordinary hit or 5+ against a circular or projected area marker, before modifiers. <a href="01-battle.html#m.sample_defense">Apply the sample protective profile</a>.</p>
+<p><strong>Cards per side.</strong> Both sides select these eligible general cards and keep them unplayed. Equal crew values give no extra draws. <a href="08-tactical-cards.html#m.card_extra_action">Grant a temporary extra action</a> (<code>card.p419.r03</code>) · <a href="08-tactical-cards.html#m.card_empty_weapon">Deplete the equipment used</a> (<code>card.p419.r01</code>)</p>
+<p>Source pp. 6, 57, 66, 87, 101, 102, 325, 326, 327, 337, 419.</p>
+<h2 id="deployment">Deploy the crews</h2>
+<p>Measure from the lower-left corner of the plan. The x-coordinate increases to the right and y increases upward.</p>
+<figure class="deployment">
+    <svg viewBox="-1 -5 50 54" role="img" aria-label="Starting positions of both crews and the two objectives. Exact coordinates follow in the board table." xmlns="http://www.w3.org/2000/svg">
+    <rect width="48" height="48" fill="none" stroke="currentColor" stroke-width=".25"/>
+    <path d="M 24 0 v 48" stroke="currentColor" stroke-width=".2" stroke-dasharray="1 1"/>
+    <text x="10" y="-1.5" text-anchor="middle">A</text><text x="8.2" y="44.95" text-anchor="end">A1</text><circle cx="10" cy="44.25" r="0.5"/><text x="8.2" y="40.45" text-anchor="end">A2</text><circle cx="10" cy="39.75" r="0.5"/><text x="8.2" y="35.95" text-anchor="end">A3</text><circle cx="10" cy="35.25" r="0.5"/><text x="8.2" y="31.45" text-anchor="end">A4</text><circle cx="10" cy="30.75" r="0.5"/><text x="8.2" y="26.95" text-anchor="end">A5</text><circle cx="10" cy="26.25" r="0.5"/><text x="8.2" y="22.45" text-anchor="end">A6</text><circle cx="10" cy="21.75" r="0.5"/><text x="8.2" y="17.95" text-anchor="end">A7</text><circle cx="10" cy="17.25" r="0.5"/><text x="8.2" y="13.45" text-anchor="end">A8</text><circle cx="10" cy="12.75" r="0.5"/><text x="8.2" y="8.95" text-anchor="end">A9</text><circle cx="10" cy="8.25" r="0.5"/><text x="8.2" y="4.45" text-anchor="end">A10</text><circle cx="10" cy="3.75" r="0.5"/><text x="39" y="-1.5" text-anchor="middle">B</text><text x="37.2" y="44.95" text-anchor="end">B1</text><circle cx="39" cy="44.25" r="0.5"/><text x="37.2" y="40.45" text-anchor="end">B2</text><circle cx="39" cy="39.75" r="0.5"/><text x="37.2" y="35.95" text-anchor="end">B3</text><circle cx="39" cy="35.25" r="0.5"/><text x="37.2" y="31.45" text-anchor="end">B4</text><circle cx="39" cy="30.75" r="0.5"/><text x="37.2" y="26.95" text-anchor="end">B5</text><circle cx="39" cy="26.25" r="0.5"/><text x="37.2" y="22.45" text-anchor="end">B6</text><circle cx="39" cy="21.75" r="0.5"/><text x="37.2" y="17.95" text-anchor="end">B7</text><circle cx="39" cy="17.25" r="0.5"/><text x="37.2" y="13.45" text-anchor="end">B8</text><circle cx="39" cy="12.75" r="0.5"/><text x="37.2" y="8.95" text-anchor="end">B9</text><circle cx="39" cy="8.25" r="0.5"/><text x="37.2" y="4.45" text-anchor="end">B10</text><circle cx="39" cy="3.75" r="0.5"/><rect x="23.5" y="37.0" width="1" height="1"/><rect x="23.5" y="10.0" width="1" height="1"/></svg>
+    <figcaption>Initial deployment, viewed from above. A faces right and B faces left. Circles mark bases and squares mark objectives. Unit numbers increase up the board from the lower-left origin.</figcaption></figure><div class="table-wrap"><table class="reference-table fields"><caption>Board</caption><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Board dimensions</td><td>48 × 48 inches</td></tr><tr><td>Dividing line</td><td>x = 24 inches</td></tr><tr><td>Base diameter</td><td>1 inch</td></tr><tr><td>Base centres · x (inches)</td><td>A = 10 · B = 39</td></tr><tr><td>Base centres · y (inches), in unit-number order</td><td>3.75, 8.25, 12.75, 17.25, 21.75, 26.25, 30.75, 35.25, 39.75, 44.25</td></tr><tr><td>Facing at deployment</td><td>A = positive x · B = negative x</td></tr><tr><td>Objective centres · (x, y) in inches</td><td>(24, 10.5), (24, 37.5)</td></tr></tbody></table></div>
+<p>Players stop adding optional structures and obstacles. Both containers fit between firing lanes, each with a footprint one inch across. The paired pieces in each row see one another.</p>
+<h2 id="fixed-replay">Replay the fixed battle</h2>
+<p>Use the stated decisions and dice in order. Check the board against the recorded result after each step.</p>
+<h3>Setup</h3>
+<p>A wins the deployment roll-off and places first, using the indicated halves.</p>
+<div class="table-wrap"><table class="reference-table "><caption>Fixed rolls</caption><thead><tr><th scope="col">Roll</th><th scope="col">Result</th></tr></thead><tbody><tr><td>A</td><td>5</td></tr><tr><td>B</td><td>2</td></tr></tbody></table></div>
+<p><strong>Board check.</strong> All bases clear the dividing line by at least 12 inches. Opposing footprints in the same lane are 28 inches apart.</p>
+<h3>Round 1, priority</h3>
+<p>Both roll for priority.</p>
+<div class="table-wrap"><table class="reference-table "><caption>Fixed rolls</caption><thead><tr><th scope="col">Roll</th><th scope="col">Result</th></tr></thead><tbody><tr><td>A</td><td>5</td></tr><tr><td>B</td><td>3</td></tr></tbody></table></div>
+<p><strong>Board check.</strong> A holds priority. All twenty units are ready; neither side starts with a morale failure.</p>
+<h3>Round 1, first five A activations</h3>
+<p>A1 through A5 each move 5 inches toward its matching B unit. Each then declares a shot at that unit. B alternates using B10, B9, B8, B7 and B6, choosing zero actions each time.</p>
+<div class="table-wrap"><table class="reference-table "><caption>Fixed rolls for the five attacks</caption><thead><tr><th scope="col">Target</th><th scope="col">Supply</th><th scope="col">Hit</th><th scope="col">Wound</th><th scope="col">Save</th><th scope="col">Injury</th></tr></thead><tbody><tr><td>B1</td><td>2</td><td>4</td><td>4</td><td>3</td><td>6</td></tr><tr><td>B2</td><td>2</td><td>4</td><td>4</td><td>3</td><td>6</td></tr><tr><td>B3</td><td>2</td><td>4</td><td>4</td><td>3</td><td>6</td></tr><tr><td>B4</td><td>2</td><td>4</td><td>4</td><td>3</td><td>6</td></tr><tr><td>B5</td><td>2</td><td>4</td><td>4</td><td>3</td><td>3</td></tr></tbody></table></div>
+<p><strong>Board check.</strong> Range now 23 inches, within the long band with no accuracy modifier. Each target is the closest eligible opponent to its attacker. All five are suppressed before wounding. Four leave as casualties; B5 remains prone and incapacitated at zero reserve. The nearest ally is 3.5 inches away edge-to-edge, outside local panic range. A has four points.</p>
+<h3>Round 1, remaining activations</h3>
+<p>A6 spends no actions. B5, still ready and incapacitated, chooses no action. A7 through A10 then finish with zero actions.</p>
+<p><strong>Board check.</strong> Both sides exhaust readiness. Six B units and all ten A units remain.</p>
+<h3>Round 1, closure</h3>
+<p>B tests side morale and then rolls recovery for B5. No ally can assist.</p>
+<div class="table-wrap"><table class="reference-table "><caption>Fixed rolls</caption><thead><tr><th scope="col">Roll</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Side B · morale</td><td>6</td></tr><tr><td>B5 · recovery</td><td>2</td></tr></tbody></table></div>
+<p><strong>Board check.</strong> 6 + 4 removals + 1 incapacitation = 11, above the initial crew of 10. B fails. B5 loses one resistance (3 to 2) and becomes suppressed with zero reserve. No unit needs rally. Both sides are present, so play continues.</p>
+<h3>Round 2, priority and flight</h3>
+<p>The sides tie. B tests all six remaining units before any activation.</p>
+<div class="table-wrap"><table class="reference-table "><caption>Fixed rolls</caption><thead><tr><th scope="col">Roll</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Priority</td><td>A = 3 · B = 3</td></tr><tr><td>Side B · six flight checks (2D6 each)</td><td>(2, 3), (1, 4), (2, 4), (3, 4), (2, 2), (3, 3)</td></tr></tbody></table></div>
+<p><strong>Board check.</strong> The priority marker passes from A to B. All six B units fail composure 8 and flee, including suppressed B5. Each flight scores one for A. The board is empty on B’s side during the action phase.</p>
+<p><strong>Predict the verdict.</strong> Side B has left the board. At what point can side A claim the win?</p>
+<h3>Round 2, closure and verdict</h3>
+<p>A activates its ten units without actions. Complete the end phase and apply the scenario check.</p>
+<div class="table-wrap"><table class="reference-table "><caption>Fixed rolls</caption><thead><tr><th scope="col">Roll</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Side B · end-phase morale, if retested</td><td>3</td></tr></tbody></table></div>
+<p><strong>Board check.</strong> A has ten on the board and B has zero. No eligible recovery or rally remains. A wins at round end. Objective points are A 10 and B 0.</p>
+<h2>Boundary examples</h2>
+<p>A side has one incapacitated unit on the board. Count it as present. Continue if its opponent also has a unit. <a href="06-encounters.html#m.presence_end">Test for an empty side</a></p>
+<p>Both sides have zero units when closure is complete, with unequal objective scores. The board result is a draw. <a href="06-encounters.html#m.presence_points">Credit ranked enemy departures</a> · <a href="06-encounters.html#m.presence_end">Test for an empty side</a> · <a href="06-encounters.html#m.presence_result">Determine the survivor result</a></p>
+<p>Two units oppose an ability; an eligible responder ties the user’s successful non-extreme total. The effect stands. The responder must exceed that total except for the special double-six result. <a href="01-battle.html#m.ability_attempt">Activate a rated ability</a> · <a href="01-battle.html#m.ability_react">Contest an ability roll</a></p>
+<h2 id="play-sequence">Play sequence</h2>
+<p>Use these steps in order for a fresh game. Consult the rulings when a decision or check arises.</p>
+<h3>1. Assemble two equally valued crews and deploy them.</h3>
+<p><a href="06-encounters.html#m.presence_setup">Set up the board-presence scenario</a> · <a href="06-encounters.html#m.terrain_open_board">Set up the open board</a> · <a href="06-encounters.html#m.default_containers">Place default containers</a> · <a href="06-encounters.html#m.crew_choose">Choose a crew</a> · <a href="06-encounters.html#m.card_deck">Build the tactical deck</a> · <a href="06-encounters.html#m.card_hand">Allocate tactical cards</a> · <a href="06-encounters.html#m.deploy_halves">Deploy on opposite halves</a></p>
+<h3>2. Roll for first side and mark every unit on the board ready.</h3>
+<p><a href="01-battle.html#m.round_order">Advance the round</a> · <a href="01-battle.html#m.priority_duel">Determine first side</a> · <a href="01-battle.html#m.ready_board">Restore activation eligibility</a></p>
+<h3>3. Before any unit activates, resolve flight for sides whose morale failed.</h3>
+<p><a href="01-battle.html#m.side_morale_test">Test collective morale</a> · <a href="01-battle.html#m.flight_checks">Resolve individual flight</a> · <a href="01-battle.html#m.flight_command">Pass flight checks by example</a></p>
+<h3>4. Alternate units. Spend their available slots and obey their posture.</h3>
+<p><a href="01-battle.html#m.alternate">Select and spend an activation</a> · <a href="01-battle.html#m.action_budget">Spend the activation allowance</a> · <a href="01-battle.html#m.turn_facing">Set facing</a> · <a href="01-battle.html#m.ordinary_move">Move along a path</a> · <a href="01-battle.html#m.distance">Measure a distance</a> · <a href="01-battle.html#m.enemy_spacing">Keep clearance from enemies</a> · <a href="01-battle.html#m.suppressed_stand">Stand from suppression</a> · <a href="01-battle.html#m.prone_crawl">Move while prone</a> · <a href="01-battle.html#m.suppressed_fire">Attack while suppressed</a></p>
+<h3>5. Declare a target, apply visibility and range, resolve supply, hit and protection; record injury and local panic.</h3>
+<p><a href="01-battle.html#m.shot_declare">Declare an ordinary ranged attack</a> · <a href="01-battle.html#m.shot_sight">Determine visibility</a> · <a href="01-battle.html#m.shot_cover">Classify three-dimensional cover</a> · <a href="01-battle.html#m.shot_hidden">Exclude a prone unit in cover</a> · <a href="01-battle.html#m.shot_priority">Select the target by priority</a> · <a href="01-battle.html#m.shot_range">Determine range band</a> · <a href="01-battle.html#m.shot_aim">Prepare an aimed shot</a> · <a href="01-battle.html#m.shot_roll">Check an ordinary ranged hit</a> · <a href="01-battle.html#m.shot_unlikely">Check an otherwise impossible ranged hit</a> · <a href="01-battle.html#m.shot_supply">Roll the supply die</a> · <a href="01-battle.html#m.supply_check">Test item supply</a> · <a href="01-battle.html#m.automatic_reload">Restore supply without testing</a> · <a href="01-battle.html#m.shot_stray">Resolve an intervening recipient</a> · <a href="01-battle.html#m.shot_pin">Suppress an upright free unit</a> · <a href="01-battle.html#m.impact_wound">Compare impact strength and resistance</a> · <a href="01-battle.html#m.impact_save">Resolve one protection check</a> · <a href="01-battle.html#m.impact_damage">Apply numeric damage</a> · <a href="01-battle.html#m.injury_outcome">Resolve each injury face</a> · <a href="01-battle.html#m.panic_nearby">Test individual morale after a nearby casualty</a> · <a href="01-battle.html#m.panic_trigger">Interrupt for newly acquired panic</a></p>
+<h3>6. For an engagement use attack allocation and permit each eligible remaining opponent to respond.</h3>
+<p><a href="01-battle.html#m.charge_in">Close into contact</a> · <a href="01-battle.html#m.suppressed_contact">Stand on enemy contact</a> · <a href="01-battle.html#m.contact_select">Select contact attacks</a> · <a href="01-battle.html#m.contact_dice">Allocate attack dice</a> · <a href="01-battle.html#m.contact_hit">Resolve a contact hit</a> · <a href="01-battle.html#m.contact_reaction">Return contact attacks</a> · <a href="01-battle.html#m.contact_followup">Take a free contact follow-up</a> · <a href="01-battle.html#m.finish_injured">Remove an incapacitated opponent</a> · <a href="01-battle.html#m.break_contact">Attempt withdrawal from contact</a></p>
+<h3>7. Test collective morale before recovery. Resolve rally after recovery.</h3>
+<p><a href="01-battle.html#m.side_morale_test">Test collective morale</a> · <a href="01-battle.html#m.recovery_roll">Roll for end-of-round recovery</a> · <a href="01-battle.html#m.recovery_assist">Assist a nearby recovery</a> · <a href="01-battle.html#m.recovery_outcome">Apply the selected recovery face</a> · <a href="01-battle.html#m.panic_rally">Rally an individual unit</a></p>
+<h3>8. Apply objective points when departures occur. After closure test presence, then repeat or decide the result.</h3>
+<p><a href="06-encounters.html#m.presence_points">Credit ranked enemy departures</a> · <a href="06-encounters.html#m.presence_end">Test for an empty side</a> · <a href="06-encounters.html#m.presence_result">Determine the survivor result</a></p>
+<p><strong>Additional rulings used in the fixed replay</strong></p>
+<p><a href="01-battle.html#m.rolloff">Resolve a roll-off</a></p>
+</article></main></body></html>

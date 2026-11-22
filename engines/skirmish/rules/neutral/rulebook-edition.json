@@ -1,16 +1,18 @@
 {
   "chapters": {
     "01": [
-      "[Unit characteristics, checks and unit records](#topic-6) · [Equipment profile and dice conventions](#topic-9) · [Visibility, cover and measurement](#topic-11) · [Posture, engagement and conditions](#topic-15) · [Board formats and terrain classification](#topic-17) · [Round structure, priority and activation economy](#topic-19) · [Ordinary actions by posture](#topic-21) · [Conditional and equipment-specific actions](#topic-23) · [Movement, climbing, obstacles and falls](#topic-27) · [Interactive terrain and tile hazards](#topic-30) · [Environmental scenery and optional hazards](#topic-36) · [Ranged attacks and templates](#topic-43) · [Contact attacks and reactions](#topic-45) · [Damage, protection, injury and nearby morale](#topic-47) · [End-of-round tests and withdrawal](#topic-49) · [Special ability checks, opposed use and failure](#topic-50) · [Special ability effects](#topic-52) · [Short-range attack profiles, variants and components](#topic-55) · [Ranged equipment profiles and variants](#topic-56) · [Accessory eligibility and effects](#topic-62) · [Consumables, traps and contact profiles](#topic-63) · [Protection and field effects](#topic-66) · [Shared supply, protective underlayer and unidentified equipment](#topic-70) · [Personal and shared equipment](#topic-71) · [Equipment modifiers, inventory use and persistent profile selection](#topic-74) · [Random device identification and transfer](#topic-78) · [Consumable use, effects and persistence](#topic-79) · [Attribute replacement equipment](#topic-82) · [Prestige goods and attached support markers](#topic-83) · [Attack traits](#topic-85) · [Skill groups](#topic-90)",
+      "[Play one round](#play-one-round) · [Unit characteristics, checks and unit records](#topic-6) · [Equipment profile and dice conventions](#topic-9) · [Visibility, cover and measurement](#topic-11) · [Posture, engagement and conditions](#topic-15) · [Board formats and terrain classification](#topic-17) · [Round structure, priority and activation economy](#topic-19) · [Ordinary actions by posture](#topic-21) · [Conditional and equipment-specific actions](#topic-23) · [Movement, climbing, obstacles and falls](#topic-27) · [Interactive terrain and tile hazards](#topic-30) · [Environmental scenery and optional hazards](#topic-36) · [Ranged attacks and templates](#topic-43) · [Contact attacks and reactions](#topic-45) · [Damage, protection, injury and nearby morale](#topic-47) · [End-of-round tests and withdrawal](#topic-49) · [Special ability checks, opposed use and failure](#topic-50) · [Special ability effects](#topic-52) · [Short-range attack profiles, variants and components](#topic-55) · [Ranged equipment profiles and variants](#topic-56) · [Accessory eligibility and effects](#topic-62) · [Consumables, traps and contact profiles](#topic-63) · [Protection and field effects](#topic-66) · [Shared supply, protective underlayer and unidentified equipment](#topic-70) · [Personal and shared equipment](#topic-71) · [Equipment modifiers, inventory use and persistent profile selection](#topic-74) · [Random device identification and transfer](#topic-78) · [Consumable use, effects and persistence](#topic-79) · [Attribute replacement equipment](#topic-82) · [Prestige goods and attached support markers](#topic-83) · [Attack traits](#topic-85) · [Skill groups](#topic-90)",
+      "<a id=\"play-one-round\"></a>",
       "## Play one round",
       "Set up the terrain, crews and objectives using the selected encounter. Keep each unit’s current resistance, wound reserve, posture and ready marker visible. A unit can have zero reserve and still be on the board.",
-      "1. Each side rolls a D6 for priority. In a two-side game, reroll a first-round tie. On a later tie, the previous holder hands priority over. Give every unit on the board a ready marker, including prone units. [Priority and readiness, p. 19](#m.priority_duel)\n2. If a side has already failed collective morale, resolve its flight checks before anyone activates. Start with the priority side. A passing commander can cover allies within 12 inches, and a passing deputy can cover lower-ranked allies within 6 inches. Remove units that fail their checks. [Flight, pp. 19–20, 49](#m.flight_checks)\n3. Starting with the priority side, take turns selecting a ready unit. Spend its marker. Normally the unit gets two action slots. For example, an upright, unengaged unit can move and then shoot. Declare the move before measuring. Once the move resolves, declare the shot before measuring range. A charge spends both slots and can grant a contact attack on reaching an opponent. When only one side has ready units left, it completes those activations. [Activation allowance, p. 20](#m.action_budget) · [Action menu, pp. 21–22](#topic-21)\n4. For each side with incapacitated units or casualties, roll D6 plus their combined count. A total above the starting crew size causes collective morale failure. Then resolve recovery for each incapacitated unit on the board, followed by rally attempts for panicked units. [End phase, p. 49](#topic-49)\n5. Apply the encounter’s ending and victory rules at their stated time. In the worked encounter, check presence after the end phase. An incapacitated unit counts until it leaves the board. If either side has no units left there, the battle ends. [Board-presence ending, p. 337](06-encounters.md#m.presence_end) · [Set up and play the full example](appendix-d-example.md)"
+      "1. **Determine priority and ready units.** In a two-side game, each side rolls a D6. Reroll a first-round tie. On a later tie the previous holder hands priority over. Use the multiplayer procedure for three or more sides. Give units on the board ready markers, including prone units, subject to scenario overrides and a missed grant after disruption. [Two-side priority](#m.priority_duel \"Book page\") · [Multiplayer priority](#m.priority_multiple \"Book page\") · [Readiness](#m.ready_board \"Book page\"). Source pp. 19–20.\n2. **Test flight.** If a side has already failed collective morale, resolve flight before anyone activates. Start with the priority side. A passing commander can cover allies within 12 inches, and a passing deputy can cover lower-ranked allies within 6 inches. Remove units that fail. [Flight checks](#m.flight_checks \"Book page\"). Source pp. 19–20, 49.\n3. **Alternate activations.** Starting with the priority side, select a ready unit and spend its marker. Normally it gets two action slots. An upright, unengaged unit can declare a move, measure and resolve it, then declare a shot before measuring range. A charge spends both slots and can grant a contact attack on reaching an opponent. When only one side has ready units left, it completes those activations. [Action allowance](#m.action_budget \"Book page\") · [Action menu](#topic-21 \"Book page\"). Source pp. 20–22.\n4. **Resolve the end phase.** For each side with incapacitated units or casualties, roll D6 plus their combined count. A total above the starting crew size causes collective morale failure. Then resolve recovery for each incapacitated unit on the board, followed by rally attempts for panicked units. [End phase](#topic-49 \"Book page\"). Source p. 49.\n5. **Check the encounter.** Apply ending and victory rules at their stated time. In the worked encounter, check presence after the end phase. An incapacitated unit counts until it leaves the board. If either side has no units left there, the battle ends. [Board-presence ending](06-encounters.md#m.presence_end \"Book page\") · [Worked battle](appendix-d-example.md \"Book page\"). Source p. 337."
     ],
     "02": [
       "[Ordinary roster founding and equipment transfers](#topic-96) · [Six ordinary roster lists](#topic-97) · [Custom-profile and patrol rosters](#topic-109) · [Alignment and conversion of existing rosters](#topic-117) · [Four-rank roster and founding prices](#topic-122) · [Ritual roster, transformations and founding equipment](#topic-125) · [Alternate affiliation and hybrid rosters](#topic-131)"
     ],
     "03": [
-      "[Territory campaign setup, scheduling and records](#topic-137) · [Progression, lasting injury and capture](#topic-143) · [Territory campaign battle cycle and ending](#topic-147) · [Territory generation and benefits](#topic-153) · [Alignment campaign foundation and cycles](#topic-162) · [Alignment campaign advancement, injury and capture](#topic-169) · [Alignment campaign battle cycle, prizes and ending](#topic-173) · [Secondary missions and controlled enterprises](#topic-181) · [Faction conflict campaign setup and phases](#topic-195) · [Faction conflict progression and battle cycle](#topic-204) · [Conflict campaign victory and territory benefits](#topic-212) · [Campaign event generation and alternate campaigns](#topic-218) · [Standard and restricted markets](#topic-225) · [Temporary contract units](#topic-232) · [Support and heavy units](#topic-243) · [Attached companions](#topic-255)"
+      "**Campaign and roster development index**",
+      "| Campaign or resource | Find a procedure |\n| --- | --- |\n| Territory campaign | [Found rosters and schedule phases](#topic-137 \"Book page\")<br>[Advance members, resolve injury and capture](#topic-143 \"Book page\")<br>[Run a battle and settle the campaign](#topic-147 \"Book page\")<br>[Generate holdings and apply benefits](#topic-153 \"Book page\") |\n| Alignment campaign | [Found rosters, deal enterprises and schedule cycles](#topic-162 \"Book page\")<br>[Advance members, resolve injury and capture](#topic-169 \"Book page\")<br>[Run a battle and settle prizes](#topic-173 \"Book page\")<br>[Look up secondary missions and enterprise benefits](#topic-181 \"Book page\") |\n| Faction conflict campaign | [Set allegiances, phases and resources](#topic-195 \"Book page\")<br>[Advance members and run a battle](#topic-204 \"Book page\")<br>[Determine victory and territory benefits](#topic-212 \"Book page\") |\n| Campaign options, markets and recruits | [Generate weekly events or choose an alternate campaign](#topic-218 \"Book page\")<br>[Look up standard and restricted market offers](#topic-225 \"Book page\")<br>[Hire temporary contract units](#topic-232 \"Book page\")<br>[Recruit support and heavy units](#topic-243 \"Book page\")<br>[Equip and field attached companions](#topic-255 \"Book page\") |"
     ],
     "04": [
       "[Moderator role, favours and auxiliary force creation](#topic-263) · [Scenario complications and independent opponents](#topic-267) · [Private secondary objectives](#topic-273) · [Commercial alliances and delegated units](#topic-282) · [Alternative alliances and representatives](#topic-295) · [Optional environment generation and events](#topic-305) · [Continuous and partially reset campaigns](#topic-316)"
@@ -26,8 +28,8 @@
       "[Independent bystanders and compulsory pursuers](#topic-406) · [Variable allegiance and proximity or isolation hazards](#topic-407) · [Minor independent units and alternate profiles](#topic-408) · [Major independent units](#topic-413) · [Controllable devices and infiltrating units](#topic-417)"
     ],
     "08": [
-      "[General tactical cards](#topic-419) · [Compensation deck](#topic-425) · [Affiliation-restricted tactical decks](#topic-426)",
-      "Use [Appendix B · Skill and card lookup tables](appendix-b-lookups.md) for deck membership and duplicate card copies."
+      "[Find a card by play window](#topic-card-windows) · [General tactical cards](#topic-419) · [Compensation deck](#topic-425) · [Affiliation-restricted tactical decks](#topic-426)",
+      "Start with the play window to find an effect you can use now. For deck construction and physical copies, use the [card decks in Appendix B](appendix-b-lookups.md#card-decks \"Book page\")."
     ],
     "09": [
       "[Superseded campaign rules](#topic-434) · [Superseded moderator rules](#topic-455) · [Superseded encounter series](#topic-462) · [Superseded battle setup and tactical cards](#topic-469) · [Superseded walled encounters and preset rosters](#topic-473)"
@@ -35,7 +37,9 @@
     "10": [
       "This book follows **revision 7.03 of the supplied compilation, dated 26 November 2019**. “Current” here means current within that copy. The edition numbers below track changes to the compilation. A revision number alone cannot tell you which rule applies to a particular battle.",
       "## Choosing the applicable rule",
-      "1. For a game using this compilation’s current rules, select the format, campaign if any, and encounter from Chapters I–VIII. Follow the conditions and exceptions in their rule entries. An addition to the compilation, such as a campaign or a card pack, applies only in games that use it.\n2. For an earlier campaign or boxed encounter, select the corresponding procedures in [Chapter IX](09-historical.md). Page 434 identifies this material as superseded. Revision 4.27 restored it to the document after 4.24 removed it. Its inclusion preserves access to the earlier format.\n3. Keep explicit cross-references narrow. For example, page 26 restricts a [wall-scaling action](01-battle.md#m.scenario_scale_wall) to the historical encounter on page 466. That reference tells you where the action applies. It does not give every unit a new movement option.\n4. Use the cited page body for the actual roll, value or exception. For example, 3.13 reports a change to the falling tables, but gives neither the thresholds nor the old values. Use [the battle procedures](01-battle.md) for this edition. Reconstructing play under an earlier revision may require a copy of that revision.",
+      "| Game format | Where to begin | How to apply the rules |\n| --- | --- | --- |\n| Current within compilation 7.03 | [Battle](01-battle.md \"Book page\") · [Campaigns](03-campaigns.md \"Book page\") · [Encounters](06-encounters.md \"Book page\") | Use Chapters I–VIII. Choose the format, campaign if any, and encounter. Apply additions such as campaigns and card packs only when the game uses them. |\n| Historical campaign or boxed encounter | [Historical procedures](09-historical.md \"Book page\") | Use Chapter IX. Source p. 434 identifies these procedures as superseded. Revision 4.27 restored the material removed in 4.24. |",
+      "**Check the scope of a cross-reference.** Source p. 26 restricts the [wall-scaling action](01-battle.md#m.scenario_scale_wall \"Book page\") to the historical encounter on Source p. 466.",
+      "**Check the underlying rule.** Revision 3.13 records a change to the falling tables. Use the [battle procedures](01-battle.md#topic-27 \"Book page\") for the thresholds in this edition. Reconstructing the earlier values may require an earlier compilation.",
       "## Source and page references",
       "| Evidence | How to use it |\n| --- | --- |\n| Cover and title information, pp. 1–2 | Page 1 retains an earlier revision line, 6.02.5 dated 27 October 2019. The title information on p. 2 gives 7.03 and its date. The latest row on p. 490 corroborates the number. |\n| Provenance statement, p. 2 | The editors combined published rules, official corrections and answers, and separately marked unofficial community answers. Keep that distinction when citing an interpretation. The editors also describe correcting obvious errors and flagging uncertainty around other proposed corrections. |\n| Contents, p. 5, and section openings, pp. 434 and 490 | References in this book use the printed number on the page body, which matches its one-based PDF position. For example, the contents points to 489 for the revision register, but the register itself is on 490. |",
       "## Specification · Revision register",
@@ -157,9 +161,10 @@
     "21": {
       "heading": "Ordinary actions by posture",
       "discussion": [
-        "Use the unit’s state **when it declares the action**. An upright unit can choose its facing when it activates, before taking either action. After a suppressed unit stands up, use its new posture to choose its remaining action.",
-        "| Current state | Ordinary options, pp. 20–22 |\n| --- | --- |\n| Upright, free | Move or reload for one repeatable slot. Aim, shoot or take cover for one slot each, once per activation. Charge for two slots. Nearby doors, connectors, containers and incapacitated opponents can enable the interactions below. |\n| Upright, engaged | Spend one slot to fight or attempt to withdraw, once per activation for each action. Check opponents’ replies before moving a unit that successfully withdraws under the compilation ruling. |\n| Prone, suppressed | Stand up for one slot, reload for one repeatable slot, or spend both slots to crawl up to half the movement rating or fire in any direction with a −2 hit modifier. |\n| Prone, incapacitated | Spend both slots to crawl up to half the movement rating. |\n| Panicked | On activation, make the compulsory two-slot cover move. Its distance and the procedure for escaping contact depend on the unit’s posture. [Cover move](#m.panic_move) |",
-        "Resolve a one-slot action completely before choosing the next. Check the individual procedures below for requirements and exceptions. Skills, equipment, conditions and the encounter can alter this menu."
+        "**Panicked at activation.** If the unit can move, spend both slots on the compulsory [cover move](#m.panic_move). Posture determines distance and the procedure for escaping contact.",
+        "Otherwise use the unit’s posture when it declares each action. An upright unit may choose its facing before its first action. Resolve the action completely before choosing the next.",
+        "| Posture at declaration | One slot · repeatable | One slot · each once per activation | Two slots |\n| --- | --- | --- | --- |\n| Upright, free | Move or reload | Aim, shoot or take cover | Charge |\n| Upright, engaged | — | Fight or attempt to withdraw. Under the compilation ruling, resolve opponents’ replies after a successful withdrawal check and before moving. | — |\n| Prone, suppressed | Reload | [Stand up](#m.suppressed_stand) and choose facing. Use the new posture for the remaining action. | Crawl up to half movement, or fire in any direction with a −2 hit modifier. |\n| Prone, incapacitated | — | — | Crawl up to half movement. |",
+        "Nearby doors, connectors, containers and incapacitated opponents can enable interactions. Skills, equipment, conditions and encounter rules can change the available actions. Source pp. 20–22."
       ],
       "rules": [
         "m.ordinary_move",
@@ -1007,8 +1012,8 @@
     "97": {
       "heading": "Six ordinary roster lists",
       "discussion": [
-        "Use the same letter for a recruit’s profile, skill access and founding prices. The cost of the profile includes any starting protection. A commander or deputy chooses one free skill from a primary group. Read a target of 4 as 4+ when making the corresponding check. The four mental ratings use the two-die characteristic check. Movement, strength, resistance, wound reserve and attack count are quantities.",
-        "| List | Recruit and starting protection | Skill groups | Equipment and local prices | Printed/PDF pages |\n| --- | --- | --- | --- | --- |\n| A | [Profiles](#m.roster_standard_a_profiles) | [Skills](#m.roster_standard_a_skills) | [Prices](#m.roster_a_founding_prices) | 97–98 |\n| B | [Profiles](#m.roster_standard_b_profiles) | [Skills](#m.roster_standard_b_skills) | [Prices](#m.roster_b_founding_prices) | 99–100 |\n| C | [Profiles](#m.roster_standard_c_profiles) | [Skills](#m.roster_standard_c_skills) | [Prices](#m.roster_c_founding_prices) | 101–102 |\n| D | [Profiles](#m.roster_standard_d_profiles) | [Skills](#m.roster_standard_d_skills) | [Prices](#m.roster_d_founding_prices) | 103–104 |\n| E | [Profiles](#m.roster_standard_e_profiles) | [Skills](#m.roster_standard_e_skills) | [Prices](#m.roster_e_founding_prices) | 105–106 |\n| F | [Profiles](#m.roster_standard_f_profiles) | [Skills](#m.roster_standard_f_skills) | [Prices](#m.roster_f_founding_prices) | 107–108 |"
+        "Use the same letter for a recruit’s profile, skill access and founding prices. The cost of the profile includes any starting protection. A commander or deputy chooses one free skill from a primary group. Read a target of 4 as 4+ when making the corresponding check. The four mental ratings use the two-die characteristic check. Movement, strength, resistance, wound reserve and attack count are quantities. Use Profiles for recruits and starting protection, Skills for eligible groups, and Founding prices for local equipment.",
+        "| Roster | Profiles | Skills | Founding prices | Source pp. |\n| --- | --- | --- | --- | --- |\n| A | [Profiles](#m.roster_standard_a_profiles) | [Skills](#m.roster_standard_a_skills) | [Prices](#m.roster_a_founding_prices) | 97–98 |\n| B | [Profiles](#m.roster_standard_b_profiles) | [Skills](#m.roster_standard_b_skills) | [Prices](#m.roster_b_founding_prices) | 99–100 |\n| C | [Profiles](#m.roster_standard_c_profiles) | [Skills](#m.roster_standard_c_skills) | [Prices](#m.roster_c_founding_prices) | 101–102 |\n| D | [Profiles](#m.roster_standard_d_profiles) | [Skills](#m.roster_standard_d_skills) | [Prices](#m.roster_d_founding_prices) | 103–104 |\n| E | [Profiles](#m.roster_standard_e_profiles) | [Skills](#m.roster_standard_e_skills) | [Prices](#m.roster_e_founding_prices) | 105–106 |\n| F | [Profiles](#m.roster_standard_f_profiles) | [Skills](#m.roster_standard_f_skills) | [Prices](#m.roster_f_founding_prices) | 107–108 |"
       ],
       "rules": [
         "m.roster_standard_a_profiles",
@@ -1241,7 +1246,8 @@
     "147": {
       "heading": "Territory campaign battle cycle and ending",
       "discussion": [
-        "Both participants resolve eight numbered steps before play. Agree the stake, buy improvements and hires, determine the encounter, set up terrain, select crews, announce holding benefits, prepare tactical cards and deploy. A benefit that affects this battle must be announced in its window. A rescue challenge replaces the ordinary stake with the captive (pp. 147–148).",
+        "Both participants follow these eight steps together. [Territory pre-battle sequence](#m.asset_pre_sequence \"Book page\") · Source pp. 147–148.",
+        "1. **Agree the stake.** Name a phase-eligible holding and arrange the battle. For a rescue, only the captive is at stake. Refusal releases the captive. [Rescue challenge](#m.custody_rescue \"Book page\")\n2. **Buy improvements, then hires.** Finish spending experience before either side hires temporary units. When both buy, use the lower roster rating first. [Purchase order](#m.asset_buying_priority \"Book page\")\n3. **Determine the encounter.** An accepted rescue uses the recovery encounter. Otherwise apply any encounter override or use the territory encounter table and agree the board format. [Territory encounter table](#m.asset_scenario_table \"Book page\")\n4. **Set up the board.** Follow the encounter’s terrain instructions, using the ordinary format rules where needed.\n5. **Select starting crews.** Use the encounter’s crew size and selection method.\n6. **Announce holding benefits.** Tell the opponent which benefits you will use. An undeclared benefit expires for this battle.\n7. **Prepare tactical cards.** Use the encounter’s hand size and its draw or selection method.\n8. **Deploy.** Place crews as the encounter directs, using the ordinary format rules where needed.",
         "After play, settle wrap-up, control of the stake, encounter rewards and holding income, in that order. The winner can collect income from the newly acquired holding. Then carry out individual duties, update the roster and report the battle. At the final deadline compare battles played, holdings, wealth, standing and enemy removals independently (pp. 149–152)."
       ],
       "rules": [
@@ -1379,7 +1385,9 @@
     "173": {
       "heading": "Alignment campaign battle cycle, prizes and ending",
       "discussion": [
-        "Draw three secondary objectives per participant after choosing the encounter and before setting up the board. State which reading of the visibility and claim rules applies before dealing. Choose crews, announce eligible benefits, prepare tactical cards and deploy. Claiming an objective can trigger a classification check during settlement even when the claimant loses the encounter (pp. 173–175, 181).",
+        "Both participants follow these nine steps together. [Enterprise pre-battle sequence](#m.enterprise_pre_sequence \"Book page\") · Source pp. 167, 173–175, 181.",
+        "1. **Agree the stake.** In expansion agree an unclaimed enterprise. In the final contest the challenger names an enterprise the respondent holds. A rescue challenge bypasses ordinary stake selection. Only the captive is at stake, and refusal releases the captive. [Rescue challenge](#m.custody_rescue \"Book page\")\n2. **Buy improvements, then hires.** Spend experience before recruiting temporary units. [Purchase order](#m.asset_buying_priority \"Book page\")\n3. **Determine the encounter.** An accepted rescue uses the recovery encounter. Otherwise apply any encounter override or use the enterprise encounter table and settle board format and roles. [Enterprise encounter table](#m.enterprise_encounter_table \"Book page\")\n4. **Draw secondary objectives.** Agree and record a visibility and claim ruling before the deal. Source p. 174 lets both players read each card and either player claim it. Source p. 181 directs players to read their own cards and names the drawer as claimant. Each participant draws three cards, reads them under the agreed ruling and leaves them face down. [Deal secondary objectives](#m.mission_deal \"Book page\")\n5. **Set up the board.** Follow the encounter instructions and apply any board-setup effects on the objective cards.\n6. **Select starting crews.** Use the encounter’s crew size and selection method.\n7. **Announce battle benefits.** Declare each enterprise or standing benefit you will use. An undeclared benefit expires for this battle.\n8. **Prepare tactical cards.** Use the encounter’s hand size and its draw or selection method.\n9. **Deploy.** Place crews as the encounter directs, using the ordinary format rules where needed.",
+        "During play, claim an objective when its condition is met. A binding claim can trigger a classification check at settlement even if the claimant loses the encounter. [Resolve an objective claim](#m.enterprise_objective_claim \"Book page\")",
         "Resolve wrap-up, classification checks, enterprise control, encounter rewards, enterprise income, individual duties, roster updates and reporting in that order. Recalculate standing benefits as thresholds change. For example, falling from ten standing to nine removes the ten-point class benefit while leaving the five-point benefit available (pp. 175–180)."
       ],
       "rules": [
@@ -1819,12 +1827,14 @@
     "263": {
       "heading": "Moderator role, favours and auxiliary force creation",
       "discussion": [
-        "At the start of the campaign week, the organizer chooses which sides may request assistance. Each eligible side counts the other rosters with a strictly greater rating. Roll 2D6, add that count up to +3, then read **one row** of the applicable table. For example, two stronger rosters and one tied roster turn a roll of 7 into a 9. The benefit or cost depends on the roster receiving it. [Assistance roll and tables](#m.campaign_assistance_roll)",
+        "**Request campaign assistance**",
+        "1. **Check permission and choose a table.** The organizer selects the sides that may request assistance at the start of the week or another approved time. Find your roster below and choose an eligible table before rolling.\n2. **Roll for assistance.** Roll 2D6. Add 1 per other campaign roster with a strictly higher rating, up to +3. Tied rosters add zero.\n3. **Apply one outcome.** Find your modified total in the selected table. Apply that row immediately or at the later time it specifies.",
+        "**Assistance eligibility and outcome tables**",
+        "| Eligible roster | Outcome table |\n| --- | --- |\n| Ordinary founding roster, class one | [Founding assistance](#m.assistance_table_founding \"Book page\") |\n| Ordinary founding roster, class two | [Independent assistance](#m.assistance_table_independent \"Book page\") |\n| Configurable contractor roster | [Independent assistance](#m.assistance_table_independent \"Book page\") or, if the commander has an affiliation, [that affiliation’s founding assistance](#m.assistance_table_founding \"Book page\") |\n| Hybrid roster or roster with the hybrid modification | [Hybrid assistance](#m.assistance_table_hybrid \"Book page\") |\n| Ritual roster, roster with the ritual modification, or four-rank roster | [Ritual assistance](#m.assistance_table_ritual \"Book page\") |",
+        "For example, an ordinary class-one roster chooses founding assistance. Two higher-rated rosters and one tied roster turn a roll of 7 into 9. Add a trainee without a hiring fee and pay the usual cost for its equipment. [Assistance roll](#m.campaign_assistance_roll \"Book page\") · Source pp. 263–265.",
         "The organizer can also build an opposing force for a particular encounter. This choice is independent of assistance rolls. Creatures and bystanders placed this way activate in the end phase. A campaign without an organizer can still run its usual pre- and post-battle records. [Auxiliary forces](#m.assistance_moderator_force) · [Shared accounting](#m.campaign_shared_accounting)"
       ],
       "rules": [
-        "m.assistance_moderator_force",
-        "m.campaign_shared_accounting",
         "m.campaign_assistance_roll",
         "m.assistance_table_founding",
         "m.assistance_table_independent",
@@ -1834,7 +1844,9 @@
         "m.assistance_training",
         "m.assistance_hire_flight",
         "m.assistance_extra_recruits",
-        "m.assistance_removal_reward"
+        "m.assistance_removal_reward",
+        "m.assistance_moderator_force",
+        "m.campaign_shared_accounting"
       ],
       "specification_intro": []
     },
@@ -1865,12 +1877,12 @@
     "273": {
       "heading": "Private secondary objectives",
       "discussion": [
-        "If both sides agree to use private objectives, add two jokers to an ordinary deck. Draw in ascending roster-rating order. Reveal any joker at once, then take two replacement cards in secret. Look up each card by suit and rank below (ace = 1, jack = 11, queen = 12, king = 13). Read its reveal window before deploying. [Deal and lookup](#m.campaign_private_draw)",
+        "1. **Agree.** Both participants must agree to use private objectives and both sides must be eligible. An active partnership normally prevents their use.\n2. **Deal.** Add two distinct jokers to a standard 52-card deck. The lower-rated participant draws first. On equal ratings roll off on D6. Each participant shuffles the remaining deck and draws one private card. Show a joker immediately and replace it with two private draws. Drawing both jokers can give one participant three objectives. [Deal and look up cards by suit and rank](#m.campaign_private_draw \"Book page\")\n3. **Reveal.** Read each card’s trigger before deploying. Keep the card secret until that trigger. When disclosure is optional, the holder chooses whether to reveal. In the lookup, ace is 1, jack 11, queen 12 and king 13.\n4. **Resolve.** Apply the card’s effect and settle the reward at its stated time. Discard it once resolved unless the entry retains effects or a later reward. Settle each card once. [Resolve a private objective](#m.campaign_private_resolution \"Book page\")",
         "Revealing an objective can start a task whose reward is settled later. For example, with the two of spades reveal the card on the first objective action in the enemy deployment zone. Tally successful two-slot actions across your crew. Three successes by battle end earn D3 standing, even if three different units each contributed once. The ace of spades instead tracks a streak by a single unit. [Two of spades](#m.private_zone_total) · [Ace of spades](#m.private_zone_streak)"
       ],
       "rules": [
-        "m.campaign_private_resolution",
         "m.campaign_private_draw",
+        "m.campaign_private_resolution",
         "m.private_zone_streak",
         "m.private_zone_total",
         "m.private_improved_item",
@@ -2069,31 +2081,36 @@
     "319": {
       "heading": "Standalone rosters and games",
       "discussion": [
-        "For a standalone game, agree on the founding budget and permitted roster options. Construct the crews for this game and use the encounter’s own ending and scoring rules."
+        "1. **Agree funding and roster limits.** Set a common founding budget, roster-size bounds if used, and starting standing. Decide which extra market purchases are available. At an event, use the published pack. [Standalone funding](#m.event_founding_limit \"Book page\") · [Example event packs](#topic-322 \"Book page\")\n2. **Build and register the roster.** Recruit and equip members under their founding list. Temporary hires and support count toward any maximum and are excluded from any minimum. Record each member’s profile and equipment and supply a model. Forfeit unspent founding funds.\n3. **Record ordinary starting skills.** Give each commander and deputy the template’s usual free skill or ability. Record it on the member’s card before allocating any extras.\n4. **Allocate optional improvements.** Use the agreed skill pool, recipients and increases, or the event pack’s allowances. Free additions leave roster rating unchanged. [Budget-based extra skills](#m.event_extra_skills \"Book page\") · [Statistic increases](#m.event_extra_stats \"Book page\")\n5. **Select crews and play.** Apply the agreed crew-size policy and use the encounter’s ending and scoring rules."
       ],
       "rules": [
-        "m.event_extra_skills",
         "m.event_founding_limit",
-        "m.event_rare_equipment",
-        "m.event_register_members",
-        "m.event_base_skill",
         "m.event_standing",
-        "m.event_fixed_rating",
-        "m.event_top_tie",
+        "m.event_register_members",
+        "m.event_rare_equipment",
+        "m.event_base_skill",
+        "m.event_extra_skills",
         "m.event_extra_stats",
-        "m.event_reset_units",
+        "m.event_fixed_rating",
         "m.event_crew_policy",
         "m.event_board_format",
         "m.event_home_assignment",
         "m.event_rescue_assignment",
-        "m.event_moderated_play"
+        "m.event_moderated_play",
+        "m.event_reset_units",
+        "m.event_top_tie"
       ],
       "specification_intro": []
     },
     "322": {
       "heading": "Tournament guidance and example event packs",
       "discussion": [
-        "The organizer selects the roster pack, scenarios, scoring bonuses and tiebreakers. Use the first-round draw to open play. After each game, record the scenario result, event points, standing and wealth, then restore units for the next game. Use cumulative results to pair subsequent rounds and rank the field after the last round. The one-day and two-day packs below specify roster rules. The organizer sets the round count."
+        "The organizer selects the roster pack, scenarios, scoring bonuses and tiebreakers. Use the first-round draw to open play. After each game, record the scenario result, event points, standing and wealth, then restore units for the next game. Use cumulative results to pair subsequent rounds and rank the field after the last round. The one-day and two-day packs below specify roster rules. The organizer sets the round count.",
+        "**Example event packs · Source p. 324**",
+        "| Roster limit or allowance | One day | Two days |\n| --- | --- | --- |\n| Founding budget (currency) | 1,250 | 1,750 |\n| Minimum ordinary roster members, excluding temporary hires and support | 8 | 10 |\n| Maximum members, including temporary hires and support | 12 | 20 |\n| Line members who may be designated specialists | Up to 3 | Up to 4 |\n| Starting standing / wealth | 5 / 0 | 15 / 0 |\n| Support members (pack cap) | Up to 1 | Up to 3 |\n| Extra skills for the roster | Up to 5 primary | Up to 5 primary |\n| Total skills per commander / deputy / other eligible member, including the usual free starting skill | 2 / 1 / 1 | 3 / 2 / 1 |\n| Free statistic increases, each on a different member | Up to 2 | Up to 3 |\n| Additional market purchases at listed price | Common and rare up to rarity 9 | Common and rare up to rarity 11 |",
+        "Use ordinary founding lists. Give each support member a model and card. The pack’s support caps apply even though the general standing table gives two shared auxiliary places at standing 5 and four at standing 15. The packs give no separate combat-auxiliary cap. [Roster and support limits](#m.event_example_roster \"Book page\")",
+        "Count a commander’s or deputy’s usual free starting skill toward the individual cap. A deputy with that skill has already filled the one-day allowance. Under the general eligibility guidance, commanders, deputies, trainees and designated specialists may receive extra skills. Ordinary line members can also receive statistic increases. The two-day pack explicitly grants up to three increases. [Pack skills and statistic increases](#m.event_example_advances \"Book page\")",
+        "For each market purchase enforce the recipient’s ordinary equipment types and weapon allowance. [Pack equipment eligibility](#m.event_example_market \"Book page\")"
       ],
       "rules": [
         "m.event_pairing",
@@ -2196,8 +2213,8 @@
     "330": {
       "heading": "Points-based walled encounter",
       "discussion": [
-        "Score opposing units that flee or are removed as casualties in this enclosed-board encounter. Losing a commander gives the other side more points than losing a line member. Record the cause of each departure as it happens.",
-        "| Encounter and source pages | How play is decided |\n| --- | --- |\n| [Ranked departures](appendix-c-encounters.md#ranked-departures) · 330 | On four tiles each side chooses six units, or ten on six tiles. Score opposing departures by rank. When a side empties at round end, compare points even if the higher-scoring side has left. |"
+        "Each side chooses six units for a four-tile board or ten for a six-tile board. Use ordinary walled deployment. [Ranked departures sequence](appendix-c-encounters.md#ranked-departures \"Book page\") · Source p. 330.",
+        "| Ranked departures | Ruling |\n| --- | --- |\n| When to stop | At round end, stop if either side has no units on the board. An incapacitated unit still on the board counts as present. |\n| How to decide the winner | Compare departure points even if the side with more points has left the board. The higher total wins. Equal totals give a draw. |\n| What else to record | As each opposing unit flees or is removed as a casualty, record the cause and score 3 for a commander, 2 for a deputy or 1 for any other unit. For campaign rewards, also record participants, whether this was a first meeting, and whether each side failed collective morale. |"
       ],
       "rules": [
         "m.tile_score",
@@ -2214,7 +2231,7 @@
       "heading": "Five more walled encounter variants",
       "discussion": [
         "These enclosed encounters share procedures but use different objectives. Select the encounter before looking up crew sizes, card hands, deployment and rewards.",
-        "| Encounter and source pages | How play is decided |\n| --- | --- |\n| [Central ambush](appendix-c-encounters.md#central-ambush) · 331 | Defenders deploy in groups around the centre of a five-tile cross. Their starting positions can change opening priority. Score opposing casualties by rank and add the round-end bonus before comparing totals. |\n| [Container collection](appendix-c-encounters.md#container-collection) · 332 | Bring containers back to the edge of your starting tile. Isolated units risk a hazard when activated. The ordinary verdict counts secured containers even though the battle also records points. |\n| [Variable objective](appendix-c-encounters.md#variable-objective) · 333 | Roll for the attacker’s secondary objective on top of casualty scoring. The result can reward removing ranked opponents, removing a nominated unit, or extracting attackers who have incapacitated an opponent. |\n| [Defended marker](appendix-c-encounters.md#defended-marker) · 334–335 | The attacker approaches a single marker under patrol rules. Disabling it changes which side can win. That side also needs a unit still present that is not incapacitated. |\n| [Guarded supplies](appendix-c-encounters.md#guarded-supplies) · 336 | Defenders conceal the contents of containers. The attacker needs more opened ammunition containers than there are unopened containers left on the board. Voluntary withdrawal can settle the battle first. |"
+        "| Encounter sequence | Source pp. | How play is decided |\n| --- | --- | --- |\n| [Central ambush](appendix-c-encounters.md#central-ambush) | 331 | Defenders deploy in groups around the centre of a five-tile cross. Their starting positions can change opening priority. Score opposing casualties by rank and add the round-end bonus before comparing totals. |\n| [Container collection](appendix-c-encounters.md#container-collection) | 332 | Bring containers back to the edge of your starting tile. Isolated units risk a hazard when activated. The ordinary verdict counts secured containers even though the battle also records points. |\n| [Variable objective](appendix-c-encounters.md#variable-objective) | 333 | Roll for the attacker’s secondary objective on top of casualty scoring. The result can reward removing ranked opponents, removing a nominated unit, or extracting attackers who have incapacitated an opponent. |\n| [Defended marker](appendix-c-encounters.md#defended-marker) | 334–335 | The attacker approaches a single marker under patrol rules. Disabling it changes which side can win. That side also needs a unit still present that is not incapacitated. |\n| [Guarded supplies](appendix-c-encounters.md#guarded-supplies) | 336 | Defenders conceal the contents of containers. The attacker needs more opened ammunition containers than there are unopened containers left on the board. Voluntary withdrawal can settle the battle first. |"
       ],
       "rules": [
         "m.cross_ambush_roles",
@@ -2269,8 +2286,9 @@
     "337": {
       "heading": "Open-board elimination encounter",
       "discussion": [
-        "In the open-board elimination encounter, check which units remain present at closure. An incapacitated unit can still occupy the board and affect the verdict.",
-        "| Encounter and source pages | How play is decided |\n| --- | --- |\n| [Open presence](appendix-c-encounters.md#open-presence) · 337 | Each side chooses ten units. A sole remaining side wins, including one represented only by an incapacitated unit. Track ranked opposing departures separately for campaign awards. |"
+        "Each side chooses ten units and uses ordinary open-board deployment. [Open presence sequence](appendix-c-encounters.md#open-presence \"Book page\") · Source p. 337.",
+        "| Open presence | Ruling |\n| --- | --- |\n| When to stop | After the final phase at round end, count units on the board. Stop if either side has none. An incapacitated unit still on the board counts as present. |\n| How to decide the winner | The sole side with any unit on the board wins, even if its only unit is incapacitated. If both sides have left, record a draw. |\n| What else to record | Keep a separate points total for each side. For each opponent who flees or is removed as a casualty, score 3 for a commander, 2 for a deputy or 1 for any other unit. For campaign rewards, also record participants, whether this was a first meeting, and whether each side failed collective morale. |",
+        "Source p. 337 uses both the points leader and the battle result in its award wording. If the two give different answers, record the campaign ruling on income and command experience. [Income](#m.presence_income \"Book page\") · [Command experience](#m.presence_experience \"Book page\")."
       ],
       "rules": [
         "m.presence_setup",
@@ -2287,7 +2305,7 @@
       "heading": "Five more open-board encounter variants",
       "discussion": [
         "Each open-board encounter defines its own objective and exit conditions. Use its procedure for victory even when its campaign reward calls for a separate comparison.",
-        "| Encounter and source pages | How play is decided |\n| --- | --- |\n| [Container raid](appendix-c-encounters.md#container-raid) · 338 | Raiders take four designated containers toward their escape edge while the defender receives growing reserve waves. Compare the number claimed with the number left on the board. Defender withdrawal lets the attackers claim them all. |\n| [Open ambush](appendix-c-encounters.md#open-ambush) · 339 | Defenders caught in the ambush can escape at a board edge. The attackers need more defender casualties than escapes. Defenders who flee after morale failure contribute to neither count. |\n| [Opposed markers](appendix-c-encounters.md#opposed-markers) · 340 | Each side places a marker that helps nearby friendly units until an opponent disables it. Check the state of both markers and the condition of surviving units. Voluntary withdrawal also credits the winning commander with disabling the opposing marker. |\n| [Structure destruction](appendix-c-encounters.md#structure-destruction) · 341–342 | Raiders infiltrate to destroy a fixed structure. They win by destroying it while losing fewer than half their crew as casualties. Destroying it with heavier losses yields a draw. |\n| [Captive release](appendix-c-encounters.md#captive-release) · 343 | Rescuers must release the detainees and get them off the board. Extracting all wins, extracting none gives the defender victory, and a partial extraction yields a draw. |"
+        "| Encounter sequence | Source pp. | How play is decided |\n| --- | --- | --- |\n| [Container raid](appendix-c-encounters.md#container-raid) | 338 | Raiders take four designated containers toward their escape edge while the defender receives growing reserve waves. Compare the number claimed with the number left on the board. Defender withdrawal lets the attackers claim them all. |\n| [Open ambush](appendix-c-encounters.md#open-ambush) | 339 | Defenders caught in the ambush can escape at a board edge. The attackers need more defender casualties than escapes. Defenders who flee after morale failure contribute to neither count. |\n| [Opposed markers](appendix-c-encounters.md#opposed-markers) | 340 | Each side places a marker that helps nearby friendly units until an opponent disables it. Check the state of both markers and the condition of surviving units. Voluntary withdrawal also credits the winning commander with disabling the opposing marker. |\n| [Structure destruction](appendix-c-encounters.md#structure-destruction) | 341–342 | Raiders infiltrate to destroy a fixed structure. They win by destroying it while losing fewer than half their crew as casualties. Destroying it with heavier losses yields a draw. |\n| [Captive release](appendix-c-encounters.md#captive-release) | 343 | Rescuers must release the detainees and get them off the board. Extracting all wins, extracting none gives the defender victory, and a partial extraction yields a draw. |"
       ],
       "rules": [
         "m.raid_roster_cards",
@@ -2341,7 +2359,7 @@
       "heading": "Thirteen narrative encounters and moderated alternatives",
       "discussion": [
         "Narrative encounters add a specific objective, object or timed event. Follow the chosen encounter’s sequence from setup through settlement, including any moderator-controlled alternative.",
-        "| Encounter and source pages | How play is decided |\n| --- | --- |\n| [Central defence](appendix-c-encounters.md#central-defence) · 344 | The attacker replenishes its crew, including recycled casualties. The defender needs a unit still able to hold the position at the start of round seven. Check the separate round-end rule when either side empties. |\n| [Central exit](appendix-c-encounters.md#central-exit) · 345–346 | Both sides bring containers through the central exit as the board contracts from the outside. Count containers carried through first, then units that escaped there to break a tie. |\n| [Crowded board](appendix-c-encounters.md#crowded-board) · 347–348 | Neutral bystanders respond to the crews and move during the final phase. A sole remaining crew wins only if no more than half the bystanders have become casualties or broken. |\n| [Narrow approach](appendix-c-encounters.md#narrow-approach) · 349 | The crews approach while testing composure. Once the accumulated failures trigger the confrontation, resolve the opening activations by reflex and equipment. Sole presence decides the battle. |\n| [Moving cargo](appendix-c-encounters.md#moving-cargo) · 350–351 | The defender moves a transport along a clear route before priority each round. Upright, free attackers can collect cargo within one inch of it. The ordinary verdict requires at least ten retained markers when play ends. |\n| [Resource harvest](appendix-c-encounters.md#resource-harvest) · 352–353 | Crew members harvest four deposits while risking exposure and temporary abilities. Compare each side’s retained markers at the end. Equal totals draw. |\n| [Vault entry](appendix-c-encounters.md#vault-entry) · 354 | Both crews compete for control of a device that opens an objective door. Once it opens, send units inside. The larger group inside wins, and equal counts draw. |\n| [Protected unit](appendix-c-encounters.md#protected-unit) · 355 | The defender escorts a special crew member to an extraction edge and tests for departure. Getting there creates the opportunity to leave. Only successful extraction gives the defender victory. |\n| [Injured search](appendix-c-encounters.md#injured-search) · 356–357 | The attacker locates and escorts an injured unit amid independent units. The defender wins if the injured unit becomes a casualty. Otherwise the attacker wins when play ends. |\n| [Concealed unit](appendix-c-encounters.md#concealed-unit) · 358–359 | A concealed independent unit emerges from a host and follows a directive. The side that destroys the independent unit wins. If neither side destroys it, the result is a draw. |\n| [Designated commander](appendix-c-encounters.md#designated-commander) · 360 | The attacker targets the defending commander during a restricted opening. From round two, the reserve clause names the attacker even though setup creates a defending reserve. At the end, an incapacitated or removed commander gives the attacker victory. |\n| [Hazard course](appendix-c-encounters.md#hazard-course) · 361–362 | Attackers run a course to claim its objective while defenders may remain off board. Heavy losses can allow the attackers to withdraw. They must claim the objective to win. |\n| [Emerging target](appendix-c-encounters.md#emerging-target) · 363–364 | Injuries place hazard markers. Destroying the sixth marker brings out the primary target. Victory goes to the side that destroys that target. The optional replacement has its own profile and possible companion. |"
+        "| Encounter sequence | Source pp. | How play is decided |\n| --- | --- | --- |\n| [Central defence](appendix-c-encounters.md#central-defence) | 344 | The attacker replenishes its crew, including recycled casualties. The defender needs a unit still able to hold the position at the start of round seven. Check the separate round-end rule when either side empties. |\n| [Central exit](appendix-c-encounters.md#central-exit) | 345–346 | Both sides bring containers through the central exit as the board contracts from the outside. Count containers carried through first, then units that escaped there to break a tie. |\n| [Crowded board](appendix-c-encounters.md#crowded-board) | 347–348 | Neutral bystanders respond to the crews and move during the final phase. A sole remaining crew wins only if no more than half the bystanders have become casualties or broken. |\n| [Narrow approach](appendix-c-encounters.md#narrow-approach) | 349 | The crews approach while testing composure. Once the accumulated failures trigger the confrontation, resolve the opening activations by reflex and equipment. Sole presence decides the battle. |\n| [Moving cargo](appendix-c-encounters.md#moving-cargo) | 350–351 | The defender moves a transport along a clear route before priority each round. Upright, free attackers can collect cargo within one inch of it. The ordinary verdict requires at least ten retained markers when play ends. |\n| [Resource harvest](appendix-c-encounters.md#resource-harvest) | 352–353 | Crew members harvest four deposits while risking exposure and temporary abilities. Compare each side’s retained markers at the end. Equal totals draw. |\n| [Vault entry](appendix-c-encounters.md#vault-entry) | 354 | Both crews compete for control of a device that opens an objective door. Once it opens, send units inside. The larger group inside wins, and equal counts draw. |\n| [Protected unit](appendix-c-encounters.md#protected-unit) | 355 | The defender escorts a special crew member to an extraction edge and tests for departure. Getting there creates the opportunity to leave. Only successful extraction gives the defender victory. |\n| [Injured search](appendix-c-encounters.md#injured-search) | 356–357 | The attacker locates and escorts an injured unit amid independent units. The defender wins if the injured unit becomes a casualty. Otherwise the attacker wins when play ends. |\n| [Concealed unit](appendix-c-encounters.md#concealed-unit) | 358–359 | A concealed independent unit emerges from a host and follows a directive. The side that destroys the independent unit wins. If neither side destroys it, the result is a draw. |\n| [Designated commander](appendix-c-encounters.md#designated-commander) | 360 | The attacker targets the defending commander during a restricted opening. From round two, the reserve clause names the attacker even though setup creates a defending reserve. At the end, an incapacitated or removed commander gives the attacker victory. |\n| [Hazard course](appendix-c-encounters.md#hazard-course) | 361–362 | Attackers run a course to claim its objective while defenders may remain off board. Heavy losses can allow the attackers to withdraw. They must claim the objective to win. |\n| [Emerging target](appendix-c-encounters.md#emerging-target) | 363–364 | Injuries place hazard markers. Destroying the sixth marker brings out the primary target. Victory goes to the side that destroys that target. The optional replacement has its own profile and possible companion. |"
       ],
       "rules": [
         "m.holdout_configuration",
@@ -2499,7 +2517,7 @@
       "heading": "Environmental encounters",
       "discussion": [
         "Environmental encounters make the board itself part of the objective. Establish the relevant terrain and the timing of its changes before the first activation.",
-        "| Encounter and source pages | How play is decided |\n| --- | --- |\n| [Environment crossing](appendix-c-encounters.md#environment-crossing) · 365–366 | Crews cross a changing environment. Escape more units to win and carry containers out for a separate campaign payment. If only one side flees after failing morale, its opponent’s remaining units count as escaped. |\n| [Three sites](appendix-c-encounters.md#three-sites) · 367 | The attacker arms three sites and the defender can disarm them. All three must detonate for an attacking victory. |\n| [Moving platform](appendix-c-encounters.md#moving-platform) · 368 | Defenders ride a platform whose movement changes the surrounding terrain. The attackers try to clear it before the defenders complete nine rounds. |\n| [Spreading area](appendix-c-encounters.md#spreading-area) · 369 | A spreading hazard impairs sight and movement and threatens units left inside. Track each marker’s growth and use the specified board-presence checks to close the battle. |\n| [Rotating bridge](appendix-c-encounters.md#rotating-bridge) · 370–371 | A rotating bridge can disconnect units from their side of the river. After round three, sole presence within twelve inches of its centre can end play even with both crews still on the board. |"
+        "| Encounter sequence | Source pp. | How play is decided |\n| --- | --- | --- |\n| [Environment crossing](appendix-c-encounters.md#environment-crossing) | 365–366 | Crews cross a changing environment. Escape more units to win and carry containers out for a separate campaign payment. If only one side flees after failing morale, its opponent’s remaining units count as escaped. |\n| [Three sites](appendix-c-encounters.md#three-sites) | 367 | The attacker arms three sites and the defender can disarm them. All three must detonate for an attacking victory. |\n| [Moving platform](appendix-c-encounters.md#moving-platform) | 368 | Defenders ride a platform whose movement changes the surrounding terrain. The attackers try to clear it before the defenders complete nine rounds. |\n| [Spreading area](appendix-c-encounters.md#spreading-area) | 369 | A spreading hazard impairs sight and movement and threatens units left inside. Track each marker’s growth and use the specified board-presence checks to close the battle. |\n| [Rotating bridge](appendix-c-encounters.md#rotating-bridge) | 370–371 | A rotating bridge can disconnect units from their side of the river. After round three, sole presence within twelve inches of its centre can end play even with both crews still on the board. |"
       ],
       "rules": [
         "m.hostile_layout_option",
@@ -2560,7 +2578,7 @@
       "heading": "Twelve campaign-linked encounters",
       "discussion": [
         "A campaign encounter can change custody, holdings or roster resources. Record which side controls the objective, which members leave the board and which campaign records the outcome affects.",
-        "| Encounter and source pages | How play is decided |\n| --- | --- |\n| [Witnessed removal](appendix-c-encounters.md#witnessed-removal) · 372–373 | The sides score different acts. Attackers benefit from witnessed removals. Defenders can score casualties or move qualifying units off the opposing edge. Compare points once only one side remains. |\n| [Quick raid](appendix-c-encounters.md#quick-raid) · 374–375 | An opening raid gives eligible defenders a chance to react. Either side scores for enemy casualties. Attackers can slip away unseen without giving the defender a casualty point. Compare points once only one side remains. |\n| [Area clearance](appendix-c-encounters.md#area-clearance) · 376–377 | Assign crew members to search defined areas. Defenders can recover the objectives, while attackers can destroy them. Compare points when the objectives are exhausted or one side remains. |\n| [Bystander collection](appendix-c-encounters.md#bystander-collection) · 378–379 | Defenders draw bystanders toward them and guide them off the board. Attackers score by removing bystanders. Track those two outcomes separately for points and campaign payment. |\n| [Recruitment contest](appendix-c-encounters.md#recruitment-contest) · 380–381 | Recruit independent units or turn an opponent’s recruit. The ordinary victory check measures each crew’s remaining presence. |\n| [Supply search](appendix-c-encounters.md#supply-search) · 382 | Search each marked site once and remove it. Its result contributes to the searching side’s total. Compare points when the sites run out or only one side remains. |\n| [Timed release](appendix-c-encounters.md#timed-release) · 383–384 | A detainee faces a countdown. Attackers can interrupt it and release the detainee. Escape and execution give opposite verdicts. A detainee still present uses the encounter’s fallback. |\n| [Landmark control](appendix-c-encounters.md#landmark-control) · 385 | The attacker captures each of three sites by local numerical superiority. Capture persists after the units move away. All three sites or sole attacking presence can win. |\n| [Corridor pursuit](appendix-c-encounters.md#corridor-pursuit) · 386–387 | Defenders move along a corridor assembled from tile rows as they advance. Attackers arrive in waves. The defender can win by surviving the nine-round pursuit. |\n| [Breach creation](appendix-c-encounters.md#breach-creation) · 388–389 | A designated defender advances a counter through a cumulative event table. Its terminal result wins for the defender. Sole presence can decide the outcome earlier at round start. |\n| [Offering contest](appendix-c-encounters.md#offering-contest) · 390 | Casualties can remain as objectives. Attackers move them and score by contact. Five tokens suffice at battle end, and sole attacking presence at round end also gives victory. |\n| [Close engagement](appendix-c-encounters.md#close-engagement) · 391 | Compulsory movement and checks on ranged actions push crews into contact. Check which side alone has units present at the start of a round. |"
+        "| Encounter sequence | Source pp. | How play is decided |\n| --- | --- | --- |\n| [Witnessed removal](appendix-c-encounters.md#witnessed-removal) | 372–373 | The sides score different acts. Attackers benefit from witnessed removals. Defenders can score casualties or move qualifying units off the opposing edge. Compare points once only one side remains. |\n| [Quick raid](appendix-c-encounters.md#quick-raid) | 374–375 | An opening raid gives eligible defenders a chance to react. Either side scores for enemy casualties. Attackers can slip away unseen without giving the defender a casualty point. Compare points once only one side remains. |\n| [Area clearance](appendix-c-encounters.md#area-clearance) | 376–377 | Assign crew members to search defined areas. Defenders can recover the objectives, while attackers can destroy them. Compare points when the objectives are exhausted or one side remains. |\n| [Bystander collection](appendix-c-encounters.md#bystander-collection) | 378–379 | Defenders draw bystanders toward them and guide them off the board. Attackers score by removing bystanders. Track those two outcomes separately for points and campaign payment. |\n| [Recruitment contest](appendix-c-encounters.md#recruitment-contest) | 380–381 | Recruit independent units or turn an opponent’s recruit. The ordinary victory check measures each crew’s remaining presence. |\n| [Supply search](appendix-c-encounters.md#supply-search) | 382 | Search each marked site once and remove it. Its result contributes to the searching side’s total. Compare points when the sites run out or only one side remains. |\n| [Timed release](appendix-c-encounters.md#timed-release) | 383–384 | A detainee faces a countdown. Attackers can interrupt it and release the detainee. Escape and execution give opposite verdicts. A detainee still present uses the encounter’s fallback. |\n| [Landmark control](appendix-c-encounters.md#landmark-control) | 385 | The attacker captures each of three sites by local numerical superiority. Capture persists after the units move away. All three sites or sole attacking presence can win. |\n| [Corridor pursuit](appendix-c-encounters.md#corridor-pursuit) | 386–387 | Defenders move along a corridor assembled from tile rows as they advance. Attackers arrive in waves. The defender can win by surviving the nine-round pursuit. |\n| [Breach creation](appendix-c-encounters.md#breach-creation) | 388–389 | A designated defender advances a counter through a cumulative event table. Its terminal result wins for the defender. Sole presence can decide the outcome earlier at round start. |\n| [Offering contest](appendix-c-encounters.md#offering-contest) | 390 | Casualties can remain as objectives. Attackers move them and score by contact. Five tokens suffice at battle end, and sole attacking presence at round end also gives victory. |\n| [Close engagement](appendix-c-encounters.md#close-engagement) | 391 | Compulsory movement and checks on ranged actions push crews into contact. Check which side alone has units present at the start of a round. |"
       ],
       "rules": [
         "m.campaign_encounter_select",
@@ -2665,7 +2683,7 @@
       "heading": "Two multiplayer encounter formats",
       "discussion": [
         "With more than two participants, identify the sides involved in each choice or check. A single event can affect turn order, hostility or rewards for several participants.",
-        "| Encounter and source pages | How play is decided |\n| --- | --- |\n| [Commander meeting](appendix-c-encounters.md#commander-meeting) · 392 | Only the commanders begin ready. Nearby gunfire can alert other units, and an attacked unit can become ready directly. The sole remaining side still needs a commander present who is not incapacitated. |\n| [Deputy contest](appendix-c-encounters.md#deputy-contest) · 393 | Each side fields a deputy. Injury results change and equipment restrictions relax over successive rounds. One remaining deputy ends play immediately. If all are removed, check at round end for a draw. |"
+        "| Encounter sequence | Source pp. | How play is decided |\n| --- | --- | --- |\n| [Commander meeting](appendix-c-encounters.md#commander-meeting) | 392 | Only the commanders begin ready. Nearby gunfire can alert other units, and an attacked unit can become ready directly. The sole remaining side still needs a commander present who is not incapacitated. |\n| [Deputy contest](appendix-c-encounters.md#deputy-contest) | 393 | Each side fields a deputy. Injury results change and equipment restrictions relax over successive rounds. One remaining deputy ends play immediately. If all are removed, check at round end for a draw. |"
       ],
       "rules": [
         "m.conference_setup",
@@ -2688,7 +2706,7 @@
       "heading": "Six campaign-linked multiplayer encounter formats",
       "discussion": [
         "These multiplayer encounters attach campaign consequences to shared objectives. Resolve each participant’s position and eligibility before assigning individual rewards.",
-        "| Encounter and source pages | How play is decided |\n| --- | --- |\n| [Surrounded groups](appendix-c-encounters.md#surrounded-groups) · 394–396 | Independent units enter in waves and pursue the crews. Sole remaining presence wins. If several crews finish round nine, compare how many independent units each removed. |\n| [Transferred host](appendix-c-encounters.md#transferred-host) · 396–397 | An entity can reveal itself in a host and move between hosts. Credit casualties to the controlling participant and score removal of the entity itself. Use on-board numbers to break a points tie. |\n| [Lowest cost crew](appendix-c-encounters.md#lowest-cost-crew) · 398–399 | Each side fields its three least expensive units, with their regular equipment stored away. They recover weapons from marked sites or fallen carriers and compete to be the last crew present. |\n| [Structure collapse](appendix-c-encounters.md#structure-collapse) · 400 | Damage a central structure, then escape the spreading collapse. To win on escape count, a side must also have damaged the structure. Compare damage when escape counts tie. |\n| [Advance units](appendix-c-encounters.md#advance-units) · 401 | Each side begins with one scout. Later arrivals need a friendly unit nearby and cover from enemy sight. At the end, compare units on board, then enemy units incapacitated or removed. |\n| [Terminal evacuation](appendix-c-encounters.md#terminal-evacuation) · 402–403 | The arena becomes more dangerous while crews await a transport. Passengers contest the decision to depart. On departure, compare passengers aboard, then survivors still on the board. |"
+        "| Encounter sequence | Source pp. | How play is decided |\n| --- | --- | --- |\n| [Surrounded groups](appendix-c-encounters.md#surrounded-groups) | 394–396 | Independent units enter in waves and pursue the crews. Sole remaining presence wins. If several crews finish round nine, compare how many independent units each removed. |\n| [Transferred host](appendix-c-encounters.md#transferred-host) | 396–397 | An entity can reveal itself in a host and move between hosts. Credit casualties to the controlling participant and score removal of the entity itself. Use on-board numbers to break a points tie. |\n| [Lowest cost crew](appendix-c-encounters.md#lowest-cost-crew) | 398–399 | Each side fields its three least expensive units, with their regular equipment stored away. They recover weapons from marked sites or fallen carriers and compete to be the last crew present. |\n| [Structure collapse](appendix-c-encounters.md#structure-collapse) | 400 | Damage a central structure, then escape the spreading collapse. To win on escape count, a side must also have damaged the structure. Compare damage when escape counts tie. |\n| [Advance units](appendix-c-encounters.md#advance-units) | 401 | Each side begins with one scout. Later arrivals need a friendly unit nearby and cover from enemy sight. At the end, compare units on board, then enemy units incapacitated or removed. |\n| [Terminal evacuation](appendix-c-encounters.md#terminal-evacuation) | 402–403 | The arena becomes more dangerous while crews await a transport. Passengers contest the decision to depart. On departure, compare passengers aboard, then survivors still on the board. |"
       ],
       "rules": [
         "m.multiparticipant_setup_option",
@@ -2753,7 +2771,7 @@
       "heading": "Campaign-exit encounter",
       "discussion": [
         "A departing roster faces a final encounter with its own exit and deadline. Track arrivals, access to transport and the moment the outcome becomes final.",
-        "| Encounter and source pages | How play is decided |\n| --- | --- |\n| [Roster retirement](appendix-c-encounters.md#roster-retirement) · 404–405 | The entire retiring roster attempts to reach a transport behind two locked gates. The first boarding starts a three-token deadline. A launch carrying any attacker wins. Either verdict ends the roster’s campaign. |"
+        "| Encounter sequence | Source pp. | How play is decided |\n| --- | --- | --- |\n| [Roster retirement](appendix-c-encounters.md#roster-retirement) | 404–405 | The entire retiring roster attempts to reach a transport behind two locked gates. The first boarding starts a three-token deadline. A launch carrying any attacker wins. Either verdict ends the roster’s campaign. |"
       ],
       "rules": [
         "m.exit_layout",
@@ -2773,8 +2791,11 @@
       "heading": "Independent bystanders and compulsory pursuers",
       "discussion": [
         "**Bystanders.** The moderator chooses how many enter and where to put them. In the final phase the moderator or a third participant activates them and chooses their actions. Assign equipment before play. The protected agent uses a different profile and normally has a sidearm, ordinary protection and a displacement field. [Bystander ratings](06-encounters.md#m.crowd_profile) · [Agent ratings and equipment](06-encounters.md#m.protected_profile)",
-        "**Compulsory pursuers.** Activate them only in the final phase. Start with the participant holding priority and take turns controlling one pursuer at a time. Fight if engaged. Otherwise charge a participant’s unit if possible. If no charge is available, spend the actions moving toward the closest participant’s unit. Use unarmed attacks and apply each of the three defensive skills whenever possible. [Ratings and skills](06-encounters.md#m.surrounded_setup) · [Activation order](06-encounters.md#m.external_schedule) · [Pursuit](06-encounters.md#m.external_pursuit)",
-        "Printed and PDF p. 406."
+        "### Activate a compulsory pursuer",
+        "Pursuers activate only in the final phase. The participant holding priority controls the first pursuer. Alternate control of one pursuer at a time. For each activation, use the first row that applies.",
+        "| Condition, in order | Compulsory action |\n| --- | --- |\n| 1. The pursuer is engaged. | Spend its actions fighting. |\n| 2. It can charge a participant’s unit. | Charge a participant’s unit. |\n| 3. Neither condition applies. | Spend its actions moving towards the nearest participant’s unit. |",
+        "Use unarmed attacks and apply each of the three defensive skills whenever able. [Injury dice](01-battle.md#m.skill_reduce_injury_pool \"Book page\") · [Recovery](01-battle.md#m.skill_prepare_recovery \"Book page\") · [Suppression](01-battle.md#m.skill_waive_suppression \"Book page\").",
+        "[Pursuer ratings](06-encounters.md#m.surrounded_setup \"Book page\") · [Activation order](06-encounters.md#m.external_schedule \"Book page\") · [Pursuit](06-encounters.md#m.external_pursuit \"Book page\") · Source pp. 395, 406."
       ],
       "rules": [
         "m.civilian_control",
@@ -2799,8 +2820,13 @@
     "408": {
       "heading": "Minor independent units and alternate profiles",
       "discussion": [
-        "Choose the minor unit called for by the scenario or an appropriate substitute. Use the [six ordinary profiles and their attack tables](06-encounters.md#m.minor_ordinary_profile) for pp. 408–409. The generic unarmed unit, the evasive contact unit and the linked guardian are small targets. Only the evasive contact unit has the unmodifiable 4+ save. The concealed-deployment unit has ordinary 4+ armour, and the second armoured contact unit has ordinary 5+ armour. The moderator directs a group of resilient converters using the one-action, injury and recovery procedures below.",
-        "The five profiles on pp. 410–412 are optional adaptations of earlier material. Choose the [ratings, attacks and abilities](#m.minor_editorial_profile) for the individual variant. The binding climber’s quiet template skips the sentry noise check and lets a hidden user remain concealed when firing in darkness. Its binding effect still requires a successful wound check. [Quiet attacks](01-battle.md#silent-profile) · [Binding](01-battle.md#m.binding_hit)"
+        "### Choose an ordinary minor unit",
+        "Use the minor unit called for by the encounter or an appropriate substitute. Against a small target, apply −1 to ranged attack rolls and exclude the unit when assigning stray hits. [Small targets](#m.small_external_target \"Book page\").",
+        "| Ordinary profile | Small target? | Protection save | Source p. |\n| --- | --- | --- | --- |\n| Generic unarmed | Yes | None listed | 408 |\n| Armoured infiltrator | No | Ordinary 4+ | 408 |\n| Resilient converter | No | None listed | 408 |\n| Evasive contact | Yes | 4+, unaffected by penetration | 409 |\n| Armoured contact | No | Ordinary 5+ | 409 |\n| Linked guardian | Yes | None listed | 409 |",
+        "Use the same profile name to find its twelve ratings and attack options in Chapter VI. For a group of resilient converters, the moderator uses the one-action movement, injury and recovery rules. [Ordinary ratings and attacks](06-encounters.md#m.minor_ordinary_profile \"Book page\") · [Converter movement](#m.random_contact_move \"Book page\") · [Injury](#m.replacement_injury \"Book page\") · [Recovery](#m.replacement_recovery \"Book page\").",
+        "### Optional adaptations",
+        "The editor identifies the five profiles on Source pp. 410–412 as adaptations of earlier material. If the organizer or participants choose one, use that variant’s ratings, protection, attacks and abilities. [Adapted profiles](#m.minor_editorial_profile \"Book page\").",
+        "The binding climber’s quiet template skips the sentry noise check and lets a hidden user remain concealed when firing in darkness. Test to wound before applying binding. [Quiet attacks](01-battle.md#silent-profile \"Book page\") · [Binding](01-battle.md#m.binding_hit \"Book page\")."
       ],
       "rules": [
         "m.small_external_target",
@@ -2852,9 +2878,9 @@
     "419": {
       "heading": "General tactical cards",
       "discussion": [
-        "Before selecting cards, build one regular deck per side. Start with one copy of each general card and one of each restricted card for that roster, including eligible additions. Remove cards marked for the other board format. The scenario sets each side’s hand size and tells the player whether to choose or draw at random. The general table has 107 entries before board filtering (pp. 326, 419–424). [Deck preparation](06-encounters.md#m.card_deck) · [Hand allocation](06-encounters.md#m.card_hand)",
+        "Before selecting cards, build one regular deck per side. Start with one copy of each general card and one of each restricted card for that roster, including eligible additions. Remove cards marked for the other board format. The scenario sets each side’s hand size and tells the player whether to choose or draw at random. The general table has 107 entries before board filtering (Source pp. 326, 419–424). [Deck preparation](06-encounters.md#m.card_deck \"Book page\") · [Hand allocation](06-encounters.md#m.card_hand \"Book page\")",
         "Read the timing before the effect. For example, depleting an opponent’s item after its attack leaves the completed attack intact. Another card takes the place of your activation opportunity and moves a ready marker between two units. If a card attaches to a unit, record the assignee, any reveal condition and the expiry with that unit.",
-        "Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard). The general card on p. 420, row 18 uses the [displacement marker](01-battle.md#m.profile_catalogue_marker_displacement). The general card on p. 422, row 7 uses the [high-penetration marker](01-battle.md#m.profile_catalogue_marker_short_property). The restricted card on p. 430, row 3 uses the [direct-injury marker](01-battle.md#m.profile_catalogue_marker_gas)."
+        "Three cards share a [placement action](01-battle.md#m.card_place_carried_hazard \"Book page\"). The general card on Source p. 420, row 18 uses the [displacement marker](01-battle.md#m.profile_catalogue_marker_displacement \"Book page\"). The general card on Source p. 422, row 7 uses the [high-penetration marker](01-battle.md#m.profile_catalogue_marker_short_property \"Book page\"). The restricted card on Source p. 430, row 3 uses the [direct-injury marker](01-battle.md#m.profile_catalogue_marker_gas \"Book page\")."
       ],
       "rules": [
         "m.card_empty_weapon",
@@ -2968,8 +2994,8 @@
     "425": {
       "heading": "Compensation deck",
       "discussion": [
-        "Compare full roster ratings. A side at least 400 currency units below its opponent may exchange two regular tactical draws for one random draw from a separately shuffled compensation deck. The exchange is optional. For example, with a 410-point deficit and three regular draws, a side can take all three or take one regular draw and one compensation draw. [Draw exchange, pp. 326, 425](06-encounters.md#m.compensation_draw)",
-        "Shuffle all 13 copies listed on p. 425. Rows 12 and 13 each grant a temporary contract unit, so drawing both can supply two units. Check when to use the card. Several require a concealed assignment during preparation step 7, while others pay out during settlement or waive a later treatment fee. [Compensation deck list](appendix-b-lookups.md#compensation)"
+        "Compare full roster ratings. A side at least 400 currency units below its opponent may exchange two regular tactical draws for one random draw from a separately shuffled compensation deck (Source pp. 326, 425). The exchange is optional. For example, with a 410-point deficit and three regular draws, a side can take all three or take one regular draw and one compensation draw. [Draw exchange](06-encounters.md#m.compensation_draw \"Book page\")",
+        "Shuffle all 13 copies listed on Source p. 425. Rows 12 and 13 each grant a temporary contract unit, so drawing both can supply two units. Check when to use the card. Several require a concealed assignment during preparation step 7, while others pay out during settlement or waive a later treatment fee. [Compensation deck list](appendix-b-lookups.md#compensation \"Book page\")"
       ],
       "rules": [
         "m.card_assignee_bounty",
@@ -2990,8 +3016,8 @@
     "426": {
       "heading": "Affiliation-restricted tactical decks",
       "discussion": [
-        "Find your roster’s numbered subsection in Appendix B. Add those entries to its regular deck before applying the board filter and selecting the scenario hand. The roster number identifies the roster’s source page. A card’s pack of origin alone does not establish eligibility. Pages 431 and 433 cover multiple rosters, so match the subsection as well as the page. [Deck lists](appendix-b-lookups.md#card-decks)",
-        "For example, roster 101 has 13 entries on p. 430. On an open board include the fall-protection card in row 11 and omit the walled-terrain movement card in row 12. Reverse those choices on a walled board. [Roster 101](appendix-b-lookups.md#roster-101)"
+        "Use the numbered sections below to find the cards eligible for your roster. The roster number is the first source page of its roster rules. Add its cards to the regular deck before applying board restrictions and selecting the scenario hand. On Source pp. 431 and 433, the subsection heading determines which roster can take each row. Appendix B lists [each physical copy by deck](appendix-b-lookups.md#card-decks \"Book page\").",
+        "For example, roster 101 has 13 entries on Source p. 430. On an open board include the fall-protection card in row 11 and omit the walled-terrain movement card in row 12. Reverse those choices on a walled board. [Roster 101](appendix-b-lookups.md#roster-101 \"Book page\")"
       ],
       "rules": [
         "m.card_restricted_accuracy",
@@ -3097,7 +3123,11 @@
       "heading": "Superseded campaign rules",
       "discussion": [
         "### Playing a season",
-        "1. Assign rosters to regions, announce the cycle dates and found each roster with 1,000 currency, one area and one standing. During a cycle, two rosters can play across regions, but that battle cannot increase either roster’s area. [Organization and regions](#m.legacy_organization) · [Founding](#m.legacy_founding) (pp. 434–437).\n2. Before each battle, buy advances and hire, determine the encounter, build the board, draw tactical cards, select crews, then deploy. A held captive can change the encounter choice. With chosen selection, roll any variable maximum **before** secretly choosing up to that many eligible members. With random selection, draw the stated number from eligible unit cards, first reducing each officer with multiple configurations to one randomly chosen card. [Battle preparation](#m.legacy_pre_battle) · [Crew cap](#m.legacy_choose_crew) (pp. 442–446).\n3. During battle, record each member’s experience. An action that removes an enemy earns one per removal, plus one per commander or deputy removed. A later effect from an earlier action earns no such award. A member that rallies earns one. Apply the encounter’s own awards as directed. [Direct removals](03-campaigns.md#m.campaign_experience_direct) (p. 438).\n4. At settlement, resolve injuries and custody, collect eligible cycle income, apply encounter rewards, assign duties, update the roster, then report the result. Pages 437 and 447 give different timings for the same once-per-cycle income. [Settlement](#m.legacy_post_post) · [Income timing](#m.legacy_cycle_income) (pp. 437, 441–442, 447–450).\n5. Apply final-cycle effects, resolve the regional final and complete the between-season roster changes before registering returning or new rosters. [Regional final](#m.legacy_final_finalists) · [Next season](#m.legacy_next_registration) · [Special sites](#m.legacy_site_draw) (pp. 451–454)."
+        "1. Assign rosters to regions, announce the cycle dates and found each roster with 1,000 currency, one area and one standing. During a cycle, two rosters can play across regions, but that battle cannot increase either roster’s area. [Organization and regions](#m.legacy_organization) · [Founding](#m.legacy_founding) (pp. 434–437).\n2. Before each battle, buy advances and hire, determine the encounter, build the board, draw tactical cards, select crews, then deploy. A held captive can change the encounter choice. With chosen selection, roll any variable maximum **before** secretly choosing up to that many eligible members. With random selection, draw the stated number from eligible unit cards, first reducing each officer with multiple configurations to one randomly chosen card. [Battle preparation](#m.legacy_pre_battle) · [Crew cap](#m.legacy_choose_crew) (pp. 442–446).\n3. During battle, record each member’s experience. An action that removes an enemy earns one per removal, plus one per commander or deputy removed. A later effect from an earlier action earns no such award. A member that rallies earns one. Apply the encounter’s own awards as directed. [Direct removals](03-campaigns.md#m.campaign_experience_direct) (p. 438).\n4. At settlement, resolve injuries and custody, collect any cycle income due under the timing agreed for the season, apply encounter rewards, assign duties, update the roster, then report the result. [Settlement](#m.legacy_post_post \"Book page\") · Source pp. 441–442, 447–450.\n5. Apply final-cycle effects, resolve the regional final and complete the between-season roster changes before registering returning or new rosters. [Regional final](#m.legacy_final_finalists) · [Next season](#m.legacy_next_registration) · [Special sites](#m.legacy_site_draw) (pp. 451–454).",
+        "### Choose when to collect area income",
+        "The historical campaign pays area income once per roster per cycle after the first. Before the second cycle, the organizer chooses one timing for the season and records it for all rosters.",
+        "| Timing | When to collect | Source p. |\n| --- | --- | --- |\n| Cycle start | Collect for each roster at the start of the cycle. | 437 |\n| First battle | Collect during settlement after that roster’s first battle of the cycle. | 447 |",
+        "At the chosen time, multiply the roster’s current area by 10 currency units and apply any site or other income modifiers. Mark the payment against that roster and cycle. If the payment is already recorded, skip collection. [Historical area income](#m.legacy_cycle_income \"Book page\") · Source pp. 436–437, 447."
       ],
       "rules": [
         "m.legacy_organization",
@@ -3261,7 +3291,7 @@
     "469": {
       "heading": "Superseded battle setup and tactical cards",
       "discussion": [
-        "For a single game, agree on a boxed encounter or roll D6, agree on its layout and follow its crew, hand and deployment instructions. At the end compare victory points. The higher score wins, with a major victory if it is at least twice the lower score. [Encounter selection](#m.legacy_box_encounter) · [Victory grades](#m.legacy_box_result) (pp. 469–470).",
+        "For a single game, agree on a boxed encounter or roll D6. Find the result in the [six boxed setups](#topic-473 \"Book page\"), agree on the layout and follow that encounter’s crew, hand and deployment instructions. At the end, the higher points total wins. The victory is major if the winner scores at least twice the lower total. [Encounter selection](#m.legacy_box_encounter \"Book page\") · [Victory grades](#m.legacy_box_result \"Book page\") · Source pp. 469–470.",
         "For a linked series, record which members went out of action. Before the next game roll D6 for each of those members except commanders. A 1–2 makes that member unavailable for this game. If the roster falls short of a required crew size, add one tactical card per missing place. For example, fielding five of a required six grants one extra card. Voluntarily choosing five under a cap of six creates no shortage. Discard the remaining hand after the game. The players may keep a series score of one point per minor win and two per major win, and may let each result determine the next encounter. [Next-game availability](#m.legacy_box_absences) · [Series scoring](#m.legacy_box_series) · [Card deck](#m.legacy_box_card_deck) (pp. 470–472)."
       ],
       "rules": [
@@ -3280,8 +3310,11 @@
     "473": {
       "heading": "Superseded walled encounters and preset rosters",
       "discussion": [
-        "Use the matching crew, tactical hand, map and ending rules for the selected die face. In printed orientation, the top of each map is north. The illustrated key distinguishes containers and door controls, three barrier shapes, wide and narrow doors, wall passages and stationary hazards. [Map key](#m.legacy_box_legend) · [Coordinates and tile rotations](#m.legacy_box_diagram) · [Ordered procedures by encounter](#m.legacy_box_scenario_rules) (pp. 469, 473–485).",
-        "| D6 | What to prepare and track |\n| --- | --- |\n| 1 | Choose six units apiece. Alternate deployment from opposite edge strips, then score casualties by rank (p. 473). |\n| 2 | Deploy both full rosters. The defenders form groups, the attackers deploy in the outer zones, then the remaining defensive groups deploy. Check each activation in round one (pp. 474–475). |\n| 3 | Number the six outer tiles clockwise from the upper-left outer tile (the topmost tile is 2). Place the four additional containers and determine starting tiles. Track isolated activations and containers returned to the scoring side’s starting tile (pp. 476–477). |\n| 4 | Use opposite corner tiles. Generate the attacker’s objective and keep the unselected defenders in reserve. Arrival edges are west on 1, north on 2–3, south on 4–5 and east on 6 (pp. 478–479). |\n| 5 | Before the alarm, use sentry cards, patrol movement and detection. Once the alarm is raised, bring in reserves and track the guarded objective (pp. 480–483). |\n| 6 | Place the attackers in the upper band and defenders in the lower band. Only attackers may open the five containers. At settlement, award three points for each ammunition cache within six inches of the scoring side’s edge (pp. 484–485). |",
+        "Choose the row matching the encounter die. A cap is a maximum. When using a cap, roll 2D6 before secretly choosing the crew. [Crew selection and caps](#m.legacy_box_crew \"Book page\") · [Tactical hands](#m.legacy_box_hands \"Book page\").",
+        "| D6 | Starting crews | Reserves | Layout record | Original map · Source p. |\n| --- | --- | --- | --- | --- |\n| 1 | Each side chooses six. On a larger board, optionally add two per side per extra tile. | None | [Layout 1](#boxed-layout-1 \"Book page\") | 473 |\n| 2 | Use both full rosters. | None | [Layout 2](#boxed-layout-2 \"Book page\") | 474 |\n| 3 | Each side rolls its own ordinary cap and chooses up to that many. | None | [Layout 3](#boxed-layout-3 \"Book page\") | 476 |\n| 4 | Attacker chooses up to six. Defender rolls two D6 and randomly draws as many units as the higher die. | Remaining defenders | [Layout 4](#boxed-layout-4 \"Book page\") | 478 |\n| 5 | Attacker rolls the ordinary cap. Defender secretly chooses up to five sentries. | Remaining defenders, after the general alarm | [Layout 5](#boxed-layout-5 \"Book page\") | 480 |\n| 6 | All attackers. Defender rolls the smaller cap and chooses up to that many. | None | [Layout 6](#boxed-layout-6 \"Book page\") | 484 |",
+        "On 2D6 totals of 2–3, 4–5, 6–8, 9–10 and 11–12, the ordinary caps are 5, 6, 7, 8 and 9 respectively. For encounter 6 the defender caps are 4, 5, 6, 7 and 8.",
+        "The layout records give tile faces, rotations and schematic coordinates. Use the original map on the cited source page for tile outlines and placement by eye, or agree on a modified layout. North is at the top. The illustrated source key distinguishes containers, door controls, three barrier shapes, wide and narrow doors, wall passages and stationary hazards. [Map key](#m.legacy_box_legend \"Book page\") · [Agree the layout](#m.legacy_box_layout \"Book page\") · [Ordered procedures](#m.legacy_box_scenario_rules \"Book page\").",
+        "| D6 | Deployment and encounter procedure | Source pp. |\n| --- | --- | --- |\n| 1 | Alternate deployment from opposite edge strips, then score casualties by rank. | 473 |\n| 2 | Place the first defending group in the centre, then the attackers in the outer zones, then the remaining defending groups. Check each activation in round one. | 474–475 |\n| 3 | Number the six outer tiles clockwise from the upper-left outer tile, with the topmost tile numbered 2. Place the four additional containers and determine starting tiles. Track isolated activations and containers returned to the scoring side’s starting tile. | 476–477 |\n| 4 | Use opposite corner tiles. Generate the attacker’s objective. For arriving reserves use the west edge on 1, north on 2–3, south on 4–5 and east on 6. | 478–479 |\n| 5 | Use sentry cards, patrol movement and detection before the alarm. After the general alarm, bring in reserves and track the guarded objective. | 480–483 |\n| 6 | Deploy attackers in the upper band and defenders in the lower band. Only attackers may open the five containers. At settlement award three points per ammunition cache within 6″ of the scoring side’s edge. | 484–485 |",
         "Either side may use a preset or custom roster. The two historical roster lists specify profiles, prices, equipment restrictions and officer skill choices. [Found a roster](#m.legacy_box_found) (pp. 486–489)."
       ],
       "rules": [
@@ -3345,6 +3378,24 @@
         "| Profile | Attack | Protection and special procedures |\n| --- | --- | --- |\n| Flying casualty modifier | Unarmed contact, bearer strength, penetration 0, damage 1. | Small target. Use [flight](#m.editorial_free_flight) and the [additional casualty roll](#m.editorial_casualty_supplement). |\n| Small climber | Contact, penetration −2, no listed strength or damage. Apply the [direct injury check](01-battle.md#m.profile_reserve_bypassing_injury). | Small target. Use [full-rate climbing](#m.editorial_climber). |\n| Fast climber | Same contact attack as the small climber. | 6+ armour. Use full-rate climbing, the [incoming charge check](#m.editorial_charge_check) and [direct movement equipment](01-battle.md#m.straight_transit). |\n| Binding climber | Quiet [template](01-battle.md#m.area_taper_place), strength 2, penetration 0, no numerical damage, supply 2+. A successful wound check [binds the recipient](01-battle.md#m.binding_hit). | Same 6+ armour, climbing, charge check and movement equipment as the fast climber. |\n| Attaching flier | Use [attachment](#m.editorial_adhesion) in place of ordinary contact attacks. A disengaging enemy can provoke an [unarmed reaction](#m.editorial_pre_attachment) before attachment, with bearer strength, penetration 0 and damage 1. | Small target. Use [flight](#m.editorial_free_flight), [release](#m.editorial_detach) and the [replacement injury table](#m.editorial_attachment_injury). |",
         "All five attack entries have no accuracy modifiers. Only the binding template lists a supply check. Only the two 6+ armour rows have an ordinary protection roll in these profiles."
       ]
+    },
+    "m.card_readiness_transfer": {
+      "finder_condition": "Use a friendly ready donor and a recipient already activated this round."
+    },
+    "m.card_marker_lure": {
+      "finder_condition": "Spend one action."
+    },
+    "m.card_prior_shot": {
+      "finder_condition": "A friendly unit has already shot at this target."
+    },
+    "m.card_temporary_armour": {
+      "finder_condition": "Spend one action."
+    },
+    "m.card_miss_redirect": {
+      "finder_condition": "Exclude circular and tapered area attacks."
+    },
+    "m.card_temporary_command": {
+      "finder_condition": "An eligible trainee or ordinary line member must be ready."
     }
   },
   "contents": [
@@ -3531,6 +3582,318 @@
     {
       "revision": "3.06",
       "summary": "Corrected typographical errors and incorporated the community questions and answers dated 11 June 2018."
+    }
+  ],
+  "card_play_windows": [
+    {
+      "heading": "Choose starting crews",
+      "rules": [
+        "m.card_crew_exclusion",
+        "m.card_crew_impairment",
+        "m.card_optional_redraw",
+        "m.card_expand_random_cap"
+      ],
+      "anchor": "card-window-crew-selection"
+    },
+    {
+      "heading": "Assign cards at setup",
+      "rules": [
+        "m.card_place_carried_hazard",
+        "m.card_assignee_bounty",
+        "m.card_market_loan",
+        "m.card_first_training",
+        "m.card_clear_absence",
+        "m.card_start_injury",
+        "m.card_command_credit",
+        "m.card_survivor_xp",
+        "m.card_hire_allowance"
+      ],
+      "anchor": "card-window-card-assignment"
+    },
+    {
+      "heading": "Before and during deployment",
+      "rules": [
+        "m.card_expand_zone",
+        "m.card_prepared_supplies",
+        "m.card_branch_deployment",
+        "m.card_deployment_panic_immunity",
+        "m.card_attach_throw",
+        "m.card_temporary_infiltration",
+        "m.card_grant_group_deployment",
+        "m.card_relocate_enemy"
+      ],
+      "anchor": "card-window-deployment"
+    },
+    {
+      "heading": "After setup or before round one",
+      "rules": [
+        "m.card_disciplined_supply",
+        "m.card_command_composure_aura",
+        "m.card_supply_restriction",
+        "m.card_initial_moves",
+        "m.card_opposing_composure_aura",
+        "m.card_opening_shots",
+        "m.card_restricted_accuracy",
+        "m.card_crew_expansion",
+        "m.card_commander_composure",
+        "m.card_opposing_commander_penalty",
+        "m.card_alter_obstacles",
+        "m.card_opening_half_move",
+        "m.card_prepared_reasoning",
+        "m.card_extend_item",
+        "m.card_supply_bonus",
+        "m.card_bonus_removal_xp"
+      ],
+      "anchor": "card-window-opening"
+    },
+    {
+      "heading": "At round start",
+      "rules": [
+        "m.card_darkness_range",
+        "m.card_commander_doubt",
+        "m.card_seal_access",
+        "m.card_contact_assist",
+        "m.card_board_tremor",
+        "m.card_long_throw",
+        "m.card_new_barricades",
+        "m.card_line_group",
+        "m.card_ignition_aura",
+        "m.card_repeat_contact",
+        "m.card_act_while_burning",
+        "m.card_casualty_rank_bonus",
+        "m.card_ranged_burning",
+        "m.card_forced_advance_and_retry",
+        "m.card_visible_command",
+        "m.card_force_passage_round",
+        "m.card_contact_reflex_property",
+        "m.card_lock_uncontrolled_passages",
+        "m.card_distribute_charge_gate",
+        "m.card_proximate_flight_penalty",
+        "m.card_walled_terrain_passage",
+        "m.card_unarmed_minor",
+        "m.card_prone_support",
+        "m.card_neighbor_composure"
+      ],
+      "anchor": "card-window-round-start"
+    },
+    {
+      "heading": "Before or after the priority roll",
+      "rules": [
+        "m.card_prepriority_moves",
+        "m.card_immediate_priority",
+        "m.card_priority_override",
+        "m.card_shadow_penalty",
+        "m.card_round_darkness",
+        "m.card_temporary_optics",
+        "m.card_swap_two_units",
+        "m.card_temporary_untargetable"
+      ],
+      "anchor": "card-window-priority"
+    },
+    {
+      "heading": "Action phase and turn boundaries",
+      "rules": [
+        "m.card_contact_critical_damage",
+        "m.card_basic_charge_cost",
+        "m.card_proximate_incapacitated_removal",
+        "m.card_remove_barriers",
+        "m.card_exposure_site",
+        "m.card_chemical_resistance",
+        "m.card_extended_rally",
+        "m.card_group_three",
+        "m.card_new_connector",
+        "m.card_temporary_command",
+        "m.card_exhausted_activation",
+        "m.card_aid_attack"
+      ],
+      "anchor": "card-window-phase-and-turn"
+    },
+    {
+      "heading": "Instead of activating a unit",
+      "rules": [
+        "m.card_readiness_transfer",
+        "m.card_panic_attack",
+        "m.card_close_ducts",
+        "m.card_enemy_supply_checks",
+        "m.card_open_uncontrolled_doors",
+        "m.card_single_restore",
+        "m.card_full_restore",
+        "m.card_add_supply_cache",
+        "m.card_arc_save",
+        "m.card_mass_rally",
+        "m.card_surround_check",
+        "m.card_remove_enemy_readiness",
+        "m.card_outside_arc_ranged_bonus",
+        "m.card_double_assist_bonus",
+        "m.card_shared_move_distance",
+        "m.card_contact_deflection_penetration",
+        "m.card_stand_then_recover",
+        "m.card_remove_existing_minor",
+        "m.card_full_physical_ratings",
+        "m.card_cover_flight",
+        "m.card_obscured_shot"
+      ],
+      "anchor": "card-window-instead-of-activation"
+    },
+    {
+      "heading": "When a unit activates",
+      "rules": [
+        "m.card_extra_action",
+        "m.card_marker_immunity",
+        "m.card_once_to_repeat",
+        "m.card_free_move",
+        "m.card_double_then_move",
+        "m.card_escape_reactions",
+        "m.card_all_around_vision",
+        "m.card_depleted_shot",
+        "m.card_repeat_penalty",
+        "m.card_paid_reload",
+        "m.card_temporary_speed",
+        "m.card_same_item_pair",
+        "m.card_duct_discount",
+        "m.card_spare_sidearm",
+        "m.card_aggressive_extra",
+        "m.card_single_challenge",
+        "m.card_engagement_attack_bonus",
+        "m.card_temporary_ranged_evasion",
+        "m.card_designated_sidearm",
+        "m.card_bonus_contact_die",
+        "m.card_single_slot_charge",
+        "m.card_unstable_three_rating_boost",
+        "m.card_scatter_item",
+        "m.card_last_activation",
+        "m.card_free_shot",
+        "m.card_pit_under_unit",
+        "m.card_distract",
+        "m.card_interrupt_shot"
+      ],
+      "anchor": "card-window-activation"
+    },
+    {
+      "heading": "During an activation, movement or board interaction",
+      "rules": [
+        "m.card_marker_lure",
+        "m.card_temporary_armour",
+        "m.card_unarmed_profile",
+        "m.card_door_shot",
+        "m.card_doorway_test",
+        "m.card_sentry_turn",
+        "m.card_remote_door",
+        "m.card_control_test",
+        "m.card_random_duct",
+        "m.card_console_burst",
+        "m.card_door_pressure",
+        "m.card_redirect_enemy_move",
+        "m.card_enemy_climb_return",
+        "m.card_restraint_income",
+        "m.card_finisher_restoration",
+        "m.card_open_board_fall"
+      ],
+      "anchor": "card-window-actions-and-movement"
+    },
+    {
+      "heading": "When charging or fighting in contact",
+      "rules": [
+        "m.card_double_charge",
+        "m.card_maximum_charge",
+        "m.card_enhanced_charge_profile",
+        "m.card_charge_interrupt",
+        "m.card_intercept_charge",
+        "m.card_contact_surge",
+        "m.card_contact_rating",
+        "m.card_contact_sidearm",
+        "m.card_deny_reactions",
+        "m.card_automatic_contact_wounds",
+        "m.card_contact_strength",
+        "m.card_reaction_bonus"
+      ],
+      "anchor": "card-window-contact"
+    },
+    {
+      "heading": "When making or completing a ranged attack",
+      "rules": [
+        "m.card_multishot_hits",
+        "m.card_prior_shot",
+        "m.card_paired_shots",
+        "m.card_triple_scatter",
+        "m.card_expand_area",
+        "m.card_ignore_priority",
+        "m.card_energy_instability",
+        "m.card_stop_shot",
+        "m.card_extra_supply_dice",
+        "m.card_energy_strength",
+        "m.card_empty_weapon",
+        "m.card_answer_shot"
+      ],
+      "anchor": "card-window-shooting"
+    },
+    {
+      "heading": "Hit, wound, save and injury rolls",
+      "rules": [
+        "m.card_repeat_pool",
+        "m.card_miss_redirect",
+        "m.card_suppress_miss",
+        "m.card_nearby_intercept",
+        "m.card_range_intercept",
+        "m.card_ranged_hit_free_move",
+        "m.card_ignore_ranged_penetration",
+        "m.card_disable_contact_item",
+        "m.card_cancel_burning_hit",
+        "m.card_gas_roll_bonus",
+        "m.card_cap_incoming_damage",
+        "m.card_protection_retry",
+        "m.card_convert_failed_save",
+        "m.card_stop_attack_before_injury",
+        "m.card_ignore_minor"
+      ],
+      "anchor": "card-window-attack-rolls"
+    },
+    {
+      "heading": "Casualties and incapacity",
+      "rules": [
+        "m.card_retaliation",
+        "m.card_contact_followup",
+        "m.card_casualty_aura",
+        "m.card_casualty_attack",
+        "m.card_return_fire",
+        "m.card_last_strike",
+        "m.card_casualty_area_hit",
+        "m.card_contact_advancement",
+        "m.card_nearby_casualty_fight",
+        "m.card_contact_witness_radius",
+        "m.card_defer_casualty_removal",
+        "m.card_temporary_commander_substitute",
+        "m.card_command_recovery",
+        "m.card_half_command_cost"
+      ],
+      "anchor": "card-window-casualties"
+    },
+    {
+      "heading": "Composure, morale, recovery and the final phase",
+      "rules": [
+        "m.card_composure_round",
+        "m.card_failed_check_charge",
+        "m.card_phase_morale_pass",
+        "m.card_worst_recovery",
+        "m.card_morale_and_rally_window",
+        "m.card_replace_recovery",
+        "m.card_assist_recovery",
+        "m.card_automatic_morale",
+        "m.card_round_morale",
+        "m.card_end_on_failed_morale",
+        "m.card_retry_recovery",
+        "m.card_end_phase_reload"
+      ],
+      "anchor": "card-window-morale-and-recovery"
+    },
+    {
+      "heading": "Settlement",
+      "rules": [
+        "m.card_outcome_income",
+        "m.card_survivor_income",
+        "m.card_medical_waiver"
+      ],
+      "anchor": "card-window-settlement"
     }
   ]
 }

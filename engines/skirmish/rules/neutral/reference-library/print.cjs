@@ -8,6 +8,48 @@ async function print() {
   try {
     const page = await browser.newPage({offline: true});
     await page.goto(pathToFileURL(master).href, {timeout: 120000});
+    // Match the A4 content area (210 mm minus two 17 mm margins).
+    await page.setViewportSize({width: Math.floor(176 * 96 / 25.4), height: 1000});
+    await page.emulateMedia({media: 'print'});
+    const problems = await page.evaluate(() => {
+      const issues = [];
+      for (const table of document.querySelectorAll('table')) {
+        const section = table.closest('article').id;
+        if (table.getBoundingClientRect().right > document.documentElement.clientWidth + 1) {
+          issues.push(section + ': table exceeds the page width');
+        }
+        const label = table.caption?.textContent || table.tHead?.innerText || 'unnamed table';
+        const headers = table.tHead?.querySelectorAll('th');
+        if (!headers?.length || Array.from(table.tHead.rows).some(row =>
+          Array.from(row.cells).some(cell => cell.tagName !== 'TH' || !['col', 'colgroup'].includes(cell.scope)))) {
+          issues.push(section + ': missing scoped column headers in ' + label);
+        }
+        for (const cell of table.querySelectorAll('th,td')) {
+          // Computed print sizes are expressed in CSS pixels (96 px per 72 pt).
+          if (parseFloat(getComputedStyle(cell).fontSize) + 0.01 < 9.5 * 96 / 72) {
+            issues.push(section + ': table cell below 9.5 pt in ' + label);
+          }
+          if (cell.scrollWidth > cell.clientWidth + 2) {
+            issues.push(section + ': overflowing cell ' + cell.textContent.slice(0, 60));
+          }
+          if (cell.tagName !== 'TH') continue;
+          const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            for (const word of walker.currentNode.data.matchAll(/[A-Za-z]+/g)) {
+              const range = document.createRange();
+              range.setStart(walker.currentNode, word.index);
+              range.setEnd(walker.currentNode, word.index + word[0].length);
+              const rects = Array.from(range.getClientRects());
+              if (rects.some(rect => Math.abs(rect.top - rects[0].top) > 1)) {
+                issues.push(section + ': split header word ' + word[0]);
+              }
+            }
+          }
+        }
+      }
+      return issues;
+    });
+    if (problems.length) throw new Error(problems.length + ' table layout issues: ' + problems.slice(0, 12).join(' / '));
     await page.pdf({path: output, preferCSSPageSize: true, printBackground: true,
       tagged: true, outline: true, timeout: 600000});
   } finally {

@@ -2,7 +2,14 @@
 
 [Contents](README.md)
 
-[Territory campaign setup, scheduling and records](#topic-137) · [Progression, lasting injury and capture](#topic-143) · [Territory campaign battle cycle and ending](#topic-147) · [Territory generation and benefits](#topic-153) · [Alignment campaign foundation and cycles](#topic-162) · [Alignment campaign advancement, injury and capture](#topic-169) · [Alignment campaign battle cycle, prizes and ending](#topic-173) · [Secondary missions and controlled enterprises](#topic-181) · [Faction conflict campaign setup and phases](#topic-195) · [Faction conflict progression and battle cycle](#topic-204) · [Conflict campaign victory and territory benefits](#topic-212) · [Campaign event generation and alternate campaigns](#topic-218) · [Standard and restricted markets](#topic-225) · [Temporary contract units](#topic-232) · [Support and heavy units](#topic-243) · [Attached companions](#topic-255)
+**Campaign and roster development index**
+
+| Campaign or resource | Find a procedure |
+| --- | --- |
+| Territory campaign | [Found rosters and schedule phases](#topic-137 "Book page")<br>[Advance members, resolve injury and capture](#topic-143 "Book page")<br>[Run a battle and settle the campaign](#topic-147 "Book page")<br>[Generate holdings and apply benefits](#topic-153 "Book page") |
+| Alignment campaign | [Found rosters, deal enterprises and schedule cycles](#topic-162 "Book page")<br>[Advance members, resolve injury and capture](#topic-169 "Book page")<br>[Run a battle and settle prizes](#topic-173 "Book page")<br>[Look up secondary missions and enterprise benefits](#topic-181 "Book page") |
+| Faction conflict campaign | [Set allegiances, phases and resources](#topic-195 "Book page")<br>[Advance members and run a battle](#topic-204 "Book page")<br>[Determine victory and territory benefits](#topic-212 "Book page") |
+| Campaign options, markets and recruits | [Generate weekly events or choose an alternate campaign](#topic-218 "Book page")<br>[Look up standard and restricted market offers](#topic-225 "Book page")<br>[Hire temporary contract units](#topic-232 "Book page")<br>[Recruit support and heavy units](#topic-243 "Book page")<br>[Equip and field attached companions](#topic-255 "Book page") |
 
 <a id="topic-137"></a>
 
@@ -902,7 +909,16 @@ At wrap-up, resolve members who ended incapacitated before testing custody. If e
 
 ## Territory campaign battle cycle and ending
 
-Both participants resolve eight numbered steps before play. Agree the stake, buy improvements and hires, determine the encounter, set up terrain, select crews, announce holding benefits, prepare tactical cards and deploy. A benefit that affects this battle must be announced in its window. A rescue challenge replaces the ordinary stake with the captive (pp. 147–148).
+Both participants follow these eight steps together. [Territory pre-battle sequence](#m.asset_pre_sequence "Book page") · Source pp. 147–148.
+
+1. **Agree the stake.** Name a phase-eligible holding and arrange the battle. For a rescue, only the captive is at stake. Refusal releases the captive. [Rescue challenge](#m.custody_rescue "Book page")
+2. **Buy improvements, then hires.** Finish spending experience before either side hires temporary units. When both buy, use the lower roster rating first. [Purchase order](#m.asset_buying_priority "Book page")
+3. **Determine the encounter.** An accepted rescue uses the recovery encounter. Otherwise apply any encounter override or use the territory encounter table and agree the board format. [Territory encounter table](#m.asset_scenario_table "Book page")
+4. **Set up the board.** Follow the encounter’s terrain instructions, using the ordinary format rules where needed.
+5. **Select starting crews.** Use the encounter’s crew size and selection method.
+6. **Announce holding benefits.** Tell the opponent which benefits you will use. An undeclared benefit expires for this battle.
+7. **Prepare tactical cards.** Use the encounter’s hand size and its draw or selection method.
+8. **Deploy.** Place crews as the encounter directs, using the ordinary format rules where needed.
 
 After play, settle wrap-up, control of the stake, encounter rewards and holding income, in that order. The winner can collect income from the newly acquired holding. Then carry out individual duties, update the roster and report the battle. At the final deadline compare battles played, holdings, wealth, standing and enemy removals independently (pp. 149–152).
 
@@ -2929,7 +2945,19 @@ If only one side remains after wrap-up, add opposing removals and one per specia
 
 ## Alignment campaign battle cycle, prizes and ending
 
-Draw three secondary objectives per participant after choosing the encounter and before setting up the board. State which reading of the visibility and claim rules applies before dealing. Choose crews, announce eligible benefits, prepare tactical cards and deploy. Claiming an objective can trigger a classification check during settlement even when the claimant loses the encounter (pp. 173–175, 181).
+Both participants follow these nine steps together. [Enterprise pre-battle sequence](#m.enterprise_pre_sequence "Book page") · Source pp. 167, 173–175, 181.
+
+1. **Agree the stake.** In expansion agree an unclaimed enterprise. In the final contest the challenger names an enterprise the respondent holds. A rescue challenge bypasses ordinary stake selection. Only the captive is at stake, and refusal releases the captive. [Rescue challenge](#m.custody_rescue "Book page")
+2. **Buy improvements, then hires.** Spend experience before recruiting temporary units. [Purchase order](#m.asset_buying_priority "Book page")
+3. **Determine the encounter.** An accepted rescue uses the recovery encounter. Otherwise apply any encounter override or use the enterprise encounter table and settle board format and roles. [Enterprise encounter table](#m.enterprise_encounter_table "Book page")
+4. **Draw secondary objectives.** Agree and record a visibility and claim ruling before the deal. Source p. 174 lets both players read each card and either player claim it. Source p. 181 directs players to read their own cards and names the drawer as claimant. Each participant draws three cards, reads them under the agreed ruling and leaves them face down. [Deal secondary objectives](#m.mission_deal "Book page")
+5. **Set up the board.** Follow the encounter instructions and apply any board-setup effects on the objective cards.
+6. **Select starting crews.** Use the encounter’s crew size and selection method.
+7. **Announce battle benefits.** Declare each enterprise or standing benefit you will use. An undeclared benefit expires for this battle.
+8. **Prepare tactical cards.** Use the encounter’s hand size and its draw or selection method.
+9. **Deploy.** Place crews as the encounter directs, using the ordinary format rules where needed.
+
+During play, claim an objective when its condition is met. A binding claim can trigger a classification check at settlement even if the claimant loses the encounter. [Resolve an objective claim](#m.enterprise_objective_claim "Book page")
 
 Resolve wrap-up, classification checks, enterprise control, encounter rewards, enterprise income, individual duties, roster updates and reporting in that order. Recalculate standing benefits as thresholds change. For example, falling from ten standing to nine removes the ten-point class benefit while leaving the five-point benefit available (pp. 175–180).
 

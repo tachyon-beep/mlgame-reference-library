@@ -8,53 +8,27 @@
 
 ## Moderator role, favours and auxiliary force creation
 
-At the start of the campaign week, the organizer chooses which sides may request assistance. Each eligible side counts the other rosters with a strictly greater rating. Roll 2D6, add that count up to +3, then read **one row** of the applicable table. For example, two stronger rosters and one tied roster turn a roll of 7 into a 9. The benefit or cost depends on the roster receiving it. [Assistance roll and tables](#m.campaign_assistance_roll)
+**Request campaign assistance**
+
+1. **Check permission and choose a table.** The organizer selects the sides that may request assistance at the start of the week or another approved time. Find your roster below and choose an eligible table before rolling.
+2. **Roll for assistance.** Roll 2D6. Add 1 per other campaign roster with a strictly higher rating, up to +3. Tied rosters add zero.
+3. **Apply one outcome.** Find your modified total in the selected table. Apply that row immediately or at the later time it specifies.
+
+**Assistance eligibility and outcome tables**
+
+| Eligible roster | Outcome table |
+| --- | --- |
+| Ordinary founding roster, class one | [Founding assistance](#m.assistance_table_founding "Book page") |
+| Ordinary founding roster, class two | [Independent assistance](#m.assistance_table_independent "Book page") |
+| Configurable contractor roster | [Independent assistance](#m.assistance_table_independent "Book page") or, if the commander has an affiliation, [that affiliation’s founding assistance](#m.assistance_table_founding "Book page") |
+| Hybrid roster or roster with the hybrid modification | [Hybrid assistance](#m.assistance_table_hybrid "Book page") |
+| Ritual roster, roster with the ritual modification, or four-rank roster | [Ritual assistance](#m.assistance_table_ritual "Book page") |
+
+For example, an ordinary class-one roster chooses founding assistance. Two higher-rated rosters and one tied roster turn a roll of 7 into 9. Add a trainee without a hiring fee and pay the usual cost for its equipment. [Assistance roll](#m.campaign_assistance_roll "Book page") · Source pp. 263–265.
 
 The organizer can also build an opposing force for a particular encounter. This choice is independent of assistance rolls. Creatures and bystanders placed this way activate in the end phase. A campaign without an organizer can still run its usual pre- and post-battle records. [Auxiliary forces](#m.assistance_moderator_force) · [Shared accounting](#m.campaign_shared_accounting)
 
 ### Specification
-
-<a id="m.assistance_moderator_force"></a>
-
-#### Create and activate a moderator-controlled force
-
-**When** — When preparing a moderated encounter, and during its end phase for creatures and bystanders.  
-**Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
-
-**Applies when** — The organizer adds an auxiliary force, independent creature or bystander to the encounter.
-
-**Result** — The moderator can introduce optional objectives, events, prepared boards and opponents. Without a moderator, participants can maintain their own records and agree on secondary objectives or a narrative encounter. Build an auxiliary side using an available roster under independent-game rules, using a budget near its opposition or higher for greater difficulty, appropriate skills and list or standard-market gear. For independent creatures the moderator chooses count, placement, profiles, gear and abilities. Optional bystanders use the shared ordinary profile with inexpensive weapons. The moderator controls both creatures and bystanders during the final phase.
-
-| Field | Value |
-| --- | --- |
-| requires assistance roll | No |
-| auxiliary side | standalone roster construction |
-| external creature activation | end phase |
-| bystander activation | end phase |
-
-
-*Optional rule.*
-
-**Related rules** — [Distribute campaign administration](04-moderated-play.md#m.campaign_shared_accounting) · [Allocate founding funds](02-rosters.md#m.roster_budget) · [Use the bystander profile in the crowd encounter](06-encounters.md#m.crowd_profile)
-
-`m.assistance_moderator_force` · Source pp. 263, 266
-
-<a id="m.campaign_shared_accounting"></a>
-
-#### Distribute campaign administration
-
-**When** — At campaign setup  
-**Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The group plays without a dedicated organizer.
-
-**Choice** — The group may use private objectives or choose a narrative scenario.
-
-**Result** — Each participant handles their own pre- and post-battle bookkeeping and tracks assets held.
-
-**Related rules** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Holding ownership](appendix-a-glossary.md#r.holding_ownership) · [Private objective](appendix-a-glossary.md#t.hidden_assignment)
-
-`m.campaign_shared_accounting` · Source pp. 263
 
 <a id="m.campaign_assistance_roll"></a>
 
@@ -96,16 +70,16 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Result** — Apply only the selected row. Resolve its effect immediately unless the row names a later window.
 
-**outcomes**
+**Founding assistance outcomes by modified 2D6 total**
 
-| Entry | Minimum | Maximum | Outcome | Parameters | Description |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 2 | 2 | remove member | choose role = trainee, line | Remove one chosen trainee or line member. |
-| 2 | 3 | 5 | retry | rule = [Grant an early retry](04-moderated-play.md#m.campaign_assistance_repeat) | Receive nothing now and optionally try again after the next battle. |
-| 3 | 6 | 8 | equipment | budget = 2D6x10 · from = founding list | Select founding-list arms or gear worth up to ten times two dice. |
-| 4 | 9 | 10 | new trainee | hiring fee = 0 · equipment = paid | Add a trainee and pay the usual equipment costs. |
-| 5 | 11 | 12 | training | rule = [Distribute separate assistance experience rolls](04-moderated-play.md#m.assistance_training) | Choose D3+1 members to gain D6 experience each. |
-| 6 | 13 | — | veteran | role = line · equipment max = 150 · xp = 2D6 | Generate a line member with up to 150 currency in kit and 2D6 experience. |
+| Modified total | Founding assistance effect | Parameters |
+| --- | --- | --- |
+| 2 | **Remove member.** Remove one chosen trainee or line member. | choose role = trainee, line |
+| 3–5 | **Retry.** Receive nothing now and optionally try again after the next battle. | rule = [Grant an early retry](04-moderated-play.md#m.campaign_assistance_repeat) |
+| 6–8 | **Equipment.** Select founding-list arms or gear worth up to ten times two dice. | budget = 2D6x10 · from = founding list |
+| 9–10 | **New trainee.** Add a trainee and pay the usual equipment costs. | hiring fee = 0 · equipment = paid |
+| 11–12 | **Training.** Choose D3+1 members to gain D6 experience each. | rule = [Distribute separate assistance experience rolls](04-moderated-play.md#m.assistance_training) |
+| 13+ | **Veteran.** Generate a line member with up to 150 currency in kit and 2D6 experience. | role = line · equipment max = 150 · xp = 2D6 |
 
 
 *Optional rule.*
@@ -125,16 +99,16 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Result** — Apply only the selected row. Resolve its effect immediately unless the row names a later window.
 
-**outcomes**
+**Independent assistance outcomes by modified 2D6 total**
 
-| Entry | Minimum | Maximum | Outcome | Parameters | Description |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 2 | 2 | remove member | roles = trainee, line · roster 109 = line contractor | Remove a trainee or line member of your choice; the configurable roster instead loses a line contractor. |
-| 2 | 3 | 5 | temporary contract | free basic contract = 1 · duration = next battle · round end = [Test the commander to retain a free contractor](04-moderated-play.md#m.assistance_hire_flight) | Take one basic contractor free for the next battle. Each round end the commander must pass a command check or that contractor leaves play. |
-| 3 | 6 | 8 | equipment | budget = 2D6x10 · from = standard market common | Add common standard-market items to reserve up to ten times two dice in value. |
-| 4 | 9 | 10 | new member | ordinary roles = trainee, line · roster 109 = line contractor · kit limit = 60 | Add a free trainee or line member to an ordinary roster, or a line contractor to the configurable roster. Give it up to 60 in kit from its own list. |
-| 5 | 11 | 12 | training | rule = [Distribute separate assistance experience rolls](04-moderated-play.md#m.assistance_training) | Choose D3+1 members to gain D6 experience each. |
-| 6 | 13 | — | weekly contract | roles = specialist contract, unique specialist contract · free = Yes · duration = campaign week | For this campaign week hire one ordinary or unique specialist contractor free. |
+| Modified total | Independent assistance effect | Parameters |
+| --- | --- | --- |
+| 2 | **Remove member.** Remove a trainee or line member of your choice; the configurable roster instead loses a line contractor. | roles = trainee, line · roster 109 = line contractor |
+| 3–5 | **Temporary contract.** Take one basic contractor free for the next battle. Each round end the commander must pass a command check or that contractor leaves play. | free basic contract = 1 · duration = next battle · round end = [Test the commander to retain a free contractor](04-moderated-play.md#m.assistance_hire_flight) |
+| 6–8 | **Equipment.** Add common standard-market items to reserve up to ten times two dice in value. | budget = 2D6x10 · from = standard market common |
+| 9–10 | **New member.** Add a free trainee or line member to an ordinary roster, or a line contractor to the configurable roster. Give it up to 60 in kit from its own list. | ordinary roles = trainee, line · roster 109 = line contractor · kit limit = 60 |
+| 11–12 | **Training.** Choose D3+1 members to gain D6 experience each. | rule = [Distribute separate assistance experience rolls](04-moderated-play.md#m.assistance_training) |
+| 13+ | **Weekly contract.** For this campaign week hire one ordinary or unique specialist contractor free. | roles = specialist contract, unique specialist contract · free = Yes · duration = campaign week |
 
 
 *Optional rule.*
@@ -154,16 +128,16 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Result** — Apply only the selected row. Resolve its effect immediately unless the row names a later window.
 
-**outcomes**
+**Hybrid assistance outcomes by modified 2D6 total**
 
-| Entry | Minimum | Maximum | Outcome | Parameters | Description |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 2 | 2 | remove line | retain kit = Yes | Remove a chosen hybrid line member or ordinary line member. Its equipment may return to reserve. |
-| 2 | 3 | 5 | unreliable gear | founding kit limit = 100 · weapon properties = unstable, reckless | Select up to 100 in founding-list weapons or gear. Every weapon in this award gains instability and indiscriminate targeting if missing. |
-| 3 | 6 | 8 | replace line | retain old kit = Yes · new fee = 0 · new kit = No · optional extra arm = Yes | Remove a hybrid or ordinary line member and bank its kit. You may recruit a free hybrid deputy or ordinary line member without equipment, optionally with an extra arm. |
-| 4 | 9 | 10 | random skill | member count = 1 · groups = primary, secondary | A chosen member gains a random skill from a primary or secondary group. |
-| 5 | 11 | 12 | power access | eligible = hybrid line, ordinary line, hybrid deputy, trainee · powers = 1 · group = primary | Choose a hybrid line member or deputy, or an ordinary line member or trainee. It becomes a power user, chooses one hybrid-group power and gains primary access to that group. |
-| 6 | 13 | — | limited deployment | profile page = 272 · infiltrates = Yes · prebattle roll between = 7, 8 · end round = D3 · maximum battles = 1 | For one battle this week include the page 272 creature with forward deployment. Between setup steps seven and eight roll D3. Remove it during that round’s final phase. Cards, weekly events and similar effects cannot remove it earlier. |
+| Modified total | Hybrid assistance effect | Parameters |
+| --- | --- | --- |
+| 2 | **Remove line.** Remove a chosen hybrid line member or ordinary line member. Its equipment may return to reserve. | retain kit = Yes |
+| 3–5 | **Unreliable gear.** Select up to 100 in founding-list weapons or gear. Every weapon in this award gains instability and indiscriminate targeting if missing. | founding kit limit = 100 · weapon properties = unstable, reckless |
+| 6–8 | **Replace line.** Remove a hybrid or ordinary line member and bank its kit. You may recruit a free hybrid deputy or ordinary line member without equipment, optionally with an extra arm. | retain old kit = Yes · new fee = 0 · new kit = No · optional extra arm = Yes |
+| 9–10 | **Random skill.** A chosen member gains a random skill from a primary or secondary group. | member count = 1 · groups = primary, secondary |
+| 11–12 | **Power access.** Choose a hybrid line member or deputy, or an ordinary line member or trainee. It becomes a power user, chooses one hybrid-group power and gains primary access to that group. | eligible = hybrid line, ordinary line, hybrid deputy, trainee · powers = 1 · group = primary |
+| 13+ | **Limited deployment.** For one battle this week include the page 272 creature with forward deployment. Between setup steps seven and eight roll D3. Remove it during that round’s final phase. Cards, weekly events and similar effects cannot remove it earlier. | profile page = 272 · infiltrates = Yes · prebattle roll between = 7, 8 · end round = D3 · maximum battles = 1 |
 
 
 *Optional rule.*
@@ -183,16 +157,16 @@ The organizer can also build an opposing force for a particular encounter. This 
 
 **Result** — Apply only the selected row. Resolve its effect immediately unless the row names a later window.
 
-**outcomes**
+**Ritual assistance outcomes by modified 2D6 total**
 
-| Entry | Minimum | Maximum | Outcome | Parameters | Description |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 2 | 2 | roster loss | remove random = 1 · grant transformed if absent = Yes | Remove one random roster member. If the side had no transformed creature, also add one. |
-| 2 | 3 | 5 | ritual retry | role = ritual commander · window = this cycle · rerolled pair counts as = 1, 1 | During this cycle the ritual commander may reroll the post-battle ritual. If that option is used, a double counts as double one. |
-| 3 | 6 | 8 | equipment | budget = 2D6x10 · from = founding list | Add items to reserve from the founding list, up to ten times two dice in value. |
-| 4 | 9 | 10 | multiple recruits | rule = [Apply injuries to an entire assistance intake](04-moderated-play.md#m.assistance_extra_recruits) | Add up to three unequipped line members of the correct template role. Each rolls one lasting injury for each recruit beyond the first. |
-| 5 | 11 | 12 | power access | chosen members = 1 · powers = 1 · group = primary | Choose any member to become a power user and select one ritual-group power with primary access. An existing ritual specialist may take a new power skill from that group instead. |
-| 6 | 13 | — | next battle removals | rule = [Resolve the next-battle removal bonus](04-moderated-play.md#m.assistance_removal_reward) | In the next battle, roll on the special reward table each time a member removes an opponent. |
+| Modified total | Ritual assistance effect | Parameters |
+| --- | --- | --- |
+| 2 | **Roster loss.** Remove one random roster member. If the side had no transformed creature, also add one. | remove random = 1 · grant transformed if absent = Yes |
+| 3–5 | **Ritual retry.** During this cycle the ritual commander may reroll the post-battle ritual. If that option is used, a double counts as double one. | role = ritual commander · window = this cycle · rerolled pair counts as = 1, 1 |
+| 6–8 | **Equipment.** Add items to reserve from the founding list, up to ten times two dice in value. | budget = 2D6x10 · from = founding list |
+| 9–10 | **Multiple recruits.** Add up to three unequipped line members of the correct template role. Each rolls one lasting injury for each recruit beyond the first. | rule = [Apply injuries to an entire assistance intake](04-moderated-play.md#m.assistance_extra_recruits) |
+| 11–12 | **Power access.** Choose any member to become a power user and select one ritual-group power with primary access. An existing ritual specialist may take a new power skill from that group instead. | chosen members = 1 · powers = 1 · group = primary |
+| 13+ | **Next battle removals.** In the next battle, roll on the special reward table each time a member removes an opponent. | rule = [Resolve the next-battle removal bonus](04-moderated-play.md#m.assistance_removal_reward) |
 
 
 *Optional rule.*
@@ -287,6 +261,48 @@ The organizer can also build an opposing force for a particular encounter. This 
 **Related rules** — [Award direct-removal experience](03-campaigns.md#m.campaign_experience_direct) · [Apply the ritual assistance table](04-moderated-play.md#m.assistance_table_ritual)
 
 `m.assistance_removal_reward` · Source pp. 265
+
+<a id="m.assistance_moderator_force"></a>
+
+#### Create and activate a moderator-controlled force
+
+**When** — When preparing a moderated encounter, and during its end phase for creatures and bystanders.  
+**Actor** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager)
+
+**Applies when** — The organizer adds an auxiliary force, independent creature or bystander to the encounter.
+
+**Result** — The moderator can introduce optional objectives, events, prepared boards and opponents. Without a moderator, participants can maintain their own records and agree on secondary objectives or a narrative encounter. Build an auxiliary side using an available roster under independent-game rules, using a budget near its opposition or higher for greater difficulty, appropriate skills and list or standard-market gear. For independent creatures the moderator chooses count, placement, profiles, gear and abilities. Optional bystanders use the shared ordinary profile with inexpensive weapons. The moderator controls both creatures and bystanders during the final phase.
+
+| Field | Value |
+| --- | --- |
+| requires assistance roll | No |
+| auxiliary side | standalone roster construction |
+| external creature activation | end phase |
+| bystander activation | end phase |
+
+
+*Optional rule.*
+
+**Related rules** — [Distribute campaign administration](04-moderated-play.md#m.campaign_shared_accounting) · [Allocate founding funds](02-rosters.md#m.roster_budget) · [Use the bystander profile in the crowd encounter](06-encounters.md#m.crowd_profile)
+
+`m.assistance_moderator_force` · Source pp. 263, 266
+
+<a id="m.campaign_shared_accounting"></a>
+
+#### Distribute campaign administration
+
+**When** — At campaign setup  
+**Actor** — [Participant](appendix-a-glossary.md#t.participant)
+
+**Applies when** — The group plays without a dedicated organizer.
+
+**Choice** — The group may use private objectives or choose a narrative scenario.
+
+**Result** — Each participant handles their own pre- and post-battle bookkeeping and tracks assets held.
+
+**Related rules** — [Campaign organizer](appendix-a-glossary.md#t.campaign_manager) · [Holding ownership](appendix-a-glossary.md#r.holding_ownership) · [Private objective](appendix-a-glossary.md#t.hidden_assignment)
+
+`m.campaign_shared_accounting` · Source pp. 263
 
 **Procedures specified elsewhere**
 
@@ -986,32 +1002,14 @@ Activate the newcomer at the start of each end phase, before collective morale t
 
 ## Private secondary objectives
 
-If both sides agree to use private objectives, add two jokers to an ordinary deck. Draw in ascending roster-rating order. Reveal any joker at once, then take two replacement cards in secret. Look up each card by suit and rank below (ace = 1, jack = 11, queen = 12, king = 13). Read its reveal window before deploying. [Deal and lookup](#m.campaign_private_draw)
+1. **Agree.** Both participants must agree to use private objectives and both sides must be eligible. An active partnership normally prevents their use.
+2. **Deal.** Add two distinct jokers to a standard 52-card deck. The lower-rated participant draws first. On equal ratings roll off on D6. Each participant shuffles the remaining deck and draws one private card. Show a joker immediately and replace it with two private draws. Drawing both jokers can give one participant three objectives. [Deal and look up cards by suit and rank](#m.campaign_private_draw "Book page")
+3. **Reveal.** Read each card’s trigger before deploying. Keep the card secret until that trigger. When disclosure is optional, the holder chooses whether to reveal. In the lookup, ace is 1, jack 11, queen 12 and king 13.
+4. **Resolve.** Apply the card’s effect and settle the reward at its stated time. Discard it once resolved unless the entry retains effects or a later reward. Settle each card once. [Resolve a private objective](#m.campaign_private_resolution "Book page")
 
 Revealing an objective can start a task whose reward is settled later. For example, with the two of spades reveal the card on the first objective action in the enemy deployment zone. Tally successful two-slot actions across your crew. Three successes by battle end earn D3 standing, even if three different units each contributed once. The ace of spades instead tracks a streak by a single unit. [Two of spades](#m.private_zone_total) · [Ace of spades](#m.private_zone_streak)
 
 ### Specification
-
-<a id="m.campaign_private_resolution"></a>
-
-#### Resolve a private objective
-
-**When** — At the objective’s specified reveal point  
-**Actor** — [Participant](appendix-a-glossary.md#t.participant)
-
-**Applies when** — The side holds the objective.
-
-**Choice** — The holder decides whether to reveal when an objective expressly makes disclosure optional.
-
-**Result** — Keep the card secret until its own reveal trigger. Resolve its effects and earned rewards, then discard it unless its entry retains effects or a later reward. Do not settle an already discarded card again.
-
-**Exceptions and limits**
-
-- An objective may specify different handling after resolution.
-
-**Related rules** — [Private objective](appendix-a-glossary.md#t.hidden_assignment) · [Deal private objectives](04-moderated-play.md#m.campaign_private_draw)
-
-`m.campaign_private_resolution` · Source pp. 273
 
 <a id="m.campaign_private_draw"></a>
 
@@ -1119,6 +1117,27 @@ Revealing an objective can start a task whose reward is settled later. For examp
 **Related rules** — [Private objective](appendix-a-glossary.md#t.hidden_assignment) · [Roster rating](appendix-a-glossary.md#t.roster_value) · [Campaign partnership](appendix-a-glossary.md#r.campaign_partnership) · [Complete three consecutive actions with one unit](04-moderated-play.md#m.private_zone_streak) · [Accumulate three objective actions across a side](04-moderated-play.md#m.private_zone_total) · [Test an improved item on a random crew member](04-moderated-play.md#m.private_improved_item) · [Destroy doors or damage a selected terrain feature](04-moderated-play.md#m.private_terrain_damage) · [Reach five opposing casualties](04-moderated-play.md#m.private_five_casualties) · [Place a token on a randomly selected opponent](04-moderated-play.md#m.private_place_token) · [Keep opponents away from a nominated site](04-moderated-play.md#m.private_hold_site) · [End the battle with four units in the enemy zone](04-moderated-play.md#m.private_four_in_zone) · [Remove a senior and leave no opposing seniors on the board](04-moderated-play.md#m.private_remove_seniors) · [Cause qualifying falls and count further enemies](04-moderated-play.md#m.private_caused_falls) · [Remove an enemy with an unarmed attack](04-moderated-play.md#m.private_unarmed_removal) · [Remove all opposing trainees or three lowest-value line members](04-moderated-play.md#m.private_clear_trainees) · [Win within the round limit](04-moderated-play.md#m.private_fast_win) · [Remove a randomly selected opposing unit](04-moderated-play.md#m.private_random_enemy) · [Protect a nominated junior and reward its contribution](04-moderated-play.md#m.private_protect_junior) · [Search distinct sites for a hidden objective](04-moderated-play.md#m.private_hidden_object) · [End a successful contact attack before wounding](04-moderated-play.md#m.private_waive_wounds) · [Cause distinct opponents to panic](04-moderated-play.md#m.private_panic_total) · [Reduce opposing hit penalties during the battle](04-moderated-play.md#m.private_exposed_crew) · [Collect currency through a contact action](04-moderated-play.md#m.private_collect_in_contact) · [Remove an opponent under a falling unit](04-moderated-play.md#m.private_falling_recipient) · [Produce a large injury pool containing a removal face](04-moderated-play.md#m.private_injury_pool) · [Remove an enemy outside all enemy witnesses’ sight](04-moderated-play.md#m.private_unwitnessed_removal) · [Fire five qualifying weapons without wounding](04-moderated-play.md#m.private_unsuccessful_volley) · [Shadow a selected enemy until battle end](04-moderated-play.md#m.private_follow_target) · [Collect income for nonfatal casualties on both sides](04-moderated-play.md#m.private_treatment_income) · [Restrict command support and reward participants on victory](04-moderated-play.md#m.private_limited_command) · [Reduce four ratings on a random crew member](04-moderated-play.md#m.private_injured_start) · [Draw reserves in exchange for risking all experience](04-moderated-play.md#m.private_added_reserves) · [Retry supply checks while taking more ranged damage](04-moderated-play.md#m.private_reserve_supply) · [Worsen composure and reward a win](04-moderated-play.md#m.private_reduced_composure) · [Deploy first and concede the opening priority roll](04-moderated-play.md#m.private_opposing_priority) · [Switch control of the first removed line member](04-moderated-play.md#m.private_reverse_line) · [Award each successful finisher once](04-moderated-play.md#m.private_finish_once) · [Disable group activation for the first senior to activate](04-moderated-play.md#m.private_block_group) · [Enter contact with two models and remove all contacted enemies](04-moderated-play.md#m.private_crowded_contact) · [Reward each rallying unit once](04-moderated-play.md#m.private_rally_once) · [Reward distinct units for surviving applicable hazards](04-moderated-play.md#m.private_hazard_once) · [Ignore minor injuries and take higher persistent results](04-moderated-play.md#m.private_ignore_minor) · [Incapacitate or remove four distinct enemies in one round](04-moderated-play.md#m.private_round_casualties) · [Remove an isolated opponent in contact combat](04-moderated-play.md#m.private_isolated_contact) · [Account for at least half of the opposing crew](04-moderated-play.md#m.private_half_absent) · [Observe a high but failed resolve check](04-moderated-play.md#m.private_failed_resolve) · [Complete checks at three distinct nominated sites](04-moderated-play.md#m.private_three_sites) · [Search an opposing contact casualty with a growing modifier](04-moderated-play.md#m.private_cumulative_search) · [Leave every on-board opponent prone](04-moderated-play.md#m.private_all_prone) · [Record the enemy commander and withdraw the recorder](04-moderated-play.md#m.private_record_and_exit) · [Complete three central actions with the nominated carrier](04-moderated-play.md#m.private_centre_counter) · [Pay an opposing side to withdraw a junior unit](04-moderated-play.md#m.private_induce_exit) · [Withdraw the nominated carrier from the opposing zone](04-moderated-play.md#m.private_courier_round) · [Gather three incapacitated units near a marked point](04-moderated-play.md#m.private_three_incapacitated) · [Lose the nominated unit to a contact weapon](04-moderated-play.md#m.private_selected_casualty)
 
 `m.campaign_private_draw` · Source pp. 273, 282
+
+<a id="m.campaign_private_resolution"></a>
+
+#### Resolve a private objective
+
+**When** — At the objective’s specified reveal point  
+**Actor** — [Participant](appendix-a-glossary.md#t.participant)
+
+**Applies when** — The side holds the objective.
+
+**Choice** — The holder decides whether to reveal when an objective expressly makes disclosure optional.
+
+**Result** — Keep the card secret until its own reveal trigger. Resolve its effects and earned rewards, then discard it unless its entry retains effects or a later reward. Do not settle an already discarded card again.
+
+**Exceptions and limits**
+
+- An objective may specify different handling after resolution.
+
+**Related rules** — [Private objective](appendix-a-glossary.md#t.hidden_assignment) · [Deal private objectives](04-moderated-play.md#m.campaign_private_draw)
+
+`m.campaign_private_resolution` · Source pp. 273
 
 <a id="m.private_zone_streak"></a>
 

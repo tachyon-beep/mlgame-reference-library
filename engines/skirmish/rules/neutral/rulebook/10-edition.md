@@ -6,10 +6,14 @@ This book follows **revision 7.03 of the supplied compilation, dated 26 November
 
 ## Choosing the applicable rule
 
-1. For a game using this compilation’s current rules, select the format, campaign if any, and encounter from Chapters I–VIII. Follow the conditions and exceptions in their rule entries. An addition to the compilation, such as a campaign or a card pack, applies only in games that use it.
-2. For an earlier campaign or boxed encounter, select the corresponding procedures in [Chapter IX](09-historical.md). Page 434 identifies this material as superseded. Revision 4.27 restored it to the document after 4.24 removed it. Its inclusion preserves access to the earlier format.
-3. Keep explicit cross-references narrow. For example, page 26 restricts a [wall-scaling action](01-battle.md#m.scenario_scale_wall) to the historical encounter on page 466. That reference tells you where the action applies. It does not give every unit a new movement option.
-4. Use the cited page body for the actual roll, value or exception. For example, 3.13 reports a change to the falling tables, but gives neither the thresholds nor the old values. Use [the battle procedures](01-battle.md) for this edition. Reconstructing play under an earlier revision may require a copy of that revision.
+| Game format | Where to begin | How to apply the rules |
+| --- | --- | --- |
+| Current within compilation 7.03 | [Battle](01-battle.md "Book page") · [Campaigns](03-campaigns.md "Book page") · [Encounters](06-encounters.md "Book page") | Use Chapters I–VIII. Choose the format, campaign if any, and encounter. Apply additions such as campaigns and card packs only when the game uses them. |
+| Historical campaign or boxed encounter | [Historical procedures](09-historical.md "Book page") | Use Chapter IX. Source p. 434 identifies these procedures as superseded. Revision 4.27 restored the material removed in 4.24. |
+
+**Check the scope of a cross-reference.** Source p. 26 restricts the [wall-scaling action](01-battle.md#m.scenario_scale_wall "Book page") to the historical encounter on Source p. 466.
+
+**Check the underlying rule.** Revision 3.13 records a change to the falling tables. Use the [battle procedures](01-battle.md#topic-27 "Book page") for the thresholds in this edition. Reconstructing the earlier values may require an earlier compilation.
 
 ## Source and page references
 
@@ -23,12 +27,19 @@ This book follows **revision 7.03 of the supplied compilation, dated 26 November
 
 Every numbered entry on p. 490 appears below, in the source’s newest-first order. These are neutral summaries of the changes the editors recorded. Use them to locate the affected subject. The register supplies no independent play procedure.
 
-| Revision | Recorded change |
+| Source revision | Recorded change |
 | --- | --- |
 | 7.03 | Added encounters from two supplements and a section on independent creatures. |
 | 7.02 | Added the crisis campaign framework, initially without its encounters, plus new campaign favours and hazards. |
 | 7.01 | A new compiler took over and reorganized the material. Added a roster family, two corruption variants, a named recruit and cards for two roster families. Updated equipment and market entries, hired units and support staff. Renamed an existing roster family. |
-| Handover | The unnumbered divider marks the change of compiler between 6.02 and 7.01. |
+
+
+### Compiler handover
+
+The unnumbered divider marks the change of compiler between 6.02 and 7.01.
+
+| Source revision | Recorded change |
+| --- | --- |
 | 6.02 | Added cards for the weaker side and for a particular roster family. |
 | 6.01 | Added individual hired-unit profiles. |
 | 6.00 | Added support staff, an illicit market, equipment, companion creatures, heavy recruits and a weapon reference chart. |
