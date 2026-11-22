@@ -1,4 +1,4 @@
-import {Board,arenaLabel,actionLabel,injuryFace,showReferenceCheckpoint} from "./board.js";
+import {Board,arenaLabel,actionLabel,injuryFace,showReferenceCheckpoint,opponentMenuOrder} from "./board.js";
 
 const $ = id => document.getElementById(id);
 const board = new Board($("board"));
@@ -1770,7 +1770,7 @@ async function initialize(){
       if(openingStudy)addPairedOpenings(openingStudy);
     }
     showReferenceCheckpoint($("reference-checkpoint"),policies.reference.checkpoint);
-    $("opponent").replaceChildren(...policies.opponents.map(o=>{
+    $("opponent").replaceChildren(...opponentMenuOrder(policies).map(o=>{
       const option=document.createElement("option");option.value=o.id;option.textContent=o.label;return option;
     }));
     $("opponent").disabled=!policies.opponents.length;

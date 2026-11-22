@@ -418,3 +418,10 @@ export function showReferenceCheckpoint(element, checkpoint){
     " · model "+checkpoint.model_sha256.slice(0,12);
   element.title="File SHA-256: "+checkpoint.file_sha256+" · Model SHA-256: "+checkpoint.model_sha256;
 }
+
+export function opponentMenuOrder(catalog){
+  if(catalog.study?.kind !== "training_stages") return catalog.opponents;
+  // Keep custom opponents without a measured training age in their supplied order.
+  return [...catalog.opponents].sort((a,b) =>
+    (a.training_games ?? Number.MAX_SAFE_INTEGER) - (b.training_games ?? Number.MAX_SAFE_INTEGER));
+}

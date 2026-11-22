@@ -19,6 +19,9 @@ For the current three-checkpoint demo run ``python3 demo.py --lineup training-st
 in the extracted Gym ZIP. A launcher in another directory can pass the absolute
 path to demo.py; the preset locates both checkpoints beside the script.
 The explicit command and preset produced byte-identical matched-series data.
+The arena and Match series menus list measured stages in training order.
+For a short sample, compare Initial and Halfway at seed 529603781. Each
+opponent drew both deployments, despite their different held-out win rates.
 The publishing workflow for wiki checkpoint 04312a3 also completed successfully.
 
 Earlier pause at John's request — 22 November, about 2:33 am Sydney

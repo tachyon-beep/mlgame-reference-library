@@ -19,6 +19,8 @@ async function run(base) {
     const ids = await opponent.locator("option").evaluateAll(options => options.map(option => option.value));
     const extras = ids.filter(id => !expected.some(([known]) => id === known));
     assert.equal(extras.length, 1, "Run with exactly one additional unmeasured opponent");
+    const ordered = [...expected.map(([id]) => id), ...extras];
+    assert.deepEqual(ids, ordered);
     for (const side of ["0", "1"]) {
       await referenceSide.selectOption(side);
       for (const [id, stage, age] of expected) {
@@ -43,6 +45,12 @@ async function run(base) {
       assert.deepEqual(await page.locator(".records span").allInnerTexts(), ["— W", "— D", "— L"]);
       assert.match(await page.locator("#sample").innerText(), /Use Match series to measure this pairing/);
       assert.doesNotMatch(await page.locator("#learner-provenance").innerText(), /training games/);
+    }
+    await page.getByRole("link", {name:"Match series"}).click();
+    for (const label of ["First opponent", "Second opponent"]) {
+      const menu = page.getByLabel(label);
+      await menu.locator("option").first().waitFor({state:"attached"});
+      assert.deepEqual(await menu.locator("option").evaluateAll(options => options.map(o => o.value)), ordered);
     }
     console.log("Verified all three stage benchmarks, checkpoint ages and unmeasured opponent from both deployments.");
   } finally {

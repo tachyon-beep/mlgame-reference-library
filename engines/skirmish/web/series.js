@@ -1,4 +1,4 @@
-import {actionLabel,showReferenceCheckpoint} from "./board.js";
+import {actionLabel,showReferenceCheckpoint,opponentMenuOrder} from "./board.js";
 
 const $=id=>document.getElementById(id);
 const storageKey="underhive.match-series.v1";
@@ -401,7 +401,7 @@ async function initialize(){
         " policy. Each seed plays four live games against "+catalog.reference.label+", with each setting taking both sides of the arena.";
     }
     for(const [index,id] of ["opponent-one","opponent-two"].entries()){
-      $(id).replaceChildren(...data.opponents.map(p=>new Option(p.label,p.id)));
+      $(id).replaceChildren(...opponentMenuOrder(data).map(p=>new Option(p.label,p.id)));
       $(id).value=named.length>=2?named[index]:data.opponents[index===0?0:data.opponents.length-1].id;
     }
     $("progress").textContent="Ready to run.";restoreSeries();controls();
