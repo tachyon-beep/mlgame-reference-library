@@ -1,5 +1,6 @@
 """Build the Markdown edition from the neutral rule collections and editorial discussions."""
 
+from html import escape
 from pathlib import Path
 import argparse
 import csv
@@ -756,7 +757,7 @@ def render(output_directory):
         for key in sorted(encounter_names)
     )
     parts = [
-        "Find the agreed encounter by name. Complete its numbered setup steps. During play, use each procedure when its trigger occurs. Check the stopping condition at the stated time, then determine the winner and settle any campaign awards.",
+        "Find the agreed encounter by name. The finder gives Book pages. Complete its numbered setup steps. During play, use each procedure when its trigger occurs. Check the stopping condition at the stated time, then determine the winner and settle any campaign awards.",
         f'<nav class="topics" aria-label="Encounters by name">{finder}</nav>',
     ]
 
@@ -878,7 +879,7 @@ def render(output_directory):
 
     parts = [
         b["purpose"],
-        'To reproduce the result, set up both crews, then follow the [fixed replay](#fixed-replay "Book page"). '
+        'To reproduce the result, set up both crews, [deploy them](#deployment "Book page"), then follow the [fixed replay](#fixed-replay "Book page"). '
         'For a fresh game with the same position, use the [play sequence](#play-sequence "Book page") with your own choices and rolls.',
         "## Set up the crews",
         setup["rosters"],
@@ -941,9 +942,16 @@ def render(output_directory):
     for r in b["boundary_checks"]:
         parts += [r["given"] + " " + r["expected"] + " " + rulings(r["refs"])]
     parts += [anchor("play-sequence"), "## Play sequence",
-              "Use these steps in order for a fresh game. Consult the rulings when a decision or check arises."]
+              "Use these steps in order for a fresh game. The numbers beside the rulings give their Book pages."]
     for i, r in enumerate(b["procedure"], 1):
-        parts += [f"### {i}. {r['instruction']}", rulings(r["refs"])]
+        links = " · ".join(
+            f'<a href="{chapter_filename(paths[rule])}#{rule}">{escape(labels[rule])}</a>'
+            for rule in r["refs"]
+        )
+        parts += [
+            '<section class="play-step">', f"### {i}. {r['instruction']}",
+            f'<nav class="topics" aria-label="Rulings for step {i}">{links}</nav>', "</section>",
+        ]
     extra_refs = sorted({rule for step in b["worked_play"] for rule in step["refs"]} -
                         {rule for step in b["procedure"] for rule in step["refs"]})
     if extra_refs:

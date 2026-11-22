@@ -4,7 +4,7 @@
 
 A playable instance of the board-presence scenario. Coordinates, decisions and dice below are original example inputs. Use the cited procedures with other legal choices and fresh rolls to play another battle.
 
-To reproduce the result, set up both crews, then follow the [fixed replay](#fixed-replay "Book page"). For a fresh game with the same position, use the [play sequence](#play-sequence "Book page") with your own choices and rolls.
+To reproduce the result, set up both crews, [deploy them](#deployment "Book page"), then follow the [fixed replay](#fixed-replay "Book page"). For a fresh game with the same position, use the [play sequence](#play-sequence "Book page") with your own choices and rolls.
 
 ## Set up the crews
 
@@ -171,39 +171,71 @@ Two units oppose an ability; an eligible responder ties the user’s successful 
 
 ## Play sequence
 
-Use these steps in order for a fresh game. Consult the rulings when a decision or check arises.
+Use these steps in order for a fresh game. The numbers beside the rulings give their Book pages.
+
+<section class="play-step">
 
 ### 1. Assemble two equally valued crews and deploy them.
 
-[Set up the board-presence scenario](06-encounters.md#m.presence_setup "Book page") · [Set up the open board](06-encounters.md#m.terrain_open_board "Book page") · [Place default containers](06-encounters.md#m.default_containers "Book page") · [Choose a crew](06-encounters.md#m.crew_choose "Book page") · [Build the tactical deck](06-encounters.md#m.card_deck "Book page") · [Allocate tactical cards](06-encounters.md#m.card_hand "Book page") · [Deploy on opposite halves](06-encounters.md#m.deploy_halves "Book page")
+<nav class="topics" aria-label="Rulings for step 1"><a href="06-encounters.md#m.presence_setup">Set up the board-presence scenario</a> · <a href="06-encounters.md#m.terrain_open_board">Set up the open board</a> · <a href="06-encounters.md#m.default_containers">Place default containers</a> · <a href="06-encounters.md#m.crew_choose">Choose a crew</a> · <a href="06-encounters.md#m.card_deck">Build the tactical deck</a> · <a href="06-encounters.md#m.card_hand">Allocate tactical cards</a> · <a href="06-encounters.md#m.deploy_halves">Deploy on opposite halves</a></nav>
+
+</section>
+
+<section class="play-step">
 
 ### 2. Roll for first side and mark every unit on the board ready.
 
-[Advance the round](01-battle.md#m.round_order "Book page") · [Determine first side](01-battle.md#m.priority_duel "Book page") · [Restore activation eligibility](01-battle.md#m.ready_board "Book page")
+<nav class="topics" aria-label="Rulings for step 2"><a href="01-battle.md#m.round_order">Advance the round</a> · <a href="01-battle.md#m.priority_duel">Determine first side</a> · <a href="01-battle.md#m.ready_board">Restore activation eligibility</a></nav>
+
+</section>
+
+<section class="play-step">
 
 ### 3. Before any unit activates, resolve flight for sides whose morale failed.
 
-[Test collective morale](01-battle.md#m.side_morale_test "Book page") · [Resolve individual flight](01-battle.md#m.flight_checks "Book page") · [Pass flight checks by example](01-battle.md#m.flight_command "Book page")
+<nav class="topics" aria-label="Rulings for step 3"><a href="01-battle.md#m.side_morale_test">Test collective morale</a> · <a href="01-battle.md#m.flight_checks">Resolve individual flight</a> · <a href="01-battle.md#m.flight_command">Pass flight checks by example</a></nav>
+
+</section>
+
+<section class="play-step">
 
 ### 4. Alternate units. Spend their available slots and obey their posture.
 
-[Select and spend an activation](01-battle.md#m.alternate "Book page") · [Spend the activation allowance](01-battle.md#m.action_budget "Book page") · [Set facing](01-battle.md#m.turn_facing "Book page") · [Move along a path](01-battle.md#m.ordinary_move "Book page") · [Measure a distance](01-battle.md#m.distance "Book page") · [Keep clearance from enemies](01-battle.md#m.enemy_spacing "Book page") · [Stand from suppression](01-battle.md#m.suppressed_stand "Book page") · [Move while prone](01-battle.md#m.prone_crawl "Book page") · [Attack while suppressed](01-battle.md#m.suppressed_fire "Book page")
+<nav class="topics" aria-label="Rulings for step 4"><a href="01-battle.md#m.alternate">Select and spend an activation</a> · <a href="01-battle.md#m.action_budget">Spend the activation allowance</a> · <a href="01-battle.md#m.turn_facing">Set facing</a> · <a href="01-battle.md#m.ordinary_move">Move along a path</a> · <a href="01-battle.md#m.distance">Measure a distance</a> · <a href="01-battle.md#m.enemy_spacing">Keep clearance from enemies</a> · <a href="01-battle.md#m.suppressed_stand">Stand from suppression</a> · <a href="01-battle.md#m.prone_crawl">Move while prone</a> · <a href="01-battle.md#m.suppressed_fire">Attack while suppressed</a></nav>
+
+</section>
+
+<section class="play-step">
 
 ### 5. Declare a target, apply visibility and range, resolve supply, hit and protection; record injury and local panic.
 
-[Declare an ordinary ranged attack](01-battle.md#m.shot_declare "Book page") · [Determine visibility](01-battle.md#m.shot_sight "Book page") · [Classify three-dimensional cover](01-battle.md#m.shot_cover "Book page") · [Exclude a prone unit in cover](01-battle.md#m.shot_hidden "Book page") · [Select the target by priority](01-battle.md#m.shot_priority "Book page") · [Determine range band](01-battle.md#m.shot_range "Book page") · [Prepare an aimed shot](01-battle.md#m.shot_aim "Book page") · [Check an ordinary ranged hit](01-battle.md#m.shot_roll "Book page") · [Check an otherwise impossible ranged hit](01-battle.md#m.shot_unlikely "Book page") · [Roll the supply die](01-battle.md#m.shot_supply "Book page") · [Test item supply](01-battle.md#m.supply_check "Book page") · [Restore supply without testing](01-battle.md#m.automatic_reload "Book page") · [Resolve an intervening recipient](01-battle.md#m.shot_stray "Book page") · [Suppress an upright free unit](01-battle.md#m.shot_pin "Book page") · [Compare impact strength and resistance](01-battle.md#m.impact_wound "Book page") · [Resolve one protection check](01-battle.md#m.impact_save "Book page") · [Apply numeric damage](01-battle.md#m.impact_damage "Book page") · [Resolve each injury face](01-battle.md#m.injury_outcome "Book page") · [Test individual morale after a nearby casualty](01-battle.md#m.panic_nearby "Book page") · [Interrupt for newly acquired panic](01-battle.md#m.panic_trigger "Book page")
+<nav class="topics" aria-label="Rulings for step 5"><a href="01-battle.md#m.shot_declare">Declare an ordinary ranged attack</a> · <a href="01-battle.md#m.shot_sight">Determine visibility</a> · <a href="01-battle.md#m.shot_cover">Classify three-dimensional cover</a> · <a href="01-battle.md#m.shot_hidden">Exclude a prone unit in cover</a> · <a href="01-battle.md#m.shot_priority">Select the target by priority</a> · <a href="01-battle.md#m.shot_range">Determine range band</a> · <a href="01-battle.md#m.shot_aim">Prepare an aimed shot</a> · <a href="01-battle.md#m.shot_roll">Check an ordinary ranged hit</a> · <a href="01-battle.md#m.shot_unlikely">Check an otherwise impossible ranged hit</a> · <a href="01-battle.md#m.shot_supply">Roll the supply die</a> · <a href="01-battle.md#m.supply_check">Test item supply</a> · <a href="01-battle.md#m.automatic_reload">Restore supply without testing</a> · <a href="01-battle.md#m.shot_stray">Resolve an intervening recipient</a> · <a href="01-battle.md#m.shot_pin">Suppress an upright free unit</a> · <a href="01-battle.md#m.impact_wound">Compare impact strength and resistance</a> · <a href="01-battle.md#m.impact_save">Resolve one protection check</a> · <a href="01-battle.md#m.impact_damage">Apply numeric damage</a> · <a href="01-battle.md#m.injury_outcome">Resolve each injury face</a> · <a href="01-battle.md#m.panic_nearby">Test individual morale after a nearby casualty</a> · <a href="01-battle.md#m.panic_trigger">Interrupt for newly acquired panic</a></nav>
+
+</section>
+
+<section class="play-step">
 
 ### 6. For an engagement use attack allocation and permit each eligible remaining opponent to respond.
 
-[Close into contact](01-battle.md#m.charge_in "Book page") · [Stand on enemy contact](01-battle.md#m.suppressed_contact "Book page") · [Select contact attacks](01-battle.md#m.contact_select "Book page") · [Allocate attack dice](01-battle.md#m.contact_dice "Book page") · [Resolve a contact hit](01-battle.md#m.contact_hit "Book page") · [Return contact attacks](01-battle.md#m.contact_reaction "Book page") · [Take a free contact follow-up](01-battle.md#m.contact_followup "Book page") · [Remove an incapacitated opponent](01-battle.md#m.finish_injured "Book page") · [Attempt withdrawal from contact](01-battle.md#m.break_contact "Book page")
+<nav class="topics" aria-label="Rulings for step 6"><a href="01-battle.md#m.charge_in">Close into contact</a> · <a href="01-battle.md#m.suppressed_contact">Stand on enemy contact</a> · <a href="01-battle.md#m.contact_select">Select contact attacks</a> · <a href="01-battle.md#m.contact_dice">Allocate attack dice</a> · <a href="01-battle.md#m.contact_hit">Resolve a contact hit</a> · <a href="01-battle.md#m.contact_reaction">Return contact attacks</a> · <a href="01-battle.md#m.contact_followup">Take a free contact follow-up</a> · <a href="01-battle.md#m.finish_injured">Remove an incapacitated opponent</a> · <a href="01-battle.md#m.break_contact">Attempt withdrawal from contact</a></nav>
+
+</section>
+
+<section class="play-step">
 
 ### 7. Test collective morale before recovery. Resolve rally after recovery.
 
-[Test collective morale](01-battle.md#m.side_morale_test "Book page") · [Roll for end-of-round recovery](01-battle.md#m.recovery_roll "Book page") · [Assist a nearby recovery](01-battle.md#m.recovery_assist "Book page") · [Apply the selected recovery face](01-battle.md#m.recovery_outcome "Book page") · [Rally an individual unit](01-battle.md#m.panic_rally "Book page")
+<nav class="topics" aria-label="Rulings for step 7"><a href="01-battle.md#m.side_morale_test">Test collective morale</a> · <a href="01-battle.md#m.recovery_roll">Roll for end-of-round recovery</a> · <a href="01-battle.md#m.recovery_assist">Assist a nearby recovery</a> · <a href="01-battle.md#m.recovery_outcome">Apply the selected recovery face</a> · <a href="01-battle.md#m.panic_rally">Rally an individual unit</a></nav>
+
+</section>
+
+<section class="play-step">
 
 ### 8. Apply objective points when departures occur. After closure test presence, then repeat or decide the result.
 
-[Credit ranked enemy departures](06-encounters.md#m.presence_points "Book page") · [Test for an empty side](06-encounters.md#m.presence_end "Book page") · [Determine the survivor result](06-encounters.md#m.presence_result "Book page")
+<nav class="topics" aria-label="Rulings for step 8"><a href="06-encounters.md#m.presence_points">Credit ranked enemy departures</a> · <a href="06-encounters.md#m.presence_end">Test for an empty side</a> · <a href="06-encounters.md#m.presence_result">Determine the survivor result</a></nav>
+
+</section>
 
 **Additional rulings used in the fixed replay**
 
