@@ -65,3 +65,38 @@ All three fights drew at round 18, after 121, 103 and 122 decisions. The
 downloaded browser replays matched the evaluation action by action. A full
 one-worker repeat reproduced the two-worker ledger and both result files
 byte for byte across 1,265,003 decisions.
+
+What can a presenter see in four seeds?
+--------------------------------------
+
+The default Match series plays four consecutive seeds, eight games per
+opponent. Across 512 disjoint four-seed series, Halfway won more games
+than Initial in 253, or 49.4%. The pair tied in 219 and Initial won more
+in 40. At the same series length, Final beat Initial on outright win
+count in 356 of 512 series (69.5%).
+
+==================  ============  ===========  ====  ============
+Later vs earlier    Seeds/series  Later ahead  Tied  Later behind
+==================  ============  ===========  ====  ============
+Halfway vs Initial  4             253          219   40
+Final vs Halfway    4             249          164   99
+Final vs Initial    4             356          141   15
+Halfway vs Initial  16            111          13    4
+Final vs Halfway    16            93           13    22
+Final vs Initial    16            123          2     3
+==================  ============  ===========  ====  ============
+
+These descriptive counts reuse the 2,048 registered seeds. Each row partitions
+the same range in order from seed 3678500000, keeping both deployments.
+There are 512 four-seed series or 128 sixteen-seed series per comparison.
+A tie counts equal outright wins even when draw counts differ. For a
+short presentation, Initial versus Final exposed the difference more
+often in these fixtures. The larger paired study above measures difficulty.
+
+Try the first four seeds with Initial and Halfway. The live viewer reproduced
+all 16 recorded games. Initial drew eight. Halfway won one, drew six and lost
+one. Both scored four points if each draw earns half a point.
+
+Recalculate all six rows with Python's standard library::
+
+    python3 experiments/external_gym/training_stages/short_series.py
