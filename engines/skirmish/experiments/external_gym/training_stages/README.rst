@@ -66,6 +66,16 @@ downloaded browser replays matched the evaluation action by action. A full
 one-worker repeat reproduced the two-worker ledger and both result files
 byte for byte across 1,265,003 decisions.
 
+Playing Halfway through the public Gym
+--------------------------------------
+
+The rollout command accepts the opposing pack and key. The standard learner
+checkpoint remains the player. With Reference west, this example ends with
+a player return of −1 after 54 learner decisions. The
+``opponent_checkpoint.model_sha256`` field identifies the opposing weights::
+
+    python3 -m experiments.external_gym.rollout --seed 3678500002 --side 0 --opponent-checkpoint experiments/external_gym/training_stages/results/midpoint.json --opponent-key 516101:trained
+
 What can a presenter see in four seeds?
 --------------------------------------
 

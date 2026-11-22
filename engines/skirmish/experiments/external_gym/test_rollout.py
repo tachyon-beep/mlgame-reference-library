@@ -1,5 +1,6 @@
 import contextlib
 import io
+import importlib.util
 import json
 import sys
 import tempfile
@@ -83,3 +84,19 @@ class ObservationReportTests(unittest.TestCase):
         new = describe_actions(observation, [0.4, 0.6], 0, identity)
         self.assertEqual(new, old.replace("Keep die 1", "Keep die 1 · rolled 6 (out of action)")
                                  .replace("Keep die 2", "Keep die 2 · rolled 3 (seriously injured)"))
+
+
+class OpponentCheckpointRolloutTests(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("gymnasium"), "requires Gymnasium")
+    def test_midpoint_opposes_the_trained_player(self):
+        pack = Path(__file__).parent / "training_stages/results/midpoint.json"
+        args = ["rollout", "--side", "1", "--seed", "191961521175616",
+                "--opponent-checkpoint", str(pack), "--opponent-key", "516101:trained"]
+        with patch.object(sys, "argv", args), contextlib.redirect_stdout(io.StringIO()) as text:
+            main()
+        result = json.loads(text.getvalue())
+        self.assertEqual(result["model_sha256"], "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3")
+        self.assertEqual(result["opponent_checkpoint"]["model_sha256"], "423f20dd2305b3557ced36fcc8bddca992186e940d043e86ab9b65a44750717f")
+        self.assertEqual((result["learner_decisions"], result["episode_return"]), (31, 1))
+        self.assertTrue(result["terminated"])
+        self.assertFalse(result["truncated"])

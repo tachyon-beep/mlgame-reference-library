@@ -72,7 +72,10 @@ def main():
     parser.add_argument("--seed", type=int, default=4321)
     parser.add_argument("--side", type=int, choices=(0, 1), default=0)
     parser.add_argument("--arena", default="demo")
-    parser.add_argument("--opponent", default="reference")
+    opponents = parser.add_mutually_exclusive_group()
+    opponents.add_argument("--opponent", help="Named opponent (default: reference)")
+    opponents.add_argument("--opponent-checkpoint", type=Path, help="Load the opposing team from a local pack")
+    parser.add_argument("--opponent-key", help="Select a model from --opponent-checkpoint")
     parser.add_argument(
         "--observation", type=Path, help="Inspect raw features and action_mask JSON; requires only NumPy"
     )
@@ -82,6 +85,10 @@ def main():
         "--export-opening", type=Path, help="Write the opening Gymnasium observation as portable JSON"
     )
     args = parser.parse_args()
+    if args.opponent_key is not None and args.opponent_checkpoint is None:
+        parser.error("--opponent-key requires --opponent-checkpoint")
+    if args.observation and args.opponent_checkpoint:
+        parser.error("--opponent-checkpoint applies to a live rollout")
     if args.show_actions and not args.observation:
         parser.error("--show-actions requires --observation")
     actor = load_actor(args.checkpoint, args.replica, args.stage, expected_sha256=args.expected_sha256)
@@ -108,14 +115,19 @@ def main():
         return
     import gymnasium as gym
 
+    opponent = args.opponent
+    if opponent is None and args.opponent_checkpoint is None:
+        opponent = "reference"
     with gym.make(
         "gymnasium_env:Underhive/StandOff-v0",
         rules_version=5,
-        opponent=args.opponent,
+        opponent=opponent,
+        opponent_checkpoint=args.opponent_checkpoint,
+        opponent_key=args.opponent_key,
         arena=args.arena,
         side=args.side,
     ) as env:
-        obs, _ = env.reset(seed=args.seed)
+        obs, info = env.reset(seed=args.seed)
         if args.export_opening:
             args.export_opening.write_text(json.dumps({k: v.tolist() for k, v in obs.items()}) + "\n")
         decisions = 0
@@ -134,7 +146,8 @@ def main():
                 "seed": args.seed,
                 "arena": args.arena,
                 "side": args.side,
-                "opponent": args.opponent,
+                "opponent": info["opponent"],
+                **({"opponent_checkpoint": info["checkpoint"]} if "checkpoint" in info else {}),
                 "learner_decisions": decisions,
                 "episode_return": reward_sum,
                 "terminated": terminated,

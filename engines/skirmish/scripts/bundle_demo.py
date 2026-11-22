@@ -342,6 +342,12 @@ five Veteran settings use scale_0, scale_25, scale_50, scale_75 or scale_100.
 
     python3 -m experiments.external_gym.rollout --replica 516101 --stage trained --seed 28088854854744 --side 0 --opponent scale_25
 
+To replay the Halfway opponent from --lineup training-stages, supply the
+opposing model's pack and key separately from the player. The JSON names
+both models; episode_return is from the player's side.
+
+    python3 -m experiments.external_gym.rollout --seed 3678500002 --side 0 --opponent-checkpoint experiments/external_gym/training_stages/results/midpoint.json --opponent-key 516101:trained
+
 To inspect a decision from the viewer, use Inspect decision → Save observation.
 Pass the downloaded filename to the scorer. Each row names one legal action
 with its checkpoint probability. The arrow marks a fresh sample.
