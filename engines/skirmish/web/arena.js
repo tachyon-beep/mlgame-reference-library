@@ -380,7 +380,11 @@ $("live-prediction-action").onchange=e=>{
   if(!canPredictLive(menu))return;
   const action=menu.find(a=>actionKey(a)===e.target.value);
   livePrediction=action?{id:match.id,index:match.index,choice:actionKey(action)}:null;
+  if(atSeriesPrediction())history.replaceState({...history.state,seriesPick:livePrediction?.choice??null},"");
 };
+function atSeriesPrediction(){
+  return linkedDecision?.before&&match.id===linkedDecision.matchId&&match.index===linkedDecision.number&&match.index===head();
+}
 function updatePrediction(frame,menu){
   const preset=watchingPredictionMatch(),picker=$("prediction-picker"),select=$("prediction-action");
   picker.hidden=!(atGuidedPrediction()&&menu?.length&&!match.running&&!busy&&!starting&&!momentSearch);
@@ -478,9 +482,10 @@ function controls(){
   $("fresh-setup").hidden=!seriesBinding?.error;
   const link=$("linked-decision");
   link.hidden=!linkedDecision||setupSide()!==linkedDecision.side||$("opponent").value!==linkedDecision.opponent||$("seed-input").value!==linkedDecision.seed||
-    (watchingPredictionMatch()&&match.index>=1&&match.index<=2);
+    (watchingPredictionMatch()&&match.index>=linkedDecision.number&&match.index<=linkedDecision.number+1);
   if(!link.hidden){
-    link.textContent=momentSearch?.linked?"Pause fast-forward":"Play to decision "+linkedDecision.number;
+    link.textContent=momentSearch?.linked?"Pause fast-forward":linkedDecision.before?
+      "Pause before decision "+linkedDecision.before:"Play to decision "+linkedDecision.number;
     link.disabled=starting||(momentSearch?.linked?momentSearch.cancelled:busy);
   }
   $("reuse-seed").disabled=match.seed==null||starting;
@@ -1295,6 +1300,19 @@ async function findMoment(linked=null){
   const progress=$("moment-progress");
   const wanted=(frame,index)=>linked?index===linked.number:isMoment(frame,type);
   function inspect(index){
+    if(linked?.before){
+      if(current().state.done){
+        showError("This battle ended before decision "+linked.before+".");return;
+      }
+      linked.matchId=match.id;
+      const choice=history.state?.seriesPick;
+      if(choice&&current().nextLegal?.some(action=>actionKey(action)===choice))
+        livePrediction={id:match.id,index,choice};
+      $("decisions").open=false;
+      progress.textContent="Paused before decision "+linked.before+". Choose a legal action, then press Step.";
+      render(false);
+      return;
+    }
     const ev=match.frames[index].event;
     if(linked&&(linked.choice&&JSON.stringify([ev.fighter,ev.kind,ev.target])!==linked.choice||
       linked.event&&ev.text!==linked.event)){
@@ -1422,7 +1440,7 @@ async function start(autoplay=true,next=null){
       $("opponent").value=opponent;$("seed-input").value="";
       $("seed-help").textContent="Reuse a seed to compare policies from the same opening.";
       const url=new URL(location.href);
-      for(const key of ["seed","decision","choice","event","series_identity","predict"])url.searchParams.delete(key);
+      for(const key of ["seed","decision","before","choice","event","series_identity","predict"])url.searchParams.delete(key);
       url.searchParams.set("opponent",opponent);url.searchParams.set("reference_side",seatSelect.value);
       history.replaceState(null,"",url);updateBenchmark();
     }
@@ -1686,6 +1704,7 @@ async function playLinkedDecision(){
   }finally{starting=false;controls()}
   if($("linked-decision").hidden)return;
   if(!match.id||match.expired||match.id===link.expiredMatch||match.opponent!==link.opponent||
+    (link.before&&head()>link.number)||
     String(match.seed)!==link.seed||match.referenceSide!==link.side){
     const id=await start(false);
     if(!id||id!==match.id)return;
@@ -1783,10 +1802,16 @@ async function initialize(){
     if(opponentById(setup.get("opponent")))$("opponent").value=setup.get("opponent");
     const seed=setup.get("seed");
     if(seed!==null&&validSeed(seed))$("seed-input").value=seed;
-    if(setup.has("series_identity")||setup.has("decision")){
+    const before=setup.has("before");
+    if(setup.has("series_identity")||setup.has("decision")||before){
       seriesBinding={identity:setup.get("series_identity")};
       const jump=setup.has("decision"),number=Number(setup.get("decision")),choice=setup.get("choice"),event=setup.get("event");
-      if(!validSeed(seed)||String(Number(seed))!==seed||!setup.get("opponent")||
+      const beforeNumber=Number(setup.get("before"));
+      const predictionKeys=["before","opponent","seed","reference_side","series_identity"];
+      if(before&&(setup.size!==predictionKeys.length||predictionKeys.some(key=>setup.getAll(key).length!==1)||
+          !/^[1-9]\d*$/.test(setup.get("before"))||!Number.isSafeInteger(beforeNumber)||beforeNumber>512||
+          !/^[a-f0-9]{64}$/.test(seriesBinding.identity))||
+        !validSeed(seed)||String(Number(seed))!==seed||!setup.get("opponent")||
         !["0","1"].includes(setup.get("reference_side"))||(jump&&(!/^[1-9]\d*$/.test(setup.get("decision"))||
           !Number.isSafeInteger(number)||number>512||(!choice&&!event)))){
         seriesBinding.error="Invalid game link. Reopen the original fixture or decision link.";
@@ -1794,6 +1819,10 @@ async function initialize(){
         seriesBinding.error="The installed checkpoints or rules differ from this game. Start the viewer with the original lineup and checkpoint options, then reopen this link.";
       }else if(!opponentById(setup.get("opponent"))){
         seriesBinding.error="Invalid opponent for this lineup. Reopen the original fixture or decision link.";
+      }else if(before){
+        seatSelect.value=String(sharedSide);
+        linkedDecision={before:beforeNumber,number:beforeNumber-1,opponent:setup.get("opponent"),side:sharedSide,seed};
+        $("seed-help").textContent="This link recreates the seeded live position on each visit. Refresh keeps your prediction.";
       }else if(jump){
         const opponent=setup.get("opponent"),study=openingStudy;
         const predict=setup.get("predict")==="1"&&sharedSide===0&&study?.predict&&
@@ -1806,7 +1835,11 @@ async function initialize(){
       $("seed-help").textContent="This setup link uses the currently installed lineup. It contains no checkpoint identity.";
     }
     updateBenchmark();connect(true);render(false);
-    if(savedId&&generation===epoch&&importRequest===initialImport)await restoreLive(savedId,epoch,initialImport,visit);
+    if(generation===epoch&&importRequest===initialImport){
+      if(before){
+        if(linkedDecision?.before)await playLinkedDecision();
+      }else if(savedId)await restoreLive(savedId,epoch,initialImport,visit);
+    }
   }catch(e){connect(false);showError("Could not load the arena. "+e.message+". Refresh to retry.")}
 }
 async function restoreLive(id,epoch,initialImport,visit){

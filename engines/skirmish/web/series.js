@@ -189,6 +189,28 @@ function renderFixture(fixture){
       details.append(section);
     });
     row.append(details);
+    if(fixture.first_differences.some(Boolean)){
+      const toggle=document.createElement("button"),predictions=document.createElement("div");
+      toggle.type="button";toggle.textContent="Predict the first different decision";
+      predictions.id="predictions-"+fixture.seed;predictions.hidden=true;
+      toggle.setAttribute("aria-controls",predictions.id);toggle.setAttribute("aria-expanded","false");
+      toggle.onclick=()=>{
+        predictions.hidden=!predictions.hidden;toggle.setAttribute("aria-expanded",String(!predictions.hidden));
+      };
+      fixture.first_differences.forEach((difference,side)=>{
+        if(!difference)return;
+        for(const opponent of series.opponents){
+          const line=document.createElement("p"),link=document.createElement("a");
+          link.href="/?"+new URLSearchParams({opponent,seed:fixture.seed,reference_side:side,
+            before:difference.decision,series_identity:fixture.series_identity});
+          link.target="_blank";link.rel="noopener";
+          link.textContent=label(opponent)+" · Reference "+(side===0?"west":"east")+" · Predict decision "+difference.decision;
+          link.setAttribute("aria-label",link.textContent+", seed "+fixture.seed+". Opens a new tab.");
+          line.append(link);predictions.append(line);
+        }
+      });
+      row.append(toggle,predictions);
+    }
   }
   $("fixtures").append(row);
 }

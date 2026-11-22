@@ -39,6 +39,12 @@ won in 31 learner decisions (66 total). The rollout JSON includes both
 counts, the final round and the ending reason for comparison with the viewer. Use the training-stage study's
 rollout command with that seed and side 1 to reproduce the result.
 
+To ask a blind question from a fresh Match series, expand **Predict the
+first different decision** under the completed seed, then open the policy
+and deployment. The ordinary **First different decisions** disclosure
+contains the answers. Try Initial and Trained, seed 3965290000, Reference
+west: the audience can pick before decision 9.
+
 Earlier pause at John's request — 22 November, about 2:33 am Sydney
 -------------------------------------------------------------
 

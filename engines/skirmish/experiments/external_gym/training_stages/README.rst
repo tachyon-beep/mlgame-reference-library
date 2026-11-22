@@ -134,8 +134,10 @@ Initial held with B1 at decision 9; Trained walked B1 to East stairwell.
 With Reference east, the first difference came at decision 18: A1 walked
 to West gate under Initial and to West barricade under Trained. To show
 the action live, follow **Inspect decision** under the appropriate stage.
-For a blind audience prediction, use the separate **Compare training
-stages** walkthrough: the series table reveals the moves.
+For a blind audience prediction on this or another seed, leave **First
+different decisions** closed. Choose **Predict the first different
+decision** and select a policy and deployment. The arena pauses with the
+choice still unplayed. The series standings remain visible in the original tab.
 
 Reproduce using NumPy from the checkout root::
 
