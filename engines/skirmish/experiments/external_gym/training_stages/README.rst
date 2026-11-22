@@ -44,9 +44,7 @@ portable archive frozen before measurement::
 
 For live play from the repository checkout or the current extracted Gym ZIP::
 
-    MIDPOINT=experiments/external_gym/training_stages/results/midpoint.json
-    ACTORS=experiments/external_gym/results/actors.json
-    python3 demo.py --lineup gym --reference-checkpoint "$ACTORS" --reference-key 516101:trained --add-opponent Halfway "$MIDPOINT" 516101:trained
+    python3 demo.py --lineup training-stages
 
 Choose Initial weights, Halfway or Trained weights. The trained player
 stays in the Reference slot. The halfway file's stage key selects its stored

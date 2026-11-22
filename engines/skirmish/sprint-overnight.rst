@@ -15,6 +15,12 @@ restored and checked at decision 1. A2 has walked to West quay. Obtain the
 human prediction before advancing. The private archive and reconstruction
 commands below remain the recovery path after the unit exits.
 
+For the current three-checkpoint demo run ``python3 demo.py --lineup training-stages``
+in the extracted Gym ZIP. A launcher in another directory can pass the absolute
+path to demo.py; the preset locates both checkpoints beside the script.
+The explicit command and preset produced byte-identical matched-series data.
+The publishing workflow for wiki checkpoint 04312a3 also completed successfully.
+
 Earlier pause at John's request — 22 November, about 2:33 am Sydney
 -------------------------------------------------------------
 
@@ -39,7 +45,7 @@ Restart from the repository root
 
 ::
 
-    python3 demo.py --lineup gym --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained --add-opponent Halfway experiments/external_gym/training_stages/results/midpoint.json 516101:trained
+    python3 demo.py --lineup training-stages
 
 The same commands work from the extracted stand-off-demo directory of the
 appropriate ZIP. Both archives are in dist/. Python 3.10+ runs the standard

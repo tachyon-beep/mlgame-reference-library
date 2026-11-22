@@ -62,3 +62,17 @@ class ExhibitionLauncherTests(unittest.TestCase):
             self.assertEqual(json.loads(files[1].read_bytes())["lineup"], "scales")
             result = self.cli(tmp, *shortcut, *extra, "--verify-series", files[1])
             self.assertEqual(result.returncode, 0, result.stderr)
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "Gym inference requires NumPy")
+    def test_training_stages_reproduce_explicit_fixture_from_other_directory(self):
+        midpoint = ACTORS.parents[1] / "training_stages/results/midpoint.json"
+        explicit = ["--lineup", "gym", "--reference-checkpoint", ACTORS, "--reference-key", "516101:trained",
+                    "--add-opponent", "Halfway", midpoint, "516101:trained"]
+        with tempfile.TemporaryDirectory() as tmp:
+            reports = []
+            for name, options in (("preset", ["--lineup", "training-stages"]), ("explicit", explicit)):
+                output = Path(tmp) / (name + ".json")
+                result = self.cli(tmp, *options, "--series", "initial", "Halfway", "--seed", "579140", "--output", output)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                reports.append(output.read_bytes())
+            self.assertEqual(reports[0], reports[1])

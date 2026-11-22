@@ -1033,9 +1033,10 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, help="Listen on this loopback port (0 chooses a free port; default: try 8000)")
-    parser.add_argument("--lineup", choices=(*LINEUPS, "exhibition"),
+    parser.add_argument("--lineup", choices=(*LINEUPS, "exhibition", "training-stages"),
                         help="tiers (default): three difficulties; scales: five settings of one Veteran policy; "
                              "exhibition: the released Gym player against those five settings (Gym ZIP, NumPy); "
+                             "training-stages: initial, halfway and final Gym opponents (Gym ZIP, NumPy); "
                              "midpoints: five study policies; gym: external learner; legacy: original pack")
     parser.add_argument("--checkpoint", type=Path, metavar="PACK.json",
                         help="add a local linear or Gym actor checkpoint (use --play local for a terminal game)")
@@ -1069,12 +1070,14 @@ def main():
     parser.add_argument("--reference-side", type=int, choices=(0, 1), help="start Reference on west (0) or east (1)")
     parser.add_argument("--output", type=Path, metavar="FILE.json", help="write a new replay, observation, series or calibration file")
     args = parser.parse_args()
-    if args.lineup == "exhibition":
+    if args.lineup in ("exhibition", "training-stages"):
+        preset = args.lineup
+        base = "gym" if preset == "training-stages" else "scales"
         from external_lineup import CHECKPOINT_SHA256, REPLICA_SEED, RESULTS
         if args.rules_version not in (None, 5):
-            parser.error("The exhibition lineup requires rules v5")
+            parser.error(f"The {preset} lineup requires rules v5")
         if args.reference_checkpoint is not None or args.reference_key is not None:
-            parser.error("The exhibition lineup has a fixed player. Use --lineup scales to supply your own Reference.")
+            parser.error(f"The {preset} lineup has a fixed player. Use --lineup {base} to supply your own Reference.")
         pack = RESULTS / "actors.json"
         if not pack.is_file():
             parser.error("The exhibition player is included in stand-off-demo-gym.zip. "
@@ -1084,7 +1087,16 @@ def main():
                 parser.error("The exhibition player pack differs from the release. Restore it from stand-off-demo-gym.zip.")
         except OSError as error:
             parser.error(f"Could not read the exhibition player: {error}")
-        args.lineup, args.rules_version = "scales", 5
+        if preset == "training-stages":
+            midpoint = RESULTS.parent / "training_stages/results/midpoint.json"
+            try:
+                midpoint_hash = hashlib.sha256(midpoint.read_bytes()).hexdigest()
+            except OSError as error:
+                parser.error(f"Restore the halfway checkpoint from stand-off-demo-gym.zip: {error}")
+            if midpoint_hash != "c73ad260f8bdb7f235961fd40247ffc48d01746624ac0b480463818c84c94e3e":
+                parser.error("The halfway checkpoint differs from the release. Restore it from stand-off-demo-gym.zip.")
+            args.add_opponents.insert(0, ["Halfway", str(midpoint), f"{REPLICA_SEED}:trained"])
+        args.lineup, args.rules_version = base, 5
         args.reference_checkpoint, args.reference_key = pack, f"{REPLICA_SEED}:trained"
     if args.policy_key is not None and args.checkpoint is None:
         parser.error("--policy-key requires --checkpoint")

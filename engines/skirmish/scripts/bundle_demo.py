@@ -262,7 +262,7 @@ position, with Reference west. Gymnasium is optional for spectators.
 To try three difficulties from one training run, keep the trained player
 fixed and change the opponent's saved weights. Launch this optional setup:
 
-    python3 demo.py --lineup gym --reference-checkpoint experiments/external_gym/results/actors.json --reference-key 516101:trained --add-opponent Halfway experiments/external_gym/training_stages/results/midpoint.json 516101:trained
+    python3 demo.py --lineup training-stages
 
 Select Initial weights, Halfway or Trained weights. They represent 0, 1,536
 and 3,072 training games. Match setup shows each checkpoint's training age
