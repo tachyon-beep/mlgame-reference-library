@@ -3,10 +3,22 @@ Overnight developer demo sprint
 
 Saturday 21 November 2026, 10:23:38 pm to Sunday 22 November, 10:23:38 am in Sydney (AEDT). The private baseline is ``f03c4b0``. The earlier sprint and its final pacing ledger are in `sprint.rst <sprint.rst>`_.
 
-Paused at John's request — 22 November, about 2:33 am Sydney
+Resumed on Monday 23 November
+-----------------------------
+
+The private wiki and workflow checkpoint is ``56ff32a``. The resumed demo
+uses the roughly 7h50 remaining at the pause, through 7:58 am AEDT on
+23 November or until John pauses it. A single loopback presenter runs the
+verified Gym archive with the NoHeight lineup on port 8005, under the
+user unit ``necro-resumed-audience-56ff32a``. The saved audience game was
+restored and checked at decision 1. A2 has walked to West quay. Obtain the
+human prediction before advancing. The private archive and reconstruction
+commands below remain the recovery path after the unit exits.
+
+Earlier pause at John's request — 22 November, about 2:33 am Sydney
 -------------------------------------------------------------
 
-The sprint stopped early. Wait for John's explicit go before resuming.
+The original sprint stopped early. The following records the state at that pause.
 All seven sprint presenter services were stopped and ports 8000–8006
 were checked clear. Training, qualification and endurance runs finished.
 The localhost links further down are historical presenter addresses.
