@@ -98,5 +98,12 @@ class OpponentCheckpointRolloutTests(unittest.TestCase):
         self.assertEqual(result["model_sha256"], "4e4a88577234272add12815fe4d593e6ec8dcc09f10d9fcbb0e9f5d187aab5f3")
         self.assertEqual(result["opponent_checkpoint"]["model_sha256"], "423f20dd2305b3557ced36fcc8bddca992186e940d043e86ab9b65a44750717f")
         self.assertEqual((result["learner_decisions"], result["episode_return"]), (31, 1))
+        self.assertEqual((result["match_decisions"], result["final_round"], result["reason"]), (66, 10, "elimination"))
         self.assertTrue(result["terminated"])
         self.assertFalse(result["truncated"])
+        # This opening resolves two opponent decisions during reset, before the first learner action.
+        args[4] = "36194106428857"
+        with patch.object(sys, "argv", args), contextlib.redirect_stdout(io.StringIO()) as text:
+            main()
+        second = json.loads(text.getvalue())
+        self.assertEqual((second["learner_decisions"], second["match_decisions"]), (44, 77))

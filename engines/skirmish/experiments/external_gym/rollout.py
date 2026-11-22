@@ -130,12 +130,12 @@ def main():
         obs, info = env.reset(seed=args.seed)
         if args.export_opening:
             args.export_opening.write_text(json.dumps({k: v.tolist() for k, v in obs.items()}) + "\n")
-        decisions = 0
+        match_decisions = len(info["events"])
         reward_sum = 0
         while True:
             slot = actor.draw(obs, rng)
-            obs, reward, terminated, truncated, _ = env.step(slot)
-            decisions += 1
+            obs, reward, terminated, truncated, info = env.step(slot)
+            match_decisions += len(info["events"])
             reward_sum += reward
             if terminated or truncated:
                 break
@@ -148,7 +148,10 @@ def main():
                 "side": args.side,
                 "opponent": info["opponent"],
                 **({"opponent_checkpoint": info["checkpoint"]} if "checkpoint" in info else {}),
-                "learner_decisions": decisions,
+                "learner_decisions": info["learner_decisions"],
+                "match_decisions": match_decisions,
+                "final_round": info["round"],
+                "reason": info["reason"],
                 "episode_return": reward_sum,
                 "terminated": terminated,
                 "truncated": truncated,

@@ -344,7 +344,9 @@ five Veteran settings use scale_0, scale_25, scale_50, scale_75 or scale_100.
 
 To replay the Halfway opponent from --lineup training-stages, supply the
 opposing model's pack and key separately from the player. The JSON names
-both models; episode_return is from the player's side.
+both models. Compare match_decisions with the viewer timeline.
+learner_decisions counts the player's choices and episode_return is its result.
+final_round and reason identify the ending.
 
     python3 -m experiments.external_gym.rollout --seed 3678500002 --side 0 --opponent-checkpoint experiments/external_gym/training_stages/results/midpoint.json --opponent-key 516101:trained
 

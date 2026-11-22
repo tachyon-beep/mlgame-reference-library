@@ -35,7 +35,8 @@ posture beside the last route. Rewind before the hit to see the status change.
 
 The public Gym rollout now accepts an opponent checkpoint and key. For
 fresh seed 191961521175616 the trained player east faced Halfway west and
-won in 31 learner decisions (66 total). Use the training-stage study's
+won in 31 learner decisions (66 total). The rollout JSON includes both
+counts, the final round and the ending reason for comparison with the viewer. Use the training-stage study's
 rollout command with that seed and side 1 to reproduce the result.
 
 Earlier pause at John's request — 22 November, about 2:33 am Sydney
