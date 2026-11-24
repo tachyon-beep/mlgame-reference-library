@@ -19,9 +19,9 @@ Full seven-step procedure: [Setup](night-over-wernford-playtest-2026-11-24.md#se
 - Troupe: Reconnoitre (1 effort); Distil (1 effort +2); Rest (1; fatigue not required); Disperse specialist/grog/attachment (3 +1 effort).
 - World: Steer (base 1, back only, once daily; no arrival); [Seal](night-over-wernford-playtest-2026-11-24.md#seals) (free; unsealed stage, other route open); Introduce (1); Recruit (2, holding required); Relocate (power 2/specialist printed); Contain (1; power with Strain, including reserve, −2); Demobilise (1; power with Strain at 0, including reserve).
 
-**DUSK:** discard to seven; Intel reveal; choose target, party of 1–3 with available printed effort and up to two carried tools/grogs, or decline. World gets three responses. Night has six beats.
+**DUSK:** discard to seven; Intel reveal; choose target, 1–3 people with available effort and up to two carried tools/grogs, or decline. World gets three responses. Night has six beats.
 
-**NIGHT:** one action/beat. Challenge/anchor: up to one eligible World intervention, then up to one eligible Reply. Reconnoitre/Regroup: eligible Reply only. Withdraw: neither. Resolve event Drives/breaks before continuing; Reconnoitre fires after effort payment, before Intel/reveal.
+**NIGHT:** one action/beat. Challenge/anchor: up to one eligible World intervention, then one optional Reply. Its printed window and conditions must match the action. Reconnoitre/Regroup: Reply only. Withdraw: neither. Resolve event Drives/breaks before continuing; Reconnoitre fires after effort payment, before Intel/reveal.
 
 **[CHALLENGE](night-over-wernford-playtest-2026-11-24.md#the-challenge-step-by-step)**
 1. Declare route or revealed creature anchor, leader and reserved effort; fix a grog anchor's pair. Intel reveal.
@@ -36,7 +36,7 @@ Full seven-step procedure: [Setup](night-over-wernford-playtest-2026-11-24.md#se
 
 **END:** clean Securing scores printed award +seals; Salvage scores none. Withdraw fatigues one. Any other last-beat ending, including Prevent/Negate, overruns: +1 World, Fatigue on all committed, destroy carried grogs.
 
-**AFTERMATH:** expire responses; capture; departures/rewards; Holds; pay conclusion points first, then eligible Holds oldest first, up to 4 Situation income; sacrifice to five; award simultaneously/check end; clear old Fatigue. World concludes final-position Situations, including withdrawn targets, except the Secured or Salvaged target. World award: printed minus 1 if its Hold was paid, minimum 0. Hold: still live after departures, at/past Hold and unpaid; offers 1, unless Hold: none. Step-4 panel effects still apply. Unpaid conclusions give holding rewards and depart. Concessions/overruns are uncapped.
+**AFTERMATH:** expire responses; capture; departures/rewards; Holds; pay conclusions first, then eligible Holds, oldest first within each group, up to 4 Situation income; sacrifice to five; award simultaneously/check end; clear old Fatigue. World concludes final-position Situations, including withdrawn targets, except the Secured or Salvaged target. World award: printed minus 1 if its Hold was paid, minimum 0. Hold: still live after departures, at/past Hold and unpaid; offers 1, unless Hold: none. Step-4 panel effects still apply. Unpaid conclusions give holding rewards and depart. Concessions/overruns are uncapped.
 
 **REMEMBER:** A grog uses its printed profile, raised by the best level from each active holding its controller controls that creates its name. Advancing into a position again repeats its arrival. Attachments follow hosts; only printed effects move them independently. World slots: one power + four specialist/grog places. Named public creature entries are face up; revealed creatures stay face up. World never advances Situations. Intel reveals only. Tight: ◆ from III (minor)/II (major), unless sealed otherwise.
 
