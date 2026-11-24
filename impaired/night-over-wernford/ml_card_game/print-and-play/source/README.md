@@ -15,9 +15,9 @@ The editable manuscript is `variants/night-over-wernford-playtest-2026-11-24.md`
 
 ```sh
 python3 print-and-play/source/comprehensive.py /tmp/wernford-a4.html
-node print-and-play/source/comprehensive.cjs /tmp/wernford-a4.html print-and-play/Night-Over-Wernford-Comprehensive-Rules-2026-11-24-A4.pdf
+node print-and-play/source/comprehensive.cjs /tmp/wernford-a4.html /tmp/wernford-a4-text-proof.pdf
 ```
 
-The A4 kit uses this PDF as 07-Rulebook.pdf. The US Letter kit uses its standard Letter rulebook. Production used Pandoc 3.6.4, Beautiful Soup 4.12.3, Chromium 156 (Playwright browser build 1248), Lato and Charis SIL.
+This builds the numbered text proof. The released illustrated A4 PDF adds six plates supplied in a finished PDF. For packaging and revision history see [the release record](../README.md). The US Letter kit uses its standard Letter rulebook. Production used Pandoc 3.6.4, Beautiful Soup 4.12.3, Chromium 156 (Playwright browser build 1248), Lato and Charis SIL.
 
 The comprehensive renderer also requires pypdf 5.4.0 on the python3 import path. After pagination it repairs duplicate Chromium bookmark labels against the source headings while retaining their original destinations.
