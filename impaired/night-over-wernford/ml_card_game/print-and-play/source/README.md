@@ -1,0 +1,23 @@
+# Building the Wernford print kit
+
+From the repository root, run the commands below. The builder reads the dated November 24 Markdown manual and quick reference in `variants/`. Python 3, Pandoc 3.6.4, Node.js, Playwright with Chromium, and fonts Lato and Charis SIL are used. The PDF renderer uses local files and blocks network requests.
+
+```sh
+python3 print-and-play/source/build.py /tmp/wern-kit-layout
+node print-and-play/source/render.cjs /tmp/wern-kit-layout /tmp/wern-kit-pdfs
+```
+
+Use an empty output directory for each build. If Playwright is installed outside Node’s module search path, set PLAYWRIGHT_MODULE to its module directory. PRINT_CHROMIUM may identify an installed Chromium executable. Package the PDFs in each paper-size directory together. The independent print layouts and condensed descriptions are adaptations of the supplied rulebook under CC BY-SA 4.0. The original credits and licence are included in each kit's rulebook.
+
+## Comprehensive A4 rules
+
+The editable manuscript is `variants/night-over-wernford-playtest-2026-11-24.md`. In addition to the print-kit dependencies, the A4 reference build uses Beautiful Soup 4 and Poppler's pdfinfo. It renders twice to resolve printed contents and Situation-index page numbers. Use the same Playwright and Chromium environment variables as above.
+
+```sh
+python3 print-and-play/source/comprehensive.py /tmp/wernford-a4.html
+node print-and-play/source/comprehensive.cjs /tmp/wernford-a4.html print-and-play/Night-Over-Wernford-Comprehensive-Rules-2026-11-24-A4.pdf
+```
+
+The A4 kit uses this PDF as 07-Rulebook.pdf. The US Letter kit uses its standard Letter rulebook. Production used Pandoc 3.6.4, Beautiful Soup 4.12.3, Chromium 156 (Playwright browser build 1248), Lato and Charis SIL.
+
+The comprehensive renderer also requires pypdf 5.4.0 on the python3 import path. After pagination it repairs duplicate Chromium bookmark labels against the source headings while retaining their original destinations.
