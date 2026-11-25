@@ -1,6 +1,6 @@
 # Two illustrated rulebooks at the table
 
-The design benchmark was the [A4 comprehensive illustrated edition of Night Over Wernford](../../../print-and-play/archive/2026-11-24/Night-Over-Wernford-Comprehensive-Rules-2026-11-24-A4.pdf). The intended readers are two players learning a first Night and two players trying to settle a particular timing or route question mid-game.
+The design benchmark was the [A4 comprehensive illustrated edition of Night Over Wernford](../../../../archive/night-over-wernford/print-editions/2026-11-24/Night-Over-Wernford-Comprehensive-Rules-2026-11-24-A4.pdf). The intended readers are two players learning a first Night and two players trying to settle a particular timing or route question mid-game.
 
 | Reading task | What works in Wernford | What changed for Bellweather |
 |---|---|---|

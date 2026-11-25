@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 GAME = HERE.parent
 PACK = GAME / "playtest"
 REPO = GAME.parents[1]
-OUT = REPO / "print-and-play" / "The-One-Who-Stayed"
+OUT = HERE / "master-manual/build/kit"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(PACK))
 import build as cards

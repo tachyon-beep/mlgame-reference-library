@@ -62,7 +62,7 @@ for paper in ("A4", "Letter"):
 root = source_dir.parent
 release = work / "release"
 release.mkdir(exist_ok=True)
-prior = root / "archive" / "2026-11-24"
+prior = root.parents[1] / "archive/night-over-wernford/print-editions/2026-11-24"
 
 
 def original(pattern):

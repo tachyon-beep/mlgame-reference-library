@@ -108,13 +108,6 @@ def build():
         if "Overfull" in log or "Missing character:" in log:
             raise ValueError("\n".join(l for l in log.splitlines() if "Overfull" in l or "Missing character:" in l))
         (ROOT / "cards.pdf").write_bytes((out / "cards.pdf").read_bytes())
-        combined = (ROOT / "rulebook.md").read_text() + "\n\n\\newpage\n\n" + (ROOT / "directory.md").read_text()
-        src = out / "manual.md"
-        src.write_text(combined)
-        subprocess.run(["pandoc", str(src), "--pdf-engine=xelatex", "-V", "papersize:a4",
-                        "-V", "geometry:margin=16mm", "-V", "fontsize=10pt",
-                        "-V", "mainfont=DejaVu Sans", "-o", str(out / "rulebook.pdf")], check=True)
-        (ROOT / "rulebook.pdf").write_bytes((out / "rulebook.pdf").read_bytes())
         build_references(out)
 
 

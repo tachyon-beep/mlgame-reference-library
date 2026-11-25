@@ -7,7 +7,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 here = Path(__file__).resolve().parent
-source = next((here.parents[1] / 'variants').glob('night*24.md'))
+source = here.parents[1] / 'variants/night-over-wernford-playtest-2026-11-24.md'
 html = subprocess.check_output(['pandoc', '-f', 'gfm', '-t', 'html5', '--wrap=none'], input=source.read_text(), text=True)
 doc = BeautifulSoup(html, 'html.parser')
 heads = list(doc.find_all(['h1','h2','h3']))

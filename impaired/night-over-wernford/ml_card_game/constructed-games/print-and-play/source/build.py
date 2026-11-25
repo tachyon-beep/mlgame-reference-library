@@ -6,8 +6,8 @@ import re, subprocess, sys
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
-rule = next((ROOT/'variants').glob('night*24.md')).read_text()
-quick = next((ROOT/'variants').glob('*quick*24.md')).read_text()
+rule = (ROOT / 'variants/night-over-wernford-playtest-2026-11-24.md').read_text()
+quick = (ROOT / 'variants/wernford-quick-reference-2026-11-24.md').read_text()
 def section(name, end):
     return rule.split('\n'+name+'\n',1)[1].split('\n'+end+'\n',1)[0]
 

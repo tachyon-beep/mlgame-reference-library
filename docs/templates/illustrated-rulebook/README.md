@@ -1,16 +1,18 @@
 # Illustrated rulebook template
 
-[Editable starter](starter.md) · [Layout source](layout.tex) · [Supplied 73-page A4 visual reference](Bellweather-design-reference.pdf)
+[Editable starter](starter.md) · [Layout source](layout.tex) · [Supplied 73-page A4 visual reference](../../../../archive/the-one-who-stayed/design/Bellweather-design-reference.pdf)
 
-## Supplied Bellweather design system
+For current Bellweather production use the [master manual pipeline](../../../themes/the-one-who-stayed/edition/master-manual/README.md). The files below document the earlier generic template.
 
-Use the [design guide](bellweather-design-system/README.md) for voice, typography, colour, page furniture and card layouts. The [token reference](bellweather-design-system/api/tokens.md), [editable token values](bellweather-design-system/tokens.json), [component styles](bellweather-design-system/components/bundle.css) and [component manifest](bellweather-design-system/manifest.json) accompany the HTML examples. The package also includes four Bellweather illustrations and six DejaVu font files. See the [project asset register](../../../themes/the-one-who-stayed/edition/assets.md) and the credits on page 73 of the reference PDF for provenance.
+## Earlier Bellweather design system
+
+Use the [design guide](../../../../archive/the-one-who-stayed/design/second-export/README.md) for voice, typography, colour, page furniture and card layouts. The [token reference](../../../../archive/the-one-who-stayed/design/second-export/api/tokens.md), [editable token values](../../../../archive/the-one-who-stayed/design/second-export/tokens.json), [component styles](../../../../archive/the-one-who-stayed/design/second-export/components/bundle.css) and [component manifest](../../../../archive/the-one-who-stayed/design/second-export/manifest.json) accompany the HTML examples. The package also includes four Bellweather illustrations and six DejaVu font files. See the [project asset register](../../../themes/the-one-who-stayed/edition/assets.md) and the credits on page 73 of the reference PDF for provenance.
 
 The guide identifies illustrated A4 edition **r8** as its source. The **r10** PDF above is the later visual reference. For a new game, reuse the layout patterns and write the setting, examples and card text for that game. For precise r10 pagination, the revised r10 manuscript and print build inputs are still needed.
 
-The active directory contains all 55 files from the second export. Fourteen files changed. The revised card specification uses a light Crew band and back, a dark opposing band and back, written deck labels, and Faction, Intervention, Drive and Anchor on deck powers. Its examples call the opposing seat **Channel**. The [reviewed r10 manual](../../../print-and-play/The-One-Who-Stayed/language-review/README.md) uses **World**. When applying these components to that manual, use its seat name in player-facing labels.
+The archived directory contains all 55 files from the second export. Fourteen files changed. The revised card specification uses a light Crew band and back, a dark opposing band and back, written deck labels, and Faction, Intervention, Drive and Anchor on deck powers. Its examples call the opposing seat **Channel**. The [reviewed r10 manual](../../../../archive/the-one-who-stayed/print-editions/r10-editorial/language-review/README.md) uses **World**. When applying these components to that manual, use its seat name in player-facing labels.
 
-Second export SHA-256: `b0c20cf3900e23cb0fda3940b7ef0b91d15e9f1aea5b4a6cbc95bef842babb3b`. The [first export](archive/Bellweather-design-system-first-export.zip) is preserved with SHA-256 `93d10d762a3e6241327a85469ae4c830e82b63bc4d67b312acf3cc32d653116a`.
+Second export SHA-256: `b0c20cf3900e23cb0fda3940b7ef0b91d15e9f1aea5b4a6cbc95bef842babb3b`. The [first export](../../../../archive/the-one-who-stayed/design/first-export/Bellweather-design-system-first-export.zip) is preserved with SHA-256 `93d10d762a3e6241327a85469ae4c830e82b63bc4d67b312acf3cc32d653116a`.
 
 ## Build the editable starter
 

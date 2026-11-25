@@ -7,11 +7,11 @@ The current rules edition is **25 November 2026 · r6** in both paper sizes. For
 | A4 r6 | [Illustrated comprehensive rules](Night-Over-Wernford-Comprehensive-Rules-2026-11-25-r6-A4.pdf) and [Learn to Play](Night-Over-Wernford-Learn-to-Play-2026-11-25-r6-A4.pdf) | Both included in the A4 kit. References use printed page labels. |
 | US Letter r6 | [Kit](Night-Over-Wernford-2026-11-25-r6-Letter.zip) and [comprehensive rules](Night-Over-Wernford-Comprehensive-Rules-2026-11-25-r6-Letter.pdf) | Letter layout with revised manual and quick reference. The standalone A4 teaching guide assumes A4 manual pagination. |
 
-Earlier manuals and their matching kits are in the [release archive](archive/2026-11-24/).
+Earlier manuals and their matching kits are in the [release archive](../../archive/night-over-wernford/print-editions/2026-11-24/).
 
 ## Revision record
 
-- **r6 · 25 November 2026.** The Miller’s Delivery replaces the Gatehouse Plan. The Mercenary Hall costs 1 and Friends at the Archive costs 0. Ordinary Hire prices still apply when using the Hire action. [Previous r5 release](archive/r5/)
+- **r6 · 25 November 2026.** The Miller’s Delivery replaces the Gatehouse Plan. The Mercenary Hall costs 1 and Friends at the Archive costs 0. Ordinary Hire prices still apply when using the Hire action. [Previous r5 release](../../archive/night-over-wernford/print-editions/r5/)
 
 - **r5 · 25 November 2026.** Grogs use their printed profiles. Repeat holding Plans hire a grog, and Training for the Work Ahead hires from any Troupe holding. Night anchors apply to unbroken World powers and specialists. Open personnel is an optional comparison setup.
 
@@ -33,7 +33,7 @@ For a human-readable PDF revision diff, install Poppler and compare the text of 
 
 ```sh
 guide=constructed-games/print-and-play/Night-Over-Wernford-Learn-to-Play-2026-11-25-r6-A4.pdf
-pdftotext -layout constructed-games/print-and-play/archive/2026-11-24/Night-Over-Wernford-Learn-to-Play-2026-11-24-A4.pdf /tmp/wernford-guide-import.txt
+pdftotext -layout archive/night-over-wernford/print-editions/2026-11-24/Night-Over-Wernford-Learn-to-Play-2026-11-24-A4.pdf /tmp/wernford-guide-import.txt
 pdftotext -layout "$guide" /tmp/wernford-guide-current.txt
 diff -u /tmp/wernford-guide-import.txt /tmp/wernford-guide-current.txt
 ```

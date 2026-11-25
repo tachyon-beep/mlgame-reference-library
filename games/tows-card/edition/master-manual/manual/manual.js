@@ -66,7 +66,7 @@
   }
 
   function programme(p) {
-    var side = p.spread && p.plates.length === 1 ? [] : p.plates.slice(0, p.pairedPlates ? 2 : 1), rest = p.plates.slice(side.length);
+    var side = p.spread && p.plates.length === 1 ? [] : p.plates.slice(0, 1), rest = p.plates.slice(side.length);
     var plates = side.map(function (b, i) { return h(T.Plate, Object.assign({ key: i }, plateProps(b.plate, 'full'))); });
     var extra = rest.map(function (b, i) { return h(T.Plate, Object.assign({ key: i }, plateProps(b.plate, 'wide'))); });
     var meta = h('div', { className: 'prog__metas' }, h('p', { className: 'prog__meta cell' }, p.meta), h('p', { className: 'prog__meta cell' }, p.faction_text), h('p', { className: 'prog__meta cell' }, p.arrivals_text));
@@ -78,7 +78,7 @@
         h('div', { className: 'prog__intro' },
           p.intro.map(function (x, i) { return h('p', { key: i, className: 'lore-book', dangerouslySetInnerHTML: { __html: x } }); }),
           plates.length ? meta : null),
-        h('div', { className: 'prog__side' + (p.pairedPlates ? ' prog__side--pair' : '') }, plates.length ? plates : meta)),
+        h('div', { className: 'prog__side' }, plates.length ? plates : meta)),
       h('div', { className: 'prog__panel' }, h(T.ProgrammePanel, panelProps(p))),
       h('h3', { className: 'prog__endings-head slug' }, 'Possible endings'),
       h(T.Endings, { endings: p.endings, compact: true }),

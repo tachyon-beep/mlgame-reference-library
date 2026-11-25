@@ -23,9 +23,8 @@ const root = path.dirname(here);                             // the package
 const out = `${here}/out`;
 fs.mkdirSync(out, { recursive: true });
 if (!fs.existsSync(`${root}/build/tokens.css`)) { console.error('build/tokens.css is missing: run  node tools/tokens.mjs  first'); process.exit(1); }
-const book = JSON.parse(fs.readFileSync(`${here}/book.json`, 'utf8'));
+const book = JSON.parse(fs.readFileSync(`${root}/build/book.json`, 'utf8'));
 const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
-execFileSync(PYTHON, ['-B', `${here}/prepare_art.py`], { stdio: 'inherit' });
 const ground = process.argv.includes('--white') ? 'white' : 'paper';
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const EXTRA_CSS = process.env.CSS || '';

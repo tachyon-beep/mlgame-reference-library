@@ -1,6 +1,6 @@
 # What leaves the desk after a partial job?
 
-Independent desk reconstruction of the B5 rows in [Astra’s r8 audit](11-independent-r8-narrative-contract-audit.md). The [issued r8 manual](../../../print-and-play/The-One-Who-Stayed/archive/r8/The-One-Who-Stayed-2026-11-25-r8-Illustrated-Rules-A4.pdf) supplies the rules and openings. Page references below use its printed numbers. Each row is a separate possible game. These are worked legal branches and possible accounts of the fiction. No human retellings, hidden decisions by residents or subsequent broadcasts were observed.
+Independent desk reconstruction of the B5 rows in [Astra’s r8 audit](11-independent-r8-narrative-contract-audit.md). The [issued r8 manual](../../../../archive/the-one-who-stayed/print-editions/r8/The-One-Who-Stayed-2026-11-25-r8-Illustrated-Rules-A4.pdf) supplies the rules and openings. Page references below use its printed numbers. Each row is a separate possible game. These are worked legal branches and possible accounts of the fiction. No human retellings, hidden decisions by residents or subsequent broadcasts were observed.
 
 ## How to lay out the examples
 

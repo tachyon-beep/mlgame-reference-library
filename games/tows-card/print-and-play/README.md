@@ -6,13 +6,13 @@ Bellweather Basin, Channel 47, after midnight. Two players run the crew and the 
 
 | Publication | Authoritative PDF | Editable components |
 |---|---|---|
-| Illustrated manual | [Read the A4 manual](The-One-Who-Stayed-2026-11-25-r10-Illustrated-Rules-A4.pdf) | [Assembly and print kits](../../themes/the-one-who-stayed/edition/build_kit.py), [rules and card sources](../../themes/the-one-who-stayed/playtest/), [opening](../../themes/the-one-who-stayed/edition/bellweather.md), [programme endings](../../themes/the-one-who-stayed/edition/programme-endings.md), [teaching and layout sources](../../themes/the-one-who-stayed/edition/), [guided first Night](../../themes/the-one-who-stayed/first-broadcast/) |
+| Illustrated manual | [A4 master, paper ground](master-manual/The-One-Who-Stayed-r10-Master-Manual.pdf) · [White-ground printing](master-manual/The-One-Who-Stayed-r10-Master-Manual-print.pdf) | [Assembly and print kits](../../themes/the-one-who-stayed/edition/build_kit.py), [rules and card sources](../../themes/the-one-who-stayed/playtest/), [opening](../../themes/the-one-who-stayed/edition/bellweather.md), [programme endings](../../themes/the-one-who-stayed/edition/programme-endings.md), [teaching and layout sources](../../themes/the-one-who-stayed/edition/), [guided first Night](../../themes/the-one-who-stayed/first-broadcast/) |
 | Illustrated concept bible | [Read the expanded bible](The-One-Who-Stayed-Expanded-Concept-Bible.pdf) | [Current manuscript](../../themes/the-one-who-stayed/edition/concept-bible.tex), [source atlas (the expanded bible updates its Morrow Flat painting)](../../externalities/the-one-who-stayed-concept-bible-v2.1.pdf) |
 | Bellweather art library | [Browse all 26 paintings](The-One-Who-Stayed-Bellweather-Art-Library.pdf) | [Four original plates and source hashes](../../themes/the-one-who-stayed/edition/assets.md), [studies 1–10](../../themes/the-one-who-stayed/edition/art/bellweather-studies/README.md), [studies 11–22](../../themes/the-one-who-stayed/edition/art/bellweather-studies-02/README.md), [folio layout](../../themes/the-one-who-stayed/edition/art-library.tex) |
 
-The A4 manual is the reference edition. The US Letter printing uses the same manuscript. Each kit contains the exact standalone PDF for its paper size. Edit the linked components to change the publications. The [archive](archive/) preserves earlier releases and editorial evidence. The design template and imported atlas are reference inputs. The playtest directory also contains derived table aids.
+The A4 master is the reference edition. The earlier A4 filename links to that master. The white-ground PDF has identical words and page numbers. The US Letter printing uses the same manuscript. Each kit contains the exact standalone PDF for its paper size. Edit the linked components to change the publications. The [archive](../../../archive/the-one-who-stayed/print-editions/) preserves earlier releases and editorial evidence. The design template and imported atlas are reference inputs. The playtest directory also contains derived table aids.
 
-Rebuild all three publications and both kits from the repository root with `python3 -B constructed-games/themes/the-one-who-stayed/edition/publish.py`. The build uses Python with Pillow, Pandoc, Poppler, pdfLaTeX, XeLaTeX and DejaVu fonts. [Release checksums](SHA256SUMS.txt)
+Rebuild the manuals, art library, bible and kits with the [master publication pipeline](../../themes/the-one-who-stayed/edition/master-manual/README.md). The release starts at the shared manuscript and checks both A4 grounds before packaging. [Release checksums](SHA256SUMS.txt)
 
 ## Edition history and print kits
 
@@ -41,7 +41,7 @@ The [coverage record](../../themes/the-one-who-stayed/edition/coverage.md) maps 
 
 **Decision for playtesters.** If W15’s accepted offer reaches resolution after its selected Voice clause has disappeared, apply neither effect. At Voice 1 the advance still happens. A later panel change leaves a completed advance in place. The designer confirmed this ruling for r2.
 
-[Earlier editions and editorial proofs](archive/)
+[Earlier editions and editorial proofs](../../../archive/the-one-who-stayed/print-editions/)
 
 The r2 cut clarifies queue refills and includes the crew kit mat on page 2 of **07 Tokens and Ledger**. Print the mat single-sided and keep it beside the active programme. The [Missing Master replay](../../themes/the-one-who-stayed/edition/ordinary-agent-deal.md#replay-with-the-crew-kit-mat) records its first agent test.
 

@@ -18,7 +18,7 @@ Use the [24 November rules](night-over-wernford-playtest-2026-11-24.md) and the 
 
 **Decision.** Does recovery give the World an interesting prediction to make, and can the Troupe still respond? This tests the *posting* decision. The earlier [Hunt residue experiment](../HUNT-RESIDUE.md) asks the separate question of whether persistence itself earns its place.
 
-**Run.** Follow the [teaching deal](../print-and-play/archive/2026-11-24/Night-Over-Wernford-Learn-to-Play-2026-11-24-A4.pdf) through the cycle 4 Dawn arrivals on page 6. Pause before recovery. The Aegis has concluded, its Custodian is in reserve and the Scriptorium and Charter are both at IV. Keep the scripted history, hands, effort and scores. From this point both players choose freely.
+**Run.** Follow the [teaching deal](../../archive/night-over-wernford/print-editions/2026-11-24/Night-Over-Wernford-Learn-to-Play-2026-11-24-A4.pdf) through the cycle 4 Dawn arrivals on page 6. Pause before recovery. The Aegis has concluded, its Custodian is in reserve and the Scriptorium and Charter are both at IV. Keep the scripted history, hands, effort and scores. From this point both players choose freely.
 
 - In one branch the World leaves the Custodian in reserve, as in the lesson.
 - In the other it posts the Custodian free to the Scriptorium's open power slot. Preserve its markers and apply the ordinary Dawn resets in both branches.

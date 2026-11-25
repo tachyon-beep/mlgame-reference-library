@@ -116,17 +116,11 @@ a { color: inherit; text-decoration: none; }
 .tows-prose--columns .tows-prose__table.is-figures th:first-child { width: auto; }
 .ch--reference > .tows-prose:not(.tows-prose--columns) { max-width: 126mm; }
 /* four endings sit in one row on a programme page */
-.prog .tows-endings--four { grid-template-columns: minmax(0, 0.8fr) repeat(2, minmax(0, 1fr)) 47mm; gap: var(--space-3); }
+.prog .tows-endings--four { grid-template-columns: minmax(0, 0.8fr) repeat(2, minmax(0, 1fr)) 49mm; gap: var(--space-3); }
 
 .book-section--fresh { margin-top: 0; }
 .ch--programmes > .tows-prose { max-width: 126mm; }
 
-.prog__side--pair { display: grid; gap: 1.5mm; }
-.prog__side--pair .tows-plate__img { max-height: 27mm; }
-/* Keep the promised room and its locked door together above the P22 panel. */
-.prog__top:has(.prog__side--pair) { grid-template-columns: minmax(0, 1fr) 74mm; gap: 3mm; }
-.prog__side--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.prog__side--pair .tows-plate { min-width: 0; }
 .ch-credits-and-edition-record .tows-prose:has(table) { max-width: none; }
 .ch-credits-and-edition-record td:nth-last-child(2) { white-space: nowrap; }
 .ch-credits-and-edition-record .tows-prose__table td { padding-block: 2px; }

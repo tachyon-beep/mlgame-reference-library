@@ -2,7 +2,7 @@
 
 The [r8 independent audit](11-independent-r8-narrative-contract-audit.md) left one concrete problem at The Foldout Table. Players could price their Day actions from the panel. The reason their neighbours could help was in another book. R9 puts that reason on each affected row of the panel. Vee’s opening and endings retain their r8 wording.
 
-**Editions.** R8 is the rules baseline throughout. T8 is the [archived A4 kit](../../../print-and-play/The-One-Who-Stayed/archive/r8/The-One-Who-Stayed-2026-11-25-r8-A4.zip). T9 is the [issued A4 kit](../../../print-and-play/The-One-Who-Stayed/archive/r9/The-One-Who-Stayed-2026-11-25-r9-A4.zip). Page numbers in the first table refer to the kit’s *05 Programme Panels*, which puts two jobs on each page. The lead editor selected the changes. Separate Terra agents used Lyra to read the printed baseline, develop treatments and read the new print. Astra checked the rules branches. Reader tasks supplied positions and questions. They did not supply the outcome key.
+**Editions.** R8 is the rules baseline throughout. T8 is the [archived A4 kit](../../../../archive/the-one-who-stayed/print-editions/r8/The-One-Who-Stayed-2026-11-25-r8-A4.zip). T9 is the [issued A4 kit](../../../../archive/the-one-who-stayed/print-editions/r9/The-One-Who-Stayed-2026-11-25-r9-A4.zip). Page numbers in the first table refer to the kit’s *05 Programme Panels*, which puts two jobs on each page. The lead editor selected the changes. Separate Terra agents used Lyra to read the printed baseline, develop treatments and read the new print. Astra checked the rules branches. Reader tasks supplied positions and questions. They did not supply the outcome key.
 
 | Claim | Rules and text | Evidence and decision |
 |---|---|---|

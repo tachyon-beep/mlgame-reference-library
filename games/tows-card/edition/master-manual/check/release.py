@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import shutil
+import sys
+from zipfile import ZipFile, ZIP_DEFLATED
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import publish
 
 import pymupdf
 
@@ -29,7 +34,7 @@ def verify(doc, plate_pages, expected_images):
 
 
 def main():
-    book = json.loads((ROOT / "manual/book.json").read_text())
+    book = json.loads((ROOT / "build/book.json").read_text())
     images = {int(n): (ROOT / "manual" / p["file"]).read_bytes() for n, p in book["plates"].items()}
     pages = json.loads((OUT / "pages.json").read_text())
     if pages["P23"] != pages["P22"] + 1:
@@ -53,6 +58,37 @@ def main():
         (stage / "SHA256SUMS.txt").write_text("".join(sums))
         for file in [*files, Path("SHA256SUMS.txt")]:
             (stage / file.name).replace(RELEASE / file.name)
+
+    # Replace the intermediate A4 rules inside the play kit and rebuild its inner manifest.
+    kit = ROOT / "build/kit"
+    a4, = kit.glob("*-A4.zip")
+    with TemporaryDirectory(dir=kit) as temp:
+        revised = Path(temp) / a4.name
+        with ZipFile(a4) as src, ZipFile(revised, "w", ZIP_DEFLATED) as dst:
+            sums = []
+            for item in src.infolist():
+                if item.filename in ("SHA256SUMS.txt", "Master-manual-font-notices.txt"):
+                    continue
+                data = files[0].read_bytes() if item.filename == "09-Illustrated-rules.pdf" else src.read(item)
+                dst.writestr(item, data)
+                sums.append(f"{sha256(data).hexdigest()}  {item.filename}\n")
+            notice = (ROOT / "design-system/fonts/LICENSE.txt").read_bytes()
+            dst.writestr("Master-manual-font-notices.txt", notice)
+            sums.append(f"{sha256(notice).hexdigest()}  Master-manual-font-notices.txt\n")
+            dst.writestr("SHA256SUMS.txt", "".join(sums))
+        revised.replace(a4)
+    publish.previews(files[0])
+    legacy, = kit.glob("*Illustrated-Rules-A4.pdf")
+    public = RELEASE.parent
+    outputs = [p for p in kit.iterdir() if p != legacy and p.suffix in (".pdf", ".zip", ".jpg")]
+    for p in outputs:
+        shutil.copyfile(p, public / p.name)
+    alias = public / legacy.name
+    target = Path("master-manual") / files[0].name
+    if not alias.is_symlink() or alias.readlink() != target:
+        raise ValueError(f"Expected {alias} to link to the current master manual")
+    checks = sorted([*public.glob("*.pdf"), *public.glob("*.zip")])
+    (public / "SHA256SUMS.txt").write_text("".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in checks))
     print(f"Published both grounds in {RELEASE}")
 
 

@@ -4,7 +4,7 @@
 
 ## Shared position
 
-I replayed the [Learn to Play](../print-and-play/archive/2026-11-24/Night-Over-Wernford-Learn-to-Play-2026-11-24-A4.pdf) through the cycle 4 arrivals and forked at recovery. I played both seats. The walkthrough specifies some opening cards and leaves the rest random. I filled those once before comparing the branches. This is one legal completion of the lesson, with neither branch receiving a different draw.
+I replayed the [Learn to Play](../../archive/night-over-wernford/print-editions/2026-11-24/Night-Over-Wernford-Learn-to-Play-2026-11-24-A4.pdf) through the cycle 4 arrivals and forked at recovery. I played both seats. The walkthrough specifies some opening cards and leaves the rest random. I filled those once before comparing the branches. This is one legal completion of the lesson, with neither branch receiving a different draw.
 
 | At the fork | State |
 |---|---|

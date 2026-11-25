@@ -7,11 +7,14 @@
     "tokens": "node tools/tokens.mjs",
     "bundle": "node tools/bundle.mjs",
     "previews": "node tools/previews.mjs",
-    "manual": "node tools/tokens.mjs && node manual/build_pdf.mjs",
-    "manual:print": "node tools/tokens.mjs && node manual/build_pdf.mjs --white",
+    "manual": "npm run inputs && npm run paper",
+    "manual:print": "npm run inputs && npm run white",
     "check:overflow": "node check/overflow.mjs",
     "check:previews": "node tools/render.mjs && node tools/audit.mjs",
-    "release": "npm run manual && npm run check:overflow && npm run manual:print && npm run check:overflow && python3 check/release.py"
+    "release": "npm run inputs && npm run paper && npm run check:overflow && npm run white && npm run check:overflow && python3 -B check/release.py",
+    "inputs": "python3 -B ../publish.py --inputs && python3 -B manual/prepare_art.py && python3 -B content/extract.py && python3 -B content/structure.py && python3 -B content/build_book.py && npm run tokens",
+    "paper": "node manual/build_pdf.mjs",
+    "white": "node manual/build_pdf.mjs --white"
   },
   "dependencies": {
     "playwright": "1.63.0"

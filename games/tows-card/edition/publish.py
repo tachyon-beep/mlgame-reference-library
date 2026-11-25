@@ -57,7 +57,7 @@ def art_library(work):
     shutil.copyfile(pdf, kit.OUT / "The-One-Who-Stayed-Bellweather-Art-Library.pdf")
 
 
-def previews():
+def previews(manual=None):
     for catalogue in sorted((kit.HERE / "art").glob("*/README.md")):
         entries = re.findall(r"^\| \[(.*?)\]\(([^)]+\.png)\)", catalogue.read_text(), re.M)
         sheet = Image.new("RGB", (1480, 1130), "#eee8da")
@@ -72,7 +72,7 @@ def previews():
             draw.text((x, y + 279), title, font=font, fill="#303633")
         sheet.save(catalogue.parent / "preview.jpg", quality=89)
 
-    manual = kit.OUT / f"{kit.EDITION}-Illustrated-Rules-A4.pdf"
+    manual = manual or kit.OUT / f"{kit.EDITION}-Illustrated-Rules-A4.pdf"
     with TemporaryDirectory() as directory:
         prefix = Path(directory) / "page"
         sheet = Image.new("RGB", (1350, 640), "#eee8da")
@@ -94,8 +94,10 @@ def publish():
                             f"-output-directory={work}", "concept-bible.tex"], cwd=kit.HERE, check=True)
         shutil.copyfile(work / "concept-bible.pdf", kit.OUT / "The-One-Who-Stayed-Expanded-Concept-Bible.pdf")
     subprocess.run([sys.executable, "-B", str(kit.HERE / "build_kit.py")], check=True)
-    previews()
 
 
 if __name__ == "__main__":
-    publish()
+    if sys.argv[1:] == ["--inputs"]:
+        publish()
+    else:
+        subprocess.run(["npm", "run", "release"], cwd=kit.HERE / "master-manual", check=True)
