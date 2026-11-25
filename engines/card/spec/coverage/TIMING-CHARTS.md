@@ -1,6 +1,6 @@
 # Timing chart crosswalk for v26.03
 
-The appendix summarises five procedures on pp. 96–98. Each comparison below uses the same edition’s detailed procedure. A chart label identifies a printed step, including its yes/no branches where present. It is a locator within the appendix. The clause inventory retains the publisher’s numbered rules. [Pinned publisher PDF](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf)
+The [neutral timing reference](../rules/TIMING-REFERENCE.md) links the player-facing versions. The appendix summarises five procedures on pp. 96–98. Each comparison below uses the same edition’s detailed procedure. A chart label identifies a printed step, including its yes/no branches where present. It is a locator within the appendix. The clause inventory retains the publisher’s numbered rules. [Pinned publisher PDF](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf)
 
 ## 11.1 Overview
 

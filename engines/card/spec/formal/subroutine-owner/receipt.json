@@ -1,0 +1,83 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_git_blobs": {
+    "tithe": "21dd77ba5f34621f4258a4d35c554226d308d787",
+    "sub_boost": "4fdb33e1c0f91177b0d64cfb44e789f73abd0d40"
+  },
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "recovered_modules": {
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463",
+    "Section9Cards.tla": "3bafa945090cac779d798f7da8f65d92bf15a5961180a2fa4513b4880e9ca0d4"
+  },
+  "fixture_inputs": {
+    "SubroutineAdmission-Full.cfg": "1d0ba5bff35ff395a634c5b3db9831a01645f858bf1f6d8ece4d81d4e5e954c8",
+    "SubroutineAdmission-IgnoreIncarnation.cfg": "df211ed2628eb6fb5cea2ce7601940925722951db70d839a35cec672a353eb31",
+    "SubroutineAdmission-SyntaxOnly.cfg": "21294a118e1c9d6568069888c28789a278d65498fe33dadd5465e15db93fd42e",
+    "SubroutineAdmission.tla": "b4ab54aaef7c35188164639d2eca7da704c89ed7b6f80be446b8133222c43b76",
+    "SubroutineAdmissionMC.tla": "98dbbf508026a94bab6794aac80b9b6e011c244116a22a56ee1994301110fa5c"
+  },
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "<tla2tools.jar>",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-config",
+    "<configuration>.cfg",
+    "SubroutineAdmissionMC"
+  ],
+  "runs": [
+    {
+      "configuration": "SubroutineAdmission-Full.cfg",
+      "exit": 0,
+      "log": "Full.log.gz",
+      "log_sha256": "164b61f47a15a0a269cff457378eb3a981a408cc64b645d0ba376ad4c33c1df0",
+      "compressed_log_sha256": "cfdb7fbeeb10823e89a918d9e793c73db364760c1446d1bd25e5bce721553c0b",
+      "generated_distinct_queued": [
+        18,
+        9,
+        0
+      ],
+      "depth": 1
+    },
+    {
+      "configuration": "SubroutineAdmission-SyntaxOnly.cfg",
+      "exit": 12,
+      "log": "SyntaxOnly.log.gz",
+      "log_sha256": "d5e19a1f9f1a500421f8f7b119cb6a59ac3a4047dce7667ad96a4e85dc14f648",
+      "compressed_log_sha256": "9842c184eb3531217631244a7fc59eb7b3ad2f13afe24efbe759f08ac46e629e",
+      "invariant": "AdmissionMatchesOwner",
+      "initial_state_case": "NonIce"
+    },
+    {
+      "configuration": "SubroutineAdmission-IgnoreIncarnation.cfg",
+      "exit": 12,
+      "log": "IgnoreIncarnation.log.gz",
+      "log_sha256": "da63da4f7f6d7c8ed56cfe79bf405fe7a827f8863c902a292761c714573c49ec",
+      "compressed_log_sha256": "53bc11cf6a4ee5144ad84c169b7f934b34e7c1064e6f2f1133fb93e858c4dabf",
+      "invariant": "AdmissionMatchesOwner",
+      "initial_state_case": "OldIdentity"
+    }
+  ]
+}

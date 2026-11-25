@@ -1,0 +1,23 @@
+<!-- @dsCard group="Cards" height=430 width=800 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ProgrammePanel — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage' },
+      h(T.ProgrammePanel, Object.assign({ id: 'P02', title: 'The Last Clean Copy', tier: 'Minor', faction: 'F1 Tape Library', hold: 3, final: 4, tightFrom: 3, secure: 2, conclusion: 2,
+        arrivals: 'II: F1 helper', reward: 'H16 if Secured',
+        rows: [
+          { approach: ['★ A: Wi2 + Pr1', 'B†: Ha3'], undertaking: ['★ A: Me3', 'B†: Si2 + Wi1'], securing: ['★ A: Ha2 + Me1', 'B†: Pr2 + Si1'] },
+          { approach: ['★ A: Wi3 + Pr1', 'B†: Ha3'], undertaking: ['★ A: Me3', 'B†: Si2 + Wi1'], securing: ['★ A: Ha2 + Me1', 'B†: Pr2 + Si1'] },
+          { approach: ['★ A: Wi3 + Pr1', 'B†: Ha3'], undertaking: ['★ A: Me3', 'B†: Si2 + Wi1'], securing: ['★ A: Ha3 + Me1', 'B†: Pr2 + Si1'] },
+          { approach: ['★ A: Wi3 + Pr1', 'B†: Ha3'], undertaking: ['★ A: Me3', 'B†: Si2 + Wi1'], securing: ['★ A: Ha3 + Me1', 'B†: Pr2 + Si1'] }
+        ] }, { position: 3 })),
+      h(T.ProgrammePanel, { variant: 'slip', id: 'P19', title: 'The Endless Playout', tier: 'Major', faction: 'F3 Engineering', hold: 3, final: 4, tightFrom: 2, secure: 2, conclusion: 2 }))
+  );
+</script>
+</body>
+</html>

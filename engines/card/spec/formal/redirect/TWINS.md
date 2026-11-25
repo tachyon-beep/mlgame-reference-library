@@ -1,0 +1,19 @@
+# The Twins and the underlying run
+
+The admitted Eli fixture executes the original run and both paid breaks. Its ordinary Movement beginning produces the pass that makes The Twins available. The Corp can decline or reveal and trash a separately identified Eli 1.0 from HQ. On acceptance, that physical card receives a fresh faceup object in Archives. The installed Eli stays in play, and the other HQ card stays facedown and outside the Runner’s disclosure. Declining reaches the original Movement paid window with the HQ copy still hidden. [The Twins](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/the_twins.json) · [Independent expectations](../protected/REDIRECTION-EXPECTATIONS.md)
+
+The additional encounter starts with a fresh ID, two unbroken subroutine occurrences and a return address for The Twins. Standard allotment leaves one Runner click at child entry. Accepting the supplied Joshua B. trigger at the live Runner turn-begin event leaves two clicks and records the pending end-turn tag. The child paid window permits the Runner to spend clicks, pass, and select either still-unbroken subroutine after the cost checkpoint. With one click, an unbroken end-the-run subroutine aborts the child and the underlying Movement. With two clicks, breaking both child subroutines allows a normal return to The Twins and then the original Movement paid window. The original pass is preserved in both outcomes. [Joshua B.](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/joshua_b.json) · [Comprehensive Rules v26.03, §§6.1.4 and 6.5.9](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf)
+
+During the child paid window, the Corp can spend the scored Proprionegation counter. The checker passes the actual outermost-position movement relation over the same before-and-after run views to the forced-encounter helper. Archives becomes the attacked server immediately. The underlying phase ID and step stay in Movement, and the forced encounter keeps its own cursor and subroutines. An unbroken child subroutine can still end the run and clear the pending redirect. On normal child return, the still-pending phase change completes after the paid window and former-phase checkpoint. [Proprionegation](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/proprionegation.json) · [Redirect proof](../redirect-proof/RedirectProof.tla)
+
+## Bounds and reproduction
+
+The fixture supplies the installed Joshua B. and The Twins, the extra HQ cards, the scored agenda and counter, and the Archives Ice Wall. It executes one fully broken ordinary encounter, one optional forced encounter, and at most one paid redirect. It advances local cost and phase checkpoint boundaries with empty reaction work. The endpoints are the resumed Movement paid window, Archives Approach entry, and immediate Run Ends entry. The end-turn tag is owed beyond the fixture; later run outcome windows and additional checkpoint reactions are outside its bound.
+
+| Configuration | Result | Generated | Distinct | Queued | Depth |
+| --- | --- | ---: | ---: | ---: | ---: |
+| TwinsEncounterMC | Pass | 1,078 | 968 | 0 | 179 |
+| TwinsInheritBreaks | Rejects prior break inheritance at child push | 423 | 405 | 8 | 141 |
+| TwinsUnboundMove | Rejects moving to Archives while retaining the remote position | 555 | 521 | 19 | 148 |
+
+Copy the parsed modules and desired configuration into a clean scratch directory. Run the command in the [Twins receipt](twins-receipt.json), which includes module, configuration, log and source hashes and nine reachable witnesses. The [earlier redirect receipt](receipt.json) covers the two ordinary paid-window redirect paths.

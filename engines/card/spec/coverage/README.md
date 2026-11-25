@@ -1,8 +1,23 @@
 # Clause coverage for v26.03
 
-[v26.03.csv](v26.03.csv) indexes numbered rules and their lettered paragraphs by one-based PDF page. Each ID occurs once. A parent row does not confer coverage on its children. Examples belong to their enclosing rules. The shorthand charts in §§11.2–11.6 are secondary references (§11.1.2) and receive no independent clause IDs. The first pass covers text interpretation. Formal model, executable conformance and proof evidence are outstanding for every row.
+[v26.03.csv](v26.03.csv) indexes numbered rules and their lettered paragraphs by one-based PDF page. Each ID occurs once. A parent row does not confer coverage on its children. Examples belong to their enclosing rules. The shorthand charts in §§11.2–11.6 are secondary references (§11.1.2) and receive no independent clause IDs. The first pass covers text interpretation. Recovered model checks are recorded alongside their assumptions. A text review or a passing bounded check does not certify a clause as proved.
 
 The source is the [publisher PDF](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf), SHA-256 ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e. The index was extracted from its layout-preserving text on pages 4–98. Validation checked uniqueness and sequential numbering within rule families and lettered subclauses.
+
+## Chapter 1
+
+[Game concepts](GAME-CONCEPTS.md) covers all 264 chapter 1 entries, including the ten earlier victory and agenda reviews. Eleven recovered TLA+ configurations were rerun. F-012 asks about impossible memory cleanup. F-013 and F-014 propose editorial corrections. A separate counter-host probe identifies a recovered-model defect. [Feedback register](UPSTREAM-FEEDBACK.md)
+
+## Chapters 2–5
+
+| Chapter | Review | Examples that distinguish readings |
+|---|---|---|
+| 2 | [Parts of a card](CARD-PARTS.md), 71 clauses | Neutral identities, unbounded influence, absent and zero fields, printed and effective subtypes. |
+| 3 | [Card types](CARD-TYPES.md), 82 clauses | Baba Yaga before and after it gains Corroder’s interface ability. |
+| 4 | [Zones](ZONES.md), 123 clauses | Search disclosure before or after shuffling, Lotus Haze moving an upgrade into the attacked server, host cleanup. |
+| 5 | [Turn structure](TURN-STRUCTURE.md), 97 clauses | Corp-turn access priority, discards during encounters, a Terminal third action with MirrorMorph. |
+
+These four reviews added 367 first reviews and retained the six earlier case references. F-015–F-021 distinguish one open referent question, five editorial corrections and one superseded card ruling. [Feedback register](UPSTREAM-FEEDBACK.md)
 
 ## Timing and checkpoint review
 
@@ -41,10 +56,43 @@ The project decision above is a derivation from v26.03. No published Null Signal
 
 [Chapter 7 clause review](BREACHES-AND-ACCESS.md) covers all 60 entries. Existing first-pass case references remain attached to their rows.
 
+The [clean run chapter](../rules/RUNS.md) covers the procedure from initiation through return. The [clean breach chapter](../rules/BREACH-AND-ACCESS.md) follows the attacker through each access.
+
 [Chapter 8 clause review](CARD-MANIPULATION.md) covers all 135 entries, preserving earlier DRAW evidence. F-004 documents a creation trigger observable on opposite sides of the install-cost checkpoint.
 
 [Chapter 9 clause review](ABILITIES.md) covers 344 entries. It adds 297 referee consequences and carries forward the 47 TIMING rows for §9.2. The feedback register includes a synthetic forfeit case (F-005) and a playable Tracker encounter (F-006).
 
 [Chapter 10 clause review](ADDITIONAL-RULES.md) covers all 101 entries. It adds first reviews for 82 entries, preserves the 18 checkpoint findings and supplements the earlier DAMAGE finding for §10.4.4. F-007 documents the uniqueness wording.
 
-[Chapter 11 chart crosswalk](TIMING-CHARTS.md) reviews §§11.1.1–2 and compares every step in the five quick-reference charts with its governing procedure. F-009 through F-011 propose chart edits. The comparisons do not confer first-pass coverage on the underlying chapter 5 clauses. Across the pinned NSG reference, 799 of 1,420 entries now have a text review.
+[Chapter 11 chart crosswalk](TIMING-CHARTS.md) reviews §§11.1.1–2 and compares every step in the five quick-reference charts with its governing procedure. F-009 through F-011 propose chart edits. The underlying chapter 5 clauses now have their own review. All **1,420 of 1,420** numbered entries across chapters 1–11 have a text review.
+
+## Recovered-model checks for chapters 2–11
+
+On 22 November 2026 the following 17 configurations ran against the unchanged [verified snapshot](RECOVERY-ASSESSMENT.md). Every row reached an empty queue and completed the configured checks. Counts are distinct states per configuration. A fixture with one initial state per rule block and a stuttering next step checks its finite assertions at depth one. Turn, run and breach procedure fixtures also explore transitions.
+
+| Chapter | Configuration and distinct states |
+|---|---|
+| 2 | Section2MC 18 |
+| 3 | Section3MC 10 |
+| 4 | Section4MC 9 |
+| 5 | Section5MC 7, Section5TurnsMC 1,329 |
+| 6 | Section6MC 9, Section6RunsMC 3,396 |
+| 7 | Section7MC 5, Section7BreachesMC 15,493 |
+| 8 | Section8MC 8, Section8ProceduresMC 2,816 |
+| 9 | Section9MC 12, Section9ProceduresMC 106 |
+| 10 | Section10MC 14, Section10PersistentMC 75, Section10ProceduresMC 17 |
+| 11 | TimingHandoutsMC 6 |
+
+To reproduce, place the recovered top-level modules and matching configurations in a scratch directory. For each module M, run `java -XX:+UseParallelGC -Xmx512m -cp tla2tools.jar tlc2.TLC -workers 1 -seed 1 -fp 0 -metadir states-M -config M.cfg M`, replacing M in each argument. The default here was tla2tools v1.7.4 (SHA-256 `936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88`). Three initial executions failed with that setup. Section9MC exhausted its heap, Section10MC hit a TLC value-cast exception, and Section10PersistentMC exhausted its stack. The reported successful runs for those three used v1.8.0 (SHA-256 `fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713`), `-Xmx1024m` and `-Xss16m`. Section8MC issued a warning about an update to a missing field at line 95. A [local regression with complete event records](../formal/face/README.md) reran the distinguishing case without warnings and checked which title the public projection exposes. The separate [draw probe](RECOVERY-ASSESSMENT.md#verified-velma-recovery-and-draw-check) describes the observable trace difference in that chapter.
+
+Chapter 11's pointwise handout fixture checks selected chart expectations against the procedures. The [chart crosswalk](TIMING-CHARTS.md) compares the actual wording of each chart with the governing clauses. The distinction matters for F-010, where the procedure can correctly skip passing vanished ice while the summary chart still suggests counting a pass.
+
+The [formal proof map](../formal/README.md) joins each clause to recovered checks, records where a ruling affects the outcome, and documents the first new equipment-admission case.
+
+The [setup chapter](../rules/SETUP.md) has [bounded checks through first-turn handoff](../formal/setup/README.md) for ordinary play, the directive attacker and the secret-choice defender.
+
+The [opening draw phase](../rules/OPENING-DRAW.md) continues the admitted board through §5.6.1f. Its [execution record](../formal/opening/README.md) compares the same physical draw against both recovered projections, including the terminal shortage.
+
+The [defender’s action phase](../rules/DEFENDER-ACTIONS.md) follows that board to Discard. The [verification record](../formal/action/README.md) covers the last-click return window, a click gained during that window, and an explicit forced ending.
+
+The player-facing continuations are [Defender discard](../rules/DEFENDER-DISCARD.md) and [Attacker turn](../rules/ATTACKER-TURN.md). The [independent discard expectations](../formal/discard/EXPECTATIONS.md) specify the observable behavior used to check the handoff.

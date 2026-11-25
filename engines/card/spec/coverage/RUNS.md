@@ -33,7 +33,7 @@ Textual consequences for each chapter 6 clause, read alongside priority and chec
 | 6.2.2d | Any-position installation admits either end or any gap. |
 | 6.2.2e | Mutate recreates the old ordinal location at the same server. |
 | 6.2.2f | A swap reuses the existing protective positions. |
-| 6.2.3 | For comparisons across servers count positions inward from each piece of ice. |
+| 6.2.3 | For comparisons across servers count positions inward from each piece of ice. A retained vacant position counts here, while §4.6.9c counts intervening ice. See F-023. |
 | 6.2.4 | Preserve a vacated current position until the Runner departs; ordinary vacant positions are cleaned at checkpoint step i, subject to that step’s install exception. |
 | 6.2.5 | Track a position within the attacked server. |
 | 6.2.5a | Set the initial outermost position at 6.9.1d. |

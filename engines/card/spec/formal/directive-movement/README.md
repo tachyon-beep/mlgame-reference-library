@@ -1,0 +1,9 @@
+# Starting directives can later enter the deck
+
+Adam's three starting directives enter the rig from outside the deck. Once the game begins they are installed resources. Degree Mill supplies a concrete later cost: at an otherwise legal steal decision, its controller must be able to distinguish the Runner's installed copies from unused extras with the same printed name. The Runner can decline or shuffle any two installed Runner cards into the stack to pay. [Degree Mill](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/degree_mill.json) · [Setup profile](../setup/README.md)
+
+The bounded model runs the admitted Adam setup through first-turn handoff, then supplies a later cost decision with the same rig, stack and outside cards. For each of the three legal pairs, the Section 8 batch move retires the two installed objects and creates facedown stack objects with the same physical cards. The completed shuffle contains every previous stack card and exactly those two directives. The third directive stays installed, and the outside cards remain outside. Declining preserves the whole position.
+
+This check isolates payment. Intervening turns, the access and the agenda transfer are supplied or outside its scope. The deck sequence records physical card identity; the movement table projects just the directive objects. The bounded shuffle checks four orders per pair against the permutation relation. The cost of selecting an outside copy and the loss of one physical copy during shuffling are separate failure cases. [Model](DirectiveReturnMC.tla) · [Verification receipt](receipt.json)
+
+To replay, copy the local and recovered TLA+ sources named in the receipt to a scratch directory, preserving their filenames, and run the recorded command with the three configurations. The output for each intentionally incorrect configuration identifies the violated invariant.

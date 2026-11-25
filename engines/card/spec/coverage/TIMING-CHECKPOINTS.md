@@ -1,6 +1,6 @@
 # Priority windows and checkpoints
 
-Text review of §§9.2 and 10.3 of [v26.03](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf). Each row gives an implementation or observation consequence to check against a future formal model. Cross-referenced procedures retain their own review status.
+Text review of §§9.2 and 10.3 of [v26.03](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf). The [neutral checkpoint procedure](../rules/CHECKPOINTS.md) gives the order of play. Each row gives an implementation or observation consequence to check against a future formal model. Cross-referenced procedures retain their own review status.
 
 | Clause | Review finding |
 |---|---|
@@ -56,7 +56,7 @@ Text review of §§9.2 and 10.3 of [v26.03](https://access.nullsignal.games/Comp
 | 10.3.1b | Remove effects whose durations have elapsed. Trigger recognition has already happened in this pass. |
 | 10.3.1c | Compare both current agenda totals with seven. One qualifying seat wins, two draw. This can stop play before cleanup below. |
 | 10.3.1d | For each duplicate active unique name, keep the most recently activated. For excess installed consoles per controller, keep the one that became active most recently (§10.3.1d). |
-| 10.3.1e | Trash an inclusion-minimal repair set for illegal objects. If several qualify and one seat controls all objects in those sets, that seat chooses. If both seats control objects in the sets, the active seat chooses. Minimum cardinality would incorrectly exclude legal repairs. |
+| 10.3.1e | Choose a trash set that restores legality and for which retaining any single member would leave an illegal result. The recovered all-proper-subsets test can give a different menu on a nonmonotone legality table. [Comparison](../formal/checkpoint/README.md) If several qualify and one seat controls all objects in those sets, that seat chooses. If both seats control objects in the sets, the active seat chooses. Minimum cardinality would incorrectly exclude legal repairs. |
 | 10.3.1f | Trash dependants hosted on an agenda that departed a score area for a non-score zone. |
 | 10.3.1g | Trash dependants of an uninstalled host, exempting temporarily set-aside objects under 9.5.5. Repeat this step until it trashes nothing. |
 | 10.3.1h | Remove a vacant remote only after checking for installation in progress to its root or protective line. |

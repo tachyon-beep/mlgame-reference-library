@@ -1,0 +1,95 @@
+{
+  "rules": "Null Signal Games Comprehensive Rules v26.03",
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "tool": {
+    "tlc": "1.8.0",
+    "build": "bc1b506",
+    "jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713"
+  },
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx768m",
+    "-Xss8m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-config",
+    "PrecognitionMC.cfg",
+    "PrecognitionMC"
+  ],
+  "input_sha256": {
+    "PrecognitionMC.tla": "d767d96840ad53449913777c3bcf5ed5eae2d11fa63e1592649048598ca15df9",
+    "PrecognitionMC.cfg": "99ac3094d87ea86176d65b9ad168eb444397603adaa4a2a25852220abf6cd3f6",
+    "replay.sh": "51d5f5d52db1ab0f3294d38de9890078b54d0cd1726a154622cc2de2e3e88ec5",
+    "Section1.tla": "795aaf0d2faca69068e26a1a3d7b5c00a2b58d327fbd2ab55cd8db6e26890d12",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed"
+  },
+  "normalized_section1_tla_sha256": "f1f45a1ff186d18640b3fd12cd1c15a9a731a168ed38b109fbe0e8853ad39b7d",
+  "configured_checks": [
+    "Audience",
+    "DeckIntegrity",
+    "Complete"
+  ],
+  "deck_sizes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "corp_arrange_menu_sizes_by_deck_size": [
+    0,
+    0,
+    2,
+    6,
+    24,
+    120,
+    120,
+    120
+  ],
+  "bounds": "Prepared midway through one play procedure, two front variants per size with duplicate empty state, one private Look and one arrange instruction; quiet Section1 checkpoints only.",
+  "runs": [
+    {
+      "name": "baseline",
+      "exit_code": 0,
+      "generated_distinct_queued": [
+        3209,
+        2421,
+        0
+      ],
+      "depth": 7,
+      "violation": null,
+      "tla_sha256": "d767d96840ad53449913777c3bcf5ed5eae2d11fa63e1592649048598ca15df9",
+      "log": "baseline.log.gz",
+      "log_sha256": "d9ef7afbc2ac50b9f436ff4e0a40c86662f934dcb4d2e88139e09905c2a535f0",
+      "compressed_log_sha256": "3a1b5ec788910fdafaff788cdc63a6497fa64b96eae769463fc9c1053280ffa4"
+    },
+    {
+      "name": "widened-look",
+      "exit_code": 12,
+      "generated_distinct_queued": [
+        18,
+        17,
+        14
+      ],
+      "depth": 2,
+      "violation": "Audience at LookCheckpoint",
+      "tla_sha256": "d13f595caf7354362dad272c22d4553e89e093a2d9749a0ab3b7c3f3a31a89f1",
+      "log": "widened-look.log.gz",
+      "log_sha256": "0ea9efcc5a7a2b098caae7d5dbe4dc54c330a98fede37a35624005f3e1646521",
+      "compressed_log_sha256": "026cbb33143c2bd34b88d92179fa83813dd6fabd30669bf832d6b5ca849f939d"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Following a host departure through checkpoint cleanup
+
+Start by trashing installed object 1. Its departure records its immediate children. Step §10.3.1g then removes the children, records their departures and repeats. A separate ancestry calculation checks the identities of all surviving cards and the fresh discard incarnations when step h opens. For example, if 1 hosts 2, 2 hosts 3 and 4 hosts 5, cards 1–3 finish in discard and the relationship between 4 and 5 survives.
+
+The checker enumerates 120 forests of five installed program objects with parent IDs smaller than child IDs. Permission to establish each starting relationship is supplied. Zone transfers between score areas, counters, prevention and the procedures for legally building these positions require separate evidence.
+
+Using TLC 1.8.0, copy the pinned recovered TLA modules and the two HostCleanupMC files into a temporary directory. Run `java -cp /path/to/tla2tools.jar tlc2.TLC -workers 1 -config HostCleanupMC.cfg HostCleanupMC` there. The run explored 525 generated states, 405 distinct, depth six, and checked eventual departure from step g under weak fairness. In a scratch copy, replacing the child set recorded by CheckpointNewUninstallDepartures103 with the empty set violated Cascade at depth two. Direct children were trashed, but their descendants disappeared from the next cleanup pass.
+
+## Moving between score areas
+
+ScoreHostMC calls the recovered Section1 relocation operator on 120 five-object layouts, starting in either score area. A transfer to the opposite score area carries the entire branch, preserves each immediate parent via its new incarnation, and leaves unrelated branches untouched. Returning the root to the defender’s hand moves only the root immediately and schedules its descendants for cleanup. This check ends at that scheduling decision. It uses distinct abstract agendas and condition counters, with permission for the original layout and the move supplied.
+
+Run the same TLC command as above with ScoreHostMC as the module and configuration, using [the pinned TLC 1.7.4](../recovery-audit/README.md) for Section1. The run explored 480 starts and 960 distinct states. In a scratch copy of Section1, replacing the assigned immediate parent in scoreRows with the root’s successor flattened every nested branch. TransferIntegrity detected it at depth two. [Inputs and results](score-transfer-receipt.json)
+
+## From score-area departure to the end of the checkpoint
+
+ScoreExitMC begins with an agenda leaving either score area. It supplies the move and checks its departure receipt against the before and after boards. At f, the agenda's direct children are trashed. A hosted operation that had become a condition counter enters the defender’s discard as its printed card under §10.1.4. Its own hosted power counter becomes due on the following g pass. The operation remains in discard when the checkpoint completes. Reaching h with the power counter still present is an error.
+
+Two independently supplied discard objects distinguish the last two steps. A card with an outstanding agenda conversion regains its printed properties at k. An ordinary counter already in the other discard pile returns to the bank at l. The recovered trash adapter removes ordinary hosted counters from the object inventory when they are trashed. It supplies no intermediate owner’s discard for those counters. Ordinary counters have no owner (§1.14.1b); §4.7.4 and the §9.5.5 example support the bank as their eventual destination. This test therefore establishes an l return only for the counter actually present in discard on entry. The history of that control object, the original hosting permission, and action or ability authorizing the score exit are supplied. Steps h–j advance on a quiet board.
+
+Run TLC 1.8.0 as for HostCleanupMC with ScoreExitMC as both module and configuration. Both starting positions completed, with 18 distinct states at depth nine. In a scratch copy, suppressing child-departure records whenever the parent had counter form caused ExitOrder to fail at depth three. This catches losing the grandchild when its parent is a converted physical card. [Score-exit model](ScoreExitMC.tla)

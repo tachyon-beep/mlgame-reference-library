@@ -1,0 +1,16 @@
+<!-- @dsCard group="Book" height=300 width=760 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>HostLine — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage tows-stage--col', style: { gap: 'var(--space-6)' } },
+      h(T.HostLine, { variant: 'air', attribution: 'The invitation' }, '“Hello, Mara. We left the kitchen light on for you. You don’t have to tell us where you’ve been.”'),
+      h(T.HostLine, { attribution: 'Sam, in the booth' }, '“She gets to finish.”'))
+  );
+</script>
+</body>
+</html>

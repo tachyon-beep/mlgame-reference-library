@@ -1,0 +1,26 @@
+{
+  "source_sha256": "4864f931cd83b2b6e231ffa63ea8fcf577e3b5a6c9b0fe1322c80693423db112",
+  "parent_sha256": "6e4e00ee9f6c5cbd48e5e3706efff483176428edfcd443881dbbf777437f90f4",
+  "dependencies": "Use the recovered modules, parser patch and TLC archive verified in receipt.json.",
+  "command": "java -Xmx700m -Xss8m -XX:+UseParallelGC -cp /path/to/tla2tools.jar tlc2.TLC -noGenerateSpecTE -workers 1 -seed 1 -fp 0 -config Conformance-MODE.cfg AnnouncementConformanceMC",
+  "runs": {
+    "Baseline": {
+      "exit": 0,
+      "expected": "No error has been found",
+      "uncompressed_sha256": "fc5400ecca1c49aa341b4ca1a1b16675722ac9dee09cd85a88596211be55da00",
+      "config_sha256": "74d257af982c0268b49a23afb2e3bb2ffc341a5b7c8a1a642e66f45819fd4c77"
+    },
+    "Omitted": {
+      "exit": 12,
+      "expected": "Invariant EveryExpectedMoveEnabled is violated",
+      "uncompressed_sha256": "1acf618b36ed83ba51100ed1100bb309017559720095eb2850bc19bbe4b03630",
+      "config_sha256": "b66959c28905722e4d16417598dc6e25431f78dc26641814e72f052e0d3b723c"
+    },
+    "Extra": {
+      "exit": 13,
+      "expected": "Action property EveryActualMoveAllowed is violated",
+      "uncompressed_sha256": "ea34fef9989c5c86e28a9ef9611b09ecaa2f00b859277ba794035935557f6387",
+      "config_sha256": "5382fbc1c21a1c2ff50d62f2992c2c0e38009a4ba413b3f87c14308ce2574006"
+    }
+  }
+}

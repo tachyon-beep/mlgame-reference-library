@@ -1,0 +1,50 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 24 cores with 910MB heap and 64MB offheap memory [pid: 24] (Linux 6.6.87.2-microsoft-standard-WSL2 amd64, Ubuntu 11.0.32 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/TimingAccessesMC.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/TimingBreachesMC.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/TimingRunsMC.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/TimingHandoutsMC.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/Section9.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/TimingHandoutOracle.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/Section8.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/Section7.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/Section6.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/Section5.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/Section4.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/Section3.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/Section2.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/Section1Static.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/Section1Setup.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/ml-game-card-tlc-13o5e5lk/Section1.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Section1Static
+Semantic processing of module Section1Setup
+Semantic processing of module Section2
+Semantic processing of module Section3
+Semantic processing of module Section4
+Semantic processing of module Section5
+Semantic processing of module Section6
+Semantic processing of module Section7
+Semantic processing of module Section8
+Semantic processing of module Section9
+Semantic processing of module TimingHandoutOracle
+Semantic processing of module TimingHandoutsMC
+Semantic processing of module TimingRunsMC
+Semantic processing of module TimingBreachesMC
+Semantic processing of module Section1
+Semantic processing of module TimingAccessesMC
+Starting... (2026-11-24 09:45:45)
+Error: TLC threw an unexpected exception.
+This was probably caused by an error in the spec or model.
+See the User Output or TLC Console for clues to what happened.
+The exception was a java.util.concurrent.ExecutionException
+: java.rmi.server.ExportException: Listen failed on port: 0; nested exception is: 
+	java.net.SocketException: Operation not permitted
+Finished in 08s at (2026-11-24 09:45:48)

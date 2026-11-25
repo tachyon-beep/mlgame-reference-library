@@ -1,0 +1,53 @@
+{
+  "sources_sha256": {
+    "setup/SetupHandoffMC.tla": "c23203a18c3ef0f88d479adea2f52cb085ca0de96ced3d5a20e0aae1cf997d59",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "setup/SetupProfiles.tla": "cd73b7501589f90f83d0eeba52993b9d84d167e6c7e85085d4460987be0c30e6",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "setup/Equipment.tla": "5ff20702a8aae7c2e9b1f0a709e7352a38b8fde4bd2b75da5637bb24a3fe3a18",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "directive-movement/DirectiveReturnMC.tla": "824b4281a8ddfe882a7b3d0a52fce9518e4e3643c8ab72426c2e7c566b5190cb",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "setup/SecretSet.tla": "14c92f7223ca9678e9e5bd13d57ee7e6ca8d5d78b2cff8b5584204742c4f56d5"
+  },
+  "staged_section1_sha256": null,
+  "jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "command": "java -Xmx850m -Xss8m -XX:+UseParallelGC -cp /path/to/tla2tools.jar tlc2.TLC -noGenerateSpecTE -workers 1 -seed 1 -fp 0 -dump MODE.dump -config MODE.cfg DirectiveReturnMC",
+  "runs": {
+    "None": {
+      "config_sha256": "7f2471e2ff451ddf23be56a8b694d68d82a720c6a333b7f49d63b1ad7ab2f490",
+      "exit": 0,
+      "uncompressed_log_sha256": "ae8f07be1693e4954db032b8e7202df837c4b65eaa1908a4a82dabb11bd13b5e",
+      "states": [
+        42,
+        29,
+        0
+      ]
+    },
+    "Outside": {
+      "config_sha256": "2514f9e20194512ee8afa993cb46f6187aa05556d4ac909038e2068fc68682ff",
+      "exit": 12,
+      "uncompressed_log_sha256": "5779eebde615d7247e5f28f63c436ecab1a4a11bede6504a7421e3341254c4c8",
+      "states": [
+        13,
+        13,
+        0
+      ]
+    },
+    "LoseCopy": {
+      "config_sha256": "fb3ab3f5e0ba55ec23bc72121785e60b1d1c15fecac456067461034eb3806155",
+      "exit": 12,
+      "uncompressed_log_sha256": "ab0bb587ca5e246547fbe654229978997c699c87d9ecb0bd1ddad59785ab8ac9",
+      "states": [
+        18,
+        18,
+        3
+      ]
+    }
+  }
+}

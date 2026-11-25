@@ -363,3 +363,5 @@ All 47 clause findings and their distinguishing traces remain in the [timing and
 | 9.12.6b | Choose the next mode now, in any order, then make its first instruction imminent. With “up to” the player may stop selecting modes, including at zero. |
 | 9.12.6c | Return to the selection instruction after completing each mode until the permitted count is reached or selection lawfully ends, then continue past the list. |
 | 9.12.6d | In one resolution, remove each chosen mode from further consideration unless repeat selection is expressly permitted. |
+
+The §9.4.5 example preserves the damage's unpreventability. Its description of the modifying ability conflicts with the interrupt example in §9.9.7a. [Editorial finding F-024](UPSTREAM-FEEDBACK.md#f-024--the-cleaners-in-the-static-value-example)

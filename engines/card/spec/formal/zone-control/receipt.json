@@ -1,0 +1,145 @@
+{
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-config",
+    "ZoneControlMC.cfg",
+    "ZoneControlMC"
+  ],
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "input_sha256": {
+    "Section1.tla": "795aaf0d2faca69068e26a1a3d7b5c00a2b58d327fbd2ab55cd8db6e26890d12",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section1RuntimeMC.tla": "136cef95fedba60ffcbe04083860d42f47835c129857e5adb9a457c69ed4a3d9",
+    "ZoneControlMC.tla": "e7a740b9d3d10fca3a8aa1902a077976ebbd01bb646f6f1f42050b5b05469e92",
+    "ZoneControlMC.cfg": "3b0e6b8eb4551470ef8740e8523fbe326edefff8f036913846e3fdc2a39f5746"
+  },
+  "parser_compatibility": {
+    "module": "Section1.tla",
+    "replace": [
+      "UNION {Children(t, i) : i \\in frontier} \\ visited",
+      "(UNION {Children(t, i) : i \\in frontier}) \\ visited"
+    ]
+  },
+  "runs": [
+    {
+      "name": "baseline",
+      "exit": 0,
+      "generated_distinct_queued": [
+        6,
+        5,
+        0
+      ],
+      "depth": 5,
+      "violated_invariant": null,
+      "counterexample_state": null,
+      "mutation": null,
+      "executed_module_sha256": {
+        "Section1.tla": "f1f45a1ff186d18640b3fd12cd1c15a9a731a168ed38b109fbe0e8853ad39b7d",
+        "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+        "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+        "Section1RuntimeMC.tla": "136cef95fedba60ffcbe04083860d42f47835c129857e5adb9a457c69ed4a3d9"
+      },
+      "log": "baseline.log.gz",
+      "log_sha256": "2238765b93de8a510af54daec7067af5ebda8a791043de6f2ce29e383aac0500",
+      "compressed_log_sha256": "cae81843949ac9285e93a15717c28589c3b7c62ee01c0137ea4ec42f36b7ee81"
+    },
+    {
+      "name": "stale-placer",
+      "exit": 12,
+      "generated_distinct_queued": [
+        3,
+        3,
+        0
+      ],
+      "depth": 3,
+      "violated_invariant": "OutOfPlayControl",
+      "counterexample_state": 3,
+      "mutation": {
+        "module": "Section1Setup.tla",
+        "replace": [
+          "[] OTHER -> SetupOwner(o, cardData)",
+          "[] OTHER -> o.placedBy"
+        ]
+      },
+      "executed_module_sha256": {
+        "Section1.tla": "f1f45a1ff186d18640b3fd12cd1c15a9a731a168ed38b109fbe0e8853ad39b7d",
+        "Section1Setup.tla": "1b9eb3cd5fbdaec75aca59255785ba6073ea3bff8c56f1512a8d1bba6e5bd249",
+        "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+        "Section1RuntimeMC.tla": "136cef95fedba60ffcbe04083860d42f47835c129857e5adb9a457c69ed4a3d9"
+      },
+      "log": "stale-placer.log.gz",
+      "log_sha256": "4e0fcee6c2d571345b01302e7c092ab0d3a15187a6d0adfaf68950540ba26e5b",
+      "compressed_log_sha256": "843e15ff9d80aae39085eeed0cd3629d95dc53396d61c6d3b9eeccd89200a4d8"
+    },
+    {
+      "name": "corp-pool-placer",
+      "exit": 12,
+      "generated_distinct_queued": [
+        4,
+        4,
+        0
+      ],
+      "depth": 4,
+      "violated_invariant": "CreditPoolControl",
+      "counterexample_state": 4,
+      "mutation": {
+        "module": "Section1.tla",
+        "replace": [
+          "ELSE IF o.zone = \"CorpCredits\" THEN \"Corp\"",
+          "ELSE IF o.zone = \"CorpCredits\" THEN o.placedBy"
+        ]
+      },
+      "executed_module_sha256": {
+        "Section1.tla": "1231f13a68aeedb67c72463b72ea49bab3ae9c30dff8d6a1a3dd8b29f8051603",
+        "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+        "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+        "Section1RuntimeMC.tla": "136cef95fedba60ffcbe04083860d42f47835c129857e5adb9a457c69ed4a3d9"
+      },
+      "log": "corp-pool-placer.log.gz",
+      "log_sha256": "3e19e1bb346ec7c6628260405a314e82862d64caec8dbe6d9afbd8042eb6254b",
+      "compressed_log_sha256": "38e9974c094c53a3da46defb3f1fffae7d8de7b11a0ab12bea425c80a80b7a77"
+    },
+    {
+      "name": "runner-pool-placer",
+      "exit": 12,
+      "generated_distinct_queued": [
+        5,
+        5,
+        0
+      ],
+      "depth": 5,
+      "violated_invariant": "CreditPoolControl",
+      "counterexample_state": 5,
+      "mutation": {
+        "module": "Section1.tla",
+        "replace": [
+          "ELSE IF o.zone = \"RunnerCredits\" THEN \"Runner\"",
+          "ELSE IF o.zone = \"RunnerCredits\" THEN o.placedBy"
+        ]
+      },
+      "executed_module_sha256": {
+        "Section1.tla": "4cb90e9c2853f58c385c6fce4bc9f4eea5355e06475564520d7874a1dc27c522",
+        "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+        "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+        "Section1RuntimeMC.tla": "136cef95fedba60ffcbe04083860d42f47835c129857e5adb9a457c69ed4a3d9"
+      },
+      "log": "runner-pool-placer.log.gz",
+      "log_sha256": "b7fa0efeee9c35b2b99f9835e72bc3bdefb62cd9e3b3ea731d5f6c0d152ac4ec",
+      "compressed_log_sha256": "44725090a5083ccc495cd46ecdc6f296ece7b9862ed6f080f392a13686c87252"
+    }
+  ]
+}

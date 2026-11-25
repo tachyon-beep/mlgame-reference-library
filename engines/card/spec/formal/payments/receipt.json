@@ -1,0 +1,231 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "cards": {
+    "blackstone": {
+      "sha256": "312b5b224aaf2aced97e69dee601fa40077d7bbc7b8ba1a855483cf47eb58c44",
+      "stripped_text": "Interface -> 1 credit: Break 1 barrier subroutine. 3 credits: +4 strength for the remainder of this run. Use this ability only by spending at least 1 credit from a stealth card.",
+      "cost": 4
+    },
+    "cloak": {
+      "sha256": "d0e7066049f18a8be70076328c492b82a3e6863ce2e9728a860164f9ef441316",
+      "stripped_text": "1 recurring credit Use this credit to pay for using icebreakers.",
+      "cost": 1
+    },
+    "cyberfeeder": {
+      "sha256": "4b174d9e60e77331937a213fe0c26ce2ace3f04ecc36ee8b58a3aa86963bd0b6",
+      "stripped_text": "1 recurring credit Use this credit to pay for using icebreakers or for installing virus programs.",
+      "cost": 2
+    },
+    "lockpick": {
+      "sha256": "34230a9df1e4f673f309b25a82be9648c583a32a7b3f92ac1f6f67ea978d778d",
+      "stripped_text": "1 recurring credit Use this credit to pay for using decoders.",
+      "cost": 1
+    },
+    "nasir_meidan_cyber_explorer": {
+      "sha256": "8fb33ee97c65e7325ae983667596b1eb1ca048360be35dd926f651ae3e847322",
+      "stripped_text": "Whenever you encounter a piece of ice after an approach during which that ice was rezzed, lose all credits in your credit pool. Gain credits equal to the rez cost of that ice.",
+      "cost": null
+    },
+    "eli_1_0": {
+      "sha256": "ffba454320781678199fed7bd9a9d7d219130e60c069d5a698f3edb731e480f2",
+      "stripped_text": "Lose click: Break 1 subroutine on this ice. Only the Runner can use this ability. Subroutine End the run. Subroutine End the run.",
+      "cost": 3
+    }
+  },
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-dump",
+    "redirect-states",
+    "-config",
+    "<configuration>.cfg",
+    "BlackstonePaymentMC"
+  ],
+  "fixture_bound": "Two legal supplemental rig snapshots with or without Cloak overlay a live admitted Eli protected-run prefix. One pre-turn recurring refill, one Nasir resolution, and at most one Blackstone payment and boost. Scope probes reuse a numeric transaction at a later reception or another turn without opening a second paid procedure.",
+  "runs": [
+    {
+      "configuration": "BlackstonePaymentMC.cfg",
+      "exit": 0,
+      "generated_distinct_queued": [
+        380,
+        337,
+        0
+      ],
+      "depth": 136,
+      "cfg_sha256": "37e278cbe69447ecb86a8b709e27afea0ae995c98508498df1b03a23db0d9675",
+      "log": "BlackstonePaymentMC.log.gz",
+      "log_sha256": "c2b79f4435a5ee90b5ca09aaf9d6b555a65a15d5ca1b111858475723a36150d3",
+      "compressed_log_sha256": "20223c0c781da8b83300af4a81446f4a56cdfa8e64824715d199728cb0a360c0",
+      "state_dump_sha256": "258e0a106f073bdeaf69ad4dbc5759ec591d36ceb5660590c8cae7806346a814",
+      "witnesses": {
+        "nasir_loses_old_pool_with_all_hosted_credits_retained": 281,
+        "no_eligible_stealth_despite_three_pool": 295,
+        "affordable_payment_declined": 298,
+        "cloak_and_cyberfeeder_and_pool": 332,
+        "cloak_and_two_pool": 335
+      },
+      "all_physical_allocations": [
+        {
+          "counters": [
+            903,
+            904,
+            1101
+          ],
+          "state": 332
+        },
+        {
+          "counters": [
+            903,
+            904,
+            1102
+          ],
+          "state": 333
+        },
+        {
+          "counters": [
+            903,
+            904,
+            1103
+          ],
+          "state": 334
+        },
+        {
+          "counters": [
+            903,
+            1101,
+            1102
+          ],
+          "state": 335
+        },
+        {
+          "counters": [
+            903,
+            1101,
+            1103
+          ],
+          "state": 336
+        },
+        {
+          "counters": [
+            903,
+            1102,
+            1103
+          ],
+          "state": 337
+        }
+      ]
+    },
+    {
+      "configuration": "IgnoreRestriction.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        295,
+        291,
+        3
+      ],
+      "depth": 129,
+      "cfg_sha256": "9d762ec60d512fa12af1aa56005d47df0f5b112c16ed747273251564b9202b7a",
+      "log": "IgnoreRestriction.log.gz",
+      "log_sha256": "737a7c38059ecbe8f0e2b1fed3948ad2b9050cf48c00d759e8a5bf19b28e44dd",
+      "compressed_log_sha256": "febce6fd686d33a3d3ba744385679e155ec38524e5e852c0a52b83c26d856a94",
+      "state_dump_sha256": "4ab94b8720554422279870075c25384dbee19a2a2391914930662a4fa51c0d3d",
+      "violation": {
+        "invariant": "PaymentRules",
+        "state": 129,
+        "stage": "Offer",
+        "change": "decoder-only Lockpick provides purported stealth allocation without Cloak"
+      }
+    },
+    {
+      "configuration": "LossIsSpend.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        283,
+        279,
+        3
+      ],
+      "depth": 126,
+      "cfg_sha256": "86e7860b6b9ec60e6128fde8fea8b5a2f04c674a7a51367115bf631eaf489e79",
+      "log": "LossIsSpend.log.gz",
+      "log_sha256": "95d255645dc935afe096ecaa705a980a37116c6c45f0ffa0538b919836e20e69",
+      "compressed_log_sha256": "b7e80cd8bb2288ada4bf90c8ad8b6bccdb5aa94fb37142c8d000927a94af5950",
+      "state_dump_sha256": "f4afb505ae145fed47c01f599ec4a2d676fb5192a931aa2ff0211d9b69bb2b9a",
+      "violation": {
+        "invariant": "PaymentRules",
+        "state": 126,
+        "stage": "GainNasir",
+        "change": "Nasir pool loss is published as a spend"
+      }
+    },
+    {
+      "configuration": "LocalIdOnly.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        369,
+        332,
+        5
+      ],
+      "depth": 136,
+      "cfg_sha256": "8114a0c4f6843499357916b68b9f47cd61e348afa112d1f4b10bcc113e616419",
+      "log": "LocalIdOnly.log.gz",
+      "log_sha256": "cda1e38846139db8dbec75285509dac874f3850123aa47de98cb1902e4d02d45",
+      "compressed_log_sha256": "330f9f88111c39eb1478c4d44eb8c3bb42abd9bf127aefe68e22c100ed576e87",
+      "state_dump_sha256": "1eba6db30b85198102b582be7be21244c9af38acef1c109c0f653f440aa0accb",
+      "violation": {
+        "invariant": "PaymentRules",
+        "state": 136,
+        "stage": "Done",
+        "change": "old receipt attaches to same local transaction number outside its scope"
+      }
+    }
+  ],
+  "input_sha256": {
+    "AttackerRoundMC.tla": "353368b406e8b2910de8fbf4da53cfcb663f7e0e51f6855778527e6fe9cf6ca2",
+    "BlackstonePaymentMC.tla": "dab78618b8baae794bcdb0eb7fda313cdb7e2d9a39c72b15478a957a8a40773d",
+    "DefenderActionMC.tla": "9b369cf05b967429586b765cfcc8e5bda7aa4e0778d79b684a8d79a788b6fb74",
+    "DefenderDiscardMC.tla": "1af3692fe1ecdd8ad8f7f881481e9ba90409371a2448915d14151a7fc058a562",
+    "DrawOracle.tla": "36e967e5ed8973b1fbd5dcdcb79a303e318839517dc7c8b4aed9cff579414d3a",
+    "EliRunMC.tla": "2bd37f74939b77646b8b8624ca5af31dd522bd754f600f83530acabe0948e10a",
+    "Equipment.tla": "5ff20702a8aae7c2e9b1f0a709e7352a38b8fde4bd2b75da5637bb24a3fe3a18",
+    "OpeningDrawMC.tla": "08584b6223382cb7434ac12fe32de5858634f2962c74c184d9a8afa13ce88588",
+    "RemoteVictoryMC.tla": "13277d3a48fedde4667252eb54b2fec12be5cc9a520fe891d0d169f92281b35d",
+    "SecretSet.tla": "14c92f7223ca9678e9e5bd13d57ee7e6ca8d5d78b2cff8b5584204742c4f56d5",
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463",
+    "SetupHandoffMC.tla": "c23203a18c3ef0f88d479adea2f52cb085ca0de96ced3d5a20e0aae1cf997d59",
+    "SetupProfiles.tla": "cd73b7501589f90f83d0eeba52993b9d84d167e6c7e85085d4460987be0c30e6"
+  }
+}

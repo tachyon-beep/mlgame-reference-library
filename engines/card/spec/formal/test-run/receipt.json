@@ -1,0 +1,195 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "card_record_sha256": {
+    "test_run": "9e641c0bb18dcca2152481b4332ec0583df60caddd75eb519e6c6b6c5fea76a8",
+    "scavenge": "2d4cef2fef12e76366174843a113169595b9bb8ea0e9d795245b197e007954d1",
+    "corroder": "1c1ebd096a95d692e11d946d22209e1923152b1d689a58f6cbe98622c99a0a62",
+    "sure_gamble": "117b99322dd33debb9911f13fe24747a58d57362fccc88e3b9a717c7fc4fab81",
+    "chameleon": "5f491121ef6b473ba87fe01d79ae7004cf43a3de1268689c9a0fb3ad6d0ec02c"
+  },
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-dump",
+    "TestRunMC-states",
+    "-config",
+    "TestRunMC.cfg",
+    "TestRunMC"
+  ],
+  "properties": [
+    "Inventory",
+    "DelayedReturn",
+    "FinalPaidOrder",
+    "ReactionOrder",
+    "Termination"
+  ],
+  "fixture_bound": "One Runner turn with fixed heap search. Three Corroder paths and a Chameleon path with both legal orders for selecting mandatory reactions. Instruction checkpoints contain no further triggers. The final Runner paid window has no selected options and uses summarized empty checkpoint receipts.",
+  "fairness": "Weak fairness of Progress over s.",
+  "runs": [
+    {
+      "name": "baseline",
+      "mutation": "None",
+      "exit": 0,
+      "generated_distinct_queued": [
+        277,
+        81,
+        0
+      ],
+      "depth": 22,
+      "configuration_sha256": "daa6c6a1bf00547a4a69d78e724f4055a4b3523187f33221843186f3282a6493",
+      "log": "baseline.log.gz",
+      "log_sha256": "1f7a4f882f0c156965de351d02caa9fb728687e5bb2cc4df886f6b471ea3601a",
+      "compressed_log_sha256": "e0f6ca0eb6a8511b9ef06888df8f271610795b09f4b43d20966298a9ab260d9a",
+      "state_dump_sha256": "d13ea72ff8abf8069c4aabc6d9c57c23bb1322dd8043628ade2971aa04290058",
+      "warnings": [],
+      "terminal_dump_witnesses": {
+        "Continuous": 144,
+        "TestRunFirst": 146,
+        "Reinstalled": 150,
+        "Removed": 152,
+        "ChameleonFirst": 160
+      }
+    },
+    {
+      "name": "source-liveness",
+      "mutation": "SourceLiveness",
+      "exit": 12,
+      "generated_distinct_queued": [
+        40,
+        38,
+        3
+      ],
+      "depth": 12,
+      "configuration_sha256": "b8da648019a9d435d4999f5b44bc5e0e84168c5f04b741b2537109c0f87ae8a5",
+      "log": "source-liveness.log.gz",
+      "log_sha256": "9858e5cedd2d1caeb971a5629ee4b2f7b14befc1b2ffe03f8e94cbc1af4ae533",
+      "compressed_log_sha256": "b9ca0f32bf41c9e2745f4aa42c17a2ae84534e0e56b6372965630b5437a3223e",
+      "state_dump_sha256": "5727944f77c326855966af210dedc576d9e26cf395966b033d2781006e629951",
+      "warnings": [],
+      "violated_invariant": "DelayedReturn",
+      "counterexample": {
+        "state": 12,
+        "branch": "Continuous",
+        "pending_instances": []
+      }
+    },
+    {
+      "name": "stale-id",
+      "mutation": "StaleId",
+      "exit": 12,
+      "generated_distinct_queued": [
+        269,
+        78,
+        4
+      ],
+      "depth": 21,
+      "configuration_sha256": "ae8ea98f4b07753912057f2970702bedd5e16ad36af554e187aec6797c6d4c8f",
+      "log": "stale-id.log.gz",
+      "log_sha256": "2e9ea72bfdbf79c90e9a96394616b1f6cf097d5f2f00db5a8332e7af69d11913",
+      "compressed_log_sha256": "ea3eadfbcf67b82b01d5d0f812011eac11c2260bb4d31c84797384357fe75c00",
+      "state_dump_sha256": "51400d4aa6cb2b6515e2a9782578976eee93d1dd195f02f9cfbc1c5354a132b3",
+      "warnings": [],
+      "violated_invariant": "DelayedReturn",
+      "counterexample": {
+        "state": 21,
+        "branch": "Reinstalled",
+        "returned_installation": 32,
+        "deck": [
+          42,
+          5
+        ]
+      }
+    },
+    {
+      "name": "skip-corp-pass",
+      "mutation": "SkipCorpPass",
+      "exit": 12,
+      "generated_distinct_queued": [
+        29,
+        27,
+        4
+      ],
+      "depth": 9,
+      "configuration_sha256": "22712162cb05c2eb8d7cdf765daad325be1395d1712b0673e2ca9d2da4e19282",
+      "log": "skip-corp-pass.log.gz",
+      "log_sha256": "c580c57887a46274c586241c302c83ea7736fb456325b89404f51dca5ae390a3",
+      "compressed_log_sha256": "8eaffab284bead6517a081914684a55f096af133fa2708b79306c3853ebd5bbf",
+      "state_dump_sha256": "0a85f39adaa8ec351ac2da43fe9cc47705a5f8b06db27ebad706d9a998e0b31c",
+      "warnings": [],
+      "violated_invariant": "FinalPaidOrder",
+      "counterexample": {
+        "state": 9,
+        "branch": "Continuous",
+        "formalEnded": true,
+        "windowOpen": true,
+        "priority": "Corp",
+        "paidPasses": [
+          "Runner"
+        ]
+      }
+    },
+    {
+      "name": "pass-mandatory-reaction",
+      "mutation": "PassMandatoryReaction",
+      "exit": 12,
+      "generated_distinct_queued": [
+        64,
+        50,
+        3
+      ],
+      "depth": 15,
+      "configuration_sha256": "14c655d886637e811ed1c8807c6ca24906b4d68ada90213e443863cf3f5b599f",
+      "log": "pass-mandatory-reaction.log.gz",
+      "log_sha256": "d0712a5a029506b95a815b7f27289a68b49d331e1b25c5b83169823d31a8c014",
+      "compressed_log_sha256": "970d9e3f354fa1dc2b955c26193d47beb4463c4a35f9ff32cb16dcb98924eb90",
+      "state_dump_sha256": "91b7c313732e68db556af4d5653e614f0c06f9f81b53a9a16abc831f307b8e8f",
+      "warnings": [],
+      "violated_invariant": "ReactionOrder",
+      "counterexample": {
+        "state": 15,
+        "branch": "Continuous",
+        "pending_instances": [
+          111
+        ],
+        "reactionPasses": [
+          "Runner"
+        ]
+      }
+    }
+  ],
+  "input_sha256": {
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463",
+    "TestRunMC.tla": "aa935cdb238f2a5bdf80307fd18a870a67de64bd89c85c91cb8df8fc3785947b"
+  }
+}

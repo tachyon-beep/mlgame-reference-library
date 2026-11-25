@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: MIT
+"""Build the A4 desk-playtest packet from its Markdown sources (Pandoc and XeLaTeX)."""
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+from references import deck_power_text, profile_fiction, build_references, public_programme_text, supply_cost
+
+ROOT = Path(__file__).resolve().parent
+HEADER = r"""\documentclass[10pt]{article}
+\usepackage[a4paper,margin=10mm]{geometry}
+\usepackage{fontspec,tabularx,array,graphicx}\usepackage[normalem]{ulem}
+\setsansfont{DejaVu Sans}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\fboxsep}{2mm}
+\newsavebox{\cardcontents}
+\newcommand{\fitcard}[3]{%
+  \sbox{\cardcontents}{\begin{minipage}[t]{#2}\raggedright #3\end{minipage}}%
+  \fbox{\begin{minipage}[t][#1][t]{#2}%
+    \ifdim\dimexpr\ht\cardcontents+\dp\cardcontents\relax>#1\relax
+      \resizebox*{!}{#1}{\usebox{\cardcontents}}%
+    \else\usebox{\cardcontents}\fi
+  \end{minipage}}}
+\begin{document}
+"""
+
+
+def tex(value):
+    replacements = {"&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_", "$": r"\$"}
+    return "".join(replacements.get(char, char) for char in value.replace("**", ""))
+
+
+def sheets(cards, across, down):
+    pages = []
+    per_page = across * down
+    for start in range(0, len(cards), per_page):
+        page = cards[start:start + per_page]
+        rows = [r"\noindent " + "%\n".join(page[i:i + across]) + r"\par\nointerlineskip"
+                for i in range(0, len(page), across)]
+        pages.append("\n".join(rows))
+    return "\n\\newpage\n".join(pages)
+
+
+def deck_pages():
+    fiction = profile_fiction()
+    powers = deck_power_text((ROOT / "directory.md").read_text())
+    decks = {"C": [], "W": []}
+    for line in (ROOT / "decks.md").read_text().splitlines():
+        if not re.match(r"\| [CW]\d\d \|", line):
+            continue
+        ident, name, count, cost, effect = [s.strip() for s in line.strip("|").split("|")]
+        side = "CREW" if ident[0] == "C" else "WORLD"
+        if effect.startswith("Power."):
+            effect = powers[ident]
+        card = (r"\fitcard{82mm}{57mm}{"
+                + rf"\small {side} · {ident}\hfill {supply_cost(cost)}\par\medskip "
+                + rf"\large\textbf{{{tex(name)}}}\par\medskip\normalsize {tex(effect)}"
+                + r"\par\smallskip\footnotesize\itshape " + tex(fiction[ident])
+                + "}")
+        decks[ident[0]].extend([card] * int(count))
+    assert [len(d) for d in decks.values()] == [40, 40]
+    return [sheets(cards, 3, 3) for cards in decks.values()]
+
+
+def programme_pages():
+    cards = []
+    blocks = re.split(r"(?m)^## ", (ROOT / "programmes.md").read_text())[1:]
+    for block in blocks:
+        title, _, body = block.partition("\n")
+        lines = [line for line in body.splitlines() if line.strip()]
+        description = [line for line in lines if not line.startswith("|")]
+        table = []
+        effects = []
+        for line in lines:
+            if not re.match(r"\| [IV]+[ (]", line):
+                continue
+            dial, *routes, effect = [s.strip() for s in line.strip("|").split("|")]
+            level = dial.split()[0]
+            cells = [tex(level)]
+            for route in routes:
+                text = route.replace(" AND ", " + ").replace("◆ ", "★")
+                for label, short in {"Wiring":"Wi", "Signal":"Si", "Hands":"Ha", "Privacy":"Pr",
+                                     "Memory":"Me", "Voice":"Vo"}.items():
+                    text = text.replace(label + " ", short)
+                cells.append(r"\shortstack[l]{" + re.sub(r"~~(.*?)~~", lambda m: r"\sout{" + m[1] + "}", tex(text)).replace("<br>", r"\\") + "}")
+            table.append(" & ".join(cells) + r" \\ \hline")
+            if effect != "—":
+                effects.append(r"\textbf{" + level + ".} " + tex(effect))
+        assert len(table) >= 3, title
+        card = (r"\fbox{\begin{minipage}[t][128mm][t]{183mm}\raggedright "
+                + r"\large\textbf{" + tex(title) + r"}\par\smallskip\small "
+                + r"\par\smallskip ".join(tex(public_programme_text(t)) for t in description)
+                + r"\par\smallskip\begin{tabularx}{\linewidth}{lXXX} Dial & Approach & Undertaking & Securing \\ \hline "
+                + "\n".join(table) + r"\end{tabularx}\par\smallskip "
+                + r"\par ".join(effects)
+                + r"\par\smallskip\footnotesize ★ Hard route. Struck through = closed unless opened by a seal. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.\end{minipage}}")
+        cards.append(card)
+    assert len(cards) == 30
+    return sheets(cards, 1, 2)
+
+
+def build():
+    with TemporaryDirectory() as work:
+        out = Path(work)
+        (out / "cards.tex").write_text(HEADER + "\n\\newpage\n".join([*deck_pages(), programme_pages()]) + "\n\\end{document}")
+        subprocess.run(["xelatex", "-halt-on-error", "-interaction=batchmode", "cards.tex"], cwd=out, check=True)
+        log = (out / "cards.log").read_text()
+        if "Overfull" in log or "Missing character:" in log:
+            raise ValueError("\n".join(l for l in log.splitlines() if "Overfull" in l or "Missing character:" in l))
+        (ROOT / "cards.pdf").write_bytes((out / "cards.pdf").read_bytes())
+        combined = (ROOT / "rulebook.md").read_text() + "\n\n\\newpage\n\n" + (ROOT / "directory.md").read_text()
+        src = out / "manual.md"
+        src.write_text(combined)
+        subprocess.run(["pandoc", str(src), "--pdf-engine=xelatex", "-V", "papersize:a4",
+                        "-V", "geometry:margin=16mm", "-V", "fontsize=10pt",
+                        "-V", "mainfont=DejaVu Sans", "-o", str(out / "rulebook.pdf")], check=True)
+        (ROOT / "rulebook.pdf").write_bytes((out / "rulebook.pdf").read_bytes())
+        build_references(out)
+
+
+if __name__ == "__main__":
+    build()

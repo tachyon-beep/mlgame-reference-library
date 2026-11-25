@@ -1,0 +1,18 @@
+<!-- @dsCard group="Marks" height=130 width=760 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Route — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage tows-stage--col' },
+      h(T.Route, { notation: '★ A: Wi3 + Pr1' }),
+      h(T.Route, { notation: 'B†: Ha3' }),
+      h(T.Route, { notation: 'B†: Si2 + Ha2 + Pr1', closed: true }),
+      h(T.Route, { notation: 'A: Me3', sealed: 'shut' }))
+  );
+</script>
+</body>
+</html>

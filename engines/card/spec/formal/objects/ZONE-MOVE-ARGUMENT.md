@@ -1,0 +1,41 @@
+# Moving one physical card between zones
+
+**Claim.** Given a partition of a fixed, arbitrary finite set of in-game physical card IDs among the twelve canonical zone instances, the recovered `AtomicZoneMove4` accepts exactly the membership transitions that transfer the named card from its source zone to a distinct destination and preserve every other card's zone, provided its authorization and prior-reveal inputs are satisfied. For fixed inputs with those preconditions there is exactly one accepted *zone-membership map*. This says nothing about uniqueness of the full resulting game state. [Rules §§4.1.1a–c, 4.1.2a–b](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf#page=30) · [Recovered definitions](</home/john/netrunner-recovery-2026-11-22/spec/Section4.tla:31>)
+
+## Inputs and neutral specification
+
+Let `Z` contain the two players' decks, hands, discard piles and score areas, plus Play, Bank, SetAside and Removed. Outside is excluded. Let `I` be the complete set of physical card IDs being tracked. A map `B` with domain `Z` assigns a set of card IDs to each zone. Its union must equal `I`, and sets for distinct zones must be disjoint. Empty zone sets are allowed. Equivalently, every member of `I` occurs in exactly one zone and no ID outside `I` appears. This representation does not count copies by title.
+
+Fix distinct zones `S,D` in `Z` and an ID `x` initially in `B[S]`. A rule or effect must actually authorize this move. When applicable verification requires a reveal, it must have happened before the move. The relation receives those facts as Booleans. It does not derive them from card text, observation history or timing. For the neutral specification, the result has the same domain, contains `x` exactly in `D`, and for every other ID and every zone its membership equals its previous membership. This last frame includes the absence of foreign IDs.
+
+## Soundness: conservation without assuming the postcondition
+
+The relation explicitly requires a valid input partition, source membership, distinct canonical endpoints, authorization and the reveal implication. Its defining equation gives the new set at each zone:
+
+| Zone | Result |
+|---|---|
+| Source `S` | `B[S]` with `x` removed |
+| Destination `D` | `B[D]` with `x` added |
+| Any other zone `z` | `B[z]` |
+
+Initially only `S` contains `x` by disjointness. The equation therefore puts it in exactly one new place. For any other ID, deleting or adding the singleton cannot change its membership at either endpoint. All other zones are unchanged. Thus each other in-game card remains in its one former zone, and an ID absent everywhere before remains absent everywhere afterward. The result covers exactly `I` without overlap. Its post-partition follows from the equation and preconditions, even though the operator also tests it explicitly. For finite inputs this also implies that the source count drops by one, the destination count rises by one and the total stays fixed.
+
+No intermediate map occurs in this relation: removal and addition use the same prestate in one before/after constraint. This implements the membership meaning of instantaneous movement in §4.1.2b at this abstraction. It does not establish that a caller publishes a compound update atomically, or that software observers cannot see partially committed auxiliary structures.
+
+## Completeness and determinism on this projection
+
+Take any neutral transfer satisfying the assumptions. At `S` its result must remove precisely `x`; at `D` it must add precisely `x`; at every other zone it must preserve the entire set. Thus by set extensionality at each zone, and function extensionality on `Z`, the result equals the operator's displayed equation. The conservation argument implies the additional post-partition test. Every conjunct now holds. Conversely, altering the zone of even one unrelated card violates the equation, even when the altered map remains a perfect partition. This proves completeness for the single-card image and uniqueness of the accepted map without enumerating decks or assuming a maximum number of cards. For an empty `I` there is no eligible `x` and therefore no transition.
+
+## Falsification controls and limits
+
+- **Partition alone is too weak.** Suppose HQ contains `a,b` and Play and Archives are empty. Transfer `a` to Play but also send `b` to Archives. Both endpoint maps partition the same two cards. Only the source/destination/frame equation rejects the extra change. Duplicating or losing `a` also fails. The recovered fixed assertions reject deleting unrelated membership, duplicating or losing the moved card, false authorization and a missing required reveal. The distinct partition-preserving extra transfer above follows from the equation; it is not one of those asserted cases. [Section4MC fixed cases](</home/john/netrunner-recovery-2026-11-22/spec/Section4MC.tla:21>)
+- **Legal destinations and observation are external.** If a caller asserts authorization, the operator accepts moving a card to Bank, although §4.7.5 prohibits any card there. A caller supplying false for `revealRequired` can bypass a reveal actually required by §4.1.2a. Conversely a true `revealedBeforeMove` when disclosure was unnecessary does not exclude over-disclosure. A projected move with correct membership is not sufficient evidence of legality or secrecy.
+- **Physical card and game object have different lifetimes.** Crossing zones creates a new object under §1.12. The same physical ID in the equation does not authorize preservation of object-specific effects, targets or access history. To compose this relation, separately bind the prior and fresh object occurrences to that physical card. A legitimate new-object ID must not be mistaken for creation of an extra physical card.
+- **Ordered locations and hosting.** Decks with orders `a,b,c` and `c,b,a` have equal membership. The relation cannot enforce drawing the top card, returning a card to a specified depth, the order of unaffected cards, or secrecy. Moving an ice between two servers in Play, changing a host, or reordering a deck without changing zones can be legal; the distinct-zone guard intentionally excludes such changes. Removing a host can entail changes to its descendants through checkpoint rules; this relation neither updates host relations nor proves that follow-up. [Location and deck rules](../../rules/ZONES.md) · [Object and hosting rules](../../rules/CORE-OBJECTS.md)
+- **Simultaneous movements and initialization.** The theorem does not give a legal decomposition of a simultaneous swap or batch draw into separately observable single-card transfers. It assumes a valid input partition and a fixed universe. Setup admission, cards entering from outside the game and the creation or disappearance of counter instances require other relations.
+
+## Machine-checked scope
+
+[ZoneMoveProof.tla](ZoneMoveProof.tla) proves the per-card membership frame, derives the new partition from the prestate and update equation, and characterizes all accepted poststates under authorization as the unique displayed image. The sets need no finite bound. The cardinality counts for finite inputs and the translation from a separately specified neutral membership relation above remain mathematical corollaries.
+
+TLAPS 1.5.0 checked all 46 obligations with `tlapm --nofp --threads 3 ZoneMoveProof.tla`. The checked module SHA-256 is `4c617865bf558f3e23d96a8014cb471a81da2544fd6d84fbd6ffde70e3ad364b`. The module includes verbatim lines 12–15, 31–34 and 38–45 of recovered [Section4.tla](</home/john/netrunner-recovery-2026-11-22/spec/Section4.tla:12>), SHA-256 `506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb`. These include the complete dependency closure of the recovered move predicate. The final theorem equates that predicate with the parameterized relation specialized to the canonical zones. A direct full-module import stops at the TLAPS parser on the transitive dependency Section1Static.tla line 22. The result is local to the movement relation. Initialization, caller authorization, fresh object identity and refinement of every richer board update remain separate obligations.

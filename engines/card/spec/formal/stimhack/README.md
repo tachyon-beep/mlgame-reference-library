@@ -1,0 +1,28 @@
+# Stimhack from play to action return
+
+The prepared Runner action position has Stimhack in grip, two ordinary credits, installed Feedback Filter, and one or two unspent clicks. The Corp has one bad publicity and rezzed Pop-up Window protecting R&D. The model follows the R&D target among the live servers. R&D and its root are empty on the ordinary branch. A separate position supplies six previously stolen agenda points and Hostile Takeover on top of R&D for the winning-steal control. These are board premises. The model checks play and the resulting run from that board. [Independent expectations](EXPECTATIONS.md) · [Pinned Stimhack text](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/stimhack.json)
+
+## Credits, damage, and return
+
+1. Pay the basic play click, put Stimhack in play faceup, pay its zero play cost and process the play checkpoints. The active event places nine physical bank counters on its new object and starts a run. The run records the play as its caller, with no additional action click.
+2. At §6.9.1b, allocate one counter to the separate bad-publicity fund. The Runner's pool during the run is eleven, counting the nine event counters and excluding the fund. After Pop-up Window's encounter gain, its nested cost offers all three sources. Declining ends the run. Paying takes one actual counter and processes its cost checkpoint before the run proceeds. Spending the fund leaves the pool at eleven. Spending an event or ordinary counter leaves it at ten. [Pop-up Window](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/pop_up_window.json)
+3. Closing the run-end windows and returning the remaining fund at §6.9.6b leaves Stimhack in play. As the run completes at §6.9.6d, its remaining eight or nine counters lose pool status and remain physically on the event. Success, jack-out and an end-the-run subroutine all lead to the same end-run damage once the run completes.
+4. Stimhack's matching end-run occurrence produces one unpreventable core damage, with the Runner responsible. Feedback Filter stays installed and receives no prevention option. The damage relation chooses one eligible grip card at random on survival. TLC covers both outcomes with a two-card grip and the forced outcome with one card. The Corp receives grip counts and the resulting public heap card. The Runner also sees the identity of their own grip cards. [Feedback Filter](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/feedback_filter.json)
+5. The surviving Runner takes one core counter and their maximum hand size falls to four. The damage and run return precede Stimhack's move to the heap under §8.6.7g. The old event's hosted credits are retired at the next checkpoint under §1.13.13. The model checks the physical trash and bank return without assigning it to the installed-card rule in §10.3.1g. Only after play returns and the action completes does the turn loop reach its next paid window. It then admits another action with a spare click or enters §5.7.1h with zero clicks. [v26.03 §§1.13.13, 5.7.1, 6.9.6, 8.6.7, 10.4 and 10.6](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf)
+
+| Terminal control | Retained terminal state |
+|---|---|
+| Empty grip after playing Stimhack | The run has completed and the fund is empty. The damage flatlines the Runner before card selection, a core counter, Stimhack's cleanup, or caller return. The event and its now-ineligible counters remain in play. |
+| Hostile Takeover raises the Runner from six to seven | The original deck object moves to the score area and victory is awarded in the active breach. The run has no Run Ends event or fund return. Unspent fund and hosted counters remain in their prior locations. No Stimhack damage, event cleanup, or ordinary action follows. |
+
+The fixture's played source, damage packet, run, returned run frame and outer play and action are separate records. The physical source text controls the local Stimhack and Pop-up instructions, with quiet unrelated reaction inputs. The model uses the current hosted-credit wording. It bounds play to R&D with one bad publicity and compares the allowed random outcomes without asserting a sampling distribution.
+
+## Replay and receipt
+
+```sh
+python spec/formal/stimhack/check_stimhack.py /path/to/recovered/spec /path/to/tla2tools.jar
+```
+
+The SHA-256 manifest binds the model, recovery, unchanged draw and run helpers, and TLC build `bc1b506`. The baseline checks 12 initial positions, 4,372 generated states, 3,996 distinct states and depth 26 with an empty queue. Ten reachability probes cover the source choices, ordinary return, jack-out, subroutine end, both damage outcomes, the final-click boundary and both terminal timings. Five scratch mutations test merged fund and pool, stale during-run eligibility, offered prevention, premature fund payout at victory, and premature hosted-credit removal at run completion.
+
+The English card input is revision `92d6c9a4194844c77efdc3e1080ca7c76c23592b`. Stimhack's Git blob is `c22bd4ff75a6b6bd6b1832742c43f496a0a8ea1e`. The exact JSON has SHA-256 `66ee392ceab3e38391d3029dd0c965c83554983e95fa059099be0bd19dcb0a39`, matching the recovered `CardFacts10` damage authority. The other relevant blobs are `a0527bf393e838104cd909212e0a2f754f24e930` (Pop-up Window), `aad7dcfcbe364284d60e03d4cfd779fe1be80268` (Feedback Filter), and `9978b91b9e735d5339d423279c129cc15db9e5e6` (Hostile Takeover).

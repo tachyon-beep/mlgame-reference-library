@@ -1,0 +1,174 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "cards": {
+    "big_brother": {
+      "sha256": "da368cab5c914a29c702f2334d04e19f842f438f8b673c2efdf9a9c500e5359e",
+      "stripped_text": "Play only if the Runner is tagged. Give the Runner 2 tags.",
+      "cost": 0
+    },
+    "decoy": {
+      "sha256": "a70c88d7b6592de54935bde4a1722991f0d356058a3f078fdede1cbcb85f99bc",
+      "stripped_text": "Interrupt -> trash: Prevent 1 tag.",
+      "cost": 1
+    },
+    "thunder_art_gallery": {
+      "sha256": "c0fab2187d54a0cdece4cd6aaf7bf0ef28b02d001468b3aee55a68f95265b057",
+      "stripped_text": "The first time you avoid or remove a tag each turn, you may install a card from your grip, lowering its install cost by 1.",
+      "cost": 3
+    },
+    "no_one_home": {
+      "sha256": "f92242ad88b826f6bb270561f2681bb44b66ead707bf7f5c9b790690502a5bdf",
+      "stripped_text": "Interrupt -> The first time each turn you would take tags or suffer net damage, you may trash this resource to have the Corp trace[0]. If unsuccessful, prevent all tags or all net damage.",
+      "cost": 0
+    }
+  },
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-dump",
+    "interrupt-install-states",
+    "-config",
+    "<configuration>.cfg",
+    "DecoyGalleryMC"
+  ],
+  "bounds": "One prepared Corp action board. One printed Big Brother instruction, one older Runner tag, one installed Decoy, one active Thunder Art Gallery and two grip choices. One optional Gallery reaction and install, up to two paid interrupts, after each the same original Runner priority must resume through its checkpoint. No earlier tag/net imminence or tag avoidance this turn. Final tag mint and normal operation return execute.",
+  "runs": [
+    {
+      "configuration": "DecoyGalleryMC.cfg",
+      "exit": 0,
+      "generated_distinct_queued": [
+        89,
+        74,
+        0
+      ],
+      "depth": 32,
+      "cfg_sha256": "c94c3fbdff0870496be5ab2b5c1d0cef6a2069b2ad8d5ea09667ebfe38e2494b",
+      "log": "DecoyGalleryMC.log.gz",
+      "log_sha256": "26af48c730d5b2cb595adae5b64e2461380984021fc1412398fde0532759c01a",
+      "compressed_log_sha256": "0e95829ac0ba93f9f415a84549636d11af020c482154729801f0cbf49b2fe888",
+      "state_dump_sha256": "7819aef43be0b2be892a803cef8be8824102008494f5f901218df949c3381676",
+      "witnesses": {
+        "skip_first_decoy_take_two_tags": {
+          "state": 11,
+          "new_tags": 2,
+          "gallery": "None",
+          "decoy_payments": 0
+        },
+        "decline_gallery_trigger_take_one_tag": {
+          "state": 47,
+          "new_tags": 1,
+          "gallery": "DeclinedTrigger",
+          "decoy_payments": 1
+        },
+        "use_gallery_decline_install_take_one_tag": {
+          "state": 63,
+          "new_tags": 1,
+          "gallery": "DeclinedInstall",
+          "decoy_payments": 1
+        },
+        "install_second_decoy_then_pass": {
+          "state": 67,
+          "new_tags": 1,
+          "gallery": "Installed",
+          "decoy_payments": 1
+        },
+        "new_no_one_home_relevant_but_never_pending_take_one_tag": {
+          "state": 69,
+          "new_tags": 1,
+          "gallery": "Installed",
+          "decoy_payments": 1
+        },
+        "install_and_pay_second_decoy_take_no_tags": {
+          "state": 74,
+          "new_tags": 0,
+          "gallery": "Installed",
+          "decoy_payments": 2
+        }
+      }
+    },
+    {
+      "configuration": "FreezePaid.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        56,
+        49,
+        3
+      ],
+      "depth": 22,
+      "cfg_sha256": "b340070503981ef22d850d8e342d964dc738179c42772dbfa9420ac9dd103bf6",
+      "log": "FreezePaid.log.gz",
+      "log_sha256": "2b0eb1c3b30583d804c2c488988bfb51207d21fe8f7f2dfc0a54869d19b50f95",
+      "compressed_log_sha256": "000d48d32e710c21e36283c2966e61a1f247d6677917dfe5460acd0d0182e326",
+      "state_dump_sha256": "dc41419802ad3d4b98dbd43859cefc29c1d790ddb8181abf25e4c2257728d6d2",
+      "violation": {
+        "invariant": "MenuIntegrity",
+        "state": 22,
+        "stage": "Window",
+        "remaining_imminent_tags": 1,
+        "installed_object": 12,
+        "wrong_offer": "omit newly installed Decoy"
+      }
+    },
+    {
+      "configuration": "RetroactiveConditional.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        57,
+        50,
+        3
+      ],
+      "depth": 22,
+      "cfg_sha256": "e4892f43035ae2a86c603c24c8b8111d8a9fd2202fe62d3da45d5e471f684cb9",
+      "log": "RetroactiveConditional.log.gz",
+      "log_sha256": "1a23a0ec41e8e7c5f3c7f65ccd7234f56476f4fa386e5ed7536a6b3203b330c8",
+      "compressed_log_sha256": "602b3d3200edd9bb9764495beef572cf4c3bb2c3203e1b1443ba06242a69b999",
+      "state_dump_sha256": "b75a2d65000e846f0bf98744dadc51ee4dc0a928c3c3b63cb3c3e264a4d4c716",
+      "violation": {
+        "invariant": "MenuIntegrity",
+        "state": 22,
+        "stage": "Window",
+        "remaining_imminent_tags": 1,
+        "installed_object": 12,
+        "wrong_offer": "offer never-pending No One Home"
+      }
+    }
+  ],
+  "input_sha256": {
+    "DecoyGalleryMC.tla": "ac7c4c4aadeddc84a7052fcf72e399a34f4a44ff0320a4f26259a34e04a6abff",
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx768m",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-dump",
+    "DefenderScoreMC-states",
+    "-config",
+    "DefenderScoreMC.cfg",
+    "DefenderScoreMC"
+  ],
+  "configured_properties": [
+    "RemoteInventory",
+    "ScoreEligibility",
+    "AdvancementLedger",
+    "ScoreProvenance",
+    "ScoringFinished"
+  ],
+  "fixture_bound": "One worked deal, first defender install, two basic advances, score or defer, first attacker paid window. Two points maximum.",
+  "fairness": "Weak fairness of ScoringAdvance over scoringVars.",
+  "runs": [
+    {
+      "name": "baseline",
+      "exit_code": 0,
+      "invariant_violation": null,
+      "configuration_sha256": "4317e6f73c75211d9b44a105ae473a61ccd6c8149f5bb899c1eff9ec1b7b74c2",
+      "generated_distinct_queued": [
+        126,
+        123,
+        0
+      ],
+      "depth": 95,
+      "log": "baseline.log.gz",
+      "log_sha256": "355f499056d2b312ccb179fd0fd91be7354d21c77a9196e75ee35725c9fc85c6",
+      "compressed_log_sha256": "099cc468d1456b8604456c1b96e095926445f0ff38b6ba1885ccf461d7704e33",
+      "generated_state_dump_sha256": "940897b514d392cb27abae5899d4059f1f60acda83fed1d6adf62c2763eb79fe",
+      "lint_record_label_diagnostics": 4,
+      "attacker_priority_dump_state_by_choice": {
+        "Defer": 229,
+        "Score": 244
+      }
+    },
+    {
+      "name": "threshold-bypass",
+      "exit_code": 12,
+      "invariant_violation": "ScoreEligibility",
+      "configuration_sha256": "9bd2956c383807c44edebd876fbe513f2826d708ed5bc439b800f8014427b752",
+      "generated_distinct_queued": [
+        41,
+        41,
+        0
+      ],
+      "depth": 41,
+      "log": "threshold-bypass.log.gz",
+      "log_sha256": "bd2bdff297033a594c7ef8f8bba0168d3c1fb8d0e9e59b96f6a8496bf8ac98e3",
+      "compressed_log_sha256": "a0cbd046b566486b95746775be93733142d63b078dcb448a41b0a14d91c23114",
+      "generated_state_dump_sha256": "0ba63526a7490f2ab6fa7722f6aa5d0eb7bf3529c1c768a0ac6e801e33dc7a67",
+      "lint_record_label_diagnostics": 4,
+      "first_violation_state": {
+        "number": 41,
+        "site": "5.6.2a",
+        "advancement_counters": 0
+      }
+    }
+  ],
+  "input_sha256": {
+    "AttackerRoundMC.tla": "353368b406e8b2910de8fbf4da53cfcb663f7e0e51f6855778527e6fe9cf6ca2",
+    "DefenderActionMC.tla": "9b369cf05b967429586b765cfcc8e5bda7aa4e0778d79b684a8d79a788b6fb74",
+    "DefenderDiscardMC.tla": "1af3692fe1ecdd8ad8f7f881481e9ba90409371a2448915d14151a7fc058a562",
+    "DefenderScoreMC.tla": "4deb6a8f29cb304b3f9282e3c625e9fdbf8c9bffc521d76285865b1eae7d3611",
+    "DrawOracle.tla": "36e967e5ed8973b1fbd5dcdcb79a303e318839517dc7c8b4aed9cff579414d3a",
+    "Equipment.tla": "5ff20702a8aae7c2e9b1f0a709e7352a38b8fde4bd2b75da5637bb24a3fe3a18",
+    "OpeningDrawMC.tla": "08584b6223382cb7434ac12fe32de5858634f2962c74c184d9a8afa13ce88588",
+    "RemoteVictoryMC.tla": "13277d3a48fedde4667252eb54b2fec12be5cc9a520fe891d0d169f92281b35d",
+    "SecretSet.tla": "14c92f7223ca9678e9e5bd13d57ee7e6ca8d5d78b2cff8b5584204742c4f56d5",
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463",
+    "SetupHandoffMC.tla": "c23203a18c3ef0f88d479adea2f52cb085ca0de96ced3d5a20e0aae1cf997d59",
+    "SetupProfiles.tla": "cd73b7501589f90f83d0eeba52993b9d84d167e6c7e85085d4460987be0c30e6"
+  }
+}

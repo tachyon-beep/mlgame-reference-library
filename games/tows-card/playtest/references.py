@@ -1,0 +1,222 @@
+# SPDX-License-Identifier: MIT
+"""Render the card and quick references from the pack's editable tables."""
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parent
+BREAK = "\n\n\\newpage\n\n"
+CAPABILITIES = {"Wiring": "Wi", "Privacy": "Pr", "Voice": "Vo", "Hands": "Ha",
+                "Memory": "Me", "Signal": "Si"}
+
+
+def read(name):
+    return (ROOT / name).read_text().strip()
+
+
+def rows(source):
+    return [[cell.strip() for cell in line.strip("|").split("|")]
+            for line in source.splitlines() if line.startswith("|")]
+
+
+FACTIONS = ("Tape Library", "Booking Desk", "Engineering", "Viewers", "Night Shift",
+            "Sponsors", "Reunion Committee", "Standards Office")
+
+
+def public_programme_text(text):
+    return re.sub(r"\*\*Faction:\*\* F([1-8]) · \*\*Sector:\*\* D\d+ · \*\*Detail:\*\* T\d+\.",
+                  lambda m: f"**Faction:** F{m[1]} · {FACTIONS[int(m[1])-1]}.", text)
+
+
+def supply_cost(cost):
+    return cost + (" Supply" if cost == "1" else " Supplies")
+
+
+PROGRAMME_KEY = ("★ marks the hard route. At tight positions use it unless a seal fixes the other route. "
+                 "A struck-through route is normally closed. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.")
+
+
+def programme_entry(block):
+    title, _, body = block.partition("\n")
+    ident = title.split()[0]
+    intro = public_programme_text(body.split("| Position")[0].strip())
+    result = [f"## {title} {{#{ident}}}", intro,
+              PROGRAMME_KEY,
+              "| Dial | Approach | Undertaking | Securing |\n|---|---|---|---|"]
+    effects = []
+    for dial, *routes, effect in rows(body)[2:]:
+        # The hard-route star and tight threshold preserve closure even on printed paper.
+        formatted = []
+        for route in routes:
+            route = route.replace("◆", "★").replace("<br>", " / ")
+            route = route.replace(" AND ", " + ")
+            for name, short in CAPABILITIES.items():
+                route = route.replace(name + " ", short)
+            formatted.append(route)
+        result[-1] += "\n| " + " | ".join([dial.split()[0], *formatted]) + " |"
+        if effect != "—":
+            effects.append(f"**{dial.split()[0]}.** {effect}")
+    if effects:
+        result.append("### Panel effects")
+        result.extend(effects)
+    return "\n\n".join(result)
+
+
+def whole_entry(entry):
+    return "```{=latex}\n\\begin{minipage}{\\linewidth}\n```\n\n" + entry + "\n\n```{=latex}\n\\end{minipage}\\par\\medskip\n```"
+
+
+def profile_fiction():
+    blocks = re.split(r"^### ([CWXSH]\d{2})[ \t]*$", read("profile-fiction.md"), flags=re.M)
+    return {key: body.strip() for key, body in zip(blocks[1::2], blocks[2::2])}
+
+
+def deck_power_text(directory):
+    powers = directory.split("## Powers\n", 1)[1].split("\n## ", 1)[0]
+    return {row[0].split()[0]: f"Power. Intervention: {row[2]} Drive: {row[3]}. Anchor: {row[4]}."
+            for row in rows(powers)[2:] if row[0].startswith("W")}
+
+
+def tex_block(text):
+    return "\n\n```{=latex}\n" + text + "\n```\n\n"
+
+
+def reference_face(ident, name, kind, body, band, cost="", crew=False):
+    colour, ink, rule = ("paper", "ink", "signal") if crew else ("station", "white", "station")
+    marker = ident.removeprefix("profile-") if not ident.islower() else "CREW"
+    fields = (ident, marker, cost, colour, ink, rule, band)
+    begin = r"\begin{DeskFace}" + "".join("{" + field + "}" for field in fields)
+    return (tex_block(begin) + r"\textsf{\textbf{" + name + "}}" +
+            tex_block(r"\DeskFaceType{" + kind.upper() + "}{" + rule + "}") +
+            body + tex_block(r"\end{DeskFace}"))
+
+
+def reference_group(entries, grid):
+    if not grid:
+        return "\n\n".join(map(whole_entry, entries))
+    rows = []
+    for i in range(0, len(entries), 3):
+        row = tex_block(r"\begin{DeskRow}") + tex_block("&").join(entries[i:i + 3]) + tex_block(r"\end{DeskRow}")
+        rows.append(row)
+    # Keep a last singleton face on a page with its preceding row.
+    if len(entries) % 3 == 1 and len(rows) >= 2:
+        rows[-2:] = [tex_block(r"\noindent\begin{minipage}{\linewidth}") +
+                     "".join(rows[-2:]) + tex_block(r"\end{minipage}")]
+    return "".join(rows)
+
+
+def card_reference(grid=False):
+    fiction = profile_fiction()
+    decks, directory, programmes = (read(n) for n in ("decks.md", "directory.md", "programmes.md"))
+    power_text = deck_power_text(directory)
+    groups = []
+    names = []
+    helpers = {}
+    for heading, side in [("Crew deck • People Who Pick Up", "C"), ("World deck • Tonight on Channel 47", "W")]:
+        cards = [r for r in rows(decks) if re.fullmatch(side + r"\d\d", r[0])]
+        assert sum(int(r[2]) for r in cards) == 40
+        entries = []
+        for ident, name, count, cost, play in cards:
+            names.append((name, ident))
+            if play.startswith("Power."):
+                play = power_text[ident]
+            if grid:
+                copies = count + (" copy" if count == "1" else " copies")
+                kind = play.split(".", 1)[0].split(" ", 1)[0]
+                if "attachment" in play.split(".", 1)[0].lower():
+                    kind = "Attachment"
+                elif kind not in {"Tool", "Power", "Broadcast", "Reply", "Day"}:
+                    kind = "Plan"
+                if ident == "W13":
+                    play += " For preparation and recovery, see [Day](#rule-day) and [Aftermath](#rule-aftermath)."
+                body = f"{play}\n\n*{fiction[ident]}*"
+                entries.append(reference_face(ident, name, f"{kind} · {copies}", body, "CREW DECK" if side == "C" else "WORLD DECK",
+                                              supply_cost(cost), crew=side == "C"))
+                continue
+            entries.append(f"### {ident} · {name} {{#{ident}}}\n\n**{supply_cost(cost)} · {count} "
+                           f"{'copy' if count == '1' else 'copies'}.** {play}\n\n*{fiction[ident]}*")
+        groups.append("## " + heading + "\n\n" + reference_group(entries, grid))
+    for group in directory.split("\n## ")[1:]:
+        heading, _, body = group.partition("\n")
+        intro, _, _ = body.partition("|")
+        table = rows(body)
+        headers = table[0]
+        entries = []
+        for row in table[2:]:
+            label = row[0]
+            if heading == "The six friends":
+                ident = label.lower()
+                names.append((label, ident))
+            else:
+                ident, name = label.split(" ", 1)
+                if ident.startswith("H"):
+                    helper = row[-1].split(",")[0]
+                    helpers.setdefault(helper, ident)
+                if ident.startswith("W"):
+                    ident = "profile-" + ident
+                else:
+                    names.append((name, ident))
+            attrs = [f"**{key}:** {value}" for key, value in zip(headers[1:], row[1:])]
+            story = fiction.get(ident, "")
+            if grid:
+                body_text = "  \n".join(attrs) + (f"\n\n*{story}*" if story else "")
+                card_name = label if ident.islower() else name
+                kind = {"The six friends": "Friend", "Powers": "Power", "Station specialists": "Specialist",
+                        "Holdings and their helpers": "Holding"}[heading]
+                entries.append(reference_face(ident, card_name, kind, body_text, "STATION DIRECTORY",
+                                              crew=ident.islower()))
+                continue
+            entries.append(f"### {label} {{#{ident}}}\n\n" + "  \n".join(attrs) + (f"\n\n*{story}*" if story else ""))
+        tail = body.splitlines()
+        last = max(i for i,l in enumerate(tail) if l.startswith("|"))
+        groups.append(f"## {heading}\n\n{intro.strip()}\n\n" + reference_group(entries, grid) + "\n\n" + "\n".join(tail[last+1:]))
+    for block in programmes.split("\n## ")[1:]:
+        title = block.splitlines()[0]
+        ident, name = title.split(" — ", 1)
+        names.append((name, ident))
+        groups.append(programme_entry(block))
+    # Each numbered destination must exist exactly once in the name index.
+    expected = {f"{prefix}{n:02d}" for prefix, start, end in
+                [("C", 1, 29), ("W", 1, 31), ("P", 1, 30), ("H", 1, 28), ("S", 1, 16), ("X", 0, 4)]
+                for n in range(start, end + 1)}
+    assert set(fiction) == {key for key in expected if not key.startswith("P")}
+    actual = [key for _, key in names if key[:1].isupper()]
+    assert len(actual) == len(expected) and set(actual) == expected
+    assert {key for _, key in names if key.islower()} == {"tessa", "devon", "nadia", "sam", "eli", "mara"}
+    mentioned = set(re.findall(r"\b[CHPSWX]\d{2}\b", decks + directory + programmes))
+    assert mentioned <= expected, mentioned - expected
+    names.extend(helpers.items())
+    index = ["# The One Who Stayed • Card Reference",
+             "Ordinary playtest · 25 November 2026. Look up the printed ID in its section, or use the alphabetical index below. The draw decks contain 40 cards per seat. The six friends, starting power and reference tokens are outside those decks.",
+             "The directory lists each holding's Hire cost and the helper it produces. Faction-only arrivals use F1/H02, F2/H01, F3/H05, F4/H03, F5/H04, F6/H07, F7/H06 or F8/H08. Keep a programme's temporary holding separate from the helpers that arrive or are hired there.",
+             "Cost is" + decks.splitlines()[2].split("Cost is", 1)[1], directory.splitlines()[2],
+             "## Name index",
+             "Page numbers lead to the complete entry. A helper leads to its holding profile. A name shared by a holding and a Plan has two entries."]
+    ordered = sorted(names, key=lambda item: item[0].casefold().removeprefix("the "))
+    # A two-column, top-to-bottom index. A unique LaTeX label accompanies each named entry.
+    middle = (len(ordered)+1)//2
+    index_table = ["| Name · ID | Page | Name · ID | Page |", "|---|---:|---|---:|"]
+    for i in range(middle):
+        cells = []
+        for name, ident in ordered[i:i+1] + ordered[middle+i:middle+i+1]:
+            display = name if ident.islower() else f"{name} · {ident}"
+            cells += [f"[{display}](#{ident})", rf"\pageref{{{ident}}}"]
+        index_table.append("| " + " | ".join((cells + ["", ""])[:4]) + " |")
+    return "\n\n".join(index+["\n".join(index_table)]) + BREAK + BREAK.join(groups)
+
+
+def render(source, name, out, toc=False):
+    md = out / (name + ".md")
+    md.write_text(source)
+    cmd = ["pandoc", str(md), "--pdf-engine=xelatex", "-V", "papersize:a4",
+           "-V", "geometry:margin=16mm", "-V", "fontsize=10pt", "-V",
+           "mainfont=DejaVu Sans", "-V", "colorlinks=true"]
+    if toc:
+        cmd += ["--toc", "--toc-depth=2"]
+    subprocess.run(cmd + ["-o", str(out / (name+".pdf"))], check=True)
+    (ROOT / (name+".pdf")).write_bytes((out / (name+".pdf")).read_bytes())
+
+
+def build_references(out):
+    render(card_reference(), "card-reference", out)
+    render(read("quick-reference.md"), "quick-reference", out)

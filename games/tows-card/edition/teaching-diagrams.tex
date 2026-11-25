@@ -1,0 +1,43 @@
+% SPDX-License-Identifier: MIT
+% Illustrated teaching figures for the Bellweather manual.
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\tikzset{deskbox/.style={draw=station,fill=mist,align=center,inner sep=4pt,
+  font=\small\sffamily}, deskline/.style={-{Stealth},draw=station,thick}}
+\newcommand{\BoardMap}{%
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[deskbox,minimum width=8.6cm] at (4.4,2) {Public queue: P19, P09, then the remaining visible slips};
+\node[deskbox,minimum width=4.4cm] at (11.4,2) {World reserve (public)};
+\foreach \x/\name/\dial in {0/P04/I,1/P18/II,2/P08/III,3/P25/I,4/P13/II}
+  \node[deskbox,minimum width=2.65cm] at (1.4+2.8*\x,0.9) {\name\quad\dial};
+\node[deskbox,minimum width=6.7cm] at (3.5,-0.2) {Crew home: six friends and holdings};
+\node[deskbox,minimum width=6.7cm] at (10.5,-0.2) {Crew kit mat: Ready \(\rightarrow\) Used this Night};
+\draw[deskline] (1.1,0.43) -- (12.9,0.43) node[midway,fill=white,font=\scriptsize\sffamily] {programme zones in creation order};
+\end{tikzpicture}\end{center}}
+\newcommand{\PanelGuide}{%
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[deskbox,text width=5.6cm,minimum height=3.45cm,align=left] at (3,0) {
+ \textbf{W01\quad The Red Tally Light}\par\smallskip
+ 2 Supplies\quad Power\par\smallskip Intervention: Add Signal 1.\par
+ Drive: Crew transmits.\par Anchor: Wiring 2 + Memory 1.};
+\node[deskbox,text width=7.35cm,minimum height=3.45cm,align=left] at (10,0) {
+ \textbf{P02\quad The Last Clean Copy}\par\smallskip
+ Minor\quad Hold III\quad Final IV\par Arrival at II: one F1 helper\par\smallskip
+ \textbf{Dial III\quad Approach}\par
+ ★ A: Wi3 + Pr1\par B†: Ha3};
+\node[align=left,text width=5.6cm,font=\small] at (3,-2.6) {The corner price deploys the power. Its intervention has a separate activation cost.};
+\node[align=left,text width=7.35cm,font=\small] at (10,-2.6) {Read across the current dial row. At III the star marks the hard route. The dagger marks the route closed here unless a seal keeps it open.};
+\end{tikzpicture}\end{center}}
+\newcommand{\AttemptMap}{%
+\begin{center}\begin{tikzpicture}[node distance=2.3mm and 4mm]
+\node[deskbox,text width=8.4cm] (a) {1. Declare route or anchor and leader; Intel window};
+\node[deskbox,text width=8.4cm,below=of a] (b) {2. World intervention; resolve invocation events and any forced choice};
+\node[deskbox,text width=8.4cm,below=of b] (c) {3. Crew Reply; resolve invocation events};
+\node[deskbox,text width=8.4cm,below=of c] (d) {4. Apply surviving effects};
+\node[deskbox,text width=8.4cm,below=of d] (e) {5. Allocate, pay and resolve commitment Drives};
+\node[deskbox,text width=8.4cm,below=of e] (f) {6. Resolve base transmission if due, its Drives, then interference};
+\node[deskbox,text width=8.4cm,below=of f] (g) {7. Check current requirements with the paid sources};
+\node[deskbox,text width=4cm,right=of d,fill=paper] (p) {Prevent: release leader effort; end attempt};
+\node[deskbox,text width=4cm,right=of e,fill=paper] (n) {Negate: keep costs paid; end attempt};
+\foreach \from/\to in {a/b,b/c,c/d,d/e,e/f,f/g,d/p,e/n} \draw[deskline] (\from)--(\to);
+\end{tikzpicture}\end{center}}

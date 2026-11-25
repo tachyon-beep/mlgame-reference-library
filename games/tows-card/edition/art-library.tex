@@ -1,0 +1,26 @@
+% The catalogue order, titles, credits and source images are supplied by publish.py.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,xcolor}
+\usepackage[unicode,hidelinks,pdfauthor={The One Who Stayed project},pdftitle={The One Who Stayed - Bellweather Art Library}]{hyperref}
+\setlength{\textheight}{900bp}
+\pagestyle{empty}
+\setlength{\hoffset}{-1in}\setlength{\voffset}{-1in}
+\setlength{\oddsidemargin}{0pt}\setlength{\topmargin}{0pt}
+\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}
+\setlength{\parindent}{0pt}\setlength{\topskip}{0pt}
+\definecolor{ink}{HTML}{263A36}
+\newcommand{\painting}[9]{%
+  \pdfpagewidth=#1bp\pdfpageheight=#2bp
+  \noindent\vbox to \dimexpr#2bp-2bp\relax{\offinterlineskip\vskip 10bp
+    \pdfbookmark[0]{#4}{img#5}%
+    \vbox to \dimexpr#2bp-69bp\relax{\vfil\hbox to #1bp{\hfil
+      \includegraphics[width=\dimexpr#1bp-26bp\relax,height=\dimexpr#2bp-69bp\relax,keepaspectratio]{#3}\hfil}\vfil}
+    \vskip 10bp\hbox to #1bp{\hskip 14bp\large\sffamily #4\hfil\small #5 / #6\hskip 14bp}
+    \vskip 5bp\hbox{\hskip 14bp\footnotesize\sffamily #7\quad
+      \href{https://github.com/tachyon-beep/ml_card_game}{The One Who Stayed project}\quad\href{#8}{#9}}\vfil}\newpage}
+\pagecolor[HTML]{FAF7F0}\color{ink}
+\begin{document}
+% PAINTINGS
+\end{document}

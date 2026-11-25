@@ -1,0 +1,9 @@
+# A granted interface on an icebreaker
+
+Baba Yaga is an icebreaker with printed strength zero and no printed interface ability. The recovered PrintedIcebreakerInterfacesValid predicate rejects that combination. The card still functions: it can gain a paid interface from a hosted icebreaker. [Publisher and pinned card evidence for F-016](../../coverage/UPSTREAM-FEEDBACK.md#f-016--baba-yaga-has-no-printed-interface-ability)
+
+The [fixture](GrantedInterfaceMC.tla) starts at an encounter with an unadvanced, strength-one Ice Wall and two attacker credits. Without the hosted program Baba Yaga offers neither a strength boost nor a break. With Corroder hosted on it, the model makes both of Corroder's paid abilities available to Baba Yaga. Its own source strength still starts at zero. The recovered interface gate prevents breaking at zero. Paying one credit raises its strength to one; paying the second breaks the single subroutine. The alternative of buying two boosts spends both credits and leaves the subroutine intact. Corroder's own independent menu is outside this fixture.
+
+TLC 2.19 (v1.7.4) passed the [configuration](GrantedInterfaceMC.cfg) with ten generated states, five distinct, depth three and an empty queue. Adding `INVARIANT NeverBroken` to a copy of the configuration produced the three-position witness above, with TLC exit 12. Use the same scratch layout and Java options as the [install menu](../install/README.md), with GrantedInterfaceMC for both configuration and module.
+
+The fixture supplies the actual hosted relationship and the two paid abilities from the pinned text. It checks availability and spending in that position. Admitting Baba Yaga to the general card catalog, attaching the hosted program during normal play and deriving all granted abilities from the registry remain open.

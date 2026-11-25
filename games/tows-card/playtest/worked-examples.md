@@ -1,0 +1,49 @@
+## Rulings from an ordinary deal
+
+These calls arose in the six-cycle Bellweather desk game. Each starts from the recorded position. Where a different choice is discussed, the text identifies it. The last cycle began with the crew leading 8–7.
+
+### Who pays when the deck is booked? • Cycle 1, Weather Desk
+
+Devon led Approach A at P25. The route required Wiring, so the World could invoke its prepaid **The Deck Is Booked (W12)** even though Devon himself had no Wiring. The World spent a response. With the Negate still pending after the Reply window, the crew knew that allocating a tool would spend its use on an attempt already lost. Devon paid his leader effort, the crew committed nothing else, and the attempt ended before the base transmission. Cue one was gone. Discard W12.
+
+On cue two Tessa led another Approach A. The World used W19 to keep Devon from assisting. The failed first stage attempt now made **The First Copy Had It (C14)** eligible. The crew paid 1 Supply and committed its Memory 2 alongside Tessa’s Wiring 2. The stage cleared. W19 had closed off an assistant; the external slot remained available.
+
+### Can a Reply and a helper cover different gaps? • Cycle 2, transmitter changeover
+
+At P09 on cue five, Devon was the only committed friend with effort. On Securing A he could supply Memory 2. His carried Porter could supply Hands 1. The World had prepared **Say It on the Air (W08)** here and spent its last response to add Voice 1. The crew held C25 and could afford its Voice contribution. Playing it would occupy the external slot already needed by the Porter.
+
+The crew chose the Porter, conceded the one missing Voice clause and finished Securing. Record one World point; P09 leaves as a Salvage with no crew award. The helper goes home. The decision belonged to this attempt: after choosing failure instead, the crew would have had only cue six left. Spending it on Regroup would have left Securing unfinished and caused an overrun.
+
+### Does scouting cancel a prepared offer? • Cycle 3, The Signed Release
+
+World paid during Day to prepare **Friday Costs Extra (W31)** at P07. Nadia spent effort to gain Intel there. At the start of a later crew Day turn the crew spent that Intel to learn the Plan’s identity, then took its ordinary Draw action. W31 stayed prepaid at P07. Everyone could now plan around it.
+
+At Night the crew declared Securing B with Voice on the route. World met the card’s Supply condition and invoked W31 for one response. Crew chose to let the station gain 1 Supply, then passed its Reply. Apply that gain now, then allocate Sam’s Voice and Devon’s Memory. Both requirements were met. Had the crew held and played C09 to cancel the intervention, the previously announced choice would have given the station nothing; its response would still be spent.
+
+### Which pieces return after a Secure? • Cycle 4, Invoices at Midnight
+
+At P30 the station attached **Priority Circuit (W06)** to the local F6 helper and **Expenses Envelope (W25)** to S03. On Approach the helper’s printed increase became +2, but Privacy 2 could rise only to 3. The World paid one response and 1 Supply. On Undertaking, S03 raised Hands from 2 to 3 for a response and zero Supplies because its attachment discounted the payment. Both sources used up their Night intervention.
+
+P30 was Secured. Discard both attachments and remove the local helper. S03 and S02 enter reserve. Next Dawn P14 enters during refill. After resolving arrivals the World can post both specialists there with room for support. S03 will have to pay its usual Supply price when it next intervenes. A surviving specialist kept its identity; an attachment discarded at departure supplied no later discount.
+
+### When does the light take its second Strain? • Cycle 5, Behind the Sealed Door
+
+P14 entered with a W01 power token. The World’s overdrive activation added Signal 1 to Approach A, spent one response and 1 Supply, and put the Red Tally Light at Strain 1. Mara contributed Signal 2, Devon Memory 2 and C19 Privacy 1. Allocation fixed those sources. Mara’s Signal then produced one base crew transmission. W01’s first crew transmission here fired its Drive and raised Strain to 2. The power stayed unbroken and the stage cleared. It carried that Strain into reserve when the programme departed.
+
+### Can a tired friend take the last cue? • Cycle 6, The Last Clean Copy
+
+Devon and Nadia had each exhausted their effort and pushed earlier in the Night. On cue three the crew declared Regroup on Devon, paid 1 Supply for **I'll Take the Phone (C16)** and named Nadia. The World had no intervention window on Regroup. Both friends went from zero effort to one, their fatigued ceiling. Discard C16. They could each contribute on cue four. Neither could push again.
+
+The crew cleared Securing with Nadia’s Hands 2 and Devon’s Memory 2 after S02 raised Memory from 1 to 2. Record a two-point Secure. P02 grants H16; the crew can take a second Archive Key because it has an empty holding place. That reward creates no Indexer.
+
+### Who wins when the crew reaches ten during the reckoning? • Cycle 6, Aftermath
+
+| Record before awarding | Crew | World |
+|---|---:|---:|
+| Score entering Aftermath | 8 | 7 |
+| The Last Clean Copy secured | +2 | |
+| P19 and P01 conclude; each already paid its Hold | | +1 each |
+| P26 remains eligible for its first Hold | | +1 |
+| Score at the end check | **10** | **10** |
+
+Three points of programme income fit under the World’s cap of four. The simultaneous award produces a draw. P01’s unused W10 became unbound at departure and remains prepaid. The game ends before recovery or a new Dawn, so the World never assigns it a new programme.

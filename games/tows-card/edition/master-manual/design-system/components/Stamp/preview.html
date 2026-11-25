@@ -1,0 +1,26 @@
+<!-- @dsCard group="Marks" height=110 width=760 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Stamp — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage tows-stage--col' },
+      h('div', { style: { display: 'flex', gap: 'var(--space-2)', alignItems: 'center' } },
+        h(T.Stamp, { tone: 'crew' }, 'Secured'),
+        h(T.Stamp, { dashed: true }, 'Salvaged'),
+        h(T.Stamp, { tone: 'world' }, 'Concluded'),
+        h(T.Stamp, { tone: 'live' }, 'Due')),
+      h('div', { style: { display: 'flex', gap: 'var(--space-2)', alignItems: 'center' } },
+        h(T.Stamp, { variant: 'tag' }, 'Broadcast'),
+        h(T.Stamp, { variant: 'tag' }, 'Fleeting'),
+        h(T.Stamp, { variant: 'tag' }, 'Potent 2'),
+        h(T.Stamp, { variant: 'tag', dashed: true }, 'Temporary'),
+        h(T.Stamp, { variant: 'tag', glyph: 'used' }, 'Used'),
+        h(T.Stamp, { variant: 'tag', tone: 'world', glyph: 'world' }, 'World first')))
+  );
+</script>
+</body>
+</html>

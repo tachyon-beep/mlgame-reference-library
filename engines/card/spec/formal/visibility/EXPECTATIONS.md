@@ -1,0 +1,5 @@
+# Hidden-root comparison expectations
+
+Build an agenda world and an asset world with independently checked corp deck legality. Preserve ten two-point agendas, the same ordered physical deck slots, the same public identities and the same declared facedown root destination. The first root slot should have one opaque handle in both worlds. The open timing sites and pass history should agree even when the defender’s private rez options differ.
+
+Compare an affordable asset which the defender declines to rez with an unaffordable asset. In both profiles the defender receives priority in the run’s paid windows. The paid-only movement window offers no non-ice rez. The non-ice rez windows offer the affordable asset only to the defender. The agenda can never be rezzed. The attacker receives the same public trace and breach choice in both worlds until access begins. Access permits inspection of the correct current face without turning the card faceup. Publishing the defender’s private rez offer should distinguish the worlds on the affordable path.

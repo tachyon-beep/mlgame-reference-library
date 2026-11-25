@@ -1,0 +1,39 @@
+{
+  "baseline": "v26.03",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "recovered_input_sha256": {
+    "Section1.tla": "795aaf0d2faca69068e26a1a3d7b5c00a2b58d327fbd2ab55cd8db6e26890d12",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9"
+  },
+  "staged_section1_sha256": "f1f45a1ff186d18640b3fd12cd1c15a9a731a168ed38b109fbe0e8853ad39b7d",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "local_input_sha256": {
+    "IgnoreTax.cfg": "739b8e223b2943274e2ae665f945c8e2d2b8e9cc861853069b8643c4eae300d9",
+    "KeepClick.cfg": "57804b3c7ec4fed3b60fab40277b6c6a03fe8b979b9806aa732c9de925781dc6",
+    "None.cfg": "608390fc9e51f754bf1bea56acfd74ad11ea3122e22270033660f10b40d24e52",
+    "RunAnnouncementMC.tla": "6e4e00ee9f6c5cbd48e5e3706efff483176428edfcd443881dbbf777437f90f4"
+  },
+  "command": "java -Xmx600m -Xss8m -XX:+UseParallelGC -cp /path/to/tla2tools.jar tlc2.TLC -noGenerateSpecTE -workers 1 -seed 1 -fp 0 -dump MODE.dump -config MODE.cfg RunAnnouncementMC",
+  "runs": {
+    "None.log": {
+      "exit": 0,
+      "uncompressed_sha256": "bcd2d45da81604de67bbc0ccc7a926c5290277d3f4ec69541b35d16ea1a09222"
+    },
+    "IgnoreTax.log": {
+      "exit": 12,
+      "uncompressed_sha256": "8847bad327cd036de06edd4dd9d2612b9b159f0918c35e08ca922ef2ae98dcb9"
+    },
+    "KeepClick.log": {
+      "exit": 12,
+      "uncompressed_sha256": "c45e2924738837c9c77d67a545dd486b204fe18a5de097ca4d397abd54342c1c"
+    }
+  },
+  "card_sha256": "ea8a176c47967cd5d278d03351ca7030eca564a8c2bdb901959005646bf46803",
+  "baseline_state_dump_sha256": "6359685b178150db47d13caea9104cad38c1dae8ac7d412ad0f636f855f825f4"
+}

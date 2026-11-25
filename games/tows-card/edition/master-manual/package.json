@@ -1,0 +1,22 @@
+{
+  "name": "tows-manual-source",
+  "version": "10.0.0",
+  "private": true,
+  "description": "The One Who Stayed: source and build for the r10 master manual, with the design system it is set in.",
+  "scripts": {
+    "tokens": "node tools/tokens.mjs",
+    "bundle": "node tools/bundle.mjs",
+    "previews": "node tools/previews.mjs",
+    "manual": "node tools/tokens.mjs && node manual/build_pdf.mjs",
+    "manual:print": "node tools/tokens.mjs && node manual/build_pdf.mjs --white",
+    "check:overflow": "node check/overflow.mjs",
+    "check:previews": "node tools/render.mjs && node tools/audit.mjs",
+    "release": "npm run manual && npm run check:overflow && npm run manual:print && npm run check:overflow && python3 check/release.py"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

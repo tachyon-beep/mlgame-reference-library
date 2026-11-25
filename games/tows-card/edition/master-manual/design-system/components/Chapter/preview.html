@@ -1,0 +1,15 @@
+<!-- @dsCard group="Book" height=110 width=760 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Chapter — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage tows-stage--col', style: { alignItems: 'stretch' } },
+      h(T.Chapter, { title: 'Rules of play' }))
+  );
+</script>
+</body>
+</html>

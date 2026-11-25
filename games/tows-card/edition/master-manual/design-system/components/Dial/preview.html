@@ -1,0 +1,17 @@
+<!-- @dsCard group="Marks" height=120 width=820 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dial — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.TOWS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'tows-stage', style: { alignItems: 'flex-start', gap: 'var(--space-12)' } },
+      h(T.Dial, { hold: 3, final: 4, tightFrom: 3 }),
+      h(T.Dial, { position: 4, hold: 4, final: 5, tightFrom: 2 }),
+      h(T.Dial, { size: 'sm', position: 2, hold: 3, final: 4 }))
+  );
+</script>
+</body>
+</html>

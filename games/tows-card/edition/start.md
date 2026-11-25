@@ -1,0 +1,15 @@
+# Start here • Channel 47 after midnight
+
+You need two players, pencils, scissors, and either opaque paper or opaque-backed sleeves. Print at actual size on the paper specified in the kit name. Print cut sheets single-sided; the manuals and quick reference can be duplexed. Read the six friends and station pressure aloud if you want to introduce the world before dealing.
+
+**Unaided playtest pair.** Open 01 Session Instructions in the Unaided session folder first. Set aside Learn to Play and Outcomes until both runs and private records are complete.
+
+**Guided first game.** Open **01 Learn to Play**. Take the shared table sheet and one private seat sheet apiece from the **First Night** folder. Leave the outcomes folded until morning. The crew decides whether to finish a library transfer or help Vee put her last shot on air. The World sees both jobs before placing its cart. The guide teaches one Night, then lets you change seats and try the other placement.
+
+**Ordinary match.** Cut **02 Crew Deck**, **03 World Deck** and **04 Programme Draw Slips**. Separate the two decks (40 cards each) and the 30 programme slips. Use the **05 Programme Panels** as wide public references: draw the small slip, then put out its matching panel. Shuffle identical opaque backs; every playable ID occurs in its printed quantity. The **06 Station Pieces** sheets provide the six friends, seed power, specialist, power and holding profiles. Use numbered markers when you need multiple copies of a token. A revealed reference can stay beside the manual while a numbered token occupies the board.
+
+**Set the table.** Print **07 Tokens and Ledger** and cut or copy markers as needed. Keep hidden identity slips folded and write each choice before play. Put the quick reference between the seats. Open **09 Illustrated Rules** at *Put the town on the table* for the five starting dials, queue, seed and free specialist placements. For a lookup start with the contents, the term glossary or the alphabetical card index.
+
+**Send playtest notes to the person running your session.** Write the edition and paper size, which programme was active, what each seat thought should happen, where you looked, and whether the text settled the question. A useful first-session observation is the move each person wanted to make when the World parked the cart. Record their words before revealing the answer sheet.
+
+**Edition.** Bellweather illustrated playtest, 25 November 2026, r10. The included four paintings are original project concept views. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and licence links, and indicate any changes. Retain notices of earlier changes. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. Produced with AI assistance. Credits in the manual and kit identify the sources. This is a two-player competitive playtest.

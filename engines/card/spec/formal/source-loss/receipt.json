@@ -1,0 +1,110 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "card_record_sha256": {
+    "mayfly": "bcca0fa11be53dea7704b2d3e02eacecf48e60035959798fd90324e72defc2e2",
+    "compile": "df7744b7cdd4d25763f6b768485e423b841275308eda2668622c8431b734aac2",
+    "ice_wall": "b04d412cb69399a030ca5c4b6295552c34f4bf9aecdc7694dfb180370d6249d3",
+    "corroder": "1c1ebd096a95d692e11d946d22209e1923152b1d689a58f6cbe98622c99a0a62",
+    "sure_gamble": "117b99322dd33debb9911f13fe24747a58d57362fccc88e3b9a717c7fc4fab81"
+  },
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-dump",
+    "CompileMayflyMC-states",
+    "-config",
+    "CompileMayflyMC.cfg",
+    "CompileMayflyMC"
+  ],
+  "properties": [
+    "Inventory",
+    "TimingAndMenus",
+    "MovementProvenance",
+    "Returns"
+  ],
+  "fixture_bound": "One supplied Compile first encounter with Ice Wall, fixed Mayfly search choice, one paid break, jack out and both RunEnds reaction orders through caller return.",
+  "fairness": "Weak fairness of Step over s.",
+  "runs": [
+    {
+      "name": "baseline",
+      "exit": 0,
+      "generated_distinct_queued": [
+        42,
+        36,
+        0
+      ],
+      "depth": 24,
+      "configuration_sha256": "ecf7a3457dd851b9df3abb3b710767a0b1cf17bf6d656e135d2e7bc24f047bae",
+      "log": "compile-mayfly-baseline.log.gz",
+      "log_sha256": "b335af9e3266fc00ab3b685159ed6fe6b4e00179d7e3aa94d971b5ed6db68049",
+      "compressed_log_sha256": "e942e578781a4e10a5a4a2ca6099d8104a10f8259e0c8bc97a10f785122c14a4",
+      "state_dump_sha256": "06b350752c7b7fd2b9d9a6c918dcea1762a44468973bc97b61821ae22c231640",
+      "warnings": [],
+      "return_witness_by_first_reaction": {
+        "Compile": 67,
+        "Mayfly": 69
+      }
+    },
+    {
+      "name": "mutant",
+      "exit": 12,
+      "generated_distinct_queued": [
+        27,
+        23,
+        1
+      ],
+      "depth": 18,
+      "configuration_sha256": "94b64579dd93164020537e0218fbc6ce8504d769d55b42bfb818af0d0c0b527b",
+      "log": "compile-mayfly-mutant.log.gz",
+      "log_sha256": "003714d8742710352957cea6e923422437120fc96515bd5dabc6701dff5a6e26",
+      "compressed_log_sha256": "af5a07ddcf90728e7010b8489f3535145b93f2a350ae053ee149dd4eef391fcf",
+      "state_dump_sha256": "0ea0000bbb270c133373a915241db80cf5321d1542b1a78cc441061da96a5735",
+      "warnings": [],
+      "first_violation": {
+        "state": 18,
+        "invariant": "TimingAndMenus",
+        "effect": "MayflyDelayed",
+        "stage": "Apply",
+        "incorrect_candidate": 211
+      }
+    }
+  ],
+  "input_sha256": {
+    "CompileMayflyMC.tla": "fbadc688b5b84f74ec2ae2c3e521f16a1dceebb4091af18c1c01a2fc26642339",
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463"
+  }
+}

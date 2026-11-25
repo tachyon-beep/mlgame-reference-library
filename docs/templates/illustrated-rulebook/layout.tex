@@ -1,0 +1,116 @@
+% SPDX-License-Identifier: MIT
+% Manual typography and page furniture. The other kit PDFs use their own header.
+\usepackage{fancyhdr,titlesec,graphicx,colortbl,tabularx,needspace,multicol}
+\usepackage[normalem]{ulem}
+\providecommand{\st}{\sout}
+\usepackage{newunicodechar}
+\newunicodechar{★}{{\sffamily\char"2605}}
+\definecolor{ink}{HTML}{202724}
+\definecolor{station}{HTML}{164745}
+\definecolor{signal}{HTML}{923C26}
+\definecolor{paper}{HTML}{F4EFE5}
+\definecolor{mist}{HTML}{E8F1EE}
+\definecolor{divider}{HTML}{BBCAC4}
+
+% Serif prose, sans-serif titles and tabular labels, monospace station furniture.
+\AtBeginDocument{%
+  \color{ink}\raggedbottom
+  \setlength{\parskip}{.53em plus .08em minus .08em}%
+  \setlength{\emergencystretch}{1.2em}%
+  \hypersetup{colorlinks=true,linkcolor=station,urlcolor=station,%
+    pdftitle={\BookTitle},%
+    pdfauthor={\BookAuthor},bookmarksopenlevel=1}%
+}
+\newcommand{\DeskLabel}[1]{{\ttfamily\footnotesize\bfseries #1}}
+\newcommand{\DeskSection}[1]{\markboth{#1}{#1}}
+\newcommand{\DeskStars}[1]{\textsf{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\color{station}\DeskLabel{\BookRunningTitle}}
+\fancyhead[R]{\color{station}\DeskLabel{\leftmark}}
+\fancyfoot[L]{\DeskLabel{\BookEdition}}
+\fancyfoot[C]{\DeskLabel{\hyperlink{contents}{CONTENTS}}}
+\fancyfoot[R]{\color{station}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\footrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{station}\leaders\hrule height\headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{divider}\leaders\hrule height\footrulewidth\hfill}}
+
+\titleformat{\section}{\color{station}\sffamily\bfseries\fontsize{25}{29}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\color{station}\sffamily\bfseries\fontsize{14}{17}\selectfont}{}{0pt}{}
+\titleformat{\subsubsection}{\color{signal}\sffamily\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.2ex}{1.05ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .4ex}{.75ex}
+\titlespacing*{\subsubsection}{0pt}{1.3ex plus .35ex}{.55ex}
+
+\newcommand{\DeskBar}{%
+  {\color{signal}\rule{9mm}{1.5mm}}\hspace{.7mm}%
+  {\color{divider}\rule{3mm}{1.5mm}}\hspace{.7mm}%
+  {\color{station}\rule{48mm}{1.5mm}}%
+}
+\newcommand{\DeskCover}[2]{%
+  \thispagestyle{empty}
+  \noindent\DeskBar\par
+  \vspace{4mm}%
+  \noindent{\color{station}\DeskLabel{\BookCoverLabel}}\par
+  \vspace{9mm}%
+  \noindent\begin{minipage}[c]{.405\linewidth}
+    \raggedright
+    {\color{ink}\sffamily\bfseries\fontsize{38}{39}\selectfont
+     \BookTitle\par}
+    \vspace{7mm}%
+    {\color{signal}\sffamily\bfseries\fontsize{15}{19}\selectfont #2\par}
+    \vspace{10mm}%
+    {\color{station}\DeskLabel{\BookSetting}}\par
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.565\linewidth}
+    \if\relax\detokenize{#1}\relax\else\includegraphics[width=\linewidth]{#1}\fi%
+  \end{minipage}\par
+  \vfill
+  \noindent\begin{minipage}{.84\linewidth}
+  {\large\itshape \BookQuote\par}
+  \smallskip\DeskLabel{\BookQuoteSource}
+  \end{minipage}\par\bigskip
+  \noindent{\color{station}\rule{\linewidth}{.55pt}}\par
+  \noindent\DeskLabel{\BookEdition}\hfill
+  \DeskLabel{\hyperlink{contents}{CONTENTS}}\par
+  \clearpage
+}
+
+\newcommand{\DeskContentsHead}{%
+  \phantomsection\hypertarget{contents}{}%
+  \pdfbookmark[0]{Contents}{manual-contents}%
+  \section*{Contents}%
+  \vspace{2mm}\noindent\DeskBar\par\vspace{2mm}%
+}
+\newcommand{\DeskContentsLine}[3]{%
+  \noindent\hspace{#1}\hyperlink{page.\getpagerefnumber{#2}}{#3\enspace\dotfill\enspace\pageref*{#2}}\par
+}
+\newcommand{\DeskContentsGroup}[2]{%
+  \smallskip\DeskContentsLine{0pt}{#1}{\sffamily\bfseries #2}%
+}
+\newcommand{\DeskContentsItem}[2]{\DeskContentsLine{1.5em}{#1}{#2}}
+
+% Captions remain searchable prose in the body. A narrow inset panel keeps
+% each uncropped concept view with its caption.
+\newenvironment{DeskPlate}[1]{%
+  \par\noindent\begin{minipage}{\linewidth}%
+  \setlength{\fboxsep}{3mm}%
+  \begin{minipage}[c]{.59\linewidth}
+    \colorbox{paper}{\includegraphics[width=\dimexpr\linewidth-2\fboxsep\relax]{#1}}%
+  \end{minipage}%
+  \hfill\begin{minipage}[c]{.38\linewidth}%
+  \setlength{\parskip}{.45em}\small\itshape\raggedright
+}{\end{minipage}\end{minipage}\par\medskip}
+
+% The generated reference uses this breakable sequence of indivisible entries.
+\newenvironment{DeskProgramme}{%
+  \par\addvspace{1.1em}\noindent
+  \begin{minipage}{\linewidth}
+  \setlength{\parskip}{.36em}\setlength{\parindent}{0pt}%
+  \normalsize
+}{%
+  \par\smallskip{\color{divider}\hrule height .5pt}%
+  \end{minipage}\par
+}

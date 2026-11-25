@@ -1,0 +1,55 @@
+---
+fontsize: 10pt
+geometry: margin=0.6in
+---
+
+# The One Who Stayed — table reference
+
+The **Crew** are six old friends choosing one job each night. The **World** programmes the station and positions its people before that choice. Secure jobs for Crew points and rewards; let programmes reach their endings for World points and rewards. After each Night award both scores together: at 10 points, or after cycle 10, higher wins; ties draw. Use the comprehensive rules for a disputed call.
+
+## Setup and the day
+
+Deal five shuffled minor programmes at I, II, III, I, II. Shuffle the other 25; show 13 in a queue and put 12 away unseen. Put X00 at the second programme; resolve each programme's arrivals through its starting position, in deal order. Crew takes H14; World places up to three free specialists. Each seat starts at 0 points, 5 Supplies and five cards. Crew has 2 signal reserve; friends start at home with no effort.
+
+**Dawn:** except first Dawn, advance survivors; refill to five from the first two queued choices, then resolve arrivals in creation order and recovery. Reset uses, Drives, Stun and Steer; Fatigue turns old and remains until cycle close. Raise friends to 2 effort, or 1 if fatigued, without reducing higher effort. Each gains 3 Supplies, draws one and gets four Day actions. World acts first on odd cycles; Crew on even cycles. Supply cap 12; signal reserve cap 3.
+
+**Day:** alternate actions; a free pass does not prevent acting later. Two consecutive passes end Day. Effort spent now is unavailable tonight. Either seat can take 2 Supplies, draw, prepare a Night Plan, reclaim a prepared Plan, play a Day Plan, deploy or hire. Crew can reconnoitre, tune, rest or disperse. World can steer, introduce, relocate, contain/demobilise, recruit or seal. Crew costs: reconnoitre 1 effort; tune 2 Supplies and 1 Signal effort; rest 1 Supply; disperse 3 Supplies and 1 effort. World costs: steer, introduce and contain/demobilise 1 Supply; recruit 2; relocate at directory price; seal costs one action and zero Supplies. Check other prices and capacity in the rulebook and directory. Before each Crew turn, Crew may spend local Intel to reveal a figure or placed Plan there.
+
+**Dusk:** secretly discard excess over seven simultaneously. Crew may spend Intel, then decline or choose one programme, 1–3 friends with effort and up to two deployed tools/waiting helpers. World gets three responses, even on a decline. A decline skips Night without overrun or Fatigue.
+
+**Read the card:** Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory, Si Signal. Each stage offers A or B; the + sign means every clause must be met. On a tight panel only the marked hard route opens, unless a seal decides the route. A seal adds 1 to a Secure award.
+
+\newpage
+
+# Night and aftermath
+
+## Six cues: Approach → Undertaking → Securing
+
+Each cue: Challenge the current stage, work an eligible face-up anchor, Regroup, Reconnoitre, or Withdraw. Regroup restores one committed friend 1 effort up to 2 (1 if fatigued); Reconnoitre can spend any friend's effort, even at home. These two permit a Crew Reply but no World intervention. Withdraw gives one party member new Fatigue and ends Night.
+
+**For a Challenge or anchor:**
+
+1. Spend a cue. Name the route or anchor and **one leader**. Reserve 1 of that friend’s effort. The leader is fixed for this attempt. Crew may spend local Intel.
+2. World may spend one response on an eligible local unused figure or a Plan. **World Plan from hand:** pay printed cost + 1 Supply (Costly 1), once per Night. A prepared Plan here costs 0 to invoke. Name choices now; Crew makes any choice offered before replying.
+3. After World acts or passes, **Crew plays one matching Reply or passes**, before effects and allocation. A raise can open a Reply that requires a raise. On a pass, check the card’s trigger. A contribution Reply reserves the external slot.
+4. Apply surviving effects. Prevent releases the reserved effort and ends the attempt.
+5. Pay and allocate: leader spends 1 effort; at most one assistant spends 1 effort for a positive matching contribution. Use at most **one external source**: an unused carried tool, helper, or contribution Reply. **One capability per source per attempt.** Match each contributing friend, tool, helper or Reply to one clause using one capability. Several sources can add to the same clause. One fresh contributing friend may take Fatigue for +1, or spend 1 signal reserve for +1 to a friend's Signal. Resolve commitment Drives; Negate ends the attempt with costs spent.
+6. Record a transmission if a committed person or carried item supplied Signal, even if suppressed; resolve Drives and applicable interference.
+7. Check every clause. Clear if all are met. Otherwise fail, or concede all gaps for 1 World point per missing clause and clear; any concession makes the job Salvaging. A clean anchor breaks a power in place or removes a specialist. An anchor never advances the stage and cannot be conceded. Discard invoked Plans and remove consumed Fleeting pieces at attempt close.
+
+**Example — The Last Clean Copy III:** Tessa pushes Wiring 2 to 3 and the Isolated Recorder supplies Privacy 2 against the Privacy 1 clause. If an intervention adds Hands, the trolley cannot also contribute: both occupy the single external slot. An assistant, cancellation or concession could address the extra clause.
+
+Clearing Securing without concession **Secures**; with any concession it **Salvages** for no Crew points or holding. If cue six ends with stages left, overrun gives World 1 point, fatigues the party and removes carried helpers. A due programme can still conclude after withdrawal or overrun.
+
+## Aftermath, in order
+
+1. Expire responses.
+2. Capture the target outcome and all final-position programmes; exclude a Secured or Salvaged target from conclusions.
+3. Remove Secured, Salvaged and World-concluded programmes. An unfinished nonfinal target stays. Record Secure rewards and World conclusions (subtract 1 for a previously paid Hold, minimum 0); place conclusion holdings after all departures.
+4. List each eligible unpaid Hold for payment in step 5. Resolve surviving panel funding now.
+5. Pay conclusions oldest first, then Holds oldest first, to a combined **4 points**; mark only paid Holds. Concessions, overrun, holding rewards and H20's point are outside this cap.
+6. If more than five programmes remain, World sacrifices the excess without further points or rewards.
+7. Award recorded points together and check victory; stop if the game ends.
+8. Otherwise clear old Fatigue, keep new Fatigue and advance the cycle.
+
+Departures put surviving permanent World pieces in reserve, remove local Intel, seals, bound helpers and temporary holdings, and unbind unused paid Plans. Secure also destroys local World holdings and discards affected attachments. At the next Dawn after arrivals, recover reserved pieces, then secretly choose placements for unbound Plans or leave them unbound. Reveal destinations together.

@@ -1,0 +1,416 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "common_jvm_and_tlc_args": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0"
+  ],
+  "baseline_properties": [
+    "EliInventory",
+    "EliBreakTiming",
+    "EliEconomy",
+    "EliObservations",
+    "EliOutcome",
+    "EventuallyReturnFromEli"
+  ],
+  "bounds": "One fixed worked deck order, one Eli with two stable subroutine occurrences and a synthetic empty break cost checkpoint and interrupt window.",
+  "runs": [
+    {
+      "name": "baseline",
+      "config": "EliRunMC.cfg",
+      "module": "EliRunMC",
+      "configuration_sha256": "390fee08c593aab83ac002e8e89c5605ece063d3590143ccef2c4d1f1649ecf3",
+      "exit": 0,
+      "generated_distinct_queued": [
+        1200,
+        1164,
+        0
+      ],
+      "depth": 268,
+      "log": "baseline.log.gz",
+      "log_sha256": "a650fdca6df26ccbec1ac02f8b7246598b1e9105498fa80ee655547f0c75db1a",
+      "compressed_log_sha256": "9d44a00a63052607c30b546305cb21812693c19c1f878e376a02afcb30552a04",
+      "lint_record_label_diagnostics": 4,
+      "warnings": []
+    },
+    {
+      "name": "UnrezzedJack",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "cbcd4f24c2ba5e3ed21064c8b5b043b2a0148b692611d6b7f0b2048d41514a56",
+      "exit": 12,
+      "generated_distinct_queued": [
+        499,
+        498,
+        5
+      ],
+      "depth": 123,
+      "log": "UnrezzedJack.log.gz",
+      "log_sha256": "9b0ab221c262fa21354f4137050e385ea44f39c6d1a50d6ffe517eb8b14a7693",
+      "compressed_log_sha256": "9199bd42e6fb71247e6a36d7de1f24fb93d66147fd421fa364d1e142b47f9002",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 123
+      }
+    },
+    {
+      "name": "UnrezzedSteal",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "dc9888e5062a8db4cd6671fb88d7f1d343c6d1bb0408a577d5543e4cc2266e9c",
+      "exit": 12,
+      "generated_distinct_queued": [
+        549,
+        544,
+        8
+      ],
+      "depth": 130,
+      "log": "UnrezzedSteal.log.gz",
+      "log_sha256": "05171a6a8eb267b4ee0a1a2faac899a9af62f4e6bddcb815ab152aef137ab120",
+      "compressed_log_sha256": "b39b2d224e51e0e0322b353b6caca0506455436d5d43faffa118c2288c59ae6c",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 130
+      }
+    },
+    {
+      "name": "RezzedJack",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "f45b37ec0a3cab52446879e65e360d19229e442162a3a424898da3a397417b7b",
+      "exit": 12,
+      "generated_distinct_queued": [
+        664,
+        654,
+        8
+      ],
+      "depth": 144,
+      "log": "RezzedJack.log.gz",
+      "log_sha256": "4beb5f960d20ed58083e10794e561a9fcd742313cf8db4007a88e334fe3ecd70",
+      "compressed_log_sha256": "6b80460a8d838c0139388768fa56e93aed3d2868008087fb3bd761af22d06ec3",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 144
+      }
+    },
+    {
+      "name": "RezzedSteal",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "ccddf9c37c0deb126d21fecca2cb1ddad07282cf3c6a040ab7dad774364dfe51",
+      "exit": 12,
+      "generated_distinct_queued": [
+        728,
+        713,
+        9
+      ],
+      "depth": 151,
+      "log": "RezzedSteal.log.gz",
+      "log_sha256": "2853787632e14df9553fe3380bba3229a50ba15d86620d87058d644721516d90",
+      "compressed_log_sha256": "af8f4b3d569c2a2e1e54da3ce2bfb765fa76a5e8d7b14be914b03bf741ec6beb",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 151
+      }
+    },
+    {
+      "name": "ReverseBreak",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "ae190e537ccc9259e8ee23bad02929772476f7aaf3e3029a6799fd1d85ca0412",
+      "exit": 12,
+      "generated_distinct_queued": [
+        729,
+        714,
+        9
+      ],
+      "depth": 151,
+      "log": "ReverseBreak.log.gz",
+      "log_sha256": "28444a8f6923f9f7066ed381db9b63c408619f45c26e72e590ca4c14f40e8645",
+      "compressed_log_sha256": "20834fa0571b96fc0d119f9bad947903b43fc3a45b264bc8f3a94c473b96c9f8",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 151
+      }
+    },
+    {
+      "name": "NoBreak",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "3e8efc359323f6faf8ce54fb55eb08cc86f7fcce0b662de139d6c8ab0bd471cf",
+      "exit": 12,
+      "generated_distinct_queued": [
+        582,
+        576,
+        7
+      ],
+      "depth": 134,
+      "log": "NoBreak.log.gz",
+      "log_sha256": "0ca2e1fe21e8a0090e360600c8f59d455020686287f73c9545af8b32d4da89f3",
+      "compressed_log_sha256": "d9a2cd8eeeb29fb9d2d39a94fc274af7f7cc93976e2ab8b8a508ea7021fb1786",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 134
+      }
+    },
+    {
+      "name": "SecondStops",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "679b9e9a8016827630dbc0cbc0a43e961f62521ba0cfa709e4d34c358609a9ef",
+      "exit": 12,
+      "generated_distinct_queued": [
+        612,
+        604,
+        7
+      ],
+      "depth": 138,
+      "log": "SecondStops.log.gz",
+      "log_sha256": "a2b8838f96771998e4ac402a2794a782cb842ebee73752b92ec7a43fb943ce5f",
+      "compressed_log_sha256": "ad5e96f759ced3aa65608ec730ecb61272a66203eeace73860e60b87ce9106cb",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 138
+      }
+    },
+    {
+      "name": "FirstStops",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "deb21280f0af0fd73df3bb9ef3d61465df9ecced89d12fb7d081f629e9b40836",
+      "exit": 12,
+      "generated_distinct_queued": [
+        614,
+        606,
+        7
+      ],
+      "depth": 138,
+      "log": "FirstStops.log.gz",
+      "log_sha256": "c36d63c62a59a122d724ebe9c346e0defebc6bbf6a51c4a5a03dda5c364e6701",
+      "compressed_log_sha256": "636b32420afe9b17eddd65334711e12d8f1818a99c6cd1fc257f11c1255b8905",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 138
+      }
+    },
+    {
+      "name": "LowCorp",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "ece9dcf4e5379692cc66650fed6dc5a30d2fc8202fe7e609ba7dec5121799038",
+      "exit": 12,
+      "generated_distinct_queued": [
+        1189,
+        1159,
+        5
+      ],
+      "depth": 268,
+      "log": "LowCorp.log.gz",
+      "log_sha256": "ae31a4272c236e98f627edead2efa4a3be0d929434adda490d5feff92e3cc27a",
+      "compressed_log_sha256": "fbd3415a35b4e44ff6f39239b29ee0da9ed9a77df997116aa865facf0239c42f",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 268
+      }
+    },
+    {
+      "name": "OneClick",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "ef09b3f430fa274194feefdb83f5ebf10f61b446b2bd87b8e8350228f0c0e2a4",
+      "exit": 12,
+      "generated_distinct_queued": [
+        777,
+        757,
+        4
+      ],
+      "depth": 158,
+      "log": "OneClick.log.gz",
+      "log_sha256": "08d613a859bf094cc83c093bb1f310f4b22f6ba891747cd62c78da60b804726f",
+      "compressed_log_sha256": "8c3fa9fe241efef3da2a07a31c18d3adcd99a685f51d9e38552c9c14aac22019",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 158
+      }
+    },
+    {
+      "name": "NoClicks",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "d7aa6effd380f23eee2c2db08fd3fa32608cadabf7c98c4e595d79a9fb6b4e88",
+      "exit": 12,
+      "generated_distinct_queued": [
+        797,
+        774,
+        1
+      ],
+      "depth": 164,
+      "log": "NoClicks.log.gz",
+      "log_sha256": "598146e1e56376aa4d283d6f2d961483274392560b6b7e0dd07c3bcb7ef5c46b",
+      "compressed_log_sha256": "6938c9c430c686cfeebe47e32b68089d6e4ec89d96307c8d07d57f8cb9a95f3c",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 164
+      }
+    },
+    {
+      "name": "BothTargetsAfterCost",
+      "config": "witness.cfg",
+      "module": "EliWitnesses",
+      "configuration_sha256": "c1edb5351e0bdb3cc9b0866ad0228bdbd1eb8d8ae97b4fd3d949187f54157232",
+      "exit": 12,
+      "generated_distinct_queued": [
+        522,
+        519,
+        5
+      ],
+      "depth": 127,
+      "log": "BothTargetsAfterCost.log.gz",
+      "log_sha256": "930ff47f07f8952ef77dd3c4ee9346ff9defdfe8336414e10b24ad81ae9ba7ac",
+      "compressed_log_sha256": "81f1be82f953b499c63f0b922e7336f9868b3cbd6faf9de8cda83cf37d439dda",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "WitnessExcluded",
+        "state": 127
+      }
+    },
+    {
+      "name": "early-break",
+      "config": "EliRunMC.cfg",
+      "module": "EliRunMC",
+      "configuration_sha256": "390fee08c593aab83ac002e8e89c5605ece063d3590143ccef2c4d1f1649ecf3",
+      "exit": 12,
+      "generated_distinct_queued": [
+        515,
+        513,
+        4
+      ],
+      "depth": 126,
+      "log": "early-break.log.gz",
+      "log_sha256": "9b80a8596f2b5433771bf8b68906ffe9e5fc8c5016ba4d617dc499ddcf8508eb",
+      "compressed_log_sha256": "3e99498ded509524881aa409dacbcbfd4d970261f676383067fab27f4d59d36e",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "EliBreakTiming",
+        "state": 126
+      },
+      "mutated_module_sha256": "55c89fa816696dab4ab7df8e83b1d4048ae1b157f4c3f5bfa77fcc249c4fd3fb"
+    },
+    {
+      "name": "early-rez",
+      "config": "EliRunMC.cfg",
+      "module": "EliRunMC",
+      "configuration_sha256": "390fee08c593aab83ac002e8e89c5605ece063d3590143ccef2c4d1f1649ecf3",
+      "exit": 12,
+      "generated_distinct_queued": [
+        458,
+        458,
+        3
+      ],
+      "depth": 116,
+      "log": "early-rez.log.gz",
+      "log_sha256": "a2977ddab4f2c715a6825e4457e4a1d34b6dfe4299f0dcbe94b2adc2d9b3ba07",
+      "compressed_log_sha256": "00c7687cba54a9cc23d76f0663659ba6c9638d17f9ef6957a7ddf92550e45c72",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "EliInventory",
+        "state": 116
+      },
+      "mutated_module_sha256": "9883e2f2aeae0b6f556994d1550965ada1ae8949dc0195d3f33cb9f7b5b1a55a"
+    },
+    {
+      "name": "free-break",
+      "config": "EliRunMC.cfg",
+      "module": "EliRunMC",
+      "configuration_sha256": "390fee08c593aab83ac002e8e89c5605ece063d3590143ccef2c4d1f1649ecf3",
+      "exit": 12,
+      "generated_distinct_queued": [
+        515,
+        513,
+        4
+      ],
+      "depth": 126,
+      "log": "free-break.log.gz",
+      "log_sha256": "92905a279a293ffa6847b58c0013fecadb31b69cf1d4e2b041a78747a3e12385",
+      "compressed_log_sha256": "61a6ab53b26659409eeabf1f01e54d63f1b688bc6beda95e728393572775724a",
+      "lint_record_label_diagnostics": 4,
+      "warnings": [],
+      "first_violation": {
+        "invariant": "EliEconomy",
+        "state": 126
+      },
+      "mutated_module_sha256": "50061627a49c58096f7f3505dd309ec00c6a02fef45adf5ed1c76a263251e576"
+    }
+  ],
+  "input_sha256": {
+    "AttackerRoundMC.tla": "353368b406e8b2910de8fbf4da53cfcb663f7e0e51f6855778527e6fe9cf6ca2",
+    "DefenderActionMC.tla": "9b369cf05b967429586b765cfcc8e5bda7aa4e0778d79b684a8d79a788b6fb74",
+    "DefenderDiscardMC.tla": "1af3692fe1ecdd8ad8f7f881481e9ba90409371a2448915d14151a7fc058a562",
+    "DrawOracle.tla": "36e967e5ed8973b1fbd5dcdcb79a303e318839517dc7c8b4aed9cff579414d3a",
+    "EliRunMC.tla": "2bd37f74939b77646b8b8624ca5af31dd522bd754f600f83530acabe0948e10a",
+    "Equipment.tla": "5ff20702a8aae7c2e9b1f0a709e7352a38b8fde4bd2b75da5637bb24a3fe3a18",
+    "OpeningDrawMC.tla": "08584b6223382cb7434ac12fe32de5858634f2962c74c184d9a8afa13ce88588",
+    "RemoteVictoryMC.tla": "13277d3a48fedde4667252eb54b2fec12be5cc9a520fe891d0d169f92281b35d",
+    "SecretSet.tla": "14c92f7223ca9678e9e5bd13d57ee7e6ca8d5d78b2cff8b5584204742c4f56d5",
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463",
+    "SetupHandoffMC.tla": "c23203a18c3ef0f88d479adea2f52cb085ca0de96ced3d5a20e0aae1cf997d59",
+    "SetupProfiles.tla": "cd73b7501589f90f83d0eeba52993b9d84d167e6c7e85085d4460987be0c30e6"
+  },
+  "witness_module_sha256": "353f71a9c2177be7e93abb776faa5623bbe690e2984ba941925605947236d7fd"
+}

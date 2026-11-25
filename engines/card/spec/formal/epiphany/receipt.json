@@ -1,0 +1,68 @@
+{
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "tlc_build": "bc1b506",
+  "command": [
+    "java",
+    "-Xss16m",
+    "-Xmx1g",
+    "-jar",
+    "tla2tools.jar",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-metadir",
+    "states-<configuration>",
+    "-config",
+    "<configuration>.cfg",
+    "EpiphanyMC"
+  ],
+  "results": {
+    "EpiphanyMC": {
+      "expected_violation": null,
+      "states_generated": 69,
+      "distinct_states": 58,
+      "depth": 12
+    },
+    "EarlyTarget": {
+      "expected_violation": "CorrectTiming",
+      "states_generated": 5,
+      "distinct_states": 5,
+      "depth": 3
+    },
+    "FourthCard": {
+      "expected_violation": "LookedTarget",
+      "states_generated": 18,
+      "distinct_states": 16,
+      "depth": 7
+    },
+    "Decline": {
+      "expected_violation": "NoDecline",
+      "states_generated": 45,
+      "distinct_states": 43,
+      "depth": 11
+    },
+    "Agenda": {
+      "expected_violation": "NoAgenda",
+      "states_generated": 55,
+      "distinct_states": 52,
+      "depth": 12
+    },
+    "Upgrade": {
+      "expected_violation": "NoUpgrade",
+      "states_generated": 56,
+      "distinct_states": 53,
+      "depth": 12
+    },
+    "Asset": {
+      "expected_violation": "NoAsset",
+      "states_generated": 62,
+      "distinct_states": 58,
+      "depth": 12
+    }
+  }
+}

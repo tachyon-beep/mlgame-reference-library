@@ -1,0 +1,33 @@
+{
+  "sources_sha256": {
+    "click-display/ClickDisplayMC.tla": "d00869eb1315f83e35e837b944e8df44ba76c3a6104ad991149e759ae427a530",
+    "Section1.tla": "795aaf0d2faca69068e26a1a3d7b5c00a2b58d327fbd2ab55cd8db6e26890d12",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed"
+  },
+  "staged_section1_sha256": "f1f45a1ff186d18640b3fd12cd1c15a9a731a168ed38b109fbe0e8853ad39b7d",
+  "jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "command": "java -Xmx512m -cp /path/to/tla2tools.jar tlc2.TLC -noGenerateSpecTE -workers 1 -seed 1 -fp 0 -config MODE.cfg ClickDisplayMC",
+  "runs": {
+    "TRUE": {
+      "config_sha256": "c43d7e5f9521bd1904ba6a7a92fc7d15458c41ccbed6f3c6ccfc18ce0bf121bc",
+      "exit": 12,
+      "uncompressed_log_sha256": "2d1568b8e5e65988efa635d443e0633ad686ac00cc5ca685e0183775bd40d21b",
+      "states": [
+        3,
+        3,
+        1
+      ]
+    },
+    "FALSE": {
+      "config_sha256": "a52338cd66f0fb0785a878e259ad699caa907bcc1edd3db5382fae03e16e66df",
+      "exit": 0,
+      "uncompressed_log_sha256": "255ae7bcaf742cb1042d9e73b07a5f4de18adda4d981e95c009517bba56bab3d",
+      "states": [
+        160,
+        80,
+        0
+      ]
+    }
+  }
+}

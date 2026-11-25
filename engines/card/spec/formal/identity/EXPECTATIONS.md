@@ -1,0 +1,5 @@
+# Access identity expectations
+
+Follow the existing first remote from the admitted decks until the attacker begins accessing object 101, the first agenda. The original access and its history must refer to 101. Use the existing steal as an ordinary comparison. The same physical card becomes public score object 201 and the old access ends on movement.
+
+For the identity regression, supply a movement to HQ and a later reinstallation in the same remote. The physical card remains unique while its object ID changes twice. At the first departure, the access ends and the old root object leaves the breach pool. The original actual-access record stays readable as history. At reinstallation, the new facedown root card stays hidden to the attacker, even though the physical card matches their prior look. The new incarnation is pending until the supplied checkpoint-j decision. A stale request naming 101 has no access authority. Accepting the new root for the breach permits selection and access of its new object with a different access ID. Only that new access restores the attacker’s look.

@@ -1,0 +1,162 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "cards": {
+    "neural_katana": {
+      "record_sha256": "1c6d3f5bb18d78bdd17f8c13977225b1597f0c5db9efa861737ca098b32be17b",
+      "text": "Subroutine Do 3 net damage."
+    },
+    "tori_hanzo": {
+      "record_sha256": "84e032d6339740f5ad950e0b7c745220eb52341c7e3387cd159697d2f2bd16b1",
+      "text": "Interrupt -> The first time you would do 1 or more net damage during each run against this server, instead you may pay 2 credits to do 1 core damage."
+    },
+    "feedback_filter": {
+      "record_sha256": "5ef95632be7835274b38c05fd50d1051fd3f65ae37b71a45058839997d082afa",
+      "text": "Interrupt -> 3 credits: Prevent 1 net damage. Interrupt -> trash: Prevent up to 2 core damage."
+    },
+    "obokata_protocol": {
+      "record_sha256": "b2d568331813773ba8e2b4ac254c4d6e5a00e05a132998f89c1b3205d3aad2ac",
+      "text": "As an additional cost to steal Obokata Protocol, the Runner must suffer 4 net damage."
+    },
+    "guru_davinder": {
+      "record_sha256": "c59952ce25e92589635e5de331d8ccd0df505fe90435fbd277f2a96216edf0ae",
+      "text": "Interrupt -> Whenever you would take net or meat damage, prevent all of that damage. Whenever this resource prevents 1 or more damage, trash it unless you pay 4[credit]."
+    },
+    "sure_gamble": {
+      "record_sha256": "117b99322dd33debb9911f13fe24747a58d57362fccc88e3b9a717c7fc4fab81",
+      "text": "Gain 9 credits."
+    },
+    "diesel": {
+      "record_sha256": "26900cb4dd268350547737a954b502c76a217122851f878112b02ea17224bcc0",
+      "text": "Draw 3 cards."
+    }
+  },
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-dump",
+    "states-damage",
+    "-config",
+    "DamageClosure-<fault>.cfg",
+    "DamageClosureMC"
+  ],
+  "fixture_bound": "Three initial states. A paired first and second Neural Katana encounter on one supplied remote run, nine Runner credits and two Corp credits, and two separate four-grip Obokata access offers with Guru absent or active. The second encounter is admitted only when all first damage was prevented. Its single three-card damage batch shares a nondeterministic positional sample across worlds.",
+  "runs": [
+    {
+      "config": "DamageClosure-None.cfg",
+      "exit": 0,
+      "generated_distinct_queued": [
+        51,
+        38,
+        0
+      ],
+      "depth": 15,
+      "configuration_sha256": "833eb213972367644163ad2330a66e940ca5fd874baf2a4791d412c7956e32b6",
+      "log": "damage-closure-None.log.gz",
+      "log_sha256": "73c0a32d184c9d7308a54e1dec4ae634c0b98731c4cd0dbbf680dd60523bc864",
+      "compressed_log_sha256": "d14bf7cdfc68f4581625664dedbf5c98ae150a55060d1dd0ba1df9e01e0de394",
+      "state_dump_sha256": "60e55917dbad82fb3699ef11127feab4c5acfad16bada75ac77081bce1e84cbc",
+      "witness_states": {
+        "no_guru_affordable_decline": 5,
+        "no_guru_acceptance_reaches_steal_disposition": 6,
+        "guru_offer_only_declined": 7,
+        "first_positive_tori_choice": 13,
+        "first_imminence_retained_after_omission": 25,
+        "no_tori_offer_on_second_corp_priority": 28,
+        "sampled_private_difference_still_hidden": 31,
+        "private_difference_public_after_trash": 35,
+        "unselected_difference_still_hidden": 37
+      }
+    },
+    {
+      "config": "DamageClosure-CountActual.cfg",
+      "exit": 12,
+      "generated_distinct_queued": [
+        37,
+        28,
+        0
+      ],
+      "depth": 11,
+      "configuration_sha256": "cb514fc82b829debda5048e09cf67d74057b53b43cce198812478a41d00fba57",
+      "log": "damage-closure-CountActual.log.gz",
+      "log_sha256": "a4633eb416bb5e0957cc88dedda339fe70179042163df12984b709fbde06907c",
+      "compressed_log_sha256": "e7e8c7d43b46633352126ed0b09c9d2e97ea273191c3828579eaca9edaf7728f",
+      "state_dump_sha256": "3683f64d1fb81e69c2208eacea62a46af0aeaaaa0cb4d641c93273a3057970e3",
+      "violation": {
+        "invariant": "OrdinalIntegrity",
+        "state": 11,
+        "phase": "InterruptChoice",
+        "occurrence": 2,
+        "erroneous_offer": "Tori"
+      }
+    },
+    {
+      "config": "DamageClosure-LeakGrip.cfg",
+      "exit": 12,
+      "generated_distinct_queued": null,
+      "depth": null,
+      "configuration_sha256": "c64c2398040365683ed012cd616fef60980dfd83700d50ad2d3312b4a27d99e1",
+      "log": "damage-closure-LeakGrip.log.gz",
+      "log_sha256": "f4a11479dd77af237b1c488afe3f486dfd7f790c685693ac7c9330b04ff15faf",
+      "compressed_log_sha256": "aa63cb11a4b43e9aa595fd7009d55a8fca996d9534153269e202d0b90af57dc1",
+      "state_dump_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "violation": {
+        "invariant": "HiddenGrip",
+        "initial": true
+      }
+    },
+    {
+      "config": "DamageClosure-IgnoreGuru.cfg",
+      "exit": 12,
+      "generated_distinct_queued": null,
+      "depth": null,
+      "configuration_sha256": "b0887fffb96aceaa610263f262992a19a6cd7bade843a2dbe6f0858f1d1c794e",
+      "log": "damage-closure-IgnoreGuru.log.gz",
+      "log_sha256": "53b809057a9eb6574855a3f7ee6420857a47b08076d17c6839c65ace676fd0d8",
+      "compressed_log_sha256": "6c20ff458401a83d86b218b2f58e75443f46153adcbfa377873a73887bbf7ec8",
+      "state_dump_sha256": "246a8284a4e2dd1bfc33f9277418354e5734f67aabe46bd50ed2e68a9cfcb9aa",
+      "violation": {
+        "invariant": "CostGuard",
+        "initial": true
+      }
+    }
+  ],
+  "input_sha256": {
+    "DamageClosureMC.tla": "29f32713475ca771354842cfd944a74e826178fb27970e8ed7aad0fac920fd59",
+    "InterruptDamageMC.tla": "2516f51b8efa1f42df9e87b34814bab991e66860cb7b81f3ce83da347b2d4d6d",
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463"
+  }
+}

@@ -1,0 +1,19 @@
+# Precognition private Look
+
+[PrecognitionMC](PrecognitionMC.tla) starts at the active play ability of the printed zero-credit Corp operation Precognition. Its instruction lets the Corp look at the top five cards of R&D and arrange those cards in any order. The named v26.03 example establishes the object changes. The model uses the legacy printed ability, with no current format or deck-admission claim. [Pinned Precognition card record](https://github.com/Null-Signal-Games/netrunner-cards-json/blob/92d6c9a4194844c77efdc3e1080ca7c76c23592b/v2/cards/precognition.json) · [Pinned v26.03 rules, §§1.12.3, 1.21.2, 1.21.6, 4.8.7, 8.3.1 and 8.3.3, 9.11.4e](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf)
+
+The printed instruction captures the live top prefix and produces Corp-only grants at those objects' current locations. The model checks each single-card grant against the recovered `DoReveal(mode="Look")` transition. The first checkpoint separates inspection from the arrange instruction. With two or more cards, arrangement sets the prefix aside as one facedown group. Its Corp controller can still see those physical cards after movement ends the original Look grants. The Corp menu enumerates every order of the actual group; the successor deck uses that choice and leaves its suffix untouched. Every arranged card gets a fresh object ID, including cards returned to their former rank. For zero or one card there is no selectable arrange move. The singleton's Look lasts through the quiet final checkpoint, then the recovered `DoAbilityEnd` transition closes it. Both movements use recovered `Relocate`, checkpoints use `DoCheckpoint`, and seat observations use `MayLook`. [Recovered single grant and ability end](</home/john/netrunner-recovery-2026-11-22/spec/Section1.tla:455>) · [Recovered relocation](</home/john/netrunner-recovery-2026-11-22/spec/Section1.tla:146>)
+
+R&D starts with each size from zero through seven. Independently explored initial worlds exchange Hedge Fund and Cell Portal at the first hidden position, with the same object handles, positions and counts. Each explored state is also compared to its front-swapped counterpart. The Corp projections differ when granted inspection; the Runner gets only the public procedure stage, source and group/deck counts, with an empty choice menu and no seen fronts. The bound includes 2, 6, 24 or 120 private arrange choices when the captured group has 2, 3, 4 or 5 cards. There is no suffix at exactly five, one card beyond the group at six, and two at seven. The check covers every order in those states, including original order, without simulating other cards' effects. [Invariants and completion property](PrecognitionMC.cfg)
+
+The already-active operation, action payment and initial deck orders are supplied. The checkpoint relation exercises the recovered quiet branch with no registered reactions or pending trash, and checks final cleanup at ability return. It does not drive the later operation trash in the play procedure, a paid ability window, a run, or a full game. Set-aside transit is explicit inside the arrange instruction, with no intervening checkpoint. The observer record and menu are the packet's bounded procedure interface.
+
+## Replay
+
+Run the command with the recovered spec directory and pinned TLC v1.8.0 JAR. The script verifies the dependency hashes, normalizes the parenthesization of one recovered UNION expression for this TLC version, and writes both logs in its printed scratch directory.
+
+~~~sh
+bash spec/formal/private-look/replay.sh /path/to/recovered/spec /path/to/tla2tools.jar
+~~~
+
+The scratch control changes only the produced Look audience from the Corp to both players. TLC rejects that state at the first Look checkpoint with the `Audience` invariant. The original and control counts, input hashes and deterministic compressed logs are recorded in the receipt. [Receipt](receipt.json)

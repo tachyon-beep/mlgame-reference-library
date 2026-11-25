@@ -1,6 +1,6 @@
 # Breaches and access in v26.03
 
-Text review against the [publisher PDF, pp. 50–54](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf). See the [feedback register](UPSTREAM-FEEDBACK.md) for conflicting sources and open event semantics.
+[Clean rules for all four destinations](../rules/BREACH-AND-ACCESS.md). Text review against the [publisher PDF, pp. 50–54](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf). See the [feedback register](UPSTREAM-FEEDBACK.md) for conflicting sources and open event semantics.
 
 | Clause | Consequence for the referee |
 |---|---|
@@ -9,7 +9,7 @@ Text review against the [publisher PDF, pp. 50–54](https://access.nullsignal.g
 | 7.1.3 | An accessed card can supply its own access trigger even while inactive. |
 | 7.1.4 | Finish opening reactions before offering one mid-access ability; resolve the steal decision afterward. |
 | 7.1.5 | The built-in trash option pays the accessed card’s trash cost. |
-| 7.1.5a | A missing trash cost disables this option; a zero cost is payable. |
+| 7.1.5a | All assets and upgrades have a trash cost, as do some ice and operations. A missing cost disables the basic trash option. A zero cost is payable. |
 | 7.1.5b | A discarded card cannot be trashed or have its trash cost paid during access. |
 | 7.1.5c | Installed Mumbad Virtual Tour can compel an affordable alternative that trashes it. |
 | 7.1.5d | Neutralize All Threats specifically requires the basic paid trash if affordable on its qualifying access. |

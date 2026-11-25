@@ -1,0 +1,112 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_release": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "used_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "card_source_manifest_sha256": "d7085e0b35cc321e8e2a44005303a23cd3d532c91f515ee5dcc89e99d19ae03b",
+  "deck_manifest_sha256": "09765c5507fd2be928aba4442561ebfbcfe40889b0db4817d538e41f78454db6",
+  "fixture_generator_sha256": "b4c2d63327d812c377c8463e51b979a632124f01fee28703b1db3446a6ec5999",
+  "inspected_publisher_printings": {
+    "Ampere": {
+      "file": "33128-oemignskk7.png",
+      "sha256": "82f65154badf9fe66f1d6268a7701418aadbe2237311fe710921990cdb66100f",
+      "min_deck": 45,
+      "cap": "Infinity"
+    },
+    "Nova": {
+      "file": "33093-49jue3kngz.png",
+      "sha256": "31dbc6182768e5f1bf72b24e68cdadb2a24325eb4921b6a85b4ff73c3c69aa56",
+      "min_deck": 40,
+      "cap": "Infinity"
+    },
+    "Catalyst": {
+      "file": "SystemGatewayEnglish-A4 Printable Sheets 1x.pdf",
+      "page": 10,
+      "sha256": "10ef89cb8caec211d1d487f43d9270f1b224fcb2d526c4d33a97db71f94ebcc4",
+      "cap": "Absent"
+    }
+  },
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-dump",
+    "PrintedAdmissionMC-states",
+    "-config",
+    "PrintedAdmissionMC.cfg",
+    "PrintedAdmissionMC"
+  ],
+  "configured_properties": [
+    "AdmissionAgrees",
+    "SetupAuthority",
+    "AdmittedBoardsHandoff"
+  ],
+  "module_assumptions": [
+    "RecoveredComparators"
+  ],
+  "fixture_bound": "18 fixed deck/admission profiles, with actual setup board entry for both expected legal pairs.",
+  "fairness": "Weak fairness of StartAdmittedBoard over admissionVars.",
+  "runs": [
+    {
+      "name": "baseline",
+      "exit_code": 0,
+      "configuration_sha256": "e02008b17cae6f7aaceb1c969812c5913f322514c4a1c559ec6db05b786cc8dc",
+      "log": "baseline.log.gz",
+      "log_sha256": "e862d19291af7a08598a510e21b3e2bbcd310315fb5aceb9b94e9fb4b984c4d5",
+      "compressed_log_sha256": "ddee991bebb99c9ec809c251f5983bf4dd3909bd629fa3c56442170b08fae3f5",
+      "warnings": [],
+      "generated_distinct_queued": [
+        40,
+        20,
+        0
+      ],
+      "depth": 2,
+      "generated_state_dump_sha256": "f7fd5418ba0b5e3efe8b8c5eac20f36c22cf1e763646a197b6e26d5b5c3e7f6e",
+      "setup_dump_state_by_case": {
+        "AmpereNova": 19,
+        "AmpereProfessor": 21
+      }
+    },
+    {
+      "name": "zero",
+      "exit_code": 12,
+      "configuration_sha256": "449e90200eb4bc659b2e58f79aa164f601a8b447166d9d4baacc7bc1e85a4d6b",
+      "log": "zero.log.gz",
+      "log_sha256": "c5c6d1f1e6c4bd58f714618fb8ead2d213320e7557bfcd7a4ad0a735ed4f184e",
+      "compressed_log_sha256": "f980e919f0b0cb407af70dfe1fa61546f434c20f6b49a58ebc404eb81f943028",
+      "warnings": [],
+      "first_violation": {
+        "scenario": "AmpereNova",
+        "property": "AdmissionAgrees",
+        "stage": "BeforeSetup"
+      }
+    }
+  ],
+  "input_sha256": {
+    "Equipment.tla": "5ff20702a8aae7c2e9b1f0a709e7352a38b8fde4bd2b75da5637bb24a3fe3a18",
+    "PinnedDecks.tla": "81418a29109f3dac6ba10949622e99c63019d0edafea9d01ef2d65f4c6df1f6e",
+    "PrintedAdmission.tla": "4fe54e54615fc83bb77a3c733a1617f7d990bca990cbc4192018a916869d8306",
+    "PrintedAdmissionMC.tla": "5e0ac46c29cfcf1b58587556d1d838c0aac1c1590779b5e8463ced1e19c4f224",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020"
+  }
+}

@@ -1,0 +1,7 @@
+"CENTRAL-STEAL HQ card 12 None points 6 credits 14 None"
+"CENTRAL-STEAL HQ card 4 Declined points 6 credits 14 None"
+"CENTRAL-STEAL HQ card 4 Paid points 9 credits 9 Runner"
+"CENTRAL-STEAL HQ card 5 Compulsory points 8 credits 14 Runner"
+"CENTRAL-STEAL HQ card 7 Compulsory points 8 credits 14 Runner"
+"CENTRAL-STEAL HQ card 8 Compulsory points 8 credits 14 Runner"
+"CENTRAL-STEAL R&D card 10 Compulsory points 8 credits 14 Runner"

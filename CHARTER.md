@@ -31,9 +31,11 @@ The six candidates are **Ars Magica**, **Eclipse Phase**, **Mausritter**, **Alic
 
 ## Access and rights
 
-The project intends to dedicate its original neutral specification, card definitions, neutral fixture data and reference card data to the public under CC0 1.0. Each release will identify the files covered and any independently licensed dependencies. Contributors must have authority to dedicate what they submit. Authors study procedures and express them independently in original text, examples, diagrams, and data. The dedication extends only to rights the contributors hold. [CC0 legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode)
+The project has no commercial activity. Anyone may use its work for any purpose, and faithful mirrors are welcome. The neutral release must be adoptable by a research lab without legal review, and an edited copy must not pass as the original.
 
-The project operates noncommercially. Original rules code, TLA+ specifications, ML model code and renderers use MIT. Original analytical prose, architecture write-ups and sample-game commentary use CC BY-SA 4.0, which permits downstream commercial reuse. Track third-party dependencies, model weights and assets by provenance. [Creative Commons FAQ](https://creativecommons.org/faq/)
+Neutral rules, specification prose, coverage analysis, the mechanics wiki, design and ML analysis, and annotated games use CC BY 4.0. Copies must link back and say when they have been changed. Card data, fixtures, replays, conformance cases and clause tables are dedicated to the public under CC0 1.0. Rules code, TLA+ specifications and ML code use MIT. The project does not use share-alike or GPL terms for its own original work. Each release identifies the files covered and any independently licensed dependencies, and publishes an edition ID and file hashes so any copy can be verified.
+
+Contributors must hold the rights to what they submit. Authors study procedures and express them independently in original text, examples, diagrams, and data. The licences extend only to rights the contributors hold. Track third-party dependencies, model weights and assets by provenance. [Licensing details](LICENSING.md)
 
 Theme packs carry their own credits and terms. For the Eclipse Phase pack, record the source and licence of each adapted asset and follow the publisher's attribution, noncommercial, and share-alike terms where applicable. Keep the pack optional through installation, play, evaluation, and redistribution. The neutral release must contain everything a researcher needs for those activities. [Posthuman Studios licensing terms](https://eclipsephase.com/cclicense/)
 

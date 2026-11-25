@@ -1,0 +1,286 @@
+{
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "card_revision": "92d6c9a4194844c77efdc3e1080ca7c76c23592b",
+  "card_archive_sha256": "4b9c1d8c6fd54ffc579e3c4e752e965d0fdaa29a64c8ca7739464bdca0816894",
+  "tlc_release": "1.8.0",
+  "tlc_build": "bc1b506",
+  "tlc_jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713",
+  "java_version": [
+    "openjdk version \"11.0.32\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu)",
+    "OpenJDK 64-Bit Server VM (build 11.0.32+9-post-1ubuntu1-22.04-Ubuntu, mixed mode, sharing)"
+  ],
+  "cards": {
+    "ronin": {
+      "path": "v2/cards/ronin.json",
+      "sha256": "b3245f52c38f11c54bdd9ffca577a108e8b5b80898d7c8e1b185fc46a214755d",
+      "stripped_text": "You can advance this asset. click, trash: Do 3 net damage. Use this ability only if there are 4 or more hosted advancement counters."
+    },
+    "net_shield": {
+      "path": "v2/cards/net_shield.json",
+      "sha256": "4d154c1b87d1106ce15a5a9f517c533aaa3d6185d9605816b5a06d6c253da88b",
+      "stripped_text": "Interrupt -> The first time each turn you would suffer net damage, you may pay 1 credit to prevent 1 net damage."
+    }
+  },
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx1g",
+    "-Xss16m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-dump",
+    "<name>-states",
+    "-metadir",
+    "<name>-meta",
+    "-config",
+    "<name>.cfg",
+    "RoninNetShieldMC"
+  ],
+  "recovered_modules": {
+    "Section10.tla": "b2559c864444a589db34f2bb2ce940a858b98b274757be36615a00fcda5f3cb7",
+    "Section10DividendFacts.tla": "10853906decdcc4f1792a91413b4eac4bc4bf85638dd4b90e9770cb0be73f38d",
+    "Section10LinkFacts.tla": "55d7916208d4a4a47801a6c35c4be361ba524e8771d981d1e1aea12ea444935d",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "Section2.tla": "c547a72de8a8cab068169dcbc89b8e47d3df5128ca38c1ac66013553779e2020",
+    "Section3.tla": "b8b7e1fde9838d9c7adf9c45c3ba34e7d9a59a29f2e0d49e5d50d811091dd6a9",
+    "Section4.tla": "506e250512a124bf30ee4ae8bf6759bf57fc0e4fb0c36a90f7d3b840d0bfb2eb",
+    "Section5.tla": "54aed3b85a0c46ae5233d5a22101f9cd4eb4d74e9a22cf7b826d57f0e18f03d3",
+    "Section6.tla": "8be4d5d160c7f87bd842ac1e88e32aeea706c8618a08f89ad0e0fb77da5ce1c9",
+    "Section7.tla": "456cf0218f17d109d8e9a66c431b6a02bcfa10f4be169c88d77932a3abbbacbd",
+    "Section8.tla": "ebcd5d1cced2f85f7eae42c18da84c0f61e58d6c3af1d0c9c25566c3efd28021",
+    "Section9.tla": "b9b147778060c8341c2c5e90e6e3c66653ef00253d648b81c9b82b7b56fa8463",
+    "Section9Cards.tla": "3bafa945090cac779d798f7da8f65d92bf15a5961180a2fa4513b4880e9ca0d4",
+    "Section9MC.tla": "4da5396af285ce76620056a1f0593b7de1ba2211390d30c7fef666759783f92b"
+  },
+  "local_inputs": {
+    "None.cfg": "9d17cfb03fee178ce52149b785c68d857711af9552a0652bcb83e0356018c0b4",
+    "OriginalAmount.cfg": "02f7ab4e43fdb561ca1e6ab422f2ce11f1ebbaf74c2715981dc689b7206b561d",
+    "RoninNetShieldMC.tla": "545d70d38af8c4d823418e591ce51b1e2d42c85cda74d8b758871bb28548e0eb",
+    "StaleClearance.cfg": "18f06bee73cfa7791d5d69a6ebdbac5f5c7a592499bdbb4dc760dcbdd344b5c2",
+    "WrongCaller.cfg": "78d8f60bb4079c537c5fcd5dc3a7bfca4dd9a4dead2041c3edf442b8ae124aa9",
+    "check_witnesses.py": "eb836584a049345d76732ba4a4e7e032c096fbbca1f8d6942bb5485890d7735d"
+  },
+  "runs": [
+    {
+      "configuration": "None.cfg",
+      "exit": 0,
+      "generated": 84,
+      "distinct": 63,
+      "queued": 0,
+      "depth": 24,
+      "violated_invariant": null,
+      "first_bad_stage": null,
+      "observation": "All ten grip endpoints return to closed action window 20.",
+      "log": {
+        "path": "None.log.gz",
+        "sha256": "a88c0d17eea08f1b5693a8776bcff7e937345b53a747e6c2cea04df69fc6244f",
+        "uncompressed_sha256": "cab6399195ff62fd60a011884ce8d7e45d78f1d06ed527357f3defa6988b4c32"
+      }
+    },
+    {
+      "configuration": "OriginalAmount.cfg",
+      "exit": 12,
+      "generated": 67,
+      "distinct": 52,
+      "queued": 3,
+      "depth": 24,
+      "violated_invariant": "FinalCallerReceivesDamage",
+      "first_bad_stage": "Returned",
+      "observation": "Net Shield was used. The live revision is 1 and the return accepts, but the damage packet and event each have amount 3.",
+      "log": {
+        "path": "OriginalAmount.log.gz",
+        "sha256": "6c8e68a4bfcaaa029f89577aa540b2ce4fb10ccfe5e346e29889c5cbb8debf89",
+        "uncompressed_sha256": "65e320dbb450121094c1fa951461061350fdf45f0972c55920e728a9e923a299"
+      }
+    },
+    {
+      "configuration": "StaleClearance.cfg",
+      "exit": 12,
+      "generated": 53,
+      "distinct": 38,
+      "queued": 0,
+      "depth": 19,
+      "violated_invariant": "ClearanceUsesLiveRevision",
+      "first_bad_stage": "BeginDamage",
+      "observation": "Net Shield was used. Live instruction revision 1 rejects clearance at revision 0 before a damage packet is created.",
+      "log": {
+        "path": "StaleClearance.log.gz",
+        "sha256": "730cb06e5f939a125fae43f320e3ac852e99f9ebccfdecbd92c48637f788516f",
+        "uncompressed_sha256": "62edc50c18b0b0c102b3cbb345492139f2cb64499214f54ccdba9c7f28cbe280"
+      }
+    },
+    {
+      "configuration": "WrongCaller.cfg",
+      "exit": 12,
+      "generated": 44,
+      "distinct": 33,
+      "queued": 4,
+      "depth": 18,
+      "violated_invariant": "FinalCallerReceivesDamage",
+      "first_bad_stage": "Returned",
+      "observation": "The paid return rejects window 99 while Ronin still carries its reservation for caller 20.",
+      "log": {
+        "path": "WrongCaller.log.gz",
+        "sha256": "d463dc76491bbaf6e207fba0207cd61a873ddd8eae2a7f5e8c2e58813caea69d",
+        "uncompressed_sha256": "eaebbecf98bc4600a1cbbbeb80b48e0cbcc8abece77dc1ac95cbd4c570c7aaf1"
+      }
+    }
+  ],
+  "baseline_state_dump": {
+    "path": "None-states.dump.gz",
+    "sha256": "e3c6c23548baab2ce4584211a77b991f6bbd5daac05f8c83745f2c80751931ce",
+    "uncompressed_sha256": "1312ee3eb735001641261605cabe767d24f4737f9e70593e0dc5111842625abf"
+  },
+  "endpoint_witnesses": [
+    {
+      "state": 33,
+      "used_shield": false,
+      "amount": 3,
+      "action_window": 20,
+      "trashed_grip_objects": [
+        3,
+        4,
+        5
+      ],
+      "return_grip_objects": [
+        6
+      ]
+    },
+    {
+      "state": 34,
+      "used_shield": false,
+      "amount": 3,
+      "action_window": 20,
+      "trashed_grip_objects": [
+        3,
+        4,
+        6
+      ],
+      "return_grip_objects": [
+        5
+      ]
+    },
+    {
+      "state": 35,
+      "used_shield": false,
+      "amount": 3,
+      "action_window": 20,
+      "trashed_grip_objects": [
+        3,
+        5,
+        6
+      ],
+      "return_grip_objects": [
+        4
+      ]
+    },
+    {
+      "state": 36,
+      "used_shield": false,
+      "amount": 3,
+      "action_window": 20,
+      "trashed_grip_objects": [
+        4,
+        5,
+        6
+      ],
+      "return_grip_objects": [
+        3
+      ]
+    },
+    {
+      "state": 58,
+      "used_shield": true,
+      "amount": 2,
+      "action_window": 20,
+      "trashed_grip_objects": [
+        3,
+        4
+      ],
+      "return_grip_objects": [
+        5,
+        6
+      ]
+    },
+    {
+      "state": 59,
+      "used_shield": true,
+      "amount": 2,
+      "action_window": 20,
+      "trashed_grip_objects": [
+        3,
+        5
+      ],
+      "return_grip_objects": [
+        4,
+        6
+      ]
+    },
+    {
+      "state": 60,
+      "used_shield": true,
+      "amount": 2,
+      "action_window": 20,
+      "trashed_grip_objects": [
+        3,
+        6
+      ],
+      "return_grip_objects": [
+        4,
+        5
+      ]
+    },
+    {
+      "state": 61,
+      "used_shield": true,
+      "amount": 2,
+      "action_window": 20,
+      "trashed_grip_objects": [
+        4,
+        5
+      ],
+      "return_grip_objects": [
+        3,
+        6
+      ]
+    },
+    {
+      "state": 62,
+      "used_shield": true,
+      "amount": 2,
+      "action_window": 20,
+      "trashed_grip_objects": [
+        4,
+        6
+      ],
+      "return_grip_objects": [
+        3,
+        5
+      ]
+    },
+    {
+      "state": 63,
+      "used_shield": true,
+      "amount": 2,
+      "action_window": 20,
+      "trashed_grip_objects": [
+        5,
+        6
+      ],
+      "return_grip_objects": [
+        3,
+        4
+      ]
+    }
+  ]
+}

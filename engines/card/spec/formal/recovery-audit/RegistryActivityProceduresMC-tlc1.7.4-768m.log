@@ -1,0 +1,90 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 24 cores with 683MB heap and 64MB offheap memory [pid: 821446] (Linux 6.6.87.2-microsoft-standard-WSL2 amd64, Ubuntu 11.0.32 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/RegistryActivityProceduresMC.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/SharedAbilityRegistryMC.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/RegistryActivityPublication.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/SharedAbilityRegistry.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/TimingPaidIntegrationMC.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section10.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section9.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section8.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section7.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section6.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section5.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section4.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section3.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section2.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section1Static.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section1Setup.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/TimingIntegrationMC.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section10Cards.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/TimingAccessesMC.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/TimingIntegrationOracle.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/TimingBreachesMC.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/TimingRunsMC.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/TimingHandoutsMC.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/TimingHandoutOracle.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section10LinkFacts.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section10DividendFacts.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section9ProceduresMC.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section9Cards.tla
+Parsing file /tmp/ml-game-card-tlc-a6e0v4yk/Section1.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Section1Static
+Semantic processing of module Section1Setup
+Semantic processing of module Section2
+Semantic processing of module Section3
+Semantic processing of module Section4
+Semantic processing of module Section5
+Semantic processing of module Section6
+Semantic processing of module Section7
+Semantic processing of module Section8
+Semantic processing of module Section9
+Semantic processing of module Section10LinkFacts
+Semantic processing of module Section10DividendFacts
+Semantic processing of module Section10
+Semantic processing of module TLC
+Semantic processing of module SharedAbilityRegistry
+Semantic processing of module TimingHandoutOracle
+Semantic processing of module TimingHandoutsMC
+Semantic processing of module TimingRunsMC
+Semantic processing of module TimingBreachesMC
+Semantic processing of module Section1
+Semantic processing of module TimingAccessesMC
+Semantic processing of module TimingIntegrationOracle
+Semantic processing of module TimingIntegrationMC
+Semantic processing of module Section10Cards
+Semantic processing of module Section9Cards
+Semantic processing of module Section9ProceduresMC
+Semantic processing of module TimingPaidIntegrationMC
+Semantic processing of module SharedAbilityRegistryMC
+Semantic processing of module RegistryActivityPublication
+Semantic processing of module RegistryActivityProceduresMC
+Starting... (2026-11-24 09:47:14)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Finished computing initial states: 6 distinct states generated at 2026-11-24 09:47:19.
+Checking temporal properties for the current state space with 9 total distinct states at (2026-11-24 09:47:22)
+Finished checking temporal properties in 00s at 2026-11-24 09:47:22
+Progress(2) at 2026-11-24 09:47:22: 9 states generated (9 s/min), 9 distinct states found (9 ds/min), 5 states left on queue.
+Progress(7) at 2026-11-24 09:47:38: 30 states generated, 24 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 24 total distinct states at (2026-11-24 09:47:38)
+Finished checking temporal properties in 00s at 2026-11-24 09:47:38
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 7.8E-18
+30 states generated, 24 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 7.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).
+Finished in 26s at (2026-11-24 09:47:38)

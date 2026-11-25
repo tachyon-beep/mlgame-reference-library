@@ -1,6 +1,6 @@
 # Card manipulation in v26.03
 
-Clause review of [the publisher PDF, pp. 54–62](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf). The [feedback register](UPSTREAM-FEEDBACK.md) records the disputed remote-creation timing.
+Clause review of [the publisher PDF, pp. 54–62](https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v26.03.pdf). The neutral chapters cover all 135 numbered clauses: [card movement and draw](../rules/CARD-MOVEMENT-AND-DRAW.md), [installation](../rules/INSTALLATION.md), and [play, search and swap](../rules/PLAY-SEARCH-AND-SWAP.md). The [feedback register](UPSTREAM-FEEDBACK.md) records the disputed remote-creation timing.
 
 | Clause | Consequence for the referee |
 |---|---|

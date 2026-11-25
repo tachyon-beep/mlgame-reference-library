@@ -1,0 +1,110 @@
+{
+  "rules": "Null Signal Games Comprehensive Rules v26.03",
+  "rules_pdf_sha256": "ffd36071034aeae240cb319b13be1dae1d265c4598b44fbbfb90c86297a4523e",
+  "tool": {
+    "tlc": "1.8.0",
+    "build": "bc1b506",
+    "jar_sha256": "fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713"
+  },
+  "normalized_section1_tla_sha256": "f1f45a1ff186d18640b3fd12cd1c15a9a731a168ed38b109fbe0e8853ad39b7d",
+  "command": [
+    "java",
+    "-XX:+UseParallelGC",
+    "-Xmx768m",
+    "-Xss8m",
+    "-cp",
+    "tla2tools.jar",
+    "tlc2.TLC",
+    "-noGenerateSpecTE",
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-config",
+    "DriveByMC.cfg",
+    "DriveByMC"
+  ],
+  "input_sha256": {
+    "Section1.tla": "795aaf0d2faca69068e26a1a3d7b5c00a2b58d327fbd2ab55cd8db6e26890d12",
+    "Section1Setup.tla": "5c4b5b55b3ec9e7d78a6efa300a81f33f211f4b9762fa5bd9ee7a1bbe263b3f4",
+    "Section1Static.tla": "a83d5d36e068469c055733a563fba909e613787e697a853c7fbd564d8c1645ed",
+    "DriveByMC.tla": "d0ce415583e28c58b29ddc32446914ba165f0ea3d24d4d6dae50dca114cd7807",
+    "DriveByMC.cfg": "ec7aefcea53c81ca21d60cee4a812e48e177e84e0aafdcc99e4acf6fc7b3f85d",
+    "replay.sh": "38d2f82a0432fd5362ff8c1adf170f4085dce2d8eb0d44e1dc9d3bbbe6164bdd"
+  },
+  "configured_checks": [
+    "Audience",
+    "AnnouncementFrame",
+    "Outcome",
+    "Complete"
+  ],
+  "runs": [
+    {
+      "name": "baseline",
+      "exit_code": 0,
+      "generated_distinct_queued": [
+        42,
+        34,
+        0
+      ],
+      "depth": 6,
+      "violation": null,
+      "log": "baseline.log.gz",
+      "log_sha256": "058f445583fdec7c6391433dd08d403ac08715714bcb75c3132fa187d888a0ca",
+      "compressed_log_sha256": "9fa76c799f968f83564789d5ca5afaa98effa80c0a47610b61222d81fdda52f8"
+    },
+    {
+      "name": "early-disclosure",
+      "exit_code": 12,
+      "generated_distinct_queued": [
+        3,
+        3,
+        1
+      ],
+      "depth": 2,
+      "violation": "Audience at Imminent",
+      "log": "early-disclosure.log.gz",
+      "log_sha256": "5ecb328640fa78ef84238a7b86b5cdec01586142ded5df4ac1abc97e99307c0d",
+      "compressed_log_sha256": "5cf002203dd0d9b00b1b57b66cc39e05eeb32aa73dcf254bfbfac3526cbc0e50",
+      "mutated_input_sha256": {
+        "Section1.tla": "7670d4dccf52a324a2314a92acd70975a16418957a9fdcc59d017ba00288ec00"
+      }
+    },
+    {
+      "name": "moved-at-announcement",
+      "exit_code": 12,
+      "generated_distinct_queued": [
+        3,
+        3,
+        1
+      ],
+      "depth": 2,
+      "violation": "AnnouncementFrame at Imminent",
+      "log": "moved-at-announcement.log.gz",
+      "log_sha256": "b56cd6dce1a08ccdb1fa3121887e2fa01c8c022167aec175271fb0f3661ce4c6",
+      "compressed_log_sha256": "41ddc460b5cb28e42b8f3c58ec941b0f7c14083a255fd002823b4701191d8c25",
+      "mutated_input_sha256": {
+        "Section1.tla": "dee2ffb0423e6a8afccd56ccdbf87bdf3fd8557d2628c2c378fd658d2f750d86"
+      }
+    },
+    {
+      "name": "trash-after-prevention",
+      "exit_code": 12,
+      "generated_distinct_queued": [
+        23,
+        23,
+        7
+      ],
+      "depth": 5,
+      "violation": "Outcome at Resolved",
+      "log": "trash-after-prevention.log.gz",
+      "log_sha256": "69a84c03007a434ef937ffb94cd2c81416c1e865b43f3b6220ec71258073d460",
+      "compressed_log_sha256": "1536f25135bcf44712adaecd5bc3c661c0ea62e5784def30c6d7558b78442801",
+      "mutated_input_sha256": {
+        "DriveByMC.tla": "b07e0d7bbc15ca9fd2e0c7090aaed7de4aa4dfde925cef5931c2eb93bc560eff"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+clause,module,line,evidence_level,checked_consequence,scope
+5.1.1,Section5MC.tla,19,default,Active defender receives default first priority; attacker counterpart at 38–39.,Specific windows can override default priority.
+5.1.2,Section5MC.tla,16,table,Defender phase sequence is draw/action/discard; skipping action is rejected at 29.,Sequence alone does not perform each constituent procedure.
+5.1.4,Section5MC.tla,22,relation,"Begin, formal end and later handoff are separate with distinct event sets through 37.",Checkpoint-ready flags supplied.
+5.1.4a,Section5MC.tla,36,relation,Handoff rejects an incoming turn-begin event; actual formal begin requires that event at 22–25.,Not arbitrary simultaneous triggers.
+5.1.4d,Section5MC.tla,40,relation,Ownerless in-progress turn rejected; 33–39 hand off directly.,Two turn frames and supplied handoff flag.
+5.2.1,Section5MC.tla,51,predicate,A paid ability starting with click spend qualifies; unpaid and losing-click cases rejected.,Normalized cost components.
+5.2.1a,Section5MC.tla,52,predicate,Credit followed by click does not classify as an action.,Syntax classification on that list.
+5.2.2a,Section5MC.tla,60,relation,Nested action cannot advance; 64–66 allow only nested window’s provided menu.,Printed voluntary effects and menu independently derived elsewhere.
+5.2.2c,Section5MC.tla,58,partial,Effects await post-cost readiness.,Does not show an actual action-taking trigger fires and resolves before effect.
+5.2.3,Section5MC.tla,78,table,Seven defender and six attacker basic actions counted.,Card additions and real playability not enumerated here.
+5.2.3a,Section5MC.tla,75,partial,Basic-action provenance/effect match accepted; card-origin or wrong action ID rejected.,No application of a printed surcharge to repeated effects.
+5.2.4,Section5MC.tla,67,relation,Directed action in discard leaves action frame unchanged; current action phase excluded from no-op.,Wrong active player also rejected at 57.
+5.2.6,Section5MC.tla,78,table,Seven defender action IDs; gate and costs iterated at 84–87.,Only sampled targets and resulting actions.
+5.2.6d,Section5MC.tla,91,predicate,Defender install admits HQ ice and rejects HQ program.,No install actually executed by target predicate.
+5.2.6e,Section5MC.tla,93,partial,Defender play rejects operation from Archives.,No positive HQ payment/outcome in this assertion.
+5.2.6g,Section5MC.tla,82,predicate,Trash-resource costs two credits and fails false tag gate at 88.,Actual resource selection/trashing absent.
+5.2.6h,Section5MC.tla,79,table,Purge costs three clicks and quantity is all virus counters.,No pool debit or board purge in this catalog.
+5.2.7,Section5MC.tla,78,table,Six attacker actions counted.,Printed abilities may add actions.
+5.2.7a,Section5MC.tla,84,table,Each listed action passes local gate when enabling input true.,Cannot infer every action payable.
+5.2.7b,Section5MC.tla,86,table,One click and unit quantity for listed non-purge actions.,No pool delta.
+5.2.7c,Section5MC.tla,87,table,Draw’s unit quantity tested through common iteration.,No card drawn here.
+5.2.7d,Section5MC.tla,94,predicate,Attacker hardware from grip passes installation target check.,Other types and actual install procedure separate.
+5.2.7e,Section5MC.tla,95,partial,Attacker cannot play an operation from grip.,No positive event play here; stateful Stimhack is independent.
+5.2.7f,Section5MC.tla,86,table,Click price of the attacker run action.,Any-server selection and initiation require a board.
+5.2.7g,Section5MC.tla,83,predicate,Tag removal costs two credits and false gate rejected at 89.,No actual tag removed.
+5.4.1,Section5MC.tla,16,partial,Phase lists specify defender’s second and attacker’s first phase at 16–17.,Outside-phase directive separately tested at 67.
+5.4.3,Section5MC.tla,137,relation,Correctly authorized force-end accepted; wrong seat and false authorization rejected.,Ability authorization and before/after sets supplied.
+5.4.3a,Section5MC.tla,125,partial,Positive force-end endpoint clears remaining steps; it cannot go immediately to discard at 143.,No printed source selected or later instruction attempted.
+5.4.3b,Section5MC.tla,140,relation,Rejects loss of unrelated pending item and survival of nested window.,Scope of pending ownership supplied by fixture.
+5.4.3c,Section5MC.tla,142,relation,Rejects leaving a resolving ability; admitted endpoint registers old action and ability as completed at 126–129.,No live returning parent operation in fixture.
+5.4.4,Section5MC.tla,149,relation,"Outside own action phase, all enumerated owner/player/phase combinations permit no-op.",No printed firing of a terminal instruction outside phase.
+5.5.1,Section5MC.tla,16,partial,Both phase lists end in discard; formal turn end tested on discard frame at 30.,Does not itself take the discard step.
+5.5.2,Section5MC.tla,170,relation,Selects excess cards from hand into discard; runner counterpart at 172.,Bounded three-card input.
+5.5.2b,Section5MC.tla,182,relation,Trash event rejected in place of discard-batch event.,Reverse case of a trash producing a discard trigger is not shown.
+5.5.3,Section5MC.tla,174,relation,Rejects two-card discard from three when limit is two; at/below bounds require no discard at 175–176.,Numeric limit is supplied.
+5.5.3a,Section5MC.tla,164,predicate,Base five for each seat with no hand-size modifiers; defender ignores core damage parameter.,Availability at game opening is separate.
+5.5.3b,Section5MC.tla,166,predicate,Six attacker core damage gives minus one; two core and plus-three modifier give six.,Permanent accumulation tested locally at 168; no printed modifier generated here.
+5.5.4,Section5MC.tla,169,relation,"Both step IDs checked; next lines distinguish face, exact excess, skip and negative limits.","Bounded discard frame, caller supplies step readiness."
