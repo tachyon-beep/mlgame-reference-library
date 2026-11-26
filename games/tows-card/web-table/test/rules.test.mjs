@@ -267,3 +267,41 @@ test("review fixes: Dawn steps before upkeep, token replacement, Reply changes, 
   apply(b, data, "world", { type: "aftermath", sacrifice: [other] });
   assert.equal(b.pieces[other].outcome, "Bumped");
 });
+
+test("review fixes 2: new jobs start at Approach, Replies to Regroup, attachments leave with a demobilised power", () => {
+  const s = fresh();
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  // Demobilising a Power card discards what it hosts.
+  const prog = board(s).find((p) => zone(s, `p:${p.pid}:power`).length === 0);
+  const w01 = Object.values(s.pieces).find((p) => p.kind === "card" && p.ref === "W01");
+  const w06 = Object.values(s.pieces).find((p) => p.kind === "card" && p.ref === "W06");
+  place(s, w01.pid, `p:${prog.pid}:power`); w01.faceUp = true; w01.counters = { strain: 0, used: 0, drive: 0 };
+  place(s, w06.pid, `p:${prog.pid}:attach`); w06.faceUp = true; w06.host = w01.pid;
+  apply(s, data, "world", { type: "dayAct", act: "demobilise", piece: w01.pid });
+  assert.equal(s.pieces[w06.pid].zone, "discard:world");
+  apply(s, data, "crew", { type: "dayPass" }); apply(s, data, "world", { type: "dayPass" });
+  assert.equal(s.meta.phase, "Dusk");
+  // A programme with old progress starts again at Approach.
+  prog.counters.stage = 1; prog.counters.salvaging = 1;
+  const f = byKind(s, "friend", "home:friends");
+  apply(s, data, "crew", { type: "duskCommit", pid: prog.pid, friends: [f[0].pid, f[1].pid] });
+  assert.equal(s.pieces[prog.pid].counters.stage, 0);
+  assert.equal(s.pieces[prog.pid].counters.salvaging, 0);
+  apply(s, data, "crew", { type: "toNight" });
+  // Tea Before the Bus removes Fatigue before Regroup restores effort.
+  const tired = s.pieces[f[0].pid]; tired.counters.fatigue = 1; tired.counters.effort = 0;
+  const c24 = Object.values(s.pieces).find((p) => p.kind === "card" && p.ref === "C24");
+  const c16 = Object.values(s.pieces).find((p) => p.kind === "card" && p.ref === "C16");
+  place(s, c24.pid, "hand:crew"); place(s, c16.pid, "hand:crew");
+  blocked(() => apply(s, data, "crew", { type: "nightRegroup", friend: f[1].pid, reply: c24.pid }));
+  const before = s.players.crew.supplies;
+  apply(s, data, "crew", { type: "nightRegroup", friend: f[0].pid, reply: c24.pid });
+  assert.equal(s.pieces[f[0].pid].counters.fatigue, 0);
+  assert.equal(s.pieces[f[0].pid].counters.effort, 1);
+  assert.equal(s.pieces[c24.pid].zone, "discard:crew");
+  assert.equal(s.players.crew.supplies, before - data.deckCards.C24.cost);
+  // I'll Take the Phone restores another committed friend too.
+  s.pieces[f[1].pid].counters.effort = 0;
+  apply(s, data, "crew", { type: "nightRegroup", friend: f[0].pid, reply: c16.pid, other: f[1].pid });
+  assert.equal(s.pieces[f[1].pid].counters.effort, 1);
+});

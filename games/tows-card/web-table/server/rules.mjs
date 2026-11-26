@@ -32,6 +32,10 @@ export const parseReq = (req) => String(req || "").split(" + ").map((c) => c.tri
 const cardType = (data, p) => (p?.kind === "card" ? data.deckCards[p.ref]?.type || "" : "");
 const isNightPlan = (data, p) => /Night Plan/.test(cardType(data, p));
 const isReply = (data, p) => /Reply/.test(cardType(data, p));
+// Fleeting helpers and power tokens leave play when the attempt that used them closes.
+const isFleeting = (data, p) => (p?.kind === "helper" && /Fleeting/.test(data.holdings[p.ref]?.helperText || "")) || (p?.kind === "power" && /Fleeting/.test(data.powers[p.ref]?.intervention || ""));
+// Attachments go to their owner's discard when their host card is discarded.
+function discardHosted(s, pid) { for (const q of Object.values(s.pieces)) if (q?.host === pid && q.kind === "card") { q.faceUp = true; q.host = null; place(s, q.pid, `discard:${q.owner}`); } }
 const friendInfo = (data, p) => data.friends.find((f) => f.id === p.ref);
 // What one source can supply. A source supplies one capability per attempt, so "or" and "," read the same.
 export function sourceCaps(data, p) {
@@ -269,6 +273,8 @@ export function applyRule(s, data, seat, a) {
       for (const k of kit) need((k.zone === "home:tools" && cardType(data, k) === "Tool") || (k.zone === "home:helpers" && k.kind === "helper"), `${name(k)} is not a deployed tool or waiting helper.`);
       const out = done({ summary: `committed to ${name(prog)} with ${friends.map(name).join(", ")}${kit.length ? `, carrying ${kit.map(name).join(", ")}` : ""}` });
       for (const q of [...friends, ...kit]) place(s, q.pid, slotOf(prog.pid, "visitors"));
+      // Every new job starts again at Approach.
+      prog.counters.stage = 0; prog.counters.salvaging = 0;
       s.night = { target: prog.pid, party: friends.map((f) => f.pid), kit: kit.map((k) => k.pid), declined: false, ended: false, attempt: null, attempts: 0, handPlanUsed: false, outcome: null };
       return out;
     }
@@ -361,6 +367,7 @@ export function applyRule(s, data, seat, a) {
       const out = done({ summary: `${desc || "intervened"}${a.changes?.length ? `: ${a.changes.map(changeText).join(", ")}` : ""}${a.prevent ? "; Prevent" : ""}${a.negate ? "; Negate after allocation" : ""}${a.suppress?.length ? `; suppressed ${a.suppress.map((x) => `${name(s.pieces[x.pid])}'s ${x.cap}`).join(", ")}` : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""} — route now ${clauseText(at.clauses)}` });
       spend(s, "world", price);
       s.players.world.responses--;
+      if (a.source && isFleeting(data, s.pieces[a.source])) (at.fleeting ||= []).push(a.source);
       at.intervention = { source: a.source || null, desc, prevent: !!a.prevent, negate: !!a.negate, changes: a.changes || [], cancelled: false };
       at.suppress.push(...(a.suppress || []).filter((x) => s.pieces[x.pid] && CAPS.includes(x.cap)));
       if (a.blockAssist && CAPS.includes(a.blockAssist)) at.blockAssist.push(a.blockAssist);
@@ -437,10 +444,16 @@ export function applyRule(s, data, seat, a) {
       need(s.players.crew.cues >= 1, "No cues left.");
       const f = P(a.friend);
       need(n?.party.includes(f.pid), "Regroup a committed friend.");
-      const capE = f.counters.fatigue ? 1 : 2;
-      const out = done({ summary: `regrouped ${name(f)} (1 cue)` });
+      const r = cueReply(s, data, a, v, need, P, name, n, "Regroup");
+      let other = null;
+      if (r?.card.ref === "C24") need(f.counters.fatigue, "Tea Before the Bus targets a fatigued friend.");
+      if (r?.card.ref === "C16") { other = P(a.other); need(other.pid !== f.pid && n.party.includes(other.pid), "Name another committed friend."); }
+      const out = done({ summary: `regrouped ${name(f)} (1 cue)${r ? r.text : ""}` });
       s.players.crew.cues--;
-      f.counters.effort = Math.max(f.counters.effort || 0, Math.min(capE, (f.counters.effort || 0) + 1));
+      if (r) r.apply();
+      if (r?.card.ref === "C24") f.counters.fatigue = 0;
+      const restore = (x) => { const capE = x.counters.fatigue ? 1 : 2; x.counters.effort = Math.max(x.counters.effort || 0, Math.min(capE, (x.counters.effort || 0) + 1)); };
+      restore(f); if (other) restore(other);
       afterCue(s, data, n, out);
       return out;
     }
@@ -448,9 +461,11 @@ export function applyRule(s, data, seat, a) {
       const n = nightReady(s, v, need, seat, "crew");
       need(!n?.attempt, "Finish the current attempt first.");
       need(s.players.crew.cues >= 1, "No cues left.");
+      const r = cueReply(s, data, a, v, need, P, name, n, "Look In");
       const out = lookIn(s, data, a, v, need, P, name, n.target, done);
       s.players.crew.cues--;
-      out.summary += " (1 cue)";
+      if (r) r.apply();
+      out.summary += ` (1 cue)${r ? r.text : ""}`;
       afterCue(s, data, n, out);
       return out;
     }
@@ -590,6 +605,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   if (transmitted) n.transmissions = (n.transmissions || 0) + 1;
   // H20: the first time any Last Passenger is counted in an allocation this game, record 1 World point.
   if (contribs.some((c) => c.p.kind === "helper" && c.p.ref === "H20") && !s.meta.h20Point) { s.meta.h20Point = true; record(s, "world", 1, "H20 Last Passenger counted"); res.summary += "; Last Passenger counted: World records 1 point (once per game)"; }
+  for (const c of contribs) if (isFleeting(data, c.p)) (at.fleeting ||= []).push(c.source);
   if (negated) { closeAttempt(s, data, n); afterCue(s, data, n, res); return res; }
   at.result = { totals: tot, gaps };
   at.step = "check";
@@ -617,9 +633,24 @@ function lookIn(s, data, a, v, need, P, name, progPid, done) {
   prog.counters.notes = Math.min(NOTES_CAP, (prog.counters.notes || 0) + 1); f.counters.effort--;
   return out;
 }
+// A Reply played to Regroup or Look In: checked and priced before the cue resolves; its text is carried out by the players.
+function cueReply(s, data, a, v, need, P, name, n, on) {
+  if (!a.reply) return null;
+  const card = P(a.reply);
+  need(isReply(data, card) && new RegExp(`^Reply to ${on}`).test(data.deckCards[card.ref]?.text || ""), `${name(card)} is not a Reply to ${on}.`);
+  need(card.zone === "hand:crew" || card.zone === slotOf(n.target, "plans"), "Play a Reply from hand or invoke one prepared here.");
+  const price = a.replyPrice != null ? +a.replyPrice : card.zone === "hand:crew" ? data.deckCards[card.ref].cost : 0;
+  pay(s, "crew", price, v, "That Reply");
+  return {
+    card,
+    text: `, with the Reply ${name(card)}${a.replyNote ? ` (${String(a.replyNote).slice(0, 200)})` : ""}`,
+    apply: () => { spend(s, "crew", price); card.faceUp = true; place(s, card.pid, `discard:crew`); },
+  };
+}
 function closeAttempt(s, data, n) {
   for (const pid of n.attempt?.invoked || []) { const c = s.pieces[pid]; if (c) { c.faceUp = true; place(s, pid, `discard:${c.owner}`); } }
-  // Fleeting pieces are consumed on their first paid intervention or committed contribution.
+  // Fleeting pieces are consumed by a paid intervention or committed contribution, even if cancelled or suppressed.
+  for (const pid of n.attempt?.fleeting || []) if (s.pieces[pid]) { destroy(s, pid); n.kit = (n.kit || []).filter((k) => k !== pid); }
   n.attempt = null;
 }
 function afterCue(s, data, n, res) {
@@ -772,7 +803,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       need(t.owner === "world" && (t.kind === "specialist" || t.kind === "helper" || isAttach), "Call Off removes a World specialist, helper or attachment.");
       const cost = pay(s, seat, price(3), v, "Calling Off");
       finish(`called off ${name(t)} from ${zoneLabel(data, s, t.zone)} (${name(f)} spent 1 effort)`, cost);
-      out.apply = () => { f.counters.effort--; if (t.kind === "card") { t.faceUp = true; place(s, t.pid, "discard:world"); } else destroy(s, t.pid); };
+      out.apply = () => { f.counters.effort--; if (t.kind === "card") { discardHosted(s, t.pid); t.faceUp = true; place(s, t.pid, "discard:world"); } else destroy(s, t.pid); };
       break;
     }
     case "steer": {
@@ -818,7 +849,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       else need((p.counters.strain || 0) > 0, "Contain a power with Strain.");
       const cost = pay(s, seat, price(1), v, a.act === "contain" ? "Containing" : "Demobilising");
       finish(a.act === "contain" ? `contained ${name(p)} (Strain ${p.counters.strain} → ${Math.max(0, (p.counters.strain || 0) - 2)})` : `demobilised ${name(p)}`, cost);
-      out.apply = () => { if (a.act === "contain") p.counters.strain = Math.max(0, (p.counters.strain || 0) - 2); else if (p.kind === "card") { p.faceUp = true; place(s, p.pid, "discard:world"); } else destroy(s, p.pid); };
+      out.apply = () => { if (a.act === "contain") p.counters.strain = Math.max(0, (p.counters.strain || 0) - 2); else if (p.kind === "card") { discardHosted(s, p.pid); p.faceUp = true; place(s, p.pid, "discard:world"); } else destroy(s, p.pid); };
       break;
     }
     case "recruit": {

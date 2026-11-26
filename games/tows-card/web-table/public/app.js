@@ -719,7 +719,7 @@
       const figs = [...zoneArr(`p:${target}:power`), ...zoneArr(`p:${target}:support`)].map(P).filter((q) => q && !q.hidden && (q.faceUp || q.revealed) && (q.kind === "specialist" || q.kind === "power" || typeOf(q) === "Power"));
       return formDialog("Work an anchor", `<p>Spends 1 cue and advances no stage. A gap always fails.</p>${sel("g-fig", "Face-up power or specialist here", pieceOpts(figs))}${textBox("g-ft")}${leaderSel()}`, (d) => ({ type: "nightAnchor", figure: val(d, "g-fig"), leader: val(d, "g-leader") }), { wire: (d) => { const s2 = $("#g-fig", d), b = $("#g-ft", d); const f = () => { const q = P(s2.value); const a = q && (q.kind === "specialist" ? DATA.specialists[q.ref]?.anchor : DATA.powers[q.ref]?.anchor); b.innerHTML = a ? `Anchor: ${reqChips(a)}` : ""; }; s2.onchange = f; f(); } });
     }
-    if (key === "regroup") return formDialog("Regroup", `<p>Spends 1 cue. A committed friend gains 1 effort, up to 2 (1 if fatigued).</p>${sel("g-f", "Friend", pieceOpts(party))}`, (d) => ({ type: "nightRegroup", friend: val(d, "g-f") }));
+    if (key === "regroup") return formDialog("Regroup", `<p>Spends 1 cue. A committed friend gains 1 effort, up to 2 (1 if fatigued).</p>${sel("g-f", "Friend", pieceOpts(party))}${cueReplyFields("Regroup")}${sel("g-o", "Other friend (I'll Take the Phone)", pieceOpts(party, "(none)"))}`, (d) => ({ type: "nightRegroup", friend: val(d, "g-f"), other: val(d, "g-o") || null, ...cueReplyValues(d) }));
     if (key === "withdraw") return formDialog("Withdraw", `<p>One party member takes new Fatigue and the Night ends.</p>${sel("g-f", "Friend", pieceOpts(party))}`, (d) => ({ type: "nightWithdraw", friend: val(d, "g-f") }));
     if (key === "nlook") return lookInDialog(true);
     if (key === "intervene") return interveneDialog();
@@ -735,14 +735,18 @@
   }
   const changeRows = () => `<fieldset><legend>Route changes</legend>${[0, 1].map((i) => `<div class="g-row"><select id="g-op${i}"><option value="">no change</option><option value="add">add</option><option value="raise">raise</option></select><select id="g-cap${i}">${ALL_CAPS.map((c) => opt(c, c)).join("")}</select><select id="g-by${i}"><option>1</option><option>2</option></select></div>`).join("")}</fieldset>`;
   const readChanges = (d) => [0, 1].map((i) => ({ op: val(d, `g-op${i}`), cap: val(d, `g-cap${i}`), by: +val(d, `g-by${i}`) })).filter((c) => c.op);
+  // Replies whose timing is Regroup or Look In (C15, C16, C24) are played with the cue, before it resolves.
+  function cueReplies(on) { return Object.values(state.pieces).filter((p) => p && !p.hidden && p.kind === "card" && p.owner === "crew" && (p.zone === "hand:crew" || p.zone === `p:${state.rules?.night?.target}:plans`) && new RegExp(`^Reply to ${on}`).test(DATA.deckCards[p.ref]?.text || "")); }
+  function cueReplyFields(on) { const rs = cueReplies(on); return rs.length ? `${sel("g-r", `Reply to ${on} (optional)`, pieceOpts(rs, "(none)"))}<label>Reply note <input id="g-rn" placeholder="e.g. the named Plan"></label>` : ""; }
+  function cueReplyValues(d) { const r = d.querySelector("#g-r")?.value; return r ? { reply: r, replyNote: d.querySelector("#g-rn")?.value || undefined } : {}; }
   function lookInDialog(night) {
     const friends = Object.values(state.pieces).filter((p) => p?.kind === "friend" && (p.counters.effort || 0) >= 1);
     const progs = night ? [P(state.rules.night.target)] : boardProgs();
     const hidden = Object.values(state.pieces).filter((p) => p && (p.hidden || (!p.faceUp && !p.revealed)) && progOfZone(p.zone));
     return formDialog("Look In", `<p>${night ? "Spends 1 cue. " : ""}Spend 1 effort from any friend (even one at home): +1 Notes at the programme (cap 2), or reveal a face-down figure or Plan there.</p>
       ${sel("g-f", "Friend", pieceOpts(friends))}${sel("g-prog", "Programme", progs.map((p) => opt(p.pid, nameOf(p))).join(""))}
-      ${sel("g-mode", "Mode", opt("notes", "Gain 1 Notes") + opt("reveal", "Reveal a hidden piece"))}${sel("g-t", "Piece to reveal", pieceOpts(hidden, "(none)"))}`,
-      (d) => night ? { type: "nightLookIn", friend: val(d, "g-f"), mode: val(d, "g-mode"), target: val(d, "g-t") } : { type: "dayAct", act: "lookIn", friend: val(d, "g-f"), pid: val(d, "g-prog"), mode: val(d, "g-mode"), target: val(d, "g-t") });
+      ${sel("g-mode", "Mode", opt("notes", "Gain 1 Notes") + opt("reveal", "Reveal a hidden piece"))}${sel("g-t", "Piece to reveal", pieceOpts(hidden, "(none)"))}${night ? cueReplyFields("Look In") : ""}`,
+      (d) => night ? { type: "nightLookIn", friend: val(d, "g-f"), mode: val(d, "g-mode"), target: val(d, "g-t"), ...cueReplyValues(d) } : { type: "dayAct", act: "lookIn", friend: val(d, "g-f"), pid: val(d, "g-prog"), mode: val(d, "g-mode"), target: val(d, "g-t") });
   }
   function interveneDialog() {
     const n = state.rules.night, t = n.target;
