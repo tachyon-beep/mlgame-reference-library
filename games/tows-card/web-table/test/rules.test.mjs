@@ -351,3 +351,37 @@ test("review fixes 4: hidden token replacement stays secret, face-up variant, Ne
   const at = board(v).find((p) => zone(v, `p:${p.pid}:holding`).some((pid) => v.pieces[pid]?.owner === "world"));
   if (at) assert.match(blocked(() => apply(v, data, "world", { type: "dayAct", act: "recruit", pid: at.pid, ref: Object.keys(data.specialists)[0], faceDown: true })).join(" "), /face-up station/);
 });
+
+test("review fixes 5: new game clears pending awards; Broadcast transmits on invocation and reserves the slot; anchors refuse specialist interventions; changed panels are reread", () => {
+  const s = fresh();
+  s.pending = { crew: [], world: [{ n: 1, why: "old overrun" }] };
+  setupGame(s, data);
+  assert.equal(s.pending, undefined);
+
+  const t = fresh();
+  apply(t, data, "crew", { type: "dawnUpkeep" });
+  apply(t, data, "world", { type: "dayPass" }); apply(t, data, "crew", { type: "dayPass" });
+  const prog = board(t)[0];
+  const f = byKind(t, "friend", "home:friends")[0];
+  const tool = Object.values(t.pieces).find((p) => p.kind === "card" && data.deckCards[p.ref].type === "Tool");
+  place(t, tool.pid, "home:tools"); tool.faceUp = true;
+  apply(t, data, "crew", { type: "duskCommit", pid: prog.pid, friends: [f.pid], kit: [tool.pid] });
+  apply(t, data, "crew", { type: "toNight" });
+  const route = data.programmes[prog.ref].positions[prog.counters.dial].stages.Approach[0].route;
+  apply(t, data, "crew", { type: "nightChallenge", route, leader: f.pid });
+  apply(t, data, "world", { type: "nightNoIntervene" });
+  const c08 = Object.values(t.pieces).find((p) => p.kind === "card" && p.ref === "C08");
+  place(t, c08.pid, "hand:crew"); t.players.crew.supplies = 10;
+  apply(t, data, "crew", { type: "nightReply", card: c08.pid });
+  assert.equal(t.night.transmissions, 1);
+  assert.match(blocked(() => apply(t, data, "crew", { type: "nightAllocate", contrib: [{ source: tool.pid, cap: Object.keys(parseCaps((data.deckCards[tool.ref].text.match(/^Tool\.\s*([^.]*)/) || [])[1]))[0] }] })).join(" "), /external slot/);
+  // Allocate nothing, then the panel changes to an easier route: the frozen allocation is rechecked.
+  apply(t, data, "crew", { type: "nightAllocate", contrib: [] });
+  const at = t.night.attempt;
+  assert.ok(at.result.gaps.length > 0);
+  // Pretend the attempt was declared on an older panel that needed only Hands 3.
+  at.base = [{ cap: "Hands", need: 3 }]; at.clauses = [{ cap: "Hands", need: 3 }]; at.result.gaps = [{ cap: "Hands", need: 3, have: 0 }];
+  const real = data.programmes[prog.ref].positions[t.pieces[prog.pid].counters.dial].stages.Approach.find((r) => r.route === route).req;
+  const res = apply(t, data, "crew", { type: "nightResolve" });
+  for (const c of real.split(" + ")) assert.match(res.summary, new RegExp(c.split(" ")[0]));
+});

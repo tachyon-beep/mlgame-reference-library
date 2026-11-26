@@ -750,7 +750,7 @@
   }
   function interveneDialog() {
     const n = state.rules.night, t = n.target;
-    const local = [...zoneArr(`p:${t}:power`), ...zoneArr(`p:${t}:support`)].map(P).filter((q) => q && q.owner === "world" && !q.counters?.used);
+    const local = [...zoneArr(`p:${t}:power`), ...zoneArr(`p:${t}:support`)].map(P).filter((q) => q && q.owner === "world" && !q.counters?.used && (n.attempt?.kind === "stage" || !["specialist", "helper"].includes(q.kind)));
     const plans = zoneArr(`p:${t}:plans`).map(P).filter((q) => q && q.owner === "world");
     const hand = n.handPlanUsed ? [] : myHand((p) => /Night Plan/.test(typeOf(p)));
     const party = [...n.party, ...n.kit].map(P).filter(Boolean);

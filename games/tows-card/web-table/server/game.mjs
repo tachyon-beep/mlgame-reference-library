@@ -99,6 +99,8 @@ const ZONE_NAMES = {
 export function setupGame(s, data, options = {}) {
   const keepSeats = s.seats, keepSurveys = {};
   const fresh = newState(s.roomId);
+  // Drop everything the old game added (pending awards, Night and Dawn state…) before taking the fresh state.
+  for (const k of Object.keys(s)) if (!(k in fresh) && !["seats", "surveys", "version"].includes(k)) delete s[k];
   Object.assign(s, fresh, { seats: keepSeats, surveys: keepSurveys, version: s.version });
   s.gameId = `${new Date().toISOString().slice(0, 10)}-${pidGen()}`;
   s.meta.options = { faceUpStation: !!options.faceUpStation };

@@ -352,8 +352,9 @@ export function applyRule(s, data, seat, a) {
             need((src.counters.strain || 0) < 3, "A broken power can't intervene.");
             if (a.mode === "overdrive") { need((src.counters.strain || 0) <= 1, "Overdrive is legal at Strain 0 or 1."); price = 1; src.counters.strain = (src.counters.strain || 0) + 1; desc = `overdrove ${name(src)} (+1 Strain)`; }
             else { price = 2; desc = `used ${name(src)} (safe)`; }
-          } else if (src.kind === "specialist") { price = data.specialists[src.ref].pay; desc = `used ${name(src)}`; }
+          } else if (src.kind === "specialist") { need(at.kind === "stage", "Specialists intervene only on stage Challenges."); price = data.specialists[src.ref].pay; desc = `used ${name(src)}`; }
           else if (src.kind === "helper") {
+            need(at.kind === "stage", "World helpers only raise stage clauses.");
             price = 1; desc = `used ${name(src)}`;
             if (!a.changes?.length && at.kind === "stage") v.push("A World helper raises an existing stage clause by 1: pick the clause.");
           } else v.push("Pick a power, specialist, helper or Night Plan.");
@@ -404,7 +405,9 @@ export function applyRule(s, data, seat, a) {
       card.faceUp = true; place(s, card.pid, "table:crew"); at.invoked.push(card.pid);
       // C17-style Replies reserve the external slot without contributing and fix one capability at allocation.
       const rtext = data.deckCards[card.ref]?.text || "";
-      at.reply = { card: card.pid, contribution: !!a.contribution, caps, reserve: !!a.contribution || /Reserve the external slot/i.test(rtext), fix: /fix one required capability/i.test(rtext) };
+      const broadcast = /^Broadcast\./.test(rtext);
+      if (broadcast) { n.transmissions = (n.transmissions || 0) + 1; out.summary += "; Broadcast: the crew transmits"; }
+      at.reply = { broadcast, card: card.pid, contribution: !!a.contribution, caps, reserve: !!a.contribution || Object.keys(caps).length > 0 || /Reserve the external slot/i.test(rtext), fix: /fix one required capability/i.test(rtext) };
       at.step = "allocate";
       return out;
     }
@@ -420,7 +423,7 @@ export function applyRule(s, data, seat, a) {
       const at = n?.attempt;
       hard(at && at.step === "check", "Allocate first.");
       const prog = s.pieces[n.target];
-      const gaps = at.result.gaps;
+      const gaps = recheck(data, prog, at);
       let summary;
       if (!gaps.length) {
         if (at.kind === "stage") { prog.counters.stage++; summary = `cleared ${at.stage} at ${name(prog)}`; }
@@ -593,7 +596,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
     if (boost && boost.friend === c.source) val += 1;
     if (at.suppress.some((x) => x.pid === c.source && x.cap === c.cap)) { lines.push(`${name(c.p)} ${c.cap} ${val} (suppressed)`); val = 0; }
     else lines.push(`${name(c.p)} ${c.cap} ${val}`);
-    if (c.cap === "Signal") transmitted = true;
+    if (c.cap === "Signal" && !(at.reply?.broadcast && c.source === at.reply.card)) transmitted = true;
     tot[c.cap] = (tot[c.cap] || 0) + val;
   }
   const gaps = at.clauses.filter((x) => x.cap !== fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
@@ -612,7 +615,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   if (contribs.some((c) => c.p.kind === "helper" && c.p.ref === "H20") && !s.meta.h20Point) { s.meta.h20Point = true; record(s, "world", 1, "H20 Last Passenger counted"); res.summary += "; Last Passenger counted: World records 1 point (once per game)"; }
   for (const c of contribs) if (isFleeting(data, c.p)) (at.fleeting ||= []).push(c.source);
   if (negated) { closeAttempt(s, data, n); afterCue(s, data, n, res); return res; }
-  at.result = { totals: tot, gaps };
+  at.result = { totals: tot, gaps, fixed };
   at.step = "check";
   return res;
 }
@@ -651,6 +654,22 @@ function cueReply(s, data, a, v, need, P, name, n, on) {
     text: `, with the Reply ${name(card)}${a.replyNote ? ` (${String(a.replyNote).slice(0, 200)})` : ""}`,
     apply: () => { spend(s, "crew", price); card.faceUp = true; place(s, card.pid, `discard:crew`); },
   };
+}
+// Changed panels: reread the declared route on the current panel, keep the frozen allocation and the surviving modifiers.
+function recheck(data, prog, at) {
+  if (at.kind !== "stage" || !prog) return at.result.gaps;
+  const rs = routeState(data, prog, at.stage, at.route);
+  if (!rs.exists) return at.result.gaps;
+  const now = parseReq(rs.req);
+  const same = now.length === at.base.length && now.every((c) => at.base.some((b) => b.cap === c.cap && b.need === c.need));
+  if (same) return at.result.gaps;
+  const mod = (cap) => (at.clauses.find((x) => x.cap === cap)?.need || 0) - (at.base.find((x) => x.cap === cap)?.need || 0);
+  const clauses = now.map((c) => ({ cap: c.cap, need: Math.min(3, c.need + Math.max(0, mod(c.cap))) }));
+  for (const c of at.clauses) if (!at.base.some((b) => b.cap === c.cap) && !clauses.some((x) => x.cap === c.cap)) clauses.push({ ...c });
+  at.base = now; at.clauses = clauses;
+  const tot = at.result.totals || {};
+  at.result.gaps = clauses.filter((x) => x.cap !== at.result.fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
+  return at.result.gaps;
 }
 function closeAttempt(s, data, n) {
   for (const pid of n.attempt?.invoked || []) { const c = s.pieces[pid]; if (c) { c.faceUp = true; place(s, pid, `discard:${c.owner}`); } }
