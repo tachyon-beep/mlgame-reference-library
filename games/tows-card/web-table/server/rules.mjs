@@ -154,7 +154,8 @@ export const RULE_ACTIONS = new Set(["dawnAdvance", "dawnRefill", "dawnArrivals"
 
 export function applyRule(s, data, seat, a) {
   const v = []; // rule problems: block unless overridden
-  const name = (p) => pieceName(data, p);
+  // Never name a piece the acting seat can't see: refusals go straight back to the requester.
+  const name = (p) => (p && !visibleTo(s, p, seat) ? "a hidden piece" : pieceName(data, p));
   const P = (pid) => { const p = s.pieces[pid]; if (!p) throw new Error("That piece is no longer on the table."); return p; };
   const done = (res) => {
     if (v.length && !a.override) throw new RuleError(v);
@@ -370,7 +371,7 @@ export function applyRule(s, data, seat, a) {
       s.players.world.responses--;
       if (a.source && isFleeting(data, s.pieces[a.source])) (at.fleeting ||= []).push(a.source);
       at.intervention = { source: a.source || null, desc, prevent: !!a.prevent, negate: !!a.negate, changes: a.changes || [], cancelled: false };
-      at.suppress.push(...(a.suppress || []).filter((x) => s.pieces[x.pid] && CAPS.includes(x.cap)));
+      at.suppress.push(...(a.suppress || []).filter((x) => s.pieces[x.pid] && CAPS.includes(x.cap)).map((x) => ({ pid: x.pid, cap: x.cap, by: a.source || null })));
       if (a.blockAssist && CAPS.includes(a.blockAssist)) at.blockAssist.push(a.blockAssist);
       at.step = "reply";
       return out;
@@ -386,6 +387,7 @@ export function applyRule(s, data, seat, a) {
       const at = n?.attempt;
       hard(at && at.step === "reply", "No attempt is waiting for a Reply.");
       const card = P(a.card);
+      hard(card.owner === "crew" && (card.zone === "hand:crew" || card.zone === slotOf(n.target, "plans")), "Play one of the crew's Replies from hand or prepared here.");
       need(isReply(data, card), `${name(card)} is not a Reply.`);
       if (isReply(data, card)) { const why = replyWindowProblem(data.deckCards[card.ref].text, at, n, s.pieces[n.target]); if (why) v.push(why); }
       let price = 0;
@@ -426,7 +428,7 @@ export function applyRule(s, data, seat, a) {
       const at = n?.attempt;
       hard(at && at.step === "check", "Allocate first.");
       const prog = s.pieces[n.target];
-      const gaps = recheck(data, prog, at);
+      const gaps = recheck(s, data, prog, at);
       let summary;
       if (!gaps.length) {
         if (at.kind === "stage") { prog.counters.stage++; summary = `cleared ${at.stage} at ${name(prog)}`; }
@@ -601,9 +603,11 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   const tot = {};
   const lines = [];
   let transmitted = false;
+  const alloc = [];
   for (const c of contribs) {
     let val = sourceCaps(data, c.p)[c.cap] || 0;
     if (boost && boost.friend === c.source) val += 1;
+    alloc.push({ source: c.source, cap: c.cap, val });
     if (at.suppress.some((x) => x.pid === c.source && x.cap === c.cap)) { lines.push(`${name(c.p)} ${c.cap} ${val} (suppressed)`); val = 0; }
     else lines.push(`${name(c.p)} ${c.cap} ${val}`);
     if (c.cap === "Signal" && !(at.reply?.broadcast && c.source === at.reply.card)) transmitted = true;
@@ -625,7 +629,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   if (contribs.some((c) => c.p.kind === "helper" && c.p.ref === "H20") && !s.meta.h20Point) { s.meta.h20Point = true; record(s, "world", 1, "H20 Last Passenger counted"); res.summary += "; Last Passenger counted: World records 1 point (once per game)"; }
   for (const c of contribs) if (isFleeting(data, c.p)) (at.fleeting ||= []).push(c.source);
   if (negated) { if (at.kind === "stage") n.failedEarlier = true; closeAttempt(s, data, n); afterCue(s, data, n, res); return res; }
-  at.result = { totals: tot, gaps, fixed };
+  at.result = { totals: tot, gaps, fixed, alloc };
   at.step = "check";
   return res;
 }
@@ -641,7 +645,7 @@ function lookIn(s, data, a, v, need, P, name, progPid, done) {
     const t = P(a.target);
     need(programmeOf(t.zone)?.pid === prog.pid, "Reveal a piece at that programme.");
     need(!t.faceUp && !t.revealed, "That piece is already known.");
-    what = `revealing ${name(t)}`;
+    what = `revealing ${pieceName(data, t)}`; // public once revealed
     const out = done({ summary: `looked in at ${name(prog)} with ${name(f)}, ${what}`, revealPid: t.pid });
     t.revealed = true; f.counters.effort--;
     return out;
@@ -666,19 +670,34 @@ function cueReply(s, data, a, v, need, P, name, n, on) {
   };
 }
 // Changed panels: reread the declared route on the current panel, keep the frozen allocation and the surviving modifiers.
-function recheck(data, prog, at) {
-  if (at.kind !== "stage" || !prog) return at.result.gaps;
-  const rs = routeState(data, prog, at.stage, at.route);
-  if (!rs.exists) return at.result.gaps;
-  const now = parseReq(rs.req);
-  const same = now.length === at.base.length && now.every((c) => at.base.some((b) => b.cap === c.cap && b.need === c.need));
-  if (same) return at.result.gaps;
-  const mod = (cap) => (at.clauses.find((x) => x.cap === cap)?.need || 0) - (at.base.find((x) => x.cap === cap)?.need || 0);
-  const clauses = now.map((c) => ({ cap: c.cap, need: Math.min(3, c.need + mod(c.cap)) })).filter((c) => c.need > 0);
-  for (const c of at.clauses) if (!at.base.some((b) => b.cap === c.cap) && !clauses.some((x) => x.cap === c.cap)) clauses.push({ ...c });
-  at.base = now; at.clauses = clauses;
-  const tot = at.result.totals || {};
-  at.result.gaps = clauses.filter((x) => x.cap !== at.result.fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
+// A power that breaks cancels its pending obstruction, including suppression: recompute the frozen allocation without it.
+function recheck(s, data, prog, at) {
+  const broken = (pid) => { const q = pid && s.pieces[pid]; return !q || ((q.kind === "power" || cardType(data, q) === "Power") && (q.counters.strain || 0) >= 3); };
+  const before = at.suppress.length;
+  at.suppress = at.suppress.filter((x) => !x.by || !broken(x.by));
+  const suppressionChanged = at.suppress.length !== before;
+  let panelChanged = false;
+  if (at.kind === "stage" && prog) {
+    const rs = routeState(data, prog, at.stage, at.route);
+    if (rs.exists) {
+      const now = parseReq(rs.req);
+      panelChanged = !(now.length === at.base.length && now.every((c) => at.base.some((b) => b.cap === c.cap && b.need === c.need)));
+      if (panelChanged) {
+        const mod = (cap) => (at.clauses.find((x) => x.cap === cap)?.need || 0) - (at.base.find((x) => x.cap === cap)?.need || 0);
+        const clauses = now.map((c) => ({ cap: c.cap, need: Math.min(3, c.need + mod(c.cap)) })).filter((c) => c.need > 0);
+        for (const c of at.clauses) if (!at.base.some((b) => b.cap === c.cap) && !clauses.some((x) => x.cap === c.cap)) clauses.push({ ...c });
+        at.base = now; at.clauses = clauses;
+      }
+    }
+  }
+  if (!panelChanged && !suppressionChanged) return at.result.gaps;
+  let tot = at.result.totals || {};
+  if (suppressionChanged && at.result.alloc) {
+    tot = {};
+    for (const c of at.result.alloc) tot[c.cap] = (tot[c.cap] || 0) + (at.suppress.some((x) => x.pid === c.source && x.cap === c.cap) ? 0 : c.val);
+    at.result.totals = tot;
+  }
+  at.result.gaps = at.clauses.filter((x) => x.cap !== at.result.fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
   return at.result.gaps;
 }
 // The printed timing window of a Reply played on an attempt. Returns a reason when it doesn't fit.

@@ -428,3 +428,33 @@ test("review fixes 7: interventions can lower a clause; contribution Replies mus
   place(s, c08.pid, "hand:crew"); s.players.crew.supplies = 10;
   if (!s.night.attempt.clauses.some((x) => x.cap === "Signal")) assert.match(blocked(() => apply(s, data, "crew", { type: "nightReply", card: c08.pid })).join(" "), /isn't on the route/);
 });
+
+test("review fixes 8: refusals never name hidden World cards; a broken power's suppression is lifted at the check", () => {
+  const s = fresh();
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  apply(s, data, "world", { type: "dayPass" }); apply(s, data, "crew", { type: "dayPass" });
+  const prog = board(s)[0];
+  const f = byKind(s, "friend", "home:friends")[0];
+  apply(s, data, "crew", { type: "duskCommit", pid: prog.pid, friends: [f.pid] });
+  apply(s, data, "crew", { type: "toNight" });
+  const route = data.programmes[prog.ref].positions[prog.counters.dial].stages.Approach[0].route;
+  apply(s, data, "crew", { type: "nightChallenge", route, leader: f.pid });
+  const fcap = Object.keys(parseCaps(data.friends.find((x) => x.id === f.ref).caps))[0];
+  const has = s.night.attempt.clauses.some((x) => x.cap === fcap);
+  const x00 = Object.values(s.pieces).find((p) => p.ref === "X00");
+  place(s, x00.pid, `p:${prog.pid}:power`); x00.faceUp = true; x00.counters.strain = 0;
+  apply(s, data, "world", { type: "nightIntervene", source: x00.pid, changes: has ? [] : [{ op: "add", cap: fcap, by: 1 }], suppress: [{ pid: f.pid, cap: fcap }] });
+  const w = Object.values(s.pieces).find((p) => p.kind === "card" && p.zone === "hand:world");
+  let msg = "";
+  try { apply(s, data, "crew", { type: "nightReply", card: w.pid }); } catch (e) { msg = String(e.violations || e.message); }
+  assert.ok(msg && !msg.includes(data.deckCards[w.ref].name), msg);
+  apply(s, data, "crew", { type: "nightNoReply" });
+  apply(s, data, "crew", { type: "nightAllocate", contrib: [{ source: f.pid, cap: fcap }] });
+  assert.equal(s.night.attempt.result.totals[fcap], 0);
+  s.pieces[x00.pid].counters.strain = 3; // X00 breaks before the check
+  const clause = s.night.attempt.clauses.find((x) => x.cap === fcap);
+  const val = parseCaps(data.friends.find((x) => x.id === f.ref).caps)[fcap];
+  const res = apply(s, data, "crew", { type: "nightResolve", concede: true });
+  if (val >= clause.need) assert.doesNotMatch(res.summary, new RegExp(`(conceded|short).*${fcap}`), res.summary);
+  else assert.ok(true);
+});
