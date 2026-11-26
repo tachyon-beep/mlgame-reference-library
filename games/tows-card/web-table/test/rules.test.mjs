@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { newState, setupGame, apply, RuleError, viewFor } from "../server/game.mjs";
+import { newState, setupGame, apply, RuleError, viewFor, create, place, zone } from "../server/game.mjs";
 import { parseCaps, planAftermath } from "../server/rules.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -231,4 +231,39 @@ test("allocation limits: one assistant, one external source, boosts and a contri
   assert.ok(s.night.attempt.result.totals.Wiring >= 2);
   apply(s, data, "crew", { type: "nightResolve", concede: false });
   assert.equal(s.pieces[reply.pid].zone, "discard:crew", "invoked Plans are discarded when the attempt closes");
+});
+
+test("review fixes: Dawn steps before upkeep, token replacement, Reply changes, eligible Bumps", () => {
+  // Dawn 2 upkeep is refused until the survivors advance and arrivals resolve.
+  const s = fresh();
+  s.meta.phase = "Aftermath"; s.night = { declined: true, ended: true };
+  apply(s, data, "world", { type: "aftermath" });
+  assert.equal(s.meta.phase, "Dawn");
+  assert.match(blocked(() => apply(s, data, "crew", { type: "dawnUpkeep" }))[0], /Dawn steps/);
+
+  // A W01 token is replaced by the W01 card at ordinary cost, keeping its state and attachments.
+  const t = fresh();
+  apply(t, data, "crew", { type: "dawnUpkeep" });
+  const prog = board(t).find((p) => zone(t, `p:${p.pid}:power`).length === 0);
+  const token = create(t, { kind: "power", ref: "W01", owner: "world", faceUp: true, counters: { strain: 2, used: 1, drive: 0 } }, `p:${prog.pid}:power`);
+  const tokenPid = typeof token === "string" ? token : token.pid;
+  const card = Object.values(t.pieces).find((p) => p.kind === "card" && p.ref === "W01");
+  place(t, card.pid, "hand:world");
+  const before = t.players.world.supplies;
+  apply(t, data, "world", { type: "dayAct", act: "deploy", card: card.pid, pid: prog.pid });
+  assert.equal(t.pieces[tokenPid], undefined);
+  assert.equal(t.pieces[card.pid].zone, `p:${prog.pid}:power`);
+  assert.equal(t.pieces[card.pid].counters.strain, 2);
+  assert.equal(t.players.world.supplies, before - data.deckCards.W01.cost);
+
+  // Bumping a programme that is already concluding does not satisfy the Bump.
+  const b = fresh();
+  b.meta.phase = "Aftermath"; b.night = { declined: true, ended: true };
+  for (let i = 0; i < 2; i++) { const x = b.zones.queue.shift(); b.zones.board.push(x); b.pieces[x].zone = "board"; b.pieces[x].counters.creation = 99 + i; }
+  for (const p of board(b)) p.counters.dial = 0;
+  const fin = board(b)[0]; fin.counters.dial = data.programmes[fin.ref].positions.length - 1;
+  blocked(() => apply(b, data, "world", { type: "aftermath", sacrifice: [fin.pid] }));
+  const other = board(b)[6].pid;
+  apply(b, data, "world", { type: "aftermath", sacrifice: [other] });
+  assert.equal(b.pieces[other].outcome, "Bumped");
 });

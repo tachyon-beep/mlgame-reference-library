@@ -666,7 +666,7 @@
     if (a.recorded.crew || a.recorded.world) items.push(line(`Recorded earlier tonight: crew ${a.recorded.crew}, World ${a.recorded.world} (concessions, overrun and other points)`));
     items.push(line(`<b>Award: crew +${a.award.crew}, World +${a.award.world}</b> → ${state.players.crew.score + a.award.crew}–${state.players.world.score + a.award.world}${state.players.crew.score + a.award.crew >= 10 || state.players.world.score + a.award.world >= 10 || state.meta.cycle >= 10 ? ' <span class="live-word">GAME ENDS</span>' : ""}`));
     let pick = "";
-    if (a.excess) pick = me.seat === "world" ? `<p>More than five programmes remain: choose <b>${a.excess}</b> to Bump (no points or rewards).</p><div class="bump-pick">${zoneArr("board").map((pid) => `<label><input type="checkbox" class="bump" value="${pid}"> ${esc(nameOf(P(pid)))}</label>`).join("")}</div>` : `<p class="soft">More than five programmes remain: the World chooses ${a.excess} to Bump.</p>`;
+    if (a.excess) pick = me.seat === "world" ? `<p>More than five programmes remain: choose <b>${a.excess}</b> to Bump (no points or rewards).</p><div class="bump-pick">${zoneArr("board").filter((pid) => pid !== a.secure?.pid && !a.conclusions.some((c) => c.pid === pid)).map((pid) => `<label><input type="checkbox" class="bump" value="${pid}"> ${esc(nameOf(P(pid)))}</label>`).join("")}</div>` : `<p class="soft">More than five programmes remain: the World chooses ${a.excess} to Bump.</p>`;
     const can = a.excess ? me.seat === "world" : seated2();
     return `<ul class="aftermath">${items.join("")}</ul>${pick}${can ? `<div class="actbar"><button class="small primary" data-act="runAftermath">Run Aftermath</button></div>` : ""}`;
   }
@@ -814,7 +814,7 @@
       case "reclaim": return D("Reclaim a prepared Plan", sel("g-card", "Plan", pieceOpts(Object.values(state.pieces).filter((p) => p && !p.hidden && p.owner === seat && p.kind === "card" && (/:plans$/.test(p.zone) || p.zone === `unbound:${seat}`)))), (d) => ({ card: val(d, "g-card") }));
       case "dayPlan": return D("Play a Day Plan", `${sel("g-card", "Day Plan", pieceOpts(hand((p) => typeOf(p) === "Day Plan")))}${textBox("g-ct")}${priceField()}<p class="faint">The table pays and discards it. Carry out its text by hand.</p>`, (d) => withPrice(d, { card: val(d, "g-card") }), { wire: (d) => showText(d, "g-card", "g-ct") });
       case "deploy": {
-        const figs = Object.values(state.pieces).filter((p) => p && !p.hidden && progOfZone(p.zone) && (p.faceUp || p.revealed) && ["power", "specialist"].includes(p.kind));
+        const figs = Object.values(state.pieces).filter((p) => p && !p.hidden && progOfZone(p.zone) && (p.faceUp || p.revealed) && (["power", "specialist"].includes(p.kind) || (p.kind === "card" && typeOf(p) === "Power")));
         return D("Deploy", `${sel("g-card", "Card", pieceOpts(hand((p) => ["Tool", "Power", "Attachment"].includes(typeOf(p)))))}${textBox("g-ct")}${progSel()}${sel("g-host", "Host (attachments on a figure)", pieceOpts(figs, "(none)"))}${priceField()}<p class="faint">Tools go to the crew's home; powers to an empty power slot; attachments to their host.</p>`, (d) => withPrice(d, { card: val(d, "g-card"), pid: val(d, "g-prog"), host: val(d, "g-host") || null }), { wire: (d) => showText(d, "g-card", "g-ct") });
       }
       case "hire": {

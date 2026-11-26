@@ -107,6 +107,7 @@ export function checkFree(s, data, seat, a) {
   if (a.type === "phase") v.push(...phaseProblems(s, data, a));
   if (a.type === "dawnUpkeep" && ph !== "Dawn") v.push("Dawn upkeep happens at Dawn.");
   if (a.type === "dawnUpkeep" && ph === "Dawn" && s.dawn?.upkeep) v.push("Dawn upkeep has already run this cycle.");
+  if (a.type === "dawnUpkeep" && ph === "Dawn" && s.dawn && !s.dawn.upkeep && !(s.dawn.advanced && s.dawn.arrived)) v.push("Finish the Dawn steps first: advance the survivors, refill, then resolve arrivals.");
   if (a.type === "advanceAll" && ph === "Dawn") v.push("Use the Dawn steps: Advance survivors, then refill, then resolve arrivals.");
   return v;
 }
@@ -386,14 +387,14 @@ export function applyRule(s, data, seat, a) {
       const caps = sourceCaps(data, card);
       if (a.contribution) need(Object.keys(caps).length > 0, "That Reply makes no contribution.");
       pay(s, "crew", price, v, "That Reply");
-      const out = done({ summary: `played ${name(card)} as a Reply${a.cancel ? ", cancelling the intervention" : ""}${a.contribution ? " (contribution: reserves the external slot)" : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""}` });
-      spend(s, "crew", price);
-      card.faceUp = true; place(s, card.pid, "table:crew"); at.invoked.push(card.pid);
       if (a.cancel && at.intervention) {
         at.intervention.cancelled = true;
         at.clauses = at.base.map((c) => ({ ...c })); at.suppress = []; at.blockAssist = [];
       }
       if (a.changes?.length) applyChanges(at, a.changes, v);
+      const out = done({ summary: `played ${name(card)} as a Reply${a.cancel ? ", cancelling the intervention" : ""}${a.contribution ? " (contribution: reserves the external slot)" : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""}` });
+      spend(s, "crew", price);
+      card.faceUp = true; place(s, card.pid, "table:crew"); at.invoked.push(card.pid);
       at.reply = { card: card.pid, contribution: !!a.contribution, caps };
       at.step = "allocate";
       return out;
@@ -469,7 +470,7 @@ export function applyRule(s, data, seat, a) {
       need(ph === "Aftermath", "Aftermath steps run at Aftermath.");
       need(!s.aftermathDone, "Aftermath has already run this cycle.");
       const plan = planAftermath(s, data, a.sacrifice || []);
-      if (plan.excess > 0) need((a.sacrifice || []).length === plan.excess, `Five programmes may remain: the World chooses ${plan.excess} to Bump.`);
+      if (plan.excess > 0) need(new Set(plan.sacrifice).size === plan.excess && plan.sacrifice.length === plan.excess, `Five programmes may remain: the World chooses ${plan.excess} to Bump.`);
       if (plan.excess > 0) need(seat === "world", "The World chooses which programmes to Bump.");
       const out = done({ summary: "" });
       out.summary = runAftermath(s, data, plan);
@@ -699,12 +700,15 @@ function dayAction(s, data, seat, a, v, P, name) {
       const c = P(a.card);
       need(c.owner === seat && c.zone === `hand:${seat}`, "Deploy from your hand.");
       const t = cardType(data, c);
-      let to;
+      let to, token = null;
       if (t === "Tool") { need(seat === "crew", "Tools are crew cards."); to = "home:tools"; }
       else if (t === "Power") {
         const prog = P(a.pid); need(prog.kind === "programme" && prog.zone === "board", "Deploy a power at a live programme.");
-        to = slotOf(prog.pid, "power"); const prob = roomProblem(s, data, c, to); if (prob) v.push(prob);
-        const dup = Object.values(s.pieces).find((q) => q.pid !== c.pid && q.ref === c.ref && (q.zone === "standby" || programmeOf(q.zone)?.slot === "power"));
+        to = slotOf(prog.pid, "power");
+        // A power token in this slot can be replaced by its own deck card (r10 Deploy): face, state and attachments carry over.
+        token = zone(s, to).map((pid) => s.pieces[pid]).find((q) => q && q.kind === "power" && q.ref === c.ref) || null;
+        if (!token) { const prob = roomProblem(s, data, c, to); if (prob) v.push(prob); }
+        const dup = Object.values(s.pieces).find((q) => q.pid !== c.pid && q.pid !== token?.pid && q.ref === c.ref && (q.zone === "standby" || programmeOf(q.zone)?.slot === "power"));
         if (dup) v.push(`${name(c)} is Unique: it is already at ${zoneLabel(data, s, dup.zone)}.`);
       } else if (t === "Attachment") {
         const text = data.deckCards[c.ref].text;
@@ -712,8 +716,14 @@ function dayAction(s, data, seat, a, v, P, name) {
         else { const host = P(a.host); const pm = programmeOf(host.zone); need(pm && (host.faceUp || host.revealed) && host.kind !== "helper", "Attach to a face-up figure at a live programme."); to = pm ? slotOf(pm.pid, "attach") : null; }
       } else v.push(`${name(c)} is not deployable.`);
       const printed = data.deckCards[c.ref].cost, cost = pay(s, seat, price(printed), v, "Deploying it");
-      finish(`deployed ${name(c)}${to ? ` to ${zoneLabel(data, s, to)}` : ""}${priceNote(printed, cost)}`, cost);
-      out.apply = () => { if (!to) return; c.faceUp = t !== "Power" || a.faceUp !== false; place(s, c.pid, to); if (t === "Attachment" && a.host) c.host = a.host; if (t === "Power") Object.assign(c.counters, { strain: c.counters.strain || 0, used: 0, drive: 0 }); };
+      finish(`deployed ${name(c)}${to ? ` to ${zoneLabel(data, s, to)}` : ""}${token ? ", replacing its token" : ""}${priceNote(printed, cost)}`, cost);
+      out.apply = () => {
+        if (!to) return;
+        if (token) {
+          c.faceUp = token.faceUp; c.revealed = token.revealed; c.counters = { ...token.counters };
+          for (const q of Object.values(s.pieces)) if (q?.host === token.pid) q.host = c.pid;
+          destroy(s, token.pid); place(s, c.pid, to); return;
+        } c.faceUp = t !== "Power" || a.faceUp !== false; place(s, c.pid, to); if (t === "Attachment" && a.host) c.host = a.host; if (t === "Power") Object.assign(c.counters, { strain: c.counters.strain || 0, used: 0, drive: 0 }); };
       break;
     }
     case "hire": {
