@@ -83,7 +83,7 @@
       h('div', { className: 'prog__panel' }, h(T.ProgrammePanel, panelProps(p))),
       h('h3', { className: 'prog__endings-head slug' }, 'Possible endings'),
       h(T.Endings, { endings: p.endings, compact: true }),
-      p.notes.length ? h('aside', { className: 'prog__notes' }, p.notes.map(function (x, i) { return h('p', { key: i, className: 'body', dangerouslySetInnerHTML: { __html: x } }); })) : null,
+      p.notes.length ? h('aside', { className: 'prog__notes' }, p.notes.map(function (x, i) { return h('p', { key: i, className: 'body', dangerouslySetInnerHTML: { __html: fill(x) } }); })) : null,
       extra.length ? h('div', { className: 'prog__extra' }, extra) : null);
   }
 

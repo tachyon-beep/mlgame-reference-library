@@ -85,8 +85,12 @@ def main():
         shutil.copyfile(p, public / p.name)
     alias = public / legacy.name
     target = Path("master-manual") / files[0].name
+    if alias.exists() and not alias.is_symlink():
+        raise ValueError(f"Expected {alias} to be a link to the current master manual, not a file")
     if not alias.is_symlink() or alias.readlink() != target:
-        raise ValueError(f"Expected {alias} to link to the current master manual")
+        # A new revision brings a new public filename; point it at this master.
+        alias.unlink(missing_ok=True)
+        alias.symlink_to(target)
     checks = sorted([*public.glob("*.pdf"), *public.glob("*.zip")])
     (public / "SHA256SUMS.txt").write_text("".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in checks))
     print(f"Published both grounds in {RELEASE}")
