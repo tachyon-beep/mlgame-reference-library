@@ -458,3 +458,35 @@ test("review fixes 8: refusals never name hidden World cards; a broken power's s
   if (val >= clause.need) assert.doesNotMatch(res.summary, new RegExp(`(conceded|short).*${fcap}`), res.summary);
   else assert.ok(true);
 });
+
+test("review fixes 9: World Plan windows, guided departures go through Aftermath, a broken power's added clause is removed", async () => {
+  const { worldPlanWindowProblem } = await import("../server/rules.mjs");
+  const text = (id) => data.deckCards[id].text;
+  const anchor = { kind: "anchor", clauses: [{ cap: "Signal", need: 1 }] };
+  assert.match(worldPlanWindowProblem(text("W11"), anchor, null, 5, 5), /stage/);
+  assert.match(worldPlanWindowProblem(text("W11"), { kind: "stage", stage: "Approach", clauses: [{ cap: "Hands", need: 1 }] }, null, 5, 5), /Voice/);
+  assert.equal(worldPlanWindowProblem(text("W11"), { kind: "stage", stage: "Approach", clauses: [{ cap: "Voice", need: 1 }] }, null, 5, 5), null);
+  assert.equal(worldPlanWindowProblem(text("W30"), anchor, null, 5, 5), null);
+  assert.match(worldPlanWindowProblem(text("W12"), anchor, null, 5, 5), /Wiring/);
+
+  const s = fresh();
+  const prog = board(s)[0];
+  blocked(() => apply(s, data, "crew", { type: "depart", pid: prog.pid, outcome: "Secured", crew: 1, world: 0 }));
+
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  apply(s, data, "world", { type: "dayPass" }); apply(s, data, "crew", { type: "dayPass" });
+  const f = byKind(s, "friend", "home:friends")[0];
+  apply(s, data, "crew", { type: "duskCommit", pid: prog.pid, friends: [f.pid] });
+  apply(s, data, "crew", { type: "toNight" });
+  const route = data.programmes[prog.ref].positions[prog.counters.dial].stages.Approach[0].route;
+  apply(s, data, "crew", { type: "nightChallenge", route, leader: f.pid });
+  const x00 = Object.values(s.pieces).find((p) => p.ref === "X00");
+  place(s, x00.pid, `p:${prog.pid}:power`); x00.faceUp = true; x00.counters.strain = 0;
+  const off = ["Wiring", "Privacy", "Voice", "Hands", "Memory", "Signal"].find((c) => !s.night.attempt.clauses.some((x) => x.cap === c));
+  apply(s, data, "world", { type: "nightIntervene", source: x00.pid, changes: [{ op: "add", cap: off, by: 1 }] });
+  apply(s, data, "crew", { type: "nightNoReply" });
+  apply(s, data, "crew", { type: "nightAllocate", contrib: [] });
+  s.pieces[x00.pid].counters.strain = 3;
+  const res = apply(s, data, "crew", { type: "nightResolve" });
+  assert.doesNotMatch(res.summary, new RegExp(`${off} short`), res.summary);
+});

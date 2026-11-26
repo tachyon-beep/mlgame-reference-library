@@ -362,7 +362,7 @@
       ${freshTag(pid)}
       <div class="prog-meta"><span class="mono">${prog.id} · ${prog.size.toUpperCase()}</span><span>Secure <b>${prog.securePoints}</b></span><span>World <b>${prog.worldPoints}</b></span><span>Hold ${prog.hold || "none"}${c.holdPaid ? " (paid)" : ""}</span><span title="Creation order: arrivals and Drives resolve oldest first">#${c.creation ?? "?"}</span>${row.tight ? `<span class="live-word">${icon("tight")}TIGHT</span>` : ""}${c.salvaging ? '<span class="live-word">SALVAGING</span>' : ""}</div>
       <div class="stages">${STAGES.map((st, i) => `<div class="stage ${c.stage === i ? "current" : c.stage > i ? "cleared" : ""}"><div class="sn"><span>${st}</span>${c.stage > i ? `<span>${icon("used")}cleared</span>` : c.stage === i ? "<span><b>now</b></span>" : ""}</div>${routeHtml(p, prog, row, st)}</div>`).join("")}</div>
-      ${c.stage >= 3 ? `<div class="prog-status"><b>Securing cleared.</b> <button class="small primary" data-act="departNow" data-pid="${pid}">Depart as ${c.salvaging ? "Salvaged" : "Secured"}</button></div>` : row.final ? `<div class="prog-status"><span class="live-word">FINAL POSITION</span> It concludes in Aftermath unless the crew finishes it tonight.</div>` : ""}
+      ${c.stage >= 3 ? `<div class="prog-status"><b>Securing cleared.</b> ${state.rules ? "It departs in Aftermath." : `<button class="small primary" data-act="departNow" data-pid="${pid}">Depart as ${c.salvaging ? "Salvaged" : "Secured"}</button>`}</div>` : row.final ? `<div class="prog-status"><span class="live-word">FINAL POSITION</span> It concludes in Aftermath unless the crew finishes it tonight.</div>` : ""}
       ${row.effect ? `<div class="panel-effect">${richText(row.effect)}</div>` : ""}
       <div class="prog-markers">${c.notes ? `<span class="badge">${icon("notes")}Notes ${c.notes}</span>` : ""}
         <button class="small" data-act="dial" data-pid="${pid}" data-d="-1" aria-label="Dial back" title="Dial back one position">◀</button><button class="small" data-act="dial" data-pid="${pid}" data-d="1" aria-label="Dial forward with arrivals" title="Dial forward one position and resolve its arrivals">▶</button>
@@ -736,7 +736,30 @@
   }
   const changeRows = () => `<fieldset><legend>Route changes</legend>${[0, 1].map((i) => `<div class="g-row"><select id="g-op${i}"><option value="">no change</option><option value="add">add</option><option value="raise">raise</option><option value="lower">lower</option></select><select id="g-cap${i}">${ALL_CAPS.map((c) => opt(c, c)).join("")}</select><select id="g-by${i}"><option>1</option><option>2</option></select></div>`).join("")}</fieldset>`;
   const readChanges = (d) => [0, 1].map((i) => ({ op: val(d, `g-op${i}`), cap: val(d, `g-cap${i}`), by: +val(d, `g-by${i}`) })).filter((c) => c.op);
-  // Mirrors server/rules.mjs replyWindowProblem: hides Replies whose printed window doesn't fit this attempt.
+  // Mirrors server/rules.mjs worldPlanWindowProblem.
+  function worldPlanWindowProblem(text, at, prog, crewSupplies, worldSupplies) {
+    const head = String(text || "").replace(/^Broadcast\.\s*/, "").split(".")[0];
+    const has = (cap) => at.clauses.find((x) => x.cap === cap);
+    const stageName = at.kind === "stage" ? at.stage : null;
+    let m;
+    if (/^Anchor attempt/.test(head)) return at.kind === "anchor" ? null : "That Plan is for an anchor attempt.";
+    if (/^Any attempt/.test(head)) {
+      if ((m = head.match(/requiring (\w+)/)) && !has(m[1])) return `That Plan needs ${m[1]} on the route.`;
+      if ((m = head.match(/with (\w+) 1 or 2/)) && !(has(m[1]) && has(m[1]).need <= 2)) return `That Plan needs ${m[1]} 1 or 2 on the route.`;
+      return null;
+    }
+    if ((m = head.match(/^(Stage|Approach|Undertaking|Securing)\b/))) {
+      if (at.kind !== "stage") return "That Plan is for a stage, not an anchor.";
+      if (m[1] !== "Stage" && stageName !== m[1]) return `That Plan is for ${m[1]}.`;
+      if ((m = head.match(/requiring (\w+)/)) && !has(m[1])) return `That Plan needs ${m[1]} on the route.`;
+      if ((m = head.match(/with (\w+) 1 or 2/)) && !(has(m[1]) && has(m[1]).need <= 2)) return `That Plan needs ${m[1]} 1 or 2 on the route.`;
+      if ((m = head.match(/with an existing (\w+) clause below 3/)) && !(has(m[1]) && has(m[1]).need < 3)) return `That Plan needs an existing ${m[1]} clause below 3.`;
+      if (/World Supplies below 12/.test(head) && worldSupplies >= 12) return "That Plan needs World Supplies below 12.";
+      if (/while crew has Supplies/.test(head) && crewSupplies <= 0) return "That Plan needs the crew to have Supplies.";
+    }
+    return null;
+  }
+    // Mirrors server/rules.mjs replyWindowProblem: hides Replies whose printed window doesn't fit this attempt.
   function replyWindowProblem(text, at, n, prog) {
     const t = String(text || ""), stageName = at.kind === "stage" ? at.stage : null, securing = (prog?.counters?.stage ?? 0) === 2;
     if (/^Reply to (Look In|Regroup)/.test(t)) return "cue";
@@ -764,8 +787,9 @@
   function interveneDialog() {
     const n = state.rules.night, t = n.target;
     const local = [...zoneArr(`p:${t}:power`), ...zoneArr(`p:${t}:support`)].map(P).filter((q) => q && q.owner === "world" && !q.counters?.used && (n.attempt?.kind === "stage" || !["specialist", "helper"].includes(q.kind)));
-    const plans = zoneArr(`p:${t}:plans`).map(P).filter((q) => q && q.owner === "world");
-    const hand = n.handPlanUsed ? [] : myHand((p) => /Night Plan/.test(typeOf(p)));
+    const planFits = (q) => !worldPlanWindowProblem(DATA.deckCards[q.ref]?.text, n.attempt, P(t), state.players.crew.supplies, state.players.world.supplies);
+    const plans = zoneArr(`p:${t}:plans`).map(P).filter((q) => q && q.owner === "world" && !q.hidden && planFits(q));
+    const hand = n.handPlanUsed ? [] : myHand((p) => /Night Plan/.test(typeOf(p)) && planFits(p));
     const party = [...n.party, ...n.kit].map(P).filter(Boolean);
     return formDialog("World intervention (1 response)", `${sel("g-src", "Source", `${opt("", "(no source: describe it below)")}${local.length ? `<optgroup label="Pieces here">${pieceOpts(local)}</optgroup>` : ""}${plans.length ? `<optgroup label="Prepared here (free)">${pieceOpts(plans)}</optgroup>` : ""}${hand.length ? `<optgroup label="From hand (Costly 1, once per Night)">${pieceOpts(hand)}</optgroup>` : ""}`)}${textBox("g-st")}
       ${sel("g-mode", "Power payment", opt("safe", "Safe: 2 Supplies") + opt("overdrive", "Overdrive: 1 Supply and 1 Strain (Strain 0 or 1)"))}

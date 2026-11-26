@@ -108,6 +108,7 @@ export function checkFree(s, data, seat, a) {
   }
   if (a.type === "counter" && p?.kind === "programme" && a.key === "notes") { const nv = a.value != null ? +a.value : (p.counters.notes || 0) + (+a.delta || 0); if (nv > NOTES_CAP) v.push(`Notes at a programme are capped at ${NOTES_CAP}.`); }
   if (a.type === "draw" && a.seat && a.seat !== seat) v.push("Draw for your own seat.");
+  if (a.type === "depart") v.push("In guided play, programmes depart in Aftermath: run it from the Aftermath panel so rewards are paid.");
   if (a.type === "phase") v.push(...phaseProblems(s, data, a));
   if (a.type === "dawnUpkeep" && ph !== "Dawn") v.push("Dawn upkeep happens at Dawn.");
   if (a.type === "dawnUpkeep" && ph === "Dawn" && s.dawn?.upkeep) v.push("Dawn upkeep has already run this cycle.");
@@ -341,6 +342,8 @@ export function applyRule(s, data, seat, a) {
       if (a.source) {
         const src = P(a.source);
         if (src.kind === "card" && /Night Plan/.test(cardType(data, src))) {
+          const why = worldPlanWindowProblem(data.deckCards[src.ref].text, at, prog, s.players.crew.supplies, s.players.world.supplies);
+          if (why) v.push(why);
           if (src.zone === slotOf(prog.pid, "plans")) { price = 0; desc = `invoked prepared ${name(src)}`; }
           else if (src.zone === "hand:world") { need(!n.handPlanUsed, "Only one Plan from hand per Night."); price = data.deckCards[src.ref].cost + 1; desc = `played ${name(src)} from hand (Costly 1)`; n.handPlanUsed = true; }
           else v.push("Invoke a Plan prepared here, or play one from hand.");
@@ -402,7 +405,7 @@ export function applyRule(s, data, seat, a) {
         at.intervention.cancelled = true;
         at.clauses = at.base.map((c) => ({ ...c })); at.suppress = []; at.blockAssist = [];
       }
-      if (a.changes?.length) applyChanges(at, a.changes, v);
+      if (a.changes?.length) { applyChanges(at, a.changes, v); at.replyChanges = a.changes; }
       // A contribution Reply must offer a capability on the route, counting pending changes, even if it isn't allocated.
       if (Object.keys(caps).length && !Object.keys(caps).some((c) => at.clauses.some((x) => x.cap === c))) v.push(`${name(card)} offers ${Object.keys(caps).join(" or ")}, which isn't on the route.`);
       const out = done({ summary: `played ${name(card)} as a Reply${a.cancel ? ", cancelling the intervention" : ""}${a.contribution ? " (contribution: reserves the external slot)" : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""}` });
@@ -675,7 +678,15 @@ function recheck(s, data, prog, at) {
   const broken = (pid) => { const q = pid && s.pieces[pid]; return !q || ((q.kind === "power" || cardType(data, q) === "Power") && (q.counters.strain || 0) >= 3); };
   const before = at.suppress.length;
   at.suppress = at.suppress.filter((x) => !x.by || !broken(x.by));
-  const suppressionChanged = at.suppress.length !== before;
+  let suppressionChanged = at.suppress.length !== before;
+  // ...and its requirement changes: rebuild from the base route plus surviving Reply changes.
+  const iv = at.intervention;
+  if (iv && !iv.cancelled && iv.source && broken(iv.source) && iv.changes?.length) {
+    iv.cancelled = true;
+    at.clauses = at.base.map((c) => ({ ...c }));
+    if (at.replyChanges?.length) applyChanges(at, at.replyChanges, []);
+    suppressionChanged = true;
+  }
   let panelChanged = false;
   if (at.kind === "stage" && prog) {
     const rs = routeState(data, prog, at.stage, at.route);
@@ -699,6 +710,29 @@ function recheck(s, data, prog, at) {
   }
   at.result.gaps = at.clauses.filter((x) => x.cap !== at.result.fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
   return at.result.gaps;
+}
+// The printed window of a World Night Plan used as an intervention.
+export function worldPlanWindowProblem(text, at, prog, crewSupplies, worldSupplies) {
+  const head = String(text || "").replace(/^Broadcast\.\s*/, "").split(".")[0];
+  const has = (cap) => at.clauses.find((x) => x.cap === cap);
+  const stageName = at.kind === "stage" ? at.stage : null;
+  let m;
+  if (/^Anchor attempt/.test(head)) return at.kind === "anchor" ? null : "That Plan is for an anchor attempt.";
+  if (/^Any attempt/.test(head)) {
+    if ((m = head.match(/requiring (\w+)/)) && !has(m[1])) return `That Plan needs ${m[1]} on the route.`;
+    if ((m = head.match(/with (\w+) 1 or 2/)) && !(has(m[1]) && has(m[1]).need <= 2)) return `That Plan needs ${m[1]} 1 or 2 on the route.`;
+    return null;
+  }
+  if ((m = head.match(/^(Stage|Approach|Undertaking|Securing)\b/))) {
+    if (at.kind !== "stage") return "That Plan is for a stage, not an anchor.";
+    if (m[1] !== "Stage" && stageName !== m[1]) return `That Plan is for ${m[1]}.`;
+    if ((m = head.match(/requiring (\w+)/)) && !has(m[1])) return `That Plan needs ${m[1]} on the route.`;
+    if ((m = head.match(/with (\w+) 1 or 2/)) && !(has(m[1]) && has(m[1]).need <= 2)) return `That Plan needs ${m[1]} 1 or 2 on the route.`;
+    if ((m = head.match(/with an existing (\w+) clause below 3/)) && !(has(m[1]) && has(m[1]).need < 3)) return `That Plan needs an existing ${m[1]} clause below 3.`;
+    if (/World Supplies below 12/.test(head) && worldSupplies >= 12) return "That Plan needs World Supplies below 12.";
+    if (/while crew has Supplies/.test(head) && crewSupplies <= 0) return "That Plan needs the crew to have Supplies.";
+  }
+  return null;
 }
 // The printed timing window of a Reply played on an attempt. Returns a reason when it doesn't fit.
 export function replyWindowProblem(text, at, n, prog) {
