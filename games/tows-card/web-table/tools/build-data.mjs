@@ -1,0 +1,157 @@
+// SPDX-License-Identifier: MIT
+// Build public/data/cards.json from the TOWS playtest Markdown sources.
+// The sources are r10. r12 (26 Nov 2026) keeps r10 card values and uses the r11 vocabulary,
+// so the r11 renames are applied here (see R11 below).
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const SRC = join(HERE, "..", "..", "playtest");
+const OUT = join(HERE, "..", "public", "data", "cards.json");
+
+// r11 renames (Intel→Notes, Reconnoitre→Look In, Reserve→Standby, Relocate→Reroute,
+// Disperse→Call Off, Sacrifice→Bump; Tuner and Off-book tags dropped).
+// "signal reserve" and the verb "reserve" are unchanged in r11.
+const R11 = [
+  [/,? ?Tuner tag\.?/g, ""], [/,? ?Off-book tag\.?/g, ""],
+  [/, (Tuner|Off-book)\b/g, ""], [/ and carries the Tuner tag/g, ""],
+  [/\b1 (local )?Intel\b/g, "1 $1Note"], [/\bIntel\b/g, "Notes"],
+  [/\bReconnoitre\b/g, "Look In"], [/\breconnoitre\b/g, "look in"],
+  [/\bRelocate\b/g, "Reroute"], [/\bDisperse\b/g, "Call Off"], [/\bDispersing\b/g, "Calling Off"],
+  [/\bsacrifices\b/g, "bumps"], [/\bSacrifice\b/g, "Bump"],
+  [/\b(in|to|from|enters|including|across live zones and) reserve\b/g, "$1 standby"],
+  [/\bReserve\b(?! the)/g, "Standby"],
+];
+const r11 = (s) => R11.reduce((t, [re, to]) => t.replace(re, to), s).replace(/\s+\./g, ".").replace(/\s{2,}/g, " ").trim();
+const clean = (s) => r11(s.replace(/\*\*/g, ""));
+
+const read = (f) => readFileSync(join(SRC, f), "utf8");
+const cells = (line) => line.trim().replace(/^\||\|$/g, "").split("|").map((s) => s.trim());
+
+// Flavour text keyed by ID.
+const fiction = {};
+for (const block of read("profile-fiction.md").split(/^### /m).slice(1)) {
+  const [id, ...rest] = block.split("\n");
+  fiction[id.trim()] = clean(rest.join(" "));
+}
+
+// Station directory.
+const dir = read("directory.md");
+const section = (title) => dir.split(/^## /m).find((b) => b.startsWith(title)) || "";
+const rows = (text, re) => text.split("\n").filter((l) => re.test(l)).map(cells);
+
+const friends = rows(section("The six friends"), /^\| (Tessa|Devon|Nadia|Sam|Eli|Mara) \|/).map(([name, caps, flavour]) => ({
+  id: "F-" + name.toUpperCase(), name, caps: clean(caps), text: clean(flavour), effort: 2, power: name === "Mara",
+}));
+
+const powers = {};
+for (const [idName, faction, intervention, drive, anchor] of rows(section("Powers"), /^\| [XW]\d\d /)) {
+  const [id, ...n] = idName.split(" ");
+  powers[id] = { id, name: n.join(" "), kind: "power", faction, intervention: clean(intervention), drive: clean(drive), anchor: clean(anchor), tokenOnly: id.startsWith("X") };
+}
+const specialists = {};
+for (const [idName, faction, move, pay, effect, anchor] of rows(section("Station specialists"), /^\| S\d\d /)) {
+  const [id, ...n] = idName.split(" ");
+  specialists[id] = { id, name: n.join(" "), kind: "specialist", faction, move: +move, pay: +pay, effect: clean(effect), anchor: clean(anchor) };
+}
+const holdings = {};
+for (const [idName, owner, hire, helper] of rows(section("Holdings"), /^\| H\d\d /)) {
+  const [id, ...n] = idName.split(" ");
+  const [helperName, ...profile] = clean(helper).split(", ");
+  holdings[id] = { id, name: n.join(" "), kind: "holding", owner: owner === "Crew" ? "crew" : "world", faction: owner === "Crew" ? null : owner, hire: +hire, helper: helperName, helperText: profile.join(", ") };
+}
+// Faction base helpers come from H01–H08.
+const factionHelper = {};
+for (const h of Object.values(holdings)) if (h.faction && +h.id.slice(1) <= 8) factionHelper[h.faction] = h.id;
+
+// Draw decks.
+const deckCards = {};
+const decks = { crew: [], world: [] };
+for (const line of read("decks.md").split("\n")) {
+  if (!/^\| [CW]\d\d \|/.test(line)) continue;
+  const [id, name, count, cost, play] = cells(line);
+  const side = id[0] === "C" ? "crew" : "world";
+  let text = clean(play);
+  const type = /^Tool\./.test(play) ? "Tool" : /^Power\./.test(play) ? "Power" : /attachment/i.test(play.split(".")[0]) ? "Attachment"
+    : /^Day\./.test(play) ? "Day Plan" : /Reply/.test(play.split(".")[0] + play.split(".")[1]) ? "Night Plan · Reply" : "Night Plan";
+  if (type === "Power" && powers[id]) {
+    const p = powers[id];
+    text = `Power (${p.faction}). Intervention: ${p.intervention} Drive: ${p.drive}. Anchor: ${p.anchor}.`;
+  }
+  deckCards[id] = { id, name, side, count: +count, cost: +cost, type, text, fiction: fiction[id] || "" };
+  for (let i = 0; i < +count; i++) decks[side].push(id);
+}
+
+// Programmes.
+const programmes = {};
+for (const block of read("programmes.md").split(/^## /m).slice(1)) {
+  const [head, ...lines] = block.split("\n");
+  const m = head.match(/^(P\d\d) — (.+)$/);
+  if (!m) continue;
+  const [, id, name] = m;
+  const body = lines.filter((l) => l.trim());
+  const story = clean(body.find((l) => !l.startsWith("|") && !l.startsWith("**")) || "");
+  const stats = body.find((l) => /^\*\*(Minor|Major)\.\*\*/.test(l)) || "";
+  const arrLine = body.find((l) => l.startsWith("**Arrivals:**")) || "";
+  const facLine = body.find((l) => l.startsWith("**Faction:**")) || "";
+  const get = (re) => (stats.match(re) || [])[1];
+  const arrivals = {};
+  const arrText = (arrLine.match(/\*\*Arrivals:\*\* (.*?)\s*\*\*Reward:\*\*/) || [])[1] || "";
+  for (const part of arrText.replace(/\.$/, "").split(";")) {
+    const am = part.trim().match(/^([IV]+): (.+)$/);
+    if (!am) continue;
+    for (const item of am[2].split(",")) {
+      const t = item.trim();
+      let ref, temp = /temporary/.test(t);
+      const fm = t.match(/^(F\d) helper/);
+      if (fm) ref = { type: "helper", holding: factionHelper[fm[1]], faction: fm[1] };
+      else ref = { type: t[0] === "H" ? "holding" : t[0] === "S" ? "specialist" : "power", id: t.split(" ")[0], temp };
+      (arrivals[am[1]] ||= []).push(ref);
+    }
+  }
+  const positions = [];
+  for (const l of body) {
+    if (!/^\| [IV]+[ (|]/.test(l)) continue;
+    const [dial, a, u, s, effect] = cells(l);
+    const route = (cell) => cell.split("<br>").map((r) => {
+      const closed = /^~~/.test(r);
+      const t = r.replace(/~~/g, "");
+      const hard = t.includes("◆");
+      const rm = t.replace("◆", "").trim().match(/^([AB]): (.+)$/);
+      return { route: rm[1], req: rm[2].replace(/ AND /g, " + "), hard, closedWhenTight: closed };
+    });
+    positions.push({
+      pos: dial.split(" ")[0], tight: /tight/.test(dial), final: /final/.test(dial),
+      stages: { Approach: route(a), Undertaking: route(u), Securing: route(s) },
+      effect: effect === "—" ? "" : clean(effect),
+    });
+  }
+  const reward = clean((arrLine.match(/\*\*Reward:\*\* (.*)$/) || [])[1] || "none");
+  programmes[id] = {
+    id, name, story,
+    size: /Major/.test(stats) ? "Major" : "Minor",
+    final: get(/Final position \*\*([IV]+)\*\*/),
+    hold: get(/Hold at \*\*([IV]+)\*\*/) || null,
+    tightFrom: get(/tight from \*\*([IV]+)\*\*/),
+    securePoints: +(get(/Secured \*\*(\d+) points?\*\*/) || 0),
+    worldPoints: +(get(/World conclusion \*\*(\d+) points?\*\*/) || 0),
+    faction: (facLine.match(/\*\*Faction:\*\* (F\d)/) || [])[1],
+    arrivalsText: clean(arrText), arrivals, reward, positions,
+  };
+  if (positions.length < 3) throw new Error(`${id}: parsed ${positions.length} positions`);
+}
+
+const factions = { F1: "Tape Library", F2: "Booking Desk", F3: "Engineering", F4: "Viewers", F5: "Night Shift", F6: "Sponsors", F7: "Reunion Committee", F8: "Standards Office" };
+const out = {
+  source: "tachyon-beep/ml_card_game playtest/*.md (r10) with r11/r12 renames applied by web-table/tools/build-data.mjs",
+  licence: "The One Who Stayed theme text: CC BY 4.0, The One Who Stayed project. Produced with AI assistance.",
+  factions, friends, powers, specialists, holdings, factionHelper, deckCards, decks, programmes,
+};
+if (decks.crew.length !== 40 || decks.world.length !== 40) throw new Error(`deck sizes ${decks.crew.length}/${decks.world.length}`);
+if (Object.keys(programmes).length !== 30) throw new Error("expected 30 programmes");
+mkdirSync(dirname(OUT), { recursive: true });
+writeFileSync(OUT, JSON.stringify(out, null, 1));
+const leftovers = JSON.stringify(out).match(/\b(Intel|Reconnoitre|Relocate|Disperse|Sacrifice|Tuner|Off-book)\b/g);
+console.log(`wrote ${OUT}: ${Object.keys(programmes).length} programmes, ${decks.crew.length}+${decks.world.length} cards, ${Object.keys(powers).length} powers, ${Object.keys(specialists).length} specialists, ${Object.keys(holdings).length} holdings`);
+if (leftovers) console.log("r10 words left:", leftovers);

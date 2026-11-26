@@ -1,0 +1,36 @@
+# The One Who Stayed — online playtest table
+
+A shared table for two remote players. Each player opens the same link in a browser. Cards, programmes and tokens move live for both seats, hands and face-down pieces stay private, and every move is written to a playtest log.
+
+The table does not enforce the rules. Players drag pieces between zones (or click a piece, then click a zone), change dials and counters, and narrate. A few buttons do the routine bookkeeping from the rules (opening deal, Dawn upkeep, advancing programmes with their arrivals, departures), and Undo reverses your own last change.
+
+## Rules and card data
+
+`tools/build-data.mjs` reads `../playtest/decks.md`, `directory.md`, `programmes.md` and `profile-fiction.md` and writes `public/data/cards.json`. Those sources hold r10 values. The r12 reading proof keeps r10 card values, timing and scoring and uses the r11 vocabulary, so the builder applies the renames: Intel → Notes, Reconnoitre → Look In, reserve (the World area) → standby, Relocate → Reroute, Disperse → Call Off, Sacrifice → Bump, and drops the Tuner and Off-book tags. Run `npm run build` after changing the playtest sources.
+
+## Run it locally
+
+```sh
+npm ci
+npm run build
+npm start            # http://localhost:8047
+npm test             # two simulated players against a real server
+```
+
+Environment variables: `PORT` (default 8047), `DATA_DIR` (default `./data`), `ADMIN_KEY` (enables `/admin?key=…`).
+
+## Host it
+
+`render.yaml` is a Render Blueprint for the free web-service tier: in Render choose **New › Blueprint** and pick this repository. Render generates `ADMIN_KEY`; read it in the service's Environment tab.
+
+The free tier sleeps after 15 minutes without traffic and its disk is wiped on restart. A game in progress survives as long as someone is connected. Logs on the server do not survive a restart, so either download them after each session (below) or add a persistent disk on a paid plan and set `DATA_DIR` to its mount path. Any host that runs Node 20+ with WebSockets works the same way.
+
+## Playtest data
+
+- Each game writes `DATA_DIR/logs/<game-id>.jsonl`: one JSON object per action with time, cycle, phase, seat, player name, the action, a full description (including hidden cards) and the public description the opponent saw. Departures record the programme, position and outcome. Notes typed by players carry a tag (rules question, confusing, fun moment, table bug). Full state snapshots are written at setup, each Dawn, game end and every 25 actions.
+- **End game** records the winner, scores, cycle and reason, then offers each player a short survey and a link to download the full log.
+- `/admin?key=ADMIN_KEY` lists every game log and downloads them one at a time or as one file.
+
+## Licences
+
+Code: MIT. The One Who Stayed card and programme text in `public/data/cards.json`: CC BY 4.0, The One Who Stayed project, produced with AI assistance. Fonts in `public/fonts`: SIL Open Font License 1.1 (see `public/fonts/LICENSE.txt`).
