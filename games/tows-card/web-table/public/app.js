@@ -17,6 +17,7 @@
   let sideTab = "piece";
   let lastZone = "standby";
   let dragPid = null;
+  let renderedFor = null; // the piece the side panel currently shows
   let retry = 0;
 
   const store = {
@@ -151,7 +152,7 @@
     const scrollY = window.scrollY;
     // Keep anything typed or chosen in the side panel (note draft, departure form, move target) across live updates.
     const fields = [...document.querySelectorAll(".side [id]")].filter((el) => "value" in el).map((el) => ({ id: el.id, value: el.value, focus: document.activeElement === el, start: el.selectionStart, end: el.selectionEnd }));
-    const fieldsFor = selected;
+    const fieldsFor = renderedFor;
     const app = $("#app");
     const opp = me.seat === "crew" ? "world" : "crew";
     const mine = me.seat === "crew" || me.seat === "world" ? me.seat : null;
@@ -172,6 +173,7 @@
       el.value = f.value;
       if (f.focus) { el.focus(); if (f.start != null && el.setSelectionRange) try { el.setSelectionRange(f.start, f.end); } catch {} }
     }
+    renderedFor = selected;
     window.scrollTo(0, scrollY);
     const fb = $(".side-body");
     if (fb && sideTab === "log" && atBottom) fb.scrollTop = fb.scrollHeight;

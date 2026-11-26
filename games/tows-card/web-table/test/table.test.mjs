@@ -219,3 +219,28 @@ test("a summoned power brings the attachments hosted on it", async () => {
   assert.equal(card("W02").zone, `p:${b}:power`);
   assert.equal(card("W06").zone, `p:${b}:attach`);
 });
+
+test("discarded attachments lose their host; hidden hosts stay hidden in the log", async () => {
+  const { newState, setupGame, apply } = await import("../server/game.mjs");
+  const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
+  const s = newState("unit6");
+  setupGame(s, data);
+  const [a, b] = s.zones.board;
+  const card = (ref) => Object.values(s.pieces).find((q) => q.kind === "card" && q.ref === ref);
+  s.zones[`p:${a}:power`] = [];
+  apply(s, data, "world", { type: "move", pid: card("W02").pid, to: `p:${a}:power` });
+  apply(s, data, "world", { type: "move", pid: card("W06").pid, to: `p:${a}:attach` });
+  apply(s, data, "world", { type: "host", pid: card("W06").pid, host: card("W02").pid });
+  apply(s, data, "world", { type: "depart", pid: a, outcome: "Secured" });
+  assert.equal(card("W06").zone, "discard:world");
+  assert.equal(card("W06").host, null);
+  s.pieces[b].ref = "P17"; s.pieces[b].counters.dial = 2; s.zones[`p:${b}:power`] = [];
+  apply(s, data, "world", { type: "counter", pid: b, key: "dial", delta: 1, arrivals: true });
+  assert.equal(card("W06").zone, "discard:world");
+  // Crew attaches a public card to a hidden specialist: the crew's line must not name it.
+  const spec = apply(s, data, "world", { type: "spawn", kind: "specialist", ref: "S07", to: `p:${b}:support`, faceUp: false }).pid;
+  apply(s, data, "world", { type: "move", pid: card("W25").pid, to: `p:${b}:attach` });
+  const r = apply(s, data, "crew", { type: "host", pid: card("W25").pid, host: spec });
+  assert.ok(r.hideFrom.includes("crew"));
+  assert.ok(!r.pub.includes("S07"));
+});

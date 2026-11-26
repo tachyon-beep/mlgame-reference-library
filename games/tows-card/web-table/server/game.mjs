@@ -37,6 +37,7 @@ function detach(s, pid) {
 }
 function place(s, pid, to, index) {
   detach(s, pid);
+  if (s.pieces[pid].host && !(to === "standby" || programmeOf(to)?.slot === "attach")) s.pieces[pid].host = null;
   const arr = zone(s, to);
   if (index == null || index < 0 || index > arr.length) arr.push(pid); else arr.splice(index, 0, pid);
   s.pieces[pid].zone = to;
@@ -139,7 +140,7 @@ export function arrive(s, data, progPid, dialIndex, called = null) {
       const existing = Object.values(s.pieces).find((q) => (q.kind === "power" || (q.kind === "card" && data.deckCards[q.ref]?.type === "Power")) && q.ref === a.id && (q.zone === "standby" || programmeOf(q.zone)));
       if (existing) {
         place(s, existing.pid, zp("power")); existing.faceUp = true;
-        const carried = Object.values(s.pieces).filter((q) => q.host === existing.pid && q.pid !== existing.pid);
+        const carried = Object.values(s.pieces).filter((q) => q.host === existing.pid && q.pid !== existing.pid && (q.zone === "standby" || programmeOf(q.zone)?.slot === "attach"));
         for (const q of carried) place(s, q.pid, zp("attach"));
         out.push(`${data.powers[a.id].name} summoned${carried.length ? ` with ${carried.length} attachment(s)` : ""}`);
       }
@@ -176,6 +177,8 @@ export function apply(s, data, seat, a) {
     const now = s.pieces[a.pid];
     const sawAfter = now ? SEATS.filter((v) => visibleTo(s, now, v)) : [];
     res.hideFrom = SEATS.filter((v) => !sawBefore.includes(v) && !sawAfter.includes(v));
+    const host = a.host && s.pieces[a.host];
+    if (host) for (const v of SEATS) if (!visibleTo(s, host, v) && !res.hideFrom.includes(v)) res.hideFrom.push(v);
   } else if (res.pid) {
     res.hideFrom = SEATS.filter((v) => !visibleTo(s, s.pieces[res.pid], v));
   } else if (a.type === "draw") {
