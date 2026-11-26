@@ -193,6 +193,7 @@
   // ---------- rendering ----------
   function render() {
     if (!state) return;
+    const pk = $("#peek"); if (pk) { pk.hidden = true; peekFor = null; }
     const feedEl = $(".side-body");
     const atBottom = !feedEl || feedEl.scrollHeight - feedEl.scrollTop - feedEl.clientHeight < 40;
     const scrollY = window.scrollY;
@@ -205,6 +206,7 @@
     if (selected && !P(selected)) selected = null;
     app.innerHTML = `<div class="layout"><div class="main">${topbar()}${state.meta.ended ? endedBanner() : ""}
       ${state.meta.phase === "Setup" ? setupPanel() : `
+      ${tonightSection()}
       ${queueSection()}
       <section class="section"><h2>Live programmes <span class="faint">${zoneArr("board").length} on the board · drop a queued programme here to bring it in</span></h2>
         <div class="zone board" data-zone="board">${zoneArr("board").map(progCard).join("")}</div></section>
@@ -229,7 +231,7 @@
   function tracker(seat, key, label, ic) {
     const v = state.players[seat][key];
     const can = me.seat === "crew" || me.seat === "world";
-    return `<span class="tracker" title="${esc(label)}">${ic ? icon(ic) : ""}${esc(label)} ${can ? `<button class="small" data-act="player" data-seat="${seat}" data-key="${key}" data-d="-1" aria-label="${esc(label)} down">−</button>` : ""}<b>${v}</b>${can ? `<button class="small" data-act="player" data-seat="${seat}" data-key="${key}" data-d="1" aria-label="${esc(label)} up">+</button>` : ""}</span>`;
+    return `<span class="tracker ${key === "score" && v >= 10 ? "live" : ""}" title="${esc(label)}${key === "score" ? " (10 wins after a Night's award; otherwise the higher score after cycle 10)" : ""}">${ic ? icon(ic) : ""}${esc(label)} ${can ? `<button class="small" data-act="player" data-seat="${seat}" data-key="${key}" data-d="-1" aria-label="${esc(label)} down">−</button>` : ""}<b>${v}</b>${can ? `<button class="small" data-act="player" data-seat="${seat}" data-key="${key}" data-d="1" aria-label="${esc(label)} up">+</button>` : ""}</span>`;
   }
   function topbar() {
     const s = state.seats;
@@ -242,7 +244,7 @@
       <span class="title">CH 47 · ${esc(state.roomId)}</span>
       <span class="tracker">Cycle <button class="small" data-act="cycle" data-d="-1" aria-label="Cycle down">−</button><b>${state.meta.cycle}</b><button class="small" data-act="cycle" data-d="1" aria-label="Cycle up">+</button></span>
       <span class="phasestrip" role="group" aria-label="Phase">${PHASES.map((p) => `<button data-act="phase" data-phase="${p}" aria-pressed="${ph === p}" title="Set the phase to ${p}">${icon(p.toLowerCase())}<span>${p}</span></button>`).join("")}</span>
-      <span class="first">${first} acts first</span>
+      ${seated() ? `<button class="small" data-act="nextPhase" title="${ph === "Aftermath" ? "Start cycle " + (state.meta.cycle + 1) + " at Dawn" : "Move to " + (PHASES[PHASES.indexOf(ph) + 1] || "Dawn")}">${ph === "Aftermath" ? `Next cycle (${state.meta.cycle + 1}) →` : `Next: ${PHASES[PHASES.indexOf(ph) + 1] || "Dawn"} →`}</button>` : ""}
       <span style="flex:1"></span>
       ${seated() ? `<button class="small" data-act="undo" title="Reverse your own last change">Undo my last</button>
       <button class="small" data-act="spawn">Add piece</button>
@@ -255,15 +257,37 @@
     ${guide}
     ${lastMove()}
     <div class="row seatrow">
-      <div class="seatbox crew">${seatLine("crew")} ${tracker("crew", "score", "Score")} ${tracker("crew", "supplies", "Supplies", "supply")} ${tracker("crew", "signal", "Signal reserve")} ${tracker("crew", "dayActions", "Day actions")} ${tracker("crew", "cues", "Cues")}</div>
-      <div class="seatbox world">${seatLine("world")} ${tracker("world", "score", "Score")} ${tracker("world", "supplies", "Supplies", "supply")} ${tracker("world", "dayActions", "Day actions")} ${tracker("world", "responses", "Responses")} ${tracker("world", "steer", "Steer used")}</div>
+      <div class="seatbox crew">${seatLine("crew")}${first === "Crew" ? '<span class="first-tag">ACTS FIRST</span>' : ""} ${tracker("crew", "score", "Score")} ${tracker("crew", "supplies", "Supplies", "supply")} ${tracker("crew", "signal", "Signal reserve")} ${tracker("crew", "dayActions", "Day actions")} ${tracker("crew", "cues", "Cues")}</div>
+      <div class="seatbox world">${seatLine("world")}${first === "World" ? '<span class="first-tag">ACTS FIRST</span>' : ""} ${tracker("world", "score", "Score")} ${tracker("world", "supplies", "Supplies", "supply")} ${tracker("world", "dayActions", "Day actions")} ${tracker("world", "responses", "Responses")} ${tracker("world", "steer", "Steer used")}</div>
     </div>`;
   }
   const seated = () => me.seat === "crew" || me.seat === "world";
   function lastMove() {
     const e = [...feed].reverse().find((x) => x.seat !== me.seat && (x.seat === "crew" || x.seat === "world"));
     if (!e) return "";
-    return `<div class="lastmove ${e.seat}">${icon(e.seat)}<span><span class="faint">Last from ${e.seat === "world" ? "the World" : "the crew"}:</span> <b>${esc(e.player)}</b> ${esc(e.text)}</span><span class="faint when">${new Date(e.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span></div>`;
+    return `<div class="lastmove ${e.seat}">${icon(e.seat)}<span><span class="faint">Last from ${e.seat === "world" ? "the World" : "the crew"}:</span> ${e.text.startsWith(e.player) ? "" : `<b>${esc(e.player)}</b> `}${esc(e.text)}</span><span class="faint when">${new Date(e.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span></div>`;
+  }
+  // Dusk and Night: the job the crew picked, the cues and responses left, and the stage they face.
+  function tonightSection() {
+    const ph = state.meta.phase;
+    if (ph !== "Dusk" && ph !== "Night") return "";
+    const targets = zoneArr("board").filter((pid) => zoneArr(`p:${pid}:visitors`).some((q) => P(q)?.kind === "friend"));
+    const pips = (n, max, label) => `<span class="pips" title="${n} ${label} left">${Array.from({ length: Math.max(max, n) }, (_, k) => `<span class="pip ${k < n ? "on" : ""}"></span>`).join("")}</span>`;
+    const crew = state.players.crew, world = state.players.world;
+    const counters = `<div class="tonight-counters">
+      <span><b>Cues</b> ${pips(crew.cues, 6, "cues")} <b class="mono">${crew.cues}</b>${me.seat === "crew" ? ` <button class="small" data-act="player" data-seat="crew" data-key="cues" data-d="-1" ${crew.cues ? "" : "disabled"}>Spend a cue</button>` : ""}</span>
+      <span><b>World responses</b> ${pips(world.responses, 3, "responses")} <b class="mono">${world.responses}</b>${me.seat === "world" ? ` <button class="small" data-act="player" data-seat="world" data-key="responses" data-d="-1" ${world.responses ? "" : "disabled"}>Spend a response</button>` : ""}</span></div>`;
+    if (!targets.length) {
+      return `<section class="section tonight"><h2>${icon(ph.toLowerCase())} Tonight <span class="faint">no job chosen yet</span></h2>
+        <p class="soft">${ph === "Dusk" ? "The crew picks one programme and moves 1 to 3 friends with effort into its visitors (drag them, or click a friend and then the visitors zone). Or the crew declines, and the Night is skipped." : "No friends are visiting a programme. If the crew declined, move on to Aftermath."}</p>${ph === "Night" ? counters : ""}</section>`;
+    }
+    return `<section class="section tonight"><h2>${icon(ph.toLowerCase())} Tonight ${targets.length > 1 ? '<span class="live-word">friends are at more than one programme</span>' : ""}</h2>${ph === "Night" ? counters : ""}
+      ${targets.map((pid) => { const p = P(pid), d = DATA.programmes[p.ref], c = p.counters, row = d.positions[c.dial];
+        const st = STAGES[c.stage];
+        return `<div class="tonight-job${freshCls(pid)}"><div class="tj-head"><h3>${esc(d.name)}</h3>${dialTrack(d, c.dial)}<span class="soft">${d.id} · Secure <b>${d.securePoints}</b> · World <b>${d.worldPoints}</b></span></div>
+          ${st ? `<div class="tj-stage"><span class="tj-label">Now facing <b>${st}</b>${row.tight ? ` <span class="live-word">${icon("tight")}TIGHT</span>` : ""}</span><div class="tj-routes">${routeHtml(p, d, row, st)}</div></div>` : `<div class="tj-stage"><b>All three stages cleared.</b> ${c.salvaging ? "With a concession, this Salvages: no crew points." : "This Secures the programme."}</div>`}
+          ${partyHtml(pid)}
+          <div class="ctl">${st ? `<button class="small primary" data-act="stage" data-pid="${pid}" data-d="1">Clear ${st}</button> <button class="small" data-act="set" data-pid="${pid}" data-key="salvaging" data-v="${c.salvaging ? 0 : 1}" aria-pressed="${!!c.salvaging}">${c.salvaging ? "Salvaging (a gap was conceded)" : "Mark a concession (Salvaging)"}</button>` : `<button class="small primary" data-act="departNow" data-pid="${pid}">Depart as ${c.salvaging ? "Salvaged" : `Secured (+${suggestPoints(p, "Secured").crew} crew)`}</button>`} <button class="small" data-act="select" data-pid="${pid}">Full panel…</button></div></div>`; }).join("")}</section>`;
   }
   function dockHtml(seat) {
     const n = zoneArr(`hand:${seat}`).length;
@@ -328,6 +352,7 @@
       ${freshTag(pid)}
       <div class="prog-meta"><span class="mono">${prog.id} · ${prog.size.toUpperCase()}</span><span>Secure <b>${prog.securePoints}</b></span><span>World <b>${prog.worldPoints}</b></span><span>Hold ${prog.hold || "none"}${c.holdPaid ? " (paid)" : ""}</span><span title="Creation order: arrivals and Drives resolve oldest first">#${c.creation ?? "?"}</span>${row.tight ? `<span class="live-word">${icon("tight")}TIGHT</span>` : ""}${c.salvaging ? '<span class="live-word">SALVAGING</span>' : ""}</div>
       <div class="stages">${STAGES.map((st, i) => `<div class="stage ${c.stage === i ? "current" : c.stage > i ? "cleared" : ""}"><div class="sn"><span>${st}</span>${c.stage > i ? `<span>${icon("used")}cleared</span>` : c.stage === i ? "<span><b>now</b></span>" : ""}</div>${routeHtml(p, prog, row, st)}</div>`).join("")}</div>
+      ${c.stage >= 3 ? `<div class="prog-status"><b>Securing cleared.</b> <button class="small primary" data-act="departNow" data-pid="${pid}">Depart as ${c.salvaging ? "Salvaged" : "Secured"}</button></div>` : row.final ? `<div class="prog-status"><span class="live-word">FINAL POSITION</span> It concludes in Aftermath unless the crew finishes it tonight.</div>` : ""}
       ${row.effect ? `<div class="panel-effect">${richText(row.effect)}</div>` : ""}
       <div class="prog-markers">${c.notes ? `<span class="badge">${icon("notes")}Notes ${c.notes}</span>` : ""}
         <button class="small" data-act="dial" data-pid="${pid}" data-d="-1" aria-label="Dial back" title="Dial back one position">◀</button><button class="small" data-act="dial" data-pid="${pid}" data-d="1" aria-label="Dial forward with arrivals" title="Dial forward one position and resolve its arrivals">▶</button>
@@ -339,7 +364,8 @@
   function zoneHtml(z, cls, label, capN) {
     const arr = zoneArr(z);
     const lab = label ? `<div class="zone-label"><span>${esc(label)}</span>${capN ? `<span class="cap ${arr.length > capN ? "over" : ""}">${arr.length}/${capN}</span>` : ""}</div>` : "";
-    return `<div class="zone ${cls}" data-zone="${esc(z)}">${lab}${arr.map(pieceHtml).join("") || (label ? "" : '<span class="faint" style="font-size:11px;padding:4px">empty</span>')}</div>`;
+    const hint = !arr.length && state.meta.phase === "Dusk" && /:visitors$/.test(z) ? '<span class="zone-hint">Dusk: 1 to 3 friends go here for tonight</span>' : "";
+    return `<div class="zone ${cls}" data-zone="${esc(z)}">${lab}${arr.map(pieceHtml).join("") || hint || (label ? "" : '<span class="faint" style="font-size:11px;padding:4px">empty</span>')}</div>`;
   }
   function pieceHtml(pid) {
     const p = P(pid);
@@ -411,7 +437,7 @@
     return `<div class="feed-filter" role="group" aria-label="Show">${f("all", "Everything")}${f("notes", "Notes only")}${seated() ? f("others", "Other player") : ""}</div><div class="feed">${shown.map((e) => `<div class="ev ${e.seat} ${e.action === "note" ? "note" : ""}"><span class="when">${new Date(e.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · c${e.cycle} ${e.phase}</span> <b>${esc(e.player)}</b> ${esc(e.text)}</div>`).join("") || '<p class="faint">Nothing to show yet.</p>'}</div>`;
   }
   function helpHtml() {
-    return `<div class="help"><h4>Moving things</h4><ul><li>Drag any card, programme or token onto a zone.</li><li>Or click a piece to select it, then click any outlined zone to send it there (works on phones and tablets).</li><li>Your hand stays docked at the bottom of the screen. Fold it away with its header.</li><li>Pieces the other player just changed carry a “just now” tag until the next move. The line under the top bar repeats their last action.</li><li>Selected pieces show their full text and controls in the Selected tab.</li></ul>
+    return `<div class="help"><h4>Moving things</h4><ul><li>Drag any card, programme or token onto a zone.</li><li>Or click a piece to select it, then click any outlined zone to send it there (works on phones and tablets).</li><li>Your hand stays docked at the bottom of the screen. Fold it away with its header.</li><li>Hover over any piece or queued programme to read the whole card without selecting it.</li><li><b>Next</b> beside the phase strip moves to the next phase, and from Aftermath to the next cycle's Dawn.</li><li>At Dusk and Night the <b>Tonight</b> panel shows the job the crew picked, the cues and World responses left, the stage being faced and a Depart button once Securing is cleared. The suggested points come from the panel; check them against the Aftermath cap.</li><li>Pieces the other player just changed carry a “just now” tag until the next move. The line under the top bar repeats their last action.</li><li>Selected pieces show their full text and controls in the Selected tab.</li></ul>
       <h4>Hidden information</h4><ul><li>Your hand and your face-down pieces are visible only to you. Drop a hand card on a programme's Plans zone to prepare it face down.</li><li>“Reveal” shows a face-down piece's identity to both players while it stays face down (Notes, Look In).</li><li>Decks are hidden; discards are public.</li></ul>
       <h4>Reading a programme</h4><ul><li>The strip of numerals is the dial. The outlined cell is where it is now; a heavy top edge means tight; the underlined cell is the Hold.</li><li>Each stage offers route A or B. Chips side by side are all required: ${chip("Wiring", 2)}${chip("Privacy", 1)} means Wiring 2 and Privacy 1.</li><li>${icon("hard")} marks the hard route, which stays open when tight. ${icon("tight")} marks the route that closes while tight.</li><li>“Party brings” adds up everything in the visitors zone. It ignores effort and the leader, assistant and external-source limits, so treat it as a reading aid.</li></ul>
       <h4>Helpers, not rules</h4><ul><li>Dawn upkeep, Advance all and the dial ▶ button do the bookkeeping the rules describe. They never stop you from doing anything else, and Undo reverses your last change.</li><li>Room limits are shown (for example 3/4) but not enforced.</li><li>Use Depart on a programme when it is Secured, Salvaged, concluded or bumped. This records the outcome for the playtest.</li></ul>
@@ -459,6 +485,18 @@
     h += `<p><button class="small" data-act="deselect">Deselect</button></p></div>`;
     return h;
   }
+  function guessOutcome(p) {
+    const c = p.counters, d = DATA.programmes[p.ref];
+    if (c.stage >= 3) return c.salvaging ? "Salvaged" : "Secured";
+    if (d.positions[c.dial]?.final) return "Concluded";
+    return "Secured";
+  }
+  function suggestPoints(p, oc) {
+    const d = DATA.programmes[p.ref];
+    if (oc === "Secured") return { crew: d.securePoints + (Object.values(p.seals || {}).some(Boolean) ? 1 : 0), world: 0 };
+    if (oc === "Concluded") return { crew: 0, world: Math.max(0, d.worldPoints - (p.counters.holdPaid ? 1 : 0)) };
+    return { crew: 0, world: 0 };
+  }
   function spawnHint() { return `<p class="soft">Use <b>Add piece</b> in the top bar to create powers, specialists, helpers, holdings or a plain marker.</p>`; }
   function toggle(p, key, label) {
     const on = !!p.counters?.[key];
@@ -477,10 +515,10 @@
       ${ctr(p.pid, "notes", "Notes", c.notes || 0)}${toggle(p, "holdPaid", "Hold paid")}${toggle(p, "salvaging", "Salvaging")}
       <div class="ctl"><span class="lab">Seals</span>${STAGES.map((s) => `<select data-act="seal" data-pid="${p.pid}" data-stage="${s}" aria-label="Seal on ${s}"><option value="">${s}: none</option><option value="A" ${p.seals?.[s] === "A" ? "selected" : ""}>${s}: A shut</option><option value="B" ${p.seals?.[s] === "B" ? "selected" : ""}>${s}: B shut</option></select>`).join("")}</div>
       <div class="ctl"><button class="small" data-act="arrive" data-pid="${p.pid}">Resolve arrivals for ${d.positions[c.dial].pos} again</button></div>
-      <fieldset><legend>Depart this programme</legend>
-        <label class="soft" style="font-size:12px">Outcome <select id="dep-outcome"><option value="Secured">Secured (crew)</option><option value="Salvaged">Salvaged</option><option value="Concluded">World conclusion</option><option value="Bumped">Bumped (excess)</option><option value="Other">Other</option></select></label>
-        <div class="ctl"><label class="soft" style="font-size:12px">Crew points <input id="dep-crew" type="number" min="0" max="10" value="0" style="width:60px"></label><label class="soft" style="font-size:12px">World points <input id="dep-world" type="number" min="0" max="10" value="0" style="width:60px"></label></div>
-        <p class="faint" style="font-size:11px">Points are added to the scores now. Leave them at 0 if you'll pay them by hand (for example, under the Aftermath cap). Survivors go to standby, helpers and temporary holdings vanish, Plans become unbound and visitors go home.</p>
+      <fieldset id="depart-box"><legend>Depart this programme</legend>
+        ${(() => { const oc = guessOutcome(p), pts = suggestPoints(p, oc); return `<label class="soft" style="font-size:12px">Outcome <select id="dep-outcome" data-pid="${p.pid}">${[["Secured", "Secured (crew)"], ["Salvaged", "Salvaged"], ["Concluded", "World conclusion"], ["Bumped", "Bumped (excess)"], ["Other", "Other"]].map(([v, l]) => `<option value="${v}" ${v === oc ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+        <div class="ctl"><label class="soft" style="font-size:12px">Crew points <input id="dep-crew" type="number" min="0" max="10" value="${pts.crew}" style="width:60px"></label><label class="soft" style="font-size:12px">World points <input id="dep-world" type="number" min="0" max="10" value="${pts.world}" style="width:60px"></label></div>`; })()}
+        <p class="faint" style="font-size:11px">Points are suggested from the panel: Secure points plus 1 if a seal is on it; World points minus 1 if its Hold was paid. They are added to the scores now. Set them to 0 if you'll pay them by hand (for example, under the Aftermath cap of 4). Survivors go to standby, helpers and temporary holdings vanish, Plans become unbound and visitors go home.</p>
         <button class="small primary" data-act="depart" data-pid="${p.pid}">Depart</button></fieldset>`;
     return h;
   }
@@ -564,8 +602,40 @@
     });
     app.addEventListener("click", onClick);
     app.querySelectorAll("select[data-act=host]").forEach((s) => (s.onchange = () => send({ type: "host", pid: s.dataset.pid, host: s.value || null })));
+    const dep = $("#dep-outcome", app);
+    if (dep) dep.onchange = () => { const pts = suggestPoints(P(dep.dataset.pid), dep.value); $("#dep-crew").value = pts.crew; $("#dep-world").value = pts.world; };
     app.querySelectorAll("select[data-act=seal]").forEach((s) => (s.onchange = () => send({ type: "seal", pid: s.dataset.pid, stage: s.dataset.stage, route: s.value || null })));
   }
+  // Hover preview: the whole card or slip, so a piece on the board can be read without selecting it.
+  function peekHtml(p) {
+    const i = info(p);
+    if (!i) return "";
+    const owner = p.owner || (p.kind === "programme" ? "" : "");
+    let body = "";
+    if (p.kind === "card") body = `<div class="pk-type">${esc(i.type)} · ${i.cost} Supplies</div><div class="pk-text">${richText(i.text)}</div>${i.fiction ? `<div class="pk-lore">${esc(i.fiction)}</div>` : ""}`;
+    else if (p.kind === "programme") { const row = i.positions[p.counters.dial]; body = `<div class="pk-type">${i.size} · ${i.faction} ${esc(DATA.factions[i.faction] || "")} · at ${row.pos}</div>${STAGES.map((st) => `<div class="pk-stage"><b>${st}</b>${routeHtml(p, i, row, st)}</div>`).join("")}<div class="pk-lore">${esc(i.story)}</div>`; }
+    else if (p.kind === "friend") body = `<div class="pk-text">${capChips(i.caps)}</div><div class="pk-lore">${esc(i.text)}</div>`;
+    else body = `${i.faction ? `<div class="pk-type">${i.faction} ${esc(DATA.factions[i.faction] || "")}</div>` : ""}<div class="pk-text">${richText(pieceText(p))}</div>`;
+    return `<div class="pk-band ${owner}"><span class="mono">${esc(p.ref || "")}</span> ${esc(nameOf(p))}</div><div class="pk-body">${body}${!p.faceUp && p.kind !== "programme" && p.kind !== "friend" ? '<div class="state-word">face down: only its owner sees this</div>' : ""}</div>`;
+  }
+  let peekFor = null;
+  document.addEventListener("mouseover", (e) => {
+    const el = e.target.closest?.("[data-pid]");
+    const peek = $("#peek");
+    if (!peek) return;
+    if (!el || !state || el.closest(".side") || el.closest("dialog") || el.classList.contains("prog-head")) { peek.hidden = true; peekFor = null; return; }
+    if (el.dataset.pid === peekFor) return;
+    const p = P(el.dataset.pid);
+    const html = p && !p.hidden && !(p.kind === "card" && el.closest(".hand-zone")) ? peekHtml(p) : "";
+    if (!html) { peek.hidden = true; peekFor = null; return; }
+    peekFor = el.dataset.pid; peek.innerHTML = html; peek.hidden = false;
+    const r = el.getBoundingClientRect(), w = peek.offsetWidth, h = peek.offsetHeight;
+    let x = r.right + 8, y = r.top;
+    if (x + w > innerWidth - 8) x = Math.max(8, r.left - w - 8);
+    if (y + h > innerHeight - 8) y = Math.max(8, innerHeight - h - 8);
+    peek.style.left = x + "px"; peek.style.top = y + "px";
+  });
+  document.addEventListener("scroll", () => { const pk = $("#peek"); if (pk) pk.hidden = true; peekFor = null; }, true);
   function moveTo(pid, z) {
     const p = P(pid);
     if (!p || !z || z === p.zone) return;
@@ -596,6 +666,12 @@
       case "player": return send({ type: "player", seat: t.dataset.seat, key: t.dataset.key, delta: d });
       case "cycle": return send({ type: "phase", cycle: state.meta.cycle + d });
       case "phase": return send({ type: "phase", phase: t.dataset.phase, auto: true });
+      case "nextPhase": {
+        const i = PHASES.indexOf(state.meta.phase);
+        if (i < 0 || i === PHASES.length - 1) return send({ type: "phase", phase: "Dawn", cycle: state.meta.cycle + (i < 0 ? 0 : 1), auto: true });
+        return send({ type: "phase", phase: PHASES[i + 1], auto: true });
+      }
+      case "departNow": { const p = P(pid), oc = p.counters.salvaging ? "Salvaged" : "Secured"; return confirmSend(`Depart ${DATA.programmes[p.ref].name} as ${oc}${oc === "Secured" ? ` for ${suggestPoints(p, oc).crew} crew point(s)` : ""}? Friends go home and World pieces go to standby.`, { type: "depart", pid, outcome: oc, points: suggestPoints(p, oc) }); }
       case "dawn": return send({ type: "dawnUpkeep" });
       case "advanceAll": return confirmSend("Advance every live programme one position and resolve arrivals?", { type: "advanceAll" });
       case "clearOld": return send({ type: "clearOldFatigue" });

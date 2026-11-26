@@ -17,6 +17,8 @@ The builder also copies the capability, mark, phase and seat glyphs from `../edi
 - Your hand is docked at the bottom of the screen; fold it away from its header.
 - Routes are set as capability chips (glyph, code, level), with the star for the hard route and the dagger for the route that closes while tight. The dial strip on each programme shows the current position, tight positions (heavy top edge) and the Hold (underlined).
 - “Party brings” under a programme's visitors adds up the capabilities there. It ignores effort and the leader, assistant and external-source limits: it is a reading aid, not a ruling.
+- **Next** moves to the next phase (from Aftermath, to the next cycle's Dawn). At Dusk and Night a **Tonight** panel shows the chosen job, cues and World responses as pips, the stage being faced, and a one-click Depart once Securing is cleared. Departure points are suggested from the panel (Secure points, +1 for a seal; World points, −1 for a paid Hold) and can be edited.
+- Hovering over a piece or a queued programme shows the whole card.
 - The log can be filtered to notes only or to the other player's moves.
 
 ## Run it locally
