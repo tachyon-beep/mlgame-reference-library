@@ -52,6 +52,8 @@ function destroy(s, pid) {
   const p = s.pieces[pid];
   if (!p) return;
   if (p.kind === "programme") for (const z of PROG_ZONES) for (const c of [...(s.zones[`p:${pid}:${z}`] || [])]) destroy(s, c);
+  // Attachments hosted on a figure that leaves play go to their owner's discard.
+  for (const q of Object.values(s.pieces)) if (q.host === pid && q.kind === "card") { q.faceUp = true; place(s, q.pid, `discard:${q.owner}`); }
   detach(s, pid);
   delete s.pieces[pid];
   for (const z of PROG_ZONES) delete s.zones[`p:${pid}:${z}`];

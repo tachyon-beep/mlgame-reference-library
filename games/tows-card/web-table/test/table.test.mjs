@@ -244,3 +244,18 @@ test("discarded attachments lose their host; hidden hosts stay hidden in the log
   assert.ok(r.hideFrom.includes("crew"));
   assert.ok(!r.pub.includes("S07"));
 });
+
+test("removing a figure discards the attachments it hosted", async () => {
+  const { newState, setupGame, apply } = await import("../server/game.mjs");
+  const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
+  const s = newState("unit7");
+  setupGame(s, data);
+  const prog = s.zones.board[0];
+  const card = (ref) => Object.values(s.pieces).find((q) => q.kind === "card" && q.ref === ref);
+  const spec = apply(s, data, "world", { type: "spawn", kind: "specialist", ref: "S07", to: `p:${prog}:support` }).pid;
+  apply(s, data, "world", { type: "move", pid: card("W25").pid, to: `p:${prog}:attach` });
+  apply(s, data, "world", { type: "host", pid: card("W25").pid, host: spec });
+  apply(s, data, "crew", { type: "remove", pid: spec });
+  assert.equal(card("W25").zone, "discard:world");
+  assert.equal(card("W25").host, null);
+});

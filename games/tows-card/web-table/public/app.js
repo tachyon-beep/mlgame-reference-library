@@ -126,15 +126,20 @@
   function connect() {
     const proto = location.protocol === "https:" ? "wss" : "ws";
     ws = new WebSocket(`${proto}://${location.host}/ws`);
+    const sock = ws;
+    sock.joined = false;
     ws.onopen = () => {
       retry = 0;
       ws.send(JSON.stringify({ type: "join", room: roomId, seat: me.seat, name: me.name, token: store.get(`tows:${roomId}:token:${me.seat}`) }));
     };
     ws.onmessage = (ev) => {
       const msg = JSON.parse(ev.data);
-      if (msg.type === "joined") { me.seat = msg.seat; if (msg.token) store.set(`tows:${roomId}:token:${msg.seat}`, msg.token); }
+      if (msg.type === "joined") { sock.joined = true; me.seat = msg.seat; if (msg.token) store.set(`tows:${roomId}:token:${msg.seat}`, msg.token); }
       else if (msg.type === "state") { state = msg.state; feed = msg.feed; render(); }
-      else if (msg.type === "error") { toast(msg.message); if (!state) { ws.onclose = null; ws.close(); lobby(); } }
+      else if (msg.type === "error") {
+        toast(msg.message);
+        if (!sock.joined) { sock.onclose = null; sock.close(); state = null; selected = null; lobby(); } // seat refused: back to seat selection
+      }
     };
     ws.onclose = () => {
       if (!state) return;
