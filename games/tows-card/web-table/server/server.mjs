@@ -46,7 +46,12 @@ function broadcast(room) {
   for (const c of room.clients) send(c, { type: "state", state: viewFor(room.state, c.seat), feed: feedFor(room, c.seat), you: { seat: c.seat, name: c.name } });
 }
 function feedFor(room, seat) {
-  return room.feed.slice(-200).map((e) => ({ seq: e.seq, t: e.t, cycle: e.cycle, phase: e.phase, seat: e.seat, player: e.player, action: e.action, text: e.seat === seat || (e.seat !== "crew" && e.seat !== "world") ? e.summary : e.pub || e.summary }));
+  return room.feed.slice(-200).map((e) => ({ seq: e.seq, t: e.t, cycle: e.cycle, phase: e.phase, seat: e.seat, player: e.player, action: e.action, text: textFor(e, seat) }));
+}
+function textFor(e, seat) {
+  if (e.hideFrom) return e.hideFrom.includes(seat) || !SEATS.includes(seat) ? e.pub || e.summary : e.summary;
+  if (e.seat === seat) return e.summary;
+  return e.pub || e.summary;
 }
 function send(ws, msg) { if (ws.readyState === 1) ws.send(JSON.stringify(msg)); }
 
@@ -60,7 +65,7 @@ function act(room, client, action) {
   room.seq++;
   const rec = {
     seq: room.seq, t: new Date().toISOString(), room: s.roomId, game: s.gameId, cycle: s.meta.cycle, phase: s.meta.phase,
-    seat: client.seat, player: client.name, action: action.type, payload: action, summary: res.summary, pub: res.pub || null, extra: res.extra || null,
+    seat: client.seat, player: client.name, action: action.type, payload: action, summary: res.summary, pub: res.pub || null, hideFrom: res.hideFrom || null, extra: res.extra || null,
   };
   if (action.type !== "note" && action.type !== "survey") { room.undo.push({ before, seat: client.seat, seq: room.seq }); if (room.undo.length > 40) room.undo.shift(); }
   room.feed.push(rec);
@@ -92,6 +97,13 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
 const keyOk = (k) => ADMIN_KEY && k && k.length === ADMIN_KEY.length && timingSafeEqual(Buffer.from(k), Buffer.from(ADMIN_KEY));
 
 const server = http.createServer((req, res) => {
+  try { handle(req, res); } catch (e) {
+    console.error(e);
+    if (!res.headersSent) res.writeHead(400);
+    res.end("bad request");
+  }
+});
+function handle(req, res) {
   const url = new URL(req.url, "http://x");
   const p = url.pathname;
   if (p === "/healthz") return res.end("ok");
@@ -131,11 +143,13 @@ const server = http.createServer((req, res) => {
     return res.end();
   }
   // Static files.
-  let file = normalize(join(PUBLIC, p === "/" ? "index.html" : decodeURIComponent(p)));
+  let decoded;
+  try { decoded = decodeURIComponent(p); } catch { res.writeHead(400); return res.end("bad path"); }
+  let file = normalize(join(PUBLIC, p === "/" ? "index.html" : decoded));
   if (!file.startsWith(PUBLIC) || !existsSync(file) || statSync(file).isDirectory()) file = join(PUBLIC, "index.html");
   res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream", "cache-control": "no-cache" });
   createReadStream(file).pipe(res);
-});
+}
 
 // ---------- WebSocket ----------
 const wss = new WebSocketServer({ server, path: "/ws", maxPayload: 64 * 1024 });

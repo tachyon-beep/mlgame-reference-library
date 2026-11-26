@@ -112,7 +112,7 @@ export function setupGame(s, data, options = {}) {
 }
 
 // Resolve the printed arrivals for one position of a programme. Skips pieces without room.
-export function arrive(s, data, progPid, dialIndex) {
+export function arrive(s, data, progPid, dialIndex, called = null) {
   const p = s.pieces[progPid];
   const prog = data.programmes[p.ref];
   const posLabel = prog.positions[dialIndex]?.pos;
@@ -133,6 +133,8 @@ export function arrive(s, data, progPid, dialIndex) {
       create(s, { kind: "specialist", ref: a.id, owner: "world", counters: { used: 0 } }, zp("support"));
       out.push(`${data.specialists[a.id].name} arrived`);
     } else if (a.type === "power") {
+      if (called?.has(a.id)) { out.push(`skipped ${a.id} (already called earlier this Dawn)`); continue; }
+      called?.add(a.id);
       if (full("power")) { out.push(`skipped ${a.id} (power slot full)`); continue; }
       const existing = Object.values(s.pieces).find((q) => q.kind === "power" && q.ref === a.id && (q.zone === "standby" || programmeOf(q.zone)));
       if (existing) { place(s, existing.pid, zp("power")); existing.faceUp = true; out.push(`${data.powers[a.id].name} summoned`); }
@@ -162,12 +164,29 @@ function reshuffleZone(s, z) {
 // ---------- actions ----------
 // Returns { summary, pub, extra } or throws Error with a message for the player.
 export function apply(s, data, seat, a) {
+  const target = a.pid && s.pieces[a.pid];
+  const sawBefore = target ? SEATS.filter((v) => visibleTo(s, target, v)) : null;
+  const res = applyInner(s, data, seat, a);
+  if (target) {
+    const now = s.pieces[a.pid];
+    const sawAfter = now ? SEATS.filter((v) => visibleTo(s, now, v)) : [];
+    res.hideFrom = SEATS.filter((v) => !sawBefore.includes(v) && !sawAfter.includes(v));
+  } else if (res.pid) {
+    res.hideFrom = SEATS.filter((v) => !visibleTo(s, s.pieces[res.pid], v));
+  } else if (a.type === "draw") {
+    res.hideFrom = SEATS.filter((v) => v !== (SEATS.includes(a.seat) ? a.seat : seat));
+  }
+  if (res.hideFrom && !res.pub) res.pub = res.summary;
+  return res;
+}
+
+function applyInner(s, data, seat, a) {
   const P = (pid) => { const p = s.pieces[pid]; if (!p) throw new Error("That piece is no longer on the table."); return p; };
   const isPlayer = SEATS.includes(seat);
   if (!isPlayer && !["note", "survey"].includes(a.type)) throw new Error("Spectators can watch and add notes only.");
   const name = (p) => pieceName(data, p);
   const opp = seat === "crew" ? "world" : "crew";
-  const pubName = (p, zoneName = p.zone) => (visibleTo(s, { ...p, zone: zoneName }, opp) ? name(p) : p.kind === "card" ? `a ${p.owner} card` : `a face-down ${p.owner} ${p.kind === "card" ? "card" : "piece"}`);
+  const pubName = (p, zoneName = p.zone) => (SEATS.every((v) => visibleTo(s, { ...p, zone: zoneName }, v)) ? name(p) : p.kind === "card" ? `a ${p.owner} card` : `a face-down ${p.owner} ${p.kind === "card" ? "card" : "piece"}`);
   switch (a.type) {
     case "setup": {
       const notes = setupGame(s, data, a.options || {});
@@ -267,10 +286,10 @@ export function apply(s, data, seat, a) {
     }
     case "advanceAll": {
       const progs = zone(s, "board").map((pid) => s.pieces[pid]).sort((x, y) => (x.counters.creation || 0) - (y.counters.creation || 0));
-      const notes = [];
+      const notes = [], called = new Set();
       for (const p of progs) {
         const last = data.programmes[p.ref].positions.length - 1;
-        if (p.counters.dial < last) { p.counters.dial++; const n = arrive(s, data, p.pid, p.counters.dial); notes.push(`${name(p)} → ${data.programmes[p.ref].positions[p.counters.dial].pos}${n.length ? " (" + n.join("; ") + ")" : ""}`); }
+        if (p.counters.dial < last) { p.counters.dial++; const n = arrive(s, data, p.pid, p.counters.dial, called); notes.push(`${name(p)} → ${data.programmes[p.ref].positions[p.counters.dial].pos}${n.length ? " (" + n.join("; ") + ")" : ""}`); }
         else notes.push(`${name(p)} stays at final`);
       }
       return { summary: `advanced every live programme: ${notes.join("; ")}` };
@@ -315,7 +334,7 @@ export function apply(s, data, seat, a) {
       const counters = a.kind === "power" ? { strain: 0, used: 0, drive: 0 } : a.kind === "marker" ? { value: 0 } : { used: 0 };
       const pid = create(s, { kind: a.kind, ref: a.ref || null, owner, temp: !!a.temp, cap: a.cap ? String(a.cap).slice(0, 20) : undefined, label: a.label ? String(a.label).slice(0, 40) : undefined, faceUp: a.faceUp !== false, counters }, to);
       const p = s.pieces[pid];
-      return { summary: `added ${name(p)}${p.faceUp ? "" : " face down"} at ${zoneLabel(data, s, to)}`, pub: `added ${pubName(p)} at ${zoneLabel(data, s, to)}` };
+      return { pid, summary: `added ${name(p)}${p.faceUp ? "" : " face down"} at ${zoneLabel(data, s, to)}`, pub: `added ${pubName(p)} at ${zoneLabel(data, s, to)}` };
     }
     case "remove": {
       const p = P(a.pid);

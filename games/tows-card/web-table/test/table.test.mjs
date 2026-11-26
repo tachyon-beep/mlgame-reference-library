@@ -65,6 +65,10 @@ test("two seats play on one table", async () => {
   assert.ok(world.state.pieces[wcard].ref, "World sees its own Plan");
   assert.ok(!crew.feed.at(-1).text.includes(world.state.pieces[wcard].ref), "crew's log line hides the card");
   assert.ok(world.feed.at(-1).text.includes(world.state.pieces[wcard].ref), "World's log line names the card");
+  // The crew touching a hidden World Plan must not learn its name from its own log line.
+  await crew.act({ type: "counter", pid: wcard, key: "used", value: 1 });
+  assert.ok(!crew.feed.at(-1).text.includes(world.state.pieces[wcard].ref), "crew's own action on a hidden piece stays redacted");
+  assert.ok(world.feed.at(-1).text.includes(world.state.pieces[wcard].ref));
   // Reveal keeps it face down but tells the crew.
   await world.act({ type: "reveal", pid: wcard });
   assert.equal(crew.state.pieces[wcard].ref, world.state.pieces[wcard].ref);
@@ -115,6 +119,26 @@ test("two seats play on one table", async () => {
   // Seat protection: a third person can't take a connected seat.
   const intruder = client("crew", "Eve"); await intruder.open; await new Promise((r) => setTimeout(r, 100));
   assert.match(intruder.errors[0] || "", /already sitting/);
+  // Malformed paths are rejected without taking the server down.
+  assert.equal((await fetch(`http://localhost:${PORT}/%ZZ`)).status, 400);
+  assert.equal(await (await fetch(`http://localhost:${PORT}/healthz`)).text(), "ok");
   for (const c of [crew, world, intruder]) c.ws.close();
   assert.ok(readdirSync(join(DATA_DIR, "rooms")).includes("test-room.json"));
+});
+
+test("a power called twice in one Dawn advance stays with the first caller", async () => {
+  const { newState, setupGame, apply } = await import("../server/game.mjs");
+  const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
+  const s = newState("unit");
+  setupGame(s, data);
+  // Put P17 and P20 (both call W02 at IV) on the board at III, P17 first in creation order.
+  const live = s.zones.board.map((pid) => s.pieces[pid]);
+  live[0].ref = "P17"; live[1].ref = "P20";
+  for (const p of live) p.counters.dial = 2;
+  for (const p of live.slice(0, 2)) s.zones[`p:${p.pid}:power`] = [];
+  for (const [pid, q] of Object.entries(s.pieces)) if (q.kind === "power") { delete s.pieces[pid]; }
+  apply(s, data, "world", { type: "advanceAll" });
+  const w02 = Object.values(s.pieces).filter((q) => q.kind === "power" && q.ref === "W02");
+  assert.equal(w02.length, 1);
+  assert.equal(w02[0].zone, `p:${live[0].pid}:power`);
 });

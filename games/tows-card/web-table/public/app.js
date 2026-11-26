@@ -149,6 +149,8 @@
     const feedEl = $(".side-body");
     const atBottom = !feedEl || feedEl.scrollHeight - feedEl.scrollTop - feedEl.clientHeight < 40;
     const scrollY = window.scrollY;
+    const noteEl = $("#note"), tagEl = $("#notetag");
+    const draft = noteEl ? { text: noteEl.value, tag: tagEl.value, focus: document.activeElement === noteEl, start: noteEl.selectionStart, end: noteEl.selectionEnd } : null;
     const app = $("#app");
     const opp = me.seat === "crew" ? "world" : "crew";
     const mine = me.seat === "crew" || me.seat === "world" ? me.seat : null;
@@ -163,6 +165,10 @@
       ${handsSection(mine, opp)}`}
       </div><aside class="side">${sidePanel()}</aside></div>`;
     wire(app);
+    if (draft) {
+      const n = $("#note"); n.value = draft.text; $("#notetag").value = draft.tag;
+      if (draft.focus) { n.focus(); n.setSelectionRange(draft.start, draft.end); }
+    }
     window.scrollTo(0, scrollY);
     const fb = $(".side-body");
     if (fb && sideTab === "log" && atBottom) fb.scrollTop = fb.scrollHeight;
@@ -340,7 +346,7 @@
     }
     if (p.kind !== "programme") {
       if (p.kind === "friend") h += ctr(p.pid, "effort", "Effort", c.effort || 0) + `<div class="ctl"><span class="lab">Fatigue</span>${FAT.map((f, k) => `<button class="small" data-act="set" data-pid="${p.pid}" data-key="fatigue" data-v="${k}" aria-pressed="${(c.fatigue || 0) === k}">${f}</button>`).join("")}</div>` + toggle(p, "stun", "Stun");
-      if (p.kind === "power" || (p.hidden && p.hiddenKind === "power")) h += ctr(p.pid, "strain", "Strain", c.strain || 0) + toggle(p, "drive", "Drive fired");
+      if (p.kind === "power" || (p.kind === "card" && i?.type === "Power") || (p.hidden && p.hiddenKind === "power")) h += ctr(p.pid, "strain", "Strain", c.strain || 0) + toggle(p, "drive", "Drive fired");
       if (p.kind !== "friend" && p.kind !== "marker") h += toggle(p, "used", "Used");
       if (p.kind === "marker") h += ctr(p.pid, "value", "Value", c.value || 0);
       if (p.kind === "card" && /:plans$/.test(p.zone)) h += ctr(p.pid, "marker", "Marker #", c.marker ?? 0);
@@ -399,7 +405,8 @@
       $("#sp-ref-l", dlg).hidden = k === "marker"; $("#sp-label-l", dlg).hidden = k !== "marker";
       $("#sp-cap-l", dlg).hidden = !(k === "helper" && ref.value === "H18");
     };
-    kind.onchange = fill; ref.onchange = fill; fill();
+    ref.onchange = () => { $("#sp-cap-l", dlg).hidden = !(kind.value === "helper" && ref.value === "H18"); };
+    kind.onchange = fill; fill();
     dlg.addEventListener("close", () => {
       if (dlg.returnValue === "ok") send({ type: "spawn", kind: kind.value, ref: ref.value, to: $("#sp-zone", dlg).value, faceUp: !$("#sp-down", dlg).checked, temp: $("#sp-temp", dlg).checked, cap: $("#sp-cap", dlg).value, label: $("#sp-label", dlg).value });
       dlg.remove();
