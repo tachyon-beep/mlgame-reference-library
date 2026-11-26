@@ -874,7 +874,7 @@ export function planAftermath(s, data, sacrifice = []) {
     if (departing.has(p.pid)) continue;
     const d = data.programmes[p.ref];
     const holdIdx = d.hold ? d.positions.findIndex((r) => r.pos === d.hold) : -1;
-    if (holdIdx >= 0 && p.counters.dial >= holdIdx && !p.counters.holdPaid && !p.counters.salvaging) plan.holds.push({ pid: p.pid, name: d.name, points: 1 });
+    if (holdIdx >= 0 && p.counters.dial >= holdIdx && !p.counters.holdPaid) plan.holds.push({ pid: p.pid, name: d.name, points: 1 });
   }
   let cap = 4;
   for (const c of [...plan.conclusions.map((x) => ({ ...x, kind: "conclusion" })), ...plan.holds.map((x) => ({ ...x, kind: "hold" }))]) {

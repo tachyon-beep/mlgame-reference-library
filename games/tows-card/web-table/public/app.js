@@ -80,6 +80,10 @@
     Night: "The crew has six cues (count them on the crew bar). Each cue: Challenge the current stage, work an anchor, Regroup, Look In or Withdraw. When every clause of route A or B is met, press Clear stage. Clearing Securing Secures the programme: use Depart to record it.",
     Aftermath: "Depart Secured, Salvaged and concluded programmes and record their points (conclusions and Holds pay 4 points at most, together). Bump any programmes past five. Then press Clear old Fatigue and move to the next cycle.",
   };
+  const GUIDED_GUIDE = {
+    Dawn: "Work down the steps in the panel below: advance the survivors (not on the first Dawn), let the World refill the board to five from the first two queued programmes, resolve arrivals in creation order, place standby pieces if you want, then run upkeep. Upkeep resets uses, Drives, Stun and Steer, turns Fatigue old, raises friends to 2 effort (1 if fatigued) and gives each seat 3 Supplies, 1 card and 4 Day actions.",
+    Aftermath: "The panel below works out tonight's outcome, World conclusions and Holds (paid together up to 4), anything recorded during the Night, and any Bump past five. Run it to award the points together, check for a winner, clear old Fatigue and start the next cycle.",
+  };
   const GUIDE_BUTTON = { Dawn: ["advanceAll", "Advance all"], Aftermath: ["clearOld", "Clear old Fatigue"] };
   function kindLabel(p) {
     if (p.hidden) return p.hiddenKind === "card" ? "card" : "hidden";
@@ -160,6 +164,7 @@
       const msg = JSON.parse(ev.data);
       if (msg.type === "joined") { sock.joined = true; me.seat = msg.seat; if (msg.token) store.set(`tows:${roomId}:token:${msg.seat}`, msg.token); }
       else if (msg.type === "state") { const prev = state; state = msg.state; feed = msg.feed; markFresh(prev); render(); }
+      else if (msg.type === "rule") ruleDialog(msg.violations || [], msg.action || {});
       else if (msg.type === "error") {
         toast(msg.message);
         if (!sock.joined) { sock.onclose = null; sock.close(); state = null; selected = null; lobby(); } // seat refused: back to seat selection
@@ -206,7 +211,7 @@
     if (selected && !P(selected)) selected = null;
     app.innerHTML = `<div class="layout"><div class="main">${topbar()}${state.meta.ended ? endedBanner() : ""}
       ${state.meta.phase === "Setup" ? setupPanel() : `
-      ${tonightSection()}
+      ${G() ? guidedPanel() : tonightSection()}
       ${queueSection()}
       <section class="section"><h2>Live programmes <span class="faint">${zoneArr("board").length} on the board · drop a queued programme here to bring it in</span></h2>
         <div class="zone board" data-zone="board">${zoneArr("board").map(progCard).join("")}</div></section>
@@ -239,12 +244,12 @@
     const first = state.meta.cycle % 2 === 1 ? "World" : "Crew";
     const ph = state.meta.phase;
     const gb = GUIDE_BUTTON[ph];
-    const guide = PHASE_GUIDE[ph] ? `<div class="guide ${guideOpen ? "" : "closed"}"><button class="linkish" data-act="guide" aria-expanded="${guideOpen}">${guideOpen ? "Hide" : "What happens in " + ph + "?"}</button>${guideOpen ? `<p><b>${ph}.</b> ${esc(PHASE_GUIDE[ph].replace("{first}", first === "World" ? "The World" : "The crew"))}${ph === "Dawn" ? ` <button class="small" data-act="advanceAll">Advance all</button> <button class="small primary" data-act="dawn">Dawn upkeep</button>` : gb ? ` <button class="small primary" data-act="${gb[0]}">${gb[1]}</button>` : ""}</p><p class="faint">A summary of the r12 quick reference. The rulebook decides disputes.</p>` : ""}</div>` : "";
+    const guide = PHASE_GUIDE[ph] ? `<div class="guide ${guideOpen ? "" : "closed"}"><button class="linkish" data-act="guide" aria-expanded="${guideOpen}">${guideOpen ? "Hide" : "What happens in " + ph + "?"}</button>${guideOpen ? `<p><b>${ph}.</b> ${esc(((G() && GUIDED_GUIDE[ph]) || PHASE_GUIDE[ph]).replace("{first}", first === "World" ? "The World" : "The crew"))}${G() ? "" : ph === "Dawn" ? ` <button class="small" data-act="advanceAll">Advance all</button> <button class="small primary" data-act="dawn">Dawn upkeep</button>` : gb ? ` <button class="small primary" data-act="${gb[0]}">${gb[1]}</button>` : ""}</p><p class="faint">A summary of the r12 quick reference. The rulebook decides disputes.</p>` : ""}</div>` : "";
     return `<div class="topbar">
       <span class="title">CH 47 · ${esc(state.roomId)}</span>
       <span class="tracker">Cycle <button class="small" data-act="cycle" data-d="-1" aria-label="Cycle down">−</button><b>${state.meta.cycle}</b><button class="small" data-act="cycle" data-d="1" aria-label="Cycle up">+</button></span>
       <span class="phasestrip" role="group" aria-label="Phase">${PHASES.map((p) => `<button data-act="phase" data-phase="${p}" aria-pressed="${ph === p}" title="Set the phase to ${p}">${icon(p.toLowerCase())}<span>${p}</span></button>`).join("")}</span>
-      ${seated() ? `<button class="small" data-act="nextPhase" title="${ph === "Aftermath" ? "Start cycle " + (state.meta.cycle + 1) + " at Dawn" : "Move to " + (PHASES[PHASES.indexOf(ph) + 1] || "Dawn")}">${ph === "Aftermath" ? `Next cycle (${state.meta.cycle + 1}) →` : `Next: ${PHASES[PHASES.indexOf(ph) + 1] || "Dawn"} →`}</button>` : ""}
+      ${seated() && !G() ? `<button class="small" data-act="nextPhase" title="${ph === "Aftermath" ? "Start cycle " + (state.meta.cycle + 1) + " at Dawn" : "Move to " + (PHASES[PHASES.indexOf(ph) + 1] || "Dawn")}">${ph === "Aftermath" ? `Next cycle (${state.meta.cycle + 1}) →` : `Next: ${PHASES[PHASES.indexOf(ph) + 1] || "Dawn"} →`}</button>` : ""}
       <span style="flex:1"></span>
       ${seated() ? `<button class="small" data-act="undo" title="Reverse your own last change">Undo my last</button>
       <button class="small" data-act="spawn">Add piece</button>
@@ -252,16 +257,20 @@
         <button class="small" data-act="dawn" title="Reset uses, Drives, Steer and Stun; turn Fatigue old; raise effort; +3 Supplies each; draw 1 each; 4 Day actions each">Dawn upkeep</button>
         <button class="small" data-act="advanceAll" title="Move every live programme one position, with arrivals, in creation order">Advance all</button>
         <button class="small" data-act="clearOld" title="Aftermath step 8">Clear old Fatigue</button>
+        <button class="small" data-act="rulesToggle">Rule checks: ${G() ? "on" : "off"}</button>
         <button class="small" data-act="end">End game</button></div></details>` : '<span class="faint">Watching</span>'}
     </div>
     ${guide}
     ${lastMove()}
     <div class="row seatrow">
-      <div class="seatbox crew">${seatLine("crew")}${first === "Crew" ? '<span class="first-tag">ACTS FIRST</span>' : ""} ${tracker("crew", "score", "Score")} ${tracker("crew", "supplies", "Supplies", "supply")} ${tracker("crew", "signal", "Signal reserve")} ${tracker("crew", "dayActions", "Day actions")} ${tracker("crew", "cues", "Cues")}</div>
-      <div class="seatbox world">${seatLine("world")}${first === "World" ? '<span class="first-tag">ACTS FIRST</span>' : ""} ${tracker("world", "score", "Score")} ${tracker("world", "supplies", "Supplies", "supply")} ${tracker("world", "dayActions", "Day actions")} ${tracker("world", "responses", "Responses")} ${tracker("world", "steer", "Steer used")}</div>
+      <div class="seatbox crew ${turnCls("crew")}">${seatLine("crew")}${turnTag("crew")}${pendingTag("crew")}${first === "Crew" ? '<span class="first-tag">ACTS FIRST</span>' : ""} ${tracker("crew", "score", "Score")} ${tracker("crew", "supplies", "Supplies", "supply")} ${tracker("crew", "signal", "Signal reserve")} ${tracker("crew", "dayActions", "Day actions")} ${tracker("crew", "cues", "Cues")}</div>
+      <div class="seatbox world ${turnCls("world")}">${seatLine("world")}${turnTag("world")}${pendingTag("world")}${first === "World" ? '<span class="first-tag">ACTS FIRST</span>' : ""} ${tracker("world", "score", "Score")} ${tracker("world", "supplies", "Supplies", "supply")} ${tracker("world", "dayActions", "Day actions")} ${tracker("world", "responses", "Responses")} ${tracker("world", "steer", "Steer used")}</div>
     </div>`;
   }
   const seated = () => me.seat === "crew" || me.seat === "world";
+  const turnCls = (k) => (state.rules?.day?.turn === k && state.meta.phase === "Day" ? "on-turn" : "");
+  const turnTag = (k) => (turnCls(k) ? '<span class="first-tag on">ON TURN</span>' : "");
+  const pendingTag = (k) => { const n = (state.rules?.pending?.[k] || []).reduce((t, x) => t + x.n, 0); return n ? `<span class="first-tag" title="${esc((state.rules.pending[k] || []).map((x) => x.why).join("; "))}">+${n} RECORDED</span>` : ""; };
   function lastMove() {
     const e = [...feed].reverse().find((x) => x.seat !== me.seat && (x.seat === "crew" || x.seat === "world"));
     if (!e) return "";
@@ -305,6 +314,7 @@
   function setupPanel() {
     return `<section class="section" style="max-width:640px"><h2>Set up a game</h2>
       <p class="soft">This deals the opening board from the playtest rules: five shuffled minor programmes at I, II, III, I, II with their arrivals; 13 more in the public queue and 12 put away; The Archivist at the second programme; H14 Loading-Door Rota and all six friends at the crew's home; 5 Supplies each, 2 signal reserve, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
+      <label><input type="checkbox" id="rules" checked> Rule checks: the table runs each phase step by step and refuses moves that break a rule (you can force one; it is logged)</label><br>
       <label><input type="checkbox" id="faceup"> Playtest variant: face-up station personnel</label>
       <p><button class="primary" data-act="setup">Deal the opening board</button></p>
       <p class="faint">Both players should be seated first. Either player can deal.</p></section>`;
@@ -438,6 +448,7 @@
   }
   function helpHtml() {
     return `<div class="help"><h4>Moving things</h4><ul><li>Drag any card, programme or token onto a zone.</li><li>Or click a piece to select it, then click any outlined zone to send it there (works on phones and tablets).</li><li>Your hand stays docked at the bottom of the screen. Fold it away with its header.</li><li>Hover over any piece or queued programme to read the whole card without selecting it.</li><li><b>Next</b> beside the phase strip moves to the next phase, and from Aftermath to the next cycle's Dawn.</li><li>At Dusk and Night the <b>Tonight</b> panel shows the job the crew picked, the cues and World responses left, the stage being faced and a Depart button once Securing is cleared. The suggested points come from the panel; check them against the Aftermath cap.</li><li>Pieces the other player just changed carry a “just now” tag until the next move. The line under the top bar repeats their last action.</li><li>Selected pieces show their full text and controls in the Selected tab.</li></ul>
+      <h4>Rule checks</h4><ul><li>With rule checks on, the panel under the top bar runs each phase step by step: Dawn steps, Day actions with their costs, Dusk discards and the commitment, each Night attempt (declare, World intervention, Reply, allocation, check) and the Aftermath scoring.</li><li>The table refuses a move that breaks a rule and says why. If a card or ruling allows it, choose <b>Do it anyway</b>: the move goes through and the log marks it as an override.</li><li>Card effects written as text are entered by the players: the World says what an intervention adds, raises, suppresses or prevents, and the crew says what a Reply does.</li><li>Turn rule checks off in Bookkeeping to get a free table.</li></ul>
       <h4>Hidden information</h4><ul><li>Your hand and your face-down pieces are visible only to you. Drop a hand card on a programme's Plans zone to prepare it face down.</li><li>“Reveal” shows a face-down piece's identity to both players while it stays face down (Notes, Look In).</li><li>Decks are hidden; discards are public.</li></ul>
       <h4>Reading a programme</h4><ul><li>The strip of numerals is the dial. The outlined cell is where it is now; a heavy top edge means tight; the underlined cell is the Hold.</li><li>Each stage offers route A or B. Chips side by side are all required: ${chip("Wiring", 2)}${chip("Privacy", 1)} means Wiring 2 and Privacy 1.</li><li>${icon("hard")} marks the hard route, which stays open when tight. ${icon("tight")} marks the route that closes while tight.</li><li>“Party brings” adds up everything in the visitors zone. It ignores effort and the leader, assistant and external-source limits, so treat it as a reading aid.</li></ul>
       <h4>Helpers, not rules</h4><ul><li>Dawn upkeep, Advance all and the dial ▶ button do the bookkeeping the rules describe. They never stop you from doing anything else, and Undo reverses your last change.</li><li>Room limits are shown (for example 3/4) but not enforced.</li><li>Use Depart on a programme when it is Secured, Salvaged, concluded or bumped. This records the outcome for the playtest.</li></ul>
@@ -521,6 +532,323 @@
         <p class="faint" style="font-size:11px">Points are suggested from the panel: Secure points plus 1 if a seal is on it; World points minus 1 if its Hold was paid. They are added to the scores now. Set them to 0 if you'll pay them by hand (for example, under the Aftermath cap of 4). Survivors go to standby, helpers and temporary holdings vanish, Plans become unbound and visitors go home.</p>
         <button class="small primary" data-act="depart" data-pid="${p.pid}">Depart</button></fieldset>`;
     return h;
+  }
+
+  // ---------- guided play: the rule-checked steps of each phase ----------
+  const G = () => state.rules; // null on a free table
+  const seated2 = () => me.seat === "crew" || me.seat === "world";
+  const gbtn = (label, action, cls = "") => `<button class="small ${cls}" data-act="g" data-g="${esc(JSON.stringify(action))}">${label}</button>`;
+  const dlgBtn = (label, key, extra = {}, cls = "") => `<button class="small ${cls}" data-act="gd" data-gd="${esc(key)}" data-x="${esc(JSON.stringify(extra))}">${label}</button>`;
+  const step = (isDone, label, btns = "") => `<li class="step ${isDone ? "done" : ""}"><span class="step-mark">${isDone ? icon("used") : "○"}</span><span class="step-label">${label}</span>${isDone ? "" : btns}</li>`;
+  const piecesWhere = (f) => Object.values(state.pieces).filter((p) => p && !p.hidden && f(p));
+  const typeOf = (p) => (p?.kind === "card" ? DATA.deckCards[p.ref]?.type || "" : "");
+  const progOfZone = (z) => (/^p:([^:]+):/.exec(z || "") || [])[1];
+  function clientCaps(p) {
+    if (!p || p.hidden) return {};
+    if (p.kind === "friend") return parseCaps(info(p)?.caps);
+    if (p.kind === "helper") { const h = DATA.holdings[p.ref]; return h?.owner === "crew" ? parseCaps(p.cap || h.helperText) : {}; }
+    if (p.kind === "card") { const c = DATA.deckCards[p.ref]; if (c?.type === "Tool") return parseCaps((c.text.match(/^Tool\.\s*([^.]*)/) || [])[1]); if (/Reply/.test(c?.type || "")) return parseCaps((c.text.match(/External ([^.;]*)/) || [])[1]); }
+    return {};
+  }
+  const capOpts = (caps, sel) => `<option value="">nothing</option>${Object.entries(caps).map(([k, v]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${k} ${v}</option>`).join("")}`;
+  const ALL_CAPS = ["Wiring", "Privacy", "Voice", "Hands", "Memory", "Signal"];
+  const clauseChips = (cl) => cl.map((c) => chip(c.cap, c.need)).join("") || '<span class="faint">no clauses</span>';
+
+  function guidedPanel() {
+    const r = G();
+    if (!r || state.meta.phase === "Setup" || state.meta.ended) return "";
+    const ph = state.meta.phase;
+    const body = { Dawn: dawnSteps, Day: daySteps, Dusk: duskSteps, Night: nightSteps, Aftermath: aftermathSteps }[ph]?.(r) || "";
+    return `<section class="section now-panel"><h2>${icon(ph.toLowerCase())} ${ph} · cycle ${state.meta.cycle} <span class="faint">rule checks on: the table refuses moves that break a rule, and you can force one (it is logged)</span></h2>${body}</section>`;
+  }
+  function dawnSteps(r) {
+    const d = r.dawn || {};
+    const boardN = zoneArr("board").length, q = zoneArr("queue");
+    const refilled = d.advanced && (boardN >= 5 || !q.length);
+    const can = seated2();
+    const refillBtns = me.seat === "world" ? q.slice(0, 2).map((pid) => gbtn(`Bring in ${esc(DATA.programmes[P(pid).ref].name)}`, { type: "dawnRefill", pid })).join(" ") : '<span class="faint">The World chooses.</span>';
+    return `<ol class="steps">
+      ${step(d.advanced, state.meta.cycle === 1 ? "First Dawn: the opening board stays in place" : "Advance each survivor one position (stops at its final panel)", can ? gbtn("Advance survivors", { type: "dawnAdvance" }, "primary") : "")}
+      ${step(refilled, `Refill to five from the first two queued programmes (${boardN} on the board)`, d.advanced ? refillBtns : "")}
+      ${step(d.arrived, "Resolve arrivals in creation order", can && refilled ? gbtn("Resolve arrivals", { type: "dawnArrivals" }, "primary") : "")}
+      ${zoneArr("standby").length ? `<li class="step note"><span class="step-mark">·</span><span class="step-label">Recovery: the World may place its ${zoneArr("standby").length} standby piece(s) by dragging them. Unbound Plans can be placed face down.</span></li>` : ""}
+      ${step(d.upkeep, "Upkeep and income: resets, Fatigue turns old, effort, +3 Supplies, draw 1, 4 Day actions", can && d.arrived ? gbtn("Run upkeep and start the Day", { type: "dawnUpkeep" }, "primary") : "")}
+    </ol>`;
+  }
+  const DAY_ACTS = [
+    { act: "supplies", label: "Take 2 Supplies", seat: "both" },
+    { act: "draw", label: "Draw a card", seat: "both" },
+    { act: "prepare", label: "Prepare a Plan…", seat: "both" },
+    { act: "reclaim", label: "Reclaim a Plan…", seat: "both" },
+    { act: "dayPlan", label: "Play a Day Plan…", seat: "both" },
+    { act: "deploy", label: "Deploy…", seat: "both" },
+    { act: "hire", label: "Hire…", seat: "both" },
+    { act: "lookIn", label: "Look In…", seat: "crew" },
+    { act: "tune", label: "Tune…", seat: "crew" },
+    { act: "rest", label: "Rest…", seat: "crew" },
+    { act: "callOff", label: "Call Off…", seat: "crew" },
+    { act: "steer", label: "Steer…", seat: "world" },
+    { act: "introduce", label: "Introduce…", seat: "world" },
+    { act: "reroute", label: "Reroute…", seat: "world" },
+    { act: "contain", label: "Contain…", seat: "world" },
+    { act: "demobilise", label: "Demobilise…", seat: "world" },
+    { act: "recruit", label: "Recruit…", seat: "world" },
+    { act: "seal", label: "Seal…", seat: "world" },
+  ];
+  function daySteps(r) {
+    const turn = r.day?.turn;
+    if (!turn) return '<p class="soft">The Day has no turn order yet.</p>';
+    const left = state.players[turn].dayActions;
+    const mine = turn === me.seat;
+    const notesBtn = me.seat === "crew" && zoneArr("board").some((pid) => P(pid).counters?.notes) ? dlgBtn("Spend Notes…", "notes") : "";
+    const head = `<p class="turnline"><span class="turn-tag ${turn}">${icon(turn)} ${turn === "crew" ? "The crew" : "The World"}'s turn</span> ${left} Day action${left === 1 ? "" : "s"} left${r.day.passes ? " · the other seat just passed: one more pass ends the Day" : ""}</p>`;
+    if (!mine) return `${head}<p class="soft">${seated2() ? `Waiting for ${turn === "crew" ? "the crew" : "the World"}.` : ""} ${notesBtn}</p>`;
+    const acts = DAY_ACTS.filter((x) => x.seat === "both" || x.seat === me.seat).map((x) => (["supplies", "draw"].includes(x.act) ? gbtn(x.label, { type: "dayAct", act: x.act }) : dlgBtn(x.label, "day", { act: x.act }))).join(" ");
+    return `${head}<div class="actbar">${left ? acts : '<span class="soft">No Day actions left: you must pass.</span>'} ${gbtn("Pass", { type: "dayPass" }, "primary")} ${notesBtn}</div>`;
+  }
+  function duskSteps(r) {
+    const n = r.night;
+    const over = (k) => zoneArr(`hand:${k}`).length > 7;
+    const chosen = r.dusk?.chosen || [];
+    const discardLine = ["crew", "world"].map((k) => over(k) ? (chosen.includes(k) ? `${cap(k)} has chosen` : k === me.seat ? dlgBtn(`Discard down to 7 (${zoneArr(`hand:${k}`).length} in hand)…`, "discard", {}, "primary") : `${cap(k)} is choosing`) : "").filter(Boolean).join(" · ");
+    const committed = n?.target ? `Committed to <b>${esc(nameOf(P(n.target)))}</b> with ${n.party.map((pid) => esc(nameOf(P(pid)))).join(", ")}${n.kit.length ? `, carrying ${n.kit.map((pid) => esc(nameOf(P(pid)))).join(", ")}` : ""}` : n?.declined ? "The crew declined the Night" : "";
+    const ready = !["crew", "world"].some(over) && (n?.target || n?.declined);
+    return `<ol class="steps">
+      ${step(!["crew", "world"].some(over), "Each seat with more than 7 cards discards down to 7, together", discardLine)}
+      ${step(!!(n?.target || n?.declined), committed || "The crew commits to one programme with 1 to 3 friends with effort and up to 2 carried items, or declines", me.seat === "crew" ? `${dlgBtn("Commit…", "commit", {}, "primary")} ${gbtn("Decline the Night", { type: "duskDecline" })}` : '<span class="faint">The crew chooses.</span>')}
+      ${step(false, `World responses tonight: ${state.players.world.responses}`, seated2() ? gbtn(n?.declined ? "Go to Aftermath" : "Begin the Night", { type: "toNight" }, ready ? "primary" : "") : "")}
+    </ol>`;
+  }
+  function nightSteps(r) {
+    const n = r.night;
+    if (!n?.target) return '<p class="soft">No job tonight.</p>';
+    const p = P(n.target); if (!p) return "";
+    const d = DATA.programmes[p.ref], c = p.counters, row = d.positions[c.dial];
+    const pips = (k, max) => `<span class="pips">${Array.from({ length: Math.max(max, k) }, (_, i) => `<span class="pip ${i < k ? "on" : ""}"></span>`).join("")}</span>`;
+    const crew = me.seat === "crew", world = me.seat === "world";
+    let h = `<div class="tonight-counters"><span><b>Cues</b> ${pips(state.players.crew.cues, 6)} <b class="mono">${state.players.crew.cues}</b></span><span><b>World responses</b> ${pips(state.players.world.responses, 3)} <b class="mono">${state.players.world.responses}</b></span>${n.transmissions ? `<span>Transmissions <b class="mono">${n.transmissions}</b></span>` : ""}</div>
+      <div class="tj-head"><h3>${esc(d.name)}</h3>${dialTrack(d, c.dial)}<span class="soft">Party: ${n.party.map((pid) => { const f = P(pid); return f ? `${esc(nameOf(f))} (${f.counters.effort || 0} effort${f.counters.fatigue ? ", fatigued" : ""})` : ""; }).join(", ")}${n.kit.length ? ` · kit: ${n.kit.map((pid) => P(pid) ? esc(nameOf(P(pid))) + (P(pid).counters?.used ? " (used)" : "") : "").join(", ")}` : ""}</span></div>`;
+    if (n.ended) return h + `<p><b>The Night is over${n.endReason ? ` (${esc(n.endReason)})` : ""}.</b></p>`;
+    const at = n.attempt;
+    if (!at) {
+      const st = STAGES[c.stage];
+      h += st ? `<div class="tj-stage"><span class="tj-label">Now facing <b>${st}</b>${row.tight ? ` <span class="live-word">${icon("tight")}TIGHT</span>` : ""}</span><div class="tj-routes">${routeHtml(p, d, row, st)}</div></div>` : "";
+      if (crew) {
+        const routes = st ? row.stages[st].map((x) => dlgBtn(`Challenge route ${x.route}…`, "challenge", { route: x.route }, "primary")).join(" ") : "";
+        h += `<div class="actbar">${routes} ${dlgBtn("Work an anchor…", "anchor")} ${dlgBtn("Regroup…", "regroup")} ${dlgBtn("Look In…", "nlook")} ${dlgBtn("Withdraw…", "withdraw")}</div>`;
+      } else h += '<p class="soft">The crew acts on each cue.</p>';
+      return h;
+    }
+    const steps = ["Declare", "World intervention", "Crew Reply", "Allocate", "Check"];
+    const idx = { intervene: 1, reply: 2, allocate: 3, check: 4 }[at.step];
+    const what = at.kind === "stage" ? `${at.stage} route ${at.route}` : `the anchor on ${esc(nameOf(P(at.figure)))}`;
+    h += `<div class="attempt"><div class="attempt-head">Attempt on <b>${what}</b>, led by <b>${esc(nameOf(P(at.leader)))}</b> · needs ${clauseChips(at.clauses)}${at.intervention ? ` <span class="faint">· World: ${esc(at.intervention.desc || "intervened")}${at.intervention.cancelled ? " (cancelled)" : ""}${at.intervention.prevent ? " · Prevent" : ""}${at.intervention.negate ? " · Negate" : ""}</span>` : ""}${at.suppress?.length ? ` <span class="faint">· suppressed: ${at.suppress.map((x) => `${esc(nameOf(P(x.pid)))} ${x.cap}`).join(", ")}</span>` : ""}</div>
+      <ol class="attempt-steps">${steps.map((s, i) => `<li class="${i < idx ? "done" : i === idx ? "now" : ""}">${s}</li>`).join("")}</ol>`;
+    if (at.step === "intervene") h += world ? `<div class="actbar">${dlgBtn("Intervene…", "intervene", {}, "primary")} ${gbtn("No intervention", { type: "nightNoIntervene" })}</div>` : '<p class="soft">Waiting for the World to intervene or pass.</p>';
+    if (at.step === "reply") h += crew ? `<div class="actbar">${dlgBtn("Play a Reply…", "reply")} ${gbtn("No Reply", { type: "nightNoReply" }, "primary")}</div>` : '<p class="soft">Waiting for the crew to Reply or pass.</p>';
+    if (at.step === "allocate") h += crew ? `<div class="actbar">${dlgBtn("Allocate and pay…", "allocate", {}, "primary")}</div>` : '<p class="soft">The crew is allocating.</p>';
+    if (at.step === "check") {
+      const gaps = at.result.gaps;
+      h += `<p>${gaps.length ? `Gaps: ${gaps.map((g) => `${g.cap} ${g.have}/${g.need}`).join(", ")}` : "<b>Every clause is met.</b>"}</p>`;
+      if (crew) h += `<div class="actbar">${gaps.length ? `${at.kind === "stage" ? gbtn(`Concede ${gaps.length} (World records ${gaps.length}; the job becomes Salvaging)`, { type: "nightResolve", concede: true }) : ""} ${gbtn("Fail the attempt", { type: "nightResolve", concede: false }, "primary")}` : gbtn(at.kind === "stage" ? `Clear ${at.stage}` : "Work the anchor", { type: "nightResolve" }, "primary")}</div>`;
+    }
+    return h + "</div>";
+  }
+  function aftermathSteps(r) {
+    const a = r.aftermath;
+    if (!a) return r.aftermathDone ? '<p class="soft">Aftermath is done.</p>' : "";
+    const line = (t) => `<li>${t}</li>`;
+    const items = [];
+    items.push(line(a.secure ? `<b>${esc(a.secure.name)}</b>: ${a.secure.outcome}${a.secure.outcome === "Secured" ? ` · crew ${a.secure.points}${a.secure.seals ? ` (incl. ${a.secure.seals} for seals)` : ""}${a.secure.reward && a.secure.reward !== "none." ? ` · ${esc(a.secure.reward)}` : ""}` : " · no crew points"}` : "No job finished tonight."));
+    items.push(line(a.conclusions.length ? `Concluding (at final position): ${a.conclusions.map((c) => `${esc(c.name)} ${c.points}`).join(", ")}` : "No programme concludes."));
+    if (a.holds.length) items.push(line(`Holds due: ${a.holds.map((c) => esc(c.name)).join(", ")}`));
+    items.push(line(`Paid to the World (conclusions first, then Holds, cap 4): <b>${a.paid.reduce((t, x) => t + x.paid, 0)}</b>${a.paid.some((x) => x.paid < x.points) ? " (some unpaid at the cap)" : ""}`));
+    if (a.recorded.crew || a.recorded.world) items.push(line(`Recorded earlier tonight: crew ${a.recorded.crew}, World ${a.recorded.world} (concessions, overrun and other points)`));
+    items.push(line(`<b>Award: crew +${a.award.crew}, World +${a.award.world}</b> → ${state.players.crew.score + a.award.crew}–${state.players.world.score + a.award.world}${state.players.crew.score + a.award.crew >= 10 || state.players.world.score + a.award.world >= 10 || state.meta.cycle >= 10 ? ' <span class="live-word">GAME ENDS</span>' : ""}`));
+    let pick = "";
+    if (a.excess) pick = me.seat === "world" ? `<p>More than five programmes remain: choose <b>${a.excess}</b> to Bump (no points or rewards).</p><div class="bump-pick">${zoneArr("board").map((pid) => `<label><input type="checkbox" class="bump" value="${pid}"> ${esc(nameOf(P(pid)))}</label>`).join("")}</div>` : `<p class="soft">More than five programmes remain: the World chooses ${a.excess} to Bump.</p>`;
+    const can = a.excess ? me.seat === "world" : seated2();
+    return `<ul class="aftermath">${items.join("")}</ul>${pick}${can ? `<div class="actbar"><button class="small primary" data-act="runAftermath">Run Aftermath</button></div>` : ""}`;
+  }
+
+  // ----- dialogs for guided steps -----
+  function formDialog(title, inner, collect, opts = {}) {
+    const dlg = document.createElement("dialog");
+    dlg.className = "gdlg";
+    dlg.innerHTML = `<form method="dialog"><h3>${title}</h3>${inner}<div class="buttons"><button value="cancel">Cancel</button><button class="primary" value="ok">${opts.ok || "Do it"}</button></div></form>`;
+    document.body.appendChild(dlg);
+    opts.wire?.(dlg);
+    dlg.addEventListener("close", () => { if (dlg.returnValue === "ok") { const a = collect(dlg); if (a) send(a); } dlg.remove(); });
+    dlg.showModal();
+    return dlg;
+  }
+  const sel = (id, label, options, extra = "") => `<label>${label} <select id="${id}" ${extra}>${options}</select></label>`;
+  const opt = (v, l, s2) => `<option value="${esc(v)}" ${s2 ? "selected" : ""}>${esc(l)}</option>`;
+  const pieceOpts = (list, blank) => (blank ? opt("", blank) : "") + list.map((p) => opt(p.pid, `${nameOf(p)}${p.zone ? " · " + zoneLabel(p.zone) : ""}`)).join("");
+  const priceField = (printed) => `<label>Price <input id="g-price" type="number" min="0" max="20" placeholder="${printed ?? "printed"}"><span class="faint" style="font-size:11px">Leave blank for the printed price. Enter a Cheap or Costly price here.</span></label>`;
+  const val = (dlg, id) => $(`#${id}`, dlg)?.value;
+  const withPrice = (dlg, a) => { const v = val(dlg, "g-price"); if (v !== "" && v != null) a.price = +v; return a; };
+  const myHand = (f) => zoneArr(`hand:${me.seat}`).map(P).filter((p) => p && !p.hidden && f(p));
+  const boardProgs = (f = () => true) => zoneArr("board").map(P).filter((p) => p && f(p));
+  const textBox = (id) => `<div class="g-text" id="${id}"></div>`;
+  const showText = (dlg, selId, boxId) => { const s2 = $(`#${selId}`, dlg), box = $(`#${boxId}`, dlg); const f = () => { const p = P(s2.value); box.innerHTML = p && !p.hidden ? richText(pieceText(p)) : ""; }; s2.addEventListener("change", f); f(); };
+  function openGuided(key, x) {
+    const party = (state.rules?.night?.party || []).map(P).filter(Boolean);
+    const target = state.rules?.night?.target;
+    if (key === "day") return dayDialog(x.act);
+    if (key === "notes") {
+      const hidden = Object.values(state.pieces).filter((p) => p && (p.hidden || (!p.faceUp && !p.revealed)) && progOfZone(p.zone) && P(progOfZone(p.zone))?.counters?.notes);
+      return formDialog("Spend 1 Notes to reveal", sel("g-t", "Hidden piece or prepared Plan", pieceOpts(hidden)), (d) => ({ type: "spendNotes", target: val(d, "g-t") }));
+    }
+    if (key === "discard") {
+      const hand = zoneArr(`hand:${me.seat}`).map(P).filter(Boolean);
+      const k = hand.length - 7;
+      return formDialog(`Discard ${k} card${k === 1 ? "" : "s"}`, `<p class="soft">Your choice stays hidden until both seats have chosen.</p>${hand.map((p) => `<label class="chk"><input type="checkbox" class="g-dis" value="${p.pid}"> ${esc(nameOf(p))}</label>`).join("")}`, (d) => ({ type: "duskDiscard", cards: [...d.querySelectorAll(".g-dis:checked")].map((i) => i.value) }));
+    }
+    if (key === "commit") {
+      const friends = zoneArr("home:friends").map(P).filter(Boolean);
+      const kit = [...zoneArr("home:tools"), ...zoneArr("home:helpers")].map(P).filter(Boolean);
+      return formDialog("Commit to tonight's job", `${sel("g-prog", "Programme", boardProgs().map((p) => opt(p.pid, nameOf(p))).join(""))}
+        <fieldset><legend>1 to 3 friends with effort</legend>${friends.map((f) => `<label class="chk"><input type="checkbox" class="g-f" value="${f.pid}" ${(f.counters.effort || 0) < 1 ? "disabled" : ""}> ${esc(nameOf(f))} · ${capChips(info(f)?.caps)} · ${f.counters.effort || 0} effort${f.counters.fatigue ? " · fatigued" : ""}</label>`).join("")}</fieldset>
+        <fieldset><legend>Up to 2 carried items</legend>${kit.map((k) => `<label class="chk"><input type="checkbox" class="g-k" value="${k.pid}"> ${esc(nameOf(k))} · ${Object.entries(clientCaps(k)).map(([c, v]) => chip(c, v)).join(" or ")}</label>`).join("") || '<p class="faint">No deployed tools or waiting helpers.</p>'}</fieldset>`,
+        (d) => ({ type: "duskCommit", pid: val(d, "g-prog"), friends: [...d.querySelectorAll(".g-f:checked")].map((i) => i.value), kit: [...d.querySelectorAll(".g-k:checked")].map((i) => i.value) }), { ok: "Commit" });
+    }
+    const leaderSel = () => sel("g-leader", "Leader (reserves 1 effort)", party.map((f) => opt(f.pid, `${nameOf(f)} · ${Object.entries(clientCaps(f)).map(([c, v]) => c + " " + v).join(", ")} · ${f.counters.effort || 0} effort`)).join(""));
+    if (key === "challenge") return formDialog(`Challenge route ${x.route}`, `<p>Spends 1 cue.</p>${leaderSel()}`, (d) => ({ type: "nightChallenge", route: x.route, leader: val(d, "g-leader") }));
+    if (key === "anchor") {
+      const figs = [...zoneArr(`p:${target}:power`), ...zoneArr(`p:${target}:support`)].map(P).filter((q) => q && !q.hidden && (q.faceUp || q.revealed) && (q.kind === "specialist" || q.kind === "power" || typeOf(q) === "Power"));
+      return formDialog("Work an anchor", `<p>Spends 1 cue and advances no stage. A gap always fails.</p>${sel("g-fig", "Face-up power or specialist here", pieceOpts(figs))}${textBox("g-ft")}${leaderSel()}`, (d) => ({ type: "nightAnchor", figure: val(d, "g-fig"), leader: val(d, "g-leader") }), { wire: (d) => { const s2 = $("#g-fig", d), b = $("#g-ft", d); const f = () => { const q = P(s2.value); const a = q && (q.kind === "specialist" ? DATA.specialists[q.ref]?.anchor : DATA.powers[q.ref]?.anchor); b.innerHTML = a ? `Anchor: ${reqChips(a)}` : ""; }; s2.onchange = f; f(); } });
+    }
+    if (key === "regroup") return formDialog("Regroup", `<p>Spends 1 cue. A committed friend gains 1 effort, up to 2 (1 if fatigued).</p>${sel("g-f", "Friend", pieceOpts(party))}`, (d) => ({ type: "nightRegroup", friend: val(d, "g-f") }));
+    if (key === "withdraw") return formDialog("Withdraw", `<p>One party member takes new Fatigue and the Night ends.</p>${sel("g-f", "Friend", pieceOpts(party))}`, (d) => ({ type: "nightWithdraw", friend: val(d, "g-f") }));
+    if (key === "nlook") return lookInDialog(true);
+    if (key === "intervene") return interveneDialog();
+    if (key === "reply") {
+      const cards = [...myHand((p) => /Reply/.test(typeOf(p))), ...zoneArr(`p:${target}:plans`).map(P).filter((p) => p && !p.hidden && p.owner === "crew" && /Reply/.test(typeOf(p)))];
+      return formDialog("Play a Reply", `${sel("g-card", "Reply (from hand pays its price; prepared here is free)", pieceOpts(cards))}${textBox("g-ct")}
+        <label class="chk"><input type="checkbox" id="g-contrib"> It makes a contribution (uses the external slot)</label>
+        <label class="chk"><input type="checkbox" id="g-cancel"> It cancels the World's intervention</label>${changeRows()}
+        <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
+        (d) => withPrice(d, { type: "nightReply", card: val(d, "g-card"), contribution: $("#g-contrib", d).checked, cancel: $("#g-cancel", d).checked, changes: readChanges(d), note: val(d, "g-note") }), { wire: (d) => showText(d, "g-card", "g-ct") });
+    }
+    if (key === "allocate") return allocateDialog();
+  }
+  const changeRows = () => `<fieldset><legend>Route changes</legend>${[0, 1].map((i) => `<div class="g-row"><select id="g-op${i}"><option value="">no change</option><option value="add">add</option><option value="raise">raise</option></select><select id="g-cap${i}">${ALL_CAPS.map((c) => opt(c, c)).join("")}</select><select id="g-by${i}"><option>1</option><option>2</option></select></div>`).join("")}</fieldset>`;
+  const readChanges = (d) => [0, 1].map((i) => ({ op: val(d, `g-op${i}`), cap: val(d, `g-cap${i}`), by: +val(d, `g-by${i}`) })).filter((c) => c.op);
+  function lookInDialog(night) {
+    const friends = Object.values(state.pieces).filter((p) => p?.kind === "friend" && (p.counters.effort || 0) >= 1);
+    const progs = night ? [P(state.rules.night.target)] : boardProgs();
+    const hidden = Object.values(state.pieces).filter((p) => p && (p.hidden || (!p.faceUp && !p.revealed)) && progOfZone(p.zone));
+    return formDialog("Look In", `<p>${night ? "Spends 1 cue. " : ""}Spend 1 effort from any friend (even one at home): +1 Notes at the programme (cap 2), or reveal a face-down figure or Plan there.</p>
+      ${sel("g-f", "Friend", pieceOpts(friends))}${sel("g-prog", "Programme", progs.map((p) => opt(p.pid, nameOf(p))).join(""))}
+      ${sel("g-mode", "Mode", opt("notes", "Gain 1 Notes") + opt("reveal", "Reveal a hidden piece"))}${sel("g-t", "Piece to reveal", pieceOpts(hidden, "(none)"))}`,
+      (d) => night ? { type: "nightLookIn", friend: val(d, "g-f"), mode: val(d, "g-mode"), target: val(d, "g-t") } : { type: "dayAct", act: "lookIn", friend: val(d, "g-f"), pid: val(d, "g-prog"), mode: val(d, "g-mode"), target: val(d, "g-t") });
+  }
+  function interveneDialog() {
+    const n = state.rules.night, t = n.target;
+    const local = [...zoneArr(`p:${t}:power`), ...zoneArr(`p:${t}:support`)].map(P).filter((q) => q && q.owner === "world" && !q.counters?.used);
+    const plans = zoneArr(`p:${t}:plans`).map(P).filter((q) => q && q.owner === "world");
+    const hand = n.handPlanUsed ? [] : myHand((p) => /Night Plan/.test(typeOf(p)));
+    const party = [...n.party, ...n.kit].map(P).filter(Boolean);
+    return formDialog("World intervention (1 response)", `${sel("g-src", "Source", `${opt("", "(no source: describe it below)")}${local.length ? `<optgroup label="Pieces here">${pieceOpts(local)}</optgroup>` : ""}${plans.length ? `<optgroup label="Prepared here (free)">${pieceOpts(plans)}</optgroup>` : ""}${hand.length ? `<optgroup label="From hand (Costly 1, once per Night)">${pieceOpts(hand)}</optgroup>` : ""}`)}${textBox("g-st")}
+      ${sel("g-mode", "Power payment", opt("safe", "Safe: 2 Supplies") + opt("overdrive", "Overdrive: 1 Supply and 1 Strain (Strain 0 or 1)"))}
+      ${changeRows()}
+      <label class="chk"><input type="checkbox" id="g-prevent"> Prevent the attempt</label><label class="chk"><input type="checkbox" id="g-negate"> Negate after allocation</label>
+      <div class="g-row">${sel("g-sup", "Suppress", pieceOpts(party, "(nobody)"))}${sel("g-supcap", "capability", ALL_CAPS.map((c) => opt(c, c)).join(""))}</div>
+      ${sel("g-block", "Block the assistant from supplying", opt("", "(no block)") + ALL_CAPS.map((c) => opt(c, c)).join(""))}
+      <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
+      (d) => {
+        const a = { type: "nightIntervene", source: val(d, "g-src") || null, mode: val(d, "g-mode"), changes: readChanges(d), prevent: $("#g-prevent", d).checked, negate: $("#g-negate", d).checked, note: val(d, "g-note"), blockAssist: val(d, "g-block") || null };
+        if (val(d, "g-sup")) a.suppress = [{ pid: val(d, "g-sup"), cap: val(d, "g-supcap") }];
+        return withPrice(d, a);
+      }, { wire: (d) => showText(d, "g-src", "g-st") });
+  }
+  function allocateDialog() {
+    const n = state.rules.night, at = n.attempt;
+    const leader = P(at.leader);
+    const others = n.party.filter((pid) => pid !== at.leader).map(P).filter((f) => f && (f.counters.effort || 0) >= 1 && !f.counters.stun);
+    const ext = n.kit.map(P).filter((k) => k && !k.counters?.used);
+    if (at.reply?.contribution && P(at.reply.card)) ext.splice(0, ext.length, P(at.reply.card));
+    const onRoute = (caps) => Object.fromEntries(Object.entries(caps).filter(([k]) => at.clauses.some((c) => c.cap === k)));
+    const dlg = formDialog("Allocate and pay", `<p>Needs ${clauseChips(at.clauses)}. The leader spends 1 effort even if contributing nothing. Each source supplies one capability.</p>
+      <div class="g-row"><span class="g-lab">Leader: ${esc(nameOf(leader))}</span><select id="g-lc">${capOpts(onRoute(clientCaps(leader)))}</select></div>
+      <div class="g-row"><span class="g-lab">Assistant</span><select id="g-as">${pieceOpts(others, "(none)")}</select><select id="g-ac"></select></div>
+      <div class="g-row"><span class="g-lab">External source</span><select id="g-ex">${pieceOpts(ext, "(none)")}</select><select id="g-ec"></select></div>
+      ${sel("g-boost", "Boost (at most one)", opt("", "none") + opt("fatigue:leader", "Leader pushes: new Fatigue, +1") + opt("fatigue:assistant", "Assistant pushes: new Fatigue, +1") + opt("signal:leader", "1 signal reserve: +1 to the leader's Signal") + opt("signal:assistant", "1 signal reserve: +1 to the assistant's Signal"))}
+      <div class="g-preview" id="g-prev"></div>`,
+      (d) => {
+        const contrib = [];
+        if (val(d, "g-lc")) contrib.push({ source: leader.pid, cap: val(d, "g-lc") });
+        if (val(d, "g-as") && val(d, "g-ac")) contrib.push({ source: val(d, "g-as"), cap: val(d, "g-ac") });
+        if (val(d, "g-ex") && val(d, "g-ec")) contrib.push({ source: val(d, "g-ex"), cap: val(d, "g-ec") });
+        const a = { type: "nightAllocate", contrib, assistant: val(d, "g-as") || null };
+        const b = val(d, "g-boost");
+        if (b) { const [kind, who] = b.split(":"); a.boost = { kind, friend: who === "leader" ? leader.pid : val(d, "g-as") }; }
+        return a;
+      }, { ok: "Allocate and pay", wire: (d) => {
+        const fill = (srcId, capId) => { const p = P(val(d, srcId)); $(`#${capId}`, d).innerHTML = p ? capOpts(onRoute(clientCaps(p))) : ""; };
+        const preview = () => {
+          const tot = {};
+          const add = (pid, capName, bonus) => { if (!pid || !capName) return; const p = P(pid); let v = clientCaps(p)[capName] || 0; if (at.suppress?.some((x) => x.pid === pid && x.cap === capName)) v = 0; tot[capName] = (tot[capName] || 0) + v + bonus; };
+          const b = val(d, "g-boost") || "";
+          add(leader.pid, val(d, "g-lc"), b.endsWith(":leader") ? 1 : 0);
+          add(val(d, "g-as"), val(d, "g-ac"), b.endsWith(":assistant") ? 1 : 0);
+          add(val(d, "g-ex"), val(d, "g-ec"), 0);
+          $("#g-prev", d).innerHTML = at.clauses.map((c) => `<span class="${(tot[c.cap] || 0) >= c.need ? "met" : "gap"}">${chip(c.cap, c.need)} ${tot[c.cap] || 0}/${c.need} ${(tot[c.cap] || 0) >= c.need ? "met" : "gap"}</span>`).join(" ");
+        };
+        $("#g-as", d).onchange = () => { fill("g-as", "g-ac"); preview(); };
+        $("#g-ex", d).onchange = () => { fill("g-ex", "g-ec"); preview(); };
+        for (const id of ["g-lc", "g-ac", "g-ec", "g-boost"]) $(`#${id}`, d).addEventListener("change", preview);
+        fill("g-as", "g-ac"); fill("g-ex", "g-ec"); preview();
+      } });
+    return dlg;
+  }
+  function dayDialog(act) {
+    const seat = me.seat;
+    const hand = (f) => myHand(f);
+    const progSel = (f) => sel("g-prog", "Programme", boardProgs(f).map((p) => opt(p.pid, `${nameOf(p)} · ${DATA.programmes[p.ref].positions[p.counters.dial].pos}`)).join(""));
+    const D = (title, inner, collect, opts) => formDialog(title, `<p class="soft">Spends 1 Day action.</p>${inner}`, (d) => { const a = collect(d); return a && { type: "dayAct", act, ...a }; }, opts);
+    const friends = Object.values(state.pieces).filter((p) => p?.kind === "friend");
+    switch (act) {
+      case "prepare": return D("Prepare a Night Plan", `${sel("g-card", "Plan", pieceOpts(hand((p) => /Night Plan/.test(typeOf(p)))))}${textBox("g-ct")}${progSel()}${priceField()}<p class="faint">It goes face down with a numbered marker. Its seat, place and price are public. Limit 3 prepared, unbound included.</p>`, (d) => withPrice(d, { card: val(d, "g-card"), pid: val(d, "g-prog") }), { wire: (d) => showText(d, "g-card", "g-ct") });
+      case "reclaim": return D("Reclaim a prepared Plan", sel("g-card", "Plan", pieceOpts(Object.values(state.pieces).filter((p) => p && !p.hidden && p.owner === seat && p.kind === "card" && (/:plans$/.test(p.zone) || p.zone === `unbound:${seat}`)))), (d) => ({ card: val(d, "g-card") }));
+      case "dayPlan": return D("Play a Day Plan", `${sel("g-card", "Day Plan", pieceOpts(hand((p) => typeOf(p) === "Day Plan")))}${textBox("g-ct")}${priceField()}<p class="faint">The table pays and discards it. Carry out its text by hand.</p>`, (d) => withPrice(d, { card: val(d, "g-card") }), { wire: (d) => showText(d, "g-card", "g-ct") });
+      case "deploy": {
+        const figs = Object.values(state.pieces).filter((p) => p && !p.hidden && progOfZone(p.zone) && (p.faceUp || p.revealed) && ["power", "specialist"].includes(p.kind));
+        return D("Deploy", `${sel("g-card", "Card", pieceOpts(hand((p) => ["Tool", "Power", "Attachment"].includes(typeOf(p)))))}${textBox("g-ct")}${progSel()}${sel("g-host", "Host (attachments on a figure)", pieceOpts(figs, "(none)"))}${priceField()}<p class="faint">Tools go to the crew's home; powers to an empty power slot; attachments to their host.</p>`, (d) => withPrice(d, { card: val(d, "g-card"), pid: val(d, "g-prog"), host: val(d, "g-host") || null }), { wire: (d) => showText(d, "g-card", "g-ct") });
+      }
+      case "hire": {
+        const hs = Object.values(state.pieces).filter((p) => p && !p.hidden && p.kind === "holding" && DATA.holdings[p.ref]?.owner === seat && (p.zone === "home:holdings" || progOfZone(p.zone)));
+        return D("Hire a helper", `${sel("g-h", "Holding", pieceOpts(hs))}${textBox("g-ht")}${sel("g-cap", "Club Volunteer's capability (H18 only)", ALL_CAPS.map((c) => opt(c, c)).join(""))}${priceField()}`, (d) => withPrice(d, { holding: val(d, "g-h"), cap: val(d, "g-cap") }), { wire: (d) => showText(d, "g-h", "g-ht") });
+      }
+      case "lookIn": return lookInDialog(false);
+      case "tune": return D("Tune", `<p>Pay 2 Supplies and 1 effort from a friend with Signal: +1 signal reserve (cap 3).</p>${sel("g-f", "Friend", pieceOpts(friends.filter((f) => clientCaps(f).Signal)))}${priceField(2)}`, (d) => withPrice(d, { friend: val(d, "g-f") }));
+      case "rest": return D("Rest", `<p>Pay 1 Supply: remove a friend's Fatigue and restore 1 effort up to 2.</p>${sel("g-f", "Friend", pieceOpts(friends))}${priceField(1)}`, (d) => withPrice(d, { friend: val(d, "g-f") }));
+      case "callOff": {
+        const ts = Object.values(state.pieces).filter((p) => p && p.owner === "world" && (p.zone === "standby" || progOfZone(p.zone)) && (p.kind === "specialist" || p.kind === "helper" || p.hiddenKind === "specialist" || (p.kind === "card" && typeOf(p) === "Attachment")));
+        return D("Call Off", `<p>Pay 3 Supplies and 1 effort: remove a World specialist, helper or attachment anywhere, standby included.</p>${sel("g-f", "Friend paying effort", pieceOpts(friends.filter((f) => (f.counters.effort || 0) >= 1)))}${sel("g-t", "Target", pieceOpts(ts))}${priceField(3)}`, (d) => withPrice(d, { friend: val(d, "g-f"), target: val(d, "g-t") }));
+      }
+      case "steer": return D("Steer (once per Day)", `<p>Pay 1 Supply: move a live programme above I back one position.</p>${progSel((p) => p.counters.dial > 0)}${priceField(1)}`, (d) => withPrice(d, { pid: val(d, "g-prog") }));
+      case "introduce": return D("Introduce", `<p>Pay 1 Supply: bring one of the next two queued programmes in at I and resolve its arrivals.</p>${sel("g-prog", "Programme", zoneArr("queue").slice(0, 2).map((pid) => opt(pid, nameOf(P(pid)))).join(""))}${priceField(1)}`, (d) => withPrice(d, { pid: val(d, "g-prog") }));
+      case "reroute": {
+        const ps = Object.values(state.pieces).filter((p) => p && p.owner === "world" && (p.zone === "standby" || progOfZone(p.zone)) && (["power", "specialist"].includes(p.kind) || ["power", "specialist"].includes(p.hiddenKind) || typeOf(p) === "Power"));
+        return D("Reroute", `<p>Pay the directory move price: move a power or specialist to another live programme with space.</p>${sel("g-pc", "Piece", pieceOpts(ps))}${progSel()}${priceField()}`, (d) => withPrice(d, { piece: val(d, "g-pc"), pid: val(d, "g-prog") }));
+      }
+      case "contain": case "demobilise": {
+        const ps = Object.values(state.pieces).filter((p) => p && p.owner === "world" && (p.kind === "power" || typeOf(p) === "Power") && (p.zone === "standby" || progOfZone(p.zone)));
+        return D(act === "contain" ? "Contain" : "Demobilise", `<p>Pay 1 Supply: ${act === "contain" ? "reduce one power's Strain by up to 2, even in standby" : "remove one of your powers at zero Strain"}.</p>${sel("g-pc", "Power", pieceOpts(ps))}${priceField(1)}`, (d) => withPrice(d, { piece: val(d, "g-pc") }));
+      }
+      case "recruit": return D("Recruit", `<p>Pay 2 Supplies: a listed specialist at a programme with a World holding and a support vacancy.</p>${sel("g-ref", "Specialist", Object.values(DATA.specialists).map((x) => opt(x.id, `${x.id} ${x.name} (${x.faction})`)).join(""))}${progSel()}<label class="chk"><input type="checkbox" id="g-fd"> Enter face down</label>${priceField(2)}`, (d) => withPrice(d, { ref: val(d, "g-ref"), pid: val(d, "g-prog"), faceDown: $("#g-fd", d).checked }));
+      case "seal": return D("Seal", `<p>Free. Shut route A or B on one stage; the other route must be open now. One seal per stage. Each seal adds 1 to the crew's Secure award.</p>${progSel()}${sel("g-st", "Stage", ["Approach", "Undertaking", "Securing"].map((x) => opt(x, x)).join(""))}${sel("g-rt", "Route to shut", opt("A", "A") + opt("B", "B"))}`, (d) => ({ pid: val(d, "g-prog"), stage: val(d, "g-st"), route: val(d, "g-rt") }));
+    }
+  }
+  function ruleDialog(violations, action) {
+    const dlg = document.createElement("dialog");
+    dlg.className = "gdlg rule";
+    dlg.innerHTML = `<form method="dialog"><h3>The rules say no</h3><ul>${violations.map((v) => `<li>${esc(v)}</li>`).join("")}</ul><p class="soft">If a card or ruling allows it, you can do it anyway. The log marks it as an override so the playtest can see where the rules and the table disagree.</p><div class="buttons"><button value="cancel">Cancel</button><button value="ok">Do it anyway</button></div></form>`;
+    document.body.appendChild(dlg);
+    dlg.addEventListener("close", () => { if (dlg.returnValue === "ok") send({ ...action, override: true }); dlg.remove(); });
+    dlg.showModal();
   }
 
   // ---------- spawn dialog ----------
@@ -677,6 +1005,10 @@
       case "clearOld": return send({ type: "clearOldFatigue" });
       case "spawn": return spawnDialog();
       case "undo": return send({ type: "undo" });
+      case "g": return send(JSON.parse(t.dataset.g));
+      case "gd": return openGuided(t.dataset.gd, JSON.parse(t.dataset.x || "{}"));
+      case "runAftermath": return send({ type: "aftermath", sacrifice: [...document.querySelectorAll(".bump:checked")].map((i) => i.value) });
+      case "rulesToggle": return confirmSend(G() ? "Turn rule checks off? The table becomes a free sandbox again." : "Turn rule checks on? The table will refuse moves that break a rule (you can still force one).", { type: "setRules", mode: G() ? "free" : "guided" });
       case "feedfilter": feedFilter = t.dataset.v; return render();
       case "guide": guideOpen = !guideOpen; store.set("tows:guide", guideOpen ? "1" : "0"); return render();
       case "dock": dockOpen = !dockOpen; store.set("tows:dock", dockOpen ? "1" : "0"); return render();
@@ -684,7 +1016,7 @@
       case "survey": return surveyDialog();
       case "reopen": return send({ type: "reopen" });
       case "newgame": return confirmSend("Start a new game at this table? The current game's log is kept.", { type: "setup", options: {} });
-      case "setup": return send({ type: "setup", options: { faceUpStation: !!$("#faceup")?.checked } });
+      case "setup": return send({ type: "setup", options: { faceUpStation: !!$("#faceup")?.checked, rules: $("#rules")?.checked === false ? "free" : "guided" } });
       case "dial": return send({ type: "counter", pid, key: "dial", delta: d, arrivals: d > 0 });
       case "dialNoArr": return send({ type: "counter", pid, key: "dial", delta: 1 });
       case "stage": return send({ type: "counter", pid, key: "stage", delta: d });

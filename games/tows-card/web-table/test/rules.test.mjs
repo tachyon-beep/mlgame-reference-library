@@ -194,3 +194,41 @@ test("free tables skip the checks", () => {
   apply(s, data, "crew", { type: "counter", pid: f.pid, key: "effort", delta: 1 });
   assert.equal(viewFor(s, "crew", data).rules, null);
 });
+
+test("allocation limits: one assistant, one external source, boosts and a contribution Reply", () => {
+  const s = fresh();
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  // Give the crew a deployed tool (C01 Wiring 2) and a contribution Reply (C07 Privacy 2 or Wiring 2) in hand.
+  const tool = Object.values(s.pieces).find((p) => p.ref === "C01");
+  const reply = Object.values(s.pieces).find((p) => p.ref === "C07");
+  s.zones[tool.zone].splice(s.zones[tool.zone].indexOf(tool.pid), 1); tool.zone = "home:tools"; (s.zones["home:tools"] ||= []).push(tool.pid); tool.faceUp = true;
+  s.zones[reply.zone].splice(s.zones[reply.zone].indexOf(reply.pid), 1); reply.zone = "hand:crew"; s.zones["hand:crew"].push(reply.pid);
+  apply(s, data, "world", { type: "dayPass" }); apply(s, data, "crew", { type: "dayPass" });
+  for (const k of ["crew", "world"]) { const h = s.zones[`hand:${k}`]; if (h.length > 7) apply(s, data, k, { type: "duskDiscard", cards: h.filter((pid) => pid !== reply.pid).slice(0, h.length - 7) }); }
+  const prog = board(s)[0];
+  const [a, b] = byKind(s, "friend", "home:friends");
+  apply(s, data, "crew", { type: "duskCommit", pid: prog.pid, friends: [a.pid, b.pid], kit: [tool.pid] });
+  apply(s, data, "crew", { type: "toNight" });
+  const d = data.programmes[prog.ref], row = d.positions[prog.counters.dial];
+  const route = row.stages.Approach.find((r) => !(row.tight && r.closedWhenTight)).route;
+  apply(s, data, "crew", { type: "nightChallenge", route, leader: a.pid });
+  apply(s, data, "world", { type: "nightIntervene", changes: [{ op: "add", cap: "Wiring", by: 1 }] });
+  // The contribution Reply uses the external slot, so the carried tool can't also contribute.
+  apply(s, data, "crew", { type: "nightReply", card: reply.pid, contribution: true });
+  assert.equal(s.pieces[reply.pid].zone, "table:crew");
+  const v = blocked(() => apply(s, data, "crew", { type: "nightAllocate", contrib: [{ source: reply.pid, cap: "Wiring" }, { source: tool.pid, cap: "Wiring" }] }));
+  assert.match(v.join(" "), /external/);
+  // A boost on a friend who contributes nothing is refused; a non-party friend can't assist.
+  const c = byKind(s, "friend", "home:friends")[0];
+  blocked(() => apply(s, data, "crew", { type: "nightAllocate", contrib: [{ source: reply.pid, cap: "Wiring" }], assistant: c.pid }));
+  const effortB = s.pieces[b.pid].counters.effort;
+  const bCap = Object.keys(parseCaps(data.friends.find((x) => x.id === b.ref).caps)).find((k) => s.night.attempt.clauses.some((x) => x.cap === k));
+  const contrib = [{ source: reply.pid, cap: "Wiring" }];
+  if (bCap) contrib.push({ source: b.pid, cap: bCap });
+  apply(s, data, "crew", { type: "nightAllocate", contrib, assistant: bCap ? b.pid : null, boost: bCap ? { kind: "fatigue", friend: b.pid } : undefined });
+  assert.equal(s.pieces[a.pid].counters.effort, 1, "the leader pays 1 effort");
+  if (bCap) { assert.equal(s.pieces[b.pid].counters.effort, effortB - 1); assert.equal(s.pieces[b.pid].counters.fatigue, 1, "pushing gives new Fatigue"); }
+  assert.ok(s.night.attempt.result.totals.Wiring >= 2);
+  apply(s, data, "crew", { type: "nightResolve", concede: false });
+  assert.equal(s.pieces[reply.pid].zone, "discard:crew", "invoked Plans are discarded when the attempt closes");
+});
