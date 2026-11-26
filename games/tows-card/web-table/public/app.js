@@ -724,7 +724,8 @@
     if (key === "nlook") return lookInDialog(true);
     if (key === "intervene") return interveneDialog();
     if (key === "reply") {
-      const cards = [...myHand((p) => /Reply/.test(typeOf(p))), ...zoneArr(`p:${target}:plans`).map(P).filter((p) => p && !p.hidden && p.owner === "crew" && /Reply/.test(typeOf(p)))];
+      const n = state.rules?.night, fits = (p) => !n?.attempt || !replyWindowProblem(DATA.deckCards[p.ref]?.text, n.attempt, n, P(target));
+      const cards = [...myHand((p) => /Reply/.test(typeOf(p))), ...zoneArr(`p:${target}:plans`).map(P).filter((p) => p && !p.hidden && p.owner === "crew" && /Reply/.test(typeOf(p)))].filter(fits);
       return formDialog("Play a Reply", `${sel("g-card", "Reply (from hand pays its price; prepared here is free)", pieceOpts(cards))}${textBox("g-ct")}
         <label class="chk"><input type="checkbox" id="g-contrib"> It makes a contribution (uses the external slot)</label>
         <label class="chk"><input type="checkbox" id="g-cancel"> It cancels the World's intervention</label>${changeRows()}
@@ -735,6 +736,18 @@
   }
   const changeRows = () => `<fieldset><legend>Route changes</legend>${[0, 1].map((i) => `<div class="g-row"><select id="g-op${i}"><option value="">no change</option><option value="add">add</option><option value="raise">raise</option></select><select id="g-cap${i}">${ALL_CAPS.map((c) => opt(c, c)).join("")}</select><select id="g-by${i}"><option>1</option><option>2</option></select></div>`).join("")}</fieldset>`;
   const readChanges = (d) => [0, 1].map((i) => ({ op: val(d, `g-op${i}`), cap: val(d, `g-cap${i}`), by: +val(d, `g-by${i}`) })).filter((c) => c.op);
+  // Mirrors server/rules.mjs replyWindowProblem: hides Replies whose printed window doesn't fit this attempt.
+  function replyWindowProblem(text, at, n, prog) {
+    const t = String(text || ""), stageName = at.kind === "stage" ? at.stage : null, securing = (prog?.counters?.stage ?? 0) === 2;
+    if (/^Reply to (Look In|Regroup)/.test(t)) return "cue";
+    if (/^Reply to an intervention/.test(t) && !at.intervention) return "no intervention";
+    if (/During Securing only/.test(t) && !securing) return "Securing only";
+    if (/Reply on Undertaking or Securing to a pending intervention adding or raising/.test(t) && (!["Undertaking", "Securing"].includes(stageName) || !at.intervention?.changes?.length)) return "window";
+    if (/Reply on Approach or an anchor/.test(t) && !(at.kind === "anchor" || stageName === "Approach")) return "window";
+    if (/Reply on a stage/.test(t) && at.kind !== "stage") return "stage only";
+    if (/after an earlier stage attempt this Night ended without clearing/.test(t) && !n.failedEarlier) return "needs an earlier failure";
+    return null;
+  }
   // Replies whose timing is Regroup or Look In (C15, C16, C24) are played with the cue, before it resolves.
   function cueReplies(on) { return Object.values(state.pieces).filter((p) => p && !p.hidden && p.kind === "card" && p.owner === "crew" && (p.zone === "hand:crew" || p.zone === `p:${state.rules?.night?.target}:plans`) && new RegExp(`^Reply to ${on}`).test(DATA.deckCards[p.ref]?.text || "")); }
   function cueReplyFields(on) { const rs = cueReplies(on); return rs.length ? `${sel("g-r", `Reply to ${on} (optional)`, pieceOpts(rs, "(none)"))}<label>Reply note <input id="g-rn" placeholder="e.g. the named Plan"></label>` : ""; }
@@ -795,7 +808,7 @@
         const fill = (srcId, capId) => { const p = P(val(d, srcId)); $(`#${capId}`, d).innerHTML = p ? capOpts(onRoute(clientCaps(p))) : ""; };
         const preview = () => {
           const tot = {};
-          const add = (pid, capName, bonus) => { if (!pid || !capName) return; const p = P(pid); let v = clientCaps(p)[capName] || 0; if (at.suppress?.some((x) => x.pid === pid && x.cap === capName)) v = 0; tot[capName] = (tot[capName] || 0) + v + bonus; };
+          const add = (pid, capName, bonus) => { if (!pid || !capName) return; const p = P(pid); let v = (clientCaps(p)[capName] || 0) + bonus; if (at.suppress?.some((x) => x.pid === pid && x.cap === capName)) v = 0; tot[capName] = (tot[capName] || 0) + v; };
           const b = val(d, "g-boost") || "";
           add(leader.pid, val(d, "g-lc"), b.endsWith(":leader") ? 1 : 0);
           add(val(d, "g-as"), val(d, "g-ac"), b.endsWith(":assistant") ? 1 : 0);

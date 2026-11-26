@@ -385,3 +385,25 @@ test("review fixes 5: new game clears pending awards; Broadcast transmits on inv
   const res = apply(t, data, "crew", { type: "nightResolve" });
   for (const c of real.split(" + ")) assert.match(res.summary, new RegExp(c.split(" ")[0]));
 });
+
+test("review fixes 6: Reply windows are checked, and reselecting Night keeps the cues", async () => {
+  const { replyWindowProblem } = await import("../server/rules.mjs");
+  const text = (id) => data.deckCards[id].text;
+  const n = { failedEarlier: false }, prog = { counters: { stage: 0 } };
+  assert.match(replyWindowProblem(text("C17"), { kind: "anchor" }, n, prog), /stage/);
+  assert.equal(replyWindowProblem(text("C17"), { kind: "stage", stage: "Approach" }, n, prog), null);
+  assert.match(replyWindowProblem(text("C10"), { kind: "stage", stage: "Approach" }, n, prog), /Securing/);
+  assert.match(replyWindowProblem(text("C14"), { kind: "stage", stage: "Approach" }, n, prog), /earlier/);
+  assert.match(replyWindowProblem(text("C09"), { kind: "stage", stage: "Approach" }, n, prog), /intervention/);
+
+  const s = fresh();
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  apply(s, data, "world", { type: "dayPass" }); apply(s, data, "crew", { type: "dayPass" });
+  const f = byKind(s, "friend", "home:friends")[0];
+  apply(s, data, "crew", { type: "duskCommit", pid: board(s)[0].pid, friends: [f.pid] });
+  apply(s, data, "crew", { type: "toNight" });
+  apply(s, data, "crew", { type: "nightRegroup", friend: f.pid });
+  assert.equal(s.players.crew.cues, 5);
+  apply(s, data, "crew", { type: "phase", phase: "Night", auto: true });
+  assert.equal(s.players.crew.cues, 5);
+});

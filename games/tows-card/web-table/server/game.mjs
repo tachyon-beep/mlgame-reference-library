@@ -323,6 +323,7 @@ function applyInner(s, data, seat, a) {
       if (a.phase && PHASES.includes(a.phase)) s.meta.phase = a.phase;
       let extra = "";
       if (guided(s) && old !== `${s.meta.cycle} ${s.meta.phase}`) extra = enterPhase(s, data, s.meta.phase);
+      else if (old === `${s.meta.cycle} ${s.meta.phase}`) extra = " (already there)";
       else if (a.auto && s.meta.phase === "Dusk") { s.players.world.responses = 3; extra = " (World responses set to 3)"; }
       else if (a.auto && s.meta.phase === "Night") { s.players.crew.cues = 6; extra = " (crew cues set to 6)"; }
       return { summary: `moved to cycle ${s.meta.cycle} ${s.meta.phase} (was ${old})${extra}`, snapshot: s.meta.phase === "Dawn" };

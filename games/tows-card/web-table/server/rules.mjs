@@ -387,6 +387,7 @@ export function applyRule(s, data, seat, a) {
       hard(at && at.step === "reply", "No attempt is waiting for a Reply.");
       const card = P(a.card);
       need(isReply(data, card), `${name(card)} is not a Reply.`);
+      if (isReply(data, card)) { const why = replyWindowProblem(data.deckCards[card.ref].text, at, n, s.pieces[n.target]); if (why) v.push(why); }
       let price = 0;
       if (card.zone === `hand:crew`) price = data.deckCards[card.ref].cost;
       else need(card.zone === slotOf(n.target, "plans"), "Play a Reply from hand or invoke one prepared here.");
@@ -542,6 +543,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   const prog = s.pieces[n.target];
   if (at.intervention?.prevent && !at.intervention.cancelled) {
     const res = { summary: "the attempt was Prevented: the leader's effort is released and the cue stays spent" };
+    if (at.kind === "stage") n.failedEarlier = true;
     closeAttempt(s, data, n);
     afterCue(s, data, n, res);
     return res;
@@ -614,7 +616,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   // H20: the first time any Last Passenger is counted in an allocation this game, record 1 World point.
   if (contribs.some((c) => c.p.kind === "helper" && c.p.ref === "H20") && !s.meta.h20Point) { s.meta.h20Point = true; record(s, "world", 1, "H20 Last Passenger counted"); res.summary += "; Last Passenger counted: World records 1 point (once per game)"; }
   for (const c of contribs) if (isFleeting(data, c.p)) (at.fleeting ||= []).push(c.source);
-  if (negated) { closeAttempt(s, data, n); afterCue(s, data, n, res); return res; }
+  if (negated) { if (at.kind === "stage") n.failedEarlier = true; closeAttempt(s, data, n); afterCue(s, data, n, res); return res; }
   at.result = { totals: tot, gaps, fixed };
   at.step = "check";
   return res;
@@ -670,6 +672,23 @@ function recheck(data, prog, at) {
   const tot = at.result.totals || {};
   at.result.gaps = clauses.filter((x) => x.cap !== at.result.fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
   return at.result.gaps;
+}
+// The printed timing window of a Reply played on an attempt. Returns a reason when it doesn't fit.
+export function replyWindowProblem(text, at, n, prog) {
+  const t = String(text || "");
+  const stageName = at.kind === "stage" ? at.stage : null;
+  const securing = (prog?.counters.stage ?? 0) === 2;
+  if (/^Reply to (Look In|Regroup)/.test(t)) return "That Reply is played with Regroup or Look In, not on an attempt.";
+  if (/^Reply to an intervention/.test(t) && !at.intervention) return "That Reply answers an intervention, and there is none.";
+  if (/During Securing only/.test(t) && !securing) return "That Reply is for Securing only.";
+  if (/Reply on Undertaking or Securing to a pending intervention adding or raising/.test(t)) {
+    if (!["Undertaking", "Securing"].includes(stageName)) return "That Reply is for Undertaking or Securing stages.";
+    if (!at.intervention?.changes?.length) return "That Reply needs a pending intervention that adds or raises a requirement.";
+  }
+  if (/Reply on Approach or an anchor/.test(t) && !(at.kind === "anchor" || stageName === "Approach")) return "That Reply is for Approach or an anchor.";
+  if (/Reply on a stage/.test(t) && at.kind !== "stage") return "That Reply is for a stage, not an anchor.";
+  if (/after an earlier stage attempt this Night ended without clearing/.test(t) && !n.failedEarlier) return "That Reply needs an earlier stage attempt tonight that ended without clearing.";
+  return null;
 }
 function closeAttempt(s, data, n) {
   for (const pid of n.attempt?.invoked || []) { const c = s.pieces[pid]; if (c) { c.faceUp = true; place(s, pid, `discard:${c.owner}`); } }
