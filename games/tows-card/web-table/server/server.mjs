@@ -7,7 +7,7 @@ import { join, dirname, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { WebSocketServer } from "ws";
-import { newState, apply, viewFor, SEATS } from "./game.mjs";
+import { newState, apply, viewFor, SEATS, RuleError } from "./game.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(HERE, "..", "public");
@@ -43,7 +43,7 @@ function log(room, rec) {
 }
 
 function broadcast(room) {
-  for (const c of room.clients) send(c, { type: "state", state: viewFor(room.state, c.seat), feed: feedFor(room, c.seat), you: { seat: c.seat, name: c.name } });
+  for (const c of room.clients) send(c, { type: "state", state: viewFor(room.state, c.seat, DATA), feed: feedFor(room, c.seat), you: { seat: c.seat, name: c.name } });
 }
 function feedFor(room, seat) {
   return room.feed.slice(-200).map((e) => ({ seq: e.seq, t: e.t, cycle: e.cycle, phase: e.phase, seat: e.seat, player: e.player, action: e.action, text: textFor(e, seat) }));
@@ -60,7 +60,13 @@ function act(room, client, action) {
   if (s.meta.ended && !["note", "survey", "reopen", "setup"].includes(action.type)) throw new Error("The game has ended. Reopen it or set up a new one.");
   if (action.type === "undo") return undo(room, client);
   const before = JSON.stringify(s);
-  const res = apply(s, DATA, client.seat, action);
+  let res;
+  try { res = apply(s, DATA, client.seat, action); } catch (e) {
+    // Nothing half-done survives a refused action.
+    const seats = room.state.seats;
+    room.state = JSON.parse(before); room.state.seats = seats;
+    throw e;
+  }
   s.version++;
   room.seq++;
   const rec = {
@@ -166,6 +172,7 @@ wss.on("connection", (ws) => {
       if (!ws.room) throw new Error("Join a room first.");
       act(ws.room, ws, msg.action || {});
     } catch (e) {
+      if (e instanceof RuleError) return send(ws, { type: "rule", violations: e.violations, action: msg.action });
       send(ws, { type: "error", message: e.message || String(e) });
     }
   });

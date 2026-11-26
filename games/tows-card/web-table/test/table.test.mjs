@@ -38,7 +38,7 @@ function client(seat, name) {
 test("two seats play on one table", async () => {
   const crew = client("crew", "Ana"), world = client("world", "Ben");
   await crew.open; await world.open; await new Promise((r) => setTimeout(r, 100));
-  await crew.act({ type: "setup", options: {} });
+  await crew.act({ type: "setup", options: { rules: "free" } });
   const s = crew.state;
   assert.equal(s.zones.board.length, 5);
   assert.equal(s.zones.queue.length, 13);
@@ -145,7 +145,7 @@ test("a power called twice in one Dawn advance stays with the first caller", asy
   const { newState, setupGame, apply } = await import("../server/game.mjs");
   const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
   const s = newState("unit");
-  setupGame(s, data);
+  setupGame(s, data, { rules: "free" });
   // Put P17 and P20 (both call W02 at IV) on the board at III, P17 first in creation order.
   const live = s.zones.board.map((pid) => s.pieces[pid]);
   live[0].ref = "P17"; live[1].ref = "P20";
@@ -162,7 +162,7 @@ test("an arrival summons a deployed Power card instead of making a second one", 
   const { newState, setupGame, apply } = await import("../server/game.mjs");
   const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
   const s = newState("unit2");
-  setupGame(s, data);
+  setupGame(s, data, { rules: "free" });
   const [a, b] = s.zones.board;
   const card = Object.values(s.pieces).find((q) => q.kind === "card" && q.ref === "W02");
   apply(s, data, "world", { type: "move", pid: card.pid, to: `p:${a}:power` });
@@ -179,7 +179,7 @@ test("drawing from an empty deck names no cards; Dawn clears Stun on items", asy
   const { newState, setupGame, apply } = await import("../server/game.mjs");
   const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
   const s = newState("unit3");
-  setupGame(s, data);
+  setupGame(s, data, { rules: "free" });
   s.zones["deck:crew"] = [];
   const r = apply(s, data, "crew", { type: "draw", seat: "crew", n: 1 });
   assert.match(r.summary, /drew 0 card\(s\): $/);
@@ -193,7 +193,7 @@ test("a programme attachment is discarded when its programme concludes; a figure
   const { newState, setupGame, apply } = await import("../server/game.mjs");
   const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
   const s = newState("unit4");
-  setupGame(s, data);
+  setupGame(s, data, { rules: "free" });
   const prog = s.zones.board[0];
   const card = (ref) => Object.values(s.pieces).find((q) => q.kind === "card" && q.ref === ref);
   apply(s, data, "world", { type: "move", pid: card("W26").pid, to: `p:${prog}:attach` });
@@ -207,7 +207,7 @@ test("a summoned power brings the attachments hosted on it", async () => {
   const { newState, setupGame, apply } = await import("../server/game.mjs");
   const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
   const s = newState("unit5");
-  setupGame(s, data);
+  setupGame(s, data, { rules: "free" });
   const [a, b] = s.zones.board;
   const card = (ref) => Object.values(s.pieces).find((q) => q.kind === "card" && q.ref === ref);
   s.zones[`p:${a}:power`] = [];
@@ -224,7 +224,7 @@ test("discarded attachments lose their host; hidden hosts stay hidden in the log
   const { newState, setupGame, apply } = await import("../server/game.mjs");
   const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
   const s = newState("unit6");
-  setupGame(s, data);
+  setupGame(s, data, { rules: "free" });
   const [a, b] = s.zones.board;
   const card = (ref) => Object.values(s.pieces).find((q) => q.kind === "card" && q.ref === ref);
   s.zones[`p:${a}:power`] = [];
@@ -249,7 +249,7 @@ test("removing a figure discards the attachments it hosted", async () => {
   const { newState, setupGame, apply } = await import("../server/game.mjs");
   const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
   const s = newState("unit7");
-  setupGame(s, data);
+  setupGame(s, data, { rules: "free" });
   const prog = s.zones.board[0];
   const card = (ref) => Object.values(s.pieces).find((q) => q.kind === "card" && q.ref === ref);
   const spec = apply(s, data, "world", { type: "spawn", kind: "specialist", ref: "S07", to: `p:${prog}:support` }).pid;

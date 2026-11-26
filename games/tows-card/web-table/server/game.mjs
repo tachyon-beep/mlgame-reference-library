@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: MIT
-// Shared-table state for The One Who Stayed. Nothing here enforces the rules:
-// actions move pieces and change counters, and every action becomes a log event.
+// Shared-table state for The One Who Stayed. Free actions move pieces and change counters;
+// rules.mjs checks them in guided mode and runs the structured steps. Every action becomes a log event.
 import { randomBytes, randomInt } from "node:crypto";
+import { RULE_ACTIONS, applyRule, checkFree, RuleError, enterPhase, guided, planAftermath } from "./rules.mjs";
+export { RuleError };
 
 export const SEATS = ["crew", "world"];
 export const PHASES = ["Setup", "Dawn", "Day", "Dusk", "Night", "Aftermath"];
 export const STAGES = ["Approach", "Undertaking", "Securing", "Done"];
+export const ROOM_LIMITS = { power: 1, holding: 1, support: 4 };
 export const PROG_ZONES = ["power", "holding", "support", "attach", "plans", "visitors"];
 const ROOM = { power: 1, holding: 1, support: 4 };
 const HIDDEN_ZONES = (z) => z.startsWith("deck:") || z === "boxed";
@@ -28,27 +31,27 @@ export function newState(roomId) {
 }
 
 // ---------- helpers ----------
-function zone(s, z) { return (s.zones[z] ||= []); }
+export function zone(s, z) { return (s.zones[z] ||= []); }
 function detach(s, pid) {
   const p = s.pieces[pid];
   if (!p) return;
   const arr = s.zones[p.zone];
   if (arr) { const i = arr.indexOf(pid); if (i >= 0) arr.splice(i, 1); }
 }
-function place(s, pid, to, index) {
+export function place(s, pid, to, index) {
   detach(s, pid);
   if (s.pieces[pid].host && !(to === "standby" || programmeOf(to)?.slot === "attach")) s.pieces[pid].host = null;
   const arr = zone(s, to);
   if (index == null || index < 0 || index > arr.length) arr.push(pid); else arr.splice(index, 0, pid);
   s.pieces[pid].zone = to;
 }
-function create(s, piece, to, index) {
+export function create(s, piece, to, index) {
   const pid = pidGen();
   s.pieces[pid] = { pid, faceUp: true, revealed: false, counters: {}, ...piece, zone: to };
   place(s, pid, to, index);
   return pid;
 }
-function destroy(s, pid) {
+export function destroy(s, pid) {
   const p = s.pieces[pid];
   if (!p) return;
   if (p.kind === "programme") for (const z of PROG_ZONES) for (const c of [...(s.zones[`p:${pid}:${z}`] || [])]) destroy(s, c);
@@ -99,6 +102,7 @@ export function setupGame(s, data, options = {}) {
   Object.assign(s, fresh, { seats: keepSeats, surveys: keepSurveys, version: s.version });
   s.gameId = `${new Date().toISOString().slice(0, 10)}-${pidGen()}`;
   s.meta.options = { faceUpStation: !!options.faceUpStation };
+  s.meta.rules = options.rules === "free" ? "free" : "guided";
   s.meta.cycle = 1; s.meta.phase = "Dawn";
   const ids = Object.keys(data.programmes);
   const minors = shuffle(ids.filter((id) => data.programmes[id].size === "Minor"));
@@ -118,6 +122,7 @@ export function setupGame(s, data, options = {}) {
     draw(s, seat, 5);
   }
   s.players.crew.signal = 2;
+  enterPhase(s, data, "Dawn");
   return notes;
 }
 
@@ -179,6 +184,36 @@ function reshuffleZone(s, z) {
 // ---------- actions ----------
 // Returns { summary, pub, extra } or throws Error with a message for the player.
 export function apply(s, data, seat, a) {
+  // A refused action leaves the table exactly as it was.
+  const snap = JSON.stringify(s);
+  try { return applyChecked(s, data, seat, a); } catch (e) {
+    const old = JSON.parse(snap);
+    for (const k of Object.keys(s)) if (!(k in old)) delete s[k];
+    Object.assign(s, old);
+    throw e;
+  }
+}
+function applyChecked(s, data, seat, a) {
+  if (RULE_ACTIONS.has(a.type)) {
+    const res = applyRule(s, data, seat, a);
+    if (res.pubSummary) { res.pub = res.pubSummary; res.hideFrom = SEATS.filter((k) => k !== seat); }
+    return markOverride(res);
+  }
+  const problems = checkFree(s, data, seat, a);
+  if (problems.length && !a.override) throw new RuleError(problems);
+  const res = applyFree(s, data, seat, a);
+  if (problems.length) res.override = problems;
+  return markOverride(res);
+}
+function markOverride(res) {
+  if (!res.override) return res;
+  const tag = ` [override: ${res.override.join(" ")}]`;
+  res.summary += tag;
+  if (res.pub) res.pub += tag;
+  res.extra = { ...(res.extra || {}), override: res.override };
+  return res;
+}
+function applyFree(s, data, seat, a) {
   const target = a.pid && s.pieces[a.pid];
   const sawBefore = target ? SEATS.filter((v) => visibleTo(s, target, v)) : null;
   const res = applyInner(s, data, seat, a);
@@ -285,8 +320,9 @@ function applyInner(s, data, seat, a) {
       if (a.cycle != null) s.meta.cycle = Math.max(1, +a.cycle);
       if (a.phase && PHASES.includes(a.phase)) s.meta.phase = a.phase;
       let extra = "";
-      if (a.auto && s.meta.phase === "Dusk") { s.players.world.responses = 3; extra = " (World responses set to 3)"; }
-      if (a.auto && s.meta.phase === "Night") { s.players.crew.cues = 6; extra = " (crew cues set to 6)"; }
+      if (guided(s) && old !== `${s.meta.cycle} ${s.meta.phase}`) extra = enterPhase(s, data, s.meta.phase);
+      else if (a.auto && s.meta.phase === "Dusk") { s.players.world.responses = 3; extra = " (World responses set to 3)"; }
+      else if (a.auto && s.meta.phase === "Night") { s.players.crew.cues = 6; extra = " (crew cues set to 6)"; }
       return { summary: `moved to cycle ${s.meta.cycle} ${s.meta.phase} (was ${old})${extra}`, snapshot: s.meta.phase === "Dawn" };
     }
     case "dawnUpkeep": {
@@ -306,7 +342,9 @@ function applyInner(s, data, seat, a) {
       }
       s.players.world.steer = 0;
       s.players.crew.signal = Math.min(3, s.players.crew.signal);
-      return { summary: `ran Dawn upkeep: reset uses, Drives, Steer and Stun; Fatigue turned old; effort raised; both +3 Supplies (cap 12), 4 Day actions; crew drew ${drawn.crew}, World drew ${drawn.world}`, snapshot: true };
+      let next = "";
+      if (guided(s) && s.meta.phase === "Dawn") { if (s.dawn) s.dawn.upkeep = true; s.meta.phase = "Day"; next = `. The Day begins${enterPhase(s, data, "Day")}`; }
+      return { summary: `ran Dawn upkeep: reset uses, Drives, Steer and Stun; Fatigue turned old; effort raised; both +3 Supplies (cap 12), 4 Day actions; crew drew ${drawn.crew}, World drew ${drawn.world}${next}`, snapshot: true };
     }
     case "advanceAll": {
       const progs = zone(s, "board").map((pid) => s.pieces[pid]).sort((x, y) => (x.counters.creation || 0) - (y.counters.creation || 0));
@@ -431,7 +469,7 @@ function describeCounter(data, p, key, v, short) {
 }
 
 // What a viewer is allowed to see.
-export function viewFor(s, viewer) {
+export function viewFor(s, viewer, data) {
   const pieces = {};
   const zones = {};
   for (const [z, arr] of Object.entries(s.zones)) {
@@ -445,5 +483,14 @@ export function viewFor(s, viewer) {
   }
   const seats = {};
   for (const k of SEATS) seats[k] = s.seats[k] ? { name: s.seats[k].name, connected: !!s.seats[k].connected } : null;
-  return { roomId: s.roomId, gameId: s.gameId, version: s.version, meta: s.meta, players: s.players, seats, pieces, zones, surveyDone: Object.keys(s.surveys || {}) };
+  const rules = guided(s) ? {
+    day: s.day || null,
+    dawn: s.dawn ? { advanced: s.dawn.advanced, arrived: s.dawn.arrived, upkeep: s.dawn.upkeep, pending: s.dawn.pending.length } : null,
+    dusk: s.dusk ? { chosen: Object.keys(s.dusk.discards || {}) } : null,
+    night: s.night ? { ...s.night } : null,
+    pending: s.pending || { crew: [], world: [] },
+    aftermath: s.meta.phase === "Aftermath" && data && !s.aftermathDone ? planAftermath(s, data) : null,
+    aftermathDone: !!s.aftermathDone,
+  } : null;
+  return { roomId: s.roomId, gameId: s.gameId, version: s.version, meta: s.meta, players: s.players, seats, pieces, zones, rules, surveyDone: Object.keys(s.surveys || {}) };
 }

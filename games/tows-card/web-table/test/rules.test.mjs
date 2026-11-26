@@ -1,0 +1,196 @@
+// SPDX-License-Identifier: MIT
+// Rule-guided play: checks that block, logged overrides, and one cycle from Dawn to the next Dawn.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { newState, setupGame, apply, RuleError, viewFor } from "../server/game.mjs";
+import { parseCaps, planAftermath } from "../server/rules.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
+function fresh() { const s = newState("r"); setupGame(s, data); return s; }
+const blocked = (fn) => { try { fn(); } catch (e) { if (e instanceof RuleError) return e.violations; throw e; } assert.fail("expected the rules to refuse"); };
+const byKind = (s, kind, zone) => Object.values(s.pieces).filter((p) => p.kind === kind && (!zone || p.zone === zone));
+const board = (s) => s.zones.board.map((pid) => s.pieces[pid]);
+
+test("guided setup starts at Dawn 1 with the opening board in place", () => {
+  const s = fresh();
+  assert.equal(s.meta.rules, "guided");
+  assert.equal(s.meta.phase, "Dawn");
+  assert.ok(s.dawn.advanced && s.dawn.arrived && !s.dawn.upkeep);
+  blocked(() => apply(s, data, "world", { type: "dawnAdvance" }));
+  blocked(() => apply(s, data, "crew", { type: "phase", phase: "Day" }));
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  assert.equal(s.meta.phase, "Day");
+  assert.equal(s.day.turn, "world", "the World acts first on odd cycles");
+  assert.equal(s.players.world.supplies, 8);
+  assert.ok(byKind(s, "friend").every((f) => f.counters.effort === 2));
+});
+
+test("Day turns alternate, costs are paid, and two passes end the Day", () => {
+  const s = fresh();
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  const v = blocked(() => apply(s, data, "crew", { type: "dayAct", act: "supplies" }));
+  assert.match(v[0], /World's turn/);
+  // A free move by the seat not on turn is refused, but can be forced and is logged as an override.
+  const friend = byKind(s, "friend", "home:friends")[0];
+  blocked(() => apply(s, data, "crew", { type: "counter", pid: friend.pid, key: "effort", delta: 1 }));
+  const forced = apply(s, data, "crew", { type: "counter", pid: friend.pid, key: "effort", delta: 1, override: true });
+  assert.match(forced.summary, /\[override: .*World's turn/);
+  apply(s, data, "world", { type: "dayAct", act: "supplies" });
+  assert.equal(s.players.world.supplies, 10);
+  assert.equal(s.players.world.dayActions, 3);
+  assert.equal(s.day.turn, "crew");
+  // Prepare a Night Plan: price paid, face down, marker, and the opponent's log line hides the card.
+  const plan = s.zones["hand:crew"].map((pid) => s.pieces[pid]).find((c) => /Night Plan/.test(data.deckCards[c.ref].type));
+  if (plan) {
+    const prog = board(s)[0];
+    const before = s.players.crew.supplies;
+    const res = apply(s, data, "crew", { type: "dayAct", act: "prepare", card: plan.pid, pid: prog.pid });
+    assert.equal(s.players.crew.supplies, before - data.deckCards[plan.ref].cost);
+    assert.equal(plan.zone, `p:${prog.pid}:plans`);
+    assert.equal(plan.faceUp, false);
+    assert.ok(!res.pub.includes(plan.ref) && res.summary.includes(plan.ref));
+  } else apply(s, data, "crew", { type: "dayPass" });
+  // Supplies are capped at 12.
+  apply(s, data, "world", { type: "dayAct", act: "supplies" });
+  assert.equal(s.players.world.supplies, 12);
+  apply(s, data, "crew", { type: "dayPass" });
+  // The World can't Steer twice in one Day, and needs a programme above I.
+  const high = board(s).find((p) => p.counters.dial > 0);
+  apply(s, data, "world", { type: "dayAct", act: "steer", pid: high.pid });
+  apply(s, data, "crew", { type: "dayPass" });
+  blocked(() => apply(s, data, "world", { type: "dayAct", act: "steer", pid: board(s).find((p) => p.counters.dial > 0).pid }));
+  apply(s, data, "world", { type: "dayAct", act: "draw" });
+  apply(s, data, "crew", { type: "dayPass" });
+  assert.equal(s.meta.phase, "Day");
+  apply(s, data, "world", { type: "dayPass" });
+  assert.equal(s.meta.phase, "Dusk", "two passes in a row end the Day");
+  assert.equal(s.players.world.responses, 3);
+});
+
+test("room limits and seals follow the directory", () => {
+  const s = fresh();
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  const withPower = board(s).find((p) => s.zones[`p:${p.pid}:power`]?.length);
+  const v = blocked(() => apply(s, data, "world", { type: "spawn", kind: "power", ref: "W01", to: `p:${withPower.pid}:power` }));
+  assert.match(v.join(" "), /full/);
+  // Seal: the other route must be open now; one seal per stage.
+  const prog = board(s)[0];
+  apply(s, data, "world", { type: "dayAct", act: "seal", pid: prog.pid, stage: "Securing", route: "A" });
+  assert.equal(prog.seals.Securing, "A");
+  apply(s, data, "crew", { type: "dayPass" });
+  blocked(() => apply(s, data, "world", { type: "dayAct", act: "seal", pid: prog.pid, stage: "Securing", route: "B" }));
+});
+
+test("Dusk needs a commitment, and a Night attempt clears, concedes or overruns", () => {
+  const s = fresh();
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  apply(s, data, "world", { type: "dayPass" }); apply(s, data, "crew", { type: "dayPass" });
+  assert.equal(s.meta.phase, "Dusk");
+  blocked(() => apply(s, data, "crew", { type: "toNight" }));
+  const prog = board(s)[0];
+  const friends = byKind(s, "friend", "home:friends");
+  blocked(() => apply(s, data, "crew", { type: "duskCommit", pid: prog.pid, friends: friends.slice(0, 4).map((f) => f.pid) }));
+  // Pick a friend whose capability fits the current Approach route A, if any; otherwise the first friend.
+  const d = data.programmes[prog.ref], row = d.positions[prog.counters.dial];
+  const open = row.stages.Approach.find((r) => !(row.tight && r.closedWhenTight));
+  const firstClause = open.req.split(" + ")[0].split(" ")[0];
+  const leader = friends.find((f) => parseCaps(data.friends.find((x) => x.id === f.ref).caps)[firstClause]) || friends[0];
+  apply(s, data, "crew", { type: "duskCommit", pid: prog.pid, friends: [leader.pid] });
+  // A refused action restores the table, so look pieces up again by id after one.
+  const live = (p) => s.pieces[p.pid];
+  assert.equal(live(leader).zone, `p:${prog.pid}:visitors`);
+  apply(s, data, "crew", { type: "toNight" });
+  assert.equal(s.meta.phase, "Night");
+  assert.equal(s.players.crew.cues, 6);
+  // Attempt: declare, the World adds a clause, no Reply, allocate, concede.
+  apply(s, data, "crew", { type: "nightChallenge", route: open.route, leader: leader.pid });
+  assert.equal(s.players.crew.cues, 5);
+  blocked(() => apply(s, data, "crew", { type: "nightRegroup", friend: leader.pid }));
+  const extra = ["Wiring", "Privacy", "Voice", "Hands", "Memory", "Signal"].find((c) => !s.night.attempt.clauses.some((x) => x.cap === c));
+  apply(s, data, "world", { type: "nightIntervene", changes: [{ op: "add", cap: extra, by: 1 }], note: "test" });
+  assert.equal(s.players.world.responses, 2);
+  assert.ok(s.night.attempt.clauses.some((x) => x.cap === extra));
+  apply(s, data, "crew", { type: "nightNoReply" });
+  const cap = Object.keys(parseCaps(data.friends.find((x) => x.id === leader.ref).caps)).find((c) => s.night.attempt.clauses.some((x) => x.cap === c));
+  // A friend who is not the leader or assistant can't contribute.
+  const res = apply(s, data, "crew", { type: "nightAllocate", contrib: cap ? [{ source: leader.pid, cap }] : [] });
+  assert.equal(live(leader).counters.effort, 1, "the leader spends 1 effort");
+  assert.ok(s.night.attempt.result.gaps.length >= 1, res.summary);
+  const gaps = s.night.attempt.result.gaps.length;
+  apply(s, data, "crew", { type: "nightResolve", concede: true });
+  assert.equal(live(prog).counters.stage, 1);
+  assert.equal(live(prog).counters.salvaging, 1);
+  assert.equal(s.pending.world.reduce((t, x) => t + x.n, 0), gaps);
+  // Burn the remaining cues with Regroup: the sixth cue overruns.
+  for (let k = 0; k < 5; k++) apply(s, data, "crew", { type: "nightRegroup", friend: leader.pid });
+  assert.equal(s.meta.phase, "Aftermath");
+  assert.equal(s.night.endReason, "overrun");
+  assert.equal(live(leader).counters.fatigue, 1);
+  assert.equal(live(leader).zone, "home:friends");
+  const plan = viewFor(s, "crew", data).rules.aftermath;
+  assert.equal(plan.recorded.world, gaps + 1);
+  // Aftermath awards everything recorded, then the next cycle starts at Dawn.
+  const scoreBefore = s.players.world.score;
+  apply(s, data, "world", { type: "aftermath" });
+  assert.ok(s.players.world.score >= scoreBefore + gaps + 1);
+  assert.equal(s.meta.cycle, 2);
+  assert.equal(s.meta.phase, "Dawn");
+  assert.equal(live(leader).counters.fatigue, 1, "new Fatigue stays through Aftermath");
+});
+
+test("Dawn 2: advance, refill from the first two queued, then arrivals", () => {
+  const s = fresh();
+  s.meta.phase = "Aftermath"; s.aftermathDone = false; s.night = { declined: true, ended: true };
+  // Put one programme at its final position so it concludes.
+  const finPid = board(s)[2].pid;
+  const fin = s.pieces[finPid];
+  fin.counters.dial = data.programmes[fin.ref].positions.length - 1;
+  apply(s, data, "world", { type: "aftermath" });
+  assert.equal(fin.zone, "resolved");
+  assert.equal(fin.outcome, "Concluded");
+  assert.equal(s.meta.phase, "Dawn");
+  blocked(() => apply(s, data, "world", { type: "dawnArrivals" }));
+  apply(s, data, "world", { type: "dawnAdvance" });
+  assert.equal(board(s).length, 4);
+  const q = s.zones.queue;
+  blocked(() => apply(s, data, "world", { type: "dawnRefill", pid: q[2] }));
+  blocked(() => apply(s, data, "crew", { type: "dawnRefill", pid: q[0] }));
+  const pick = q[1];
+  apply(s, data, "world", { type: "dawnRefill", pid: pick });
+  assert.equal(s.pieces[pick].zone, "board");
+  assert.equal(s.pieces[pick].counters.dial, 0);
+  apply(s, data, "world", { type: "dawnArrivals" });
+  assert.ok(s.dawn.arrived);
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  assert.equal(s.day.turn, "crew", "the crew acts first on even cycles");
+});
+
+test("Aftermath pays conclusions then Holds to a cap of 4 and asks the World to Bump past five", () => {
+  const s = fresh();
+  s.meta.phase = "Aftermath"; s.night = { declined: true, ended: true };
+  for (const p of board(s)) { const d = data.programmes[p.ref]; p.counters.dial = d.positions.length - 1; }
+  const plan = planAftermath(s, data);
+  const total = plan.conclusions.reduce((t, c) => t + c.points, 0);
+  assert.equal(plan.paid.reduce((t, x) => t + x.paid, 0), Math.min(4, total));
+  // Six live programmes with none due: the World must Bump one.
+  const s2 = fresh();
+  s2.meta.phase = "Aftermath"; s2.night = { declined: true, ended: true };
+  const extra = s2.zones.queue[0];
+  s2.zones.queue.shift(); s2.zones.board.push(extra); s2.pieces[extra].zone = "board"; s2.pieces[extra].counters.creation = 99;
+  for (const p of board(s2)) p.counters.dial = 0;
+  blocked(() => apply(s2, data, "world", { type: "aftermath" }));
+  apply(s2, data, "world", { type: "aftermath", sacrifice: [extra] });
+  assert.equal(s2.pieces[extra].outcome, "Bumped");
+  assert.equal(board(s2).length, 5);
+});
+
+test("free tables skip the checks", () => {
+  const s = newState("f"); setupGame(s, data, { rules: "free" });
+  const f = byKind(s, "friend", "home:friends")[0];
+  apply(s, data, "crew", { type: "counter", pid: f.pid, key: "effort", delta: 1 });
+  assert.equal(viewFor(s, "crew", data).rules, null);
+});
