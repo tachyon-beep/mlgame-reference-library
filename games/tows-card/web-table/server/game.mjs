@@ -358,7 +358,7 @@ function applyInner(s, data, seat, a) {
         if (slot === "plans") { place(s, pid, `unbound:${q.owner}`); moved.push(`${pubName(q)} unbound`); continue; }
         if (q.kind === "helper" || (q.kind === "holding" && q.temp)) { destroy(s, pid); continue; }
         if (q.kind === "holding") { if (outcome === "Secured") destroy(s, pid); else { place(s, pid, "standby"); moved.push(`${name(q)} to standby`); } continue; }
-        if (q.kind === "card" && slot === "attach") { if (outcome === "Secured") { q.faceUp = true; place(s, pid, `discard:${q.owner}`); } else { place(s, pid, "standby"); } continue; }
+        if (q.kind === "card" && slot === "attach") { if (outcome === "Secured" || /programme attachment/i.test(data.deckCards[q.ref]?.text || "")) { q.faceUp = true; place(s, pid, `discard:${q.owner}`); } else { place(s, pid, "standby"); } continue; }
         if (q.kind === "power" || q.kind === "specialist" || q.kind === "card") { q.faceUp = true; place(s, pid, "standby"); moved.push(`${name(q)} to standby`); continue; }
         place(s, pid, "standby");
       }

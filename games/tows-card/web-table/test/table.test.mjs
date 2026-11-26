@@ -188,3 +188,17 @@ test("drawing from an empty deck names no cards; Dawn clears Stun on items", asy
   apply(s, data, "crew", { type: "dawnUpkeep" });
   assert.equal(tool.counters.stun, 0);
 });
+
+test("a programme attachment is discarded when its programme concludes; a figure attachment goes to standby", async () => {
+  const { newState, setupGame, apply } = await import("../server/game.mjs");
+  const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
+  const s = newState("unit4");
+  setupGame(s, data);
+  const prog = s.zones.board[0];
+  const card = (ref) => Object.values(s.pieces).find((q) => q.kind === "card" && q.ref === ref);
+  apply(s, data, "world", { type: "move", pid: card("W26").pid, to: `p:${prog}:attach` });
+  apply(s, data, "world", { type: "move", pid: card("W25").pid, to: `p:${prog}:attach` });
+  apply(s, data, "world", { type: "depart", pid: prog, outcome: "Concluded" });
+  assert.equal(card("W26").zone, "discard:world");
+  assert.equal(card("W25").zone, "standby");
+});
