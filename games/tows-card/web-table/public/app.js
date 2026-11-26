@@ -226,7 +226,7 @@
   function routeHtml(p, prog, row, stage) {
     const seal = p.seals?.[stage];
     return row.stages[stage].map((r) => {
-      const closed = (row.tight && r.closedWhenTight && seal !== r.route) || seal === r.route;
+      const closed = seal ? seal === r.route : row.tight && r.closedWhenTight;
       const forcedOpen = row.tight && r.closedWhenTight && seal && seal !== r.route;
       return `<span class="route ${closed ? "closed" : ""}">${r.hard ? '<span class="hard" title="hard route">◆</span>' : "&nbsp;&nbsp;"} ${r.route}: ${esc(r.req)}${seal === r.route ? ' <span class="sealed">SEALED</span>' : ""}${forcedOpen ? ' <span class="faint">(open: other sealed)</span>' : ""}</span>`;
     }).join("");

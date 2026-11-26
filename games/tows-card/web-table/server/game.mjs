@@ -136,7 +136,7 @@ export function arrive(s, data, progPid, dialIndex, called = null) {
       if (called?.has(a.id)) { out.push(`skipped ${a.id} (already called earlier this Dawn)`); continue; }
       called?.add(a.id);
       if (full("power")) { out.push(`skipped ${a.id} (power slot full)`); continue; }
-      const existing = Object.values(s.pieces).find((q) => q.kind === "power" && q.ref === a.id && (q.zone === "standby" || programmeOf(q.zone)));
+      const existing = Object.values(s.pieces).find((q) => (q.kind === "power" || (q.kind === "card" && data.deckCards[q.ref]?.type === "Power")) && q.ref === a.id && (q.zone === "standby" || programmeOf(q.zone)));
       if (existing) { place(s, existing.pid, zp("power")); existing.faceUp = true; out.push(`${data.powers[a.id].name} summoned`); }
       else { create(s, { kind: "power", ref: a.id, owner: "world", counters: { strain: 0, used: 0, drive: 0 } }, zp("power")); out.push(`${data.powers[a.id].name} created`); }
     }

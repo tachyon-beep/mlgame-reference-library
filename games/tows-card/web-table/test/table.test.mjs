@@ -69,6 +69,8 @@ test("two seats play on one table", async () => {
   await crew.act({ type: "counter", pid: wcard, key: "used", value: 1 });
   assert.ok(!crew.feed.at(-1).text.includes(world.state.pieces[wcard].ref), "crew's own action on a hidden piece stays redacted");
   assert.ok(world.feed.at(-1).text.includes(world.state.pieces[wcard].ref));
+  await crew.act({ type: "undo" });
+  assert.ok(!crew.feed.at(-1).text.includes(world.state.pieces[wcard].ref), "undo of that action stays redacted");
   // Reveal keeps it face down but tells the crew.
   await world.act({ type: "reveal", pid: wcard });
   assert.equal(crew.state.pieces[wcard].ref, world.state.pieces[wcard].ref);
@@ -141,4 +143,21 @@ test("a power called twice in one Dawn advance stays with the first caller", asy
   const w02 = Object.values(s.pieces).filter((q) => q.kind === "power" && q.ref === "W02");
   assert.equal(w02.length, 1);
   assert.equal(w02[0].zone, `p:${live[0].pid}:power`);
+});
+
+test("an arrival summons a deployed Power card instead of making a second one", async () => {
+  const { newState, setupGame, apply } = await import("../server/game.mjs");
+  const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
+  const s = newState("unit2");
+  setupGame(s, data);
+  const [a, b] = s.zones.board;
+  const card = Object.values(s.pieces).find((q) => q.kind === "card" && q.ref === "W02");
+  apply(s, data, "world", { type: "move", pid: card.pid, to: `p:${a}:power` });
+  s.pieces[card.pid].counters.strain = 2;
+  s.pieces[b].ref = "P17"; s.pieces[b].counters.dial = 2; s.zones[`p:${b}:power`] = [];
+  apply(s, data, "world", { type: "counter", pid: b, key: "dial", delta: 1, arrivals: true });
+  const w02 = Object.values(s.pieces).filter((q) => q.ref === "W02");
+  assert.equal(w02.length, 1);
+  assert.equal(w02[0].zone, `p:${b}:power`);
+  assert.equal(w02[0].counters.strain, 2);
 });

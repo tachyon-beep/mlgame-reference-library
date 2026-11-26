@@ -85,7 +85,7 @@ function undo(room, client) {
   room.state.version = (room.state.version || 0) + 1;
   room.seq++;
   const undone = room.feed.find((e) => e.seq === last.seq);
-  const rec = { seq: room.seq, t: new Date().toISOString(), room: room.state.roomId, game: room.state.gameId, cycle: room.state.meta.cycle, phase: room.state.meta.phase, seat: client.seat, player: client.name, action: "undo", payload: { undoneSeq: last.seq }, summary: `undid: ${undone?.summary || "#" + last.seq}`, pub: `undid: ${undone?.pub || undone?.summary || "#" + last.seq}` };
+  const rec = { seq: room.seq, t: new Date().toISOString(), room: room.state.roomId, game: room.state.gameId, cycle: room.state.meta.cycle, phase: room.state.meta.phase, seat: client.seat, player: client.name, action: "undo", payload: { undoneSeq: last.seq }, summary: `undid: ${undone?.summary || "#" + last.seq}`, pub: `undid: ${undone?.pub || undone?.summary || "#" + last.seq}`, hideFrom: undone?.hideFrom || null };
   room.feed.push(rec);
   log(room, rec);
   saveRoom(room);
