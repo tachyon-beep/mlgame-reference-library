@@ -137,7 +137,12 @@ export function arrive(s, data, progPid, dialIndex, called = null) {
       called?.add(a.id);
       if (full("power")) { out.push(`skipped ${a.id} (power slot full)`); continue; }
       const existing = Object.values(s.pieces).find((q) => (q.kind === "power" || (q.kind === "card" && data.deckCards[q.ref]?.type === "Power")) && q.ref === a.id && (q.zone === "standby" || programmeOf(q.zone)));
-      if (existing) { place(s, existing.pid, zp("power")); existing.faceUp = true; out.push(`${data.powers[a.id].name} summoned`); }
+      if (existing) {
+        place(s, existing.pid, zp("power")); existing.faceUp = true;
+        const carried = Object.values(s.pieces).filter((q) => q.host === existing.pid && q.pid !== existing.pid);
+        for (const q of carried) place(s, q.pid, zp("attach"));
+        out.push(`${data.powers[a.id].name} summoned${carried.length ? ` with ${carried.length} attachment(s)` : ""}`);
+      }
       else { create(s, { kind: "power", ref: a.id, owner: "world", counters: { strain: 0, used: 0, drive: 0 } }, zp("power")); out.push(`${data.powers[a.id].name} created`); }
     }
   }
@@ -238,6 +243,13 @@ function applyInner(s, data, seat, a) {
       }
       const label = describeCounter(data, p, key, v);
       return { summary: `set ${name(p)} ${label} (was ${describeCounter(data, p, key, old, true)})${extra}`, pub: `set ${pubName(p)} ${label}${extra}` };
+    }
+    case "host": {
+      const p = P(a.pid);
+      const h = a.host ? s.pieces[a.host] : null;
+      if (a.host && !h) throw new Error("That figure is no longer on the table.");
+      p.host = h ? h.pid : null;
+      return { summary: h ? `attached ${name(p)} to ${name(h)}` : `cleared the host of ${name(p)}`, pub: h ? `attached ${pubName(p)} to ${pubName(h)}` : `cleared the host of ${pubName(p)}` };
     }
     case "seal": {
       const p = P(a.pid);

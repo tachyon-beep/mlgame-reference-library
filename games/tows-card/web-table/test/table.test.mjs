@@ -202,3 +202,20 @@ test("a programme attachment is discarded when its programme concludes; a figure
   assert.equal(card("W26").zone, "discard:world");
   assert.equal(card("W25").zone, "standby");
 });
+
+test("a summoned power brings the attachments hosted on it", async () => {
+  const { newState, setupGame, apply } = await import("../server/game.mjs");
+  const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
+  const s = newState("unit5");
+  setupGame(s, data);
+  const [a, b] = s.zones.board;
+  const card = (ref) => Object.values(s.pieces).find((q) => q.kind === "card" && q.ref === ref);
+  s.zones[`p:${a}:power`] = [];
+  apply(s, data, "world", { type: "move", pid: card("W02").pid, to: `p:${a}:power` });
+  apply(s, data, "world", { type: "move", pid: card("W06").pid, to: `p:${a}:attach` });
+  apply(s, data, "world", { type: "host", pid: card("W06").pid, host: card("W02").pid });
+  s.pieces[b].ref = "P17"; s.pieces[b].counters.dial = 2; s.zones[`p:${b}:power`] = [];
+  apply(s, data, "world", { type: "counter", pid: b, key: "dial", delta: 1, arrivals: true });
+  assert.equal(card("W02").zone, `p:${b}:power`);
+  assert.equal(card("W06").zone, `p:${b}:attach`);
+});

@@ -149,8 +149,9 @@
     const feedEl = $(".side-body");
     const atBottom = !feedEl || feedEl.scrollHeight - feedEl.scrollTop - feedEl.clientHeight < 40;
     const scrollY = window.scrollY;
-    const noteEl = $("#note"), tagEl = $("#notetag");
-    const draft = noteEl ? { text: noteEl.value, tag: tagEl.value, focus: document.activeElement === noteEl, start: noteEl.selectionStart, end: noteEl.selectionEnd } : null;
+    // Keep anything typed or chosen in the side panel (note draft, departure form, move target) across live updates.
+    const fields = [...document.querySelectorAll(".side [id]")].filter((el) => "value" in el).map((el) => ({ id: el.id, value: el.value, focus: document.activeElement === el, start: el.selectionStart, end: el.selectionEnd }));
+    const fieldsFor = selected;
     const app = $("#app");
     const opp = me.seat === "crew" ? "world" : "crew";
     const mine = me.seat === "crew" || me.seat === "world" ? me.seat : null;
@@ -165,9 +166,11 @@
       ${handsSection(mine, opp)}`}
       </div><aside class="side">${sidePanel()}</aside></div>`;
     wire(app);
-    if (draft) {
-      const n = $("#note"); n.value = draft.text; $("#notetag").value = draft.tag;
-      if (draft.focus) { n.focus(); n.setSelectionRange(draft.start, draft.end); }
+    for (const f of fields) {
+      const el = document.getElementById(f.id);
+      if (!el || (fieldsFor !== selected && !["note", "notetag"].includes(f.id))) continue;
+      el.value = f.value;
+      if (f.focus) { el.focus(); if (f.start != null && el.setSelectionRange) try { el.setSelectionRange(f.start, f.end); } catch {} }
     }
     window.scrollTo(0, scrollY);
     const fb = $(".side-body");
@@ -351,6 +354,11 @@
       if (p.kind === "helper" || (p.kind === "card" && i?.type === "Tool")) h += toggle(p, "stun", "Stun");
       if (p.kind === "marker") h += ctr(p.pid, "value", "Value", c.value || 0);
       if (p.kind === "card" && /:plans$/.test(p.zone)) h += ctr(p.pid, "marker", "Marker #", c.marker ?? 0);
+      if (p.kind === "card" && /:attach$/.test(p.zone) && !/programme attachment/i.test(i?.text || "")) {
+        const prog = p.zone.split(":")[1];
+        const figs = ["power", "support"].flatMap((sl) => zoneArr(`p:${prog}:${sl}`)).map(P).filter((q) => q && q.kind !== "helper");
+        h += `<div class="ctl"><span class="lab">Attached to</span><select data-act="host" data-pid="${p.pid}" aria-label="Attached to"><option value="">(not set)</option>${figs.map((q) => `<option value="${q.pid}" ${p.host === q.pid ? "selected" : ""}>${esc(nameOf(q))}</option>`).join("")}</select></div>`;
+      }
       h += `<div class="ctl">${p.hidden ? "" : `<button class="small" data-act="flip" data-pid="${p.pid}">Turn face ${p.faceUp ? "down" : "up"}</button>`}${!p.faceUp && !p.hidden ? `<button class="small" data-act="reveal" data-pid="${p.pid}">${p.revealed ? "Hide identity again" : "Reveal identity (stays face down)"}</button>` : ""}${p.kind !== "card" && p.kind !== "friend" ? `<button class="small" data-act="remove" data-pid="${p.pid}">Remove token</button>` : ""}</div>`;
       if (p.kind === "card") h += `<div class="ctl"><button class="small" data-act="quick" data-pid="${p.pid}" data-to="discard:${p.owner}">Discard</button><button class="small" data-act="quick" data-pid="${p.pid}" data-to="table:${p.owner}">Play face up</button><button class="small" data-act="quick" data-pid="${p.pid}" data-to="hand:${p.owner}">To hand</button></div>`;
     }
@@ -462,6 +470,7 @@
       });
     });
     app.addEventListener("click", onClick);
+    app.querySelectorAll("select[data-act=host]").forEach((s) => (s.onchange = () => send({ type: "host", pid: s.dataset.pid, host: s.value || null })));
     app.querySelectorAll("select[data-act=seal]").forEach((s) => (s.onchange = () => send({ type: "seal", pid: s.dataset.pid, stage: s.dataset.stage, route: s.value || null })));
   }
   function moveTo(pid, z) {
