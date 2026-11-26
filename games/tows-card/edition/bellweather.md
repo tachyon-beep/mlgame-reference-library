@@ -29,7 +29,7 @@ The friends know what an evening looks like when somebody else takes the desk. A
 
 **Mara** can still reach the Host on an old number. Tonight she wants to hear the old tape on a private line. She has declined the reunion. Her face is nevertheless queued in an insert after Vee's goodbye. The crew can get Vee's own closing shot to the desk; that does not turn Mara's refusal into an invitation.
 
-These friends are capable, but they cannot all be in every room. At Dusk the crew chooses one programme and a small party. Those left at home are still part of Bellweather; they can still spend effort to Look In, and the stage work belongs to the friends who went.
+These friends are capable, but they cannot all be in every room. At Dusk the crew chooses one programme and a small party. Those left at home are still part of Bellweather; they can still spend effort to Look In, and the stage work belongs to the friends who went. Each Crew point gives you another reason to say, “That’s more like how it used to be.”
 
 ## The station and the town
 
@@ -37,7 +37,9 @@ On an ordinary evening Channel 47 signs on around seven and runs until about two
 
 The **Tape Library** wants a record that can be found again, and has to close a workroom for its refit. **Booking** needs a schedule that guests, shops and viewers can follow. **Engineering** keeps decks, feeds and warnings working, sometimes by leaving a loop running. **Viewers** want the people and programmes they came to see. The **Night Shift** needs a handover and a sign-off. **Sponsors** pay invoices and may want a say in what airs. The **Reunion Committee** wants familiar faces together. The **Standards Office** wants someone accountable when a master goes missing. Booking wants the presenter to repeat the name on the call sheet. A viewer wants it again because she missed who was speaking.
 
-At the depot a driver thanks Cal for the warning about the ice. Engineering has kept it on the overnight loop. Cal asks how the bend was this morning. The driver took the long way round. Neither of them knows whether the ice is still there. You run tonight’s schedule. Engineering wants the warning to stay on air. Another caller has been waiting for that slot. Which promise do you keep? You place resources before you know where the crew will go, then choose when to intervene. World points track which objectives you achieve. A resident’s consent is theirs to give.
+At the depot a driver thanks Cal for the warning about the ice. Engineering has kept it on the overnight loop. Cal asks how the bend was this morning. The driver took the long way round. Neither of them knows whether the ice is still there. You run tonight’s schedule. Engineering wants the warning to stay on air. Another caller has been waiting for that slot. Which promise do you keep? You place resources before you know where the crew will go, then choose when to intervene. Each World point gives you another reason to say, “The town is tuning in. Let’s do more of this.” A resident’s consent is theirs to give.
+
+Suppose the World wins with ten points. The night driver used to call the booth to tell people where to wait. Tonight she calls before choosing her first stop. “You’ve got the calls there. Where do you need me first?” Jean is already waiting by the clinic doors. The driver gets her home. On tomorrow’s sheet the announcer pencils in another call from the van. Nobody has asked the driver about tomorrow.
 
 ## Tonight's broadcast
 

@@ -2,23 +2,23 @@
 
 ### C01
 
-Tessa winds the short leads round two fingers. The long one reaches round the back of the deck without making anyone pull the plug.
+Tessa winds the short cables round two fingers. She runs the long one behind the tape player. The programme can keep going while she works.
 
 ### C02
 
-Devon's index falls open at the paper window. The crease gets him to the episode faster than the title does.
+Devon’s episode index falls open at the entry for the little paper window. He’s looked up that scene so often the page is creased.
 
 ### C03
 
-Eli pulls the return lead and runs the recorder on its battery. Someone in the next room can watch the studio meter sit still.
+Eli unplugs the cable that carries sound back to the studio. The recorder keeps running on its battery. In the next room the needle on the sound meter stays still.
 
 ### C04
 
-Nadia turns the trolley handles sideways at the narrow door. The deck can go through with its boxes.
+Nadia turns the trolley handles sideways at the narrow door. The tape deck can go through with its boxes.
 
 ### C05
 
-Out in the corridor the studio monitor is silent. The little receiver still picks up what the town can hear.
+The screen out in the corridor has gone quiet. Switch on the little receiver and you can still hear what the town is getting.
 
 ### C06
 
@@ -50,11 +50,11 @@ There’s a van outside. The people who brought it can take the weight of the de
 
 ### C13
 
-Before the first frame, a voice on the leader gives the take number. Devon rolls it back to hear the last digit.
+Before the picture starts, someone on the recording reads out the take number. Devon winds the tape back to catch the last digit.
 
 ### C14
 
-The first try came to nothing. On the earlier copy you can hear which input they used, just before somebody says the date.
+The first try came to nothing. On the earlier tape, just before somebody gives the date, you can hear them say which socket they plugged into.
 
 ### C15
 
@@ -70,7 +70,7 @@ One person asks for a clean take of the part the desk still needs. Everybody els
 
 ### C18
 
-Vee wound the lead short to keep it clear of the wheel. Whoever speaks can give the cue in their own words.
+Vee wound the microphone cable short to keep it clear of her bicycle wheel. Whoever speaks can give the cue in their own words.
 
 ### C19
 
@@ -130,7 +130,7 @@ Each caller waits through somebody else's answer. When a friend recalls an earli
 
 ### W04
 
-A worker recognises the words under the theme. Their hands stop moving while the tune goes on.
+A worker recognises the words under the theme music. Their hands stop moving while the tune goes on.
 
 ### W05
 
@@ -142,7 +142,7 @@ Something comes through on the priority circuit. Even a small request carries fu
 
 ### W07
 
-The standing booking gets the station’s local helpers a cheaper call. Sponsors have first claim on the booking while one of their shows is running.
+Booking has agreed a lower rate with the people it calls in to help. The sponsors get first pick while one of their shows is running.
 
 ### W08
 
@@ -154,7 +154,7 @@ The booth rings. It needs the friend waiting beside you, or the kit you set down
 
 ### W10
 
-The carrier sounds strong. At the far end they hear its tone over the signal you sent.
+At the studio the needle jumps when you speak. At the other end all anyone hears is a steady tone.
 
 ### W11
 
@@ -206,7 +206,7 @@ The librarian points to the charge for a private line. “Can your crew cover it
 
 ### W23
 
-“Which job is that for?” The counter holds up a tool or a helper for a check. The first time this cycle anyone commits carried kit or help here, the clerk opens a requisition. Sort the parts on the counter and recall which job each was for to settle the account.
+“Which job is that for?” The clerk has a tool on the counter and a helper waiting with it. Someone has to sort the parts and remember which job each one belongs to.
 
 ### W24
 
@@ -258,7 +258,7 @@ When the crew brings something to light here, Standards opens a file for reply. 
 
 ### X04
 
-Below the weir the carrier keeps turning over. The rack takes two people to shift. Call for the end of transmission and carry your voice back on the return frequency until the transmitter hears its own sign-off.
+Below the weir the transmitter hums on. It takes two people to shift the rack. Someone calls the end of the broadcast and sends those words back down the line. At last the machine hears its own goodnight.
 
 ### S01
 
@@ -298,7 +298,7 @@ The night porter eases the workroom door shut. The next visitor can see the shel
 
 ### S10
 
-The projectionist runs the closing frames on the outgoing monitor. “Can somebody check what actually reached the receiver?”
+The projectionist can see the closing frames on the studio screen. “Could someone switch on a set and tell me what got through?”
 
 ### S11
 
@@ -314,7 +314,7 @@ The steward keeps a path clear for the equipment. Every load already going throu
 
 ### S14
 
-The copywriter crosses out one small request and pencils in a harder, different one. Send the wording you remember getting approved back to the booth so they can hear where the copy changed.
+The copywriter crosses out one small request and pencils in a harder one. Someone in the booth remembers the words they agreed to use.
 
 ### S15
 
@@ -326,7 +326,7 @@ The relief director eyes two cues on the running sheet, crosses out their timing
 
 ### H01
 
-A grid sits flat on the Booking Counter where applicants can read it. The Desk Clerk asks how the work in front of them fits the booking.
+Applicants at the booking counter can read the timetable for themselves. The clerk runs a finger down the hours. “Which one did they promise you?”
 
 ### H02
 
@@ -346,7 +346,7 @@ Engineering keeps tested equipment in the Cable Shed. A Rigger checks the work a
 
 ### H06
 
-The Reunion Hall keeps a place for latecomers. A Drop-In Guest has time to ask about the item already on the floor before heading home.
+The reunion hall keeps a seat for latecomers. A guest slips in at the back. “What were you talking about when I came in?”
 
 ### H07
 
@@ -358,7 +358,7 @@ Correspondence waits in trays at the Standards Office. A Correspondence Clerk fo
 
 ### H09
 
-The Underwriters’ Desk has the commitments that keep the station running. Its Collector follows up the same way as the Advertising Office’s.
+Sponsors have promised money to keep the station running. The collector at the Underwriters’ Desk has the list of who promised what and whose payment is late.
 
 ### H10
 
@@ -374,7 +374,7 @@ The Billing Department keeps what was said beside what was charged. The Billing 
 
 ### H13
 
-The Transmission Annex has space to stage a large job. The Rigging Gang bring the full weight of that operation to a demand already on the sheet.
+The rigging gang have the ropes and the people for a heavy lift. The foreman puts a finger on a job already on the sheet. “We’ll need everybody for that one.”
 
 ### H14
 
@@ -390,7 +390,7 @@ The Archive Key gets you to the shelves. The Indexer knows why two reels have th
 
 ### H17
 
-A switchboard contact keeps a Private Handset off the shared return. Hire the Switchboard Friend for a conversation that needs its own line.
+The switchboard operator has a spare handset. They can give two people a line of their own while the rest of the studio stays on the shared one.
 
 ### H18
 
@@ -426,7 +426,7 @@ The diner keeps the Back Booth away from the counter. The Diner Regular can ask 
 
 ### H26
 
-Local History Hour gives neighbours a signal of their own. The Oral Historian can recall an earlier account or help get one through.
+On Local History Hour, neighbours tell their own stories on air. The oral historian remembers an earlier account and can help the next speaker get heard.
 
 ### H27
 

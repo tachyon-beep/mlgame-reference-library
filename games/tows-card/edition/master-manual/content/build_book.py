@@ -20,6 +20,7 @@ for i in range(0, len(art_lines), 2):
     PLATES[n] = {'n': n, 'title': title, 'source': parts[0], 'by': parts[1], 'licence': parts[2], 'file': 'plates/plate-%02d.jpg' % n}
 # captions the project has already written (the rules give 13; the concept bible gives three more)
 BIBLE_CAPS = {16: 'You know who has missed the bus before you know their name.',
+              17: 'A whole season of the detective show comes in one crate. There’s room on the rack for a local tape.',
               23: 'The early shift gets another morning out of the same closing credits.',
               25: 'There is already a fourth person she would love to ask.'}
 # plates the rules do not place yet, and where their subject appears in the rules text
@@ -40,7 +41,7 @@ REF = [(r'RD-(\d+)', lambda m, ctx: 'RD-' + m.group(1)), (r'setup', lambda m, c:
        (r'Zones', lambda m, c: 'zones'), (r'Recovery\s+procedure', lambda m, c: 'recovery-procedure'), (r'calls on', lambda m, c: 'cycle-6'),
        (r'glossary', lambda m, c: 'glossary'), (r'name index', lambda m, c: 'name-index'),
        (r'Terms', lambda m, ctx: {'Drive': 'terms-drives', 'Stun': 'terms-stun'}.get(ctx, 'terms-keywords')),
-       (r'(P\d\d)', lambda m, c: m.group(1)), (r'worked Secure \(', lambda m, c: 'what-reaches-the-desk')]
+       (r'(P\d\d)', lambda m, c: m.group(1)), (r'worked Secure \(', lambda m, c: 'what-reaches-the-desk'), (r'Cal’s evening, see', lambda m, c: 'the-first-evening-home')]
 refs_made = collections.Counter(); refs_missed = []
 def link_refs(h, ctx=None):
     def one(m):
@@ -51,7 +52,7 @@ def link_refs(h, ctx=None):
                 a = fn(mm, ctx); refs_made[a] += 1
                 return '%s<a class="pref" href="#%s">p.&nbsp;<span class="pn" data-a="%s">%s</span></a>' % (m.group(1) + m.group(2), a, a, m.group(3))
         refs_missed.append(m.group(0)); return m.group(0)
-    return re.sub(r'(RD-\d+|setup|Dawn|Day|Night|Aftermath|Concessions|Zones|Recovery\s+procedure|calls on|glossary|name index|Terms|P\d\d|worked Secure \()(,?\s*)p\.\s+(\d+)', one, h)
+    return re.sub(r'(RD-\d+|setup|Dawn|Day|Night|Aftermath|Concessions|Zones|Recovery\s+procedure|calls on|glossary|name index|Terms|P\d\d|worked Secure \(|Cal’s evening, see)(,?\s*)p\.\s+(\d+)', one, h)
 
 # ---------- chapters
 chapters = []; cur = None
@@ -74,7 +75,7 @@ def card_props(c):
     seat = 'crew' if c['deck'] == 'CREW DECK' else 'world'
     cost = int(re.search(r'\d+', c['cost_text']).group(0))
     text = c['text']
-    p = {'seat': seat, 'id': c['id'], 'title': c['title'], 'cost': cost, 'copies': copies, 'revision': 'r12', 'flavour': c['flavour'] or None, 'src': c['page']}
+    p = {'seat': seat, 'id': c['id'], 'title': c['title'], 'cost': cost, 'copies': copies, 'revision': 'r13', 'flavour': c['flavour'] or None, 'src': c['page']}
     kw = []
     # the type the card is played as: its first sentence says so (Tool. / Power. / Attachment. / Broadcast. …), else its window
     if kind == 'BROADCAST':
@@ -316,7 +317,7 @@ cred['blocks'].append({'t': 'table', 'head': ['Plate', 'Title', 'Source', 'Licen
                        'rows': [['%02d' % n, html.escape(PLATES[n]['title'], quote=False), html.escape(PLATES[n]['source'], quote=False), PLATES[n]['licence'],
                                  '<a class="pref" href="#plate-%02d">' % n + ('Cover' if n == 1 else '<span class="pn" data-a="plate-%02d">00</span>' % n) + '</a>'] for n in sorted(set(order))]})
 cred['blocks'].append({'t': 'p', 'html': 'Plates by ' + html.escape(PLATES[1]['by'], quote=False) + '. Set in Newsreader, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, each under the SIL Open Font License 1.1.'})
-book = {'cards': cards, 'programmes': programmes, 'meta': {'date': '26 November 2026', 'rev': 'r12', 'title': 'The One Who Stayed', 'subtitle': 'Illustrated comprehensive rules · Reading proof'},
+book = {'cards': cards, 'programmes': programmes, 'meta': {'date': '26 November 2026', 'rev': 'r13', 'title': 'The One Who Stayed', 'subtitle': 'Illustrated comprehensive rules · Reading proof'},
         'chapters': chapters, 'plates': PLATES, 'used_plates': used_plates, 'index': index_entries}
 assert not refs_missed and not missing, (refs_missed, missing)
 assert sorted([1, *used_plates]) == sorted(PLATES)

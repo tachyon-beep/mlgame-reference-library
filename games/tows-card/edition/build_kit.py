@@ -21,7 +21,7 @@ import build as cards
 import references as refs
 
 CUT = refs.BREAK
-EDITION = "The-One-Who-Stayed-2026-11-26-r12"
+EDITION = "The-One-Who-Stayed-2026-11-26-r13"
 FONT_NOTICE = Path("/usr/share/doc/fonts-dejavu-core/copyright")
 ART = {0: "cb3635bd2bb9681281bf2b4ef6803be662f29d5cb169675ea494a5438b6faa62",
        2: "6cb5f01e95fab32fdc761f5bca49873a9e34b161a452793b550f011eb516bb48",
@@ -54,7 +54,7 @@ HEADER = r"""
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{station} CHANNEL 47\quad /\quad BELLWEATHER BASIN}
 \fancyhead[R]{\small\sffamily\color{station} ILLUSTRATED PLAYTEST}
-\fancyfoot[L]{\footnotesize\sffamily THE ONE WHO STAYED\quad /\quad 26 NOVEMBER 2026\quad /\quad r12}
+\fancyfoot[L]{\footnotesize\sffamily THE ONE WHO STAYED\quad /\quad 26 NOVEMBER 2026\quad /\quad r13}
 \fancyfoot[R]{\sffamily\thepage}
 \titleformat{\section}{\Large\bfseries\sffamily\color{station}}{}{0pt}{}
 \titleformat{\subsection}{\large\bfseries\sffamily\color{station}}{}{0pt}{}
@@ -92,7 +92,7 @@ def cover(art, title):
                r"\quad /\quad AFTER MIDNIGHT}\par\vspace{4mm}" + picture(art / "plate-000.jpg","1","0.65")
                + r"\par\vspace{3mm}{\Huge\bfseries\sffamily The One Who Stayed}\par\medskip "
                + rf"{{\Large\sffamily\color{{station}} {title}}}\par\vfill "
-               + r"{\small BELLWEATHER BASIN\qquad 26 NOVEMBER 2026\qquad r12}\end{center}\clearpage")
+               + r"{\small BELLWEATHER BASIN\qquad 26 NOVEMBER 2026\qquad r13}\end{center}\clearpage")
 
 
 def contents():
@@ -250,7 +250,7 @@ def source_manual(art):
     table_reference = table_reference.replace(example + "\n\n", "").replace(
         r"\newpage", example + CUT, 1)
     table_reference = table_reference.replace("## Six cues:", raw(r"\small") + "## Six cues:", 1)
-    opener = ("# Using this book\n\nTwo players share a table. The Crew player takes the six friends trying to finish a job before morning. The World player runs Channel 47 and its programme schedule. Each Night the crew can visit one programme. Both players score after the Night ends. When either score reaches 10 at that check, the higher total wins. A match also ends after the tenth Night. Equal totals draw.\n\nFor your first game open **00 Start Here** in the r12 play kit. Read the Table sheet together and your own seat sheet privately. "
+    opener = ("# Using this book\n\nTwo players share a table. The Crew player takes the six friends trying to finish a job before morning. The World player runs Channel 47 and its programme schedule. Each Night the crew can visit one programme. Both players score after the Night ends. When either score reaches 10 at that check, the higher total wins. A match also ends after the tenth Night. Equal totals draw.\n\nFor your first game open **00 Start Here** in the r13 play kit. Read the Table sheet together and your own seat sheet privately. "
               r"For an ordinary match, start at [setup](#rule-setup), p. \pageref{rule-setup}. During play, find a card in the [name index](#by-name), p. \pageref{by-name}, "
               r"or look up a disputed term in the [glossary](#glossary-and-table-index), p. \pageref{glossary-and-table-index}. "
               "Each diagram and example starts from its own position. Reset the board when an example tells you to.\n\n")
@@ -292,9 +292,9 @@ def credits():
 
 The Bellweather illustration studies and programme endings were developed for The One Who Stayed project. The studies use OpenAI image generation from original scene briefs, 25–26 November 2026 (CC BY 4.0).
 
-The One Who Stayed project • illustrated reading edition r12 • 26 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and licence links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
+The One Who Stayed project • illustrated reading edition r13 • 26 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and licence links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
 
-Edition r12 clarifies the Booking Desk’s repeat, the shop call and C11’s Reply window. Card values, timing windows and scoring follow r10. This edition was produced with AI assistance. The cover, Lantern Room, Rill Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
+Edition r13 introduces Jo’s farewell as P10 and clarifies the Club Secretary’s Recruit discount and the S14/C11 Reply window. Card values, timing windows and scoring follow r10. This edition was produced with AI assistance. The cover, Lantern Room, Rill Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
 
 This release brings together the ordinary playtest rules, seven worked calls from the six-cycle deal, arranged timing rulings, the full card directory, a guided first Night and print components. The four featured first-night outcomes are scripted checks. The six-cycle deal was played by one reviewer with both hands visible. Later private-hand agent playtests used the revised table sheets. Human teaching and physical print tests are pending.
 """
@@ -365,7 +365,7 @@ def cut_pdf(body, path, paper, work):
 
 def tokens():
     ledger = r"""\section*{Channel 47 / night ledger}
-\textbf{Edition r12}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
+\textbf{Edition r13}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
 \small Record each award at Aftermath step 7. When a Hold pays, place its marker on the programme and write the World conclusion points left before the cap (printed award less 1, minimum 0). Keep the marker there until the programme leaves.\par\bigskip
 \begingroup\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{r|X|c|c|p{36mm}|c|c|c|c}

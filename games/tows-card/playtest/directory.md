@@ -7,11 +7,11 @@ Use labelled counters for these people and places. Multiple counters can share a
 | Friend | Capabilities | At the table |
 |---|---|---|
 | Tessa | Wiring 2, Signal 1 | “Give me one more pass. I want to know which lead dropped the sound.” |
-| Devon | Memory 2, Hands 1 | He can tell the reels apart. He wants the next person to be able to do it too. |
-| Nadia | Hands 2, Voice 1 | She promised the trolley back before handover. Who still needs it? |
+| Devon | Memory 2, Hands 1 | “Hear those two knocks? That’s the one. I can find you the start.” |
+| Nadia | Hands 2, Voice 1 | “Once through. I promised them this cart back before shift change.” |
 | Sam | Voice 2, Privacy 1 | Sam leaves the mic within reach. “She gets to finish.” |
-| Eli | Privacy 2, Wiring 1 | Before anyone speaks he listens at the hall door. Who else can hear? |
-| Mara | Signal 2, Memory 1 | She wants to hear the tape in private. She already gave Booking her answer. |
+| Eli | Privacy 2, Wiring 1 | “I could hear you clear down by the stairs. Want me to cut that speaker?” |
+| Mara | Signal 2, Memory 1 | “Would you leave it right there? I’d like to hear this part by myself.” |
 
 Each has printed effort 2. Mara is a crew power. The other five are crew specialists. All six belong to the crew, have no anchors and start at home. These types do not give them World interventions.
 
@@ -46,7 +46,7 @@ All are World tokens. Recruit costs 2 before modifiers. Each intervenes only on 
 | S03 Cable Wrangler | F2 | 1 | 1 | Add Hands 1. | Voice 2 |
 | S04 Overnight Cataloguer | F1 | 1 | 1 | Add Memory 1. On a Resonant panel may add Memory 1 and Signal 1 together if both change the route. | Signal 2 |
 | S05 Closedown Announcer | F5 | 1 | 1 | Raise existing Memory or Voice by 1. | Memory 1 + Voice 1 |
-| S06 Club Secretary | F4 | 1 | 1 | Add Voice 1. Recruit is Cheap 1 at an F4 programme. | Voice 2 |
+| S06 Club Secretary | F4 | 1 | 1 | Add Voice 1. Recruiting this specialist at an F4 programme is Cheap 1. | Voice 2 |
 | S07 Lines Supervisor | F3 | 1 | 1 | Add Wiring 1. | Wiring 2 |
 | S08 Accounts Caller | F6 | 1 | 1 | With crew Supplies available, crew loses 1 at resolution. | Voice 1 + Memory 1 |
 | S09 Library Night Porter | F1 | 1 | 1 | Approach: add Privacy 1. | Wiring 1 + Memory 1 |

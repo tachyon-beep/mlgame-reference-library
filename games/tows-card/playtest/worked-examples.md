@@ -47,3 +47,11 @@ The crew cleared Securing with Nadia’s Hands 2 and Devon’s Memory 2 after S0
 | Score at the end check | **10** | **10** |
 
 Three points of programme income fit under the World’s cap of four. The simultaneous award produces a draw. P01’s unused W10 became unbound at departure and remains prepaid. The game ends before recovery or a new Dawn, so the World never assigns it a new programme.
+
+## The first evening home
+
+Suppose your crew got the time of Cal’s ice report onto the weather repeat (P25). In either ending, the late driver remembers to say when she saw ice on the bend.
+
+**Crew victory.** The late driver rings Cal during the detective show. “Ice again at eight. I’ve told the woman taking the early run. It’s you I was wondering about. Do you still come home that way?” He tells her he’s in for the night. They stay on the line trying to place the actor who plays the inspector.
+
+**World victory.** During the detective show, Channel 47 runs the late driver’s warning with the time she called it in. Cal is glad they got that right. After the credits the voice says, “We’ll be here at eight tomorrow for another word from the bend.” His phone lights up. It’s the driver. *Eight suits me. Does that work for you?*

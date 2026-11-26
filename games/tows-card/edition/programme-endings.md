@@ -10,7 +10,7 @@ Most of these stories end by the next morning, while somebody can still ring the
 
 **Secure.** Cal hears his warning about the high bend on the overnight feed. Engineering gets its reel back, and the librarian can still put a hand on the copy with Cal’s own account.
 
-**Salvage.** The librarian saves Cal’s call. By the time Engineering has a copy for playout, the first road crew has already left the yard. Cal rings their foreman himself.
+**Salvage.** The librarian saves Cal’s call. By the time Engineering has a copy ready to broadcast, the first road crew has already left the yard. Cal rings their foreman himself.
 
 **World conclusion.** The weather loop runs on time. On her next shift the librarian goes looking for the voice that named the bend. She finds a perfectly good reel of overnight weather.
 
@@ -36,7 +36,7 @@ Most of these stories end by the next morning, while somebody can still ring the
 
 **Salvage.** The clerk went to school with one of tonight’s makers and waves the group through. In the morning another maker rings. She went to school with the clerk too. When he quotes the pencilled fee she says she’ll ring back. It wouldn’t occur to her to ask him for a favour.
 
-**World conclusion.** The clerk quotes the pencilled fee. The makers carry their show home in its case. The clerk pencils a repeat into the gap. One leaves a number with the clerk in case there’s an evening they can have for free.
+**World conclusion.** The clerk quotes the pencilled fee. The makers carry their show home in its case. The clerk pencils a repeat into the gap. One of the makers leaves a number with the clerk in case there’s an evening they can have for free.
 
 ## P05 — The Foldout Table
 
@@ -44,7 +44,7 @@ Most of these stories end by the next morning, while somebody can still ring the
 
 **Salvage.** Vee gets her show and the Crew gets her off next Friday’s call sheet. Her classmates have already read the shop window. One turns up next week with a buckled wheel. Vee owes him nothing, but she still hates seeing him carry it home.
 
-**World conclusion.** Next Friday the station van comes for Vee. Her name’s on the pickup sheet. On the way in she asks the driver what she’s supposed to show them this time. Her bike’s been running fine all week. Somebody lends her a wheel for the second show. On the ride home she asks the driver for a pencil. She wants her name off his sheet before he comes round again.
+**World conclusion.** Next Friday the station van comes for Vee. Her name’s on the pickup sheet. On the way in she asks the driver what she’s supposed to show them this time. Her bike’s been running fine all week. Somebody lends her a wheel for the second show. On the ride home Vee points to her name on the driver’s sheet. “Got a pencil? I can take my name off there.”
 
 If you rang the shop, what did the shopkeeper do about Friday? The booth still has its queued insert unless someone changed the cue. In the worked Secure (p. \pageref{what-reaches-the-desk}), Vee gets her goodbye on air and Friday stays in the window.
 
@@ -52,7 +52,7 @@ If you rang the shop, what did the shopkeeper do about Friday? The booth still h
 
 **Secure.** The boxes come off the wet shelf with their labels matched to the catalogue. The edit desk is clear by the booked hour. The maker gets to record the people who came in especially for tonight.
 
-**Salvage.** The recordings stay dry on the edit desk. The maker waits with the people they wanted to record. One has to leave before the last box moves.
+**Salvage.** The recordings stay dry on the edit desk. The maker waits with the people they wanted to record. One of the guests has to leave before the last box moves.
 
 **World conclusion.** The library gives the dry desk to the tapes. At sign-off the staff can account for every box. The person who booked the desk takes home the same blank tape they brought.
 
@@ -80,13 +80,15 @@ If you rang the shop, what did the shopkeeper do about Friday? The booth still h
 
 **World conclusion.** The engineer makes the switch on cue. For a moment an extra sound goes out across town. The next contributor hears it under their first words and spends the rest of the slot wondering what else the audience can hear.
 
-## P10 — The Unfinished Broadcast
+## P10 — The Farewell Jo Never Filmed
 
-**Secure.** The booth reaches the contributor, who listens to the earlier take and asks to leave the pause in. Their family hears them finish exactly where they chose to stop.
+**Secure.** The woman who worked the window gets the last word. There’s a little closing music, then the detective show. On the phone Ruth hears a drawer open at her dad’s end. “Hang on,” he says. “I’ve got to find a pencil.” Next morning Devon finds a note tucked into the tape box. Whoever cut the sound has written “Which Saturday?” He knows the date. He puts it on the sleeve.
 
-**Salvage.** The Crew gets the old take pulled. There’s time to leave the silence, and none to explain it to the contributor before transmission. They hear the gap at home and think the booth lost their last words.
+**Salvage · Privacy conceded.** The booth cuts the thanks in time. For a second, viewers at home can hear the crew talking. “She was playing away that Saturday,” somebody says, quite distinctly, before the music comes up. Ruth’s dad has his pencil. “Both,” he says, pleased with himself after all these years. Then, “Who was playing away?” Ruth had been about to tell him she remembered him drawing that third box.
 
-**World conclusion.** The splice goes out smoothly. On the walk home a neighbour stops the contributor to say how much she liked the closing line. They spend the next few minutes on the pavement explaining where that take came from.
+**World conclusion.** The Host thanks Mara. The paper window opens one last time. Ruth and her dad stay on the phone through the first adverts, talking about the kitchen table where they wrote the letter. Next morning Ruth meets Mara outside the shop. “Dad got his answer. And I never knew you saw the window go up that last time.” Ruth looks so pleased to have found someone else who remembers it. Mara remembers the away game. Ruth is still standing there with her hand on Mara’s sleeve.
+
+On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps the conversation in the booth off the air while someone makes the cut. Ruth and her dad have already heard the answer. Devon can recognise the tape before the friends decide who goes. Fit the ending to the clauses actually covered.
 
 ## P11 — Below Studio Three
 
@@ -108,7 +110,7 @@ If you rang the shop, what did the shopkeeper do about Friday? The booth still h
 
 **Secure.** A friend listens on headphones while the shift beds down. They find the feed carrying the lullaby. The staff member who asked for quiet sleeps through the rest of the investigation.
 
-**Salvage.** The Crew quiets the room, but first the monitors have to come up. One worker lies awake long after everyone else drops off, waiting for the tune to start again.
+**Salvage.** The Crew quiets the room, but first someone has to turn up the speakers. One worker lies awake long after everyone else drops off, waiting for the tune to start again.
 
 **World conclusion.** The next repeat comes through on schedule. An incoming worker remarks how peaceful the tune is. The person handing over has heard it every time they nearly fell asleep.
 
@@ -152,7 +154,7 @@ If you rang the shop, what did the shopkeeper do about Friday? The booth still h
 
 **Secure.** The witness hears their answer after the question they actually answered. The cut leaves out the details that could give them away. They can stand behind it if the town talks about it tomorrow.
 
-**Salvage.** The misleading cut comes out of playout. The witness keeps their anonymity, but there’s no agreed replacement in time for the slot. At home the witness watches the filler with the sound turned up. They’d wanted people to hear what they had to say.
+**Salvage.** The booth takes the misleading interview off the schedule. The witness keeps their anonymity, but there’s no agreed replacement in time for the slot. At home the witness watches the filler with the sound turned up. They’d wanted people to hear what they had to say.
 
 **World conclusion.** The finished segment goes out. Nobody identifies the witness. People repeat what sounds like a perfectly clear answer to a question the witness was never asked.
 
@@ -198,7 +200,7 @@ If you rang the shop, what did the shopkeeper do about Friday? The booth still h
 
 ## P24 — The Summer Special
 
-**Secure.** One guest sings the song they brought. The other gets a proper conversation about a possible series. The host hands over to the booked maker, and nobody has been promised a second night on somebody else’s behalf.
+**Secure.** One guest sings the song they brought. The guest who wanted a series gets a proper conversation about a possible series. The host hands over to the booked maker, and nobody has been promised a second night on somebody else’s behalf.
 
 **Salvage.** The song goes out and the booked maker keeps the next slot. The announcer reads the corrected listing just as the guest who expected a series catches the shuttle. On the ride home they start a list of people to invite for episode two.
 
@@ -216,7 +218,7 @@ If you rang the shop, what did the shopkeeper do about Friday? The booth still h
 
 **Secure.** Families hear the correction on Sunday evening and know which building to go to in the morning. The librarian finds the edit that put the closure caption on the wrong programme and makes a clean master for the repeat.
 
-**Salvage.** The next transmission carries the correction. One parent switched off after the first announcement. On Monday they take the children to the wrong building and have to get them back across town.
+**Salvage.** The next transmission carries the correction. One parent switched off after the mistaken closure announcement. On Monday they take the children to the wrong building and have to get them back across town.
 
 **World conclusion.** The repeat carries the closure caption again. Two parents who wave to each other every day at the school gate find themselves outside the wrong building. “I’ve got room if you shift the shopping.” They get there just after the class photograph.
 
@@ -262,4 +264,4 @@ Use this coda only if both players want it. Most Fridays, getting her name off t
 
 ---
 
-Original r12 editorial companion for *The One Who Stayed*. Programme situations and setting by [The One Who Stayed project](https://github.com/tachyon-beep/ml_card_game). The possible endings are new material developed for this review. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Original r13 editorial companion for *The One Who Stayed*. Programme situations and setting by [The One Who Stayed project](https://github.com/tachyon-beep/ml_card_game). The possible endings are new material developed for this review. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

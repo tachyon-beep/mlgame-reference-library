@@ -16,12 +16,12 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "manual/out"
 RELEASE = ROOT.parents[3] / "print-and-play/The-One-Who-Stayed/master-manual"
-NAME = "The-One-Who-Stayed-r12-Master-Manual"
+NAME = "The-One-Who-Stayed-r13-Master-Manual"
 
 
 def verify(doc, plate_pages, expected_images):
-    if len(doc) != 91 or not doc.get_toc():
-        raise ValueError("Expected the approved 91-page layout and a chapter outline")
+    if len(doc) != 93 or not doc.get_toc():
+        raise ValueError("Expected the approved 93-page layout and a chapter outline")
     links = [link for page in doc for link in page.get_links()]
     internal = [link for link in links if link["kind"] in (pymupdf.LINK_GOTO, pymupdf.LINK_NAMED)]
     if not internal or any(not 0 <= link.get("page", -1) < len(doc) for link in internal):
