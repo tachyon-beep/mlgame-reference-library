@@ -121,6 +121,19 @@ test("two seats play on one table", async () => {
   // Seat protection: a third person can't take a connected seat.
   const intruder = client("crew", "Eve"); await intruder.open; await new Promise((r) => setTimeout(r, 100));
   assert.match(intruder.errors[0] || "", /already sitting/);
+  // A socket can't join a second time (which would keep it subscribed to the first room).
+  const spy = client("spectator", "Spy"); await spy.open; await new Promise((r) => setTimeout(r, 100));
+  spy.ws.send(JSON.stringify({ type: "join", room: "other-room", seat: "world", name: "Spy" }));
+  await new Promise((r) => setTimeout(r, 100));
+  assert.match(spy.errors.at(-1) || "", /Already at a table/);
+  for (const pid of spy.state.zones["hand:world"]) assert.ok(spy.state.pieces[pid].hidden);
+  // An oversized frame closes that socket only.
+  const big = new WebSocket(`ws://localhost:${PORT}/ws`);
+  await new Promise((r) => big.on("open", r));
+  big.on("error", () => {});
+  big.send("x".repeat(70 * 1024));
+  await new Promise((r) => big.on("close", r));
+  spy.ws.close();
   // Malformed paths are rejected without taking the server down.
   assert.equal((await fetch(`http://localhost:${PORT}/%ZZ`)).status, 400);
   assert.equal(await (await fetch(`http://localhost:${PORT}/healthz`)).text(), "ok");

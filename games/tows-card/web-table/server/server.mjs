@@ -157,6 +157,7 @@ wss.on("connection", (ws) => {
   ws.seat = null; ws.room = null; ws.name = "?";
   ws.isAlive = true;
   ws.on("pong", () => { ws.isAlive = true; });
+  ws.on("error", (e) => { console.warn("socket error:", e.message); ws.terminate(); });
   ws.on("message", (buf) => {
     let msg;
     try { msg = JSON.parse(buf); } catch { return; }
@@ -177,6 +178,7 @@ wss.on("connection", (ws) => {
   });
 });
 function join_(ws, msg) {
+  if (ws.room) throw new Error("Already at a table. Reload the page to change seat or table.");
   if (!validRoom(msg.room)) throw new Error("Bad room name.");
   const room = loadRoom(msg.room);
   const name = String(msg.name || "Player").slice(0, 30);
