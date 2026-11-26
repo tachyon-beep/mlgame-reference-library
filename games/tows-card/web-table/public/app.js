@@ -19,6 +19,10 @@
   let dragPid = null;
   let renderedFor = null; // the piece the side panel currently shows
   let retry = 0;
+  let fresh = new Set(), freshSeat = null, lastSeq = null; // what the other player changed in their latest action
+  let dockOpen = store0("tows:dock") !== "0";
+  let guideOpen = store0("tows:guide") !== "0";
+  function store0(k) { try { return localStorage.getItem(k); } catch { return null; } }
 
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -57,6 +61,26 @@
     return i?.name || p.ref;
   }
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
+  // Design-system glyphs and capability chips (glyph + code + level; never coloured by capability).
+  const CAPS = { Wiring: "Wi", Privacy: "Pr", Voice: "Vo", Hands: "Ha", Memory: "Me", Signal: "Si" };
+  const CAP_RE = /\b(Wiring|Privacy|Voice|Hands|Memory|Signal) (\d)\b/g;
+  function icon(n, cls = "ic") {
+    const i = DATA.icons?.[n];
+    return i ? `<svg class="${cls}" viewBox="${i.viewBox}" fill="currentColor" fill-rule="${i.fillRule}" aria-hidden="true" focusable="false">${i.body}</svg>` : "";
+  }
+  const chip = (name, lvl) => `<span class="cap-chip" title="${name} ${lvl}">${icon(name.toLowerCase())}<span>${CAPS[name]}${lvl}</span></span>`;
+  const richText = (s) => esc(s).replace(CAP_RE, (m, n, l) => chip(n, l)).replace(/(<\/span><\/span>)\s*\+\s*(?=<span class="cap-chip")/g, "$1");
+  const reqChips = (req) => req.split(" + ").map((c) => { const m = c.match(/^(\w+) (\d)$/); return m && CAPS[m[1]] ? chip(m[1], m[2]) : esc(c); }).join("");
+  const capChips = (s) => Object.entries(parseCaps(s)).map(([k, v]) => chip(k, v)).join("");
+  function parseCaps(s) { const o = {}; for (const m of String(s || "").matchAll(CAP_RE)) o[m[1]] = (o[m[1]] || 0) + +m[2]; return o; }
+  const PHASE_GUIDE = {
+    Dawn: "Press Advance all to move each surviving programme on and resolve its arrivals (not on the first Dawn). Refill the board to five from the first two queued programmes and bring standby pieces back. Then press Dawn upkeep: it resets uses, Drives, Stun and Steer, turns Fatigue old, raises friends to 2 effort (1 if fatigued) and gives each seat 3 Supplies, 1 card and 4 Day actions.",
+    Day: "{first} acts first. Take turns, one action each. Two passes in a row end the Day. Effort spent now is gone tonight. Either seat can take 2 Supplies, draw, prepare a Night Plan face down, reclaim a Plan, play a Day Plan, deploy or hire. The crew can Look In, tune, rest or Call Off. The World can steer, introduce, Reroute, contain, recruit or seal.",
+    Dusk: "Both seats discard down to seven. The crew may spend Notes, then either picks one programme and moves 1 to 3 friends with effort into its visitors, with up to two tools or helpers, or declines and skips the Night. The World gets three responses.",
+    Night: "The crew has six cues (count them on the crew bar). Each cue: Challenge the current stage, work an anchor, Regroup, Look In or Withdraw. When every clause of route A or B is met, press Clear stage. Clearing Securing Secures the programme: use Depart to record it.",
+    Aftermath: "Depart Secured, Salvaged and concluded programmes and record their points (conclusions and Holds pay 4 points at most, together). Bump any programmes past five. Then press Clear old Fatigue and move to the next cycle.",
+  };
+  const GUIDE_BUTTON = { Dawn: ["advanceAll", "Advance all"], Aftermath: ["clearOld", "Clear old Fatigue"] };
   function kindLabel(p) {
     if (p.hidden) return p.hiddenKind === "card" ? "card" : "hidden";
     if (p.kind === "card") return info(p)?.type || "card";
@@ -104,14 +128,14 @@
       <label for="nm">Your name</label><input id="nm" value="${esc(name)}" maxlength="30" autocomplete="nickname">
       <div class="seat-pick" role="group" aria-label="Seat">
         <button data-s="crew" class="${seat === "crew" ? "crew" : ""}" aria-pressed="${seat === "crew"}">Crew<br><span class="faint">six old friends</span></button>
-        <button data-s="world" class="${seat === "world" ? "primary" : ""}" aria-pressed="${seat === "world"}">World<br><span class="faint">Channel 47</span></button>
+        <button data-s="world" class="${seat === "world" ? "world-btn" : ""}" aria-pressed="${seat === "world"}">World<br><span class="faint">Channel 47</span></button>
         <button data-s="spectator" aria-pressed="${seat === "spectator"}">Watch<br><span class="faint">no hand</span></button>
       </div>
       <button class="primary" id="go">Sit down</button></div>`;
     $("#cp").onclick = () => { navigator.clipboard?.writeText(link); toast("Link copied"); };
     app.querySelectorAll(".seat-pick button").forEach((b) => (b.onclick = () => {
       seat = b.dataset.s;
-      app.querySelectorAll(".seat-pick button").forEach((x) => { x.setAttribute("aria-pressed", x === b); x.className = x === b ? (seat === "crew" ? "crew" : "primary") : ""; });
+      app.querySelectorAll(".seat-pick button").forEach((x) => { x.setAttribute("aria-pressed", x === b); x.className = x === b ? (seat === "crew" ? "crew" : seat === "world" ? "world-btn" : "") : ""; });
     }));
     $("#go").onclick = () => {
       const nm = $("#nm").value.trim();
@@ -135,7 +159,7 @@
     ws.onmessage = (ev) => {
       const msg = JSON.parse(ev.data);
       if (msg.type === "joined") { sock.joined = true; me.seat = msg.seat; if (msg.token) store.set(`tows:${roomId}:token:${msg.seat}`, msg.token); }
-      else if (msg.type === "state") { state = msg.state; feed = msg.feed; render(); }
+      else if (msg.type === "state") { const prev = state; state = msg.state; feed = msg.feed; markFresh(prev); render(); }
       else if (msg.type === "error") {
         toast(msg.message);
         if (!sock.joined) { sock.onclose = null; sock.close(); state = null; selected = null; lobby(); } // seat refused: back to seat selection
@@ -148,6 +172,23 @@
       setTimeout(connect, d);
     };
   }
+
+  // Mark the pieces the other player's latest action touched. The mark stays until the next action.
+  function markFresh(prev) {
+    const last = feed[feed.length - 1];
+    if (!last || last.seq === lastSeq) return;
+    const first = lastSeq === null;
+    lastSeq = last.seq;
+    fresh = new Set(); freshSeat = null;
+    if (first || !prev?.pieces || last.seat === me.seat) return;
+    freshSeat = last.seat;
+    for (const [pid, p] of Object.entries(state.pieces)) {
+      const o = prev.pieces[pid];
+      if (!o || o.zone !== p.zone || o.faceUp !== p.faceUp || o.revealed !== p.revealed || o.host !== p.host || JSON.stringify(o.counters) !== JSON.stringify(p.counters) || JSON.stringify(o.seals) !== JSON.stringify(p.seals)) fresh.add(pid);
+    }
+  }
+  const freshCls = (pid) => (fresh.has(pid) ? ` fresh fresh-${freshSeat}` : "");
+  const freshTag = (pid) => (fresh.has(pid) ? `<span class="fresh-tag">${freshSeat === "world" ? "World" : freshSeat === "crew" ? "Crew" : "Table"} · just now</span>` : "");
 
   // ---------- rendering ----------
   function render() {
@@ -169,7 +210,8 @@
         <div class="zone board" data-zone="board">${zoneArr("board").map(progCard).join("")}</div></section>
       <section class="section"><h2>Standby <span class="faint">World pieces waiting, abilities inactive</span></h2>${zoneHtml("standby", "")}</section>
       ${homeSection()}
-      ${handsSection(mine, opp)}`}
+      ${handsSection(mine, opp)}
+      ${mine ? dockHtml(mine) : ""}`}
       </div><aside class="side">${sidePanel()}</aside></div>`;
     wire(app);
     for (const f of fields) {
@@ -184,32 +226,48 @@
     if (fb && sideTab === "log" && atBottom) fb.scrollTop = fb.scrollHeight;
   }
 
-  function tracker(seat, key, label, max) {
+  function tracker(seat, key, label, ic) {
     const v = state.players[seat][key];
     const can = me.seat === "crew" || me.seat === "world";
-    return `<span class="tracker" title="${esc(label)}">${esc(label)} ${can ? `<button class="small" data-act="player" data-seat="${seat}" data-key="${key}" data-d="-1" aria-label="${esc(label)} down">−</button>` : ""}<b>${v}${max ? "" : ""}</b>${can ? `<button class="small" data-act="player" data-seat="${seat}" data-key="${key}" data-d="1" aria-label="${esc(label)} up">+</button>` : ""}</span>`;
+    return `<span class="tracker" title="${esc(label)}">${ic ? icon(ic) : ""}${esc(label)} ${can ? `<button class="small" data-act="player" data-seat="${seat}" data-key="${key}" data-d="-1" aria-label="${esc(label)} down">−</button>` : ""}<b>${v}</b>${can ? `<button class="small" data-act="player" data-seat="${seat}" data-key="${key}" data-d="1" aria-label="${esc(label)} up">+</button>` : ""}</span>`;
   }
   function topbar() {
     const s = state.seats;
-    const seatLine = (k) => `<span class="who">${cap(k)}</span> <span class="dot ${s[k]?.connected ? "on" : ""}"></span> <span class="soft">${esc(s[k]?.name || "empty")}${me.seat === k ? " (you)" : ""}</span>`;
+    const seatLine = (k) => `${icon(k, "ic seat-ic")}<span class="who">${k === "crew" ? "Crew" : "World"}</span> <span class="dot ${s[k]?.connected ? "on" : ""}" title="${s[k]?.connected ? "connected" : "not connected"}"></span> <span class="soft">${esc(s[k]?.name || "empty")}${me.seat === k ? " (you)" : ""}</span>`;
     const first = state.meta.cycle % 2 === 1 ? "World" : "Crew";
+    const ph = state.meta.phase;
+    const gb = GUIDE_BUTTON[ph];
+    const guide = PHASE_GUIDE[ph] ? `<div class="guide ${guideOpen ? "" : "closed"}"><button class="linkish" data-act="guide" aria-expanded="${guideOpen}">${guideOpen ? "Hide" : "What happens in " + ph + "?"}</button>${guideOpen ? `<p><b>${ph}.</b> ${esc(PHASE_GUIDE[ph].replace("{first}", first === "World" ? "The World" : "The crew"))}${ph === "Dawn" ? ` <button class="small" data-act="advanceAll">Advance all</button> <button class="small primary" data-act="dawn">Dawn upkeep</button>` : gb ? ` <button class="small primary" data-act="${gb[0]}">${gb[1]}</button>` : ""}</p><p class="faint">A summary of the r12 quick reference. The rulebook decides disputes.</p>` : ""}</div>` : "";
     return `<div class="topbar">
       <span class="title">CH 47 · ${esc(state.roomId)}</span>
       <span class="tracker">Cycle <button class="small" data-act="cycle" data-d="-1" aria-label="Cycle down">−</button><b>${state.meta.cycle}</b><button class="small" data-act="cycle" data-d="1" aria-label="Cycle up">+</button></span>
-      <span class="phase" role="group" aria-label="Phase">${PHASES.map((ph) => `<button class="small" data-act="phase" data-phase="${ph}" aria-pressed="${state.meta.phase === ph}">${ph}</button>`).join("")}</span>
-      <span class="faint">${first} acts first this cycle</span>
+      <span class="phasestrip" role="group" aria-label="Phase">${PHASES.map((p) => `<button data-act="phase" data-phase="${p}" aria-pressed="${ph === p}" title="Set the phase to ${p}">${icon(p.toLowerCase())}<span>${p}</span></button>`).join("")}</span>
+      <span class="first">${first} acts first</span>
       <span style="flex:1"></span>
-      <button class="small" data-act="dawn" title="Reset uses, Drives, Steer and Stun; turn Fatigue old; raise effort; +3 Supplies each; draw 1 each; 4 Day actions each">Dawn upkeep</button>
-      <button class="small" data-act="advanceAll" title="Move every live programme one position, with arrivals, in creation order">Advance all</button>
-      <button class="small" data-act="clearOld" title="Aftermath step 8">Clear old Fatigue</button>
+      ${seated() ? `<button class="small" data-act="undo" title="Reverse your own last change">Undo my last</button>
       <button class="small" data-act="spawn">Add piece</button>
-      <button class="small" data-act="undo">Undo my last</button>
-      <button class="small" data-act="end">End game</button>
+      <details class="more"><summary>Bookkeeping</summary><div class="more-body">
+        <button class="small" data-act="dawn" title="Reset uses, Drives, Steer and Stun; turn Fatigue old; raise effort; +3 Supplies each; draw 1 each; 4 Day actions each">Dawn upkeep</button>
+        <button class="small" data-act="advanceAll" title="Move every live programme one position, with arrivals, in creation order">Advance all</button>
+        <button class="small" data-act="clearOld" title="Aftermath step 8">Clear old Fatigue</button>
+        <button class="small" data-act="end">End game</button></div></details>` : '<span class="faint">Watching</span>'}
     </div>
-    <div class="row" style="margin-bottom:6px">
-      <div class="seatbox crew">${seatLine("crew")} ${tracker("crew", "score", "Score")} ${tracker("crew", "supplies", "Supplies")} ${tracker("crew", "signal", "Signal reserve")} ${tracker("crew", "dayActions", "Day actions")} ${tracker("crew", "cues", "Cues")}</div>
-      <div class="seatbox world">${seatLine("world")} ${tracker("world", "score", "Score")} ${tracker("world", "supplies", "Supplies")} ${tracker("world", "dayActions", "Day actions")} ${tracker("world", "responses", "Responses")} ${tracker("world", "steer", "Steer used")}</div>
+    ${guide}
+    ${lastMove()}
+    <div class="row seatrow">
+      <div class="seatbox crew">${seatLine("crew")} ${tracker("crew", "score", "Score")} ${tracker("crew", "supplies", "Supplies", "supply")} ${tracker("crew", "signal", "Signal reserve")} ${tracker("crew", "dayActions", "Day actions")} ${tracker("crew", "cues", "Cues")}</div>
+      <div class="seatbox world">${seatLine("world")} ${tracker("world", "score", "Score")} ${tracker("world", "supplies", "Supplies", "supply")} ${tracker("world", "dayActions", "Day actions")} ${tracker("world", "responses", "Responses")} ${tracker("world", "steer", "Steer used")}</div>
     </div>`;
+  }
+  const seated = () => me.seat === "crew" || me.seat === "world";
+  function lastMove() {
+    const e = [...feed].reverse().find((x) => x.seat !== me.seat && (x.seat === "crew" || x.seat === "world"));
+    if (!e) return "";
+    return `<div class="lastmove ${e.seat}">${icon(e.seat)}<span><span class="faint">Last from ${e.seat === "world" ? "the World" : "the crew"}:</span> <b>${esc(e.player)}</b> ${esc(e.text)}</span><span class="faint when">${new Date(e.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span></div>`;
+  }
+  function dockHtml(seat) {
+    const n = zoneArr(`hand:${seat}`).length;
+    return `<div class="dock ${dockOpen ? "" : "closed"}"><div class="dock-head"><button class="linkish" data-act="dock" aria-expanded="${dockOpen}">${dockOpen ? "▾" : "▸"} Your hand · ${n} card${n === 1 ? "" : "s"}${n > 7 ? " · over 7 at Dusk" : ""}</button><span class="faint">Only you see these. Drag one onto a zone, or click it and then click a zone.</span></div>${dockOpen ? zoneHtml(`hand:${seat}`, "hand-zone", "") : ""}</div>`;
   }
   function endedBanner() {
     const e = state.meta.ended;
@@ -230,7 +288,7 @@
   function queueSection() {
     const q = zoneArr("queue");
     return `<section class="section"><h2>Queue <span class="faint">${q.length} public · ${zoneCount("boxed")} put away · ${zoneCount("resolved")} resolved</span></h2>
-      <div class="zone queue" data-zone="queue">${q.map((pid, i) => { const p = P(pid); const d = DATA.programmes[p.ref]; return `<div class="qcard ${selected === pid ? "selected" : ""}" data-pid="${pid}" draggable="true"><span class="pos">#${i + 1} · ${d.size} · ${d.id}</span><span class="n">${esc(d.name)}</span><span class="faint">Secure ${d.securePoints} · World ${d.worldPoints} · final ${d.final}</span></div>`; }).join("")}</div>
+      <div class="zone queue" data-zone="queue">${q.map((pid, i) => { const p = P(pid); const d = DATA.programmes[p.ref]; return `<div class="qcard ${selected === pid ? "selected" : ""}${freshCls(pid)}" data-pid="${pid}" draggable="true" title="${esc(d.story)}"><span class="pos">#${i + 1}${i < 2 ? " · NEXT" : ""} · ${d.size.toUpperCase()} · ${d.id}</span><span class="n">${esc(d.name)}</span><span class="faint">Secure ${d.securePoints} · World ${d.worldPoints} · final ${d.final}</span></div>`; }).join("")}</div>
       <details style="margin-top:4px"><summary class="faint">Resolved pile</summary>${zoneHtml("resolved", "")}</details></section>`;
   }
   function routeHtml(p, prog, row, stage) {
@@ -238,23 +296,44 @@
     return row.stages[stage].map((r) => {
       const closed = seal ? seal === r.route : row.tight && r.closedWhenTight;
       const forcedOpen = row.tight && r.closedWhenTight && seal && seal !== r.route;
-      return `<span class="route ${closed ? "closed" : ""}">${r.hard ? '<span class="hard" title="hard route">◆</span>' : "&nbsp;&nbsp;"} ${r.route}: ${esc(r.req)}${seal === r.route ? ' <span class="sealed">SEALED</span>' : ""}${forcedOpen ? ' <span class="faint">(open: other sealed)</span>' : ""}</span>`;
+      const marks = `${r.hard ? `<span class="mark" title="Hard route: stays open when the panel is tight">${icon("hard")}</span>` : ""}${r.closedWhenTight ? `<span class="mark" title="Closes while the panel is tight, unless a seal keeps it open">${icon("tight")}</span>` : ""}`;
+      return `<span class="route ${closed ? "closed" : ""}"><span class="rl">${r.route}${marks}</span><span class="clauses">${reqChips(r.req)}</span>${seal === r.route ? ` <span class="stamp-word">${icon("seal")}SEALED</span>` : closed ? ' <span class="state-word">closed</span>' : ""}${forcedOpen ? ' <span class="state-word">open: other sealed</span>' : ""}</span>`;
     }).join("");
+  }
+  function dialTrack(prog, cur) {
+    return `<span class="dialtrack" title="Dial: ${prog.positions[cur].pos} of ${prog.final}${prog.hold ? ", Hold at " + prog.hold : ""}, tight from ${prog.tightFrom}">${prog.positions.map((r, k) => `<span class="dcell d${k}${k === cur ? " cur" : ""}${r.tight ? " tight" : ""}${r.pos === prog.hold ? " hold" : ""}">${r.pos}</span>`).join("")}</span>`;
+  }
+  function partyHtml(pid) {
+    const ps = zoneArr(`p:${pid}:visitors`).map(P).filter((q) => q && !q.hidden && q.owner === "crew");
+    if (!ps.length) return "";
+    const tot = {}, ors = [];
+    let effort = 0;
+    for (const q of ps) {
+      const i = info(q);
+      if (q.kind === "friend") effort += q.counters?.effort || 0;
+      const src = q.kind === "friend" ? i?.caps : q.kind === "helper" ? q.cap || i?.helperText : q.kind === "card" && i?.type === "Tool" ? (i.text.match(/^Tool\.\s*([^.]*)/) || [])[1] : "";
+      if (!src) continue;
+      if (/ or /.test(src)) { ors.push(src); continue; }
+      for (const [k, v] of Object.entries(parseCaps(src))) tot[k] = (tot[k] || 0) + v;
+    }
+    const chips = Object.keys(CAPS).filter((k) => tot[k]).map((k) => chip(k, tot[k])).join("");
+    return `<div class="party" title="Everything the party brings, added up. Before effort, the one leader and one assistant, and the single external source: a reading aid, not a ruling."><span class="faint">Party brings</span> ${chips || '<span class="faint">nothing listed</span>'}${ors.map((o) => ` <span class="faint">+ one of</span> ${richText(o)}`).join("")} <span class="faint">· ${effort} effort</span></div>`;
   }
   function progCard(pid) {
     const p = P(pid), prog = DATA.programmes[p.ref], c = p.counters;
     const row = prog.positions[c.dial];
     const slot = (name, cls, capN) => zoneHtml(`p:${pid}:${name}`, cls, name, capN);
-    return `<div class="prog ${selected === pid ? "selected" : ""}">
-      <div class="prog-head piece-handle" data-pid="${pid}" draggable="true"><h3>${esc(prog.name)}</h3><span class="dial d${c.dial}" title="Dial position">${row.pos}</span></div>
-      <div class="prog-meta"><span>${prog.id} · ${prog.size}</span><span>final ${prog.final}</span><span>Hold ${prog.hold || "none"}${c.holdPaid ? " (paid)" : ""}</span><span>Secure ${prog.securePoints}</span><span>World ${prog.worldPoints}</span>${row.tight ? '<span class="tight">TIGHT</span>' : ""}${c.salvaging ? '<span class="tight">SALVAGING</span>' : ""}<span>#${c.creation ?? "?"}</span></div>
-      <div class="stages">${STAGES.map((st, i) => `<div class="stage ${c.stage === i ? "current" : c.stage > i ? "cleared" : ""}"><div class="sn"><span>${st}</span>${c.stage > i ? "<span>cleared</span>" : c.stage === i ? "<span>current</span>" : ""}</div>${routeHtml(p, prog, row, st)}</div>`).join("")}</div>
-      ${row.effect ? `<div class="panel-effect">${esc(row.effect)}</div>` : ""}
-      <div class="prog-markers">${c.notes ? `<span class="badge">Notes ${c.notes}</span>` : ""}
-        <button class="small" data-act="dial" data-pid="${pid}" data-d="-1" aria-label="Dial back">◀</button><button class="small" data-act="dial" data-pid="${pid}" data-d="1" aria-label="Dial forward with arrivals">▶</button>
+    return `<div class="prog ${selected === pid ? "selected" : ""}${freshCls(pid)}">
+      <div class="prog-head piece-handle" data-pid="${pid}" draggable="true" title="Drag to move this programme, or click for its full panel"><h3>${esc(prog.name)}</h3>${dialTrack(prog, c.dial)}</div>
+      ${freshTag(pid)}
+      <div class="prog-meta"><span class="mono">${prog.id} · ${prog.size.toUpperCase()}</span><span>Secure <b>${prog.securePoints}</b></span><span>World <b>${prog.worldPoints}</b></span><span>Hold ${prog.hold || "none"}${c.holdPaid ? " (paid)" : ""}</span><span title="Creation order: arrivals and Drives resolve oldest first">#${c.creation ?? "?"}</span>${row.tight ? `<span class="live-word">${icon("tight")}TIGHT</span>` : ""}${c.salvaging ? '<span class="live-word">SALVAGING</span>' : ""}</div>
+      <div class="stages">${STAGES.map((st, i) => `<div class="stage ${c.stage === i ? "current" : c.stage > i ? "cleared" : ""}"><div class="sn"><span>${st}</span>${c.stage > i ? `<span>${icon("used")}cleared</span>` : c.stage === i ? "<span><b>now</b></span>" : ""}</div>${routeHtml(p, prog, row, st)}</div>`).join("")}</div>
+      ${row.effect ? `<div class="panel-effect">${richText(row.effect)}</div>` : ""}
+      <div class="prog-markers">${c.notes ? `<span class="badge">${icon("notes")}Notes ${c.notes}</span>` : ""}
+        <button class="small" data-act="dial" data-pid="${pid}" data-d="-1" aria-label="Dial back" title="Dial back one position">◀</button><button class="small" data-act="dial" data-pid="${pid}" data-d="1" aria-label="Dial forward with arrivals" title="Dial forward one position and resolve its arrivals">▶</button>
         <button class="small" data-act="stage" data-pid="${pid}" data-d="1">Clear stage</button>
-        <button class="small" data-act="select" data-pid="${pid}">More…</button></div>
-      <div class="slots">${slot("power", "", 1)}${slot("holding", "", 1)}<div class="wide">${slot("support", "", 4)}</div>${slot("attach", "")}${slot("plans", "")}<div class="wide">${slot("visitors", "")}</div></div>
+        <button class="small" data-act="select" data-pid="${pid}">Panel and depart…</button></div>
+      <div class="slots">${slot("power", "", 1)}${slot("holding", "", 1)}<div class="wide">${slot("support", "", 4)}</div>${slot("attach", "")}${slot("plans", "")}<div class="wide">${slot("visitors", "")}${partyHtml(pid)}</div></div>
     </div>`;
   }
   function zoneHtml(z, cls, label, capN) {
@@ -267,24 +346,26 @@
     if (!p) return "";
     if (p.kind === "programme") {
       const d = DATA.programmes[p.ref];
-      return `<div class="piece ${selected === pid ? "selected" : ""}" data-pid="${pid}" draggable="true"><span class="k">${d.id}</span>${esc(d.name)}${p.outcome ? ` <span class="badge">${esc(p.outcome)}${p.departedCycle ? " c" + p.departedCycle : ""}</span>` : ""}</div>`;
+      const oc = { Secured: "stamp crew", Concluded: "stamp world", Salvaged: "stamp salvaged" }[p.outcome] || "badge";
+      return `<div class="piece ${selected === pid ? "selected" : ""}${freshCls(pid)}" data-pid="${pid}" draggable="true"><span class="k">${d.id}</span>${esc(d.name)}${p.outcome ? ` <span class="${oc}">${esc(p.outcome.toUpperCase())}${p.departedCycle ? " · C" + p.departedCycle : ""}</span>` : ""}</div>`;
     }
     const c = p.counters || {};
     const badges = [];
     if (c.strain) badges.push(`<span class="badge ${c.strain >= 3 ? "tally" : ""}">Strain ${c.strain}${c.strain >= 3 ? " BROKEN" : ""}</span>`);
-    if (c.used) badges.push('<span class="badge used">used</span>');
+    if (c.used) badges.push(`<span class="badge used">${icon("used")}used</span>`);
     if (c.drive) badges.push('<span class="badge">Drive fired</span>');
-    if (p.kind === "friend") badges.push(`<span class="badge">effort ${c.effort || 0}</span>`);
-    if (c.fatigue) badges.push(`<span class="badge ${c.fatigue === 1 ? "tally" : ""}">Fatigue ${FAT[c.fatigue]}</span>`);
-    if (c.stun) badges.push('<span class="badge tally">Stun</span>');
+    if (p.kind === "friend") badges.push(`<span class="badge effort" title="${c.effort || 0} effort">${(c.effort || 0) <= 4 ? icon("effort").repeat(c.effort || 0) || "0" : c.effort} effort</span>`);
+    if (c.fatigue) badges.push(`<span class="badge ${c.fatigue === 1 ? "tally" : ""}">${icon("fatigue")}Fatigue ${FAT[c.fatigue]}</span>`);
+    if (c.stun) badges.push(`<span class="badge">${icon("stun")}Stun</span>`);
     if (c.marker != null) badges.push(`<span class="badge">#${c.marker}</span>`);
     if (p.kind === "marker") badges.push(`<span class="badge">${c.value || 0}</span>`);
     if (p.temp) badges.push('<span class="badge">temp</span>');
-    const cls = ["piece", p.owner || "", p.kind, p.hidden ? "hidden" : "", !p.hidden && !p.faceUp ? "facedown" : "", p.revealed ? "revealed" : "", selected === pid ? "selected" : "", c.used ? "used-state" : ""].join(" ");
-    const txt = !p.hidden && p.kind === "card" && p.zone.startsWith("hand:") ? `<span class="txt">${esc(info(p)?.text)}</span>` : "";
-    const caps = p.kind === "friend" ? `<span class="caps">${esc(info(p)?.caps)}</span>` : "";
+    const cls = ["piece", p.owner || "", p.kind, p.hidden ? "hidden" : "", !p.hidden && !p.faceUp ? "facedown" : "", p.revealed ? "revealed" : "", selected === pid ? "selected" : "", c.used ? "used-state" : ""].join(" ") + freshCls(pid);
+    const txt = !p.hidden && p.kind === "card" && p.zone.startsWith("hand:") ? `<span class="txt">${richText(info(p)?.text)}</span>` : "";
+    const caps = p.kind === "friend" ? `<span class="caps">${capChips(info(p)?.caps)}</span>` : p.kind === "helper" && !p.hidden && info(p)?.owner === "crew" ? `<span class="caps">${capChips(p.cap || info(p)?.helperText) || esc(p.cap || info(p)?.helperText)}</span>` : "";
+    const plain = p.hidden ? "" : pieceText(p);
     const costTag = !p.hidden && p.kind === "card" ? `<span class="k">${p.ref} · ${info(p)?.cost}S</span>` : `<span class="k">${p.hidden ? "?" : p.ref || ""}</span>`;
-    return `<div class="${cls}" data-pid="${pid}" draggable="true" title="${esc(nameOf(p))}${!p.hidden && !p.faceUp ? " (face down: only you see this)" : ""}">${costTag}${esc(nameOf(p))}${caps}<span class="badges">${badges.join("")}</span>${txt}</div>`;
+    return `<div class="${cls}" data-pid="${pid}" draggable="true" title="${esc(nameOf(p))}${!p.hidden && !p.faceUp ? " (face down: only you see this)" : ""}${plain && !txt ? "\n" + esc(plain) : ""}">${costTag}${esc(nameOf(p))}${(p.hidden || !p.faceUp) && !/^(hand|unbound|deck):/.test(p.zone) ? ' <span class="state-word">face down</span>' : ""}${p.revealed ? ' <span class="state-word">known</span>' : ""}${caps}<span class="badges">${badges.join("")}</span>${txt}${freshTag(pid)}</div>`;
   }
   function homeSection() {
     return `<section class="section"><h2>Crew home</h2><div class="row">
@@ -302,11 +383,12 @@
   function handsSection(mine, opp) {
     const handOf = (seat) => {
       const n = zoneArr(`hand:${seat}`).length;
-      return `<div class="grow">${zoneHtml(`hand:${seat}`, "", `${cap(seat)} hand${me.seat === seat ? " (only you see these)" : ""} · ${n}${n > 7 ? " — over 7 at Dusk" : ""}`)}</div>`;
+      if (seat === mine) return "";
+      return `<div class="grow">${zoneHtml(`hand:${seat}`, "", `${seat === "crew" ? "Crew" : "World"} hand · ${n} card${n === 1 ? "" : "s"}, face down to you${n > 7 ? " · over 7 at Dusk" : ""}`)}</div>`;
     };
     const order = mine ? [mine, opp] : ["crew", "world"];
-    return order.map((seat) => `<section class="section"><h2>${cap(seat)}${seat === mine ? " — you" : ""}</h2>
-      <div class="row">${handOf(seat)}</div>
+    return order.map((seat) => `<section class="section"><h2>${icon(seat)} ${seat === "crew" ? "Crew" : "World"}${seat === mine ? " (you)" : ""}</h2>
+      ${seat === mine ? "" : `<div class="row">${handOf(seat)}</div>`}
       <div class="row" style="margin-top:4px"><div class="grow">${zoneHtml(`table:${seat}`, "", "Play area (cards being played, face up)")}</div><div class="grow">${zoneHtml(`unbound:${seat}`, "", "Unbound Plans (private)")}</div>${pileBox(seat)}</div></section>`).join("");
   }
 
@@ -322,12 +404,16 @@
       <div class="notebox"><textarea id="note" placeholder="Say what a move looked like, ask a rules question, or flag something confusing. It goes in the log." maxlength="1000"></textarea>
       <div class="r"><select id="notetag" aria-label="Note type"><option value="">Table talk</option><option value="rules-question">Rules question</option><option value="confusing">Confusing</option><option value="fun">Fun moment</option><option value="bug">Table bug</option></select><button class="primary" data-act="note">Add to log</button></div></div>`;
   }
+  let feedFilter = "all";
   function feedHtml() {
-    return `<div class="feed">${feed.map((e) => `<div class="ev ${e.seat} ${e.action === "note" ? "note" : ""}"><span class="when">${new Date(e.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · c${e.cycle} ${e.phase}</span> <b>${esc(e.player)}</b> ${esc(e.text)}</div>`).join("") || '<p class="faint">No moves yet.</p>'}</div>`;
+    const shown = feed.filter((e) => feedFilter === "all" || (feedFilter === "notes" ? e.action === "note" : e.seat !== me.seat));
+    const f = (k, l) => `<button class="small" data-act="feedfilter" data-v="${k}" aria-pressed="${feedFilter === k}">${l}</button>`;
+    return `<div class="feed-filter" role="group" aria-label="Show">${f("all", "Everything")}${f("notes", "Notes only")}${seated() ? f("others", "Other player") : ""}</div><div class="feed">${shown.map((e) => `<div class="ev ${e.seat} ${e.action === "note" ? "note" : ""}"><span class="when">${new Date(e.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · c${e.cycle} ${e.phase}</span> <b>${esc(e.player)}</b> ${esc(e.text)}</div>`).join("") || '<p class="faint">Nothing to show yet.</p>'}</div>`;
   }
   function helpHtml() {
-    return `<div class="help"><h4>Moving things</h4><ul><li>Drag any card, programme or token onto a zone.</li><li>Or click a piece to select it, then click any dashed zone to send it there (works on phones and tablets).</li><li>Selected pieces show their full text and controls in the Selected tab.</li></ul>
+    return `<div class="help"><h4>Moving things</h4><ul><li>Drag any card, programme or token onto a zone.</li><li>Or click a piece to select it, then click any outlined zone to send it there (works on phones and tablets).</li><li>Your hand stays docked at the bottom of the screen. Fold it away with its header.</li><li>Pieces the other player just changed carry a “just now” tag until the next move. The line under the top bar repeats their last action.</li><li>Selected pieces show their full text and controls in the Selected tab.</li></ul>
       <h4>Hidden information</h4><ul><li>Your hand and your face-down pieces are visible only to you. Drop a hand card on a programme's Plans zone to prepare it face down.</li><li>“Reveal” shows a face-down piece's identity to both players while it stays face down (Notes, Look In).</li><li>Decks are hidden; discards are public.</li></ul>
+      <h4>Reading a programme</h4><ul><li>The strip of numerals is the dial. The outlined cell is where it is now; a heavy top edge means tight; the underlined cell is the Hold.</li><li>Each stage offers route A or B. Chips side by side are all required: ${chip("Wiring", 2)}${chip("Privacy", 1)} means Wiring 2 and Privacy 1.</li><li>${icon("hard")} marks the hard route, which stays open when tight. ${icon("tight")} marks the route that closes while tight.</li><li>“Party brings” adds up everything in the visitors zone. It ignores effort and the leader, assistant and external-source limits, so treat it as a reading aid.</li></ul>
       <h4>Helpers, not rules</h4><ul><li>Dawn upkeep, Advance all and the dial ▶ button do the bookkeeping the rules describe. They never stop you from doing anything else, and Undo reverses your last change.</li><li>Room limits are shown (for example 3/4) but not enforced.</li><li>Use Depart on a programme when it is Secured, Salvaged, concluded or bumped. This records the outcome for the playtest.</li></ul>
       <h4>Playtest log</h4><ul><li>Everything you do is logged with time, cycle and phase. Notes you add are the most useful part. Flag rules questions and confusing moments as they happen.</li><li>When you finish, press End game, record the result, and fill in the two-minute survey.</li></ul>
       <p class="faint">Card text: ml_card_game playtest sources (r10 values, which r12 keeps) with the r11/r12 vocabulary. The One Who Stayed theme text is CC BY 4.0, produced with AI assistance.</p></div>`;
@@ -347,10 +433,10 @@
     const i = info(p), c = p.counters || {};
     let h = `<div class="detail"><h3>${esc(nameOf(p))}</h3><div class="sub">${esc(kindLabel(p))}${p.owner ? " · " + cap(p.owner) : ""}${p.ref && !p.hidden ? " · " + p.ref : ""} · in ${esc(zoneLabel(p.zone))}${!p.hidden && !p.faceUp ? " · face down" : ""}${p.revealed ? " · identity known to both" : ""}</div>`;
     if (p.hidden) h += `<p class="soft">You can't see this piece's identity.</p>`;
-    if (p.kind === "card" && i) h += `<div class="sub">Cost ${i.cost} Supplies · ${i.count} in deck</div><div class="text">${esc(i.text)}</div>${i.fiction ? `<div class="fiction">${esc(i.fiction)}</div>` : ""}`;
+    if (p.kind === "card" && i) h += `<div class="sub">Cost ${i.cost} Supplies · ${i.count} in deck</div><div class="text">${richText(i.text)}</div>${i.fiction ? `<div class="fiction">${esc(i.fiction)}</div>` : ""}`;
     else if (p.kind === "programme") h += programmeDetail(p);
     else if (i) {
-      h += `<div class="text">${esc(pieceText(p))}</div>`;
+      h += `<div class="text">${richText(pieceText(p))}</div>`;
       if (i.faction) h += `<div class="sub">${i.faction} ${esc(DATA.factions[i.faction] || "")}</div>`;
       if (p.kind === "friend") h += `<div class="fiction">${esc(i.text)}</div>`;
     }
@@ -383,7 +469,7 @@
     const live = p.zone === "board";
     let h = `<div class="sub">${d.size} · ${d.faction} ${esc(DATA.factions[d.faction] || "")} · final ${d.final} · Hold ${d.hold || "none"} · tight from ${d.tightFrom} · Secure ${d.securePoints} · World ${d.worldPoints}</div>
       <div class="fiction">${esc(d.story)}</div><div class="text"><b>Arrivals:</b> ${esc(d.arrivalsText || "none")}<br><b>Reward:</b> ${esc(d.reward)}</div>`;
-    h += `<table><tr><th></th>${STAGES.map((s) => `<th>${s}</th>`).join("")}<th>Panel</th></tr>${d.positions.map((r, k) => `<tr class="${k === c.dial ? "cur" : ""}"><td>${r.pos}${r.tight ? "<br>tight" : ""}${r.final ? "<br>final" : ""}</td>${STAGES.map((s) => `<td>${r.stages[s].map((x) => `<span class="route ${r.tight && x.closedWhenTight ? "closed" : ""}">${x.hard ? "◆" : ""}${x.route}: ${esc(x.req)}</span>`).join("")}</td>`).join("")}<td>${esc(r.effect)}</td></tr>`).join("")}</table>`;
+    h += `<table><tr><th></th>${STAGES.map((s) => `<th>${s}</th>`).join("")}<th>Panel</th></tr>${d.positions.map((r, k) => `<tr class="${k === c.dial ? "cur" : ""}"><td>${r.pos}${r.tight ? "<br>tight" : ""}${r.final ? "<br>final" : ""}</td>${STAGES.map((s) => `<td>${r.stages[s].map((x) => `<span class="route ${r.tight && x.closedWhenTight ? "closed" : ""}"><span class="rl">${x.route}${x.hard ? icon("hard") : ""}${x.closedWhenTight ? icon("tight") : ""}</span><span class="clauses">${reqChips(x.req)}</span></span>`).join("")}</td>`).join("")}<td>${richText(r.effect)}</td></tr>`).join("")}</table>`;
     if (p.outcome) h += `<p><b>Outcome:</b> ${esc(p.outcome)} (cycle ${p.departedCycle})</p>`;
     if (!live) return h;
     h += `<div class="ctl"><span class="lab">Dial</span><button class="small" data-act="dial" data-pid="${p.pid}" data-d="-1">◀ back</button><b class="mono">${d.positions[c.dial].pos}</b><button class="small" data-act="dial" data-pid="${p.pid}" data-d="1">forward + arrivals ▶</button><button class="small" data-act="dialNoArr" data-pid="${p.pid}">forward, no arrivals</button></div>
@@ -515,6 +601,9 @@
       case "clearOld": return send({ type: "clearOldFatigue" });
       case "spawn": return spawnDialog();
       case "undo": return send({ type: "undo" });
+      case "feedfilter": feedFilter = t.dataset.v; return render();
+      case "guide": guideOpen = !guideOpen; store.set("tows:guide", guideOpen ? "1" : "0"); return render();
+      case "dock": dockOpen = !dockOpen; store.set("tows:dock", dockOpen ? "1" : "0"); return render();
       case "end": return endDialog();
       case "survey": return surveyDialog();
       case "reopen": return send({ type: "reopen" });
@@ -538,7 +627,7 @@
       case "depart": return send({ type: "depart", pid, outcome: $("#dep-outcome").value, points: { crew: +$("#dep-crew").value || 0, world: +$("#dep-world").value || 0 } });
       case "note": {
         const ta = $("#note"); const text = ta.value.trim(); if (!text) return toast("Write something first.");
-        send({ type: "note", text, tag: $("#notetag").value || null }); ta.value = ""; sideTab = "log"; return;
+        send({ type: "note", text, tag: $("#notetag").value || null }); ta.value = ""; sideTab = "log"; toast("Added to the log. Thank you."); return;
       }
     }
   }

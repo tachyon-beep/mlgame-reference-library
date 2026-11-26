@@ -142,11 +142,25 @@ for (const block of read("programmes.md").split(/^## /m).slice(1)) {
   if (positions.length < 3) throw new Error(`${id}: parsed ${positions.length} positions`);
 }
 
+// Icons from the TOWS design system (edition/master-manual/design-system/assets), recoloured to currentColor.
+// r11/r12 call the eye mark Notes, so intel.svg is published as "notes".
+const DS = join(HERE, "..", "..", "edition", "master-manual", "design-system", "assets");
+const icons = {};
+for (const [dir, names] of [["Capabilities", ["wiring", "privacy", "voice", "hands", "memory", "signal"]], ["Marks", ["hard", "tight", "seal", "supply", "intel", "effort", "fatigue", "stun", "used"]], ["Phases", ["dawn", "day", "dusk", "night", "aftermath"]], ["Seats", ["crew", "world"]]]) {
+  for (const n of names) {
+    const svg = readFileSync(join(DS, dir, n + ".svg"), "utf8");
+    const viewBox = svg.match(/viewBox="([^"]+)"/)[1];
+    const fillRule = (svg.match(/<svg[^>]*fill-rule="([^"]+)"/) || [])[1] || "nonzero";
+    const body = svg.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title>[\s\S]*?<\/title>/, "").replace(/#1c1a17/g, "currentColor").trim();
+    icons[n === "intel" ? "notes" : n] = { viewBox, fillRule, body };
+  }
+}
+
 const factions = { F1: "Tape Library", F2: "Booking Desk", F3: "Engineering", F4: "Viewers", F5: "Night Shift", F6: "Sponsors", F7: "Reunion Committee", F8: "Standards Office" };
 const out = {
   source: "tachyon-beep/ml_card_game playtest/*.md (r10) with r11/r12 renames applied by web-table/tools/build-data.mjs",
   licence: "The One Who Stayed theme text: CC BY 4.0, The One Who Stayed project. Produced with AI assistance.",
-  factions, friends, powers, specialists, holdings, factionHelper, deckCards, decks, programmes,
+  factions, friends, powers, specialists, holdings, factionHelper, deckCards, decks, programmes, icons,
 };
 if (decks.crew.length !== 40 || decks.world.length !== 40) throw new Error(`deck sizes ${decks.crew.length}/${decks.world.length}`);
 if (Object.keys(programmes).length !== 30) throw new Error("expected 30 programmes");

@@ -8,6 +8,17 @@ The table does not enforce the rules. Players drag pieces between zones (or clic
 
 `tools/build-data.mjs` reads `../playtest/decks.md`, `directory.md`, `programmes.md` and `profile-fiction.md` and writes `public/data/cards.json`. Those sources hold r10 values. The r12 reading proof keeps r10 card values, timing and scoring and uses the r11 vocabulary, so the builder applies the renames: Intel → Notes, Reconnoitre → Look In, reserve (the World area) → standby, Relocate → Reroute, Disperse → Call Off, Sacrifice → Bump, and drops the Tuner and Off-book tags. Run `npm run build` after changing the playtest sources.
 
+The builder also copies the capability, mark, phase and seat glyphs from `../edition/master-manual/design-system/assets` into `cards.json` (recoloured to `currentColor`; the eye mark is published as `notes`). The table follows that design system's After midnight theme: colour says whose and when, shape says what, and every state carries a word.
+
+## Reading the table
+
+- The phase strip sets the phase. Under it, a short guide says what happens now and offers the bookkeeping button that fits (Advance all, Dawn upkeep, Clear old Fatigue). Hide it once you know the game.
+- The line under the guide repeats the other player's last action, and the pieces it touched carry a “just now” tag until the next action.
+- Your hand is docked at the bottom of the screen; fold it away from its header.
+- Routes are set as capability chips (glyph, code, level), with the star for the hard route and the dagger for the route that closes while tight. The dial strip on each programme shows the current position, tight positions (heavy top edge) and the Hold (underlined).
+- “Party brings” under a programme's visitors adds up the capabilities there. It ignores effort and the leader, assistant and external-source limits: it is a reading aid, not a ruling.
+- The log can be filtered to notes only or to the other player's moves.
+
 ## Run it locally
 
 ```sh

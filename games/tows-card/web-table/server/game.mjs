@@ -82,8 +82,15 @@ export function visibleTo(s, p, viewer) {
 export function zoneLabel(data, s, z) {
   const pm = programmeOf(z);
   if (pm) return `${pieceName(data, s.pieces[pm.pid])} › ${pm.slot}`;
-  return z;
+  return ZONE_NAMES[z] || z;
 }
+const ZONE_NAMES = {
+  standby: "standby", queue: "the queue", resolved: "the resolved pile", board: "the board", boxed: "the put-away programmes",
+  "home:friends": "crew home (friends)", "home:tools": "crew home (tools)", "home:helpers": "crew home (waiting helpers)", "home:holdings": "crew home (holdings)",
+  "hand:crew": "the crew hand", "hand:world": "the World hand", "deck:crew": "the crew deck", "deck:world": "the World deck",
+  "discard:crew": "the crew discards", "discard:world": "the World discards", "table:crew": "the crew play area", "table:world": "the World play area",
+  "unbound:crew": "crew unbound Plans", "unbound:world": "World unbound Plans",
+};
 
 // ---------- setup ----------
 export function setupGame(s, data, options = {}) {
