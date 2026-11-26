@@ -17,7 +17,7 @@
     return h('div', { className: 'book-card', id: c.id, key: c.id }, h(T.Card, props, c.text || null));
   }
   function pieceEl(p) {
-    if (p.kind === 'friend') return h('div', { className: 'book-card', id: p.anchor_id, key: p.anchor_id }, h(T.FriendCard, { name: p.name, capabilities: p.capabilities, line: p.line, tags: p.name === 'Mara' ? ['Tuner'] : [], revision: 'r10', grow: true, scale: 0.9 }));
+    if (p.kind === 'friend') return h('div', { className: 'book-card', id: p.anchor_id, key: p.anchor_id }, h(T.FriendCard, { name: p.name, capabilities: p.capabilities, line: p.line, revision: 'r12', grow: true, scale: 0.9 }));
     var props = { kind: p.kind, seat: p.seat, id: p.id, name: p.name, faction: p.faction, anchor: p.anchor, flavour: p.flavour || undefined, grow: true, scale: 0.95 };
     if (p.kind === 'power') props.text = 'Intervention: ' + p.intervention + ' Drive: ' + p.drive + (/[.!?]$/.test(p.drive) ? '' : '.');
     if (p.kind === 'specialist') { props.move = p.move; props.pay = p.pay; props.text = p.effect; }
@@ -32,7 +32,7 @@
       var p02 = BOOK.programmes.filter(function (p) { return p.id === 'P02'; })[0];
       return h('figure', { className: 'book-figure book-figure--pair' },
         h('div', { className: 'book-figure__item' },
-          h(T.Card, { seat: 'world', id: w01.id, title: w01.title, cost: w01.cost, type: 'Power', rows: w01.rows, flavour: w01.flavour, copies: w01.copies, revision: 'r10', scale: 0.8 }),
+          h(T.Card, { seat: 'world', id: w01.id, title: w01.title, cost: w01.cost, type: 'Power', rows: w01.rows, flavour: w01.flavour, copies: w01.copies, revision: 'r12', scale: 0.8 }),
           h('figcaption', { className: 'lore' }, b.notes[0])),
         h('div', { className: 'book-figure__item' },
           h(T.ProgrammePanel, Object.assign(panelProps(p02), { position: 3, scale: 0.8 })),
@@ -79,6 +79,7 @@
           p.intro.map(function (x, i) { return h('p', { key: i, className: 'lore-book', dangerouslySetInnerHTML: { __html: x } }); }),
           plates.length ? meta : null),
         h('div', { className: 'prog__side' }, plates.length ? plates : meta)),
+      p.routes ? h('div', { className: 'prog__routes' }, h(T.Prose, { variant: 'rules', columns: 1, blocks: proseBlocks([p.routes]) })) : null,
       h('div', { className: 'prog__panel' }, h(T.ProgrammePanel, panelProps(p))),
       h('h3', { className: 'prog__endings-head slug' }, 'Possible endings'),
       h(T.Endings, { endings: p.endings, compact: true }),

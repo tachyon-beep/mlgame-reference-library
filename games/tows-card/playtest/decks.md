@@ -20,7 +20,7 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | C12 | Six People and a Van | 1 | 2 | Reply on any attempt. External Hands 2 or Voice 2. |
 | C13 | Listen to the Leader Tape | 1 | 1 | Reply on Approach or an anchor. External Memory 2. |
 | C14 | The First Copy Had It | 1 | 1 | Reply on any attempt after an earlier stage attempt this Night ended without clearing, including Prevent or Negate. External Wiring 2 or Memory 2. |
-| C15 | A Note in the Switchboard Book | 2 | 1 | Reply to Reconnoitre for Intel. Name one face-down prepared Plan here. On resolution also reveal it if still here. |
+| C15 | A Note in the Switchboard Book | 2 | 1 | Reply to Look In for Notes. Name one face-down prepared Plan here. On resolution also reveal it if still here. |
 | C16 | I'll Take the Phone | 1 | 1 | Reply to Regroup. Name another committed friend. If Regroup resolves, that friend also restores 1 effort within their cap. |
 | C17 | One More Clean Take | 2 | 3 | Reply on a stage. Reserve the external slot. At allocation fix one required capability; its clause, if present, counts as met at the final check. |
 | C18 | Vee's Handheld Mic | 1 | 3 | Tool. Voice 2. |

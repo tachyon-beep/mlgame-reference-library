@@ -166,7 +166,7 @@ export interface FriendCardProps {
   capabilities: Clauses;
   /** Their sentence from the card reference. */
   line?: string;
-  /** Printed tags, such as Tuner. */
+  /** Printed tags, if the card carries any. */
   tags?: string[];
   /** Available effort. Default 2. */
   effort?: number;

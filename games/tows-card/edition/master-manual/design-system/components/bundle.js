@@ -97,8 +97,8 @@
     },
     intel: {
       group: "Marks",
-      label: "Intel",
-      note: "The eye: Intel, reveals, anything brought to light.",
+      label: "Notes",
+      note: "The eye: Notes, reveals, anything brought to light.",
       body: `<path d="M1.8 12C4.3 7.6 7.8 5.4 12 5.4S19.7 7.6 22.2 12c-2.5 4.4-6 6.6-10.2 6.6S4.3 16.4 1.8 12z${disc(12, 12, 3.6)}${disc(12, 12, 1.5)}"/>`
     },
     effort: {
@@ -269,7 +269,7 @@
   }
   var TOKENS = {
     supply: ["supply", "Supply"],
-    intel: ["intel", "Intel"],
+    intel: ["intel", "Notes"],
     effort: ["effort", "Effort"],
     fatigue: ["fatigue", "Fatigue"],
     stun: ["stun", "Stun"],

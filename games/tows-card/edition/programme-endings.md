@@ -36,15 +36,17 @@ Most of these stories end by the next morning, while somebody can still ring the
 
 **Salvage.** The clerk went to school with one of tonight’s makers and waves the group through. In the morning another maker rings. She went to school with the clerk too. When he quotes the pencilled fee she says she’ll ring back. It wouldn’t occur to her to ask him for a favour.
 
-**World conclusion.** The clerk quotes the pencilled fee. The makers carry their show home in its case. One leaves a number with the clerk in case there’s an evening they can have for free.
+**World conclusion.** The clerk quotes the pencilled fee. The makers carry their show home in its case. The clerk pencils a repeat into the gap. One leaves a number with the clerk in case there’s an evening they can have for free.
 
 ## P05 — The Foldout Table
 
-**Secure.** Vee shows her classmates how she got the wheel running true. The main channel carries her own goodbye. Mara stays out of the reunion insert. Someone reaches the shopkeeper while there’s still time to change the listing. Next Friday a classmate asks Vee for help with a wheel and understands it’s a favour.
+**Secure.** Vee shows her classmates how she got the wheel running true. If the crew kept Booking’s insert off the main feed, the town sees her own goodbye there too. If the shopkeeper agreed to take Friday down, a classmate who asks for help next week knows it’s a favour.
 
 **Salvage.** Vee gets her show and the Crew gets her off next Friday’s call sheet. Her classmates have already read the shop window. One turns up next week with a buckled wheel. Vee owes him nothing, but she still hates seeing him carry it home.
 
 **World conclusion.** Next Friday the station van comes for Vee. Her name’s on the pickup sheet. On the way in she asks the driver what she’s supposed to show them this time. Her bike’s been running fine all week. Somebody lends her a wheel for the second show. On the ride home she asks the driver for a pencil. She wants her name off his sheet before he comes round again.
+
+If you rang the shop, what did the shopkeeper do about Friday? The booth still has its queued insert unless someone changed the cue. In the worked Secure (p. \pageref{what-reaches-the-desk}), Vee gets her goodbye on air and Friday stays in the window.
 
 ## P06 — Water in the Edit Suite
 
@@ -126,7 +128,7 @@ Most of these stories end by the next morning, while somebody can still ring the
 
 **Salvage · concede Voice.** Sam gets the camera turned aside before the passenger boards. By the time the desk announces the new stop, another viewer has already walked to the old one. On the way back the driver goes round to look for them.
 
-**Try both at dial I.** Take Sam, Tessa and Devon, fresh with 2 effort each, and no kit. World passes and Crew plays no Reply. On cue one choose Approach A. Sam leads and can supply either Voice 2 for the announcement or Privacy 1 at the van. Each friend can supply only one capability per attempt. Concede the other clause. The next two cues are identical in both runs. Tessa leads Undertaking A with Wiring 2 and Devon adds Hands 1. Sam leads Securing A with Voice 2 and Devon adds Memory 2. Both runs finish in three cues. Crew scores zero and World records one concession point.
+**Try both at dial I.** Take Sam, Tessa and Devon, fresh with 2 effort each, and no kit. World passes and Crew plays no Reply. These two Salvages follow a concession on Approach A, cue one. Other gaps can leave different work undone. Sam leads and can supply either Voice 2 for the announcement or Privacy 1 at the van. Each friend can supply only one capability per attempt. Concede the other clause. The next two cues are identical in both runs. Tessa leads Undertaking A with Wiring 2 and Devon adds Hands 1. Sam leads Securing A with Voice 2 and Devon adds Memory 2. Both runs finish in three cues. Crew scores zero and World records one concession point.
 
 **World conclusion.** The van makes the advertised pickup with its camera running. The passenger gets home. At breakfast someone asks what they were doing at that stop so late. Until then they hadn’t known who watched.
 
@@ -256,8 +258,8 @@ Sometimes the table keeps coming back to the same detail. Perhaps someone mentio
 
 > Vee did four episodes before she quit. She never touched her toolkit again. People still told her how much they loved that first Friday.
 
-Leave room for that coda if it feels earned. Most Fridays, getting her name off the pickup sheet is plenty.
+Use this coda only if both players want it. Most Fridays, getting her name off the pickup sheet is plenty.
 
 ---
 
-Original r10 editorial companion for *The One Who Stayed*. Programme situations and setting by [The One Who Stayed project](https://github.com/tachyon-beep/ml_card_game). The possible endings are new material developed for this review. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Original r12 editorial companion for *The One Who Stayed*. Programme situations and setting by [The One Who Stayed project](https://github.com/tachyon-beep/ml_card_game). The possible endings are new material developed for this review. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

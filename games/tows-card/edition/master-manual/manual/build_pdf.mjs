@@ -1,7 +1,7 @@
 // Build the master manual: book.json + the design system -> manual/manual.html -> PDF.
 //
-//   node manual/build_pdf.mjs            paper ground  -> manual/out/The-One-Who-Stayed-r10-Master-Manual.pdf
-//   node manual/build_pdf.mjs --white    white ground  -> manual/out/The-One-Who-Stayed-r10-Master-Manual-print.pdf
+//   node manual/build_pdf.mjs            paper ground  -> manual/out/The-One-Who-Stayed-r12-Master-Manual.pdf
+//   node manual/build_pdf.mjs --white    white ground  -> manual/out/The-One-Who-Stayed-r12-Master-Manual-print.pdf
 //
 // The book is rendered in passes. Each pass prints a PDF with a probe page of links to every anchor, reads back
 // which page each anchor landed on (pagemap.py), and feeds those numbers into the contents, the indexes and every
@@ -127,7 +127,7 @@ for (let pass = 1; pass <= 4; pass++) {
   if (pass === 4) throw new Error('Page references did not converge');
 }
 fs.writeFileSync(`${out}/pages.json`, JSON.stringify(pages, null, 1));
-const final = `${out}/The-One-Who-Stayed-r10-Master-Manual${ground === 'white' ? '-print' : ''}.pdf`;
+const final = `${out}/The-One-Who-Stayed-r12-Master-Manual${ground === 'white' ? '-print' : ''}.pdf`;
 info = await render(pages, false, final);
 if (info.clipped.length) throw new Error('Clipped panels: ' + info.clipped.join(', '));
 console.log('clipped:', info.clipped.length ? info.clipped : 'none');

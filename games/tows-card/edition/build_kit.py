@@ -21,7 +21,7 @@ import build as cards
 import references as refs
 
 CUT = refs.BREAK
-EDITION = "The-One-Who-Stayed-2026-11-25-r10"
+EDITION = "The-One-Who-Stayed-2026-11-26-r12"
 FONT_NOTICE = Path("/usr/share/doc/fonts-dejavu-core/copyright")
 ART = {0: "cb3635bd2bb9681281bf2b4ef6803be662f29d5cb169675ea494a5438b6faa62",
        2: "6cb5f01e95fab32fdc761f5bca49873a9e34b161a452793b550f011eb516bb48",
@@ -54,7 +54,7 @@ HEADER = r"""
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{station} CHANNEL 47\quad /\quad BELLWEATHER BASIN}
 \fancyhead[R]{\small\sffamily\color{station} ILLUSTRATED PLAYTEST}
-\fancyfoot[L]{\footnotesize\sffamily THE ONE WHO STAYED\quad /\quad 25 NOVEMBER 2026\quad /\quad r10}
+\fancyfoot[L]{\footnotesize\sffamily THE ONE WHO STAYED\quad /\quad 26 NOVEMBER 2026\quad /\quad r12}
 \fancyfoot[R]{\sffamily\thepage}
 \titleformat{\section}{\Large\bfseries\sffamily\color{station}}{}{0pt}{}
 \titleformat{\subsection}{\large\bfseries\sffamily\color{station}}{}{0pt}{}
@@ -92,7 +92,7 @@ def cover(art, title):
                r"\quad /\quad AFTER MIDNIGHT}\par\vspace{4mm}" + picture(art / "plate-000.jpg","1","0.65")
                + r"\par\vspace{3mm}{\Huge\bfseries\sffamily The One Who Stayed}\par\medskip "
                + rf"{{\Large\sffamily\color{{station}} {title}}}\par\vfill "
-               + r"{\small BELLWEATHER BASIN\qquad 25 NOVEMBER 2026\qquad r10}\end{center}\clearpage")
+               + r"{\small BELLWEATHER BASIN\qquad 26 NOVEMBER 2026\qquad r12}\end{center}\clearpage")
 
 
 def contents():
@@ -129,6 +129,16 @@ PROGRAMME_STUDIES = {
 }
 
 
+# Plain-language names for each route, set beside the dial where a programme
+# asks the table to choose a route at every stage.
+ROUTE_CAPTIONS = {
+    "P24": ("| Stage | Route A | Route B |\n|---|---|---|\n"
+            "| Approach | Call the booth | Ask the guest privately |\n"
+            "| Undertaking | Cue the announcer | Patch in the maker’s tape |\n"
+            "| Securing | Read the billing back | Send the closing cue |\n"),
+}
+
+
 def study(art, name, caption, source_dir=STUDIES):
     from PIL import Image
     target = art / (name + ".jpg")
@@ -155,12 +165,19 @@ def programme_layout(reference, art):
         raise ValueError("Programme endings must match the reference cards in order")
     pages = []
     for ident, card in zip(ids, formatted):
+        if ident in ROUTE_CAPTIONS:
+            arrivals = re.search(r"^\*\*Arrivals:\*\*[^\n]*\n", card, re.M)
+            card = card[:arrivals.end()] + "\n" + ROUTE_CAPTIONS[ident] + "\n" + card[arrivals.end():]
         inset = study(art, *PROGRAMME_STUDIES[ident]) if ident in PROGRAMME_STUDIES else ""
         pages.append(inset + card + "### Possible endings\n\n" + outcomes[ident].strip()
                      + raw(r"\vfill") + legend)
-    reading_note = ("**Reading the endings.** Start with what happened at your table. "
-                    "Keep the result you earned and fit the details to the route you took, "
-                    "the intervention that mattered or the clause you conceded.\n\n")
+    reading_note = ("**Reading the endings.** The result fixes the score and rewards. Start with what actually aired. "
+                    "Use the clause you conceded or the job you left running to decide what happened to someone. "
+                    "Use a printed ending when its events follow from your play. "
+                    "Both players can supply a resident’s answer if it fits what you established. "
+                    "If you agree the crew reached the shopkeeper but disagree about her answer, keep the call. "
+                    "Leave her answer open and score the programme as usual. "
+                    "A score cannot give consent or undo a refusal.\n\n")
     return (preceding + raw(r"\DeskSection{PROGRAMME REFERENCE}") + reading_note + CUT.join(pages)
             + CUT + "## After a particularly hard game\n" + coda.split("\n---")[0])
 
@@ -182,7 +199,7 @@ def source_manual(art):
     end = basic.index("\n\n", start)
     basic = (basic[:start] + manifest + " Display each live programme’s panel where both seats can read it. "
              "Use identical opaque sleeves or folded paper for hidden cards. Track positions, effort, Fatigue, uses, "
-             "Strain, Drives, preparation, Intel, seals and previous Hold payments. Keep both Supply totals and "
+             "Strain, Drives, preparation, Notes, seals and previous Hold payments. Keep both Supply totals and "
              "the crew’s signal reserve visible. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal."
              + basic[end:])
     glossary = doc(HERE, "glossary")
@@ -233,7 +250,7 @@ def source_manual(art):
     table_reference = table_reference.replace(example + "\n\n", "").replace(
         r"\newpage", example + CUT, 1)
     table_reference = table_reference.replace("## Six cues:", raw(r"\small") + "## Six cues:", 1)
-    opener = ("# Using this book\n\nTwo players share a table. The Crew player takes the six friends trying to finish a job before morning. The World player runs Channel 47 and its programme schedule. Each Night the crew can visit one programme. Both players score after the Night ends. When either score reaches 10 at that check, the higher total wins. A match also ends after the tenth Night. Equal totals draw.\n\nFor your first Night, use the **Learn to Play** booklet and keep the two players’ hands private. "
+    opener = ("# Using this book\n\nTwo players share a table. The Crew player takes the six friends trying to finish a job before morning. The World player runs Channel 47 and its programme schedule. Each Night the crew can visit one programme. Both players score after the Night ends. When either score reaches 10 at that check, the higher total wins. A match also ends after the tenth Night. Equal totals draw.\n\nFor your first game open **00 Start Here** in the r12 play kit. Read the Table sheet together and your own seat sheet privately. "
               r"For an ordinary match, start at [setup](#rule-setup), p. \pageref{rule-setup}. During play, find a card in the [name index](#by-name), p. \pageref{by-name}, "
               r"or look up a disputed term in the [glossary](#glossary-and-table-index), p. \pageref{glossary-and-table-index}. "
               "Each diagram and example starts from its own position. Reset the board when an example tells you to.\n\n")
@@ -275,9 +292,9 @@ def credits():
 
 The Bellweather illustration studies and programme endings were developed for The One Who Stayed project. The studies use OpenAI image generation from original scene briefs, 25–26 November 2026 (CC BY 4.0).
 
-The One Who Stayed project • illustrated playtest edition r10 • 25 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and licence links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
+The One Who Stayed project • illustrated reading edition r12 • 26 November 2026. *The One Who Stayed*, by The One Who Stayed project. [Original source](https://github.com/tachyon-beep/ml_card_game). [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). When sharing, credit the project, include the source and licence links, and indicate any changes. Retain notices of earlier changes. This edition applies CC BY 4.0 to copyrightable Bellweather theme material. Earlier CC0 1.0 dedications continue to apply to the material they covered, including the four concept paintings and the quoted cover invitation. The annotated ordinary-deal analysis uses CC BY 4.0. Neutral data uses CC0, build code uses MIT and embedded fonts carry their own notices.
 
-Edition r10 revises seven profile vignettes, including the Standards file, the private line and the relief director’s timing swap. This edition was produced with AI assistance. The cover, Lantern Room, Rill Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
+Edition r12 clarifies the Booking Desk’s repeat, the shop call and C11’s Reply window. Card values, timing windows and scoring follow r10. This edition was produced with AI assistance. The cover, Lantern Room, Rill Crossing and Morrow Flat are project concept paintings from *The One Who Stayed*, illustrated concept bible v2.1, pages 1, 6, 16 and 18. The current Morrow Flat painting adapts the original to place the copper mine beyond the ridge (The One Who Stayed project, CC BY 4.0). The cover invitation is from page 3 of that bible. The lines in the attempt cue sheet are illustrative table talk written for this edition.
 
 This release brings together the ordinary playtest rules, seven worked calls from the six-cycle deal, arranged timing rulings, the full card directory, a guided first Night and print components. The four featured first-night outcomes are scripted checks. The six-cycle deal was played by one reviewer with both hands visible. Later private-hand agent playtests used the revised table sheets. Human teaching and physical print tests are pending.
 """
@@ -348,7 +365,7 @@ def cut_pdf(body, path, paper, work):
 
 def tokens():
     ledger = r"""\section*{Channel 47 / night ledger}
-\textbf{Edition r10}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
+\textbf{Edition r12}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
 \small Record each award at Aftermath step 7. When a Hold pays, place its marker on the programme and write the World conclusion points left before the cap (printed award less 1, minimum 0). Keep the marker there until the programme leaves.\par\bigskip
 \begingroup\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{r|X|c|c|p{36mm}|c|c|c|c}
@@ -360,7 +377,7 @@ Cycle & Target / outcome & \shortstack{Crew\\award} & \shortstack{Conclusion\\po
         + (r"\par\medskip" if i == 5 else r"\quad")
         for i in range(1, 10)
     ) + r"""\par\smallskip
-Still live after departures: \rule{11mm}{.4pt}\qquad Step 6 sacrifices, if any (IDs): \hrulefill\par
+Still live after departures: \rule{11mm}{.4pt}\qquad Step 6 bumps, if any (IDs): \hrulefill\par
 \section*{Tonight's job}
 Programme \hrulefill\qquad Dial \hrulefill\qquad Placed Plans \hrulefill\par\medskip
 Party \hrulefill\par\medskip
@@ -369,12 +386,12 @@ Use the kit mat on page 2 for cards or numbered markers.\par\medskip
 Cues spent: \quad 1 \quad 2 \quad 3 \quad 4 \quad 5 \quad 6 \qquad Responses spent: \quad 1 \quad 2 \quad 3\par\medskip
 Stage: Approach / Undertaking / Securing \qquad Conceded clauses so far: \hrulefill\par\medskip
 \textbf{Challenge or anchor.} Route / anchor \hrulefill\quad Leader \hrulefill\par
-Name one leader and reserve 1 effort before World acts. Keep that leader for the attempt. After any local Intel, World intervenes or passes. \textbf{World Plan from hand:} pay printed cost + 1 Supply (Costly 1), once per Night. A prepared Plan here costs 0 to invoke. Crew then plays one matching Reply or passes. Apply surviving effects, then allocate. \textbf{One capability per source per attempt.} For each contributing friend, tool, helper or Reply, choose one capability and match it to one clause. Several sources can add to the same clause. \textbf{Retry:} reread the printed route at the current dial. Reapply ongoing effects; changes limited to the previous attempt have expired.\par\medskip
+Name one leader and reserve 1 effort before World acts. Keep that leader for the attempt. After any local Notes, World intervenes or passes. \textbf{World Plan from hand:} pay printed cost + 1 Supply (Costly 1), once per Night. A prepared Plan here costs 0 to invoke. Crew then plays one matching Reply or passes. Apply surviving effects, then allocate. \textbf{One capability per source per attempt.} For each contributing friend, tool, helper or Reply, choose one capability and match it to one clause. Several sources can add to the same clause. \textbf{Retry:} reread the printed route at the current dial. Reapply ongoing effects; changes limited to the previous attempt have expired.\par\medskip
 Crew Supplies \hrulefill\quad World Supplies \hrulefill\quad Signal reserve \hrulefill\par\medskip
 Day actions left: crew \hrulefill\quad World \hrulefill\quad Steer used? \hrulefill\par\medskip
 \textbf{At home.} Up to four holdings and three waiting helpers. Mark each Club Volunteer’s chosen capability.\par\medskip
 \textbf{In each zone.} One power, one holding, four shared support places. Mark strain, use and Drive separately.\par\medskip
-\textbf{Reserve / unbound.} Keep reserved World permanents face up; record unbound prepaid slips and any known identities.\par\medskip
+\textbf{Standby / unbound.} Keep World permanents on standby face up; record unbound prepaid slips and any known identities.\par\medskip
 What changed for morning? \hrulefill
 """
     mat = r"""\section*{Channel 47 / crew kit mat}
@@ -388,7 +405,7 @@ Move a piece when you allocate its contribution. You can use a numbered marker i
         mat += framed(label(title) + r"\small " + hint, height=96, width=180) + r"\par\medskip "
     mat += r"At attempt close remove consumed Fleeting pieces. At Night end resolve the outcome before returning surviving kit."
     marks=[]
-    for title,count in [("Support / token",16),("Crew Plan",3),("World Plan",3),("Dial",7),("Intel",10),
+    for title,count in [("Support / token",16),("Crew Plan",3),("World Plan",3),("Dial",7),("Notes",10),
                         ("Hold paid",6),("Seal / stage / route",9),("Use / Drive",12),("Strain",6),
                         ("Fatigue / new or old",6),("Effort",6),("Other / Stun",6)]:
         for i in range(1,count+1):

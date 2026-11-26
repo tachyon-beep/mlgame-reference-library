@@ -1,7 +1,7 @@
 # After the sign-off
 ## Restore the deal between runs
 
-These are designer-run lines through the same public position. Scores below are crew–World. Both seats can make different legal choices. In each run World pays 2 to prepare the cart, leaving 3 Supplies. Crew spends its Intel if the cart is at the library and otherwise keeps the Intel at the tape. The Audience declines any raise that the declared party could already meet. Everyone starts at 2 effort. Both deployed tools travel on the tape lines.
+These are designer-run lines through the same public position. Scores below are crew–World. Both seats can make different legal choices. In each run World pays 2 to prepare the cart, leaving 3 Supplies. Crew spends its Notes if the cart is at the library and otherwise keeps the Notes at the tape. The Audience declines any raise that the declared party could already meet. Everyone starts at 2 effort. Both deployed tools travel on the tape lines.
 
 ### A. Cart at library, crew at library
 
@@ -37,9 +37,9 @@ All tool uses, effort and unused responses below are **before Dawn**. Supplies a
 | C | 7–5 | Archive Key | 3/2 | both | Tessa 1, Devon 0, Nadia 1 | 2 |
 | D | 5–6 | Call the Club | 5/2 | trolley | Sam 0, Devon 0 | 1 |
 
-**Library finishes (A, C).** The crew takes the tape off the board. No Hold pays. The Archivist enters reserve at Strain 2. Club concludes for zero; remove Bench and Audience. On Dawn 9 only the three background jobs remain. For these runs World reposts the Archivist to Weather Desk. In C, secretly assign the unbound cart there and reveal its destination; its next use adds Hands 1. A has no cart left. Tessa and Devon each start Day with 1 effort and old Fatigue; everyone else has 2. Supplies become 6/5.
+**Library finishes (A, C).** The crew takes the tape off the board. No Hold pays. The Archivist enters standby at Strain 2. Club concludes for zero; remove Bench and Audience. On Dawn 9 only the three background jobs remain. For these runs World reposts the Archivist to Weather Desk. In C, secretly assign the unbound cart there and reveal its destination; its next use adds Hands 1. A has no cart left. Tessa and Devon each start Day with 1 effort and old Fatigue; everyone else has 2. Supplies become 6/5.
 
-**Studio finishes (B, D).** Remove Bench and Audience. The tape pays its first Hold, survives and advances to IV at Dawn. In B the crew spent the tape’s Intel to inspect the cart, leaving 0 Intel. In D the crew kept it, leaving 1 Intel. The fresh Archivist stays there at Strain 0. B's prepaid cart stays there with its identity known and Hands 2 intact; D's is discarded. Four jobs remain. All friends refresh to 2. Supplies become 8/6 in B and 8/5 in D. If the tape concludes later with that Hold paid, its residual World award is 1 before the income cap.
+**Studio finishes (B, D).** Remove Bench and Audience. The tape pays its first Hold, survives and advances to IV at Dawn. In B the crew spent the tape’s Notes to inspect the cart, leaving 0 Notes. In D the crew kept it, leaving 1 Note. The fresh Archivist stays there at Strain 0. B's prepaid cart stays there with its identity known and Hands 2 intact; D's is discarded. Four jobs remain. All friends refresh to 2. Supplies become 8/6 in B and 8/5 in D. If the tape concludes later with that Hold paid, its residual World award is 1 before the income cap.
 
 **One next-cycle use.** In B or D, suppose World takes Supplies as its opening Day action. Crew spends a Day action and 2 of its 8 Supplies to hire a Wiring 1 helper from the club. At Dusk on cycle 9, carry that helper in one of the crew’s two kit slots. That Night at the studio deck, Tessa's Wiring 2 plus the helper's Wiring 1 and Eli's Privacy 2 can clear Approach without a push, provided the World lets it through. The helper and Eli each use a different slot (external and assistant). In B, the cart could add Hands 2 to precisely that attempt. Winning the club created an option, and leaving the cart at the tape gave the World an answer.
 

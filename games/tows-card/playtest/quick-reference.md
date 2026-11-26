@@ -13,9 +13,9 @@ Deal five shuffled minor programmes at I, II, III, I, II. Shuffle the other 25; 
 
 **Dawn:** except first Dawn, advance survivors; refill to five from the first two queued choices, then resolve arrivals in creation order and recovery. Reset uses, Drives, Stun and Steer; Fatigue turns old and remains until cycle close. Raise friends to 2 effort, or 1 if fatigued, without reducing higher effort. Each gains 3 Supplies, draws one and gets four Day actions. World acts first on odd cycles; Crew on even cycles. Supply cap 12; signal reserve cap 3.
 
-**Day:** alternate actions; a free pass does not prevent acting later. Two consecutive passes end Day. Effort spent now is unavailable tonight. Either seat can take 2 Supplies, draw, prepare a Night Plan, reclaim a prepared Plan, play a Day Plan, deploy or hire. Crew can reconnoitre, tune, rest or disperse. World can steer, introduce, relocate, contain/demobilise, recruit or seal. Crew costs: reconnoitre 1 effort; tune 2 Supplies and 1 Signal effort; rest 1 Supply; disperse 3 Supplies and 1 effort. World costs: steer, introduce and contain/demobilise 1 Supply; recruit 2; relocate at directory price; seal costs one action and zero Supplies. Check other prices and capacity in the rulebook and directory. Before each Crew turn, Crew may spend local Intel to reveal a figure or placed Plan there.
+**Day:** alternate actions; a free pass does not prevent acting later. Two consecutive passes end Day. Effort spent now is unavailable tonight. Either seat can take 2 Supplies, draw, prepare a Night Plan, reclaim a prepared Plan, play a Day Plan, deploy or hire. Crew can look in, tune, rest or call off. World can steer, introduce, reroute, contain/demobilise, recruit or seal. Crew costs: look in 1 effort; tune 2 Supplies and 1 Signal effort; rest 1 Supply; call off 3 Supplies and 1 effort. World costs: steer, introduce and contain/demobilise 1 Supply; recruit 2; reroute at directory price; seal costs one action and zero Supplies. Check other prices and capacity in the rulebook and directory. Before each Crew turn, Crew may spend local Notes to reveal a figure or placed Plan there.
 
-**Dusk:** secretly discard excess over seven simultaneously. Crew may spend Intel, then decline or choose one programme, 1–3 friends with effort and up to two deployed tools/waiting helpers. World gets three responses, even on a decline. A decline skips Night without overrun or Fatigue.
+**Dusk:** secretly discard excess over seven simultaneously. Crew may spend Notes, then decline or choose one programme, 1–3 friends with effort and up to two deployed tools/waiting helpers. World gets three responses, even on a decline. A decline skips Night without overrun or Fatigue.
 
 **Read the card:** Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory, Si Signal. Each stage offers A or B; the + sign means every clause must be met. On a tight panel only the marked hard route opens, unless a seal decides the route. A seal adds 1 to a Secure award.
 
@@ -25,11 +25,11 @@ Deal five shuffled minor programmes at I, II, III, I, II. Shuffle the other 25; 
 
 ## Six cues: Approach → Undertaking → Securing
 
-Each cue: Challenge the current stage, work an eligible face-up anchor, Regroup, Reconnoitre, or Withdraw. Regroup restores one committed friend 1 effort up to 2 (1 if fatigued); Reconnoitre can spend any friend's effort, even at home. These two permit a Crew Reply but no World intervention. Withdraw gives one party member new Fatigue and ends Night.
+Each cue: Challenge the current stage, work an eligible face-up anchor, Regroup, Look In, or Withdraw. Regroup restores one committed friend 1 effort up to 2 (1 if fatigued); Look In can spend any friend's effort, even at home. These two permit a Crew Reply but no World intervention. Withdraw gives one party member new Fatigue and ends Night.
 
 **For a Challenge or anchor:**
 
-1. Spend a cue. Name the route or anchor and **one leader**. Reserve 1 of that friend’s effort. The leader is fixed for this attempt. Crew may spend local Intel.
+1. Spend a cue. Name the route or anchor and **one leader**. Reserve 1 of that friend’s effort. The leader is fixed for this attempt. Crew may spend local Notes.
 2. World may spend one response on an eligible local unused figure or a Plan. **World Plan from hand:** pay printed cost + 1 Supply (Costly 1), once per Night. A prepared Plan here costs 0 to invoke. Name choices now; Crew makes any choice offered before replying.
 3. After World acts or passes, **Crew plays one matching Reply or passes**, before effects and allocation. A raise can open a Reply that requires a raise. On a pass, check the card’s trigger. A contribution Reply reserves the external slot.
 4. Apply surviving effects. Prevent releases the reserved effort and ends the attempt.
@@ -48,8 +48,8 @@ Clearing Securing without concession **Secures**; with any concession it **Salva
 3. Remove Secured, Salvaged and World-concluded programmes. An unfinished nonfinal target stays. Record Secure rewards and World conclusions (subtract 1 for a previously paid Hold, minimum 0); place conclusion holdings after all departures.
 4. List each eligible unpaid Hold for payment in step 5. Resolve surviving panel funding now.
 5. Pay conclusions oldest first, then Holds oldest first, to a combined **4 points**; mark only paid Holds. Concessions, overrun, holding rewards and H20's point are outside this cap.
-6. If more than five programmes remain, World sacrifices the excess without further points or rewards.
+6. If more than five programmes remain, World bumps the excess without further points or rewards.
 7. Award recorded points together and check victory; stop if the game ends.
 8. Otherwise clear old Fatigue, keep new Fatigue and advance the cycle.
 
-Departures put surviving permanent World pieces in reserve, remove local Intel, seals, bound helpers and temporary holdings, and unbind unused paid Plans. Secure also destroys local World holdings and discards affected attachments. At the next Dawn after arrivals, recover reserved pieces, then secretly choose placements for unbound Plans or leave them unbound. Reveal destinations together.
+Departures put surviving permanent World pieces on standby, remove local Notes, seals, bound helpers and temporary holdings, and unbind unused paid Plans. Secure also destroys local World holdings and discards affected attachments. At the next Dawn after arrivals, recover pieces on standby, then secretly choose placements for unbound Plans or leave them unbound. Reveal destinations together.

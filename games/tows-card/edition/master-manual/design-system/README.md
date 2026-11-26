@@ -23,7 +23,7 @@ The One Who Stayed is a two-player card game. One seat plays six friends finishi
 - Card names are title case and read like a listing or something somebody said: *Somebody Else Reads the Credits*, *Tea Before the Bus*.
 - IDs are a letter and two digits, unspaced: C14, W01, P02, H16, S03, X00. Factions are F1 to F8. Dial positions are Roman: I, II, III, IV. Every other number is a numeral, small ones included: 2 Supplies, 1 effort.
 - Write a capability in full in a sentence (Wiring 2) and as its code in a route (Wi2). In writing, join clauses with a plus: Wi3 + Pr1. As chips, set them side by side; side by side means all of them, and an either-or is spelled out with “or”.
-- Curly quotes and apostrophes. A spaced middle dot separates items in a slug: CREW · TUNER. No exclamation marks, no emoji.
+- Curly quotes and apostrophes. A spaced middle dot separates items in a slug: CREW · TOOL. No exclamation marks, no emoji.
 
 ## Colour
 
@@ -84,7 +84,7 @@ Set nothing a player must read below `rules`. Italic belongs to `host` and `lore
 - Every mark is a solid, single-ink shape on a 24 grid, with holes knocked out and no stroke thinner than 1.8. As files they are `ink`; in components use `Glyph`, which takes the current text colour.
 - **Capabilities:** plug (Wiring), lock plate (Privacy), speech balloon (Voice), open hand (Hands), cassette (Memory), transmitter (Signal). A capability always travels as glyph and code, with its level where it has one. Never show the glyph alone.
 - **Seats:** the tag is the crew; the tube is the World.
-- **Table:** star (hard route), dagger (closed while tight), no-entry (seal), tin (Supply), eye (Intel), pip (effort), half pip (Fatigue), bolt (Stun), tick (used). **Phases:** Dawn, Day, Dusk, Night, Aftermath.
+- **Table:** star (hard route), dagger (closed while tight), no-entry (seal), tin (Supply), eye (Notes), pip (effort), half pip (Fatigue), bolt (Stun), tick (used). **Phases:** Dawn, Day, Dusk, Night, Aftermath.
 - Factions have no colour and no glyph. Write the code and the name: F1 Tape Library.
 - The wordmark is the game’s name in `wordmark`, with a second impression of “Stayed” in `lantern`. Use the files under Ident or the `Wordmark` component; do not rebuild it. The Channel 47 bug belongs to the station: World backs and station paperwork only, never in place of the wordmark.
 - No emoji, no icon fonts, no outside icon sets. A new mark is drawn to the same rules.
@@ -100,7 +100,7 @@ Set nothing a player must read below `rules`. Italic belongs to `host` and `lore
 | A requirement such as Wi3 | `Capability` |
 | A route such as ★ A: Wi3 + Pr1 | `Route` |
 | A programme’s dial on a slip, in the queue or in a diagram | `Dial` |
-| Supplies, Intel, Fatigue, seals, numbered markers | `Token` |
+| Supplies, Notes, Fatigue, seals, numbered markers | `Token` |
 | Cues, scores, Strain | `Track` |
 | Keywords and outcomes | `Stamp` |
 | The five phases and who acts first | `PhaseStrip` |

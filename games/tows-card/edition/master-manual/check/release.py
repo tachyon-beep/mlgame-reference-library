@@ -16,7 +16,7 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "manual/out"
 RELEASE = ROOT.parents[3] / "print-and-play/The-One-Who-Stayed/master-manual"
-NAME = "The-One-Who-Stayed-r10-Master-Manual"
+NAME = "The-One-Who-Stayed-r12-Master-Manual"
 
 
 def verify(doc, plate_pages, expected_images):

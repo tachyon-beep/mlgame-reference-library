@@ -39,7 +39,8 @@ REF = [(r'RD-(\d+)', lambda m, ctx: 'RD-' + m.group(1)), (r'setup', lambda m, c:
        (r'Night', lambda m, c: 'RP-4'), (r'Aftermath', lambda m, c: 'RP-5'), (r'Concessions', lambda m, c: 'concessions'),
        (r'Zones', lambda m, c: 'zones'), (r'Recovery\s+procedure', lambda m, c: 'recovery-procedure'), (r'calls on', lambda m, c: 'cycle-6'),
        (r'glossary', lambda m, c: 'glossary'), (r'name index', lambda m, c: 'name-index'),
-       (r'Terms', lambda m, ctx: {'Drive': 'terms-drives', 'Stun': 'terms-stun'}.get(ctx, 'terms-keywords'))]
+       (r'Terms', lambda m, ctx: {'Drive': 'terms-drives', 'Stun': 'terms-stun'}.get(ctx, 'terms-keywords')),
+       (r'(P\d\d)', lambda m, c: m.group(1)), (r'worked Secure \(', lambda m, c: 'what-reaches-the-desk')]
 refs_made = collections.Counter(); refs_missed = []
 def link_refs(h, ctx=None):
     def one(m):
@@ -50,7 +51,7 @@ def link_refs(h, ctx=None):
                 a = fn(mm, ctx); refs_made[a] += 1
                 return '%s<a class="pref" href="#%s">p.&nbsp;<span class="pn" data-a="%s">%s</span></a>' % (m.group(1) + m.group(2), a, a, m.group(3))
         refs_missed.append(m.group(0)); return m.group(0)
-    return re.sub(r'(RD-\d+|setup|Dawn|Day|Night|Aftermath|Concessions|Zones|Recovery\s+procedure|calls on|glossary|name index|Terms)(,?\s+)p\.\s+(\d+)', one, h)
+    return re.sub(r'(RD-\d+|setup|Dawn|Day|Night|Aftermath|Concessions|Zones|Recovery\s+procedure|calls on|glossary|name index|Terms|P\d\d|worked Secure \()(,?\s*)p\.\s+(\d+)', one, h)
 
 # ---------- chapters
 chapters = []; cur = None
@@ -73,7 +74,7 @@ def card_props(c):
     seat = 'crew' if c['deck'] == 'CREW DECK' else 'world'
     cost = int(re.search(r'\d+', c['cost_text']).group(0))
     text = c['text']
-    p = {'seat': seat, 'id': c['id'], 'title': c['title'], 'cost': cost, 'copies': copies, 'revision': 'r10', 'flavour': c['flavour'] or None, 'src': c['page']}
+    p = {'seat': seat, 'id': c['id'], 'title': c['title'], 'cost': cost, 'copies': copies, 'revision': 'r12', 'flavour': c['flavour'] or None, 'src': c['page']}
     kw = []
     # the type the card is played as: its first sentence says so (Tool. / Power. / Attachment. / Broadcast. …), else its window
     if kind == 'BROADCAST':
@@ -153,6 +154,7 @@ while i < len(B):
             push({'t': 'pending-figure', 'fig': plate_block(b['plate'], b['caption'], 'side')}); i += 1; continue
         if prog is not None:
             if k == 'h3': mode = {'Panel effects': 'effects', 'Possible endings': 'endings'}[b['text']]; i += 1; continue
+            if k == 'table': prog['routes'] = {'t': 'table', 'head': b['head'], 'rows': b['rows'], 'wide': True, 'src': pg}; i += 1; continue
             if k == 'progtable': prog['rows'] = [{'approach': r['cells'][0], 'undertaking': r['cells'][1], 'securing': r['cells'][2]} for r in b['rows']]; assert [r['n'] for r in b['rows']] == list(range(1, len(b['rows']) + 1)); i += 1; continue
             if k == 'p':
                 t = txt(b['html'])
@@ -173,7 +175,7 @@ while i < len(B):
                     else:
                         m = re.match(r'(Secure|Salvage(?: · [^.]*)?|World conclusion)\. (.*)$', t, re.S)
                         if m: prog['endings'].append({'kind': {'Se': 'secure', 'Sa': 'salvage', 'Wo': 'conclusion'}[m.group(1)[:2]], 'label': m.group(1), 'text': m.group(2)})
-                        else: prog['notes'].append(b['html'])
+                        else: prog['notes'].append(link_refs(b['html']))
                 i += 1; continue
         # prose inside the programme reference, outside a programme (the lead paragraph; the hard-game coda)
     if cur['id'] == 'card-reference':
@@ -314,7 +316,7 @@ cred['blocks'].append({'t': 'table', 'head': ['Plate', 'Title', 'Source', 'Licen
                        'rows': [['%02d' % n, html.escape(PLATES[n]['title'], quote=False), html.escape(PLATES[n]['source'], quote=False), PLATES[n]['licence'],
                                  '<a class="pref" href="#plate-%02d">' % n + ('Cover' if n == 1 else '<span class="pn" data-a="plate-%02d">00</span>' % n) + '</a>'] for n in sorted(set(order))]})
 cred['blocks'].append({'t': 'p', 'html': 'Plates by ' + html.escape(PLATES[1]['by'], quote=False) + '. Set in Newsreader, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, each under the SIL Open Font License 1.1.'})
-book = {'cards': cards, 'programmes': programmes, 'meta': {'date': '25 November 2026', 'rev': 'r10', 'title': 'The One Who Stayed', 'subtitle': 'Illustrated comprehensive rules'},
+book = {'cards': cards, 'programmes': programmes, 'meta': {'date': '26 November 2026', 'rev': 'r12', 'title': 'The One Who Stayed', 'subtitle': 'Illustrated comprehensive rules · Reading proof'},
         'chapters': chapters, 'plates': PLATES, 'used_plates': used_plates, 'index': index_entries}
 assert not refs_missed and not missing, (refs_missed, missing)
 assert sorted([1, *used_plates]) == sorted(PLATES)

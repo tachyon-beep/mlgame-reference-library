@@ -11,15 +11,15 @@
 | Why did the attempt end before the Signal transmission? | Night, steps 4–6; Weather Desk and Red Tally Light examples (RD-5) |
 | Who may hire, what does the helper contribute, and what survives a departure? | Day, Hire; Helpers and holdings; Invoices at Midnight example (RD-11) |
 | Does the World score for an abandoned job? | Aftermath, steps 2–5; simultaneous award example (RD-10) |
-| A card is set aside, unbound or in reserve. Can anybody use it here? | Object and zone definitions below; Aftermath, Recovery (Zones) |
+| A card is set aside, unbound or on standby. Can anybody use it here? | Object and zone definitions below; Aftermath, Recovery (Zones) |
 
 ### Objects, places and memory
 
 A **programme** is live from entry until departure. Put it and its assigned World pieces in a distinct zone. Its current panel supplies the routes and ongoing effects. A local effect reads that programme only. A global panel affects both seats wherever the action is taken. A programme at final is **due**: capture it at Aftermath if still due, except when Secured or Salvaged. A departed programme goes permanently to the public resolved pile.
 
-A **figure** is a friend, power, specialist or helper. A **permanent** is a programme, figure, deployed tool, holding or attachment. A Plan stays a Plan even while prepared. Supplies, responses, Intel, seal markers and the cue counter are records. Removing a token ends its existence; its marker can be reused. Removing a physical card sends it to its owner's discard unless a destination rule specifies otherwise.
+A **figure** is a friend, power, specialist or helper. A **permanent** is a programme, figure, deployed tool, holding or attachment. A Plan stays a Plan even while prepared. Supplies, responses, Notes, seal markers and the cue counter are records. Removing a token ends its existence; its marker can be reused. Removing a physical card sends it to its owner's discard unless a destination rule specifies otherwise.
 
-**Assigned** means a World piece is stationed in that programme's zone. **Committed** friends are the visiting crew for this Night. They use separate places. Home friends can Reconnoitre at Night; they cannot join a Challenge at the target. A prepared Plan **placed** here can be invoked here in its window. An **unbound** Plan stays prepaid and counts against the preparation limit. Until placed again it offers no local invocation and cannot be newly revealed. A **reserved** World permanent remains in play, face up and inactive; its strain and attachments travel with it. An unseen programme **set aside** at setup has no place in this game.
+**Assigned** means a World piece is stationed in that programme's zone. **Committed** friends are the visiting crew for this Night. They use separate places. Home friends can Look In at Night; they cannot join a Challenge at the target. A prepared Plan **placed** here can be invoked here in its window. An **unbound** Plan stays prepaid and counts against the preparation limit. Until placed again it offers no local invocation and cannot be newly revealed. A World permanent **on standby** remains in play, face up and inactive; its strain and attachments travel with it. An unseen programme **set aside** at setup has no place in this game. When the Transmission Annex is assigned here, this programme can hire its rigging gang. The building stays by the transmitter.
 
 **Record a point** as soon as the condition occurs. **Award** recorded points together at Aftermath step 7. Mark an individual programme's paid Hold, a power's fired Drive and a helper's use separately. Only the relevant reset clears each record. A Cycle 10 draw stands even if resources, queues or jobs remain.
 
@@ -30,7 +30,7 @@ A **figure** is a friend, power, specialist or helper. A **permanent** is a prog
 | Public identities | Number matching tokens and preparation slips. A publicly learned identity stays known through reassignment or reclaim. |
 | Crew economy | Supplies 0–12, signal reserve 0–3, four Day actions, available effort per friend, Fatigue age and any Stun. |
 | World economy | Supplies 0–12, four Day actions, one Steer allowance, three responses per Night and one World Plan invocation from hand per Night. |
-| Local state | Position, creation order, Intel 0–2, seals by stage and route, paid Hold, funding used on P08, slots and the numbered preparations present. |
+| Local state | Position, creation order, Notes 0–2, seals by stage and route, paid Hold, funding used on P08, slots and the numbered preparations present. |
 | A power or holding | Strain 0–3, broken/used/Drive on powers; temporary or permanent status on holdings. Keep attachments with hosts. |
 | A Night | Party, carried kit, target, stages cleared, cues spent 0–6, Salvaging status, and recorded points by source. The first counted H20 helper contribution in the whole game has its own World-point marker. |
 

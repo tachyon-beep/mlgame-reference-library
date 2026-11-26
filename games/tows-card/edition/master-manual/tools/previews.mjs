@@ -109,12 +109,12 @@ h('div', { className: 'tows-stage tows-stage--col' },
 
 P.Card = ['group="Cards" height=370 width=1080', `
 h('div', { className: 'tows-stage' },
-  h(T.Card, { seat: 'crew', id: 'C03', title: 'Isolated Recorder', cost: 2, type: 'Tool', gives: 'Pr2', copies: 1, revision: 'r10', art: '/_blob/f5873768b2edb5f4e75ac844a634e171', artAlt: 'Two tape reels on a library desk',
+  h(T.Card, { seat: 'crew', id: 'C03', title: 'Isolated Recorder', cost: 2, type: 'Tool', gives: 'Pr2', copies: 1, revision: 'r12', art: '/_blob/f5873768b2edb5f4e75ac844a634e171', artAlt: 'Two tape reels on a library desk',
     flavour: 'Eli pulls the return lead and runs the recorder on its battery. Someone in the next room can watch the studio meter sit still.' }),
-  h(T.Card, { seat: 'crew', id: 'C10', title: 'Stay Through the Credits', cost: 2, type: 'Reply', window: 'Securing', keywords: ['Broadcast'], gives: 'Si2 / Me2', copies: 2, revision: 'r10',
+  h(T.Card, { seat: 'crew', id: 'C10', title: 'Stay Through the Credits', cost: 2, type: 'Reply', window: 'Securing', keywords: ['Broadcast'], gives: 'Si2 / Me2', copies: 2, revision: 'r12',
     flavour: 'A caller stays on air through the closing music. They can listen for the last cue or catch a name just before the picture fades.' },
     'During Securing only: Reply on the stage or an anchor. External {Si2} or {Me2}.'),
-  h(T.Card, { seat: 'world', id: 'W01', title: 'The Red Tally Light', cost: 2, type: 'Power', copies: 1, revision: 'r10',
+  h(T.Card, { seat: 'world', id: 'W01', title: 'The Red Tally Light', cost: 2, type: 'Power', copies: 1, revision: 'r12',
     rows: [{ label: 'Intervention', text: 'Add {Si1}.' }, { label: 'Drive', text: 'Crew transmits.' }, { label: 'Anchor', clauses: 'Wi2 + Me1' }],
     flavour: 'The red light comes on and somebody at the desk wants proof of what’s going out.' }),
   h(T.Card, { seat: 'world', faceDown: true, marker: 1 }))
@@ -122,9 +122,9 @@ h('div', { className: 'tows-stage' },
 
 P.FriendCard = ['group="Cards" height=370 width=1080', `
 h('div', { className: 'tows-stage' },
-  h(T.FriendCard, { name: 'Tessa', capabilities: 'Wi2 + Si1', line: 'She labels every lead at both ends.', revision: 'r10' }),
-  h(T.FriendCard, { name: 'Mara', capabilities: 'Si2 + Me1', tags: ['Tuner'], effort: 1, committed: true, line: 'The Host still answers when she dials the old number.', revision: 'r10' }),
-  h(T.FriendCard, { name: 'Devon', capabilities: 'Me2 + Ha1', effort: 0, fatigue: 'new', line: 'He knows which episode had the paper window.', revision: 'r10' }),
+  h(T.FriendCard, { name: 'Tessa', capabilities: 'Wi2 + Si1', line: 'She labels every lead at both ends.', revision: 'r12' }),
+  h(T.FriendCard, { name: 'Mara', capabilities: 'Si2 + Me1', effort: 1, committed: true, line: 'The Host still answers when she dials the old number.', revision: 'r12' }),
+  h(T.FriendCard, { name: 'Devon', capabilities: 'Me2 + Ha1', effort: 0, fatigue: 'new', line: 'He knows which episode had the paper window.', revision: 'r12' }),
   h(T.Card, { seat: 'crew', faceDown: true }))
 `];
 
@@ -170,7 +170,7 @@ h('div', { className: 'tows-stage', style: { alignItems: 'flex-end', gap: 'var(-
 P.Slugline = ['group="Book" height=110 width=760', `
 h('div', { className: 'tows-stage tows-stage--col', style: { alignItems: 'stretch', gap: 'var(--space-6)' } },
   h(T.Slugline, { right: 'Rules of play' }),
-  h(T.Slugline, { position: 'foot', left: '25 November 2026 / r10', right: '6' }))
+  h(T.Slugline, { position: 'foot', left: '26 November 2026 / r12', right: '6' }))
 `];
 
 P.Callout = ['group="Book" height=330 width=760', `
@@ -202,7 +202,7 @@ P.Prose = ['group="Book" height=330 width=760', `
 h('div', { className: 'tows-stage tows-stage--col', style: { alignItems: 'stretch' } },
   h(T.Prose, { columns: 2, blocks: [
     { t: 'h2', code: 'RP-3', text: 'Dusk' },
-    { t: 'p', html: 'Each player with more than seven cards secretly chooses enough cards to discard down to seven. Discard together. The crew may now spend Intel, then either decline the Night or commit to a job.' },
+    { t: 'p', html: 'Each player with more than seven cards secretly chooses enough cards to discard down to seven. Discard together. The crew may now spend Notes, then either decline the Night or commit to a job.' },
     { t: 'p', html: 'To commit, name one live programme and one to three friends with available effort. Choose up to two carried items in any mix of deployed tools and waiting helpers.' },
     { t: 'h3', text: 'Resets and income' },
     { t: 'ul', items: [{ html: 'Reset once-per-Night uses, each power’s Drive and the World’s daily Steer. Clear Stun.' }, { html: 'Turn all Fatigue old. Raise each friend’s effort to 2, or to 1 if fatigued.' }] },

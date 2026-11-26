@@ -28,7 +28,7 @@ Read down the first column, oldest programme first. Read across a row to find th
 | P25 The Weather Desk | I | — | — | #1, face down |
 | P13 Sleep on the Late Shift | II | H04 Overnight Phone Room, temporary | — | Night Shift helper and S05 Closedown Announcer |
 
-On the crew side, put six fresh friends and H14 at home, leaving space for tools and waiting hires. Put the public queue along the far edge, P19 then P09 at its head in this deal. Reserve is a separate face-up area for the World. Keep the two draw piles, hands and discard piles apart. Both seats have 8 Supplies after first Dawn. The crew has 2 signal reserve. Hidden hands, unseen programmes and the identity under #1 stay private.
+On the crew side, put six fresh friends and H14 at home, leaving space for tools and waiting hires. Put the public queue along the far edge, P19 then P09 at its head in this deal. Standby is a separate face-up area for the World. Keep the two draw piles, hands and discard piles apart. Both seats have 8 Supplies after first Dawn. The crew has 2 signal reserve. Hidden hands, unseen programmes and the identity under #1 stay private.
 
 **Try a read before the World acts.** P08 has no Hold. Its funding panel can still pay Supplies this Aftermath. X00 at P18 cannot intervene at P25. If the World prepares twice at the Weather Desk, both markers are visible when the crew decides whether to go there. This game can produce a quiet Night precisely because the crew saw the station preparing elsewhere.
 
@@ -38,7 +38,7 @@ Example table talk at **P02 The Last Clean Copy, dial III**. The World has prepa
 
 | Call | Who acts | What becomes fixed |
 |---|---|---|
-| “Approach, route A. Tessa leads.” | Crew | Spend the cue, reserve her effort, then optionally spend local Intel. |
+| “Approach, route A. Tessa leads.” | Crew | Spend the cue, reserve her effort, then optionally spend local Notes. |
 | “Roll the cart.” | World | Pay one response, invoke the prepared card here, resolve invocation events. Announce required choices. |
 | “Take the spare return.” | Crew | Pay for C09 if eligible. This Reply cancels the cart's effect and leaves the external slot free. |
 | “Wiring on the deck, privacy on the recorder.” | Crew | Allocate only after surviving effects apply. Pay effort, turn used kit and take any boost. Resolve commitment events. |

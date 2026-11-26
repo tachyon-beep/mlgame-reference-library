@@ -44,7 +44,7 @@ export const GLYPHS = {
     body: `<path d="${disc(12, 12, 10)}M6 10.3h12v3.4H6z"/>` },
   supply: { group: 'Marks', label: 'Supply', note: 'The tin: one Supply.',
     body: `<path d="M7 3.5h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2zM5 7.6h14v1.5H5zM5 14.9h14v1.5H5z"/>` },
-  intel: { group: 'Marks', label: 'Intel', note: 'The eye: Intel, reveals, anything brought to light.',
+  intel: { group: 'Marks', label: 'Notes', note: 'The eye: Notes, reveals, anything brought to light.',
     body: `<path d="M1.8 12C4.3 7.6 7.8 5.4 12 5.4S19.7 7.6 22.2 12c-2.5 4.4-6 6.6-10.2 6.6S4.3 16.4 1.8 12z${disc(12, 12, 3.6)}${disc(12, 12, 1.5)}"/>` },
   effort: { group: 'Marks', label: 'Effort', note: 'A full pip: one available effort.',
     body: `<path d="${disc(12, 12, 7)}"/>` },

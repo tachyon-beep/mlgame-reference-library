@@ -46,7 +46,7 @@ When the desk asks for more, someone already on the line remembers the missing w
 
 ### C12
 
-Six people turn up with a van. They can lift the deck together or stand at the counter and ask for it.
+There’s a van outside. The people who brought it can take the weight of the deck or ask the desk to release it.
 
 ### C13
 
@@ -70,7 +70,7 @@ One person asks for a clean take of the part the desk still needs. Everybody els
 
 ### C18
 
-Vee holds the mic low enough to keep the wheel in shot. Whoever speaks can give the cue in their own words.
+Vee wound the lead short to keep it clear of the wheel. Whoever speaks can give the cue in their own words.
 
 ### C19
 
@@ -154,7 +154,7 @@ The booth rings. It needs the friend waiting beside you, or the kit you set down
 
 ### W10
 
-The carrier sounds strong. Send anything through it and all the far end hears is the carrier.
+The carrier sounds strong. At the far end they hear its tone over the signal you sent.
 
 ### W11
 
