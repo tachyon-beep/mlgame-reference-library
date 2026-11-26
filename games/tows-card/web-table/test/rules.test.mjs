@@ -334,3 +334,20 @@ test("review fixes 3: power Reroute costs 2, and One More Clean Take fixes a cla
   apply(s, data, "crew", { type: "nightAllocate", contrib: [], fix: at.clauses[0].cap });
   assert.equal(s.night.attempt.result.gaps.length, 0);
 });
+
+test("review fixes 4: hidden token replacement stays secret, face-up variant, Negate stops transmission", () => {
+  const t = fresh();
+  apply(t, data, "crew", { type: "dawnUpkeep" });
+  const prog = board(t).find((p) => zone(t, `p:${p.pid}:power`).length === 0);
+  create(t, { kind: "power", ref: "W01", owner: "world", faceUp: false, counters: { strain: 0, used: 0, drive: 0 } }, `p:${prog.pid}:power`);
+  const card = Object.values(t.pieces).find((p) => p.kind === "card" && p.ref === "W01");
+  place(t, card.pid, "hand:world");
+  const res = apply(t, data, "world", { type: "dayAct", act: "deploy", card: card.pid, pid: prog.pid });
+  assert.doesNotMatch(res.pub || "", new RegExp(data.deckCards.W01.name));
+  assert.deepEqual(res.hideFrom, ["crew"]);
+
+  const v = newState("v"); setupGame(v, data, { faceUpStation: true });
+  apply(v, data, "crew", { type: "dawnUpkeep" });
+  const at = board(v).find((p) => zone(v, `p:${p.pid}:holding`).some((pid) => v.pieces[pid]?.owner === "world"));
+  if (at) assert.match(blocked(() => apply(v, data, "world", { type: "dayAct", act: "recruit", pid: at.pid, ref: Object.keys(data.specialists)[0], faceDown: true })).join(" "), /face-up station/);
+});

@@ -599,7 +599,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   const gaps = at.clauses.filter((x) => x.cap !== fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
   if (fixed) lines.push(`${fixed} fixed by ${name(s.pieces[at.reply.card])}`);
   const negated = at.intervention?.negate && !at.intervention.cancelled;
-  const res = { summary: `allocated ${lines.join(", ") || "nothing"}${boost ? ` (boost: ${boost.kind === "fatigue" ? "pushed, new Fatigue" : "1 signal reserve"})` : ""} against ${clauseText(at.clauses)}: ${negated ? "Negated after allocation" : gaps.length ? `gaps ${gaps.map((g) => `${g.cap} ${g.have}/${g.need}`).join(", ")}` : "every clause met"}${transmitted ? "; the crew transmits" : ""}` };
+  const res = { summary: `allocated ${lines.join(", ") || "nothing"}${boost ? ` (boost: ${boost.kind === "fatigue" ? "pushed, new Fatigue" : "1 signal reserve"})` : ""} against ${clauseText(at.clauses)}: ${negated ? "Negated after allocation" : gaps.length ? `gaps ${gaps.map((g) => `${g.cap} ${g.have}/${g.need}`).join(", ")}` : "every clause met"}${transmitted && !negated ? "; the crew transmits" : ""}` };
   if (v.length && !a.override) return res; // caller throws
   // Pay: leader 1 effort, assistant 1 effort, mark the external source used, boosts.
   leader.counters.effort = Math.max(0, (leader.counters.effort || 0) - 1);
@@ -607,7 +607,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   for (const c of externals) if (c.p.kind !== "card" || !isReply(data, c.p)) c.p.counters.used = 1;
   if (boost?.kind === "fatigue") s.pieces[boost.friend].counters.fatigue = 1;
   if (boost?.kind === "signal") s.players.crew.signal--;
-  if (transmitted) n.transmissions = (n.transmissions || 0) + 1;
+  if (transmitted && !negated) n.transmissions = (n.transmissions || 0) + 1;
   // H20: the first time any Last Passenger is counted in an allocation this game, record 1 World point.
   if (contribs.some((c) => c.p.kind === "helper" && c.p.ref === "H20") && !s.meta.h20Point) { s.meta.h20Point = true; record(s, "world", 1, "H20 Last Passenger counted"); res.summary += "; Last Passenger counted: World records 1 point (once per game)"; }
   for (const c of contribs) if (isFleeting(data, c.p)) (at.fleeting ||= []).push(c.source);
@@ -752,7 +752,11 @@ function dayAction(s, data, seat, a, v, P, name) {
         else { const host = P(a.host); const pm = programmeOf(host.zone); need(pm && (host.faceUp || host.revealed) && host.kind !== "helper", "Attach to a face-up figure at a live programme."); to = pm ? slotOf(pm.pid, "attach") : null; }
       } else v.push(`${name(c)} is not deployable.`);
       const printed = data.deckCards[c.ref].cost, cost = pay(s, seat, price(printed), v, "Deploying it");
-      finish(`deployed ${name(c)}${to ? ` to ${zoneLabel(data, s, to)}` : ""}${token ? ", replacing its token" : ""}${priceNote(printed, cost)}`, cost);
+      const faceUpStation = !!s.meta.options?.faceUpStation;
+      if (t === "Power" && !token && a.faceUp === false && faceUpStation) v.push("This game uses face-up station personnel: powers enter face up.");
+      const hiddenPower = t === "Power" && (token ? !(token.faceUp || token.revealed) : a.faceUp === false);
+      finish(`deployed ${hiddenPower ? "a face-down power" : name(c)}${to ? ` to ${zoneLabel(data, s, to)}` : ""}${token ? ", replacing its token" : ""}${priceNote(printed, cost)}`, cost);
+      if (hiddenPower) { out.full = `deployed ${name(c)} face down${to ? ` to ${zoneLabel(data, s, to)}` : ""}${token ? ", replacing its token" : ""}${priceNote(printed, cost)}`; out.secret = true; }
       out.apply = () => {
         if (!to) return;
         if (token) {
@@ -864,6 +868,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       need(prog.zone === "board", "Recruit at a live programme.");
       need(zone(s, slotOf(prog.pid, "holding")).some((pid) => s.pieces[pid]?.owner === "world"), "Recruit only where the World has a holding.");
       const prob = roomProblem(s, data, { kind: "specialist" }, slotOf(prog.pid, "support")); if (prob) v.push(prob);
+      if (a.faceDown && s.meta.options?.faceUpStation) v.push("This game uses face-up station personnel: specialists enter face up.");
       const cost = pay(s, seat, price(2), v, "Recruiting");
       finish(`recruited ${a.faceDown ? "a face-down specialist" : spec?.name} at ${name(prog)}`, cost);
       out.full = `recruited ${spec?.name} (${a.ref})${a.faceDown ? " face down" : ""} at ${name(prog)}`;
