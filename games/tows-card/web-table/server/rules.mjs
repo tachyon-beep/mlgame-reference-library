@@ -402,7 +402,9 @@ export function applyRule(s, data, seat, a) {
       const out = done({ summary: `played ${name(card)} as a Reply${a.cancel ? ", cancelling the intervention" : ""}${a.contribution ? " (contribution: reserves the external slot)" : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""}` });
       spend(s, "crew", price);
       card.faceUp = true; place(s, card.pid, "table:crew"); at.invoked.push(card.pid);
-      at.reply = { card: card.pid, contribution: !!a.contribution, caps };
+      // C17-style Replies reserve the external slot without contributing and fix one capability at allocation.
+      const rtext = data.deckCards[card.ref]?.text || "";
+      at.reply = { card: card.pid, contribution: !!a.contribution, caps, reserve: !!a.contribution || /Reserve the external slot/i.test(rtext), fix: /fix one required capability/i.test(rtext) };
       at.step = "allocate";
       return out;
     }
@@ -553,7 +555,9 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
     if (ac && at.blockAssist.includes(ac.cap)) v.push(`The assistant is blocked from supplying ${ac.cap}.`);
   }
   const externals = contribs.filter((c) => c.p.kind !== "friend");
-  if (at.reply?.contribution) need(!externals.some((c) => c.source !== at.reply.card), "Your contribution Reply already uses the external slot.");
+  if (at.reply?.reserve) need(!externals.some((c) => c.source !== at.reply.card), `${name(s.pieces[at.reply.card])} reserves the external slot.`);
+  let fixed = null;
+  if (a.fix) { need(at.reply?.fix, "Only a Reply that fixes a capability can do that."); need(CAPS.includes(a.fix), "Pick the fixed capability."); fixed = a.fix; }
   need(new Set(externals.map((c) => c.source)).size <= 1, "Use at most one external source: a carried tool, a carried helper or a contribution Reply.");
   const seen = new Set();
   for (const c of contribs) {
@@ -592,7 +596,8 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
     if (c.cap === "Signal") transmitted = true;
     tot[c.cap] = (tot[c.cap] || 0) + val;
   }
-  const gaps = at.clauses.filter((x) => (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
+  const gaps = at.clauses.filter((x) => x.cap !== fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
+  if (fixed) lines.push(`${fixed} fixed by ${name(s.pieces[at.reply.card])}`);
   const negated = at.intervention?.negate && !at.intervention.cancelled;
   const res = { summary: `allocated ${lines.join(", ") || "nothing"}${boost ? ` (boost: ${boost.kind === "fatigue" ? "pushed, new Fatigue" : "1 signal reserve"})` : ""} against ${clauseText(at.clauses)}: ${negated ? "Negated after allocation" : gaps.length ? `gaps ${gaps.map((g) => `${g.cap} ${g.have}/${g.need}`).join(", ")}` : "every clause met"}${transmitted ? "; the crew transmits" : ""}` };
   if (v.length && !a.override) return res; // caller throws
@@ -835,7 +840,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       const to = slotOf(prog.pid, p.kind === "specialist" ? "support" : "power");
       need(p.zone !== to, "Pick a different programme.");
       const prob = roomProblem(s, data, p, to); if (prob) v.push(prob);
-      const printed = p.kind === "specialist" ? data.specialists[p.ref]?.move ?? 1 : 1;
+      const printed = p.kind === "specialist" ? data.specialists[p.ref]?.move ?? 1 : 2; // directory: power Reroute costs 2
       const cost = pay(s, seat, price(printed), v, "Rerouting");
       finish(`rerouted ${visibleTo(s, p, "crew") ? name(p) : "a face-down piece"} to ${name(prog)}${priceNote(printed, cost)}`, cost);
       out.apply = () => { const att = Object.values(s.pieces).filter((q) => q.host === p.pid); place(s, p.pid, to); for (const q of att) place(s, q.pid, slotOf(prog.pid, "attach")); };

@@ -305,3 +305,32 @@ test("review fixes 2: new jobs start at Approach, Replies to Regroup, attachment
   apply(s, data, "crew", { type: "nightRegroup", friend: f[0].pid, reply: c16.pid, other: f[1].pid });
   assert.equal(s.pieces[f[1].pid].counters.effort, 1);
 });
+
+test("review fixes 3: power Reroute costs 2, and One More Clean Take fixes a clause and holds the external slot", () => {
+  const s = fresh();
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  const x00 = Object.values(s.pieces).find((p) => p.ref === "X00");
+  const dest = board(s).find((p) => zone(s, `p:${p.pid}:power`).length === 0);
+  const before = s.players.world.supplies;
+  apply(s, data, "world", { type: "dayAct", act: "reroute", piece: x00.pid, pid: dest.pid });
+  assert.equal(s.players.world.supplies, before - 2);
+  apply(s, data, "crew", { type: "dayPass" }); apply(s, data, "world", { type: "dayPass" });
+  const prog = board(s)[0];
+  const f = byKind(s, "friend", "home:friends")[0];
+  const tool = Object.values(s.pieces).find((p) => p.kind === "card" && data.deckCards[p.ref].type === "Tool");
+  place(s, tool.pid, "home:tools"); tool.faceUp = true;
+  apply(s, data, "crew", { type: "duskCommit", pid: prog.pid, friends: [f.pid], kit: [tool.pid] });
+  apply(s, data, "crew", { type: "toNight" });
+  const route = data.programmes[prog.ref].positions[prog.counters.dial].stages.Approach[0].route;
+  apply(s, data, "crew", { type: "nightChallenge", route, leader: f.pid });
+  apply(s, data, "world", { type: "nightNoIntervene" });
+  const c17 = Object.values(s.pieces).find((p) => p.kind === "card" && p.ref === "C17");
+  place(s, c17.pid, "hand:crew"); s.players.crew.supplies = 10;
+  apply(s, data, "crew", { type: "nightReply", card: c17.pid });
+  const toolCap = Object.keys(parseCaps((data.deckCards[tool.ref].text.match(/^Tool\.\s*([^.]*)/) || [])[1]))[0];
+  blocked(() => apply(s, data, "crew", { type: "nightAllocate", contrib: [{ source: tool.pid, cap: toolCap }] }));
+  // Fix every clause but one by hand: with a single-clause route, fixing it clears the stage with nothing allocated.
+  const at = s.night.attempt; at.clauses = [at.clauses[0]];
+  apply(s, data, "crew", { type: "nightAllocate", contrib: [], fix: at.clauses[0].cap });
+  assert.equal(s.night.attempt.result.gaps.length, 0);
+});

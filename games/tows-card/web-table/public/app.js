@@ -504,7 +504,7 @@
   }
   function suggestPoints(p, oc) {
     const d = DATA.programmes[p.ref];
-    if (oc === "Secured") return { crew: d.securePoints + (Object.values(p.seals || {}).some(Boolean) ? 1 : 0), world: 0 };
+    if (oc === "Secured") return { crew: d.securePoints + Object.values(p.seals || {}).filter(Boolean).length, world: 0 };
     if (oc === "Concluded") return { crew: 0, world: Math.max(0, d.worldPoints - (p.counters.holdPaid ? 1 : 0)) };
     return { crew: 0, world: 0 };
   }
@@ -773,19 +773,21 @@
     const others = n.party.filter((pid) => pid !== at.leader).map(P).filter((f) => f && (f.counters.effort || 0) >= 1 && !f.counters.stun);
     const ext = n.kit.map(P).filter((k) => k && !k.counters?.used);
     if (at.reply?.contribution && P(at.reply.card)) ext.splice(0, ext.length, P(at.reply.card));
+    else if (at.reply?.reserve) ext.splice(0, ext.length);
     const onRoute = (caps) => Object.fromEntries(Object.entries(caps).filter(([k]) => at.clauses.some((c) => c.cap === k)));
     const dlg = formDialog("Allocate and pay", `<p>Needs ${clauseChips(at.clauses)}. The leader spends 1 effort even if contributing nothing. Each source supplies one capability.</p>
       <div class="g-row"><span class="g-lab">Leader: ${esc(nameOf(leader))}</span><select id="g-lc">${capOpts(onRoute(clientCaps(leader)))}</select></div>
       <div class="g-row"><span class="g-lab">Assistant</span><select id="g-as">${pieceOpts(others, "(none)")}</select><select id="g-ac"></select></div>
       <div class="g-row"><span class="g-lab">External source</span><select id="g-ex">${pieceOpts(ext, "(none)")}</select><select id="g-ec"></select></div>
       ${sel("g-boost", "Boost (at most one)", opt("", "none") + opt("fatigue:leader", "Leader pushes: new Fatigue, +1") + opt("fatigue:assistant", "Assistant pushes: new Fatigue, +1") + opt("signal:leader", "1 signal reserve: +1 to the leader's Signal") + opt("signal:assistant", "1 signal reserve: +1 to the assistant's Signal"))}
+      ${at.reply?.fix ? sel("g-fix", `Capability fixed by ${esc(nameOf(P(at.reply.card)))}`, opt("", "(none)") + at.clauses.map((c) => opt(c.cap, c.cap)).join("")) : ""}
       <div class="g-preview" id="g-prev"></div>`,
       (d) => {
         const contrib = [];
         if (val(d, "g-lc")) contrib.push({ source: leader.pid, cap: val(d, "g-lc") });
         if (val(d, "g-as") && val(d, "g-ac")) contrib.push({ source: val(d, "g-as"), cap: val(d, "g-ac") });
         if (val(d, "g-ex") && val(d, "g-ec")) contrib.push({ source: val(d, "g-ex"), cap: val(d, "g-ec") });
-        const a = { type: "nightAllocate", contrib, assistant: val(d, "g-as") || null };
+        const a = { type: "nightAllocate", contrib, assistant: val(d, "g-as") || null, fix: d.querySelector("#g-fix")?.value || undefined };
         const b = val(d, "g-boost");
         if (b) { const [kind, who] = b.split(":"); a.boost = { kind, friend: who === "leader" ? leader.pid : val(d, "g-as") }; }
         return a;
@@ -798,11 +800,12 @@
           add(leader.pid, val(d, "g-lc"), b.endsWith(":leader") ? 1 : 0);
           add(val(d, "g-as"), val(d, "g-ac"), b.endsWith(":assistant") ? 1 : 0);
           add(val(d, "g-ex"), val(d, "g-ec"), 0);
-          $("#g-prev", d).innerHTML = at.clauses.map((c) => `<span class="${(tot[c.cap] || 0) >= c.need ? "met" : "gap"}">${chip(c.cap, c.need)} ${tot[c.cap] || 0}/${c.need} ${(tot[c.cap] || 0) >= c.need ? "met" : "gap"}</span>`).join(" ");
+          const fx = d.querySelector("#g-fix")?.value;
+          $("#g-prev", d).innerHTML = at.clauses.map((c) => { const ok = c.cap === fx || (tot[c.cap] || 0) >= c.need; return `<span class="${ok ? "met" : "gap"}">${chip(c.cap, c.need)} ${c.cap === fx ? "fixed" : `${tot[c.cap] || 0}/${c.need}`} ${ok ? "met" : "gap"}</span>`; }).join(" ");
         };
         $("#g-as", d).onchange = () => { fill("g-as", "g-ac"); preview(); };
         $("#g-ex", d).onchange = () => { fill("g-ex", "g-ec"); preview(); };
-        for (const id of ["g-lc", "g-ac", "g-ec", "g-boost"]) $(`#${id}`, d).addEventListener("change", preview);
+        for (const id of ["g-lc", "g-ac", "g-ec", "g-boost", "g-fix"]) d.querySelector(`#${id}`)?.addEventListener("change", preview);
         fill("g-as", "g-ac"); fill("g-ex", "g-ec"); preview();
       } });
     return dlg;
