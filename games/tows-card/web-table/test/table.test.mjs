@@ -174,3 +174,17 @@ test("an arrival summons a deployed Power card instead of making a second one", 
   assert.equal(w02[0].zone, `p:${b}:power`);
   assert.equal(w02[0].counters.strain, 2);
 });
+
+test("drawing from an empty deck names no cards; Dawn clears Stun on items", async () => {
+  const { newState, setupGame, apply } = await import("../server/game.mjs");
+  const data = JSON.parse(readFileSync(join(HERE, "..", "public", "data", "cards.json"), "utf8"));
+  const s = newState("unit3");
+  setupGame(s, data);
+  s.zones["deck:crew"] = [];
+  const r = apply(s, data, "crew", { type: "draw", seat: "crew", n: 1 });
+  assert.match(r.summary, /drew 0 card\(s\): $/);
+  const tool = s.pieces[s.zones["hand:crew"][0]];
+  tool.counters.stun = 1;
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  assert.equal(tool.counters.stun, 0);
+});

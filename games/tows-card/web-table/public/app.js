@@ -348,6 +348,7 @@
       if (p.kind === "friend") h += ctr(p.pid, "effort", "Effort", c.effort || 0) + `<div class="ctl"><span class="lab">Fatigue</span>${FAT.map((f, k) => `<button class="small" data-act="set" data-pid="${p.pid}" data-key="fatigue" data-v="${k}" aria-pressed="${(c.fatigue || 0) === k}">${f}</button>`).join("")}</div>` + toggle(p, "stun", "Stun");
       if (p.kind === "power" || (p.kind === "card" && i?.type === "Power") || (p.hidden && p.hiddenKind === "power")) h += ctr(p.pid, "strain", "Strain", c.strain || 0) + toggle(p, "drive", "Drive fired");
       if (p.kind !== "friend" && p.kind !== "marker") h += toggle(p, "used", "Used");
+      if (p.kind === "helper" || (p.kind === "card" && i?.type === "Tool")) h += toggle(p, "stun", "Stun");
       if (p.kind === "marker") h += ctr(p.pid, "value", "Value", c.value || 0);
       if (p.kind === "card" && /:plans$/.test(p.zone)) h += ctr(p.pid, "marker", "Marker #", c.marker ?? 0);
       h += `<div class="ctl">${p.hidden ? "" : `<button class="small" data-act="flip" data-pid="${p.pid}">Turn face ${p.faceUp ? "down" : "up"}</button>`}${!p.faceUp && !p.hidden ? `<button class="small" data-act="reveal" data-pid="${p.pid}">${p.revealed ? "Hide identity again" : "Reveal identity (stays face down)"}</button>` : ""}${p.kind !== "card" && p.kind !== "friend" ? `<button class="small" data-act="remove" data-pid="${p.pid}">Remove token</button>` : ""}</div>`;

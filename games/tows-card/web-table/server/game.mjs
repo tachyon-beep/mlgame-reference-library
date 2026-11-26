@@ -267,7 +267,7 @@ function applyInner(s, data, seat, a) {
     }
     case "dawnUpkeep": {
       for (const p of Object.values(s.pieces)) {
-        if (["power", "specialist", "helper", "card", "holding"].includes(p.kind)) { if (p.counters.used) p.counters.used = 0; if (p.counters.drive) p.counters.drive = 0; }
+        if (["power", "specialist", "helper", "card", "holding"].includes(p.kind)) { if (p.counters.used) p.counters.used = 0; if (p.counters.drive) p.counters.drive = 0; if (p.counters.stun) p.counters.stun = 0; }
         if (p.kind === "friend") {
           if (p.counters.fatigue) p.counters.fatigue = 2; // 2 = old
           p.counters.stun = 0;
@@ -308,7 +308,7 @@ function applyInner(s, data, seat, a) {
     case "draw": {
       const who = SEATS.includes(a.seat) ? a.seat : seat;
       const n = draw(s, who, Math.max(1, Math.min(10, +a.n || 1)));
-      const ids = zone(s, `hand:${who}`).slice(-n).map((pid) => s.pieces[pid].ref);
+      const ids = (n ? zone(s, `hand:${who}`).slice(-n) : []).map((pid) => s.pieces[pid].ref);
       return { summary: `${who} drew ${n} card(s): ${ids.join(", ")}`, pub: `${who} drew ${n} card(s)` };
     }
     case "shuffle": {
