@@ -725,7 +725,7 @@
     if (key === "intervene") return interveneDialog();
     if (key === "reply") {
       const n = state.rules?.night, fits = (p) => !n?.attempt || !replyWindowProblem(DATA.deckCards[p.ref]?.text, n.attempt, n, P(target));
-      const cards = [...myHand((p) => /Reply/.test(typeOf(p))), ...zoneArr(`p:${target}:plans`).map(P).filter((p) => p && !p.hidden && p.owner === "crew" && /Reply/.test(typeOf(p)))].filter(fits);
+      const cards = [...myHand((p) => /Reply/.test(typeOf(p))), ...zoneArr(`p:${target}:plans`).map(P).filter((p) => p && !p.hidden && p.owner === "crew" && /Reply/.test(typeOf(p)))].filter(fits).filter((p) => { const caps = clientCaps(p); return !Object.keys(caps).length || Object.keys(caps).some((c) => n?.attempt?.clauses.some((x) => x.cap === c)); });
       return formDialog("Play a Reply", `${sel("g-card", "Reply (from hand pays its price; prepared here is free)", pieceOpts(cards))}${textBox("g-ct")}
         <label class="chk"><input type="checkbox" id="g-contrib"> It makes a contribution (uses the external slot)</label>
         <label class="chk"><input type="checkbox" id="g-cancel"> It cancels the World's intervention</label>${changeRows()}
@@ -734,7 +734,7 @@
     }
     if (key === "allocate") return allocateDialog();
   }
-  const changeRows = () => `<fieldset><legend>Route changes</legend>${[0, 1].map((i) => `<div class="g-row"><select id="g-op${i}"><option value="">no change</option><option value="add">add</option><option value="raise">raise</option></select><select id="g-cap${i}">${ALL_CAPS.map((c) => opt(c, c)).join("")}</select><select id="g-by${i}"><option>1</option><option>2</option></select></div>`).join("")}</fieldset>`;
+  const changeRows = () => `<fieldset><legend>Route changes</legend>${[0, 1].map((i) => `<div class="g-row"><select id="g-op${i}"><option value="">no change</option><option value="add">add</option><option value="raise">raise</option><option value="lower">lower</option></select><select id="g-cap${i}">${ALL_CAPS.map((c) => opt(c, c)).join("")}</select><select id="g-by${i}"><option>1</option><option>2</option></select></div>`).join("")}</fieldset>`;
   const readChanges = (d) => [0, 1].map((i) => ({ op: val(d, `g-op${i}`), cap: val(d, `g-cap${i}`), by: +val(d, `g-by${i}`) })).filter((c) => c.op);
   // Mirrors server/rules.mjs replyWindowProblem: hides Replies whose printed window doesn't fit this attempt.
   function replyWindowProblem(text, at, n, prog) {

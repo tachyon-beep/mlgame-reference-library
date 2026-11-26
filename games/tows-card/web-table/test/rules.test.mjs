@@ -369,7 +369,7 @@ test("review fixes 5: new game clears pending awards; Broadcast transmits on inv
   apply(t, data, "crew", { type: "toNight" });
   const route = data.programmes[prog.ref].positions[prog.counters.dial].stages.Approach[0].route;
   apply(t, data, "crew", { type: "nightChallenge", route, leader: f.pid });
-  apply(t, data, "world", { type: "nightNoIntervene" });
+  apply(t, data, "world", t.night.attempt.clauses.some((x) => x.cap === "Signal") ? { type: "nightNoIntervene" } : { type: "nightIntervene", changes: [{ op: "add", cap: "Signal", by: 1 }] });
   const c08 = Object.values(t.pieces).find((p) => p.kind === "card" && p.ref === "C08");
   place(t, c08.pid, "hand:crew"); t.players.crew.supplies = 10;
   apply(t, data, "crew", { type: "nightReply", card: c08.pid });
@@ -406,4 +406,25 @@ test("review fixes 6: Reply windows are checked, and reselecting Night keeps the
   assert.equal(s.players.crew.cues, 5);
   apply(s, data, "crew", { type: "phase", phase: "Night", auto: true });
   assert.equal(s.players.crew.cues, 5);
+});
+
+test("review fixes 7: interventions can lower a clause; contribution Replies must match the route", () => {
+  const s = fresh();
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  apply(s, data, "world", { type: "dayPass" }); apply(s, data, "crew", { type: "dayPass" });
+  const prog = board(s)[0];
+  const f = byKind(s, "friend", "home:friends")[0];
+  apply(s, data, "crew", { type: "duskCommit", pid: prog.pid, friends: [f.pid] });
+  apply(s, data, "crew", { type: "toNight" });
+  const route = data.programmes[prog.ref].positions[prog.counters.dial].stages.Approach[0].route;
+  apply(s, data, "crew", { type: "nightChallenge", route, leader: f.pid });
+  const first = { ...s.night.attempt.clauses[0] };
+  const off = ["Wiring", "Privacy", "Voice", "Hands", "Memory", "Signal"].find((c) => !s.night.attempt.clauses.some((x) => x.cap === c) && c !== "Signal");
+  apply(s, data, "world", { type: "nightIntervene", changes: [{ op: "add", cap: off, by: 1 }, { op: "lower", cap: first.cap, by: 1 }] });
+  const after = s.night.attempt.clauses.find((x) => x.cap === first.cap);
+  assert.ok(!after || after.need === first.need - 1);
+  // C08 offers only Signal: refused unless Signal is on the route.
+  const c08 = Object.values(s.pieces).find((p) => p.kind === "card" && p.ref === "C08");
+  place(s, c08.pid, "hand:crew"); s.players.crew.supplies = 10;
+  if (!s.night.attempt.clauses.some((x) => x.cap === "Signal")) assert.match(blocked(() => apply(s, data, "crew", { type: "nightReply", card: c08.pid })).join(" "), /isn't on the route/);
 });

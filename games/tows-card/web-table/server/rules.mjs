@@ -401,6 +401,8 @@ export function applyRule(s, data, seat, a) {
         at.clauses = at.base.map((c) => ({ ...c })); at.suppress = []; at.blockAssist = [];
       }
       if (a.changes?.length) applyChanges(at, a.changes, v);
+      // A contribution Reply must offer a capability on the route, counting pending changes, even if it isn't allocated.
+      if (Object.keys(caps).length && !Object.keys(caps).some((c) => at.clauses.some((x) => x.cap === c))) v.push(`${name(card)} offers ${Object.keys(caps).join(" or ")}, which isn't on the route.`);
       const out = done({ summary: `played ${name(card)} as a Reply${a.cancel ? ", cancelling the intervention" : ""}${a.contribution ? " (contribution: reserves the external slot)" : ""}${a.note ? ` (${String(a.note).slice(0, 200)})` : ""}` });
       spend(s, "crew", price);
       card.faceUp = true; place(s, card.pid, "table:crew"); at.invoked.push(card.pid);
@@ -509,7 +511,7 @@ function enterBoard(s, p) {
   p.counters.dial = 0;
   if (p.counters.creation == null) p.counters.creation = s.meta.nextCreation++;
 }
-const changeText = (c) => `${c.op === "raise" ? "raise" : "add"} ${c.cap} ${c.op === "raise" ? `by ${c.by || 1}` : c.by || 1}`;
+const changeText = (c) => (c.op === "raise" || c.op === "lower" ? `${c.op} ${c.cap} by ${c.by || 1}` : `add ${c.cap} ${c.by || 1}`);
 export const clauseText = (cl) => cl.map((c) => `${c.cap} ${c.need}`).join(" + ") || "nothing";
 // Interventions and Replies change the route: add a missing clause or raise an existing one. Max 3 clauses at 1–3.
 function applyChanges(at, changes, v) {
@@ -517,6 +519,12 @@ function applyChanges(at, changes, v) {
     if (!CAPS.includes(c.cap)) { v.push("Pick a capability."); continue; }
     const by = Math.max(1, Math.min(3, +c.by || 1));
     const ex = at.clauses.find((x) => x.cap === c.cap);
+    if (c.op === "lower") {
+      if (!ex) { v.push(`“Lower” needs an existing ${c.cap} clause.`); continue; }
+      ex.need -= by;
+      if (ex.need <= 0) at.clauses.splice(at.clauses.indexOf(ex), 1);
+      continue;
+    }
     if (c.op === "raise") {
       if (!ex) { v.push(`“Raise” needs an existing ${c.cap} clause.`); continue; }
       if (ex.need >= 3) { v.push(`${c.cap} is already at 3, so raising it changes nothing.`); continue; }
@@ -666,7 +674,7 @@ function recheck(data, prog, at) {
   const same = now.length === at.base.length && now.every((c) => at.base.some((b) => b.cap === c.cap && b.need === c.need));
   if (same) return at.result.gaps;
   const mod = (cap) => (at.clauses.find((x) => x.cap === cap)?.need || 0) - (at.base.find((x) => x.cap === cap)?.need || 0);
-  const clauses = now.map((c) => ({ cap: c.cap, need: Math.min(3, c.need + Math.max(0, mod(c.cap))) }));
+  const clauses = now.map((c) => ({ cap: c.cap, need: Math.min(3, c.need + mod(c.cap)) })).filter((c) => c.need > 0);
   for (const c of at.clauses) if (!at.base.some((b) => b.cap === c.cap) && !clauses.some((x) => x.cap === c.cap)) clauses.push({ ...c });
   at.base = now; at.clauses = clauses;
   const tot = at.result.totals || {};
