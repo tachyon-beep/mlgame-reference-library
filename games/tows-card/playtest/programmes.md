@@ -1,6 +1,6 @@
-# Programme pool
+# Program pool
 
-Thirty public programme cards. Use the current position row. ◆ identifies each stage’s hard route; a struck-through route is closed while tight unless a seal overrides it. AND joins requirements; each stage offers A or B. Sector and detail codes identify categories for effects that name them; they do not grant rules themselves.
+Thirty public program cards. Use the current position row. ◆ identifies each stage’s hard route; a struck-through route is closed while tight unless a seal overrides it. AND joins requirements; each stage offers A or B. Sector and detail codes identify categories for effects that name them; they do not grant rules themselves.
 
 Arrivals use reference IDs: H = holding, S = specialist, W = deck power, X = seed or token-only power; F = faction helper. Temporary holdings are marked. Resolve rewards and arrivals under the rulebook.
 
@@ -23,7 +23,7 @@ Cal, a road worker, called in ice on the high bend at Rill Crossing. His warning
 
 ## P02 — The Last Clean Copy
 
-Tape 14 slips just before the last paper window opens. The library is packing up its workroom for a refit. Two reels share a label, and the Host holds the missing ending with footage of other children. The crew can work at the isolated library deck or leave a slower transfer for Tessa’s studio deck. A former viewer has arranged to come in and watch the ending before the workroom closes. The librarian wants a copy they can find again. The library terminal can also send it straight outside. Without a clean copy, the former viewer may lose the ending during the refit.
+In an old episode of The Lantern Room, the picture slips just before a little paper window opens on the set. A viewer has booked a seat at the library to see that ending before the workroom closes for repairs. Two reels have the same label. The Host has the missing scene on a reel with footage of other children. At the library the crew can play it privately. Tessa can make a slower copy at the studio. The librarian needs to know which box to keep, and the library terminal can send pictures straight out of the room.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -40,7 +40,7 @@ Tape 14 slips just before the last paper window opens. The library is packing up
 
 ## P03 — The Unscheduled Reunion
 
-The chair’s running order gives the reunion guests a few minutes before the next speaker. The committee has promised the viewers a chance to see them together. Can the desk give them their moment and hand the microphone back before the public meeting loses its speakers?
+The person chairing the public meeting has left a few minutes for the reunion guests before the next speaker. The committee promised viewers they would see the guests together. Can the booth give them that moment and get the microphone back to the meeting in time?
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking B, Securing A.
 
@@ -57,7 +57,7 @@ The chair’s running order gives the reunion guests a few minutes before the ne
 
 ## P04 — A Price for the Slot
 
-Booking has pencilled a fee beside the community group’s slot. The clerk needs a price they can quote to the next caller. The makers have a show ready and no money. Even if the clerk lets them through, the pencilled figure stays in the book for the next group.
+Booking has penciled a fee beside the community group’s slot. The clerk needs a price they can quote to the next caller. The makers have a show ready and no money. A favor for tonight’s makers would still leave the next group looking at that fee.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -74,7 +74,7 @@ Booking has pencilled a fee beside the community group’s slot. The clerk needs
 
 ## P05 — The Foldout Table
 
-Vee’s repair club has the studio for one booking. She has fixed the wheel she needs for work and wants to show the repair live; her classmates watch on a separate feed. The main channel has queued a reunion insert after her goodbye, including Mara, who declined. A shop-window listing promises Vee next Friday, though she made no such booking. The crew can get Vee’s closing shot to the desk and challenge the listing; the station wants to fill the slot. Cutting the station feed leaves the classmates’ feed running. If the listing stands, Vee will be expected to return and Mara’s refusal may be ignored.
+Vee’s repair club has the studio for one booking. She has fixed the wheel she needs for work and wants to show the repair live; her classmates watch on a separate feed. The main channel has queued a reunion insert after her goodbye, including Mara, who declined to appear. A shop-window listing promises Vee next Friday, though she made no such booking. The crew can get Vee’s closing shot to the desk and challenge the listing; the station wants to fill the slot. Cutting the station feed leaves the classmates’ feed running. Before Securing A, say who gets the call. The booth cue is “Stay on Vee as she rides out. Drop Mara’s reunion insert.” Or are you calling the shop about Friday? A clean finish gives the crew a number to ring for help on a later Day.
 
 **Minor.** Final position **IV** · Hold: **none** · tight from **III** · Secured **0 points** · World conclusion **0 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -91,7 +91,7 @@ Vee’s repair club has the studio for one booking. She has fixed the wheel she 
 
 ## P06 — Water in the Edit Suite
 
-After each rain the damp patch behind the tape shelves reaches a little farther. The librarian has pencilled in the dry edit desk for moving day. A maker has that same hour booked to record. Can the crew get the boxes clear before the guests arrive? A tape runner can lift a box to dry ground. With two runners here, one can check its damp label against the catalogue while the other keeps lifting.
+After each rain the damp patch behind the tape shelves reaches a little farther. The librarian has penciled in the dry edit desk for moving day. A maker has that same hour booked to record. Can the crew get the boxes clear before the guests arrive? A tape runner can lift a box to dry ground. With two runners here, one can check its damp label against the catalog while the other keeps lifting.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach B, Undertaking A, Securing A.
 
@@ -108,7 +108,7 @@ After each rain the damp patch behind the tape shelves reaches a little farther.
 
 ## P07 — The Signed Release
 
-Booking needs the signed release before it can run the segment. The old deck will play the whole reel, including material nobody asked to see. Find the release and give the desk enough to go on while the rest stays in the room.
+Booking needs the signed permission form before it can run the piece. The old tape player will show the whole reel, including footage nobody asked to see. Can the crew find the form and give the desk what it needs while the rest stays in the room?
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking B, Securing B.
 
@@ -125,7 +125,7 @@ Booking needs the signed release before it can run the segment. The old deck wil
 
 ## P08 — The Pledge Drive
 
-At the Alder Reach co-op a caller will pledge enough to keep the phone line running, if their name stays off the air. Booking needs a total by the pledge drive’s sign-off to know whether it can offer the slot again. Mal has two columns, amount and name. The crew can take the amount at the counter or step out to the back loading step with the caller on the handset. What goes on the public sheet?
+At the Alder Reach co-op a caller will pledge enough to keep the phone line running, if their name stays off the air. Booking needs a total by the pledge drive’s sign-off to know whether it can offer the slot again. Mal has two columns, amount and name. At the counter or out on the loading step, Mal needs the amount (Approach A, Voice). Who else can hear the name (Privacy)?
 
 **Minor.** Final position **IV** · Hold: **none** · tight from **III** · Secured **0 points** · World conclusion **0 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -136,13 +136,13 @@ At the Alder Reach co-op a caller will pledge enough to keep the phone line runn
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Voice 2 AND Privacy 1<br>B: Hands 1 | ◆ A: Wiring 2 AND Voice 1<br>B: Memory 1 | ◆ A: Voice 2 AND Memory 1<br>B: Wiring 1 | — |
-| II | ◆ A: Voice 2 AND Privacy 1<br>B: Hands 1 | ◆ A: Wiring 2 AND Voice 1<br>B: Memory 1 | ◆ A: Voice 2 AND Memory 1<br>B: Wiring 1 | Funding, once per programme: at Aftermath step 4, if this programme is still live at II or III and its funding marker is unused, the World gains 2 Supplies (maximum 12), then marks funding used even if it gained less than 2. |
+| II | ◆ A: Voice 2 AND Privacy 1<br>B: Hands 1 | ◆ A: Wiring 2 AND Voice 1<br>B: Memory 1 | ◆ A: Voice 2 AND Memory 1<br>B: Wiring 1 | Funding, once per program: at Aftermath step 4, if this program is still live at II or III and its funding marker is unused, the World gains 2 Supplies (maximum 12), then marks funding used even if it gained less than 2. |
 | III (tight) | ◆ A: Voice 2 AND Privacy 1<br>~~B: Hands 2 AND Memory 1~~ | ◆ A: Wiring 2 AND Voice 1<br>~~B: Memory 2 AND Hands 1~~ | ◆ A: Voice 2 AND Memory 1<br>~~B: Wiring 2 AND Hands 1~~ | Funding: apply the effect printed at II. |
 | IV (final, tight) | ◆ A: Voice 2 AND Privacy 1<br>~~B: Hands 2 AND Memory 1~~ | ◆ A: Wiring 2 AND Voice 1<br>~~B: Memory 2 AND Hands 1~~ | ◆ A: Voice 2 AND Memory 1<br>~~B: Wiring 2 AND Hands 1~~ | — |
 
 ## P09 — Before the Transmitter Switches
 
-Engineering is testing the changeover switch. Between the two feeds somebody can hear a third sound. The engineer owes the town a steady signal on time. The crew has until the switch goes over to find out what else will come through.
+Engineering is testing the switch between two broadcasts. Just as one cuts over to the other, somebody hears a third sound. The engineer owes the town a steady signal on time. The crew has until the switch goes over to find out what else will come through.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -157,9 +157,15 @@ Engineering is testing the changeover switch. Between the two feeds somebody can
 | III (tight) | ◆ A: Memory 2 AND Voice 2<br>~~B: Wiring 2 AND Privacy 1~~ | ◆ A: Signal 3 AND Memory 1<br>~~B: Wiring 3 AND Voice 1~~ | ◆ A: Memory 2 AND Hands 2<br>~~B: Signal 2 AND Voice 2~~ | — |
 | IV (final, tight) | ◆ A: Memory 2 AND Voice 2<br>~~B: Wiring 2 AND Privacy 1~~ | ◆ A: Signal 3 AND Memory 1<br>~~B: Wiring 3 AND Voice 1~~ | ◆ A: Memory 2 AND Hands 2<br>~~B: Signal 2 AND Voice 2~~ | — |
 
-## P10 — The Unfinished Broadcast
+## P10 — The Farewell Jo Never Filmed
 
-In the gap where the last contributor ought to speak, the booth has spliced in an earlier take. As far as the desk is concerned, the broadcast is ready to air. Nobody has asked the contributor whether those were the words they wanted to leave on tape.
+Ruth Bellamy was nine when she wrote to Jo on the children’s show The Lantern Room. “When the paper window sticks, is there somebody on the other side to give it a push? My dad says it’s string.” She drew two boxes at the bottom, one for a hand and one for a piece of string. Jo could tick one. Her dad put a third one in for both.
+
+The library rings Ruth with the date the station has booked for Jo’s farewell. When it comes round she puts the kettle on early and rings her dad. “Put Channel 47 on. I think we’re finally going to settle this.”
+
+Jo never filmed a farewell. To make one, the booth has Ruth’s letter, a call from the woman who worked the window, and enough recordings of Jo introducing the show to put half an hour on air. Listening at home, Ruth hears the woman laugh. Jo pulled the string. When the frame stuck, she gave it a shove with her knee.
+
+In the recording for the closing credits, the Host says, “Mara, love, you saw us get it open that Saturday.” Devon knows the little double knock before the window gives. It’s on the tape from Mara’s first away game. The set at the neighbor’s was on. The chair in front of it was empty.
 
 **Major.** Final position **V** · Hold at **IV** · tight from **II** · Secured **3 points** · World conclusion **3 points** · hard routes: Approach A, Undertaking A, Securing B.
 
@@ -170,7 +176,7 @@ In the gap where the last contributor ought to speak, the booth has spliced in a
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Memory 2<br>B: Voice 2 | ◆ A: Signal 2 AND Wiring 1<br>B: Memory 2 AND Voice 1 | A: Signal 2<br>◆ B: Hands 2 AND Privacy 1 | — |
-| II (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | This programme has the keyword Resonant. |
+| II (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | This program has the keyword Resonant. |
 | III (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Resonant. Global: Plans are **Cheap 1**. Pay the reduced price when preparing; invoking a prepaid Plan later remains free. |
 | IV (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Resonant is absent. Global: Plans paid for now are **Costly 1**. Invoking a fully prepaid Plan remains free; do not pay the increase retroactively. |
 | V (final, tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | — |
@@ -211,7 +217,7 @@ The Tape Library has the community group’s message cued at its first word. The
 
 ## P13 — Sleep on the Late Shift
 
-The lullaby starts again just as the overnight staff settle down. Turning up the monitors would help the crew trace it. The shift has worked all evening for a quiet room. Someone will have to listen closely enough to keep the volume down.
+The lullaby starts again just as the late shift settles down. Turning up the studio speakers would help the crew trace it. The shift has worked all evening for a quiet room. Someone will have to listen closely enough to keep the volume down.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing B.
 
@@ -228,7 +234,7 @@ The lullaby starts again just as the overnight staff settle down. Turning up the
 
 ## P14 — Behind the Sealed Door
 
-Engineering has sealed the door after a fault. The logs that would tell the crew what is going wrong are on the other side. Keeping the seal protects the next person along the corridor. It also leaves them walking past equipment nobody has diagnosed.
+Engineering has sealed the door after a fault. The logs that would tell the crew what is going wrong are on the other side. Keeping the seal protects the next person along the corridor. It also leaves them walking past equipment nobody has diagnosed. Before Dusk at III or IV, count your external sources. Three clauses at each stage means three external uses for a clean finish on the printed routes. Two carried items cover at most two uses. Which eligible Reply covers the third?
 
 **Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -245,7 +251,7 @@ Engineering has sealed the door after a fault. The logs that would tell the crew
 
 ## P15 — The Night Bus
 
-The station van has a seat for the last passenger and a camera bolted above it. The driver wants the pickup aired so nobody waits at the wrong stop. Get the route on the screen and the passenger home on the terms they gave the driver. Without a workable plan, the passenger may be filmed against their wishes or left waiting.
+The station van has a seat for the last passenger and a camera bolted above it. The driver wants the pickup aired so nobody waits at the wrong stop. The passenger tells the driver, “I’ll take the ride if you turn that camera away.” Without a workable plan, the passenger may be filmed against their wishes or left waiting.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -262,7 +268,7 @@ The station van has a seat for the last passenger and a camera bolted above it. 
 
 ## P16 — The New Schedule
 
-The new grid fits if Booking erases one pencilled promise. A viewer has swapped shifts to watch that show live; the makers are already preparing it. The printer is waiting for the desk to sign off the grid. Can the crew find a slot the makers can use and get word to the people who set that time aside?
+The new TV schedule fits on the page if Booking rubs out one penciled-in show. A viewer has swapped shifts to watch it live. The people making it are already getting ready. The printer needs the final times. Can the crew find an hour the makers can use and tell the people who set the old one aside?
 
 **Major.** Final position **III** · Hold at **II** · tight from **II** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -278,7 +284,7 @@ The new grid fits if Booking erases one pencilled promise. A viewer has swapped 
 
 ## P17 — The Loaned Camera
 
-Booking has lent out the only working camera and already promised it to the next desk. The contributors still have one shot to record together. It took weeks to find a time they could all come. Can the crew get their last shot and still have a camera waiting at the next desk?
+Booking has lent out the only working camera and already promised it to the next desk. The contributors still have one shot to record together. It took weeks to find a time they could all come. Can the crew get their last shot and still have a camera waiting at the next desk? Before Dusk at III or IV, count the three capabilities in Securing. Two friends cover at most two. Tools and carried helpers are barred there. What eligible Reply could fill the gap?
 
 **Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -312,7 +318,7 @@ On the witness tape the answer now comes after a different question. Booking has
 
 ## P19 — The Endless Playout
 
-Every time the playout reel finishes, the contract starts it again. Engineering has a feed that never drops. The next maker has a reel ready and a booked start time. The duty manager can sign the cancellation. Can the crew get the contract to that desk before another repeat begins?
+Engineering has taken it on itself to start the reel again every time it finishes. That keeps a picture on air. It also leaves the next maker at the door with a new reel and a booked start time. Can the crew get the changeover signed off at the booking desk before the repeat begins?
 
 **Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -325,11 +331,11 @@ Every time the playout reel finishes, the contract starts it again. Engineering 
 | I | ◆ A: Voice 2 AND Memory 1<br>B: Privacy 2 AND Wiring 1 | ◆ A: Memory 2 AND Voice 1<br>B: Signal 2 AND Wiring 1 | ◆ A: Voice 2 AND Signal 1<br>B: Hands 2 AND Memory 1 | — |
 | II (tight) | ◆ A: Voice 2 AND Memory 1<br>~~B: Privacy 2 AND Wiring 1~~ | ◆ A: Memory 2 AND Voice 1<br>~~B: Signal 2 AND Wiring 1~~ | ◆ A: Voice 2 AND Signal 1<br>~~B: Hands 2 AND Memory 1~~ | — |
 | III (tight) | ◆ A: Voice 3 AND Memory 1<br>~~B: Privacy 2 AND Wiring 1~~ | ◆ A: Memory 2 AND Voice 2<br>~~B: Signal 2 AND Wiring 1~~ | ◆ A: Voice 2 AND Signal 2<br>~~B: Hands 2 AND Memory 1~~ | — |
-| IV (final, tight) | ◆ A: Voice 3 AND Memory 1<br>~~B: Privacy 2 AND Wiring 1~~ | ◆ A: Memory 2 AND Voice 2<br>~~B: Signal 2 AND Wiring 1~~ | ◆ A: Voice 2 AND Signal 2<br>~~B: Hands 2 AND Memory 1~~ | — |
+| IV (final, tight) | ◆ A: Voice 3 AND Memory 1<br>~~B: Privacy 2 AND Wiring 1~~ | ◆ A: Memory 2 AND Voice 2<br>~~B: Signal 2 AND Wiring 1~~ | ◆ A: Voice 2 AND Signal 2<br>~~B: Hands 2 AND Memory 1~~ | Over the closing music the Host says, “Arthur’s on nights this week. Once more for Arthur.” The maker at the booth door has brought a new reel. Arthur helped them make it. |
 
 ## P20 — The Anonymous Complaint
 
-An unsigned complaint is clipped to a contributor’s booking. Crossing the name off now would let the desk send the schedule to print. The contributor has yet to hear the complaint. Can the desk hear the evidence and give the contributor time to answer before the replacement goes in?
+Someone has complained about a contributor and left the complaint unsigned. It’s clipped to the booking slip. The desk could cross the contributor’s name off and send the schedule to print. The contributor hasn’t even heard what was said. Is there time to hear the evidence and let them answer?
 
 **Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -361,9 +367,9 @@ In wet weather the library’s shared call-in line starts to crackle. With a sto
 | III (tight) | ◆ A: Signal 2 AND Memory 2<br>~~B: Hands 2 AND Voice 1~~ | ◆ A: Memory 3 AND Signal 1<br>~~B: Privacy 2 AND Hands 1~~ | ◆ A: Voice 2 AND Signal 2<br>~~B: Memory 2 AND Wiring 1~~ | — |
 | IV (final, tight) | ◆ A: Signal 2 AND Memory 2<br>~~B: Hands 2 AND Voice 1~~ | ◆ A: Memory 3 AND Signal 1<br>~~B: Privacy 2 AND Hands 1~~ | ◆ A: Voice 2 AND Signal 2<br>~~B: Memory 2 AND Wiring 1~~ | — |
 
-## P22 — Keys at the Surgery
+## P22 — Keys at the Clinic
 
-The night surgery lends its waiting room to callers until the bus comes. Only one volunteer has keys. Viewers have heard the open-door announcement and are counting on the room. The surgery has to approve a second keyholder. Who will open the room on the evening the volunteer has to leave early? The station desk wants a simple announcement; without a spare key, callers may arrive at a locked room.
+The night clinic lends its waiting room to callers until the bus comes. Only one volunteer has keys. Viewers have heard the open-door announcement and are counting on the room. The clinic has to approve a second keyholder. On Securing A, Hands opens the door tonight. Voice puts the key request to the clinic. Have they agreed, or is it still on somebody’s desk?
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -397,7 +403,7 @@ Find a missing master recording before Standards names a custodian as responsibl
 
 ## P24 — The Summer Special
 
-One guest has agreed to sing one song. Another expects a series. The next slot already belongs to a local maker. The committee has a celebration ready either way. At the door a volunteer has the shuttle number for guests who ask.
+The singer agreed to one song. A fellow guest is already planning episode two. A local maker has the next broadcast booked and a tape ready to play. At the studio door a volunteer has the number for the shuttle home. At each stage choose an open route on this dial row.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -414,7 +420,7 @@ One guest has agreed to sing one song. Another expects a series. The next slot a
 
 ## P25 — The Weather Desk
 
-Cal, a road worker, reported ice on the high bend at Rill Crossing earlier. The weather desk’s next repeat omits when he saw it. An engineer wants the loop running for early drivers; the crew can get the observation time onto the recording. Without it, listeners cannot tell how old the warning is.
+Cal, a road worker, reported ice on the high bend at Rill Crossing earlier. The weather desk’s next repeat omits when he saw it. Engineering wants the loop running for early drivers; the crew can get the observation time onto the recording. Without it, listeners cannot tell how old the warning is.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -431,7 +437,7 @@ Cal, a road worker, reported ice on the high bend at Rill Crossing earlier. The 
 
 ## P26 — The Wrong Word
 
-A school closure caption has appeared over an unrelated broadcast. It’s back on the library copy booked for Sunday evening. Families check the channel then to see which building to take the children to on Monday. Can the crew trace the edit and get a correction on screen before people set out for the wrong building?
+A school closure caption has appeared over an unrelated broadcast. The wrong caption is on the library copy booked for Sunday evening. Families check the channel then to see which building to take the children to on Monday. On Securing A, Signal gets the correction on air. Memory finds the right copy for the repeat. Which families will see it?
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -461,11 +467,11 @@ Voices appear on the recording after sign-off. The night shift needs a clean han
 | I | ◆ A: Memory 2 AND Privacy 1<br>B: Signal 2 AND Voice 1 | ◆ A: Signal 2 AND Memory 1<br>B: Hands 2 AND Voice 1 | ◆ A: Voice 2 AND Memory 1<br>B: Wiring 2 AND Signal 1 | — |
 | II (tight) | ◆ A: Memory 2 AND Privacy 1<br>~~B: Signal 2 AND Voice 1~~ | ◆ A: Signal 2 AND Memory 1<br>~~B: Hands 2 AND Voice 1~~ | ◆ A: Voice 2 AND Memory 1<br>~~B: Wiring 2 AND Signal 1~~ | — |
 | III (tight) | ◆ A: Memory 2 AND Privacy 2<br>~~B: Signal 2 AND Voice 1~~ | ◆ A: Signal 3 AND Memory 1<br>~~B: Hands 2 AND Voice 1~~ | ◆ A: Voice 3 AND Memory 1<br>~~B: Wiring 2 AND Signal 1~~ | — |
-| IV (final, tight) | ◆ A: Memory 3 AND Privacy 2<br>~~B: Signal 2 AND Voice 1~~ | ◆ A: Signal 3 AND Memory 2<br>~~B: Hands 2 AND Voice 1~~ | ◆ A: Voice 3 AND Memory 2<br>~~B: Wiring 2 AND Signal 1~~ | — |
+| IV (final, tight) | ◆ A: Memory 3 AND Privacy 2<br>~~B: Signal 2 AND Voice 1~~ | ◆ A: Signal 3 AND Memory 2<br>~~B: Hands 2 AND Voice 1~~ | ◆ A: Voice 3 AND Memory 2<br>~~B: Wiring 2 AND Signal 1~~ | “I’ve still got your message, love.” A woman on the night shift sets her box down. That was her sister’s voice on the tape. Under the theme the Host tries again, quieter. “Shall I keep it till tomorrow?” |
 
 ## P28 — The Reunion Arrives
 
-The reunion committee has set out a chair for each guest. The camera is wide enough to catch people who only came to watch. The desk wants the audience to see who came back. The crew can help frame the shot with the people who actually want to be in it.
+The Host has had a chair set out for each guest. The camera is wide enough to catch people who only came to watch. The desk wants the audience to see who came back. The crew can help frame the shot with the people who actually want to be in it.
 
 **Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -482,7 +488,7 @@ The reunion committee has set out a chair for each guest. The camera is wide eno
 
 ## P29 — The Sponsors Pull Out
 
-Keep a local programme running after its sponsor withdraws. The invoice for the last episode is still unpaid; the sponsor offers to cover it if the crew reads its replacement script. The makers need the money and the original episode still has a scheduled slot. Without a settlement, the makers face an unpaid bill or an unwanted script on their scheduled episode.
+Keep a local program running after its sponsor withdraws. The invoice for the last episode is still unpaid; the sponsor offers to cover it if the crew reads its replacement script on the next episode. The makers need the money and the original episode still has a scheduled slot. Without a settlement, the makers face an unpaid bill or an unwanted script on their scheduled episode.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
@@ -499,7 +505,7 @@ Keep a local programme running after its sponsor withdraws. The invoice for the 
 
 ## P30 — Invoices at Midnight
 
-Payday is circled on the desk calendar. At midnight on that date the desk will pay every invoice still in the stack. Some suppliers have waited weeks. Others have sent a second copy of the same bill. The crew can check the charges while the sponsors chase payment. There still has to be money for tomorrow’s programmes.
+Payday is circled on the desk calendar. At midnight on that date the desk will pay every invoice still in the stack. Some suppliers have waited weeks. Others have sent a second copy of the same bill. The crew can check the charges while the sponsors chase payment. There still has to be money for tomorrow’s programs.
 
 **Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **3 points** · World conclusion **3 points** · hard routes: Approach A, Undertaking A, Securing A.
 

@@ -1,8 +1,8 @@
 {
   "name": "tows-manual-source",
-  "version": "10.0.0",
+  "version": "13.0.0",
   "private": true,
-  "description": "The One Who Stayed: source and build for the r10 master manual, with the design system it is set in.",
+  "description": "The One Who Stayed: source and build for the r13 master manual, with the design system it is set in.",
   "scripts": {
     "tokens": "node tools/tokens.mjs",
     "bundle": "node tools/bundle.mjs",

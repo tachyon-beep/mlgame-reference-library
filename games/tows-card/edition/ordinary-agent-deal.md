@@ -27,7 +27,7 @@ Terra played Crew and Sol played World. The moderator used fresh model contexts,
 | 5 | 2 | 1 conclusion, 1 Hold | 9–7 | 8/1 |
 | 6 | 0 | 1 conclusion, 2 Holds, 1 overrun | **9–11** | **9/4** |
 
-Both seats returned 9–11 and Supplies 9/4 in their separate final reckonings. Sol identified the interaction between the overrun point and the unfinished programme’s Hold as its most consequential lookup. Three of the last four World points were programme income. P09’s printed 2 paid 1 after its previous Hold. P23 and P16 paid one Hold each. The overrun scored separately. Both scores were checked at Aftermath step 7. Play stopped there.
+Both seats returned 9–11 and Supplies 9/4 in their separate final reckonings. Sol identified the interaction between the overrun point and the unfinished program’s Hold as its most consequential lookup. Three of the last four World points were program income. P09’s printed 2 paid 1 after its previous Hold. P23 and P16 paid one Hold each. The overrun scored separately. Both scores were checked at Aftermath step 7. Play stopped there.
 
 ## What to test next
 

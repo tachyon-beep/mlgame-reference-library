@@ -16,7 +16,7 @@ The crew chose the Porter, conceded the one missing Voice clause and finished Se
 
 ### Does scouting cancel a prepared offer? • Cycle 3, The Signed Release
 
-World paid during Day to prepare **Friday Costs Extra (W31)** at P07. Nadia spent effort to gain Intel there. At the start of a later crew Day turn the crew spent that Intel to learn the Plan’s identity, then took its ordinary Draw action. W31 stayed prepaid at P07. Everyone could now plan around it.
+World paid during Day to prepare **Friday Costs Extra (W31)** at P07. Nadia spent effort to gain Notes there. At the start of a later crew Day turn the crew spent that Note to learn the Plan’s identity, then took its ordinary Draw action. W31 stayed prepaid at P07. Everyone could now plan around it.
 
 At Night the crew declared Securing B with Voice on the route. World met the card’s Supply condition and invoked W31 for one response. Crew chose to let the station gain 1 Supply, then passed its Reply. Apply that gain now, then allocate Sam’s Voice and Devon’s Memory. Both requirements were met. Had the crew held and played C09 to cancel the intervention, the previously announced choice would have given the station nothing; its response would still be spent.
 
@@ -24,11 +24,11 @@ At Night the crew declared Securing B with Voice on the route. World met the car
 
 At P30 the station attached **Priority Circuit (W06)** to the local F6 helper and **Expenses Envelope (W25)** to S03. On Approach the helper’s printed increase became +2, but Privacy 2 could rise only to 3. The World paid one response and 1 Supply. On Undertaking, S03 raised Hands from 2 to 3 for a response and zero Supplies because its attachment discounted the payment. Both sources used up their Night intervention.
 
-P30 was Secured. Discard both attachments and remove the local helper. S03 and S02 enter reserve. Next Dawn P14 enters during refill. After resolving arrivals the World can post both specialists there with room for support. S03 will have to pay its usual Supply price when it next intervenes. A surviving specialist kept its identity; an attachment discarded at departure supplied no later discount.
+P30 was Secured. Discard both attachments and remove the local helper. S03 and S02 enter standby. Next Dawn P14 enters during refill. After resolving arrivals the World can post both specialists there with room for support. S03 will have to pay its usual Supply price when it next intervenes. A surviving specialist kept its identity; an attachment discarded at departure supplied no later discount.
 
 ### When does the light take its second Strain? • Cycle 5, Behind the Sealed Door
 
-P14 entered with a W01 power token. The World’s overdrive activation added Signal 1 to Approach A, spent one response and 1 Supply, and put the Red Tally Light at Strain 1. Mara contributed Signal 2, Devon Memory 2 and C19 Privacy 1. Allocation fixed those sources. Mara’s Signal then produced one base crew transmission. W01’s first crew transmission here fired its Drive and raised Strain to 2. The power stayed unbroken and the stage cleared. It carried that Strain into reserve when the programme departed.
+P14 entered with a W01 power token. The World’s overdrive activation added Signal 1 to Approach A, spent one response and 1 Supply, and put the Red Tally Light at Strain 1. Mara contributed Signal 2, Devon Memory 2 and C19 Privacy 1. Allocation fixed those sources. Mara’s Signal then produced one base crew transmission. W01’s first crew transmission here fired its Drive and raised Strain to 2. The power stayed unbroken and the stage cleared. It carried that Strain into standby when the program departed.
 
 ### Can a tired friend take the last cue? • Cycle 6, The Last Clean Copy
 
@@ -46,4 +46,12 @@ The crew cleared Securing with Nadia’s Hands 2 and Devon’s Memory 2 after S0
 | P26 remains eligible for its first Hold | | +1 |
 | Score at the end check | **10** | **10** |
 
-Three points of programme income fit under the World’s cap of four. The simultaneous award produces a draw. P01’s unused W10 became unbound at departure and remains prepaid. The game ends before recovery or a new Dawn, so the World never assigns it a new programme.
+Three points of program income fit under the World’s cap of four. The simultaneous award produces a draw. P01’s unused W10 became unbound at departure and remains prepaid. The game ends before recovery or a new Dawn, so the World never assigns it a new program.
+
+## The first evening home
+
+Suppose your crew got the time of Cal’s ice report onto the weather repeat (P25). In either ending, the late driver remembers to say when she saw ice on the bend.
+
+**Crew victory.** The late driver rings Cal during the detective show. “Ice again at eight. I’ve told the woman taking the early run. It’s you I was wondering about. Do you still come home that way?” He tells her he’s in for the night. They stay on the line trying to place the actor who plays the inspector.
+
+**World victory.** During the detective show, Channel 47 runs the late driver’s warning with the time she called it in. Cal is glad they got that right. After the credits the voice says, “We’ll be here at eight tomorrow for another word from the bend.” His phone lights up. It’s the driver. *Eight suits me. Does that work for you?*

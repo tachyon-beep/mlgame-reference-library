@@ -154,7 +154,7 @@ export function Stamp({ tone = 'plain', variant = 'stamp', dashed = false, glyph
 
 const TOKENS = {
   supply: ['supply', 'Supply'],
-  intel: ['intel', 'Intel'],
+  intel: ['intel', 'Notes'],
   effort: ['effort', 'Effort'],
   fatigue: ['fatigue', 'Fatigue'],
   stun: ['stun', 'Stun'],

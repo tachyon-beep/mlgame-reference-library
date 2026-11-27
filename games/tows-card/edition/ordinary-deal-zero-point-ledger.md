@@ -2,7 +2,7 @@
 
 Terra played Crew and Sol played World. Each seat received its own hand and hidden records, the public table and the A4 ledger from the rebuilt r2 kit. The moderator kept a public running account of payments and applied conditional orders in initiative order. Player packets excluded worked matches, future draws and the opposing hand.
 
-**Deal.** Python Random seed 4178371684. In ascending ID order, shuffle the minors and deal five, then shuffle the remaining 25 programmes and take the first thirteen as the queue. Shuffle each 40-card deck in order, Crew then World, with copies adjacent by ID. Draw from the front. The opening table was P01 I, P11 II, P18 III, P04 I and P06 II. The queue was P25 P12 P13 P19 P22 P09 P23 P03 P07 P16 P27 P17 P02.
+**Deal.** Python Random seed 4178371684. In ascending ID order, shuffle the minors and deal five, then shuffle the remaining 25 programs and take the first thirteen as the queue. Shuffle each 40-card deck in order, Crew then World, with copies adjacent by ID. Draw from the front. The opening table was P01 I, P11 II, P18 III, P04 I and P06 II. The queue was P25 P12 P13 P19 P22 P09 P23 P03 P07 P16 P27 P17 P02.
 
 ## Seven Nights
 
@@ -15,7 +15,7 @@ Scores and closing Supplies are in Crew / World order. The linked image shows th
 | 3 | P12 The Frequency Window, Secure +2 | 1 from P11 | — | P01, P04 | 5 / 6 | 2 / 0 |
 | 4 | P19 The Endless Playout, Secure +2 | 1 from P01 | P04 | — | 7 / 7 | 4 / 1 |
 | 5 | P03 The Unscheduled Reunion, Secure +2 | 0 | — | P13 | 9 / 8 | 9 / 0 |
-| 6 | P22 Keys at the Surgery, withdrawal | 0 | P13 | P22 | 9 / 9 | 11 / 0 |
+| 6 | P22 Keys at the Clinic, withdrawal | 0 | P13 | P22 | 9 / 9 | 11 / 0 |
 | 7 | P23 The Missing Master, withdrawal | 0 | P22 | P09, P23 | 9 / 11 | 4 / 4 |
 
 On Nights 1 and 2 Terra failed an Approach without spending either carried piece, then retried. On Night 4 the retry left just enough time for two Regroups and a clean Secure on beat six. Terra played C11 when the Rigger raised Voice. Both seats independently recorded P01’s single conclusion point and named P04 in the adjacent zero-point column.

@@ -8,12 +8,12 @@
   var T = window.TOWS, h = React.createElement;
   ReactDOM.createRoot(document.getElementById('root')).render(
     h('div', { className: 'tows-stage' },
-      h(T.Card, { seat: 'crew', id: 'C03', title: 'Isolated Recorder', cost: 2, type: 'Tool', gives: 'Pr2', copies: 1, revision: 'r10', art: '/_blob/f5873768b2edb5f4e75ac844a634e171', artAlt: 'Two tape reels on a library desk',
+      h(T.Card, { seat: 'crew', id: 'C03', title: 'Isolated Recorder', cost: 2, type: 'Tool', gives: 'Pr2', copies: 1, revision: 'r13', art: '/_blob/f5873768b2edb5f4e75ac844a634e171', artAlt: 'Two tape reels on a library desk',
         flavour: 'Eli pulls the return lead and runs the recorder on its battery. Someone in the next room can watch the studio meter sit still.' }),
-      h(T.Card, { seat: 'crew', id: 'C10', title: 'Stay Through the Credits', cost: 2, type: 'Reply', window: 'Securing', keywords: ['Broadcast'], gives: 'Si2 / Me2', copies: 2, revision: 'r10',
+      h(T.Card, { seat: 'crew', id: 'C10', title: 'Stay Through the Credits', cost: 2, type: 'Reply', window: 'Securing', keywords: ['Broadcast'], gives: 'Si2 / Me2', copies: 2, revision: 'r13',
         flavour: 'A caller stays on air through the closing music. They can listen for the last cue or catch a name just before the picture fades.' },
         'During Securing only: Reply on the stage or an anchor. External {Si2} or {Me2}.'),
-      h(T.Card, { seat: 'world', id: 'W01', title: 'The Red Tally Light', cost: 2, type: 'Power', copies: 1, revision: 'r10',
+      h(T.Card, { seat: 'world', id: 'W01', title: 'The Red Tally Light', cost: 2, type: 'Power', copies: 1, revision: 'r13',
         rows: [{ label: 'Intervention', text: 'Add {Si1}.' }, { label: 'Drive', text: 'Crew transmits.' }, { label: 'Anchor', clauses: 'Wi2 + Me1' }],
         flavour: 'The red light comes on and somebody at the desk wants proof of what’s going out.' }),
       h(T.Card, { seat: 'world', faceDown: true, marker: 1 }))

@@ -16,12 +16,12 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "manual/out"
 RELEASE = ROOT.parents[3] / "print-and-play/The-One-Who-Stayed/master-manual"
-NAME = "The-One-Who-Stayed-r10-Master-Manual"
+NAME = "The-One-Who-Stayed-r13-Master-Manual"
 
 
 def verify(doc, plate_pages, expected_images):
-    if len(doc) != 91 or not doc.get_toc():
-        raise ValueError("Expected the approved 91-page layout and a chapter outline")
+    if len(doc) != 92 or not doc.get_toc():
+        raise ValueError("Expected the approved 92-page layout and a chapter outline")
     links = [link for page in doc for link in page.get_links()]
     internal = [link for link in links if link["kind"] in (pymupdf.LINK_GOTO, pymupdf.LINK_NAMED)]
     if not internal or any(not 0 <= link.get("page", -1) < len(doc) for link in internal):
@@ -85,8 +85,12 @@ def main():
         shutil.copyfile(p, public / p.name)
     alias = public / legacy.name
     target = Path("master-manual") / files[0].name
+    if alias.exists() and not alias.is_symlink():
+        raise ValueError(f"Expected {alias} to be a link to the current master manual, not a file")
     if not alias.is_symlink() or alias.readlink() != target:
-        raise ValueError(f"Expected {alias} to link to the current master manual")
+        # A new revision brings a new public filename; point it at this master.
+        alias.unlink(missing_ok=True)
+        alias.symlink_to(target)
     checks = sorted([*public.glob("*.pdf"), *public.glob("*.zip")])
     (public / "SHA256SUMS.txt").write_text("".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in checks))
     print(f"Published both grounds in {RELEASE}")

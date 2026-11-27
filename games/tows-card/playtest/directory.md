@@ -1,23 +1,23 @@
 # Station directory
 
-Use labelled counters for these people and places. Multiple counters can share a specialist or holding profile. Give each piece its own number and use markers for its state. F1 Tape Library, F2 Booking Desk, F3 Engineering, F4 Viewers, F5 Night Shift, F6 Sponsors, F7 Reunion Committee and F8 Standards Office identify the eight interests around the station.
+Use labeled counters for these people and places. Multiple counters can share a specialist or holding profile. Give each piece its own number and use markers for its state. F1 Tape Library, F2 Booking Desk, F3 Engineering, F4 Viewers, F5 Night Shift, F6 Sponsors, F7 the Host and F8 Standards Office identify the eight interests around the station. They are faces of one station: the Host, the Archive (F1, F8), the Schedule (F2, F6), the Line (F4, F5) and the Signal (F3).
 
 ## The six friends
 
 | Friend | Capabilities | At the table |
 |---|---|---|
-| Tessa | Wiring 2, Signal 1 | She labels every lead at both ends. |
-| Devon | Memory 2, Hands 1 | He knows which episode had the paper window. |
-| Nadia | Hands 2, Voice 1 | She knows who still has a key to the loading door. |
-| Sam | Voice 2, Privacy 1 | They can clear a little space around someone trying to speak. |
-| Eli | Privacy 2, Wiring 1 | He can hear when the return is picking up the room. |
-| Mara | Signal 2, Memory 1 | The Host still answers when she dials the old number. |
+| Tessa | Wiring 2, Signal 1 | “Give me one more pass. I want to know which lead dropped the sound.” |
+| Devon | Memory 2, Hands 1 | “Hear those two knocks? That’s the one. I can find you the start.” |
+| Nadia | Hands 2, Voice 1 | “Once through. I promised them this cart back before shift change.” |
+| Sam | Voice 2, Privacy 1 | Sam leaves the mic within reach. “She gets to finish.” |
+| Eli | Privacy 2, Wiring 1 | “I could hear you clear down by the stairs. Want me to cut that speaker?” |
+| Mara | Signal 2, Memory 1 | “Would you leave it right there? I’d like to hear this part by myself.” |
 
-Each has printed effort 2. Mara is the crew power and carries the Tuner tag. The others are specialists. All six belong to the crew, have no anchors and start at home. These types do not give them World interventions.
+Each has printed effort 2. Mara is a crew power. The other five are crew specialists. All six belong to the crew, have no anchors and start at home. These types do not give them World interventions.
 
 ## Powers
 
-Each World power has one local intervention per Night and one compulsory Drive per cycle. The Drive line gives the first event **at its programme** that adds a Strain. Pay the standard power price for intervention; Relocate costs 2. Unless narrowed below, an intervention works on a stage or anchor. Choose targets at invocation. “Commit” includes suppressed contributions. X00 is the starting power. X01–X04 exist only as tokens. The others use the matching World card or a summoned token.
+Each World power has one local intervention per Night and one compulsory Drive per cycle. The Drive line gives the first event **at its program** that adds a Strain. Pay the standard power price for intervention; Reroute costs 2. Unless narrowed below, an intervention works on a stage or anchor. Choose targets at invocation. “Commit” includes suppressed contributions. X00 is the starting power. X01–X04 exist only as tokens. The others use the matching World card or a summoned token.
 
 | ID and power | Faction | Intervention | Drive | Anchor |
 |---|---|---|---|---|
@@ -26,29 +26,29 @@ Each World power has one local intervention per Night and one compulsory Drive p
 | W02 The Floor Manager | F2 | If Privacy is required, name a committed friend with Privacy. Suppress their Privacy. | World invokes a Plan | Voice 2 + Wiring 1 |
 | W03 The Call-In Line | F4 | Add Voice 1. | Commit Memory | Hands 2 + Voice 1 |
 | W04 The Voices Under the Theme | F5 | If Hands is required, suppress one named committed friend's positive Hands contribution. | Commit Memory | Signal 2 + Voice 1 |
-| W05 The Sponsor's Second Take | F6 | Raise existing Voice by 1. Off-book tag. | Reconnoitre | Voice 2 + Privacy 1 |
+| W05 The Sponsor's Second Take | F6 | Raise existing Voice by 1. | Look In | Voice 2 + Privacy 1 |
 | W22 The Price of a Private Line | F1 | Stage with an existing Hands clause below 3 and crew Supplies available. Before Reply crew chooses to lose 1 Supply at resolution or raise Hands by 1. | Crew transmits | Memory 2 + Voice 1 |
 | W23 The Parts Counter | F3 | Stage. Suppress one named unused carried tool/helper with a positive matching capability. If allocated it still counts as used. | Commit a carried tool/helper contribution | Hands 2 + Memory 1 |
 | W24 A Voice on Both Lines | F4 | Stage with Hands at least 2 and room to add Voice. Add Voice 1 and lower Hands by 1 together. | Commit Voice | Memory 2 + Privacy 1 |
-| X01 The Last Reunion Guest | F7 | Add Signal 1. Fleeting. | Reconnoitre | Voice 2 + Memory 1 |
+| X01 The Last Reunion Guest | F7 | Add Signal 1. Fleeting. | Look In | Voice 2 + Memory 1 |
 | X02 The Pledge Total | F6 | Add Memory 1. | Commit Memory | Memory 2 + Wiring 1 |
 | X03 The Unanswered Extension | F8 | Add Voice 1. | Crew reveals here by any means, including invoking a Plan | Privacy 2 + Voice 1 |
 | X04 The Transmitter Below the Weir | F3 | Add Hands 1. Potent 2 makes this Hands 2. | Commit Voice | Voice 3 + Signal 3 |
 
 ## Station specialists
 
-All are World tokens. Recruit costs 2 before modifiers. Each intervenes only on a local stage Challenge, once per Night, for one response plus the Supply price listed. Move is the Day Relocate price. An effect that names no stage works on all three stages. A requirement increase must change the route to be legal.
+All are World tokens. Recruit costs 2 before modifiers. Each intervenes only on a local stage Challenge, once per Night, for one response plus the Supply price listed. Move is the Day Reroute price. An effect that names no stage works on all three stages. A requirement increase must change the route to be legal.
 
 | ID and role | Faction | Move | Pay | Stage and effect | Anchor |
 |---|---|---:|---:|---|---|
 | S01 Reunion Usher | F7 | 1 | 1 | Approach or Securing: add Voice 1. | Voice 1 + Signal 1 |
 | S02 Accession Clerk | F1 | 2 | 1 | Raise existing Memory by 1. | Memory 2 |
 | S03 Cable Wrangler | F2 | 1 | 1 | Add Hands 1. | Voice 2 |
-| S04 Overnight Cataloguer | F1 | 1 | 1 | Add Memory 1. On a Resonant panel may add Memory 1 and Signal 1 together if both change the route. Tuner tag. | Signal 2 |
+| S04 Overnight Cataloger | F1 | 1 | 1 | Add Memory 1. On a Resonant panel may add Memory 1 and Signal 1 together if both change the route. | Signal 2 |
 | S05 Closedown Announcer | F5 | 1 | 1 | Raise existing Memory or Voice by 1. | Memory 1 + Voice 1 |
-| S06 Club Secretary | F4 | 1 | 1 | Add Voice 1. Recruit is Cheap 1 at an F4 programme. | Voice 2 |
+| S06 Club Secretary | F4 | 1 | 1 | Add Voice 1. Recruiting this specialist at an F4 program is Cheap 1. | Voice 2 |
 | S07 Lines Supervisor | F3 | 1 | 1 | Add Wiring 1. | Wiring 2 |
-| S08 Accounts Caller | F6 | 1 | 1 | With crew Supplies available, crew loses 1 at resolution. Off-book tag. | Voice 1 + Memory 1 |
+| S08 Accounts Caller | F6 | 1 | 1 | With crew Supplies available, crew loses 1 at resolution. | Voice 1 + Memory 1 |
 | S09 Library Night Porter | F1 | 1 | 1 | Approach: add Privacy 1. | Wiring 1 + Memory 1 |
 | S10 Overnight Projectionist | F5 | 1 | 1 | Securing: add Signal 1. | Voice 1 + Memory 1 |
 | S11 Equipment Inspector | F8 | 2 | 2 | Approach: suppress one named unused carried tool/helper with a matching positive capability. | Voice 1 + Wiring 1 |
@@ -70,9 +70,9 @@ Pay the Hire price as a Day action. Each hire produces one named helper. For a f
 | H04 Overnight Phone Room | F5 | 1 | Night Operator |
 | H05 Cable Shed | F3 | 1 | Rigger |
 | H06 Reunion Hall | F7 | 1 | Drop-In Guest, Fleeting |
-| H07 Advertising Office | F6 | 1 | Collector, Off-book |
+| H07 Advertising Office | F6 | 1 | Collector |
 | H08 Standards Office | F8 | 1 | Correspondence Clerk |
-| H09 Underwriters' Desk | F6 | 1 | Collector, Off-book |
+| H09 Underwriters' Desk | F6 | 1 | Collector |
 | H10 Mobile Booking Desk | F2 | 1 | Stand-In, Fleeting |
 | H11 Warm-Up Studio | F4 | 3 | Warm-Up Audience, intervention Cheap 1 |
 | H12 Billing Department | F6 | 2 | Billing Clerk, Potent 2, can raise only Voice or Memory |
@@ -85,7 +85,7 @@ Pay the Hire price as a Day action. Each hire produces one named helper. For a f
 | H19 Waiting Room | Crew | 1 | Receptionist, Voice 1 |
 | H20 The Unlisted Stop | Crew | 1 | Last Passenger, Privacy 2, Fleeting. The first time any Last Passenger is counted in an allocation this game record 1 World point. |
 | H21 Community Noticeboard | Crew | 2 | Meeting Chair, Voice 2 |
-| H22 The After-Hours Receiver | Crew | 2 | Night Listener, Signal 2, Tuner |
+| H22 The After-Hours Receiver | Crew | 2 | Night Listener, Signal 2 |
 | H23 Repairs While You Wait | Crew | 2 | Bench Technician, Wiring 2 |
 | H24 Service Entrance | Crew | 2 | Building Porter, Privacy 1 or Wiring 1 |
 | H25 The Back Booth | Crew | 2 | Diner Regular, Voice 1 or Privacy 1 |

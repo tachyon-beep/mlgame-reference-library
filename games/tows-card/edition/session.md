@@ -14,4 +14,4 @@
 
 **Organizer readout.** Record whether the pair could set up, make both placement decisions and score unaided. Separate rules disagreements from deliberate choices. Preserve the page, first disputed step and players’ words for each problem. Only run one measures first exposure. This fixed-position session covers two Nights played from the same reset. To test ordinary setup, shuffling, campaign pacing and the scored ending, schedule a separate full match using 00 Start Here and a fresh ledger.
 
-The One Who Stayed · illustrated playtest r10
+The One Who Stayed · illustrated playtest r13

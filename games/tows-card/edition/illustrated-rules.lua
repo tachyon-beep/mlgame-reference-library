@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: MIT
--- Every programme uses the same four-column route matrix. Put each alternative
+-- Every program uses the same four-column route matrix. Put each alternative
 -- on its own line and mark closed routes without crossing out their requirements.
 function Table(t)
   local head = t.head.rows[1]

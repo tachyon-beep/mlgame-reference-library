@@ -208,7 +208,7 @@ export function ProgrammePanel({
           <Dial size="sm" position={position} hold={hold} final={last} tightFrom={tightFrom} />
           <div className="tows-slip__awards">{awards}</div>
         </div>
-        <footer className="tows-card__foot slug"><span>Programme</span></footer>
+        <footer className="tows-card__foot slug"><span>Program</span></footer>
       </article>
     );
   }

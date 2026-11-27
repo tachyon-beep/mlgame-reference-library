@@ -7,12 +7,12 @@
 \newcommand{\BoardMap}{%
 \begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
 \node[deskbox,minimum width=8.6cm] at (4.4,2) {Public queue: P19, P09, then the remaining visible slips};
-\node[deskbox,minimum width=4.4cm] at (11.4,2) {World reserve (public)};
+\node[deskbox,minimum width=4.4cm] at (11.4,2) {World standby (public)};
 \foreach \x/\name/\dial in {0/P04/I,1/P18/II,2/P08/III,3/P25/I,4/P13/II}
   \node[deskbox,minimum width=2.65cm] at (1.4+2.8*\x,0.9) {\name\quad\dial};
 \node[deskbox,minimum width=6.7cm] at (3.5,-0.2) {Crew home: six friends and holdings};
 \node[deskbox,minimum width=6.7cm] at (10.5,-0.2) {Crew kit mat: Ready \(\rightarrow\) Used this Night};
-\draw[deskline] (1.1,0.43) -- (12.9,0.43) node[midway,fill=white,font=\scriptsize\sffamily] {programme zones in creation order};
+\draw[deskline] (1.1,0.43) -- (12.9,0.43) node[midway,fill=white,font=\scriptsize\sffamily] {program zones in creation order};
 \end{tikzpicture}\end{center}}
 \newcommand{\PanelGuide}{%
 \begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
@@ -30,7 +30,7 @@
 \end{tikzpicture}\end{center}}
 \newcommand{\AttemptMap}{%
 \begin{center}\begin{tikzpicture}[node distance=2.3mm and 4mm]
-\node[deskbox,text width=8.4cm] (a) {1. Declare route or anchor and leader; Intel window};
+\node[deskbox,text width=8.4cm] (a) {1. Declare route or anchor and leader; Notes window};
 \node[deskbox,text width=8.4cm,below=of a] (b) {2. World intervention; resolve invocation events and any forced choice};
 \node[deskbox,text width=8.4cm,below=of b] (c) {3. Crew Reply; resolve invocation events};
 \node[deskbox,text width=8.4cm,below=of c] (d) {4. Apply surviving effects};

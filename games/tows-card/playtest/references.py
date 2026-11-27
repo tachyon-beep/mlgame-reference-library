@@ -20,7 +20,7 @@ def rows(source):
 
 
 FACTIONS = ("Tape Library", "Booking Desk", "Engineering", "Viewers", "Night Shift",
-            "Sponsors", "Reunion Committee", "Standards Office")
+            "Sponsors", "The Host", "Standards Office")
 
 
 def public_programme_text(text):
@@ -188,7 +188,7 @@ def card_reference(grid=False):
     names.extend(helpers.items())
     index = ["# The One Who Stayed • Card Reference",
              "Ordinary playtest · 25 November 2026. Look up the printed ID in its section, or use the alphabetical index below. The draw decks contain 40 cards per seat. The six friends, starting power and reference tokens are outside those decks.",
-             "The directory lists each holding's Hire cost and the helper it produces. Faction-only arrivals use F1/H02, F2/H01, F3/H05, F4/H03, F5/H04, F6/H07, F7/H06 or F8/H08. Keep a programme's temporary holding separate from the helpers that arrive or are hired there.",
+             "The directory lists each holding's Hire cost and the helper it produces. Faction-only arrivals use F1/H02, F2/H01, F3/H05, F4/H03, F5/H04, F6/H07, F7/H06 or F8/H08. Keep a program's temporary holding separate from the helpers that arrive or are hired there.",
              "Cost is" + decks.splitlines()[2].split("Cost is", 1)[1], directory.splitlines()[2],
              "## Name index",
              "Page numbers lead to the complete entry. A helper leads to its holding profile. A name shared by a holding and a Plan has two entries."]
