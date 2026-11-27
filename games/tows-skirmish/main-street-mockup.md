@@ -23,7 +23,7 @@ In a small town you can't un-hear a request made in front of people. That single
 | Suppression on a hit | An upright, free target goes prone | **On the Spot.** Everyone looked. You stop what you were doing. |
 | Strength against resistance | D6 wound check | **Pull against Backbone.** How hard this is to refuse, against how stubborn you are. |
 | Protection check, less penetration | D6 save | **A Reason.** "I've got work in the morning." Penetration is a Line that already thought of that. |
-| Damage against wound reserve | Reserve drops | **Room.** How many times you can still say no tonight. |
+| Damage against wound reserve | Reserve drops | **Room.** How much of tonight you have left in you. |
 | Injury die at zero reserve | Two minor faces, three severe, one removal | **Small Yes**, **Talked Round**, or **Leaves With Them**. |
 | Supply die and supply check | The item can deplete | **Wears Thin.** Say the same Line too often and people have heard it. |
 
@@ -34,6 +34,28 @@ Three rules land almost too well and are worth pointing at:
 - **You cannot move within one inch of an enemy unless you end in contact.** In Bellweather you **Can't Just Walk Past** someone you know.
 
 Both sides use the same rules, so the reading has to work in both directions. When the station's people press a friend, the friend is talked round to going along. When the crew press a neighbour who is running the station's errand, the neighbour is talked round to going home. Same dice, same states, and nobody is hurt either way.
+
+## Working back from the end
+
+The engine's ending is fixed: an evening is over when one side has nobody left on the board, and most people leave after running out of wound reserve. So the design question is not how to avoid that ending. It is what that ending has to mean for the game before it to be worth playing.
+
+**The side that wins is the side that is still there.** The last piece on the board is, literally, the one who stayed.
+
+That turns the whole game from removing people into **staying**, and it is the game TOWS is already about. The station is the town's need for someone to show up. If the Crew are out on the street all evening, the evening is theirs and the station has no reason to fill it. If they have all gone home or gone along by the end, the station had the evening. Nobody was beaten. One side just wasn't there any more.
+
+Read backwards from that, the existing rules line up without any change:
+
+| Fixed rule | What it has to mean | Why that makes a good game |
+|---|---|---|
+| Wound reserve reaches zero | **Room** is how much of tonight you have left in you. | Every Line is a reason to leave, not a blow. Pressure is cumulative and ordinary. |
+| An incapacitated unit still counts as present | Someone Talked Round is still standing there. You haven't lost them until they walk off. | Protecting and recovering your own people matters as much as pressing theirs. A side can hold the evening with one person left who is only nodding along, which is a win that should sit badly. |
+| The finishing action removes an incapacitated unit, adjacent, for one slot | **Put Their Name Down** is the only act that takes a person off the street on purpose. | The decisive move in the game is small, close and administrative. That is where the unease lives, and the player has to choose to do it. |
+| Collective morale, then individual flight on composure | Past a point, people **Call It a Night** on their own. | Most evenings end because one side's people drift home, not because they were all talked round. Nerve and staying close to friends decide games. |
+| A side may elect to fail its morale test or declare a whole-side withdrawal | You can **call it yourselves**. | In a campaign this is the central choice: stay and risk Standing Commitments for your people, or go home and give up the evening. Staying has a price, and the one who stays pays it. |
+| Only a side left alone on the field checks for a captive | Whoever holds the street at the end may find one of the others **Helping Out** next week. | Losing an evening has a tail, and it falls on a person, not a score. |
+| Minor results lower resistance; zero resistance removes | Each Small Yes makes leaving easier. | Attrition tells a story about one person across an evening, and across a campaign. |
+
+This also answers who the Crew are when they win. They do not drive the station's people off. They outlast them, night after night, which is the canon ending: the need doesn't go away, so they have to keep showing up.
 
 ## Space and bodies
 
@@ -113,7 +135,7 @@ The engine has six ordinary roster lists. TOWS has a crew and five station desks
 | Patrol procedure, where a roll-off decides who moves each patrol unit | **Usual Rounds.** People going about their evening, and neither player fully decides where they wander. |
 | Detection, local alert, alarm | **Noticed**, then **Word Gets Round** |
 | Objective containers, locks, contents and hazards | **Boxes.** Tapes, the sign-up sheet, a casserole dish. Sometimes it isn't what was promised. |
-| Open-board elimination result | **The street empties.** Whoever is still out there has the evening. |
+| Open-board elimination result | **The one who stayed.** Whoever is still out there has the evening. |
 
 The *Shogun* feel comes from Usual Rounds. The rules already say that before the alarm, defenders drift under shared control and only notice what comes near. No neutral townspeople need adding.
 
@@ -186,7 +208,7 @@ Nothing in that round needed a rule the Skirmish book doesn't already print.
 
 ## Where it strains
 
-- **Removal is still how most games are won.** The reading holds (they went home, or went along), but an evening decided by emptying the street is blunter than TOWS usually is. Objective and patrol encounters carry the tone better and should be the default evenings.
+- **An emptied street as the ending** was my first worry and is now the centre of the design. See *Working back from the end*. The remaining risk is tone: an evening where one side is finished off name by name is harsher than one that ends by people drifting home. The morale rules make the second far more common.
 - **The Crew pressing neighbours.** It has to be legal, because the rules are symmetric. It reads as talking someone out of an errand, which is fair, but the Crew putting a neighbour's name down is uncomfortable. That may be the point: doing the station's kind of work is what the Crew win costs.
 - **Industrial terrain.** Compactors, conduits, lifts and pits map by family (a car wash, the grain leg, a ditch, the freight lift at the co-op) but are the least natural part. They are in the mapping and can simply be rare on the board.
 - **Falls as climbdowns** is the thinnest reading here. It works for the bandstand and the stage and less well for a ditch.
