@@ -139,7 +139,7 @@ test("Dusk needs a commitment, and a Night attempt clears, concedes or overruns"
   assert.ok(s.players.world.score >= scoreBefore + gaps + 1);
   assert.equal(s.meta.cycle, 2);
   assert.equal(s.meta.phase, "Dawn");
-  assert.equal(live(leader).counters.fatigue, 1, "new Fatigue stays through Aftermath");
+  assert.equal(live(leader).counters.fatigue, 1, "Fatigue stays through Aftermath, until Dawn");
 });
 
 test("Dawn 2: advance, refill from the first two queued, then arrivals", () => {
@@ -165,8 +165,20 @@ test("Dawn 2: advance, refill from the first two queued, then arrivals", () => {
   assert.equal(s.pieces[pick].counters.dial, 0);
   apply(s, data, "world", { type: "dawnArrivals" });
   assert.ok(s.dawn.arrived);
+  // One-turn Fatigue: a fatigued friend gains no effort at Dawn, then all Fatigue clears.
+  const fr = Object.values(s.pieces).filter((x) => x.kind === "friend");
+  fr[0].counters.fatigue = 1; fr[0].counters.effort = 0;
+  fr[1].counters.fatigue = 1; fr[1].counters.effort = 1;
+  fr[2].counters.fatigue = 0; fr[2].counters.effort = 0;
   apply(s, data, "crew", { type: "dawnUpkeep" });
   assert.equal(s.day.turn, "crew", "the crew acts first on even cycles");
+  assert.equal(fr[0].counters.effort, 0, "a fatigued friend gains no effort at Dawn");
+  assert.equal(fr[1].counters.effort, 1, "a fatigued friend keeps the effort they had");
+  assert.equal(fr[2].counters.effort, 2, "an unfatigued friend rises to 2");
+  assert.ok(fr.every((x) => x.counters.fatigue === 0), "all Fatigue clears at Dawn");
+  // Rest is plain effort now: 1 Supply for +1, up to 2.
+  apply(s, data, "crew", { type: "dayAct", act: "rest", friend: fr[0].pid });
+  assert.equal(fr[0].counters.effort, 1);
 });
 
 test("Aftermath pays conclusions then Holds to a cap of 4 and asks the World to Bump past five", () => {

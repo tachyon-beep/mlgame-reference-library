@@ -332,10 +332,10 @@ function applyInner(s, data, seat, a) {
       for (const p of Object.values(s.pieces)) {
         if (["power", "specialist", "helper", "card", "holding"].includes(p.kind)) { if (p.counters.used) p.counters.used = 0; if (p.counters.drive) p.counters.drive = 0; if (p.counters.stun) p.counters.stun = 0; }
         if (p.kind === "friend") {
-          if (p.counters.fatigue) p.counters.fatigue = 2; // 2 = old
           p.counters.stun = 0;
-          const cap = p.counters.fatigue ? 1 : 2;
-          p.counters.effort = Math.max(p.counters.effort || 0, cap);
+          // A fatigued friend gains no effort at Dawn. Then all Fatigue clears.
+          if (!p.counters.fatigue) p.counters.effort = Math.max(p.counters.effort || 0, 2);
+          p.counters.fatigue = 0;
         }
       }
       const drawn = {};
@@ -347,7 +347,7 @@ function applyInner(s, data, seat, a) {
       s.players.crew.signal = Math.min(3, s.players.crew.signal);
       let next = "";
       if (guided(s) && s.meta.phase === "Dawn") { if (s.dawn) s.dawn.upkeep = true; s.meta.phase = "Day"; next = `. The Day begins${enterPhase(s, data, "Day")}`; }
-      return { summary: `ran Dawn upkeep: reset uses, Drives, Steer and Stun; Fatigue turned old; effort raised; both +3 Supplies (cap 12), 4 Day actions; crew drew ${drawn.crew}, World drew ${drawn.world}${next}`, snapshot: true };
+      return { summary: `ran Dawn upkeep: reset uses, Drives, Steer and Stun; effort raised (none for fatigued friends); Fatigue cleared; both +3 Supplies (cap 12), 4 Day actions; crew drew ${drawn.crew}, World drew ${drawn.world}${next}`, snapshot: true };
     }
     case "advanceAll": {
       const progs = zone(s, "board").map((pid) => s.pieces[pid]).sort((x, y) => (x.counters.creation || 0) - (y.counters.creation || 0));
@@ -364,11 +364,6 @@ function applyInner(s, data, seat, a) {
       if (p.kind !== "programme" || p.zone !== "board") throw new Error("Only live programs have arrivals.");
       const notes = arrive(s, data, p.pid, p.counters.dial);
       return { summary: `resolved arrivals for ${name(p)} at ${data.programmes[p.ref].positions[p.counters.dial].pos}: ${notes.join("; ") || "none"}` };
-    }
-    case "clearOldFatigue": {
-      let n = 0;
-      for (const p of Object.values(s.pieces)) if (p.kind === "friend" && p.counters.fatigue === 2) { p.counters.fatigue = 0; n++; }
-      return { summary: `cleared old Fatigue from ${n} friend(s)` };
     }
     case "draw": {
       const who = SEATS.includes(a.seat) ? a.seat : seat;
@@ -467,7 +462,7 @@ function applyInner(s, data, seat, a) {
 function describeCounter(data, p, key, v, short) {
   if (p.kind === "programme" && key === "dial") return short ? data.programmes[p.ref].positions[v].pos : `dial to ${data.programmes[p.ref].positions[v].pos}`;
   if (p.kind === "programme" && key === "stage") return short ? STAGES[v] : `stage to ${STAGES[v]}`;
-  if (key === "fatigue") return short ? ["none", "new", "old"][v] || v : `Fatigue ${["none", "new", "old"][v] || v}`;
+  if (key === "fatigue") return short ? (v ? "fatigued" : "none") : `Fatigue ${v ? "on" : "none"}`;
   return short ? `${v}` : `${key} ${v}`;
 }
 

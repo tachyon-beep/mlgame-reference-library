@@ -12,11 +12,11 @@
 
 Full seven-step procedure: [Setup](night-over-wernford-playtest-2026-11-24.md#setup).
 
-**DAWN:** after the first Dawn, drift +1, choose all refills towards five from the next two, resolve arrivals of Situations that advanced or entered, in creation order, then recover. Every Dawn: reset uses/Drives and daily Steer, clear Stun; keep seals/Strain/broken state. Fatigue becomes old; raise available effort on profiles that have it to 2 (1 fatigued) if lower; never reduce it. Both gain 3 Supplies, draw one, take four actions. World starts odd cycles, Troupe even.
+**DAWN:** after the first Dawn, drift +1, choose all refills towards five from the next two, resolve arrivals of Situations that advanced or entered, in creation order, then recover. Every Dawn: reset uses/Drives and daily Steer, clear Stun; keep seals/Strain/broken state. Raise available effort on profiles that have it to 2 (1 fatigued) if lower; never reduce it. Then remove all Fatigue. Both gain 3 Supplies, draw one, take four actions. World starts odd cycles, Troupe even.
 
 **[DAY](night-over-wernford-playtest-2026-11-24.md#day):** one action + its cost. Two consecutive passes end Day. Troupe Intel reveals before its turn.
 - Both: gain 2 Supplies; draw; prepare/reclaim Plan; play Day Plan; Deploy (printed cost; Attach chooses a host); Hire (creates the holding's named grog).
-- Troupe: Reconnoitre (1 effort); Distil (1 effort +2); Rest (1; fatigue not required); Disperse specialist/grog/attachment (3 +1 effort).
+- Troupe: Reconnoitre (1 effort); Distil (1 effort +2); Rest (1); Disperse specialist/grog/attachment (3 +1 effort).
 - World: Steer (base 1, back only, once daily; no arrival); [Seal](night-over-wernford-playtest-2026-11-24.md#seals) (free; unsealed stage, other route open); Introduce (1); Recruit (2, holding required); Relocate (power 2/specialist printed); Contain (1; power with Strain, including reserve, −2); Demobilise (1; power with Strain at 0, including reserve).
 
 **DUSK:** discard to seven; Intel reveal; choose target, 1–3 people with available effort and up to two carried tools/grogs, or decline. World gets three responses. Night has six beats.
@@ -36,7 +36,7 @@ Full seven-step procedure: [Setup](night-over-wernford-playtest-2026-11-24.md#se
 
 **END:** clean Securing scores printed award +seals; Salvage scores none. Withdraw fatigues one. Any other last-beat ending, including Prevent/Negate, overruns: +1 World, Fatigue on all committed, destroy carried grogs.
 
-**AFTERMATH:** expire responses; capture; departures/rewards; Holds; pay conclusions first, then eligible Holds, oldest first within each group, up to 4 Situation income; sacrifice to five; award simultaneously/check end; clear old Fatigue. World concludes final-position Situations, including withdrawn targets, except the Secured or Salvaged target. World award: printed minus 1 if its Hold was paid, minimum 0. Hold: still live after departures, at/past Hold and unpaid; offers 1, unless Hold: none. Step-4 panel effects still apply. Unpaid conclusions give holding rewards and depart. Concessions/overruns are uncapped.
+**AFTERMATH:** expire responses; capture; departures/rewards; Holds; pay conclusions first, then eligible Holds, oldest first within each group, up to 4 Situation income; sacrifice to five; award simultaneously/check end. World concludes final-position Situations, including withdrawn targets, except the Secured or Salvaged target. World award: printed minus 1 if its Hold was paid, minimum 0. Hold: still live after departures, at/past Hold and unpaid; offers 1, unless Hold: none. Step-4 panel effects still apply. Unpaid conclusions give holding rewards and depart. Concessions/overruns are uncapped.
 
 **REMEMBER:** A grog uses its printed profile. Advancing into a position again repeats its arrival. Attachments follow hosts; only printed effects move them independently. World slots: one power + four specialist/grog places. Named public creature entries are face up; revealed creatures stay face up. World never advances Situations. Intel reveals only. Tight: ◆ from III (minor)/II (major), unless sealed otherwise.
 

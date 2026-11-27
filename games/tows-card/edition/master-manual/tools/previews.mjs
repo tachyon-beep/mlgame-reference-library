@@ -90,7 +90,7 @@ h('div', { className: 'tows-stage tows-stage--tight', style: { alignItems: 'cent
   h(T.Token, { kind: 'supply', count: 5 }),
   h(T.Token, { kind: 'intel', seat: 'crew', count: 2 }),
   h(T.Token, { kind: 'signal', seat: 'crew', count: 2 }),
-  h(T.Token, { kind: 'fatigue', seat: 'crew', label: 'New' }),
+  h(T.Token, { kind: 'fatigue', seat: 'crew' }),
   h(T.Token, { kind: 'stun' }),
   h(T.Token, { kind: 'seal', seat: 'world' }),
   h(T.Token, { kind: 'strain', count: 3, tone: 'live', label: 'Broken' }),
@@ -124,7 +124,7 @@ P.FriendCard = ['group="Cards" height=370 width=1080', `
 h('div', { className: 'tows-stage' },
   h(T.FriendCard, { name: 'Tessa', capabilities: 'Wi2 + Si1', line: 'She labels every lead at both ends.', revision: 'r13' }),
   h(T.FriendCard, { name: 'Mara', capabilities: 'Si2 + Me1', effort: 1, committed: true, line: 'The Host still answers when she dials the old number.', revision: 'r13' }),
-  h(T.FriendCard, { name: 'Devon', capabilities: 'Me2 + Ha1', effort: 0, fatigue: 'new', line: 'He knows which episode had the paper window.', revision: 'r13' }),
+  h(T.FriendCard, { name: 'Devon', capabilities: 'Me2 + Ha1', effort: 0, fatigue: true, line: 'He knows which episode had the paper window.', revision: 'r13' }),
   h(T.Card, { seat: 'crew', faceDown: true }))
 `];
 
@@ -205,8 +205,8 @@ h('div', { className: 'tows-stage tows-stage--col', style: { alignItems: 'stretc
     { t: 'p', html: 'Each player with more than seven cards secretly chooses enough cards to discard down to seven. Discard together. The crew may now spend Notes, then either decline the Night or commit to a job.' },
     { t: 'p', html: 'To commit, name one live programme and one to three friends with available effort. Choose up to two carried items in any mix of deployed tools and waiting helpers.' },
     { t: 'h3', text: 'Resets and income' },
-    { t: 'ul', items: [{ html: 'Reset once-per-Night uses, each power’s Drive and the World’s daily Steer. Clear Stun.' }, { html: 'Turn all Fatigue old. Raise each friend’s effort to 2, or to 1 if fatigued.' }] },
-    { t: 'table', head: ['Crew', 'Spend one Day action to…'], rows: [['Tune', 'Pay 2 Supplies and 1 effort from a friend with Signal. Gain 1 signal reserve.'], ['Rest', 'Pay 1 Supply, remove a friend’s Fatigue and restore 1 effort up to 2.']] },
+    { t: 'ul', items: [{ html: 'Reset once-per-Night uses, each power’s Drive and the World’s daily Steer. Clear Stun.' }, { html: 'Raise each friend’s effort to 2. A fatigued friend gains no effort.' }] },
+    { t: 'table', head: ['Crew', 'Spend one Day action to…'], rows: [['Tune', 'Pay 2 Supplies and 1 effort from a friend with Signal. Gain 1 signal reserve.'], ['Rest', 'Pay 1 Supply and restore 1 effort to a friend, up to 2.']] },
     { t: 'p', html: '<strong>Hidden and shown.</strong> A World figure whose identity is unknown may enter hidden. A named public arrival enters face up.' }
   ] }))
 `];

@@ -21,7 +21,7 @@ A refused move comes back with the reason. **Do it anyway** sends it again as an
 
 ## Reading the table
 
-- The phase strip sets the phase. Under it, a short guide says what happens now and offers the bookkeeping button that fits (Advance all, Dawn upkeep, Clear old Fatigue). Hide it once you know the game.
+- The phase strip sets the phase. Under it, a short guide says what happens now and offers the bookkeeping button that fits (Advance all, Dawn upkeep). Hide it once you know the game.
 - The line under the guide repeats the other player's last action, and the pieces it touched carry a “just now” tag until the next action.
 - Your hand is docked at the bottom of the screen; fold it away from its header.
 - Routes are set as capability chips (glyph, code, level), with the star for the hard route and the dagger for the route that closes while tight. The dial strip on each program shows the current position, tight positions (heavy top edge) and the Hold (underlined).

@@ -51,7 +51,7 @@ Every Wernford term has exactly one Alice name, with zero collisions (e.g., *Pre
 | Vis (Troupe, start 2, max 3) | **Mushroom** (pieces) | "One side will make you grow taller…" |
 | Intel (0–2 per Situation) | **Notes** | Scribbled on slates; distinct from *Minutes* |
 | Effort (0–2) | **Composure** | |
-| Fatigue (new/old) | **Flustered** (new/old) | |
+| Fatigue | **Flustered** (clears at Dawn) | |
 | Day actions (4) | **Recess Actions** (4) | |
 | Responses (World, 3 per Hearing) | **Objections** (3) | |
 | Beats (6) | **Minutes** (6) on the Rabbit's watch | |
