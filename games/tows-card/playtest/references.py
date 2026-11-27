@@ -257,7 +257,7 @@ def card_reference(grid=False):
         groups.append(programme_entry(block))
     # Each numbered destination must exist exactly once in the name index.
     expected = {f"{prefix}{n:02d}" for prefix, start, end in
-                [("C", 1, 29), ("W", 1, 31), ("P", 1, 30), ("H", 1, 28), ("S", 1, 16), ("X", 0, 4)]
+                [("C", 1, 29), ("W", 1, 34), ("P", 1, 30), ("H", 1, 28), ("S", 1, 16), ("X", 0, 4)]
                 for n in range(start, end + 1)}
     assert set(fiction) == {key for key in expected if not key.startswith("P")}
     actual = [key for _, key in names if key[:1].isupper()]
