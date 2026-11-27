@@ -90,7 +90,7 @@ const record = (s, seat, n, why) => { if (inPrelude(s)) return; s.pending ||= { 
 const pendingTotal = (s, seat) => (s.pending?.[seat] || []).reduce((t, x) => t + x.n, 0);
 
 // ---------- checks on free moves ----------
-const FREE = new Set(["move", "flip", "reveal", "counter", "host", "seal", "player", "spawn", "remove", "depart", "draw", "shuffle", "discardToDeck", "advanceAll", "arrive", "dawnUpkeep", "clearOldFatigue", "phase"]);
+const FREE = new Set(["move", "flip", "reveal", "counter", "host", "seal", "player", "spawn", "remove", "depart", "draw", "shuffle", "discardToDeck", "advanceAll", "arrive", "dawnUpkeep", "phase"]);
 export function checkFree(s, data, seat, a) {
   if (!guided(s) || !FREE.has(a.type) || !SEATS.includes(seat)) return [];
   const v = [];
@@ -495,7 +495,7 @@ export function applyRule(s, data, seat, a) {
       need(!n?.attempt, "Finish the current attempt first.");
       const f = P(a.friend);
       need(n?.party.includes(f.pid), "Fatigue a party member.");
-      const out = done({ summary: `withdrew: ${name(f)} takes new Fatigue and the Night ends` });
+      const out = done({ summary: `withdrew: ${name(f)} takes Fatigue and the Night ends` });
       f.counters.fatigue = 1;
       endNight(s, data, n, "withdrew");
       return out;
@@ -521,10 +521,10 @@ export function applyRule(s, data, seat, a) {
       if (night === 1) need(s.meta.prelude.placed >= 2, "The World places two more helpers first.");
       const notes = [];
       if (night === 2) for (const p of live(s)) if (data.programmes[p.ref]?.size === "Prelude" && p.counters.dial < 1) { p.counters.dial = 1; notes.push(`${name(p)} moves to II`); }
-      const out = done({ summary: `prelude Night ${night}, Dawn: ${notes.length ? notes.join(", ") + "; " : ""}helper uses reset, each friend's effort raised to 2 (1 if fatigued). No Day in the prelude` });
+      const out = done({ summary: `prelude Night ${night}, Dawn: ${notes.length ? notes.join(", ") + "; " : ""}helper uses reset, each friend's effort raised to 2 (fatigued friends gain none), Fatigue cleared. No Day in the prelude` });
       for (const p of Object.values(s.pieces)) {
         if (p.kind === "helper") p.counters.used = 0;
-        if (p.kind === "friend") { p.counters.effort = Math.max(p.counters.effort || 0, p.counters.fatigue ? 1 : 2); p.counters.stun = 0; }
+        if (p.kind === "friend") { if (!p.counters.fatigue) p.counters.effort = Math.max(p.counters.effort || 0, 2); p.counters.fatigue = 0; p.counters.stun = 0; }
       }
       s.meta.phase = "Dusk"; out.summary += enterPhase(s, data, "Dusk");
       return out;
@@ -644,7 +644,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
     need(caps[c.cap] > 0, `${name(c.p)} has no ${c.cap}.`);
     need(at.clauses.some((x) => x.cap === c.cap), `${c.cap} is not on the route.`);
   }
-  // Boost: a fresh contributing friend takes new Fatigue for +1, or 1 signal reserve for +1 to a friend's Signal.
+  // Boost: a fresh contributing friend takes Fatigue for +1, or 1 signal reserve for +1 to a friend's Signal.
   let boost = null;
   if (a.boost?.kind) {
     const b = contribs.find((c) => c.source === a.boost.friend && c.p.kind === "friend");
@@ -670,7 +670,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
   const gaps = at.clauses.filter((x) => x.cap !== fixed && (tot[x.cap] || 0) < x.need).map((x) => ({ ...x, have: tot[x.cap] || 0 }));
   if (fixed) lines.push(`${fixed} fixed by ${name(s.pieces[at.reply.card])}`);
   const negated = at.intervention?.negate && !at.intervention.cancelled;
-  const res = { summary: `allocated ${lines.join(", ") || "nothing"}${boost ? ` (boost: ${boost.kind === "fatigue" ? "pushed, new Fatigue" : "1 signal reserve"})` : ""} against ${clauseText(at.clauses)}: ${negated ? "Negated after allocation" : gaps.length ? `gaps ${gaps.map((g) => `${g.cap} ${g.have}/${g.need}`).join(", ")}` : "every clause met"}${transmitted && !negated ? "; the crew transmits" : ""}` };
+  const res = { summary: `allocated ${lines.join(", ") || "nothing"}${boost ? ` (boost: ${boost.kind === "fatigue" ? "pushed, Fatigue" : "1 signal reserve"})` : ""} against ${clauseText(at.clauses)}: ${negated ? "Negated after allocation" : gaps.length ? `gaps ${gaps.map((g) => `${g.cap} ${g.have}/${g.need}`).join(", ")}` : "every clause met"}${transmitted && !negated ? "; the crew transmits" : ""}` };
   if (v.length && !a.override) return res; // caller throws
   // Pay: leader 1 effort, assistant 1 effort, mark the external source used, boosts.
   leader.counters.effort = Math.max(0, (leader.counters.effort || 0) - 1);
@@ -950,8 +950,8 @@ function dayAction(s, data, seat, a, v, P, name) {
       crewOnly();
       const f = P(a.friend); need(f.kind === "friend", "Rest a friend.");
       const cost = pay(s, seat, price(1), v, "Resting");
-      finish(`rested ${name(f)}: Fatigue removed, +1 effort up to 2`, cost);
-      out.apply = () => { f.counters.fatigue = 0; f.counters.effort = Math.max(f.counters.effort || 0, Math.min(2, (f.counters.effort || 0) + 1)); };
+      finish(`rested ${name(f)}: +1 effort up to 2`, cost);
+      out.apply = () => { f.counters.effort = Math.max(f.counters.effort || 0, Math.min(2, (f.counters.effort || 0) + 1)); };
       break;
     }
     case "callOff": {
@@ -1174,11 +1174,10 @@ function runAftermath(s, data, plan) {
     parts.push(`game over: ${winner === "draw" ? "a draw" : seatName(winner) + " wins"}`);
     return `ran Aftermath: ${parts.join("; ")}`;
   }
-  for (const p of Object.values(s.pieces)) if (p.kind === "friend" && p.counters.fatigue === 2) p.counters.fatigue = 0;
   s.meta.cycle++;
   s.meta.phase = "Dawn";
   enterPhase(s, data, "Dawn");
-  parts.push(`old Fatigue cleared; cycle ${s.meta.cycle} begins at Dawn`);
+  parts.push(`cycle ${s.meta.cycle} begins at Dawn`);
   return `ran Aftermath: ${parts.join("; ")}`;
 }
 // Shared with the free "depart" action.

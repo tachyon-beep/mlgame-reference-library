@@ -454,7 +454,7 @@ Move a piece when you allocate its contribution. You can use a numbered marker i
     marks=[]
     for title,count in [("Support / token",16),("Crew Plan",3),("World Plan",3),("Dial",7),("Notes",10),
                         ("Hold paid",6),("Seal / stage / route",9),("Use / Drive",12),("Strain",6),
-                        ("Fatigue / new or old",6),("Effort",6),("Other / Stun",6)]:
+                        ("Fatigue",6),("Effort",6),("Other / Stun",6)]:
         for i in range(1,count+1):
             if title == "Hold paid":
                 content = (r"{\footnotesize\bfseries\color{station}Hold paid}\quad ID \hrulefill\par "

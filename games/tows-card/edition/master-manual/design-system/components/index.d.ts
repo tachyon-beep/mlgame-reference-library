@@ -171,7 +171,7 @@ export interface FriendCardProps {
   /** Available effort. Default 2. */
   effort?: number;
   effortMax?: number;
-  fatigue?: 'new' | 'old';
+  fatigue?: boolean;
   stunned?: boolean;
   /** Out on tonight's job. */
   committed?: boolean;
