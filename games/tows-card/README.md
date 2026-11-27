@@ -1,8 +1,8 @@
 # The One Who Stayed — development plan
 
-Use the [current publication and source index](../../print-and-play/The-One-Who-Stayed/README.md) for the authoritative manual, art library, concept bible and their components.
+Use the [current publication and source index](../../print-and-play/The-One-Who-Stayed/README.md) for the authoritative manual, art library, World Guide and their components.
 
-The [expanded illustrated concept bible](../../print-and-play/The-One-Who-Stayed/The-One-Who-Stayed-Expanded-Concept-Bible.pdf) collects the evening-broadcast lore and the original Basin atlas. Its [editable source](edition/concept-bible.tex) sits alongside the setting notes.
+The [World Guide](../../print-and-play/The-One-Who-Stayed/The-One-Who-Stayed-World-Guide.pdf) is the setting and lore book: the origin of the station, the desks, the six friends, the four towns and what is at stake. It replaces the earlier concept bible, whose origin story is superseded. Its [manuscript](edition/world-guide/world-guide.md) sits alongside the setting notes.
 
 **Illustrated playtest edition r10.** The [A4 and US Letter print kits](../../print-and-play/The-One-Who-Stayed/README.md) include the illustrated comprehensive rules, guided first Night, complete decks and station pieces, printable ledger and the annotated ordinary match. See the [procedure audit and confirmed W15 decision](edition/coverage.md).
 

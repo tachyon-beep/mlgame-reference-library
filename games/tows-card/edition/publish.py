@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Publish the Bellweather art library, expanded concept bible and print kits."""
+"""Publish the Bellweather art library, World Guide and print kits."""
 from pathlib import Path
 import re
 import shutil
@@ -84,15 +84,17 @@ def previews(manual=None):
         sheet.save(kit.OUT / "illustrated-rules-preview.jpg", quality=89)
 
 
+WORLD_GUIDE = "The-One-Who-Stayed-World-Guide.pdf"
+
+
 def publish():
     kit.OUT.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as directory:
         work = Path(directory)
         art_library(work)
-        for _ in range(2):
-            subprocess.run(["xelatex", "-interaction=batchmode", "-halt-on-error",
-                            f"-output-directory={work}", "concept-bible.tex"], cwd=kit.HERE, check=True)
-        shutil.copyfile(work / "concept-bible.pdf", kit.OUT / "The-One-Who-Stayed-Expanded-Concept-Bible.pdf")
+    # The World Guide replaces the retired concept bible. Its PDF is typeset from
+    # world-guide/world-guide.md outside this pipeline and committed beside it.
+    shutil.copyfile(kit.HERE / "world-guide" / WORLD_GUIDE, kit.OUT / WORLD_GUIDE)
     subprocess.run([sys.executable, "-B", str(kit.HERE / "build_kit.py")], check=True)
 
 
