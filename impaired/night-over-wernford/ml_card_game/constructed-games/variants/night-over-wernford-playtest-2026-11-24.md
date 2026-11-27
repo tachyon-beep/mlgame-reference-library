@@ -138,7 +138,7 @@ The optional Advanced Situations module (not included in this release) is separa
 | **Supplies** | Both | 5 | +3 each Dawn | 12 |
 | **Vis** | Troupe | 2 | Distil (Day) | 3 |
 | **Intel** | Troupe, at a Situation | 0 | Reconnoitre | 2 per Situation |
-| **Effort** | Each starting Troupe creature | 0 | Raised at Dawn to 2 (1 if fatigued) if lower; never reduced | 2 |
+| **Effort** | Each starting Troupe creature | 0 | Raised at Dawn to 2 if lower, unless fatigued; never reduced | 2 |
 | **Day actions** | Both | — | 4 each Dawn | — |
 | **Responses** | World | — | 3 each Dusk | — |
 
@@ -389,7 +389,7 @@ At every Dawn **except the first**:
 At **every** Dawn, including the first:
 
 4. **Reset** all Night-use markers (straighten rotated cards) and Drive markers, and the World's daily Steer allowance. Strain, broken state and seals stay. Clear any Stun.
-5. **Effort and Fatigue.** Raise available effort on each in-play creature with printed effort to **2**, or to **1** if fatigued, if it is lower. Never reduce an existing total. Then remove every Fatigue marker.
+5. **Effort and Fatigue.** Raise available effort on each in-play creature with printed effort to **2** if it is lower. A fatigued person gains **no** effort. Never reduce an existing total. Then remove every Fatigue marker.
 6. **Income.** Both players gain **3 Supplies**, draw **one card** and get **four Day actions**.
 7. **Enter Day.** The World acts first on odd cycles, the Troupe on even cycles.
 
@@ -706,13 +706,13 @@ Only one card in the game Stuns: *A Summons You Cannot Ignore*.
 
 ## 6. Fatigue
 
-A person has at most one Fatigue marker. While fatigued, they cannot push, and the next Dawn raises their effort to 1 only if it is lower. Neither gaining Fatigue nor Dawn reduces effort they already have: a fatigued person with 2 effort keeps both at Dawn.
+A person has at most one Fatigue marker. While fatigued, they cannot push, and the next Dawn gives them no effort. Neither gaining Fatigue nor Dawn reduces effort they already have: a fatigued person with 2 effort keeps both at Dawn.
 
 - Fatigue lasts until the next Dawn. A person who is already fatigued takes no second marker.
 - At Dawn, after effort is raised, every marker is removed.
 - No Fatigue exists during a Day, so Rest never has any to remove.
 
-**Recovering effort.** Dawn raises available effort on a creature with printed effort to 2, or to 1 while fatigued, if lower, and never reduces it. *Rest* (Troupe Day action, 1 Supply) restores 1 effort to a creature with printed effort, up to 2. *Regroup* (Night beat) restores 1 effort, up to 2, but only up to 1 while fatigued. Rest can therefore bring a creature that was fatigued at Dawn back to 2; Regroup cannot lift a fatigued creature past 1.
+**Recovering effort.** Dawn raises available effort on a creature with printed effort to 2 if lower, gives a fatigued person none, and never reduces it. *Rest* (Troupe Day action, 1 Supply) restores 1 effort to a creature with printed effort, up to 2. *Regroup* (Night beat) restores 1 effort, up to 2, but only up to 1 while fatigued. Rest is therefore how a creature that was fatigued at Dawn gets effort back that Day, 1 per action; Regroup cannot lift a fatigued creature past 1.
 
 Fatigue is tiredness, nothing more. Injury and death are not part of this game.
 
@@ -1197,7 +1197,7 @@ No clause was conceded. Clearing Securing is a **Secure**: the endeavour ends on
 - **Step 2, capture.** The Scriptorium is captured as Secured.
 - **Step 3, departure.** Record **2 points**, then the Scriptorium departs with no Situation income. The Troupe gains *Friends at the Archive* in its empty holding place. The shelves are readable, and a Scribe is now available for a later paid Hire. *Custodian Under Water* moves to the reserve at Strain 2, keeping its markers. Recovery is now due: at the next Dawn the World may send the Custodian to any live Situation with an empty power slot, free.
 - **Step 7, award.** Award the Troupe **2 points** for this job. It gave the World no concession or overrun point, and the departed target pays no Hold or conclusion. Resolve other Situations' income normally.
-- **Step 8, close, if play continues.** Ysabel's and Tomas's Fatigue stays until Dawn. At the next Dawn Ysabel keeps her 1 effort and Tomas rises from 0 to 1; then both markers are removed. Dawn never reduces existing effort.
+- **Step 8, close, if play continues.** Ysabel's and Tomas's Fatigue stays until Dawn. At the next Dawn both are fatigued and gain no effort: Ysabel keeps her 1 and Tomas stays at 0. Then both markers are removed. Dawn never reduces existing effort.
 
 > **A faster Salvage costs the clean prize.** In the same starting state, suppose Tomas pushes on beat 2 despite the Stealth gap. Lore becomes 3, Stealth remains 0, and Tomas has 1 effort and Fatigue. Concede the single Stealth clause: record 1 World point, clear Undertaking and mark the endeavour Salvaging, with no extra beat. On beat 3, Bran supplies Force 2, Shoring Force 2 and Tomas Lore 2 for the Securing match shown above; Tomas's remaining effort falls 1 → 0 and the Custodian's Drive takes Strain 1 → 2. The World still cannot afford Sanctuary. Clearing Securing ends as a **Salvage** on beat 3, with **0 points**, **no Archive reward** and the **1 conceded point** still owed to the World. The Custodian enters reserve at Strain 2, and both crew members keep their Fatigue. This line finishes sooner; the clean five-beat line instead preserves the Troupe's points and reward.
 >
@@ -2423,7 +2423,7 @@ Section numbers refer to Part One.
 | **Drift** | Each Dawn after the first, every surviving Situation moves one position forward. | 3 (Dawn) |
 | **Drive** | A World power's compulsory printed trigger: gain 1 Strain when its event happens here, once per cycle. Resolve it and any break within the current action before its next instruction. | 7, [Compulsory events](#compulsory-events-within-actions) |
 | **Due** | A Situation at its final position during Night. | 2 |
-| **Effort** | Printed on the six starting Troupe creatures: Dawn raises it to 2, or 1 if fatigued, if lower; never reduces it. Creatures without effort cannot gain it. | 3, 5 |
+| **Effort** | Printed on the six starting Troupe creatures: Dawn raises it to 2 if lower, unless the creature is fatigued; never reduces it. Creatures without effort cannot gain it. | 3, 5 |
 | **Endeavour** | The Troupe's Night attempt on one Situation. | 4 |
 | **Escalation line** | A Situation's printed list of arrivals, by position. | 11 |
 | **Ethereal** | A piece consumed by its first use and removed at attempt close. | [Keywords](#keywords-at-the-table); [Ethereal cleanup](#ethereal-at-attempt-close) |
@@ -2431,7 +2431,7 @@ Section numbers refer to Part One.
 | **Face down** | A World creature or prepared Plan conceals its unknown identity. Generic opening/Recruit profiles and hand power choices may be private; entry source, destination, type and costs stay public. A named public entry identifies its creature, which enters face up. A known Plan may remain face down. | 9 |
 | **Faction** | Any force with an agenda in the district, at any scale: a person, a haunting, an institution, a coming change or a collapse. In this game: the Lord's Writ, the River, Common Opinion, the Unquiet Dead, the New Mills, the Fae Queen's Hunt, the Failing Market or the Commission. No rules except where a rule or card names it. | 11 |
 | **Fail** | At step 7, an unmet anchor fails. For a stage with unmet clauses, the Troupe may choose to fail instead of conceding them. The beat and committed costs stay spent. Prevent and Negate end an attempt before this check. | 5 |
-| **Fatigue** | Tiredness. A fatigued person can't push; the next Dawn raises effort to 1 if lower, never reduces it, then removes the Fatigue. | 6 |
+| **Fatigue** | Tiredness. A fatigued person can't push; the next Dawn gives them no effort, never reduces it, then removes the Fatigue. | 6 |
 | **Final position** | The last position on a Situation's track. | 2 |
 | **Fragile** | A carried piece lost when its endeavour overruns. | [Troupe grogs](#troupe-grogs) |
 | **Grog** | A hired support token, broader than the usual Ars Magica role. | [World grogs](#world-grogs); [Troupe grogs](#troupe-grogs) |
@@ -2531,7 +2531,7 @@ Section numbers refer to Part One.
 
 Full seven-step procedure: [Setup](#setup).
 
-**DAWN:** after the first Dawn, drift +1, choose all refills towards five from the next two, resolve arrivals of Situations that advanced or entered, in creation order, then recover. Every Dawn: reset uses/Drives and daily Steer, clear Stun; keep seals/Strain/broken state. Raise available effort on profiles that have it to 2 (1 fatigued) if lower; never reduce it. Then remove all Fatigue. Both gain 3 Supplies, draw one, take four actions. World starts odd cycles, Troupe even.
+**DAWN:** after the first Dawn, drift +1, choose all refills towards five from the next two, resolve arrivals of Situations that advanced or entered, in creation order, then recover. Every Dawn: reset uses/Drives and daily Steer, clear Stun; keep seals/Strain/broken state. Raise available effort on unfatigued profiles that have it to 2 if lower; never reduce it. A fatigued person gains none. Then remove all Fatigue. Both gain 3 Supplies, draw one, take four actions. World starts odd cycles, Troupe even.
 
 **[DAY](#day):** one action + its cost. Two consecutive passes end Day. Troupe Intel reveals before its turn.
 - Both: gain 2 Supplies; draw; prepare/reclaim Plan; play Day Plan; Deploy (printed cost; Attach chooses a host); Hire (creates the holding's named grog).
