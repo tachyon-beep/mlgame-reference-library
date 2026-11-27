@@ -795,12 +795,12 @@
     if (key === "reply") {
       const n = state.rules?.night, fits = (p) => !n?.attempt || !replyWindowProblem(DATA.deckCards[p.ref]?.text, n.attempt, n, P(target));
       const cards = [...myHand((p) => /Reply/.test(typeOf(p))), ...zoneArr(`p:${target}:plans`).map(P).filter((p) => p && !p.hidden && p.owner === "crew" && /Reply/.test(typeOf(p)))].filter(fits).filter((p) => { const caps = clientCaps(p); return !Object.keys(caps).length || Object.keys(caps).some((c) => n?.attempt?.clauses.some((x) => x.cap === c)); });
-      return formDialog("Play a Reply", `${sel("g-card", "Reply (from hand pays its price; prepared here is free)", pieceOpts(cards))}${textBox("g-ct")}
+      return formDialog("Play a Reply", `${sel("g-card", "Reply (from hand pays its price; prepared here is free)", pieceOpts(cards))}${textBox("g-ct")}<div id="g-auto"></div>
         <label class="chk"><input type="checkbox" id="g-contrib"> It makes a contribution (uses the external slot)</label>
         <label class="chk"><input type="checkbox" id="g-cancel"> It cancels the World's intervention</label>${changeRows()}
         ${sel("g-rf", "Friend it names (I'll Take the Phone, Tea Before the Bus)", pieceOpts((n?.party || []).map(P).filter(Boolean), "(none)"))}
         <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
-        (d) => withPrice(d, { type: "nightReply", card: val(d, "g-card"), contribution: $("#g-contrib", d).checked, cancel: $("#g-cancel", d).checked, changes: readChanges(d), friend: val(d, "g-rf") || undefined, note: val(d, "g-note") }), { wire: (d) => showText(d, "g-card", "g-ct") });
+        (d) => withPrice(d, { type: "nightReply", card: val(d, "g-card"), contribution: $("#g-contrib", d).checked, cancel: $("#g-cancel", d).checked, changes: readChanges(d), friend: val(d, "g-rf") || undefined, note: val(d, "g-note") }), { wire: (d) => { showText(d, "g-card", "g-ct"); $("#g-card", d).addEventListener("change", () => prefillReply(d)); prefillReply(d); } });
     }
     if (key === "allocate") return allocateDialog();
   }
@@ -855,6 +855,48 @@
       ${sel("g-mode", "Mode", opt("notes", "Gain 1 Notes") + opt("reveal", "Reveal a hidden piece"))}${sel("g-t", "Piece to reveal", pieceOpts(hidden, "(none)"))}${night ? cueReplyFields("Look In") : ""}`,
       (d) => night ? { type: "nightLookIn", friend: val(d, "g-f"), mode: val(d, "g-mode"), target: val(d, "g-t"), ...cueReplyValues(d) } : { type: "dayAct", act: "lookIn", friend: val(d, "g-f"), pid: val(d, "g-prog"), mode: val(d, "g-mode"), target: val(d, "g-t") });
   }
+  // Card effects: read the chosen source's printed text and pre-fill the form (public/effects.js). Players check it and confirm.
+  function effectCtx(p) {
+    const n = state.rules.night, at = n.attempt, prog = P(n.target);
+    const card = p.kind === "card" ? DATA.deckCards[p.ref] : null;
+    const kind = p.kind === "helper" ? "helper" : p.kind === "specialist" ? "specialist" : p.kind === "power" || card?.type === "Power" ? "power" : "plan";
+    const text = kind === "power" ? DATA.powers[p.ref]?.intervention : kind === "specialist" ? DATA.specialists[p.ref]?.effect : kind === "plan" ? card?.text : DATA.holdings[p.ref]?.helperText;
+    const hosted = Object.values(state.pieces).filter((q) => q && q.host === p.pid && q.kind === "card").map((q) => DATA.deckCards[q.ref]?.text || "");
+    const ins = [kind === "helper" ? text : "", ...hosted].map((x) => +((String(x).match(/Insistent (\d)/) || [])[1] || 0));
+    const restrict = kind === "helper" ? ((String(text).match(/can raise only (\w+) or (\w+)/) || []).slice(1)) : [];
+    const who = (pid) => { const q = P(pid); return q ? { pid, name: nameOf(q), caps: clientCaps(q), leader: pid === at.leader, fatigue: !!q.counters?.fatigue } : null; };
+    return { kind, text, insistent: Math.max(0, ...ins), restrict, at: { kind: at.kind, stage: at.stage, clauses: at.clauses }, familiar: isFamiliar(DATA.programmes[prog.ref], prog.counters.dial),
+      fromPrep: p.zone === `p:${n.target}:plans`, party: n.party.map(who).filter(Boolean), kit: n.kit.filter((pid) => !P(pid)?.counters?.used).map(who).filter(Boolean) };
+  }
+  const setVal = (d, id, v) => { const el = $(`#${id}`, d); if (el) { if (el.type === "checkbox") el.checked = !!v; else el.value = v ?? ""; } };
+  function effectNote(d, notes, manual, filled) {
+    const box = $("#g-auto", d); if (!box) return;
+    box.innerHTML = filled || notes.length || manual.length ? `<p class="auto-note">${filled ? "<b>Filled in from the card.</b> Check it, then Do it. " : ""}${notes.map(esc).join("; ")}${notes.length ? ". " : ""}${manual.map((x) => `<b>${esc(x)}</b>`).join(" ")}</p>` : "";
+  }
+  function prefillIntervention(d) {
+    const p = P(val(d, "g-src"));
+    d._extraSuppress = [];
+    for (const i of [0, 1]) { setVal(d, `g-op${i}`, ""); setVal(d, `g-by${i}`, "1"); }
+    ["g-prevent", "g-negate"].forEach((id) => setVal(d, id, false)); setVal(d, "g-sup", ""); setVal(d, "g-block", "");
+    if (!p || p.hidden || !window.TOWSEffects) return effectNote(d, [], [], false);
+    const e = TOWSEffects.intervention(effectCtx(p));
+    e.changes.slice(0, 2).forEach((c, i) => { setVal(d, `g-op${i}`, c.op); setVal(d, `g-cap${i}`, c.cap); setVal(d, `g-by${i}`, String(Math.min(2, c.by))); });
+    setVal(d, "g-prevent", e.prevent); setVal(d, "g-negate", e.negate);
+    if (e.suppress[0]) { setVal(d, "g-sup", e.suppress[0].pid); setVal(d, "g-supcap", e.suppress[0].cap); }
+    d._extraSuppress = e.suppress.slice(1);
+    if (e.suppress.length > 1) e.notes.push(`talks over ${e.suppress.length} contributions`);
+    if (e.blockAssist) setVal(d, "g-block", e.blockAssist);
+    effectNote(d, e.notes, e.manual, e.changes.length || e.prevent || e.negate || e.suppress.length || e.blockAssist);
+  }
+  function prefillReply(d) {
+    const p = P(val(d, "g-card"));
+    if (!p || !window.TOWSEffects || !state.rules?.night?.attempt) return effectNote(d, [], [], false);
+    const n = state.rules.night;
+    const party = n.party.map((pid) => { const q = P(pid); return q && { pid, name: nameOf(q), leader: pid === n.attempt.leader, fatigue: !!q.counters?.fatigue }; }).filter(Boolean);
+    const e = TOWSEffects.reply({ text: DATA.deckCards[p.ref]?.text, party });
+    setVal(d, "g-contrib", e.contribution); setVal(d, "g-cancel", e.cancel); setVal(d, "g-rf", e.friend || "");
+    effectNote(d, e.notes, e.manual, e.contribution || e.cancel || e.friend);
+  }
   function interveneDialog() {
     const n = state.rules.night, t = n.target;
     const local = [...zoneArr(`p:${t}:power`), ...zoneArr(`p:${t}:support`)].map(P).filter((q) => q && q.owner === "world" && !q.counters?.used && (n.attempt?.kind === "stage" || !["specialist", "helper"].includes(q.kind)));
@@ -862,7 +904,7 @@
     const plans = zoneArr(`p:${t}:plans`).map(P).filter((q) => q && q.owner === "world" && !q.hidden && planFits(q));
     const hand = n.handPlanUsed ? [] : myHand((p) => /Night Plan/.test(typeOf(p)) && planFits(p));
     const party = [...n.party, ...n.kit].map(P).filter(Boolean);
-    return formDialog("World intervention (1 response)", `${sel("g-src", "Source", `${opt("", "(no source: describe it below)")}${local.length ? `<optgroup label="Pieces here">${pieceOpts(local)}</optgroup>` : ""}${plans.length ? `<optgroup label="Prepared here (free)">${pieceOpts(plans)}</optgroup>` : ""}${hand.length ? `<optgroup label="From hand (Costly 1, once per Night)">${pieceOpts(hand)}</optgroup>` : ""}`)}${textBox("g-st")}
+    return formDialog("World intervention (1 response)", `${sel("g-src", "Source", `${opt("", "(no source: describe it below)")}${local.length ? `<optgroup label="Pieces here">${pieceOpts(local)}</optgroup>` : ""}${plans.length ? `<optgroup label="Prepared here (free)">${pieceOpts(plans)}</optgroup>` : ""}${hand.length ? `<optgroup label="From hand (Costly 1, once per Night)">${pieceOpts(hand)}</optgroup>` : ""}`)}${textBox("g-st")}<div id="g-auto"></div>
       ${sel("g-mode", "Fixture payment", opt("safe", "Safe: 2 Supplies") + opt("overdrive", "Overdrive: 1 Supply and 1 Strain (Strain 0 or 1)"))}
       ${changeRows()}
       <label class="chk"><input type="checkbox" id="g-prevent"> Prevent the attempt</label><label class="chk"><input type="checkbox" id="g-negate"> Cut Off after allocation</label>
@@ -871,9 +913,9 @@
       <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
       (d) => {
         const a = { type: "nightIntervene", source: val(d, "g-src") || null, mode: val(d, "g-mode"), changes: readChanges(d), prevent: $("#g-prevent", d).checked, negate: $("#g-negate", d).checked, note: val(d, "g-note"), blockAssist: val(d, "g-block") || null };
-        if (val(d, "g-sup")) a.suppress = [{ pid: val(d, "g-sup"), cap: val(d, "g-supcap") }];
+        if (val(d, "g-sup")) a.suppress = [{ pid: val(d, "g-sup"), cap: val(d, "g-supcap") }, ...(d._extraSuppress || [])];
         return withPrice(d, a);
-      }, { wire: (d) => showText(d, "g-src", "g-st") });
+      }, { wire: (d) => { showText(d, "g-src", "g-st"); $("#g-src", d).addEventListener("change", () => prefillIntervention(d)); prefillIntervention(d); } });
   }
   function allocateDialog() {
     const n = state.rules.night, at = n.attempt;
