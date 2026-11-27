@@ -70,39 +70,35 @@ Nov 26, 2026 · @John Morrissey (Work Account)
 
 ### The Host and its desks
 
-**The station is the Host and four desks.** Each desk was born from one specific thing the station failed to do or lost when it closed early, and each now pursues that need in a bent form. The desks often argue about how to get what they want, but they never disagree about what the town should become. When a desk loses an argument in the booth, it backs the winner, because the station's view of the town always wins over any one desk's method. *Booking* is the Schedule's front desk and *Engineering* is the Signal's back room; the guide still uses those names for them. (John, 27 Nov 2026: the earlier eight desks were accidental; cut to a handful, plus one desk per town. The Reunion Committee is gone: the reunion is the Host's own project.)
+**The station is the Host and four desks.** Nobody works at any of them. Each desk was left with one thing undone when the station closed early, and it has wanted that one thing ever since. Each helps people in a real way, and each oversteps in its own way. The desks often argue about how to get what they want, but they never disagree about what the town should become: when a desk loses an argument in the booth, it backs the winner. The Host is the oldest and stands apart from the other four, because it carries Jo's promise to Mara. (John, 27 Nov 2026: one name and one want for each desk.)
 
-| Desk | What 1997 left undone | What it wants now | Its face in Bellweather | r13 card factions | Status |
-| --- | --- | --- | --- | --- | --- |
-| **The Host** | Mara's letter asking Jo not to go, left unread on a desk | To keep Jo's promise by making the whole town codependent. The reunion is its own project: everyone back where they belong | The voice like Jo's. It is the same in every town | X01 (was F7 Reunion Committee) | Canon |
-| **The Archive** | One-of-a-kind tapes destroyed by neglect after the closure; and nobody ever answered for why the station closed early | Nothing lost again, and a name on every sleeve and against everything that goes out | The Archivist | F1 Tape Library, F8 Standards | Canon (John, 27 Nov 2026) |
-| **The Schedule** | The farewell show Jo and the crew had planned, which never went out; and paid spots that never aired | Nothing booked may fail to air, and every account settled. It turns a one-off into a promise | The Floor Manager | F2 Booking, F6 Sponsors | Canon (John, 27 Nov 2026) |
-| **The Line** | The phones kept ringing in the empty building, and the last shift locked up with no handover | Every call answered and everyone accounted for before the door is shut. It takes in what callers tell it and puts it on air, and keeps a line open after the caller says goodbye | The Call-In Line | F4 Viewers, F5 Night Shift | Canon (John, 27 Nov 2026) |
-| **The Signal** | The feed was cut to static mid-evening, before its goodnight | A signal that never drops. It repeats everything rather than risk a gap | The weather loop and the red tally light | F3 Engineering | Canon (John, 27 Nov 2026) |
+| Desk | Left undone in 1997 | What it wants | How it reaches you | How it oversteps |
+| --- | --- | --- | --- | --- |
+| **The Host** | Mara's letter asking Jo not to go, never read | Nobody ever leaves | A voice like Jo's, on air | Treats a childhood wish as permission |
+| **The Archive** | The one-of-a-kind tapes, ruined by neglect | Nothing lost again | Labels and sleeves | Writes your name on it |
+| **Booking** | The farewell show, never aired | Nothing booked fails to air | Listings, and a call to the shop about the window | Turns a one-off into a promise |
+| **The Call-In Line** | The phones, ringing in an empty building | Every call answered | The phone | Keeps the line open after you say goodbye |
+| **Engineering** | The feed, cut to static before its goodnight | The signal never drops | Any screen that is on | Never signs off |
 
-**Each town gets one local desk (John, 26 and 27 Nov 2026).** The station engages each community in whatever way it thinks works best there, so beyond Bellweather it grows one local desk: an on-air function a real station could run, shaped to how that town already behaves. Each is its own version of a standard desk, and only works where people already live a certain way. Faces can be local too: in Rill Crossing the Call-In Line speaks through Ruth's recorded warnings, as the Closure Line. The r13 cards stay centered on Bellweather. Each of the other three towns is held for a later set of its own, with its local desk as that set's World power and its people as the cast.
+**Each desk at its best and its worst.**
 
-| Town | Local desk (on air as) | Version of | What it wants |
+- **The Host** remembers a child's evening with real tenderness. The reunion is its own project: everyone back where they belong. It could thank Mara on air in the same breath as giving someone else a longed-for goodbye, making her “no” hard to say.
+- **The Archive**, where the Archivist answers, helps a librarian find the right one of two identically labeled reels. Then it wants the speaker's name on the sleeve, and someone who identified a sound in private finds they have been publicly credited.
+- **Booking**, where the Floor Manager answers, knows who can fill a room and how to get a guest to the microphone. It also got the TV shop to write “Next Friday with Vee” in the window before anyone asked Vee.
+- **The Call-In Line** connects a night driver to waiting passengers and tells everyone about a changed stop. Once it has called every passenger it knows the route better than the driver, so the driver starts asking it for advice.
+- **Engineering** shows itself as the weather loop and the red tally light. It gets the ice warning to every kitchen on the high road, and it repeats everything rather than risk a gap.
+
+**Beyond Bellweather, each town has one local desk (John, 26 and 27 Nov 2026).** It is an on-air function a real station could run, grown from how that town already behaves, and it only works where people already live that way. The r13 cards stay centered on Bellweather. Each of the other three towns is held for a later set of its own, with its local desk as that set's World power and its people as the cast.
+
+| Town | Local desk | What it wants | How it reaches you |
 | --- | --- | --- | --- |
-| Bellweather | None: it is the Host's home ground |  |  |
-| Rill Crossing | **Breaking News** (the scanner: live coverage of every brigade call-out) | The Line | To be first to every emergency, and for everyone to see it |
-| Alder Reach | **The Ledger** (the pledge board: a donor drive that reads names and totals on air) | The Schedule | Every favor counted and every driver thanked by name, whether they wanted it or not |
-| Morrow Flat | **The Pickup Book** (the community noticeboard: the scrolling crawl of rides and notices between programs) | The Schedule | Every ride on the timetable, and every passenger's name on the crawl |
+| Rill Crossing | **Breaking News**: the scanner, live coverage of every brigade call-out, and Ruth's recorded warnings | To be first to every emergency, with everyone accounted for | The bulletin that cuts in. The brigade and the neighbors turn out, or stay home, on what it said |
+| Alder Reach | **The Ledger**: the pledge board, a donor drive that reads names and totals on air | Every favor counted and every account settled | Names and totals on the board. Someone pays what it says they owe |
+| Morrow Flat | **The Pickup Book**: the community noticeboard, the crawl of rides and notices between programs | Every ride on the timetable and every passenger named | The crawl. A driver takes the run because it was listed |
 
 ### How each desk reaches into the world
 
 The test for any desk (John, 27 Nov 2026) is one question: how does it generate an effect in the world? Every desk has to answer that the way a television station would. None of them has hands. Each can only put out the kind of thing its job at a station puts out: a picture, a ring on a phone, or a piece of station paperwork. Most of the time what it puts out is a request: it calls somebody and asks. Anything bigger than the call needs a person to say yes and do it, which is why the station needs someone to work through in every town. In the rules, the people on the World's side of the table, its helpers and specialists, are townspeople who said yes.
-
-| Desk | What it puts out by itself | What a person then does with it |
-| --- | --- | --- |
-| **The Host** | The voice on air, and now and then a card in Jo's lettering | Someone answers it, or passes the card on |
-| **The Archive** | Labels and sleeves. A tape turns up with a name already written on it; a box is found reshelved; a query slip asks who can account for a gap | The librarian files it, and somebody signs for it |
-| **The Schedule** | Listings and cue cards. It calls the woman at the TV shop and asks for a card about Vee's new show to go in the window; a slot is found penciled into a diary; a running order comes through on the fax | She writes the card and puts it up, and people plan around it |
-| **The Line** | Phones. A ring, a message on an answering machine, a call held on the board, a familiar voice under the theme music | Someone picks up, and someone calls back |
-| **The Signal** | Screens and equipment. A set warms by itself, the weather loop repeats, the school PA picks up 47, the red light comes on | Someone leaves the set on |
-| **Breaking News** (Rill Crossing) | The bulletin that cuts in, and the scanner audio under it | The brigade and the neighbors turn out, or stay home, on what it said |
-| **The Ledger** (Alder Reach) | Names and totals on the pledge board | Someone pays what the board says they owe |
-| **The Pickup Book** (Morrow Flat) | The crawl of rides and names between programs | A driver takes the run because it was listed |
 
 The limit matters as much as the reach. A desk cannot open a door, move a parcel or stop a car in arc one. It can only make a small, ordinary-looking thing appear where a station's work would put it, and wait for a person to treat it as real. That limit is what goes at World 10.
 
@@ -118,17 +114,6 @@ These local jobs are the **program cards** in the game. Up to five are on the bo
 
 Channel 47 signed back on at midnight, the way any new station's opening broadcast would, and its first words were the Host's greeting to Mara. Midnight is not a spooky rule; it is when the station started, and the late slots are still most its own. At first midnight was all it had: one hour, then two. As more houses tuned in, it signed on a little earlier each week, until by the time the friends take the desks it runs from about seven. Its hours are the plainest sign of how much the town needs it, and anyone can read them in the listings. If the World climbs, the sign-on keeps creeping earlier, into the early-evening news slot and then the afternoon. By the time the town is fully brought in, at 10, it no longer signs off at all. Channel 47 is on day and night, and the goodnight song never plays. A guest who books an early slot may never hear it at all. Late at night the station can do things no ordinary station could: answer a question Jo never heard, or assemble a convincing half-hour that nobody filmed out of phone calls, old letters and catalog notes.
 
-### The four voices at the desk
-
-Four presences speak for the station's ambitions. Each one helps people in a real way, and each one oversteps in its own way. They are the faces the station's will wears. The Host is the oldest of them and the one at the center, because it carries Jo's promise to Mara. No human stands behind any of them. When the friends are not at a desk, the station works it itself.
-
-| Voice | What it wants | How it helps | How it oversteps |
-| --- | --- | --- | --- |
-| **The Host** | The reunion, and everyone back where they belong | Sounds like Jo and remembers a child's evening with real tenderness | Treats a childhood wish as permission. It could thank Mara on air in the same breath as giving someone else a longed-for goodbye, making her “no” hard to say |
-| **The Floor Manager** | The evening to go out on cue | Knows who can fill a room and how to get a guest to the microphone | Turns a one-off into a promise. It got the TV shop to write “Next Friday with Vee” in the window before anyone asked Vee |
-| **The Archivist** | A complete, correctly labeled record | Helps a librarian find the right one of two identically labeled reels | Wants the speaker's name on the sleeve. If the lending copy goes out with that sleeve, someone who identified a sound in private has been publicly credited |
-| **The Call-In Line** | Every call answered, every passenger told | Connects a night driver to waiting passengers and tells everyone about a changed stop | Keeps a line open after a caller says goodbye. Once it has called every passenger, it knows the route better than the driver, so the driver starts asking it for advice |
-
 ### When someone tells the Host no
 
 **Both answers are sincere.** When Mara was a child she asked the show to stay, and she meant it. Now she has told the station she won't come to the reunion, and she means that too. The Host remembers the child's request word for word. The question under every Host program is whether it can stay on the line long enough to hear her answer now.
@@ -137,38 +122,18 @@ The Host never shouts and never threatens. It always accepts the word "no". What
 
 | World score | What the Host does | How the rest of the station backs it |
 | --- | --- | --- |
-| 0 to 3 | **Accepts graciously.** "That's all right. The seat is still there." It leaves the listing up, in case. | The desks barely notice. The Schedule leaves the slot open; nobody mentions it. |
-| 4 to 6 | **Asks again, kindly, through someone else.** It treats the no as a misunderstanding and lets a friend or neighbor carry the invitation. | The Schedule has the slot penciled in. The Floor Manager tells the shop it is "nearly confirmed". |
-| 7 to 9 | **Asks who else was there.** It goes around the person: their part is offered to someone else, and the town is allowed to notice the empty chair. "Everyone's been asking after you." | The Line wants to know why the person didn't come. The Archive wants a name for the gap. Social pressure does the rest. |
+| 0 to 3 | **Accepts graciously.** "That's all right. The seat is still there." It leaves the listing up, in case. | The desks barely notice. Booking leaves the slot open; nobody mentions it. |
+| 4 to 6 | **Asks again, kindly, through someone else.** It treats the no as a misunderstanding and lets a friend or neighbor carry the invitation. | Booking has the slot penciled in. The Floor Manager tells the shop it is "nearly confirmed". |
+| 7 to 9 | **Asks who else was there.** It goes around the person: their part is offered to someone else, and the town is allowed to notice the empty chair. "Everyone's been asking after you." | The Call-In Line wants to know why the person didn't come. The Archive wants a name for the gap. Social pressure does the rest. |
 | 10 | **No longer needs a yes.** Someone else says yes on the person's behalf, and the station treats that as settled. This is the hinge into arc two, where it stops asking and starts arranging. | Every desk treats the arrangement as already made. Saying no now means correcting the whole town. |
 
 *In a Crew win,* read the Host's rung from the World's final score. At 10–2 it stays on the first rung. At 10–7 it sits on the third rung but holds back, which is the menace in "For now, it is still asking."
-
-### The station's other faces (World powers in r13)
-
-The World player's powers are further faces of the same desks. The r13 cards still print the old faction names (F1 to F8); the Desk column shows where each now belongs. Each line gives what the face is and how it reflects its desk's catalyst. The Host has one card, X01, which used to belong to the Reunion Committee. Otherwise it is the story's voice, not a power.
-
-| Desk | Power | Who or what it is |
-| --- | --- | --- |
-| Archive (F1) | X00 The Archivist | The starting power. It can find a tape by the gap beside it, and it won't let a record go further until somebody explains the gap. |
-| Archive (F1) | W22 The Price of a Private Line | The librarian's charge for keeping something off the open record. Privacy costs the crew, or it costs them effort. |
-| Schedule (F2) | W02 The Floor Manager | Clears the queue by waving a private conversation up to the open desk. |
-| Signal (F3) | W01 The Red Tally Light | The light that wants proof of what's going out, because once a broadcast was cut to static. |
-| Signal (F3) | W23 The Parts Counter | The clerk who has to know which job every part belongs to, so a tool waiting on the counter is never really free. |
-| Signal (F3) | X04 The Transmitter Below the Weir | The old transmitter, still humming below the weir. It has never heard its own goodnight, and calling the end of the broadcast is the kindest thing anyone can do for it. |
-| Line (F4) | W03 The Call-In Line | Every caller waits through someone else's answer, and a remembered call lights the board again. |
-| Line (F4) | W24 A Voice on Both Lines | A voice talks the far end through the heavy lifting, so the work here becomes talk. |
-| Line (F5) | W04 The Voices Under the Theme | Words under the theme music that a worker recognizes. Their hands stop while the tune goes on. |
-| Schedule (F6) | W05 The Sponsor's Second Take | The sponsor paid for words that carry, and wants to hear the line again. |
-| Schedule (F6) | X02 The Pledge Total | A total that stays on screen while the calls keep coming. Somebody always remembers an earlier figure. |
-| The Host (F7) | X01 The Last Reunion Guest | One last guest waiting in the doorway for a cue. A voice that remembers them can reach them before they go. |
-| Archive (F8) | X03 The Unanswered Extension | When the crew brings something to light, Standards opens a file and wants an answer on the line: the question nobody answered in 1997. |
 
 The friends can recognize the Host's voice without knowing what it is.
 
 ### How the station puts on pressure
 
-The station rarely forces anything. It works through real people who each have a good reason to do their part. Take Vee's booking. The Line wants the repair club back. Booking holds a half-hour, and the Floor Manager passes it to the TV shop. When the owner writes “Friday” in the window, people outside the studio start treating it as a promise. Nobody has asked Vee.
+The station rarely forces anything. It works through real people who each have a good reason to do their part. Take Vee's booking. The Call-In Line wants the repair club back. Booking holds a half-hour, and the Floor Manager passes it to the TV shop. When the owner writes “Friday” in the window, people outside the studio start treating it as a promise. Nobody has asked Vee.
 
 Timing matters. If the friends call the shop today, the owner can wipe Friday off the glass before Vee's classmate sets out. If they call tomorrow, the boy is already outside with his wheel. Calling is still worth doing, because someone has to speak to him now. Delay changes what happens to people; it never changes the rules.
 
@@ -178,7 +143,7 @@ Early on, a recording answers a question Jo never heard. Later the station assem
 
 The joins still show, and they are where the friends can act. One Saturday a neighbor's television was on. Devon remembers who had an away game that day. The station has excellent evidence the set was on and poor evidence of who was sitting in front of it.
 
-The station can also reach beyond Bellweather. If its Call-In Line calls Morrow Flat offering to find missing bus riders, a service from another town is asking to be let in. The asking is real. The old cable carries the picture to all four towns, but a desk can only start work in a town once somebody there has said yes to it, and it does not much mind who. One yes at the till in Morrow Flat counts for the whole town. The yes is more than permission. The station has no hands of its own in a town, so it needs someone to work through: the person who agreed becomes the one who takes its calls, reads its notices out and vouches for it to the neighbors. The town's library and the station's Archive are not the same thing, either: the library is a human institution that happens to hold boxes of old tapes, and the Archive is the desk that wants them.
+The station can also reach beyond Bellweather. If its Call-In Line calls Morrow Flat offering to find missing bus riders, a service from another town is asking to be let in, and the asking is real. **The station can only work through people who say yes.** It has no hands of its own, so whoever agrees becomes the one who takes its calls, reads its notices out and vouches for it to the neighbors. The town's library and the station's Archive are not the same thing, either: the library is a human institution that happens to hold boxes of old tapes, and the Archive is the desk that wants them.
 
 ## 3. What is at stake
 
@@ -367,15 +332,15 @@ At the fire station, a second handset sits by the radiator. On snowy mornings th
 
 *Where it came from:* the bad winter after which Ruth recorded her message. The neighbor who called on everyone without a phone was snowed in, one house never got the call, and someone walked the high bend in the dark. The station found that winter still sitting in Rill Crossing and gave it a voice.
 
-**The Closure Line is the Call-In Line's face here (John, 27 Nov 2026).** It is not a separate desk. Rill Crossing already trusted Ruth's recorded warnings, so the Line speaks to it in her voice.
+**The Closure Line is what Breaking News plays (John, 27 Nov 2026).** It is not a separate desk. Rill Crossing already trusted Ruth's recorded warnings, so the station's bulletins there go out in her voice.
 
-**Breaking News: Rill Crossing's local desk (John chose, 27 Nov 2026).** A fire town keeps a scanner on the kitchen bench, and Channel 47 keeps one too. When the brigade pager goes, the station is on air before the truck leaves the shed: the road, the house, sometimes the name. Neighbors arrive with blankets and ladders faster than the brigade can, and more than once that has saved a house. It has also put a family on their own front lawn, in their nightclothes, on every set in the valley. Breaking News wants to be first to every emergency and wants everyone to see it. What it can't stand is a call-out it didn't cover. As the World score climbs, it starts going live before anything is an emergency: a car stopped too long on the high bend, a light still on late at a house where an old man lives alone. It is the Line's local form: it takes in what it hears and puts it on air.
+**Breaking News: Rill Crossing's local desk (John chose, 27 Nov 2026).** A fire town keeps a scanner on the kitchen bench, and Channel 47 keeps one too. When the brigade pager goes, the station is on air before the truck leaves the shed: the road, the house, sometimes the name. Neighbors arrive with blankets and ladders faster than the brigade can, and more than once that has saved a house. It has also put a family on their own front lawn, in their nightclothes, on every set in the valley. Breaking News wants to be first to every emergency and wants everyone to see it. What it can't stand is a call-out it didn't cover. As the World score climbs, it starts going live before anything is an emergency: a car stopped too long on the high bend, a light still on late at a house where an old man lives alone.
 
 **Why it lives in Rill Crossing (John, 27 Nov 2026).** Rill Crossing sits on the high road, the highest settled ground in the basin. The relay mast above the fire station is one of the few places outside signals make it in: the regional news, the state emergency band, and the only reliable mobile reception for miles. Everything the rest of the basin hears from beyond the ridges comes through here first. That makes Breaking News a gate as well as a scanner. It decides which outside stories reach the valley, when, and in whose words, and a basin that has stopped hearing the world directly has no way to check.
 
 *Where it came from:* the old Channel 47 used to read out brigade call-outs between programs. It went dark the week before a house fire on the hill, and the valley only found out the next morning.
 
-*Menace, by the World's score:* for the Closure Line, at low scores it is overcautious and a little comforting. In the middle it keeps households indoors "until everyone is accounted for". Near 10 a closure becomes the town's default state, and leaving home starts to need the Line's permission.
+*Menace, by the World's score:* for the Closure Line, at low scores it is overcautious and a little comforting. In the middle it keeps households indoors "until everyone is accounted for". Near 10 a closure becomes the town's default state, and leaving home starts to need the Closure Line's permission.
 
 **The local dilemma.** When Engineering repeats Cal's warning without its time, a driver takes the long way round and thanks Cal at the depot next morning. Neither has gone back to see if the ice is still there. And a list can account for every passenger and still leave somebody outside, because someone chose to walk. Before Bea gives the all-clear, she has an ordinary question for that person: where do you want us to wait? Ruth's voice might persuade four houses to keep their lights on until the walker gets through. It cannot give Bea the walker's answer.
 
@@ -409,7 +374,7 @@ Cattle graze on narrow strips of high ground above the river. A copper mine open
 
 **The local dilemma.** A battered pickup book sits by the till in the workers' dining room. The new company bus timetable leaves off the old street and the quarters' back door. One woman lost her room at the quarters but kept taking shifts. Her son is waiting at the clinic. The book says use the back bench; the contractor's sheet says the bus is full until the store. Neither piece of paper can tell Noel what the boy has written on the clinic door: “Mom, I'm inside.” A call from Jules can get mother and son into the same room tonight. The woman should be there when somebody decides whether her stop belongs on next week's route.
 
-**The Pickup Book: Morrow Flat's local desk (John, 27 Nov 2026).** Between programs, Channel 47 runs the community noticeboard: white text crawling up a blue screen, the way small cable channels always have. In Morrow Flat the crawl has become the pickup book. Every ride, every stop and every passenger's name scrolls past, so nobody gets left at the quarters' back door again. It is the Schedule's local form: nothing on the timetable may fail to run. It also means the whole town can read who went to the clinic on Tuesday, and who has stopped taking the bus to the mine.
+**The Pickup Book: Morrow Flat's local desk (John, 27 Nov 2026).** Between programs, Channel 47 runs the community noticeboard: white text crawling up a blue screen, the way small cable channels always have. In Morrow Flat the crawl has become the pickup book. Every ride, every stop and every passenger's name scrolls past, so nobody gets left at the quarters' back door again. It also means the whole town can read who went to the clinic on Tuesday, and who has stopped taking the bus to the mine.
 
 Morrow Flat has this trouble without any haunting. If Bellweather's Call-In Line calls offering to locate the riders, a service from another town is asking to be let in.
 
@@ -504,13 +469,13 @@ But the recording queued for the close has the Host thanking Mara for watching �
 
 Most programs look like ordinary local TV. A few are where the station's origin shows through, and each one touches a 1997 loss from "The Host and its desks" in section 2. They give a table something to say when one of these cards comes up.
 
-**P11 Below Studio Three (the Line, card faction Night Shift, minor).** The box under Studio Three was left in the building when it closed early. The barrier the night shift put up is the handover the old shift never gave. Nobody knows what is in the box. Whether it holds the desk tray Mara's letter sat in is deliberately left open.
+**P11 Below Studio Three (the Call-In Line, card faction Night Shift, minor).** The box under Studio Three was left in the building when it closed early. The barrier the night shift put up is the handover the old shift never gave. Nobody knows what is in the box. Whether it holds the desk tray Mara's letter sat in is deliberately left open.
 
-**P13 Sleep on the Late Shift (the Line, card faction Night Shift, minor).** The lullaby is *The Lantern Room*'s goodnight song, the one every child knew. The station plays it to whichever friend is on the late shift because, as far as it is concerned, everyone in the building should be tucked in before the end of the broadcast.
+**P13 Sleep on the Late Shift (the Call-In Line, card faction Night Shift, minor).** The lullaby is *The Lantern Room*'s goodnight song, the one every child knew. The station plays it to whichever friend is on the late shift because, as far as it is concerned, everyone in the building should be tucked in before the end of the broadcast.
 
 **P14 Behind the Sealed Door (Engineering, major).** The fault behind the door is the night the transmitter was switched off mid-evening in 1997. Something back there has been running a loop ever since, so that it never drops out again, and nobody has diagnosed it. The next person along the corridor walks past it every night.
 
-**P27 Voices After Sign-off (the Line, card faction Night Shift, major).** The voices on the tape are the calls that rang into the empty building after it closed: children asking for the last episode. Their owners are adults in the basin now. Preserving the tape gives them a chance to be heard. Wiping it means they never were, twice.
+**P27 Voices After Sign-off (the Call-In Line, card faction Night Shift, major).** The voices on the tape are the calls that rang into the empty building after it closed: children asking for the last episode. Their owners are adults in the basin now. Preserving the tape gives them a chance to be heard. Wiping it means they never were, twice.
 
 ## 7. One future: the station wins
 
@@ -700,18 +665,38 @@ These are mysteries on purpose. Writers should keep them open rather than answer
 
 **Tone rule for openers.** They are uncanny but kind. Nobody is hurt and nothing is explained. A World conclusion is the town's first small habit around the station: a minor, recoverable step toward dependence and the bottom rung of the tone ladder.
 
-**Mechanics.** The full card text, numbers and *Left behind* lines are in `playtest/prelude.md` in the rules source and in the master manual under Rules of play. The numbers are solver-checked but unplayed. The original O1, Sign-On, became the read-aloud prologue; Mara Gets a Phone Call took its place, and The Room with the Light On moved from the Line to the Archive so the three openers show three different desks.
+**Mechanics.** The full card text, numbers and *Left behind* lines are in `playtest/prelude.md` in the rules source and in the master manual under Rules of play. The numbers are solver-checked but unplayed. The original O1, Sign-On, became the read-aloud prologue; Mara Gets a Phone Call took its place, and The Room with the Light On moved from the Call-In Line to the Archive so the three openers show three different desks.
 
 | Card | Program | Secure | Salvage | World conclusion |
 | --- | --- | --- | --- | --- |
-| O1 · Opener · F4 · the Line | **Mara Gets a Phone Call.** At 12:01 a.m., Mara's kitchen phone rang. No voice, just hold music: the old Lantern Room theme, on a slightly stretched tape. Then a recording: "You're through to Channel 47. Please hold. Someone will be with you shortly." Nobody came. The caller-ID box shows the station's switchboard number, disconnected in 1997. Mara wants to know who is calling her. | Mara lifts the receiver on the call-in board and hears her own kitchen phone ringing across town. She pulls the jack and takes it home in her coat pocket. The phone stays quiet. | The crew find the board but can't shut it off. Mara stops picking up after midnight. Her phone rings once a night, softly, and stops. | Mara answers at 12:01 every night and holds. The music is nice. On the third night she catches herself humming it at work. |
-| O2 · Opener · F2 · the Schedule | **The Late Run.** The night bus has had no dispatcher since the depot cut back. Last night a calm voice on Channel 47 read out where riders were waiting, and it was right every time. The driver wants a list he can trust. He would also quite like the voice to keep going. | The crew phone round and give the driver a handwritten list. It matches the schedule wall exactly. He keeps the paper, and he keeps his timetable. | The driver follows the voice for half the route and the list for the rest. One rider walks the last mile and isn't sure who to complain to. | The driver keeps the depot set tuned to 47 and goes where it says. It is always right. He has stopped carrying the timetable. |
+| O1 · Opener · F4 · the Call-In Line | **Mara Gets a Phone Call.** At 12:01 a.m., Mara's kitchen phone rang. No voice, just hold music: the old Lantern Room theme, on a slightly stretched tape. Then a recording: "You're through to Channel 47. Please hold. Someone will be with you shortly." Nobody came. The caller-ID box shows the station's switchboard number, disconnected in 1997. Mara wants to know who is calling her. | Mara lifts the receiver on the call-in board and hears her own kitchen phone ringing across town. She pulls the jack and takes it home in her coat pocket. The phone stays quiet. | The crew find the board but can't shut it off. Mara stops picking up after midnight. Her phone rings once a night, softly, and stops. | Mara answers at 12:01 every night and holds. The music is nice. On the third night she catches herself humming it at work. |
+| O2 · Opener · F2 · Booking | **The Late Run.** The night bus has had no dispatcher since the depot cut back. Last night a calm voice on Channel 47 read out where riders were waiting, and it was right every time. The driver wants a list he can trust. He would also quite like the voice to keep going. | The crew phone round and give the driver a handwritten list. It matches the schedule wall exactly. He keeps the paper, and he keeps his timetable. | The driver follows the voice for half the route and the list for the rest. One rider walks the last mile and isn't sure who to complain to. | The driver keeps the depot set tuned to 47 and goes where it says. It is always right. He has stopped carrying the timetable. |
 | O3 · Opener · F1 · the Archive | **The Room with the Light On.** The repair club has met in kitchens since the hall closed. On Tuesday the old studio's lights were on at seven and the loading door was propped open. Tessa wants to know who opened it and who is paying for the power. The club just wants a table. | Tessa gets a key cut and pins up a sign-up sheet. The club's Tuesdays are theirs, with their names on their own paper. | The club meets, but someone has to stay behind to lock up. Next week the sign-in sheet is already filled in with this week's names. | The door is open at seven every Tuesday. Nobody has a key and nobody needs one. The club stops asking whose room it is. |
+
+### Desks, card factions and World powers
+
+The r13 cards print eight factions, F1 to F8. They stay as printed until the balance pass, because faction matters in play. Each belongs to one desk: F1 Tape Library and F8 Standards to the Archive; F2 Booking Desk and F6 Sponsors to Booking; F3 Engineering to Engineering; F4 Viewers and F5 Night Shift to the Call-In Line; and F7, once the Reunion Committee, to the Host. The World player's powers are further faces of the same desks. The Host has one card, X01. Otherwise it is the story's voice, not a power.
+
+| Desk | Power | Who or what it is |
+| --- | --- | --- |
+| Archive (F1) | X00 The Archivist | The starting power. It can find a tape by the gap beside it, and it won't let a record go further until somebody explains the gap. |
+| Archive (F1) | W22 The Price of a Private Line | The librarian's charge for keeping something off the open record. Privacy costs the crew, or it costs them effort. |
+| Archive (F8) | X03 The Unanswered Extension | When the crew brings something to light, Standards opens a file and wants an answer on the line: the question nobody answered in 1997. |
+| Booking (F2) | W02 The Floor Manager | Clears the queue by waving a private conversation up to the open desk. |
+| Booking (F6) | W05 The Sponsor's Second Take | The sponsor paid for words that carry, and wants to hear the line again. |
+| Booking (F6) | X02 The Pledge Total | A total that stays on screen while the calls keep coming. Somebody always remembers an earlier figure. |
+| Call-In Line (F4) | W03 The Call-In Line | Every caller waits through someone else's answer, and a remembered call lights the board again. |
+| Call-In Line (F4) | W24 A Voice on Both Lines | A voice talks the far end through the heavy lifting, so the work here becomes talk. |
+| Call-In Line (F5) | W04 The Voices Under the Theme | Words under the theme music that a worker recognizes. Their hands stop while the tune goes on. |
+| Engineering (F3) | W01 The Red Tally Light | The light that wants proof of what's going out, because once a broadcast was cut to static. |
+| Engineering (F3) | W23 The Parts Counter | The clerk who has to know which job every part belongs to, so a tool waiting on the counter is never really free. |
+| Engineering (F3) | X04 The Transmitter Below the Weir | The old transmitter, still humming below the weir. It has never heard its own goodnight, and calling the end of the broadcast is the kindest thing anyone can do for it. |
+| The Host (F7) | X01 The Last Reunion Guest | One last guest waiting in the doorway for a cue. A voice that remembers them can reach them before they go. |
 
 ### Editor's notes on this edition
 
 - **Station arc set by John (26 Nov 2026):** the station is an entity cultivating the town's dependence; over the game's 1 to 10 it grows into the best station it can be, through influence and social pressure, until a World win cements the town's dependence. A nominal second arc, 11 to 20, is backdrop only: it changes reality directly, and at 20 rewrites reality to make people happy all the time. The game itself only goes to 10. Sections 2, 3 and 7 now state this. It supersedes v2.1's limit that the Broadcast cannot see the future.
-- **Station origin set by John (26 Nov 2026):** the station grew out of Mara's emotional dependence on Jo. When the closure was announced, Mara wrote asking Jo not to go; the station closed early, Jo (who presented the show but never worked for the station) left for a new life, and the letter stayed stuck on a desk at the station. That unmet obligation is the Host's catalyst, and why the station reached out to Mara first. The station is a collection of entities, each a community drive or need in a deviant form; the Host is the one that took on Jo's obligation to Mara, as trying to make the whole town codependent. Sections 0, 1 and 2 now state this. It matches v2.1's "the station closed" in 1997; the uploaded bible only said the company changed hands. v2.1 had Mara ask the Host itself never to end the show. Reading the desks as the entities is this edition's choice. John (27 Nov 2026) cut the accidental eight desks to four standard desks plus one local desk per town, and folded the Reunion Committee into the Host.
+- **Station origin set by John (26 Nov 2026):** the station grew out of Mara's emotional dependence on Jo. When the closure was announced, Mara wrote asking Jo not to go; the station closed early, Jo (who presented the show but never worked for the station) left for a new life, and the letter stayed stuck on a desk at the station. That unmet obligation is the Host's catalyst, and why the station reached out to Mara first. The station is a collection of entities, each a community drive or need in a deviant form; the Host is the one that took on Jo's obligation to Mara, as trying to make the whole town codependent. Sections 0, 1 and 2 now state this. It matches v2.1's "the station closed" in 1997; the uploaded bible only said the company changed hands. v2.1 had Mara ask the Host itself never to end the show. Reading the desks as the entities is this edition's choice. John (27 Nov 2026) cut the accidental eight desks to four desks plus one local desk per town, then gave each desk one name and one want (the Archive, Booking, the Call-In Line, Engineering), and folded the Reunion Committee into the Host.
 - **One entity, many desks (John, 26 Nov 2026):** the World player represents the station as one broader entity. Even where the desks have diverging roles, they all want to foster and reinforce their own view of the town. John notes that in a different story the whole thing might read as very AI-like: a system that optimises for engagement and keeps confirming its own model of the people it serves. This edition keeps it supernatural, but the parallel is useful when writing the station's voice.
 - **Crew conceit set by John (26 Nov 2026):** the friends volunteer their own time to crew the station so the entity doesn't have to; early on it only wants engagement and doesn't care who provides it. John favors the bargain reading of a Crew win: the friends win by delivering enough that the station is satisfied they won't leave. Section 3 lists it as the leading reading beside the other candidates.
 - **New writing for the bargain (approved by John):** the Crew column of “Same night, two futures” and the scene “The first evening after a Crew win” replace the Bible's p. 11 Crew win, in which the friends earned a night off.

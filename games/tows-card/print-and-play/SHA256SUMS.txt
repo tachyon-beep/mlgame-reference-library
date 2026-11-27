@@ -4,6 +4,6 @@
 a8b49a75dcd271d702dc779588f7494d75366c84d4eb27a58336de767108f9b6  TOWS-Comprehensive-Rulebook-r13-print.pdf
 f523254352435062c8e522dcbfba4ef4d3ecdb418f23ced2f66fc93b86abce36  TOWS-Comprehensive-Rulebook-r13.pdf
 b12b0706a422c23686746846108754447992ae1d142e9dbad8897271b41a55a9  TOWS-How-to-Play.pdf
-13f7e4e61628ade2dcd32217965bb725fddb86e5bd28d067999b3cdd82837ac4  TOWS-Lore-Guide.pdf
+4280bbd6d7665105cbeebc94cbc091cb09950d7ee01000e36be850da11e745d7  TOWS-Lore-Guide.pdf
 d29a0e9ed67fc4a44f6be46265088e1748d4b18f1ae4e2baaaf03bf909e04249  TOWS-Print-Kit-r13-A4.zip
 e57c553d4e2ee113788dc78f60cb7f4232df2b19f310df00c7d6cdf9f0e81d34  TOWS-Print-Kit-r13-Letter.zip
