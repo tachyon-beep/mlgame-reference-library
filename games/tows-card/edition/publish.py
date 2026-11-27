@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Publish the Bellweather art library, World Guide and print kits."""
+"""Publish the Bellweather art library, Lore Guide and print kits."""
 from pathlib import Path
 import re
 import shutil
@@ -84,7 +84,8 @@ def previews(manual=None):
         sheet.save(kit.OUT / "illustrated-rules-preview.jpg", quality=89)
 
 
-WORLD_GUIDE = "The-One-Who-Stayed-World-Guide.pdf"
+LORE_GUIDE = "TOWS-Lore-Guide.pdf"
+RETIRED = ("The-One-Who-Stayed-Expanded-Concept-Bible.pdf", "The-One-Who-Stayed-World-Guide.pdf")
 
 
 def publish():
@@ -92,12 +93,13 @@ def publish():
     with TemporaryDirectory() as directory:
         work = Path(directory)
         art_library(work)
-    # The World Guide replaces the retired concept bible. Its PDF is typeset from
-    # world-guide/world-guide.md outside this pipeline and committed beside it.
-    shutil.copyfile(kit.HERE / "world-guide" / WORLD_GUIDE, kit.OUT / WORLD_GUIDE)
+    # The Lore Guide is a lead document beside the rulebook. Its PDF is typeset from
+    # lore-guide/lore-guide.md outside this pipeline and committed beside it.
+    shutil.copyfile(kit.HERE / "lore-guide" / LORE_GUIDE, kit.OUT / LORE_GUIDE)
     # The kit folder persists between builds, and the release copies every PDF in
-    # it, so remove the retired book rather than publish both.
-    (kit.OUT / "The-One-Who-Stayed-Expanded-Concept-Bible.pdf").unlink(missing_ok=True)
+    # it, so remove books published under earlier names.
+    for name in RETIRED:
+        (kit.OUT / name).unlink(missing_ok=True)
     subprocess.run([sys.executable, "-B", str(kit.HERE / "build_kit.py")], check=True)
 
 
