@@ -1,290 +1,341 @@
 # Main Street: a TOWS skin for the skirmish engine
 
-**Design-sprint mock-up · 28 November 2026 · working title.** A first playable sketch of *The One Who Stayed* on the skirmish engine. Nothing here changes a rule, a number or a table. It is a naming and meaning layer over the Skirmish text edition, in the same way `ENGINE-TERMS.md` is for the card engine.
+**Design mock-up, second pass · 28 November 2026 · working title.** A playable sketch of the setting of *The One Who Stayed* on the skirmish engine. Nothing here changes a rule, a number or a table. It is a naming, meaning and presentation layer over the Skirmish text edition.
+
+This pass was drafted by three agents and checked by two reviewers, one against the engine text and one against TOWS tone and canon. The first pass had real errors in both. They are corrected here and listed under *What changed in this pass*.
 
 ## The brief
 
-Main Street shares a setting with the TOWS card game and nothing else. It borrows the Basin, its people and a few words. It proposes no change to the card game, its rules or its books, and no result here feeds anything there.
-
-1. **Every rule maps, including combat.** No mechanic is dropped, softened or replaced. A person who knows the skirmish rules can play this with the Skirmish book open and a one-page term sheet.
-2. **Reinterpret as often as possible.** A shot, a blade, armour, a wound and a rout all still happen, with the same dice, but none of them is violence in the fiction.
+1. **Every rule maps, including combat.** No mechanic is dropped, softened or replaced.
+2. **Reinterpret as often as possible.** The dice are the same. None of it is violence in the fiction.
 3. **Invariants are fixed; presentation is free.** What a state does can't change. What it is called, how it is drawn and where a piece is shown can.
-4. **Don't settle for "a gang fight on Main Street".** If a reading only works by pretending, it is listed under *Where it strains*.
+4. **Don't settle for "a gang fight on Main Street".** Where a reading only works by pretending, it is listed under *Where it strains*.
 
-This supersedes one line of the earlier concept note, which allowed a world to leave mechanics unused or change how a game is won. Under this brief it may not.
+Main Street shares a setting with the TOWS card game and nothing else. It proposes no change to the card game or its books, and no result here feeds anything there. Named friends on a roster are examples. What happens to them in a season is that table's story, not canon.
 
 ## First half: fitting the concept to the engine
 
-The engine cannot change, so TOWS has to. This is what the concept gains and gives up to fit. The second half, renaming terms and pieces, is everything after this section.
+The engine cannot change, so the concept has to.
 
 **Extended**
 
-- **The station gets people on the street.** In the card game the station is one opposing seat. Here each desk fields a Circle of townspeople who do things for it. That is already canon (the woman at the TV shop), but now there are six of them walking about with ratings.
-- **The Crew can press back.** In the card game the crew answer programs. Here they have the same Lines, the same Words and the same sign-up sheet as the other side.
-- **One street, one evening.** The card game works at the level of a schedule. This works at the level of who is standing where at twenty to eight.
-- **A season of evenings.** Rosters, Goodwill, Regular Things and Standing Commitments give TOWS a campaign it doesn't otherwise have.
-- **Desks against each other.** Legal here, and consistent with desks being separate drives.
+- **The town's circles get a street.** The six rosters are six usual circles in the Basin. The Crew is one of them.
+- **Everyone has the same tools.** Every Circle can press, be pressed, and put a name down. That includes the Crew.
+- **One street, one evening,** and then **a season of evenings**: rosters, Goodwill, Mainstays and What's Expected.
 
 **Trimmed**
 
-- **The station itself is offstage.** No Host, no ghosts, no schedule, no World track on the board. The station appears only as what its people say ("It was on 47"), what is in the window, and what a desk holds between games.
-- **The asymmetry.** Crew against World becomes Circle against Circle with identical rules. The difference between the sides is roster and flavor only.
-- **The endings.** World 10 and the Crew's canon win don't happen in an evening. They are echoed (Goes Around You, the one who stayed) and not played.
-- **Neutral townspeople.** Anyone on the board belongs to a side. The unaligned town is trimmed to the patrol procedure.
-- **Anything supernatural.** Nothing here needs the station to do more than be believed.
+- **The station is never a side.** It has no roster, no piece and no card of its own. It is the Window, where people at zero end up, and a heading on a campaign sheet.
+- **The asymmetry.** Circle against Circle, identical rules.
+- **The endings.** World 10 and the Crew's canon win are not played here.
+- **Anything supernatural.** Nothing needs the station to do more than be believed.
 
-**Does TOWS need literal combat to fit? No.** Every combat rule has a reading as speech, pressure, attention or leaving, and the full sequence runs in the sample round below without a blow being struck. The closest calls are the finishing action and captives, and both read more uncomfortably as paperwork and favors than they would as violence.
+**Does TOWS need literal combat to fit? No.** Every combat rule has a reading as speech, pressure, attention or leaving.
+
+## Working back from the end
+
+The engine's endings are fixed. Every encounter stops when a side has nobody left on the board. What decides the winner varies by encounter, and the readings have to follow the print:
+
+| Encounter | Fixed rule | What it means |
+|---|---|---|
+| Open presence | The side with any unit left wins, even an incapacitated one (`m.presence_end`, `m.presence_result`). | **The one who stayed.** You can hold the evening with one person left who is only nodding along. That win should sit badly. |
+| Commander meeting | The last side wins only if its commander is on the board and not incapacitated; otherwise everyone draws (`m.conference_result`). | If your Lead has been Talked Around, nobody has Saturday. |
+| Defended marker | Incapacitated units count for ending but not for winning; the marker's state decides (`m.relic_end`). | A room of people who are only nodding belongs to nobody. |
+| Container collection | More secured containers wins (`m.container_victory`). | Count the boxes in each car. |
+
+So the game is about **staying**, not removing. Four fixed rules carry that:
+
+- **Wound reserve is Room:** how much of tonight you have left in you. Every Line is a reason to leave.
+- **An incapacitated unit is still present.** Someone Talked Around is still standing there. A friend within 1 inch, upright and not in conversation, adds a die to their recovery (`m.recovery_assist`). Looking after your own people matters as much as pressing theirs.
+- **The finishing action removes an incapacitated unit, adjacent, for one slot, with no roll** (`m.finish_injured`). **Put Their Name Down** is the only act that takes a person off the street on purpose. It is small, close and chosen.
+- **Collective morale ends most evenings.** Once a side fails (D6 plus its people down, over its starting size), the failure lasts the game and every unit tests Nerve at the start of each round or goes home (`m.side_morale_test`, `m.flight_checks`). A Lead who passes holds friends within 12 inches.
+
+In a campaign a side may **call it**: elect to fail a morale test that is due, which needs someone already down, and then declare a whole-side departure as a later round opens (`m.withdraw_elect_failure`, `m.withdraw_declare`). Anyone still in conversation tests Footing and is left behind Talked Around on a failure. It usually costs Standing and often hands over the result. Staying has a price and so does leaving.
+
+## Showing zero: the Window
+
+A removed piece only has to stop counting. So nobody vanishes.
+
+- **A piece removed as a casualty goes to the Window.** They are outside the TV shop with the others, watching what's on. They are fine. They are not coming back tonight.
+- **A piece that fled went home.** That is a different thing and is shown differently: the piece simply leaves.
+
+On a table the Window is a marked spot at the board edge where the TV shop front meets it, outside the playable area. On screen a piece can stay where it stopped, faded and turned toward the shop, with no collision and no targeting.
+
+| Engine state | Counts as present | Looks like |
+|---|---|---|
+| Suppressed | Yes | **On the Spot.** Stopped, everyone looking. |
+| Incapacitated | Yes | **Talked Around.** Nodding along. May still Think Better of It. |
+| Removed as a casualty | No | **At the Window.** |
+| Fled | No | **Went home.** |
+
+## Where 47 comes from
+
+The first pass claimed the Window crowd grows whoever wins. That was asserted, not shown, and most people who leave an evening just go home. What the rules do support is narrower and better. The station turns up in five places, and in each the fixed rule already says what it is for:
+
+1. **Nobody Around.** In the container encounter a unit that activates with no unit of either side within 8 inches rolls a D6: on 2–3 it does nothing, on 4–5 it gets one action, and on a 1 it takes a hard hit that can remove it (`m.isolation_event`). Company of any kind, even the other Circle's, keeps you off the Window.
+2. **People outside every circle have nobody at their elbow.** In the crowd encounter a bystander at zero is removed with no injury roll and no recovery.
+3. **The side that is behind gets a different listing.** A Circle far enough behind on roster value may swap two card draws for one from the compensation deck (`m.compensation_draw`).
+4. **A desk is a heading, not a team.** See *What a desk is*.
+5. **If nobody goes to see them, they stop coming around.** An unpaid critical result removes the person for good (`m.injury_critical_care`).
+
+Every evening leaves some people at the Window, from every Circle. That is as much as should be claimed.
 
 ## Second half: rewiring terms and pieces
 
 ### The one idea that carries the rest
 
-
 **An attack is something said to someone that they now have to answer.**
 
-In a small town you can't un-hear a request made in front of people. That single reading turns the whole attack sequence into ordinary social pressure without touching a die:
+| Step in the rules | In Main Street |
+|---|---|
+| Declare a ranged attack | **Speak Up.** Say a Line to someone across the street. |
+| Hit roll, with range and cover | **Does it land?** Close is surer. Someone half turned away can pretend they didn't hear. |
+| Suppression on any ranged hit, wound or not (`m.shot_pin`) | **On the Spot.** Everyone looked. You stop what you were doing. |
+| Strength against resistance | **Pull against Backbone.** |
+| Protection check, less penetration | **A Reason.** "I've got work in the morning." Penetration is a Line that already thought of that. |
+| Damage against wound reserve | **Room** drops. |
+| Injury die: two minor faces, three severe, one removal | **Small Yes**, **Talked Around**, or **the Window**. |
+| Supply die and supply check | **Wears Thin.** People have heard that one. |
 
-| Step in the rules | Rule | In Main Street |
-|---|---|---|
-| Declare a ranged attack | Pick an item, a profile and a visible target | **Call Out.** Say a Line to someone across the street. |
-| Hit roll, with range and cover modifiers | D6 against ranged accuracy | **Does it land?** Close is surer. Someone half turned away or behind a counter can pretend they didn't hear. |
-| Suppression on a hit | An upright, free target goes prone | **On the Spot.** Everyone looked. You stop what you were doing. |
-| Strength against resistance | D6 wound check | **Pull against Backbone.** How hard this is to refuse, against how stubborn you are. |
-| Protection check, less penetration | D6 save | **A Reason.** "I've got work in the morning." Penetration is a Line that already thought of that. |
-| Damage against wound reserve | Reserve drops | **Room.** How much of tonight you have left in you. |
-| Injury die at zero reserve | Two minor faces, three severe, one removal | **Small Yes**, **Talked Round**, or **out of the evening** (see *Showing zero*). |
-| Supply die and supply check | The item can deplete | **Wears Thin.** Say the same Line too often and people have heard it. |
+Three rules that land almost too well:
 
-Three rules land almost too well and are worth pointing at:
+- **A minor injury lowers resistance by one, and zero resistance removes the unit** (`m.recovery_outcome`). A Small Yes makes the next one easier. That is the foot in the door, already printed.
+- **A profile that skips the reserve.** It tests a D6 against Backbone and allows a Reason, then goes to the injury die without touching Room (`m.profile_reserve_bypassing_injury`). That is a Line that comes **Through a Friend**: "I ran into your sister."
+- **You cannot move within one inch of an enemy unless you end in contact.** You **Can't Just Walk Past** someone you know.
 
-- **A minor injury lowers resistance by one, and zero resistance removes the unit.** A Small Yes makes the next one easier, and enough small yeses is the whole thing. That is the foot in the door, already printed in the rules.
-- **A profile that bypasses the reserve and goes straight to the injury die.** The Line that **Goes Around You**: they asked your mother instead. In TOWS canon that is exactly how the World wins.
-- **You cannot move within one inch of an enemy unless you end in contact.** In Bellweather you **Can't Just Walk Past** someone you know.
+### Space and bodies
 
-Both sides use the same rules, so the reading has to work in both directions. When the station's people press a friend, the friend is talked round to going along. When the crew press a neighbour who is running the station's errand, the neighbour is talked round to going home. Same dice, same states, and nobody is hurt either way.
-
-## Working back from the end
-
-The engine's ending is fixed: an evening is over when one side has nobody left on the board, and most people leave after running out of wound reserve. So the design question is not how to avoid that ending. It is what that ending has to mean for the game before it to be worth playing.
-
-**The side that wins is the side that is still there.** The last piece on the board is, literally, the one who stayed.
-
-That turns the whole game from removing people into **staying**, and it is the game TOWS is already about. The station is the town's need for someone to show up. If the Crew are out on the street all evening, the evening is theirs and the station has no reason to fill it. If they have all gone home or gone along by the end, the station had the evening. Nobody was beaten. One side just wasn't there any more.
-
-Read backwards from that, the existing rules line up without any change:
-
-| Fixed rule | What it has to mean | Why that makes a good game |
-|---|---|---|
-| Wound reserve reaches zero | **Room** is how much of tonight you have left in you. | Every Line is a reason to leave, not a blow. Pressure is cumulative and ordinary. |
-| An incapacitated unit still counts as present | Someone Talked Round is still standing there. You haven't lost them until they walk off. | Protecting and recovering your own people matters as much as pressing theirs. A side can hold the evening with one person left who is only nodding along, which is a win that should sit badly. |
-| The finishing action removes an incapacitated unit, adjacent, for one slot | **Put Their Name Down** is the only act that takes a person off the street on purpose. | The decisive move in the game is small, close and administrative. That is where the unease lives, and the player has to choose to do it. |
-| Collective morale, then individual flight on composure | Past a point, people **Call It a Night** on their own. | Most evenings end because one side's people drift home, not because they were all talked round. Nerve and staying close to friends decide games. |
-| A side may elect to fail its morale test or declare a whole-side withdrawal | You can **call it yourselves**. | In a campaign this is the central choice: stay and risk Standing Commitments for your people, or go home and give up the evening. Staying has a price, and the one who stays pays it. |
-| Only a side left alone on the field checks for a captive | Whoever holds the street at the end may find one of the others **Helping Out** next week. | Losing an evening has a tail, and it falls on a person, not a score. |
-| Minor results lower resistance; zero resistance removes | Each Small Yes makes leaving easier. | Attrition tells a story about one person across an evening, and across a campaign. |
-
-This also answers who the Crew are when they win. They do not drive the station's people off. They outlast them, night after night, which is the canon ending: the need doesn't go away, so they have to keep showing up.
-
-## Showing zero: nobody leaves the picture
-
-A removed piece does not have to vanish. The rules only need it to stop counting: it can't act, be targeted, block a sightline, block a path or count as present. How it looks is free. So removed pieces stay in the scene, visibly unable to take part.
-
-- **One of the Crew's people, removed, goes to the Window.** They are standing with the others outside the TV shop, watching what's on. They are fine. They are just not coming back tonight.
-- **One of a desk's people, removed, goes to the Bench.** They have sat down with a coffee and are a neighbour again, off the errand for the evening.
-
-On a table, the Window and the Bench are two marked spots at the board edge, outside the playable area, so nothing about measuring or sightlines changes. On screen, the piece can stay where it stopped, drawn faded and turned toward the window, with no collision and no targeting.
-
-This sharpens the three states the engine already separates:
-
-| Engine state | Counts as present | Looks like |
-|---|---|---|
-| Suppressed | Yes | **On the Spot.** Stopped, everyone looking. |
-| Incapacitated | Yes | **Talked Round.** Nodding along, can still have Second Thoughts. |
-| Removed | No | **At the Window** or **on the Bench.** Still there, not taking part. |
-
-The ending reads better for it. An evening ends with the street still full: a crowd at the window, a row on the bench, and one side's people still on their feet. The side that wins is the side with someone still up and about. It also eases the worry about the Crew's finishing move. For them it is **Sit Them Down**: get a neighbour a coffee and off the errand. For a desk it stays **Put Their Name Down.** Same rule, and the difference between the two is the game's point of view.
-
-## Space and bodies
-
-The board is a literal street. People really walk it, climb porch steps and need a door opened. What changes is what the acts on it mean.
+The board is a literal street. What changes is what the acts on it mean.
 
 | Rule family | In Main Street |
 |---|---|
-| Measured movement, paths, terrain costs | Walking. Unchanged. |
 | Facing and vision arc | **Attention.** You can only speak to someone you are looking at. |
-| Visibility and cover grade, assessed per observer and target | **Who can see this.** Open, half turned away, or out of sight. It is directional, so you can be watched without knowing. |
-| Elevation | **How public the spot is.** A stoop, a loading dock, the bandstand, the flatbed doing the live remote. Higher sees more and is seen by more. |
-| Falls, gaps, hazardous crossings, reflex checks | **A climbdown.** You lose your footing in front of people. The hit it deals costs Room like any other. |
-| Engagement in base contact | **In Conversation.** Neither of you can speak to anyone else until it ends. |
-| Charge (two slots, extra D3 inches, free fight) | **Walk Right Up** and start talking. |
-| Contact attacks, reaction attacks, assists and interference | **Have a Word.** They answer back. A friend at your shoulder helps; theirs gets in the way. |
-| Withdraw from contact, with the opponent's reply | **Excuse Yourself.** They get a parting remark. |
-| Aim | **Catch Their Eye** first. |
-| Take cover | **Look Busy.** |
-| Reload | **Rephrase.** Find another way to put it. |
-| Stand from suppression; crawl; fire while suppressed at −2 | **Collect Yourself**; shuffle off; or mumble something back. |
-| Finish an incapacitated opponent within one inch | **Put Their Name Down** (a desk) or **Sit Them Down** (the Crew). |
-| Doors, locks, access points, forcing | **Someone's place.** You need to be let in, know who has the key, or barge in. |
-| Darkness, exposure when a unit attacks | **After Hours.** Nobody notices you until you speak up. |
-| Circular area marker | Said **to the whole group**. Everyone under it has to answer. |
-| Tapered template | Said **down the line** at the counter. Friends in the queue hear it too, as the rule requires. |
-| Sight-blocking cloud | **A commotion.** A truck parks, a crowd gathers. |
+| Visibility and cover, per observer and target | **Who can see this.** It is directional, so you can be watched without knowing. |
+| Elevation | **How public the spot is.** A stoop, the library steps, the old ferry landing. |
+| Falls, gaps, reflex checks | **Lost your footing in front of people.** The hit costs Room like any other. |
+| Engagement | **In Conversation.** Neither of you can speak to anyone else until it ends. |
+| Charge: two slots, extra D3 inches, a free fight with one extra die (`m.contact_dice`) | **Walk Right Up** and start talking. |
+| Contact attacks, replies, assists, interference | **Have a Word.** They answer back. A friend at your shoulder helps. |
+| Withdraw from contact | **Excuse Yourself.** They get a parting remark. |
+| Aim · Take cover · Reload | **Catch Their Eye** · **Look Busy** · **Rephrase** |
+| Stand from suppression | **Collect Yourself** |
+| Finish an incapacitated opponent | **Put Their Name Down** |
+| Doors, locks, access points | **Someone's place.** You need to be let in. |
+| Darkness | **After Hours.** Nobody notices you until you speak up. |
+| Circular area marker · tapered template | Said **to the group** · said **down the line** at a counter. Friends in line hear it too, as the rule requires. |
 
-## Conditions and special properties
+### Conditions and properties
 
 | Rule | In Main Street |
 |---|---|
-| Suppressed | **On the Spot** |
-| Incapacitated (prone, still on the board) | **Talked Round.** Still standing there, nodding. |
-| Removal as a casualty | **At the Window** (Crew) or **on the Bench** (a desk's people). Still in the scene, out of the game. |
-| End-of-round recovery, with one assistant and a choice of dice | **Second Thoughts.** A friend at your elbow gives you a better chance. A minor result puts you back On the Spot with one less Backbone. |
-| Panic after a nearby casualty; compulsory cover move | **Rattled.** You saw someone near you give in and you head for somewhere private. |
-| Rally, +1 per steady friend within 3 inches | **Steadied.** |
-| Collective morale test, then individual flight checks | **Calling It a Night.** Once enough of your people are down, the rest start drifting home. |
+| End-of-round recovery | **Thinks Better of It** |
+| Panic, with its immediate cover move (`m.panic_trigger`); rally | **Rattled**, and heads straight for somewhere private; **Steadied** |
+| Collective morale and flight | **Calling It a Night** |
 | Command group activation | **"Come on, you two."** |
-| Burning condition (erratic movement until cleared) | **Flustered** |
-| Sensory disruption | **Lost the Thread** |
-| Direct-condition gas | **A Rumor.** It hangs in the air and tests Backbone without anyone saying it to your face. |
-| Binding hit | **Roped In.** Handed the other end of the banner. |
-| Displacement on impact | **Steered Aside** |
-| Variable hits | **And Another Thing** |
-| Silent attack; quiet attachment | **Said Quietly.** It doesn't carry, so it doesn't raise the alarm. |
-| Cumbersome heavy items | **Needs Setting Up.** A Listing in the window, a sign-up table. |
-| Rated abilities, resolve check, counter, risk on extreme doubles | **"It was on 47."** Quoting the broadcast. It works if they believe it, they can say they missed that one, and on a bad roll the seam shows. |
-| Protection items | **Reasons** |
-| Contact items | **History.** "I taught you in third grade." |
-| Supply cache | **Someone who'll back you up** |
+| Burning · sensory disruption | **Flustered** · **Lost the Thread** |
+| Direct-condition gas | **A Rumor.** It hangs in the air. |
+| Binding · displacement · variable hits | **Roped In** · **Steered Aside** · **And Another Thing** |
+| Silent attack | **Said Quietly.** It doesn't raise the alarm. |
+| Cumbersome items | **Needs Setting Up** |
+| Rated abilities | **"It was on 47."** Tested on Will. Only someone else who quotes the broadcast can contradict it (`m.ability_react`). On extreme doubles the seam shows. |
+| Protection · contact items · supply cache | **Reasons** · **History** · **someone who'll back you up** |
 
-## The twelve ratings
+### The twelve traits
 
-Movement **Pace** · Contact accuracy **Close** · Ranged accuracy **Carry** · Strength **Pull** · Resistance **Backbone** · Wound reserve **Room** · Reflex **Footing** · Attack count **Say** · Command **Lead** · Composure **Nerve** · Resolve **Will** · Reasoning **Sense**
+Movement **Pace** · Contact accuracy **Close** · Ranged accuracy **Carry** · Strength **Pull** · Resistance **Backbone** · Wound reserve **Room** · Reflex **Footing** · Attack count **Say** · Command **Clout** · Composure **Nerve** · Resolve **Will** · Reasoning **Sense**
 
-## Sides, rosters and the long game
+## Who the sides are: six circles
 
-A side is a **Circle**: a commander (**Lead**), deputies (**Seconds**), line members (**Regulars**) and trainees (**Tagalongs**).
+The lore says what is scarce in the Basin is somebody outside your usual circle. So a side is a **Circle**, a usual circle, and each wants something different from the town tonight. None of them is wrong to want it. Roles are **Lead**, **Second**, **Regular** and **Tagalong**. A Tagalong is usually the newest or most peripheral adult, not a child.
 
-The engine has six ordinary roster lists. TOWS has a crew and five station desks with people in the community. So: **the Crew** plus **Archive, Booking, the Call-In Line, Engineering and the Local Desk**. The Host gets no roster, because the only person it has ever had is Mara, and she is on the Crew. A desk's Circle is made of townspeople who do things for it, not station staff. Desks pull in different directions, so desk against desk is a legitimate game.
+The six ordinary lists differ in trait edges, open skill groups, the free Reason and list-only items. Each Circle below is chosen to fit what its list really does. About sixty of these numbers were checked against the engine text.
 
-| Campaign family | In Main Street |
+| List | Circle | Wants | What the numbers say | A signature item |
+|---|---|---|---|---|
+| A | **The Crew.** The friends and whoever they Called In. | A table of their own. | Cheapest list. Best Clout at the top. No Concealment or Ranged skills: they walk up and say it. Their own cards bring late arrivals and let them pass a Calling It a Night test. The list built to stay. | "You Don't Have To" · Reference Automatic Firearm 1 · 8″/24″, +1/0, Pull 3, supply 5+ |
+| B | **The library volunteers.** They keep the one heated room open. | A seat filled. | Concealment for every role and the weakest Clout of the six. Nobody is in charge and nobody raises their voice. Steady Nerve. | "I Ran Into Your Sister" · Reference Rifle 3 · Said Quietly, Through a Friend |
+| C | **A Canal Street family.** Related to half the street. | A thing kept in the family. | Mobility for every role, Footing 2+, Say 3 at the head of the table. Always In Conversation. Worst Nerve: when one gives in, the rest scatter. | What People Are Saying · Reference Thrown Item 9 · a Rumor that leaves you Rattled |
+| D | **The early shift.** From the warehouse across the water. | A shift covered. | Pace 4″, Pull 4, Backbone 4, the best Nerve in the game. Hard to refuse and hard to move. Weak Will: they have been up since four and don't have it in them to check what they heard. | "Make Room" · contact item, Pull +1, Steered Aside |
+| E | **The co-op counter.** Over from Alder Landing for the evening. | A debt acknowledged. | Logistics, good Clout all the way down, a Lead with Room 3, a 5+ Reason for everyone but the Tagalong. They stay put and you come to them. | "While You're Here" · 6″/18″, +2/0, Pull 5, pulls you closer |
+| F | **The Wednesday supper.** Whoever sets up and washes up. | A dish brought. | They don't hurry and don't have to: everyone hears them (Carry 2+). The best Sense. Everyone has a Reason. | "We'll See You All Wednesday" · 16″/32″, Pull 2, to the group 5″ across, then a D6 each: 4+ is a Small Yes |
+
+One design point follows from putting the Crew among the six. Their Line is true. The people it frees still need somewhere to be.
+
+### Two starter Circles
+
+The repository's two issued starter teams, renamed. Traits, items, skills and the 460-credit total are untouched.
+
+**The Crew** (Sample Faction 1, list A)
+
+| Role | Who | Traits | Has |
+|---|---|---|---|
+| Lead | One of the six | 5″ 3+ 4+ 3 3 2 4+ 2 4+ 6+ 5+ 6+ | "You Don't Have To", "Got a Second?", a Reason, knows who's out late · *Come on, you three* |
+| Second | Another of the six | 5″ 4+ 3+ 3 3 2 4+ 2 5+ 6+ 7+ 7+ | "You Don't Have To", "Got a Second?", a Reason · *Backs you up* |
+| Regular ×3 | A coworker, an uncle, a neighbor | 5″ 4+ 4+ 3 3 1 4+ 1 7+ 7+ 7+ 7+ | "You Don't Have To", a Reason (one also has "Got a Second?") |
+| Tagalong | A brother-in-law | 6″ 5+ 5+ 3 3 1 3+ 1 8+ 8+ 8+ 9+ | "Got a Second?" |
+
+**The library volunteers** (Sample Faction 2, list B)
+
+| Role | Who | Traits | Has |
+|---|---|---|---|
+| Lead | Has the key to the heated room | 5″ 3+ 3+ 3 3 2 3+ 2 6+ 6+ 5+ 6+ | "We Saved You a Seat", a Reason · *Up the steps without slowing* |
+| Second | On the returns desk | 5″ 3+ 3+ 3 3 2 4+ 2 7+ 6+ 6+ 6+ | "We Saved You a Seat", a Reason · *Finds you behind the counter* |
+| Regular ×3 | Neighbors doing a shift | 5″ 4+ 4+ 3 3 1 4+ 1 7+ 6+ 7+ 7+ | "We Saved You a Seat", a Reason |
+| Tagalong | New in town, came to help | 6″ 5+ 5+ 3 3 1 3+ 1 9+ 7+ 8+ 8+ | "Got a Second?" |
+
+"We Saved You a Seat" is Reference Automatic Firearm 2 (8″/24″, +1/0, Pull 3, supply 4+). "Got a Second?" is Reference Sidearm 1 (6″/12″, +2/0, Pull 3, supply 4+, one use face to face). A Reason is light protective armour (6+, or 5+ against something said to the group).
+
+### What a desk is
+
+**A desk is a heading on a Circle's campaign sheet.** It is the name players give to things the rules already record, once a Circle has started taking calls.
+
+| Existing mechanic | Under the heading |
 |---|---|
-| Holdings and their income | **Regular Things.** The Thursday potluck, the co-op noticeboard, the hall calendar. |
-| Currency | **Goodwill** |
-| Standing score | **Standing** |
-| Experience and advances | **Getting Known** |
-| Lasting injury results | **Standing Commitments.** What you are now expected at. |
-| Injury absence | **Busy That Night** |
-| Captives, rescue encounters, ransom and release | **Helping Out** at theirs, until your friends go and get you or it is talked over. |
-| Permanent removal from the roster | **Doesn't Come Round Anymore** |
-| Critical care | **A Long Talk** |
-| Market visits and rare items | **Asking Around** |
-| Hiring and recruiting | **Ask** and **Call In**, as in the card game |
-| Tactical cards | **Tonight** cards |
-| Patrol procedure, where a roll-off decides who moves each patrol unit | **Usual Rounds.** People going about their evening, and neither player fully decides where they wander. |
-| Detection, local alert, alarm | **Noticed**, then **Word Gets Round** |
-| Objective containers, locks, contents and hazards | **Boxes.** Tapes, the sign-up sheet, a casserole dish. Sometimes it isn't what was promised. |
-| Open-board elimination result | **The one who stayed.** Whoever is still out there has the evening. |
+| Holdings (**Mainstays**) | A Mainstay a Circle holds is one that now gets listed. A holding that buys and sells opening priority reads as Booking. One that pays for names deleted from a roster reads as the Archive, and is a heavy beat to keep rare. Scaled donations read as the Call-In Line. Switching off the lighting reads as Engineering. |
+| Tactical cards (**Tonight cards**) | What was on 47 before you left the house. |
+| Rated abilities | "It was on 47." |
+| Hired units (**Ask**) | Someone outside your circle who came because it was listed. One evening only (`m.hire_contract_duration`). |
 
-The *Shogun* feel comes from Usual Rounds. The rules already say that before the alarm, defenders drift under shared control and only notice what comes near. No neutral townspeople need adding.
-
-## Who the sides are (open)
-
-The mock-up above assumes the Crew against a desk's people. John has pointed out that it needn't be, and that the plain alternative (the town fights among itself while a strange TV story happens nearby) isn't satisfying either. Three framings, all legal on the unchanged engine:
-
-1. **Crew against a desk.** The obvious fit, and what the starter Circles show. Its weakness is that it makes the station a team with a jersey, which TOWS otherwise avoids.
-2. **The town against itself, with the station as backdrop.** Six rosters are six local circles and the TV is set dressing. The two halves never touch, so the setting is doing no work.
-3. **The town against itself, with the station as where everyone ends up (recommended to try next).** The six rosters are the town's own circles: the hall committee, the boosters, the co-op regulars, a church group, a family, and the Crew as one circle among them. Each wants the town at its thing tonight. The station is never a side. It is the Window. Every piece that reaches zero, from any Circle, ends the evening standing outside the TV shop, so whoever wins, the crowd at the window is bigger than when the evening began. A desk is then not a roster but whoever a Circle has been taking calls from, which is campaign flavor (holdings, Tonight cards, "It was on 47").
-
-Framing 3 makes the TV story the consequence of the fighting, not a neighbour to it, and it matches the canon reading of the station as the town's need for connection going wrong. Ordinary people leaning on each other about Saturday is the horror, and 47 is what's left on when they're done. It also uses the engine's rules for three or more sides. Under it there is one Window and no Bench.
-
-## Two starter Circles
-
-These are the repository's two issued starter teams with new names. Ratings, equipment, prices (460 credits, six units) and skills are untouched. Ratings read in the order listed above.
-
-**The Crew** (Sample Faction 1: face to face, steady under pressure)
-
-| Role | Who | Ratings | Carries |
-|---|---|---|---|
-| Lead | Mara | 5″ 3+ 4+ 3 3 2 4+ 2 4+ 6+ 5+ 6+ | "You Don't Have To", A Quick Word, a Reason, knows who's out late · *Come on, you three* |
-| Second | Devon | 5″ 4+ 3+ 3 3 2 4+ 2 5+ 6+ 7+ 7+ | "You Don't Have To", A Quick Word, a Reason · *Backs you up* |
-| Regular ×3 | A coworker, an uncle, a neighbour they Called In | 5″ 4+ 4+ 3 3 1 4+ 1 7+ 7+ 7+ 7+ | "You Don't Have To", a Reason (one also has A Quick Word) |
-| Tagalong | A cousin who came along | 6″ 5+ 5+ 3 3 1 3+ 1 8+ 8+ 8+ 9+ | A Quick Word |
-
-**Booking's people** (Sample Faction 2: quiet, patient, good at working from the edges)
-
-| Role | Who | Ratings | Carries |
-|---|---|---|---|
-| Lead | The one who takes the call | 5″ 3+ 3+ 3 3 2 3+ 2 6+ 6+ 5+ 6+ | "Everyone's Going", a Reason · *Up the steps without slowing* |
-| Second | Keeps the hall calendar | 5″ 3+ 3+ 3 3 2 4+ 2 7+ 6+ 6+ 6+ | "Everyone's Going", a Reason · *Finds you behind the counter* |
-| Regular ×3 | Neighbours doing a favor | 5″ 4+ 4+ 3 3 1 4+ 1 7+ 6+ 7+ 7+ | "Everyone's Going", a Reason |
-| Tagalong | Somebody's kid with the flyers | 6″ 5+ 5+ 3 3 1 3+ 1 9+ 7+ 8+ 8+ | A Quick Word |
-
-**The Lines they carry**
-
-| Line | Engine item | Short / long | To land | Pull | Supply check |
-|---|---|---|---|---|---|
-| "You Don't Have To" | Reference Automatic Firearm 1 | 8″ / 24″ | +1 / 0 | 3 | 5+, And Another Thing 1 |
-| "Everyone's Going" | Reference Automatic Firearm 2 | 8″ / 24″ | +1 / 0 | 3 | 4+, And Another Thing 1 |
-| A Quick Word | Reference Sidearm 1 | 6″ / 12″ | +2 / 0 | 3 | 4+, rephrases itself; one use face to face |
-| A Reason | Light protective armour | | | | holds on 6+, or 5+ against something said to the group |
-
-Each roster names its own Lines for the same item. Further into Booking's list are the properties that suit a desk best: Said Quietly, Roped In, A Rumor, and Goes Around You.
+Any Circle can carry any heading, the Crew included. Nobody joins the station. A Circle wins a few evenings, picks up a Mainstay, and finds it runs better when it's listed. The fifth, local desk belongs to whichever town the board is in, and Bellweather has none.
 
 ## The street
 
 ```
- north                                                    Bellweather, a weeknight
- +-----------+   +---------------+   +-----------+   +----------+
- | LAUNDROMAT|   |    TV SHOP    |   |   DINER   |   |  CO-OP   |
- |  (inside) |   | [W] window    |   | (booths)  |   | (aisles) |
- +----+ door +---+--- stoop ^1 --+---+ door +----+   +--+ dock ^1
- ================== M A I N   S T R E E T ====================
-   bench        parked truck          mailbox        BUS STOP
- +------------+        +--------------------+     +-----------+
- |  BACK LOT  | alley  |  GRANGE HALL       |     | BANDSTAND |
- | (no lights)|        |  stage ^1 inside   |     |    ^2     |
- +------------+        +--------------------+     +-----------+
- south                 ^n = levels above the street · [W] = the marker
+            (board edge)
+ +===========[ THE WINDOW ]===========+
+ |  TV SHOP front · repair bench behind |
+ +---------+   +-------------+   +-----+------+
+ |LAUNDRO- |   | EMPTY SHOE  |   |   DINER    |
+ |  MAT    |   |    SHOP     |   | back booth |
+ +--+ door-+   +---- stoop ^1+   +-- door ----+
+ ============== M A I N   S T R E E T =============
+    bench       parked truck        mailbox
+ +----------------+        +----------------------+
+ |    LIBRARY     | alley  |  CANAL STREET corner |
+ | heated room,   |        |  porches ^1          |
+ | steps ^1       |        +----------------------+
+ +----------------+           to the low dam and the old ferry landing
+                              ^n = levels above the street
 ```
 
-## One evening: "What's in the window"
+Long ranges read as a channel: the phone, or a note left at the diner. Never a truck from the station.
 
-Use the patrol encounter with a single defended marker from Chapter VI as printed. The marker is this week's Listing in the TV shop window. Booking's people defend and begin on their Usual Rounds. The Crew arrive from the back lot and want the Listing down before the street reads it.
+## Three evenings
 
-**A sample round, with the real numbers**
+Each is a printed encounter, used as printed.
 
-1. **Priority.** Both roll a D6. Crew 5, Booking 2. The Crew have the street.
-2. **Mara activates.** She walks 5″ out of the alley (one slot), then Calls Out "You Don't Have To" at a Regular on the stoop, 7″ away (one slot). Short range gives +1 and the Regular is half turned away for −1, so Mara needs her Carry of 4+. She rolls 5. It lands.
-3. **And Another Thing.** One supply die: one hit, no alert. The Line hasn't worn thin.
-4. **Pull 3 against Backbone 3** needs 4+. She rolls 4. The Regular's Reason needs 6+ and comes up 2. Room drops from 1 to 0.
-5. **Injury die: 4, severe.** The Regular is Talked Round. She stops on the stoop with the flyers in her hand, thinking about it.
-6. **Rattled.** The Tagalong is within 3″ and tests Nerve 7+ on 2D6, +1 for the Second standing nearby. Rolls 5, total 6. Rattled, and will head for the laundromat doorway when activated.
-7. **Booking's Second activates.** He Walks Right Up to Mara: 5″ plus a D3 of 2 gets him there. Free Word: two Say dice at Close 3+ give 1 hit. Pull 3 against Backbone 3, he rolls 2. Nothing. Mara answers with her two dice and misses. They are In Conversation and neither can address anyone else.
-8. **End of round.** Calling It a Night: D6 plus one down, against a starting six. Booking rolls 3. Fine. Second Thoughts: nobody is close enough to help the Regular, so one injury die. It comes up 2, minor. She is back On the Spot with Backbone 2, carrying on a little less sure than before. Steadied: the Tagalong rolls 9 against Nerve 7+ and rallies.
+**The Meeting About Saturday** (Commander meeting, three or more sides). This is the showcase. Every Lead sits down within 6 inches of the center, in the diner's back booth, to settle whose thing Saturday is. Everyone else starts at least 12 inches away and unready, minding their own evening. A shooting action lets unready people within 12 inches test Sense to become ready, and a silent one doesn't (`m.parley_alert`). It is polite until someone raises their voice, and then the people with enough Sense catch on. The last Circle on the street wins only if its Lead is still on their feet.
 
-Nothing in that round needed a rule the Skirmish book doesn't already print.
+**The Sign-Up Table** (Defended marker, seven walled tiles). Indoors: a church basement before a supper. The defender draws five of its people at random and they follow **The Usual**: each activation a roll-off decides which player moves that person (`m.patrol_move`). Before the alarm nobody has asked why the visitors are there. Cover is looking like you belong. **Noticed** is someone asking who you're with. A Line said aloud raises the alarm on 2D6 plus its Pull of 10 or more (`m.alarm_noise`), and then **Word Gets Around**. People near a sheet with names on it are steadier: +2 to Nerve and Clout checks within 6 inches. Folding the table takes both slots, once. Whose hand wrote the names decides whether that is a kindness or a theft, and it can differ by evening. The hosts have home advantage: two dice, keep the lower, on Calling It a Night.
+
+**Boxing Up the Hall** (Container collection, seven walled tiles). The closed hall, and both Circles want the same urn and folding chairs for Saturday. You can't carry a box while In Conversation. This is the evening with **Nobody Around**, and that rule is the reason to play it.
+
+Two more printed encounters matter for the next section: the **crowd** encounter and the **recruitment contest**.
+
+**What removing someone earns.** The engine pays points and experience for removals. Those need a reading too, and it should stay small and uncomfortable: casualty points are *people noticed who was still standing with you*; experience for a removal is **Getting Known** for being persuasive.
+
+## The season
+
+After an evening the engine runs its post-battle steps in order (`m.campaign_wrap_order`).
+
+| Step | Reading |
+|---|---|
+| Anyone still incapacitated rolls: on 1–2 they are removed and roll a lasting result | **The walk home.** |
+| Captive check: only a side left alone on the field, 2D6 plus opposing removals, 13 or more, drawn from those already removed (`m.custody_check`) | **Helping Out.** One of the people at the Window is at the winners' thing next week. |
+| Rescue challenge, exchange, sale, release | **Go and Get Them**, or it is **Settled**, or they become one of theirs. |
+| Holding income; the home holding always pays and can't be lost | **Goodwill.** Your own kitchen table is always yours. |
+| Critical care, paid in currency | **A Long Talk.** It costs Goodwill and the Lead's evening. |
+| Market visit | **Looking Into It** |
+| Experience and advances (bought before the next game) | **Getting Known** |
+
+**What's Expected** (the lasting-result table, D66, rolled for each casualty)
+
+| Roll | Engine effect | Name | Reading |
+|---|---|---|---|
+| 11 | Absence, extra experience | **Slept On It** | Misses next time and comes back surer. |
+| 12–26 | Out for this battle only | **No Harm Done** | Watched for a while, then went home. |
+| 31–45 | Absence | **Busy That Night** | Said yes to something. It's next week. |
+| 46 | Absence; Clout and Nerve worse | **Asks First** | Checks with someone before deciding now. |
+| 51 | Absence; Sense and Will worse | **Heard It Somewhere** | Can't say where, and isn't sure it's wrong. |
+| 52 | Absence; Carry worse | **Gets Passed Along** | What they say reaches people second-hand. |
+| 53 | Absence; Close worse | **Doesn't Like to Say** | Won't put it to you face to face. |
+| 54 | Absence; Pace worse | **Gets a Ride** | Somebody drives them now. They leave when the ride leaves. |
+| 55 | Absence; Pull worse | **Owes One** | Hard to lean on people you owe. |
+| 56 | Absence; Backbone worse | **Counted On** | People know they'll say yes. |
+| 61–65 | Critical; needs care | **Penciled In** | Down for something every week unless somebody has A Long Talk. |
+| 66 | Removed permanently | **Doesn't Come Around Anymore** | Stays in most nights. You see them at the Window sometimes. Nobody decided it. |
+
+About two results in three are nothing or one missed evening, which keeps the heavy rows rare. The engine gives the attacker a point of experience for causing a 66. That reads badly on purpose: people heard you were the last one who talked to them.
+
+## How much this resembles *Shogun*
+
+Only partly, and not mainly for the reason the first pass gave. *Shogun* is someone else's game and is a touchstone for feel only.
+
+**What *Shogun* was** (from a ZZAP!64 review as quoted by Gamebase 64, MobyGames and a PC Gamer retrospective; the manual was not seen). You played one character chosen from about forty. The others ran themselves: they wandered, picked things up, fought, allied and changed loyalty, and a message strip told you about it. You gathered followers one at a time by beating them until they yielded, by gifts, or by befriending them, and they could leave again. You won by reaching a follower count and finishing a quest. Reviews called it atmospheric, aimless and hard to read.
+
+| *Shogun* | Main Street |
+|---|---|
+| People wander on their own | **Yes, in part.** The Usual: a roll-off decides who moves each patrol piece. Defenders only, and only until the alarm. |
+| Unaligned people standing about | **Yes, in one encounter.** The crowd encounter prints D6+6 bystanders who drift by direction die and react to what happens near them. The first pass said the rules had no such people. That was wrong. |
+| Winning someone over | **Yes, in one encounter.** The recruitment contest prints twelve unaffiliated recruits. Stand within 3 inches, spend an action, pass a Clout check and they are yours (`m.scenario_convert_bystander`). |
+| Followers changing loyalty | **Yes, same encounter.** The other side's recruit can be turned, and turned back. Roster members never switch on the board. |
+| Fight until they yield, then they follow | **Campaign only.** Helping Out is custody between games, not loyalty. |
+| Gifts | **Campaign only.** Goodwill hires someone for an evening. |
+| One avatar among forty | **No.** You run a Circle. |
+| Win by follower count | **No.** You win by staying. |
+| A world that never stops running itself | **No.** Outside those encounters every piece has an owner. |
+
+So the honest answer: the opening of a patrol evening, the crowd encounter and the recruitment contest would feel like *Shogun*, and several Circles working one street at once adds to it. The rest would not. Main Street is bounded, legible and dice-driven where *Shogun* was slow and opaque, and that difference is in its favor.
+
+Readings those two encounters need before they are used:
+
+- A bystander is **somebody outside every circle**. On a reaction roll of 1–2 the rule has them take a ranged action at the nearest piece: **"What's this about?"**, and whoever is nearest now has to answer. On 5–6 they find somewhere else to be.
+- The crowd encounter is won only if no more than half the bystanders are removed or Rattled (`m.crowd_result`). **Don't empty the street to win it.**
+- A recruit who passes their check gets a free Line back at the asker: they tell you what they think of being asked twice.
+- What happened on the street is told as what gets said at the diner counter the next morning. Never as a crawl on 47.
+
+## A sample round
+
+Open presence on the street above. The Crew against the library volunteers, round three. One Volunteer was Talked Around last round and is standing on the stoop of the empty shoe shop. A Crew Regular is within 1 inch of her.
+
+1. **Priority.** Crew 5, library 2. The Crew go first.
+2. **The Crew Regular's choice.** He could **Put Her Name Down**: one slot, no roll, and she is at the Window. That would cost the library a present piece, push them toward Calling It a Night and make her friends within 3 inches test Nerve. Left alone, she may Think Better of It this round, and the Second from the returns desk is 9 inches away and coming. The player decides the Crew are not here to send a neighbor to the Window. He stays put and Speaks Up at the Second instead: 9 inches is long range, no modifier, Carry 4+. He rolls 4. It lands, the supply die shows no alert, and the Second is **On the Spot** whatever follows. Pull 3 against Backbone 3 needs 4+; he rolls 2. No Room lost. But the Second now has to Collect Himself before he can go anywhere.
+3. **The library Lead's choice.** He is 7 inches from the Crew's Lead with a Line ready, and 6 inches from the Volunteer. He gives up the Line. He walks 5 inches, then again, around the far side of the stoop, and ends at her elbow: within 1 inch of her and more than 1 inch from the Crew Regular, because he Can't Just Walk Past.
+4. **The Crew Lead's choice.** A helper has to be upright. She Catches His Eye (+1) and Speaks Up at 6 inches (short, +1): Carry 4+ becomes 2+. She rolls 3, again with no supply alert. He is On the Spot, and no longer any help to the Volunteer. Pull against Backbone: 5, through. His Reason needs 6+ and he rolls 6. "I have to lock up." No Room lost. She has embarrassed the one person who came over to help, and both players know it.
+5. **End of round.** Calling It a Night: D6 plus one down, against a starting six. The library rolls 4. Fine. Thinks Better of It: nobody upright is at the Volunteer's elbow, so one injury die. It comes up 5, severe. She is still there, still nodding. In a campaign the library could now elect to fail and call it next round, and take everyone home.
+
+Every step is a rule the Skirmish book prints. The decisions are about who is standing next to whom.
 
 ## Where it strains
 
-- **An emptied street as the ending** was my first worry and is now the centre of the design. See *Working back from the end*. The remaining risk is tone: an evening where one side is finished off name by name is harsher than one that ends by people drifting home. The morale rules make the second far more common.
-- **The Crew pressing neighbours.** It has to be legal, because the rules are symmetric. It reads as talking someone out of an errand, which is fair, but the Crew putting a neighbour's name down is uncomfortable. That may be the point: doing the station's kind of work is what the Crew win costs.
-- **Industrial terrain.** Compactors, conduits, lifts and pits map by family (a car wash, the grain leg, a ditch, the freight lift at the co-op) but are the least natural part. They are in the mapping and can simply be rare on the board.
-- **Falls as climbdowns** is the thinnest reading here. It works for the bandstand and the stage and less well for a ditch.
-- **Long ranges.** A 48″ Line is not a voice. Long reach should be read as a channel (a phone, the crawl, the remote truck), which is roster flavor, not a rule.
-- **Tone ceiling.** Lasting results must stay within "vaguely unsettled". Standing Commitments and Doesn't Come Round Anymore do, provided the lasting-injury table is named carefully row by row.
+- **The sneaking half of The Sign-Up Table** still plays like creeping past sentries. The social reading of cover helps; it is the weakest of the three evenings.
+- **Boxing Up the Hall is a loot scramble** apart from Nobody Around.
+- **Rewards for removals** are the place the old game shows through most. They have readings now but should stay rare in the telling.
+- **Physical leftovers.** Falls, shove items, 48-inch Lines and industrial terrain map by family and are the least natural part.
+- **The Crew put names down too.** The rules are symmetric, so this is legal and stays legal. It may be the point.
+- **Tone.** Heavy beats (a 66, the Archive holding, a captive sale) are rare by the dice and should be rare on the table.
 
-## What this mock-up does and doesn't cover
+## What changed in this pass
 
-Chapter I (battle) is mapped in full at rule-family level. Rosters, campaigns and encounters are mapped by family. The 2,388 individual mechanics are not each named yet; that is the term sheet, and it is mechanical work once these readings are agreed. There is no TLA+ in this repository to check against. The formal specs live in ml_card_game and cover the card engine. Here the machine-checkable source is `rules/neutral/executable/`.
+- **Sides.** Crew against a desk became six town Circles with the station never a side. The Bench is gone; there is one Window.
+- **Rules errors fixed.** The first sample round named a patrol encounter and then ignored its alarm, patrol draw, home advantage and walled board; it also gave a charger two dice (it is three), skipped suppression on a hit and delayed a panic move that is immediate. "The side still there wins" was true of one encounter, not all. Voluntary withdrawal is two steps and campaign only. The skip-the-reserve profile still tests Backbone and allows a save. Only another ability user can counter a rated ability.
+- **Neutral townspeople.** The first pass said the rules had none. They print bystanders and recruits.
+- **Canon.** The co-op is Alder Landing's. Bellweather's hall has closed and it has no local desk. The board is rebuilt from places the lore names.
+- **Names.** American spellings. Ratings became traits and Listing was dropped, because both collide with card-game terms. Several terms that sounded alike were separated (Clout, Speak Up, Mainstays, What's Expected, Thinks Better of It, The Usual).
 
-## Approaches considered
+## Not covered, and not verified
 
-1. **A total reskin with literal space and figurative acts (chosen).** The street is real and the acts are social. Movement, doors, climbing and sightlines need a physical board, and keeping them literal is what lets every rule survive.
-2. **A fully abstract board,** where distance is social closeness and height is status. Richer on paper, but terrain, falls and doors stop meaning anything, so it can't be 1:1.
-3. **Station against Crew only, with neutral townspeople.** Closer to *Shogun* and to the card game's asymmetry, but it adds a third party the rules don't have. The patrol procedure gives most of the feel for free.
+- Chapter I is mapped at rule-family level; rosters, campaigns and encounters by family. The 2,388 mechanics are not each named.
+- Open presence asks for ten chosen units a side. The sample round assumes the six-piece starters may play it short.
+- Whether a piece that flees rolls a lasting result is not settled by the text.
+- Whether the walled encounters may be played on an open board is not stated.
+- Which holding types exist beyond the handful read, and the partnership rules, which may be the closest printed fit for "taking calls".
+- Items for lists C to F come from the Skirmish profile rules, not the sample catalogue.
+- There is no TLA+ in this repository. The checkable source is `rules/neutral/executable/`.
 
 ## Open calls
 
-1. Are the names right? Every term above is a first proposal and free to change. Only the meanings are fixed.
-2. Is the both-directions reading acceptable, with the Crew able to talk neighbours round and put names down?
-3. Who the sides are: Crew against a desk, or the town's own circles with the station as the Window (see *Who the sides are*)?
-4. Next step. The cheapest test is a paper game of "What's in the window" with the two starter Circles. After that, the full term sheet by rule ID, which also gives the label-swap experiment its second label set.
+1. Six town Circles with the station as the Window: keep as the main framing?
+2. The six Circle identities, and the Crew on list A. List C (fast, talkative, easily Rattled) is the other honest fit.
+3. Should a campaign sheet keep a running count of who has been at the Window? It would be a record with no effect, so it is presentation, but it is a strong one.
+4. Next step: a paper game of The Meeting About Saturday with three starter Circles, and a recruitment contest to test the *Shogun* feel.
