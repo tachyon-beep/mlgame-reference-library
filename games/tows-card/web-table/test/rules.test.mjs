@@ -26,7 +26,7 @@ test("guided setup starts at Dawn 1 with the opening board in place", () => {
   assert.equal(s.meta.phase, "Day");
   assert.equal(s.day.turn, "world", "the World acts first on odd cycles");
   assert.equal(s.players.world.supplies, 8);
-  assert.ok(byKind(s, "friend").every((f) => f.counters.effort === 2));
+  assert.ok(byKind(s, "friend").every((f) => f.counters.effort === 3));
 });
 
 test("Day turns alternate, costs are paid, and two passes end the Day", () => {
@@ -109,7 +109,7 @@ test("Dusk needs a commitment, and a Night attempt clears, concedes or overruns"
   // Attempt: declare, the World adds a clause, no Reply, allocate, concede.
   apply(s, data, "crew", { type: "nightChallenge", route: open.route, leader: leader.pid });
   assert.equal(s.players.crew.cues, 5);
-  blocked(() => apply(s, data, "crew", { type: "nightRegroup", friend: leader.pid }));
+  assert.throws(() => apply(s, data, "crew", { type: "nightRegroup", friend: leader.pid }), /Unknown action/);
   const extra = ["Wiring", "Privacy", "Voice", "Hands", "Memory", "Signal"].find((c) => !s.night.attempt.clauses.some((x) => x.cap === c));
   apply(s, data, "world", { type: "nightIntervene", changes: [{ op: "add", cap: extra, by: 1 }], note: "test" });
   assert.equal(s.players.world.responses, 2);
@@ -118,15 +118,23 @@ test("Dusk needs a commitment, and a Night attempt clears, concedes or overruns"
   const cap = Object.keys(parseCaps(data.friends.find((x) => x.id === leader.ref).caps)).find((c) => s.night.attempt.clauses.some((x) => x.cap === c));
   // A friend who is not the leader or assistant can't contribute.
   const res = apply(s, data, "crew", { type: "nightAllocate", contrib: cap ? [{ source: leader.pid, cap }] : [] });
-  assert.equal(live(leader).counters.effort, 1, "the leader spends 1 effort");
+  assert.equal(live(leader).counters.effort, 2, "the leader spends 1 of 3 effort");
   assert.ok(s.night.attempt.result.gaps.length >= 1, res.summary);
   const gaps = s.night.attempt.result.gaps.length;
   apply(s, data, "crew", { type: "nightResolve", concede: true });
   assert.equal(live(prog).counters.stage, 1);
   assert.equal(live(prog).counters.salvaging, 1);
   assert.equal(s.pending.world.reduce((t, x) => t + x.n, 0), gaps);
-  // Burn the remaining cues with Regroup: the sixth cue overruns.
-  for (let k = 0; k < 5; k++) apply(s, data, "crew", { type: "nightRegroup", friend: leader.pid });
+  // Burn cues down to the last one, then fail an Undertaking attempt: the sixth cue overruns.
+  s.players.crew.cues = 1;
+  const urow = d.positions[live(prog).counters.dial];
+  const uroute = urow.stages.Undertaking.find((r) => !(urow.tight && r.closedWhenTight)).route;
+  apply(s, data, "crew", { type: "nightChallenge", route: uroute, leader: leader.pid });
+  apply(s, data, "world", { type: "nightNoIntervene" });
+  apply(s, data, "crew", { type: "nightNoReply" });
+  s.night.attempt.clauses = [{ cap: "Signal", need: 3 }, { cap: "Hands", need: 3 }];
+  apply(s, data, "crew", { type: "nightAllocate", contrib: [] });
+  apply(s, data, "crew", { type: "nightResolve" });
   assert.equal(s.meta.phase, "Aftermath");
   assert.equal(s.night.endReason, "overrun");
   assert.equal(live(leader).counters.fatigue, 1);
@@ -174,7 +182,7 @@ test("Dawn 2: advance, refill from the first two queued, then arrivals", () => {
   assert.equal(s.day.turn, "crew", "the crew acts first on even cycles");
   assert.equal(fr[0].counters.effort, 0, "a fatigued friend gains no effort at Dawn");
   assert.equal(fr[1].counters.effort, 1, "a fatigued friend keeps the effort they had");
-  assert.equal(fr[2].counters.effort, 2, "an unfatigued friend rises to 2");
+  assert.equal(fr[2].counters.effort, 3, "an unfatigued friend rises to 3");
   assert.ok(fr.every((x) => x.counters.fatigue === 0), "all Fatigue clears at Dawn");
   // Rest is plain effort now: 1 Supply for +1, up to 2.
   apply(s, data, "crew", { type: "dayAct", act: "rest", friend: fr[0].pid });
@@ -238,7 +246,7 @@ test("allocation limits: one assistant, one external source, boosts and a contri
   const contrib = [{ source: reply.pid, cap: "Wiring" }];
   if (bCap) contrib.push({ source: b.pid, cap: bCap });
   apply(s, data, "crew", { type: "nightAllocate", contrib, assistant: bCap ? b.pid : null, boost: bCap ? { kind: "fatigue", friend: b.pid } : undefined });
-  assert.equal(s.pieces[a.pid].counters.effort, 1, "the leader pays 1 effort");
+  assert.equal(s.pieces[a.pid].counters.effort, 2, "the leader pays 1 of 3 effort");
   if (bCap) { assert.equal(s.pieces[b.pid].counters.effort, effortB - 1); assert.equal(s.pieces[b.pid].counters.fatigue, 1, "pushing gives new Fatigue"); }
   assert.ok(s.night.attempt.result.totals.Wiring >= 2);
   apply(s, data, "crew", { type: "nightResolve", concede: false });
@@ -280,7 +288,7 @@ test("review fixes: Dawn steps before upkeep, token replacement, Reply changes, 
   assert.equal(b.pieces[other].outcome, "Bumped");
 });
 
-test("review fixes 2: new jobs start at Approach, Replies to Regroup, attachments leave with a demobilised power", () => {
+test("review fixes 2: new jobs start at Approach, Challenge Replies restore effort or clear Fatigue, attachments leave with a demobilised power", () => {
   const s = fresh();
   apply(s, data, "crew", { type: "dawnUpkeep" });
   // Demobilising a Power card discards what it hosts.
@@ -300,21 +308,33 @@ test("review fixes 2: new jobs start at Approach, Replies to Regroup, attachment
   assert.equal(s.pieces[prog.pid].counters.stage, 0);
   assert.equal(s.pieces[prog.pid].counters.salvaging, 0);
   apply(s, data, "crew", { type: "toNight" });
-  // Tea Before the Bus removes Fatigue before Regroup restores effort.
-  const tired = s.pieces[f[0].pid]; tired.counters.fatigue = 1; tired.counters.effort = 0;
+  // Regroup is gone: no Night action restores effort.
+  assert.throws(() => apply(s, data, "crew", { type: "nightRegroup", friend: f[0].pid }), /Unknown action/);
   const c24 = Object.values(s.pieces).find((p) => p.kind === "card" && p.ref === "C24");
   const c16 = Object.values(s.pieces).find((p) => p.kind === "card" && p.ref === "C16");
   place(s, c24.pid, "hand:crew"); place(s, c16.pid, "hand:crew");
-  blocked(() => apply(s, data, "crew", { type: "nightRegroup", friend: f[1].pid, reply: c24.pid }));
+  const challenge = () => {
+    const row = data.programmes[prog.ref].positions[s.pieces[prog.pid].counters.dial];
+    const route = row.stages.Approach.find((r) => !(row.tight && r.closedWhenTight)).route;
+    apply(s, data, "crew", { type: "nightChallenge", route, leader: f[0].pid });
+    apply(s, data, "world", { type: "nightNoIntervene" });
+  };
+  // Tea Before the Bus removes a committed friend's Fatigue on a Challenge.
+  challenge();
+  const tired = s.pieces[f[1].pid]; tired.counters.fatigue = 1;
+  blocked(() => apply(s, data, "crew", { type: "nightReply", card: c24.pid, friend: f[0].pid }));
   const before = s.players.crew.supplies;
-  apply(s, data, "crew", { type: "nightRegroup", friend: f[0].pid, reply: c24.pid });
-  assert.equal(s.pieces[f[0].pid].counters.fatigue, 0);
-  assert.equal(s.pieces[f[0].pid].counters.effort, 1);
-  assert.equal(s.pieces[c24.pid].zone, "discard:crew");
+  apply(s, data, "crew", { type: "nightReply", card: c24.pid, friend: f[1].pid });
+  assert.equal(s.pieces[f[1].pid].counters.fatigue, 0);
   assert.equal(s.players.crew.supplies, before - data.deckCards.C24.cost);
-  // I'll Take the Phone restores another committed friend too.
+  apply(s, data, "crew", { type: "nightAllocate", contrib: [] });
+  s.night.attempt.result.gaps = s.night.attempt.result.gaps.length ? s.night.attempt.result.gaps : [{ cap: "Signal", need: 1, have: 0 }];
+  apply(s, data, "crew", { type: "nightResolve" });
+  // I'll Take the Phone restores 1 effort, up to 3, to a committed friend who is not leading.
+  challenge();
   s.pieces[f[1].pid].counters.effort = 0;
-  apply(s, data, "crew", { type: "nightRegroup", friend: f[0].pid, reply: c16.pid, other: f[1].pid });
+  blocked(() => apply(s, data, "crew", { type: "nightReply", card: c16.pid, friend: f[0].pid }));
+  apply(s, data, "crew", { type: "nightReply", card: c16.pid, friend: f[1].pid });
   assert.equal(s.pieces[f[1].pid].counters.effort, 1);
 });
 
@@ -414,7 +434,7 @@ test("review fixes 6: Reply windows are checked, and reselecting Night keeps the
   const f = byKind(s, "friend", "home:friends")[0];
   apply(s, data, "crew", { type: "duskCommit", pid: board(s)[0].pid, friends: [f.pid] });
   apply(s, data, "crew", { type: "toNight" });
-  apply(s, data, "crew", { type: "nightRegroup", friend: f.pid });
+  s.players.crew.cues = 5;
   assert.equal(s.players.crew.cues, 5);
   apply(s, data, "crew", { type: "phase", phase: "Night", auto: true });
   assert.equal(s.players.crew.cues, 5);
@@ -510,14 +530,14 @@ test("prelude: Before the Schedule sets up three openers, plays Night-only rules
   assert.deepEqual(openers.map((p) => p.ref), ["O1", "O2", "O3"]);
   assert.equal(byKind(s, "helper").length, 3, "each opener's arriving helper");
   assert.equal(Object.values(s.pieces).filter((p) => p.kind === "card").length, 0, "no decks yet");
-  assert.equal(s.players.world.supplies, 3); assert.equal(s.players.crew.supplies, 0); assert.equal(s.players.crew.signal, 2);
+  assert.equal(s.players.world.supplies, 3); assert.equal(s.players.crew.supplies, 0); assert.equal(s.players.crew.signal, undefined);
   blocked(() => apply(s, data, "crew", { type: "preludeDawn" }));
   apply(s, data, "world", { type: "preludeHelper", pid: openers[0].pid });
   apply(s, data, "world", { type: "preludeHelper", pid: openers[0].pid });
   blocked(() => apply(s, data, "world", { type: "preludeHelper", pid: openers[1].pid }));
   apply(s, data, "crew", { type: "preludeDawn" });
   assert.equal(s.meta.phase, "Dusk");
-  assert.ok(byKind(s, "friend").every((f) => f.counters.effort === 2));
+  assert.ok(byKind(s, "friend").every((f) => f.counters.effort === 3));
   const target = openers[2]; // O3, with only its arriving helper
   const fr = byKind(s, "friend", "home:friends");
   blocked(() => apply(s, data, "crew", { type: "duskCommit", pid: target.pid, friends: [fr[0].pid] }));
@@ -576,6 +596,8 @@ test("prelude: a Secured opener gives its Head start; a quiet first Night moves 
   assert.equal(plan.finished.outcome, "Secured");
   assert.equal(plan.headStart.ref, "O1");
   apply(s, data, "crew", { type: "aftermath" });
-  assert.equal(s.players.crew.signal, 3);
+  assert.equal(s.meta.extraDayAction, true);
+  apply(s, data, "crew", { type: "dawnUpkeep" });
+  assert.equal(s.players.crew.dayActions, 5, "O1's head start: one extra Day action on the first Day");
   assert.equal(s.meta.cycle, 1);
 });
