@@ -2,11 +2,11 @@
 
 A shared table for two remote players. Each player opens the same link in a browser. Cards, programs and tokens move live for both seats, hands and face-down pieces stay private, and every move is written to a playtest log.
 
-The table does not enforce the rules. Players drag pieces between zones (or click a piece, then click a zone), change dials and counters, and narrate. A few buttons do the routine bookkeeping from the rules (opening deal, Dawn upkeep, advancing programs with their arrivals, departures), and Undo reverses your own last change.
+With rule checks on (the default) the table runs each phase step by step and refuses moves that break a rule, with the reason; **Do it anyway** forces one through and the log marks it. With rule checks off it is a free table: players drag pieces between zones (or click a piece, then click a zone), change dials and counters, and narrate. Undo reverses your own last change.
 
 ## Rules and card data
 
-`tools/build-data.mjs` reads `../playtest/decks.md`, `directory.md`, `programmes.md` and `profile-fiction.md` and writes `public/data/cards.json`. Those sources hold r10 values. The r12 reading proof keeps r10 card values, timing and scoring and uses the r11 vocabulary, so the builder applies the renames: Intel → Notes, Reconnoitre → Look In, reserve (the World area) → standby, Relocate → Reroute, Disperse → Clear Out, Sacrifice → Bump, and drops the Tuner and Off-book tags. Run `npm run build` after changing the playtest sources.
+`tools/build-data.mjs` reads `../playtest/decks.md`, `directory.md`, `programmes.md`, `prelude.md` and `profile-fiction.md` and writes `public/data/cards.json`. Those sources are the RC1 cards (main a2900e0) that the Comprehensive Rulebook prints, with the RC1 vocabulary (Listings, Take, Ratings, Sign-Off, Airs, Talked Over, Clear Out, Fixture, Called Away, Cut Off, Insistent, Once Only, Ask, Call In, Stand Down). Each piece shows one label, as printed: its desk beside the faction code ("Desk: Booking · F6"); programs name their own desk, and Home still keys on the faction. Programs carry their "Familiar from" position, and the table marks a program FAMILIAR at and after it. Run `npm run build` after changing the playtest sources. A few old names survive inside the code (phase `Aftermath`, kind `power`, counter `stun`); players never see them.
 
 The builder also copies the capability, mark, phase and seat glyphs from `../edition/master-manual/design-system/assets` into `cards.json` (recolored to `currentColor`; the eye mark is published as `notes`). The table follows that design system's After midnight theme: color says whose and when, shape says what, and every state carries a word.
 

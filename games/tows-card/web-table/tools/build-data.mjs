@@ -136,7 +136,9 @@ for (const block of read("programmes.md").split(/^## /m).slice(1)) {
     tightFrom: get(/tight from \*\*([IV]+)\*\*/),
     securePoints: +(get(/Secured \*\*(\d+) points?\*\*/) || 0),
     worldPoints: +(get(/Airs \*\*(\d+) points?\*\*/) || 0),
+    familiar: get(/Familiar from \*\*([IV]+)\*\*/) || null,
     faction: (facLine.match(/\*\*Faction:\*\* (F\d)/) || [])[1],
+    desk: clean((facLine.match(/\*\*Desk:\*\* ([^·]+?) ·/) || [])[1] || ""),
     arrivalsText: clean(arrText), arrivals, reward, positions,
   };
   if (positions.length < 3) throw new Error(`${id}: parsed ${positions.length} positions`);
@@ -164,6 +166,7 @@ const prelude = { openers: [] };
     const [, id, name] = m;
     const story = clean(lines.find((l) => l.trim() && !l.startsWith("**") && !l.startsWith("|")) || "");
     const faction = (body.match(/Desk:\*\*[^\n]*?(F\d)/) || [])[1];
+    const desk = clean((body.match(/\*\*Desk:\*\* ([^·\n]+?) · F\d/) || [])[1] || "");
     const headStart = clean(((body.match(/\*\*Head start if Secured:\*\*\s*([^\n]*)/) || [])[1] || ""));
     const positions = [];
     for (const l of lines) {
@@ -174,7 +177,7 @@ const prelude = { openers: [] };
     }
     const helper = factionHelper[faction];
     programmes[id] = {
-      id, name, story, size: "Prelude", final: null, hold: null, tightFrom: null, securePoints: 0, worldPoints: 0, faction,
+      id, name, story, size: "Prelude", final: null, hold: null, tightFrom: null, familiar: null, securePoints: 0, worldPoints: 0, faction, desk,
       arrivalsText: `I: ${faction} helper`, arrivals: { I: [{ type: "helper", holding: helper, faction }] }, reward: headStart ? `Head start: ${headStart}` : "none", positions,
       prelude: { headStart, trail: field(body, "The trail"), secured: field(body, "Secured"), salvaged: field(body, "Salvaged"), conclusion: field(body, "Airs"), leftBehind: field(body, "Left behind") },
     };
@@ -198,7 +201,10 @@ for (const [dir, names] of [["Capabilities", ["wiring", "privacy", "voice", "han
   }
 }
 
-const factions = { F1: "Archive", F2: "Booking Desk", F3: "Engineering", F4: "Viewers", F5: "Night Shift", F6: "Sponsors", F7: "Reunion Committee", F8: "Standards Office" };
+// The printed books show one label per piece: its desk beside the faction code ("Desk: Booking · F6").
+// Fixtures, specialists and helpers take the desk that drives their faction (playtest/references.py DESKS);
+// programs name their own desk, chosen by story.
+const factions = { F1: "The Archive", F2: "Booking", F3: "Engineering", F4: "The Call-In Line", F5: "The Call-In Line", F6: "Booking", F7: "The Host", F8: "The Archive" };
 const out = {
   source: "tachyon-beep/ml_card_game playtest/*.md (r10) with r11/r12 renames applied by web-table/tools/build-data.mjs",
   licence: "The One Who Stayed theme text: CC BY 4.0, The One Who Stayed project. Produced with AI assistance.",
