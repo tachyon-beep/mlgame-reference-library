@@ -8,7 +8,8 @@ Main Street shares a setting with the TOWS card game and nothing else. It borrow
 
 1. **Every rule maps, including combat.** No mechanic is dropped, softened or replaced. A person who knows the skirmish rules can play this with the Skirmish book open and a one-page term sheet.
 2. **Reinterpret as often as possible.** A shot, a blade, armour, a wound and a rout all still happen, with the same dice, but none of them is violence in the fiction.
-3. **Don't settle for "a gang fight on Main Street".** If a reading only works by pretending, it is listed under *Where it strains*.
+3. **Invariants are fixed; presentation is free.** What a state does can't change. What it is called, how it is drawn and where a piece is shown can.
+4. **Don't settle for "a gang fight on Main Street".** If a reading only works by pretending, it is listed under *Where it strains*.
 
 This supersedes one line of the earlier concept note, which allowed a world to leave mechanics unused or change how a game is won. Under this brief it may not.
 
