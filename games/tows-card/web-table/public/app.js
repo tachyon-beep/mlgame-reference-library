@@ -570,7 +570,7 @@
     const placeBtns = world ? openers.map((p) => gbtn(`Place at ${esc(nameOf(p))}`, { type: "preludeHelper", pid: p.pid })).join(" ") : '<span class="faint">The World chooses.</span>';
     return `${signOn}<ol class="steps">
       ${pr.night === 1 ? step(pr.placed >= 2, `The World places two more helpers, face up, at one opener or split across two (${pr.placed} of 2). Each is that opener's faction helper.`, placeBtns) : step(false, "Each opener moves to II. Helper uses reset.")}
-      ${step(false, "Raise each friend's effort to 2, or 1 if fatigued. Nobody gains Supplies or draws, and there is no Day.", can && (pr.night === 2 || pr.placed >= 2) ? gbtn("Go to Dusk", { type: "preludeDawn" }, "primary") : "")}
+      ${step(false, "Raise each friend's effort to 2; fatigued friends gain none. Then clear all Fatigue. Nobody gains Supplies or draws, and there is no Day.", can && (pr.night === 2 || pr.placed >= 2) ? gbtn("Go to Dusk", { type: "preludeDawn" }, "primary") : "")}
     </ol>`;
   }
   function preludeAftermathSteps(r) {

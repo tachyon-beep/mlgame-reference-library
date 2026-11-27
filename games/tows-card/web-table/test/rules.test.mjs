@@ -560,8 +560,13 @@ test("prelude: a Secured opener gives its Head start; a quiet first Night moves 
   apply(s, data, "crew", { type: "toNight" });
   apply(s, data, "crew", { type: "aftermath" });
   assert.equal(s.meta.prelude.night, 2);
+  // One-turn Fatigue in the prelude: a fatigued friend gains no effort at Dawn 2, then Fatigue clears.
+  const tiredOne = byKind(s, "friend", "home:friends")[5];
+  tiredOne.counters.fatigue = 1; tiredOne.counters.effort = 0;
   apply(s, data, "crew", { type: "preludeDawn" });
   assert.ok(board(s).every((p) => p.counters.dial === 1));
+  assert.equal(tiredOne.counters.effort, 0);
+  assert.equal(tiredOne.counters.fatigue, 0);
   // Mark O1 as cleared and run Aftermath through a committed Night.
   const f = byKind(s, "friend", "home:friends");
   apply(s, data, "crew", { type: "duskCommit", pid: ops[0].pid, friends: [f[0].pid, f[1].pid] });

@@ -521,10 +521,10 @@ export function applyRule(s, data, seat, a) {
       if (night === 1) need(s.meta.prelude.placed >= 2, "The World places two more helpers first.");
       const notes = [];
       if (night === 2) for (const p of live(s)) if (data.programmes[p.ref]?.size === "Prelude" && p.counters.dial < 1) { p.counters.dial = 1; notes.push(`${name(p)} moves to II`); }
-      const out = done({ summary: `prelude Night ${night}, Dawn: ${notes.length ? notes.join(", ") + "; " : ""}helper uses reset, each friend's effort raised to 2 (1 if fatigued). No Day in the prelude` });
+      const out = done({ summary: `prelude Night ${night}, Dawn: ${notes.length ? notes.join(", ") + "; " : ""}helper uses reset, each friend's effort raised to 2 (fatigued friends gain none), Fatigue cleared. No Day in the prelude` });
       for (const p of Object.values(s.pieces)) {
         if (p.kind === "helper") p.counters.used = 0;
-        if (p.kind === "friend") { p.counters.effort = Math.max(p.counters.effort || 0, p.counters.fatigue ? 1 : 2); p.counters.stun = 0; }
+        if (p.kind === "friend") { if (!p.counters.fatigue) p.counters.effort = Math.max(p.counters.effort || 0, 2); p.counters.fatigue = 0; p.counters.stun = 0; }
       }
       s.meta.phase = "Dusk"; out.summary += enterPhase(s, data, "Dusk");
       return out;
@@ -644,7 +644,7 @@ function allocate(s, data, seat, a, v, need, hard, P, name) {
     need(caps[c.cap] > 0, `${name(c.p)} has no ${c.cap}.`);
     need(at.clauses.some((x) => x.cap === c.cap), `${c.cap} is not on the route.`);
   }
-  // Boost: a fresh contributing friend takes new Fatigue for +1, or 1 signal reserve for +1 to a friend's Signal.
+  // Boost: a fresh contributing friend takes Fatigue for +1, or 1 signal reserve for +1 to a friend's Signal.
   let boost = null;
   if (a.boost?.kind) {
     const b = contribs.find((c) => c.source === a.boost.friend && c.p.kind === "friend");
