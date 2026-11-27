@@ -1,5 +1,5 @@
 # The One Who Stayed
-## Bellweather ordinary playtest • 27 November 2026 (r13 RC1)
+## Bellweather • 27 November 2026 (r13)
 
 Channel 47 is back. One of you programs the station. The other plays six old friends who know the sound of its sign-off. Five jobs are on the board. The crew can visit one each night. The station must decide where to park its people and equipment before it learns where the crew will go.
 
@@ -25,7 +25,7 @@ Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for
 
 **Standby.** Standby is a public waiting area for World permanents. Pieces there keep their history. Their abilities are inactive.
 
-**Playtest variant · face-up fixtures.** Agree before setup. Specialists are always face up; this variant also places all World fixtures face up, including later deployments. Public entry is not a crew reveal. Prepared Plans and hands keep their usual secrecy. Notes and Look In can still reveal prepared Plans. In this variant C23 reveals one or two prepared Plans, each at a different live program, in the chosen order. Ordinary play uses the visibility rules below.
+**Variant · face-up fixtures.** Agree before setup. Specialists are always face up; this variant also places all World fixtures face up, including later deployments. Public entry is not a crew reveal. Prepared Plans and hands keep their usual secrecy. Notes and Look In can still reveal prepared Plans. In this variant C23 reveals one or two prepared Plans, each at a different live program, in the chosen order. Ordinary play uses the visibility rules below.
 
 ### Before the Schedule
 

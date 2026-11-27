@@ -29,7 +29,7 @@ export function Slugline({ left = 'Channel 47 / Bellweather Basin', right, posit
   );
 }
 
-const CALLOUT = { example: 'Example', ruling: 'Ruling', variant: 'Playtest variant', note: 'Note' };
+const CALLOUT = { example: 'Example', ruling: 'Ruling', variant: 'Variant', note: 'Note' };
 
 /** A set-apart passage in the rulebook: an example, a ruling, a variant, a note. */
 export function Callout({ kind = 'example', title, reference, children, className }) {
