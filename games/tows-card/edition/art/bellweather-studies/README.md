@@ -10,7 +10,7 @@ Created for The One Who Stayed project with OpenAI image generation on 25 Novemb
 | [After Vee’s goodbye](02-after-vees-goodbye.png) | P05 · The Foldout Table | 1199 × 1312 |
 | [Water in the edit suite](03-water-in-the-edit-suite.png) | P06 · Water in the Edit Suite | 1536 × 1024 |
 | [The back loading step](04-the-back-loading-step.png) | P08 · the Alder Reach pledge | 1199 × 1312 |
-| [Before the bus](05-before-the-bus.png) | P22 · Keys at the Surgery | 1536 × 1024 |
+| [Before the bus](05-before-the-bus.png) | P22 · Keys at the Clinic | 1536 × 1024 |
 | [The weather repeat](06-the-weather-repeat.png) | P01/P25 · Cal’s earlier weather report | 1536 × 1024 |
 | [One song tonight](07-one-song-tonight.png) | P24 · The Summer Special | 1536 × 1024 |
 | [Behind the dryers](08-behind-the-dryers.png) | Bellweather · the old cable counter | 1086 × 1448 |

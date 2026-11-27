@@ -45,7 +45,7 @@ The [coverage record](../../themes/the-one-who-stayed/edition/coverage.md) maps 
 
 The r2 cut clarifies queue refills and includes the crew kit mat on page 2 of **07 Tokens and Ledger**. Print the mat single-sided and keep it beside the active programme. The [Missing Master replay](../../themes/the-one-who-stayed/edition/ordinary-agent-deal.md#replay-with-the-crew-kit-mat) records its first agent test.
 
-On page 1 of **07 Tokens and Ledger**, each cycle has space beside the conclusion points to list the names or IDs of programmes that concluded for zero. Page 3 includes six **Hold paid** markers. Write the programme ID and its remaining World conclusion points on the marker when the Hold pays. The [Keys at the Surgery scoring replay](../../themes/the-one-who-stayed/edition/ordinary-agent-deal-swapped.md#keys-at-the-surgery-scoring-replay) records how two fresh seats used the sheet.
+On page 1 of **07 Tokens and Ledger**, each cycle has space beside the conclusion points to list the names or IDs of programmes that concluded for zero. Page 3 includes six **Hold paid** markers. Write the programme ID and its remaining World conclusion points on the marker when the Hold pays. The [Keys at the Clinic scoring replay](../../themes/the-one-who-stayed/edition/ordinary-agent-deal-swapped.md#keys-at-the-surgery-scoring-replay) records how two fresh seats used the sheet.
 
 The Aftermath strip on page 1 of **07 Tokens and Ledger** has nine spaces for programme IDs and ticks, oldest first. Copy the live board before removing pieces, then record the surviving count before choosing any step 6 sacrifices. [Voices After Sign-off replay](../../themes/the-one-who-stayed/edition/ordinary-deal-source-allocation.md#voices-after-sign-off-ledger-replay)
 
