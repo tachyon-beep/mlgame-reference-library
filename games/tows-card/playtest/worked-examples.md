@@ -6,7 +6,7 @@ These calls arose in the six-cycle Bellweather desk game. Each starts from the r
 
 Devon led Approach A at P25. The route required Wiring, so the World could invoke its prepaid **The Deck Is Booked (W12)** even though Devon himself had no Wiring. The World spent a response. With the Negate still pending after the Reply window, the crew knew that allocating a tool would spend its use on an attempt already lost. Devon paid his leader effort, the crew committed nothing else, and the attempt ended before the base transmission. Cue one was gone. Discard W12.
 
-On cue two Tessa led another Approach A. The World used W19 to keep Devon from assisting. The failed first stage attempt now made **The First Copy Had It (C14)** eligible. The crew paid 1 Supply and committed its Memory 2 alongside Tessa’s Wiring 2. The stage cleared. W19 had closed off an assistant; the external slot remained available.
+On cue two Heather led another Approach A. The World used W19 to keep Devon from assisting. The failed first stage attempt now made **The First Copy Had It (C14)** eligible. The crew paid 1 Supply and committed its Memory 2 alongside Heather’s Wiring 2. The stage cleared. W19 had closed off an assistant; the external slot remained available.
 
 ### Can a Reply and a helper cover different gaps? • Cycle 2, transmitter changeover
 
@@ -52,6 +52,6 @@ Three points of program income fit under the World’s cap of four. The simultan
 
 Suppose your crew got the time of Cal’s ice report onto the weather repeat (P25). In either ending, the late driver remembers to say when she saw ice on the bend.
 
-**Crew victory.** The late driver rings Cal during the detective show. “Ice again at eight. I’ve told the woman taking the early run. It’s you I was wondering about. Do you still come home that way?” He tells her he’s in for the night. They stay on the line trying to place the actor who plays the inspector.
+**Crew victory.** The late driver calls Cal during the detective show. “Ice again at eight. I’ve told the woman taking the early run. It’s you I was wondering about. Do you still come home that way?” He tells her he’s in for the night. They stay on the line trying to place the actor who plays the inspector.
 
 **World victory.** During the detective show, Channel 47 runs the late driver’s warning with the time she called it in. Cal is glad they got that right. After the credits the voice says, “We’ll be here at eight tomorrow for another word from the bend.” His phone lights up. It’s the driver. *Eight suits me. Does that work for you?*

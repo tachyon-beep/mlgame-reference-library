@@ -8,7 +8,7 @@ Sol played Crew. Terra played World. Each balance shows Crew / World. Numbered m
 
 - D1 W deploy W04 P15 −2 →8/6; C22 Day −1 →7/6 draw3 discard C26. W deploy W02 P25 −2 →7/4; Crew deploy C18 −3 →4/4. W prepare #4 P29 −2 →4/2; Crew Take +2 →6/2. W prepare #5 P13 −1 →6/1; Crew Take +2 →8/1. Both pass. 6/2 hand sizes.
 
-- N1 at P25 B1 A Tessa W2/Devon M2, B2 A Devon M2/Sam Vo2, B3 B Tessa W2+C18 Vo2. No World intervention. C18 Ready→Used on B3, then home. Secure +1; P08 funding +2 World →8/3 (funding marked). No Holds. Score1/0. Dawn2 +3/+3 →11/6.
+- N1 at P25 B1 A Heather W2/Devon M2, B2 A Devon M2/Sam Vo2, B3 B Heather W2+C18 Vo2. No World intervention. C18 Ready→Used on B3, then home. Secure +1; P08 funding +2 World →8/3 (funding marked). No Holds. Score1/0. Dawn2 +3/+3 →11/6.
 
 ## Cycle 2
 
@@ -24,13 +24,13 @@ Sol played Crew. Terra played World. Each balance shows Crew / World. Numbered m
 
 - N3 B1 P11 Approach A. X00 safe −2 →8/3, adds Privacy1.
 
-- B1 C17 −3 →5/3 fixes Privacy, Tessa and Nadia each spend1, X00 Drive to Strain2. B2 Undertaking B Tessa leads; F5 −1 →5/2 raises Wiring to3; Tessa pushes, Nadia assists. Clear. B3 Regroup Nadia to1. B4 Securing A Nadia leads, World W16 from hand −2 →5/0; its pending effect loses Crew up to2.
+- B1 C17 −3 →5/3 fixes Privacy, Heather and Nadia each spend1, X00 Drive to Strain2. B2 Undertaking B Heather leads; F5 −1 →5/2 raises Wiring to3; Heather pushes, Nadia assists. Clear. B3 Regroup Nadia to1. B4 Securing A Nadia leads, World W16 from hand −2 →5/0; its pending effect loses Crew up to2.
 
 - B4 W16 resolves −2 →3/0. Nadia Hands2 + Porter Hands1 moves Ready→Used, mic stays Ready. Secure +2. P15 previously paid concludes0; P13 and P16 Hold +1 each. Score4/3. Both kit pieces home. Dawn4 +3/+3 →6/3.
 
 ## Cycle 4
 
-- D4 C deploy C01 −2 →4/3; W prepare #6 P02 −2 →4/1; C Take +2 →6/1; W Take +2 →6/3; C Draw1; W relocate hidden #3 P16→P02 −2 →6/1; C Disperse #3 S14, Eli effort1, −3 →3/1; W Take +2 →3/3. Hands7/2. No discards.
+- D4 C deploy C01 −2 →4/3; W prepare #6 P02 −2 →4/1; C Take +2 →6/1; W Take +2 →6/3; C Draw1; W relocate hidden #3 P16→P02 −2 →6/1; C Disperse #3 S14, Travis effort1, −3 →3/1; W Take +2 →3/3. Hands7/2. No discards.
 
 - N4 P02. World passes each window. B1 Nadia Hands2+Porter Hands1 Ready→Used. X00 Drive breaks at Strain3, retreat stops at I. B2 Devon pushes Memory2→3. B3 Nadia Hands2 and Devon Memory2 secure +2 and H16 Archive Key. C05 stayed Ready. P13 and P16 previously paid, conclusions0 each. Score6/3, Supplies3/3. Dawn5 +3/+3 →6/6.
 
@@ -50,9 +50,9 @@ Sol played Crew. Terra played World. Each balance shows Crew / World. Numbered m
 
 - D6 C deploy C02 −2 →10/5; W introduce P30 −1 →10/4; C deploy C03 −2 →8/4; W relocate #2 S14 P05→P06 −2 →8/2; C Rest Sam −1 →7/2; W introduce P09 −1 →7/1; C Draw1; W Take +2 →7/3. No Dusk discards. Hands7/4.
 
-- N6 B1 P30 Approach A Devon Me2/Sam Vo2, pass, clear. B2 Undertaking A Sam Vo2/Devon Me2, pass, clear. B3 Securing A Tessa leads; W08 hand −3 →7/0 adds Voice1 to Wiring2 Memory1. Two responses remain.
+- N6 B1 P30 Approach A Devon Me2/Sam Vo2, pass, clear. B2 Undertaking A Sam Vo2/Devon Me2, pass, clear. B3 Securing A Heather leads; W08 hand −3 →7/0 adds Voice1 to Wiring2 Memory1. Two responses remain.
 
-- B3 C09 from hand −2 →5/0 cancels W08. Tessa Wiring2 + C02 Episode Index Memory2 Ready→Used, clean P30 Securing. C18 stays Ready. No concessions or overrun. P05 and P22 also due, P22 already received its Hold.
+- B3 C09 from hand −2 →5/0 cancels W08. Heather Wiring2 + C02 Episode Index Memory2 Ready→Used, clean P30 Securing. C18 stays Ready. No concessions or overrun. P05 and P22 also due, P22 already received its Hold.
 
 - P30 Secure awards Crew 3. The P05 and P22 conclusions pay zero. No new Holds, funding, concessions, overrun or sacrifice. Award together at step 7. Crew wins 11–4 with Supplies 5/0. The mic and Episode Index return home.
 

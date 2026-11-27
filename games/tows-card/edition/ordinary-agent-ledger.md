@@ -20,11 +20,11 @@ Crew is the first number in every pair. Supply payments, gains and running balan
 
 - N2 B1 P06 X00 overdrive −1 →6/4, X00 Strain1, one response spent; add Privacy1 to Hands3 Wiring1.
 
-- N2 B1 Nadia paid and committed Hands2; X00 Drive →Strain2; all gaps ignored on fail. B2 Tessa lead Approach B World passes; Tessa Wiring + Van Driver Hands3 clear. Effort Nadia1 Tessa1 Devon2. Driver used, C01 fresh. Responses2.
+- N2 B1 Nadia paid and committed Hands2; X00 Drive →Strain2; all gaps ignored on fail. B2 Heather lead Approach B World passes; Heather Wiring + Van Driver Hands3 clear. Effort Nadia1 Tessa1 Devon2. Driver used, C01 fresh. Responses2.
 
-- B3 Nadia Hands2 + Tessa Wiring2 clear Undertaking A, World passes. X00 already fired its once-per-cycle Drive on B1, stays Strain2/P06 III. B4 Regroup Tessa to1. B5 Devon Securing A. W08 from hand adds Voice1, −3 →6/1; response left1. C01 and Tessa available, Driver used, Devon2, Nadia0.
+- B3 Nadia Hands2 + Heather Wiring2 clear Undertaking A, World passes. X00 already fired its once-per-cycle Drive on B1, stays Strain2/P06 III. B4 Regroup Heather to1. B5 Devon Securing A. W08 from hand adds Voice1, −3 →6/1; response left1. C01 and Heather available, Driver used, Devon2, Nadia0.
 
-- B5 Devon paid and failed, no concession. B6 Tessa leads; oldest F1 raises Memory2→3 −1 →6/0. Tessa Wiring2, Devon pushed Memory3. Secure P06 +2/H17; P04 first Hold +1. Score 4/1. X00 reserve Strain2; S07 reserve. Dawn3 +3/+3 →9/3. Draw one each.
+- B5 Devon paid and failed, no concession. B6 Heather leads; oldest F1 raises Memory2→3 −1 →6/0. Heather Wiring2, Devon pushed Memory3. Secure P06 +2/H17; P04 first Hold +1. Score 4/1. X00 reserve Strain2; S07 reserve. Dawn3 +3/+3 →9/3. Draw one each.
 
 ## Cycle 3
 
@@ -32,19 +32,19 @@ Crew is the first number in every pair. Supply payments, gains and running balan
 
 - N3 B1 P30 W11 from hand paid3 →7/2, response spent. Prevent pending, releases leader effort if survives. B1 still counts.
 
-- N3 B1 W11 prevented, no effort. B2 Sam+Devon clear Approach, B3 Regroup Devon, B4 Sam+Devon clear Undertaking, B5 Regroup Devon. B6 Tessa Securing A; F6 pays 1 to raise Wiring2→3. Now 7/1. Sam0 Devon1 Tessa2, both kit fresh.
+- N3 B1 W11 prevented, no effort. B2 Sam+Devon clear Approach, B3 Regroup Devon, B4 Sam+Devon clear Undertaking, B5 Regroup Devon. B6 Heather Securing A; F6 pays 1 to raise Wiring2→3. Now 7/1. Sam0 Devon1 Tessa2, both kit fresh.
 
-- N3 B6 Tessa pushes Wiring3, Devon Memory2; Secure P30 +3. P04 conclusion 1 less paid Hold=0; P02/P13 first Holds +1 each. End score 7/3. #5 revealed W03 from P04 →reserve then P19. Dawn4 +3/+3 →10/4, draw 1 each.
+- N3 B6 Heather pushes Wiring3, Devon Memory2; Secure P30 +3. P04 conclusion 1 less paid Hold=0; P02/P13 first Holds +1 each. End score 7/3. #5 revealed W03 from P04 →reserve then P19. Dawn4 +3/+3 →10/4, draw 1 each.
 
 ## Cycle 4
 
 - D4 C28 gain H16 discard H14 for fourth slot, −2 →8/4; W recruit #8 down at P09 −2 →8/2. C hire H16 Indexer Memory1 −1 →7/2; W Take +2 →7/4. C Prepare #9 down P02 −2 →5/4; W Take +2 →5/6. C Take +2 →7/6; W Introduce P23 −1 →7/5, tmp H08. No Dusk discards. Hands5/4.
 
-- N4 B1 P02 Tessa Approach A. #1 revealed S06, World paid1 adds Voice1. Supplies7/4, two responses left. Clauses Wiring3 Privacy1 Voice1.
+- N4 B1 P02 Heather Approach A. #1 revealed S06, World paid1 adds Voice1. Supplies7/4, two responses left. Clauses Wiring3 Privacy1 Voice1.
 
-- N4 B1 Tessa paid1; fail clean. B2 Regroup Tessa to1. B3 Tessa Approach A; #7 revealed W17, prepaid from D2, current cost 0, add Memory1. Supplies7/4, responses1.
+- N4 B1 Heather paid1; fail clean. B2 Regroup Heather to1. B3 Heather Approach A; #7 revealed W17, prepaid from D2, current cost 0, add Memory1. Supplies7/4, responses1.
 
-- B3 Tessa paid and failed, no concession. B4 Withdraw refreshes Tessa to new Fatigue. World P02 concluded 2−1=1, P13 1−1=0, P12 first Hold +1. Score7/5; Supplies7/4. #7 W17 discarded, unused #9 became unbound, prepayment preserved. #2 S07 #6 S14 and #4 W23 revealed at departure. Dawn5 refill P16 from second; all permanent recoveries below. +3/+3 →10/7, draw 1 each.
+- B3 Heather paid and failed, no concession. B4 Withdraw refreshes Heather to new Fatigue. World P02 concluded 2−1=1, P13 1−1=0, P12 first Hold +1. Score7/5; Supplies7/4. #7 W17 discarded, unused #9 became unbound, prepayment preserved. #2 S07 #6 S14 and #4 W23 revealed at departure. Dawn5 refill P16 from second; all permanent recoveries below. +3/+3 →10/7, draw 1 each.
 
 ## Cycle 5
 
@@ -66,15 +66,15 @@ Crew is the first number in every pair. Supply payments, gains and running balan
 
 - D6 C19 deploy 1 base−1 Cheap+1 Costly=1 →8/8; W Take +2 →8/10. C Take +2 →10/10; W move #6 S14 P09→P10 for 2+1=3 →10/7. Hands 5/6. No excess.
 
-- N6 P23 III B1 Eli Approach A. F8 raises Memory2→3, −1 →10/6 (responses2). Need Privacy2 Memory3.
+- N6 P23 III B1 Travis Approach A. F8 raises Memory2→3, −1 →10/6 (responses2). Need Privacy2 Memory3.
 
-- N6 B1 no Reply; Eli Privacy2, Indexer Memory2 allocated and marked used. Memory3 unmet, fail with no concession. B2 Regroup Eli to2. B3 Eli Approach A, World passes. Pause before crew allocation: Indexer was already used on B1.
+- N6 B1 no Reply; Travis Privacy2, Indexer Memory2 allocated and marked used. Memory3 unmet, fail with no concession. B2 Regroup Travis to2. B3 Travis Approach A, World passes. Pause before crew allocation: Indexer was already used on B1.
 
-- B3 C13 from hand −1 →9/6; Eli Privacy2 + C13 Memory2 clear. B4 Eli Undertaking A, #10 reveals S14; −2 →9/4, replace Privacy1 with Signal2; Wiring3 unchanged. One World response left.
+- B3 C13 from hand −1 →9/6; Travis Privacy2 + C13 Memory2 clear. B4 Travis Undertaking A, #10 reveals S14; −2 →9/4, replace Privacy1 with Signal2; Wiring3 unchanged. One World response left.
 
-- B4 Eli paid lead effort (zero matching contribution); C01 Wiring2 was allocated and is now used. Failed, no concession. B5 Regroup Eli to1. B6 Undertaking A Eli leads, World passes; S14 replacement expired at B4 close. Printed route Wiring3 Privacy1. C01 and Indexer used, #9 still placed. Eli1 Sam1 Nadia2.
+- B4 Travis paid lead effort (zero matching contribution); C01 Wiring2 was allocated and is now used. Failed, no concession. B5 Regroup Travis to1. B6 Undertaking A Travis leads, World passes; S14 replacement expired at B4 close. Printed route Wiring3 Privacy1. C01 and Indexer used, #9 still placed. Eli1 Sam1 Nadia2.
 
-- N6 B6 Crew passed Reply, Eli paid1 and covered only Privacy, failed without concession. Six beats gone; overrun, mark party Fatigue, remove carried crew helper Indexer. Aftermath public capture: no Secure or Salvage; P09 final has paid Hold; P23 III and P16 II live with unpaid Holds; P28 and P10 at I. Final payment balances 9/4. No further payments.
+- N6 B6 Crew passed Reply, Travis paid1 and covered only Privacy, failed without concession. Six beats gone; overrun, mark party Fatigue, remove carried crew helper Indexer. Aftermath public capture: no Secure or Salvage; P09 final has paid Hold; P23 III and P16 II live with unpaid Holds; P28 and P10 at I. Final payment balances 9/4. No further payments.
 
 Final simultaneous award: Crew +0, World +4. **World wins 11–9**, with Crew/World Supplies 9/4. Stop at Aftermath step 7.
 

@@ -44,7 +44,7 @@ All twelve scoring submissions matched the 23 declared leaders, all six creation
 
 - N3 P09. B1 Approach A Sam + Devon, X00 overdrive −1 strain1 adds Privacy, C25 −1 fills it. B2 Undertaking A Mara, #8 S06 −1 adds Voice; Mara spends1 alone and deliberately fails, no concession. B3 Regroup Devon (1→2), no leader. B4 Undertaking A Mara + Devon; World passes, signal reserve2→1 boosts Signal3. B5 Securing A Devon + Porter; F3 −1 raises Hands2→3; Devon Me2, Porter Ha2 now Used, Hands gap conceded for1, completes Salvage. X00 Drive on Hands, strain1→2. No overrun. Leaders Sam/Mara/Mara/Devon. Receiver unused. Supplies3/0. Resolve original Dusk3 board.
 
-- D4 C Draw, W Take+2; C Draw, W prepare #9 P19 −2; C Recon P19 Eli −1 effort, W14 −1 moves X00 P26→P19; C Recon P19 Tessa −1 effort, W Take+2. 6/3→6/4.
+- D4 C Draw, W Take+2; C Draw, W prepare #9 P19 −2; C Recon P19 Travis −1 effort, W14 −1 moves X00 P26→P19; C Recon P19 Heather −1 effort, W Take+2. 6/3→6/4.
 
 - N4 P19. B1 Approach A leader Sam, #9 W11 Prevent, no Reply, effort released. B2 Approach A leader Sam, Rigger −1 raises Memory to2; Devon Me2, Sam pushes Voice3 new Fatigue. B3 Undertaking A leader Devon, W15 from hand −3 names P21; Crew chooses raise, C17 −3 fixes Voice3, Devon Me2 clears alone. B4 Securing A leader Sam, Mara Si2 assists, one transmission. Clean Secure. Leaders Sam/Sam/Devon/Sam; no Regroups, concessions or overrun. No carried kit used. Supplies3/0, reserve1.
 
@@ -52,7 +52,7 @@ All twelve scoring submissions matched the 23 declared leaders, all six creation
 
 - N5 P21 III. B1 Approach A Devon, S06 −1 adds Voice, Sam assists and Receiver Used for Signal. B2 Undertaking A Devon pushes Me3/new Fatigue, Mara Si2, clear. B3 Regroup Sam to1 old fatigue cap. B4 Securing A Sam, S04 −1 adds Memory; C10 Broadcast −2 supplies Me2, Sam Vo2 and Mara Si2 clear. Leaders Devon/Devon/Sam, no leader on B3. Porter Ready; Receiver Used. Clean Secure, no concessions or overrun. Supplies1/1, signal reserve1.
 
-- D6 C Recon Eli −1 effort reveals #10 W10; W Take+2; C Recon Eli −1 P10 Intel1; W introduce P24 −1; C Take+2; W Take+2; C Take+2; W recruit #11 P13 −2. 4/4→8/5.
+- D6 C Recon Travis −1 effort reveals #10 W10; W Take+2; C Recon Travis −1 P10 Intel1; W introduce P24 −1; C Take+2; W Take+2; C Take+2; W recruit #11 P13 −2. 4/4→8/5.
 
 - N6 P10. B1 Approach A Devon, F3 −1 raises Memory to3, Devon Me2 + Mara Me1 clear. B2 Undertaking A Mara, #10 W10 free, Mara spends1 alone; fails no concession, Patch Kit stays Ready. B3 Regroup Mara. B4 Undertaking A Mara, S14 −2 replaces Wiring1 with Memory2. Mara spends1 alone; no concession, fails. B5 Regroup Devon. B6 Undertaking A Devon (no positive contribution), printed Signal2 + Wiring1 restored. World passes, no Reply, Patch Kit Used for Wiring2. Crew concedes missing Signal; Undertaking clears. Securing remains at beat limit, overrun. Remove carried Porter, fatigue party, return Patch Kit. Leaders Devon/Mara/Mara/Devon, no leader B3/B5. Crew8 World2 Supplies; signal1.
 

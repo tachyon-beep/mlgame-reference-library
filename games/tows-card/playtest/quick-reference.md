@@ -39,7 +39,7 @@ Each cue: Challenge the current stage, work an eligible face-up anchor, Regroup,
 6. Record a transmission if a committed person or carried item supplied Signal, even if suppressed; resolve Drives and applicable interference.
 7. Check every clause. Clear if all are met. Otherwise fail, or concede all gaps for 1 World point per missing clause and clear; any concession makes the job Salvaging. A clean anchor breaks a power in place or removes a specialist. An anchor never advances the stage and cannot be conceded. Discard invoked Plans and remove consumed Fleeting pieces at attempt close.
 
-**Example — The Last Clean Copy III:** Tessa pushes Wiring 2 to 3 and the Isolated Recorder supplies Privacy 2 against the Privacy 1 clause. If an intervention adds Hands, the trolley cannot also contribute: both occupy the single external slot. An assistant, cancellation or concession could address the extra clause.
+**Example — The Last Clean Copy III:** Heather pushes Wiring 2 to 3 and the Isolated Recorder supplies Privacy 2 against the Privacy 1 clause. If an intervention adds Hands, the cart cannot also contribute: both occupy the single external slot. An assistant, cancellation or concession could address the extra clause.
 
 Clearing Securing without concession **Secures**; with any concession it **Salvages** for no Crew points or holding. If cue six ends with stages left, overrun gives World 1 point, fatigues the party and removes carried helpers. A due program can still conclude after withdrawal or overrun.
 

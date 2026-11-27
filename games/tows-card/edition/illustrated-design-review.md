@@ -26,7 +26,7 @@ The build produces an A4 and a US Letter PDF and embeds each in the correspondin
 
 Astra reviewed nine rendered pages from the A4 edition against the project’s concept and setting material. The production pass checked both paper sizes. Five things changed for the reader.
 
-- The cover now carries Channel 47’s invitation to Mara from the concept bible. The opening identifies Jo Bell as the original presenter and grounds the Host’s voice in Mara’s childhood call. It also places the other pictured towns in the Basin.
+- The cover now carries Channel 47’s invitation to Mara from the concept bible. The opening identifies Jo Hartley as the original presenter and grounds the Host’s voice in Mara’s childhood call. It also places the other pictured towns in the Basin.
 - The ordinary opening board fits on one page. Creation order runs down its first column. The adjacent cue sheet identifies the speakers’ words as example table talk and names the program, dial and prepared cart. The score example links directly to the recorded turn.
 - Each program matrix marks its closed route with a dagger beside the route letter. The capability values remain readable if a seal makes that route the one the players need.
 - The name index flows down the left column and then the right on each page. Both Archive Key entries retain their separate IDs. Contents links take readers to the page printed beside each entry.

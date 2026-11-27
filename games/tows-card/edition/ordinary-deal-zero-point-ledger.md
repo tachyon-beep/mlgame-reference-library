@@ -20,7 +20,7 @@ Scores and closing Supplies are in Crew / World order. The linked image shows th
 
 On Nights 1 and 2 Terra failed an Approach without spending either carried piece, then retried. On Night 4 the retry left just enough time for two Regroups and a clean Secure on beat six. Terra played C11 when the Rigger raised Voice. Both seats independently recorded P01’s single conclusion point and named P04 in the adjacent zero-point column.
 
-On Night 6 Sol used two different Advertising Copywriters on successive attempts. Each replaced Hands 1 with Signal 2. Each activation cost 2 Supplies. Terra’s party at P22 could not meet the new Signal clause, kept both items ready, and withdrew on beat three. On Night 7 Sol spent 3 Supplies on W09 to Stun Devon at P23. Eli could supply Privacy. The rest of the available party and kit could not supply the required Memory on Approach. Terra failed the attempt and withdrew. P22 departed for zero after its earlier Hold. P09 and P23 paid their first Holds for the two winning points. Neither withdrawal awarded a point in itself.
+On Night 6 Sol used two different Ad Man from the Weeklys on successive attempts. Each replaced Hands 1 with Signal 2. Each activation cost 2 Supplies. Terra’s party at P22 could not meet the new Signal clause, kept both items ready, and withdrew on beat three. On Night 7 Sol spent 3 Supplies on W09 to Stun Devon at P23. Travis could supply Privacy. The rest of the available party and kit could not supply the required Memory on Approach. Terra failed the attempt and withdrew. P22 departed for zero after its earlier Hold. P09 and P23 paid their first Holds for the two winning points. Neither withdrawal awarded a point in itself.
 
 ## Where decisions needed checking
 
@@ -81,7 +81,7 @@ Balances below give Crew first. B1 through B6 denote the six available beats.
 
 - N1 B1 P06 Approach B: #3 reveals S14, −2 →2/1, replaces Wiring1 with Privacy2. Hands3 Privacy2 pending; two responses remain.
 
-- B1 Nadia spends1 only, fails; no concession or external. B2 Nadia pushes Hands3 + Tessa Wiring2, pass. B3 Tessa Wiring2; F1 raises Hands to3 for1 →2/0; Porter Hands2 Ready→Used and Devon Hands1. B4 Regroup Tessa. B5 Devon Memory2 and C01 Wiring2 Ready→Used, pass. P06 Secure +2 and H17. P18 Hold +1, conclusion left1. Score2/1, Supply2/0. No conclusions.
+- B1 Nadia spends1 only, fails; no concession or external. B2 Nadia pushes Hands3 + Heather Wiring2, pass. B3 Heather Wiring2; F1 raises Hands to3 for1 →2/0; Porter Hands2 Ready→Used and Devon Hands1. B4 Regroup Heather. B5 Devon Memory2 and C01 Wiring2 Ready→Used, pass. P06 Secure +2 and H17. P18 Hold +1, conclusion left1. Score2/1, Supply2/0. No conclusions.
 
 - D2 Crew C05 deploy −2 →3/3; World Take +2 →3/5.
 
@@ -89,15 +89,15 @@ Balances below give Crew first. B1 through B6 denote the six available beats.
 
 - N2 P25. B1 #3 S14 activates for2 →2/1, replaces Wiring1 with Privacy2 on Approach A (Memory2 Privacy2). Two responses left.
 
-- B1 Devon1 alone, fail no concession. B2 Devon/Tessa A clear; B3 Tessa/Mara B clear; B4 Regroup Devon; B5 Devon/Mara A clear. Both carried tools stay Ready, home. P25 +1. P18 concludes for1 (previous Hold), W26 discarded. P11 Hold +1, 1 left. Score3/3, Supplies2/1. Dawn3 +3 each →5/4.
+- B1 Devon1 alone, fail no concession. B2 Devon/Heather A clear; B3 Heather/Mara B clear; B4 Regroup Devon; B5 Devon/Mara A clear. Both carried tools stay Ready, home. P25 +1. P18 concludes for1 (previous Hold), W26 discarded. P11 Hold +1, 1 left. Score3/3, Supplies2/1. Dawn3 +3 each →5/4.
 
 - D3 World introduces P19 I with F3 for1 →5/3.
 
 - C Take +2 →7/3; W moves S03 P11→P12 −1 →7/2; C21 gains H26 −3 →4/2; W hires Night Operator P13 −1 →4/1; C hires Oral Historian H26 −2 →2/1; W Take +2 →2/3; C Take +2 →4/3. Hands3/4.
 
-- N3 B1 P12 Approach A pass. Tessa Wi2 Sam Vo2, clears. Effort Tessa1 Sam1 Nadia2, both C01 and Porter ready.
+- N3 B1 P12 Approach A pass. Heather Wi2 Sam Vo2, clears. Effort Tessa1 Sam1 Nadia2, both C01 and Porter ready.
 
-- N3 B2 pass, Tessa Wi2 alone clears A, Tessa0. B3 Sam Securing A, World plays W17 for3 →4/0 adds Memory1. Voice2+Memory1 pending. Sam1 Nadia2, C01 & Porter Ready.
+- N3 B2 pass, Heather Wi2 alone clears A, Tessa0. B3 Sam Securing A, World plays W17 for3 →4/0 adds Memory1. Voice2+Memory1 pending. Sam1 Nadia2, C01 & Porter Ready.
 
 - N3 B3 C10 from hand −2 →2/0, Broadcast on invocation, Sam Vo2 and C10 Me2. Clean Secure P12 +2. P11 concludes for1 after prior Hold. P01 and P04 each pay Hold, conclusion left1/0 respectively. Score5/6. Dawn4 +3/+3 →5/3.
 
@@ -115,7 +115,7 @@ Balances below give Crew first. B1 through B6 denote the six available beats.
 
 - N5 B1 C09 −2 →9/2 cancels W20, Sam Vo2/Devon Me2 clear. B2 S03 adds Hands for1 →9/1; Nadia pushes Hands3, C01 Wiring2 Ready→Used. B3 S01 adds Voice for1 →9/0; Sam pushes Voice3, Devon assists Memory2. Secure +2; Driver stayed Ready. P13 Hold +1 now 0 left; no conclusions. Score9/8. Dawn6 +3/+3 →12/3.
 
-- D6 C Rest Sam −1 →11/3; W Take +2 →11/5; C Draw1; W relocate #1 P22→P09 −2 →11/3; C Recon P09 Tessa effort1 +1 Intel; W hire Rigger P09 −1 →11/2; C Draw1; W Take +2 →11/4. No Dusk discard. Hands4/4.
+- D6 C Rest Sam −1 →11/3; W Take +2 →11/5; C Draw1; W relocate #1 P22→P09 −2 →11/3; C Recon P09 Heather effort1 +1 Intel; W hire Rigger P09 −1 →11/2; C Draw1; W Take +2 →11/4. No Dusk discard. Hands4/4.
 
 - N6 B1 P22 Sam Approach A. #2 S14 spends2 →11/2, replaces Hands1 with Signal2. Voice3 Signal2 pending.
 
@@ -129,7 +129,7 @@ Balances below give Crew first. B1 through B6 denote the six available beats.
 
 - N7 B1 P23. W09 from hand, pay3 →4/4, names Devon to Stun. Two responses left. Crew Reply window before Stun takes effect.
 
-- N7 B1 no Reply. Devon Stunned. Eli spends1 Pr2, missing Memory; fail without concession, no item. B2 withdraw, Eli new Fatigue. C01/C03 return unused. No overrun, no concessions, no Supply payment. Resolve Aftermath from the public board.
+- N7 B1 no Reply. Devon Stunned. Travis spends1 Pr2, missing Memory; fail without concession, no item. B2 withdraw, Travis new Fatigue. C01/C03 return unused. No overrun, no concessions, no Supply payment. Resolve Aftermath from the public board.
 
 - Night 7 scoring closed at 9/11, Supplies 4/4. Stop at Aftermath step 7.
 

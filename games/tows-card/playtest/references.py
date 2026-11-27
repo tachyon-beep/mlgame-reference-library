@@ -262,7 +262,7 @@ def card_reference(grid=False):
     assert set(fiction) == {key for key in expected if not key.startswith("P")}
     actual = [key for _, key in names if key[:1].isupper()]
     assert len(actual) == len(expected) and set(actual) == expected
-    assert {key for _, key in names if key.islower()} == {"tessa", "devon", "nadia", "sam", "eli", "mara"}
+    assert {key for _, key in names if key.islower()} == {"heather", "devon", "nadia", "sam", "travis", "mara"}
     mentioned = set(re.findall(r"\b[CHPSWX]\d{2}\b", decks + directory + programmes))
     assert mentioned <= expected, mentioned - expected
     names.extend(helpers.items())

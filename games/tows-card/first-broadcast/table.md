@@ -7,7 +7,7 @@ Take a pencil, six coins for effort and three for responses, or keep tallies on 
 
 ### The Last Clean Copy • position III of IV
 
-Tape 14 slips just before the last paper window unfolds. Devon knows the sound of the splice. The Host has the missing ending, including footage of other children. The library closes for its refit in the morning. After that, Tessa's slower studio deck offers one last chance. The Archivist wants a record a former viewer can find again. The library terminal can also send that record straight outside.
+Tape 14 slips just before the last paper window unfolds. Devon knows the sound of the splice. The Host has the missing ending, including footage of other children. The library closes for its refit in the morning. After that, Heather's slower studio deck offers one last chance. The Archivist wants a record a former viewer can find again. The library terminal can also send that record straight outside.
 
 | Stage | Job on this route | Requirements tonight and at IV |
 |---|---|---|

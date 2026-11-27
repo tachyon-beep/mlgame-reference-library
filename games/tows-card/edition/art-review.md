@@ -22,10 +22,10 @@ Page numbers refer to the [Bellweather art library](../../../print-and-play/The-
 | 16 · The usual seats | Prop choice | Carrying an open mug on the bus is possible and says something about the regular passenger. The blue seatbacks show wear on a shared object. |
 | 17 · Crates for the evening | Casting · stock design | Vary the receiving worker’s age and silhouette. The bulk crate benefits from identical sleeves. The rest of the stock can vary. |
 | 18 · The coat over his arm | Blocking · lighting | The program establishes access to the microphone. A microphone outside the frame and lingering daylight are compatible with this moment. The man at the door carries the scene. |
-| 19 · Did you see our lad? | Casting · story | Give the cashier a distinct face. The customer can already be answering her question while she listens. |
+| 19 · Did you see our boy? | Casting · story | Give the cashier a distinct face. The customer can already be answering her question while she listens. |
 | 20 · The last address | Scale · story | Chair scale and floor contact concern physical staging. A waterproof carrier explains how the blankets arrived dry. The exchange at the doorway carries the recognition between neighbors. |
 | 21 · Up for the goodnight | Surface finish | Jacket marks and grip are matters of finish. Keep the small movement toward the television. |
-| 22 · Before she rings back | Physical check | The tap stream enters the visible open mouth of the kettle. Keep the glance at the answering machine and the coat she is still wearing. |
+| 22 · Before she calls back | Physical check | The tap stream enters the visible open mouth of the kettle. Keep the glance at the answering machine and the coat she is still wearing. |
 | 23 · Same closing credits | Blocking · finish | The broad gesture belongs to the imitation. His hand clears the television. Keep the workmates and their teaspoon. |
 | 24 · Room if you shift the shopping | Prop choice | A canvas bag would also work. The contents and time of purchase are open. Clearing the seat is the action that matters. |
 | 25 · Episode two | Physical check · setting | The selected plate already turns the slip toward its writer. The hedgerow is plausible along a Basin route. Keep the guest’s expression. |

@@ -10,10 +10,10 @@ Created for The One Who Stayed project on 26 November 2026 using OpenAI ImageGen
 | [The usual seats](12-the-usual-seats.png) | 1536 × 1024 |
 | [Crates for the evening](13-crates-for-the-evening.png) | 1199 × 1312 |
 | [The coat over his arm](14-the-coat-over-his-arm.png) | 1536 × 1024 |
-| [Did you see our lad?](15-through-the-till.png) | 1122 × 1402 |
+| [Did you see our boy?](15-through-the-till.png) | 1122 × 1402 |
 | [The last address](16-the-last-address.png) | 1536 × 1024 |
 | [Up for the goodnight](17-up-for-the-goodnight.png) | 1536 × 1024 |
-| [Before she rings back](18-before-she-rings-back.png) | 1199 × 1312 |
+| [Before she calls back](18-before-she-rings-back.png) | 1199 × 1312 |
 | [Same closing credits](19-same-closing-credits.png) | 1536 × 1024 |
 | [Room if you shift the shopping](20-room-if-you-shift-the-shopping.png) | 1536 × 1024 |
 | [Episode two](21-episode-two.png) | 1536 × 1024 |
@@ -39,7 +39,7 @@ Portrait, looking down at the edge of a receiving bay in late afternoon. An open
 
 Landscape, council meeting in a modest hall after reunion applause. Near the open doorway a grey-haired allotment gardener has been putting on his coat; now he stands still holding the whole coat over one forearm to listen. Across the room his neighbour from the allotments takes the floor with one sheet of notes. A few people quietly leave. Compose the line of sight across space; the gesture of choosing to stay is the subject. Afternoon window light, worn green chairs.
 
-### Did you see our lad?
+### Did you see our boy?
 
 Portrait. Rural corner shop just opened in soft early daylight. Two women of different ages, cashier behind the shallow till and a regular shopper with bread, are beginning a pleased, unexpectedly long conversation. The shopper has stepped aside with her bread to let a third customer use the till. Use the small triangle of people and their expressions; nobody looks at the viewer. Wool sleeves, jars on dusty shelves, hand-painted light on glass.
 
@@ -51,7 +51,7 @@ Landscape in rain-muted daylight. Inside a village hall doorway, a woman with tw
 
 Landscape, intimate lamplit night. The station custodian sits at the handover desk with a telephone handset at one ear, one hand turning up the volume knob on a small portable television. A colleague in a booth on its tiny screen is giving the familiar goodnight. Open sign-out ledger in foreground, an empty tape-box outline on the shelf. View over one shoulder so the phone, the hand on the dial and the colleague are spatially clear. Affection in the gesture, no ominous intruder.
 
-### Before she rings back
+### Before she calls back
 
 Vertical domestic still life with a person. A woman just home from watching a reunion fills a stovetop kettle at the sink; her outdoor coat is still on. Nearby on the narrow dry counter, a corded telephone and an answering machine with one tiny red message light. We see her in three-quarter profile as she listens, a private, almost smiling recognition. Modest kitchen at blue hour, cool window and a small warm lamp. No apparition or image of a caller.
 
