@@ -124,7 +124,7 @@ export function FriendCard({
         <span className="tows-card__tags">
           {committed && <Stamp variant="tag" tone="crew">At the job</Stamp>}
           {stunned && <Stamp variant="tag" glyph="stun">Stunned</Stamp>}
-          {fatigue && <Stamp variant="tag" glyph="fatigue" tone={fatigue === 'new' ? 'live' : 'plain'}>{fatigue === 'new' ? 'Fatigue · new' : 'Fatigue · old'}</Stamp>}
+          {fatigue && <Stamp variant="tag" glyph="fatigue" tone="live">Fatigue</Stamp>}
         </span>
       </div>
       <div className="tows-card__body">

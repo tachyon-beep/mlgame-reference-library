@@ -8,7 +8,7 @@
   const STAGES = ["Approach", "Undertaking", "Securing"];
   const STAGE_NAMES = ["Approach", "Undertaking", "Securing", "Done"];
   const PHASES = ["Dawn", "Day", "Dusk", "Night", "Aftermath"];
-  const FAT = ["none", "new", "old"];
+  const FAT = ["none", "fatigued"];
   const params = new URLSearchParams(location.search);
   const roomId = params.get("room");
 
@@ -74,17 +74,17 @@
   const capChips = (s) => Object.entries(parseCaps(s)).map(([k, v]) => chip(k, v)).join("");
   function parseCaps(s) { const o = {}; for (const m of String(s || "").matchAll(CAP_RE)) o[m[1]] = (o[m[1]] || 0) + +m[2]; return o; }
   const PHASE_GUIDE = {
-    Dawn: "Press Advance all to move each surviving program on and resolve its arrivals (not on the first Dawn). Refill the board to five from the first two queued programs and bring standby pieces back. Then press Dawn upkeep: it resets uses, Drives, Stun and Steer, turns Fatigue old, raises friends to 2 effort (1 if fatigued) and gives each seat 3 Supplies, 1 card and 4 Day actions.",
+    Dawn: "Press Advance all to move each surviving program on and resolve its arrivals (not on the first Dawn). Refill the board to five from the first two queued programs and bring standby pieces back. Then press Dawn upkeep: it resets uses, Drives, Stun and Steer, raises friends to 2 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
     Day: "{first} acts first. Take turns, one action each. Two passes in a row end the Day. Effort spent now is gone tonight. Either seat can take 2 Supplies, draw, prepare a Night Plan face down, reclaim a Plan, play a Day Plan, deploy or hire. The crew can Look In, tune, rest or Call Off. The World can steer, introduce, Reroute, contain, recruit or seal.",
     Dusk: "Both seats discard down to seven. The crew may spend Notes, then either picks one program and moves 1 to 3 friends with effort into its visitors, with up to two tools or helpers, or declines and skips the Night. The World gets three responses.",
     Night: "The crew has six cues (count them on the crew bar). Each cue: Challenge the current stage, work an anchor, Regroup, Look In or Withdraw. When every clause of route A or B is met, press Clear stage. Clearing Securing Secures the program: use Depart to record it.",
-    Aftermath: "Depart Secured, Salvaged and concluded programs and record their points (conclusions and Holds pay 4 points at most, together). Bump any programs past five. Then press Clear old Fatigue and move to the next cycle.",
+    Aftermath: "Depart Secured, Salvaged and concluded programs and record their points (conclusions and Holds pay 4 points at most, together). Bump any programs past five. Then move to the next cycle.",
   };
   const GUIDED_GUIDE = {
-    Dawn: "Work down the steps in the panel below: advance the survivors (not on the first Dawn), let the World refill the board to five from the first two queued programs, resolve arrivals in creation order, place standby pieces if you want, then run upkeep. Upkeep resets uses, Drives, Stun and Steer, turns Fatigue old, raises friends to 2 effort (1 if fatigued) and gives each seat 3 Supplies, 1 card and 4 Day actions.",
-    Aftermath: "The panel below works out tonight's outcome, World conclusions and Holds (paid together up to 4), anything recorded during the Night, and any Bump past five. Run it to award the points together, check for a winner, clear old Fatigue and start the next cycle.",
+    Dawn: "Work down the steps in the panel below: advance the survivors (not on the first Dawn), let the World refill the board to five from the first two queued programs, resolve arrivals in creation order, place standby pieces if you want, then run upkeep. Upkeep resets uses, Drives, Stun and Steer, raises friends to 2 effort (fatigued friends gain none), clears Fatigue and gives each seat 3 Supplies, 1 card and 4 Day actions.",
+    Aftermath: "The panel below works out tonight's outcome, World conclusions and Holds (paid together up to 4), anything recorded during the Night, and any Bump past five. Run it to award the points together, check for a winner and start the next cycle.",
   };
-  const GUIDE_BUTTON = { Dawn: ["advanceAll", "Advance all"], Aftermath: ["clearOld", "Clear old Fatigue"] };
+  const GUIDE_BUTTON = { Dawn: ["advanceAll", "Advance all"] };
   function kindLabel(p) {
     if (p.hidden) return p.hiddenKind === "card" ? "card" : "hidden";
     if (p.kind === "card") return info(p)?.type || "card";
@@ -254,9 +254,8 @@
       ${seated() ? `<button class="small" data-act="undo" title="Reverse your own last change">Undo my last</button>
       <button class="small" data-act="spawn">Add piece</button>
       <details class="more"><summary>Bookkeeping</summary><div class="more-body">
-        <button class="small" data-act="dawn" title="Reset uses, Drives, Steer and Stun; turn Fatigue old; raise effort; +3 Supplies each; draw 1 each; 4 Day actions each">Dawn upkeep</button>
+        <button class="small" data-act="dawn" title="Reset uses, Drives, Steer and Stun; raise effort (none if fatigued); clear Fatigue; +3 Supplies each; draw 1 each; 4 Day actions each">Dawn upkeep</button>
         <button class="small" data-act="advanceAll" title="Move every live program one position, with arrivals, in creation order">Advance all</button>
-        <button class="small" data-act="clearOld" title="Aftermath step 8">Clear old Fatigue</button>
         <button class="small" data-act="rulesToggle">Rule checks: ${G() ? "on" : "off"}</button>
         <button class="small" data-act="end">End game</button></div></details>` : '<span class="faint">Watching</span>'}
     </div>
@@ -392,7 +391,7 @@
     if (c.used) badges.push(`<span class="badge used">${icon("used")}used</span>`);
     if (c.drive) badges.push('<span class="badge">Drive fired</span>');
     if (p.kind === "friend") badges.push(`<span class="badge effort" title="${c.effort || 0} effort">${(c.effort || 0) <= 4 ? icon("effort").repeat(c.effort || 0) || "0" : c.effort} effort</span>`);
-    if (c.fatigue) badges.push(`<span class="badge ${c.fatigue === 1 ? "tally" : ""}">${icon("fatigue")}Fatigue ${FAT[c.fatigue]}</span>`);
+    if (c.fatigue) badges.push(`<span class="badge tally">${icon("fatigue")}Fatigue</span>`);
     if (c.stun) badges.push(`<span class="badge">${icon("stun")}Stun</span>`);
     if (c.marker != null) badges.push(`<span class="badge">#${c.marker}</span>`);
     if (p.kind === "marker") badges.push(`<span class="badge">${c.value || 0}</span>`);
@@ -571,7 +570,7 @@
     const placeBtns = world ? openers.map((p) => gbtn(`Place at ${esc(nameOf(p))}`, { type: "preludeHelper", pid: p.pid })).join(" ") : '<span class="faint">The World chooses.</span>';
     return `${signOn}<ol class="steps">
       ${pr.night === 1 ? step(pr.placed >= 2, `The World places two more helpers, face up, at one opener or split across two (${pr.placed} of 2). Each is that opener's faction helper.`, placeBtns) : step(false, "Each opener moves to II. Helper uses reset.")}
-      ${step(false, "Raise each friend's effort to 2, or 1 if fatigued. Nobody gains Supplies or draws, and there is no Day.", can && (pr.night === 2 || pr.placed >= 2) ? gbtn("Go to Dusk", { type: "preludeDawn" }, "primary") : "")}
+      ${step(false, "Raise each friend's effort to 2; fatigued friends gain none. Then clear all Fatigue. Nobody gains Supplies or draws, and there is no Day.", can && (pr.night === 2 || pr.placed >= 2) ? gbtn("Go to Dusk", { type: "preludeDawn" }, "primary") : "")}
     </ol>`;
   }
   function preludeAftermathSteps(r) {
@@ -593,7 +592,7 @@
       ${step(refilled, `Refill to five from the first two queued programs (${boardN} on the board)`, d.advanced ? refillBtns : "")}
       ${step(d.arrived, "Resolve arrivals in creation order", can && refilled ? gbtn("Resolve arrivals", { type: "dawnArrivals" }, "primary") : "")}
       ${zoneArr("standby").length ? `<li class="step note"><span class="step-mark">·</span><span class="step-label">Recovery: the World may place its ${zoneArr("standby").length} standby piece(s) by dragging them. Unbound Plans can be placed face down.</span></li>` : ""}
-      ${step(d.upkeep, "Upkeep and income: resets, Fatigue turns old, effort, +3 Supplies, draw 1, 4 Day actions", can && d.arrived ? gbtn("Run upkeep and start the Day", { type: "dawnUpkeep" }, "primary") : "")}
+      ${step(d.upkeep, "Upkeep and income: resets, effort, Fatigue clears, +3 Supplies, draw 1, 4 Day actions", can && d.arrived ? gbtn("Run upkeep and start the Day", { type: "dawnUpkeep" }, "primary") : "")}
     </ol>`;
   }
   const DAY_ACTS = [
@@ -741,7 +740,7 @@
       return formDialog("Work an anchor", `<p>Spends 1 cue and advances no stage. A gap always fails.</p>${sel("g-fig", "Face-up power or specialist here", pieceOpts(figs))}${textBox("g-ft")}${leaderSel()}`, (d) => ({ type: "nightAnchor", figure: val(d, "g-fig"), leader: val(d, "g-leader") }), { wire: (d) => { const s2 = $("#g-fig", d), b = $("#g-ft", d); const f = () => { const q = P(s2.value); const a = q && (q.kind === "specialist" ? DATA.specialists[q.ref]?.anchor : DATA.powers[q.ref]?.anchor); b.innerHTML = a ? `Anchor: ${reqChips(a)}` : ""; }; s2.onchange = f; f(); } });
     }
     if (key === "regroup") return formDialog("Regroup", `<p>Spends 1 cue. A committed friend gains 1 effort, up to 2 (1 if fatigued).</p>${sel("g-f", "Friend", pieceOpts(party))}${cueReplyFields("Regroup")}${sel("g-o", "Other friend (I'll Take the Phone)", pieceOpts(party, "(none)"))}`, (d) => ({ type: "nightRegroup", friend: val(d, "g-f"), other: val(d, "g-o") || null, ...cueReplyValues(d) }));
-    if (key === "withdraw") return formDialog("Withdraw", `<p>One party member takes new Fatigue and the Night ends.</p>${sel("g-f", "Friend", pieceOpts(party))}`, (d) => ({ type: "nightWithdraw", friend: val(d, "g-f") }));
+    if (key === "withdraw") return formDialog("Withdraw", `<p>One party member takes Fatigue and the Night ends.</p>${sel("g-f", "Friend", pieceOpts(party))}`, (d) => ({ type: "nightWithdraw", friend: val(d, "g-f") }));
     if (key === "nlook") return lookInDialog(true);
     if (key === "intervene") return interveneDialog();
     if (key === "reply") {
@@ -837,7 +836,7 @@
       <div class="g-row"><span class="g-lab">Leader: ${esc(nameOf(leader))}</span><select id="g-lc">${capOpts(onRoute(clientCaps(leader)))}</select></div>
       <div class="g-row"><span class="g-lab">Assistant</span><select id="g-as">${pieceOpts(others, "(none)")}</select><select id="g-ac"></select></div>
       <div class="g-row"><span class="g-lab">External source</span><select id="g-ex">${pieceOpts(ext, "(none)")}</select><select id="g-ec"></select></div>
-      ${sel("g-boost", "Boost (at most one)", opt("", "none") + opt("fatigue:leader", "Leader pushes: new Fatigue, +1") + opt("fatigue:assistant", "Assistant pushes: new Fatigue, +1") + opt("signal:leader", "1 signal reserve: +1 to the leader's Signal") + opt("signal:assistant", "1 signal reserve: +1 to the assistant's Signal"))}
+      ${sel("g-boost", "Boost (at most one)", opt("", "none") + opt("fatigue:leader", "Leader pushes: Fatigue, +1") + opt("fatigue:assistant", "Assistant pushes: Fatigue, +1") + opt("signal:leader", "1 signal reserve: +1 to the leader's Signal") + opt("signal:assistant", "1 signal reserve: +1 to the assistant's Signal"))}
       ${at.reply?.fix ? sel("g-fix", `Capability fixed by ${esc(nameOf(P(at.reply.card)))}`, opt("", "(none)") + at.clauses.map((c) => opt(c.cap, c.cap)).join("")) : ""}
       <div class="g-preview" id="g-prev"></div>`,
       (d) => {
@@ -888,7 +887,7 @@
       }
       case "lookIn": return lookInDialog(false);
       case "tune": return D("Tune", `<p>Pay 2 Supplies and 1 effort from a friend with Signal: +1 signal reserve (cap 3).</p>${sel("g-f", "Friend", pieceOpts(friends.filter((f) => clientCaps(f).Signal)))}${priceField(2)}`, (d) => withPrice(d, { friend: val(d, "g-f") }));
-      case "rest": return D("Rest", `<p>Pay 1 Supply: remove a friend's Fatigue and restore 1 effort up to 2.</p>${sel("g-f", "Friend", pieceOpts(friends))}${priceField(1)}`, (d) => withPrice(d, { friend: val(d, "g-f") }));
+      case "rest": return D("Rest", `<p>Pay 1 Supply: restore 1 effort to a friend, up to 2.</p>${sel("g-f", "Friend", pieceOpts(friends))}${priceField(1)}`, (d) => withPrice(d, { friend: val(d, "g-f") }));
       case "callOff": {
         const ts = Object.values(state.pieces).filter((p) => p && p.owner === "world" && (p.zone === "standby" || progOfZone(p.zone)) && (p.kind === "specialist" || p.kind === "helper" || p.hiddenKind === "specialist" || (p.kind === "card" && typeOf(p) === "Attachment")));
         return D("Call Off", `<p>Pay 3 Supplies and 1 effort: remove a World specialist, helper or attachment anywhere, standby included.</p>${sel("g-f", "Friend paying effort", pieceOpts(friends.filter((f) => (f.counters.effort || 0) >= 1)))}${sel("g-t", "Target", pieceOpts(ts))}${priceField(3)}`, (d) => withPrice(d, { friend: val(d, "g-f"), target: val(d, "g-t") }));
@@ -1067,7 +1066,6 @@
       case "departNow": { const p = P(pid), oc = p.counters.salvaging ? "Salvaged" : "Secured"; return confirmSend(`Depart ${DATA.programmes[p.ref].name} as ${oc}${oc === "Secured" ? ` for ${suggestPoints(p, oc).crew} crew point(s)` : ""}? Friends go home and World pieces go to standby.`, { type: "depart", pid, outcome: oc, points: suggestPoints(p, oc) }); }
       case "dawn": return send({ type: "dawnUpkeep" });
       case "advanceAll": return confirmSend("Advance every live program one position and resolve arrivals?", { type: "advanceAll" });
-      case "clearOld": return send({ type: "clearOldFatigue" });
       case "spawn": return spawnDialog();
       case "undo": return send({ type: "undo" });
       case "g": return send(JSON.parse(t.dataset.g));

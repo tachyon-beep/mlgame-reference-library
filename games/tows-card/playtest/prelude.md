@@ -15,7 +15,7 @@ Requirements use the same capabilities as the program pool. AND joins requiremen
 
 **Each prelude Night** runs Dawn, Dusk, Night and Aftermath. Skip the Day.
 
-- **Dawn.** On the second Night, move each opener to II. Reset helper uses. Raise each friend's effort to 2, or to 1 if fatigued. Nobody gains Supplies or draws.
+- **Dawn.** On the second Night, move each opener to II. Reset helper uses. Raise each friend's effort to 2. A fatigued friend gains no effort. Then remove all Fatigue. Nobody gains Supplies or draws.
 - **Dusk.** The crew commits exactly two friends to one opener, or declines. The World gets three responses.
 - **Night.** Six cues. The crew can Challenge, Regroup or Withdraw. The World can intervene only with an unused local helper, for one response and 1 Supply. Nobody has Plans or Replies, and there is no Look In and no anchor.
 - **No points.** A concession makes the job Salvaging and records nothing. Overrun fatigues the party and records nothing.

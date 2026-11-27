@@ -227,7 +227,7 @@ def source_manual(art):
     end = basic.index("\n\n", start)
     basic = (basic[:start] + manifest + " Display each live program’s panel where both seats can read it. "
              "Use identical opaque sleeves or folded paper for hidden cards. Track positions, effort, Fatigue, uses, "
-             "Strain, Drives, preparation, Notes, seals and previous Hold payments. Keep both Supply totals and "
+             "Strain, Drives, preparation, Notes, seals and point tokens. Keep both Supply totals and "
              "the crew’s signal reserve visible. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal."
              + basic[end:])
     glossary = doc(HERE, "glossary")
@@ -449,7 +449,7 @@ Move a piece when you allocate its contribution. You can use a numbered marker i
     marks=[]
     for title,count in [("Support / token",16),("Crew Plan",3),("World Plan",3),("Dial",7),("Notes",10),
                         ("Hold token",6),("Point",12),("Seal / stage / route",9),("Use / Drive",12),("Strain",6),
-                        ("Fatigue / new or old",6),("Effort",6),("Other / Stun",6)]:
+                        ("Fatigue",6),("Effort",6),("Other / Stun",6)]:
         for i in range(1,count+1):
             content = label(title)+str(i)+r"\quad\hrulefill"
             marks.append(framed(content,12,40))

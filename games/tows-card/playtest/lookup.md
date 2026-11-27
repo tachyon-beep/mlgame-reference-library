@@ -28,7 +28,7 @@ A **figure** is a friend, power, specialist or helper. A **permanent** is a prog
 | Record | Place and duration |
 |---|---|
 | Public identities | Number matching tokens and preparation slips. A publicly learned identity stays known through reassignment or reclaim. |
-| Crew economy | Supplies 0–12, signal reserve 0–3, four Day actions, available effort per friend, Fatigue age and any Stun. |
+| Crew economy | Supplies 0–12, signal reserve 0–3, four Day actions, available effort per friend, Fatigue and any Stun. |
 | World economy | Supplies 0–12, four Day actions, one Steer allowance, three responses per Night and one World Plan invocation from hand per Night. |
 | Local state | Position, place in the row (left is oldest), point tokens and Hold token, Notes 0–2, seals by stage and route, funding used on P08, slots and the numbered preparations present. |
 | A power or holding | Strain 0–3, broken/used/Drive on powers; temporary or permanent status on holdings. Keep attachments with hosts. |

@@ -157,11 +157,13 @@ The station is battling the friends for the soul of the town. Its story runs in 
 | --- | --- | --- |
 | The return | Before play | The station signs on at midnight with the Host's greeting to Mara. It answers questions Jo never heard and offers real help: ice warnings, rides, a room for the repair club. |
 | **Arc one: the best station it can be** | 1 to 10 (the game) | The station grows into the best station it can be. People come to rely on the excitement, togetherness and information it gives them. It is supernatural, but it is still something the community hasn't had for a long time. It works only through influence and social pressure, using real people who each have a good reason to do their part. |
-| Dependence cemented | 10 (a World win, end of the game) | The town turns to the station first. The night driver asks the booth, “Where do you need me first?” The station is ready for its next form. |
+| Dependence cemented | 10 (a World win, end of the game) | The town turns to the station first. The night driver asks the booth, “Where do you need me first?” Trust is so ingrained that the listings stop mattering: the station decides when a show is on and calls the town to say so. It is ready for its next form. |
 | **Arc two: rewriting reality** | 11 to 20 (backdrop, not played) | The station stops orchestrating events through people and starts changing reality directly: an extra parcel in a van, a heart attack timed to the minute. |
 | The end state | 20 (backdrop) | The station simply rewrites reality to make people happy all the time. |
 
 The friends' job is to stop the town reaching 10: to get the good done in ways that leave people relying on each other instead.
+
+**What the score really measures is how the town sees the station (John, 27 Nov 2026).** Of everything that changes as the World's score climbs, this matters most to the story: how familiar Channel 47 and its desks have become to the public. At 3 the station is a novelty people mention to each other. At 5 it is a habit, and people say “it's on 47” the way they would name a shop. At 7 it is the first call, and “ring Booking” or “the Call-In Line will know” are things neighbors say without thinking. At 10 nobody remarks on it at all. It has stopped being a thing the town uses and become part of how the town knows what is going on. Every World point is a little more of that familiarity, which is why even a kind World conclusion counts.
 
 ### Climbing arc one: Bellweather at 3, 5, 7 and 10
 
@@ -172,7 +174,7 @@ This shows what "the best station it can be" looks like partway up, so a World c
 | **3: a welcome novelty** | A dozen houses watch the local slot. The repair club meets on Tuesdays in the old studio. | Finds a lost reel for someone, and asks to keep a copy | Books one local guest a week | Reads out the ice warning; people call to say thanks | Greets regulars by name |
 | **5: a habit** | The TV shop puts the week's listings in its window. People plan evenings around 47. | Asks the library for its boxes "for safekeeping". Home tapes start arriving unasked | One-offs become series: Vee's Fridays | The night driver keeps the set on, and passengers call 47 instead of the depot | Asks after people who have stopped watching |
 | **7: the first call** | When something goes wrong, people call 47 before they call family. | Nothing in Bellweather is thrown away. A recording exists of everything said at the counter | The town's calendar is the station's schedule, and a missed slot is noticed | Knows the route better than the driver, so the driver asks it for advice | The reunion list is nearly full, and empty chairs are named on air |
-| **10: indispensable** | "Where do you need me first?" | The library hands over its keys. The digitizing never happens, because the station already has everything | Every evening is booked a season ahead | No line in Bellweather is ever quite closed | Mara's was the only empty seat. Her mother has said yes for her, and the town treats it as settled |
+| **10: indispensable** | "Where do you need me first?" | The library hands over its keys. The digitizing never happens, because the station already has everything | Nobody checks the listings anymore. Booking rings when it's your night | No line in Bellweather is ever quite closed | Mara's was the only empty seat. Her mother has said yes for her, and the town treats it as settled |
 
 ### Why the friends go back
 
@@ -500,6 +502,16 @@ The station has won. Picture the first evening all six friends stay home. The ni
 “Oh, good,” says the driver. “She waited out back last week.” Jean is waiting under the clinic awning. “I could see you coming from here,” she says as she pays her fare. Once she's aboard, the driver calls in, and the announcer says, “And Jean's on her way home,” just as the closing music comes up. Someone listening at the kitchen sink could swear they rehearsed it. On tomorrow's sheet the announcer pencils in another call from the van. The driver agreed to call back tonight. Nobody has asked her about tomorrow.
 
 **What changed.** The driver used to call once she had chosen a stop. Now she calls while she still has a choice, because the booth has helped her get enough people home that she's willing to leave the choice to them. She still has to ask. They still need her to drive.
+
+### The night there was no listing
+
+**The clearest picture of a town at 10 (John, 27 Nov 2026).** For the whole of the game the schedule has been the station's way of working. A slot is offered, a card goes in the TV shop window, and people plan around it. A listing is also something a person can check, argue with and decline. At 10 the town trusts the station so completely that the listing is no longer needed.
+
+There is no card in the window this week, and nobody has noticed. On Thursday, a little after six, the phone rings in every house in Bellweather at about the same moment. It is a pleasant voice, and it says the same thing to each of them: “It's time. Put 47 on.” People dry their hands and do.
+
+Nobody has asked Vee. A car pulls up outside her house with its engine running. The driver is a neighbor who got a call ten minutes ago and was glad to help. “They said you'd be ready,” he says. Vee looks down and finds she has her coat on.
+
+**What changed.** A schedule is a promise made in advance, so it can be checked against what happens. Vee could once have said “I never agreed to Friday,” and the window would have shown who was right. Now there is no Friday to point to. The show is on because the station says it is time, and the town agrees because the station has always been right before. This is the end of the station arranging things through people, and the beginning of the station deciding what is true. The call, the car and the driver are still ordinary, and a person still has to pick up the phone and turn the key. In the second arc it will not need even that.
 
 ### Beyond the game: if the count kept going
 
