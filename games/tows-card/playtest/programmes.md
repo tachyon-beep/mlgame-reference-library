@@ -1,6 +1,6 @@
 # Program pool
 
-Thirty public program cards. Use the current position row. ◆ identifies each stage’s hard route; a struck-through route is closed while tight unless a seal overrides it. AND joins requirements; each stage offers A or B. Sector and detail codes identify categories for effects that name them; they do not grant rules themselves.
+Thirty public program cards. Use the current position row. ◆ identifies each stage’s hard route; a struck-through route is closed while tight unless a seal overrides it. AND joins requirements; each stage offers A or B. Sector and detail codes identify categories for effects that name them; they do not grant rules themselves. A program is Familiar at and after the position its header names.
 
 Arrivals use reference IDs: H = holding, S = specialist, W = deck power, X = seed or token-only power; F = faction helper. Temporary holdings are marked. Resolve rewards and arrivals under the rulebook.
 
@@ -42,7 +42,7 @@ In an old episode of The Lantern Room, the picture slips just before a little pa
 
 The person chairing the public meeting has left a few minutes for the reunion guests before the next speaker. The Host promised viewers they would see the guests together. Can the booth give them that moment and get the microphone back to the meeting in time?
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking B, Securing A.
+**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Familiar from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking B, Securing A.
 
 **Faction:** F7 · **Sector:** D2 · **Detail:** T03.
 
@@ -167,7 +167,7 @@ Jo never filmed a farewell. To make one, the booth has Katie’s letter, a call 
 
 In the recording for the closing credits, the Host says, “Mara, love, you saw us get it open that Saturday.” Devon knows the little double knock before the window gives. It’s on the tape from Mara’s first away game. The set at the neighbor’s was on. The chair in front of it was empty.
 
-**Major.** Final position **V** · Hold at **IV** · tight from **II** · Secured **3 points** · World conclusion **3 points** · hard routes: Approach A, Undertaking A, Securing B.
+**Major.** Final position **V** · Hold at **IV** · tight from **II** · Familiar from **II** · Secured **3 points** · World conclusion **3 points** · hard routes: Approach A, Undertaking A, Securing B.
 
 **Faction:** F3 · **Sector:** D1 · **Detail:** T01.
 
@@ -176,9 +176,9 @@ In the recording for the closing credits, the Host says, “Mara, love, you saw 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Memory 2<br>B: Voice 2 | ◆ A: Signal 2 AND Wiring 1<br>B: Memory 2 AND Voice 1 | A: Signal 2<br>◆ B: Hands 2 AND Privacy 1 | — |
-| II (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | This program has the keyword Resonant. |
-| III (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Resonant. Global: Plans are **Cheap 1**. Pay the reduced price when preparing; invoking a prepaid Plan later remains free. |
-| IV (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Resonant is absent. Global: Plans paid for now are **Costly 1**. Invoking a fully prepaid Plan remains free; do not pay the increase retroactively. |
+| II (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | — |
+| III (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Global: Plans are **Cheap 1**. Pay the reduced price when preparing; invoking a prepaid Plan later remains free. |
+| IV (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Global: Plans paid for now are **Costly 1**. Invoking a fully prepaid Plan remains free; do not pay the increase retroactively. |
 | V (final, tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | — |
 
 ## P11 — The Box Under Studio Three
@@ -202,7 +202,7 @@ A boxed recording lies below Studio Three, behind a barrier the night shift put 
 
 The Tape Library has the community group’s message cued at its first word. The librarian can let the tape roll as soon as the desk finds the frequency. Each test shifts the signal. People setting out for the meeting need to hear the message, and another producer has booked the slot that follows.
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **IV** · Hold at **III** · tight from **II** · Familiar from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F1 · **Sector:** D1 · **Detail:** T01.
 
@@ -405,7 +405,7 @@ Find a missing master recording before Standards names a custodian as responsibl
 
 The singer agreed to one song. A fellow guest is already planning episode two. A local producer has the next broadcast booked and a tape ready to play. At the studio door a volunteer has the number for the shuttle home. At each stage choose an open route on this dial row.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Familiar from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F7 · **Sector:** D2 · **Detail:** T15.
 
@@ -456,7 +456,7 @@ A school closure caption has appeared over an unrelated broadcast. The wrong cap
 
 Voices appear on the recording after sign-off. The night shift needs a clean handover; the crew can preserve the messages and give their owners a chance to be heard. If the recording is wiped, the callers may lose that chance.
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **IV** · Hold at **III** · tight from **II** · Familiar from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F5 · **Sector:** D1 · **Detail:** T09.
 
@@ -473,7 +473,7 @@ Voices appear on the recording after sign-off. The night shift needs a clean han
 
 The Host has had a chair set out for each guest. The camera is wide enough to catch people who only came to watch. The desk wants the audience to see who came back. The crew can help frame the shot with the people who actually want to be in it.
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **IV** · Hold at **III** · tight from **II** · Familiar from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F7 · **Sector:** D2 · **Detail:** T03.
 

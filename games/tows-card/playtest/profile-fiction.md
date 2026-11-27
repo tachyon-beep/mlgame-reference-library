@@ -98,7 +98,7 @@ The bus is still a few minutes off. A tired friend puts both hands round the cup
 
 ### C25
 
-Dale meets you at the back door and can find a quiet corner or call through to the person you need. You can say which without explaining why.
+Somebody rings the library and asks them to hold the booking one more week. Nobody minds. It gives the town a few more days to decide whether it wants the show at all.
 
 ### C26
 
@@ -239,6 +239,18 @@ Someone keeps the back door staffed. Whichever part of the job you were counting
 ### W31
 
 The desk has a Friday rate. At sign-off the crew can let the station collect a little more or stay and make the case aloud.
+
+### W32
+
+The card in the shop window says the hall is booked through Friday. Either the people here give a little more tonight, or the next show on the list moves up to fill the slot.
+
+### W33
+
+The same slate comes up on every set in the basin: PLEASE STAND BY. Up by the mast, a neighbor has flipped the breaker because the station rang and asked. Whatever the crew finished tonight stays finished.
+
+### W34
+
+The Host says your name the way an old teacher would. Where people are used to that voice, it remembers more than anyone told it.
 
 ### X00
 

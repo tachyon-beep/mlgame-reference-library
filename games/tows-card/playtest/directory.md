@@ -30,7 +30,7 @@ Each World power has one local intervention per Night and one compulsory Drive p
 | W22 The Price of a Private Line | F1 | Stage with an existing Hands clause below 3 and crew Supplies available. Before Reply crew chooses to lose 1 Supply at resolution or raise Hands by 1. | Crew transmits | Memory 2 + Voice 1 |
 | W23 The Parts Counter | F3 | Stage. Suppress one named unused carried tool/helper with a positive matching capability. If allocated it still counts as used. | Commit a carried tool/helper contribution | Hands 2 + Memory 1 |
 | W24 A Voice on Both Lines | F4 | Stage with Hands at least 2 and room to add Voice. Add Voice 1 and lower Hands by 1 together. | Commit Voice | Memory 2 + Privacy 1 |
-| X01 The Last Reunion Guest | F7 | Add Signal 1. Fleeting. | Look In | Voice 2 + Memory 1 |
+| X01 The Last Reunion Guest | F7 | Familiar. Add Signal 1. Fleeting. | Look In | Voice 2 + Memory 1 |
 | X02 The Pledge Total | F6 | Add Memory 1. | Commit Memory | Memory 2 + Wiring 1 |
 | X03 The Unanswered Extension | F8 | Add Voice 1. | Crew reveals here by any means, including invoking a Plan | Privacy 2 + Voice 1 |
 | X04 The Transmitter Below the Dam | F3 | Add Hands 1. Potent 2 makes this Hands 2. | Commit Voice | Voice 3 + Signal 3 |
@@ -44,9 +44,9 @@ All are World tokens. Recruit costs 2 before modifiers. Each intervenes only on 
 | S01 Reunion Usher | F7 | 1 | 1 | Approach or Securing: add Voice 1. | Voice 1 + Signal 1 |
 | S02 Library Volunteer | F1 | 2 | 1 | Raise existing Memory by 1. | Memory 2 |
 | S03 Cable Wrangler | F2 | 1 | 1 | Add Hands 1. | Voice 2 |
-| S04 Volunteer Cataloger | F1 | 1 | 1 | Add Memory 1. On a Resonant panel may add Memory 1 and Signal 1 together if both change the route. | Signal 2 |
+| S04 Volunteer Cataloger | F1 | 1 | 1 | Add Memory 1. At a Familiar program, may add Memory 1 and Signal 1 together if both change the route. | Signal 2 |
 | S05 Sign-Off Announcer | F5 | 1 | 1 | Raise existing Memory or Voice by 1. | Memory 1 + Voice 1 |
-| S06 Club Secretary | F4 | 1 | 1 | Add Voice 1. Recruiting this specialist at an F4 program is Cheap 1. | Voice 2 |
+| S06 Club Secretary | F4 | 1 | 1 | Add Voice 1. Home: Recruit Cheap 1. | Voice 2 |
 | S07 Lines Supervisor | F3 | 1 | 1 | Add Wiring 1. | Wiring 2 |
 | S08 Sponsor's Bookkeeper | F6 | 1 | 1 | With crew Supplies available, crew loses 1 at resolution. | Voice 1 + Memory 1 |
 | S09 Library Custodian | F1 | 1 | 1 | Approach: add Privacy 1. | Wiring 1 + Memory 1 |
