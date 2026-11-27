@@ -10,7 +10,7 @@ RC1 is the set at main `a2900e0`. This file lists what the `rc2` branch changes 
 
 **Cards.**
 
-- P10, P28 and P30 are marked Finale and run three positions: Ratings at II, Secured 3, Airs 3. P28 and P30 are tight from II with harder alternative routes at I. P10 is tight from I.
+- P10, P28 and P30 are marked Finale and run three positions: Ratings at II, Secured 3, Airs 3. Each prints one route for each stage, and a finale can't be sealed (see RC2-06).
 - P02, P05 and P19 gain "Familiar from III" and P16 gains "Familiar from II". Eight marked programs remain in the shuffle: P02, P03, P05, P24 (minors) and P12, P16, P19, P27 (majors).
 - Setup shuffles 22 programs after the opening five, lists 13 and puts 9 away.
 
@@ -22,8 +22,8 @@ RC1 is the set at main `a2900e0`. This file lists what the `rc2` branch changes 
 
 | Finale | I | II | III |
 |---|---|---|---|
-| P28 | 85% | 60% | 10% |
-| P30 | 80% | 60% | 10% |
+| P28 | 60% | 60% | 10% |
+| P30 | 60% | 60% | 10% |
 | P10 | 70% | 70% | 25% |
 
 A toy board-flow simulation suggested the timing and the number of marks. Neither models hands, Plans or a choosing World, and no human game has been played with this rule. The solver and simulation scripts are kept with the project files, not in this repository.
@@ -70,3 +70,19 @@ A toy board-flow simulation suggested the timing and the number of marks. Neithe
 ## RC2-05 Playtest manual
 
 `rc2/playtest-manual.md` is new: what the playtest is for, how a table should play and report, and for each area under test the good sign and the bad sign. It covers RC1 and the finale rule as a separate batch. It typesets through the Lore Guide tools.
+
+## RC2-06 Fixes from the outside review of the draft
+
+**Finale routes (card change).** The first draft gave P28 and P30 an easy marked route and a much heavier alternative at I. The solver confirms the review's point: with both routes open, 85% and 80% of parties could force a Secure at I, and one World Seal on the marked route (one Day action, no Supplies, +1 to a Secure) cut that to 25% and 35%; two seals to 5% and 10%. P10 was tight from I, so its alternatives could never open. All three finales now print one route for each stage, the route that was marked, and the Rulebook says a finale can't be sealed. Odds at I become 60%, 60% and 70%, the same as at II. The web table refuses a Seal at a finale.
+
+**Rules desk.** RD-3 and RD-10 now carry the finale's Dawn entry, the Dawn 5 schedule, the sixth program and the bump exemption. "What to mark" has a finale row.
+
+**Errata confirmed and fixed.** The desk guide's P10 example used the old dial (III and IV, now II and III). A worked example named C25 for a Voice contribution (now C11 Somebody on the Other Line). "Clerk" for the TV Shop Owner. A doubled "payment". Friend cards drew two effort dots (now three). The sample W01 card read "Power" (now "Fixture"). The dial box overlapped the effect text on P17, P10 and P16 panels.
+
+**Labels.** Print sources read "RC2" and 28 November 2026 in place of r13 and 27 November. `check/release.py` still recognizes only `rNN` names when it moves an older revision aside.
+
+**Kit.** Start Here tells players to take the three finale slips out of the shuffle. The draw slips themselves do not say Finale.
+
+## RC2-07 Full set built
+
+`npm run release` passes on this branch: Rulebook (103 pages; paper, print and Letter), both print kits, How to Play, Card Reference and Art Library. The Lore Guide (65 pages) and Playtest Manual (13 pages) build through the Lore Guide tools. The built files are with the project files, not committed here.

@@ -110,7 +110,7 @@ export function Card({
 
 /** One of the six friends: who they are, what they can do, how they are tonight. */
 export function FriendCard({
-  name, capabilities = [], line, tags = [], effort = 2, effortMax = 2, fatigue, stunned = false, committed = false,
+  name, capabilities = [], line, tags = [], effort = 3, effortMax = 3, fatigue, stunned = false, committed = false,
   revision, scale, onTable = false, grow = false, className,
 }) {
   const caps = parseClauses(capabilities);

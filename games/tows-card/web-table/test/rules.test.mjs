@@ -689,6 +689,10 @@ test("Dawn 5 brings a finale in on a full board, and it can't be bumped", () => 
   s.meta.phase = "Aftermath"; s.aftermathDone = false; s.night = { declined: true, ended: true };
   for (const p of board(s)) p.counters.dial = 0;
   assert.match(blocked(() => apply(s, data, "world", { type: "aftermath", sacrifice: [pick] })).join(" "), /can't be bumped/);
+  s.meta.phase = "Day"; s.turn = "world";
+  assert.match(blocked(() => apply(s, data, "world", { type: "dayAct", act: "seal", pid: pick, stage: "Approach", route: "B" })).join(" "), /can't be sealed/);
+  for (const stage of ["Approach", "Undertaking", "Securing"]) for (const pos of data.programmes[s.pieces[pick].ref].positions) assert.equal(pos.stages[stage].length, 1);
+  s.meta.phase = "Aftermath";
   apply(s, data, "world", { type: "aftermath", sacrifice: [s.zones.board[0]] });
   assert.equal(s.pieces[pick].zone, "board");
 });

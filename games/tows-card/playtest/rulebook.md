@@ -1,5 +1,5 @@
 # The One Who Stayed
-## Bellweather • 27 November 2026 (r13)
+## Bellweather • 28 November 2026 (RC2)
 
 Channel 47 is back. One of you programs the station. The other plays six old friends who know the sound of its sign-off. Five jobs are on the board. The crew can visit one each night. The station must decide where to park its people and equipment before it learns where the crew will go.
 
@@ -153,7 +153,7 @@ Clear Securing with no concessions for a Secure. With any concession, Salvage: t
 
 The first time the crew Secures or Salvages a program with a Familiar mark in its header, the World chooses one of the three finales and books it. The program's position doesn't matter, only the mark. Book at step 3 of that Sign-Off. Keep the booked finale face up beside the listings and put the other two away. They take no further part in the match. A finale never books another, and a bumped or aired program books nothing.
 
-A booked finale waits for the Dawn refill. It is never in the listings, so Introduce can't bring it in. On the board it is a program like any other.
+A booked finale waits for the Dawn refill. It is never in the listings, so Introduce can't bring it in. A finale prints one route for each stage, so it can't be sealed. Otherwise, on the board it is a program like any other.
 
 **Recovery.** If one or more programs departed, resolve recovery once at the next Dawn, after all arrivals. World publicly assigns pieces on standby to legal places all at once or leaves them on standby. Then both secretly choose destinations for their own unbound Plans or leave them unbound, and reveal placements together. Plans already placed stay put.
 

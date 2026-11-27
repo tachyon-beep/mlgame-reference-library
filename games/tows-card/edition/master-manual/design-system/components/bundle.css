@@ -178,7 +178,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .tows-panel__row.is-tight .tows-dial__cell--row { border-top-width: 3px; }
 .tows-panel__cell { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: var(--space-1) 0 var(--space-1) var(--space-1); }
 .tows-panel__row.has-effect .tows-panel__cell { padding-bottom: 1px; }
-.tows-panel__effect { grid-column: 2 / -1; padding: 1px 0 var(--space-1) var(--space-1); color: var(--ink); }
+.tows-panel__effect { grid-column: 2 / -1; padding: 1px 0 var(--space-1) 14px; color: var(--ink); }
 .tows-panel__row.is-current .tows-panel__cell, .tows-panel__row.is-current .tows-panel__effect { background: var(--paper-shade); }
 .tows-panel__row.is-current .tows-dial__cell { outline: var(--stroke-rule) solid var(--ink); outline-offset: 1px; }
 .tows-panel__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); color: var(--ink-soft); }

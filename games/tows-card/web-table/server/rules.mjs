@@ -1052,6 +1052,7 @@ function dayAction(s, data, seat, a, v, P, name) {
       worldOnly();
       const prog = P(a.pid);
       need(prog.zone === "board", "Seal at a live program.");
+      need(!data.programmes[prog.ref]?.finale, "A finale has one route for each stage and can't be sealed.");
       need(["Approach", "Undertaking", "Securing"].includes(a.stage), "Pick a stage.");
       need(!prog.seals?.[a.stage], "That stage already has a seal.");
       const otherRoute = a.route === "A" ? "B" : "A";

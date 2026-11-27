@@ -167,7 +167,7 @@ Jo never filmed a farewell. To make one, the booth has Katie’s letter, a call 
 
 In the recording for the closing credits, the Host says, “Mara, love, you saw us get it open that Saturday.” Devon knows the little double knock before the window gives. It’s on the tape from Mara’s first away game. The set at the neighbor’s was on. The chair in front of it was empty.
 
-**Major.** **Finale.** Final position **III** · Ratings at **II** · tight from **I** · Familiar from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing B.
+**Major.** **Finale.** Final position **III** · Ratings at **II** · tight from **I** · Familiar from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F7 · **Desk:** The Host · **Sector:** D1 · **Detail:** T01.
 
@@ -175,9 +175,9 @@ In the recording for the closing credits, the Host says, “Mara, love, you saw 
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
-| I (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | — |
-| II (tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 2 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Global: Plans are **Cheap 1**. Pay the reduced price when preparing; invoking a prepaid Plan later remains free. |
-| III (final, tight) | ◆ A: Memory 2<br>~~B: Voice 2~~ | ◆ A: Signal 3 AND Wiring 1<br>~~B: Memory 2 AND Voice 1~~ | ~~A: Signal 2~~<br>◆ B: Hands 2 AND Privacy 1 | Global: Plans paid for now are **Costly 1**. Invoking a fully prepaid Plan remains free; do not pay the increase retroactively. |
+| I (tight) | ◆ A: Memory 2 | ◆ A: Signal 2 AND Wiring 1 | ◆ A: Hands 2 AND Privacy 1 | — |
+| II (tight) | ◆ A: Memory 2 | ◆ A: Signal 2 AND Wiring 1 | ◆ A: Hands 2 AND Privacy 1 | Global: Plans are **Cheap 1**. Pay the reduced price when preparing; invoking a prepaid Plan later remains free. |
+| III (final, tight) | ◆ A: Memory 2 | ◆ A: Signal 3 AND Wiring 1 | ◆ A: Hands 2 AND Privacy 1 | Global: Plans paid for now are **Costly 1**. Invoking a fully prepaid Plan remains free; do not pay the increase retroactively. |
 
 ## P11 — The Box Under Studio Three
 
@@ -481,7 +481,7 @@ Voices appear on the recording after sign-off. The night shift needs a clean han
 
 The Host has had a chair set out for each guest. The camera is wide enough to catch people who only came to watch. The desk wants the audience to see who came back. The crew can help frame the shot with the people who actually want to be in it.
 
-**Major.** **Finale.** Final position **III** · Ratings at **II** · tight from **II** · Familiar from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** **Finale.** Final position **III** · Ratings at **II** · tight from **I** · Familiar from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F7 · **Desk:** The Host · **Sector:** D2 · **Detail:** T03.
 
@@ -489,9 +489,9 @@ The Host has had a chair set out for each guest. The camera is wide enough to ca
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
-| I | ◆ A: Privacy 2 AND Voice 1<br>B: Hands 3 AND Signal 2 | ◆ A: Signal 2 AND Memory 1<br>B: Voice 3 AND Hands 2 | ◆ A: Voice 2 AND Signal 1<br>B: Memory 3 AND Privacy 2 | — |
-| II (tight) | ◆ A: Privacy 2 AND Voice 1<br>~~B: Hands 3 AND Signal 2~~ | ◆ A: Signal 2 AND Memory 1<br>~~B: Voice 3 AND Hands 2~~ | ◆ A: Voice 2 AND Signal 1<br>~~B: Memory 3 AND Privacy 2~~ | — |
-| III (final, tight) | ◆ A: Privacy 2 AND Voice 2<br>~~B: Hands 3 AND Signal 2~~ | ◆ A: Signal 3 AND Memory 1<br>~~B: Voice 3 AND Hands 2~~ | ◆ A: Voice 3 AND Signal 1<br>~~B: Memory 3 AND Privacy 2~~ | — |
+| I (tight) | ◆ A: Privacy 2 AND Voice 1 | ◆ A: Signal 2 AND Memory 1 | ◆ A: Voice 2 AND Signal 1 | — |
+| II (tight) | ◆ A: Privacy 2 AND Voice 1 | ◆ A: Signal 2 AND Memory 1 | ◆ A: Voice 2 AND Signal 1 | — |
+| III (final, tight) | ◆ A: Privacy 2 AND Voice 2 | ◆ A: Signal 3 AND Memory 1 | ◆ A: Voice 3 AND Signal 1 | — |
 
 ## P29 — The Sponsors Pull Out
 
@@ -514,7 +514,7 @@ Keep a local program running after its sponsor withdraws. The invoice for the la
 
 Payday is circled on the desk calendar. At midnight on that date the desk will pay every invoice still in the stack. Some suppliers have waited weeks. Others have sent a second copy of the same bill. The crew can check the charges while the sponsors chase payment. There still has to be money for tomorrow’s programs.
 
-**Major.** **Finale.** Final position **III** · Ratings at **II** · tight from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** **Finale.** Final position **III** · Ratings at **II** · tight from **I** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing A.
 
 **Faction:** F6 · **Desk:** Booking · **Sector:** D5 · **Detail:** T10.
 
@@ -522,6 +522,6 @@ Payday is circled on the desk calendar. At midnight on that date the desk will p
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
-| I | ◆ A: Memory 2 AND Voice 1<br>B: Privacy 3 AND Wiring 2 | ◆ A: Voice 2 AND Memory 1<br>B: Hands 3 AND Wiring 2 | ◆ A: Wiring 2 AND Memory 1<br>B: Voice 3 AND Privacy 2 | — |
-| II (tight) | ◆ A: Memory 2 AND Voice 1<br>~~B: Privacy 3 AND Wiring 2~~ | ◆ A: Voice 2 AND Memory 1<br>~~B: Hands 3 AND Wiring 2~~ | ◆ A: Wiring 2 AND Memory 1<br>~~B: Voice 3 AND Privacy 2~~ | — |
-| III (final, tight) | ◆ A: Memory 2 AND Voice 2<br>~~B: Privacy 3 AND Wiring 2~~ | ◆ A: Voice 3 AND Memory 1<br>~~B: Hands 3 AND Wiring 2~~ | ◆ A: Wiring 3 AND Memory 1<br>~~B: Voice 3 AND Privacy 2~~ | — |
+| I (tight) | ◆ A: Memory 2 AND Voice 1 | ◆ A: Voice 2 AND Memory 1 | ◆ A: Wiring 2 AND Memory 1 | — |
+| II (tight) | ◆ A: Memory 2 AND Voice 1 | ◆ A: Voice 2 AND Memory 1 | ◆ A: Wiring 2 AND Memory 1 | — |
+| III (final, tight) | ◆ A: Memory 2 AND Voice 2 | ◆ A: Voice 3 AND Memory 1 | ◆ A: Wiring 3 AND Memory 1 | — |
