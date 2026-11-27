@@ -24,11 +24,11 @@ Most of these stories end by the next morning, while somebody can still call the
 
 ## P03 — The Unscheduled Reunion
 
-**Secure.** The guests get to say hello on air. As the applause dies the chair reads the name she has kept under her thumb. The next speaker gets the microphone while the neighbors who came to hear her are still in the room.
+**Secure.** The guests get to say hello on air. As the applause dies the chair reads the name she has kept under her thumb. The next speaker gets the microphone while the neighbors who came to hear him are still in the room.
 
-**Salvage.** The chair gets the microphone back and the speaker gets her turn. Half the room is pulling on coats. A man at the door recognizes the speaker from the community garden, where they’ve nodded across the fence for years. He’s never heard her take the floor. He puts his coat over his arm.
+**Salvage.** The chair gets the microphone back and the speaker gets his turn. Half the room is pulling on coats. A woman at the door recognizes the speaker from the community garden, where they’ve nodded across the fence for years. She’s never heard him take the floor. She puts her coat over her arm.
 
-**World conclusion.** The viewers finally see the old guests together. When the chair looks for her next speaker, the woman’s seat is empty. She had told the babysitter what time she would be home.
+**World conclusion.** The viewers finally see the old guests together. When the chair looks for her next speaker, the man’s seat is empty. He had told the babysitter what time he would be home.
 
 ## P04 — A Price for the Slot
 
@@ -36,7 +36,7 @@ Most of these stories end by the next morning, while somebody can still call the
 
 **Salvage.** One of the friends went to school with one of tonight’s producers and talks the fee off the sheet for them. In the morning another producer calls. She went to school with that friend too. When Booking quotes the penciled fee she says she’ll call back. It wouldn’t occur to her to ask for a favor.
 
-**World conclusion.** Booking quotes the penciled fee. The producers carry their show home in its case. Booking pencils a repeat into the gap. One of the producers leaves a number with Booking in case there’s an evening they can have for free.
+**World conclusion.** Booking quotes the penciled fee. The producers carry their show home in its case. Booking slots a repeat into the gap. One of the producers leaves a number with Booking in case there’s an evening they can have for free.
 
 ## P05 — The Foldout Table
 
@@ -140,7 +140,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The producers get a replacement slot they can use. The viewer spends their carefully arranged evening watching the program Booking put in its place. By the time they find the new listing they’re back at work.
 
-**World conclusion.** The grid goes up with the penciled promise rubbed out. The producers turn up at the hour they were given. Booking is still finding somewhere to put their boxes when the viewer calls to ask if the show has started.
+**World conclusion.** The grid goes up with the promised slot left off. The producers turn up at the hour they were given. Booking is still finding somewhere to put their boxes when the viewer calls to ask if the show has started.
 
 ## P17 — The Loaned Camera
 
@@ -226,9 +226,9 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Secure.** The shift makes a clean handover and keeps the messages separately. A caller can listen back in private and decide whether they want anybody else to hear what they said after sign-off.
 
-**Salvage.** The shift keeps the messages on a separate reel until someone can check who wants theirs played. A caller tunes in at sign-off with their sister. They sit through the credits together and hear none of what the caller wanted her to hear.
+**Salvage.** The shift keeps the messages on a separate reel until someone can check who wants theirs played. A caller tunes in at sign-off with his brother. They sit through the credits together and hear none of what the caller wanted him to hear.
 
-**World conclusion.** The night shift wipes the tail of the recording and hands over a clean reel. A caller calls back in the morning. The person on the desk finds a pencil and asks if they could start again from the beginning.
+**World conclusion.** The night shift wipes the tail of the recording and hands over a clean reel. A caller calls back in the morning. The person on the desk asks if he could start again from the beginning.
 
 ## P28 — The Reunion Arrives
 
@@ -256,19 +256,33 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 ## After a particularly hard game
 
-Sometimes the table keeps coming back to the same detail. Perhaps someone mentioned Vee’s toolkit when she fixed the wheel, then again when the van came for her. At the end of a game where that unwanted booking has stayed with everyone, there’s a harder way to leave her story.
+Sometimes the table keeps coming back to the same detail. Three stories have a harder way to leave them. Use either coda only if both players want it.
+
+**P05 The Foldout Table.** Perhaps someone mentioned Vee’s toolkit when she fixed the wheel, then again when the van came for her. At the end of a game where that unwanted booking has stayed with everyone:
 
 > Vee did four episodes before she quit. She never touched her toolkit again. People still told her how much they loved that first Friday.
 
-Use this coda only if both players want it. Most Fridays, getting her name off the pickup sheet is plenty.
+Most Fridays, getting her name off the pickup sheet is plenty.
+
+**P03 The Unscheduled Reunion.** Perhaps the man who left before his turn kept coming up: the babysitter, the name under the chair’s thumb, the empty seat. At the end of a game where the Thursday nights have grown and nobody stopped them:
+
+> The Thursday nights took the hall. The meeting he meant to speak at moved to the library, then to a Tuesday nobody could make, then stopped being called. He comes on Thursdays now; everyone does. The year the school bus was cut, 47 read it out between songs, and he clapped along with everyone else. People still tell him what a lovely singing voice he has. He had wanted to talk.
+
+Most evenings, getting him to the microphone before the coats go on is plenty.
+
+**P15 The Night Bus.** Perhaps the coat kept coming up: who recognized it, what got asked at breakfast, which stop it was. At the end of a game where the van’s camera ran all the way home:
+
+> The passenger was married to Ellen Brandt, the only large-animal vet in the Basin. He was never having the affair the town decided he was having, but after the breakfast question nobody believed him, and in time neither did she. The divorce split the Morrow Flat church down the middle. The winter after, something terrible happened out at the Brandt place. People still lower their voices for it, and no two of them tell it the same way. By spring Ellen had sold the practice and gone. Now a calving that goes wrong on a Morrow Flat ranch waits three hours for a vet from over the ridge. The year the scours went through, four families lost their herds and two sold out to the mine. Their grandchildren grew up in company houses, and they still know which pew is theirs. The camera is still bolted above the seat.
+
+Most nights, getting the camera turned before the passenger boards is plenty.
 
 ## Years later
 
-Read on after the final score and the prompts in *After the final score* if the table wants to see what the match left behind. Nothing here changes the result. Each line jumps a year or more ahead. Some of what the station leaves is good for the town, some is harder to judge, and a little of it is dark.
+Read on after the final score and the prompts in *After the final score* if the table wants to see what the match left behind. Nothing here changes the result. Each line jumps a year or more ahead. Some of what the station leaves is good for the town, some is harder to judge, and a little of it is dark. The aim is to send the table home a little unsettled about what the town has become, not worn out by it.
 
 **Reading order.** Read the line for every program that concluded for the World, in the order they concluded. The last line read is the town as it stands. Programs the Crew Secured or Salvaged have no line here, except on a Crew win.
 
-**Deepened lines.** Some programs have a second, heavier line. Read it instead if the World finished on 7 or more, or if three or more programs from one desk concluded for the World this match. On a draw, read only the first lines. Each entry names its desk. A program’s faction gives the same answer: Archive (F1, F8), Booking (F2, F6), the Call-In Line (F4, F5), Engineering (F3) and the Host (F7).
+**Deepened lines.** Some programs have a second, heavier line. Read it instead if the World finished on 7 or more, or if three or more programs from one desk concluded for the World this match. On a draw, read only the first lines. Each entry names its desk. A program’s faction gives the same answer: Archive (F1, F8), Booking (F2, F6), the Call-In Line (F4, F5), Engineering (F3) and the Host (F7). However many deepen, read at most two deepened lines in a match, chosen the same way as the heavy line below: the programs worth the most World conclusion points, then the last to conclude. A heavy line read at full strength counts as one of the two. Every other program reads its first line.
 
 **Heavy lines.** Lines marked heavy hit hardest. However many come due, read only one at full strength: the one from the program worth the most World conclusion points, or the last of those to conclude if tied. For every other heavy program, read its first line instead. Where a heavy entry has no deepened line, read only its first two sentences.
 
@@ -276,23 +290,23 @@ Read on after the final score and the prompts in *After the final score* if the 
 
 ### Program lines
 
-**P01 The Weather Loop** · Archive · 2 points. The reuse policy saves the library a fortune, and 47’s overnight weather never misses a night for eleven years. Drivers stop calling the depot to ask; they put 47 on. Nobody remembers Cal’s call.
+**P01 The Weather Loop** · Archive · 2 points. The reuse policy saves the library a fortune, and 47’s overnight weather never misses a night for eleven years. Drivers stop calling the depot to ask; they put 47 on. The reel with Cal’s call is taped over in the first year.
 
 **P02 The Last Clean Copy** · Archive · 2 points. The librarian keeps both boxes. Every few years someone calls about the other one. *Deepened, heavy:* The other box is digitized in the refit and goes on the library’s open terminal. One of the children in it, now a parent at the Bellweather school, finds out from another parent.
 
-**P03 The Unscheduled Reunion** · Host · 2 points. The reunion guests start a Thursday night at the old hall, around a set tuned to 47. Twenty years later half of Bellweather met their partner there. The speaker comes too, eventually. She never raises the motion she meant to speak to.
+**P03 The Unscheduled Reunion** · Host · 2 points. The reunion guests start a Thursday night at the old hall, around a set tuned to 47. Twenty years later half of Bellweather met their partner there. The speaker comes too, eventually. He never raises the motion he meant to speak to. *Deepened, heavy:* Read the P03 coda in [After a particularly hard game](#after-a-particularly-hard-game), and only if both players want it.
 
 **P04 A Price for the Slot** · Booking · 1 point. Booking keeps the producers’ numbers in a book: who asked for a free evening, who was given one. Years later the producer who left her number gets a call. Booking needs volunteers for the pledge night, and her name is in the book. She goes. *Deepened:* Booking keeps the book the way Alder Landing keeps its Ledger, and every free slot is entered as owed. A Morrow Flat rancher buys up forty entries. When he wants his hay in, forty families find they owe him an evening each.
 
-**P05 The Foldout Table** · Call-In Line · 0 points. Vee does the second show, and a season. The bike shop in Alder Landing puts her photo in the window. *Deepened, heavy:* Read the coda in [After a particularly hard game](#after-a-particularly-hard-game), and only if both players want it.
+**P05 The Foldout Table** · Call-In Line · 0 points. Vee does the second show, and a season. The bike shop in Alder Landing puts her photo in the window. *Deepened, heavy:* Read the P05 coda in [After a particularly hard game](#after-a-particularly-hard-game), and only if both players want it.
 
 **P06 Water in the Edit Suite** · Archive · 2 points. Every box survives, and 47 airs one each Sunday. The Basin learns its own history from them. The producer’s guests are not in it.
 
 **P07 The Signed Release** · Booking · 2 points. The brother’s opinion becomes family lore. Every Christmas somebody performs the other take, and somebody puts 47 on in case it airs again.
 
-**P08 The Pledge Drive** · Booking · 0 points. The co-op line stays open. The caller never pledges again. *Deepened:* The neighbors notice the caller has stopped giving and assume the worst. Nobody says anything. The caller’s name is quietly left off the co-op’s Christmas list.
+**P08 The Pledge Drive** · Booking · 0 points. The co-op line stays open. The caller never pledges again. *Deepened:* The neighbors notice the caller has stopped giving and assume the worst. The caller’s name is quietly left off the co-op’s Christmas list.
 
-**P09 Before the Transmitter Switches** · Engineering · 2 points · *heavy*. A few households hear the third sound under every changeover for years. Nobody can record it. A man in Morrow Flat is the only one who says so in public. He loses his place at Noel’s bus depot, and his children learn not to bring it up at school.
+**P09 Before the Transmitter Switches** · Engineering · 2 points · *heavy*. A few households hear the third sound under every changeover for years. It never shows up on tape. A man in Morrow Flat is the only one who says so in public. He loses his place at Noel’s bus depot, and his children learn not to bring it up at school.
 
 **P10 The Farewell Jo Never Filmed** · Engineering · 3 points. Katie tells the story at every Lantern Room anniversary, and the town comes to love it. Mara stops going. *Deepened, heavy:* The Host’s line becomes the accepted history of The Lantern Room. It’s in the library’s local history, the school assembly, and the plaque for Jo’s farewell, which names Mara as being there. She walks past it every day to the bus.
 
@@ -300,13 +314,13 @@ Read on after the final score and the prompts in *After the final score* if the 
 
 **P12 The Frequency Window** · Archive · 2 points. The two of them walk to every meeting after that. 47 announces their engagement. The chairs are his wedding present to the hall.
 
-**P13 Sleep on the Late Shift** · Call-In Line · 1 point. The lullaby plays on the overnight feed. The Basin’s night workers, the nursing-home shift and the mine’s night crew, sleep better on their breaks than they ever have, except the one who heard it every time. She takes permanent nights, and her family’s life is built around it for nineteen years. *Deepened:* Their children grow up hearing the tune hummed at bedtime. None of them can say where they learned it.
+**P13 Sleep on the Late Shift** · Call-In Line · 1 point. The lullaby plays on the overnight feed. The Basin’s night workers, the nursing-home shift and the mine’s night crew, sleep better on their breaks than they ever have, except the one who heard it every time. He takes permanent nights, and his family’s life is built around it for nineteen years. *Deepened:* Their children grow up hearing the tune hummed at bedtime. None of them can say where they learned it.
 
 **P14 The Out-of-Order Sign** · Engineering · 2 points. The door stays sealed. The friends learn the long way around, and so does everyone they bring in. *Deepened:* Thirty years on, the sealed door is on every plan of the building. The handover book, which nobody has ever seen anyone write in, records the same fault in eight different hands.
 
-**P15 The Night Bus** · Call-In Line · 2 points. The breakfast question gets asked again in a lawyer’s office. The divorce takes three years, and the passenger moves to Alder Landing. *Deepened, heavy:* The divorce splits the Morrow Flat church down the middle. Which side a family took still decides who sits where, and who gets onto the church council. Children born long after know which pew is theirs.
+**P15 The Night Bus** · Call-In Line · 2 points. The breakfast question gets asked again in a lawyer’s office. The divorce takes three years, and the passenger moves to Alder Landing. *Deepened, heavy:* Read the P15 coda in [After a particularly hard game](#after-a-particularly-hard-game), and only if both players want it.
 
-**P16 The New Schedule** · Call-In Line · 1 point. Booking prints the grid in ink, and the town plans its week around it. The mine arranges its shift swaps by the schedule. Nobody has missed a show in years.
+**P16 The New Schedule** · Call-In Line · 1 point. Booking prints the grid in ink, and the town plans its week around it. The mine arranges its shift swaps by the schedule. The town hasn’t missed a show in years.
 
 **P17 The Loaned Camera** · Booking · 2 points. The recording is the only film the group has of themselves together. They watch it at every reunion, and it always stops at the same frame. *Deepened:* The quietest guest’s family asks for the uncut tape. There isn’t one. They decide the group cut her out, and the families stop speaking.
 
@@ -328,7 +342,7 @@ Read on after the final score and the prompts in *After the final score* if the 
 
 **P26 The Wrong Word** · Archive · 1 point. The two parents run a school carpool for eighteen years, and 47 reads the roster every Sunday. Neither child is in that year’s class picture.
 
-**P27 Messages After Sign-off** · Call-In Line · 2 points · *heavy*. The caller calls every morning and starts again from the beginning. The Line answers every time, in a voice she almost knows, and keeps a pencil by the phone for her. It goes on for eleven years. Nobody hears the end of what she meant to say. By the fourth year her sister no longer comes to the phone with her.
+**P27 Messages After Sign-off** · Call-In Line · 2 points · *heavy*. The caller calls every morning and starts again from the beginning. The Line answers every time, in a voice he almost knows, and never once asks him to hurry. It goes on for eleven years. He never reaches the end of what he meant to say. By the fourth year his brother no longer comes to the phone with him.
 
 **P28 The Reunion Arrives** · Host · 2 points. The call goes well. She is in every reunion photograph after that. *Deepened:* She never again goes anywhere just to watch. Within five years she runs the Host’s reunion evenings, they become how Bellweather does every gathering, and nobody is allowed to just watch.
 
@@ -339,7 +353,7 @@ Read on after the final score and the prompts in *After the final score* if the 
 
 ### If the World won with 10 or more
 
-By now Channel 47 is on around the clock and the goodnight song never plays. Someone, usually her mother, has said yes on Mara’s behalf, and the town treats it as settled. After the program lines, read one of these. The World player picks it, or the table reads the one closest to the last program that concluded. Each is the first time the station changes what happens rather than persuading people. Each works out for everyone, and none says who it was for.
+By now Channel 47 is on around the clock and the goodnight song never plays. Someone, usually her mother, Pam, has said yes on Mara’s behalf, glad for once to be the one who answers for her, and the town treats it as settled. After the program lines, read one of these. The World player picks it, or the table reads the one closest to the last program that concluded. Each is the first time the station changes what happens rather than persuading people. Each works out for everyone, and none says who it was for.
 
 **The package.** You are running late and will miss the mail carrier with your package. The station gives the mail carrier one extra package, for a house where a man is having a heart attack. The mail carrier knows CPR. The cardiologist certifying the new equipment at the clinic is in town that day. The man lives, the mail carrier finishes the route, and your package arrives too. Or perhaps the man was the point, and you were made late so nobody would wonder why the mail carrier was there.
 
@@ -375,7 +389,7 @@ Read the World’s program lines first. They still deepen if the World finished 
 
 **P27 Messages After Sign-off.** Anything recorded after sign-off goes on a separate reel for the caller to hear first. Devon checks the reel every night. He can’t remember deciding to.
 
-**The Handover.** It’s the first evening all six friends stay home. Channel 47 signs on at seven and runs the schedule exactly the way they would have. Vee’s goodbye goes out the way she asked for it. Between programs the announcer thanks each of the six by name, warmly, one at a time. At about the time each of them would usually leave for the studio, their phone rings once. At sign-off the operator leaves a blank line on the call sheet for whoever answers. Nobody does tonight. The station doesn’t mind. It has their numbers, and it knows they’ll be in on Friday.
+**The Handover.** It’s the first evening all six friends stay home. Channel 47 signs on at seven and runs the schedule exactly the way they would have. Every guest’s goodbye goes out the way they asked for it. Between programs the announcer thanks each of the six by name, warmly, one at a time. At about the time each of them would usually leave for the studio, their phone rings once. At sign-off the operator leaves a blank line on the call sheet for whoever answers. Nobody does tonight. The station doesn’t mind. It has their numbers, and it knows they’ll be in on Friday.
 
 End with the line for the World’s final score.
 
@@ -383,7 +397,7 @@ End with the line for the World’s final score.
 |---|---|
 | 0–4 | It’s a good arrangement, and it will hold for years. |
 | 5–6 | It’s a good arrangement. The station knows which of them will be first through the door on Friday, and it has the coffee on. |
-| 7 or more | It’s a good arrangement, for as long as they keep their end of it. The station knows Vee’s Fridays, Sam’s flu, and the hour Travis leaves the house. It hasn’t needed any of that yet. |
+| 7 or more | It’s a good arrangement, for as long as they keep their end of it. The station knows Nadia’s late shifts, Sam’s flu, and the hour Travis leaves the house. It hasn’t needed any of that yet. |
 
 ---
 

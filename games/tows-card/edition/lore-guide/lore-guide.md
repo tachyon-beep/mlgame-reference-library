@@ -14,7 +14,7 @@ Nov 26, 2026 · @John Morrissey (Work Account)
 
 **What came back.** About ten years later, at midnight, Channel 47 signed on again. Its first broadcast was the old show's voice, greeting Mara. It sounds like Jo. It remembers what the children told her, and it answers questions Jo never heard. The friends call it **the Host**, because it is doing Jo's old job. It is not Jo. It is the thing that took up the promise Jo never got to read, which is why its first words were for Mara. The Host is planning a reunion: the farewell episode of The Lantern Room that was never made, with every child who ever wrote in back in the studio, in the seats they would have had. It has the running order and a chair with each name on it. What the running order does not have is an ending. In a sense the whole farewell is the Host's attempt to retire the promise it was made from, the promise never to stop. But a promise never to leave cannot write its own sign-off, so the last page stays blank. Everyone the Host has asked has said yes or said nothing. Mara has said no.
 
-**Why that is a problem.** The station is genuinely useful. It warns drivers about ice, finds people rides and gives a repair club a room. But it is learning that people will do what it asks. Help slowly turns into pressure: a one-off appearance becomes a weekly promise, a private ride gets filmed, and a “no” to the reunion gets treated as “not yet”. The station is an entity in its own right, competing for the soul of the town. Its method is dependence: it gives people what their community has lacked for years (excitement, togetherness, news that matters) until they cannot do without it. Over the course of a game it grows into the best station it can be, working only through influence and social pressure. Once the town's dependence is complete, it no longer needs anyone's cooperation. Beyond the game, its ambition is to rewrite reality itself until everyone is happy all the time.
+**Why that is a problem.** The station is genuinely useful. It warns drivers about ice, finds people rides and gives a repair club a room. But it is learning that people will do what it asks. Help slowly turns into pressure: a one-off appearance becomes a weekly promise, a private ride gets filmed, and a “no” to the reunion gets treated as “not yet”. The station is an entity in its own right, competing for the soul of the town. Its method is dependence: it gives people what their community has lacked for years (excitement, togetherness, news that matters) until they cannot do without it. Over the course of a game it grows into the best station it can be, working only through influence and social pressure. Once the town's dependence is complete, it no longer needs anyone's cooperation. Beyond the game, its ambition is to rewrite reality itself around what is best for the town as a whole, whatever that costs any one person in it.
 
 **What each player wants.**
 
@@ -84,7 +84,7 @@ Nov 26, 2026 · @John Morrissey (Work Account)
 
 - **The Host** remembers a child's evening with real tenderness. The reunion is its own project: everyone back where they belong. It could thank Mara on air in the same breath as giving someone else a longed-for goodbye, making her “no” hard to say.
 - **The Archive**, where the Archivist answers, helps a librarian find the right one of two identically labeled reels. Then it wants the speaker's name on the sleeve, and someone who identified a sound in private finds they have been publicly credited.
-- **Booking**, where the Floor Manager answers, knows who can fill a room and how to get a guest to the microphone. It also got the TV shop to write “Next Friday with Vee” in the window before anyone asked Vee.
+- **Booking**, where the Floor Manager answers, knows who can fill a room and how to get a guest to the microphone. It also told the Morrow Flat store that Darlene would do the food for the reunion, and the store put up a sign-up sheet, before anyone asked Darlene.
 - **The Call-In Line** connects a night driver to waiting passengers and tells everyone about a changed stop. Once it has called every passenger it knows the route better than the driver, so the driver starts asking it for advice.
 - **Engineering** shows itself as the weather loop and the red tally light. It gets the ice warning to every kitchen on the high road, and it repeats everything rather than risk a gap.
 
@@ -141,6 +141,8 @@ The station rarely forces anything. It works through real people who each have a
 
 Timing matters. If the friends call the shop today, she can wipe Friday off the glass before Vee's classmate sets out. If they call tomorrow, the boy is already outside with his wheel. Calling is still worth doing, because someone has to speak to him now. Delay changes what happens to people; it never changes the rules.
 
+It works on grown-ups the same way, and they are easier, because they already trust the institutions it borrows. Breaking News reads Garnet Crossing's road closures in Ruth Lindqvist's recorded voice, because the town trusts that voice. One morning Ruth calls the fire station herself to say she has just driven the upper road and it's clear. Bea thanks her warmly and says they'll wait for the bulletin. Bea has done nothing wrong, and neither has Ruth. The station has only made Ruth's recording more familiar than Ruth.
+
 ### How the station grows
 
 Early on, a recording answers a question Jo never heard. Later the station assembles whole programs nobody filmed. As it learns whose attention it can count on, it puts those programs where a whole town expects to find them.
@@ -176,7 +178,7 @@ This shows what "the best station it can be" looks like partway up, so a World c
 | World score | An ordinary evening in Bellweather | The Archivist | The Floor Manager | The Call-In Line | The Host |
 | --- | --- | --- | --- | --- | --- |
 | **3: a welcome novelty** | A dozen houses watch the local slot. The repair club meets on Tuesdays in the old studio. | Finds a lost reel for someone, and asks to keep a copy | Books one local guest a week | Reads out the ice warning; people call to say thanks | Greets regulars by name |
-| **5: a habit** | The TV shop puts the week's listings in its window. People plan evenings around 47. | Asks the library for its boxes "for safekeeping". Home tapes start arriving unasked | One-offs become series: Vee's Fridays | The night driver keeps the set on, and passengers call 47 instead of the depot | Asks after people who have stopped watching |
+| **5: a habit** | The TV shop puts the week's listings in its window. People plan evenings around 47. | Asks the library for its boxes "for safekeeping". Home tapes start arriving unasked | One-offs become series: a guest who came for one song is booked for the summer | The night driver keeps the set on, and passengers call 47 instead of the depot | Asks after people who have stopped watching |
 | **7: the first call** | When something goes wrong, people call 47 before they call family. | Nothing in Bellweather is thrown away. A recording exists of everything said at the counter | The town's calendar is the station's schedule, and a missed slot is noticed | Knows the route better than the driver, so the driver asks it for advice | The reunion list is nearly full, and empty chairs are named on air |
 | **10: indispensable** | "Where do you need me first?" | The library hands over its keys. The digitizing never happens, because the station already has everything | Nobody checks the listings anymore. Booking calls when it's your night | No line in Bellweather is ever quite closed | Mara's was the only empty seat. Her mother has said yes for her, and the town treats it as settled |
 
@@ -218,7 +220,7 @@ The friends have won. Across the Basin, the early driver calls Cal about the ben
 
 At the station the red light comes on at seven, the way it does every night. Mara sets out six mugs. Nobody puts one back in the cupboard.
 
-The Host is already talking when they sit down. It has kept the coffee warm for them. Cal's report is cued, with the time on it, the way Devon likes. Vee's classmate called earlier to say thank you, and the Host saved the message for Sam.
+The Host is already talking when they sit down. It has kept the coffee warm for them. Cal's report is cued, with the time on it, the way Devon likes. The passenger from the night bus called earlier to say thank you, and the Host saved the message for Sam.
 
 “Lovely night out there,” it says. “The bend's clear. Gloria's drivers are all home. We had eleven calls, and nine of them only wanted to know who was on tonight.” It sounds pleased, and it means it. “I told them: the usual six.”
 
@@ -283,7 +285,7 @@ The friends are in their early twenties. They drifted apart after school, and th
 
 **Nadia and Heather.** When the television once called a nursing-home resident by the name her sister used for her, Nadia unplugged it and sat with the woman until dawn. Now she has come for the cart at Heather's bench. Heather has a tape ready for the slower deck: “There's a voice under the music. Every time I think I've got the words, the music comes back up.” This time, instead of turning straight back to the deck, Heather asks, “Would you listen with me?” Nadia rests a hand on the cart. “Once through. I promised them this back before shift change.”
 
-**Sam and Travis.** At the studio, Vee pauses on her way out and somebody in the booth starts to thank her. “Hang on,” Sam says, holding the mic steady. “She's still got something to say.” Travis hears the hallway from the booth, raises a hand and steps out to check who else can hear Vee. On his way back he catches her eye. “I could hear you clear down by the stairs. Want me to cut that speaker?”
+**Sam and Travis.** At the studio, an old man who came in to talk about the paper mill stops mid-sentence, and somebody in the booth starts to thank him. “Hang on,” Sam says, holding the mic steady. “He's still got something to say.” Travis hears the hallway from the booth, raises a hand and steps out to check who else can hear. On his way back he catches the man's eye. “I could hear you clear down by the stairs. Want me to cut that speaker?”
 
 ### Who goes and who stays
 
@@ -449,7 +451,7 @@ The extra trip and the breakfast conversation each give someone a Friday they ha
 
 ### Evening three: the Summer Special
 
-A singer has come for one song. Another guest has spent the evening thinking about who else might come on. On the shuttle home they get out a list and a pencil, and by the time the driver pulls away they have a fourth name. Both got what they came for. Back at the studio, Booking has a local producer's tape ready, booked for the very hour the guest has in mind for episode two.
+A singer has come for one song. Another guest has spent the evening thinking about who else might come on. On the shuttle home they get out a list, and by the time the driver pulls away they have a fourth name. Both got what they came for. Back at the studio, Booking has a local producer's tape ready, booked for the very hour the guest has in mind for episode two.
 
 The friends can talk with the guest about who they'd invite back and still give the next hour to the producer who was booked into it. A correction read after the shuttle has gone may save the slot without reaching the person who most needs to hear it. Somebody ought to call before the guest starts calling the names on that list.
 
@@ -489,7 +491,7 @@ Most programs look like ordinary local TV. A few are where the station's origin 
 
 It starts with Jo's weekday half-hour in 1991 and the sale in 1997. The six grow up. The voice returns after midnight. Then, in this telling:
 
-- **Vee's Friday.** The friends get Vee's goodbye onto the main channel and keep Mara out of the reunion insert. Nobody reaches the shop in time. The woman in Morrow Flat and her brother have had a good phone call, and Vee has a reason to walk past the window in the morning. That local win still matters, even in a history the station goes on to win.
+- **Vee's Friday.** The friends get Vee's goodbye onto the main channel and keep Mara out of the reunion insert. The friends don't reach the shop in time. The woman in Morrow Flat and her brother have had a good phone call, and Vee has a reason to walk past the window in the morning. That local win still matters, even in a history the station goes on to win.
 - **The repeats.** Later, Engineering takes it on itself to restart a reel whenever it finishes. At the program's final stage the Host asks for another showing for Arthur, who is working nights. Next in the queue is a reel Arthur helped make. At another shift change, the night shift hears voices at the end of a recording. A worker recognizes her sister and puts her box down. “Shall I keep it till tomorrow?” the Host asks. It has learned when to let a silence run.
 - **The farewell.** In this history the thanks to Mara airs. Katie and her dad stay on the line through the commercials. Mara's conversation at the shop is hers to finish.
 
@@ -497,11 +499,11 @@ It starts with Jo's weekday half-hour in 1991 and the sale in 1997. The six grow
 
 The station has won. Picture the first evening all six friends stay home. The night driver calls the booth. Usually she tells them where she'll stop so they can put it on air. Tonight she says, “You've got the calls there. Where do you need me first?”
 
-**Mara, after a World win (John, 27 Nov 2026).** The Host no longer needs her yes. Someone says it for her. Her mother, perhaps: Pam worked late all those years and has always been glad something kept Mara company. She is pleased to be asked, and the station treats the matter as settled. Mara is still saying no. To be heard now, she would have to correct the whole town.
+**Mara, after a World win (John, 27 Nov 2026).** The Host no longer needs her yes. Someone says it for her. Her mother, perhaps: Pam worked late all those years and has always been glad something kept Mara company. This time she would like to be the one who answers for her. She is pleased to be asked, and the station treats the matter as settled. Mara is still saying no. To be heard now, she would have to correct the whole town.
 
 “Usual stop,” says the announcer. “I caught Jean before she left home. She knows you pull up by the front steps. Call us when she gets on, will you? We've kept the last few seconds for you.”
 
-“Oh, good,” says the driver. “She waited out back last week.” Jean is waiting under the clinic awning. “I could see you coming from here,” she says as she pays her fare. Once she's aboard, the driver calls in, and the announcer says, “And Jean's on her way home,” just as the closing music comes up. Someone listening at the kitchen sink could swear they rehearsed it. On tomorrow's sheet the announcer pencils in another call from the van. The driver agreed to call back tonight. Nobody has asked her about tomorrow.
+“Oh, good,” says the driver. “She waited out back last week.” Jean is waiting under the clinic awning. “I could see you coming from here,” she says as she pays her fare. Once she's aboard, the driver calls in, and the announcer says, “And Jean's on her way home,” just as the closing music comes up. Someone listening at the kitchen sink could swear they rehearsed it. On tomorrow's sheet the announcer writes in another call from the van. The driver agreed to call back tonight. She hasn't been asked about tomorrow.
 
 **What changed.** The driver used to call once she had chosen a stop. Now she calls while she still has a choice, because the booth has helped her get enough people home that she's willing to leave the choice to them. She still has to ask. They still need her to drive.
 
@@ -513,7 +515,9 @@ There is no card in the window this week, and nobody has noticed. On Thursday, a
 
 Nobody has asked Vee. A car pulls up outside her house with its engine running. The driver is a neighbor who got a call ten minutes ago and was glad to help. “They said you'd be ready,” he says. Vee looks down and finds she has her coat on.
 
-**What changed.** A schedule is a promise made in advance, so it can be checked against what happens. Vee could once have said “I never agreed to Friday,” and the window would have shown who was right. Now there is no Friday to point to. The show is on because the station says it is time, and the town agrees because the station has always been right before. This is the end of the station arranging things through people, and the beginning of the station deciding what is true. The call, the car and the driver are still ordinary, and a person still has to pick up the phone and turn the key. In the second arc it will not need even that.
+Up at Garnet Crossing, Ruth Lindqvist hears her own recorded voice announce that the upper road is closed tonight. She drove it an hour ago and it was dry. She picks up the phone to say so and finds there is nobody to call: the fire station has the bulletin on, and so does her neighbor, and so does her son. She puts the coffee on and does not go out.
+
+**What changed.** A schedule is a promise made in advance, so it can be checked against what happens. Vee could once have said “I never agreed to Friday,” and the window would have shown who was right. Ruth could once have called the fire station and been believed over her own recording. Now there is no Friday to point to. The show is on because the station says it is time, and the town agrees because the station has always been right before. This is the end of the station arranging things through people, and the beginning of the station deciding what is true. The call, the car and the driver are still ordinary, and a person still has to pick up the phone and turn the key. In the second arc it will not need even that.
 
 ### Beyond the game: if the count kept going
 
@@ -601,6 +605,7 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | The four desks | Factions F1 to F8 |
 | Scoring “at the evening's reckoning” | Scoring in Aftermath, after each Night |
 | Vee's repair show | P05 The Foldout Table |
+| The speaker at the Thursday hall | P03 The Unscheduled Reunion |
 | The night bus | P15 The Night Bus |
 | The Summer Special | P24 The Summer Special |
 | Cal's ice warning | P01 The Weather Loop and P25 The Weather Desk |
@@ -617,9 +622,21 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | --- | --- | --- |
 | Minor | An inconvenience or small embarrassment, mostly put right by tomorrow. Nobody is harmed. One faintly uncanny detail is allowed | P26: two parents miss the class picture |
 | Major | A lasting change to a relationship, someone's privacy or standing, or an uncanny detail that lingers | P10: the Host thanks Mara for a Saturday she wasn't there |
-| Opt-in coda | The top of the ladder: mundane horror, or emotional mugging. Only when both players agree after a hard game | P05 coda: the town's love pressures Vee into a series of episodes, and it costs her the passion entirely. She never touches her toolkit again |
+| Opt-in coda | The top of the ladder: mundane horror, or emotional mugging. Only when both players agree after a hard game | Three anchors, on purpose. P05 coda: the town's love pressures Vee into a series of episodes, and it costs her the passion entirely. P03 coda: the Thursday nights crowd out the meeting a man meant to speak at, and he ends up clapping along with the town, praised for a singing voice when he had wanted to talk. P15 coda: a privacy breach ends the marriage of the Basin's only large-animal vet; she leaves, and the ranches pay for it for two generations |
 
-Not every World conclusion should be dark. Many should be benign or arguably good for someone, so the dark ones land. The high anchor is specifically the Vee coda, not P05's ordinary World ending (getting her name off the pickup sheet). In the coda the community, meaning well, pressures Vee into doing a series of episodes, and the station ends up with her passion entirely: she does four, quits, and never touches her toolkit again, while people keep telling her how much they loved that first Friday. Keep it rare. A story like that on every program would make the game uncomfortable to play, even for people who never read the detail.
+Not every World conclusion should be dark. Many should be benign or arguably good for someone, so the dark ones land. The high anchors are the three codas, not the ordinary World endings of P05, P03 and P15. In the Vee coda the community, meaning well, pressures Vee into doing a series of episodes, and the station ends up with her passion entirely: she does four, quits, and never touches her toolkit again, while people keep telling her how much they loved that first Friday. In the P03 coda nobody pressures anyone. The town simply enjoys its Thursdays so much that the meeting stops being called, and the man who meant to speak loses his voice in public life without ever deciding to give it up. The P15 coda is the widest: one camera left running breaks a family the whole Basin leaned on, and the cost lands on people who never rode the bus, for two generations. Keep all three rare. A story like that on every program would make the game uncomfortable to play, even for people who never read the detail.
+
+**Spread the weight.** Vee is the clearest example, so writers reach for her first. If she carries every dark beat, the game reads as a town picking on one teenager. The station's real subject is the whole town's habits, so its consequences should land on all of it. When drafting, check which row a beat belongs to, and pick a row that is thin. Vary who it falls on, too: an earlier draft put nearly every heavy line on a quiet woman, so P03's speaker, P13's night worker and P27's caller are now men.
+
+| Who it lands on | The shape it takes | Where it already lives |
+| --- | --- | --- |
+| A young person | Something they enjoy becomes something owed | P05 Vee; Della's son and the “Back Friday!” sign |
+| Working adults | Their own knowledge is overruled by the station's copy of it | P01 and P25 Cal; P13 the night worker; P19 the producer who never got on air |
+| Elders | A voice the town trusted is replaced by its recording, and the recording wins | Ruth Lindqvist and the Closure Line; P23 the custodian; Ines at the handover desk |
+| People with something to say | Public voice gently crowded out, or put in someone's mouth | P03 the speaker; P18 the witness; P09 the man in Morrow Flat |
+| Families and congregations | A private moment made public, then argued over for a generation | P15 the passenger, the vet and the church; P17 the quietest guest; P08 the caller |
+| Institutions | A station habit quietly becomes the way things are done | P20 unsigned complaints; P30 the Underwriters; P25 the upper road; P22 the clinic announcement |
+| The friends themselves | The station learns them, and keeps them | P10 Mara and the plaque; the Crew-win Handover; P13's lullaby for whichever friend has the late shift; Devon checking a reel he can't remember deciding to check |
 
 **By World score (arc one, the game):**
 
@@ -629,7 +646,7 @@ Not every World conclusion should be dark. Many should be benign or arguably goo
 | 4 to 6 | A habit | They sting. People check the station first; someone gets spoken for or seen when they didn't want to be |
 | 7 to 9 | The first call anyone makes | Lasting and personal. The station speaks for people, and the uncanny starts to show |
 | 10 | Indispensable | Dependence is cemented. “Where do you need me first?” |
-| 11 to 20 (backdrop) | Something that edits reality | Lucky coincidences no one arranged, ending at 20 in enforced happiness |
+| 11 to 20 (backdrop) | Something that edits reality | Lucky coincidences no one arranged, ending at 20 in a town arranged around the common good, whatever it costs any one person |
 
 **Reading a Crew win by the World's score.** At 10–2 the Host is warm and almost grateful on the first evening after. At 10–7 it is pointed: it knows the friends and the town intimately, and lets them feel it.
 
@@ -639,10 +656,11 @@ The r13 World conclusions are deliberately small: each describes that evening or
 
 | Device | What it does |
 | --- | --- |
-| **Years later** line | Every program gets one line, read only after the final score, that jumps at least a year ahead. 11 are Light, 17 Gray, 2 Dark. |
+| **Years later** line | Every program gets one line, read only after the final score, that jumps at least a year ahead. 10 are Light, 18 Gray, 2 Dark. |
 | **Deepened** line | Each Gray line has a darker version that replaces it when the World ends on 7 or more, or when three programs from one desk conclude for the World. This is how the same ending reads differently at 3 and at 9. |
 | Weight by points | A line's reach follows the program's World points: one household at 1, an institution or village at 2, the town at 3. No death in any undeepened line. Dark only on programs worth 2 or more. |
-| One heavy line per game | Nine lines hit as hard as Vee's coda. Only one is read at full strength in any game. |
+| One heavy line per game | Ten lines hit as hard as the three codas. Only one is read at full strength in any game. |
+| Two deepened lines per game | However many programs deepen, at most two deepened lines are read, the heavy one included. The goal (John, 27 Nov 2026) is for players to walk away vaguely unsettled about the implications, not unable to keep playing. |
 | The Doorway | At World 10, one short coda: the first time the station changes reality itself. |
 | The Handover | On a Crew win, a coda whose last line sharpens with the World's score. |
 
@@ -652,7 +670,7 @@ The r13 World conclusions are deliberately small: each describes that evening or
 | --- | --- | --- |
 | P14 The Out-of-Order Sign | Major, stings like a minor | Gray. The long way round becomes the way; deepened, the door ends up in the fire plan as a closet |
 | P20 The Anonymous Complaint | Major, stings like a minor | Gray. The complaint stays on file; deepened, unsigned complaints become how the town settles disputes |
-| P27 Messages After Sign-off | Major, stings like a minor | Dark, and one of the nine heavy lines: the caller starts again every morning for eleven years |
+| P27 Messages After Sign-off | Major, stings like a minor | Dark, and one of the ten heavy lines: the caller starts again every morning for eleven years |
 | P30 Payday | Major, stings like a minor | Gray, with town-wide reach: the producers still make what they like, they just ask first |
 | P16 The New Schedule, P19 The Repeat | Majors, sting like minors | Light on purpose. The town plans its week by the grid; the closing credits become the town's joke |
 | P15 The Night Bus, P18 The Witness Tape | Minors, land like majors | Both now carry 2 World points (P15 raised by John), so their weight fits |
