@@ -11,6 +11,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 import build_kit as kit
 
+ART_LIBRARY = "TOWS-Art-Library.pdf"
+
 
 def art_entries(work):
     bible = kit.REPO / "externalities/the-one-who-stayed-concept-bible-v2.1.pdf"
@@ -54,7 +56,7 @@ def art_library(work):
     text = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"]).decode().split("\f")[:-1]
     if len(text) != len(entries) or any(title not in page for (title, *_), page in zip(entries, text)):
         raise ValueError("Art library pages differ from the catalogue")
-    shutil.copyfile(pdf, kit.OUT / "The-One-Who-Stayed-Bellweather-Art-Library.pdf")
+    shutil.copyfile(pdf, kit.OUT / ART_LIBRARY)
 
 
 def previews(manual=None):
@@ -72,7 +74,7 @@ def previews(manual=None):
             draw.text((x, y + 279), title, font=font, fill="#303633")
         sheet.save(catalogue.parent / "preview.jpg", quality=89)
 
-    manual = manual or kit.OUT / f"{kit.EDITION}-Illustrated-Rules-A4.pdf"
+    manual = manual or kit.OUT / f"{kit.RULEBOOK}-A4.pdf"
     with TemporaryDirectory() as directory:
         prefix = Path(directory) / "page"
         sheet = Image.new("RGB", (1350, 640), "#eee8da")
@@ -85,7 +87,8 @@ def previews(manual=None):
 
 
 LORE_GUIDE = "TOWS-Lore-Guide.pdf"
-RETIRED = ("The-One-Who-Stayed-Expanded-Concept-Bible.pdf", "The-One-Who-Stayed-World-Guide.pdf")
+# Every book published before the document set was named carried this prefix.
+RETIRED = "The-One-Who-Stayed-*"
 
 
 def publish():
@@ -98,8 +101,8 @@ def publish():
     shutil.copyfile(kit.HERE / "lore-guide" / LORE_GUIDE, kit.OUT / LORE_GUIDE)
     # The kit folder persists between builds, and the release copies every PDF in
     # it, so remove books published under earlier names.
-    for name in RETIRED:
-        (kit.OUT / name).unlink(missing_ok=True)
+    for old in kit.OUT.glob(RETIRED):
+        old.unlink()
     subprocess.run([sys.executable, "-B", str(kit.HERE / "build_kit.py")], check=True)
 
 

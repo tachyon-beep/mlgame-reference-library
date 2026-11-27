@@ -1,8 +1,9 @@
-"""Verify and publish the two master manual grounds together."""
+"""Verify the two grounds of the Comprehensive Rulebook and publish the document set."""
 from contextlib import ExitStack
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import shutil
 import sys
@@ -15,9 +16,9 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "manual/out"
-RELEASE = ROOT.parents[3] / "print-and-play/The-One-Who-Stayed/master-manual"
-NAME = "The-One-Who-Stayed-r13-Master-Manual"
-
+PUBLIC = ROOT.parents[3] / "print-and-play/The-One-Who-Stayed"
+OLD = PUBLIC / "old-versions"
+NAME = publish.kit.RULEBOOK
 
 def verify(doc, plate_pages, expected_images):
     if len(doc) != 95 or not doc.get_toc():
@@ -48,20 +49,9 @@ def main():
             texts.append([page.get_text() for page in doc])
         if texts[0] != texts[1]:
             raise ValueError("The two grounds differ in text or pagination")
-    RELEASE.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=RELEASE) as temp:
-        stage = Path(temp)
-        sums = []
-        for file in files:
-            shutil.copyfile(file, stage / file.name)
-            sums.append(f"{sha256(file.read_bytes()).hexdigest()}  {file.name}\n")
-        (stage / "SHA256SUMS.txt").write_text("".join(sums))
-        for file in [*files, Path("SHA256SUMS.txt")]:
-            (stage / file.name).replace(RELEASE / file.name)
-
     # Replace the intermediate A4 rules inside the play kit and rebuild its inner manifest.
     kit = ROOT / "build/kit"
-    a4, = kit.glob("*-A4.zip")
+    a4 = kit / f"{publish.kit.PRINT_KIT}-A4.zip"
     with TemporaryDirectory(dir=kit) as temp:
         revised = Path(temp) / a4.name
         with ZipFile(a4) as src, ZipFile(revised, "w", ZIP_DEFLATED) as dst:
@@ -78,22 +68,26 @@ def main():
             dst.writestr("SHA256SUMS.txt", "".join(sums))
         revised.replace(a4)
     publish.previews(files[0])
-    legacy, = kit.glob("*Illustrated-Rules-A4.pdf")
-    public = RELEASE.parent
-    outputs = [p for p in kit.iterdir() if p != legacy and p.suffix in (".pdf", ".zip", ".jpg")]
-    for p in outputs:
-        shutil.copyfile(p, public / p.name)
-    alias = public / legacy.name
-    target = Path("master-manual") / files[0].name
-    if alias.exists() and not alias.is_symlink():
-        raise ValueError(f"Expected {alias} to be a link to the current master manual, not a file")
-    if not alias.is_symlink() or alias.readlink() != target:
-        # A new revision brings a new public filename; point it at this master.
-        alias.unlink(missing_ok=True)
-        alias.symlink_to(target)
-    checks = sorted([*public.glob("*.pdf"), *public.glob("*.zip")])
-    (public / "SHA256SUMS.txt").write_text("".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in checks))
-    print(f"Published both grounds in {RELEASE}")
+    # The public folder holds exactly the current document set. The A4 proof in the kit
+    # folder is an intermediate: its public form is the master manual checked above.
+    proof = kit / f"{NAME}-A4.pdf"
+    outputs = [*files, *(p for p in sorted(kit.iterdir())
+                         if p != proof and p.suffix in (".pdf", ".zip", ".jpg"))]
+    PUBLIC.mkdir(parents=True, exist_ok=True)
+    for p in PUBLIC.iterdir():
+        # An earlier revision of a book in the set moves aside when a new one is published.
+        revision = re.search(r"-(r\d+)[.-]", p.name)
+        if p.is_file() and p.name.startswith("TOWS-") and revision and revision[1] != publish.kit.REVISION:
+            OLD.mkdir(exist_ok=True)
+            p.replace(OLD / p.name)
+    with TemporaryDirectory(dir=PUBLIC) as temp:
+        for p in outputs:
+            staged = Path(temp) / p.name
+            shutil.copyfile(p, staged)
+            staged.replace(PUBLIC / p.name)
+    checks = sorted([*PUBLIC.glob("*.pdf"), *PUBLIC.glob("*.zip")])
+    (PUBLIC / "SHA256SUMS.txt").write_text("".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in checks))
+    print(f"Published the document set in {PUBLIC}")
 
 
 if __name__ == "__main__":

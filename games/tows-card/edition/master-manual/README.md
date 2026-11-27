@@ -1,6 +1,6 @@
-# The One Who Stayed · master manual pipeline
+# The One Who Stayed · publication pipeline
 
-The reference A4 master and the white-ground printing are two renderings of the same book. [Current PDFs and play kits](../../../../print-and-play/The-One-Who-Stayed/README.md).
+This pipeline builds the TOWS Comprehensive Rulebook and the books derived from it, and publishes the document set. The reference A4 master and the white-ground printing are two renderings of the same book. [Current PDFs and play kits](../../../../print-and-play/The-One-Who-Stayed/README.md).
 
 ## Build from a checkout
 
@@ -32,9 +32,9 @@ The source handoff was supplied by Mythos. The project adapted its importer to r
 
 ## Publication sequence
 
-1. `npm run inputs` typesets the canonical manuscripts into an intermediate A4 proof, Letter edition and play-kit components, builds the art library, and copies the Lore Guide into the kit folder. The r10 importer identifies blocks using the source layout. It writes its model under `build/book.json`. A PDF layout change can require an importer update. Edit the owning manuscript for wording changes.
+1. `npm run inputs` typesets the canonical manuscripts into an intermediate A4 proof, Letter edition and play-kit components, binds the How to Play booklet, renders the card reference, builds the art library, and copies the Lore Guide into the kit folder. The r10 importer identifies blocks using the source layout. It writes its model under `build/book.json`. A PDF layout change can require an importer update. Edit the owning manuscript for wording changes.
 2. `npm run paper` or `npm run white` renders a proof from those intermediates. The page map is recalculated until references converge. `npm run manual` and `npm run manual:print` include step 1 for standalone builds.
 3. `npm run release` runs both renderings and both horizontal overflow checks. It checks clipping, 95 pages, outlines, internal destinations, per-page text equality and the embedded JPEG bytes for all 26 registered plates. P22 and its possible endings fit on one page. A deliberate change to the approved pagination needs a newly reviewed expectation in [the release check](check/release.py).
-4. The validated paper master goes into the A4 kit as `09-Illustrated-rules.pdf`. The previous standalone A4 filename is a relative link to this same master. Letter retains its native typesetting. Release manifests cover the public files. The build intermediates, browser proofs and generated art renditions are ignored by Git.
+4. The validated paper master goes into the A4 kit as `09-Illustrated-rules.pdf`. Letter retains its native typesetting. The release then writes the document set to the public folder under its `TOWS-` names: the Rulebook (paper, `-print` and `-Letter`), the two print kits, How to Play, the Card Reference, the Art Library and the Lore Guide. Files of an earlier Rulebook revision found there move to `old-versions/`. The release manifest covers the public files. The build intermediates, browser proofs and generated art renditions are ignored by Git.
 
 The browser render is a digital proof. Actual-size print and human readability checks remain separate.
