@@ -43,9 +43,18 @@ test("Insistent, helpers and Plans", () => {
   assert.equal(E.intervention({ kind: "plan", text: card("W11"), at: at("Approach", { Voice: 1 }) }).prevent, true);
   assert.equal(E.intervention({ kind: "plan", text: card("W12"), at: at("Approach", { Wiring: 1 }) }).negate, true);
   assert.deepEqual(plain(E.intervention({ kind: "plan", text: card("W18"), at: at("Approach", { Signal: 2 }) }).changes), [{ op: "raise", cap: "Signal", by: 1 }]);
-  assert.equal(E.intervention({ kind: "plan", text: card("W10"), at: at("Approach", { Signal: 2 }), party, kit }).suppress.length, 1);
+  assert.deepEqual(plain(E.intervention({ kind: "plan", text: card("W10"), at: at("Approach", { Signal: 2 }), party, kit }).suppress), [{ pid: "*", cap: "Signal" }], "W10 covers every Signal, a later Reply included");
   assert.deepEqual(plain(E.intervention({ kind: "plan", text: card("W20"), at: at("Approach", { Voice: 2 }), party }).suppress), [{ pid: "f2", cap: "Voice" }]);
   assert.ok(E.intervention({ kind: "plan", text: card("W09"), at: at("Approach", { Voice: 2 }), party }).manual.length, "Call Away stays manual");
+});
+
+test("review fixes: W23 names the whole item, S12 only on Undertaking", () => {
+  const w23 = E.intervention({ kind: "power", text: data.powers.W23.intervention, at: at("Approach", { Privacy: 1, Wiring: 1 }), kit: [{ pid: "h", name: "Helper", caps: { Privacy: 1, Wiring: 1 } }] });
+  assert.deepEqual(plain(w23.suppress), [{ pid: "h", cap: "Privacy" }, { pid: "h", cap: "Wiring" }]);
+  const s12 = (stage) => E.intervention({ kind: "specialist", text: data.specialists.S12.effect, at: at(stage, { Voice: 2, Privacy: 1 }), party });
+  assert.equal(s12("Approach").blockAssist, null);
+  assert.ok(s12("Approach").manual.length);
+  assert.equal(s12("Undertaking").blockAssist, "Voice");
 });
 
 test("Replies: contribution, cancellation and named friend", () => {
@@ -53,6 +62,9 @@ test("Replies: contribution, cancellation and named friend", () => {
   assert.equal(E.reply({ text: card("C07") }).contribution, true);
   assert.equal(E.reply({ text: card("C09") }).cancel, true);
   assert.equal(E.reply({ text: card("C16"), party }).friend, "f2");
+  const tired = [{ ...party[0], fatigue: true }, { ...party[1], fatigue: false }];
+  assert.equal(E.reply({ text: card("C24"), party: tired }).friend, "f1", "C24 may name the fatigued leader");
+  assert.equal(E.reply({ text: card("C24"), party }).friend, null, "C24 with nobody fatigued names nobody");
 });
 
 test("every World intervention source is read or flagged, never silently ignored", () => {

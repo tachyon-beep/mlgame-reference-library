@@ -73,17 +73,20 @@
       else out.notes.push(`nobody committed has ${m[1]}`);
       understood = true;
     } else if ((m = t.match(/talk over every (\w+) contribution/i))) {
-      for (const x of [...(ctx.party || []), ...(ctx.kit || [])]) if ((x.caps?.[m[1]] || 0) > 0) out.suppress.push({ pid: x.pid, cap: m[1] });
+      out.suppress.push({ pid: "*", cap: m[1] }); // every contribution, including a Reply played later
+      out.notes.push(`talks over every ${m[1]} contribution this attempt`);
       understood = true;
     } else if (/talk over one named unused carried tool\/helper/i.test(t)) {
       const need = at.clauses.map((c) => c.cap);
       const k = (ctx.kit || []).find((x) => need.some((c) => (x.caps?.[c] || 0) > 0));
-      if (k) { const cap = need.find((c) => (k.caps?.[c] || 0) > 0); out.suppress.push({ pid: k.pid, cap }); out.notes.push(`talks over ${k.name}`); }
+      if (k) { for (const cap of need) if ((k.caps?.[cap] || 0) > 0) out.suppress.push({ pid: k.pid, cap }); out.notes.push(`talks over ${k.name}`); }
       else out.notes.push("no carried tool or helper matches the route");
       understood = true;
     }
     if (/Block the assistant from supplying/.test(t)) {
-      if (at.clauses.length < 2 && /at least two clauses/.test(t)) out.notes.push("does nothing: fewer than two clauses");
+      const only = String(ctx.text || "").match(/\b(Approach|Undertaking|Securing) with at least two clauses/);
+      if (only && (at.kind !== "stage" || at.stage !== only[1])) out.manual.push(`Its effect applies only on ${only[1]}.`);
+      else if (at.clauses.length < 2 && /at least two clauses/.test(t)) out.notes.push("does nothing: fewer than two clauses");
       else { const c = at.clauses.find((x) => friendWith(x.cap, true)); if (c) out.blockAssist = c.cap; else out.notes.push("no nonleader could supply a required capability"); }
       understood = true;
     }
@@ -96,9 +99,12 @@
   function reply(ctx) {
     const t = String(ctx.text || "");
     const out = { contribution: /External /.test(t), cancel: /Cancel its effect/.test(t), friend: null, notes: [], manual: [] };
-    if (/Name a committed friend who is not leading|Remove a committed friend's Fatigue/.test(t)) {
-      const f = (ctx.party || []).find((x) => !x.leader && (/Fatigue/.test(t) ? x.fatigue : true)) || (ctx.party || []).find((x) => !x.leader);
+    // C16 names a nonleader; C24 names any fatigued friend, the leader included.
+    const pick = /Remove a committed friend's Fatigue/.test(t) ? (x) => x.fatigue : /Name a committed friend who is not leading/.test(t) ? (x) => !x.leader : null;
+    if (pick) {
+      const f = (ctx.party || []).find(pick);
       if (f) { out.friend = f.pid; out.notes.push(`names ${f.name}`); }
+      else out.notes.push("nobody committed fits this Reply");
     }
     if (/name one required capability/.test(t)) out.manual.push("Name the capability at allocation.");
     return out;

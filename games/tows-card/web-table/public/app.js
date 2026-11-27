@@ -724,7 +724,7 @@
     const steps = ["Declare", "World intervention", "Crew Reply", "Allocate", "Check"];
     const idx = { intervene: 1, reply: 2, allocate: 3, check: 4 }[at.step];
     const what = at.kind === "stage" ? `${at.stage} route ${at.route}` : `the anchor on ${esc(nameOf(P(at.figure)))}`;
-    h += `<div class="attempt"><div class="attempt-head">Attempt on <b>${what}</b>, led by <b>${esc(nameOf(P(at.leader)))}</b> · needs ${clauseChips(at.clauses)}${at.intervention ? ` <span class="faint">· World: ${esc(at.intervention.desc || "intervened")}${at.intervention.cancelled ? " (cancelled)" : ""}${at.intervention.prevent ? " · Prevent" : ""}${at.intervention.negate ? " · Cut Off" : ""}</span>` : ""}${at.suppress?.length ? ` <span class="faint">· talked over: ${at.suppress.map((x) => `${esc(nameOf(P(x.pid)))} ${x.cap}`).join(", ")}</span>` : ""}</div>
+    h += `<div class="attempt"><div class="attempt-head">Attempt on <b>${what}</b>, led by <b>${esc(nameOf(P(at.leader)))}</b> · needs ${clauseChips(at.clauses)}${at.intervention ? ` <span class="faint">· World: ${esc(at.intervention.desc || "intervened")}${at.intervention.cancelled ? " (cancelled)" : ""}${at.intervention.prevent ? " · Prevent" : ""}${at.intervention.negate ? " · Cut Off" : ""}</span>` : ""}${at.suppress?.length ? ` <span class="faint">· talked over: ${at.suppress.map((x) => x.pid === "*" ? `every ${x.cap}` : `${esc(nameOf(P(x.pid)))} ${x.cap}`).join(", ")}</span>` : ""}</div>
       <ol class="attempt-steps">${steps.map((s, i) => `<li class="${i < idx ? "done" : i === idx ? "now" : ""}">${s}</li>`).join("")}</ol>`;
     if (at.step === "intervene") h += world ? `<div class="actbar">${dlgBtn("Intervene…", "intervene", {}, "primary")} ${gbtn("No intervention", { type: "nightNoIntervene" })}</div>` : '<p class="soft">Waiting for the World to intervene or pass.</p>';
     if (at.step === "reply") h += crew ? `<div class="actbar">${isPrelude() ? "" : dlgBtn("Play a Reply…", "reply")} ${gbtn("No Reply", { type: "nightNoReply" }, "primary")}</div>` : '<p class="soft">Waiting for the crew to Reply or pass.</p>';
@@ -894,9 +894,11 @@
     const e = TOWSEffects.intervention(effectCtx(p));
     e.changes.slice(0, 2).forEach((c, i) => { setVal(d, `g-op${i}`, c.op); setVal(d, `g-cap${i}`, c.cap); setVal(d, `g-by${i}`, String(Math.min(2, c.by))); });
     setVal(d, "g-prevent", e.prevent); setVal(d, "g-negate", e.negate);
-    if (e.suppress[0]) { setVal(d, "g-sup", e.suppress[0].pid); setVal(d, "g-supcap", e.suppress[0].cap); }
-    d._extraSuppress = e.suppress.slice(1);
-    if (e.suppress.length > 1) e.notes.push(`talks over ${e.suppress.length} contributions`);
+    // A named source goes in the form; "every Signal" (W10) and further capabilities ride along unseen.
+    const named = e.suppress.filter((x) => x.pid !== "*");
+    if (named[0]) { setVal(d, "g-sup", named[0].pid); setVal(d, "g-supcap", named[0].cap); }
+    d._extraSuppress = [...named.slice(1), ...e.suppress.filter((x) => x.pid === "*")];
+    if (named.length > 1) e.notes.push(`talks over ${named.length} contributions`);
     if (e.blockAssist) setVal(d, "g-block", e.blockAssist);
     effectNote(d, e.notes, e.manual, e.changes.length || e.prevent || e.negate || e.suppress.length || e.blockAssist);
   }
@@ -925,7 +927,8 @@
       <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
       (d) => {
         const a = { type: "nightIntervene", source: val(d, "g-src") || null, mode: val(d, "g-mode"), changes: readChanges(d), prevent: $("#g-prevent", d).checked, negate: $("#g-negate", d).checked, note: val(d, "g-note"), blockAssist: val(d, "g-block") || null };
-        if (val(d, "g-sup")) a.suppress = [{ pid: val(d, "g-sup"), cap: val(d, "g-supcap") }, ...(d._extraSuppress || [])];
+        const sup = [...(val(d, "g-sup") ? [{ pid: val(d, "g-sup"), cap: val(d, "g-supcap") }] : []), ...(d._extraSuppress || [])];
+        if (sup.length) a.suppress = sup;
         return withPrice(d, a);
       }, { wire: (d) => { showText(d, "g-src", "g-st"); $("#g-src", d).addEventListener("change", () => prefillIntervention(d)); prefillIntervention(d); } });
   }
@@ -957,7 +960,7 @@
         const fill = (srcId, capId) => { const p = P(val(d, srcId)); $(`#${capId}`, d).innerHTML = p ? capOpts(onRoute(clientCaps(p))) : ""; };
         const preview = () => {
           const tot = {};
-          const add = (pid, capName, bonus) => { if (!pid || !capName) return; const p = P(pid); let v = (clientCaps(p)[capName] || 0) + bonus; if (at.suppress?.some((x) => x.pid === pid && x.cap === capName)) v = 0; tot[capName] = (tot[capName] || 0) + v; };
+          const add = (pid, capName, bonus) => { if (!pid || !capName) return; const p = P(pid); let v = (clientCaps(p)[capName] || 0) + bonus; if (at.suppress?.some((x) => (x.pid === pid || x.pid === "*") && x.cap === capName)) v = 0; tot[capName] = (tot[capName] || 0) + v; };
           const b = val(d, "g-boost") || "";
           add(leader.pid, val(d, "g-lc"), b.endsWith(":leader") ? 1 : 0);
           add(val(d, "g-as"), val(d, "g-ac"), b.endsWith(":assistant") ? 1 : 0);
