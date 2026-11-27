@@ -32,11 +32,11 @@ Most of these stories end by the next morning, while somebody can still ring the
 
 ## P04 — A Price for the Slot
 
-**Secure.** The makers go on with the money they brought, which is none. The clerk crosses out the fee and leaves an instruction Booking can quote when the next group calls.
+**Secure.** The makers go on with the money they brought, which is none. Booking crosses out the fee and leaves itself an instruction it can quote when the next group calls.
 
-**Salvage.** One of the friends went to school with one of tonight’s makers and talks the fee off the sheet for them. In the morning another maker calls. She went to school with that friend too. When the clerk quotes the penciled fee she says she’ll call back. It wouldn’t occur to her to ask for a favor.
+**Salvage.** One of the friends went to school with one of tonight’s makers and talks the fee off the sheet for them. In the morning another maker calls. She went to school with that friend too. When Booking quotes the penciled fee she says she’ll call back. It wouldn’t occur to her to ask for a favor.
 
-**World conclusion.** The clerk quotes the penciled fee. The makers carry their show home in its case. The clerk pencils a repeat into the gap. One of the makers leaves a number with the clerk in case there’s an evening they can have for free.
+**World conclusion.** Booking quotes the penciled fee. The makers carry their show home in its case. Booking pencils a repeat into the gap. One of the makers leaves a number with Booking in case there’s an evening they can have for free.
 
 ## P05 — The Foldout Table
 
@@ -86,7 +86,7 @@ If you called the shop, what did the shopkeeper do about Friday? The booth still
 
 **Salvage · Privacy conceded.** The booth cuts the thanks in time. For a second, viewers at home can hear the crew talking. “She was playing away that Saturday,” somebody says, quite distinctly, before the music comes up. Ruth’s dad has his pencil. “Both,” he says, pleased with himself after all these years. Then, “Who was playing away?” Ruth had been about to tell him she remembered him drawing that third box.
 
-**World conclusion.** The Host thanks Mara. The paper window opens one last time. Ruth and her dad stay on the phone through the first adverts, talking about the kitchen table where they wrote the letter. Next morning Ruth meets Mara outside the shop. “Dad got his answer. And I never knew you saw the window go up that last time.” Ruth looks so pleased to have found someone else who remembers it. Mara remembers the away game. Ruth is still standing there with her hand on Mara’s sleeve.
+**World conclusion.** The Host thanks Mara. The paper window opens one last time. Ruth and her dad stay on the phone through the first adverts, talking about the kitchen table where they wrote the letter. Next morning Ruth meets Mara outside the shop. “Dad got his answer. And I never knew you saw the window go up that last time.” Ruth looks so pleased to have found someone else who remembers it. Mara remembers the away game. Ruth is still standing there with her hand on Mara’s sleeve. Someone has already told her which bus Mara takes.
 
 On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps the conversation in the booth off the air while someone makes the cut. Ruth and her dad have already heard the answer. Devon can recognize the tape before the friends decide who goes. Fit the ending to the clauses actually covered.
 
@@ -120,7 +120,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The Crew gets the readings to Engineering and the door is sealed again. The repair club still has to take the long way round with a full trolley because nobody can clear the corridor tonight.
 
-**World conclusion.** Engineering signs over an intact seal and keeps its Cable Shed available for the next call. In the morning the handover book shows the same fault written up in three different hands.
+**World conclusion.** Engineering signs over an intact seal and keeps its Cable Shed available for the next call. In the morning the handover book shows the same fault written up in three different hands. The Cable Shed has its van out before anyone phones the fault in.
 
 ## P15 — The Night Bus
 
@@ -140,7 +140,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The makers get a replacement slot they can use. The viewer spends their carefully arranged evening watching the program Booking put in its place. By the time they find the new listing they’re back at work.
 
-**World conclusion.** The grid goes up with the penciled promise rubbed out. The makers turn up at the hour they were given. The clerk is still finding somewhere to put their boxes when the viewer rings to ask if the show has started.
+**World conclusion.** The grid goes up with the penciled promise rubbed out. The makers turn up at the hour they were given. Booking is still finding somewhere to put their boxes when the viewer rings to ask if the show has started.
 
 ## P17 — The Loaned Camera
 
@@ -164,15 +164,15 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The sign-off comes during one last repeat. The maker finally gets on air. At the early shift two workmates can usually get a whole coffee break out of the previous night’s show. One stayed up for the new reel. The other only saw the same closing credits three times. They get a fair bit of mileage out of those.
 
-**World conclusion.** Engineering hands over an uninterrupted feed. The maker sits there with their reel through the same closing credits twice. Eventually they ask for their coat.
+**World conclusion.** Engineering hands over an uninterrupted feed. The maker sits there with their reel through the same closing credits twice. Eventually they ask for their coat. The goodnight never plays. Three households leave their sets on.
 
 ## P20 — The Anonymous Complaint
 
-**Secure.** The contributor reads the complaint at the desk and asks the clerk to check a date with them. The clerk has both accounts in hand when it’s time to make the booking.
+**Secure.** The contributor reads the complaint at the desk and asks Booking to check a date with them. Booking has both accounts in hand when it’s time to fill the slot.
 
-**Salvage.** The clerk adds the contributor’s account to the complaint. Tonight’s replacement is already in the booth. The contributor gets a hearing and goes home without appearing.
+**Salvage.** Booking adds the contributor’s account to the complaint. Tonight’s replacement is already in the booth. The contributor gets a hearing and goes home without appearing.
 
-**World conclusion.** Booking issues the schedule with the replacement in place. The contributor hears about the complaint when a friend calls to ask if they still need a ride to the studio. They have to call Booking to find out what the complaint actually says.
+**World conclusion.** Booking issues the schedule with the replacement in place. The contributor hears about the complaint when a friend calls to ask if they still need a ride to the studio. The friend has already given the seat to someone else. The contributor has to call Booking to find out what the complaint actually says.
 
 ## P21 — Storm on the Line
 
@@ -236,7 +236,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The Crew keeps her out of the picture, but the only seat clear of the wide shot is beyond the studio door. She hears the welcome and misses the look on her old friend’s face.
 
-**World conclusion.** The woman comes home to a message. “I saw you! Put the kettle on when you get in and give me a ring.” She’d been looking forward to making this call. She fills the kettle and dials.
+**World conclusion.** The woman comes home to a message. “I saw you! Put the kettle on when you get in and give me a ring.” She’d been looking forward to making this call. She fills the kettle and dials. By the weekend three more people have rung her to say they saw her.
 
 ## P29 — The Sponsors Pull Out
 
@@ -252,7 +252,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 **Salvage.** The Crew stops the duplicate payments and releases the bills it can verify. One supplier with a genuine invoice gets another promise to sort it out on Monday. They have already paid their own staff.
 
-**World conclusion.** The desk pays the stack at midnight. A supplier who was getting desperate can finally breathe. Another bill is paid twice. When tomorrow’s maker rings about the van, the clerk checks what’s left and puts the call through to the Underwriters’ Desk.
+**World conclusion.** The desk pays the stack at midnight. A supplier who was getting desperate can finally breathe. Another bill is paid twice. When tomorrow’s maker rings about the van, the call goes through to the Underwriters’ Desk, which already has the van’s number.
 
 ## After a particularly hard game
 

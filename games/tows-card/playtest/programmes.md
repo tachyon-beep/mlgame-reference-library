@@ -57,7 +57,7 @@ The person chairing the public meeting has left a few minutes for the reunion gu
 
 ## P04 — A Price for the Slot
 
-Booking has penciled a fee beside the community group’s slot. The clerk needs a price they can quote to the next caller. The makers have a show ready and no money. A favor for tonight’s makers would still leave the next group looking at that fee.
+Booking has penciled a fee beside the community group’s slot. Booking needs a price it can quote to the next caller. The makers have a show ready and no money. A favor for tonight’s makers would still leave the next group looking at that fee.
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
