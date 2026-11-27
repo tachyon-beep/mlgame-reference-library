@@ -927,7 +927,9 @@
       <label>What else it does (for the log) <input id="g-note" maxlength="200"></label>${priceField()}`,
       (d) => {
         const a = { type: "nightIntervene", source: val(d, "g-src") || null, mode: val(d, "g-mode"), changes: readChanges(d), prevent: $("#g-prevent", d).checked, negate: $("#g-negate", d).checked, note: val(d, "g-note"), blockAssist: val(d, "g-block") || null };
-        const sup = [...(val(d, "g-sup") ? [{ pid: val(d, "g-sup"), cap: val(d, "g-supcap") }] : []), ...(d._extraSuppress || [])];
+        // Prefilled extras follow the visible choice: "every X" always, a named item's other capabilities only while it stays chosen.
+        const supPid = val(d, "g-sup");
+        const sup = [...(supPid ? [{ pid: supPid, cap: val(d, "g-supcap") }] : []), ...(d._extraSuppress || []).filter((x) => x.pid === "*" || (x.pid === supPid && x.cap !== val(d, "g-supcap")))];
         if (sup.length) a.suppress = sup;
         return withPrice(d, a);
       }, { wire: (d) => { showText(d, "g-src", "g-st"); $("#g-src", d).addEventListener("change", () => prefillIntervention(d)); prefillIntervention(d); } });
