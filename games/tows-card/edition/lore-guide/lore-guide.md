@@ -88,7 +88,7 @@ Nov 26, 2026 · @John Morrissey (Work Account)
 - **The Call-In Line** connects a night driver to waiting passengers and tells everyone about a changed stop. Once it has called every passenger it knows the route better than the driver, so the driver starts asking it for advice.
 - **Engineering** shows itself as the weather loop and the red tally light. It gets the ice warning to every kitchen on the high road, and it repeats everything rather than risk a gap.
 
-**Beyond Bellweather, each town has one local desk (John, 26 and 27 Nov 2026).** It is an on-air function a real station could run, grown from how that town already behaves, and it only works where people already live that way. The r13 cards stay centered on Bellweather. Each of the other three towns is held for a later set of its own, with its local desk as that set's World power and its people as the cast.
+**Beyond Bellweather, each town has one local desk (John, 26 and 27 Nov 2026).** It is an on-air function a real station could run, grown from how that town already behaves, and it only works where people already live that way. The r13 cards stay centered on Bellweather. Each of the other three towns is held for a later set of its own, with its local desk as that set's World fixture and its people as the cast.
 
 | Town | Local desk | What it wants | How it reaches you |
 | --- | --- | --- | --- |
@@ -600,7 +600,7 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | Finishing after giving part of the job away | Salvage, after a concession |
 | The station gets its way | World conclusion (each panel prints all three endings) |
 | The station's people and gear waiting off-board | Standby (formerly reserve) |
-| The Archivist, Floor Manager, Call-In Line | World powers X00, W02 and W03 |
+| The Archivist, Floor Manager, Call-In Line | World fixtures X00, W02 and W03 |
 | The Host | Not a card; it is the story's voice |
 | The four desks | Factions F1 to F8 |
 | Scoring “at the evening's reckoning” | Scoring in Aftermath, after each Night |
@@ -705,13 +705,13 @@ These are mysteries on purpose. Writers should keep them open rather than answer
 | O2 · Opener · F2 · Booking | **The Listings in the Window.** The woman who owns the TV shop in Bellweather keeps getting calls from the floor manager at Channel 47, which closed in 1997. The caller is polite and brief: here are this week's listings, and could she put them in her window. She has, twice. She would like to know who she is doing a favor for. | The crew bring her a week of listings they wrote themselves, with a name and a number at the bottom. She puts those up. She still picks up when the station calls. She just checks with the crew first. | She puts up the crew's listings for the weeknights and the caller's for Friday. A neighbor asks which one is right, and she isn't sure. | She copies down whatever the floor manager reads her and has it in the window by noon. It is always right. People have started stopping to check. |
 | O3 · Opener · F1 · the Archive | **The Room with the Light On.** The repair club has met in kitchens since the hall closed. On Tuesday the old studio's lights were on at seven and the loading door was propped open. Heather wants to know who opened it and who is paying for the power. The club just wants a table. | Heather gets a key cut and pins up a sign-up sheet. The club's Tuesdays are theirs, with their names on their own paper. | The club meets, but someone has to stay behind to lock up. Next week the sign-in sheet is already filled in with this week's names. | The door is open at seven every Tuesday. Nobody has a key and nobody needs one. The club stops asking whose room it is. |
 
-### Desks, card factions and World powers
+### Desks, card factions and World fixtures
 
-The r13 cards print eight factions, F1 to F8. They stay as printed until the balance pass, because faction matters in play. Each belongs to one desk: F1 Tape Library and F8 Standards to the Archive; F2 Booking Desk and F6 Sponsors to Booking; F3 Engineering to Engineering; F4 Viewers and F5 Night Shift to the Call-In Line; and F7, once the Reunion Committee, to the Host. The World player's powers are further faces of the same desks. The Host has one card, X01. Otherwise it is the story's voice, not a power.
+The r13 cards print eight factions, F1 to F8. They stay as printed until the balance pass, because faction matters in play. Each belongs to one desk: F1 Tape Library and F8 Standards to the Archive; F2 Booking Desk and F6 Sponsors to Booking; F3 Engineering to Engineering; F4 Viewers and F5 Night Shift to the Call-In Line; and F7, once the Reunion Committee, to the Host. The World player's fixtures are further faces of the same desks. The Host has one card, X01. Otherwise it is the story's voice, not a fixture.
 
-| Desk | Power | Who or what it is |
+| Desk | Fixture | Who or what it is |
 | --- | --- | --- |
-| Archive (F1) | X00 The Archivist | The starting power. It can find a tape by the gap beside it, and it won't let a record go further until somebody explains the gap. |
+| Archive (F1) | X00 The Archivist | The starting fixture. It can find a tape by the gap beside it, and it won't let a record go further until somebody explains the gap. |
 | Archive (F1) | W22 The Price of a Private Line | The librarian's charge for keeping something off the open record. Privacy costs the crew, or it costs them effort. |
 | Archive (F8) | X03 The Unanswered Extension | When the crew brings something to light, Standards opens a file and wants an answer on the line: the question nobody answered in 1997. |
 | Booking (F2) | W02 The Floor Manager | Clears the queue by waving a private conversation up to the open desk. |

@@ -6,14 +6,14 @@ The last column gives the page where you can resolve that rule. Card names and I
 |---|---|---|
 | Advance | Move a live program forward one position with its arrivals, stopping at final. Only Dawn, or a choice the crew accepts, advances a program. | Terms |
 | Allocation | The sources and boost the crew pays for on an attempt. If the requirements change after allocation, keep the same sources and boost. | Night |
-| Anchor | The printed weak point of a face-up World power or specialist. A clean anchor breaks a power or removes a specialist. | RD-7 |
+| Anchor | The printed weak point of a face-up World fixture or specialist. A clean anchor breaks a fixture or removes a specialist. | RD-7 |
 | Arrival | A free local placement when a program advances into the listed position. A backward move can set up the same arrival on a later forward crossing. | Dawn |
 | Assigned | A stationed World piece. Visiting friends use different places. | Zones |
 | Attachment | A face-up card on a legal host. It travels with a surviving host and is inactive on standby. Secure has special cleanup for assigned hosts. | RD-12 |
 | Award | Add recorded points to both scores together, then check the ending. | Aftermath |
 | Barred | A printed prohibition on use or contribution at the named place and stage. | Terms |
 | Bound | A World helper or temporary holding belongs to its local program and leaves with it. | Aftermath |
-| Break | At Strain 3 a power loses its obstruction and its program usually retreats. A clean anchor breaks it in place. | RD-7 |
+| Break | At Strain 3 a fixture loses its obstruction and its program usually retreats. A clean anchor breaks it in place. | RD-7 |
 | Broadcast | A Plan bearing this word transmits at invocation. A committed person or carried item supplying Signal can cause a separate base transmission. | Night |
 | Bump | After World income is settled, remove excess programs to return the board to five. | Aftermath |
 | Called Away | Disable a matching nonleader or unused carried item until Dawn. Receiving effort does not end Called Away. | Terms |
@@ -24,7 +24,7 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Conclude | A program still due at capture departs for the World unless the crew Secured or Salvaged it. | Aftermath |
 | Cue | One of the six Night actions. A failed or interrupted attempt spends its cue. | Night |
 | Cut Off / Prevent | Cut Off ends an attempt after allocation. Prevent ends it before allocation and releases the leader's reserved effort. | RD-5 |
-| Drive | The first qualifying local event in a cycle adds Strain immediately to its unbroken power. | Terms |
+| Drive | The first qualifying local event in a cycle adds Strain immediately to its unbroken fixture. | Terms |
 | Due | At the final printed position. Capture due programs before removing them. | Aftermath |
 | Effort | A friend's available capacity to act. Reserve the leader's effort at declaration and pay it at allocation unless the attempt is Prevented. | Night |
 | External slot | One carried item or one eligible contribution Reply per attempt. Some Replies reserve the slot. | RD-5 |
@@ -47,7 +47,7 @@ The last column gives the page where you can resolve that rule. Card names and I
 | Salvage / Secure | Clearing Securing completes the job. Any concession makes it a Salvage. A Secure earns the printed award, seal bonuses and any crew reward. | Aftermath |
 | Seal | A Day commitment that fixes which route remains open on one stage and adds one to its Secure award. | RD-2 |
 | Signal reserve | Crew resource spent to add one to a friend's Signal contribution. | Night |
-| Standby | Public area for unassigned World powers, specialists and permanent holdings. A power keeps Strain here. | Zones |
+| Standby | Public area for unassigned World fixtures, specialists and permanent holdings. A fixture keeps Strain here. | Zones |
 | Suppression | The paid contribution counts as zero at the check. Its costs and commitment events stand. | RD-5 |
 | Tight | Only the starred route of each stage remains open unless a seal overrides it. | RD-2 |
 | Unbound | A prepared Plan awaiting assignment. Its prepayment and known identity survive. | Aftermath |

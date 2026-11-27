@@ -37,7 +37,7 @@ def desk_line(faction):
 def power_fields(heading, headers, row):
     """A directory row as (label, value) pairs. A power names its desk beside its faction code."""
     pairs = list(zip(headers[1:], row[1:]))
-    if heading == "Powers":
+    if heading == "Fixtures":
         pairs = [("Desk", desk_line(value)) if key == "Faction" else (key, value) for key, value in pairs]
     return pairs
 
@@ -152,8 +152,8 @@ def profile_fiction():
 
 
 def deck_power_text(directory):
-    powers = directory.split("## Powers\n", 1)[1].split("\n## ", 1)[0]
-    return {row[0].split()[0]: f"Power. Intervention: {row[2]} Drive: {row[3]}. Anchor: {row[4]}."
+    powers = directory.split("## Fixtures\n", 1)[1].split("\n## ", 1)[0]
+    return {row[0].split()[0]: f"Fixture. Intervention: {row[2]} Drive: {row[3]}. Anchor: {row[4]}."
             for row in rows(powers)[2:] if row[0].startswith("W")}
 
 
@@ -198,14 +198,14 @@ def card_reference(grid=False):
         entries = []
         for ident, name, count, cost, play in cards:
             names.append((name, ident))
-            if play.startswith("Power."):
+            if play.startswith("Fixture."):
                 play = power_text[ident]
             if grid:
                 copies = count + (" copy" if count == "1" else " copies")
                 kind = play.split(".", 1)[0].split(" ", 1)[0]
                 if "attachment" in play.split(".", 1)[0].lower():
                     kind = "Attachment"
-                elif kind not in {"Tool", "Power", "Broadcast", "Reply", "Day"}:
+                elif kind not in {"Tool", "Fixture", "Broadcast", "Reply", "Day"}:
                     kind = "Plan"
                 if ident == "W13":
                     play += " For preparation and recovery, see [Day](#rule-day) and [Aftermath](#rule-aftermath)."
@@ -241,7 +241,7 @@ def card_reference(grid=False):
             if grid:
                 body_text = "  \n".join(attrs) + (f"\n\n*{story}*" if story else "")
                 card_name = label if ident.islower() else name
-                kind = {"The six friends": "Friend", "Powers": "Power", "Station specialists": "Specialist",
+                kind = {"The six friends": "Friend", "Fixtures": "Fixture", "Station specialists": "Specialist",
                         "Holdings and their helpers": "Holding"}[heading]
                 entries.append(reference_face(ident, card_name, kind, body_text, "STATION DIRECTORY",
                                               crew=ident.islower()))
@@ -267,7 +267,7 @@ def card_reference(grid=False):
     assert mentioned <= expected, mentioned - expected
     names.extend(helpers.items())
     index = ["# The One Who Stayed • Card Reference",
-             "Ordinary playtest · 25 November 2026. Look up the printed ID in its section, or use the alphabetical index below. The draw decks contain 40 cards per seat. The six friends, starting power and reference tokens are outside those decks.",
+             "Ordinary playtest · 25 November 2026. Look up the printed ID in its section, or use the alphabetical index below. The draw decks contain 40 cards per seat. The six friends, starting fixture and reference tokens are outside those decks.",
              "The directory lists each holding's Ask cost and the helper it produces. Faction-only arrivals use F1/H02, F2/H01, F3/H05, F4/H03, F5/H04, F6/H07, F7/H06 or F8/H08. Keep a program's temporary holding separate from the helpers that arrive or are hired there.",
              "Cost is" + decks.splitlines()[2].split("Cost is", 1)[1], directory.splitlines()[2],
              "## Name index",

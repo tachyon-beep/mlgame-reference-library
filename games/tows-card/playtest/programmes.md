@@ -2,7 +2,7 @@
 
 Thirty public program cards. Use the current position row. ◆ identifies each stage’s hard route; a struck-through route is closed while tight unless a seal overrides it. AND joins requirements; each stage offers A or B. Sector and detail codes identify categories for effects that name them; they do not grant rules themselves. A program is Familiar at and after the position its header names.
 
-Arrivals use reference IDs: H = holding, S = specialist, W = deck power, X = seed or token-only power; F = faction helper. Temporary holdings are marked. Resolve rewards and arrivals under the rulebook.
+Arrivals use reference IDs: H = holding, S = specialist, W = deck fixture, X = seed or token-only fixture; F = faction helper. Temporary holdings are marked. Resolve rewards and arrivals under the rulebook.
 
 ## P01 — The Weather Loop
 

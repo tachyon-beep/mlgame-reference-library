@@ -50,7 +50,7 @@ def deck_pages():
             continue
         ident, name, count, cost, effect = [s.strip() for s in line.strip("|").split("|")]
         side = "CREW" if ident[0] == "C" else "WORLD"
-        if effect.startswith("Power."):
+        if effect.startswith("Fixture."):
             effect = powers[ident]
         card = (r"\fitcard{82mm}{57mm}{"
                 + rf"\small {side} · {ident}\hfill {supply_cost(cost)}\par\medskip "
@@ -96,7 +96,7 @@ def programme_pages():
                 + r"\par\smallskip ".join(tex(public_programme_text(t)) for t in description)
                 + r"\par\smallskip\begin{tabularx}{\linewidth}{lXXX} Dial & Approach & Undertaking & Securing \\ \hline "
                 + "\n".join(table) + r"\end{tabularx}\par\smallskip "
-                + r"\par ".join(effects) + r"\par\smallskip\footnotesize\textbf{Room here.} Power \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Holding \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Support \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad (specialists and local helpers share support)"
+                + r"\par ".join(effects) + r"\par\smallskip\footnotesize\textbf{Room here.} Fixture \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Holding \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Support \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad (specialists and local helpers share support)"
                 + r"\par\smallskip\footnotesize ★ Hard route. Struck through = closed unless opened by a seal. Positions that ask the same share a row; bold = rose since the row above. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.\end{minipage}}")
         cards.append(card)
     assert len(cards) == 30

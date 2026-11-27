@@ -114,7 +114,7 @@ h('div', { className: 'tows-stage' },
   h(T.Card, { seat: 'crew', id: 'C10', title: 'Stay Through the Credits', cost: 2, type: 'Reply', window: 'Securing', keywords: ['Broadcast'], gives: 'Si2 / Me2', copies: 2, revision: 'r13',
     flavour: 'A caller stays on air through the closing music. They can listen for the last cue or catch a name just before the picture fades.' },
     'During Securing only: Reply on the stage or an anchor. External {Si2} or {Me2}.'),
-  h(T.Card, { seat: 'world', id: 'W01', title: 'The Red Tally Light', cost: 2, type: 'Power', copies: 1, revision: 'r13',
+  h(T.Card, { seat: 'world', id: 'W01', title: 'The Red Tally Light', cost: 2, type: 'Fixture', copies: 1, revision: 'r13',
     rows: [{ label: 'Intervention', text: 'Add {Si1}.' }, { label: 'Drive', text: 'Crew transmits.' }, { label: 'Anchor', clauses: 'Wi2 + Me1' }],
     flavour: 'The red light comes on and somebody at the desk wants proof of what’s going out.' }),
   h(T.Card, { seat: 'world', faceDown: true, marker: 1 }))

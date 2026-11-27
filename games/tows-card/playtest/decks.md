@@ -40,11 +40,11 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 
 | ID | Card | × | Cost | Play |
 |---|---|---:|---:|---|
-| W01 | The Red Tally Light | 1 | 2 | Power. See W01 in the station directory. |
-| W02 | The Floor Manager | 1 | 2 | Power. See W02. |
-| W03 | The Call-In Line | 1 | 2 | Power. See W03. |
-| W04 | Words to the Theme Tune | 1 | 2 | Power. See W04. |
-| W05 | The Sponsor's Second Take | 1 | 2 | Power. See W05. |
+| W01 | The Red Tally Light | 1 | 2 | Fixture. See W01 in the station directory. |
+| W02 | The Floor Manager | 1 | 2 | Fixture. See W02. |
+| W03 | The Call-In Line | 1 | 2 | Fixture. See W03. |
+| W04 | Words to the Theme Tune | 1 | 2 | Fixture. See W04. |
+| W05 | The Sponsor's Second Take | 1 | 2 | Fixture. See W05. |
 | W06 | Priority Circuit | 1 | 2 | Attachment. A face-up figure gains Insistent 2. |
 | W07 | The Standing Booking | 1 | 1 | Unique program attachment. Choose a live F6 program, or any program if no F6 is live. Its local helpers' intervention payments are Cheap 1. |
 | W08 | Say It on the Air | 1 | 2 | Stage. Add Voice 1. |
@@ -53,17 +53,17 @@ Each numbered row defines one card. Make the number of copies in the × column. 
 | W11 | Your Slot Has Gone | 2 | 2 | Approach requiring Voice. Prevent the attempt. |
 | W12 | The Deck Is Booked | 2 | 2 | Any attempt requiring Wiring. Cut Off after allocation. |
 | W13 | The Outside-Broadcast Cart | 2 | 2 | Stage. Add Hands 1, or Hands 2 if invoked from preparation. |
-| W14 | The Revised Call Sheet | 1 | 1 | Day. Move an assigned power to a different live program with an empty power slot. Keep its state. |
+| W14 | The Revised Call Sheet | 1 | 1 | Day. Move an assigned fixture to a different live program with an empty fixture slot. Keep its state. |
 | W15 | We'll Keep the Room Open | 1 | 2 | Stage with Voice 1 or 2. Name another live program below final. Crew chooses before Reply: Advance the named program and lower Voice by 1 (floor 1), or raise Voice by 1. At resolution, if the named program is gone or final, or Voice is absent, do nothing. |
 | W16 | The Line Rental Bill | 1 | 1 | Stage while crew has Supplies. Crew loses up to 2 Supplies at resolution. |
 | W17 | What Was the Last Verse? | 2 | 2 | Stage. Add Memory 1. |
 | W18 | Echo on the Return | 1 | 1 | Broadcast. Any attempt with Signal 1 or 2. Raise Signal by 1. |
 | W19 | Only Room for One at the Desk | 1 | 1 | Approach. Name a nonleader with effort and a positive matching capability. They cannot assist this attempt. |
 | W20 | Somebody Else Reads the Credits | 2 | 2 | Stage requiring Voice. Name a committed friend with Voice. Suppress their Voice this attempt. |
-| W21 | Back After the Break | 1 | 1 | Stage. Choose a power with Strain at another live program. Remove up to 2 Strain at resolution. Its use and Drive markers stay. |
-| W22 | The Price of a Private Line | 1 | 2 | Power. See W22. |
-| W23 | The Parts Counter | 1 | 2 | Power. See W23. |
-| W24 | A Voice on Both Lines | 1 | 2 | Power. See W24. |
+| W21 | Back After the Break | 1 | 1 | Stage. Choose a fixture with Strain at another live program. Remove up to 2 Strain at resolution. Its use and Drive markers stay. |
+| W22 | The Price of a Private Line | 1 | 2 | Fixture. See W22. |
+| W23 | The Parts Counter | 1 | 2 | Fixture. See W23. |
+| W24 | A Voice on Both Lines | 1 | 2 | Fixture. See W24. |
 | W25 | Expenses Envelope | 1 | 2 | Attachment on a face-up figure. Its intervention payments are Cheap 1. |
 | W26 | In-Person Sign-In | 1 | 3 | Program attachment. Bar tools and carried helpers during Approach stage Challenges here. Replies remain available. |
 | W27 | Pledge Night | 1 | 0 | Day. Gain 3 Supplies. |

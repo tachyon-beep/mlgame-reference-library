@@ -13,13 +13,13 @@ Use labeled counters for these people and places. Multiple counters can share a 
 | Travis | Privacy 2, Wiring 1 | “I could hear you clear down by the stairs. Want me to cut that speaker?” |
 | Mara | Signal 2, Memory 1 | “Would you leave it right there? I’d like to hear this part by myself.” |
 
-Each has printed effort 3. Mara is a crew power. The other five are crew specialists. All six belong to the crew, have no anchors and start at home. These types do not give them World interventions.
+Each has printed effort 3. Mara is a crew fixture. The other five are crew specialists. All six belong to the crew, have no anchors and start at home. These types do not give them World interventions.
 
-## Powers
+## Fixtures
 
-Each World power has one local intervention per Night and one compulsory Drive per cycle. The Drive line gives the first event **at its program** that adds a Strain. Pay the standard power price for intervention; Reroute costs 2. Unless narrowed below, an intervention works on a stage or anchor. Choose targets at invocation. “Commit” includes suppressed contributions. X00 is the starting power. X01–X04 exist only as tokens. The others use the matching World card or a summoned token.
+Each World fixture has one local intervention per Night and one compulsory Drive per cycle. The Drive line gives the first event **at its program** that adds a Strain. Pay the standard fixture price for intervention; Reroute costs 2. Unless narrowed below, an intervention works on a stage or anchor. Choose targets at invocation. “Commit” includes suppressed contributions. X00 is the starting fixture. X01–X04 exist only as tokens. The others use the matching World card or a summoned token.
 
-| ID and power | Faction | Intervention | Drive | Anchor |
+| ID and fixture | Faction | Intervention | Drive | Anchor |
 |---|---|---|---|---|
 | X00 The Archivist | F1 | Add Privacy 1. | Commit Hands | Signal 2 + Memory 1 |
 | W01 The Red Tally Light | F3 | Add Signal 1. | Crew transmits | Wiring 2 + Memory 1 |

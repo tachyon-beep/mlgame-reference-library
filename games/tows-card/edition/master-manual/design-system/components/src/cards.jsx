@@ -3,7 +3,7 @@ import { CAPS } from './glyphs.js';
 import { Glyph, Capability, Route, Dial, Stamp, Track, ROMAN, parseClause, parseClauses, parseRoute, rich } from './marks.jsx';
 
 const DECK = { crew: 'People Who Pick Up', world: 'Tonight on Channel 47' };
-const WHEN = { tool: 'day', day: 'day', 'day plan': 'day', attachment: 'day', power: 'day', reply: 'night', plan: 'night', 'night plan': 'night' };
+const WHEN = { tool: 'day', day: 'day', 'day plan': 'day', attachment: 'day', power: 'day', fixture: 'day', reply: 'night', plan: 'night', 'night plan': 'night' };
 // How the type reads after the phase: a "Day" card is a Day Plan, a World "Plan" is a Night Plan.
 const WHAT = { day: 'Plan', 'day plan': 'Plan', 'night plan': 'Plan' };
 const zoom = (scale) => (scale && scale !== 1 ? { zoom: scale } : undefined);
@@ -145,7 +145,7 @@ export function FriendCard({
   );
 }
 
-const KIND = { power: 'Power', specialist: 'Specialist', holding: 'Holding', helper: 'Helper' };
+const KIND = { power: 'Fixture', specialist: 'Specialist', holding: 'Holding', helper: 'Helper' };
 
 /** A station piece on a slip: power, specialist, holding or helper, for either seat. */
 export function Piece({

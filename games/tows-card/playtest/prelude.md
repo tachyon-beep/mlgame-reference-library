@@ -11,7 +11,7 @@ Requirements use the same capabilities as the program pool. AND joins requiremen
 1. Read O0 Sign-On aloud.
 2. Put O1, O2 and O3 face up at I. Give each its arrival: one helper of its faction.
 3. The World places two more helpers, face up, at one opener or split across two. Each is that opener's faction helper.
-4. The World takes 3 prelude Supplies. The crew takes no Supplies. All six friends start at home with 0 effort. Deal no queue, decks or powers yet.
+4. The World takes 3 prelude Supplies. The crew takes no Supplies. All six friends start at home with 0 effort. Deal no queue, decks or fixtures yet.
 
 **Each prelude Night** runs Dawn, Dusk, Night and Aftermath. Skip the Day.
 

@@ -78,7 +78,7 @@ def card_props(c):
     text = c['text']
     p = {'seat': seat, 'id': c['id'], 'title': c['title'], 'cost': cost, 'copies': copies, 'revision': 'r13', 'flavour': c['flavour'] or None, 'src': c['page']}
     kw = []
-    # the type the card is played as: its first sentence says so (Tool. / Power. / Attachment. / Broadcast. …), else its window
+    # the type the card is played as: its first sentence says so (Tool. / Fixture. / Attachment. / Broadcast. …), else its window
     if kind == 'BROADCAST':
         kw.append('Broadcast'); p['keywords'] = kw
         assert text.startswith('Broadcast. '), text
@@ -89,9 +89,9 @@ def card_props(c):
         assert text.startswith('Tool. ') and m, text
         p['gives'] = ' / '.join(CODE[x.split()[0]] + x.split()[1] for x in m.group(1).split(' or '))
         p['text'] = m.group(2) or None
-    elif kind == 'POWER':
-        p['type'] = 'Power'
-        m = re.fullmatch(r'Power\. Intervention: (.*?) Drive: (.*?) Anchor: ((?:%s) \d(?: \+ (?:%s) \d)*)\.' % (CAPS, CAPS), text)
+    elif kind == 'FIXTURE':
+        p['type'] = 'Fixture'
+        m = re.fullmatch(r'Fixture\. Intervention: (.*?) Drive: (.*?) Anchor: ((?:%s) \d(?: \+ (?:%s) \d)*)\.' % (CAPS, CAPS), text)
         assert m, text
         p['rows'] = [{'label': 'Intervention', 'text': m.group(1)}, {'label': 'Drive', 'text': m.group(2)}, {'label': 'Anchor', 'clauses': ' + '.join(CODE[x.split()[0]] + x.split()[1] for x in m.group(3).split(' + '))}]
     elif kind == 'DAY':
@@ -104,6 +104,7 @@ def card_props(c):
 def field(c, label): return next((f['text'].strip() for f in c['fields'] if f['label'] == label), None)
 def piece_props(c):
     kind = c['typeline'].lower()
+    if kind == 'fixture': kind = 'power'  # engine name; the printed word is Fixture
     if kind == 'friend':
         caps = field(c, 'Capabilities')
         return {'kind': 'friend', 'name': c['title'], 'capabilities': ' + '.join(CODE[x.split()[0]] + x.split()[1] for x in caps.split(', ')), 'caps_text': caps, 'line': field(c, 'At the table'), 'src': c['page']}

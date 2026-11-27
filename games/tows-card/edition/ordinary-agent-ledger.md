@@ -6,7 +6,7 @@ Crew is the first number in every pair. Supply payments, gains and running balan
 
 - Setup 5/5. Dawn 1 income +3/+3 → 8/8. Initiative World. No other payments.
 
-- Day 1 W deploy hidden power #4 P02 −2 →8/6; C deploy C05 −2 →6/6; W deploy hidden power #5 P04 −2 →6/4; C play C27 gain H15 −2 →4/4; W recruit hidden #6 P13 −2 →4/2; C hire H15 Van Driver Hands2 −2 →2/2; W Take +2 →2/4; C Take +2 →4/4. Both pass; hand sizes 4/4.
+- Day 1 W deploy hidden fixture #4 P02 −2 →8/6; C deploy C05 −2 →6/6; W deploy hidden fixture #5 P04 −2 →6/4; C play C27 gain H15 −2 →4/4; W recruit hidden #6 P13 −2 →4/2; C hire H15 Van Driver Hands2 −2 →2/2; W Take +2 →2/4; C Take +2 →4/4. Both pass; hand sizes 4/4.
 
 - N1 B1 P24 Sam Approach A. Sol reveals #3 S07 and pays 1 to add Wiring1; 4/3, responses 2.
 

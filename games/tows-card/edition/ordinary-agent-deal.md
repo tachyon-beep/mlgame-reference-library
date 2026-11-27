@@ -31,7 +31,7 @@ Both seats returned 9–11 and Supplies 9/4 in their separate final reckonings. 
 
 ## What to test next
 
-On each attempt, keep the required clauses, remaining effort and spent external sources visible until both seats agree on the result. The useful question before a retry is “Which pieces are still available?” Track a power’s Drive separately from Strain and its intervention use. On this deal those three records changed at different times. The shared payment ledger handled hand surcharges, prepayments and a combined Cheap/Costly deployment without changing a score after the fact.
+On each attempt, keep the required clauses, remaining effort and spent external sources visible until both seats agree on the result. The useful question before a retry is “Which pieces are still available?” Track a fixture’s Drive separately from Strain and its intervention use. On this deal those three records changed at different times. The shared payment ledger handled hand surcharges, prepayments and a combined Cheap/Costly deployment without changing a score after the fact.
 
 Some windows were played using conditional orders. On Night 3 the moderator relayed World’s standing passes through Undertaking in advance. On Dawn 5 Crew initially chose its recovery placement in the same packet as the next draw; a separate decision from the pre-draw hand confirmed the same placement and supplied the binding order. These are limits of the moderation procedure. No unrevealed opposing hand card was supplied to either player. This single match establishes a legal scored path with the recorded interventions; it cannot estimate balance or how long two people will take at a physical table.
 

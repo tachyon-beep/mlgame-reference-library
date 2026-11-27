@@ -20,7 +20,7 @@ At first Dawn, leave the opening five in place and take the ordinary resets and 
 
 **Day actions.** Before you spend a Day action, name any choices needed to show it is legal and to set its price. Then spend the action, pay, and resolve it completely, including any compulsory events. A Day Plan resolves beside the play area and then goes to its owner’s public discard. If the Plan prints a later choice, make it at the point shown; this is why C22 chooses its discard after drawing. The crew’s Notes window comes before it chooses an action, even when it has no actions left. Taking an action breaks a run of passes.
 
-A deployed tool stays at home until selected for the Night. C20 discounts later tool Deploy payments while it is deployed, including when left at home. Price its own deployment before putting it in play. A fresh deployed power starts at Strain 0 and unused. Reroute requires a different live destination with room. It keeps the piece’s face, state and attachments, and uses its printed move price. Contain requires a power with positive Strain, including one on standby. Lowering a broken power below 3 Strain makes it eligible again. Its use and Drive markers stay as they are, and a hidden power stays hidden. Stand Down removes an eligible World power, revealing it if hidden and discarding its attachments.
+A deployed tool stays at home until selected for the Night. C20 discounts later tool Deploy payments while it is deployed, including when left at home. Price its own deployment before putting it in play. A fresh deployed fixture starts at Strain 0 and unused. Reroute requires a different live destination with room. It keeps the piece’s face, state and attachments, and uses its printed move price. Contain requires a fixture with positive Strain, including one on standby. Lowering a broken fixture below 3 Strain makes it eligible again. Its use and Drive markers stay as they are, and a hidden fixture stays hidden. Stand Down removes an eligible World fixture, revealing it if hidden and discarding its attachments.
 
 **Dusk.** Each player’s seven-card limit at Dusk includes any known Plan kept beside their hand. If the crew has no live program to go to, or no eligible friend with effort, it must decline. The World still gets its three responses, which expire in Aftermath as usual. A legal commitment fixes the target, the party and the carried kit; no later action can swap them.
 
@@ -56,15 +56,15 @@ After applying any clause-satisfaction effect, count the missing capabilities. I
 
 When taking Fatigue, put one marker on the friend; a friend who already has one takes no second marker. Keep all effort already available. At Dawn raise each unfatigued friend's effort to at least 3. A fatigued friend gains no effort. Then remove all Fatigue. Rest restores 1 effort up to 3. No Night action restores effort. A fatigued friend cannot push.
 
-## 7. Powers and anchors
+## 7. Fixtures and anchors
 
-The World powers in the directory carry Strain, a Drive and an anchor. Mara uses her printed crew capabilities and effort. A World power must be local, unbroken and unused to intervene. Safe costs 2 Supplies. Overdrive costs 1 Supply and adds 1 Strain, and starts only at Strain 0 or 1. Show the power if hidden as you select it for activation. Then pay a response and the applicable cost, and mark the activation. A Drive may still fire after that activation or when the power cannot pay to intervene.
+The World fixtures in the directory carry Strain, a Drive and an anchor. Mara uses her printed crew capabilities and effort. A World fixture must be local, unbroken and unused to intervene. Safe costs 2 Supplies. Overdrive costs 1 Supply and adds 1 Strain, and starts only at Strain 0 or 1. Show the fixture if hidden as you select it for activation. Then pay a response and the applicable cost, and mark the activation. A Drive may still fire after that activation or when the fixture cannot pay to intervene.
 
-On a Drive, reveal the hidden power, mark the event used for the cycle and take the Strain. At 3, leave it broken in its slot and move its program back one position, stopping at I. Its outstanding obstruction disappears from the unresolved attempt, including a restriction or suppression already applied. Keep paid costs and one-time transfers already resolved.
+On a Drive, reveal the hidden fixture, mark the event used for the cycle and take the Strain. At 3, leave it broken in its slot and move its program back one position, stopping at I. Its outstanding obstruction disappears from the unresolved attempt, including a restriction or suppression already applied. Keep paid costs and one-time transfers already resolved.
 
-To Work an anchor, choose a face-up World power or specialist at the active program before spending the cue. A power must be unbroken at declaration. Use the power or specialist’s printed anchor. A legal intervention can modify an anchor, such as W30 raising one named requirement. World helpers and station specialists intervene on stage Challenges only.
+To Work an anchor, choose a face-up World fixture or specialist at the active program before spending the cue. A fixture must be unbroken at declaration. Use the fixture or specialist’s printed anchor. A legal intervention can modify an anchor, such as W30 raising one named requirement. World helpers and station specialists intervene on stage Challenges only.
 
-A clean check on a power puts it at Strain 3 and leaves the panel in place. If that power reaches 3 from a Drive earlier in the attempt, make the Drive's ordinary retreat and continue with the original anchor and any surviving changes. Neither clean nor failed checks move it a second time. A clean check on a specialist removes that host and its attachments, leaving the current stage and panel unchanged.
+A clean check on a fixture puts it at Strain 3 and leaves the panel in place. If that fixture reaches 3 from a Drive earlier in the attempt, make the Drive's ordinary retreat and continue with the original anchor and any surviving changes. Neither clean nor failed checks move it a second time. A clean check on a specialist removes that host and its attachments, leaving the current stage and panel unchanged.
 
 ## 8. Station specialists
 
@@ -82,7 +82,7 @@ Expire responses. Capture the completed target and every other due program from 
 
 List each eligible unpaid Hold for payment in step 5. Then resolve any surviving panel’s printed funding. A program without a Hold can run funding. Pay adjusted conclusion awards up to the combined four-point cap, oldest first, including a partial award if only part fits. Then pay one point for each eligible Hold, oldest first, marking only paid ones. A zero-point conclusion still departs, gives its printed reward and schedules recovery. If more than five programs remain, bump the chosen excess simultaneously. Keep points already recorded, including from any program bumped. Award the recorded points together. If the game continues, close the cycle and clear the job's records. Fill vacancies only at Dawn.
 
-**Recovery.** If any programs departed, recover once at the next Dawn after all arrivals. The World publicly assigns as many standby powers, specialists and permanent holdings as it chooses to live zones with room. These placements are free. Pieces keep their history. Then each player privately chooses where to place each of their unbound Plans, or leaves it unbound. Reveal the placements together. A hidden Plan keeps its identity secret. Plans already placed stay where they are. With no live program, everything waits.
+**Recovery.** If any programs departed, recover once at the next Dawn after all arrivals. The World publicly assigns as many standby fixtures, specialists and permanent holdings as it chooses to live zones with room. These placements are free. Pieces keep their history. Then each player privately chooses where to place each of their unbound Plans, or leaves it unbound. Reveal the placements together. A hidden Plan keeps its identity secret. Plans already placed stay where they are. With no live program, everything waits.
 
 ## 11. Factions, arrival entries and holdings
 
@@ -94,7 +94,7 @@ C26 is a Day Plan that gains 2 Supplies and draws one card. Apply those printed 
 
 A World helper has no effort or contribution values. It can use one response and its Supply price to raise an existing eligible stage clause, subject to its profile. A crew helper is a carried item under tool restrictions and Called Away. It can occupy the external slot to contribute once per Night, and returns home unless removed. H20 records its first such allocation once across the whole match, even if that contribution is later suppressed or the attempt Cut Off.
 
-For a named power arrival, check the destination slot first. If empty, move any existing copy there, face up, or create a fresh token when none exists. At Dawn, use the first arrival calling for that ID. Deploying the matching card onto its token at ordinary cost keeps the same markers and attachments. During a W15 move and arrival, a summoned power's current location changes immediately, before later commitment or transmission events, while the declared Challenge remains at its original program.
+For a named fixture arrival, check the destination slot first. If empty, move any existing copy there, face up, or create a fresh token when none exists. At Dawn, use the first arrival calling for that ID. Deploying the matching card onto its token at ordinary cost keeps the same markers and attachments. During a W15 move and arrival, a summoned fixture's current location changes immediately, before later commitment or transmission events, while the declared Challenge remains at its original program.
 
 ## 12. Keywords and attachments
 
@@ -133,11 +133,11 @@ At step 4 and whenever necessary after a panel change, start from the current pr
 
 ### Close attempts and apply host outcomes
 
-On a first paid intervention or committed contribution by a Once Only source, mark it consumed, even if its effect is canceled or its contribution suppressed. It stays present until attempt close, so a power may still fire a Drive and lose its obstruction then. A reveal, a Drive, a nomination or carrying it alone does not consume it.
+On a first paid intervention or committed contribution by a Once Only source, mark it consumed, even if its effect is canceled or its contribution suppressed. It stays present until attempt close, so a fixture may still fire a Drive and lose its obstruction then. A reveal, a Drive, a nomination or carrying it alone does not consume it.
 
 Resolve the attempt and any immediate end-of-Night consequences, including the effect of a sixth cue, then discard the invoked Plans and remove consumed Once Only pieces still present. Run that cleanup also on Prevent or Cut Off. A host that overrun already removed needs no second removal.
 
-During departure, first discard attachments on the departing program and on any host leaving play. Secure additionally discards attachments on the figures assigned to its zone before those figures move to standby. Returning visitors keep their own attachments if they survive. On other departures, attachments on surviving powers, specialists and permanent holdings follow those hosts to standby. Apply each host's actual outcome once, whether it moved, broke, was removed or remained in place.
+During departure, first discard attachments on the departing program and on any host leaving play. Secure additionally discards attachments on the figures assigned to its zone before those figures move to standby. Returning visitors keep their own attachments if they survive. On other departures, attachments on surviving fixtures, specialists and permanent holdings follow those hosts to standby. Apply each host's actual outcome once, whether it moved, broke, was removed or remained in place.
 
 ## When the Voice clause disappears
 

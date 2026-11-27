@@ -9,7 +9,7 @@ A player can say what a move looked like or simply play it. If a caller asked fo
 
 ### Put the town on the table
 
-Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for the crew, 6–10 for the World, 11–25 for the programs and 26–27 for the prelude. The panel key is Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory and Si Signal. Use the two 40-card draw decks, the 30 program cards, the four prelude cards and the station directory. The packet includes cut-apart slips; use identical opaque sleeves or folded paper for hidden cards. Keep the program panels and directory available to both players. Use numbered slips for individual helpers, powers, specialists, holdings and face-down identities. Tokens have unlimited supply. Mark positions, effort, fatigue, uses, strain, Drives, preparation, Notes, seals and scores with pencil or counters. Keep each player's Supplies visible.
+Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for the crew, 6–10 for the World, 11–25 for the programs and 26–27 for the prelude. The panel key is Wi Wiring, Pr Privacy, Vo Voice, Ha Hands, Me Memory and Si Signal. Use the two 40-card draw decks, the 30 program cards, the four prelude cards and the station directory. The packet includes cut-apart slips; use identical opaque sleeves or folded paper for hidden cards. Keep the program panels and directory available to both players. Use numbered slips for individual helpers, fixtures, specialists, holdings and face-down identities. Tokens have unlimited supply. Mark positions, effort, fatigue, uses, strain, Drives, preparation, Notes, seals and scores with pencil or counters. Keep each player's Supplies visible.
 
 **Open with the prelude.** Every game starts with [Before the Schedule](#before-the-schedule), below. Play it, then come back for steps 1–3. Players who know the game can skip it.
 
@@ -17,7 +17,7 @@ Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for
 2. Put X00 The Archivist face up at the **second program dealt**, fresh with zero Strain. In deal order, give each program every listed arrival from I through its starting position. Give the crew H14 Loading-Door Roster. The World may now place up to three free specialists across the five programs, within each zone’s capacity. It may repeat a profile. Specialists always enter face up.
 3. Each player starts at score 0 with 5 Supplies. All six friends start at home with 0 available effort. Shuffle each draw deck and draw five cards privately. Begin Dawn 1. Drawing from an empty deck gives you nothing. Discards are public. Leave them out of the draw deck.
 
-**Room at each program.** Each program has room for one World power, one World holding and four support pieces. Specialists and local helpers share those four places. Visitors, prepared Plans and attachments take up none of them.
+**Room at each program.** Each program has room for one World fixture, one World holding and four support pieces. Specialists and local helpers share those four places. Visitors, prepared Plans and attachments take up none of them.
 
 **Room at home.** The crew has four holding places and room for three waiting helpers. If the crew would gain a fifth holding, it may discard one it already has to make room. Otherwise it loses the new holding. Gaining a holding creates no helper.
 
@@ -25,13 +25,13 @@ Print cards.pdf single-sided on opaque stock at actual size. Cut pages 1–5 for
 
 **Standby.** Standby is a public waiting area for World permanents. Pieces there keep their history. Their abilities are inactive.
 
-**Playtest variant · face-up powers.** Agree before setup. Specialists are always face up; this variant also places all World powers face up, including later deployments. Public entry is not a crew reveal. Prepared Plans and hands keep their usual secrecy. Notes and Look In can still reveal prepared Plans. In this variant C23 reveals one or two prepared Plans, each at a different live program, in the chosen order. Ordinary play uses the visibility rules below.
+**Playtest variant · face-up fixtures.** Agree before setup. Specialists are always face up; this variant also places all World fixtures face up, including later deployments. Public entry is not a crew reveal. Prepared Plans and hands keep their usual secrecy. Notes and Look In can still reveal prepared Plans. In this variant C23 reveals one or two prepared Plans, each at a different live program, in the chosen order. Ordinary play uses the visibility rules below.
 
 ### Before the Schedule
 
 Channel 47 has been back for one night and nobody knows why. Before its schedule is dealt, two friends follow one of three small mysteries: the opener cards O1–O3. Every trail leads to the station. The prelude uses the Night rules below with almost everything else left out. It lasts one or two Nights and scores no points.
 
-**Set up the prelude.** Read O0 Sign-On aloud. Put O1, O2 and O3 face up at I and give each its arriving helper. The World places two more helpers face up, at one opener or split across two; each is that opener's faction helper. The World takes 3 prelude Supplies. The crew takes no Supplies. All six friends start at home with 0 effort. Deal no queue, decks or powers yet.
+**Set up the prelude.** Read O0 Sign-On aloud. Put O1, O2 and O3 face up at I and give each its arriving helper. The World places two more helpers face up, at one opener or split across two; each is that opener's faction helper. The World takes 3 prelude Supplies. The crew takes no Supplies. All six friends start at home with 0 effort. Deal no queue, decks or fixtures yet.
 
 **Play a prelude Night.** Run Dawn, Dusk, Night and Aftermath. Skip the Day.
 
@@ -59,13 +59,13 @@ Keep the live programs in one row. A new program enters at the right-hand end, a
 
 **Resets and income.** At every Dawn, including the first:
 
-- Reset once-per-Night uses, each power’s Drive and the World’s daily Steer. Clear Called Away.
+- Reset once-per-Night uses, each fixture’s Drive and the World’s daily Steer. Clear Called Away.
 - Raise each friend’s effort to 3. A fatigued friend gains no effort. A friend who already has more keeps it. Then remove all Fatigue.
 - Each player gains 3 Supplies, draws one card and gets four Day actions. Supplies are capped at 12.
 
 The World acts first on odd-numbered cycles and the crew acts first on even-numbered cycles.
 
-**Arrivals.** Every forward crossing brings its entry again. Backward movement brings nothing. Use only the current row's ongoing panel effects. Local entries resolve immediately outside Dawn. Skip pieces without space. An F helper is the faction's base helper in the directory. A listed specialist arrives face up and unused. Arriving holdings are temporary. A named power is Unique across live zones and standby: summon the existing piece into an empty slot, reveal it and keep all its state and attachments; otherwise create it fresh. If its destination slot is full it stays put. For simultaneous Dawn arrivals naming the same power use the first in creation order; skip later calls for it. A summoned power's “here” changes immediately.
+**Arrivals.** Every forward crossing brings its entry again. Backward movement brings nothing. Use only the current row's ongoing panel effects. Local entries resolve immediately outside Dawn. Skip pieces without space. An F helper is the faction's base helper in the directory. A listed specialist arrives face up and unused. Arriving holdings are temporary. A named fixture is Unique across live zones and standby: summon the existing piece into an empty slot, reveal it and keep all its state and attachments; otherwise create it fresh. If its destination slot is full it stays put. For simultaneous Dawn arrivals naming the same fixture use the first in creation order; skip later calls for it. A summoned fixture's “here” changes immediately.
 
 ### 2. Day
 
@@ -77,7 +77,7 @@ Players take Day actions one at a time, alternating. To act, spend a Day action,
 | Prepare | Pay an eligible Night Plan's price and place it face down at a live program with a numbered marker. Its seat, location and price are public. Limit three prepared Plans per player, including unbound ones and excluding a currently resolving Plan. |
 | Reclaim | Return one of your prepared Plans to your hand. Its prepayment ends. If its identity is known, keep it visible beside your hand and count it toward your hand limit. |
 | Day Plan | Play a Day Plan from your hand, pay for it, carry out its printed choices and discard it. Day Plans never transmit. |
-| Deploy | Pay for a tool at home, power in an empty power slot, or attachment on its specified host. You can replace your deployed power's token copy with its card at the same slot and ordinary cost, preserving face, state and attachments. |
+| Deploy | Pay for a tool at home, fixture in an empty fixture slot, or attachment on its specified host. You can replace your deployed fixture's token copy with its card at the same slot and ordinary cost, preserving face, state and attachments. |
 | Ask | Pay one of your active holdings' listed prices. Create its named helper locally for World, or at home for crew. Check room first. Mark H18's single capability when hired. |
 
 | Crew | Spend one Day action to… |
@@ -90,20 +90,20 @@ Players take Day actions one at a time, alternating. To act, spend a Day action,
 |---|---|
 | Steer | Once per Day across the board, pay 1 Supply and Rewind a live program above I. Use prices before movement. |
 | Introduce | Pay 1 Supply, choose one of the next two queued programs, bring it in at I and resolve its arrivals. It can temporarily take the board above five. |
-| Reroute | Pay the directory move price to transfer a power or specialist from a live zone or standby to another live zone with space. Preserve face, markers and attachments. |
-| Contain / Stand Down | Pay 1 Supply. Contain reduces one power’s positive Strain by up to 2, even on standby. Stand Down removes one of your powers at zero Strain. |
+| Reroute | Pay the directory move price to transfer a fixture or specialist from a live zone or standby to another live zone with space. Preserve face, markers and attachments. |
+| Contain / Stand Down | Pay 1 Supply. Contain reduces one fixture’s positive Strain by up to 2, even on standby. Stand Down removes one of your fixtures at zero Strain. |
 | Call In | Pay 2 Supplies for any listed specialist at a program with a World holding and a support vacancy. Choose identity now. It enters face up. |
 | Seal | Pay no Supplies. Shut A or B on one stage at one live program. Its other route must be open now. One seal per stage. The chosen route stays closed at every position and the other stays open even when tight. Each seal adds 1 to the crew's Secure award. The desk has committed to a running order. |
 
 **Working out a price.** Start with the printed Supply cost. Apply the largest eligible Cheap reduction and the largest eligible Costly increase once each. A price can’t go below zero. A modifier changes only the payment it names. The extra charge for playing a Plan from hand at Night counts as Costly. Invoking a Plan that was paid for when it was prepared costs no further Supplies.
 
-**Hidden and shown.** Specialists and helpers always enter face up. A World power whose identity is unknown may enter hidden. A named public arrival, or a hire whose profile is known, enters face up. A hidden figure is revealed when it activates, its Drive fires, it breaks, it is removed, or it enters standby. The crew can spend 1 Note at a program to reveal one hidden figure or prepared Plan of unknown identity there. It can do this before a crew Day action, before committing at Dusk, or after declaring an attempt there. A revealed Plan stays where it is placed, with its identity now known. Hand sizes and discarded cards are public.
+**Hidden and shown.** Specialists and helpers always enter face up. A World fixture whose identity is unknown may enter hidden. A named public arrival, or a hire whose profile is known, enters face up. A hidden figure is revealed when it activates, its Drive fires, it breaks, it is removed, or it enters standby. The crew can spend 1 Note at a program to reveal one hidden figure or prepared Plan of unknown identity there. It can do this before a crew Day action, before committing at Dusk, or after declaring an attempt there. A revealed Plan stays where it is placed, with its identity now known. Hand sizes and discarded cards are public.
 
 ### 3. Dusk
 
 Each player with more than seven cards secretly chooses enough cards to discard down to seven. Discard together. The crew may now spend Notes, then either decline the Night or commit to a job.
 
-To commit, name one live program and one to three friends with available effort. Choose up to two carried items in any mix of deployed tools and waiting helpers. That party and kit are fixed for the Night. The rest stay home. Committing is an event at that program: a power there whose Drive reads *Crew commits here* takes its Drive now.
+To commit, name one live program and one to three friends with available effort. Choose up to two carried items in any mix of deployed tools and waiting helpers. That party and kit are fixed for the Night. The rest stay home. Committing is an event at that program: a fixture there whose Drive reads *Crew commits here* takes its Drive now.
 
 The World takes three responses even if the crew declines. A declined Night goes straight to Aftermath without overrun or Fatigue.
 
@@ -117,13 +117,13 @@ The crew has **six cues**. Spend one cue per Night action until the Night ends. 
 
 - **Look In.** Spend effort from any friend, even one who stayed home, to Look In at the active program.
 - On Look In the World gets no intervention. The crew may play one matching Reply after declaring the action and before ordinary payment and resolution. Discard that Reply after the action resolves.
-- **Work an anchor.** Choose a face-up, unbroken World power or a face-up World specialist at this program. Meet its printed requirements to break the power in place at Strain 3 or remove the specialist. Working an anchor uses a cue and advances no stage. You cannot concede a gap at an anchor.
+- **Work an anchor.** Choose a face-up, unbroken World fixture or a face-up World specialist at this program. Meet its printed requirements to break the fixture in place at Strain 3 or remove the specialist. Working an anchor uses a cue and advances no stage. You cannot concede a gap at an anchor.
 - **Withdraw.** Give one party member Fatigue. The Night ends immediately. Neither seat can intervene or Reply, and withdrawal itself scores no point.
 
 **Resolve an attempt in this order.**
 
 1. **Declare.** Spend one cue. Fix route (or anchor) and reserve 1 effort from a committed leader. Crew can spend local Notes now. A revealed Plan stays face down with identity known.
-2. **World intervention (optional).** Spend one response on one eligible intervention. Choose a local unused power (safe: 2 Supplies; overdrive: 1 Supply plus 1 Strain, legal at Strain 0 or 1), local unused specialist at directory price, or local unused helper for 1 Supply. Mark used when paid. A World helper raises an existing **stage** clause by 1. Alternatively invoke a prepared Plan here free, or **once per Night** play a matching hand Plan with Costly 1. Name its choices at invocation. If it gives the crew a choice, crew chooses immediately after invocation events and before Reply.
+2. **World intervention (optional).** Spend one response on one eligible intervention. Choose a local unused fixture (safe: 2 Supplies; overdrive: 1 Supply plus 1 Strain, legal at Strain 0 or 1), local unused specialist at directory price, or local unused helper for 1 Supply. Mark used when paid. A World helper raises an existing **stage** clause by 1. Alternatively invoke a prepared Plan here free, or **once per Night** play a matching hand Plan with Costly 1. Name its choices at invocation. If it gives the crew a choice, crew chooses immediately after invocation events and before Reply.
 3. **Crew Reply (optional).** Invoke one eligible Reply even if the World passed. Use a prepaid Plan here or pay printed price from hand modified by current prices. No further response. A contribution Reply needs a capability matching the route including pending modifiers and reserves the external slot even if the crew declines to allocate its contribution. A cancellation Reply needs an intervention.
 4. **Apply effects.** Resolve pending effects that survived Reply. Additions may raise an existing clause or add a missing one, maximum three clauses at levels 1–3. “Raise” requires an existing clause. An increase must change the requirement. **Prevent** releases the leader's effort and ends the attempt before allocation.
 5. **Allocate and pay together.** Leader spends 1 effort even if contributing nothing. Up to one assistant from the party may spend 1 effort for a positive matching contribution. Use at most one external source: a carried unused tool, a carried unused helper, or your one contribution Reply. Move each allocated carried tool or helper from Ready to Used this Night on the crew kit mat, even if the check fails or its contribution is suppressed. A source supplies one capability to one matching clause; values on the same clause add. At most one boost: a fresh contributing friend takes Fatigue for +1 to their contribution. A boost cannot create a capability. C17 reserves the slot and fixes one clause without contributing. Resolve commitment Drives. **Cut Off** ends the attempt here, preserving committed costs.
@@ -145,7 +145,7 @@ Clear Securing with no concessions for a Secure. With any concession, Salvage: t
 7. Check victory. At game end stop here.
 8. Otherwise advance the cycle.
 
-**When a program departs** (steps 3 or 6), move it to the public resolved pile. Remove local Notes, seals, bound helpers and temporary holdings. Secure also destroys local World holdings and discards attachments on the program and its assigned figures. Otherwise surviving permanent World holdings go to standby. Surviving assigned powers and specialists enter standby face up with their state. Unused preparations become unbound and stay paid.
+**When a program departs** (steps 3 or 6), move it to the public resolved pile. Remove local Notes, seals, bound helpers and temporary holdings. Secure also destroys local World holdings and discards attachments on the program and its assigned figures. Otherwise surviving permanent World holdings go to standby. Surviving assigned fixtures and specialists enter standby face up with their state. Unused preparations become unbound and stay paid.
 
 **Recovery.** If one or more programs departed, resolve recovery once at the next Dawn, after all arrivals. World publicly assigns pieces on standby to legal places all at once or leaves them on standby. Then both secretly choose destinations for their own unbound Plans or leave them unbound, and reveal placements together. Plans already placed stay put.
 
@@ -159,13 +159,13 @@ On a draw, each seat can offer one detail from the same evening. For [Cal’s ev
 
 ### Timing and piece reference
 
-- **Drives and breaking.** At its first indicated event per cycle, an unbroken local power reveals itself if hidden, then takes 1 Strain. Resolve immediately, even inside another action. Simultaneous events resolve Drives in program creation order. At 3 Strain break, retreat one panel (floor I), and cancel that power's pending obstruction, including ongoing suppression. A break from successfully working its anchor omits the retreat. If its Drive broke it during an anchor, finish the paid check without breaking it twice. Containment below 3 restores eligibility but never resets a use or Drive marker.
+- **Drives and breaking.** At its first indicated event per cycle, an unbroken local fixture reveals itself if hidden, then takes 1 Strain. Resolve immediately, even inside another action. Simultaneous events resolve Drives in program creation order. At 3 Strain break, retreat one panel (floor I), and cancel that fixture's pending obstruction, including ongoing suppression. A break from successfully working its anchor omits the retreat. If its Drive broke it during an anchor, finish the paid check without breaking it twice. Containment below 3 restores eligibility but never resets a use or Drive marker.
 - **Changed panels.** Keep the declared route and all named targets. Reread that route from the new panel; apply a surviving eligible modifier once to fresh printed values. On each read, recheck the requirement modifier’s named clauses and its conditions against that panel. If they no longer qualify, the modifier does nothing. Keep its costs and used markers. A card that replaces, exchanges or trades clauses says how it rereads. Never reallocate after freezing sources. Instant Supply transfers neither reverse nor repeat.
 - **Events.** Look In pays effort and fires its own event before gaining Notes or revealing. If the named reveal target is already exposed by that event, there is no second reveal, refund or new target. Crew reveals fire immediately after showing identity. A Plan invocation pays and reveals together; record invocation, any Broadcast transmission and any crew reveal, then resolve Drives before proceeding. Preparation and Day Plans never invoke. A commitment triggers even when final values will be suppressed. Sending a transmission grants no intrinsic bonus.
 - **Called Away.** Name a nonleader with available effort or an unused carried item whose positive capability matches the route. A Called Away friend cannot lead, contribute, spend effort or use an ability. A Called Away item cannot contribute or use its ability. It remains in place. The friend can receive effort. Called Away clears only at Dawn.
 - **Fatigue.** Each friend has at most one marker. Fatigue lasts until the next Dawn. It prevents pushing and stops Dawn from restoring effort, without removing current effort.
 - **Keywords.** Once Only pieces are consumed on their first paid intervention or committed contribution even if canceled or suppressed. Remove them at attempt close after the outcome and Plan disposal. Insistent N substitutes N for a figure's printed +1 addition or raise; use its highest rating, cap levels at 3. Insistent does not alter replacements, losses or exchanges. A **Rerun** Plan returns face up to its program after it resolves, as a prepared Plan with its identity known, and is turned sideways; it can't be Reclaimed, and it is discarded when it next resolves or its program departs.
-- **Advance and Rewind.** Advance moves a live program forward one position with that position's arrivals, stopping at its final position. Rewind moves a live program above I back one position; nothing arrives, but that position's arrivals come again when the program next advances. Dawn advances every survivor; Steer and a power break rewind. No World effect advances a program unless the crew chooses it.
+- **Advance and Rewind.** Advance moves a live program forward one position with that position's arrivals, stopping at its final position. Rewind moves a live program above I back one position; nothing arrives, but that position's arrivals come again when the program next advances. Dawn advances every survivor; Steer and a fixture break rewind. No World effect advances a program unless the crew chooses it.
 - **Home and Familiar.** "Home: …" applies only at a program of the piece's own faction; a crew card names its faction, as in "Home (F4)". "At a Familiar program, …" applies only at a program at or past the position its header marks "Familiar from". A piece or Plan printed Familiar is the station itself at work: the word gives it no rule. No effect counts Familiar programs or pieces.
 - **Attachments.** Deploy face up, check host eligibility on entry, retain ownership and follow that host thereafter. No slot required; several may share a host. They are inactive on standby. If the host leaves play discard its attachments. An attachment on a returning visitor goes home with the visitor. Calling off an attachment leaves the host in place. Unique includes standby.
 - **Helpers and holdings.** A helper has no effort. A crew helper occupies a carried slot at Dusk and the external slot if used. A World helper is bound to its program and cannot reroute. Use the helper’s printed profile. Mark H18’s one capability when hired. Tokens disappear on leaving play. Removed cards go to their owner's discard; removed programs keep their separate resolved pile.

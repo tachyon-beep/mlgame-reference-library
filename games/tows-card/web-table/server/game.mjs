@@ -84,7 +84,7 @@ export function visibleTo(s, p, viewer) {
 }
 export function zoneLabel(data, s, z) {
   const pm = programmeOf(z);
-  if (pm) return `${pieceName(data, s.pieces[pm.pid])} › ${pm.slot}`;
+  if (pm) return `${pieceName(data, s.pieces[pm.pid])} › ${pm.slot === "power" ? "fixture" : pm.slot}`;
   return ZONE_NAMES[z] || z;
 }
 const ZONE_NAMES = {
@@ -168,7 +168,7 @@ export function arrive(s, data, progPid, dialIndex, called = null) {
     } else if (a.type === "power") {
       if (called?.has(a.id)) { out.push(`skipped ${a.id} (already called earlier this Dawn)`); continue; }
       called?.add(a.id);
-      if (full("power")) { out.push(`skipped ${a.id} (power slot full)`); continue; }
+      if (full("power")) { out.push(`skipped ${a.id} (fixture slot full)`); continue; }
       const existing = Object.values(s.pieces).find((q) => (q.kind === "power" || (q.kind === "card" && data.deckCards[q.ref]?.type === "Power")) && q.ref === a.id && (q.zone === "standby" || programmeOf(q.zone)));
       if (existing) {
         place(s, existing.pid, zp("power")); existing.faceUp = true;
