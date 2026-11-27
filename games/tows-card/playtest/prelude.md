@@ -39,7 +39,7 @@ Channel 47 went dark in 1997. Nobody ever pulled the cable out of the walls, and
 
 *Turn over the three openers.*
 
-**Closing text.** Every trail ended at the same door. The phone line, the voice on the bus, the room with the light on: all of it comes from the studio on the edge of Bellweather that closed when you were kids. Channel 47 isn't haunted, exactly. It's open. And it already has a schedule.
+**Closing text.** Every trail ended at the same door. The phone line, the voice on the bus, the room with the light on: all of it comes from the studio on the edge of Bellweather that closed when you were kids. Each desk found one person to ask. Channel 47 isn't haunted, exactly. It's open. And it already has a schedule.
 
 **If the crew Secured an opener, add:** "You found it first. That counts for something."
 
@@ -83,7 +83,7 @@ The night bus has had no dispatcher since the depot cut back. Last night a calm 
 | I | A: Voice 1<br>B: Hands 1 | A: Signal 1 AND Wiring 1<br>B: Memory 2 | A: Hands 1 AND Memory 1<br>B: Privacy 2 |
 | II | A: Voice 2<br>B: Hands 2 | A: Signal 2 AND Wiring 1<br>B: Memory 2 | A: Hands 2 AND Memory 1<br>B: Privacy 2 |
 
-**The trail.** The driver keeps a little set on the dash, tuned to nothing. The voice is not on any radio band; it comes in down the old cable at the depot. At the station, tonight's route is chalked on the schedule wall. The chalk is still wet.
+**The trail.** The driver keeps a little set on the dash, tuned to nothing. The voice is not on any radio band; it comes in down the old cable at the depot. At the station, tonight's route is chalked on the schedule wall. The chalk is still wet. The same stops are in the TV shop window, in the owner's handwriting. Somebody from Booking called, she says, and asked nicely.
 
 **Secured.** The crew call around and give the driver a handwritten list. It matches the wall exactly. He keeps the paper, and he keeps his route sheet.
 
@@ -106,7 +106,7 @@ The repair club has met in kitchens since the hall closed. On Tuesday the old st
 | I | A: Hands 1<br>B: Privacy 1 | A: Wiring 1 AND Memory 1<br>B: Voice 1 AND Privacy 1 | A: Memory 1 AND Signal 1<br>B: Wiring 2 |
 | II | A: Hands 2<br>B: Privacy 2 | A: Wiring 2 AND Memory 1<br>B: Voice 1 AND Privacy 2 | A: Memory 2 AND Signal 1<br>B: Wiring 2 |
 
-**The trail.** The meter in the loading bay is turning. The power company has no account for the building. In the tape library, on the newest shelf, is a fresh reel with the club's name on the spine, dated next Tuesday.
+**The trail.** The meter in the loading bay is turning. The power company has no account for the building. In the tape library, on the newest shelf, is a fresh reel with the club's name on the spine, dated next Tuesday. One of the club says somebody called last week to check the spelling.
 
 **Secured.** Heather gets a key cut and pins up a sign-up sheet. The club's Tuesdays are theirs, with their names on their own paper.
 
