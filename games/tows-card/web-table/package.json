@@ -1,0 +1,15 @@
+{
+  "name": "tows-web-table",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared online table for playtesting The One Who Stayed",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node tools/build-data.mjs",
+    "start": "node server/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": { "ws": "^8.18.0" }
+}
