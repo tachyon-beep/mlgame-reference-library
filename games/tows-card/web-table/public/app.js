@@ -876,7 +876,7 @@
     const hosted = Object.values(state.pieces).filter((q) => q && q.host === p.pid && q.kind === "card").map((q) => DATA.deckCards[q.ref]?.text || "");
     const ins = [kind === "helper" ? text : "", ...hosted].map((x) => +((String(x).match(/Insistent (\d)/) || [])[1] || 0));
     const restrict = kind === "helper" ? ((String(text).match(/can raise only (\w+) or (\w+)/) || []).slice(1)) : [];
-    const who = (pid) => { const q = P(pid); return q ? { pid, name: nameOf(q), caps: clientCaps(q), leader: pid === at.leader, fatigue: !!q.counters?.fatigue } : null; };
+    const who = (pid) => { const q = P(pid); return q ? { pid, name: nameOf(q), caps: clientCaps(q), leader: pid === at.leader, fatigue: !!q.counters?.fatigue, effort: q.counters?.effort || 0, calledAway: !!q.counters?.stun } : null; };
     return { kind, text, insistent: Math.max(0, ...ins), restrict, at: { kind: at.kind, stage: at.stage, clauses: at.clauses }, familiar: isFamiliar(DATA.programmes[prog.ref], prog.counters.dial),
       fromPrep: p.zone === `p:${n.target}:plans`, party: n.party.map(who).filter(Boolean), kit: n.kit.filter((pid) => !P(pid)?.counters?.used).map(who).filter(Boolean) };
   }

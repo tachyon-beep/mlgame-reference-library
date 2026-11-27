@@ -55,6 +55,11 @@ test("review fixes: W23 names the whole item, S12 only on Undertaking", () => {
   assert.equal(s12("Approach").blockAssist, null);
   assert.ok(s12("Approach").manual.length);
   assert.equal(s12("Undertaking").blockAssist, "Voice");
+  const tiredSam = [party[0], { ...party[1], effort: 0 }, { pid: "f3", name: "Devon", caps: { Privacy: 1 }, leader: false, effort: 2 }];
+  assert.equal(E.intervention({ kind: "specialist", text: data.specialists.S12.effect, at: at("Undertaking", { Voice: 2, Privacy: 1 }), party: tiredSam }).blockAssist, "Privacy", "S12 skips an exhausted assistant");
+  const onAnchor = E.intervention({ kind: "power", text: data.powers.W23.intervention, at: { kind: "anchor", clauses: [{ cap: "Wiring", need: 1 }] }, kit });
+  assert.equal(onAnchor.suppress.length, 0, "W23 works only on a stage");
+  assert.ok(onAnchor.manual.length);
 });
 
 test("Replies: contribution, cancellation and named friend", () => {

@@ -16,6 +16,8 @@
     const has = (cap) => at.clauses.find((c) => c.cap === cap);
     const bump = (n) => (ctx.insistent && n === 1 ? ctx.insistent : n);
     const friendWith = (cap, nonleader) => (ctx.party || []).find((f) => (f.caps?.[cap] || 0) > 0 && (!nonleader || !f.leader));
+    // An eligible assistant: a committed nonleader with effort left who isn't Called Away.
+    const assistantWith = (cap) => (ctx.party || []).find((f) => (f.caps?.[cap] || 0) > 0 && !f.leader && (f.effort ?? 1) > 0 && !f.calledAway);
 
     if (ctx.kind === "helper") {
       // A World helper raises one existing stage clause by 1 (Insistent N makes it N); some may raise only listed capabilities.
@@ -38,6 +40,10 @@
       const ok = at.kind === "stage" && win[1].split(" or ").includes(at.stage);
       if (!ok) { out.manual.push(`Its effect applies only on ${win[1]}.`); return out; }
     }
+    // A sentence window: "Stage..." works only on a stage attempt, "Anchor attempt..." only on an anchor.
+    // The server checks Plans' windows, but not fixtures', so the reader checks the kind for every source.
+    const sw = t.match(/^(Stage|Anchor attempt)\b/);
+    if (sw && (sw[1] === "Stage") !== (at.kind === "stage")) { out.manual.push(`Its effect applies only on ${sw[1] === "Stage" ? "a stage" : "an anchor"} attempt.`); return out; }
     // A plan's window sentence ("Stage.", "Any attempt requiring Signal.") carries no effect.
     t = t.replace(/^(?:Stage|Approach|Undertaking|Securing|Any attempt|Anchor attempt)(?: [^.]*)?\.\s*/, (m) => (/Prevent|Cut Off|Add|Raise|Talk over|talk over/.test(m) ? m : ""));
 
@@ -87,7 +93,7 @@
       const only = String(ctx.text || "").match(/\b(Approach|Undertaking|Securing) with at least two clauses/);
       if (only && (at.kind !== "stage" || at.stage !== only[1])) out.manual.push(`Its effect applies only on ${only[1]}.`);
       else if (at.clauses.length < 2 && /at least two clauses/.test(t)) out.notes.push("does nothing: fewer than two clauses");
-      else { const c = at.clauses.find((x) => friendWith(x.cap, true)); if (c) out.blockAssist = c.cap; else out.notes.push("no nonleader could supply a required capability"); }
+      else { const c = at.clauses.find((x) => assistantWith(x.cap)); if (c) out.blockAssist = c.cap; else out.notes.push("no eligible nonleader could supply a required capability"); }
       understood = true;
     }
     const rest = [/Call Away/i, /crew (?:loses|chooses)/i, /Crew chooses/, /Replace a named/, /Exchange their levels/, /lower \w+ by/i, /End the Night/, /Remove up to/, /cannot assist/, /Advance/];
