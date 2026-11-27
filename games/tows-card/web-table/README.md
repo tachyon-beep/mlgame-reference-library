@@ -43,13 +43,13 @@ npm start            # http://localhost:8047
 npm test             # two simulated players against a real server
 ```
 
-Environment variables: `PORT` (default 8047), `DATA_DIR` (default `./data`), `ADMIN_KEY` (enables `/admin?key=…`).
+Environment variables: `PORT` (default 8047), `HOST` (default all interfaces), `DATA_DIR` (default `./data`), `ADMIN_KEY` (enables `/admin?key=…`).
 
 ## Host it
 
-`render.yaml` is a Render Blueprint for the free web-service tier: in Render choose **New › Blueprint** and pick this repository. Render generates `ADMIN_KEY`; read it in the service's Environment tab.
+**Your own server:** see [deploy/RUNBOOK.md](deploy/RUNBOOK.md). It covers Docker Compose (`docker compose up -d --build` from this folder), a systemd unit, Cloudflare Tunnel or a proxied reverse proxy, updates and backups. Set `HOST=127.0.0.1` to listen only locally behind a proxy.
 
-The free tier sleeps after 15 minutes without traffic and its disk is wiped on restart. A game in progress survives as long as someone is connected. Logs on the server do not survive a restart, so either download them after each session (below) or add a persistent disk on a paid plan and set `DATA_DIR` to its mount path. Any host that runs Node 20+ with WebSockets works the same way.
+**Render:** `render.yaml` is a Blueprint for the free web-service tier (New › Blueprint, pick this repository). The free tier sleeps after 15 minutes and wipes its disk on restart, so download logs after each session or add a paid disk and set `DATA_DIR` to its mount path.
 
 ## Playtest data
 
