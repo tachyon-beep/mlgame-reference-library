@@ -128,7 +128,7 @@ export function setupGame(s, data, options = {}) {
   return notes;
 }
 
-// Resolve the printed arrivals for one position of a programme. Skips pieces without room.
+// Resolve the printed arrivals for one position of a program. Skips pieces without room.
 export function arrive(s, data, progPid, dialIndex, called = null) {
   const p = s.pieces[progPid];
   const prog = data.programmes[p.ref];
@@ -250,7 +250,7 @@ function applyInner(s, data, seat, a) {
       const p = P(a.pid);
       if (!a.to || typeof a.to !== "string") throw new Error("No destination.");
       const pm = programmeOf(a.to);
-      if (pm && !s.pieces[pm.pid]) throw new Error("That programme has gone.");
+      if (pm && !s.pieces[pm.pid]) throw new Error("That program has gone.");
       const from = p.zone;
       const before = pubName(p, from);
       const fromL = zoneLabel(data, s, from), toL = zoneLabel(data, s, a.to);
@@ -357,11 +357,11 @@ function applyInner(s, data, seat, a) {
         if (p.counters.dial < last) { p.counters.dial++; const n = arrive(s, data, p.pid, p.counters.dial, called); notes.push(`${name(p)} → ${data.programmes[p.ref].positions[p.counters.dial].pos}${n.length ? " (" + n.join("; ") + ")" : ""}`); }
         else notes.push(`${name(p)} stays at final`);
       }
-      return { summary: `advanced every live programme: ${notes.join("; ")}` };
+      return { summary: `advanced every live program: ${notes.join("; ")}` };
     }
     case "arrive": {
       const p = P(a.pid);
-      if (p.kind !== "programme" || p.zone !== "board") throw new Error("Only live programmes have arrivals.");
+      if (p.kind !== "programme" || p.zone !== "board") throw new Error("Only live programs have arrivals.");
       const notes = arrive(s, data, p.pid, p.counters.dial);
       return { summary: `resolved arrivals for ${name(p)} at ${data.programmes[p.ref].positions[p.counters.dial].pos}: ${notes.join("; ") || "none"}` };
     }
@@ -394,7 +394,7 @@ function applyInner(s, data, seat, a) {
       if (a.kind !== "marker" && !kinds[a.kind][a.ref]) throw new Error("Unknown reference.");
       const to = a.to || "standby";
       const pm = programmeOf(to);
-      if (pm && !s.pieces[pm.pid]) throw new Error("That programme has gone.");
+      if (pm && !s.pieces[pm.pid]) throw new Error("That program has gone.");
       const owner = a.kind === "holding" || a.kind === "helper" ? data.holdings[a.ref].owner : a.kind === "marker" ? seat : "world";
       const counters = a.kind === "power" ? { strain: 0, used: 0, drive: 0 } : a.kind === "marker" ? { value: 0 } : { used: 0 };
       const pid = create(s, { kind: a.kind, ref: a.ref || null, owner, temp: !!a.temp, cap: a.cap ? String(a.cap).slice(0, 20) : undefined, label: a.label ? String(a.label).slice(0, 40) : undefined, faceUp: a.faceUp !== false, counters }, to);
@@ -405,14 +405,14 @@ function applyInner(s, data, seat, a) {
       const p = P(a.pid);
       const where = zoneLabel(data, s, p.zone);
       const nm = name(p), pn = pubName(p);
-      if (p.kind === "card" || p.kind === "programme" || p.kind === "friend") throw new Error("Cards, programmes and friends can't be deleted. Move them to a pile instead.");
+      if (p.kind === "card" || p.kind === "programme" || p.kind === "friend") throw new Error("Cards, programs and friends can't be deleted. Move them to a pile instead.");
       destroy(s, p.pid);
       return { summary: `removed ${nm} from ${where}`, pub: `removed ${pn} from ${where}` };
     }
     case "depart": {
-      // A programme leaves play. Records the outcome, offers the suggested points and clears local pieces.
+      // A program leaves play. Records the outcome, offers the suggested points and clears local pieces.
       const p = P(a.pid);
-      if (p.kind !== "programme" || p.zone !== "board") throw new Error("Only live programmes can depart.");
+      if (p.kind !== "programme" || p.zone !== "board") throw new Error("Only live programs can depart.");
       const outcome = ["Secured", "Salvaged", "Concluded", "Bumped", "Other"].includes(a.outcome) ? a.outcome : "Other";
       const prog = data.programmes[p.ref];
       const moved = [];
@@ -423,7 +423,7 @@ function applyInner(s, data, seat, a) {
         if (slot === "plans") { place(s, pid, `unbound:${q.owner}`); moved.push(`${pubName(q)} unbound`); continue; }
         if (q.kind === "helper" || (q.kind === "holding" && q.temp)) { destroy(s, pid); continue; }
         if (q.kind === "holding") { if (outcome === "Secured") destroy(s, pid); else { place(s, pid, "standby"); moved.push(`${name(q)} to standby`); } continue; }
-        if (q.kind === "card" && slot === "attach") { if (outcome === "Secured" || /programme attachment/i.test(data.deckCards[q.ref]?.text || "")) { q.faceUp = true; place(s, pid, `discard:${q.owner}`); } else { place(s, pid, "standby"); } continue; }
+        if (q.kind === "card" && slot === "attach") { if (outcome === "Secured" || /program(me)? attachment/i.test(data.deckCards[q.ref]?.text || "")) { q.faceUp = true; place(s, pid, `discard:${q.owner}`); } else { place(s, pid, "standby"); } continue; }
         if (q.kind === "power" || q.kind === "specialist" || q.kind === "card") { q.faceUp = true; place(s, pid, "standby"); moved.push(`${name(q)} to standby`); continue; }
         place(s, pid, "standby");
       }
@@ -435,7 +435,7 @@ function applyInner(s, data, seat, a) {
       for (const k of SEATS) if (+pts[k]) { s.players[k].score += +pts[k]; scored.push(`${k} +${+pts[k]}`); }
       return {
         summary: `${name(p)} departed: ${outcome} at ${prog.positions[p.counters.dial].pos}${p.counters.salvaging ? " (Salvaging)" : ""}${scored.length ? "; scored " + scored.join(", ") : ""}${moved.length ? "; " + moved.join("; ") : ""}`,
-        extra: { outcome, programme: p.ref, position: prog.positions[p.counters.dial].pos, points: pts },
+        extra: { outcome, program: p.ref, position: prog.positions[p.counters.dial].pos, points: pts },
       };
     }
     case "note": {

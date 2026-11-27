@@ -55,7 +55,7 @@ At 12:01 a.m., Mara's kitchen phone rang. No voice, just hold music: the old Lan
 
 **Arrivals:** I: F4 helper. **Head start if Secured:** the crew starts the match with 3 signal reserve.
 
-| Position | Approach: ring it back | Undertaking: trace the line | Securing: the call-in board |
+| Position | Approach: call it back | Undertaking: trace the line | Securing: the call-in board |
 |---|---|---|---|
 | I | A: Memory 1<br>B: Voice 1 | A: Wiring 2 AND Voice 1<br>B: Privacy 1 AND Memory 1 | A: Signal 1 AND Hands 1<br>B: Voice 2 |
 | II | A: Memory 2<br>B: Voice 2 | A: Wiring 2 AND Voice 1<br>B: Privacy 2 AND Memory 1 | A: Signal 2 AND Hands 1<br>B: Voice 2 |
@@ -85,7 +85,7 @@ The night bus has had no dispatcher since the depot cut back. Last night a calm 
 
 **The trail.** The driver keeps a little set on the dash, tuned to nothing. The voice is not on any radio band; it comes in down the old cable at the depot. At the station, tonight's route is chalked on the schedule wall. The chalk is still wet.
 
-**Secured.** The crew phone round and give the driver a handwritten list. It matches the wall exactly. He keeps the paper, and he keeps his timetable.
+**Secured.** The crew call around and give the driver a handwritten list. It matches the wall exactly. He keeps the paper, and he keeps his timetable.
 
 **Salvaged.** The driver follows the voice for half the route and the list for the rest. One rider walks the last mile and isn't sure who to complain to.
 

@@ -61,7 +61,7 @@
     return i?.name || p.ref;
   }
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
-  // Design-system glyphs and capability chips (glyph + code + level; never coloured by capability).
+  // Design-system glyphs and capability chips (glyph + code + level; never colored by capability).
   const CAPS = { Wiring: "Wi", Privacy: "Pr", Voice: "Vo", Hands: "Ha", Memory: "Me", Signal: "Si" };
   const CAP_RE = /\b(Wiring|Privacy|Voice|Hands|Memory|Signal) (\d)\b/g;
   function icon(n, cls = "ic") {
@@ -74,14 +74,14 @@
   const capChips = (s) => Object.entries(parseCaps(s)).map(([k, v]) => chip(k, v)).join("");
   function parseCaps(s) { const o = {}; for (const m of String(s || "").matchAll(CAP_RE)) o[m[1]] = (o[m[1]] || 0) + +m[2]; return o; }
   const PHASE_GUIDE = {
-    Dawn: "Press Advance all to move each surviving programme on and resolve its arrivals (not on the first Dawn). Refill the board to five from the first two queued programmes and bring standby pieces back. Then press Dawn upkeep: it resets uses, Drives, Stun and Steer, turns Fatigue old, raises friends to 2 effort (1 if fatigued) and gives each seat 3 Supplies, 1 card and 4 Day actions.",
+    Dawn: "Press Advance all to move each surviving program on and resolve its arrivals (not on the first Dawn). Refill the board to five from the first two queued programs and bring standby pieces back. Then press Dawn upkeep: it resets uses, Drives, Stun and Steer, turns Fatigue old, raises friends to 2 effort (1 if fatigued) and gives each seat 3 Supplies, 1 card and 4 Day actions.",
     Day: "{first} acts first. Take turns, one action each. Two passes in a row end the Day. Effort spent now is gone tonight. Either seat can take 2 Supplies, draw, prepare a Night Plan face down, reclaim a Plan, play a Day Plan, deploy or hire. The crew can Look In, tune, rest or Call Off. The World can steer, introduce, Reroute, contain, recruit or seal.",
-    Dusk: "Both seats discard down to seven. The crew may spend Notes, then either picks one programme and moves 1 to 3 friends with effort into its visitors, with up to two tools or helpers, or declines and skips the Night. The World gets three responses.",
-    Night: "The crew has six cues (count them on the crew bar). Each cue: Challenge the current stage, work an anchor, Regroup, Look In or Withdraw. When every clause of route A or B is met, press Clear stage. Clearing Securing Secures the programme: use Depart to record it.",
-    Aftermath: "Depart Secured, Salvaged and concluded programmes and record their points (conclusions and Holds pay 4 points at most, together). Bump any programmes past five. Then press Clear old Fatigue and move to the next cycle.",
+    Dusk: "Both seats discard down to seven. The crew may spend Notes, then either picks one program and moves 1 to 3 friends with effort into its visitors, with up to two tools or helpers, or declines and skips the Night. The World gets three responses.",
+    Night: "The crew has six cues (count them on the crew bar). Each cue: Challenge the current stage, work an anchor, Regroup, Look In or Withdraw. When every clause of route A or B is met, press Clear stage. Clearing Securing Secures the program: use Depart to record it.",
+    Aftermath: "Depart Secured, Salvaged and concluded programs and record their points (conclusions and Holds pay 4 points at most, together). Bump any programs past five. Then press Clear old Fatigue and move to the next cycle.",
   };
   const GUIDED_GUIDE = {
-    Dawn: "Work down the steps in the panel below: advance the survivors (not on the first Dawn), let the World refill the board to five from the first two queued programmes, resolve arrivals in creation order, place standby pieces if you want, then run upkeep. Upkeep resets uses, Drives, Stun and Steer, turns Fatigue old, raises friends to 2 effort (1 if fatigued) and gives each seat 3 Supplies, 1 card and 4 Day actions.",
+    Dawn: "Work down the steps in the panel below: advance the survivors (not on the first Dawn), let the World refill the board to five from the first two queued programs, resolve arrivals in creation order, place standby pieces if you want, then run upkeep. Upkeep resets uses, Drives, Stun and Steer, turns Fatigue old, raises friends to 2 effort (1 if fatigued) and gives each seat 3 Supplies, 1 card and 4 Day actions.",
     Aftermath: "The panel below works out tonight's outcome, World conclusions and Holds (paid together up to 4), anything recorded during the Night, and any Bump past five. Run it to award the points together, check for a winner, clear old Fatigue and start the next cycle.",
   };
   const GUIDE_BUTTON = { Dawn: ["advanceAll", "Advance all"], Aftermath: ["clearOld", "Clear old Fatigue"] };
@@ -213,7 +213,7 @@
       ${state.meta.phase === "Setup" ? setupPanel() : `
       ${G() ? guidedPanel() : tonightSection()}
       ${queueSection()}
-      <section class="section"><h2>Live programmes <span class="faint">${zoneArr("board").length} on the board · drop a queued programme here to bring it in</span></h2>
+      <section class="section"><h2>Live programs <span class="faint">${zoneArr("board").length} on the board · drop a queued program here to bring it in</span></h2>
         <div class="zone board" data-zone="board">${zoneArr("board").map(progCard).join("")}</div></section>
       <section class="section"><h2>Standby <span class="faint">World pieces waiting, abilities inactive</span></h2>${zoneHtml("standby", "")}</section>
       ${homeSection()}
@@ -255,7 +255,7 @@
       <button class="small" data-act="spawn">Add piece</button>
       <details class="more"><summary>Bookkeeping</summary><div class="more-body">
         <button class="small" data-act="dawn" title="Reset uses, Drives, Steer and Stun; turn Fatigue old; raise effort; +3 Supplies each; draw 1 each; 4 Day actions each">Dawn upkeep</button>
-        <button class="small" data-act="advanceAll" title="Move every live programme one position, with arrivals, in creation order">Advance all</button>
+        <button class="small" data-act="advanceAll" title="Move every live program one position, with arrivals, in creation order">Advance all</button>
         <button class="small" data-act="clearOld" title="Aftermath step 8">Clear old Fatigue</button>
         <button class="small" data-act="rulesToggle">Rule checks: ${G() ? "on" : "off"}</button>
         <button class="small" data-act="end">End game</button></div></details>` : '<span class="faint">Watching</span>'}
@@ -288,13 +288,13 @@
       <span><b>World responses</b> ${pips(world.responses, 3, "responses")} <b class="mono">${world.responses}</b>${me.seat === "world" ? ` <button class="small" data-act="player" data-seat="world" data-key="responses" data-d="-1" ${world.responses ? "" : "disabled"}>Spend a response</button>` : ""}</span></div>`;
     if (!targets.length) {
       return `<section class="section tonight"><h2>${icon(ph.toLowerCase())} Tonight <span class="faint">no job chosen yet</span></h2>
-        <p class="soft">${ph === "Dusk" ? "The crew picks one programme and moves 1 to 3 friends with effort into its visitors (drag them, or click a friend and then the visitors zone). Or the crew declines, and the Night is skipped." : "No friends are visiting a programme. If the crew declined, move on to Aftermath."}</p>${ph === "Night" ? counters : ""}</section>`;
+        <p class="soft">${ph === "Dusk" ? "The crew picks one program and moves 1 to 3 friends with effort into its visitors (drag them, or click a friend and then the visitors zone). Or the crew declines, and the Night is skipped." : "No friends are visiting a program. If the crew declined, move on to Aftermath."}</p>${ph === "Night" ? counters : ""}</section>`;
     }
-    return `<section class="section tonight"><h2>${icon(ph.toLowerCase())} Tonight ${targets.length > 1 ? '<span class="live-word">friends are at more than one programme</span>' : ""}</h2>${ph === "Night" ? counters : ""}
+    return `<section class="section tonight"><h2>${icon(ph.toLowerCase())} Tonight ${targets.length > 1 ? '<span class="live-word">friends are at more than one program</span>' : ""}</h2>${ph === "Night" ? counters : ""}
       ${targets.map((pid) => { const p = P(pid), d = DATA.programmes[p.ref], c = p.counters, row = d.positions[c.dial];
         const st = STAGES[c.stage];
         return `<div class="tonight-job${freshCls(pid)}"><div class="tj-head"><h3>${esc(d.name)}</h3>${dialTrack(d, c.dial)}<span class="soft">${d.id} · Secure <b>${d.securePoints}</b> · World <b>${d.worldPoints}</b></span></div>
-          ${st ? `<div class="tj-stage"><span class="tj-label">Now facing <b>${st}</b>${row.tight ? ` <span class="live-word">${icon("tight")}TIGHT</span>` : ""}</span><div class="tj-routes">${routeHtml(p, d, row, st)}</div></div>` : `<div class="tj-stage"><b>All three stages cleared.</b> ${c.salvaging ? "With a concession, this Salvages: no crew points." : "This Secures the programme."}</div>`}
+          ${st ? `<div class="tj-stage"><span class="tj-label">Now facing <b>${st}</b>${row.tight ? ` <span class="live-word">${icon("tight")}TIGHT</span>` : ""}</span><div class="tj-routes">${routeHtml(p, d, row, st)}</div></div>` : `<div class="tj-stage"><b>All three stages cleared.</b> ${c.salvaging ? "With a concession, this Salvages: no crew points." : "This Secures the program."}</div>`}
           ${partyHtml(pid)}
           <div class="ctl">${st ? `<button class="small primary" data-act="stage" data-pid="${pid}" data-d="1">Clear ${st}</button> <button class="small" data-act="set" data-pid="${pid}" data-key="salvaging" data-v="${c.salvaging ? 0 : 1}" aria-pressed="${!!c.salvaging}">${c.salvaging ? "Salvaging (a gap was conceded)" : "Mark a concession (Salvaging)"}</button>` : `<button class="small primary" data-act="departNow" data-pid="${pid}">Depart as ${c.salvaging ? "Salvaged" : `Secured (+${suggestPoints(p, "Secured").crew} crew)`}</button>`} <button class="small" data-act="select" data-pid="${pid}">Full panel…</button></div></div>`; }).join("")}</section>`;
   }
@@ -313,7 +313,7 @@
   }
   function setupPanel() {
     return `<section class="section" style="max-width:640px"><h2>Set up a game</h2>
-      <p class="soft">This deals the opening board from the playtest rules: five shuffled minor programmes at I, II, III, I, II with their arrivals; 13 more in the public queue and 12 put away; The Archivist at the second programme; H14 Loading-Door Rota and all six friends at the crew's home; 5 Supplies each, 2 signal reserve, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
+      <p class="soft">This deals the opening board from the playtest rules: five shuffled minor programs at I, II, III, I, II with their arrivals; 13 more in the public queue and 12 put away; The Archivist at the second program; H14 Loading-Door Rota and all six friends at the crew's home; 5 Supplies each, 2 signal reserve, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
       <label><input type="checkbox" id="rules" checked> Rule checks: the table runs each phase step by step and refuses moves that break a rule (you can force one; it is logged)</label><br>
       <label><input type="checkbox" id="faceup"> Playtest variant: face-up station personnel</label>
       <p><button class="primary" data-act="setup">Deal the opening board</button></p>
@@ -358,7 +358,7 @@
     const row = prog.positions[c.dial];
     const slot = (name, cls, capN) => zoneHtml(`p:${pid}:${name}`, cls, name, capN);
     return `<div class="prog ${selected === pid ? "selected" : ""}${freshCls(pid)}">
-      <div class="prog-head piece-handle" data-pid="${pid}" draggable="true" title="Drag to move this programme, or click for its full panel"><h3>${esc(prog.name)}</h3>${dialTrack(prog, c.dial)}</div>
+      <div class="prog-head piece-handle" data-pid="${pid}" draggable="true" title="Drag to move this program, or click for its full panel"><h3>${esc(prog.name)}</h3>${dialTrack(prog, c.dial)}</div>
       ${freshTag(pid)}
       <div class="prog-meta"><span class="mono">${prog.id} · ${prog.size.toUpperCase()}</span><span>Secure <b>${prog.securePoints}</b></span><span>World <b>${prog.worldPoints}</b></span><span>Hold ${prog.hold || "none"}${c.holdPaid ? " (paid)" : ""}</span><span title="Creation order: arrivals and Drives resolve oldest first">#${c.creation ?? "?"}</span>${row.tight ? `<span class="live-word">${icon("tight")}TIGHT</span>` : ""}${c.salvaging ? '<span class="live-word">SALVAGING</span>' : ""}</div>
       <div class="stages">${STAGES.map((st, i) => `<div class="stage ${c.stage === i ? "current" : c.stage > i ? "cleared" : ""}"><div class="sn"><span>${st}</span>${c.stage > i ? `<span>${icon("used")}cleared</span>` : c.stage === i ? "<span><b>now</b></span>" : ""}</div>${routeHtml(p, prog, row, st)}</div>`).join("")}</div>
@@ -447,11 +447,11 @@
     return `<div class="feed-filter" role="group" aria-label="Show">${f("all", "Everything")}${f("notes", "Notes only")}${seated() ? f("others", "Other player") : ""}</div><div class="feed">${shown.map((e) => `<div class="ev ${e.seat} ${e.action === "note" ? "note" : ""}"><span class="when">${new Date(e.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · c${e.cycle} ${e.phase}</span> <b>${esc(e.player)}</b> ${esc(e.text)}</div>`).join("") || '<p class="faint">Nothing to show yet.</p>'}</div>`;
   }
   function helpHtml() {
-    return `<div class="help"><h4>Moving things</h4><ul><li>Drag any card, programme or token onto a zone.</li><li>Or click a piece to select it, then click any outlined zone to send it there (works on phones and tablets).</li><li>Your hand stays docked at the bottom of the screen. Fold it away with its header.</li><li>Hover over any piece or queued programme to read the whole card without selecting it.</li><li><b>Next</b> beside the phase strip moves to the next phase, and from Aftermath to the next cycle's Dawn.</li><li>At Dusk and Night the <b>Tonight</b> panel shows the job the crew picked, the cues and World responses left, the stage being faced and a Depart button once Securing is cleared. The suggested points come from the panel; check them against the Aftermath cap.</li><li>Pieces the other player just changed carry a “just now” tag until the next move. The line under the top bar repeats their last action.</li><li>Selected pieces show their full text and controls in the Selected tab.</li></ul>
+    return `<div class="help"><h4>Moving things</h4><ul><li>Drag any card, program or token onto a zone.</li><li>Or click a piece to select it, then click any outlined zone to send it there (works on phones and tablets).</li><li>Your hand stays docked at the bottom of the screen. Fold it away with its header.</li><li>Hover over any piece or queued program to read the whole card without selecting it.</li><li><b>Next</b> beside the phase strip moves to the next phase, and from Aftermath to the next cycle's Dawn.</li><li>At Dusk and Night the <b>Tonight</b> panel shows the job the crew picked, the cues and World responses left, the stage being faced and a Depart button once Securing is cleared. The suggested points come from the panel; check them against the Aftermath cap.</li><li>Pieces the other player just changed carry a “just now” tag until the next move. The line under the top bar repeats their last action.</li><li>Selected pieces show their full text and controls in the Selected tab.</li></ul>
       <h4>Rule checks</h4><ul><li>With rule checks on, the panel under the top bar runs each phase step by step: Dawn steps, Day actions with their costs, Dusk discards and the commitment, each Night attempt (declare, World intervention, Reply, allocation, check) and the Aftermath scoring.</li><li>The table refuses a move that breaks a rule and says why. If a card or ruling allows it, choose <b>Do it anyway</b>: the move goes through and the log marks it as an override.</li><li>Card effects written as text are entered by the players: the World says what an intervention adds, raises, suppresses or prevents, and the crew says what a Reply does.</li><li>Turn rule checks off in Bookkeeping to get a free table.</li></ul>
-      <h4>Hidden information</h4><ul><li>Your hand and your face-down pieces are visible only to you. Drop a hand card on a programme's Plans zone to prepare it face down.</li><li>“Reveal” shows a face-down piece's identity to both players while it stays face down (Notes, Look In).</li><li>Decks are hidden; discards are public.</li></ul>
-      <h4>Reading a programme</h4><ul><li>The strip of numerals is the dial. The outlined cell is where it is now; a heavy top edge means tight; the underlined cell is the Hold.</li><li>Each stage offers route A or B. Chips side by side are all required: ${chip("Wiring", 2)}${chip("Privacy", 1)} means Wiring 2 and Privacy 1.</li><li>${icon("hard")} marks the hard route, which stays open when tight. ${icon("tight")} marks the route that closes while tight.</li><li>“Party brings” adds up everything in the visitors zone. It ignores effort and the leader, assistant and external-source limits, so treat it as a reading aid.</li></ul>
-      <h4>Helpers, not rules</h4><ul><li>Dawn upkeep, Advance all and the dial ▶ button do the bookkeeping the rules describe. They never stop you from doing anything else, and Undo reverses your last change.</li><li>Room limits are shown (for example 3/4) but not enforced.</li><li>Use Depart on a programme when it is Secured, Salvaged, concluded or bumped. This records the outcome for the playtest.</li></ul>
+      <h4>Hidden information</h4><ul><li>Your hand and your face-down pieces are visible only to you. Drop a hand card on a program's Plans zone to prepare it face down.</li><li>“Reveal” shows a face-down piece's identity to both players while it stays face down (Notes, Look In).</li><li>Decks are hidden; discards are public.</li></ul>
+      <h4>Reading a program</h4><ul><li>The strip of numerals is the dial. The outlined cell is where it is now; a heavy top edge means tight; the underlined cell is the Hold.</li><li>Each stage offers route A or B. Chips side by side are all required: ${chip("Wiring", 2)}${chip("Privacy", 1)} means Wiring 2 and Privacy 1.</li><li>${icon("hard")} marks the hard route, which stays open when tight. ${icon("tight")} marks the route that closes while tight.</li><li>“Party brings” adds up everything in the visitors zone. It ignores effort and the leader, assistant and external-source limits, so treat it as a reading aid.</li></ul>
+      <h4>Helpers, not rules</h4><ul><li>Dawn upkeep, Advance all and the dial ▶ button do the bookkeeping the rules describe. They never stop you from doing anything else, and Undo reverses your last change.</li><li>Room limits are shown (for example 3/4) but not enforced.</li><li>Use Depart on a program when it is Secured, Salvaged, concluded or bumped. This records the outcome for the playtest.</li></ul>
       <h4>Playtest log</h4><ul><li>Everything you do is logged with time, cycle and phase. Notes you add are the most useful part. Flag rules questions and confusing moments as they happen.</li><li>When you finish, press End game, record the result, and fill in the two-minute survey.</li></ul>
       <p class="faint">Card text: ml_card_game playtest sources (r10 values, which r12 keeps) with the r11/r12 vocabulary. The One Who Stayed theme text is CC BY 4.0, produced with AI assistance.</p></div>`;
   }
@@ -466,7 +466,7 @@
   }
   function detailHtml() {
     const p = selected && P(selected);
-    if (!p) return `<p class="soft">Click any card, programme or token to see its full text and controls here.</p>${selected === null && state.meta.phase !== "Setup" ? spawnHint() : ""}`;
+    if (!p) return `<p class="soft">Click any card, program or token to see its full text and controls here.</p>${selected === null && state.meta.phase !== "Setup" ? spawnHint() : ""}`;
     const i = info(p), c = p.counters || {};
     let h = `<div class="detail"><h3>${esc(nameOf(p))}</h3><div class="sub">${esc(kindLabel(p))}${p.owner ? " · " + cap(p.owner) : ""}${p.ref && !p.hidden ? " · " + p.ref : ""} · in ${esc(zoneLabel(p.zone))}${!p.hidden && !p.faceUp ? " · face down" : ""}${p.revealed ? " · identity known to both" : ""}</div>`;
     if (p.hidden) h += `<p class="soft">You can't see this piece's identity.</p>`;
@@ -484,7 +484,7 @@
       if (p.kind === "helper" || (p.kind === "card" && i?.type === "Tool")) h += toggle(p, "stun", "Stun");
       if (p.kind === "marker") h += ctr(p.pid, "value", "Value", c.value || 0);
       if (p.kind === "card" && /:plans$/.test(p.zone)) h += ctr(p.pid, "marker", "Marker #", c.marker ?? 0);
-      if (p.kind === "card" && /:attach$/.test(p.zone) && !/programme attachment/i.test(i?.text || "")) {
+      if (p.kind === "card" && /:attach$/.test(p.zone) && !/program(me)? attachment/i.test(i?.text || "")) {
         const prog = p.zone.split(":")[1];
         const figs = ["power", "support"].flatMap((sl) => zoneArr(`p:${prog}:${sl}`)).map(P).filter((q) => q && q.kind !== "helper");
         h += `<div class="ctl"><span class="lab">Attached to</span><select data-act="host" data-pid="${p.pid}" aria-label="Attached to"><option value="">(not set)</option>${figs.map((q) => `<option value="${q.pid}" ${p.host === q.pid ? "selected" : ""}>${esc(nameOf(q))}</option>`).join("")}</select></div>`;
@@ -526,7 +526,7 @@
       ${ctr(p.pid, "notes", "Notes", c.notes || 0)}${toggle(p, "holdPaid", "Hold paid")}${toggle(p, "salvaging", "Salvaging")}
       <div class="ctl"><span class="lab">Seals</span>${STAGES.map((s) => `<select data-act="seal" data-pid="${p.pid}" data-stage="${s}" aria-label="Seal on ${s}"><option value="">${s}: none</option><option value="A" ${p.seals?.[s] === "A" ? "selected" : ""}>${s}: A shut</option><option value="B" ${p.seals?.[s] === "B" ? "selected" : ""}>${s}: B shut</option></select>`).join("")}</div>
       <div class="ctl"><button class="small" data-act="arrive" data-pid="${p.pid}">Resolve arrivals for ${d.positions[c.dial].pos} again</button></div>
-      <fieldset id="depart-box"><legend>Depart this programme</legend>
+      <fieldset id="depart-box"><legend>Depart this program</legend>
         ${(() => { const oc = guessOutcome(p), pts = suggestPoints(p, oc); return `<label class="soft" style="font-size:12px">Outcome <select id="dep-outcome" data-pid="${p.pid}">${[["Secured", "Secured (crew)"], ["Salvaged", "Salvaged"], ["Concluded", "World conclusion"], ["Bumped", "Bumped (excess)"], ["Other", "Other"]].map(([v, l]) => `<option value="${v}" ${v === oc ? "selected" : ""}>${l}</option>`).join("")}</select></label>
         <div class="ctl"><label class="soft" style="font-size:12px">Crew points <input id="dep-crew" type="number" min="0" max="10" value="${pts.crew}" style="width:60px"></label><label class="soft" style="font-size:12px">World points <input id="dep-world" type="number" min="0" max="10" value="${pts.world}" style="width:60px"></label></div>`; })()}
         <p class="faint" style="font-size:11px">Points are suggested from the panel: Secure points plus 1 if a seal is on it; World points minus 1 if its Hold was paid. They are added to the scores now. Set them to 0 if you'll pay them by hand (for example, under the Aftermath cap of 4). Survivors go to standby, helpers and temporary holdings vanish, Plans become unbound and visitors go home.</p>
@@ -569,7 +569,7 @@
     const refillBtns = me.seat === "world" ? q.slice(0, 2).map((pid) => gbtn(`Bring in ${esc(DATA.programmes[P(pid).ref].name)}`, { type: "dawnRefill", pid })).join(" ") : '<span class="faint">The World chooses.</span>';
     return `<ol class="steps">
       ${step(d.advanced, state.meta.cycle === 1 ? "First Dawn: the opening board stays in place" : "Advance each survivor one position (stops at its final panel)", can ? gbtn("Advance survivors", { type: "dawnAdvance" }, "primary") : "")}
-      ${step(refilled, `Refill to five from the first two queued programmes (${boardN} on the board)`, d.advanced ? refillBtns : "")}
+      ${step(refilled, `Refill to five from the first two queued programs (${boardN} on the board)`, d.advanced ? refillBtns : "")}
       ${step(d.arrived, "Resolve arrivals in creation order", can && refilled ? gbtn("Resolve arrivals", { type: "dawnArrivals" }, "primary") : "")}
       ${zoneArr("standby").length ? `<li class="step note"><span class="step-mark">·</span><span class="step-label">Recovery: the World may place its ${zoneArr("standby").length} standby piece(s) by dragging them. Unbound Plans can be placed face down.</span></li>` : ""}
       ${step(d.upkeep, "Upkeep and income: resets, Fatigue turns old, effort, +3 Supplies, draw 1, 4 Day actions", can && d.arrived ? gbtn("Run upkeep and start the Day", { type: "dawnUpkeep" }, "primary") : "")}
@@ -591,7 +591,7 @@
     { act: "introduce", label: "Introduce…", seat: "world" },
     { act: "reroute", label: "Reroute…", seat: "world" },
     { act: "contain", label: "Contain…", seat: "world" },
-    { act: "demobilise", label: "Demobilise…", seat: "world" },
+    { act: "demobilise", label: "Demobilize…", seat: "world" },
     { act: "recruit", label: "Recruit…", seat: "world" },
     { act: "seal", label: "Seal…", seat: "world" },
   ];
@@ -615,7 +615,7 @@
     const ready = !["crew", "world"].some(over) && (n?.target || n?.declined);
     return `<ol class="steps">
       ${step(!["crew", "world"].some(over), "Each seat with more than 7 cards discards down to 7, together", discardLine)}
-      ${step(!!(n?.target || n?.declined), committed || "The crew commits to one programme with 1 to 3 friends with effort and up to 2 carried items, or declines", me.seat === "crew" ? `${dlgBtn("Commit…", "commit", {}, "primary")} ${gbtn("Decline the Night", { type: "duskDecline" })}` : '<span class="faint">The crew chooses.</span>')}
+      ${step(!!(n?.target || n?.declined), committed || "The crew commits to one program with 1 to 3 friends with effort and up to 2 carried items, or declines", me.seat === "crew" ? `${dlgBtn("Commit…", "commit", {}, "primary")} ${gbtn("Decline the Night", { type: "duskDecline" })}` : '<span class="faint">The crew chooses.</span>')}
       ${step(false, `World responses tonight: ${state.players.world.responses}`, seated2() ? gbtn(n?.declined ? "Go to Aftermath" : "Begin the Night", { type: "toNight" }, ready ? "primary" : "") : "")}
     </ol>`;
   }
@@ -660,13 +660,13 @@
     const line = (t) => `<li>${t}</li>`;
     const items = [];
     items.push(line(a.secure ? `<b>${esc(a.secure.name)}</b>: ${a.secure.outcome}${a.secure.outcome === "Secured" ? ` · crew ${a.secure.points}${a.secure.seals ? ` (incl. ${a.secure.seals} for seals)` : ""}${a.secure.reward && a.secure.reward !== "none." ? ` · ${esc(a.secure.reward)}` : ""}` : " · no crew points"}` : "No job finished tonight."));
-    items.push(line(a.conclusions.length ? `Concluding (at final position): ${a.conclusions.map((c) => `${esc(c.name)} ${c.points}`).join(", ")}` : "No programme concludes."));
+    items.push(line(a.conclusions.length ? `Concluding (at final position): ${a.conclusions.map((c) => `${esc(c.name)} ${c.points}`).join(", ")}` : "No program concludes."));
     if (a.holds.length) items.push(line(`Holds due: ${a.holds.map((c) => esc(c.name)).join(", ")}`));
     items.push(line(`Paid to the World (conclusions first, then Holds, cap 4): <b>${a.paid.reduce((t, x) => t + x.paid, 0)}</b>${a.paid.some((x) => x.paid < x.points) ? " (some unpaid at the cap)" : ""}`));
     if (a.recorded.crew || a.recorded.world) items.push(line(`Recorded earlier tonight: crew ${a.recorded.crew}, World ${a.recorded.world} (concessions, overrun and other points)`));
     items.push(line(`<b>Award: crew +${a.award.crew}, World +${a.award.world}</b> → ${state.players.crew.score + a.award.crew}–${state.players.world.score + a.award.world}${state.players.crew.score + a.award.crew >= 10 || state.players.world.score + a.award.world >= 10 || state.meta.cycle >= 10 ? ' <span class="live-word">GAME ENDS</span>' : ""}`));
     let pick = "";
-    if (a.excess) pick = me.seat === "world" ? `<p>More than five programmes remain: choose <b>${a.excess}</b> to Bump (no points or rewards).</p><div class="bump-pick">${zoneArr("board").filter((pid) => pid !== a.secure?.pid && !a.conclusions.some((c) => c.pid === pid)).map((pid) => `<label><input type="checkbox" class="bump" value="${pid}"> ${esc(nameOf(P(pid)))}</label>`).join("")}</div>` : `<p class="soft">More than five programmes remain: the World chooses ${a.excess} to Bump.</p>`;
+    if (a.excess) pick = me.seat === "world" ? `<p>More than five programs remain: choose <b>${a.excess}</b> to Bump (no points or rewards).</p><div class="bump-pick">${zoneArr("board").filter((pid) => pid !== a.secure?.pid && !a.conclusions.some((c) => c.pid === pid)).map((pid) => `<label><input type="checkbox" class="bump" value="${pid}"> ${esc(nameOf(P(pid)))}</label>`).join("")}</div>` : `<p class="soft">More than five programs remain: the World chooses ${a.excess} to Bump.</p>`;
     const can = a.excess ? me.seat === "world" : seated2();
     return `<ul class="aftermath">${items.join("")}</ul>${pick}${can ? `<div class="actbar"><button class="small primary" data-act="runAftermath">Run Aftermath</button></div>` : ""}`;
   }
@@ -708,7 +708,7 @@
     if (key === "commit") {
       const friends = zoneArr("home:friends").map(P).filter(Boolean);
       const kit = [...zoneArr("home:tools"), ...zoneArr("home:helpers")].map(P).filter(Boolean);
-      return formDialog("Commit to tonight's job", `${sel("g-prog", "Programme", boardProgs().map((p) => opt(p.pid, nameOf(p))).join(""))}
+      return formDialog("Commit to tonight's job", `${sel("g-prog", "Program", boardProgs().map((p) => opt(p.pid, nameOf(p))).join(""))}
         <fieldset><legend>1 to 3 friends with effort</legend>${friends.map((f) => `<label class="chk"><input type="checkbox" class="g-f" value="${f.pid}" ${(f.counters.effort || 0) < 1 ? "disabled" : ""}> ${esc(nameOf(f))} · ${capChips(info(f)?.caps)} · ${f.counters.effort || 0} effort${f.counters.fatigue ? " · fatigued" : ""}</label>`).join("")}</fieldset>
         <fieldset><legend>Up to 2 carried items</legend>${kit.map((k) => `<label class="chk"><input type="checkbox" class="g-k" value="${k.pid}"> ${esc(nameOf(k))} · ${Object.entries(clientCaps(k)).map(([c, v]) => chip(c, v)).join(" or ")}</label>`).join("") || '<p class="faint">No deployed tools or waiting helpers.</p>'}</fieldset>`,
         (d) => ({ type: "duskCommit", pid: val(d, "g-prog"), friends: [...d.querySelectorAll(".g-f:checked")].map((i) => i.value), kit: [...d.querySelectorAll(".g-k:checked")].map((i) => i.value) }), { ok: "Commit" });
@@ -779,8 +779,8 @@
     const friends = Object.values(state.pieces).filter((p) => p?.kind === "friend" && (p.counters.effort || 0) >= 1);
     const progs = night ? [P(state.rules.night.target)] : boardProgs();
     const hidden = Object.values(state.pieces).filter((p) => p && (p.hidden || (!p.faceUp && !p.revealed)) && progOfZone(p.zone));
-    return formDialog("Look In", `<p>${night ? "Spends 1 cue. " : ""}Spend 1 effort from any friend (even one at home): +1 Notes at the programme (cap 2), or reveal a face-down figure or Plan there.</p>
-      ${sel("g-f", "Friend", pieceOpts(friends))}${sel("g-prog", "Programme", progs.map((p) => opt(p.pid, nameOf(p))).join(""))}
+    return formDialog("Look In", `<p>${night ? "Spends 1 cue. " : ""}Spend 1 effort from any friend (even one at home): +1 Notes at the program (cap 2), or reveal a face-down figure or Plan there.</p>
+      ${sel("g-f", "Friend", pieceOpts(friends))}${sel("g-prog", "Program", progs.map((p) => opt(p.pid, nameOf(p))).join(""))}
       ${sel("g-mode", "Mode", opt("notes", "Gain 1 Notes") + opt("reveal", "Reveal a hidden piece"))}${sel("g-t", "Piece to reveal", pieceOpts(hidden, "(none)"))}${night ? cueReplyFields("Look In") : ""}`,
       (d) => night ? { type: "nightLookIn", friend: val(d, "g-f"), mode: val(d, "g-mode"), target: val(d, "g-t"), ...cueReplyValues(d) } : { type: "dayAct", act: "lookIn", friend: val(d, "g-f"), pid: val(d, "g-prog"), mode: val(d, "g-mode"), target: val(d, "g-t") });
   }
@@ -850,7 +850,7 @@
   function dayDialog(act) {
     const seat = me.seat;
     const hand = (f) => myHand(f);
-    const progSel = (f) => sel("g-prog", "Programme", boardProgs(f).map((p) => opt(p.pid, `${nameOf(p)} · ${DATA.programmes[p.ref].positions[p.counters.dial].pos}`)).join(""));
+    const progSel = (f) => sel("g-prog", "Program", boardProgs(f).map((p) => opt(p.pid, `${nameOf(p)} · ${DATA.programmes[p.ref].positions[p.counters.dial].pos}`)).join(""));
     const D = (title, inner, collect, opts) => formDialog(title, `<p class="soft">Spends 1 Day action.</p>${inner}`, (d) => { const a = collect(d); return a && { type: "dayAct", act, ...a }; }, opts);
     const friends = Object.values(state.pieces).filter((p) => p?.kind === "friend");
     switch (act) {
@@ -872,17 +872,17 @@
         const ts = Object.values(state.pieces).filter((p) => p && p.owner === "world" && (p.zone === "standby" || progOfZone(p.zone)) && (p.kind === "specialist" || p.kind === "helper" || p.hiddenKind === "specialist" || (p.kind === "card" && typeOf(p) === "Attachment")));
         return D("Call Off", `<p>Pay 3 Supplies and 1 effort: remove a World specialist, helper or attachment anywhere, standby included.</p>${sel("g-f", "Friend paying effort", pieceOpts(friends.filter((f) => (f.counters.effort || 0) >= 1)))}${sel("g-t", "Target", pieceOpts(ts))}${priceField(3)}`, (d) => withPrice(d, { friend: val(d, "g-f"), target: val(d, "g-t") }));
       }
-      case "steer": return D("Steer (once per Day)", `<p>Pay 1 Supply: move a live programme above I back one position.</p>${progSel((p) => p.counters.dial > 0)}${priceField(1)}`, (d) => withPrice(d, { pid: val(d, "g-prog") }));
-      case "introduce": return D("Introduce", `<p>Pay 1 Supply: bring one of the next two queued programmes in at I and resolve its arrivals.</p>${sel("g-prog", "Programme", zoneArr("queue").slice(0, 2).map((pid) => opt(pid, nameOf(P(pid)))).join(""))}${priceField(1)}`, (d) => withPrice(d, { pid: val(d, "g-prog") }));
+      case "steer": return D("Steer (once per Day)", `<p>Pay 1 Supply: move a live program above I back one position.</p>${progSel((p) => p.counters.dial > 0)}${priceField(1)}`, (d) => withPrice(d, { pid: val(d, "g-prog") }));
+      case "introduce": return D("Introduce", `<p>Pay 1 Supply: bring one of the next two queued programs in at I and resolve its arrivals.</p>${sel("g-prog", "Program", zoneArr("queue").slice(0, 2).map((pid) => opt(pid, nameOf(P(pid)))).join(""))}${priceField(1)}`, (d) => withPrice(d, { pid: val(d, "g-prog") }));
       case "reroute": {
         const ps = Object.values(state.pieces).filter((p) => p && p.owner === "world" && (p.zone === "standby" || progOfZone(p.zone)) && (["power", "specialist"].includes(p.kind) || ["power", "specialist"].includes(p.hiddenKind) || typeOf(p) === "Power"));
-        return D("Reroute", `<p>Pay the directory move price: move a power or specialist to another live programme with space.</p>${sel("g-pc", "Piece", pieceOpts(ps))}${progSel()}${priceField()}`, (d) => withPrice(d, { piece: val(d, "g-pc"), pid: val(d, "g-prog") }));
+        return D("Reroute", `<p>Pay the directory move price: move a power or specialist to another live program with space.</p>${sel("g-pc", "Piece", pieceOpts(ps))}${progSel()}${priceField()}`, (d) => withPrice(d, { piece: val(d, "g-pc"), pid: val(d, "g-prog") }));
       }
       case "contain": case "demobilise": {
         const ps = Object.values(state.pieces).filter((p) => p && p.owner === "world" && (p.kind === "power" || typeOf(p) === "Power") && (p.zone === "standby" || progOfZone(p.zone)));
-        return D(act === "contain" ? "Contain" : "Demobilise", `<p>Pay 1 Supply: ${act === "contain" ? "reduce one power's Strain by up to 2, even in standby" : "remove one of your powers at zero Strain"}.</p>${sel("g-pc", "Power", pieceOpts(ps))}${priceField(1)}`, (d) => withPrice(d, { piece: val(d, "g-pc") }));
+        return D(act === "contain" ? "Contain" : "Demobilize", `<p>Pay 1 Supply: ${act === "contain" ? "reduce one power's Strain by up to 2, even in standby" : "remove one of your powers at zero Strain"}.</p>${sel("g-pc", "Power", pieceOpts(ps))}${priceField(1)}`, (d) => withPrice(d, { piece: val(d, "g-pc") }));
       }
-      case "recruit": return D("Recruit", `<p>Pay 2 Supplies: a listed specialist at a programme with a World holding and a support vacancy.</p>${sel("g-ref", "Specialist", Object.values(DATA.specialists).map((x) => opt(x.id, `${x.id} ${x.name} (${x.faction})`)).join(""))}${progSel()}<label class="chk"><input type="checkbox" id="g-fd"> Enter face down</label>${priceField(2)}`, (d) => withPrice(d, { ref: val(d, "g-ref"), pid: val(d, "g-prog"), faceDown: $("#g-fd", d).checked }));
+      case "recruit": return D("Recruit", `<p>Pay 2 Supplies: a listed specialist at a program with a World holding and a support vacancy.</p>${sel("g-ref", "Specialist", Object.values(DATA.specialists).map((x) => opt(x.id, `${x.id} ${x.name} (${x.faction})`)).join(""))}${progSel()}<label class="chk"><input type="checkbox" id="g-fd"> Enter face down</label>${priceField(2)}`, (d) => withPrice(d, { ref: val(d, "g-ref"), pid: val(d, "g-prog"), faceDown: $("#g-fd", d).checked }));
       case "seal": return D("Seal", `<p>Free. Shut route A or B on one stage; the other route must be open now. One seal per stage. Each seal adds 1 to the crew's Secure award.</p>${progSel()}${sel("g-st", "Stage", ["Approach", "Undertaking", "Securing"].map((x) => opt(x, x)).join(""))}${sel("g-rt", "Route to shut", opt("A", "A") + opt("B", "B"))}`, (d) => ({ pid: val(d, "g-prog"), stage: val(d, "g-st"), route: val(d, "g-rt") }));
     }
   }
@@ -1013,7 +1013,7 @@
     if (!p || !z || z === p.zone) return;
     lastZone = z;
     if (z.startsWith("decktop:")) return send({ type: "move", pid, to: `deck:${z.slice(8)}`, index: 0 });
-    if (p.kind === "programme" && !["board", "queue", "resolved"].includes(z)) return toast("Programmes go on the board, the queue or the resolved pile.");
+    if (p.kind === "programme" && !["board", "queue", "resolved"].includes(z)) return toast("Programs go on the board, the queue or the resolved pile.");
     if (p.kind !== "programme" && (z === "board" || z === "queue")) return toast("Drop it on one of the programme's zones instead.");
     send({ type: "move", pid, to: z });
   }
@@ -1045,7 +1045,7 @@
       }
       case "departNow": { const p = P(pid), oc = p.counters.salvaging ? "Salvaged" : "Secured"; return confirmSend(`Depart ${DATA.programmes[p.ref].name} as ${oc}${oc === "Secured" ? ` for ${suggestPoints(p, oc).crew} crew point(s)` : ""}? Friends go home and World pieces go to standby.`, { type: "depart", pid, outcome: oc, points: suggestPoints(p, oc) }); }
       case "dawn": return send({ type: "dawnUpkeep" });
-      case "advanceAll": return confirmSend("Advance every live programme one position and resolve arrivals?", { type: "advanceAll" });
+      case "advanceAll": return confirmSend("Advance every live program one position and resolve arrivals?", { type: "advanceAll" });
       case "clearOld": return send({ type: "clearOldFatigue" });
       case "spawn": return spawnDialog();
       case "undo": return send({ type: "undo" });

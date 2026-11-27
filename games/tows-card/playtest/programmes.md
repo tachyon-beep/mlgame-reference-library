@@ -40,7 +40,7 @@ In an old episode of The Lantern Room, the picture slips just before a little pa
 
 ## P03 — The Unscheduled Reunion
 
-The person chairing the public meeting has left a few minutes for the reunion guests before the next speaker. The committee promised viewers they would see the guests together. Can the booth give them that moment and get the microphone back to the meeting in time?
+The person chairing the public meeting has left a few minutes for the reunion guests before the next speaker. The Host promised viewers they would see the guests together. Can the booth give them that moment and get the microphone back to the meeting in time?
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking B, Securing A.
 
@@ -159,7 +159,7 @@ Engineering is testing the switch between two broadcasts. Just as one cuts over 
 
 ## P10 — The Farewell Jo Never Filmed
 
-Ruth Bellamy was nine when she wrote to Jo on the children’s show The Lantern Room. “When the paper window sticks, is there somebody on the other side to give it a push? My dad says it’s string.” She drew two boxes at the bottom, one for a hand and one for a piece of string. Jo could tick one. Her dad put a third one in for both.
+Ruth Bellamy was nine when she wrote to Jo on the children’s show The Lantern Room. “When the paper window sticks, is there somebody on the other side to give it a push? My dad says it’s string.” She drew two boxes at the bottom, one for a hand and one for a piece of string. Jo could check one. Her dad put a third one in for both.
 
 The library rings Ruth with the date the station has booked for Jo’s farewell. When it comes round she puts the kettle on early and rings her dad. “Put Channel 47 on. I think we’re finally going to settle this.”
 
