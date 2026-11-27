@@ -54,7 +54,7 @@ If you rang the shop, what did the shopkeeper do about Friday? The booth still h
 
 **Salvage.** The recordings stay dry on the edit desk. The maker waits with the people they wanted to record. One of the guests has to leave before the last box moves.
 
-**World conclusion.** The library gives the dry desk to the tapes. At sign-off the staff can account for every box. The person who booked the desk takes home the same blank tape they brought.
+**World conclusion.** The library gives the dry desk to the tapes. At sign-off the librarian can account for every box. The person who booked the desk takes home the same blank tape they brought.
 
 ## P07 — The Signed Release
 
@@ -176,11 +176,11 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 ## P21 — Storm on the Line
 
-**Secure.** The line holds long enough for a caller to say which hall needs dry blankets. Across town a woman recognizes the voice of the man who weighs her parcels. By the time the staff disconnect, she’s at the hall with two blankets. He introduces himself, then laughs. He’s been handing her receipts for twenty years.
+**Secure.** The line holds long enough for a caller to say which hall needs dry blankets. Across town a woman recognizes the voice of the man who weighs her parcels. By the time the librarian disconnects, she’s at the hall with two blankets. He introduces himself, then laughs. He’s been handing her receipts for twenty years.
 
 **Salvage.** The Crew gets one caller’s request through before the line comes down. Another has to ring back about a lift. By the time they reach the driver she has passed their turning and has to come round again.
 
-**World conclusion.** The staff disconnect before the storm can damage the equipment. A neighbor has just offered to fetch someone from the hall. He knows there are two halls along the route and wishes he’d asked which one first.
+**World conclusion.** The librarian disconnects before the storm can damage the equipment. A neighbor has just offered to fetch someone from the hall. He knows there are two halls along the route and wishes he’d asked which one first.
 
 ## P22 — Keys at the Clinic
 

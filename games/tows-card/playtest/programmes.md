@@ -352,7 +352,7 @@ Someone has complained about a contributor and left the complaint unsigned. It�
 
 ## P21 — Storm on the Line
 
-In wet weather the library’s shared call-in line starts to crackle. With a storm on the way, the staff have marked the last bulletin they can carry before they disconnect the line to protect the equipment. People across town are counting on that bulletin to ask for lifts and say where help is needed. Can the crew keep the callers audible through the last address?
+In wet weather the library’s shared call-in line starts to crackle. With a storm on the way, the librarian has marked the last bulletin the line can carry before it is disconnected to protect the equipment. People across town are counting on that bulletin to ask for lifts and say where help is needed. Can the crew keep the callers audible through the last address?
 
 **Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
