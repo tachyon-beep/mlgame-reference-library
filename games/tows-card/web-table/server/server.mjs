@@ -209,5 +209,6 @@ function join_(ws, msg) {
 }
 setInterval(() => { for (const ws of wss.clients) { if (!ws.isAlive) ws.terminate(); else { ws.isAlive = false; ws.ping(); } } }, 30000);
 
-server.listen(PORT, () => console.log(`TOWS table on http://localhost:${PORT} (data in ${DATA_DIR})`));
+const HOST = process.env.HOST || undefined; // e.g. 127.0.0.1 behind a reverse proxy; unset listens on all interfaces
+server.listen(PORT, HOST, () => console.log(`TOWS table on http://${HOST || "localhost"}:${PORT} (data in ${DATA_DIR})`));
 export { server };
