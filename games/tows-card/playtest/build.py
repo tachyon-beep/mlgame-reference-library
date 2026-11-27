@@ -99,10 +99,50 @@ def programme_pages():
     return sheets(cards, 1, 2)
 
 
+def opener_pages():
+    """The prelude: O0 is read aloud; O1-O3 use two dial rows and are never tight."""
+    cards = []
+    text = (ROOT / "prelude.md").read_text().split("\n## Design record")[0]
+    for block in re.split(r"(?m)^## (?=O\d )", text)[1:]:
+        title, _, body = block.partition("\n")
+        lines = [line for line in body.splitlines() if line.strip()]
+        rows = []
+        for line in lines:
+            if not re.match(r"\| I+ \|", line):
+                continue
+            dial, *routes = [s.strip() for s in line.strip("|").split("|")]
+            cells = [dial]
+            for route in routes:
+                route = route.replace(" AND ", " + ")
+                for label, short in {"Wiring":"Wi", "Signal":"Si", "Hands":"Ha", "Privacy":"Pr",
+                                     "Memory":"Me", "Voice":"Vo"}.items():
+                    route = route.replace(label + " ", short)
+                cells.append(r"\shortstack[l]{\rule{0pt}{2.8ex}" + tex(route).replace("<br>", r"\\") + "}")
+            rows.append(" & ".join(cells) + r" \\ \hline")
+        prose = []
+        for line in lines:
+            if line.startswith("|"):
+                if rows and line.startswith("| Position"):
+                    heads = [tex(h.strip()) for h in line.strip("|").split("|")]
+                    prose.append(r"\begin{tabularx}{\linewidth}{lXXX} " + " & ".join(heads) + r" \\ \hline "
+                                 + "\n".join(rows) + r"\end{tabularx}")
+                continue
+            line = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", line)
+            line = re.sub(r"\*(.+?)\*", r"\\textit{\1}", line)
+            prose.append(tex(line))
+        assert len(rows) == (0 if title.startswith("O0") else 2), title
+        cards.append(r"\fitcard{128mm}{183mm}{\large\textbf{" + tex(title) + r"}\par\smallskip\small "
+                     + r"\par\smallskip ".join(prose)
+                     + r"\par\smallskip\footnotesize Prelude card. Never tight, no Hold, no points. "
+                     r"Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.}")
+    assert len(cards) == 4
+    return sheets(cards, 1, 2)
+
+
 def build():
     with TemporaryDirectory() as work:
         out = Path(work)
-        (out / "cards.tex").write_text(HEADER + "\n\\newpage\n".join([*deck_pages(), programme_pages()]) + "\n\\end{document}")
+        (out / "cards.tex").write_text(HEADER + "\n\\newpage\n".join([*deck_pages(), programme_pages(), opener_pages()]) + "\n\\end{document}")
         subprocess.run(["xelatex", "-halt-on-error", "-interaction=batchmode", "cards.tex"], cwd=out, check=True)
         log = (out / "cards.log").read_text()
         if "Overfull" in log or "Missing character:" in log:

@@ -182,6 +182,26 @@ def programme_layout(reference, art):
             + CUT + "## After a particularly hard game\n" + coda.split("\n---")[0])
 
 
+def prelude_cards():
+    """The four prelude cards as manual text: one route per table row."""
+    text = doc(PACK, "prelude")
+    text = text[text.index("## O0 "):text.index("## Design record")]
+    out = []
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip("|").split("|")] if line.startswith("|") else []
+        if cells and cells[0] == "Position":
+            out.append("| Row | Route | " + " | ".join(cells[1:]) + " |")
+        elif cells and set(cells[0]) == {"-"}:
+            out.append("|---|---|" + "---|" * (len(cells) - 1))
+        elif cells:
+            for route in (0, 1):
+                out.append(f"| {cells[0]} | {'AB'[route]} | "
+                           + " | ".join(c.split("<br>")[route][3:] for c in cells[1:]) + " |")
+        else:
+            out.append(re.sub(r"^## (O\d) — ", r"### \1 · ", line))
+    return "## The prelude cards\n\n" + "\n".join(out).strip() + "\n\n"
+
+
 def source_manual(art):
     basic = doc(PACK,"rulebook").split("### Playtest edition credits")[0]
     basic = basic[basic.index("### Put the town"):].replace("### ", "## ")
@@ -190,6 +210,7 @@ def source_manual(art):
     for number, (heading, anchor) in enumerate(anchors.items()):
         title = re.sub(r"^\d+\. ", "", heading)
         basic = basic.replace("## "+heading+"\n", f"## RP-{number} · {title} {{#rule-{anchor}}}\n")
+    basic = basic.replace("## RP-1 · Dawn {#rule-dawn}\n", prelude_cards() + "## RP-1 · Dawn {#rule-dawn}\n")
     manifest = ("**Components.** Two 40-card draw decks. Thirty program draw slips (19 minor, 11 major) "
                 "and 30 matching public panels. Six starting friends, five starting or token-only power profiles "
                 "(X00–X04), 16 specialist profiles and 28 holding profiles. Use numbered markers for individual pieces "
@@ -433,6 +454,7 @@ def make(paper, display, art, work, manuscript):
     crew,world=cards.deck_pages()
     for body,name in [(crew,"02-Crew-deck"),(world,"03-World-deck"),(slips(),"04-Programme-draw-slips"),
                       (cards.programme_pages().replace("[128mm]","[124mm]"),"05-Programme-panels"),
+                      (cards.opener_pages().replace("{128mm}","{124mm}"),"05b-Prelude-cards"),
                       (faces(),"06-Station-pieces"),(tokens(),"07-Tokens-and-ledger")]:
         cut_pdf(body,kit/(name+".pdf"),paper,work)
     render(quick(),kit/"08-Quick-reference.pdf",paper,work,small=True)

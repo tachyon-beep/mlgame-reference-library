@@ -139,8 +139,8 @@ while i < len(B):
             chapter({'Glossary and table index': 'glossary'}.get(title, slug(title)), title, lay)
         section = None; i += 1; continue
     if cur is None: i += 1; continue
-    # the programme reference begins with its "Reading the endings" paragraph on source page 53
-    if pg == 53 and cur['id'] == 'card-reference' and k == 'p':
+    # the programme reference begins with its "Reading the endings" paragraph
+    if cur['id'] == 'card-reference' and k == 'p' and b['html'].startswith('<strong>Reading the endings.</strong>'):
         chapter('programme-reference', 'Program reference', 'programmes'); section = None
     if cur['id'] == 'programme-reference':
         if k == 'h2' and re.match(r'P\d\d — ', b['text']):
@@ -214,11 +214,11 @@ while i < len(B):
         anchors.add(blk['id']); push(blk); list_open = None
     elif k == 'p':
         h = link_refs(b['html'])
-        if b.get('indent') and pg == 16: push({'t': 'annot', 'html': h})        # the two notes under the card-and-panel figure
+        if b.get('indent') and cur['id'] == 'reading-the-board-from-either-side': push({'t': 'annot', 'html': h})        # the two notes under the card-and-panel figure
         elif b.get('indent'): push({'t': 'quote', 'html': h})
         else:
             blk = push({'t': 'p', 'html': h})
-            if h.startswith('<strong>Recovery.</strong>') and pg == 22: blk['id'] = 'recovery-procedure'; anchors.add('recovery-procedure')
+            if h.startswith('<strong>Recovery.</strong>') and cur['id'] == 'rules-desk': blk['id'] = 'recovery-procedure'; anchors.add('recovery-procedure')
         list_open = None
     elif k == 'li':
         if not (list_open and list_open['t'] == b['list'] and cur['blocks'][-1] is list_open and (b['list'] == 'ul' or b['n'] == list_open['items'][-1]['n'] + 1)):
