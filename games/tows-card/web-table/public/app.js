@@ -312,7 +312,7 @@
   }
   function setupPanel() {
     return `<section class="section" style="max-width:640px"><h2>Set up a game</h2>
-      <p class="soft">This deals the opening board from the playtest rules: five shuffled minor programs at I, II, III, I, II with their arrivals; 13 more in the public queue and 12 put away; The Archivist at the second program; H14 Loading-Door Rota and all six friends at the crew's home; 5 Supplies each, 2 signal reserve, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
+      <p class="soft">This deals the opening board from the playtest rules: five shuffled minor programs at I, II, III, I, II with their arrivals; 13 more in the public queue and 12 put away; The Archivist at the second program; H14 Loading-Door Roster and all six friends at the crew's home; 5 Supplies each, 2 signal reserve, five cards each. The World then adds its three free specialists with <b>Add piece</b>.</p>
       <label><input type="checkbox" id="rules" checked> Rule checks: the table runs each phase step by step and refuses moves that break a rule (you can force one; it is logged)</label><br>
       <label><input type="checkbox" id="faceup"> Playtest variant: face-up station personnel</label><br>
       <label><input type="checkbox" id="prelude" checked> Open with the prelude, <i>Before the Schedule</i>: three small mysteries, two friends, one or two Nights, no points (needs rule checks; players who know the game can skip it)</label>

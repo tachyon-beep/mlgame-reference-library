@@ -19,7 +19,7 @@ The deal used seed 3287064980. Opening programs in creation order were P25 I, P0
 
 **A conditional order could have spent two Replies.** On Night 3 Sol’s standing order to cancel the Collector on any stage would have conflicted with the C10 Reply already needed for the planned Securing allocation. The Collector intervened on Approach, so the actual play used one Reply on each of two different attempts. This is a risk in taking conditional orders across multiple windows. It did not require a correction at the table.
 
-**What the revised sheet carried.** On Night 1 Terra paid the printed 2 plus the 1-Supply surcharge to play W12 from hand. Sol paid for Nadia’s failed attempt, retried with Tessa as leader, combined Nadia and the Porter on the same Hands clause, and marked the Porter Used. On Night 4 Sol assigned just one capability to each source on each attempt and left both carried pieces Ready. Terra identified committing the last two Supplies to prepare at P06 as a strategic error when Sol chose P27. The public payment record reconciled throughout.
+**What the revised sheet carried.** On Night 1 Terra paid the printed 2 plus the 1-Supply surcharge to play W12 from hand. Sol paid for Nadia’s failed attempt, retried with Heather as leader, combined Nadia and the Porter on the same Hands clause, and marked the Porter Used. On Night 4 Sol assigned just one capability to each source on each attempt and left both carried pieces Ready. Terra identified committing the last two Supplies to prepare at P06 as a strategic error when Sol chose P27. The public payment record reconciled throughout.
 
 For the next usability test, give the World player a place to tick each public program once in creation order, through departures, payments and the final survivor count. This one deal supports testing that change. It does not establish a balance trend.
 
@@ -29,11 +29,11 @@ Balances use Crew / World order. Hands and unrevealed preparations are private. 
 
 - Setup 5/5, Dawn1 income +3 each →8/8.
 
-- D1 W Introduce P12 −1 →8/7; C29 H14 Hands2 −1 →7/7; W Introduce P16 −1 →7/6; C hire Porter −1 →6/6; W Introduce P09 −1 →6/5; C Draw1; W Introduce P03 −1 →6/4; C Disperse #2 P11 (reveals S14), Eli effort1 −3 →3/4. No discards.
+- D1 W Introduce P12 −1 →8/7; C29 H14 Hands2 −1 →7/7; W Introduce P16 −1 →7/6; C hire Porter −1 →6/6; W Introduce P09 −1 →6/5; C Draw1; W Introduce P03 −1 →6/4; C Disperse #2 P11 (reveals S14), Travis effort1 −3 →3/4. No discards.
 
 - N1 B1 Nadia Approach A: World invokes W12 from hand −3 →3/1, 2 responses remain. Negate pending after allocation.
 
-- B1 Nadia spends1 alone; W12 negates. B2 Tessa retry A, F5 raises Hands to3 for1 →3/0. Tessa Wiring2 + Nadia Hands2 + Porter Hands2, Porter becomes Used. B3 Devon Me2/Tessa Si1 clear A. B4 Regroup Nadia. B5 Nadia pushes Hands to3 and Secures P11, +2. P08 funding +2 →3/2, P04 Hold +1 (0 left). Sacrifice P08/P25/P22 after payment; #3 reveals S14 going to reserve, X00 reserves. Score2/1.
+- B1 Nadia spends1 alone; W12 negates. B2 Heather retry A, F5 raises Hands to3 for1 →3/0. Heather Wiring2 + Nadia Hands2 + Porter Hands2, Porter becomes Used. B3 Devon Me2/Heather Si1 clear A. B4 Regroup Nadia. B5 Nadia pushes Hands to3 and Secures P11, +2. P08 funding +2 →3/2, P04 Hold +1 (0 left). Sacrifice P08/P25/P22 after payment; #3 reveals S14 going to reserve, X00 reserves. Score2/1.
 
 - Dawn 2 income brings Supplies to 6/5. D2 C Take →8/5; W Introduce P10 −2 →8/3; C deploy C18 −4 →4/3; W Introduce P20 −2 →4/1; C Take →6/1; W Take →6/3; C Draw1; W Introduce P06 −2 →6/1. No discards.
 
@@ -41,7 +41,7 @@ Balances use Crew / World order. Hands and unrevealed preparations are private. 
 
 - D3 W Introduce P17 −1 →9/2; C Rest Devon −1 →8/2; W Introduce P30 −1 →8/1; C Draw; W Take →8/3; C hire H22 Night Listener −2 →6/3; W Introduce P21 −1 →6/2; C Take →8/2. Dusk: Crew discards C23 and C26, leaving hands 7/7.
 
-- N3 B1 Devon leads, Collector −1 →8/1 raises Memory; C09 −2 →6/1 cancels effect, Devon Me2 + Sam Vo2. B2 Sam Vo2 Devon Me2. B3 C10 −2 →4/1 Broadcast; Tessa Wi2 + C10 Me2. All A; Secure P30 +3. P16 concludes for0; P12 and P09 pay Holds (1 left each); P12 sacrificed. Score8/4, Supplies4/1. No carried item used.
+- N3 B1 Devon leads, Collector −1 →8/1 raises Memory; C09 −2 →6/1 cancels effect, Devon Me2 + Sam Vo2. B2 Sam Vo2 Devon Me2. B3 C10 −2 →4/1 Broadcast; Heather Wi2 + C10 Me2. All A; Secure P30 +3. P16 concludes for0; P12 and P09 pay Holds (1 left each); P12 sacrificed. Score8/4, Supplies4/1. No carried item used.
 
 - Dawn 4 income brings Supplies to 7/4. D4 C Draw; W Introduce P28 −1 →7/3; C Draw (no P06 specialist); W Introduce P27 −1 →7/2; C Draw; W prepare hidden #4 P06 −2 →7/0; C26 raises H14 Porter Hands2→3 −2 →5/0; W seal P17 Securing B for0 (A open). Dusk discard C27, hands7/7.
 

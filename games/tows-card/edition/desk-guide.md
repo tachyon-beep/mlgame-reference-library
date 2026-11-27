@@ -6,7 +6,7 @@ The library workroom has a dial of its own. At III a Hold may earn the World a p
 
 Turn the program card toward both seats. Put its position marker at the left edge of the current row. Trace one route for **each** of the three stages. A route is one entire set of requirements. On a tight row, the star identifies the remaining route unless a seal already fixed the other one. When you move the dial, leave the seal beside its stage. A seal placed during Day can still decide which door is open two mornings later.
 
-**From the library chair.** Devon can remember where the paper window occurs. Tessa can keep the recorder off the public terminal. If both go to the library, somebody still has to carry the gear out. Count how many times each friend will need to act, then check the two carried slots. Decide whether to show interest by preparing at the program or keep the choice open until Dusk.
+**From the library chair.** Devon can remember where the paper window occurs. Heather can keep the recorder off the public terminal. If both go to the library, somebody still has to carry the gear out. Count how many times each friend will need to act, then check the two carried slots. Decide whether to show interest by preparing at the program or keep the choice open until Dusk.
 
 **From the booth.** Put a prepared cart where moving equipment will tie up the crew’s hands. Its numbered slip and the price you paid belong in public view. A player who visits the other program has made your cart sit idle for a Night. If the library survives, the cart will still be there when it becomes due. If the studio closes, that preparation returns unbound. There is an actual difference between parking at those doors even if the World spends no response tonight.
 
@@ -24,9 +24,9 @@ Read down the first column, oldest program first. Read across a row to find the 
 |---|---|---|---|---|
 | P04 A Price for the Slot | I | — | — | Booking Desk helper |
 | P18 The Witness Tape | II | — | X00 Archivist | S03 Cable Wrangler |
-| P08 The Pledge Drive | III | H01 Booking Counter, temporary | — | S02 Accession Clerk |
+| P08 The Pledge Drive | III | H01 Booking Counter, temporary | — | S02 Library Volunteer |
 | P25 The Weather Desk | I | — | — | #1, face down |
-| P13 Sleep on the Late Shift | II | H04 Overnight Phone Room, temporary | — | Night Shift helper and S05 Closedown Announcer |
+| P13 Sleep on the Late Shift | II | H04 Overnight Phone Room, temporary | — | Night Shift helper and S05 Sign-Off Announcer |
 
 On the crew side, put six fresh friends and H14 at home, leaving space for tools and waiting hires. Put the public queue along the far edge, P19 then P09 at its head in this deal. Standby is a separate face-up area for the World. Keep the two draw piles, hands and discard piles apart. Both seats have 8 Supplies after first Dawn. The crew has 2 signal reserve. Hidden hands, unseen programs and the identity under #1 stay private.
 
@@ -38,7 +38,7 @@ Example table talk at **P02 The Last Clean Copy, dial III**. The World has prepa
 
 | Call | Who acts | What becomes fixed |
 |---|---|---|
-| “Approach, route A. Tessa leads.” | Crew | Spend the cue, reserve her effort, then optionally spend local Notes. |
+| “Approach, route A. Heather leads.” | Crew | Spend the cue, reserve her effort, then optionally spend local Notes. |
 | “Roll the cart.” | World | Pay one response, invoke the prepared card here, resolve invocation events. Announce required choices. |
 | “Take the spare return.” | Crew | Pay for C09 if eligible. This Reply cancels the cart's effect and leaves the external slot free. |
 | “Wiring on the deck, privacy on the recorder.” | Crew | Allocate only after surviving effects apply. Pay effort, turn used kit and take any boost. Resolve commitment events. |

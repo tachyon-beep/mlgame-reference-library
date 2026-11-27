@@ -79,21 +79,21 @@ test("two seats play on one table", async () => {
   const hid = world.state.zones[`p:${target}:support`].find((pid) => world.state.pieces[pid].ref === "S07");
   assert.ok(hid && crew.state.pieces[hid].hidden);
   // Crew moves a friend to the programme and spends effort.
-  const tessa = crew.state.zones["home:friends"].find((pid) => crew.state.pieces[pid].ref === "F-TESSA");
-  await crew.act({ type: "counter", pid: tessa, key: "effort", value: 2 });
-  await crew.act({ type: "move", pid: tessa, to: `p:${target}:visitors` });
-  assert.equal(world.state.pieces[tessa].zone, `p:${target}:visitors`);
+  const heather = crew.state.zones["home:friends"].find((pid) => crew.state.pieces[pid].ref === "F-HEATHER");
+  await crew.act({ type: "counter", pid: heather, key: "effort", value: 2 });
+  await crew.act({ type: "move", pid: heather, to: `p:${target}:visitors` });
+  assert.equal(world.state.pieces[heather].zone, `p:${target}:visitors`);
   // Undo: only your own last action.
   await world.act({ type: "undo" });
   assert.match(world.errors.at(-1), /other player's/);
   await crew.act({ type: "undo" });
-  assert.equal(world.state.pieces[tessa].zone, "home:friends");
+  assert.equal(world.state.pieces[heather].zone, "home:friends");
   // Dial forward brings arrivals; Dawn upkeep gives income and a card.
   await world.act({ type: "phase", phase: "Day", auto: true });
   await world.act({ type: "dawnUpkeep" });
   assert.equal(world.state.players.world.supplies, 8);
   assert.equal(crew.state.zones["hand:crew"].length, 6);
-  assert.equal(crew.state.pieces[tessa].counters.effort, 2);
+  assert.equal(crew.state.pieces[heather].counters.effort, 2);
   await crew.act({ type: "draw", seat: "crew", n: 1 });
   assert.equal(crew.state.zones["hand:crew"].length, 7);
   // Depart: World concludes the target, points scored, Plan becomes unbound, helpers vanish.
