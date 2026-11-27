@@ -188,7 +188,7 @@ Each is a major door with three positions, a Notice mark at II and 3 points eith
 
 **Personages** have a Temper and can throw a tantrum. Nine carry the game: the Queen, who starts in play; and in the deck the Duchess, the Caterpillar, the Pigeon, the Hatter, the King of Hearts, the Mock Turtle, the White Rabbit and the Mouse. Time Himself arrives only at the last position of *It's Always Six O'Clock*.
 
-The Pet Peeves are where the book does the design. The Mouse takes offence when Nerve is committed, because somebody has mentioned Dinah. The Caterpillar's is being Peeked at. The Pigeon's is anybody Tall. The Duchess's is Wonderland using a Notion at her door, since she is afraid of the Queen. The King's is Alice catching him inventing a rule.
+The Pet Peeves are where the book does the design. The Mouse takes offence when Nerve is committed, because somebody has mentioned Dinah. The Caterpillar's is being Peeked at. The Pigeon's is anybody Tall. The Duchess's is Wonderland using a Notion at her door, since she is afraid of the Queen. The King's is anything handed up from a pocket, which he must rule important or unimportant. Every Pet Peeve is an event the engine already watches for.
 
 **Figures** are always face up and have no Temper: the March Hare, the Dormouse, the Cook, the Frog-Footman, Bill the Lizard, the Executioner, the Knave, the three gardeners, the Lory, Father William, and a few more.
 
