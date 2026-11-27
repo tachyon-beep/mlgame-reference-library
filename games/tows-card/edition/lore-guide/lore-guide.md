@@ -141,7 +141,7 @@ The station rarely forces anything. It works through real people who each have a
 
 Timing matters. If the friends call the shop today, she can wipe Friday off the glass before Vee's classmate sets out. If they call tomorrow, the boy is already outside with his wheel. Calling is still worth doing, because someone has to speak to him now. Delay changes what happens to people; it never changes the rules.
 
-It works on grown-ups the same way, and they are easier, because they already trust the institutions it borrows. Breaking News reads Rill Crossing's road closures in Ruth Lindqvist's recorded voice, because the town trusts that voice. One morning Ruth calls the fire station herself to say she has just driven the upper road and it's clear. Bea thanks her warmly and says they'll wait for the bulletin. Bea has done nothing wrong, and neither has Ruth. The station has only made Ruth's recording more familiar than Ruth.
+It works on grown-ups the same way, and they are easier, because they already trust the institutions it borrows. Breaking News reads Garnet Crossing's road closures in Ruth Lindqvist's recorded voice, because the town trusts that voice. One morning Ruth calls the fire station herself to say she has just driven the upper road and it's clear. Bea thanks her warmly and says they'll wait for the bulletin. Bea has done nothing wrong, and neither has Ruth. The station has only made Ruth's recording more familiar than Ruth.
 
 ### How the station grows
 
@@ -515,7 +515,7 @@ There is no card in the window this week, and nobody has noticed. On Thursday, a
 
 Nobody has asked Vee. A car pulls up outside her house with its engine running. The driver is a neighbor who got a call ten minutes ago and was glad to help. “They said you'd be ready,” he says. Vee looks down and finds she has her coat on.
 
-Up at Rill Crossing, Ruth Lindqvist hears her own recorded voice announce that the upper road is closed tonight. She drove it an hour ago and it was dry. She picks up the phone to say so and finds there is nobody to call: the fire station has the bulletin on, and so does her neighbor, and so does her son. She puts the coffee on and does not go out.
+Up at Garnet Crossing, Ruth Lindqvist hears her own recorded voice announce that the upper road is closed tonight. She drove it an hour ago and it was dry. She picks up the phone to say so and finds there is nobody to call: the fire station has the bulletin on, and so does her neighbor, and so does her son. She puts the coffee on and does not go out.
 
 **What changed.** A schedule is a promise made in advance, so it can be checked against what happens. Vee could once have said “I never agreed to Friday,” and the window would have shown who was right. Ruth could once have called the fire station and been believed over her own recording. Now there is no Friday to point to. The show is on because the station says it is time, and the town agrees because the station has always been right before. This is the end of the station arranging things through people, and the beginning of the station deciding what is true. The call, the car and the driver are still ordinary, and a person still has to pick up the phone and turn the key. In the second arc it will not need even that.
 
@@ -622,9 +622,9 @@ Arthur can see the van through the glass. Len lifts a hand. Arthur lifts his bac
 | --- | --- | --- |
 | Minor | An inconvenience or small embarrassment, mostly put right by tomorrow. Nobody is harmed. One faintly uncanny detail is allowed | P26: two parents miss the class picture |
 | Major | A lasting change to a relationship, someone's privacy or standing, or an uncanny detail that lingers | P10: the Host thanks Mara for a Saturday she wasn't there |
-| Opt-in coda | The top of the ladder: mundane horror, or emotional mugging. Only when both players agree after a hard game | Two anchors, on purpose. P05 coda: the town's love pressures Vee into a series of episodes, and it costs her the passion entirely. P03 coda: the Thursday nights crowd out the meeting a man meant to speak at, and he ends up clapping along with the town, praised for a singing voice when he had wanted to talk |
+| Opt-in coda | The top of the ladder: mundane horror, or emotional mugging. Only when both players agree after a hard game | Three anchors, on purpose. P05 coda: the town's love pressures Vee into a series of episodes, and it costs her the passion entirely. P03 coda: the Thursday nights crowd out the meeting a man meant to speak at, and he ends up clapping along with the town, praised for a singing voice when he had wanted to talk. P15 coda: a privacy breach ends the marriage of the Basin's only large-animal vet; she leaves, and the ranches pay for it for two generations |
 
-Not every World conclusion should be dark. Many should be benign or arguably good for someone, so the dark ones land. The high anchors are the two codas, not the ordinary World endings of P05 and P03. In the Vee coda the community, meaning well, pressures Vee into doing a series of episodes, and the station ends up with her passion entirely: she does four, quits, and never touches her toolkit again, while people keep telling her how much they loved that first Friday. In the P03 coda nobody pressures anyone. The town simply enjoys its Thursdays so much that the meeting stops being called, and the man who meant to speak loses his voice in public life without ever deciding to give it up. Keep both rare. A story like that on every program would make the game uncomfortable to play, even for people who never read the detail.
+Not every World conclusion should be dark. Many should be benign or arguably good for someone, so the dark ones land. The high anchors are the three codas, not the ordinary World endings of P05, P03 and P15. In the Vee coda the community, meaning well, pressures Vee into doing a series of episodes, and the station ends up with her passion entirely: she does four, quits, and never touches her toolkit again, while people keep telling her how much they loved that first Friday. In the P03 coda nobody pressures anyone. The town simply enjoys its Thursdays so much that the meeting stops being called, and the man who meant to speak loses his voice in public life without ever deciding to give it up. The P15 coda is the widest: one camera left running breaks a family the whole Basin leaned on, and the cost lands on people who never rode the bus, for two generations. Keep all three rare. A story like that on every program would make the game uncomfortable to play, even for people who never read the detail.
 
 **Spread the weight.** Vee is the clearest example, so writers reach for her first. If she carries every dark beat, the game reads as a town picking on one teenager. The station's real subject is the whole town's habits, so its consequences should land on all of it. When drafting, check which row a beat belongs to, and pick a row that is thin. Vary who it falls on, too: an earlier draft put nearly every heavy line on a quiet woman, so P03's speaker, P13's night worker and P27's caller are now men.
 
@@ -634,9 +634,9 @@ Not every World conclusion should be dark. Many should be benign or arguably goo
 | Working adults | Their own knowledge is overruled by the station's copy of it | P01 and P25 Cal; P13 the night worker; P19 the producer who never got on air |
 | Elders | A voice the town trusted is replaced by its recording, and the recording wins | Ruth Lindqvist and the Closure Line; P23 the custodian; Ines at the handover desk |
 | People with something to say | Public voice gently crowded out, or put in someone's mouth | P03 the speaker; P18 the witness; P09 the man in Morrow Flat |
-| Families and congregations | A private moment made public, then argued over for a generation | P15 the passenger and the church; P17 the quietest contributor; P08 the caller |
+| Families and congregations | A private moment made public, then argued over for a generation | P15 the passenger, the vet and the church; P17 the quietest guest; P08 the caller |
 | Institutions | A station habit quietly becomes the way things are done | P20 unsigned complaints; P30 the Underwriters; P25 the upper road; P22 the clinic announcement |
-| The friends themselves | The station learns them, and keeps them | P10 Mara and the plaque; the Crew-win Handover; P27 the caller who starts again each morning |
+| The friends themselves | The station learns them, and keeps them | P10 Mara and the plaque; the Crew-win Handover; P13's lullaby for whichever friend has the late shift; Devon checking a reel he can't remember deciding to check |
 
 **By World score (arc one, the game):**
 
@@ -646,7 +646,7 @@ Not every World conclusion should be dark. Many should be benign or arguably goo
 | 4 to 6 | A habit | They sting. People check the station first; someone gets spoken for or seen when they didn't want to be |
 | 7 to 9 | The first call anyone makes | Lasting and personal. The station speaks for people, and the uncanny starts to show |
 | 10 | Indispensable | Dependence is cemented. “Where do you need me first?” |
-| 11 to 20 (backdrop) | Something that edits reality | Lucky coincidences no one arranged, ending at 20 in enforced happiness |
+| 11 to 20 (backdrop) | Something that edits reality | Lucky coincidences no one arranged, ending at 20 in a town arranged around the common good, whatever it costs any one person |
 
 **Reading a Crew win by the World's score.** At 10–2 the Host is warm and almost grateful on the first evening after. At 10–7 it is pointed: it knows the friends and the town intimately, and lets them feel it.
 
@@ -659,7 +659,8 @@ The r13 World conclusions are deliberately small: each describes that evening or
 | **Years later** line | Every program gets one line, read only after the final score, that jumps at least a year ahead. 10 are Light, 18 Gray, 2 Dark. |
 | **Deepened** line | Each Gray line has a darker version that replaces it when the World ends on 7 or more, or when three programs from one desk conclude for the World. This is how the same ending reads differently at 3 and at 9. |
 | Weight by points | A line's reach follows the program's World points: one household at 1, an institution or village at 2, the town at 3. No death in any undeepened line. Dark only on programs worth 2 or more. |
-| One heavy line per game | Ten lines hit as hard as the two codas. Only one is read at full strength in any game. |
+| One heavy line per game | Ten lines hit as hard as the three codas. Only one is read at full strength in any game. |
+| Two deepened lines per game | However many programs deepen, at most two deepened lines are read, the heavy one included. The goal (John, 27 Nov 2026) is for players to walk away vaguely unsettled about the implications, not unable to keep playing. |
 | The Doorway | At World 10, one short coda: the first time the station changes reality itself. |
 | The Handover | On a Crew win, a coda whose last line sharpens with the World's score. |
 

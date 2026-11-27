@@ -256,7 +256,7 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 ## After a particularly hard game
 
-Sometimes the table keeps coming back to the same detail. Two stories have a harder way to leave them. Use either coda only if both players want it.
+Sometimes the table keeps coming back to the same detail. Three stories have a harder way to leave them. Use either coda only if both players want it.
 
 **P05 The Foldout Table.** Perhaps someone mentioned Vee’s toolkit when she fixed the wheel, then again when the van came for her. At the end of a game where that unwanted booking has stayed with everyone:
 
@@ -270,13 +270,19 @@ Most Fridays, getting her name off the pickup sheet is plenty.
 
 Most evenings, getting him to the microphone before the coats go on is plenty.
 
+**P15 The Night Bus.** Perhaps the coat kept coming up: who recognized it, what got asked at breakfast, which stop it was. At the end of a game where the van’s camera ran all the way home:
+
+> The passenger was married to Ellen Brandt, the only large-animal vet in the Basin. He was never having the affair the town decided he was having, but after the breakfast question nobody believed him, and in time neither did she. The divorce split the Morrow Flat church down the middle. The winter after, something terrible happened out at the Brandt place. People still lower their voices for it, and no two of them tell it the same way. By spring Ellen had sold the practice and gone. Now a calving that goes wrong on a Morrow Flat ranch waits three hours for a vet from over the ridge. The year the scours went through, four families lost their herds and two sold out to the mine. Their grandchildren grew up in company houses, and they still know which pew is theirs. The camera is still bolted above the seat.
+
+Most nights, getting the camera turned before the passenger boards is plenty.
+
 ## Years later
 
-Read on after the final score and the prompts in *After the final score* if the table wants to see what the match left behind. Nothing here changes the result. Each line jumps a year or more ahead. Some of what the station leaves is good for the town, some is harder to judge, and a little of it is dark.
+Read on after the final score and the prompts in *After the final score* if the table wants to see what the match left behind. Nothing here changes the result. Each line jumps a year or more ahead. Some of what the station leaves is good for the town, some is harder to judge, and a little of it is dark. The aim is to send the table home a little unsettled about what the town has become, not worn out by it.
 
 **Reading order.** Read the line for every program that concluded for the World, in the order they concluded. The last line read is the town as it stands. Programs the Crew Secured or Salvaged have no line here, except on a Crew win.
 
-**Deepened lines.** Some programs have a second, heavier line. Read it instead if the World finished on 7 or more, or if three or more programs from one desk concluded for the World this match. On a draw, read only the first lines. Each entry names its desk. A program’s faction gives the same answer: Archive (F1, F8), Booking (F2, F6), the Call-In Line (F4, F5), Engineering (F3) and the Host (F7).
+**Deepened lines.** Some programs have a second, heavier line. Read it instead if the World finished on 7 or more, or if three or more programs from one desk concluded for the World this match. On a draw, read only the first lines. Each entry names its desk. A program’s faction gives the same answer: Archive (F1, F8), Booking (F2, F6), the Call-In Line (F4, F5), Engineering (F3) and the Host (F7). However many deepen, read at most two deepened lines in a match, chosen the same way as the heavy line below: the programs worth the most World conclusion points, then the last to conclude. A heavy line read at full strength counts as one of the two. Every other program reads its first line.
 
 **Heavy lines.** Lines marked heavy hit hardest. However many come due, read only one at full strength: the one from the program worth the most World conclusion points, or the last of those to conclude if tied. For every other heavy program, read its first line instead. Where a heavy entry has no deepened line, read only its first two sentences.
 
@@ -312,7 +318,7 @@ Read on after the final score and the prompts in *After the final score* if the 
 
 **P14 The Out-of-Order Sign** · Engineering · 2 points. The door stays sealed. The friends learn the long way around, and so does everyone they bring in. *Deepened:* Thirty years on, the sealed door is on every plan of the building. The handover book, which nobody has ever seen anyone write in, records the same fault in eight different hands.
 
-**P15 The Night Bus** · Call-In Line · 2 points. The breakfast question gets asked again in a lawyer’s office. The divorce takes three years, and the passenger moves to Alder Landing. *Deepened, heavy:* The divorce splits the Morrow Flat church down the middle. Which side a family took still decides who sits where, and who gets onto the church council. Children born long after know which pew is theirs.
+**P15 The Night Bus** · Call-In Line · 2 points. The breakfast question gets asked again in a lawyer’s office. The divorce takes three years, and the passenger moves to Alder Landing. *Deepened, heavy:* Read the P15 coda in [After a particularly hard game](#after-a-particularly-hard-game), and only if both players want it.
 
 **P16 The New Schedule** · Call-In Line · 1 point. Booking prints the grid in ink, and the town plans its week around it. The mine arranges its shift swaps by the schedule. The town hasn’t missed a show in years.
 
