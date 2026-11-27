@@ -142,6 +142,48 @@ for (const block of read("programmes.md").split(/^## /m).slice(1)) {
   if (positions.length < 3) throw new Error(`${id}: parsed ${positions.length} positions`);
 }
 
+// Prelude: Before the Schedule (playtest/prelude.md). The three openers join the programme table with size "Prelude".
+const prelude = { openers: [] };
+{
+  const text = read("prelude.md");
+  const blocks = text.split(/^## /m).slice(1);
+  const field = (body, label) => clean(((body.match(new RegExp(`\\*\\*${label}\\.?\\*\\*:?\\s*([^\\n]*)`)) || [])[1] || "").trim());
+  for (const block of blocks) {
+    const [head, ...lines] = block.split("\n");
+    const body = lines.join("\n");
+    if (/^O0/.test(head)) {
+      const paras = lines.filter((l) => l.trim() && !/^\*[^*]/.test(l.trim()));
+      prelude.signOn = clean(paras.find((l) => !l.startsWith("**")) || "");
+      prelude.closing = field(body, "Closing text");
+      prelude.closingSecured = clean(((body.match(/\*\*If the crew Secured an opener, add:\*\*\s*(.*)/) || [])[1] || "").replace(/^"|"$/g, ""));
+      prelude.closingNone = clean(((body.match(/\*\*If the crew Secured none, add:\*\*\s*(.*)/) || [])[1] || "").replace(/^"|"$/g, ""));
+      continue;
+    }
+    const m = head.match(/^(O\d) — (.+)$/);
+    if (!m) continue;
+    const [, id, name] = m;
+    const story = clean(lines.find((l) => l.trim() && !l.startsWith("**") && !l.startsWith("|")) || "");
+    const faction = (body.match(/Desk:\*\*[^\n]*?(F\d)/) || [])[1];
+    const headStart = clean(((body.match(/\*\*Head start if Secured:\*\*\s*([^\n]*)/) || [])[1] || ""));
+    const positions = [];
+    for (const l of lines) {
+      if (!/^\| [IV]+ \|/.test(l)) continue;
+      const [dial, a, u, sec] = cells(l);
+      const route = (cell) => cell.split("<br>").map((r) => { const rm = r.trim().match(/^([AB]): (.+)$/); return { route: rm[1], req: rm[2].replace(/ AND /g, " + "), hard: false, closedWhenTight: false }; });
+      positions.push({ pos: dial, tight: false, final: false, stages: { Approach: route(a), Undertaking: route(u), Securing: route(sec) }, effect: "" });
+    }
+    const helper = factionHelper[faction];
+    programmes[id] = {
+      id, name, story, size: "Prelude", final: null, hold: null, tightFrom: null, securePoints: 0, worldPoints: 0, faction,
+      arrivalsText: `I: ${faction} helper`, arrivals: { I: [{ type: "helper", holding: helper, faction }] }, reward: headStart ? `Head start: ${headStart}` : "none", positions,
+      prelude: { headStart, trail: field(body, "The trail"), secured: field(body, "Secured"), salvaged: field(body, "Salvaged"), conclusion: field(body, "World conclusion"), leftBehind: field(body, "Left behind") },
+    };
+    if (positions.length !== 2) throw new Error(`${id}: parsed ${positions.length} prelude rows`);
+    prelude.openers.push(id);
+  }
+  if (prelude.openers.length !== 3) throw new Error("expected three prelude openers");
+}
+
 // Icons from the TOWS design system (edition/master-manual/design-system/assets), recoloured to currentColor.
 // r11/r12 call the eye mark Notes, so intel.svg is published as "notes".
 const DS = join(HERE, "..", "..", "edition", "master-manual", "design-system", "assets");
@@ -160,12 +202,12 @@ const factions = { F1: "Tape Library", F2: "Booking Desk", F3: "Engineering", F4
 const out = {
   source: "tachyon-beep/ml_card_game playtest/*.md (r10) with r11/r12 renames applied by web-table/tools/build-data.mjs",
   licence: "The One Who Stayed theme text: CC BY 4.0, The One Who Stayed project. Produced with AI assistance.",
-  factions, friends, powers, specialists, holdings, factionHelper, deckCards, decks, programmes, icons,
+  factions, friends, powers, specialists, holdings, factionHelper, deckCards, decks, programmes, prelude, icons,
 };
 if (decks.crew.length !== 40 || decks.world.length !== 40) throw new Error(`deck sizes ${decks.crew.length}/${decks.world.length}`);
-if (Object.keys(programmes).length !== 30) throw new Error("expected 30 programmes");
+if (Object.values(programmes).filter((p) => p.size !== "Prelude").length !== 30) throw new Error("expected 30 programmes");
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(out, null, 1));
 const leftovers = JSON.stringify(out).match(/\b(Intel|Reconnoitre|Relocate|Disperse|Sacrifice|Tuner|Off-book)\b/g);
-console.log(`wrote ${OUT}: ${Object.keys(programmes).length} programmes, ${decks.crew.length}+${decks.world.length} cards, ${Object.keys(powers).length} powers, ${Object.keys(specialists).length} specialists, ${Object.keys(holdings).length} holdings`);
+console.log(`wrote ${OUT}: ${Object.keys(programmes).length - prelude.openers.length} programmes + ${prelude.openers.length} prelude openers, ${decks.crew.length}+${decks.world.length} cards, ${Object.keys(powers).length} powers, ${Object.keys(specialists).length} specialists, ${Object.keys(holdings).length} holdings`);
 if (leftovers) console.log("r10 words left:", leftovers);

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { newState, setupGame, apply, RuleError, viewFor, create, place, zone } from "../server/game.mjs";
+import { newState, setupGame, apply, RuleError, viewFor, create, place, zone, STAGES as STAGES_ } from "../server/game.mjs";
 import { parseCaps, planAftermath } from "../server/rules.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -489,4 +489,76 @@ test("review fixes 9: World Plan windows, guided departures go through Aftermath
   s.pieces[x00.pid].counters.strain = 3;
   const res = apply(s, data, "crew", { type: "nightResolve" });
   assert.doesNotMatch(res.summary, new RegExp(`${off} short`), res.summary);
+});
+
+test("prelude: Before the Schedule sets up three openers, plays Night-only rules without points, then deals the match with a Head start", () => {
+  const s = newState("p"); setupGame(s, data, { prelude: true });
+  assert.ok(s.meta.prelude && s.meta.prelude.night === 1);
+  const openers = board(s);
+  assert.deepEqual(openers.map((p) => p.ref), ["O1", "O2", "O3"]);
+  assert.equal(byKind(s, "helper").length, 3, "each opener's arriving helper");
+  assert.equal(Object.values(s.pieces).filter((p) => p.kind === "card").length, 0, "no decks yet");
+  assert.equal(s.players.world.supplies, 3); assert.equal(s.players.crew.supplies, 0); assert.equal(s.players.crew.signal, 2);
+  blocked(() => apply(s, data, "crew", { type: "preludeDawn" }));
+  apply(s, data, "world", { type: "preludeHelper", pid: openers[0].pid });
+  apply(s, data, "world", { type: "preludeHelper", pid: openers[0].pid });
+  blocked(() => apply(s, data, "world", { type: "preludeHelper", pid: openers[1].pid }));
+  apply(s, data, "crew", { type: "preludeDawn" });
+  assert.equal(s.meta.phase, "Dusk");
+  assert.ok(byKind(s, "friend").every((f) => f.counters.effort === 2));
+  const target = openers[2]; // O3, with only its arriving helper
+  const fr = byKind(s, "friend", "home:friends");
+  blocked(() => apply(s, data, "crew", { type: "duskCommit", pid: target.pid, friends: [fr[0].pid] }));
+  apply(s, data, "crew", { type: "duskCommit", pid: target.pid, friends: [fr[0].pid, fr[1].pid] });
+  apply(s, data, "crew", { type: "toNight" });
+  // Concede every stage: Salvaging, no points recorded, the prelude ends at this Aftermath.
+  for (let i = 0; i < 3; i++) {
+    const p = s.pieces[target.pid];
+    const route = data.programmes.O3.positions[0].stages[STAGES_[p.counters.stage]][0].route;
+    apply(s, data, "crew", { type: "nightChallenge", route, leader: fr[i % 2].pid });
+    apply(s, data, "world", { type: "nightNoIntervene" });
+    apply(s, data, "crew", { type: "nightNoReply" });
+    apply(s, data, "crew", { type: "nightAllocate", contrib: [] , override: true });
+    apply(s, data, "crew", { type: "nightResolve", concede: true });
+    if (s.meta.phase === "Aftermath") break;
+    s.pieces[fr[0].pid].counters.effort = 2; s.pieces[fr[1].pid].counters.effort = 2;
+  }
+  assert.equal(s.meta.phase, "Aftermath");
+  assert.equal((s.pending?.world || []).length, 0, "the prelude records nothing");
+  const plan = viewFor(s, "crew", data).rules.aftermath;
+  assert.ok(plan.prelude && plan.ends && plan.finished.outcome === "Salvaged" && plan.residue);
+  const res = apply(s, data, "crew", { type: "aftermath" });
+  assert.match(res.summary, /prelude ends/);
+  assert.equal(s.meta.prelude, undefined);
+  assert.equal(s.meta.cycle, 1);
+  assert.equal(board(s).length, 5);
+  assert.ok(s.meta.residue);
+  const prog = board(s).find((p) => zone(s, `p:${p.pid}:support`).length < 4);
+  apply(s, data, "world", { type: "preludeResidue", pid: prog.pid });
+  assert.ok(!s.meta.residue);
+});
+
+test("prelude: a Secured opener gives its Head start; a quiet first Night moves openers to II", () => {
+  const s = newState("q"); setupGame(s, data, { prelude: true });
+  const ops = board(s);
+  apply(s, data, "world", { type: "preludeHelper", pid: ops[0].pid });
+  apply(s, data, "world", { type: "preludeHelper", pid: ops[1].pid });
+  apply(s, data, "crew", { type: "preludeDawn" });
+  apply(s, data, "crew", { type: "duskDecline" });
+  apply(s, data, "crew", { type: "toNight" });
+  apply(s, data, "crew", { type: "aftermath" });
+  assert.equal(s.meta.prelude.night, 2);
+  apply(s, data, "crew", { type: "preludeDawn" });
+  assert.ok(board(s).every((p) => p.counters.dial === 1));
+  // Mark O1 as cleared and run Aftermath through a committed Night.
+  const f = byKind(s, "friend", "home:friends");
+  apply(s, data, "crew", { type: "duskCommit", pid: ops[0].pid, friends: [f[0].pid, f[1].pid] });
+  apply(s, data, "crew", { type: "toNight" });
+  s.pieces[ops[0].pid].counters.stage = 3; s.meta.phase = "Aftermath";
+  const plan = viewFor(s, "crew", data).rules.aftermath;
+  assert.equal(plan.finished.outcome, "Secured");
+  assert.equal(plan.headStart.ref, "O1");
+  apply(s, data, "crew", { type: "aftermath" });
+  assert.equal(s.players.crew.signal, 3);
+  assert.equal(s.meta.cycle, 1);
 });

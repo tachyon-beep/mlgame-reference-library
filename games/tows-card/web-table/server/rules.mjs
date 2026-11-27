@@ -6,7 +6,7 @@
 //    that breaks a rule unless the player overrides it; overrides are marked in the log;
 //  - runs the structured steps of a cycle: Dawn, Day actions, Dusk, the Night attempt sequence and Aftermath.
 // Card effects written as free text stay manual: players enter what an intervention or Reply does.
-import { SEATS, STAGES, ROOM_LIMITS, zone, place, create, destroy, draw, arrive, programmeOf, pieceName, zoneLabel, visibleTo } from "./game.mjs";
+import { SEATS, STAGES, ROOM_LIMITS, zone, place, create, destroy, draw, arrive, programmeOf, pieceName, zoneLabel, visibleTo, setupGame } from "./game.mjs";
 
 export class RuleError extends Error {
   constructor(violations) { super(violations.join(" ")); this.violations = violations; }
@@ -84,7 +84,9 @@ function pay(s, seat, price, v, why) {
 }
 const spend = (s, seat, price) => { s.players[seat].supplies = Math.max(0, s.players[seat].supplies - price); };
 const gain = (s, seat, n) => { s.players[seat].supplies = Math.min(SUPPLY_CAP, s.players[seat].supplies + n); };
-const record = (s, seat, n, why) => { s.pending ||= { crew: [], world: [] }; s.pending[seat].push({ n, why }); };
+// Before the Schedule: the prelude runs before cycle 1 and scores nothing.
+export const inPrelude = (s) => !!s.meta?.prelude && !s.meta.prelude.done;
+const record = (s, seat, n, why) => { if (inPrelude(s)) return; s.pending ||= { crew: [], world: [] }; s.pending[seat].push({ n, why }); };
 const pendingTotal = (s, seat) => (s.pending?.[seat] || []).reduce((t, x) => t + x.n, 0);
 
 // ---------- checks on free moves ----------
@@ -110,6 +112,7 @@ export function checkFree(s, data, seat, a) {
   if (a.type === "draw" && a.seat && a.seat !== seat) v.push("Draw for your own seat.");
   if (a.type === "depart") v.push("In guided play, programs depart in Aftermath: run it from the Aftermath panel so rewards are paid.");
   if (a.type === "phase") v.push(...phaseProblems(s, data, a));
+  if (a.type === "dawnUpkeep" && inPrelude(s)) v.push("In the prelude, use the prelude Dawn step: there is no income, draw or Day.");
   if (a.type === "dawnUpkeep" && ph !== "Dawn") v.push("Dawn upkeep happens at Dawn.");
   if (a.type === "dawnUpkeep" && ph === "Dawn" && s.dawn?.upkeep) v.push("Dawn upkeep has already run this cycle.");
   if (a.type === "dawnUpkeep" && ph === "Dawn" && s.dawn && !s.dawn.upkeep && !(s.dawn.advanced && s.dawn.arrived)) v.push("Finish the Dawn steps first: advance the survivors, refill, then resolve arrivals.");
@@ -150,7 +153,7 @@ export function enterPhase(s, data, phase) {
 }
 
 // ---------- guided actions ----------
-export const RULE_ACTIONS = new Set(["dawnAdvance", "dawnRefill", "dawnArrivals", "dayAct", "dayPass", "spendNotes", "duskDiscard", "duskCommit", "duskDecline", "toNight",
+export const RULE_ACTIONS = new Set(["preludeHelper", "preludeDawn", "preludeResidue", "dawnAdvance", "dawnRefill", "dawnArrivals", "dayAct", "dayPass", "spendNotes", "duskDiscard", "duskCommit", "duskDecline", "toNight",
   "nightChallenge", "nightAnchor", "nightIntervene", "nightNoIntervene", "nightReply", "nightNoReply", "nightAllocate", "nightResolve", "nightRegroup", "nightLookIn", "nightWithdraw", "aftermath", "setRules"]);
 
 export function applyRule(s, data, seat, a) {
@@ -269,7 +272,8 @@ export function applyRule(s, data, seat, a) {
       need(prog.kind === "programme" && prog.zone === "board", "Pick a live program.");
       const friends = [...new Set(a.friends || [])].map(P);
       const kit = [...new Set(a.kit || [])].map(P);
-      need(friends.length >= 1 && friends.length <= 3, "Commit 1 to 3 friends.");
+      if (inPrelude(s)) { need(friends.length === 2, "In the prelude the crew commits exactly two friends."); need(kit.length === 0, "The prelude has no carried items."); }
+      else need(friends.length >= 1 && friends.length <= 3, "Commit 1 to 3 friends.");
       for (const f of friends) { need(f.kind === "friend" && f.zone === "home:friends", `${name(f)} is not a friend at home.`); need((f.counters.effort || 0) >= 1, `${name(f)} has no available effort.`); }
       need(kit.length <= 2, "Carry at most two items.");
       for (const k of kit) need((k.zone === "home:tools" && cardType(data, k) === "Tool") || (k.zone === "home:helpers" && k.kind === "helper"), `${name(k)} is not a deployed tool or waiting helper.`);
@@ -298,6 +302,7 @@ export function applyRule(s, data, seat, a) {
     // ----- Night -----
     case "nightChallenge": case "nightAnchor": {
       const n = nightReady(s, v, need, seat, "crew");
+      if (a.type === "nightAnchor" && inPrelude(s)) v.push("The prelude has no anchors.");
       need(!n?.attempt, "Finish the current attempt first.");
       need(s.players.crew.cues >= 1, "No cues left.");
       const prog = n && s.pieces[n.target];
@@ -339,6 +344,7 @@ export function applyRule(s, data, seat, a) {
       need(s.players.world.responses >= 1, "The World has no responses left.");
       const prog = s.pieces[n.target];
       let price = 0, desc = "";
+      if (inPrelude(s) && !(a.source && s.pieces[a.source]?.kind === "helper")) v.push("In the prelude the World intervenes only with an unused local helper.");
       if (a.source) {
         const src = P(a.source);
         if (src.kind === "card" && /Night Plan/.test(cardType(data, src))) {
@@ -389,6 +395,7 @@ export function applyRule(s, data, seat, a) {
       const n = nightReady(s, v, need, seat, "crew");
       const at = n?.attempt;
       hard(at && at.step === "reply", "No attempt is waiting for a Reply.");
+      if (inPrelude(s)) v.push("Nobody has Replies in the prelude.");
       const card = P(a.card);
       hard(card.owner === "crew" && (card.zone === "hand:crew" || card.zone === slotOf(n.target, "plans")), "Play one of the crew's Replies from hand or prepared here.");
       need(isReply(data, card), `${name(card)} is not a Reply.`);
@@ -472,6 +479,7 @@ export function applyRule(s, data, seat, a) {
     }
     case "nightLookIn": {
       const n = nightReady(s, v, need, seat, "crew");
+      if (inPrelude(s)) v.push("The prelude has no Look In.");
       need(!n?.attempt, "Finish the current attempt first.");
       need(s.players.crew.cues >= 1, "No cues left.");
       const r = cueReply(s, data, a, v, need, P, name, n, "Look In");
@@ -493,10 +501,53 @@ export function applyRule(s, data, seat, a) {
       return out;
     }
 
+    // ----- Prelude: Before the Schedule -----
+    case "preludeHelper": {
+      need(inPrelude(s) && s.meta.prelude.night === 1 && ph === "Dawn", "The World places its two prelude helpers before the first prelude Night.");
+      need(seat === "world", "The World places the prelude helpers.");
+      need(s.meta.prelude.placed < 2, "The World has already placed its two helpers.");
+      const prog = P(a.pid);
+      need(prog.kind === "programme" && prog.zone === "board" && data.programmes[prog.ref]?.size === "Prelude", "Place it at an opener.");
+      const to = slotOf(prog.pid, "support"); const prob = roomProblem(s, data, { kind: "helper" }, to); if (prob) v.push(prob);
+      const holding = data.factionHelper[data.programmes[prog.ref].faction];
+      const out = done({ summary: `placed a ${data.holdings[holding].helper} helper at ${name(prog)} (${s.meta.prelude.placed + 1} of 2)` });
+      create(s, { kind: "helper", ref: holding, owner: "world", bound: true, counters: { used: 0 } }, to);
+      s.meta.prelude.placed++;
+      return out;
+    }
+    case "preludeDawn": {
+      need(inPrelude(s) && ph === "Dawn", "Prelude Dawn runs at Dawn.");
+      const night = s.meta.prelude.night;
+      if (night === 1) need(s.meta.prelude.placed >= 2, "The World places two more helpers first.");
+      const notes = [];
+      if (night === 2) for (const p of live(s)) if (data.programmes[p.ref]?.size === "Prelude" && p.counters.dial < 1) { p.counters.dial = 1; notes.push(`${name(p)} moves to II`); }
+      const out = done({ summary: `prelude Night ${night}, Dawn: ${notes.length ? notes.join(", ") + "; " : ""}helper uses reset, each friend's effort raised to 2 (1 if fatigued). No Day in the prelude` });
+      for (const p of Object.values(s.pieces)) {
+        if (p.kind === "helper") p.counters.used = 0;
+        if (p.kind === "friend") { p.counters.effort = Math.max(p.counters.effort || 0, p.counters.fatigue ? 1 : 2); p.counters.stun = 0; }
+      }
+      s.meta.phase = "Dusk"; out.summary += enterPhase(s, data, "Dusk");
+      return out;
+    }
+    case "preludeResidue": {
+      need(!!s.meta.residue, "There is no prelude residue to place.");
+      need(seat === "world", "The World places the residue helper.");
+      const prog = P(a.pid);
+      need(prog.kind === "programme" && prog.zone === "board", "Place it at one of the opening programs.");
+      const fac = data.programmes[prog.ref]?.faction, holding = fac && data.factionHelper[fac];
+      need(!!holding, "That program has no faction helper.");
+      const to = slotOf(prog.pid, "support"); const prob = roomProblem(s, data, { kind: "helper" }, to); if (prob) v.push(prob);
+      const out = done({ summary: `residue from the prelude: a ${holding ? data.holdings[holding].helper : ""} helper follows the crew in, at ${name(prog)}` });
+      if (holding) create(s, { kind: "helper", ref: holding, owner: "world", bound: true, counters: { used: 0 } }, to);
+      s.meta.residue = false;
+      return out;
+    }
+
     // ----- Aftermath -----
     case "aftermath": {
       need(ph === "Aftermath", "Aftermath steps run at Aftermath.");
       need(!s.aftermathDone, "Aftermath has already run this cycle.");
+      if (inPrelude(s)) { const out = done({ summary: "" }); out.summary = runPrelude(s, data); out.snapshot = true; return out; }
       const plan = planAftermath(s, data, a.sacrifice || []);
       if (plan.excess > 0) need(new Set(plan.sacrifice).size === plan.excess && plan.sacrifice.length === plan.excess, `Five programs may remain: the World chooses ${plan.excess} to Bump.`);
       if (plan.excess > 0) need(seat === "world", "The World chooses which programs to Bump.");
@@ -1003,6 +1054,46 @@ function dayAction(s, data, seat, a, v, P, name) {
 
 // ---------- Aftermath ----------
 // Works out every award without changing anything, so the table can show it before it runs.
+// What the prelude Aftermath will do: end the prelude (Secured, Salvaged or second Night) or go on to Night 2.
+export function planPrelude(s, data) {
+  const n = s.night || {};
+  const night = s.meta.prelude.night;
+  const target = n.target && s.pieces[n.target];
+  const finished = target && target.counters.stage >= 3 ? { pid: target.pid, ref: target.ref, name: data.programmes[target.ref].name, outcome: target.counters.salvaging ? "Salvaged" : "Secured" } : null;
+  const ends = !!finished || night >= 2;
+  const plan = { prelude: true, night, finished, ends, lines: [], headStart: null, residue: false };
+  if (!ends) { plan.lines.push(`No opener finished tonight. Prelude Night 2 follows: each opener moves to II.`); return plan; }
+  const openers = live(s).filter((p) => data.programmes[p.ref]?.size === "Prelude");
+  const info = (ref) => data.programmes[ref].prelude;
+  if (finished) plan.lines.push({ title: `${finished.name}: ${finished.outcome}`, text: finished.outcome === "Secured" ? info(finished.ref).secured : info(finished.ref).salvaged });
+  if (finished?.outcome === "Secured") {
+    for (const p of openers) if (p.pid !== finished.pid) plan.lines.push({ title: `${data.programmes[p.ref].name}: Left behind`, text: info(p.ref).leftBehind });
+    plan.headStart = { ref: finished.ref, text: info(finished.ref).headStart };
+  } else {
+    for (const p of openers) if (p.pid !== finished?.pid) plan.lines.push({ title: `${data.programmes[p.ref].name}: World conclusion`, text: info(p.ref).conclusion });
+    plan.residue = true;
+  }
+  plan.lines.push({ title: "Closing", text: `${data.prelude.closing} ${finished?.outcome === "Secured" ? data.prelude.closingSecured : data.prelude.closingNone}` });
+  return plan;
+}
+function runPrelude(s, data) {
+  const plan = planPrelude(s, data);
+  if (!plan.ends) {
+    s.meta.prelude.night = 2;
+    s.meta.phase = "Dawn"; enterPhase(s, data, "Dawn");
+    return "prelude Aftermath: no opener finished, so prelude Night 2 follows";
+  }
+  const text = plan.lines.map((l) => (typeof l === "string" ? l : `${l.title}. ${l.text}`)).join(" ");
+  const opts = { ...(s.meta.options || {}) }; delete opts.prelude;
+  setupGame(s, data, { ...opts, rules: "guided" });
+  const head = plan.headStart?.ref;
+  if (head === "O1") s.players.crew.signal = 3;
+  if (head === "O2") draw(s, "crew", 1);
+  if (head === "O3") s.players.crew.supplies = 7;
+  if (plan.residue) s.meta.residue = true;
+  s.meta.preludeResult = { finished: plan.finished, headStart: plan.headStart, residue: plan.residue };
+  return `the prelude ends. ${text} The match is set up${plan.headStart ? `; Head start: ${plan.headStart.text}` : ""}${plan.residue ? "; residue: the World places one opening program's faction helper at that program" : ""}`;
+}
 export function planAftermath(s, data, sacrifice = []) {
   const n = s.night || {};
   const target = n.target && s.pieces[n.target];
