@@ -256,11 +256,19 @@ On Securing B, Hands 2 cuts the thanks before viewers hear it. Privacy 1 keeps t
 
 ## After a particularly hard game
 
-Sometimes the table keeps coming back to the same detail. Perhaps someone mentioned Vee’s toolkit when she fixed the wheel, then again when the van came for her. At the end of a game where that unwanted booking has stayed with everyone, there’s a harder way to leave her story.
+Sometimes the table keeps coming back to the same detail. Two stories have a harder way to leave them. Use either coda only if both players want it.
+
+**P05 The Foldout Table.** Perhaps someone mentioned Vee’s toolkit when she fixed the wheel, then again when the van came for her. At the end of a game where that unwanted booking has stayed with everyone:
 
 > Vee did four episodes before she quit. She never touched her toolkit again. People still told her how much they loved that first Friday.
 
-Use this coda only if both players want it. Most Fridays, getting her name off the pickup sheet is plenty.
+Most Fridays, getting her name off the pickup sheet is plenty.
+
+**P03 The Unscheduled Reunion.** Perhaps the woman who left before her turn kept coming up: the babysitter, the name under the chair’s thumb, the empty seat. At the end of a game where the Thursday nights have grown and nobody stopped them:
+
+> The Thursday nights took the hall. The meeting she meant to speak at moved to the library, then to a Tuesday nobody could make, then stopped being called. She comes on Thursdays now; everyone does. The year the school bus was cut, 47 read it out between songs, and she clapped along with everyone else. People still tell her what a lovely singing voice she has. She had wanted to talk.
+
+Most evenings, getting her to the microphone before the coats go on is plenty.
 
 ## Years later
 
@@ -280,11 +288,11 @@ Read on after the final score and the prompts in *After the final score* if the 
 
 **P02 The Last Clean Copy** · Archive · 2 points. The librarian keeps both boxes. Every few years someone calls about the other one. *Deepened, heavy:* The other box is digitized in the refit and goes on the library’s open terminal. One of the children in it, now a parent at the Bellweather school, finds out from another parent.
 
-**P03 The Unscheduled Reunion** · Host · 2 points. The reunion guests start a Thursday night at the old hall, around a set tuned to 47. Twenty years later half of Bellweather met their partner there. The speaker comes too, eventually. She never raises the motion she meant to speak to.
+**P03 The Unscheduled Reunion** · Host · 2 points. The reunion guests start a Thursday night at the old hall, around a set tuned to 47. Twenty years later half of Bellweather met their partner there. The speaker comes too, eventually. She never raises the motion she meant to speak to. *Deepened, heavy:* Read the P03 coda in [After a particularly hard game](#after-a-particularly-hard-game), and only if both players want it.
 
 **P04 A Price for the Slot** · Booking · 1 point. Booking keeps the producers’ numbers in a book: who asked for a free evening, who was given one. Years later the producer who left her number gets a call. Booking needs volunteers for the pledge night, and her name is in the book. She goes. *Deepened:* Booking keeps the book the way Alder Landing keeps its Ledger, and every free slot is entered as owed. A Morrow Flat rancher buys up forty entries. When he wants his hay in, forty families find they owe him an evening each.
 
-**P05 The Foldout Table** · Call-In Line · 0 points. Vee does the second show, and a season. The bike shop in Alder Landing puts her photo in the window. *Deepened, heavy:* Read the coda in [After a particularly hard game](#after-a-particularly-hard-game), and only if both players want it.
+**P05 The Foldout Table** · Call-In Line · 0 points. Vee does the second show, and a season. The bike shop in Alder Landing puts her photo in the window. *Deepened, heavy:* Read the P05 coda in [After a particularly hard game](#after-a-particularly-hard-game), and only if both players want it.
 
 **P06 Water in the Edit Suite** · Archive · 2 points. Every box survives, and 47 airs one each Sunday. The Basin learns its own history from them. The producer’s guests are not in it.
 
@@ -375,7 +383,7 @@ Read the World’s program lines first. They still deepen if the World finished 
 
 **P27 Messages After Sign-off.** Anything recorded after sign-off goes on a separate reel for the caller to hear first. Devon checks the reel every night. He can’t remember deciding to.
 
-**The Handover.** It’s the first evening all six friends stay home. Channel 47 signs on at seven and runs the schedule exactly the way they would have. Vee’s goodbye goes out the way she asked for it. Between programs the announcer thanks each of the six by name, warmly, one at a time. At about the time each of them would usually leave for the studio, their phone rings once. At sign-off the operator leaves a blank line on the call sheet for whoever answers. Nobody does tonight. The station doesn’t mind. It has their numbers, and it knows they’ll be in on Friday.
+**The Handover.** It’s the first evening all six friends stay home. Channel 47 signs on at seven and runs the schedule exactly the way they would have. Every guest’s goodbye goes out the way they asked for it. Between programs the announcer thanks each of the six by name, warmly, one at a time. At about the time each of them would usually leave for the studio, their phone rings once. At sign-off the operator leaves a blank line on the call sheet for whoever answers. Nobody does tonight. The station doesn’t mind. It has their numbers, and it knows they’ll be in on Friday.
 
 End with the line for the World’s final score.
 
@@ -383,7 +391,7 @@ End with the line for the World’s final score.
 |---|---|
 | 0–4 | It’s a good arrangement, and it will hold for years. |
 | 5–6 | It’s a good arrangement. The station knows which of them will be first through the door on Friday, and it has the coffee on. |
-| 7 or more | It’s a good arrangement, for as long as they keep their end of it. The station knows Vee’s Fridays, Sam’s flu, and the hour Travis leaves the house. It hasn’t needed any of that yet. |
+| 7 or more | It’s a good arrangement, for as long as they keep their end of it. The station knows Nadia’s late shifts, Sam’s flu, and the hour Travis leaves the house. It hasn’t needed any of that yet. |
 
 ---
 
