@@ -95,9 +95,9 @@ Balances below give Crew first. B1 through B6 denote the six available beats.
 
 - C Take +2 →7/3; W moves S03 P11→P12 −1 →7/2; C21 gains H26 −3 →4/2; W hires Night Operator P13 −1 →4/1; C hires Oral Historian H26 −2 →2/1; W Take +2 →2/3; C Take +2 →4/3. Hands3/4.
 
-- N3 B1 P12 Approach A pass. Heather Wi2 Sam Vo2, clears. Effort Tessa1 Sam1 Nadia2, both C01 and Porter ready.
+- N3 B1 P12 Approach A pass. Heather Wi2 Sam Vo2, clears. Effort Heather1 Sam1 Nadia2, both C01 and Porter ready.
 
-- N3 B2 pass, Heather Wi2 alone clears A, Tessa0. B3 Sam Securing A, World plays W17 for3 →4/0 adds Memory1. Voice2+Memory1 pending. Sam1 Nadia2, C01 & Porter Ready.
+- N3 B2 pass, Heather Wi2 alone clears A, Heather0. B3 Sam Securing A, World plays W17 for3 →4/0 adds Memory1. Voice2+Memory1 pending. Sam1 Nadia2, C01 & Porter Ready.
 
 - N3 B3 C10 from hand −2 →2/0, Broadcast on invocation, Sam Vo2 and C10 Me2. Clean Secure P12 +2. P11 concludes for1 after prior Hold. P01 and P04 each pay Hold, conclusion left1/0 respectively. Score5/6. Dawn4 +3/+3 →5/3.
 
