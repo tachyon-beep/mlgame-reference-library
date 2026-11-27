@@ -448,7 +448,7 @@ function applyInner(s, data, seat, a) {
       const scored = [];
       for (const k of SEATS) if (+pts[k]) { s.players[k].score += +pts[k]; scored.push(`${k} +${+pts[k]}`); }
       return {
-        summary: `${name(p)} departed: ${outcome} at ${prog.positions[p.counters.dial].pos}${p.counters.salvaging ? " (Salvaging)" : ""}${scored.length ? "; scored " + scored.join(", ") : ""}${moved.length ? "; " + moved.join("; ") : ""}`,
+        summary: `${name(p)} departed: ${outcome === "Concluded" ? "Aired" : outcome} at ${prog.positions[p.counters.dial].pos}${p.counters.salvaging ? " (Salvaging)" : ""}${scored.length ? "; scored " + scored.join(", ") : ""}${moved.length ? "; " + moved.join("; ") : ""}`,
         extra: { outcome, program: p.ref, position: prog.positions[p.counters.dial].pos, points: pts },
       };
     }
