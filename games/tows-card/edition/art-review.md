@@ -1,6 +1,6 @@
 # Bellweather art review · 26 November 2026
 
-Page numbers refer to the [Bellweather art library](../../../print-and-play/The-One-Who-Stayed/The-One-Who-Stayed-Bellweather-Art-Library.pdf). A physical issue concerns what an object or a body can do in the depicted space. A story issue concerns which moment the picture implies. Casting, palette and the degree of wear are art direction. A single painting can have more than one kind of finding.
+Page numbers refer to the [Bellweather art library](../../../print-and-play/The-One-Who-Stayed/TOWS-Art-Library.pdf). A physical issue concerns what an object or a body can do in the depicted space. A story issue concerns which moment the picture implies. Casting, palette and the degree of wear are art direction. A single painting can have more than one kind of finding.
 
 | Art PDF | Kind of feedback | Finding and editorial decision |
 |---|---|---|
