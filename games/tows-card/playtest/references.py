@@ -52,7 +52,75 @@ def supply_cost(cost):
 
 
 PROGRAMME_KEY = ("★ marks the hard route. At tight positions use it unless a seal fixes the other route. "
-                 "A struck-through route is normally closed. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.")
+                 "A struck-through route is normally closed. A bold clause rose since the row above. Wi Wiring · Pr Privacy · Vo Voice · Ha Hands · Me Memory · Si Signal.")
+
+
+def _route_parts(cell):
+    """'~~◆ A: Memory 2 AND Voice 1~~' -> (prefix, [clauses], closed)."""
+    closed = cell.startswith("~~")
+    body = cell.replace("~~", "")
+    prefix, _, requirement = body.partition(": ")
+    return prefix + ": ", requirement.split(" AND "), closed
+
+
+def banded_rows(body, band=True):
+    """Merge identical consecutive position rows into bands such as I–II.
+
+    Each band is (label, [[route parts per stage]], positions). A clause that differs
+    from the band before is flagged so renderers can print it in bold.
+    """
+    table = rows(body)[2:]
+    bands = []
+    for row in table:
+        dial, *routes, _effect = row
+        position = dial.split()[0]
+        if band and bands and bands[-1]["routes"] == routes:
+            bands[-1]["positions"].append(position)
+            continue
+        bands.append({"positions": [position], "routes": routes, "dial": dial})
+    result = []
+    previous = None
+    for band in bands:
+        stages = []
+        for column, cell in enumerate(band["routes"]):
+            parts = []
+            for index, route in enumerate(cell.split("<br>")):
+                prefix, clauses, closed = _route_parts(route.strip())
+                flags = [False] * len(clauses)
+                if previous is not None:
+                    _, old, _ = _route_parts(previous[column].split("<br>")[index].strip())
+                    caps = [c.rsplit(" ", 1)[0] for c in clauses]
+                    old_caps = [c.rsplit(" ", 1)[0] for c in old]
+                    flags = [clause not in old for clause in clauses] if caps == old_caps else [True] * len(clauses)
+                parts.append((prefix, list(zip(clauses, flags)), closed))
+            stages.append(parts)
+        positions = band["positions"]
+        label = positions[0] if len(positions) == 1 else f"{positions[0]}–{positions[-1]}"
+        notes = re.findall(r"\(([^)]*)\)", band["dial"])
+        if len(positions) > 1:
+            notes = ["tight"] if "tight" in band["dial"] else []
+        result.append((label + (f" ({notes[0]})" if notes else ""), stages, positions))
+        previous = band["routes"]
+    return result
+
+
+def banded_markdown(body, bold="**", band=True):
+    """Panel rows as Markdown table rows, with risen clauses in bold."""
+    lines = []
+    for label, stages, _ in banded_rows(body, band):
+        cells = []
+        label = label if band else label.split()[0]
+        for parts in stages:
+            routes = []
+            for prefix, clauses, closed in parts:
+                text = prefix.replace("◆", "★") + " + ".join(
+                    (bold + clause + bold) if risen else clause for clause, risen in clauses)
+                for name, short in CAPABILITIES.items():
+                    text = text.replace(name + " ", short)
+                routes.append(f"~~{text}~~" if closed else text)
+            cells.append(" / ".join(routes))
+        lines.append("| " + " | ".join([label, *cells]) + " |")
+    return lines
 
 
 def programme_entry(block):
@@ -62,17 +130,10 @@ def programme_entry(block):
     result = [f"## {title} {{#{ident}}}", intro,
               PROGRAMME_KEY,
               "| Dial | Approach | Undertaking | Securing |\n|---|---|---|---|"]
+    # One row per position, as the manual's panels expect; a clause that rose since the row above is bold.
+    result[-1] += "\n" + "\n".join(banded_markdown(body, band=False))
     effects = []
     for dial, *routes, effect in rows(body)[2:]:
-        # The hard-route star and tight threshold preserve closure even on printed paper.
-        formatted = []
-        for route in routes:
-            route = route.replace("◆", "★").replace("<br>", " / ")
-            route = route.replace(" AND ", " + ")
-            for name, short in CAPABILITIES.items():
-                route = route.replace(name + " ", short)
-            formatted.append(route)
-        result[-1] += "\n| " + " | ".join([dial.split()[0], *formatted]) + " |"
         if effect != "—":
             effects.append(f"**{dial.split()[0]}.** {effect}")
     if effects:

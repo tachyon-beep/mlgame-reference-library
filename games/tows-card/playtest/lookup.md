@@ -21,7 +21,7 @@ A **figure** is a friend, power, specialist or helper. A **permanent** is a prog
 
 **Assigned** means a World piece is stationed in that program's zone. **Committed** friends are the visiting crew for this Night. They use separate places. Home friends can Look In at Night; they cannot join a Challenge at the target. A prepared Plan **placed** here can be invoked here in its window. An **unbound** Plan stays prepaid and counts against the preparation limit. Until placed again it offers no local invocation and cannot be newly revealed. A World permanent **on standby** remains in play, face up and inactive; its strain and attachments travel with it. An unseen program **set aside** at setup has no place in this game. When the Transmission Annex is assigned here, this program can hire its rigging gang. The building stays by the transmitter.
 
-**Record a point** as soon as the condition occurs. **Award** recorded points together at Aftermath step 7. Mark an individual program's paid Hold, a power's fired Drive and a helper's use separately. Only the relevant reset clears each record. A Cycle 10 draw stands even if resources, queues or jobs remain.
+**Record a point** on the score track as soon as the condition occurs. Points are never spent or lost, and victory is checked only at Aftermath step 7. A program's point tokens show its unpaid conclusion award and whether its Hold token is still there. Mark a power's fired Drive and a helper's use separately. Only the relevant reset clears each record. A Cycle 10 draw stands even if resources, queues or jobs remain.
 
 ### What to mark
 
@@ -30,7 +30,7 @@ A **figure** is a friend, power, specialist or helper. A **permanent** is a prog
 | Public identities | Number matching tokens and preparation slips. A publicly learned identity stays known through reassignment or reclaim. |
 | Crew economy | Supplies 0–12, signal reserve 0–3, four Day actions, available effort per friend, Fatigue age and any Stun. |
 | World economy | Supplies 0–12, four Day actions, one Steer allowance, three responses per Night and one World Plan invocation from hand per Night. |
-| Local state | Position, creation order, Notes 0–2, seals by stage and route, paid Hold, funding used on P08, slots and the numbered preparations present. |
+| Local state | Position, place in the row (left is oldest), point tokens and Hold token, Notes 0–2, seals by stage and route, funding used on P08, slots and the numbered preparations present. |
 | A power or holding | Strain 0–3, broken/used/Drive on powers; temporary or permanent status on holdings. Keep attachments with hosts. |
 | A Night | Party, carried kit, target, stages cleared, cues spent 0–6, Salvaging status, and recorded points by source. The first counted H20 helper contribution in the whole game has its own World-point marker. |
 

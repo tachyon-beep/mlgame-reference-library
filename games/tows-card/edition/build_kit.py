@@ -413,17 +413,12 @@ def cut_pdf(body, path, paper, work):
 def tokens():
     ledger = r"""\section*{Channel 47 / night ledger}
 \textbf{Edition r13}\quad Crew player: \hrulefill\quad World player: \hrulefill\par\bigskip
-\small Record each award at Aftermath step 7. When a Hold pays, place its marker on the program and write the World conclusion points left before the cap (printed award less 1, minimum 0). Keep the marker there until the program leaves.\par\bigskip
+\small Mark points on the score track as they happen and check for 10 at the end of each Aftermath. Each live program carries its World conclusion award as point tokens, one marked as its Hold token: a paid Hold moves that token to the World, and a conclusion scores what is left.\par\bigskip
 \begingroup\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{r|X|c|c|p{36mm}|c|c|c|c}
 Cycle & Target / outcome & \shortstack{Crew\\award} & \shortstack{Conclusion\\points} & Zero-point conclusions (names or IDs) & Holds & \shortstack{Other\\World} & \shortstack{Crew\\total} & \shortstack{World\\total}\\\hline
 """ + "\n".join(str(i)+r" & & & & & & & & \\[3mm]\hline" for i in range(1,11))+r"""\end{tabularx}\endgroup
-\par\medskip\textbf{Aftermath / creation order.} Before departures, write every live program ID, oldest first. Check off each after checking its outcome and any payment in steps 2--5. Erase for the next Night.\par\smallskip
-""" + "\n".join(
-        rf"\mbox{{{i}.\,\fbox{{\rule{{0pt}}{{1.5mm}}\hspace{{1.5mm}}}}\,\rule{{10mm}}{{.4pt}}}}"
-        + (r"\par\medskip" if i == 5 else r"\quad")
-        for i in range(1, 10)
-    ) + r"""\par\smallskip
+\par\medskip\textbf{Aftermath.} Keep the live programs in one row, oldest on the left; new programs enter on the right and the row closes up when one leaves. Sweep left to right for steps 2--5.\par\smallskip
 Still live after departures: \rule{11mm}{.4pt}\qquad Step 6 bumps, if any (IDs): \hrulefill\par
 \section*{Tonight's job}
 Program \hrulefill\qquad Dial \hrulefill\qquad Placed Plans \hrulefill\par\medskip
@@ -436,7 +431,7 @@ Stage: Approach / Undertaking / Securing \qquad Conceded clauses so far: \hrulef
 Name one leader and reserve 1 effort before World acts. Keep that leader for the attempt. After any local Notes, World intervenes or passes. \textbf{World Plan from hand:} pay printed cost + 1 Supply (Costly 1), once per Night. A prepared Plan here costs 0 to invoke. Crew then plays one matching Reply or passes. Apply surviving effects, then allocate. \textbf{One capability per source per attempt.} For each contributing friend, tool, helper or Reply, choose one capability and match it to one clause. Several sources can add to the same clause. \textbf{Retry:} reread the printed route at the current dial. Reapply ongoing effects; changes limited to the previous attempt have expired.\par\medskip
 Crew Supplies \hrulefill\quad World Supplies \hrulefill\quad Signal reserve \hrulefill\par\medskip
 Day actions left: crew \hrulefill\quad World \hrulefill\quad Steer used? \hrulefill\par\medskip
-\textbf{At home.} Up to four holdings and three waiting helpers. Mark each Club Volunteer’s chosen capability.\par\medskip
+\textbf{At home.} Holdings \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Waiting helpers \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}} \quad Carried tonight \fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}\fbox{\rule{0pt}{1.5mm}\hspace{1.5mm}}. Mark each Club Volunteer’s chosen capability.\par\medskip
 \textbf{In each zone.} One power, one holding, four shared support places. Mark strain, use and Drive separately.\par\medskip
 \textbf{Standby / unbound.} Keep World permanents on standby face up; record unbound prepaid slips and any known identities.\par\medskip
 What changed for morning? \hrulefill
@@ -453,15 +448,10 @@ Move a piece when you allocate its contribution. You can use a numbered marker i
     mat += r"At attempt close remove consumed Fleeting pieces. At Night end resolve the outcome before returning surviving kit."
     marks=[]
     for title,count in [("Support / token",16),("Crew Plan",3),("World Plan",3),("Dial",7),("Notes",10),
-                        ("Hold paid",6),("Seal / stage / route",9),("Use / Drive",12),("Strain",6),
+                        ("Hold token",6),("Point",12),("Seal / stage / route",9),("Use / Drive",12),("Strain",6),
                         ("Fatigue / new or old",6),("Effort",6),("Other / Stun",6)]:
         for i in range(1,count+1):
-            if title == "Hold paid":
-                content = (r"{\footnotesize\bfseries\color{station}Hold paid}\quad ID \hrulefill\par "
-                           + r"\footnotesize Printed award \hrulefill\ $-\,1$\par "
-                           + r"Left (min 0) $=$ \hrulefill\ pts")
-            else:
-                content = label(title)+str(i)+r"\quad\hrulefill"
+            content = label(title)+str(i)+r"\quad\hrulefill"
             marks.append(framed(content,12,40))
     private=[framed(label("FOLD / PRIVATE IDENTITY")+r"Piece no. \hrulefill\par ID \hrulefill",19,56) for _ in range(18)]
     return ledger+r"\newpage "+mat+r"\newpage "+cards.sheets(marks,4,13)+r"\newpage "+cards.sheets(private,3,6)
