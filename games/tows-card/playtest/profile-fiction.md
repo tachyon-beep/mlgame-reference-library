@@ -122,7 +122,7 @@ The red light comes on and somebody at the desk wants proof of what’s going ou
 
 ### W02
 
-The floor manager has a queue to clear. A friend trying to keep a conversation private gets waved up to the open desk.
+The floor manager has the listings to clear. A friend trying to keep a conversation private gets waved up to the open desk.
 
 ### W03
 
@@ -342,7 +342,7 @@ The woman at the TV shop copied this week’s listings into her window when the 
 
 ### H02
 
-The Tape Library keeps a place on the shelf for each working copy. A Tape Runner brings the record the desk wants checked.
+The Archive Shelves keep a place for each working copy. A Tape Runner brings the record the desk wants checked.
 
 ### H03
 
@@ -390,11 +390,11 @@ The rigging gang have the ropes and the people for a heavy lift. The foreman put
 
 ### H14
 
-Nadia knows who still has a key to the loading door. The roster gives you someone to ask, and a Porter you hire can take one end of the load.
+Nadia knows who still has a key to the loading door. The roster gives you someone to ask, and a Porter you ask for can take one end of the load.
 
 ### H15
 
-A driver keeps Saturdays free for community jobs. Once you have the number you can hire the Van Driver to move something too heavy for one person.
+A driver keeps Saturdays free for community jobs. Once you have the number you can ask the Van Driver to move something too heavy for one person.
 
 ### H16
 
@@ -406,7 +406,7 @@ The switchboard operator has a spare handset. They can give two people a line of
 
 ### H18
 
-The club keeps a contact list. Say what you need when you hire a Club Volunteer so the person who turns up knows which job they agreed to.
+The club keeps a contact list. Say what you need when you ask for a Club Volunteer so the person who turns up knows which job they agreed to.
 
 ### H19
 
@@ -414,7 +414,7 @@ The clinic has a Waiting Room for people between buses. Its Receptionist knows h
 
 ### H20
 
-The Unlisted Stop gives the crew a dispatch contact. Ask the Last Passenger for discreet help. The first time one is counted in an allocation this game, dispatch checks off the call and the World scores one point, even if the help is suppressed or the attempt is Cut Off. At the morning staff meeting the desk can show somebody needed the night line staffed. The book gives no name or arrival time.
+The Unlisted Stop gives the crew a dispatch contact. Ask the Last Passenger for discreet help. The first time one is counted in an allocation this game, dispatch checks off the call and the World scores one point, even if the help is talked over or the attempt is Cut Off. At the morning staff meeting the desk can show somebody needed the night line staffed. The book gives no name or arrival time.
 
 ### H21
 

@@ -37,7 +37,7 @@ def plate_block(n, caption, size):
 # ---------- page references
 anchors = set()
 REF = [(r'RD-(\d+)', lambda m, ctx: 'RD-' + m.group(1)), (r'setup', lambda m, c: 'RP-0'), (r'Dawn', lambda m, c: 'RP-1'), (r'Day', lambda m, c: 'RP-2'),
-       (r'Night', lambda m, c: 'RP-4'), (r'Aftermath', lambda m, c: 'RP-5'), (r'Concessions', lambda m, c: 'concessions'),
+       (r'Night', lambda m, c: 'RP-4'), (r'Sign-Off', lambda m, c: 'RP-5'), (r'Concessions', lambda m, c: 'concessions'),
        (r'Zones', lambda m, c: 'zones'), (r'Recovery\s+procedure', lambda m, c: 'recovery-procedure'), (r'calls on', lambda m, c: 'cycle-6'),
        (r'glossary', lambda m, c: 'glossary'), (r'name index', lambda m, c: 'name-index'),
        (r'Terms', lambda m, ctx: {'Drive': 'terms-drives', 'Called Away': 'terms-stun'}.get(ctx, 'terms-keywords')),
@@ -53,7 +53,7 @@ def link_refs(h, ctx=None):
                 a = fn(mm, ctx); refs_made[a] += 1
                 return '%s<a class="pref" href="#%s">p.&nbsp;<span class="pn" data-a="%s">%s</span></a>' % (m.group(1) + m.group(2), a, a, m.group(3))
         refs_missed.append(m.group(0)); return m.group(0)
-    return re.sub(r'(RD-\d+|setup|Dawn|Day|Night|Aftermath|Concessions|Zones|Recovery\s+procedure|calls on|glossary|name index|Terms|P\d\d|worked Secure \(|Cal’s evening, see|Years later)(,?\s*)p\.\s+(\d+)', one, h)
+    return re.sub(r'(RD-\d+|setup|Dawn|Day|Night|Sign-Off|Concessions|Zones|Recovery\s+procedure|calls on|glossary|name index|Terms|P\d\d|worked Secure \(|Cal’s evening, see|Years later)(,?\s*)p\.\s+(\d+)', one, h)
 
 # ---------- chapters
 chapters = []; cur = None
@@ -135,7 +135,7 @@ while i < len(B):
         title = b['text']
         if title.startswith('The One Who Stayed — '): title = title.split(' — ', 1)[1]
         lay = 'lore' if title in ('Using this book', 'Bellweather') else 'reference' if title == 'Card reference' else 'rules'
-        if title == 'Night and aftermath' and chapters[-1]['title'] == 'Setup and table reference':
+        if title == 'Night and sign-off' and chapters[-1]['title'] == 'Setup and table reference':
             push({'t': 'h2', 'id': 'night-and-aftermath', 'text': title, 'major': True}); anchors.add('night-and-aftermath')
         else:
             chapter({'Glossary and table index': 'glossary'}.get(title, slug(title)), title, lay)
@@ -162,9 +162,9 @@ while i < len(B):
             if k == 'p':
                 t = txt(b['html'])
                 if mode == 'intro':
-                    m = re.match(r'(Minor|Major)\. Final position (\w+) · (Hold at (\w+)|Hold: none) · tight from (\w+) · Secured (\d) points? · World conclusion (\d) points? · hard routes: (.*)\.$', t)
+                    m = re.match(r'(Minor|Major)\. Final position (\w+) · (Ratings at (\w+)|Ratings: none) · tight from (\w+) · (?:Familiar from (\w+) · )?Secured (\d) points? · Airs (\d) points? · hard routes: (.*)\.$', t)
                     if m:
-                        prog.update(tier=m.group(1), final=ROM[m.group(2)], hold=ROM[m.group(4)] if m.group(4) else None, tightFrom=ROM[m.group(5)], secure=int(m.group(6)), conclusion=int(m.group(7)), meta=t)
+                        prog.update(tier=m.group(1), final=ROM[m.group(2)], hold=ROM[m.group(4)] if m.group(4) else None, tightFrom=ROM[m.group(5)], familiarFrom=ROM[m.group(6)] if m.group(6) else None, secure=int(m.group(7)), conclusion=int(m.group(8)), meta=t)
                     elif t.startswith('Desk: '):
                         m = re.fullmatch(r'Desk: (.*) · (F\d)\.', t); prog['faction'] = m.group(1) + ' · ' + m.group(2); prog['faction_text'] = t
                     elif t.startswith('Arrivals: '):
@@ -176,8 +176,8 @@ while i < len(B):
                 elif mode == 'endings':
                     if t.startswith('Program key.'): prog['key'] = t
                     else:
-                        m = re.match(r'(Secure|Salvage(?: · [^.]*)?|World conclusion)\. (.*)$', t, re.S)
-                        if m: prog['endings'].append({'kind': {'Se': 'secure', 'Sa': 'salvage', 'Wo': 'conclusion'}[m.group(1)[:2]], 'label': m.group(1), 'text': m.group(2)})
+                        m = re.match(r'(Secure|Salvage(?: · [^.]*)?|Airs)\. (.*)$', t, re.S)
+                        if m: prog['endings'].append({'kind': {'Se': 'secure', 'Sa': 'salvage', 'Ai': 'conclusion'}[m.group(1)[:2]], 'label': m.group(1), 'text': m.group(2)})
                         else: prog['notes'].append(link_refs(b['html']))
                 i += 1; continue
         # prose inside the programme reference, outside a programme (the lead paragraph; the hard-game coda)
@@ -319,7 +319,7 @@ cred['blocks'].append({'t': 'table', 'head': ['Plate', 'Title', 'Source', 'Licen
                        'rows': [['%02d' % n, html.escape(PLATES[n]['title'], quote=False), html.escape(PLATES[n]['source'], quote=False), PLATES[n]['licence'],
                                  '<a class="pref" href="#plate-%02d">' % n + ('Cover' if n == 1 else '<span class="pn" data-a="plate-%02d">00</span>' % n) + '</a>'] for n in sorted(set(order))]})
 cred['blocks'].append({'t': 'p', 'html': 'Plates by ' + html.escape(PLATES[1]['by'], quote=False) + '. Set in Newsreader, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, each under the SIL Open Font License 1.1.'})
-book = {'cards': cards, 'programmes': programmes, 'meta': {'date': '26 November 2026', 'rev': 'r13', 'title': 'The One Who Stayed', 'subtitle': 'Comprehensive Rulebook · Reading proof'},
+book = {'cards': cards, 'programmes': programmes, 'meta': {'date': '27 November 2026', 'rev': 'r13 RC1', 'title': 'The One Who Stayed', 'subtitle': 'Comprehensive Rulebook · Release candidate 1'},
         'chapters': chapters, 'plates': PLATES, 'used_plates': used_plates, 'index': index_entries}
 assert not refs_missed and not missing, (refs_missed, missing)
 assert sorted([1, *used_plates]) == sorted(PLATES)

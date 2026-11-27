@@ -13,7 +13,7 @@ for l in L:
         cur[1].append(l)
 blocks.append(cur)
 
-APPX_SECTIONS = ['Tone calibration', 'How program endings carry weight', 'Deliberately left open', 'Design idea: the first three nights', 'The opening: Before the Schedule', 'Desks, card factions and World powers', "Editor's notes on this edition"]
+APPX_SECTIONS = ['Tone calibration', 'How program endings carry weight', 'Deliberately left open', 'Design idea: the first three nights', 'The opening: Before the Schedule', 'Desks, card factions and World fixtures', 'Design notes']
 appx = []
 main = []
 for h, body in blocks:

@@ -11,14 +11,14 @@ const SRC = join(HERE, "..", "..", "playtest");
 const OUT = join(HERE, "..", "public", "data", "cards.json");
 
 // r11 renames (Intel→Notes, Reconnoitre→Look In, Reserve→Standby, Relocate→Reroute,
-// Disperse→Call Off, Sacrifice→Bump; Tuner and Off-book tags dropped).
+// Disperse→Clear Out, Sacrifice→Bump; Tuner and Off-book tags dropped).
 // "signal reserve" and the verb "reserve" are unchanged in r11.
 const R11 = [
   [/,? ?Tuner tag\.?/g, ""], [/,? ?Off-book tag\.?/g, ""],
   [/, (Tuner|Off-book)\b/g, ""], [/ and carries the Tuner tag/g, ""],
   [/\b1 (local )?Intel\b/g, "1 $1Note"], [/\bIntel\b/g, "Notes"],
   [/\bReconnoitre\b/g, "Look In"], [/\breconnoitre\b/g, "look in"],
-  [/\bRelocate\b/g, "Reroute"], [/\bDisperse\b/g, "Call Off"], [/\bDispersing\b/g, "Calling Off"],
+  [/\bRelocate\b/g, "Reroute"], [/\bDisperse\b/g, "Clear Out"], [/\bDispersing\b/g, "Clearing Out"],
   [/\bsacrifices\b/g, "bumps"], [/\bSacrifice\b/g, "Bump"],
   [/\b(in|to|from|enters|including|across live zones and) reserve\b/g, "$1 standby"],
   [/\bReserve\b(?! the)/g, "Standby"],
@@ -42,7 +42,7 @@ const section = (title) => dir.split(/^## /m).find((b) => b.startsWith(title)) |
 const rows = (text, re) => text.split("\n").filter((l) => re.test(l)).map(cells);
 
 const friends = rows(section("The six friends"), /^\| (Heather|Devon|Nadia|Sam|Travis|Mara) \|/).map(([name, caps, flavour]) => ({
-  id: "F-" + name.toUpperCase(), name, caps: clean(caps), text: clean(flavour), effort: 2, power: name === "Mara",
+  id: "F-" + name.toUpperCase(), name, caps: clean(caps), text: clean(flavour), effort: 3, power: name === "Mara",
 }));
 
 const powers = {};
@@ -132,10 +132,10 @@ for (const block of read("programmes.md").split(/^## /m).slice(1)) {
     id, name, story,
     size: /Major/.test(stats) ? "Major" : "Minor",
     final: get(/Final position \*\*([IV]+)\*\*/),
-    hold: get(/Hold at \*\*([IV]+)\*\*/) || null,
+    hold: get(/Ratings at \*\*([IV]+)\*\*/) || null,
     tightFrom: get(/tight from \*\*([IV]+)\*\*/),
     securePoints: +(get(/Secured \*\*(\d+) points?\*\*/) || 0),
-    worldPoints: +(get(/World conclusion \*\*(\d+) points?\*\*/) || 0),
+    worldPoints: +(get(/Airs \*\*(\d+) points?\*\*/) || 0),
     faction: (facLine.match(/\*\*Faction:\*\* (F\d)/) || [])[1],
     arrivalsText: clean(arrText), arrivals, reward, positions,
   };
@@ -176,7 +176,7 @@ const prelude = { openers: [] };
     programmes[id] = {
       id, name, story, size: "Prelude", final: null, hold: null, tightFrom: null, securePoints: 0, worldPoints: 0, faction,
       arrivalsText: `I: ${faction} helper`, arrivals: { I: [{ type: "helper", holding: helper, faction }] }, reward: headStart ? `Head start: ${headStart}` : "none", positions,
-      prelude: { headStart, trail: field(body, "The trail"), secured: field(body, "Secured"), salvaged: field(body, "Salvaged"), conclusion: field(body, "World conclusion"), leftBehind: field(body, "Left behind") },
+      prelude: { headStart, trail: field(body, "The trail"), secured: field(body, "Secured"), salvaged: field(body, "Salvaged"), conclusion: field(body, "Airs"), leftBehind: field(body, "Left behind") },
     };
     if (positions.length !== 2) throw new Error(`${id}: parsed ${positions.length} prelude rows`);
     prelude.openers.push(id);
@@ -198,7 +198,7 @@ for (const [dir, names] of [["Capabilities", ["wiring", "privacy", "voice", "han
   }
 }
 
-const factions = { F1: "Tape Library", F2: "Booking Desk", F3: "Engineering", F4: "Viewers", F5: "Night Shift", F6: "Sponsors", F7: "Reunion Committee", F8: "Standards Office" };
+const factions = { F1: "Archive", F2: "Booking Desk", F3: "Engineering", F4: "Viewers", F5: "Night Shift", F6: "Sponsors", F7: "Reunion Committee", F8: "Standards Office" };
 const out = {
   source: "tachyon-beep/ml_card_game playtest/*.md (r10) with r11/r12 renames applied by web-table/tools/build-data.mjs",
   licence: "The One Who Stayed theme text: CC BY 4.0, The One Who Stayed project. Produced with AI assistance.",

@@ -1,16 +1,16 @@
 # Program pool
 
-Thirty public program cards. Use the current position row. ◆ identifies each stage’s hard route; a struck-through route is closed while tight unless a seal overrides it. AND joins requirements; each stage offers A or B. Sector and detail codes identify categories for effects that name them; they do not grant rules themselves. A program is Familiar at and after the position its header names.
+Thirty public program cards. Use the current position row. ◆ identifies each stage’s hard route; a struck-through route is closed while tight unless a seal overrides it. AND joins requirements; each stage offers A or B. Sector and detail codes identify categories for effects that name them; they do not grant rules themselves. A program is Familiar at and after the position its header names. Its desk is the part of the station the story belongs to; its faction is what Home and other card effects check, and the two can differ.
 
 Arrivals use reference IDs: H = holding, S = specialist, W = deck fixture, X = seed or token-only fixture; F = faction helper. Temporary holdings are marked. Resolve rewards and arrivals under the rulebook.
 
 ## P01 — The Weather Loop
 
-Cal, a road worker, called in ice on the high bend at Garnet Crossing. His warning is on the Tape Library reel Engineering needs for the overnight weather loop. The library marks the call for preservation; the crew can save it before the reel is reused. Engineering can hand over a dependable feed, but the warning may be lost.
+Cal, a road worker, called in ice on the high bend at Garnet Crossing. His warning is on a town library reel Engineering needs for the overnight weather loop. The library marks the call for preservation; the crew can save it before the reel is reused. Engineering can hand over a dependable feed, but the warning may be lost.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F1 · **Sector:** D1 · **Detail:** T01.
+**Faction:** F1 · **Desk:** The Archive · **Sector:** D1 · **Detail:** T01.
 
 **Arrivals:** I: H02 (temporary); III: F1 helper. **Reward:** none.
 
@@ -25,9 +25,9 @@ Cal, a road worker, called in ice on the high bend at Garnet Crossing. His warni
 
 In an old episode of The Lantern Room, the picture slips just before a little paper window opens on the set. A viewer has booked a seat at the library to see that ending before the workroom closes for repairs. Two reels have the same label. The Host has the missing scene on a reel with footage of other children. At the library the crew can play it privately. Heather can make a slower copy at the studio. The librarian needs to know which box to keep, and the library terminal can send pictures straight out of the room.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F1 · **Sector:** D5 · **Detail:** T02.
+**Faction:** F1 · **Desk:** The Archive · **Sector:** D5 · **Detail:** T02.
 
 **Arrivals:** II: F1 helper. **Reward:** Crew gains H16 if Secured.
 
@@ -42,9 +42,9 @@ In an old episode of The Lantern Room, the picture slips just before a little pa
 
 The person chairing the public meeting has left a few minutes for the reunion guests before the next speaker. The Host promised viewers they would see the guests together. Can the booth give them that moment and get the microphone back to the meeting in time?
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Familiar from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking B, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Familiar from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking B, Securing A.
 
-**Faction:** F7 · **Sector:** D2 · **Detail:** T03.
+**Faction:** F7 · **Desk:** The Host · **Sector:** D2 · **Detail:** T03.
 
 **Arrivals:** I: S01. **Reward:** none.
 
@@ -59,9 +59,9 @@ The person chairing the public meeting has left a few minutes for the reunion gu
 
 Booking has penciled a fee beside the community group’s slot. Booking needs a price it can quote to the next caller. The producers have a show ready and no money. A favor for tonight’s producers would still leave the next group looking at that fee.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **1 point** · Airs **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F2 · **Sector:** D5 · **Detail:** T04.
+**Faction:** F2 · **Desk:** Booking · **Sector:** D5 · **Detail:** T04.
 
 **Arrivals:** I: F2 helper; II: F2 helper. **Reward:** Crew gains H15 if Secured.
 
@@ -76,9 +76,9 @@ Booking has penciled a fee beside the community group’s slot. Booking needs a 
 
 Vee’s repair club has the studio for one booking. She has fixed the wheel she needs for work and wants to show the repair live; her classmates watch on a separate feed. The main channel has queued a reunion insert after her goodbye, including Mara, who declined to appear. A shop-window listing promises Vee next Friday, though she made no such booking. The crew can get Vee’s closing shot to the desk and challenge the listing; the station wants to fill the slot. Cutting the station feed leaves the classmates’ feed running. Before Securing A, say who gets the call. The booth cue is “Stay on Vee as she rides out. Drop Mara’s reunion insert.” Or are you calling the shop about Friday? A clean finish gives the crew a number to call for help on a later Day.
 
-**Minor.** Final position **IV** · Hold: **none** · tight from **III** · Secured **0 points** · World conclusion **0 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings: **none** · tight from **III** · Secured **0 points** · Airs **0 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F4 · **Sector:** D5 · **Detail:** T05.
+**Faction:** F4 · **Desk:** Booking · **Sector:** D5 · **Detail:** T05.
 
 **Arrivals:** I: H03 (temporary); III: F4 helper. **Reward:** Crew gains H18 if Secured.
 
@@ -93,9 +93,9 @@ Vee’s repair club has the studio for one booking. She has fixed the wheel she 
 
 After each rain the damp patch behind the tape shelves reaches a little farther. The librarian has penciled in the dry edit desk for moving day. A producer has that same hour booked to record. Can the crew get the boxes clear before the guests arrive? A tape runner can lift a box to dry ground. With two runners here, one can check its damp label against the catalog while the other keeps lifting.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach B, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach B, Undertaking A, Securing A.
 
-**Faction:** F1 · **Sector:** D1 · **Detail:** T06.
+**Faction:** F1 · **Desk:** The Archive · **Sector:** D1 · **Detail:** T06.
 
 **Arrivals:** I: F1 helper; III: F1 helper. **Reward:** Crew gains H17 if Secured.
 
@@ -110,9 +110,9 @@ After each rain the damp patch behind the tape shelves reaches a little farther.
 
 Booking needs the signed permission form before it can run the piece. The old tape player will show the whole reel, including footage nobody asked to see. Can the crew find the form and give the desk what it needs while the rest stays in the room?
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking B, Securing B.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking B, Securing B.
 
-**Faction:** F2 · **Sector:** D5 · **Detail:** T07.
+**Faction:** F2 · **Desk:** Booking · **Sector:** D5 · **Detail:** T07.
 
 **Arrivals:** I: H01 (temporary); III: F2 helper. **Reward:** none.
 
@@ -127,16 +127,16 @@ Booking needs the signed permission form before it can run the piece. The old ta
 
 At the Alder Landing co-op a caller will pledge enough to keep the phone line running, if their name stays off the air. Booking needs a total by the pledge drive’s sign-off to know whether it can offer the slot again. Walt has two columns, amount and name. At the counter or out on the loading step, Walt needs the amount (Approach A, Voice). Who else can hear the name (Privacy)?
 
-**Minor.** Final position **IV** · Hold: **none** · tight from **III** · Secured **0 points** · World conclusion **0 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings: **none** · tight from **III** · Secured **0 points** · Airs **0 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F2 · **Sector:** D5 · **Detail:** T04.
+**Faction:** F2 · **Desk:** Booking · **Sector:** D5 · **Detail:** T04.
 
-**Arrivals:** I: H01 (temporary). **Reward:** World gains H01 as a permanent holding if World-concluded.
+**Arrivals:** I: H01 (temporary). **Reward:** World gains H01 as a permanent holding if aired.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Voice 2 AND Privacy 1<br>B: Hands 1 | ◆ A: Wiring 2 AND Voice 1<br>B: Memory 1 | ◆ A: Voice 2 AND Memory 1<br>B: Wiring 1 | — |
-| II | ◆ A: Voice 2 AND Privacy 1<br>B: Hands 1 | ◆ A: Wiring 2 AND Voice 1<br>B: Memory 1 | ◆ A: Voice 2 AND Memory 1<br>B: Wiring 1 | Funding, once per program: at Aftermath step 4, if this program is still live at II or III and its funding marker is unused, the World gains 2 Supplies (maximum 12), then marks funding used even if it gained less than 2. |
+| II | ◆ A: Voice 2 AND Privacy 1<br>B: Hands 1 | ◆ A: Wiring 2 AND Voice 1<br>B: Memory 1 | ◆ A: Voice 2 AND Memory 1<br>B: Wiring 1 | Funding, once per program: at Sign-Off step 4, if this program is still live at II or III and its funding marker is unused, the World gains 2 Supplies (maximum 12), then marks funding used even if it gained less than 2. |
 | III (tight) | ◆ A: Voice 2 AND Privacy 1<br>~~B: Hands 2 AND Memory 1~~ | ◆ A: Wiring 2 AND Voice 1<br>~~B: Memory 2 AND Hands 1~~ | ◆ A: Voice 2 AND Memory 1<br>~~B: Wiring 2 AND Hands 1~~ | Funding: apply the effect printed at II. |
 | IV (final, tight) | ◆ A: Voice 2 AND Privacy 1<br>~~B: Hands 2 AND Memory 1~~ | ◆ A: Wiring 2 AND Voice 1<br>~~B: Memory 2 AND Hands 1~~ | ◆ A: Voice 2 AND Memory 1<br>~~B: Wiring 2 AND Hands 1~~ | — |
 
@@ -144,9 +144,9 @@ At the Alder Landing co-op a caller will pledge enough to keep the phone line ru
 
 Engineering is testing the switch between two broadcasts. Just as one cuts over to the other, somebody hears a third sound. The engineer owes the town a steady signal on time. The crew has until the switch goes over to find out what else will come through.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F3 · **Sector:** D5 · **Detail:** T02.
+**Faction:** F3 · **Desk:** Engineering · **Sector:** D5 · **Detail:** T02.
 
 **Arrivals:** I: H05 (temporary); III: F3 helper. **Reward:** none.
 
@@ -167,9 +167,9 @@ Jo never filmed a farewell. To make one, the booth has Katie’s letter, a call 
 
 In the recording for the closing credits, the Host says, “Mara, love, you saw us get it open that Saturday.” Devon knows the little double knock before the window gives. It’s on the tape from Mara’s first away game. The set at the neighbor’s was on. The chair in front of it was empty.
 
-**Major.** Final position **V** · Hold at **IV** · tight from **II** · Familiar from **II** · Secured **3 points** · World conclusion **3 points** · hard routes: Approach A, Undertaking A, Securing B.
+**Major.** Final position **V** · Ratings at **IV** · tight from **II** · Familiar from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing B.
 
-**Faction:** F3 · **Sector:** D1 · **Detail:** T01.
+**Faction:** F3 · **Desk:** The Host · **Sector:** D1 · **Detail:** T01.
 
 **Arrivals:** I: F3 helper; III: H05 (temporary). **Reward:** Crew gains H22 if Secured.
 
@@ -185,9 +185,9 @@ In the recording for the closing credits, the Host says, “Mara, love, you saw 
 
 A boxed recording lies below Studio Three, behind a barrier the night shift put up before demolition. The shift needs a safe handover; the crew needs the box before work starts. Keeping the room closed protects people, but may leave the box where the machinery will reach it.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach B, Undertaking B, Securing B.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach B, Undertaking B, Securing B.
 
-**Faction:** F5 · **Sector:** D4 · **Detail:** T08.
+**Faction:** F5 · **Desk:** The Call-In Line · **Sector:** D4 · **Detail:** T08.
 
 **Arrivals:** I: F5 helper; II: F5 helper. **Reward:** none.
 
@@ -200,11 +200,11 @@ A boxed recording lies below Studio Three, behind a barrier the night shift put 
 
 ## P12 — The Frequency Window
 
-The Tape Library has the community group’s message cued at its first word. The librarian can let the tape roll as soon as the desk finds the frequency. Each test shifts the signal. People setting out for the meeting need to hear the message, and another producer has booked the slot that follows.
+The town library has the community group’s message cued at its first word. The librarian can let the tape roll as soon as the desk finds the frequency. Each test shifts the signal. People setting out for the meeting need to hear the message, and another producer has booked the slot that follows.
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Familiar from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Familiar from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F1 · **Sector:** D1 · **Detail:** T01.
+**Faction:** F1 · **Desk:** The Archive · **Sector:** D1 · **Detail:** T01.
 
 **Arrivals:** I: S02; III: X00. **Reward:** none.
 
@@ -219,9 +219,9 @@ The Tape Library has the community group’s message cued at its first word. The
 
 The lullaby starts again just as the late shift settles down. Turning up the studio speakers would help the crew trace it. The shift has worked all evening for a quiet room. Someone will have to listen closely enough to keep the volume down.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing B.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **1 point** · Airs **1 point** · hard routes: Approach A, Undertaking A, Securing B.
 
-**Faction:** F5 · **Sector:** D1 · **Detail:** T09.
+**Faction:** F5 · **Desk:** The Call-In Line · **Sector:** D1 · **Detail:** T09.
 
 **Arrivals:** I: H04 (temporary); II: F5 helper. **Reward:** none.
 
@@ -234,13 +234,15 @@ The lullaby starts again just as the late shift settles down. Turning up the stu
 
 ## P14 — The Out-of-Order Sign
 
-Engineering has sealed the door after a fault. The logs that would tell the crew what is going wrong are on the other side. Keeping the seal protects the next person along the corridor. It also leaves them walking past equipment nobody has diagnosed. Before Dusk at III or IV, count your external sources. Three clauses at each stage means three external uses for a clean finish on the printed routes. Two carried items cover at most two uses. Which eligible Reply covers the third?
+Engineering has sealed the door after a fault. The logs that would tell the crew what is going wrong are on the other side. Keeping the seal protects the next person along the corridor. It also leaves them walking past equipment nobody has diagnosed.
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Table tip.** Before Dusk at III or IV, count your external sources. Three clauses at each stage means three external uses for a clean finish on the printed routes. Two carried items cover at most two uses. Which eligible Reply covers the third?
 
-**Faction:** F3 · **Sector:** D1 · **Detail:** T01.
+**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Arrivals:** I: W01; II: F3 helper. **Reward:** World gains H05 if World-concluded.
+**Faction:** F3 · **Desk:** Engineering · **Sector:** D1 · **Detail:** T01.
+
+**Arrivals:** I: W01; II: F3 helper. **Reward:** World gains H05 if aired.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -253,9 +255,9 @@ Engineering has sealed the door after a fault. The logs that would tell the crew
 
 The station van has a seat for the last passenger and a camera bolted above it. The driver wants the pickup aired so nobody waits at the wrong stop. The passenger tells the driver, “I’ll take the ride if you turn that camera away.” Without a workable plan, the passenger may be filmed against their wishes or left waiting.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **1 point** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F4 · **Sector:** D5 · **Detail:** T10.
+**Faction:** F4 · **Desk:** The Call-In Line · **Sector:** D5 · **Detail:** T10.
 
 **Arrivals:** I: F4 helper; III: F4 helper. **Reward:** none.
 
@@ -270,9 +272,9 @@ The station van has a seat for the last passenger and a camera bolted above it. 
 
 The new TV schedule fits on the page if Booking rubs out one penciled-in show. A viewer has swapped shifts to watch it live. The people making it are already getting ready. The printer needs the final times. Can the crew find an hour the producers can use and tell the people who set the old one aside?
 
-**Major.** Final position **III** · Hold at **II** · tight from **II** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **III** · Ratings at **II** · tight from **II** · Secured **1 point** · Airs **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F4 · **Sector:** D5 · **Detail:** T05.
+**Faction:** F4 · **Desk:** Booking · **Sector:** D5 · **Detail:** T05.
 
 **Arrivals:** I: F4 helper; II: W03. **Reward:** none.
 
@@ -284,28 +286,30 @@ The new TV schedule fits on the page if Booking rubs out one penciled-in show. A
 
 ## P17 — The Loaned Camera
 
-Booking has lent out the only working camera and already promised it to the next desk. The guests still have one shot to record together. It took weeks to find a time they could all come. Can the crew get their last shot and still have a camera waiting at the next desk? Before Dusk at III or IV, count the three capabilities in Securing. Two friends cover at most two. Tools and carried helpers are barred there. What eligible Reply could fill the gap?
+Booking has lent out the only working camera and already promised it to the next desk. The guests still have one shot to record together. It took weeks to find a time they could all come. Can the crew get their last shot and still have a camera waiting at the next desk?
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Table tip.** Before Dusk at III or IV, count the three capabilities in Securing. Two friends cover at most two. Tools and carried helpers are barred there. What eligible Reply could fill the gap?
 
-**Faction:** F2 · **Sector:** D5 · **Detail:** T04.
+**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Arrivals:** I: F2 helper; II: S03; IV: W02. **Reward:** World gains H01 if World-concluded.
+**Faction:** F2 · **Desk:** Booking · **Sector:** D5 · **Detail:** T04.
+
+**Arrivals:** I: F2 helper; II: S03; IV: W02. **Reward:** World gains H01 if aired.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
 | I | ◆ A: Privacy 2 AND Memory 1<br>B: Voice 2 AND Wiring 1 | ◆ A: Signal 2 AND Memory 1<br>B: Hands 2 AND Voice 1 | ◆ A: Voice 2 AND Memory 1 AND Wiring 1<br>B: Signal 2 AND Hands 1 AND Privacy 1 | — |
 | II (tight) | ◆ A: Privacy 2 AND Memory 1<br>~~B: Voice 2 AND Wiring 1~~ | ◆ A: Signal 2 AND Memory 1<br>~~B: Hands 2 AND Voice 1~~ | ◆ A: Voice 2 AND Memory 1 AND Wiring 1<br>~~B: Signal 2 AND Hands 1 AND Privacy 1~~ | — |
-| III (tight) | ◆ A: Privacy 2 AND Memory 1<br>~~B: Voice 2 AND Wiring 1~~ | ◆ A: Signal 2 AND Memory 1<br>~~B: Hands 2 AND Voice 1~~ | ◆ A: Voice 2 AND Memory 1 AND Wiring 1<br>~~B: Signal 2 AND Hands 1 AND Privacy 1~~ | Local: Securing Challenges here are **Barred (tools)**, including carried helpers. An eligible Reply Plan can still use or reserve the external slot. This is neither suppression nor an intervention; determine legality at allocation. |
+| III (tight) | ◆ A: Privacy 2 AND Memory 1<br>~~B: Voice 2 AND Wiring 1~~ | ◆ A: Signal 2 AND Memory 1<br>~~B: Hands 2 AND Voice 1~~ | ◆ A: Voice 2 AND Memory 1 AND Wiring 1<br>~~B: Signal 2 AND Hands 1 AND Privacy 1~~ | Local: Securing Takes here are **Barred (tools)**, including carried helpers. An eligible Reply Plan can still use or reserve the external slot. This is neither talking over nor an intervention; determine legality at allocation. |
 | IV (final, tight) | ◆ A: Privacy 2 AND Memory 1<br>~~B: Voice 2 AND Wiring 1~~ | ◆ A: Signal 2 AND Memory 1<br>~~B: Hands 2 AND Voice 1~~ | ◆ A: Voice 2 AND Memory 1 AND Wiring 1<br>~~B: Signal 2 AND Hands 1 AND Privacy 1~~ | As at III. |
 
 ## P18 — The Witness Tape
 
 On the witness tape the answer now comes after a different question. Booking has a finished segment ready for air. Playing the whole uncut interview would set the words straight and give away who spoke. The crew needs a cut the witness can stand behind.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach B, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach B, Undertaking A, Securing A.
 
-**Faction:** F2 · **Sector:** D5 · **Detail:** T04.
+**Faction:** F2 · **Desk:** Booking · **Sector:** D5 · **Detail:** T04.
 
 **Arrivals:** II: S03. **Reward:** none.
 
@@ -320,9 +324,9 @@ On the witness tape the answer now comes after a different question. Booking has
 
 Engineering has taken it on itself to start the reel again every time it finishes. That keeps a picture on air. It also leaves the next producer at the door with a new reel and a booked start time. Can the crew get the changeover signed off at the booking desk before the repeat begins?
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F3 · **Sector:** D3 · **Detail:** T11.
+**Faction:** F3 · **Desk:** Engineering · **Sector:** D3 · **Detail:** T11.
 
 **Arrivals:** I: F3 helper; III: F3 helper; IV: X04. **Reward:** none.
 
@@ -337,11 +341,11 @@ Engineering has taken it on itself to start the reel again every time it finishe
 
 Someone has complained about a guest and left the complaint unsigned. It’s clipped to the booking slip. The desk could cross the guest’s name off and send the schedule to print. The guest hasn’t even heard what was said. Is there time to hear the evidence and let them answer?
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F2 · **Sector:** D3 · **Detail:** T12.
+**Faction:** F2 · **Desk:** Booking · **Sector:** D3 · **Detail:** T12.
 
-**Arrivals:** I: F2 helper; II: S03; IV: W02. **Reward:** World gains H01 if World-concluded.
+**Arrivals:** I: F2 helper; II: S03; IV: W02. **Reward:** World gains H01 if aired.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|
@@ -354,9 +358,9 @@ Someone has complained about a guest and left the complaint unsigned. It’s cli
 
 In wet weather the library’s shared call-in line starts to crackle. With a storm on the way, the librarian has marked the last bulletin the line can carry before it is disconnected to protect the equipment. People across town are counting on that bulletin to ask for rides and say where help is needed. Can the crew keep the callers audible through the last address?
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **1 point** · Airs **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F1 · **Sector:** D3 · **Detail:** T13.
+**Faction:** F1 · **Desk:** The Call-In Line · **Sector:** D3 · **Detail:** T13.
 
 **Arrivals:** I: F1 helper. **Reward:** none.
 
@@ -369,11 +373,13 @@ In wet weather the library’s shared call-in line starts to crackle. With a sto
 
 ## P22 — Keys at the Clinic
 
-The night clinic lends its waiting room to callers until the bus comes. Only one volunteer has keys. Viewers have heard the open-door announcement and are counting on the room. The clinic has to approve a second keyholder. On Securing A, Hands opens the door tonight. Voice puts the key request to the clinic. Have they agreed, or is it still on somebody’s desk?
+The night clinic lends its waiting room to callers until the bus comes. Only one volunteer has keys. Viewers have heard the open-door announcement and are counting on the room. The clinic has to approve a second keyholder.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
+**Table tip.** On Securing A, Hands opens the door tonight. Voice puts the key request to the clinic. Have they agreed, or is it still on somebody’s desk?
 
-**Faction:** F4 · **Sector:** D4 · **Detail:** T14.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **1 point** · Airs **1 point** · hard routes: Approach A, Undertaking A, Securing A.
+
+**Faction:** F4 · **Desk:** The Call-In Line · **Sector:** D4 · **Detail:** T14.
 
 **Arrivals:** I: F4 helper; III: F4 helper. **Reward:** Crew gains H19 if Secured.
 
@@ -388,9 +394,9 @@ The night clinic lends its waiting room to callers until the bus comes. Only one
 
 Find a missing master recording before Standards names a custodian as responsible. The only sign-out sheet puts two people at the cabinet at once; one has already offered to accept the blame to keep the other on air. Recover the tape and establish what happened. Standards wants an accountable custodian before handover; without an inquiry, the wrong person may take the blame.
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F8 · **Sector:** D4 · **Detail:** T08.
+**Faction:** F8 · **Desk:** The Archive · **Sector:** D4 · **Detail:** T08.
 
 **Arrivals:** I: H08 (temporary); II: F8 helper; IV: X03. **Reward:** Crew gains H21 if Secured.
 
@@ -403,11 +409,13 @@ Find a missing master recording before Standards names a custodian as responsibl
 
 ## P24 — The Summer Special
 
-The singer agreed to one song. A fellow guest is already planning episode two. A local producer has the next broadcast booked and a tape ready to play. At the studio door a volunteer has the number for the shuttle home. At each stage choose an open route on this dial row.
+The singer agreed to one song. A fellow guest is already planning episode two. A local producer has the next broadcast booked and a tape ready to play. At the studio door a volunteer has the number for the shuttle home.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Familiar from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Table tip.** At each stage choose an open route on this dial row.
 
-**Faction:** F7 · **Sector:** D2 · **Detail:** T15.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Familiar from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+
+**Faction:** F7 · **Desk:** The Host · **Sector:** D2 · **Detail:** T15.
 
 **Arrivals:** I: H06 (temporary); II: F7 helper. **Reward:** Crew gains H20 if Secured.
 
@@ -422,9 +430,9 @@ The singer agreed to one song. A fellow guest is already planning episode two. A
 
 Cal, a road worker, reported ice on the high bend at Garnet Crossing earlier. The weather desk’s next repeat omits when he saw it. Engineering wants the loop running for early drivers; the crew can get the observation time onto the recording. Without it, listeners cannot tell how old the warning is.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **1 point** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F3 · **Sector:** D5 · **Detail:** T02.
+**Faction:** F3 · **Desk:** Engineering · **Sector:** D5 · **Detail:** T02.
 
 **Arrivals:** Quiet (no arrivals). **Reward:** none.
 
@@ -437,11 +445,13 @@ Cal, a road worker, reported ice on the high bend at Garnet Crossing earlier. Th
 
 ## P26 — The Wrong Word
 
-A school closure caption has appeared over an unrelated broadcast. The wrong caption is on the library copy booked for Sunday evening. Families check the channel then to see which building to take the children to on Monday. On Securing A, Signal gets the correction on air. Memory finds the right copy for the repeat. Which families will see it?
+A school closure caption has appeared over an unrelated broadcast. The wrong caption is on the library copy booked for Sunday evening. Families check the channel then to see which building to take the children to on Monday.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
+**Table tip.** On Securing A, Signal gets the correction on air. Memory finds the right copy for the repeat. Which families will see it?
 
-**Faction:** F1 · **Sector:** D1 · **Detail:** T16.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **1 point** · Airs **1 point** · hard routes: Approach A, Undertaking A, Securing A.
+
+**Faction:** F1 · **Desk:** The Archive · **Sector:** D1 · **Detail:** T16.
 
 **Arrivals:** I: S04. **Reward:** none.
 
@@ -456,9 +466,9 @@ A school closure caption has appeared over an unrelated broadcast. The wrong cap
 
 Voices appear on the recording after sign-off. The night shift needs a clean handover; the crew can preserve the messages and give their owners a chance to be heard. If the recording is wiped, the callers may lose that chance.
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Familiar from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Familiar from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F5 · **Sector:** D1 · **Detail:** T09.
+**Faction:** F5 · **Desk:** The Call-In Line · **Sector:** D1 · **Detail:** T09.
 
 **Arrivals:** I: F5 helper; II: S05; IV: W04. **Reward:** none.
 
@@ -473,9 +483,9 @@ Voices appear on the recording after sign-off. The night shift needs a clean han
 
 The Host has had a chair set out for each guest. The camera is wide enough to catch people who only came to watch. The desk wants the audience to see who came back. The crew can help frame the shot with the people who actually want to be in it.
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Familiar from **III** · Secured **2 points** · World conclusion **2 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Familiar from **III** · Secured **2 points** · Airs **2 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F7 · **Sector:** D2 · **Detail:** T03.
+**Faction:** F7 · **Desk:** The Host · **Sector:** D2 · **Detail:** T03.
 
 **Arrivals:** I: X01; II: F7 helper; III: F7 helper. **Reward:** none.
 
@@ -490,9 +500,9 @@ The Host has had a chair set out for each guest. The camera is wide enough to ca
 
 Keep a local program running after its sponsor withdraws. The invoice for the last episode is still unpaid; the sponsor offers to cover it if the crew reads its replacement script on the next episode. The producers need the money and the original episode still has a scheduled slot. Without a settlement, the producers face an unpaid bill or an unwanted script on their scheduled episode.
 
-**Minor.** Final position **IV** · Hold at **III** · tight from **III** · Secured **1 point** · World conclusion **1 point** · hard routes: Approach A, Undertaking A, Securing A.
+**Minor.** Final position **IV** · Ratings at **III** · tight from **III** · Secured **1 point** · Airs **1 point** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F6 · **Sector:** D5 · **Detail:** T10.
+**Faction:** F6 · **Desk:** Booking · **Sector:** D5 · **Detail:** T10.
 
 **Arrivals:** I: H07 (temporary); III: F6 helper. **Reward:** none.
 
@@ -507,11 +517,11 @@ Keep a local program running after its sponsor withdraws. The invoice for the la
 
 Payday is circled on the desk calendar. At midnight on that date the desk will pay every invoice still in the stack. Some suppliers have waited weeks. Others have sent a second copy of the same bill. The crew can check the charges while the sponsors chase payment. There still has to be money for tomorrow’s programs.
 
-**Major.** Final position **IV** · Hold at **III** · tight from **II** · Secured **3 points** · World conclusion **3 points** · hard routes: Approach A, Undertaking A, Securing A.
+**Major.** Final position **IV** · Ratings at **III** · tight from **II** · Secured **3 points** · Airs **3 points** · hard routes: Approach A, Undertaking A, Securing A.
 
-**Faction:** F6 · **Sector:** D5 · **Detail:** T10.
+**Faction:** F6 · **Desk:** Booking · **Sector:** D5 · **Detail:** T10.
 
-**Arrivals:** I: F6 helper; II: S08; IV: X02. **Reward:** World gains H09 if World-concluded.
+**Arrivals:** I: F6 helper; II: S08; IV: X02. **Reward:** World gains H09 if aired.
 
 | Position | Approach | Undertaking | Securing | Panel effect |
 |---|---|---|---|---|

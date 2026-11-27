@@ -236,7 +236,7 @@ export function ProgrammePanel({
           const n = i + 1;
           const tight = tightFrom != null && n >= tightFrom;
           const tags = [];
-          if (hold === n) tags.push('Hold');
+          if (hold === n) tags.push('Ratings');
           if (tightFrom === n) tags.push('Tight');
           if (last === n) tags.push('Final');
           return (

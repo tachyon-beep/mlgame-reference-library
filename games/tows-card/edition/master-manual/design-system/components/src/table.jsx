@@ -2,7 +2,7 @@ import { h, cx } from './h.js';
 import { Glyph, Stamp } from './marks.jsx';
 
 const PHASES = ['dawn', 'day', 'dusk', 'night', 'aftermath'];
-const LABEL = { dawn: 'Dawn', day: 'Day', dusk: 'Dusk', night: 'Night', aftermath: 'Aftermath' };
+const LABEL = { dawn: 'Dawn', day: 'Day', dusk: 'Dusk', night: 'Night', aftermath: 'Sign-Off' };
 
 /** The five phases of a cycle, with the current one marked and who acts first. */
 export function PhaseStrip({ phase = 'dawn', cycle, of = 10, first, className }) {

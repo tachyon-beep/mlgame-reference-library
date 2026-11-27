@@ -2,7 +2,7 @@
 
 ## A room with two clocks
 
-The library workroom has a dial of its own. At III a Hold may earn the World a point if the transfer is still on the board after departures. Vee’s live special has reached IV. Its last cue will run this Aftermath even if the crew never enters the studio. Both clocks are public. Before touching a hand card, each player can see which opportunities will survive until morning.
+The library workroom has a dial of its own. At III a Ratings payment may earn the World a point if the transfer is still on the board after departures. Vee’s live special has reached IV. Its last cue will run this Sign-Off even if the crew never enters the studio. Both clocks are public. Before touching a hand card, each player can see which opportunities will survive until morning.
 
 Turn the program card toward both seats. Put its position marker at the left edge of the current row. Trace one route for **each** of the three stages. A route is one entire set of requirements. On a tight row, the star identifies the remaining route unless a seal already fixed the other one. When you move the dial, leave the seal beside its stage. A seal placed during Day can still decide which door is open two mornings later.
 
@@ -18,19 +18,19 @@ The fixture card shows what you pay to deploy it. The panel shows the job the cr
 
 ## Table plan • the opening of the ordinary deal
 
-Read down the first column, oldest program first. Read across a row to find the pieces at that program. Set aside the First Night teaching position. This board shows Day 1 of the recorded six-cycle game, after free placements and before the first Day action. The World wrote the ID for hidden specialist #1 on a private slip at placement. The crew sees the numbered back.
+Read down the first column, oldest program first. Read across a row to find the pieces at that program. Set aside the First Night teaching position. This board shows Day 1 of the recorded six-cycle game, after free placements and before the first Day action.
 
 | Program (oldest first) | Dial | World holding | Fixture | Local support |
 |---|---|---|---|---|
 | P04 A Price for the Slot | I | — | — | Booking Desk helper |
 | P18 The Witness Tape | II | — | X00 Archivist | S03 Cable Wrangler |
 | P08 The Pledge Drive | III | H01 Booking Counter, temporary | — | S02 Library Volunteer |
-| P25 The Weather Desk | I | — | — | #1, face down |
+| P25 The Weather Desk | I | — | — | S14 Ad Man from the Weekly |
 | P13 Sleep on the Late Shift | II | H04 Overnight Phone Room, temporary | — | Night Shift helper and S05 Sign-Off Announcer |
 
-On the crew side, put six fresh friends and H14 at home, leaving space for tools and waiting hires. Put the public queue along the far edge, P19 then P09 at its head in this deal. Standby is a separate face-up area for the World. Keep the two draw piles, hands and discard piles apart. Both seats have 8 Supplies after first Dawn. Hidden hands, unseen programs and the identity under #1 stay private.
+On the crew side, put six fresh friends and H14 at home, leaving space for tools and waiting helpers. Put the listings along the far edge, P19 then P09 at its head in this deal. Standby is a separate face-up area for the World. Keep the two draw piles, hands and discard piles apart. Both seats have 8 Supplies after first Dawn. Hands and unseen programs stay private.
 
-**Try a read before the World acts.** P08 has no Hold. Its funding panel can still pay Supplies this Aftermath. X00 at P18 cannot intervene at P25. If the World prepares twice at the Weather Desk, both markers are visible when the crew decides whether to go there. This game can produce a quiet Night precisely because the crew saw the station preparing elsewhere.
+**Try a read before the World acts.** P08 has no Ratings. Its funding panel can still pay Supplies this Sign-Off. X00 at P18 cannot intervene at P25. If the World prepares twice at the Weather Desk, both markers are visible when the crew decides whether to go there. This game can produce a quiet Night precisely because the crew saw the station preparing elsewhere.
 
 ## A cue sheet for the attempt
 
@@ -53,11 +53,11 @@ At the start of Night 6 the crew led 8–7. The World had kept the Outside-Broad
 
 | End-of-Night ledger | Crew | World |
 |---|---:|---:|
-| Before Aftermath | 8 | 7 |
+| Before Sign-Off | 8 | 7 |
 | P02 cleanly finished | +2 | — |
-| P19 and P01 due, both previously paid Hold | — | +1 each |
-| P26 survives and pays first Hold | — | +1 |
-| Award together | **10** | **10** |
+| P19 and P01 due, both previously paid Ratings | — | +1 each |
+| P26 survives and pays first Ratings | — | +1 |
+| Score at step 7 | **10** | **10** |
 
 The crew has the recording. The World has put two other programs through to their endings. The match is a draw. Zero points on a different job might still have bought the town a bench and a phone number that someone answers tomorrow.
 

@@ -121,7 +121,7 @@ export function Prose({ blocks = [], variant = 'rules', columns = 1, className }
 }
 
 /** A programme's three possible endings, each under the stamp of whoever scored. */
-const ENDING = { secure: ['crew', false, 'Secure'], salvage: ['plain', true, 'Salvage'], conclusion: ['world', false, 'World conclusion'] };
+const ENDING = { secure: ['crew', false, 'Secure'], salvage: ['plain', true, 'Salvage'], conclusion: ['world', false, 'Airs'] };
 export function Endings({ secure, salvage, conclusion, endings, compact = false, className }) {
   const list = endings || [['secure', secure], ['salvage', salvage], ['conclusion', conclusion]].filter((e) => e[1]).map(([kind, text]) => ({ kind, text }));
   return (

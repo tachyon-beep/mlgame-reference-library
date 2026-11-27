@@ -157,7 +157,7 @@
     },
     aftermath: {
       group: "Phases",
-      label: "Aftermath",
+      label: "Sign-Off",
       note: "Tally marks: both seats score together.",
       rule: "nonzero",
       body: line("M5 5v14M9.5 5v14M14 5v14M18.5 5v14M2.6 15.4L21 8.6", 1.9)
@@ -255,10 +255,10 @@
   function Dial({ position, hold, final = 4, tightFrom, size = "md", className }) {
     const steps = [];
     for (let n = 1; n <= final; n++) steps.push(n);
-    const spoken = "Dial" + (position ? " at " + ROMAN[position] : "") + ", final at " + ROMAN[final] + (hold ? ", Hold at " + ROMAN[hold] : "") + (tightFrom ? ", tight from " + ROMAN[tightFrom] : "");
+    const spoken = "Dial" + (position ? " at " + ROMAN[position] : "") + ", final at " + ROMAN[final] + (hold ? ", Ratings at " + ROMAN[hold] : "") + (tightFrom ? ", tight from " + ROMAN[tightFrom] : "");
     return /* @__PURE__ */ h("span", { className: cx("tows-dial", "tows-dial--" + size, className), role: "img", "aria-label": spoken }, steps.map((n) => {
       const tags = [];
-      if (hold === n) tags.push("Hold");
+      if (hold === n) tags.push("Ratings");
       if (tightFrom === n) tags.push("Tight");
       if (final === n) tags.push("Final");
       return /* @__PURE__ */ h("span", { key: n, className: cx("tows-dial__step", position === n && "is-current", hold === n && "is-hold", tightFrom && n >= tightFrom && "is-tight") }, /* @__PURE__ */ h("span", { className: cx("tows-dial__cell", "tows-dial__cell--" + n) }, /* @__PURE__ */ h("span", { className: "tows-dial__num code" }, ROMAN[n])), size !== "sm" && /* @__PURE__ */ h("span", { className: "tows-dial__tag slug" }, tags.join("\n")));
@@ -435,7 +435,7 @@
       const n = i + 1;
       const tight = tightFrom != null && n >= tightFrom;
       const tags = [];
-      if (hold === n) tags.push("Hold");
+      if (hold === n) tags.push("Ratings");
       if (tightFrom === n) tags.push("Tight");
       if (last === n) tags.push("Final");
       return /* @__PURE__ */ h("div", { key: n, className: cx("tows-panel__row", position === n && "is-current", tight && "is-tight", row.effect && "has-effect"), role: "row" }, /* @__PURE__ */ h("span", { className: "tows-panel__num", role: "rowheader", "aria-label": ["Position " + ROMAN[n], ...tags].join(", ") }, /* @__PURE__ */ h("span", { className: cx("tows-dial__cell", "tows-dial__cell--" + n, "tows-dial__cell--row") }, /* @__PURE__ */ h("span", { className: "tows-dial__num code" }, ROMAN[n]), tags.map((tag) => /* @__PURE__ */ h("span", { key: tag, className: "tows-dial__rowtag slug" }, tag)))), STAGES.map(([key]) => /* @__PURE__ */ h("span", { key, className: "tows-panel__cell", role: "cell" }, (row[key] || []).map((notation, j) => {
@@ -453,7 +453,7 @@
 
   // components/src/table.jsx
   var PHASES = ["dawn", "day", "dusk", "night", "aftermath"];
-  var LABEL = { dawn: "Dawn", day: "Day", dusk: "Dusk", night: "Night", aftermath: "Aftermath" };
+  var LABEL = { dawn: "Dawn", day: "Day", dusk: "Dusk", night: "Night", aftermath: "Sign-Off" };
   function PhaseStrip({ phase = "dawn", cycle, of = 10, first, className }) {
     const at = PHASES.indexOf(phase);
     const lead = first != null ? first : cycle != null ? cycle % 2 ? "world" : "crew" : null;
@@ -515,7 +515,7 @@
     });
     return /* @__PURE__ */ h("div", { className: cx("tows-prose", "tows-prose--" + variant, columns === 2 && "tows-prose--columns", className) }, out);
   }
-  var ENDING = { secure: ["crew", false, "Secure"], salvage: ["plain", true, "Salvage"], conclusion: ["world", false, "World conclusion"] };
+  var ENDING = { secure: ["crew", false, "Secure"], salvage: ["plain", true, "Salvage"], conclusion: ["world", false, "Airs"] };
   function Endings({ secure, salvage, conclusion, endings, compact = false, className }) {
     const list = endings || [["secure", secure], ["salvage", salvage], ["conclusion", conclusion]].filter((e) => e[1]).map(([kind, text]) => ({ kind, text }));
     return /* @__PURE__ */ h("div", { className: cx("tows-endings", list.length > 3 && "tows-endings--four", className) }, list.map((e, i) => {

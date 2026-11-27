@@ -64,7 +64,7 @@ export const GLYPHS = {
     body: `<path d="M2 17.2h20V19H2zM6.6 15.6a5.4 5.4 0 0 1 10.8 0zM8.5 15.6h7a3.5 3.5 0 0 0-7 0z"/>${line('M12 2.4v4.8M9.6 5L12 7.4 14.4 5', 1.8)}` },
   night: { group: 'Phases', label: 'Night', note: 'A crescent moon.', rule: 'nonzero',
     body: `<path d="M14.8 2.6A9.6 9.6 0 1 0 21.4 14.6 7.6 7.6 0 0 1 14.8 2.6z"/>` },
-  aftermath: { group: 'Phases', label: 'Aftermath', note: 'Tally marks: both seats score together.', rule: 'nonzero',
+  aftermath: { group: 'Phases', label: 'Sign-Off', note: 'Tally marks: both seats score together.', rule: 'nonzero',
     body: line('M5 5v14M9.5 5v14M14 5v14M18.5 5v14M2.6 15.4L21 8.6', 1.9) },
 };
 
