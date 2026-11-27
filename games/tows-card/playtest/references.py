@@ -23,9 +23,28 @@ FACTIONS = ("Tape Library", "Booking Desk", "Engineering", "Viewers", "Night Shi
             "Sponsors", "The Host", "Standards Office")
 
 
+# The desk that drives each faction's programs and powers, printed beside the faction code.
+# Derived from the faction, so the two cannot disagree.
+DESKS = {"F1": "The Archive", "F8": "The Archive", "F2": "Booking", "F6": "Booking",
+         "F3": "Engineering", "F4": "The Call-In Line", "F5": "The Call-In Line", "F7": "The Host"}
+assert len(DESKS) == len(FACTIONS)
+
+
+def desk_line(faction):
+    return f"{DESKS[faction]} · {faction}"
+
+
+def power_fields(heading, headers, row):
+    """A directory row as (label, value) pairs. A power names its desk beside its faction code."""
+    pairs = list(zip(headers[1:], row[1:]))
+    if heading == "Powers":
+        pairs = [("Desk", desk_line(value)) if key == "Faction" else (key, value) for key, value in pairs]
+    return pairs
+
+
 def public_programme_text(text):
-    return re.sub(r"\*\*Faction:\*\* F([1-8]) · \*\*Sector:\*\* D\d+ · \*\*Detail:\*\* T\d+\.",
-                  lambda m: f"**Faction:** F{m[1]} · {FACTIONS[int(m[1])-1]}.", text)
+    return re.sub(r"\*\*Faction:\*\* (F[1-8]) · \*\*Sector:\*\* D\d+ · \*\*Detail:\*\* T\d+\.",
+                  lambda m: f"**Desk:** {desk_line(m[1])}.", text)
 
 
 def supply_cost(cost):
@@ -156,7 +175,7 @@ def card_reference(grid=False):
                     ident = "profile-" + ident
                 else:
                     names.append((name, ident))
-            attrs = [f"**{key}:** {value}" for key, value in zip(headers[1:], row[1:])]
+            attrs = [f"**{key}:** {value}" for key, value in power_fields(heading, headers, row)]
             story = fiction.get(ident, "")
             if grid:
                 body_text = "  \n".join(attrs) + (f"\n\n*{story}*" if story else "")

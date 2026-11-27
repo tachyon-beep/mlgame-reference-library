@@ -379,7 +379,7 @@ def faces():
         heading = group.splitlines()[0]
         table = refs.rows(group)
         for row in table[2:]:
-            values = [r"\textbf{"+cards.tex(k)+".} "+cards.tex(v) for k,v in zip(table[0][1:],row[1:])]
+            values = [r"\textbf{"+cards.tex(k)+".} "+cards.tex(v) for k,v in refs.power_fields(heading,table[0],row)]
             ident = row[0].split()[0]
             if ident in fiction:
                 values.append(r"\footnotesize\itshape " + cards.tex(fiction[ident]))
