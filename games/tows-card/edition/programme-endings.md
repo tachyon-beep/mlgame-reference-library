@@ -337,7 +337,7 @@ Read on after the final score and the prompts in *After the final score* if the 
 **P30 Invoices at Midnight** · Schedule · 3 points. The Underwriters’ Desk covers the van, and the next one. *Deepened:* Within five years the Underwriters hold most of 47’s local program debts. The makers still make what they like. They just ask first.
 
 
-### If the World reached 10
+### If the World won with 10 or more
 
 By now Channel 47 is on around the clock and the goodnight song never plays. Someone, usually her mother, has said yes on Mara’s behalf, and the town treats it as settled. After the program lines, read one of these. The World player picks it, or the table reads the one closest to the last program that concluded. Each is the first time the station changes what happens rather than persuading people. Each works out for everyone, and none says who it was for.
 
@@ -383,7 +383,7 @@ End with the line for the World’s final score.
 |---|---|
 | 0–4 | It’s a good arrangement, and it will hold for years. |
 | 5–6 | It’s a good arrangement. The station knows which of them will be first through the door on Friday, and it has the kettle on. |
-| 7–9 | It’s a good arrangement, for as long as they keep their end of it. The station knows Vee’s Fridays, Sam’s flu, and the hour Eli leaves the house. It hasn’t needed any of that yet. |
+| 7 or more | It’s a good arrangement, for as long as they keep their end of it. The station knows Vee’s Fridays, Sam’s flu, and the hour Eli leaves the house. It hasn’t needed any of that yet. |
 
 ---
 
